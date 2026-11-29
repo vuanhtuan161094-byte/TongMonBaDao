@@ -42,8 +42,11 @@ func _run() -> void:
     ui.initial_state_override = state
     ui.archive_preview_overrides = PREVIEW
     ui.learning_preview_overrides = PREVIEW
+    ui.external_scheduler_mode = true
     root.add_child(ui)
     await process_frame
+    ui.scheduler = SimulationScheduler.new(state)
+    ui.scheduler.v63_preview_overrides = PREVIEW.duplicate(true)
     if ui.content_scroll == null or ui.sections_grid == null:
         _fail("P2.3 content is not hosted in the responsive section layout")
         return
@@ -54,6 +57,19 @@ func _run() -> void:
         var action_button := raw_button as Button
         if action_button.custom_minimum_size.y < 44.0:
             _fail("P2.3 action button is below the 44px touch target: " + action_button.name)
+            return
+    var selected_codex: Dictionary = ui.archive_codices[ui.archive_codex_index]
+    if ui.archive_label.text.contains(str(selected_codex.get("id", ""))) \
+            or not ui.archive_label.text.contains(str(selected_codex.get("name", ""))):
+        _fail("Tàng Kinh Các showed an internal ID or omitted the catalog name: " + ui.archive_label.text)
+        return
+    if ui.learning_label.text.contains("tmb.") or ui.learning_label.text.contains("candidate"):
+        _fail("D3 learning card exposed internal identifiers or untranslated balance status: " + ui.learning_label.text)
+        return
+    for raw_label in ui.find_children("*", "Label", true, false):
+        var screen_label := raw_label as Label
+        if screen_label.text.contains("V6.3") or screen_label.text.contains(" / D2") or screen_label.text.contains(" / D3"):
+            _fail("player-facing technique screen exposed an internal feature or milestone label: " + screen_label.text)
             return
     if not WarehouseSystem.new().add(state, TechniqueSystem.MATERIAL_ESSENCE, 2):
         _fail("Could not seed the canonical Warehouse material for the P2.3 display check")
@@ -80,8 +96,14 @@ func _run() -> void:
     if generated_manual_ids.is_empty():
         _fail("P2.3 Gacha control did not grant its real manual")
         return
-    ui.selected_technique_id = StringName(generated_manual_ids[0])
-    ui._refresh_ui()
+    var received_technique_id := StringName(ui.selected_technique_id)
+    if ui.techniques.manual_count(state, received_technique_id) <= 0:
+        _fail("P2.3 Gacha did not select the real manual it just granted")
+        return
+    if not ui.status_label.text.contains(ui.techniques.technique_name(received_technique_id)) \
+            or ui.status_label.text.contains("tmb.") or ui.status_label.text.contains("technique_id"):
+        _fail("P2.3 Gacha showed a raw result instead of a localized reward: " + ui.status_label.text)
+        return
     if ui.technique_archive_button.disabled or ui.technique_sell_button.disabled:
         _fail("P2.3 did not enable archive/sale for the owned manual")
         return
@@ -89,6 +111,9 @@ func _run() -> void:
     await process_frame
     if not TechniqueSystem.new().is_archived(state, ui.selected_technique_id) or ui.technique_learn_button.disabled:
         _fail("P2.3 did not unlock learning after archiving the real manual")
+        return
+    if ui.status_label.text.contains("tmb.") or not ui.status_label.text.contains("Tàng Kinh Các"):
+        _fail("P2.3 archive action did not show a localized result: " + ui.status_label.text)
         return
     ui.technique_learn_button.pressed.emit()
     await process_frame
@@ -151,8 +176,15 @@ func _run() -> void:
     if not bool(state.sect.v63_archived_codices.get(str(first.source_codex_id), false)):
         _fail("screen did not archive the selected source manual through D2 authority")
         return
+    if ui.status_label.text.contains("tmb.") or not ui.status_label.text.contains("toàn tông"):
+        _fail("D2 archive result leaked an identifier or omitted its localized outcome: " + ui.status_label.text)
+        return
     if ui.learning_start_button.disabled:
-        _fail("D3 study button did not become available after manual transmission was archived")
+        var start_check: Dictionary = ui.learning_system.can_start_study(state, disciple, StringName(first.id), PREVIEW)
+        _fail("D3 study button did not become available after manual transmission was archived; check=%s source=%s archived=%s action=%s region=%s" % [
+            str(start_check), str(first.source_codex_id), str(state.sect.v63_archived_codices.get(str(first.source_codex_id), false)),
+            str(disciple.current_action), str(disciple.region_id)
+        ])
         return
     ui.learning_start_button.pressed.emit()
     await process_frame
@@ -161,7 +193,8 @@ func _run() -> void:
         return
     ui.scheduler.run_ticks(5)
     ui._refresh_ui()
-    if not ui.learning_label.text.contains("% | còn ") or not ui.learning_label.text.contains("tick | mã"):
+    if not ui.learning_label.text.contains("% | còn ") or not ui.learning_label.text.contains(" nhịp") \
+            or ui.learning_label.text.contains("tmb."):
         _fail("study progress and ETA were not visible in the existing techniques screen: " + ui.learning_label.text)
         return
     ui.learning_cancel_button.pressed.emit()
@@ -183,6 +216,9 @@ func _run() -> void:
         return
     if not ui.learning_label.text.contains("Nguồn Bí Kíp") or not ui.learning_label.text.contains("Phụ Tu"):
         _fail("screen omitted source transmission or the 1+2 technique slots")
+        return
+    if ui.learning_label.text.contains("tmb.") or ui.learning_label.text.contains("candidate"):
+        _fail("D3 final loadout card still exposed internal status or identifiers: " + ui.learning_label.text)
         return
     ui.queue_free()
     await process_frame

@@ -12,8 +12,10 @@ var techniques := TechniqueSystem.new()
 var roots := SpiritualRootSystem.new()
 var archive_warehouse := WarehouseSystem.new()
 var archive_codices: Array[Dictionary] = []
+var codex_display_names: Dictionary = {}
 var archive_drop_profiles_available := false
 var learning_techniques: Array[Dictionary] = []
+var technique_display_names: Dictionary = {}
 var disciple_ids: Array[StringName] = []
 var disciple_index := 0
 var archive_codex_index := 0
@@ -61,10 +63,16 @@ func _ready() -> void:
     if scheduler != null:
         scheduler.v63_preview_overrides = learning_preview_overrides.duplicate(true)
     archive_codices = V63SectArchiveSystem.codices()
+    for codex in archive_codices:
+        codex_display_names[str(codex.get("id", ""))] = str(codex.get("name", "Bí Kíp"))
     var archive_catalogue := V63SectArchiveSystem.load_catalogue()
     archive_drop_profiles_available = bool(archive_catalogue.get("ok",false)) \
         and not archive_catalogue.get("data",{}).get("drop_profiles",[]).is_empty()
     learning_techniques = V63LearningSystem.techniques()
+    for info in learning_techniques:
+        technique_display_names[str(info.get("id", ""))] = str(info.get("name", "Công Pháp"))
+    for technique_id in TechniqueSystem.TECHNIQUES.keys():
+        technique_display_names[str(technique_id)] = str(TechniqueSystem.TECHNIQUES[technique_id].get("name", "Công Pháp"))
     for index in range(archive_codices.size()):
         if bool(archive_codices[index].get("archivable",false)):
             archive_codex_index = index
@@ -168,7 +176,7 @@ func _build_ui() -> void:
     warehouse_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     technique_section.add_child(warehouse_label)
 
-    var archive_section := _make_section(sections_grid, "TÀNG KINH CÁC · V6.3 / D2")
+    var archive_section := _make_section(sections_grid, "TÀNG KINH CÁC")
     archive_label = Label.new()
     archive_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     archive_section.add_child(archive_label)
@@ -194,7 +202,7 @@ func _build_ui() -> void:
     _prepare_action_button(archive_research_button)
     archive_actions.add_child(archive_research_button)
 
-    var learning_section := _make_section(sections_grid, "NGHIÊN TU CÔNG PHÁP · V6.3 / D3")
+    var learning_section := _make_section(sections_grid, "NGHIÊN TU CÔNG PHÁP")
     learning_label = Label.new()
     learning_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     learning_section.add_child(learning_label)
@@ -368,9 +376,12 @@ func _action(action: String) -> void:
     if disciple_ids.is_empty():
         return
     var disciple: DiscipleState = state.disciples[disciple_ids[disciple_index]]
+    var result: Dictionary = {}
     match action:
         "gacha":
-            status_text = str(techniques.gacha(state))
+            result = techniques.gacha(state)
+            if bool(result.get("ok", false)):
+                selected_technique_id = StringName(result.get("technique_id", ""))
         "next_technique":
             var ids: Array = TechniqueSystem.TECHNIQUES.keys()
             ids.sort()
@@ -378,17 +389,19 @@ func _action(action: String) -> void:
             selected_technique_id = StringName(ids[(index + 1) % ids.size()])
             status_text = "Đã chọn %s" % techniques.technique_name(selected_technique_id)
         "archive":
-            status_text = str(techniques.archive_manual(state, selected_technique_id))
+            result = techniques.archive_manual(state, selected_technique_id)
         "sell":
-            status_text = str(techniques.sell_manual(state, selected_technique_id))
+            result = techniques.sell_manual(state, selected_technique_id)
         "craft":
-            status_text = str(techniques.craft_manual(state, selected_technique_id))
+            result = techniques.craft_manual(state, selected_technique_id)
         "learn":
-            status_text = str(techniques.learn_technique(state, disciple, selected_technique_id))
+            result = techniques.learn_technique(state, disciple, selected_technique_id)
         "activate":
-            status_text = "Đổi công pháp đang dùng: %s" % ("OK" if techniques.set_active_technique(state, disciple, selected_technique_id) else "Không hợp lệ")
+            status_text = "Đệ tử đã đổi Công Pháp đang dùng." if techniques.set_active_technique(state, disciple, selected_technique_id) else "Chưa thể đổi Công Pháp đang dùng."
         "upgrade":
-            status_text = str(techniques.upgrade_technique(state, disciple, selected_technique_id))
+            result = techniques.upgrade_technique(state, disciple, selected_technique_id)
+    if not result.is_empty():
+        status_text = _legacy_result_message(result, action, selected_technique_id)
     _refresh_ui()
 
 func _next_archive_codex() -> void:
@@ -405,13 +418,15 @@ func _archive_action(action: String) -> void:
     var codex: Dictionary = archive_codices[archive_codex_index]
     var codex_id := str(codex.get("id",""))
     var request_id := "p2_3:%s:%d" % [action,state.sect.v63_archive_operation_index+1]
+    var result: Dictionary = {}
     match action:
         "archive":
-            status_text = str(V63SectArchiveSystem.archive_manual(state,codex_id,archive_preview_overrides))
+            result = V63SectArchiveSystem.archive_manual(state,codex_id,archive_preview_overrides)
         "restore":
-            status_text = str(V63SectArchiveSystem.restore_manual_from_fragments(state,codex_id,request_id,archive_preview_overrides))
+            result = V63SectArchiveSystem.restore_manual_from_fragments(state,codex_id,request_id,archive_preview_overrides)
         "research":
-            status_text = str(V63SectArchiveSystem.donate_duplicate_manual(state,codex_id,request_id,archive_preview_overrides))
+            result = V63SectArchiveSystem.donate_duplicate_manual(state,codex_id,request_id,archive_preview_overrides)
+    status_text = _archive_result_message(result, action, codex_id)
     _refresh_ui()
 
 func _next_learning_technique() -> void:
@@ -426,9 +441,10 @@ func _start_learning() -> void:
     var disciple: DiscipleState = state.disciples[disciple_ids[disciple_index]]
     var info: Dictionary = learning_techniques[learning_technique_index]
     var request_id := "p23_d3:start:%s:%d" % [str(disciple.id), state.sect.v63_learning_job_index + 1]
-    status_text = str(learning_system.start_study(
+    var result := learning_system.start_study(
         state, disciple, StringName(info.get("id", "")), request_id, learning_preview_overrides
-    ))
+    )
+    status_text = _learning_result_message(result, StringName(info.get("id", "")))
     _refresh_ui()
 
 func _cancel_learning() -> void:
@@ -438,9 +454,11 @@ func _cancel_learning() -> void:
     var job_id := str(disciple.v63_study_job.get("job_id", ""))
     if job_id.is_empty():
         return
-    status_text = str(learning_system.cancel_study(
+    var technique_id := StringName(disciple.v63_study_job.get("technique_id", ""))
+    var result := learning_system.cancel_study(
         state, disciple, "p23_d3:cancel:" + job_id, job_id, learning_preview_overrides
-    ))
+    )
+    status_text = _learning_result_message(result, technique_id)
     _refresh_ui()
 
 func _equip_learning(slot: String) -> void:
@@ -448,9 +466,10 @@ func _equip_learning(slot: String) -> void:
         return
     var disciple: DiscipleState = state.disciples[disciple_ids[disciple_index]]
     var info: Dictionary = learning_techniques[learning_technique_index]
-    status_text = str(learning_system.equip_slot(
+    var result := learning_system.equip_slot(
         state, disciple, slot, StringName(info.get("id", "")), learning_preview_overrides
-    ))
+    )
+    status_text = _learning_result_message(result, StringName(info.get("id", "")))
     _refresh_ui()
 
 func _refresh_archive_ui() -> void:
@@ -474,9 +493,10 @@ func _refresh_archive_ui() -> void:
     if enabled and bool(codex.get("archivable",false)) and not archive_drop_profiles_available \
             and manual_count <= 0 and fragment_count < restore_candidate:
         source_hint = "\nChưa cấu hình bảng rơi Bí Kíp; chỉ dùng được quyển hoặc mảnh đã có trong Kho."
-    archive_label.text = "%s | %s\nArchive: %s | Quyển trong Kho: %d | Tàn quyển: %d/%d (%s) | %d đệ tử có truyền thụ%s" % [
-        str(codex.get("name",codex_id)),codex_id,"Bật" if enabled else "ĐANG TẮT",
-        manual_count,fragment_count,restore_candidate,str(codex.get("balance_status","")),available,source_hint]
+    archive_label.text = "%s\nTàng Kinh Các: %s | Trong Kho: %d quyển | Tàn quyển: %d/%d | Cân bằng: %s | %d đệ tử có thể lĩnh ngộ%s" % [
+        _codex_display_name(codex_id), "Đang mở thử nghiệm" if enabled else "Đang khóa",
+        manual_count, fragment_count, restore_candidate,
+        _balance_status_text(str(codex.get("balance_status", "candidate"))), available, source_hint]
     archive_manual_button.disabled = not enabled or not bool(codex.get("archivable",false)) or archived or manual_count <= 0
     archive_restore_button.disabled = not enabled or not bool(codex.get("archivable",false)) or fragment_count < restore_candidate or restore_candidate <= 0
     archive_research_button.disabled = not enabled or not archived or manual_count <= 0
@@ -608,26 +628,27 @@ func _refresh_learning_ui() -> void:
     var mastery: Dictionary = disciple.known_techniques.get(technique_id, {})
     var job_text := "Không có nghiên tu đang chạy."
     if bool(progress.get("active", false)):
-        var job: Dictionary = progress.job
-        job_text = "Đang nghiên tu: %.0f%% | còn %d tick | mã %s" % [
-            float(progress.progress) * 100.0, int(progress.remaining_ticks), str(job.get("job_id", ""))
+        job_text = "Đang nghiên tu: %.0f%% | còn %d nhịp" % [
+            float(progress.progress) * 100.0, int(progress.remaining_ticks)
         ]
     var aux_1 := str(disciple.active_technique_aux[0]) if disciple.active_technique_aux.size() > 0 else ""
     var aux_2 := str(disciple.active_technique_aux[1]) if disciple.active_technique_aux.size() > 1 else ""
     var prerequisites: Array[String] = []
     for prerequisite in info.get("prerequisite_technique_ids", []):
-        prerequisites.append(str(prerequisite))
+        prerequisites.append(_technique_display_name(StringName(prerequisite)))
     var cost: Dictionary = info.get("cost", {})
-    learning_label.text = "%s | %s\nNguồn Bí Kíp: %s — %s | Gate %s | economy %s (candidate)\n" % [
-        str(info.get("name", technique_id)), technique_id, source_codex_id,
+    learning_label.text = "%s\nNguồn Bí Kíp: %s | %s | Nghiên tu: %s | Cân bằng: %s\n" % [
+        str(info.get("name", "Công Pháp")), _codex_display_name(source_codex_id),
         "Đã truyền thừa" if source_archived else "Chưa lưu Tàng Kinh Các",
-        "BẬT" if enabled else "ĐANG TẮT", str(info.get("balance_status", "candidate"))
-    ] + "Điều kiện: %s | Chi phí %d cống hiến + %d linh thạch | %d tick (chưa cân bằng)\n" % [
-        ", ".join(prerequisites) if not prerequisites.is_empty() else "không có Công Pháp trước",
+        "Đang mở thử nghiệm" if enabled else "Đang khóa",
+        _balance_status_text(str(info.get("balance_status", "candidate")))
+    ] + "Điều kiện: %s | Chi phí %d cống hiến + %d linh thạch | Thời gian %d nhịp\n" % [
+        ", ".join(prerequisites) if not prerequisites.is_empty() else "không cần học Công Pháp trước",
         int(cost.get("contribution", 0)), int(cost.get("spirit_stones", 0)), int(info.get("study_ticks", 0))
-    ] + "Chủ Tu: %s | Phụ Tu: %s / %s | mastery %d XP / mốc %d\n%s\n" % [
-        str(disciple.active_technique_main) if disciple.active_technique_main != &"" else "trống",
-        aux_1 if not aux_1.is_empty() else "trống", aux_2 if not aux_2.is_empty() else "trống",
+    ] + "Chủ Tu: %s | Phụ Tu: %s / %s | Tâm đắc: %d XP / bậc %d\n%s\n" % [
+        _technique_display_name(disciple.active_technique_main) if disciple.active_technique_main != &"" else "trống",
+        _technique_display_name(StringName(aux_1)) if not aux_1.is_empty() else "trống",
+        _technique_display_name(StringName(aux_2)) if not aux_2.is_empty() else "trống",
         int(float(mastery.get("mastery_xp", 0.0))), int(mastery.get("mastery_stage", 0)), job_text
     ] + "Bí Kíp chỉ mở truyền thừa; Công Pháp lưu ở sổ cá nhân riêng, không tự mở kỹ năng chiến đấu."
     learning_start_button.disabled = not bool(start_check.get("ok", false))
@@ -637,5 +658,102 @@ func _refresh_learning_ui() -> void:
     learning_main_button.disabled = not enabled or not known or not out_of_combat
     learning_aux_1_button.disabled = not enabled or not known or not out_of_combat
     learning_aux_2_button.disabled = not enabled or not known or not out_of_combat
+
+func _technique_display_name(technique_id: StringName) -> String:
+    if technique_id == &"":
+        return "Công Pháp chưa xác định"
+    return str(technique_display_names.get(str(technique_id), "Công Pháp chưa xác định"))
+
+func _codex_display_name(codex_id: String) -> String:
+    return str(codex_display_names.get(codex_id, "Bí Kíp chưa xác định"))
+
+func _balance_status_text(balance_status: String) -> String:
+    match balance_status:
+        "candidate": return "Ứng viên, chưa duyệt"
+        "approved": return "Đã duyệt"
+        "provisional": return "Duyệt tạm"
+        _: return "Chưa xác định"
+
+func _legacy_result_message(result: Dictionary, action: String, technique_id: StringName) -> String:
+    var reason := str(result.get("reason", ""))
+    var name := _technique_display_name(technique_id)
+    if not bool(result.get("ok", false)):
+        match reason:
+            "techniques_disabled": return "Tính năng Công Pháp đang khóa."
+            "not_enough_sect_spirit_stones": return "Tông môn chưa đủ linh thạch để rút Bí Kíp."
+            "already_archived": return "Bí Kíp này đã được lưu trong Tàng Kinh Các."
+            "manual_missing": return "Trong Kho không có quyển Công Pháp này."
+            "not_enough_fragments": return "Chưa đủ tàn quyển để ghép Bí Kíp."
+            "not_archived": return "Hãy lưu Bí Kíp vào Tàng Kinh Các trước."
+            "already_learned": return "Đệ tử đã học Công Pháp này."
+            "technique_slots_full": return "Đệ tử đã học đủ số Công Pháp cho phép."
+            "not_enough_contribution": return "Đệ tử chưa đủ điểm cống hiến."
+            "not_enough_personal_spirit_stones": return "Đệ tử chưa đủ linh thạch cá nhân."
+            "not_learned": return "Đệ tử chưa học Công Pháp này."
+            "max_level": return "Công Pháp đã đạt cấp tối đa."
+            "mastery_not_ready": return "Tâm đắc chưa đạt mốc nâng cấp."
+            "materials_missing": return "Kho chưa đủ vật tư khả dụng để nâng cấp."
+            _: return "Chưa thể thực hiện thao tác Công Pháp này."
+    match reason:
+        "gacha": return "Nhận được %s (%s)." % [name, techniques.rarity_name(technique_id)]
+        "archived": return "Đã lưu %s vào Tàng Kinh Các." % name
+        "sold": return "Đã bán %s, nhận %d linh thạch tông môn." % [name, int(result.get("spirit_stones", 0))]
+        "crafted": return "Đã ghép thành %s." % name
+        "learned": return "Đệ tử đã lĩnh hội %s." % name
+        "upgraded": return "Đã nâng %s lên cấp %d." % [name, int(result.get("level", 1))]
+        _: return "Đã hoàn tất thao tác Công Pháp." if action != "" else "Đã hoàn tất."
+
+func _archive_result_message(result: Dictionary, action: String, codex_id: String) -> String:
+    var reason := str(result.get("reason", ""))
+    var name := _codex_display_name(codex_id)
+    if not bool(result.get("ok", false)):
+        match reason:
+            "sect_codex_disabled": return "Tàng Kinh Các đang khóa."
+            "codex_unlocked_by_branch_awakening": return "Bí Kíp này chỉ mở khi đánh thức nhánh tương ứng."
+            "already_archived": return "%s đã được truyền thừa cho tông môn." % name
+            "complete_manual_missing_from_sect_warehouse", "duplicate_manual_missing_from_sect_warehouse": return "Không tìm thấy quyển Bí Kíp trong Kho tông môn."
+            "archive_first_complete_copy": return "Hãy lưu một quyển hoàn chỉnh trước khi hiến bản trùng."
+            "insufficient_codex_fragments": return "Kho chưa đủ tàn quyển để khôi phục Bí Kíp."
+            "canonical_warehouse_disabled": return "Kho tông môn hiện không khả dụng."
+            _: return "Chưa thể hoàn tất thao tác Tàng Kinh Các."
+    match reason:
+        "transmission_archived": return "Đã truyền thừa %s cho toàn tông." % name
+        "manual_restored": return "Đã dùng tàn quyển khôi phục %s." % name
+        "duplicate_donated_to_research":
+            var receipt: Dictionary = result.get("receipt", {})
+            return "Đã hiến bản trùng %s; tiến độ nghiên cứu: %d." % [name, int(receipt.get("total_research", 0))]
+        _: return "Đã hoàn tất thao tác Tàng Kinh Các (%s)." % name if action != "" else "Đã hoàn tất."
+
+func _learning_result_message(result: Dictionary, technique_id: StringName) -> String:
+    var reason := str(result.get("reason", ""))
+    var name := _technique_display_name(technique_id)
+    if not bool(result.get("ok", false)):
+        if reason.begins_with("technique_prerequisite_missing:"):
+            var missing_id := StringName(reason.trim_prefix("technique_prerequisite_missing:"))
+            return "Cần lĩnh hội %s trước." % _technique_display_name(missing_id)
+        match reason:
+            "technique_learning_disabled": return "Nghiên tu Công Pháp đang khóa."
+            "unknown_disciple": return "Không tìm thấy đệ tử."
+            "unknown_v63_technique": return "Không tìm thấy Công Pháp này."
+            "already_known": return "Đệ tử đã lĩnh hội Công Pháp này."
+            "another_active_job": return "Đệ tử đang bận một công việc khác."
+            "required_manual_not_archived": return "Hãy lưu Bí Kíp nguồn vào Tàng Kinh Các trước."
+            "disciple_not_at_sect": return "Đệ tử cần có mặt tại tông môn để nghiên tu."
+            "disciple_not_eligible_by_life_state": return "Đệ tử cần hồi phục trước khi nghiên tu."
+            "disciple_has_conflicting_action", "disciple_has_reserved_occupation": return "Đệ tử đang đảm nhiệm công việc khác."
+            "insufficient_contribution": return "Đệ tử chưa đủ điểm cống hiến."
+            "insufficient_personal_spirit_stones": return "Đệ tử chưa đủ linh thạch cá nhân."
+            "disciple_unavailable": return "Đệ tử đang giao chiến hoặc chưa thể đổi vị trí Công Pháp."
+            "invalid_technique_slot", "technique_not_allowed_in_slot": return "Công Pháp không phù hợp với vị trí này."
+            "technique_not_known": return "Đệ tử chưa lĩnh hội Công Pháp này."
+            "technique_already_equipped": return "Công Pháp này đã được đặt ở vị trí khác."
+            "no_matching_active_study_job": return "Không còn lượt nghiên tu này để hủy."
+            _: return "Chưa thể thực hiện thao tác nghiên tu này."
+    match reason:
+        "study_started": return "Đệ tử bắt đầu nghiên tu %s." % name
+        "study_cancelled": return "Đã hủy nghiên tu %s và hoàn trả chi phí đang giữ." % name
+        "study_completed": return "Đệ tử đã hoàn tất lĩnh hội %s." % name
+        "loadout_updated": return "Đã cập nhật vị trí Công Pháp: %s." % name
+        _: return "Đã hoàn tất thao tác nghiên tu %s." % name
 
 
