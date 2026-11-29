@@ -1,4 +1,12 @@
-## LATEST CHECKPOINT — PvE party-picker readability — 2026-11-29
+# CURRENT CHECKPOINT — P2.3 readable skill/archive screen — 2026-11-29
+
+- Code commit `b79575b0f0db7a8f9a2918c52a49995ef05ca641` is pushed to PR #72 branch `integration/pve-p0-playable-ui-20261103`; PR remains Draft/open. The previous live HEAD was checked immediately before the fast-forward push. No merge.
+- `godot/src/presentation/p2_3_techniques.gd` now groups the existing Công Pháp/Kho, Tàng Kinh Các, D3 study, and disciple/loadout controls into readable cards. The content scrolls vertically and switches between two columns at 1000px; action targets have 44px minimum height. Existing callbacks and text about candidate economy/gates are preserved.
+- Official Godot `4.7.2.stable.official.ed1daf0bf`, exact code SHA `b79575b0`: `V63_D3_UI_PASS` from `godot/tests/presentation/v63_d3_learning_ui_test.gd` (exit 0), covering real screen-driven archive, timed study, cancel, completion, and main-slot assignment in the test's explicit preview fixture.
+- Exact-code 1280×720 One Game capture on X11/Mesa llvmpipe opened P2.3 during a real new-game recruit → party-picker → active hunt path. Reviewed `/tmp/tmb-p23-active-hunt.png` and `/tmp/tmb-p23-active-hunt-bottom.png`; both scroll positions expose the full screen. Runtime reported `learning_gate=false`, study disabled, and the actual active hunt ID. Virtual display only; no physical Windows/Android or owner visual acceptance.
+- V6.3 learning remains OFF and PvE release remains HOLD. No simulation/SaveService/combat authority changed. Full-game, physical-device and owner acceptance remain open. GitHub Pages workflow `46258022984` was in progress at checkpoint time on the exact code SHA; do not infer its completion from the local capture.
+
+## PRIOR CHECKPOINT — PvE party-picker readability — 2026-11-29
 
 - Tested gameplay code commit `ff5c97c335d631c224bdcf491202c4ad7495b39f` is on `integration/pve-p0-playable-ui-20261103`; a documentation-only checkpoint follows it. PR #72 remains Draft/open, fast-forwarded from `ea13d341`, not merged.
 - The real PvE picker now uses a two-column eligible roster with 44px rows. Dynamic checkbox text uses light colors across normal/hover/selected states on ART-05's deep-jade surface; the disabled Boss button has a readable muted style. Rules, eligibility, selected IDs, commands and combat authority are unchanged.

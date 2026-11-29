@@ -1,4 +1,13 @@
-## NEXT HANDOFF — Continue One Game production on PR #72 — 2026-11-29
+## NEXT HANDOFF — Continue whole-game work on PR #72 — 2026-11-29
+
+- Latest tested gameplay code: `b79575b0f0db7a8f9a2918c52a49995ef05ca641`, pushed fast-forward to PR #72 branch `integration/pve-p0-playable-ui-20261103`; PR is still Draft/open, not merged. The docs-only checkpoint commit follows this code SHA; verify live GitHub HEAD before another write or push.
+- P2.3 presentation is now grouped into scrollable cards with a responsive one/two-column layout and 44px action targets. Official Godot 4.7.2 `v63_d3_learning_ui_test.gd` passed at the code SHA. Virtual-display 1280×720 One Game captures are `/tmp/tmb-p23-active-hunt.png` and `/tmp/tmb-p23-active-hunt-bottom.png`.
+- The capture followed actual New Game → two recruits → PvE picker → active hunt → P2.3. V6.3 learning gate remained false and study disabled. The UI test's explicit preview fixture is technical coverage, not production authorization. PvE remains HOLD; no skill/combat/SaveService authority changed.
+- GitHub Actions run `46258022984` was in progress on exact gameplay SHA `b79575b0`; poll it and any docs-child runs before reporting Web/CI. The captures are X11/Mesa llvmpipe, not physical Windows/Android or owner visual acceptance.
+- Preserve the six pre-existing unrelated tracked dirty files and generated untracked Godot `.import` sidecars. Do not stage them. Continue on the single PR #72 branch; no `main`, merge, force-push, V6.3/PvE gate opening, SaveService, or Combat V2 authority changes.
+- The game is still incomplete. Continue the highest-value authorized One Game player journey; keep gameplay truth and gates intact, and record Windows/Android physical acceptance as pending.
+
+## PRIOR HANDOFF — One Game production on PR #72 — 2026-11-29
 
 - Tested gameplay code SHA `ff5c97c335d631c224bdcf491202c4ad7495b39f` is on `integration/pve-p0-playable-ui-20261103`; the current tip adds checkpoint documentation only. PR #72 is Draft/open, no merge. Re-fetch before the next write. Preserve the six unrelated dirty tracked files in the shared checkout.
 - PvE picker readability batch is pushed: two-column GridContainer, 44px touch rows, light checkbox text on the real deep-jade ART-05 panel, and readable disabled Boss action. No gameplay/state authority changed.
