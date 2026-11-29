@@ -73,7 +73,7 @@ func _run() -> void:
 		canonical_by_id[str(row.get("id", ""))] = row
 	var cases: Array = registry.get("entries", [])
 	skill_count = cases.size()
-	_check(cases.size() == 86, "shared registry retains 17 Formation, 15 Talisman, 16 Poison, 15 Fist, 17 Sword and other school candidates")
+	_check(cases.size() == 91, "shared registry retains 17 Formation, 15 Talisman, 16 Poison, 15 Fist, 17 Sword, 6 Blade and five other school candidates")
 	var fist_capture: Dictionary = fist_manifest.get("native_capture", {})
 	var fist_batch_status := str(fist_manifest.get("status", ""))
 	var fist_native_status := str(fist_capture.get("technical_status", ""))
@@ -352,10 +352,22 @@ func _run() -> void:
 				_check(palm_anchors.get("slots", {}).has("hand_r"),
 					"Palm charge and release use the existing AS60 right-hand socket " + skill_id)
 			else:
+				var spear_override: Dictionary = entry.get("preview_attachment_override", {})
 				var spear_anchors: Dictionary = ASCHAR.resolve_preview_anchors("spear", "male", "attack",
-					Vector2.RIGHT, 0.2, Vector2(300.0, 492.0), ASCHAR.game_view_scale(), 0.32, {})
-				_check(spear_anchors.get("slots", {}).has("weapon_tip"),
-					"Spear release originates from the candidate AS54 Weapon Library tip socket " + skill_id)
+					Vector2.RIGHT, 0.2, Vector2(300.0, 492.0), ASCHAR.game_view_scale(), 0.32, spear_override)
+				var spear_slots: Dictionary = spear_anchors.get("slots", {})
+				var spear_grip: Dictionary = spear_slots.get("weapon_grip", {})
+				var spear_tip: Dictionary = spear_slots.get("weapon_tip", {})
+				var spear_grip_position: Vector2 = spear_grip.get("grip_position", Vector2.ZERO)
+				var spear_tip_position: Vector2 = spear_tip.get("tip_position", Vector2.ZERO)
+				_check(spear_tip.has("asset_id") and str(spear_tip.get("asset_id", "")) == "spear"
+					and (spear_tip_position - spear_grip_position).dot(Vector2.RIGHT) > 0.0,
+					"existing AS54 spear is visibly attached at the support hand and points toward the target " + skill_id)
+				_check(str(spear_override.get("anchor_slot", "")) == "off_hand"
+					and str(spear_override.get("align_tip_to_slot", "")) == "main_hand"
+					and spear_override.get("restore_hand_slots", []).size() == 2
+					and not spear_override.has("asset_scale"),
+					"spear review uses both authored hand sockets and Weapon Library scale metadata " + skill_id)
 				_check(str(entry.get("phase_spans", {}).get("release", {}).get("to_actor_id", ""))
 					== "factory_spear_target_02",
 					"Spear line release ends at the second configured target " + skill_id)
@@ -557,7 +569,14 @@ func _run() -> void:
 		else:
 			_check(str(state.get("canonical_effect", "")) == "damage",
 				"existing candidate canonical effect preserved " + skill_id)
-			_check(int(state.get("phase_sources_loaded", 0)) == 3 and int(state.get("frame_count", 0)) == 3,
+			var phase_sources: Dictionary = entry.get("phase_sources", {})
+			var expected_phase_frames := 0
+			for phase_name in phase_sources:
+				var phase_source: Dictionary = phase_sources[phase_name]
+				var source_frames: Array = phase_source.get("frames", [])
+				expected_phase_frames += source_frames.size() if not source_frames.is_empty() else (1 if not str(phase_source.get("path", "")).is_empty() else 0)
+			_check(int(state.get("phase_sources_loaded", 0)) == phase_sources.size()
+				and int(state.get("frame_count", 0)) == expected_phase_frames and expected_phase_frames > 0,
 				"existing candidate phase sources remain intact " + skill_id)
 		lab.queue_free()
 		await process_frame

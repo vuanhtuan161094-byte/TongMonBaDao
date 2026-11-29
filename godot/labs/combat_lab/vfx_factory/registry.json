@@ -7914,7 +7914,15 @@
         1,
         0
       ],
-      "preview_attachment_override": {},
+      "preview_attachment_override": {
+        "asset_id": "spear",
+        "anchor_slot": "off_hand",
+        "align_tip_to_slot": "main_hand",
+        "restore_hand_slots": [
+          "off_hand",
+          "main_hand"
+        ]
+      },
       "source_anchor": "weapon_tip",
       "phase_anchors": {
         "charge": "weapon_tip",
