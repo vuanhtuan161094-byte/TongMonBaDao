@@ -34,6 +34,8 @@ for actor, path in sorted(entries.items()):
     refs = re.findall(r'path="(res://[^"]+)"', resource)
     for ref in refs:
         check_path(ref, f"AS{actor} SpriteFrames")
+        if 50 <= actor <= 71 and "/atlases/" in ref:
+            errors.append(f"AS{actor}: runtime SpriteFrames point into an excluded atlas: {ref}")
     names = set(re.findall(r'"name"\s*:\s*&?"([^"]+)"', resource))
     required = {f"{action}_front" for action in ("idle", "walk", "attack", "cast", "hit", "downed")}
     if required - names:
@@ -43,9 +45,14 @@ for actor, path in sorted(entries.items()):
         errors.append(f"AS{actor}: missing socket manifest")
         continue
     data = json.loads(manifest.read_text(encoding="utf-8-sig"))
+    if 50 <= actor <= 71 and data.get("directional_atlases"):
+        errors.append(f"AS{actor}: canonical Web renderer uses frame clips; directional atlas files are excluded from the Web export")
     for row in data.get("body_frames", []):
         if isinstance(row, dict) and row.get("path"):
-            check_path(str(row["path"]), f"AS{actor} body frame")
+            frame_path = str(row["path"])
+            check_path(frame_path, f"AS{actor} body frame")
+            if 50 <= actor <= 71 and "/atlases/" in frame_path:
+                errors.append(f"AS{actor}: runtime body frame points into an excluded atlas: {frame_path}")
     for direction, atlas in data.get("directional_atlases", {}).items():
         if isinstance(atlas, dict) and atlas.get("path"):
             check_path(str(atlas["path"]), f"AS{actor} {direction} atlas")
