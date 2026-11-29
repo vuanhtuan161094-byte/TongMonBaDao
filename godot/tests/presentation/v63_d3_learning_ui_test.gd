@@ -44,6 +44,17 @@ func _run() -> void:
     ui.learning_preview_overrides = PREVIEW
     root.add_child(ui)
     await process_frame
+    if ui.content_scroll == null or ui.sections_grid == null:
+        _fail("P2.3 content is not hosted in the responsive section layout")
+        return
+    if ui.sections_grid.get_child_count() != 4 or ui.content_scroll.horizontal_scroll_mode != ScrollContainer.SCROLL_MODE_DISABLED:
+        _fail("P2.3 must expose four grouped cards on a vertical-only scroll surface")
+        return
+    for raw_button in ui.find_children("*", "Button", true, false):
+        var action_button := raw_button as Button
+        if action_button.custom_minimum_size.y < 44.0:
+            _fail("P2.3 action button is below the 44px touch target: " + action_button.name)
+            return
     if not ui.archive_manual_button.disabled or not ui.archive_label.text.contains("Chưa cấu hình bảng rơi Bí Kíp"):
         _fail("missing approved drop profiles were not explained as an acquisition blocker")
         return
