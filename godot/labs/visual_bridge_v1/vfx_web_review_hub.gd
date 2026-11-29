@@ -102,12 +102,14 @@ func _ready() -> void:
     slider.value_changed.connect(_on_speed)
     vbox.add_child(slider)
     var phases := HBoxContainer.new()
-    phases.add_theme_constant_override("separation", 3)
+    phases.add_theme_constant_override("separation", 2)
     vbox.add_child(phases)
-    for cfg in [["Tụ lực", "charge"], ["Thi triển", "release"], ["Tiếp xúc", "contact"]]:
+    for cfg in [["Tụ lực", "charge"], ["Thi triển", "release"], ["Tiếp xúc", "contact"], ["Tan biến", "fade"]]:
         var btn := Button.new()
         btn.text = str(cfg[0])
-        btn.custom_minimum_size = Vector2(69, 31)
+        btn.custom_minimum_size = Vector2(52, 31)
+        btn.add_theme_font_size_override("font_size", 11)
+        btn.tooltip_text = "Xem pha " + str(cfg[1])
         btn.pressed.connect(_seek_phase.bind(str(cfg[1])))
         phases.add_child(btn)
     _provenance = Label.new()
