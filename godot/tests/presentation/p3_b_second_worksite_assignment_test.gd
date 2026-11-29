@@ -42,10 +42,11 @@ func _run() -> void:
         _fail("Starter Mine has no real workforce.")
         return
     var miner_id: StringName = mine_workers[0]
-    # The six New Game founders remain P2 legacy actors. Their real production
-    # uses TRAVEL/EXTRACT/HAUL, never the V2 Economy-A timer contract.
-    if DiscipleRealmProgressV2.owns_v2_progression(state.disciples[miner_id]):
-        _fail("Starter-worker contract changed; verify provenance before timer test.")
+    # Current New Game founders own authentic V2 progression and are eligible
+    # for Economy-A timer jobs. Historical P2 founders are exercised by the
+    # dedicated compatibility fixtures, not assumed in a new run.
+    if not DiscipleRealmProgressV2.owns_v2_progression(state.disciples[miner_id]):
+        _fail("New Game starter worker is missing its canonical V2 progression profile.")
         return
     # Hold all founders through canonical commands so AI cannot create
     # unrelated ore/XP during the new V2 recruit's exact-once timer test.

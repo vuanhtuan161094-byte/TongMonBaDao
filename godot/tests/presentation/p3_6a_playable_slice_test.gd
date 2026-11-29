@@ -296,13 +296,28 @@ func _verify_real_order_has_visible_map_consequence() -> bool:
     disciple.stamina = 100.0
     disciple.current_action = &"EVALUATE"
     disciple.direct_command.clear()
+    var is_v2 := DiscipleRealmProgressV2.owns_v2_progression(disciple)
+    var tuvi_before := float(disciple.v2_realm_progress.get("cultivation",{}).get("xp",0.0))
 
     ui.call("_open_disciple", disciple_id)
     await process_frame
 
     ui.call("_issue_summary_order", WorkforceSystem.COMMAND_CULTIVATE, "", "Tu luyện")
-    if StringName(disciple.direct_command.get("kind", "")) != WorkforceSystem.COMMAND_CULTIVATE:
-        return _fail("Player quick order no longer reaches the real command authority.")
+    if is_v2:
+        if disciple.current_action != &"CULTIVATE" or DiscipleTrainingPolicyV2.current_policy(disciple) != DiscipleTrainingPolicyV2.POLICY_CULTIVATION:
+            return _fail("Player quick order no longer reaches the V2 training authority.")
+    elif StringName(disciple.direct_command.get("kind", "")) != WorkforceSystem.COMMAND_CULTIVATE:
+        return _fail("Player quick order no longer reaches the legacy command authority.")
+
+    # A manual cultivate order is one simulation-minute action; after that
+    # minute the scheduler may choose the disciple's next occupation. Verify
+    # the map consequence while the action is queued, then inspect its durable
+    # scheduler receipt rather than requiring CULTIVATE to remain set forever.
+    ui.call("_refresh_all")
+    await process_frame
+    var queued_destinations: Dictionary = ui.get("actor_destinations")
+    if StringName(queued_destinations.get(str(disciple_id),"")) != SectMapPresentation.DEST_CULTIVATION:
+        return _fail("Player cultivate order did not visibly route the actor to the Cultivation Platform.")
 
     var runtime := ui.get("runtime_session") as LiveGameRuntimeV2
     if runtime == null:
@@ -318,12 +333,17 @@ func _verify_real_order_has_visible_map_consequence() -> bool:
 
     if state.tick != before_tick + 1:
         return _fail("Main scene did not reflect the advanced live simulation.")
-    if disciple.current_action != &"CULTIVATE":
-        return _fail("Real cultivate order did not become visible cultivation action.")
-
-    var destinations: Dictionary = ui.get("actor_destinations")
-    if StringName(destinations.get(str(disciple_id), "")) != SectMapPresentation.DEST_CULTIVATION:
-        return _fail("Actor destination did not visibly follow the real cultivate action.")
+    if is_v2:
+        var training_result: Dictionary = disciple.last_decision.get("v2_training_result",{})
+        var passive_result: Dictionary = disciple.last_decision.get("v2_passive_tuvi_result",{})
+        var tuvi_after := float(disciple.v2_realm_progress.get("cultivation",{}).get("xp",tuvi_before))
+        if not bool(training_result.get("ok",false)) or not bool(passive_result.get("ok",false)) \
+                or not bool(passive_result.get("specialized",false)) \
+                or float(passive_result.get("applied_xp",0.0)) <= 0.0 \
+                or tuvi_after <= tuvi_before:
+            return _fail("V2 cultivate order did not commit one specialized Tu Vi minute.")
+    elif not disciple.last_decision.get("workforce_action","") == "CULTIVATE":
+        return _fail("Legacy cultivate order did not reach the scheduler authority.")
 
     return true
 

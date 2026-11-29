@@ -1,8 +1,8 @@
 extends SceneTree
 
-# O3: actual player-facing Mine loop through the real P3.2 scene.
-# UI assignment/order -> SimulationScheduler -> travel/extract/haul ->
-# canonical Warehouse -> UI -> mid-cycle and post-deposit persistence.
+# O3: historical P2 Mine carry-cycle compatibility through the real P3.2 scene.
+# Current New Game V2 timer production is covered by O9 and GP-01; this fixture
+# loads a real pre-V2-founder save to retain coverage of TRAVEL/EXTRACT/HAUL.
 const SAVE_PATH := "user://p3_o3_mine_loop_test.json"
 
 var ui: Control
@@ -18,6 +18,18 @@ func _init() -> void:
 func _run() -> void:
     _cleanup_save()
     ProjectSettings.set_setting("runtime/live_save_path", SAVE_PATH)
+    var legacy_seed := P37Factory.create_state(20261129)
+    if legacy_seed.sect.economy_a_enabled:
+        _fail("O3 historical fixture unexpectedly enables New Game Economy-A.")
+        return
+    for raw_founder in legacy_seed.disciples.values():
+        var founder: DiscipleState = raw_founder
+        if DiscipleRealmProgressV2.owns_v2_progression(founder):
+            _fail("O3 P37 compatibility fixture unexpectedly contains V2 founders.")
+            return
+    if SaveService.new().save_to_path(legacy_seed, SAVE_PATH) != OK:
+        _fail("O3 could not persist its historical P2 SaveService fixture.")
+        return
     if not await _open_scene():
         return
 
@@ -38,8 +50,8 @@ func _run() -> void:
         _fail("O3 missing the visible real Mine upgrade control.")
         return
 
-    # New real Mine ore selector: production choice is backend-owned, not a
-    # decorative preview. A fresh mine must remain fully backward-compatible.
+    # The Mine ore selector is backend-owned, not a decorative preview; a
+    # historical Mine must retain its source-backed defaults and level gates.
     var default_ore_button := ui.find_child("MineOre_thanh_thiet", true, false) as Button
     var advanced_ore_button := ui.find_child("MineOre_huyen_thiet", true, false) as Button
     var r1_preserved := ui.find_child("MineOre_ore_r01_c2",true,false) as Button
