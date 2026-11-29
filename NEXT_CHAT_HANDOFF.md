@@ -1,4 +1,12 @@
-## HANDOFF — continue total-game production from live PR #72 — 2026-11-29
+## NEXT HANDOFF — One Game production on PR #72 — 2026-11-29
+
+- Latest code SHA: `cef9bf38e0a398ff58e078fab48e1d259360f4ac` on `integration/pve-p0-playable-ui-20261103`; verify live GitHub HEAD before any new write. PR #72 stays Draft/open; never merge `main`.
+- Shipped a focused GP1 UX fix: clear, Vietnamese, source-derived work blockers and no raw work-cycle enum leakage. No gameplay/save authority changed. Reuse the existing contextual guide; do not create a duplicate tutorial.
+- Exact `cef9bf38` QA: official Godot 4.7.2 P3.6A PASS; real 1280×720 virtual-display New Game → paid House → recruit → HS-09 → assign journey; separate-process Save/Reload PASS with roster, queue, receipts, paid timer and worksite preserved. This is harness/virtual display evidence, not physical device acceptance.
+- Previous GP0 batch and VFX review passed on parent `fc1573ea`; they are not exact-SHA evidence for `cef9bf38`. Re-run only the affected gates for the next code batch and retain the broader baselines honestly.
+- Continue the owner's total-game request from the next unmet player journey using existing gameplay and art. Keep one game, no rig, no SaveService/Combat V2 authority changes, VFX owner approval separate, and PvE HOLD. Windows/Android playtest and whole-game release remain open.
+
+## PRIOR HANDOFF — total-game production from live PR #72 — 2026-11-29
 
 - Current PR head: `ed65ebb7d4cc745856a2886184ac94026fcedff2`. No merge. Latest change adds expected/actual diagnostics to the existing strict O9 final-reload assertion; local official Godot 4.7.2 O9 PASS. Exact-SHA run [#46237752330](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/46237752330) is pending. If it fails, use the printed field values to trace source state; do not relax the assertion.
 - Verified Trận Tu recovery is already committed: five RGBA atlases, 17 source records, AS68 registry/Web Review binding and an existing native 1280×720 batch capture (17/17 real fixtures, 61/61 accepted events, no synthetic events). Preserve R1–R3 and all five atlases. Tinh Bàn Hộ Tâm remains ART_REWORK_REQUIRED; 16/17 motion review pending, owner approval pending, PvE HOLD.

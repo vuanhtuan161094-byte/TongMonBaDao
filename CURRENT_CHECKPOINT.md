@@ -1,4 +1,13 @@
-## CHECKPOINT — O9 reload diagnostic + VFX Factory recovery — 2026-11-29
+## LATEST CHECKPOINT — GP1 blocked-work guidance + One Game journey — 2026-11-29
+
+- PR #72 code commit `cef9bf38e0a398ff58e078fab48e1d259360f4ac` on `integration/pve-p0-playable-ui-20261103`; Draft remains open. No merge.
+- `godot/src/presentation/p3_2_landscape_sect.gd` now shows up to two live workforce blockers in the GP1 step-4 guide, gives a map action when no Mine/Forest/Field is available, and translates known work-cycle phases instead of exposing enum strings. Presentation-only; no SaveService, workforce authority, economy, combat, or PvE changes.
+- Regression added in `godot/tests/presentation/p3_6a_playable_slice_test.gd`. Official Godot `4.7.2.stable.official.ed1daf0bf`: `P3.6A PLAYABLE SLICE TEST PASS` on exact code SHA `cef9bf38`.
+- Exact-SHA virtual-display One Game journey on `cef9bf38`: New Game → paid Residence (40 Linh Mộc, 30 Thanh Thiết, 500 spirit stones) → real B1 recruitment → HS-09 profile → Linh Điền assignment → Save. A separate Godot process cold-loaded the same save and verified seven disciples, queue/token counts, worksite, paid-construction timer and exactly-once receipt. `TRI03_RECRUIT_HS09_CROSS_PROCESS_RELOAD_PASS`.
+- Native-rendered capture used a Linux X11/Mesa virtual display at 1280×720; it is not physical Windows/Android or owner visual acceptance. Images are in `/tmp/tmb-cef9-flow-captures` for this session only.
+- Prior GP0 focused cohort and VFX Factory review results are on parent `fc1573ea`, not re-attributed to `cef9bf38`. The game remains incomplete; Windows/Android acceptance, art-owner approval and PvE remain pending/HOLD.
+
+## PRIOR CHECKPOINT — O9 reload diagnostic + VFX Factory recovery — 2026-11-29
 
 - PR #72 branch `integration/pve-p0-playable-ui-20261103`, current code commit `ed65ebb7d4cc745856a2886184ac94026fcedff2`.
 - O9 M2 test change is diagnostic only: preserves every reload equality condition and reports the expected/actual tick, ore, wood, herb, pill and equipment count on failure. Official local Godot 4.7.2 import completed; O9 passed on the committed tree. The earlier CI reload mismatch at `d345e1d4` has not reproduced locally; root cause remains unconfirmed. Exact-SHA Actions run [#46237752330](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/46237752330) is running.
