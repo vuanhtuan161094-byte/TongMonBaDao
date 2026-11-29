@@ -54,10 +54,12 @@ function nonGround(png,rect){
     const actor=nonGround(initial,[260,475,425,632]);
     const monsters=nonGround(initial,[730,412,1008,632]);
     const samples=[];
+    // Shared review now shows four compact phase controls, so keep the
+    // exact clicks centered on charge, release/projectile, and contact.
     for(const item of [
       {phase:'charge',x:1058,bounds:[315,380,525,600]},
-      {phase:'projectile',x:1132,bounds:[490,365,750,570]},
-      {phase:'contact',x:1204,bounds:[775,380,1010,615]},
+      {phase:'projectile',x:1102,bounds:[490,365,750,570]},
+      {phase:'contact',x:1157,bounds:[775,380,1010,615]},
     ]){
       await canvas.click({position:{x:item.x,y:480}});
       await page.waitForTimeout(330);
