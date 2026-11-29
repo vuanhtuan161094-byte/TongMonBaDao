@@ -3,6 +3,8 @@ extends SceneTree
 const HALL = preload("res://src/presentation/uiux/dai_dien_screen_b1_v1.gd")
 const RESIDENCE = preload("res://src/presentation/uiux/de_tu_xa_screen_b1_v1.gd")
 const GUIDANCE = preload("res://src/presentation/uiux/dan_tien_screen_b1_v1.gd")
+const RADAR = preload("res://src/presentation/uiux/sect_d7_radar_v1.gd")
+const UI = preload("res://src/presentation/uiux/sect_ui_theme_v1.gd")
 
 func _init() -> void:
 	call_deferred("_run")
@@ -10,6 +12,23 @@ func _init() -> void:
 func _fail(message: String) -> void:
 	push_error("B1 UI contract: " + message)
 	quit(1)
+
+func _relative_luminance(color: Color) -> float:
+	var linear := []
+	for channel in [color.r,color.g,color.b]:
+		var value := float(channel)
+		linear.append(value/12.92 if value <= 0.04045 else pow((value+0.055)/1.055,2.4))
+	return 0.2126*linear[0]+0.7152*linear[1]+0.0722*linear[2]
+
+func _contrast_ratio(foreground: Color, background: Color) -> float:
+	var blended := Color(
+		foreground.r*foreground.a+background.r*(1.0-foreground.a),
+		foreground.g*foreground.a+background.g*(1.0-foreground.a),
+		foreground.b*foreground.a+background.b*(1.0-foreground.a)
+	)
+	var first := _relative_luminance(blended)
+	var second := _relative_luminance(background)
+	return (maxf(first,second)+0.05)/(minf(first,second)+0.05)
 
 func _find_button(node: Node, target_name: String) -> Button:
 	if node is Button and node.name == target_name:
@@ -190,6 +209,14 @@ func _run() -> void:
 	var candidate_radar := guidance.find_child("FoundationRadar", true, false) as Control
 	if candidate_radar == null or candidate_radar.get("dimension_values") != [30.0, 50.0, 60.0, 10.0, 20.0, 30.0, 40.0]:
 		_fail("Dẫn Tiên radar must render the three Tam Căn and four Tứ Tính values in D7 order.")
+		return
+	var radar_source: Control = RADAR.new()
+	var radar_palette: Dictionary = radar_source.get_script().get_script_constant_map()
+	radar_source.free()
+	var label_contrast := _contrast_ratio(radar_palette["TEXT"],UI.SURFACE)
+	var value_contrast := _contrast_ratio(radar_palette["JADE"],UI.SURFACE)
+	if label_contrast < 4.5 or value_contrast < 4.5:
+		_fail("Dẫn Tiên radar labels and values need 4.5:1 contrast on the paper surface; got %.2f:1 and %.2f:1." % [label_contrast,value_contrast])
 		return
 	var candidate_stats := guidance.find_child("CandidateStats", true, false)
 	var guidance_text := _all_node_text(guidance)

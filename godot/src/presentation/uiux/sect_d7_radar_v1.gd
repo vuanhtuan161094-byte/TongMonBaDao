@@ -4,10 +4,10 @@ const A2_RADAR = preload("res://src/presentation/p3/sect_six_axis_view.gd")
 ## Tâm Tính is a D7 profile/quality input, not a separate gameplay modifier.
 const D7_KEYS := ["aptitude", "constitution", "mind_nature", "potential", "comprehension", "fortune", "charisma"]
 const D7_LABELS := ["Tư Chất", "Căn Cốt", "Tâm Tính", "Tiềm Lực", "Thông Tuệ", "Cơ Duyên", "Mị Lực"]
-const JADE := Color(0.30, 0.77, 0.67, 0.92)
+const JADE := Color(0.20, 0.45, 0.34, 1.0)
 const GOLD := Color(0.92, 0.72, 0.34, 0.95)
-const GRID := Color(0.45, 0.61, 0.55, 0.47)
-const TEXT := Color(0.85, 0.89, 0.81, 0.98)
+const GRID := Color(0.37, 0.48, 0.40, 0.66)
+const TEXT := Color(0.19, 0.22, 0.20, 1.0)
 var dimension_values: Array[float] = []
 var mind_nature_available := true
 
