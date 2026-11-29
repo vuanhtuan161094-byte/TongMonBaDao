@@ -1,6 +1,6 @@
 ## LATEST CHECKPOINT — PvE party-picker readability — 2026-11-29
 
-- Live PR #72 HEAD `ff5c97c335d631c224bdcf491202c4ad7495b39f` on `integration/pve-p0-playable-ui-20261103`; Draft/open, fast-forwarded from `ea13d341`, not merged.
+- Tested gameplay code commit `ff5c97c335d631c224bdcf491202c4ad7495b39f` is on `integration/pve-p0-playable-ui-20261103`; a documentation-only checkpoint follows it. PR #72 remains Draft/open, fast-forwarded from `ea13d341`, not merged.
 - The real PvE picker now uses a two-column eligible roster with 44px rows. Dynamic checkbox text uses light colors across normal/hover/selected states on ART-05's deep-jade surface; the disabled Boss button has a readable muted style. Rules, eligibility, selected IDs, commands and combat authority are unchanged.
 - Official Godot `4.7.2.stable.official.ed1daf0bf` on exact code HEAD: `PVE_P0_UI_PLAYER_ENTRY_PASS checks=60` (exit 0), including 4.5:1 text contrast, disabled-button contrast and touch-height assertions.
 - Exact-HEAD 1280×720 One Game capture on X11/Mesa llvmpipe: `/tmp/tmb-pve-picker-ff5c97/captures/00_real_party_picker.png` plus the three live-world frames and report. Two genuine recruits selected from eight eligible; 8 hunter hit receipts observed without forced damage or feature-gate changes. This is virtual-display evidence, not physical Windows/Android or owner visual approval.

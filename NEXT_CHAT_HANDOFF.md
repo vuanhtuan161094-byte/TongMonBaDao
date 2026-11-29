@@ -1,6 +1,6 @@
 ## NEXT HANDOFF — Continue One Game production on PR #72 — 2026-11-29
 
-- Live PR #72 HEAD `ff5c97c335d631c224bdcf491202c4ad7495b39f` on `integration/pve-p0-playable-ui-20261103`; Draft/open, no merge. Re-fetch before the next write. Preserve the six unrelated dirty tracked files in the shared checkout.
+- Tested gameplay code SHA `ff5c97c335d631c224bdcf491202c4ad7495b39f` is on `integration/pve-p0-playable-ui-20261103`; the current tip adds checkpoint documentation only. PR #72 is Draft/open, no merge. Re-fetch before the next write. Preserve the six unrelated dirty tracked files in the shared checkout.
 - PvE picker readability batch is pushed: two-column GridContainer, 44px touch rows, light checkbox text on the real deep-jade ART-05 panel, and readable disabled Boss action. No gameplay/state authority changed.
 - Exact-SHA Godot `PVE_P0_UI_PLAYER_ENTRY_PASS checks=60` passed. Exact-HEAD X11/Mesa llvmpipe capture frames are under `/tmp/tmb-pve-picker-ff5c97/captures/` at 1280×720; this is not physical Windows/Android or owner visual acceptance. Capture confirms genuine recruits and hits; `observed_skill_cast=false` because these disciples had no advanced skill equipped.
 - Next useful player journey is skill learning/equip/use through the existing P2.3 screens, tracing current authorities and preserving V6.3 OFF/PvE HOLD; don't treat a Lab or preview as production. Continue one game on PR #72 without modifying SaveService or Combat V2 math.
