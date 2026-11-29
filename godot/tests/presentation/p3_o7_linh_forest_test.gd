@@ -1,7 +1,8 @@
 extends SceneTree
 
-# O7: Linh Lâm + generic carry-cycle Building Job acceptance.
-# Starter wood is reserved as provenance; only Linh Lâm output may be spent.
+# O7: historical P2 Linh Lam generic carry-cycle compatibility.
+# New Game V2 timer production is covered by the V2 economy/runtime checks.
+# Starter wood is reserved as provenance; only Linh Lam output may be spent.
 const SAVE_PATH := "user://p3_o7_linh_forest_test.json"
 const RECIPE_ID := &"thanh_thiet_kiem"
 
@@ -19,6 +20,21 @@ func _init() -> void:
 func _run() -> void:
     _cleanup_save()
     ProjectSettings.set_setting("runtime/live_save_path", SAVE_PATH)
+    # This acceptance exercises the retained TRAVEL/HARVEST/HAUL save model.
+    # Load an explicit pre-V2 founder fixture, like O3's Mine regression,
+    # instead of accidentally applying legacy-cycle expectations to New Game.
+    var legacy_seed := P37Factory.create_state(20261129)
+    if legacy_seed.sect.economy_a_enabled:
+        _fail("O7 historical fixture unexpectedly enables New Game Economy-A.")
+        return
+    for raw_founder in legacy_seed.disciples.values():
+        var founder: DiscipleState = raw_founder
+        if DiscipleRealmProgressV2.owns_v2_progression(founder):
+            _fail("O7 P37 compatibility fixture unexpectedly contains V2 founders.")
+            return
+    if SaveService.new().save_to_path(legacy_seed, SAVE_PATH) != OK:
+        _fail("O7 could not persist its historical P2 SaveService fixture.")
+        return
     if not await _open_scene():
         return
 

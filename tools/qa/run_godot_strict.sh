@@ -5,8 +5,9 @@ set -euo pipefail
 log_dir="${RUNNER_TEMP:-/tmp}/tmb_godot_strict"
 mkdir -p "$log_dir"
 log="$(mktemp "$log_dir/godot.XXXXXXXX.log")"
+godot_bin="${GODOT_BIN:-godot}"
 set +e
-godot "$@" 2>&1 | tee "$log"
+"$godot_bin" "$@" 2>&1 | tee "$log"
 exit_code=${PIPESTATUS[0]}
 set -e
 if [ "$exit_code" -ne 0 ]; then
