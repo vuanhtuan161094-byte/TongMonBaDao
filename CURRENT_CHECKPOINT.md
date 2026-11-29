@@ -1,11 +1,11 @@
-## LATEST CHECKPOINT — GP1 blocked-work guidance + One Game journey — 2026-11-29
+## LATEST CHECKPOINT — GP1 guidance + D7 recruitment readability — 2026-11-29
 
-- PR #72 code commit `cef9bf38e0a398ff58e078fab48e1d259360f4ac` on `integration/pve-p0-playable-ui-20261103`; Draft remains open. No merge.
+- PR #72 code commit `96e759e84daed0e8c68edd495df695a5e469c8c4` on `integration/pve-p0-playable-ui-20261103`; Draft remains open. No merge.
 - `godot/src/presentation/p3_2_landscape_sect.gd` now shows up to two live workforce blockers in the GP1 step-4 guide, gives a map action when no Mine/Forest/Field is available, and translates known work-cycle phases instead of exposing enum strings. Presentation-only; no SaveService, workforce authority, economy, combat, or PvE changes.
-- Regression added in `godot/tests/presentation/p3_6a_playable_slice_test.gd`. Official Godot `4.7.2.stable.official.ed1daf0bf`: `P3.6A PLAYABLE SLICE TEST PASS` on exact code SHA `cef9bf38`.
-- Exact-SHA virtual-display One Game journey on `cef9bf38`: New Game → paid Residence (40 Linh Mộc, 30 Thanh Thiết, 500 spirit stones) → real B1 recruitment → HS-09 profile → Linh Điền assignment → Save. A separate Godot process cold-loaded the same save and verified seven disciples, queue/token counts, worksite, paid-construction timer and exactly-once receipt. `TRI03_RECRUIT_HS09_CROSS_PROCESS_RELOAD_PASS`.
-- Native-rendered capture used a Linux X11/Mesa virtual display at 1280×720; it is not physical Windows/Android or owner visual acceptance. Images are in `/tmp/tmb-cef9-flow-captures` for this session only.
-- Prior GP0 focused cohort and VFX Factory review results are on parent `fc1573ea`, not re-attributed to `cef9bf38`. The game remains incomplete; Windows/Android acceptance, art-owner approval and PvE remain pending/HOLD.
+- `godot/src/presentation/uiux/sect_d7_radar_v1.gd` now draws D7 labels, values and grid in darker paper-theme colors. The screen capture exposed the original low contrast; data, ordering and recruitment logic are unchanged.
+- Official Godot `4.7.2.stable.official.ed1daf0bf`: B1 UI contract PASS on the code committed as `96e759e8`, including at least 4.5:1 chart-label and value contrast on the paper surface. The post-change 1280×720 recruitment screenshot is `/tmp/tmb-radar-flow-captures/03_dan_tien_candidates_after_order.png` (Linux X11/Mesa virtual display).
+- GP1 regression `P3.6A PLAYABLE SLICE TEST PASS` and the New Game → paid Residence → B1 recruitment → HS-09 → Linh Điền assignment → separate-process Save/Reload PASS were run on preceding code SHA `cef9bf38e0a398ff58e078fab48e1d259360f4ac`; `96e759e8` only changes radar presentation and its UI contrast test.
+- Prior GP0 focused cohort and VFX Factory review results are on parent `fc1573ea`, not re-attributed to `96e759e8`. The game remains incomplete; Windows/Android acceptance, art-owner approval and PvE remain pending/HOLD.
 
 ## PRIOR CHECKPOINT — O9 reload diagnostic + VFX Factory recovery — 2026-11-29
 
