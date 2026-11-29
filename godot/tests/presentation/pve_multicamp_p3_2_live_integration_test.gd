@@ -1,5 +1,7 @@
 extends SceneTree
 
+const ASCHAR_BRIDGE := preload("res://src/presentation/p3/sect_aschar_candidate_bridge_v1.gd")
+const ASCHAR_RENDERER := preload("res://src/presentation/p3/pve_aschar_frame_renderer_v1.gd")
 const SAVE_PATH := "res://outputs/pve_jx_world_20261026/qa_vis01_live_save.json"
 const SAVE_PATH_ENV := "TMB_PVE_LIVE_SAVE_PATH"
 const KEEP_SAVE_ENV := "TMB_KEEP_PVE_LIVE_SAVE"
@@ -140,11 +142,24 @@ func _run() -> void:
 	if not _check(enter != null and enter.visible and not enter.disabled,
 		"the selected real disciple lost the legacy Thanh Trúc Lâm entry command"):
 		return
+	# The bottom quick-entry is correctly covered while the disciple profile is
+	# open. Return to the sect screen before asserting the ART-05 navigation entry.
+	ui.call("_close_disciple_summary",true)
 	var quick_entry := ui.get_node_or_null("PlayerBottomBar/PveHuntQuickEntry") as Button
+	var quick_entry_diagnostic := {
+		"exists":quick_entry != null,
+		"visible":quick_entry.visible if quick_entry != null else false,
+		"visible_in_tree":quick_entry.is_visible_in_tree() if quick_entry != null else false,
+		"text":quick_entry.text if quick_entry != null else "",
+		"tooltip":quick_entry.tooltip_text if quick_entry != null else "",
+		"size":quick_entry.size if quick_entry != null else Vector2.ZERO
+	}
 	if not _check(quick_entry != null and quick_entry.visible
-			and quick_entry.text == "Săn quái / Thanh Trúc Lâm"
-			and quick_entry.size.x >= 280.0,
-		"the main sect screen does not expose the clear Thanh Trúc Lâm entry"):
+			and quick_entry.text == "Săn Yêu"
+			and quick_entry.tooltip_text.contains("Thanh Trúc Lâm")
+			and quick_entry.size.x >= 156.0,
+		"the main sect screen does not expose the clear Thanh Trúc Lâm entry: "
+			+JSON.stringify(quick_entry_diagnostic)):
 		return
 	quick_entry.emit_signal("pressed")
 	var picker := ui.get_node_or_null("PvePartyPickerShade") as Control
@@ -312,16 +327,24 @@ func _run() -> void:
 	print("PVE PATH CACHE PASS path_cells=%d cache_hits=%d deterministic=true" % [first_cached_path.size(),battle.performance_world_path_cache_hit_count])
 	var source_a_rows: Dictionary = ui.call("_b3_hunt_visual_rows",battle)
 	for disciple_id in ids:
-		var visual_key := str(source_a_rows.get(str(disciple_id),{}).get("source_a_visual_key",""))
-		if not _check(visual_key in ["disciple_male","disciple_female"]
-			and map.source_a_atlas.has_actor(visual_key)
-			and not map.source_a_atlas.frame_region(visual_key,"walk",Vector2.RIGHT,0.0).is_empty()
-			and not map.source_a_atlas.frame_region(visual_key,"attack",Vector2.RIGHT,0.0).is_empty(),
-			"real V2 disciple did not resolve to a verified animated Source A actor for the open world: "+str(disciple_id)):
+		var visual_row: Dictionary = source_a_rows.get(str(disciple_id),{})
+		var school := str(visual_row.get("aschar_school",""))
+		var sex := str(visual_row.get("aschar_sex",""))
+		var actor_id := ASCHAR_BRIDGE.actor_id(school,sex)
+		var manifest := ASCHAR_RENDERER._manifest(actor_id)
+		var clips := ASCHAR_RENDERER._rows(actor_id,manifest) if not manifest.is_empty() else {}
+		var animated_source_ok := actor_id >= 48 and actor_id <= 71 and not manifest.is_empty()
+		for clip in ["idle_front","walk_front","attack_front"]:
+			var cels: Array = clips.get(clip,[])
+			if cels.is_empty() or ASCHAR_RENDERER._cel(str(cels[0].get("path",""))) == null:
+				animated_source_ok = false
+		if not _check(animated_source_ok,
+			"real V2 disciple did not resolve to an imported animated AS-CHAR actor for the open world: "+str(disciple_id)):
 			return
-	if not _check(map.minimap_rect().position.x >= map.size.x-170.0
-		and map.minimap_rect().position.y == 10.0,
-		"minimap is not fixed to the viewport corner"):
+	var minimap := map.minimap_rect()
+	if not _check(minimap.position == Vector2(12.0,map.size.y-230.0)
+		and minimap.size == Vector2(160.0,156.0),
+		"minimap does not use the reserved 1280x720 left-gutter slot"):
 		return
 	if not _check(map.topology.get("camp_positions",[]).size() == 20
 		and map.topology.get("slot_positions",{}).size() == 200,
