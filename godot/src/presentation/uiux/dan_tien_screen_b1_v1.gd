@@ -85,7 +85,7 @@ func _make_shell() -> MarginContainer:
 	stack.add_child(UI.label("Dẫn Tiên Đài", 32, UI.PAPER, true))
 	stack.add_child(UI.label("Ứng viên • Tam Căn / Tứ Tính • tiếp dẫn", 12, UI.MUTED, false))
 	header.add_child(stack)
-	var reduce := UI.button("VFX: %s" % VIS_QUALITY.mode_label(), false, UI.JADE)
+	var reduce := UI.button("Hiệu ứng: %s" % VIS_QUALITY.mode_label(), false, UI.JADE)
 	reduce.name = "VISReducedMotionGuidance"
 	reduce.pressed.connect(func():
 		VIS_QUALITY.cycle_mode()
