@@ -2165,7 +2165,9 @@ func _r2_skin_party_picker() -> void:
             var button := node as Button
             var primary := button == pve_party_picker_start
             button.add_theme_color_override("font_color",ART05_DEEP if primary else ART05_WHITE)
+            button.add_theme_color_override("font_disabled_color",ART05_MUTE)
             button.add_theme_stylebox_override("normal",_art05_style(ART05_GOLD if primary else ART05_JADE,ART05_GOLD,1,9))
             button.add_theme_stylebox_override("hover",_art05_style(Color(0.23,0.43,0.35),ART05_GOLD,2,9))
+            button.add_theme_stylebox_override("disabled",_art05_style(Color(0.055,0.14,0.15,0.98),Color(0.34,0.38,0.31,0.8),1,9))
     if pve_party_picker_feedback != null:
         pve_party_picker_feedback.add_theme_color_override("font_color",Color(1.0,0.68,0.43))

@@ -20,6 +20,22 @@ func _check(ok: bool,reason: String) -> bool:
     quit(1)
     return false
 
+func _relative_luminance(color: Color) -> float:
+    var channels: Array[float] = []
+    for channel in [color.r,color.g,color.b]:
+        channels.append(channel/12.92 if channel <= 0.04045 else pow((channel+0.055)/1.055,2.4))
+    return 0.2126*channels[0]+0.7152*channels[1]+0.0722*channels[2]
+
+func _contrast_ratio(foreground: Color,background: Color) -> float:
+    var blended := Color(
+        foreground.r*foreground.a+background.r*(1.0-foreground.a),
+        foreground.g*foreground.a+background.g*(1.0-foreground.a),
+        foreground.b*foreground.a+background.b*(1.0-foreground.a)
+    )
+    var first := _relative_luminance(blended)
+    var second := _relative_luminance(background)
+    return (maxf(first,second)+0.05)/(minf(first,second)+0.05)
+
 func _freeze_test_clock(state: SimulationState) -> void:
     # This UI contract pauses its timers; advance the canonical wall baseline
     # to now before each SaveService barrier to avoid artificial offline catch-up.
@@ -92,6 +108,40 @@ func _run() -> void:
     if not _check(shade != null and shade.visible and start != null
             and boss != null and ui.get("pve_party_selected_ids").is_empty(),
             "P0 picker must not force six players or auto-select all hunters"):
+        return
+    var picker_panel := ui.get_node_or_null("PvePartyPickerShade/PvePartyPicker") as Panel
+    if not _check(picker_panel != null,"party picker surface missing"):
+        return
+    var picker_surface := picker_panel.get_theme_stylebox("panel") as StyleBoxFlat
+    if not _check(picker_surface != null,"party picker surface has no inspectable style"):
+        return
+    var boss_disabled_style := boss.get_theme_stylebox("disabled") as StyleBoxFlat
+    if not _check(boss_disabled_style != null,"disabled Boss action has no inspectable style"):
+        return
+    var boss_disabled_contrast := _contrast_ratio(
+        boss.get_theme_color("font_disabled_color"),boss_disabled_style.bg_color)
+    if not _check(boss_disabled_contrast >= 4.5,
+            "disabled Boss action contrast %.2f:1 is below 4.5:1" % boss_disabled_contrast):
+        return
+    var picker_list := ui.get("pve_party_picker_list") as GridContainer
+    if not _check(picker_list != null,"party picker eligible list missing"):
+        return
+    var readable_rows := 0
+    for child in picker_list.get_children():
+        if not (child is CheckBox):
+            continue
+        readable_rows += 1
+        var check := child as CheckBox
+        if not _check(check.custom_minimum_size.y >= 44.0,
+                "party member %s touch target is shorter than 44px" % check.name):
+            return
+        for state_name in ["font_color","font_hover_color","font_pressed_color","font_hover_pressed_color"]:
+            var contrast := _contrast_ratio(check.get_theme_color(state_name),picker_surface.bg_color)
+            if not _check(contrast >= 4.5,
+                    "party member %s %s contrast %.2f:1 is below 4.5:1" % [
+                        check.name,state_name,contrast]):
+                return
+    if not _check(readable_rows > 0,"party picker has no eligible rows to review"):
         return
     var one: Array[StringName] = [first_id]
     ui.set("pve_party_selected_ids",one)

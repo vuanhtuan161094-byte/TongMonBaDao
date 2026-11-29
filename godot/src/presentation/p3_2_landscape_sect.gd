@@ -271,7 +271,7 @@ var pve_party_picker_panel: Panel
 var pve_party_picker_count: Label
 var pve_party_picker_reasons: Label
 var pve_party_picker_feedback: Label
-var pve_party_picker_list: VBoxContainer
+var pve_party_picker_list: GridContainer
 var pve_party_picker_start: Button
 var pve_party_picker_boss_selector: OptionButton
 var pve_party_picker_boss_start: Button
@@ -1837,10 +1837,14 @@ func _build_pve_party_picker() -> void:
     scroll.size = Vector2(892,326)
     scroll.clip_contents = true
     pve_party_picker_panel.add_child(scroll)
-    pve_party_picker_list = VBoxContainer.new()
+    # Two columns keep the full starting roster visible while retaining a
+    # touch-friendly row height; larger rosters continue to scroll normally.
+    pve_party_picker_list = GridContainer.new()
     pve_party_picker_list.name = "PvePartyEligibleList"
+    pve_party_picker_list.columns = 2
     pve_party_picker_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    pve_party_picker_list.add_theme_constant_override("separation",3)
+    pve_party_picker_list.add_theme_constant_override("h_separation",8)
+    pve_party_picker_list.add_theme_constant_override("v_separation",4)
     scroll.add_child(pve_party_picker_list)
 
     pve_party_picker_reasons = Label.new()
@@ -2284,10 +2288,16 @@ func _populate_pve_party_picker() -> void:
         var check := CheckBox.new()
         check.name = "PvePartyMember_"+str(id).validate_node_name()
         check.text = "%s   ·   HP %.0f / %.0f" % [disciple.display_name,disciple.hp,disciple.max_hp]
-        check.custom_minimum_size = Vector2(850,38)
+        check.custom_minimum_size = Vector2(424,44)
         check.button_pressed = pve_party_selected_ids.has(id)
         check.add_theme_font_size_override("font_size",14)
-        check.add_theme_color_override("font_color",INK)
+        # ART-05 skins the party-picker surface deep jade after this screen is
+        # built. These rows are created later, so give every readable state the
+        # same high-contrast light ink instead of the paper-panel dark INK.
+        check.add_theme_color_override("font_color",SECT_UI_THEME.INK)
+        check.add_theme_color_override("font_hover_color",SECT_UI_THEME.INK)
+        check.add_theme_color_override("font_pressed_color",SECT_UI_THEME.INK)
+        check.add_theme_color_override("font_hover_pressed_color",SECT_UI_THEME.INK)
         check.tooltip_text = "V2 · khỏe · rảnh · đang ở tông môn"
         check.toggled.connect(_on_pve_party_member_toggled.bind(id))
         pve_party_picker_list.add_child(check)
