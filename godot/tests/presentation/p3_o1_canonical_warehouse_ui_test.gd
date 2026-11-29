@@ -7,8 +7,8 @@ const RECIPE_ID := &"thanh_thiet_kiem"
 
 var ui: Control
 var state: SimulationState
+var scheduler: SimulationScheduler
 var warehouse := WarehouseSystem.new()
-var workforce := WorkforceSystem.new()
 
 func _init() -> void:
     call_deferred("_run")
@@ -29,6 +29,14 @@ func _run() -> void:
     state = ui.get("state") as SimulationState
     if state == null or not state.sect.p3_7_resources_enabled:
         _fail("O1 scene has no canonical P3.7 state.")
+        return
+    var runtime := ui.get("runtime_session") as LiveGameRuntimeV2
+    if runtime == null:
+        _fail("O1 scene has no canonical LiveGameRuntimeV2 scheduler.")
+        return
+    scheduler = runtime.scheduler()
+    if scheduler == null:
+        _fail("O1 runtime returned no scheduler.")
         return
     _stop_timers(ui)
     if not _check_opening_ui():
@@ -85,21 +93,20 @@ func _check_real_mine_deposit() -> bool:
     var active := BuildingSystem.new().active_worker_ids(state, mine)
     if active.is_empty():
         return _fail("O1 Mine has no real eligible worker.")
-    var worker: DiscipleState = state.disciples[active[0]]
-    worker.work_cycle_state.clear()
-    worker.hp = worker.max_hp
-    worker.stamina = 100.0
     var before := warehouse.quantity(state, &"thanh_thiet")
+    var batches_before := int(mine.metrics.get("production_batches", 0))
     var earned := false
-    for _step in range(40):
-        var outcome := workforce.perform_work(state, worker, WorkforceSystem.PROF_MINING)
-        if not bool(outcome.get("ok", false)):
-            return _fail("O1 real Mine work step failed: %s" % str(outcome))
-        if bool(outcome.get("completed", false)):
-            if str(outcome.get("deposited_to", "")) != "sect_main_warehouse":
-                return _fail("O1 Mine reward was not deposited to Sect Warehouse.")
+    # New Game V2 Mine uses a committed timer owned by the normal scheduler.
+    # Repeated direct `perform_work` calls would try to start a second job and
+    # correctly return `another_active_job`; advance the real runtime instead.
+    for _step in range(48):
+        scheduler.step()
+        ui.call("_refresh_all")
+        if int(mine.metrics.get("production_batches", 0)) > batches_before:
             earned = true
             break
+    if earned and warehouse.quantity(state, &"thanh_thiet") <= before:
+        return _fail("O1 Mine batch metric advanced without a real Warehouse deposit.")
     var after := warehouse.quantity(state, &"thanh_thiet")
     if not earned or after <= before:
         return _fail("O1 did not earn and deposit a real Mine output.")

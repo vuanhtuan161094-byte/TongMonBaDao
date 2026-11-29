@@ -216,7 +216,7 @@ jobs:
           grep -Fq 'BRIDGE_AS48_READY actor=AS48' "$RUNNER_TEMP/vfx-web-logic-smoke.log"
           grep -Fq 'BRIDGE_AS48_END=PASS' "$RUNNER_TEMP/vfx-web-logic-smoke.log"
           grep -Fq 'VFX_SWORD_R2B_SOURCE_LOADED=PASS' "$RUNNER_TEMP/vfx-web-logic-smoke.log"
-          for phase in CHARGE PROJECTILE CONTACT; do
+          for phase in CHARGE PROJECTILE CONTACT FADE; do
             grep -Fq "VFX_SWORD_R2B_PHASE_${phase}=PASS" "$RUNNER_TEMP/vfx-web-logic-smoke.log"
           done
           mkdir -p "$GITHUB_WORKSPACE/_site/vfx"
@@ -262,7 +262,7 @@ jobs:
             "$RUNNER_TEMP/vfx-web-browser-proof/R1E-browser-result.json"
           grep -Fq '"verdict": "BROWSER_CANVAS_AND_VFX_PHASES_PASS"' \
             "$RUNNER_TEMP/vfx-web-browser-proof/result.json"
-          echo "VFX_WEB_3_PHASE_VISUAL_GATE=PASS"
+          echo "VFX_WEB_4_PHASE_VISUAL_GATE=PASS"
 
       - name: Upload minimal VFX browser screenshot proof
         if: always()

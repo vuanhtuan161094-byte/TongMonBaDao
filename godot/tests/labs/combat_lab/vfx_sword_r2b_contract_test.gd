@@ -43,6 +43,7 @@ func _run() -> void:
     must(FX.phase_at(0.12) == "charge", "charge phase")
     must(FX.phase_at(0.51) == "projectile", "single flight phase")
     must(FX.phase_at(0.87) == "contact", "contact phase")
+    must(FX.phase_at(1.0) == "fade", "art fade phase")
     must(FX.phase_at(1.20) == "ended", "fade and expiry")
     var code := FileAccess.get_file_as_string("res://labs/combat_lab/sword_human_phi_kiem_truy_anh/r2b/phi_kiem_r2b_vfx_layer.gd")
     for forbidden in ["SaveService.", "CombatV2.", "apply_damage(", "apply_status(", "apply_heal("]:

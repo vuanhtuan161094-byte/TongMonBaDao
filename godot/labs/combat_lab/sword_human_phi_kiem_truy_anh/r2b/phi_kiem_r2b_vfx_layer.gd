@@ -8,6 +8,7 @@ const CELL := 512
 const RELEASE := 2.0 / 7.0
 const CONTACT := 0.72
 const FADE_END := 1.18
+const FADE_START := CONTACT + (FADE_END - CONTACT) / 3.0
 const WEAPON_CENTER := Vector2(443, 1054)
 var _atlas: Texture2D
 var _source_ok := false
@@ -18,8 +19,10 @@ static func phase_at(t: float) -> String:
         return "charge"
     if t < CONTACT:
         return "projectile"
-    if t < FADE_END:
+    if t < FADE_START:
         return "contact"
+    if t < FADE_END:
+        return "fade"
     return "ended"
 
 func _ready() -> void:

@@ -86,23 +86,26 @@ function phaseChangedPixels(onBuffer, offBuffer, bounds) {
     }
     fs.writeFileSync(path.join(output, 'vfx-real-canvas.png'), screenshot);
     // Confirm actual VFX painted pixels, not just actor/monster pixels.
-    // Capture three paused phases and compare the SAME held frame with
+    // Capture all four review phases and compare the SAME held frame with
     // VFX toggled off. This catches the old "ran once, nothing to see" issue.
     const phaseSamples = [];
     const bounds = {
       charge: [280, 440, 485, 650],
       projectile: [410, 430, 810, 610],
-      contact: [795, 415, 990, 615]
+      contact: [795, 415, 990, 615],
+      fade: [795, 415, 990, 615]
     };
     // Click the CENTRE of actual on-canvas Godot controls, not their edge.
     // The 2026-11-22 compact HUD moved phase buttons from y~495 to y~480
-    // and the VFX toggle from y~330 to y~312. The earlier edge clicks failed
-    // to emit PHASE_HELD, falsely reporting a missing projectile effect.
+    // and the VFX toggle from y~330 to y~312. The four phase controls share
+    // the current 52px layout; the earlier three-button coordinates landed
+    // between controls and falsely reported missing VFX.
     // Keep the console receipt mandatory so future HUD changes fail honestly.
     for (const phase of [
       {name:'charge', buttonX:1058},
-      {name:'projectile', buttonX:1132},
-      {name:'contact', buttonX:1204}
+      {name:'projectile', buttonX:1102},
+      {name:'contact', buttonX:1157},
+      {name:'fade', buttonX:1212}
     ]) {
       const marker = 'VFX_SWORD_R2B_PHASE_HELD=' + phase.name;
       const priorReceipts = engineLogs.filter(line => line.includes(marker)).length;
@@ -137,7 +140,7 @@ function phaseChangedPixels(onBuffer, offBuffer, bounds) {
     console.log(JSON.stringify(record));
     if (actor < ACTOR_PIXEL_MIN || monster < MONSTER_PIXEL_MIN) throw Error('EMPTY_ACTOR_OR_MONSTER: render regression (screenshot saved)');
     if (phaseSamples.some(p=>!p.passed)) throw Error('VFX_SOURCE_INVISIBLE_IN_BROWSER: on/off pixel delta (screenshots saved)');
-    console.log('VFX_WEB_BROWSER_RENDER_PASS actual_AS48_monster_three_vfx_phases=true');
+    console.log('VFX_WEB_BROWSER_RENDER_PASS actual_AS48_monster_four_vfx_phases=true');
   } finally {
     await browser.close();
   }

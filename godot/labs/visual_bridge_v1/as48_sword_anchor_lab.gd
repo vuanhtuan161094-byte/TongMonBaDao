@@ -339,6 +339,8 @@ func review_seek_phase(phase: String) -> void:
         at = 0.51
     elif phase == "contact":
         at = 0.87
+    elif phase == "fade":
+        at = 1.08
     if at < 0.0:
         return
     _replay()
@@ -349,7 +351,7 @@ func review_seek_phase(phase: String) -> void:
         _monster.position = _monster_home + Vector2(64.0 * sin(_clock * 1.27), 9.0 * sin(_clock * 1.62))
     if phase != "charge":
         _cast = _send("skill_cast", "cast_1", 2)
-    if phase == "contact" and _cast:
+    if phase in ["contact", "fade"] and _cast:
         _hit = _send("hit", "hit_1", 3)
     review_set_paused(true)
     queue_redraw()
