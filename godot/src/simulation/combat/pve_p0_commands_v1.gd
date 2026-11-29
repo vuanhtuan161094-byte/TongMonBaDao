@@ -4,7 +4,8 @@ extends RefCounted
 # Canonical command bridge for the future P3.2 integration writer.
 # UI never alters its renderer's battle snapshot directly. One runtime owner,
 # one SaveService authority; every successful command returns save_required.
-# Caller MUST await LiveGameRuntimeV2.save_async()/wait_for_pending_save().
+# Caller MUST complete a canonical SaveService barrier: async + await on
+# threaded platforms, or the synchronous runtime save on the single-thread Web export.
 
 const ROLES := ["frontline","ranged","mage","healer"]
 

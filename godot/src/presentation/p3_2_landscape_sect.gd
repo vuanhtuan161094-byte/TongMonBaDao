@@ -9101,7 +9101,9 @@ func _save_runtime_async_barrier() -> Dictionary:
         await get_tree().process_frame
     runtime_poll_pending = true
     var started_usec := Time.get_ticks_usec() if performance_logging_enabled else 0
-    var result := runtime_session.save_async()
+    # Web export is single-threaded; use the same canonical SaveService through
+    # LiveGameRuntimeV2.save() rather than starting a thread-backed async save.
+    var result := runtime_session.save() if OS.has_feature("web") else runtime_session.save_async()
     if bool(result.get("ok",false)) and bool(result.get("pending",false)):
         result = await runtime_session.wait_for_pending_save(get_tree())
     runtime_poll_pending = false

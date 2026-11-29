@@ -564,7 +564,10 @@ func _advance_simulation() -> void:
     performance_last_runtime_refresh_usec = 0
     performance_last_runtime_save_wait_usec = 0
     var poll_started_usec := Time.get_ticks_usec() if profile else 0
-    var result := runtime_session.poll_async()
+    # The shipped Web preset is single-threaded. Keep its persistence path on
+    # the synchronous runtime API instead of waiting for a worker thread that
+    # the browser build cannot run.
+    var result := runtime_session.poll() if OS.has_feature("web") else runtime_session.poll_async()
     if profile:
         performance_last_runtime_update_usec = Time.get_ticks_usec()-poll_started_usec
     if not bool(result.get("ok", false)):
@@ -595,7 +598,7 @@ func _autosave_runtime() -> void:
     performance_last_autosave_prepare_usec = 0
     performance_last_autosave_wait_usec = 0
     var save_started_usec := Time.get_ticks_usec() if profile else 0
-    var result := runtime_session.save_async()
+    var result := runtime_session.save() if OS.has_feature("web") else runtime_session.save_async()
     if profile:
         performance_last_autosave_prepare_usec = Time.get_ticks_usec()-save_started_usec
     if not bool(result.get("ok", false)):
