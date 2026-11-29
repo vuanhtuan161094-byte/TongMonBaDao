@@ -262,9 +262,12 @@ func _run() -> void:
     var recover_tick := disciple.injury_recover_at_tick
     var kills_at_down := int(state.sect.b3_hunt["slot"]["paid_generation"])
     print("B3 MAIN DOWN: tick=",down_tick," recover_tick=",recover_tick," paid=",kills_at_down," injury=",disciple.injury_level," hp=",disciple.hp," returned_to_sect=",disciple.region_id == &"sect")
-    if not _check(downed and recover_tick == down_tick+120 and disciple.hp == 1.0
+    # B3 CARE's canonical downed return restores full HP; Injury still owns
+    # the locked 120 simulation ticks before another hunt can begin.
+    if not _check(downed and recover_tick == down_tick+120
+        and is_equal_approx(disciple.hp,disciple.max_hp)
         and disciple.region_id == &"sect" and str(state.sect.b3_hunt["member"]) == "",
-        "Real Combat V2 defeat did not return the selected disciple with Injury exactly 120 ticks."):
+        "Real Combat V2 defeat did not return the selected disciple at full HP with Injury exactly 120 ticks."):
         return
     ui.call("_refresh_b3_hunt_panel")
     if not _check(str(ui.get("b3_hunt_facts").text).contains("Injury: Injury 1 · còn 120 tick"),
@@ -274,10 +277,11 @@ func _run() -> void:
         sim_now += 60
         if not _drain_main_runtime(runtime,sim_now):
             return
-    if not _check(disciple.injury_level == 1 and disciple.hp >= disciple.max_hp*0.75
-        and int(state.sect.b3_hunt["care"]["rest_requests"]) > 0
+    if not _check(disciple.injury_level == 1
+        and is_equal_approx(disciple.hp,disciple.max_hp)
+        and int(state.sect.b3_hunt["care"]["rest_requests"]) == 0
         and int(state.sect.b3_hunt["care"]["auto_deploys"]) == 0,
-        "AUTO did not recover through canonical REST while preserving Injury through tick 119."):
+        "AUTO did not preserve full HP and Injury through tick 119 without an unnecessary REST."):
         return
     var deploys_before_recovery := int(state.sect.b3_hunt["care"]["auto_deploys"])
     for _second in range(1,601):
