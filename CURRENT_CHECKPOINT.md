@@ -1,4 +1,13 @@
-# CURRENT CHECKPOINT — P2.3 player-facing feedback — 2026-11-29
+# CURRENT CHECKPOINT — single-thread Web persistence + live hunt — 2026-11-29
+
+- PR #72 remains Draft/open on `integration/pve-p0-playable-ui-20261103`; current HEAD `9944fffee84048b1f5d1eacb74569bc3ab82cb8f`. Code checkpoint `8d5cc7ca065bcc548bca09cf942ce0b8e8e8724a`; `9944fffe` updates only the P3.2 integration test's stale ART-05/AS-CHAR/minimap expectations. No merge/main.
+- In the shared P3.1/P3.2 presentation runtime, Godot Web now uses the existing synchronous `LiveGameRuntimeV2.poll()` / `save()` path because the shipped Web template is single-threaded. Native platforms retain `poll_async()` / `save_async()`. This does not edit SaveService, simulation authority, combat rules or reward receipts.
+- Exact code SHA `8d5cc7ca`: canonical Pages build+deploy [#46264665465](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/46264665465) SUCCESS; focused PVE workflow [#46264665477](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/46264665477) SUCCESS. Live `build-info.txt` matches `8d5cc7ca`, Godot 4.7.2/WebGL2/single-thread.
+- Browser smoke at 1280×720 entered the real hunt with six authentic disciples, ran combat, reloaded, and reopened the persisted active hunt. No JS/page errors or failed browser requests. Screenshots: `/tmp/tmb-web-8d5cc7-hunt.png`, `/tmp/tmb-web-8d5cc7-reload-hunt.png`. Browser testing used an ephemeral Playwright context and `ignore_https_errors=True`; it is not physical-device QA.
+- Official local Godot 4.7.2 `PVE_P0_UI_PLAYER_ENTRY_PASS checks=60`; exact-test-tree P3.2 continuous-world integration PASS on `9944fffe`: ART-05 hunt entry, AS-CHAR idle/walk/attack source, 192×192 world, 20 zones/200 slots, movement, scale at zoom 0.80/1.35, camera/minimap, Save/Load, shared clock, real HP0/injury and canonical kill receipts. Headless pointer callbacks are not physical mouse/Android acceptance.
+- Keep V6.3 OFF and PvE release HOLD. Full-game completion, owner art approval, and physical Windows/Android QA remain open. Preserve pre-existing tracked changes and all generated `.import` files; the female Stage-A runtime pack restored from `.github/assets/p3/female_stage_a/` for local QA is not staged.
+
+## PRIOR CHECKPOINT — P2.3 player-facing feedback — 2026-11-29
 
 - Code commit `9fdcb7ce47705965d69d6f9b531d20f7aa6b10fa` is pushed fast-forward from remote `358fd6dd` to PR #72 branch `integration/pve-p0-playable-ui-20261103`. PR remains Draft/open; no merge.
 - `godot/src/presentation/p2_3_techniques.gd` now reads player names from cached skill/codex catalogues, translates result messages, hides internal IDs and D2/D3 labels, and selects the manual received from Gacha. Existing action availability, costs, mastery, Warehouse debits, feature gates, and simulation authority are unchanged.

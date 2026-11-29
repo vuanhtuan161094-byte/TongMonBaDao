@@ -1,10 +1,10 @@
 ## NEXT HANDOFF — Continue whole-game work on PR #72 — 2026-11-29
 
-- Latest P2.3 code+test SHA: `9fdcb7ce47705965d69d6f9b531d20f7aa6b10fa`, pushed fast-forward from `358fd6dd` to PR #72 branch `integration/pve-p0-playable-ui-20261103`; PR remains Draft/open, not merged. Live-check HEAD before every write/push.
-- P2.3 now uses cached Vietnamese catalog names, localized outcomes, no visible internal IDs/D2/D3 labels, and auto-selects the Gacha reward. Gate, costs, inventory, mastery and Warehouse authority remain unchanged. Exact-SHA Godot 4.7.2 `v63_d3_learning_ui_test.gd`, `p2_3_technique_test.gd` (2,000 ticks with deterministic save/load continuation), and `v63_d7_archive_entry_test.gd` all PASS on `9fdcb7ce`.
-- The prior actual 1280×720 capture is `e2fb790e`, before this wording cleanup. This host has no X11/Wayland display and Godot's dummy headless renderer returned a null root texture, so there is no after screenshot for `9fdcb7ce`; do not claim visual acceptance. UI tests use explicit D2/D3 preview data, not release authorization. V6.3 remains OFF, PvE HOLD, and there is no physical Windows/Android or owner acceptance.
-- Pages export #46260003482 succeeded on parent SHA `e2fb790e`; inspect Actions for the `9fdcb7ce` push before claiming current-Web delivery.
-- Preserve six unrelated dirty tracked files and all generated Godot `.import` sidecars. Do not stage them. Continue on the existing PR #72 branch; no merge/main/force push, no gate opening, and no SaveService or Combat V2 authority change. The total game remains incomplete; continue the next valuable One Game journey.
+- Current PR #72 branch tip `9944fffee84048b1f5d1eacb74569bc3ab82cb8f` (test-only P3.2 expectation update; code tip `8d5cc7ca065bcc548bca09cf942ce0b8e8e8724a`). PR remains Draft/open; verify remote HEAD before every write/push.
+- Web P3.1/P3.2 persistence uses synchronous canonical runtime saves/polls on Godot's single-thread Web export; native still uses async. No SaveService, Combat V2 authority, gameplay balance, or PvE gate changes.
+- Exact code `8d5cc7ca`: Pages build+deploy #46264665465 SUCCESS and focused PVE workflow #46264665477 SUCCESS. Live One Game browser journey: 1280×720, six-member hunt, actual combat, reload, resume saved hunt; no page/JS/request errors. See `CURRENT_CHECKPOINT.md` for captures and native P3.2 checks.
+- Local official Godot 4.7.2 P3.2 continuous-world integration PASS on test tree `9944fffe`, including current ART-05 `Săn Yêu` entry/tooltip, AS-CHAR animations, correct left-gutter minimap, scaled actors, six-move formation, Save/Load, natural HP0/injury and real canonical loot receipts. Physical Windows/Android and mouse touch QA remain pending.
+- Preserve the six unrelated dirty tracked files, restored Stage-A QA files, and generated `.import` sidecars. Do not stage them. Stay on this branch; no force push, merge/main, gate opening, SaveService changes or Combat V2 authority changes. V6.3 OFF, PvE HOLD, full game incomplete.
 
 ## PRIOR HANDOFF — One Game production on PR #72 — 2026-11-29
 
