@@ -33,6 +33,33 @@ func _run() -> void:
 			return
 		body_count += 1
 
+	# Authored sockets use the original 384px source canvas. The Web pipeline
+	# may import frame textures at a smaller resolution, so verify that world
+	# anchors stay identical to source-space metadata instead of using texture px.
+	var blade_manifest := ASCHAR._manifest(50)
+	var blade_rows := ASCHAR._rows(50,blade_manifest)
+	var idle_right: Array = blade_rows.get("idle_right",[])
+	if idle_right.is_empty():
+		_fail("AS50 authored idle_right frame is missing")
+		return
+	var idle_row: Dictionary = idle_right[0]
+	var idle_texture := ASCHAR._cel(str(idle_row.get("path","")))
+	var authored_canvas := ASCHAR._source_canvas_size(idle_row,blade_manifest,idle_texture)
+	var baseline := float(idle_row.get("source_foot_baseline_y_px",359.0))
+	var grips: Dictionary = idle_row.get("grip_sockets",{})
+	var main_hand: Dictionary = grips.get("main_hand",{})
+	var hand_px: Array = main_hand.get("body_grip_px",[])
+	if idle_texture == null or authored_canvas != Vector2(384.0,384.0) or hand_px.size() != 2:
+		_fail("AS50 source canvas or authored main-hand metadata changed")
+		return
+	var expected_hand := foot+(Vector2(float(hand_px[0]),float(hand_px[1]))-
+		Vector2(authored_canvas.x*0.5,baseline))*scale
+	var resolved_hand := ASCHAR.resolve_preview_anchor("blade","male","idle",Vector2.RIGHT,
+		0.0,foot,scale,"main_hand")
+	if not bool(resolved_hand.get("ok",false)) or Vector2(resolved_hand.get("position",Vector2.ZERO)).distance_to(expected_hand) > 0.001:
+		_fail("AS50 source-space hand anchor shifted after texture import scaling: " + str(resolved_hand))
+		return
+
 	var dao_override := {
 		"asset_id": "curved_dao",
 		"anchor_slot": "main_hand",
@@ -65,7 +92,7 @@ func _run() -> void:
 		_fail("unverified bow attachments were not cleanly suppressed")
 		return
 
-	print("ASCHAR_RENDERER_ANCHOR_PASS schools=%d game_scale=0.22 actor_metadata=12/12 weapon=curved_dao tip_right=true suppress=PASS" % body_count)
+	print("ASCHAR_RENDERER_ANCHOR_PASS schools=%d game_scale=0.22 actor_metadata=12/12 AS50_texture=%dx%d source_canvas=384x384 weapon=curved_dao tip_right=true suppress=PASS" % [body_count,idle_texture.get_width(),idle_texture.get_height()])
 	quit(0)
 
 func _fail(reason: String) -> void:

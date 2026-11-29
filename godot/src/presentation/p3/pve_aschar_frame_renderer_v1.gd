@@ -93,6 +93,15 @@ static func _rows(actor_id: int,manifest: Dictionary) -> Dictionary:
     _clip_rows[actor_id] = rows
     return rows
 
+static func _source_canvas_size(row: Dictionary,manifest: Dictionary,texture: Texture2D) -> Vector2:
+    var fallback := Vector2(texture.get_width(),texture.get_height()) if texture != null else Vector2(384.0,384.0)
+    var raw: Variant = row.get("source_canvas_px",manifest.get("body_canvas_px",[]))
+    if raw is Array and raw.size() == 2:
+        var authored := Vector2(float(raw[0]),float(raw[1]))
+        if authored.x > 0.0 and authored.y > 0.0:
+            return authored
+    return fallback
+
 static func draw_actor(canvas: CanvasItem,school: String,sex: String,action: String,
         foot: Vector2,facing: Vector2,age: float,scale: float,action_seconds: float = 0.0,
         preview_attachment_override: Dictionary = {}) -> bool:
@@ -155,9 +164,13 @@ static func draw_actor(canvas: CanvasItem,school: String,sex: String,action: Str
     if texture == null:
         return false
     var baseline := float(row.get("source_foot_baseline_y_px",manifest.get("foot_baseline_y_px",359.0)))
-    var center := Vector2(texture.get_width()*0.5,baseline)
+    # Web packs may import these frames at a smaller pixel resolution. Their
+    # authored canvas and all socket coordinates remain in source pixels, so
+    # draw the imported texture into that unchanged canvas rectangle.
+    var source_canvas := _source_canvas_size(row,manifest,texture)
+    var center := Vector2(source_canvas.x*0.5,baseline)
     _draw_props(canvas,manifest,row,foot,center,scale,true,preview_attachment_override)
-    canvas.draw_texture_rect(texture,Rect2(foot-center*scale,texture.get_size()*scale),false)
+    canvas.draw_texture_rect(texture,Rect2(foot-center*scale,source_canvas*scale),false)
     _draw_props(canvas,manifest,row,foot,center,scale,false,preview_attachment_override)
     if not preview_attachment_override.is_empty():
         _restore_preview_hands(canvas,row,texture,foot,center,scale,
@@ -230,10 +243,11 @@ static func resolve_preview_anchor(school: String,sex: String,action: String,
     if texture == null:
         return {"ok":false,"reason":"actor_frame_missing","slot":slot,"actor_id":actor_id,"clip":clip,"frame_index":index}
     var baseline := float(row.get("source_foot_baseline_y_px",manifest.get("foot_baseline_y_px",359.0)))
-    var body_center_px := Vector2(texture.get_width()*0.5,texture.get_height()*0.5)
+    var source_canvas := _source_canvas_size(row,manifest,texture)
+    var body_center_px := source_canvas*0.5
     var result := {"ok":true,"slot":slot,"actor_id":actor_id,"clip":clip,"frame_index":index,"scale":scale}
     if slot == "body_center":
-        result["position"] = foot+(body_center_px-Vector2(texture.get_width()*0.5,baseline))*scale
+        result["position"] = foot+(body_center_px-Vector2(body_center_px.x,baseline))*scale
         result["source_px"] = body_center_px
         return result
     var socket_slot := slot
@@ -262,7 +276,7 @@ static func resolve_preview_anchor(school: String,sex: String,action: String,
         return {"ok":false,"reason":"authored_grip_position_missing","slot":slot,"actor_id":actor_id,"clip":clip,"frame_index":index,"socket_slot":socket_slot}
     if slot in ["weapon_grip","weapon_tip"] and bool(preview_attachment_override.get("suppress_attachments",false)):
         return {"ok":false,"reason":"attachments_suppressed","slot":slot,"actor_id":actor_id,"clip":clip,"frame_index":index,"socket_slot":socket_slot}
-    var hand_position := foot+(Vector2(float(body_grip[0]),float(body_grip[1]))-Vector2(texture.get_width()*0.5,baseline))*scale
+    var hand_position := foot+(Vector2(float(body_grip[0]),float(body_grip[1]))-Vector2(source_canvas.x*0.5,baseline))*scale
     if slot not in ["weapon_grip","weapon_tip"]:
         result["position"] = hand_position
         result["source_px"] = Vector2(float(body_grip[0]),float(body_grip[1]))
@@ -468,11 +482,15 @@ static func _draw_props(canvas: CanvasItem,manifest: Dictionary,row: Dictionary,
 static func _restore_preview_hands(canvas: CanvasItem,row: Dictionary,texture: Texture2D,
         foot: Vector2,center: Vector2,scale: float,slots: Array) -> void:
     var grips: Dictionary = row.get("grip_sockets",{})
+    var source_canvas := _source_canvas_size(row,{},texture)
+    var import_scale := Vector2(float(texture.get_width())/source_canvas.x,
+        float(texture.get_height())/source_canvas.y)
     for raw_slot in slots:
         var grip: Dictionary = grips.get(str(raw_slot),{})
         var mask: Array = grip.get("hand_mask_rect_px",[])
         if mask.size() != 4:
             continue
-        var source_rect := Rect2(Vector2(float(mask[0]),float(mask[1])),Vector2(float(mask[2]),float(mask[3])))
-        var destination_rect := Rect2(foot+(source_rect.position-center)*scale,source_rect.size*scale)
-        canvas.draw_texture_rect_region(texture,destination_rect,source_rect)
+        var authored_rect := Rect2(Vector2(float(mask[0]),float(mask[1])),Vector2(float(mask[2]),float(mask[3])))
+        var texture_rect := Rect2(authored_rect.position*import_scale,authored_rect.size*import_scale)
+        var destination_rect := Rect2(foot+(authored_rect.position-center)*scale,authored_rect.size*scale)
+        canvas.draw_texture_rect_region(texture,destination_rect,texture_rect)

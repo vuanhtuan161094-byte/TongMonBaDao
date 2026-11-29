@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Web-only texture import policy; never edit or remove source artwork.
 
-Godot's Lossy texture import uses WebP storage. Restrict to 12 opaque
-facility backgrounds and leave every animation, VFX and HUD texture intact.
+Godot's Lossy texture import uses WebP storage. Restrict it to 12 opaque
+facility backgrounds. Downsample only canonical AS50-AS71 frame textures;
+their source canvases and socket coordinates stay unchanged in the renderer.
 Run after initial import and before a second import in the ephemeral CI checkout.
 """
 from pathlib import Path
+import json
 import re
+import struct
 import sys
 
 project = Path(sys.argv[1])
@@ -27,4 +30,59 @@ for source in scenes:
         raise SystemExit(f"unexpected texture importer fields: {meta}")
     meta.write_text(text, encoding="utf-8")
     print(f"{source.name}: lossy storage, quality=0.92, source={source.stat().st_size} bytes")
-print("All character frames, atlases, alpha UI textures and VFX kept unchanged.")
+
+registry = project / "src/presentation/p3/aschar_visual_identity_v1.gd"
+registry_text = registry.read_text(encoding="utf-8")
+entries = dict((int(actor), path) for actor, path in
+    re.findall(r'(\d+):"(res://[^"\n]+\.tres)"', registry_text))
+if set(entries) != set(range(48, 72)):
+    raise SystemExit("expected the canonical AS48-AS71 visual identity registry")
+
+socket_root = project / "assets/p3/baked_candidates/weapon_library_v1/candidate/actor_sockets"
+frame_paths = set()
+for actor in range(50, 72):
+    manifest = socket_root / f"AS{actor}_weapon_sockets_v9_3_candidate.json"
+    if not manifest.is_file():
+        raise SystemExit(f"missing AS{actor} socket manifest: {manifest}")
+    data = json.loads(manifest.read_text(encoding="utf-8-sig"))
+    rows = data.get("body_frames", [])
+    if len(rows) != 96:
+        raise SystemExit(f"AS{actor}: expected 96 source-canvas body frames, got {len(rows)}")
+    for row in rows:
+        path = str(row.get("path", ""))
+        canvas = row.get("source_canvas_px", data.get("body_canvas_px", []))
+        if not path.startswith("res://assets/p3/baked_candidates/aschar") or "/frames/" not in path or not path.endswith(".png"):
+            raise SystemExit(f"AS{actor}: unexpected canonical frame path: {path}")
+        if canvas != [384, 384]:
+            raise SystemExit(f"AS{actor}: authored source canvas must stay 384x384, got {canvas}")
+        frame_paths.add(path)
+
+if len(frame_paths) != 22 * 96:
+    raise SystemExit(f"expected 2112 unique canonical frame PNGs, got {len(frame_paths)}")
+
+total_source_bytes = 0
+for res_path in sorted(frame_paths):
+    source = project / res_path[6:]
+    meta = Path(str(source) + ".import")
+    if not source.is_file() or not meta.is_file():
+        raise SystemExit(f"missing canonical frame or generated importer metadata: {source}")
+    with source.open("rb") as stream:
+        header = stream.read(24)
+    if len(header) != 24 or header[:8] != b"\x89PNG\r\n\x1a\n":
+        raise SystemExit(f"not a valid PNG source: {source}")
+    width, height = struct.unpack(">II", header[16:24])
+    if (width, height) != (384, 384):
+        raise SystemExit(f"{source}: expected 384x384 source art, got {width}x{height}")
+    text = meta.read_text(encoding="utf-8")
+    if 'importer="texture"' not in text:
+        raise SystemExit(f"not a texture import: {meta}")
+    if not re.search(r"(?m)^compress/mode=0$", text):
+        raise SystemExit(f"ASCHAR frame imports must stay lossless: {meta}")
+    text, count = re.subn(r"(?m)^process/size_limit=.*$", "process/size_limit=160", text)
+    if count != 1:
+        raise SystemExit(f"unexpected size-limit importer field count ({count}): {meta}")
+    meta.write_text(text, encoding="utf-8")
+    total_source_bytes += source.stat().st_size
+
+print(f"AS50-AS71: Web import capped at 160px from 384px source frames ({len(frame_paths)} PNGs, {total_source_bytes} source bytes); source artwork and lossless mode preserved.")
+print("Atlases, weapon files, alpha UI textures and VFX kept at original import dimensions.")

@@ -140,6 +140,7 @@ jobs:
           "$GODOT" --headless --path godot --editor --import 2>&1 | tee "$RUNNER_TEMP/one-game-export-proof/import.log"
           python3 tools/ui/optimize_premium_web_imports.py godot | tee "$RUNNER_TEMP/one-game-export-proof/premium-import-policy.log"
           "$GODOT" --headless --path godot --editor --import 2>&1 | tee "$RUNNER_TEMP/one-game-export-proof/premium-reimport.log"
+          bash tools/qa/run_godot_strict.sh --headless --path godot -s res://tests/presentation/pve_aschar_frame_renderer_anchor_test.gd 2>&1 | tee "$RUNNER_TEMP/one-game-export-proof/aschar-web-anchor-test.log"
           # Godot can exit 0 despite script parse errors. Do not publish a broken canonical game.
           "$GODOT" --headless --path godot --check-only --script res://src/presentation/art05_onegame_cinematic_ui.gd 2>&1 | tee "$RUNNER_TEMP/one-game-export-proof/main-strict-parse.log"
           if grep -E 'SCRIPT ERROR:|(^|[[:space:]])ERROR:|FATAL:|Compilation failed' "$RUNNER_TEMP/one-game-export-proof/main-strict-parse.log"; then
