@@ -1,4 +1,12 @@
-## LATEST CHECKPOINT — One Game first-journey UI clarity — 2026-11-29
+## LATEST CHECKPOINT — PvE party-picker readability — 2026-11-29
+
+- Live PR #72 HEAD `ff5c97c335d631c224bdcf491202c4ad7495b39f` on `integration/pve-p0-playable-ui-20261103`; Draft/open, fast-forwarded from `ea13d341`, not merged.
+- The real PvE picker now uses a two-column eligible roster with 44px rows. Dynamic checkbox text uses light colors across normal/hover/selected states on ART-05's deep-jade surface; the disabled Boss button has a readable muted style. Rules, eligibility, selected IDs, commands and combat authority are unchanged.
+- Official Godot `4.7.2.stable.official.ed1daf0bf` on exact code HEAD: `PVE_P0_UI_PLAYER_ENTRY_PASS checks=60` (exit 0), including 4.5:1 text contrast, disabled-button contrast and touch-height assertions.
+- Exact-HEAD 1280×720 One Game capture on X11/Mesa llvmpipe: `/tmp/tmb-pve-picker-ff5c97/captures/00_real_party_picker.png` plus the three live-world frames and report. Two genuine recruits selected from eight eligible; 8 hunter hit receipts observed without forced damage or feature-gate changes. This is virtual-display evidence, not physical Windows/Android or owner visual approval.
+- Capture observed no advanced skill cast because the chosen disciples had no advanced skill equipped. Keep that distinct from the real positive-hit evidence. V6.3 remains OFF; PvE release gate HOLD. Full-game, physical-device and owner-visual acceptance remain open.
+
+## PRIOR CHECKPOINT — One Game first-journey UI clarity — 2026-11-29
 
 - PR #72 current HEAD `148718bc30cbf9da1d56e9a79f7d1655f5d6ebbd` on `integration/pve-p0-playable-ui-20261103`; it is documentation-only after gameplay commit `3a1b982486e18f93075d0938de3f14cc5674cf52`. Draft remains open. No merge.
 - `godot/src/presentation/p3_2_landscape_sect.gd` now shows up to two live workforce blockers in the GP1 step-4 guide, gives a map action when no Mine/Forest/Field is available, and translates known work-cycle phases instead of exposing enum strings. Presentation-only; no SaveService, workforce authority, economy, combat, or PvE changes.
