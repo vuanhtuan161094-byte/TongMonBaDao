@@ -714,19 +714,37 @@ func _run() -> void:
     if not bool(final_save.get("ok",false)):
         _fail("O9 canonical async SaveService barrier failed before final reload.")
         return
+    var final_expected := {
+        "tick":final_tick,
+        "thanh_thiet":final_iron,
+        "linh_moc":final_wood,
+        "thanh_linh_thao":final_herb,
+        "healing_pill":final_pill,
+        "equipment_items":final_items
+    }
     _dispose_scene()
     await process_frame
     if not await _open_scene():
         return
+    var final_actual := {
+        "tick":state.tick,
+        "thanh_thiet":warehouse.quantity(state, &"thanh_thiet"),
+        "linh_moc":warehouse.quantity(state, &"linh_moc"),
+        "thanh_linh_thao":warehouse.quantity(state, &"thanh_linh_thao"),
+        "healing_pill":warehouse.quantity(state, NeedsSystem.HEALING_PILL_ID),
+        "equipment_items":state.sect.equipment_items.size()
+    }
     if (
-        state.tick != final_tick
-        or warehouse.quantity(state, &"thanh_thiet") != final_iron
-        or warehouse.quantity(state, &"linh_moc") != final_wood
-        or warehouse.quantity(state, &"thanh_linh_thao") != final_herb
-        or warehouse.quantity(state, NeedsSystem.HEALING_PILL_ID) != final_pill
-        or state.sect.equipment_items.size() != final_items
+        final_actual["tick"] != final_expected["tick"]
+        or final_actual["thanh_thiet"] != final_expected["thanh_thiet"]
+        or final_actual["linh_moc"] != final_expected["linh_moc"]
+        or final_actual["thanh_linh_thao"] != final_expected["thanh_linh_thao"]
+        or final_actual["healing_pill"] != final_expected["healing_pill"]
+        or final_actual["equipment_items"] != final_expected["equipment_items"]
     ):
-        _fail("O9 final reload replayed or lost production/consumption state.")
+        _fail("O9 final reload replayed or lost production/consumption state. expected=%s actual=%s" % [
+            JSON.stringify(final_expected), JSON.stringify(final_actual)
+        ])
         return
     hall = buildings.primary_building(state, BuildingSystem.TYPE_ALCHEMY_HALL)
     for raw_job in buildings.alchemy_jobs(state, hall):
