@@ -43,6 +43,8 @@ var learning_main_button: Button
 var learning_aux_1_button: Button
 var learning_aux_2_button: Button
 var learning_system := V63LearningSystem.new()
+var content_scroll: ScrollContainer
+var sections_grid: GridContainer
 
 func _ready() -> void:
     set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -77,8 +79,9 @@ func _process(delta: float) -> void:
         _refresh_ui()
 
 func _build_ui() -> void:
+    theme = _build_screen_theme()
     var background := ColorRect.new()
-    background.color = Color(0.055, 0.07, 0.065, 1.0)
+    background.color = Color("08110d")
     background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     add_child(background)
 
@@ -91,27 +94,49 @@ func _build_ui() -> void:
     add_child(margin)
 
     var column := VBoxContainer.new()
-    column.add_theme_constant_override("separation", 8)
+    column.add_theme_constant_override("separation", 10)
     margin.add_child(column)
 
+    var header := HBoxContainer.new()
+    header.add_theme_constant_override("separation", 12)
+    column.add_child(header)
     var title := Label.new()
-    title.text = "TÔNG MÔN TYCOON — P2.3 CÔNG PHÁP"
-    title.add_theme_font_size_override("font_size", 21)
-    column.add_child(title)
+    title.text = "TÔNG MÔN BÁ ĐẠO  ·  CÔNG PHÁP"
+    title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    title.add_theme_color_override("font_color", Color("f1d58a"))
+    title.add_theme_font_size_override("font_size", 23)
+    header.add_child(title)
     if external_scheduler_mode:
         var close := Button.new()
         close.text = "Trở lại trận"
-        close.custom_minimum_size = Vector2(150, 34)
+        close.custom_minimum_size = Vector2(150, 44)
         close.pressed.connect(func() -> void: close_requested.emit())
-        column.add_child(close)
+        header.add_child(close)
 
+    var summary_box := _make_panel_box(column)
     summary_label = Label.new()
     summary_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    column.add_child(summary_label)
+    summary_label.add_theme_color_override("font_color", Color("e4eadf"))
+    summary_box.add_child(summary_label)
 
-    var action_row := HBoxContainer.new()
-    action_row.add_theme_constant_override("separation", 6)
-    column.add_child(action_row)
+    content_scroll = ScrollContainer.new()
+    content_scroll.name = "P23ContentScroll"
+    content_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+    content_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    content_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+    column.add_child(content_scroll)
+
+    sections_grid = GridContainer.new()
+    sections_grid.name = "P23SectionsGrid"
+    sections_grid.columns = 2 if get_viewport_rect().size.x >= 1000.0 else 1
+    sections_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    sections_grid.add_theme_constant_override("h_separation", 12)
+    sections_grid.add_theme_constant_override("v_separation", 10)
+    content_scroll.add_child(sections_grid)
+    get_viewport().size_changed.connect(_update_sections_grid_columns)
+
+    var technique_section := _make_section(sections_grid, "CÔNG PHÁP & KHO")
+    var action_row := _make_action_flow(technique_section)
     for data in [
         ["Gacha 100 linh thạch", "gacha"],
         ["Chọn CP kế", "next_technique"],
@@ -122,110 +147,190 @@ func _build_ui() -> void:
         var button := Button.new()
         button.text = str(data[0])
         button.pressed.connect(_action.bind(str(data[1])))
+        _prepare_action_button(button)
         action_row.add_child(button)
 
     warehouse_label = Label.new()
     warehouse_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    column.add_child(warehouse_label)
+    technique_section.add_child(warehouse_label)
 
-    var archive_title := Label.new()
-    archive_title.text = "TÀNG KINH CÁC V6.3 — D2"
-    archive_title.add_theme_font_size_override("font_size",18)
-    column.add_child(archive_title)
+    var archive_section := _make_section(sections_grid, "TÀNG KINH CÁC · V6.3 / D2")
     archive_label = Label.new()
     archive_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    column.add_child(archive_label)
-    var archive_actions := HBoxContainer.new()
-    archive_actions.add_theme_constant_override("separation",6)
-    column.add_child(archive_actions)
+    archive_section.add_child(archive_label)
+    var archive_actions := _make_action_flow(archive_section)
     archive_codex_button = Button.new()
     archive_codex_button.text = "Chọn Bí Kíp kế"
     archive_codex_button.pressed.connect(_next_archive_codex)
+    _prepare_action_button(archive_codex_button)
     archive_actions.add_child(archive_codex_button)
     archive_manual_button = Button.new()
     archive_manual_button.text = "Lưu bản hoàn chỉnh"
     archive_manual_button.pressed.connect(_archive_action.bind("archive"))
+    _prepare_action_button(archive_manual_button)
     archive_actions.add_child(archive_manual_button)
     archive_restore_button = Button.new()
     archive_restore_button.text = "Chỉnh lý từ tàn quyển"
     archive_restore_button.pressed.connect(_archive_action.bind("restore"))
+    _prepare_action_button(archive_restore_button)
     archive_actions.add_child(archive_restore_button)
     archive_research_button = Button.new()
     archive_research_button.text = "Hiến bản trùng nghiên cứu"
     archive_research_button.pressed.connect(_archive_action.bind("research"))
+    _prepare_action_button(archive_research_button)
     archive_actions.add_child(archive_research_button)
 
-    var learning_title := Label.new()
-    learning_title.text = "TÔNG MÔN V6.3 — D3 NGHIÊN TU CÔNG PHÁP"
-    learning_title.add_theme_font_size_override("font_size", 18)
-    column.add_child(learning_title)
+    var learning_section := _make_section(sections_grid, "NGHIÊN TU CÔNG PHÁP · V6.3 / D3")
     learning_label = Label.new()
     learning_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    column.add_child(learning_label)
-    var learning_actions := HBoxContainer.new()
-    learning_actions.add_theme_constant_override("separation", 6)
-    column.add_child(learning_actions)
+    learning_section.add_child(learning_label)
+    var learning_actions := _make_action_flow(learning_section)
     learning_next_button = Button.new()
     learning_next_button.text = "Chọn Công Pháp kế"
     learning_next_button.pressed.connect(_next_learning_technique)
+    _prepare_action_button(learning_next_button)
     learning_actions.add_child(learning_next_button)
     learning_start_button = Button.new()
     learning_start_button.text = "Bắt đầu nghiên tu"
     learning_start_button.pressed.connect(_start_learning)
+    _prepare_action_button(learning_start_button)
     learning_actions.add_child(learning_start_button)
     learning_cancel_button = Button.new()
     learning_cancel_button.text = "Hủy nghiên tu"
     learning_cancel_button.pressed.connect(_cancel_learning)
+    _prepare_action_button(learning_cancel_button)
     learning_actions.add_child(learning_cancel_button)
-    var loadout_actions := HBoxContainer.new()
-    loadout_actions.add_theme_constant_override("separation", 6)
-    column.add_child(loadout_actions)
+    var loadout_actions := _make_action_flow(learning_section)
     learning_main_button = Button.new()
     learning_main_button.text = "Đặt Chủ Tu"
     learning_main_button.pressed.connect(_equip_learning.bind("main"))
+    _prepare_action_button(learning_main_button)
     loadout_actions.add_child(learning_main_button)
     learning_aux_1_button = Button.new()
     learning_aux_1_button.text = "Đặt Phụ Tu 1"
     learning_aux_1_button.pressed.connect(_equip_learning.bind("aux_1"))
+    _prepare_action_button(learning_aux_1_button)
     loadout_actions.add_child(learning_aux_1_button)
     learning_aux_2_button = Button.new()
     learning_aux_2_button.text = "Đặt Phụ Tu 2"
     learning_aux_2_button.pressed.connect(_equip_learning.bind("aux_2"))
+    _prepare_action_button(learning_aux_2_button)
     loadout_actions.add_child(learning_aux_2_button)
 
-    var separator := HSeparator.new()
-    column.add_child(separator)
-
-    var disciple_row := HBoxContainer.new()
-    column.add_child(disciple_row)
+    var disciple_section := _make_section(sections_grid, "ĐỆ TỬ & CÔNG PHÁP ĐÃ HỌC")
+    var disciple_row := _make_action_flow(disciple_section)
     disciple_label = Label.new()
-    disciple_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    disciple_label.custom_minimum_size.x = 130
     disciple_row.add_child(disciple_label)
     var next_disciple := Button.new()
     next_disciple.text = "Đổi đệ tử"
     next_disciple.pressed.connect(_next_disciple)
+    _prepare_action_button(next_disciple)
     disciple_row.add_child(next_disciple)
     var learn_button := Button.new()
     learn_button.text = "Học CP đang chọn"
     learn_button.pressed.connect(_action.bind("learn"))
+    _prepare_action_button(learn_button)
     disciple_row.add_child(learn_button)
     var active_button := Button.new()
     active_button.text = "Dùng CP đang chọn"
     active_button.pressed.connect(_action.bind("activate"))
+    _prepare_action_button(active_button)
     disciple_row.add_child(active_button)
     var upgrade_button := Button.new()
     upgrade_button.text = "Nâng cấp CP"
     upgrade_button.pressed.connect(_action.bind("upgrade"))
+    _prepare_action_button(upgrade_button)
     disciple_row.add_child(upgrade_button)
 
     technique_label = Label.new()
     technique_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     technique_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
-    column.add_child(technique_label)
+    disciple_section.add_child(technique_label)
 
     status_label = Label.new()
     status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    status_label.custom_minimum_size.y = 30
+    status_label.add_theme_color_override("font_color", Color("e8c979"))
     column.add_child(status_label)
+
+func _build_screen_theme() -> Theme:
+    var screen_theme := Theme.new()
+    screen_theme.set_color("font_color", "Label", Color("dce6dc"))
+    screen_theme.set_color("font_color", "Button", Color("edf3e8"))
+    screen_theme.set_color("font_hover_color", "Button", Color("fff2c2"))
+    screen_theme.set_color("font_pressed_color", "Button", Color("fff7df"))
+    screen_theme.set_color("font_disabled_color", "Button", Color("9eafa0"))
+    screen_theme.set_font_size("font_size", "Label", 15)
+    screen_theme.set_font_size("font_size", "Button", 15)
+    screen_theme.set_stylebox("normal", "Button", _button_style(Color("20372a"), Color("58714f")))
+    screen_theme.set_stylebox("hover", "Button", _button_style(Color("2a4935"), Color("88a16c")))
+    screen_theme.set_stylebox("pressed", "Button", _button_style(Color("17291f"), Color("c0a65f")))
+    screen_theme.set_stylebox("disabled", "Button", _button_style(Color("19241d"), Color("394b3d")))
+    return screen_theme
+
+func _button_style(fill: Color, edge: Color) -> StyleBoxFlat:
+    var style := StyleBoxFlat.new()
+    style.bg_color = fill
+    style.border_color = edge
+    style.set_border_width_all(1)
+    style.set_corner_radius_all(6)
+    style.content_margin_left = 11.0
+    style.content_margin_right = 11.0
+    style.content_margin_top = 8.0
+    style.content_margin_bottom = 8.0
+    return style
+
+func _panel_style() -> StyleBoxFlat:
+    var style := StyleBoxFlat.new()
+    style.bg_color = Color("111f17")
+    style.border_color = Color("374f3a")
+    style.set_border_width_all(1)
+    style.set_corner_radius_all(8)
+    return style
+
+func _make_panel_box(parent: Control) -> VBoxContainer:
+    var panel := PanelContainer.new()
+    panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    panel.add_theme_stylebox_override("panel", _panel_style())
+    parent.add_child(panel)
+    var inset := MarginContainer.new()
+    inset.add_theme_constant_override("margin_left", 12)
+    inset.add_theme_constant_override("margin_right", 12)
+    inset.add_theme_constant_override("margin_top", 10)
+    inset.add_theme_constant_override("margin_bottom", 10)
+    inset.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    panel.add_child(inset)
+    var content := VBoxContainer.new()
+    content.add_theme_constant_override("separation", 8)
+    content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    inset.add_child(content)
+    return content
+
+func _make_section(parent: Control, heading_text: String) -> VBoxContainer:
+    var content := _make_panel_box(parent)
+    var heading := Label.new()
+    heading.text = heading_text
+    heading.add_theme_color_override("font_color", Color("e8c979"))
+    heading.add_theme_font_size_override("font_size", 17)
+    content.add_child(heading)
+    return content
+
+func _make_action_flow(parent: Control) -> HFlowContainer:
+    var flow := HFlowContainer.new()
+    flow.add_theme_constant_override("h_separation", 7)
+    flow.add_theme_constant_override("v_separation", 6)
+    flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    parent.add_child(flow)
+    return flow
+
+func _prepare_action_button(button: Button) -> void:
+    button.custom_minimum_size.y = 44
+
+func _update_sections_grid_columns() -> void:
+    if sections_grid == null:
+        return
+    sections_grid.columns = 2 if get_viewport_rect().size.x >= 1000.0 else 1
 
 func _refresh_disciple_ids() -> void:
     disciple_ids.clear()
