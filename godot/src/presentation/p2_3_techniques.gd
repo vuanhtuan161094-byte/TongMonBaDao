@@ -25,6 +25,14 @@ var external_scheduler_mode := false
 var _external_refresh_accumulator := 0.0
 var status_text := ""
 
+var technique_gacha_button: Button
+var technique_next_button: Button
+var technique_archive_button: Button
+var technique_sell_button: Button
+var technique_craft_button: Button
+var technique_learn_button: Button
+var technique_activate_button: Button
+var technique_upgrade_button: Button
 var summary_label: Label
 var disciple_label: Label
 var technique_label: Label
@@ -149,6 +157,12 @@ func _build_ui() -> void:
         button.pressed.connect(_action.bind(str(data[1])))
         _prepare_action_button(button)
         action_row.add_child(button)
+        match str(data[1]):
+            "gacha": technique_gacha_button = button
+            "next_technique": technique_next_button = button
+            "archive": technique_archive_button = button
+            "sell": technique_sell_button = button
+            "craft": technique_craft_button = button
 
     warehouse_label = Label.new()
     warehouse_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -227,21 +241,21 @@ func _build_ui() -> void:
     next_disciple.pressed.connect(_next_disciple)
     _prepare_action_button(next_disciple)
     disciple_row.add_child(next_disciple)
-    var learn_button := Button.new()
-    learn_button.text = "Học CP đang chọn"
-    learn_button.pressed.connect(_action.bind("learn"))
-    _prepare_action_button(learn_button)
-    disciple_row.add_child(learn_button)
-    var active_button := Button.new()
-    active_button.text = "Dùng CP đang chọn"
-    active_button.pressed.connect(_action.bind("activate"))
-    _prepare_action_button(active_button)
-    disciple_row.add_child(active_button)
-    var upgrade_button := Button.new()
-    upgrade_button.text = "Nâng cấp CP"
-    upgrade_button.pressed.connect(_action.bind("upgrade"))
-    _prepare_action_button(upgrade_button)
-    disciple_row.add_child(upgrade_button)
+    technique_learn_button = Button.new()
+    technique_learn_button.text = "Học CP đang chọn"
+    technique_learn_button.pressed.connect(_action.bind("learn"))
+    _prepare_action_button(technique_learn_button)
+    disciple_row.add_child(technique_learn_button)
+    technique_activate_button = Button.new()
+    technique_activate_button.text = "Dùng CP đang chọn"
+    technique_activate_button.pressed.connect(_action.bind("activate"))
+    _prepare_action_button(technique_activate_button)
+    disciple_row.add_child(technique_activate_button)
+    technique_upgrade_button = Button.new()
+    technique_upgrade_button.text = "Nâng cấp CP"
+    technique_upgrade_button.pressed.connect(_action.bind("upgrade"))
+    _prepare_action_button(technique_upgrade_button)
+    disciple_row.add_child(technique_upgrade_button)
 
     technique_label = Label.new()
     technique_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -474,21 +488,66 @@ func _refresh_ui() -> void:
     var info := techniques.definition(selected_technique_id)
     var fragments := int(state.sect.technique_fragments.get(str(selected_technique_id), 0))
     var required := techniques.fragment_required(selected_technique_id)
+    var manual_count := techniques.manual_count(state, selected_technique_id)
+    var archived := techniques.is_archived(state, selected_technique_id)
+    var learning_preview := techniques.learning_preview(state, disciple, selected_technique_id)
+    technique_gacha_button.disabled = not state.sect.techniques_enabled or state.sect.spirit_stones < TechniqueSystem.GACHA_COST
+    technique_gacha_button.tooltip_text = "Cần %d linh thạch tông môn." % TechniqueSystem.GACHA_COST if technique_gacha_button.disabled else "Chi %d linh thạch tông môn để nhận một Bí Kíp." % TechniqueSystem.GACHA_COST
+    technique_archive_button.disabled = not state.sect.techniques_enabled or manual_count <= 0 or archived
+    technique_archive_button.tooltip_text = "Cần một quyển chưa lưu trong Kho Công Pháp." if technique_archive_button.disabled else "Lưu một quyển vào thư viện Công Pháp."
+    technique_sell_button.disabled = not state.sect.techniques_enabled or manual_count <= 0
+    technique_sell_button.tooltip_text = "Chưa có quyển hoàn chỉnh để bán." if technique_sell_button.disabled else "Bán một quyển hoàn chỉnh đang có."
+    technique_craft_button.disabled = not state.sect.techniques_enabled or fragments < required
+    technique_craft_button.tooltip_text = "Cần thêm %d mảnh để ghép." % maxi(required - fragments, 0) if technique_craft_button.disabled else "Dùng đủ mảnh trong Kho để ghép một quyển."
+    technique_learn_button.disabled = not bool(learning_preview.get("ok", false))
+    technique_learn_button.tooltip_text = _technique_learning_blocker(str(learning_preview.get("reason", "unknown")))
+    technique_activate_button.disabled = not state.sect.techniques_enabled or not disciple.learned_techniques.has(str(selected_technique_id)) or str(disciple.active_technique_id) == str(selected_technique_id)
+    var mastery_for_upgrade: Dictionary = disciple.learned_techniques.get(str(selected_technique_id), {})
+    var upgrade_level := int(mastery_for_upgrade.get("level", 0))
+    var upgrade_required := techniques.mastery_required(upgrade_level)
+    var upgrade_xp := float(mastery_for_upgrade.get("xp", 0.0))
+    var upgrade_mastery_ready := not mastery_for_upgrade.is_empty() and upgrade_level < TechniqueSystem.MAX_TECHNIQUE_LEVEL \
+            and upgrade_xp + 0.000001 >= upgrade_required
+    var upgrade_costs := techniques.upgrade_material_cost(selected_technique_id, upgrade_level)
+    var upgrade_materials_ready := false
+    if not mastery_for_upgrade.is_empty() and upgrade_level < TechniqueSystem.MAX_TECHNIQUE_LEVEL:
+        if state.sect.p3_7_resources_enabled:
+            upgrade_materials_ready = archive_warehouse.can_consume_requirements(state, upgrade_costs)
+        else:
+            upgrade_materials_ready = true
+            for material_id in upgrade_costs.keys():
+                if int(state.sect.technique_materials.get(str(material_id), 0)) < int(upgrade_costs[material_id]):
+                    upgrade_materials_ready = false
+                    break
+    technique_upgrade_button.disabled = not state.sect.techniques_enabled or not upgrade_mastery_ready or not upgrade_materials_ready
+    if mastery_for_upgrade.is_empty():
+        technique_upgrade_button.tooltip_text = "Học Công Pháp trước."
+    elif upgrade_level >= TechniqueSystem.MAX_TECHNIQUE_LEVEL:
+        technique_upgrade_button.tooltip_text = "Công Pháp đã đạt cấp tối đa."
+    elif not upgrade_mastery_ready:
+        technique_upgrade_button.tooltip_text = "Cần thêm %.0f Mastery XP để nâng cấp." % maxf(upgrade_required - upgrade_xp, 0.0)
+    elif not upgrade_materials_ready:
+        technique_upgrade_button.tooltip_text = "Thiếu vật tư khả dụng để nâng cấp Công Pháp này."
+    else:
+        technique_upgrade_button.tooltip_text = "Đủ Mastery và vật tư khả dụng trong Kho."
     var elements: Array[String] = []
     for raw in disciple.spiritual_root_elements:
         elements.append(roots.element_name(StringName(raw)))
 
     summary_label.text = "Tick %d | Linh thạch tông môn: %d | Lần gacha: %d | Sự kiện CP: %d" % [state.tick, state.sect.spirit_stones, state.sect.technique_gacha_index, state.sect.technique_event_count]
+    var essence_stock := archive_warehouse.available_quantity(state, TechniqueSystem.MATERIAL_ESSENCE) if state.sect.p3_7_resources_enabled else int(state.sect.technique_materials.get("linh_tuy", 0))
+    var iron_stock := archive_warehouse.available_quantity(state, TechniqueSystem.MATERIAL_IRON) if state.sect.p3_7_resources_enabled else int(state.sect.technique_materials.get("huyen_thiet", 0))
+    var core_stock := archive_warehouse.available_quantity(state, TechniqueSystem.MATERIAL_CORE) if state.sect.p3_7_resources_enabled else int(state.sect.technique_materials.get("yeu_dan", 0))
     warehouse_label.text = (
         "Đang chọn: %s — %s | Hệ %s | %s | Vai trò %s\n"
         + "Quyển hoàn chỉnh: %d | Mảnh: %d/%d | Đã lưu Tàng Kinh Các: %s\n"
-        + "Kho nguyên liệu: Linh Tủy %d | Huyền Thiết %d | Yêu Đan %d"
+        + "Nguyên liệu khả dụng: Linh Tủy %d | Huyền Thiết %d | Yêu Đan %d"
     ) % [
         techniques.technique_name(selected_technique_id), techniques.rarity_name(selected_technique_id),
         techniques.path_name(selected_technique_id), techniques.element_name(selected_technique_id), techniques.role_name(selected_technique_id),
         techniques.manual_count(state, selected_technique_id), fragments, required,
         "Có" if techniques.is_archived(state, selected_technique_id) else "Chưa",
-        int(state.sect.technique_materials.get("linh_tuy", 0)), int(state.sect.technique_materials.get("huyen_thiet", 0)), int(state.sect.technique_materials.get("yeu_dan", 0))
+        essence_stock, iron_stock, core_stock
     ]
 
     disciple_label.text = "Đệ tử: %s" % disciple.display_name
@@ -507,16 +566,29 @@ func _refresh_ui() -> void:
     technique_label.text = (
         "Linh căn: %s — %s\nCống hiến: %d | Linh thạch cá nhân: %d\n"
         + "Chi phí học CP đang chọn: %d cống hiến + %d linh thạch\n"
+        + "Trạng thái học: %s\n"
         + "Đã học (%d/%d):\n%s\n\n"
         + "Farm: thắng trận có thể mang về linh thạch cá nhân, mảnh và nguyên liệu; khi về tông môn chúng tự nhập đúng kho."
     ) % [
         roots.quality_name(disciple.spiritual_root_quality), "/".join(elements), disciple.contribution_points, disciple.spirit_stones,
         int(info.get("learn_contribution", 0)), int(info.get("learn_stones", 0)),
+        _technique_learning_blocker(str(learning_preview.get("reason", "unknown"))),
         disciple.learned_techniques.size(), TechniqueSystem.MAX_LEARNED_TECHNIQUES, "\n".join(learned_lines)
     ]
     status_label.text = status_text
     _refresh_archive_ui()
     _refresh_learning_ui()
+
+func _technique_learning_blocker(reason: String) -> String:
+    match reason:
+        "ready": return "Sẵn sàng học"
+        "not_archived": return "Cần lưu Bí Kíp này vào Tàng Kinh Các trước"
+        "already_learned": return "Đệ tử đã học Công Pháp này"
+        "technique_slots_full": return "Đệ tử đã đủ 3 Công Pháp"
+        "not_enough_contribution": return "Chưa đủ điểm cống hiến"
+        "not_enough_personal_spirit_stones": return "Chưa đủ linh thạch cá nhân"
+        "unknown_disciple": return "Không tìm thấy đệ tử"
+        _: return "Chưa thể học Công Pháp này"
 
 func _refresh_learning_ui() -> void:
     if learning_label == null or disciple_ids.is_empty() or learning_techniques.is_empty():
