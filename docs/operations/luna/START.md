@@ -1,0 +1,7 @@
+# Start Luna Max — TMB
+Open existing PR #72 checkout, not main. Run a fresh session after syncing safely; preserve local edits and saves. The repository-local skill is .agents/skills/tmb-luna-delivery/SKILL.md. Codex discovers repository skills; explicitly request it if unavailable.
+## Suggested prompt (scope must be authorized)
+Use tmb-luna-delivery for the currently authorized TMB packet on integration/pve-p0-playable-ui-20261103. Read AGENTS.md and docs/operations/luna/PRODUCT_CONTRACT.md. Fetch live HEAD and coordinate overlapping writers. Implement the complete authorized player journey in one substantial batch; real gameplay and dedicated full-screen UI, reuse art, continue independent work when assets are missing. No rig, no merge, no second game, no unauthorized VFX production enable. Minimize QA during iterations; run required final focused/cumulative gates once and capture actual runtime screenshots/video and Web if applicable. Update existing checkpoints with exact SHA, evidence, blockers and next permitted work. Do not stop at a plan or static PASS.
+## Evidence record
+Packet/allowed paths; baseline SHA; tested SHA; commands and CI links; actual journey outcomes; before/after screenshot links; Web URL and verification; physical/owner status; unresolved item and workaround; usage/elapsed (only if measured); rework rounds.
+Do not use this prompt to supersede existing scope, owner approvals, save or VFX gates. Do not launch Cloud automatically.
