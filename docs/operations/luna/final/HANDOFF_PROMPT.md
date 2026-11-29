@@ -1,0 +1,8 @@
+# Prompt duy nhất — gửi Codex Luna Max khi tiếp quản
+Tiếp tục Tông Môn Bá Đạo trên nhánh integration/pve-p0-playable-ui-20261103, PR #72. Áp dụng Skill tmb-luna-final tại .agents/skills/tmb-luna-final/SKILL.md. Đọc AGENTS.md và docs/operations/luna/final/PLAYBOOK.md; chỉ tải tài liệu/chuyên môn cần cho nhiệm vụ. Đồng bộ HEAD an toàn, bảo toàn công việc chưa commit và phối hợp writer. Không bắt đầu lại dự án.
+
+Hoàn thiện toàn bộ phạm vi gameplay/UI/UX đã được giao: sản xuất, đệ tử, tu luyện, luyện thể, kinh tế, công trình, PvE và hành trình người chơi thực tế. Dùng công cụ V2/FINAL để tra cứu source/API/asset/kiến thức và đối chiếu ảnh runtime. Tận dụng hệ thống, asset và CI có sẵn; không tạo game thứ hai hoặc thêm authority. UI mỗi công trình toàn màn hình, cân đối, mỹ thuật đồng nhất, không dashboard; thao tác thật, dữ liệu thật. Combat sprite frame-by-frame, không rig; giữ các khóa VFX và duyệt nguồn. Thiếu asset thì ghi nhận, lập khung trung thực và tiếp tục phần độc lập. Không thay đổi cơ chế đã khóa nếu chưa được phép.
+
+Thực hiện lô lớn, không chỉ viết kế hoạch. QA vừa đủ: focused khi sửa, cumulative bắt buộc và một vòng chơi tích hợp khi đóng lô; xem ảnh trước/sau, sửa lỗi thực tế, không nới lỏng test. Không tự merge, không mở Cloud, không can thiệp writer khác. Khi có blocker thật, cô lập và tiếp tục phần hợp lệ; ghi rõ phần chưa đạt.
+
+Bàn giao một game thực sự chơi được trong phạm vi đã giao: commit GitHub, Web canonical đã xác minh nếu có quyền deploy, ảnh runtime, video combat khi sửa combat, kết quả kiểm thử đúng SHA và các thiếu hụt còn lại. Cập nhật handoff ngắn gọn để tiếp tục khi hết usage. Không tuyên bố game hoàn chỉnh nếu còn thiếu. Không cần hỏi lại những quyết định chủ dự án đã chốt.
