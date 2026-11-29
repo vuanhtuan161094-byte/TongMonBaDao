@@ -194,6 +194,11 @@ func _capture_all_facilities(out: String) -> bool:
                 return _fail("Missing common facility tab: "+str(item[1]))
             button.pressed.emit()
             await process_frame
+            if StringName(item[0]) in [SectMapPresentation.DEST_MINE,SectMapPresentation.DEST_SPIRIT_FIELD] and tab_index == 1:
+                var status_name := "MineUpgradeStatus" if StringName(item[0]) == SectMapPresentation.DEST_MINE else "UpgradeStatus_spirit_field_001"
+                var upgrade_status := screen.find_child(status_name,true,false) as Label
+                if upgrade_status == null or not upgrade_status.text.contains("có") or not upgrade_status.text.contains("cần"):
+                    return _fail("Upgrade cost must label available stock and required amount in %s." % str(item[1]))
             if not await _capture(out.path_join("facility_%s_%d.png" % [str(item[1]),tab_index])):
                 return false
     for special in [[SectMapPresentation.DEST_RESIDENCE,"residence","DaiDienScreenV1"],

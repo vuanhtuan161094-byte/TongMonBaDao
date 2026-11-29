@@ -4240,6 +4240,9 @@ func _active_resource_worksite_status(destination: StringName) -> String:
         lines.append("• %s · %s" % [disciple.display_name,status])
     return "\n".join(lines)
 
+func _resource_have_need_label(resource_name: String, available: int, needed: int) -> String:
+    return "%s: có %d / cần %d" % [resource_name,available,needed]
+
 func _build_worksite_upgrade_control(building: BuildingState) -> void:
     if building == null:
         return
@@ -4282,22 +4285,25 @@ func _build_worksite_upgrade_control(building: BuildingState) -> void:
         return
     var cost := system.sx_v55_upgrade_cost(state,building)
     var check := system.can_start_upgrade(state, building.id)
-    info.text = "Lv%d→%d · Gỗ %d/%d · Thiết %d/%d · Linh Thạch %d/%d · %.0f phút mô phỏng." % [
-        building.level, building.level + 1,
-        _warehouse_available(StringName(BuildingSystem.MATERIAL_WOOD)), int(cost.get(BuildingSystem.MATERIAL_WOOD, 0)),
-        _warehouse_available(StringName(BuildingSystem.MATERIAL_ORE)), int(cost.get(BuildingSystem.MATERIAL_ORE, 0)),
-        state.sect.spirit_stones, int(cost.get("spirit_stones", 0)),
-        system.upgrade_required_work(building)
+    var cost_labels := PackedStringArray([
+        _resource_have_need_label("Gỗ",
+            _warehouse_available(StringName(BuildingSystem.MATERIAL_WOOD)),int(cost.get(BuildingSystem.MATERIAL_WOOD,0))),
+        _resource_have_need_label("Thiết",
+            _warehouse_available(StringName(BuildingSystem.MATERIAL_ORE)),int(cost.get(BuildingSystem.MATERIAL_ORE,0))),
+        _resource_have_need_label("Linh Thạch",
+            state.sect.spirit_stones,int(cost.get("spirit_stones",0)))
+    ])
+    info.text = "Lv%d→%d · %s · %.0f phút mô phỏng." % [
+        building.level,building.level+1," · ".join(cost_labels),system.upgrade_required_work(building)
     ]
     var extra_items: PackedStringArray = []
     for raw_id in cost.keys():
         var extra_id := str(raw_id)
         if extra_id in [BuildingSystem.MATERIAL_WOOD,BuildingSystem.MATERIAL_ORE,"spirit_stones"]:
             continue
-        extra_items.append("%s %d/%d" % [
+        extra_items.append(_resource_have_need_label(
             ResourceRegistry.new().display_name(StringName(extra_id)),
-            _warehouse_available(StringName(extra_id)), int(cost[raw_id])
-        ])
+            _warehouse_available(StringName(extra_id)),int(cost[raw_id])))
     if not extra_items.is_empty():
         info.text += "\nMốc cần thêm: " + " · ".join(extra_items)
     info.tooltip_text = "Vật liệu tiêu thụ một lần lúc bắt đầu; chờ đủ phút mô phỏng mới lên cấp."
@@ -5094,11 +5100,11 @@ func _build_dan_tien_upgrade_controls() -> void:
             var needed := int(cost[raw_resource_id])
             var available := state.sect.spirit_stones if str(resource_id) == "spirit_stones" else _warehouse_available(resource_id)
             var resource_name := "Linh Thạch" if str(resource_id) == "spirit_stones" else equipment.material_name(resource_id)
-            cost_rows.append("%s %d/%d" % [resource_name, available, needed])
+            cost_rows.append(_resource_have_need_label(resource_name,available,needed))
         var cost_label := Label.new()
         cost_label.name = "DanTienUpgradeCost"
-        cost_label.text = "Chi phí hiện hành: %s\nThời lượng: %.0f nhịp mô phỏng. Cấu hình chi phí/năng suất đang có trong game, chưa chốt cân bằng." % [
-            " · ".join(cost_rows), buildings.upgrade_required_work(platform)
+        cost_label.text = "Chi phí hiện hành:\n%s\nThời lượng: %.0f nhịp mô phỏng. Cấu hình chi phí/năng suất đang có trong game, chưa chốt cân bằng." % [
+            " · ".join(cost_rows),buildings.upgrade_required_work(platform)
         ]
         cost_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         cost_label.add_theme_font_size_override("font_size", 11)
@@ -5363,24 +5369,23 @@ func _build_mine_upgrade_control() -> void:
     var wood_need := int(cost.get(BuildingSystem.MATERIAL_WOOD, 0))
     var stone_need := int(cost.get("spirit_stones", 0))
     var check := buildings.can_start_upgrade(state, mine.id)
-    info.text = (
-        "Lv%d → Lv%d · Thanh Thiết %d/%d · Linh Mộc %d/%d · Linh Thạch %d/%d · cần %.0f điểm công việc (%s)"
-    ) % [
-        mine.level, mine.level + 1,
-        _warehouse_available(StringName(BuildingSystem.MATERIAL_ORE)), ore_need,
-        _warehouse_available(StringName(BuildingSystem.MATERIAL_WOOD)), wood_need,
-        state.sect.spirit_stones, stone_need,
-        buildings.upgrade_required_work(mine), _upgrade_eta_text(mine, true)
+    var upgrade_cost_labels := PackedStringArray([
+        _resource_have_need_label("Thanh Thiết",_warehouse_available(StringName(BuildingSystem.MATERIAL_ORE)),ore_need),
+        _resource_have_need_label("Linh Mộc",_warehouse_available(StringName(BuildingSystem.MATERIAL_WOOD)),wood_need),
+        _resource_have_need_label("Linh Thạch",state.sect.spirit_stones,stone_need)
+    ])
+    info.text = "Lv%d → Lv%d · %s · cần %.0f điểm công việc (%s)" % [
+        mine.level,mine.level+1," · ".join(upgrade_cost_labels),
+        buildings.upgrade_required_work(mine),_upgrade_eta_text(mine,true)
     ]
     var extra_costs: PackedStringArray = []
     for raw_id in cost.keys():
         var extra_id := str(raw_id)
         if extra_id in [BuildingSystem.MATERIAL_WOOD,BuildingSystem.MATERIAL_ORE,"spirit_stones"]:
             continue
-        extra_costs.append("%s %d/%d" % [
+        extra_costs.append(_resource_have_need_label(
             ResourceRegistry.new().display_name(StringName(extra_id)),
-            _warehouse_available(StringName(extra_id)),int(cost[raw_id])
-        ])
+            _warehouse_available(StringName(extra_id)),int(cost[raw_id])))
     if not extra_costs.is_empty():
         info.text += "\nMốc cần thêm: " + " · ".join(extra_costs)
     button.text = "Nâng cấp Mỏ lên Lv%d" % (mine.level + 1)
