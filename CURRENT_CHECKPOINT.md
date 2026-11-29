@@ -1,3 +1,12 @@
+## CHECKPOINT — O9 reload diagnostic + VFX Factory recovery — 2026-11-29
+
+- PR #72 branch `integration/pve-p0-playable-ui-20261103`, current code commit `ed65ebb7d4cc745856a2886184ac94026fcedff2`.
+- O9 M2 test change is diagnostic only: preserves every reload equality condition and reports the expected/actual tick, ore, wood, herb, pill and equipment count on failure. Official local Godot 4.7.2 import completed; O9 passed on the committed tree. The earlier CI reload mismatch at `d345e1d4` has not reproduced locally; root cause remains unconfirmed. Exact-SHA Actions run [#46237752330](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/46237752330) is running.
+- Prior commit `f3496dba` evidence remains scoped to that SHA: O1, Sword native proof, inventory and canonical Pages all succeeded. No later CI result is inferred from it.
+- Trận Tu bundle is already tracked at `godot/labs/combat_lab/formation01/factory_batch1_20261125/`: 5 RGBA atlases / 17 skills; 17 registry entries use AS68 and the shared Web Review stage. Its existing native index records 17/17 real MapBattleV2 fixtures and 61/61 accepted events with zero synthetic events. This does not close frame-by-frame review: Tinh Bàn Hộ Tâm still needs art rework; full motion and owner approval are pending; PvE remains HOLD.
+- Image generation returned `usage_limit_reached`; no Trận Tu source was replaced or recreated. Other school work can continue from existing repository assets.
+- This checkpoint does not claim total-game completion or player/device acceptance. SaveService, Combat V2 authority and PvE gates were not changed.
+
 ## FINAL DV2-03 + COMBAT EVENT / VIS02 CLOSURE — 2026-11-14
 
 - Live PR #72 parent immediately before this evidence commit: `fcc166d5c909c4a14c998500c632d80a27ba4b86`, tree `6d08d8b037feb2aea7eff62dc7b2a56ac4e80ace`. Git CLI fetch was unavailable; GitHub API tree/blob identities were used. QA is **CONTENT_VERIFIED_RECONSTRUCTED_SNAPSHOT_QA_PASS**, not native exact-current full-tree QA.

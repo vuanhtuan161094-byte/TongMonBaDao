@@ -1,3 +1,11 @@
+## HANDOFF — continue total-game production from live PR #72 — 2026-11-29
+
+- Current PR head: `ed65ebb7d4cc745856a2886184ac94026fcedff2`. No merge. Latest change adds expected/actual diagnostics to the existing strict O9 final-reload assertion; local official Godot 4.7.2 O9 PASS. Exact-SHA run [#46237752330](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/46237752330) is pending. If it fails, use the printed field values to trace source state; do not relax the assertion.
+- Verified Trận Tu recovery is already committed: five RGBA atlases, 17 source records, AS68 registry/Web Review binding and an existing native 1280×720 batch capture (17/17 real fixtures, 61/61 accepted events, no synthetic events). Preserve R1–R3 and all five atlases. Tinh Bàn Hộ Tâm remains ART_REWORK_REQUIRED; 16/17 motion review pending, owner approval pending, PvE HOLD.
+- Exact `f3496dba` CI results: O1, Sword native proof, 2,196-ID / 204-master inventory and single canonical Pages site passed. The new head has not inherited those results as exact-SHA evidence.
+- Continue the next VFX school using already-tracked original sources and shared Factory; record missing source truthfully and continue independent skills. Image generation was unavailable due to a temporary usage limit. Keep all owner-approved/provisional source versions and do not wire candidates into production PvE while their art gate is pending.
+- Full game remains incomplete. Keep player Windows/Android visual acceptance separate from Linux/headless checks; do not modify SaveService or Combat V2 math for this diagnostic.
+
 ## VFX ART-FIRST RESTART — 2026-11-14 (READ FIRST FOR EVERY NEW VFX CHAT)
 
 Latest owner instruction: reject generic bulk skill art (VFX-BATCH-01 R4 was visually ugly). Return to ONE skill at a time, until beautiful. Authoritative SOP [TMB_VFX_ART_FIRST_SINGLE_SKILL_SOP_V3_20261114.md](docs/operations/TMB_VFX_ART_FIRST_SINGLE_SKILL_SOP_V3_20261114.md); [VFX CURRENT HANDOFF](docs/handoffs/VFX_CURRENT_ART_FIRST_NEXT_CHAT_20261114.md). Read AGENTS.md and VFX art-director skill automatically; owner does NOT have to remember workflow.
