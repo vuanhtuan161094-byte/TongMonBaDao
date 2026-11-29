@@ -128,7 +128,7 @@ func _build_ui() -> void:
 
     sections_grid = GridContainer.new()
     sections_grid.name = "P23SectionsGrid"
-    sections_grid.columns = 2 if get_viewport_rect().size.x >= 1000.0 else 1
+    _update_sections_grid_columns()
     sections_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     sections_grid.add_theme_constant_override("h_separation", 12)
     sections_grid.add_theme_constant_override("v_separation", 10)
@@ -330,7 +330,10 @@ func _prepare_action_button(button: Button) -> void:
 func _update_sections_grid_columns() -> void:
     if sections_grid == null:
         return
-    sections_grid.columns = 2 if get_viewport_rect().size.x >= 1000.0 else 1
+    var window_width := DisplayServer.window_get_size().x
+    if window_width <= 0:
+        window_width = int(get_viewport_rect().size.x)
+    sections_grid.columns = 2 if window_width >= 1000 else 1
 
 func _refresh_disciple_ids() -> void:
     disciple_ids.clear()
