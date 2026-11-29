@@ -1,0 +1,36 @@
+{
+  "status": "PROPOSED_NOT_OWNER_APPROVED",
+  "viewport": [
+    1280,
+    720
+  ],
+  "space": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32
+  ],
+  "header_height": 64,
+  "touch_target_design_px": 44,
+  "font_sizes": {
+    "caption": 14,
+    "body": 18,
+    "section": 22,
+    "title": 32
+  },
+  "palette": {
+    "ink": "#20382F",
+    "parchment": "#E8DFC7",
+    "jade": "#315F4E",
+    "gold": "#B68A48",
+    "muted": "#536B5B",
+    "danger": "#A13A32"
+  },
+  "rules": [
+    "Reuse canonical fonts and check Vietnamese glyphs",
+    "Check actual contrast, palette not automatic PASS",
+    "Use existing approved art and no fake geometry final"
+  ]
+}

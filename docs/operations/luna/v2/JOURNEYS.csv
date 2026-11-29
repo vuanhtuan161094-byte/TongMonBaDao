@@ -1,0 +1,11 @@
+id,player_action,expected_authority,evidence,negative_case,status
+J01,New Game and open hall,one canonical runtime,main scene screenshot and same save,invalid upgrade no debit,VERIFY_LIVE
+J02,Recruit candidate and open profile,recruitment state candidate consumed once,roster receipt and capture,duplicate recruit rejected,VERIFY_LIVE
+J03,Assign and work Mine Forest Field,workforce scheduler and warehouse,real time/settlement receipt,another_active_job rejected,VERIFY_LIVE
+J04,Open Warehouse and craft,canonical usable stock and equipment,stock delta receipt and reload,insufficient stock no debit,VERIFY_LIVE
+J05,Train cultivate or use pill,canonical progression and satiety,real level XP and consumed stock,cap or invalid item rejected,VERIFY_LIVE
+J06,Select eligible hunters and enter PvE,Combat V2 and P0 commands,actual movement and kill clip,injured actor rejected,VERIFY_LIVE
+J07,Kill respawn and gain rewards,generation keyed per kill receipt,XP and warehouse delta then respawn,duplicate callback no reward,VERIFY_LIVE
+J08,Save exit cold reload continue,SaveService and RuntimeOwner,same save id and state delta,invalid schema handled safely,VERIFY_LIVE
+J09,Mobile landscape navigate each facility,actual main scene and controller,1280x720 native then physical if available,back and disabled states correct,VERIFY_LIVE
+J10,Publish canonical Web,existing One Game workflow,exact SHA browser smoke and live URL,VFX invisible must not deploy falsely,VERIFY_LIVE

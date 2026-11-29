@@ -1,0 +1,12 @@
+{
+  "schema": "tmb-luna-benchmark-v2",
+  "task": "same scoped facility/gameplay fix on identical starting SHA, isolated worktrees; no parallel writes to active branch",
+  "model": "Luna Max",
+  "baseline_sha": null,
+  "elapsed_seconds": null,
+  "usage_delta": null,
+  "usage_unit": null,
+  "rework_rounds": null,
+  "acceptance": null,
+  "notes": "Copy for A (V1) and B (V2); use same task, model/effort, environment, asset state and scoring rubric; record actual usage only if dashboard visible, do not invent values. acceptance = true only after required identical checks and independent visual review."
+}
