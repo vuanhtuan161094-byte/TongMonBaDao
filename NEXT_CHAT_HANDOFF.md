@@ -1,10 +1,10 @@
 ## NEXT HANDOFF — One Game production on PR #72 — 2026-11-29
 
-- Latest code SHA: `96e759e84daed0e8c68edd495df695a5e469c8c4` on `integration/pve-p0-playable-ui-20261103`; verify live GitHub HEAD before any new write. PR #72 stays Draft/open; never merge `main`.
-- Shipped the GP1 blocked-work explanation and D7 chart contrast fix. Reuse the existing contextual guide; do not create a duplicate tutorial. No gameplay/save authority or candidate values changed.
-- Exact code-tree checks for `96e759e8`: Godot 4.7.2 `TRI01_B1_UI_CONTRACT_PASS`; X11/Mesa 1280×720 recruitment capture reviewed. Contrast contract enforces 4.5:1 for chart labels and values.
-- GP1 `P3.6A` and real New Game → paid Residence → recruit → HS-09 → assignment → separate-process Save/Reload passed on parent code SHA `cef9bf38e0a398ff58e078fab48e1d259360f4ac`. The later `96e759e8` changes only the D7 radar presentation/test; do not claim that full flow was rerun at `96e759e8`.
-- Previous GP0 batch and VFX review passed on parent `fc1573ea`; they are not exact-SHA evidence for `96e759e8`. Re-run only affected gates for the next code batch and retain the broader baselines honestly.
+- Latest code SHA: `3a1b982486e18f93075d0938de3f14cc5674cf52` on `integration/pve-p0-playable-ui-20261103`; verify live GitHub HEAD before any new write. PR #72 stays Draft/open; never merge `main`.
+- Shipped GP1 blocked-work guidance, clearer D7 chart contrast, and explicit `có / cần` resource pairs on upgrade summaries. Reuse the existing contextual guide; no gameplay rules, save authority or costs changed.
+- Exact code tree `3a1b9824`: official Godot 4.7.2 `FACILITY FULLSCREEN STANDARD_CAPTURE PASS`, 33 1280×720 captures across 12 facilities and tabs; Mine/Linh Điền cost wording is asserted. Images `/tmp/tmb-cost-copy-captures` are virtual-display QA evidence, not a committed deliverable or physical-device acceptance.
+- `TRI01_B1_UI_CONTRACT_PASS` and reviewed 1280×720 D7 recruitment capture are from immediately preceding code `96e759e8`. `P3.6A`, paid New Game → recruit → HS-09 → assign, and separate-process Save/Reload PASS are on `cef9bf38e0a398ff58e078fab48e1d259360f4ac`; do not claim those reran at `3a1b9824`.
+- Previous GP0 batch and VFX review passed on parent `fc1573ea`; not exact-SHA evidence for `3a1b9824`. Keep physical Windows/Android, full-game release, art-owner review and PvE HOLD separate.
 - Continue the owner's total-game request from the next unmet player journey using existing gameplay and art. Keep one game, no rig, no SaveService/Combat V2 authority changes, VFX owner approval separate, and PvE HOLD. Windows/Android playtest and whole-game release remain open.
 
 ## PRIOR HANDOFF — total-game production from live PR #72 — 2026-11-29

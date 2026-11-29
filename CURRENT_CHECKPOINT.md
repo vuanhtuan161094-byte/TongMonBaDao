@@ -1,11 +1,12 @@
-## LATEST CHECKPOINT — GP1 guidance + D7 recruitment readability — 2026-11-29
+## LATEST CHECKPOINT — One Game first-journey UI clarity — 2026-11-29
 
-- PR #72 code commit `96e759e84daed0e8c68edd495df695a5e469c8c4` on `integration/pve-p0-playable-ui-20261103`; Draft remains open. No merge.
+- PR #72 code commit `3a1b982486e18f93075d0938de3f14cc5674cf52` on `integration/pve-p0-playable-ui-20261103`; Draft remains open. No merge.
 - `godot/src/presentation/p3_2_landscape_sect.gd` now shows up to two live workforce blockers in the GP1 step-4 guide, gives a map action when no Mine/Forest/Field is available, and translates known work-cycle phases instead of exposing enum strings. Presentation-only; no SaveService, workforce authority, economy, combat, or PvE changes.
-- `godot/src/presentation/uiux/sect_d7_radar_v1.gd` now draws D7 labels, values and grid in darker paper-theme colors. The screen capture exposed the original low contrast; data, ordering and recruitment logic are unchanged.
-- Official Godot `4.7.2.stable.official.ed1daf0bf`: B1 UI contract PASS on the code committed as `96e759e8`, including at least 4.5:1 chart-label and value contrast on the paper surface. The post-change 1280×720 recruitment screenshot is `/tmp/tmb-radar-flow-captures/03_dan_tien_candidates_after_order.png` (Linux X11/Mesa virtual display).
-- GP1 regression `P3.6A PLAYABLE SLICE TEST PASS` and the New Game → paid Residence → B1 recruitment → HS-09 → Linh Điền assignment → separate-process Save/Reload PASS were run on preceding code SHA `cef9bf38e0a398ff58e078fab48e1d259360f4ac`; `96e759e8` only changes radar presentation and its UI contrast test.
-- Prior GP0 focused cohort and VFX Factory review results are on parent `fc1573ea`, not re-attributed to `96e759e8`. The game remains incomplete; Windows/Android acceptance, art-owner approval and PvE remain pending/HOLD.
+- `godot/src/presentation/uiux/sect_d7_radar_v1.gd` uses higher-contrast paper-theme ink and jade for D7 chart labels/values; underlying values and ordering are unchanged. B1 UI contract PASS on `96e759e8`, including at least 4.5:1 label/value contrast. Reviewed screenshot: `/tmp/tmb-radar-flow-captures/03_dan_tien_candidates_after_order.png`.
+- Upgrade screens now label stock explicitly as `có N / cần M` across worksite, Mine and Dẫn Tiên upgrade summaries. Costs, balances and affordability logic are unchanged. The ECO07 facilities runner now asserts the live Mine and Linh Điền wording.
+- Official Godot `4.7.2.stable.official.ed1daf0bf` on the code tree committed as `3a1b9824`: `FACILITY FULLSCREEN STANDARD_CAPTURE PASS`, 33 screenshots across the 12 facility screens and shared tabs at 1280×720. Reviewed Linh Điền upgrade screen: `/tmp/tmb-cost-copy-captures/facility_field_1.png`; all evidence stays in `/tmp`.
+- GP1 `P3.6A PLAYABLE SLICE TEST PASS` and New Game → paid Residence → B1 recruitment → HS-09 → Linh Điền assignment → separate-process Save/Reload PASS were run on preceding SHA `cef9bf38e0a398ff58e078fab48e1d259360f4ac`. The latest batches only change UI presentation and their UI contracts.
+- Prior GP0 focused cohort and VFX Factory review results are on parent `fc1573ea`, not re-attributed to `3a1b9824`. The game remains incomplete; Windows/Android acceptance, art-owner approval and PvE remain pending/HOLD.
 
 ## PRIOR CHECKPOINT — O9 reload diagnostic + VFX Factory recovery — 2026-11-29
 
