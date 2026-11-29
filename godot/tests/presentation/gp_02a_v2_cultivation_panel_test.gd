@@ -17,14 +17,27 @@ func _init() -> void:
 func _run() -> void:
     _cleanup()
     ProjectSettings.set_setting("runtime/live_save_path", SAVE_PATH)
+    # Seed an actual pre-V2-founder SaveService payload. Current New Game
+    # creation initializes founders as V2, while historical P2 saves must
+    # retain their original progression owner when loaded by the live UI.
+    var legacy_seed := P37Factory.create_state(20261129)
+    for raw_founder in legacy_seed.disciples.values():
+        var legacy_founder: DiscipleState = raw_founder
+        if not _check(not DiscipleRealmProgressV2.owns_v2_progression(legacy_founder),
+            "Legacy fixture unexpectedly contains V2 founding progress."):
+            return
+    if not _check(SaveService.new().save_to_path(legacy_seed,SAVE_PATH) == OK,
+        "Could not persist the pre-V2-founder SaveService fixture."):
+        return
     if not await _open_scene():
         return
 
-    # P2 isolation: this founding disciple has no authentic V2 birth. Its
-    # established stage and progress must remain sourced from P2.
+    # P2 isolation: this loaded existing save has no authentic V2 founding
+    # births. Its established stage and progress must remain sourced from P2.
     var founders: Array = state.disciples.keys()
     founders.sort()
-    if not _check(founders.size() == 6, "Fresh scene has no opening roster."):
+    if not _check(state.seed == legacy_seed.seed and founders.size() == 6,
+        "Legacy SaveService load has no original six-disciple opening roster."):
         return
     var legacy: DiscipleState = state.disciples[founders[0]]
     if not _check(not DiscipleRealmProgressV2.owns_v2_progression(legacy),
@@ -80,6 +93,10 @@ func _run() -> void:
         "Real recruited disciple lacks valid V2 authority."):
         return
     var v2_birth: Dictionary = actor.v2_birth_profile.duplicate(true)
+    var economy_enabled: Dictionary = EconomySystem.new().enable_v1(state)
+    if not _check(bool(economy_enabled.get("ok",false)),
+        "Could not explicitly enable Economy-A for the V2 timer test in this legacy save."):
+        return
 
     # Poison the P2 compatibility fields. Neither the visible V2 panel nor
     # its eligibility may take the legacy stage, XP, or breakthrough status.
@@ -156,12 +173,15 @@ func _run() -> void:
     var ore_before := warehouse.quantity(state, &"thanh_thiet")
     if not await _press("Work_mining_%s" % str(chosen)):
         return
-    var pending_job: Dictionary = {}
-    for _i in range(100):
-        scheduler.step()
-        pending_job = buildings.active_resource_timer_for_worker(state, chosen)
+    var pending_job: Dictionary = buildings.active_resource_timer_for_worker(state,chosen)
+    # The UI command normally starts the job synchronously. If the adapter
+    # queues it for the next scheduler tick, inspect immediately after that
+    # tick; waiting a hundred ticks would let the legitimate timer settle.
+    for _i in range(2):
         if not pending_job.is_empty():
             break
+        scheduler.step()
+        pending_job = buildings.active_resource_timer_for_worker(state,chosen)
     if not _check(not pending_job.is_empty()
         and int(pending_job.get("finish_tick",state.tick)) > state.tick
         and actor.work_cycle_state.is_empty()

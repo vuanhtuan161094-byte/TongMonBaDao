@@ -382,12 +382,17 @@ func _run() -> void:
         return
     if not await _press("Work_forestry_%s" % str(forest_worker_id)):
         return
+    var mine_timer := buildings.active_resource_timer_for_worker(state,miner_id)
+    var forest_timer := buildings.active_resource_timer_for_worker(state,forest_worker_id)
     for _i in range(12):
-        scheduler.step()
-        if not state.disciples[miner_id].work_cycle_state.is_empty() and not state.disciples[forest_worker_id].work_cycle_state.is_empty():
+        if not mine_timer.is_empty() and not forest_timer.is_empty():
             break
-    if state.disciples[miner_id].work_cycle_state.is_empty() or state.disciples[forest_worker_id].work_cycle_state.is_empty():
-        _fail("O9 scheduler never reached simultaneous Mine and Forest carry cycles.")
+        scheduler.step()
+        mine_timer = buildings.active_resource_timer_for_worker(state,miner_id)
+        forest_timer = buildings.active_resource_timer_for_worker(state,forest_worker_id)
+    if not _valid_resource_job(mine_timer,miner_id,mine,BuildingSystem.PROF_MINING,&"thanh_thiet") \
+            or not _valid_resource_job(forest_timer,forest_worker_id,forest,BuildingSystem.PROF_FORESTRY,&"linh_moc"):
+        _fail("O9 did not create simultaneous canonical Mine and Forest timer jobs.")
         return
 
     # Re-check the Field after carry commands consumed real scheduler ticks.
@@ -405,10 +410,6 @@ func _run() -> void:
     if active_plot.is_empty():
         _fail("O9 could not keep a real Spirit Field plot active beside carry cycles.")
         return
-    if state.disciples[miner_id].work_cycle_state.is_empty() or state.disciples[forest_worker_id].work_cycle_state.is_empty():
-        _fail("O9 carry cycles completed before Field could join the shared save boundary.")
-        return
-
     if not await _open_building(SectMapPresentation.DEST_ALCHEMY_HALL):
         return
     if not await _press("AlchemyRecipeToggle"):
@@ -437,12 +438,35 @@ func _run() -> void:
     if warehouse.quantity(state, NeedsSystem.HEALING_PILL_ID) != pill_before_job:
         _fail("O9 minted a pill before the timed job finished.")
         return
-    if state.disciples[miner_id].work_cycle_state.is_empty() or state.disciples[forest_worker_id].work_cycle_state.is_empty():
-        _fail("O9 carry-cycle work completed before the four-system save boundary.")
-        return
     active_plot = _plot_for_worker(field, field_worker_id)
     if active_plot.is_empty():
         _fail("O9 Spirit Field plot completed before the four-system save boundary.")
+        return
+
+    # Other setup actions can consume producer ticks. If either timer settled,
+    # queue any missing real jobs together, then observe their receipts while
+    # advancing the canonical scheduler.
+    mine_timer = buildings.active_resource_timer_for_worker(state,miner_id)
+    forest_timer = buildings.active_resource_timer_for_worker(state,forest_worker_id)
+    if mine_timer.is_empty():
+        if not await _open_building(SectMapPresentation.DEST_MINE):
+            return
+        if not await _press("Work_mining_%s" % str(miner_id)):
+            return
+    if forest_timer.is_empty():
+        if not await _open_building(SectMapPresentation.DEST_LINH_FOREST):
+            return
+        if not await _press("Work_forestry_%s" % str(forest_worker_id)):
+            return
+    for _i in range(12):
+        if not mine_timer.is_empty() and not forest_timer.is_empty():
+            break
+        scheduler.step()
+        mine_timer = buildings.active_resource_timer_for_worker(state,miner_id)
+        forest_timer = buildings.active_resource_timer_for_worker(state,forest_worker_id)
+    if not _valid_resource_job(mine_timer,miner_id,mine,BuildingSystem.PROF_MINING,&"thanh_thiet") \
+            or not _valid_resource_job(forest_timer,forest_worker_id,forest,BuildingSystem.PROF_FORESTRY,&"linh_moc"):
+        _fail("O9 could not preserve simultaneous Mine and Forest timers at the save boundary.")
         return
 
     var saved_tick := state.tick
@@ -455,8 +479,8 @@ func _run() -> void:
     var saved_buyer_treasury := state.sect.treasury
     var saved_equipment_owner := str(state.sect.equipment_items[str(crafted_item_id)].get("owner_id",""))
     var saved_weapon_locked := bool(state.disciples[buyer_id].locked_equipment_slots.get(str(EquipmentSystem.SLOT_WEAPON),false))
-    var saved_mine_cycle: Dictionary = state.disciples[miner_id].work_cycle_state.duplicate(true)
-    var saved_forest_cycle: Dictionary = state.disciples[forest_worker_id].work_cycle_state.duplicate(true)
+    var saved_mine_job: Dictionary = mine_timer.duplicate(true)
+    var saved_forest_job: Dictionary = forest_timer.duplicate(true)
     var saved_plot: Dictionary = active_plot.duplicate(true)
     var saved_job: Dictionary = (jobs[0] as Dictionary).duplicate(true)
     var mine_batches_at_save := int(mine.metrics.get("production_batches", 0))
@@ -501,11 +525,15 @@ func _run() -> void:
     ):
         _fail("O9 reload changed Warehouse/item/equipped ownership state before scheduler continuation.")
         return
-    if not _same_cycle(saved_mine_cycle, state.disciples[miner_id].work_cycle_state):
-        _fail("O9 reload lost/restarted the exact Mine carry cycle.")
+    var reloaded_mine_job := buildings.active_resource_timer_for_worker(state,miner_id)
+    if not _same_resource_job(saved_mine_job,reloaded_mine_job):
+        _fail("O9 reload lost/restarted the exact Mine timer job. expected=%s actual=%s" % [
+            JSON.stringify(saved_mine_job),JSON.stringify(reloaded_mine_job)])
         return
-    if not _same_cycle(saved_forest_cycle, state.disciples[forest_worker_id].work_cycle_state):
-        _fail("O9 reload lost/restarted the exact Forest carry cycle.")
+    var reloaded_forest_job := buildings.active_resource_timer_for_worker(state,forest_worker_id)
+    if not _same_resource_job(saved_forest_job,reloaded_forest_job):
+        _fail("O9 reload lost/restarted the exact Forest timer job. expected=%s actual=%s" % [
+            JSON.stringify(saved_forest_job),JSON.stringify(reloaded_forest_job)])
         return
     var reloaded_plot := _plot_for_worker(field, field_worker_id)
     if not _same_plot(saved_plot, reloaded_plot):
@@ -764,19 +792,42 @@ func _plot_for_worker(field: BuildingState, disciple_id: StringName) -> Dictiona
             return (raw_plot as Dictionary).duplicate(true)
     return {}
 
-func _same_cycle(expected: Dictionary, actual: Dictionary) -> bool:
+func _valid_resource_job(job: Dictionary, worker_id: StringName, building: BuildingState,
+        profession_id: StringName, resource_id: StringName) -> bool:
+    var found_in_building := false
+    for raw_job in buildings.resource_timer_jobs(building):
+        if raw_job is Dictionary and str(raw_job.get("job_id","")) == str(job.get("job_id","")):
+            found_in_building = true
+            break
+    return not job.is_empty() \
+        and found_in_building \
+        and str(job.get("worker_id","")) == str(worker_id) \
+        and StringName(job.get("profession_id","")) == profession_id \
+        and StringName(job.get("resource_id","")) == resource_id \
+        and int(job.get("output_quantity",0)) > 0 \
+        and int(job.get("finish_tick",0)) > int(job.get("started_tick",-1))
+
+func _same_resource_job(expected: Dictionary, actual: Dictionary) -> bool:
     if expected.is_empty() or actual.is_empty():
         return false
-    for key in ["profession_id", "building_id", "resource_id", "phase", "carried_units"]:
+    for key in ["job_id","worker_id","profession_id","resource_id","production_plan_id"]:
         if str(actual.get(key, "")) != str(expected.get(key, "")):
             return false
-    return is_equal_approx(float(actual.get("progress", -1.0)), float(expected.get("progress", -2.0)))
+    for key in ["started_tick","finish_tick","output_quantity"]:
+        if int(actual.get(key,-1)) != int(expected.get(key,-2)):
+            return false
+    if not is_equal_approx(float(actual.get("profession_xp_gain",-1.0)),float(expected.get("profession_xp_gain",-2.0))):
+        return false
+    return actual.get("sx_v55_r12_work",{}) == expected.get("sx_v55_r12_work",{})
 
 func _same_plot(expected: Dictionary, actual: Dictionary) -> bool:
     if expected.is_empty() or actual.is_empty():
         return false
-    for key in ["plot_id", "crop_id", "status", "started_tick", "finish_tick", "assigned_worker_id", "paid_spirit_stones", "routine_yield"]:
+    for key in ["plot_id","crop_id","status","assigned_worker_id"]:
         if str(actual.get(key, "")) != str(expected.get(key, "")):
+            return false
+    for key in ["started_tick","finish_tick","paid_spirit_stones","routine_yield"]:
+        if int(actual.get(key,-1)) != int(expected.get(key,-2)):
             return false
     return true
 
@@ -784,8 +835,11 @@ func _same_job(expected: Dictionary, actual_variant) -> bool:
     if not (actual_variant is Dictionary):
         return false
     var actual: Dictionary = actual_variant
-    for key in ["job_id", "recipe_id", "worker_id", "started_tick", "finish_tick", "output_resource_id", "output_quantity"]:
+    for key in ["job_id","recipe_id","worker_id","output_resource_id"]:
         if str(actual.get(key, "")) != str(expected.get(key, "")):
+            return false
+    for key in ["started_tick","finish_tick","output_quantity"]:
+        if int(actual.get(key,-1)) != int(expected.get(key,-2)):
             return false
     return actual.get("inputs", {}) == expected.get("inputs", {})
 

@@ -61,6 +61,28 @@ func _same_resource_map(left: Dictionary, right: Dictionary) -> bool:
             return false
     return true
 
+func _valid_mine_timer(building_system: BuildingSystem, mine: BuildingState,
+        job: Dictionary, worker_id: StringName) -> bool:
+    var belongs_to_mine := false
+    for raw_job in building_system.resource_timer_jobs(mine):
+        if raw_job is Dictionary and str(raw_job.get("job_id","")) == str(job.get("job_id","")):
+            belongs_to_mine = true
+            break
+    return not job.is_empty() and belongs_to_mine \
+        and str(job.get("worker_id","")) == str(worker_id) \
+        and StringName(job.get("profession_id","")) == BuildingSystem.PROF_MINING \
+        and int(job.get("output_quantity",0)) > 0 \
+        and int(job.get("finish_tick",0)) > int(job.get("started_tick",-1))
+
+func _same_mine_timer(expected: Dictionary, actual: Dictionary) -> bool:
+    if expected.is_empty() or actual.is_empty():
+        return false
+    for key in ["job_id","worker_id","profession_id","resource_id","output_quantity",
+            "production_plan_id","started_tick","finish_tick"]:
+        if str(expected.get(key,"")) != str(actual.get(key,"")):
+            return false
+    return true
+
 func _run() -> void:
     var args := OS.get_cmdline_user_args()
     var phase := str(args[0]) if not args.is_empty() else "create"
@@ -136,20 +158,28 @@ func _create_first_life() -> void:
             "New Game has no canonical active Mine worker"):
         return
     var miner: DiscipleState = state.disciples[workers[0]]
+    var building_system := BuildingSystem.new()
     var ore_before_work := warehouse.quantity(state, StringName(BuildingSystem.MATERIAL_ORE))
     var batch_count_before := int(mine.metrics.get("production_batches", 0))
-    var mining_done := false
-    for _step in range(80):
-        var result := WorkforceSystem.new().perform_work(state, miner, WorkforceSystem.PROF_MINING)
-        if not _ok(bool(result.get("ok", false)),
-                "real canonical Mine work step failed: " + str(result)):
+    var mine_job := building_system.active_resource_timer_for_worker(state,miner.id)
+    if mine_job.is_empty():
+        var start_work := WorkforceSystem.new().perform_work(state,miner,WorkforceSystem.PROF_MINING)
+        if not _ok(bool(start_work.get("ok",false)) and bool(start_work.get("started",false)),
+                "canonical Mine timer could not start: " + str(start_work)):
             return
-        if bool(result.get("completed", false)):
-            mining_done = str(result.get("deposited_to", "")) == "sect_main_warehouse"
-            break
-    if not _ok(mining_done and warehouse.quantity(state, StringName(BuildingSystem.MATERIAL_ORE)) > ore_before_work
-            and int(mine.metrics.get("production_batches", 0)) > batch_count_before,
-            "Mine did not produce and deposit a real batch into the canonical Warehouse"):
+        mine_job = building_system.active_resource_timer_for_worker(state,miner.id)
+    if not _ok(_valid_mine_timer(building_system,mine,mine_job,miner.id),
+            "New Game Mine worker has no authentic pending timer job: " + str(mine_job)):
+        return
+    var duplicate_mine_order := WorkforceSystem.new().perform_work(state,miner,WorkforceSystem.PROF_MINING)
+    if not _ok(not bool(duplicate_mine_order.get("ok",false))
+            and str(duplicate_mine_order.get("reason","")) == "another_active_job"
+            and _same_mine_timer(mine_job,building_system.active_resource_timer_for_worker(state,miner.id)),
+            "One Active Job did not preserve the existing Mine timer when a duplicate order was rejected"):
+        return
+    if not _ok(warehouse.quantity(state,StringName(BuildingSystem.MATERIAL_ORE)) == ore_before_work
+            and int(mine.metrics.get("production_batches",0)) == batch_count_before,
+            "Pending Mine timer granted Warehouse output before its canonical finish tick"):
         return
 
     var candidates: Array = state.recruitment_candidates.keys()
@@ -291,25 +321,35 @@ func _continue_after_cold_reload() -> void:
             "cold reload lost HP0 receipts, XP, or journal exactly-once state"):
         return
 
-    # Continue genuine Mine work after process restart and assert Warehouse
-    # output changes only when the canonical travel/extract/haul cycle deposits.
+    # The V2 producer now owns a saved timer job. After cold reload, assert it
+    # remains the only Mine job for this worker and duplicate orders cannot
+    # mint output or replace its saved completion snapshot.
     var miner_ids := BuildingSystem.new().active_worker_ids(state, mine)
     if not _ok(not miner_ids.is_empty(), "cold reload did not retain an assigned real Mine worker"):
         return
     var miner: DiscipleState = state.disciples[miner_ids[0]]
     var ore_before := warehouse.quantity(state, StringName(BuildingSystem.MATERIAL_ORE))
     var batches_before := int(mine.metrics.get("production_batches", 0))
-    var produced := false
-    for _step in range(80):
-        var work := WorkforceSystem.new().perform_work(state, miner, WorkforceSystem.PROF_MINING)
-        if not _ok(bool(work.get("ok", false)), "post-reload canonical Mine work failed: " + str(work)):
+    var building_system := BuildingSystem.new()
+    var mine_job := building_system.active_resource_timer_for_worker(state,miner.id)
+    if mine_job.is_empty():
+        var start_work := WorkforceSystem.new().perform_work(state,miner,WorkforceSystem.PROF_MINING)
+        if not _ok(bool(start_work.get("ok",false)) and bool(start_work.get("started",false)),
+                "post-reload Mine timer could not start: " + str(start_work)):
             return
-        if bool(work.get("completed", false)):
-            produced = str(work.get("deposited_to", "")) == "sect_main_warehouse"
-            break
-    if not _ok(produced and warehouse.quantity(state, StringName(BuildingSystem.MATERIAL_ORE)) > ore_before
-            and int(mine.metrics.get("production_batches", 0)) == batches_before + 1,
-            "production did not continue exactly once after cold reload"):
+        mine_job = building_system.active_resource_timer_for_worker(state,miner.id)
+    if not _ok(_valid_mine_timer(building_system,mine,mine_job,miner.id),
+            "cold-reloaded Mine worker has no authentic timer production job: " + str(mine_job)):
+        return
+    var duplicate_mine_order := WorkforceSystem.new().perform_work(state,miner,WorkforceSystem.PROF_MINING)
+    if not _ok(not bool(duplicate_mine_order.get("ok",false))
+            and str(duplicate_mine_order.get("reason","")) == "another_active_job"
+            and _same_mine_timer(mine_job,building_system.active_resource_timer_for_worker(state,miner.id)),
+            "One Active Job failed to reject a duplicate Mine order after cold reload"):
+        return
+    if not _ok(warehouse.quantity(state,StringName(BuildingSystem.MATERIAL_ORE)) == ore_before
+            and int(mine.metrics.get("production_batches",0)) == batches_before,
+            "Cold-reloaded pending Mine timer granted Warehouse output before completion"):
         return
 
     var first_event: Dictionary = expected["first_kill"]
