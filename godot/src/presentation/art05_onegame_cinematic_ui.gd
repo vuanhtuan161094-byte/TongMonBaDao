@@ -537,6 +537,15 @@ func _facility_make_shell() -> void:
     note.add_theme_color_override("font_color",SECT_UI_THEME.MUTED)
     note.mouse_filter = Control.MOUSE_FILTER_IGNORE
     building_operation_panel.add_child(note)
+    var quick_action := Button.new()
+    quick_action.name = "FacilityOverviewAction"
+    quick_action.text = "Mở điều hành  ›"
+    quick_action.custom_minimum_size = Vector2(208,36)
+    quick_action.add_theme_font_size_override("font_size",14)
+    quick_action.add_theme_stylebox_override("normal",SECT_UI_THEME.primary_button_skin(Color.WHITE,"jade"))
+    quick_action.add_theme_color_override("font_color",SECT_UI_THEME.INK)
+    quick_action.pressed.connect(_facility_set_tab.bind(1))
+    building_operation_panel.add_child(quick_action)
 
 func _facility_set_tab(index: int) -> void:
     _facility_tab_index = clampi(index,0,2)
@@ -575,6 +584,9 @@ func _facility_apply_tab() -> void:
             0: title.text = "Tổng quan"
             1: title.text = "Điều hành"
             2: title.text = "Tình trạng"
+    var overview_action := building_operation_panel.get_node_or_null("FacilityOverviewAction") as Button
+    if overview_action != null:
+        overview_action.visible = overview
 
 func _facility_update() -> void:
     if building_operation_panel == null or selected_building == &"":
@@ -673,8 +685,12 @@ func _facility_fullscreen_reflow() -> void:
         section.add_theme_font_override("font",SECT_UI_THEME.font_face("title"))
     var hint := building_operation_panel.get_node_or_null("FacilitySectionHint") as Label
     if hint != null:
-        hint.position = Vector2(659,642)
-        hint.size = Vector2(560,25)
+        hint.position = Vector2(660,646)
+        hint.size = Vector2(350,18)
+    var overview_action := building_operation_panel.get_node_or_null("FacilityOverviewAction") as Button
+    if overview_action != null:
+        overview_action.position = Vector2(1020,608)
+        overview_action.size = Vector2(208,36)
     building_operation_body.position = Vector2(660,291)
     building_operation_body.size = Vector2(558,305)
     building_operation_body.add_theme_font_size_override("font_size",18)
