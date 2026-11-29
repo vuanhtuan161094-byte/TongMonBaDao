@@ -4,7 +4,9 @@
 Godot's Lossy texture import uses WebP storage. Restrict it to 12 opaque
 facility backgrounds. Downsample only canonical AS50-AS71 frame textures;
 their source canvases and socket coordinates stay unchanged in the renderer.
-Run after initial import and before a second import in the ephemeral CI checkout.
+VFX frame downsampling is limited to referenced, whole-image PNGs: atlas-backed
+frames are excluded because their coordinates use source image pixels. Run after
+initial import and before a second import in the ephemeral CI checkout.
 """
 from pathlib import Path
 import json
@@ -85,4 +87,51 @@ for res_path in sorted(frame_paths):
     total_source_bytes += source.stat().st_size
 
 print(f"AS50-AS71: Web import capped at 160px from 384px source frames ({len(frame_paths)} PNGs, {total_source_bytes} source bytes); source artwork and lossless mode preserved.")
-print("Atlases, weapon files, alpha UI textures and VFX kept at original import dimensions.")
+
+factory = project / "data/presentation/pve_factory_r2.json"
+factory_data = json.loads(factory.read_text(encoding="utf-8"))
+vfx_frames = {}
+for binding in factory_data.get("bindings", {}).values():
+    for phase in binding.get("phases", {}).values():
+        display_width = int(phase.get("width", 0))
+        for frame in phase.get("frames", []):
+            path = str(frame.get("path", ""))
+            if not path.startswith("res://assets/p3/vfx/factory_r2/") or not path.endswith(".png"):
+                continue
+            row = vfx_frames.setdefault(path, {"regions": set(), "widths": set()})
+            row["regions"].add(tuple(frame.get("region", [])))
+            row["widths"].add(display_width)
+
+whole_image_vfx = []
+for path, row in vfx_frames.items():
+    if row["regions"] != {()}:
+        continue
+    source = project / path[6:]
+    if not source.is_file():
+        raise SystemExit(f"missing factory VFX source: {source}")
+    with source.open("rb") as stream:
+        header = stream.read(24)
+    if len(header) != 24 or header[:8] != b"\x89PNG\r\n\x1a\n":
+        raise SystemExit(f"not a valid PNG source: {source}")
+    width, height = struct.unpack(">II", header[16:24])
+    if max(width, height) > 1024:
+        if not row["widths"] or min(row["widths"]) <= 0:
+            raise SystemExit(f"invalid configured display width for {path}: {row['widths']}")
+        whole_image_vfx.append((source, width, height, max(row["widths"])))
+
+if len(whole_image_vfx) != 13:
+    raise SystemExit(f"expected 13 large whole-image factory VFX PNGs, got {len(whole_image_vfx)}")
+for source, width, height, display_width in sorted(whole_image_vfx):
+    meta = Path(str(source) + ".import")
+    if not meta.is_file():
+        raise SystemExit(f"missing generated VFX import metadata: {meta}")
+    text = meta.read_text(encoding="utf-8")
+    if 'importer="texture"' not in text or not re.search(r"(?m)^compress/mode=0$", text):
+        raise SystemExit(f"factory VFX must remain a lossless texture import: {meta}")
+    text, count = re.subn(r"(?m)^process/size_limit=.*$", "process/size_limit=384", text)
+    if count != 1:
+        raise SystemExit(f"unexpected size-limit importer field count ({count}): {meta}")
+    meta.write_text(text, encoding="utf-8")
+
+print(f"Factory VFX: 13 whole-image PNG imports capped at 384px (maximum configured draw width 159px); source art and lossless mode preserved.")
+print("Atlas-backed VFX frames, weapon files and alpha UI textures kept at original import dimensions.")
