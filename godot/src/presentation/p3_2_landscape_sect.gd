@@ -581,6 +581,7 @@ func _gp1_first_minutes_model() -> Dictionary:
     var any_unassigned := false
     var active_building_id: StringName = &""
     var active_destination: StringName = &""
+    var blocked_reasons: Array[String] = []
     var building_system := BuildingSystem.new()
     var worksite_types := [
         BuildingSystem.TYPE_MINE, BuildingSystem.TYPE_LINH_FOREST,
@@ -603,9 +604,12 @@ func _gp1_first_minutes_model() -> Dictionary:
             continue
         any_unassigned = true
         for site in sites:
-            if _workforce_candidate_reason(disciple,site,_workforce_occupants(site)).is_empty():
+            var reason := _workforce_candidate_reason(disciple,site,_workforce_occupants(site))
+            if reason.is_empty():
                 eligible_id = disciple.id
                 break
+            if not blocked_reasons.has(reason):
+                blocked_reasons.append(reason)
         if eligible_id != &"":
             break
     if eligible_id != &"":
@@ -615,10 +619,12 @@ func _gp1_first_minutes_model() -> Dictionary:
             "button":"CHỌN NGƯỜI LÀM VIỆC","action":"assignment","disciple_id":eligible_id
         }
     if any_unassigned:
+        var has_worksites := not sites.is_empty()
         return {
-            "stage":"blocked","title":"BƯỚC 4/5 · NGƯỜI ĐANG BẬN",
-            "detail":"Chưa có người đủ điều kiện. Xem trạng thái hoặc chờ công việc kết thúc.",
-            "button":"XEM ĐỆ TỬ","action":"disciples"
+            "stage":"blocked","title":"BƯỚC 4/5 · CHƯA THỂ PHÂN CÔNG",
+            "detail":_gp1_blocked_assignment_detail(blocked_reasons,has_worksites),
+            "button":"XEM ĐỆ TỬ" if has_worksites else "MỞ BẢN ĐỒ",
+            "action":"disciples" if has_worksites else "home"
         }
     if active_destination != &"":
         return {
@@ -644,6 +650,21 @@ func _refresh_gp1_first_minutes_guide() -> void:
     gp1_guide_title.text = str(model.get("title",""))
     gp1_guide_description.text = str(model.get("detail",""))
     gp1_guide_button.text = str(model.get("button",""))
+
+func _gp1_blocked_assignment_detail(blocked_reasons: Array, has_worksites: bool) -> String:
+    if not has_worksites:
+        return "Chưa có Mỏ, Linh Lâm hoặc Linh Điền để giao việc. Mở bản đồ để kiểm tra công trình."
+    var labels := PackedStringArray()
+    for raw_reason in blocked_reasons:
+        var reason := str(raw_reason).strip_edges()
+        if reason.is_empty() or labels.has(reason):
+            continue
+        labels.append(reason)
+        if labels.size() >= 2:
+            break
+    if labels.is_empty():
+        return "Chưa có người đủ điều kiện. Mở Đệ Tử để xem trạng thái và lý do."
+    return "Chưa có người nhận việc · %s. Mở Đệ Tử để xem." % " · ".join(labels)
 
 func _gp1_guide_action() -> void:
     var model := _gp1_first_minutes_model()
@@ -1357,9 +1378,7 @@ func _workforce_candidate_reason(actor: DiscipleState, building: BuildingState, 
             return "Điểm làm việc cũ không hợp lệ"
     if not actor.work_cycle_state.is_empty():
         var phase := str(actor.work_cycle_state.get("phase",actor.work_cycle_state.get("status","")))
-        if phase == "travel_out":
-            return "Lượt cũ: đang đi mỏ (travel_out)"
-        return "Đang xử lý lượt làm việc" if phase == "" else "Đang làm: %s" % phase
+        return _workforce_cycle_phase_label(phase)
     if not actor.direct_command.is_empty():
         return "Đang có lệnh chờ xử lý"
     if actor.current_action not in [&"EVALUATE",&"IDLE",&"HOLD"]:
@@ -1368,6 +1387,20 @@ func _workforce_candidate_reason(actor: DiscipleState, building: BuildingState, 
     if buildings.disciple_has_active_timed_recipe(state,actor.id) or buildings.disciple_has_active_spirit_plot(state,actor.id) or DiscipleBodyTrainingFacilityV2.has_reserved_slot(state,actor):
         return "Đang có lượt sản xuất / Rèn Thân"
     return ""
+
+func _workforce_cycle_phase_label(phase: String) -> String:
+    match phase:
+        "travel_out":
+            return "Đang trên đường tới nơi làm việc"
+        "mining":
+            return "Đang khai thác"
+        "harvesting":
+            return "Đang thu hoạch"
+        "haul_back":
+            return "Đang mang sản vật về Kho"
+        "tending":
+            return "Đang chăm sóc cây trồng"
+    return "Đang xử lý lượt làm việc"
 
 func _can_cancel_queued_assignment_command(disciple: DiscipleState) -> bool:
     if disciple == null or disciple.direct_command.is_empty():

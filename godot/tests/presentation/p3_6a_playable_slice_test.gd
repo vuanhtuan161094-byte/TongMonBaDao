@@ -92,6 +92,8 @@ func _verify_demo_task_rail_removed() -> bool:
     return true
 
 func _verify_gp1_read_only_guide() -> bool:
+    if not _verify_gp1_blocked_work_guidance():
+        return false
     var guide := ui.find_child("Gp1StarterGuide",true,false) as Panel
     var first: Dictionary = ui.call("_gp1_first_minutes_model")
     if guide == null or not guide.visible or str(first.get("stage","")) != "hall":
@@ -124,6 +126,28 @@ func _verify_gp1_read_only_guide() -> bool:
             or state.disciples.size() != roster_before \
             or WarehouseSystem.new().quantity(state,&"thanh_thiet") != warehouse_before:
         return _fail("Read-only GP1 guide mutated money, Warehouse, tokens or roster.")
+    return true
+
+func _verify_gp1_blocked_work_guidance() -> bool:
+    var phase_labels := {
+        "travel_out":"Đang trên đường tới nơi làm việc",
+        "mining":"Đang khai thác",
+        "harvesting":"Đang thu hoạch",
+        "haul_back":"Đang mang sản vật về Kho",
+        "unknown_phase":"Đang xử lý lượt làm việc"
+    }
+    for phase in phase_labels:
+        var actual := str(ui.call("_workforce_cycle_phase_label",str(phase)))
+        if actual != str(phase_labels[phase]) or actual.contains("_"):
+            return _fail("GP1 workforce guidance leaked an internal work phase: %s -> %s" % [str(phase),actual])
+    var reasons: Array[String] = ["Đang khai thác","Đang ở ngoài tông môn / PvE"]
+    var detail := str(ui.call("_gp1_blocked_assignment_detail",reasons,true))
+    if not detail.contains("Đang khai thác") or not detail.contains("Đang ở ngoài tông môn / PvE") \
+            or detail.contains("travel_out"):
+        return _fail("GP1 blocked-work guidance did not name its real player-facing blockers: %s" % detail)
+    var no_worksite := str(ui.call("_gp1_blocked_assignment_detail",[],false))
+    if not no_worksite.contains("Mỏ") or not no_worksite.contains("Linh Điền"):
+        return _fail("GP1 missing-worksite guidance did not identify a real next step: %s" % no_worksite)
     return true
 
 func _verify_bottom_bar_has_only_real_entries() -> bool:
