@@ -1,3 +1,9 @@
+## ACTIVE CHECKPOINT — saved PvE retreat result — 2026-11-30
+
+- Local code `bdc7e96e` leaves a confirmed whole-team retreat on its saved terminal map. **Đóng kết quả** returns to the sect while preserving the exact durable receipt. Official Godot 4.7.2 X11/Mesa `pve_p0_ui_player_entry_test.gd` **PASS 118 checks**, including cancel, confirm, result display/close, canonical SaveService barrier and cold reload. Reviewed screenshot `godot/outputs/onegame_pve_runtime_20261130/whole_team_retreat_result_20261130/whole_team_return_result.png` (SHA-256 `bf5e9d43d76ec9a35328ef53679cc58bf9489128930448f0996c27fa26ad9dc3`); the confirmation screenshot/hash is in CURRENT_CHECKPOINT.md. Physical-device and owner visual reviews are pending.
+- Remote PR #72 parent was `e30e57d0c20d790abed92a04fe5058c449537fa7`; smoke #46464211220 **SUCCESS** there. Verify remote HEAD, then push this code and the checkpoint as one fast-forward and inspect the resulting one automatic smoke. Lean CI remains one automatic smoke across 175 workflows; no queued/in-progress run was available to cancel.
+- V6.3 **OFF**, public PvE **HOLD**. Continue the whole-game mission; do not stop at this batch or publish Web here.
+
 ## ACTIVE CHECKPOINT — continue product work — 2026-11-30
 
 - Local code commit `5524cae16db886e50b563d1e8b811e473e241577` adds a themed whole-team retreat confirmation to the real PvE hunt. Godot 4.7.2 X11/Mesa `pve_p0_ui_player_entry_test.gd` **PASS 115 checks** through cancel, retreat, terminal receipt, canonical SaveService barrier and cold reload. Reviewed 1280×720 screenshot: `godot/outputs/onegame_pve_runtime_20261130/whole_team_retreat_confirmation_20261130/whole_team_return_confirmation.png`, SHA-256 `677e988fbaf498526f334a99ceeacf500d1967f714d19bb05dfac222b77919c5`. Physical device and owner visual approval are pending.

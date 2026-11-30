@@ -1,5 +1,12 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — show the saved retreat result — 2026-11-30
+
+- A confirmed whole-team retreat now stays on its terminal PvE map long enough to show the durable outcome and ends on **Đóng kết quả**. Closing the result hides the hunt view while preserving the exact settlement receipt. This reuses the existing terminal snapshot and receipt; no combat, reward, SaveService or gate authority changed.
+- Code commit `bdc7e96e`; official Godot 4.7.2 X11/Mesa `pve_p0_ui_player_entry_test.gd` **PASS 118 checks**, including continue/cancel, confirmed retreat, live result review, close-result navigation, canonical SaveService barrier and cold reload. Reviewed 1280×720 result capture `godot/outputs/onegame_pve_runtime_20261130/whole_team_retreat_result_20261130/whole_team_return_result.png` (SHA-256 `bf5e9d43d76ec9a35328ef53679cc58bf9489128930448f0996c27fa26ad9dc3`). Confirmation capture and hash are in the preceding checkpoint. Owner visual and physical device review remain pending.
+- Remote branch parent is `e30e57d0c20d790abed92a04fe5058c449537fa7`; its only automatic CI smoke #46464211220 **SUCCESS**. Push `bdc7e96e` and this concise checkpoint together as one fast-forward, then inspect its single smoke. Lean CI policy remains one automatic smoke across 175 workflows; no queued/in-progress branch run was available to cancel.
+- V6.3 **OFF**, public PvE **HOLD**. Whole-game completion remains open; continue the next unfinished gameplay journey.
+
 ## Latest checkpoint — protect whole-team PvE retreat — 2026-11-30
 
 - The live multicamp action now says **Rút tổ đội** and opens an explicit confirmation. The dialog distinguishes **Tiếp tục săn**, whole-team retreat, and the existing **Rút 1 người** flow. Cancel leaves the encounter active; confirmation still ends it through the existing settlement and canonical SaveService barrier. No combat, reward, SaveService or feature-gate authority changed.
