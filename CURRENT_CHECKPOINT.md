@@ -1,5 +1,11 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — durable facility and sect-management actions — 2026-11-30
+
+- Code `06434e71349c78c8fce63a77d6c9f2c247209416` is pushed fast-forward to PR #72's existing branch; no merge. It extends the durable Forge craft fix with the existing async Save barrier for work/needs/equipment policies, lodging expansion, building and Dẫn Tiên upgrades, and Economy-A activation. These actions are rejected before mutation when the live runtime is unavailable or write-blocked. No SaveService, gameplay authority, or formulas changed.
+- P3.4C now waits for the Save barrier and cold-loads the isolated fixture to verify labour policy, logistics priority, equipment policy, Medicine Hall priority, and the Forge item/state. Official local Godot 4.7.2 `p3_4c_building_system_actions_test.gd` and `p3_o1_canonical_warehouse_ui_test.gd` **PASS** on this exact content; both changed scripts parse strictly and `git diff --check` passes.
+- Next batch: trace and persist remaining real economic transactions (market buy/sell and Economy-A policy controls), then alchemy and disciple progression where a focused defect is confirmed. The six unrelated dirty tracked files and generated `.import` files remain untouched. V6.3 stays OFF and PvE stays HOLD; full-game completion/export and physical-device acceptance are still open.
+
 ## Latest checkpoint — durable Forge craft and Warehouse chain — 2026-11-30
 
 - Code `1b449f9afc2bd5cc29fea7b00737970f1ec3b743` is pushed fast-forward to PR #72's existing branch; no merge. Owned files: `godot/src/presentation/p3_2_landscape_sect.gd` and `godot/tests/presentation/p3_4c_building_system_actions_test.gd`.
