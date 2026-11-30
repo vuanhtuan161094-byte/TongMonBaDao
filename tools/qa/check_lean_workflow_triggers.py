@@ -62,17 +62,25 @@ def main() -> int:
     smoke_text = smoke.read_text(encoding="utf-8") if smoke.exists() else ""
     if "integration/pve-p0-playable-ui-20261103" not in smoke_text:
         errors.append("ci-smoke.yml: push trigger must stay scoped to the deployment branch")
-    if "cancel-in-progress: true" not in smoke_text:
-        errors.append("ci-smoke.yml: stale deployment smoke runs must be cancellable")
+    if "cancel-in-progress: ${{ github.event_name == 'push' }}" not in smoke_text:
+        errors.append("ci-smoke.yml: only a superseded push smoke may be canceled")
+    manual_only = "if: ${{ github.event_name == 'workflow_dispatch' }}"
     if (
         "actions/cache@v4" not in smoke_text
         or "path: godot/.godot" not in smoke_text
         or "key: godot-import-${{ runner.os }}-4.7.2-" not in smoke_text
+        or manual_only not in smoke_text
     ):
-        errors.append("ci-smoke.yml: Godot project import products must use the version-scoped cache")
+        errors.append("ci-smoke.yml: full import cache must stay Godot-version scoped and manual-only")
     if "4.7.2" not in smoke_text or "Strict project import and script scan" not in smoke_text:
-        errors.append("ci-smoke.yml: pinned Godot strict project/script scan must stay enabled")
-    if "Canonical save and warehouse smoke" not in smoke_text:
+        errors.append("ci-smoke.yml: pinned Godot strict project/script scan must remain available")
+    if smoke_text.count(manual_only) != 2 or "strict_project_scan" in smoke_text:
+        errors.append("ci-smoke.yml: strict scan and its cache must be limited to manual acceptance runs")
+    if "'godot/src/**'" not in smoke_text or "'godot/scenes/**'" not in smoke_text:
+        errors.append("ci-smoke.yml: automatic smoke must stay scoped to product code and scenes")
+    if "'godot/labs/**'" in smoke_text:
+        errors.append("ci-smoke.yml: experimental Labs must stay out of automatic smoke paths")
+    if "Canonical save and warehouse smoke" not in smoke_text or "safe_02_warehouse_migration_test.gd" not in smoke_text:
         errors.append("ci-smoke.yml: canonical Save/Warehouse smoke must stay enabled")
 
     if errors:

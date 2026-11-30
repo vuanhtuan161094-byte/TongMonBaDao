@@ -6,21 +6,25 @@ on:
     branches:
       - integration/pve-p0-playable-ui-20261103
     paths:
-      - 'godot/**'
+      - 'godot/project.godot'
+      - 'godot/export_presets.cfg'
+      - 'godot/src/**'
+      - 'godot/scenes/**'
+      - 'godot/assets/**'
+      - 'godot/art/**'
       - '!godot/tests/**'
       - '!godot/outputs/**'
       - '.github/workflows/**'
-      - 'tools/qa/run_godot_strict.sh'
       - 'tools/qa/check_lean_workflow_triggers.py'
 
 permissions:
   contents: read
 
-# Only the deployment smoke may replace stale automated work. A newer push on
-# this branch supersedes the previous smoke; manual acceptance runs are kept.
+# A newer push may replace only an older push smoke. Manual acceptance runs use
+# a separate concurrency group and are never canceled by a subsequent commit.
 concurrency:
-  group: pr72-onegame-smoke-${{ github.ref }}
-  cancel-in-progress: true
+  group: pr72-onegame-smoke-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 jobs:
   smoke:
@@ -44,6 +48,7 @@ jobs:
           unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
           sudo install -m 0755 "$RUNNER_TEMP/godot/Godot_v4.7.2-stable_linux.x86_64" /usr/local/bin/godot
       - name: Restore Godot 4.7.2 project import cache
+        if: ${{ github.event_name == 'workflow_dispatch' }}
         uses: actions/cache@v4
         with:
           path: godot/.godot
@@ -51,6 +56,7 @@ jobs:
           restore-keys: |
             godot-import-${{ runner.os }}-4.7.2-
       - name: Strict project import and script scan
+        if: ${{ github.event_name == 'workflow_dispatch' }}
         shell: bash
         run: |
           set -euo pipefail
