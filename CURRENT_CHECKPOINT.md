@@ -1,5 +1,12 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — explain injury recovery and clinic affordability — 2026-11-30
+
+- The disciple profile now states the free-recovery time and the paid clinic's personal-Linh-Thạch cost, current balance and shortfall. Clinic tooltips distinguish low funds, unavailable service, recovery already within the 30-minute treatment window, and treatment already in progress. Removed the misleading “resurrection has full HP” copy; treatment still does not restore HP.
+- Code commit 908b81259e14f88f884681ff66b30b4febe9b091; exact-tree Godot 4.7.2 X11/Mesa pve_p0_ui_player_entry_test.gd **PASS 128 checks** including the locked-cost case (1,500 personal LT required, 500 available, 1,000 short). Reviewed 1280×720 runtime profile capture godot/outputs/onegame_pve_runtime_20261130/defeat_recovery_profile_20261130/01_injured_disciple_profile.png (SHA-256 f359327fc9fa8ff9870f94dda7c78e891917a3de9eec06fec494dfdc709f5f4d); the recovery/cost message fits the screen. Virtual X11/Mesa only; physical device/owner approval pending.
+- Remote PR #72 parent is 6fdffe3cc16ba6bd5ecdd16e33121613e4ab42c0; exact-HEAD Lean CI smoke #46478351957 **SUCCESS**. Push this UI/evidence/checkpoint batch as a fast-forward and inspect its single smoke.
+- No treatment, combat, SaveService, reward or gate logic changed. V6.3 **OFF**, public PvE **HOLD**. Continue product work; the full game is not complete.
+
 ## Latest checkpoint — open injury profile from PvE defeat — 2026-11-30
 
 - The defeat result now routes through **“Kiểm tra thương thế”** to the selected party member's full **Hồ sơ đệ tử** screen. The profile displays the current injury and existing treatment quote/action; opening it does not treat the member or change HP/Injury.

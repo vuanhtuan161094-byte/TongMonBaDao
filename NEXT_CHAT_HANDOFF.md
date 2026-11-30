@@ -1,3 +1,10 @@
+## ACTIVE CHECKPOINT — explain injury recovery and clinic affordability — 2026-11-30
+
+- Code 908b81259e14f88f884681ff66b30b4febe9b091 clarifies the full disciple profile: free-recovery time, paid treatment cost in personal LT, current balance and shortfall. Disabled clinic tooltips now explain the exact state (low funds, clinic unavailable, recovery within 30 minutes, or appointment already running). Removed copy implying HP was already full. Injury and treatment authority are unchanged.
+- Godot 4.7.2 X11/Mesa pve_p0_ui_player_entry_test.gd **PASS 128 checks**, covering the true result → profile route, 1,500 LT price / 500 balance / 1,000 shortfall, disabled clinic action and unchanged HP/Injury. Reviewed 1280×720 capture godot/outputs/onegame_pve_runtime_20261130/defeat_recovery_profile_20261130/01_injured_disciple_profile.png, SHA-256 f359327fc9fa8ff9870f94dda7c78e891917a3de9eec06fec494dfdc709f5f4d. Virtual display only; no owner/physical-device acceptance claim.
+- Parent PR #72 SHA 6fdffe3cc16ba6bd5ecdd16e33121613e4ab42c0; smoke #46478351957 **SUCCESS**. Verify remote HEAD and fast-forward push this coherent UI batch and checkpoint; inspect the single next smoke.
+- V6.3 **OFF**, public PvE **HOLD**. Continue the whole-game product mission after checkpoint.
+
 ## ACTIVE CHECKPOINT — open injury profile from PvE defeat — 2026-11-30
 
 - Code 7608c1cc420769ae64fcbee8fb733dff09fce4d3 makes **“Kiểm tra thương thế”** open the actual **Hồ sơ đệ tử** top-level screen for the selected injured party member. The existing injury treatment quote/action is visible there; opening the screen does not heal or mutate HP/Injury.
