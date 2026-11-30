@@ -4,6 +4,8 @@ extends SceneTree
 # disciples, selectable free-hunt admission, late join/withdraw, AUTO/HOLD,
 # hide/reopen world and SaveService. Never accesses the player's live save.
 const QA_PREFIX := "user://qa_pve_p0_live_ui_"
+const BOSS_ID := "tmb.boss.thiet_giap_son_vien"
+const PREVIEW := {"sect_codex":true,"human_skill_combat":true,"boss_encounters":true}
 var qa_path := ""
 var ui: Control
 var checks := 0
@@ -273,21 +275,78 @@ func _run() -> void:
             "SaveService did not produce isolated persisted New Game"):
         return
 
-    # A claimed Boss result remains readable after a new UI instance loses its
-    # in-memory encounter ID. Persist/reload through the canonical SaveService.
-    var boss_result_id := "pve:v63_boss:recovery_fixture:7:99"
-    state.sect.v2_pve_settlement_receipts[boss_result_id] = {
-        "outcome":"win","settled_tick":state.tick,"reward_claimed":true,
-        "reward_claim_tick":state.tick,"items":{"linh_moc":3},"members":{},
-        "v63_boss_id":"tmb.boss.thiet_giap_son_vien"
-    }
-    state.sect.v2_pve_reward_claims[boss_result_id] = true
-    var boss_result_save := SaveService.new().save_to_path(state,qa_path)
-    if not _check(boss_result_save == OK,"isolated Boss result Save failed"):
+    # Exercise the actual Boss reward button from a durable terminal snapshot.
+    # The test fixture supplies a resolved win; combat outcome remains covered
+    # by the simulation Boss regression tests above.
+    _freeze_test_clock(state)
+    await ui.call("_return_from_b3_hunt")
+    if not _check(HuntingPveRunV2.active_multicamp_id(state).is_empty(),
+            "could not close the isolated P0 world before the Boss claim fixture"):
         return
-    state = SaveService.new().load_from_path(qa_path)
-    if not _check(state != null,"isolated Boss result cold reload failed"):
+    state.sect.p3_7_resources_enabled = true
+    state.sect.v63_archive_opt_in = true
+    state.sect.v63_skill_combat_opt_in = true
+    state.sect.v2_pve_selected_levels["thanh_truc_lam"] = 1
+    var boss_result_id := "pve:v63_boss:ui_claim:%d:%d" % [state.seed,state.sect.v2_pve_settlement_receipts.size()]
+    var boss_party := [{"disciple_id":str(first_id),"party_id":"p0_ui_boss_claim",
+        "role":"frontline","position":Vector2(8.0,8.0),"realm":1,"floor":1,
+        "body_realm":1,"body_floor":1}]
+    var boss_session := HuntingPveRunV2.new()
+    var boss_started := boss_session.begin(state,"thanh_truc_lam",boss_result_id,
+        902106,boss_party,BOSS_ID,PREVIEW)
+    if not _check(bool(boss_started.get("ok",false)),
+            "could not create isolated terminal Boss UI fixture: " + str(boss_started)):
         return
+    var fixture_boss_found := false
+    for raw_actor_id in boss_session.battle.actors.keys():
+        var actor: Dictionary = boss_session.battle.actors[raw_actor_id]
+        if str(actor.get("side","")) == "monster":
+            actor["hp"] = 0.0
+            fixture_boss_found = fixture_boss_found or str(actor.get("v63_boss_id","")) == BOSS_ID
+    boss_session.battle.active = false
+    boss_session.battle.outcome = "win"
+    if not _check(fixture_boss_found,"isolated Boss fixture is missing the authored encounter actor"):
+        return
+    var terminal_checkpoint := boss_session._persist_live_state()
+    if not _check(bool(terminal_checkpoint.get("ok",false)),
+            "terminal Boss snapshot did not persist: " + str(terminal_checkpoint)):
+        return
+    var terminal_settlement := boss_session._settle_terminal()
+    if not _check(bool(terminal_settlement.get("ok",false)),
+            "canonical Boss terminal settlement failed: " + str(terminal_settlement)):
+        return
+    _freeze_test_clock(state)
+    var terminal_save: Dictionary = await ui.call("_save_runtime_async_barrier")
+    if not _check(bool(terminal_save.get("ok",false)),
+            "canonical Boss terminal receipt did not reach SaveService: " + str(terminal_save)):
+        return
+    ui.set("active_hunt_mode","v63_boss")
+    ui.set("multicamp_encounter_id",boss_result_id)
+    ui.call("_refresh_v63_boss_panel")
+    if not _check(boss_claim.visible and not boss_claim.disabled,
+            "saved Boss win did not expose the enabled real claim control; receipt="
+            + JSON.stringify(state.sect.v2_pve_settlement_receipts.get(boss_result_id,{}))
+            + " active=" + HuntingPveRunV2.active_single_encounter_id(state)
+            + " write_ready=" + str(ui.call("_runtime_ui_write_ready"))):
+        return
+    _freeze_test_clock(state)
+    await ui.call("_claim_v63_boss_rewards")
+    var claimed_boss_receipt: Dictionary = state.sect.v2_pve_settlement_receipts.get(boss_result_id,{})
+    var claimed_boss_items: Dictionary = claimed_boss_receipt.get("items",{})
+    if not _check(state.sect.v2_pve_reward_claims.has(boss_result_id)
+            and bool(claimed_boss_receipt.get("reward_claimed",false))
+            and str(claimed_boss_receipt.get("v63_boss_id","")) == BOSS_ID
+            and not claimed_boss_items.is_empty()
+            and not state.sect.v2_pve_active_runs.has(boss_result_id)
+            and not boss_claim.visible,
+            "real UI Boss claim did not settle items, receipt, active snapshot and button together"):
+        return
+    var loaded_boss_state: SimulationState = SaveService.new().load_from_path(qa_path)
+    if not _check(loaded_boss_state != null
+            and loaded_boss_state.sect.v2_pve_reward_claims.has(boss_result_id),
+            "real UI Boss claim did not survive SaveService cold reload"):
+        return
+    state = loaded_boss_state
     ui.set("state",state)
     ui.set("active_hunt_mode","v63_boss")
     ui.set("multicamp_encounter_id","")
