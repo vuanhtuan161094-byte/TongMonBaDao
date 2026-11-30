@@ -1,5 +1,12 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — Lean CI V2 and receipt-bound PvE cue — 2026-11-30
+
+- PR live HEAD at intake was `f925fd252fd6364998d1355ae6f6bde85a5426ee`. It had gained a second `push` workflow (`game-production-toolchain.yml`) after the earlier Lean CI audit. Commit `84e6a82b` removes that trigger, preserves the toolchain workflow as manual, serializes manual runs without cancelling active evidence, and adds `tools/qa/check_lean_workflow_triggers.py` to the sole automatic smoke. Commit `f34315e9` updates the live PvE capture runner and saves its native frames/report.
+- Re-audited all 175 workflow files: only `.github/workflows/ci-smoke.yml` has an automatic trigger; all 175 expose `workflow_dispatch` or `workflow_call`. The guard prints `LEAN_CI PASS workflows=175 automatic=ci-smoke.yml dispatch_or_call=175`; changed YAML parsed with PyYAML and `git diff --check` passed. The smoke remains deployment-branch scoped and cancels only superseded smoke runs. No workflow was canceled; the accidental toolchain run completed successfully before the fix. The next smoke is pending the checkpoint push.
+- The actual Godot 4.7.2 X11/Mesa New Game capture on runtime source `967c750f` shows six real party members, saved `hoa_cau`, one actual cast receipt matched to one live P2 renderer cue, 154 unique positive-hit receipts (69 hunter hits), and no forced damage or gate. Frames and JSON: `outputs/onegame_pve_runtime_20261130/lean_ci_v2/967c750f/`. This is technical cue evidence; the image is not owner art approval, and VFX visual review remains open.
+- Push the two code commits and this checkpoint as one fast-forward after confirming the remote HEAD is still `f925fd25`; then inspect the one automatic smoke and continue the next unfinished player-facing game batch. V6.3 remains OFF, public PvE remains HOLD, and whole-game completion is still incomplete. Keep unrelated dirty work in the original workspace untouched.
+
 ## Latest checkpoint — Lean CI and PvE HUD feedback — 2026-11-30
 
 - Lean CI on PR #72 remains at 174 workflow files with `push=1`, `workflow_dispatch=174`, `workflow_call=1`; deep tests, Save-integrity, VFX/native capture, and release gates remain callable; Web publication is manual. The tmb-luna-final skill and `docs/operations/luna/final/PLAYBOOK.md` preserve this policy. The previous HEAD smoke #46385868002 on `6dcbff1b` **SUCCESS**. The branch had no stale queued or in-progress runs to cancel; no evidence or other-branch workflow was canceled.
