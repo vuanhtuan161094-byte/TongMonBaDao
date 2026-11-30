@@ -103,6 +103,9 @@ func advance(delta: float) -> void:
         if hit_faded or stale_released_miss or stale_windup:
             _cues.erase(key)
 
+func active_count() -> int:
+    return _cues.size()
+
 func render_cues(positions: Dictionary,projection: Callable) -> Array[Dictionary]:
     var result: Array[Dictionary] = []
     for value in _cues.values():
