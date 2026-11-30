@@ -1,5 +1,13 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — PvE skill readiness and school-screen polish — 2026-11-30
+
+- Code `2bc0ae79` consolidates the live legacy-skill/PvE support boundary in `CombatSkillSystem`, and the loadout builder, battle runner and player screen now read the same effect capability. The school screen separates seven effects used in ordinary hunting from two learnable effects that are not yet used there, and displays each skill's translated style, element, reach, cooldown and effect. It also wraps the branch-choice guidance inside its panel. Combat values, learning gates and Save behavior are unchanged.
+- Official local Godot 4.7.2 checks **PASS**: `aschar_game_school_selection_test.gd` on the final tree (headless and X11); `p2_5_combat_skill_test.gd`, `dv2_02_five_level_pve_test.gd`, and `b3_main_hunt_integration_test.gd` on the same shared combat code before the final branch-hint-only layout adjustment. The tests cover school/skill Save, realtime P2.5, five PvE difficulties, genuine hunt loot, Injury120 recovery and redeployment.
+- Reviewed the actual Godot 1280×720 X11/Mesa capture `/tmp/tmb-current-gui/school-p2-1280x720.png`; branch guidance fits and P2 supported/deferred skills are visually distinct. This virtual Linux render is not Windows/Android or owner approval. V6.3 remains OFF and public PvE remains HOLD.
+- This checkpoint is committed locally after remote `dcdf7b2d`; the exact-HEAD smoke for `dcdf7b2d` [#46365337860](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/46365337860) **PASS**. Push `2bc0ae79` with this checkpoint as one batch; the single automatic smoke will validate it.
+- Continue the next authorized player journey after pushing. This UI improvement does not complete the game or close the PvE release gates.
+
 ## Latest checkpoint — Boss terminal settlement and player-facing result — 2026-11-30
 
 - Code `a5f41d78`, `103cff34`, `0b7ce468`, `0bb79006`, and follow-up `efb14e5f` are pushed to the existing PR #72 branch; test checkpoint `759913ef` plus follow-ups cover the actual claim and history flow. Single-encounter victory claim writes exact granted items, `reward_claimed`, claim tick, and authored Boss ID into the existing settlement receipt. The player panel reclaims only through existing `HuntingMapV2.claim_reward`, recovers latest results after cold reload, and can identify older receipts from their encounter key. The PvE picker provides a history button even while Boss start remains OFF.
