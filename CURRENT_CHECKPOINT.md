@@ -1,5 +1,11 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — live PvE roster selection — 2026-11-30
+
+- Code `af9c8ef8b437da96b942bb467c75fc49f39d0fe4` connects a player's combat roster row to the same living disciple selection used by existing P0 map commands. The world view publishes selection/redraw and enables its existing AUTO/HOLD controls; the guard limits this to enabled world-mode hunts. No command is issued by selecting a row, and no Combat V2, SaveService, reward, or gate authority changed.
+- Focused `pve_p0_ui_player_entry_test.gd` **PASS 87 checks**; `onegame_pve_movie_capture.gd --check-only` and `tools/qa/check_lean_workflow_triggers.py` **PASS** (`175` workflows, only `ci-smoke.yml` automatic). The capture report at `outputs/onegame_pve_runtime_20261130/combat_command_selection_af9c8ef8/` records six real disciples, one saved Hỏa Cầu cast receipt matched to a live P2 cue, 155 positive-hit receipts (71 hunter hits), and `combat_command_selection_synced=true`; no forced damage/gates. The 1280×720 frame shows the selected roster row and enabled map orders. Linux virtual-display evidence is not owner art approval or physical-device acceptance.
+- Smoke #46395452469 on parent `4ce3b25c` **SUCCESS**; current branch run list has no queued/in-progress jobs, so there were no stale runs to cancel. Verify PR #72 still points to `4ce3b25c`, then push this code/evidence batch once and inspect its single smoke. Keep V6.3 OFF, public PvE HOLD, and whole-game completion open; continue the next unfinished product slice after checkpointing.
+
 ## Latest checkpoint — PvE hit feedback readability — 2026-11-30
 
 - Local presentation commits `05c4e171`, `1e14cfff`, and `cde8b7f9` revise only `_draw_pve_damage_feedback()` in `godot/src/presentation/p3/sect_isometric_world_v1.gd`: newest real hits get first placement, screen-space label bounds avoid other labels, live actor/nameplate/HP regions are reserved, and labels use a shorter upward float. Damage, targeting, Combat V2 events, reward receipts, SaveService, and feature gates are unchanged.

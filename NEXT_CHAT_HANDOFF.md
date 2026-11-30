@@ -1,5 +1,9 @@
 ## NEXT HANDOFF — Continue, do not stop at a batch — 2026-11-30
 
+- Latest local PvE command-selection code: `af9c8ef8b437da96b942bb467c75fc49f39d0fe4`; roster row selection now selects that living disciple for the existing P0 map commands without issuing an order. Focused UI test **PASS 87**. Exact-SHA Godot 4.7.2 runtime evidence: `outputs/onegame_pve_runtime_20261130/combat_command_selection_af9c8ef8/` (6 disciples, saved Hỏa Cầu, receipt-matched live P2 cue, 155 positive-hit receipts; no forced damage/gates). Linux virtual display is not physical-device or owner-art acceptance.
+- Lean CI guard **PASS** across 175 workflow files, only `ci-smoke.yml` automatic. Smoke #46395452469 for parent `4ce3b25c` **SUCCESS**; no queued/running branch workflows remain to cancel. Verify remote HEAD before one push containing this code and its evidence/checkpoint, then inspect that single smoke.
+- Continue the whole-game work after this checkpoint. Keep V6.3 OFF, public PvE HOLD, no merge to main, and no gameplay-authority/SaveService changes. Whole-game completion is open.
+
 - New local PVE UI batch: code commits `05c4e171`, `1e14cfff`, `cde8b7f9` reserve actor/nameplate space and spread real damage labels; no combat/Save/gate changes. Exact Godot 4.7.2 capture/report at `outputs/onegame_pve_runtime_20261130/combat_feedback_cde8b7f9/`; six-person New Game, Hỏa Cầu saved, receipt-matched cue, 149 hit receipts, no injected damage/gates. Screenshot visually checked; owner art and physical QA remain pending.
 - Smoke #46393044008 for Lean CI code HEAD `1c45e60e` **SUCCESS**. Confirm GitHub HEAD is still `1c45e60e`, then fast-forward the three PVE code commits plus evidence/checkpoint as one push. The push will trigger only `ci-smoke.yml`.
 - Continue another unfinished player-facing gameplay slice after this checkpoint. Keep V6.3 OFF, PvE HOLD, no merge to main, and no SaveService/Combat V2 authority changes. Whole game remains incomplete.
