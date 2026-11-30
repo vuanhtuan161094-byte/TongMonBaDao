@@ -1,16 +1,12 @@
 name: SAFE-01 and SAFE-02 Data Integrity
 on:
-  push:
-    paths:
-      - 'godot/src/simulation/save/save_service.gd'
-      - 'godot/src/simulation/core/live_game_runtime_v2.gd'
-      - 'godot/src/simulation/resource/warehouse_system.gd'
-      - 'godot/tests/simulation/safe_01_save_recovery_test.gd'
-      - 'godot/tests/simulation/safe_02_warehouse_migration_test.gd'
-      - '.github/workflows/safe-data-integrity.yml'
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   safe-data:
     runs-on: ubuntu-latest

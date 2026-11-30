@@ -2,40 +2,12 @@ name: Poison V4 Official Godot Combat Evidence
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - integration/pve-p0-playable-ui-20261103
-    paths:
-      - '.github/workflows/poison-v4-godot-evidence.yml'
-      - 'godot/labs/combat_lab/combat_lab_poison_v4_layers.gd'
-      - 'godot/labs/combat_lab/combat_lab_poison_skill_art_brief.gd'
-      - 'godot/labs/combat_lab/combat_lab_vfx_progression.gd'
-      - 'godot/labs/combat_lab/combat_lab_v4_spell_spark.gd'
-      - 'godot/tests/labs/combat_lab/poison_v4_growth_reaction_test.gd'
-      - 'godot/tests/labs/combat_lab/combat_lab_v2_visual_test.gd'
-      - 'godot/tests/labs/combat_lab/combat_lab_focused_test.gd'
-      - 'godot/src/presentation/p3/pve_jx_continuous_world_view_v1.gd'
-      - 'godot/src/presentation/p3/sect_isometric_world_v1.gd'
-      - 'godot/tests/presentation/pve_vfx08_hurt_reaction_test.gd'
-      - 'godot/labs/combat_lab/combat_lab_arena.gd'
-      - 'godot/labs/combat_lab/combat_lab_roster_adapter.gd'
-      - 'godot/tests/labs/combat_lab/poison_v4_aim_range_contract_test.gd'
-      - 'godot/tests/labs/combat_lab/v63_human_range_role_test.gd'
-      - 'godot/data/combat/v63_human_combat_catalog.json'
-      - 'godot/src/simulation/combat/map_battle_v2.gd'
-      - 'godot/src/simulation/combat/v63_human_skill_combat_system.gd'
-      - 'godot/tests/labs/combat_lab/poison_v4_max_range_hold_test.gd'
-      - 'godot/tests/labs/combat_lab/poison_v4_cinematic_contract_test.gd'
-      - 'godot/labs/combat_lab/combat_lab.gd'
-      - 'godot/tests/labs/combat_lab/poison_v4_lab_status_test.gd'
-      - 'godot/tests/labs/combat_lab/poison_v4_swarm_aoe_contract_test.gd'
-      - 'godot/labs/combat_lab/combat_lab_vfx_v2.gd'
-      - 'godot/tests/labs/combat_lab/poison_v4_render_contract_test.gd'
-      - 'godot/tests/labs/combat_lab/poison_v4_video_capture.gd'
-      - 'godot/labs/combat_lab/assets/poison_vfx/poison_vfx_manifest.json'
-
 permissions:
   contents: read
+
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
 
 jobs:
   poison-v4-official:

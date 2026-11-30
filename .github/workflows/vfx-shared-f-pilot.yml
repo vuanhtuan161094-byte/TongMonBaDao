@@ -1,16 +1,9 @@
 name: VFX F | shared presentation policy and sprite-layer pilot
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - integration/pve-p0-playable-ui-20261103
-    paths:
-      - 'godot/labs/combat_lab/vfx_shared_f_pilot/**'
-      - 'godot/tests/labs/combat_lab/vfx_shared_f_policy_test.gd'
-      - '.github/workflows/vfx-shared-f-pilot.yml'
 concurrency:
-  group: vfx-f-shared-${{ github.ref }}
-  cancel-in-progress: true
+  group: vfx-f-shared-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:

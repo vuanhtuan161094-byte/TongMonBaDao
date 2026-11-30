@@ -1,15 +1,12 @@
 name: VFX-FIST-04 Loi Dinh Chan Quyen (Fire shockwave) native Godot 4.7.2
 on:
   workflow_dispatch:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - '.github/workflows/vfx-fist-04-loi-dinh-chan-quyen.yml'
-      - 'godot/labs/combat_lab/fist04/**'
-      - 'tools/vfx/generate_fist04_lei_dinh_v1.py'
-      - 'godot/tests/labs/combat_lab/vfx_fist04_contract_test.gd'
 permissions:
   contents: read
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   native-godot-film:
     runs-on: ubuntu-latest

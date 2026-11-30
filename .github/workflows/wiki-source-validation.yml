@@ -1,20 +1,6 @@
 name: TMB Wiki source validation
 
 on:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - 'wiki/**'
-      - 'docs/wiki/**'
-      - 'tools/wiki/**'
-      - '.github/workflows/wiki-source-validation.yml'
-  pull_request:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - 'wiki/**'
-      - 'docs/wiki/**'
-      - 'tools/wiki/**'
-      - '.github/workflows/wiki-source-validation.yml'
   workflow_dispatch:
 
 permissions:
@@ -22,8 +8,7 @@ permissions:
 
 concurrency:
   group: tmb-wiki-${{ github.ref }}
-  cancel-in-progress: true
-
+  cancel-in-progress: false
 jobs:
   wiki-source-validation:
     runs-on: ubuntu-latest

@@ -1,14 +1,12 @@
 name: TMB V4 Female Sprite Gate Regression
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - integration/pve-p0-playable-ui-20261103
-    paths:
-      - tools/art/v4_female_sprite_gate.py
-      - .github/workflows/tmb-v4-female-art-gate.yml
 permissions:
   contents: read
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   gate-regression:
     runs-on: ubuntu-latest

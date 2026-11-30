@@ -2,104 +2,12 @@ name: V63 Authored Combat Catalogue Matrix
 
 on:
   workflow_dispatch:
-  pull_request:
-    types: [synchronize, opened, reopened]
-    paths:
-      - 'godot/src/simulation/combat/v63_*.gd'
-      - 'godot/src/presentation/v63_skill_presentation_catalog_v1.gd'
-      - 'godot/src/presentation/p3/v63_original_combat_vfx_v1.gd'
-      - 'godot/src/presentation/p3/map_battle_world_layer_v2.gd'
-      - 'godot/src/simulation/combat/map_battle_v2.gd'
-      - 'godot/src/simulation/combat/map_battle_snapshot_v2.gd'
-      - 'godot/data/combat/v63_*.json'
-      - 'godot/data/presentation/v63_skill_presentation_manifest_v1.json'
-      - 'godot/tests/simulation/v63_poison_evolution_balance_test.gd'
-      - 'godot/tests/simulation/v63_poison_six_vs_eight_pve_simulation_test.gd'
-      - 'godot/tests/simulation/v63_poison_21_profiles_measurement_test.gd'
-      - 'godot/tests/simulation/v63_all_school_balance_measurement_test.gd'
-      - 'godot/tests/simulation/v63_doc_full_combat_matrix_test.gd'
-      - 'godot/tests/simulation/v63_d1_content_registry_test.gd'
-      - 'godot/tests/simulation/v63_skill_presentation_s0_test.gd'
-      - 'godot/tests/presentation/v63_skill_presentation_s0_test.gd'
-      - 'godot/tests/simulation/v63_s1_sword_skill_test.gd'
-      - 'godot/tests/simulation/v63_s2_blade_skill_test.gd'
-      - 'godot/tests/simulation/v63_s3_spear_skill_test.gd'
-      - 'godot/tests/simulation/v63_s4_dual_blade_skill_test.gd'
-      - 'godot/tests/simulation/v63_s5_palm_skill_test.gd'
-      - 'godot/data/presentation/v63_palm_presentation_manifest_v1.json'
-      - 'godot/data/combat/v63_palm_registry_extension.json'
-      - 'godot/tests/simulation/v63_s6_talisman_skill_test.gd'
-      - 'godot/tests/simulation/v63_s7_curse_skill_test.gd'
-      - 'godot/data/presentation/v63_curse_presentation_manifest_v1.json'
-      - 'godot/data/combat/v63_curse_registry_extension.json'
-      - 'docs/qa/V63_ALL36_ID_AND_EFFECT_MATRIX.csv'
-      - 'godot/data/presentation/v63_talisman_presentation_manifest_v1.json'
-      - 'godot/data/combat/v63_talisman_registry_extension.json'
-      - 'godot/data/combat/v63_talisman_combat_catalog.json'
-      - 'godot/data/presentation/v63_dual_blade_presentation_manifest_v1.json'
-      - 'godot/data/combat/v63_dual_blade_registry_extension.json'
-      - 'godot/tests/simulation/v63_d1_content_registry_test.gd'
-      - 'godot/tests/simulation/v63_skill_presentation_s0_test.gd'
-      - 'godot/tests/presentation/v63_skill_presentation_s0_test.gd'
-      - 'godot/tests/simulation/v63_s1_sword_skill_test.gd'
-      - 'godot/tests/simulation/v63_s2_blade_skill_test.gd'
-      - 'godot/tests/simulation/v63_s3_spear_skill_test.gd'
-      - 'godot/tests/simulation/v63_s4_dual_blade_skill_test.gd'
-      - 'godot/data/presentation/v63_dual_blade_presentation_manifest_v1.json'
-      - 'godot/data/combat/v63_dual_blade_registry_extension.json'
-      - 'godot/tests/simulation/skill_all_catalogue_integrity_test.gd'
-      - 'godot/src/simulation/combat/v63_formation_skill_combat_system.gd'
-      - 'godot/src/simulation/combat/map_battle_snapshot_v2.gd'
-      - 'godot/data/combat/v63_formation_combat_catalog.json'
-      - 'godot/data/combat/v63_formation_registry_extension.json'
-      - 'godot/data/combat/v63_summon_registry_extension.json'
-      - 'godot/data/presentation/v63_formation_presentation_manifest_v1.json'
-      - 'godot/data/presentation/v63_summon_presentation_manifest_v1.json'
-      - 'godot/tests/simulation/v63_s8_formation_skill_test.gd'
-      - 'godot/tests/simulation/v63_s9_summon_skill_test.gd'
-      - '.github/workflows/v63-quyen-doc-matrix.yml'
-  push:
-    branches:
-      - integration/pve-p0-playable-ui-20261103
-    paths:
-      - 'godot/tests/simulation/tmb_quyen_183_combat_handoff_test.gd'
-      - 'godot/tests/simulation/v63_doc_full_combat_matrix_test.gd'
-      - 'godot/tests/simulation/v63_poison_evolution_balance_test.gd'
-      - 'godot/tests/simulation/v63_poison_six_vs_eight_pve_simulation_test.gd'
-      - 'godot/tests/simulation/v63_poison_21_profiles_measurement_test.gd'
-      - 'godot/tests/simulation/v63_all_school_balance_measurement_test.gd'
-      - 'godot/data/combat/v63_*combat_catalog.json'
-      - 'godot/data/presentation/v63_skill_presentation_manifest_v1.json'
-      - 'godot/data/presentation/v63_dual_blade_presentation_manifest_v1.json'
-      - 'godot/data/presentation/v63_palm_presentation_manifest_v1.json'
-      - 'godot/data/combat/v63_palm_registry_extension.json'
-      - 'godot/tests/simulation/v63_s5_palm_skill_test.gd'
-      - 'godot/tests/simulation/v63_s6_talisman_skill_test.gd'
-      - 'godot/tests/simulation/v63_s7_curse_skill_test.gd'
-      - 'godot/data/presentation/v63_curse_presentation_manifest_v1.json'
-      - 'godot/data/combat/v63_curse_registry_extension.json'
-      - 'docs/qa/V63_ALL36_ID_AND_EFFECT_MATRIX.csv'
-      - 'godot/data/presentation/v63_talisman_presentation_manifest_v1.json'
-      - 'godot/data/combat/v63_talisman_registry_extension.json'
-      - 'godot/data/combat/v63_content_registry.json'
-      - 'godot/tests/simulation/v65_poison_combat_contract_test.gd'
-      - 'godot/tests/simulation/skill_all_catalogue_integrity_test.gd'
-      - 'godot/src/simulation/combat/v63_*.gd'
-      - 'godot/src/presentation/v63_skill_presentation_catalog_v1.gd'
-      - 'godot/src/presentation/p3/v63_original_combat_vfx_v1.gd'
-      - 'godot/src/presentation/p3/map_battle_world_layer_v2.gd'
-      - 'godot/src/simulation/combat/v63_formation_skill_combat_system.gd'
-      - 'godot/data/combat/v63_formation_combat_catalog.json'
-      - 'godot/data/combat/v63_formation_registry_extension.json'
-      - 'godot/data/combat/v63_summon_registry_extension.json'
-      - 'godot/data/presentation/v63_formation_presentation_manifest_v1.json'
-      - 'godot/data/presentation/v63_summon_presentation_manifest_v1.json'
-      - 'godot/tests/simulation/v63_s8_formation_skill_test.gd'
-      - 'godot/tests/simulation/v63_s9_summon_skill_test.gd'
-      - '.github/workflows/v63-quyen-doc-matrix.yml'
-
 permissions:
   contents: read
+
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   matrix:

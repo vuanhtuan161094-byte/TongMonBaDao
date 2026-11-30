@@ -2,30 +2,12 @@ name: Poison V3 Godot Combat Video Evidence
 
 on:
   workflow_dispatch:
-  pull_request:
-    types: [opened, reopened, synchronize]
-    branches:
-      - integration/tri-facility-a-b-playable-20261102
-    paths:
-      - 'godot/tests/labs/combat_lab/poison_v3_video_capture.gd'
-      - 'tools/windows/qa/Test-PoisonLabHashCompatibility.ps1'
-      - 'tools/windows/run/OPEN_POISON_LAB.ps1'
-      - '.github/workflows/poison-v3-video.yml'
-      - 'tools/qa/run_godot_strict.sh'
-      - 'godot/src/simulation/building/production_source_options_v1.gd'
-  push:
-    branches:
-      - integration/pve-p0-playable-ui-20261103
-    paths:
-      - 'godot/tests/labs/combat_lab/poison_v3_video_capture.gd'
-      - 'tools/windows/qa/Test-PoisonLabHashCompatibility.ps1'
-      - 'tools/windows/run/OPEN_POISON_LAB.ps1'
-      - '.github/workflows/poison-v3-video.yml'
-      - 'tools/qa/run_godot_strict.sh'
-      - 'godot/src/simulation/building/production_source_options_v1.gd'
-
 permissions:
   contents: read
+
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
 
 jobs:
   capture:

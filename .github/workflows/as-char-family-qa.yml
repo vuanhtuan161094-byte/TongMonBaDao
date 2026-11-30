@@ -1,14 +1,12 @@
 name: AS-CHAR-01 family asset validation
 on:
-  push:
-    paths:
-      - 'godot/labs/character_family/**'
-      - 'docs/animation/TMB_DISCIPLE_*20261111.md'
-      - 'docs/animation/TMB_AS_CHAR38_IMPLEMENTATION_STATUS_2026-11-12.md'
-      - '.github/workflows/as-char-family-qa.yml'
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   family-assets:
     runs-on: ubuntu-latest

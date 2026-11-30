@@ -1,17 +1,12 @@
 name: VFX-FIST-14 Liep Huyet Truy Da R2 original talon V4 native
 on:
   workflow_dispatch:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - '.github/workflows/vfx-fist14-liep-huyet-truy-da.yml'
-      - 'godot/labs/combat_lab/fist14/**'
-      - 'godot/tests/labs/combat_lab/vfx_fist14_contract_test.gd'
-      - 'tools/vfx/generate_fist14_liep_huyet_truy_da.py'
-      - 'tools/qa/check_fist14_native_visibility.py'
-      - 'docs/operations/vfx_packets/FIST14_R1_LIEP_HUYET_TRUY_DA_V4.json'
 permissions:
   contents: read
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   godot-v4:
     runs-on: ubuntu-latest

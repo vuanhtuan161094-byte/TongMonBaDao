@@ -3,38 +3,12 @@ name: P3 O2 Recruitment Map
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'godot/data/presentation/map25_source_a_verified.json'
-      - 'godot/data/presentation/tri_facility_source_a_manifest.json'
-      - 'godot/art/source_a_env02a/pv01_assets/**'
-      - 'godot/src/presentation/p3/sect_isometric_world_v1.gd'
-      - 'godot/tests/presentation/sect_map25_verified_art_gate_test.gd'
-      - 'godot/src/presentation/p3/sect_map_presentation.gd'
-      - 'godot/src/presentation/p3_1_landscape_sect.gd'
-      - 'godot/src/presentation/p3_2_landscape_sect.gd'
-      - 'godot/src/presentation/p3/sect_isometric_world_v1.gd'
-      - 'godot/src/simulation/governance/sect_residence_site_v1.gd'
-      - 'godot/tests/presentation/p3_o2_recruitment_map_test.gd'
-      - 'godot/tests/presentation/p3_6a_playable_slice_test.gd'
-      - 'godot/tests/presentation/tri_facility_b1_live_integration_test.gd'
-      - 'godot/tests/presentation/tri_facility_recruited_hs09_flow_test.gd'
-      - 'godot/tests/presentation/tri_facility_recruited_hs09_reload_verify.gd'
-      - 'godot/tests/presentation/tri_facility_map_construction_live_test.gd'
-      - 'godot/tests/presentation/tri_facility_map_construction_reload_verify.gd'
-      - 'godot/tests/presentation/tri_facility_b1_live_reload_verify.gd'
-      - 'godot/tests/presentation/tri_facility_b1_live_capture.gd'
-      - 'godot/src/presentation/uiux/**'
-      - 'godot/art/uiux/**'
-      - 'godot/tests/presentation/tri_facility_b1_art_v2_test.gd'
-      - '.github/workflows/p3-o2-recruitment-map.yml'
-
-      - 'godot/tests/presentation/p3_o6_m1_release_rehearsal_test.gd'
-      - 'godot/tests/presentation/gp_01_v2_mine_vertical_slice_test.gd'
-      - 'godot/tests/presentation/gp_02a_v2_cultivation_panel_test.gd'
-      - 'godot/tests/presentation/p3_o5_real_consumption_loop_test.gd'
 permissions:
   contents: read
+
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   p3-o2-focused:

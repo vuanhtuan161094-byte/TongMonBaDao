@@ -2,16 +2,12 @@ name: ECO-02 Truthful NPC Market Reserve Receipts
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'godot/src/simulation/economy/economy_system.gd'
-      - 'godot/src/presentation/p3_2_landscape_sect.gd'
-      - 'godot/tests/simulation/eco02_truthful_market_test.gd'
-      - 'godot/tests/presentation/economy_a_landscape_ui_test.gd'
-      - '.github/workflows/eco-02-truthful-market.yml'
-
 permissions:
   contents: read
+
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   eco01:

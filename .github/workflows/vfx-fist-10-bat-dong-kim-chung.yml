@@ -1,18 +1,12 @@
 name: VFX-FIST-10 Bat Dong Kim Chung Godot V4 exact-SHA
 on:
   workflow_dispatch:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - '.github/workflows/vfx-fist-10-bat-dong-kim-chung.yml'
-      - 'godot/labs/combat_lab/fist10/**'
-      - 'tools/vfx/generate_fist10_bat_dong_kim_chung.py'
-      - 'godot/labs/combat_lab/fist10/assets/source/**'
-      - 'godot/tests/labs/combat_lab/vfx_fist10_contract_test.gd'
-      - 'docs/operations/vfx_packets/FIST10_R1_BAT_DONG_KIM_CHUNG_V4.json'
-      - 'tools/qa/validate_vfx_v4_packet.py'
 permissions:
   contents: read
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   native-guard-v4:
     runs-on: ubuntu-latest

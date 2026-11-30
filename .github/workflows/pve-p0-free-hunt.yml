@@ -2,59 +2,12 @@ name: PVE-P0 Free Hunt Focused Godot 4.7.2
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - integration/pve-p0-playable-ui-20261103
-    paths:
-      - 'godot/src/simulation/combat/**'
-      - 'godot/src/simulation/core/simulation_runtime_clock_v2.gd'
-      - 'godot/src/presentation/p3/pve_sect_world_view_v1.gd'
-      - 'godot/src/presentation/p3/sect_isometric_world_v1.gd'
-      - 'godot/src/presentation/p3/pve_aschar_frame_renderer_v1.gd'
-      - 'godot/src/presentation/p3/pve_v8_blade_vfx.gd'
-      - 'godot/assets/p3/vfx/blade_v8/**'
-      - 'godot/tests/presentation/v8_pve_blade_vfx_test.gd'
-      - 'godot/src/presentation/p3/pve_a3_sword_vfx.gd'
-      - 'godot/tests/presentation/a3_pve_sword_vfx_test.gd'
-      - 'godot/assets/p3/vfx/a3_sword_batch6/**'
-      - 'godot/tests/presentation/aschar_pve_renderer_test.gd'
-      - 'godot/tests/presentation/aschar_pve_cold_save_reload_test.gd'
-      - 'godot/tests/presentation/aschar_game_school_selection_test.gd'
-      # Recruiting into the same canonical One Game state affects PvE
-      # population, map presentation and cold Save/Reload identity.
-      - 'godot/tests/presentation/tri_facility_recruited_hs09_flow_test.gd'
-      - 'godot/tests/presentation/tri_facility_recruited_hs09_reload_verify.gd'
-      - 'godot/src/presentation/p3_2_landscape_sect.gd'
-      - 'godot/tests/presentation/pve_p0_ui_player_entry_test.gd'
-      - 'godot/tests/presentation/pve_aux02_world_input_contract_test.gd'
-      - 'godot/tests/presentation/p3_2_live_modular_map_test.gd'
-      - 'godot/tests/simulation/pve_p0_*'
-      - 'godot/tests/simulation/pve_r12_balance_contract_test.gd'
-      - 'godot/tests/simulation/pve_r12_live_reward_save_test.gd'
-      - 'godot/tests/simulation/pve_map02_cluster_capacity_test.gd'
-      - 'godot/tests/simulation/pve_care02_fallback_combat_test.gd'
-      - 'godot/tests/simulation/pve_care03_combat_pill_save_test.gd'
-      - 'godot/tests/presentation/pve_care03_injury_clinic_ui_test.gd'
-      - 'godot/src/simulation/cultivation/b3_pill_satiety_v1.gd'
-      - 'godot/src/simulation/building/medicine_allocation_v2.gd'
-      - 'godot/src/simulation/combat/combat_system.gd'
-      - 'godot/src/simulation/combat/b3_hunt_world.gd'
-      - 'godot/tests/simulation/b3_care_pills_autohunt_test.gd'
-      - 'godot/tests/simulation/b3_fasttrack_hunt_test.gd'
-      - 'godot/src/simulation/core/simulation_scheduler.gd'
-      - 'godot/tests/simulation/gp_02c1_injury_settlement_test.gd'
-      - 'tools/qa/validate_pve_bal01_recipes.py'
-      - 'docs/design/PVE_BAL01_119_RECIPES_CANDIDATE_20261110.json'
-      - 'godot/src/simulation/state/sect_state.gd'
-      - 'godot/src/simulation/economy/economy_system.gd'
-      - 'godot/tests/simulation/one_game_r3_continuous_save_test.gd'
-      - 'tools/windows/run/Start-TRI03Game.ps1'
-      - 'tools/windows/run/tri03_launcher_support.ps1'
-      - 'tools/windows/run/tri03_runtime_source_manifest.json'
-      - 'tools/windows/qa/Test-TRI03LauncherSafety.ps1'
-      - '.github/workflows/pve-p0-free-hunt.yml'
 permissions:
   contents: read
+
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   focused:

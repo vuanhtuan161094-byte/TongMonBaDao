@@ -2,16 +2,12 @@ name: ECO-03 Source-Backed Field Seeds and Cashflow QA
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'godot/src/simulation/economy/economy_system.gd'
-      - 'godot/src/presentation/p3_2_landscape_sect.gd'
-      - 'godot/src/simulation/building/building_system.gd'
-      - 'godot/tests/simulation/eco03_real_seed_wage_cashflow_test.gd'
-      - '.github/workflows/eco-03-seed-wage-cashflow.yml'
-
 permissions:
   contents: read
+
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   eco03:

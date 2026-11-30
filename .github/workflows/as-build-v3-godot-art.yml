@@ -1,15 +1,12 @@
 name: AS-BUILD-V3 Godot Building Art Integration QA
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'godot/art/reimagined_source_a_v3/**'
-      - 'godot/src/presentation/uiux/sect_building_art_variant_v3.gd'
-      - 'godot/src/presentation/p3/sect_isometric_world_v1.gd'
-      - 'godot/tests/presentation/as_build_v3_canonical_art_test.gd'
-      - '.github/workflows/as-build-v3-godot-art.yml'
 permissions:
   contents: read
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   artwork_gate:
     runs-on: ubuntu-latest

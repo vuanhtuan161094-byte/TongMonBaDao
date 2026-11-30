@@ -1,16 +1,12 @@
 name: VFX-FIST-05 V10 final grounded rubble native Godot 4.7.2
 on:
   workflow_dispatch:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - '.github/workflows/vfx-fist-05-dia-mach-lien-chan.yml'
-      - 'godot/labs/combat_lab/fist05/**'
-      - 'tools/vfx/generate_fist05_v3_optimized.py'
-      - 'godot/tests/labs/combat_lab/vfx_shared_load_benchmark.gd'
-      - 'godot/tests/labs/combat_lab/vfx_fist05_contract_test.gd'
 permissions:
   contents: read
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   native-godot-film:
     runs-on: ubuntu-latest

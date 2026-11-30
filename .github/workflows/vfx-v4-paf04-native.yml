@@ -1,19 +1,12 @@
 name: VFX V4 | PAF04 Ho Menh Luu Van translucent glass guard (Godot 4.7.2, NO GIF)
 on:
   workflow_dispatch:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - '.github/workflows/vfx-v4-paf04-native.yml'
-      - 'tools/vfx/paf04_glass_guard_assets.py'
-      - 'tools/vfx/paf04_r7_painterly_guard.py'
-      - 'tools/vfx/paf04_glass_guard_assets.py'
-      - 'docs/operations/vfx_packets/PAF04_V4_PREFLIGHT.json'
-      - 'godot/labs/combat_lab/talisman14/**'
-      - 'godot/tests/labs/combat_lab/vfx_paf04_contract_test.gd'
-      - 'tools/qa/validate_vfx_v4_packet.py'
 permissions:
   contents: read
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   paf04-native:
     runs-on: ubuntu-latest

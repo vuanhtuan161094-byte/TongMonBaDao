@@ -1,15 +1,12 @@
 name: VFX Blade batch actual native video
 on:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - 'godot/labs/combat_lab/blade04/**'
-      - 'godot/labs/combat_lab/blade_factory_v5/**'
-      - 'godot/labs/combat_lab/vfx_factory/**'
-      - '.github/workflows/vfx-blade-batch-native.yml'
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   capture:
     runs-on: ubuntu-latest

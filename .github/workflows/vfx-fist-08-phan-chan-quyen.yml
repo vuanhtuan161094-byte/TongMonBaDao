@@ -1,16 +1,12 @@
 name: VFX-FIST-08 R1 Phan Chan Quyen Production V4 three-stage moving GUARD
 on:
   workflow_dispatch:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - '.github/workflows/vfx-fist-08-phan-chan-quyen.yml'
-      - 'godot/labs/combat_lab/fist08/**'
-      - 'tools/vfx/generate_fist08_phan_chan_quyen.py'
-      - 'godot/tests/labs/combat_lab/vfx_fist08_contract_test.gd'
-      - 'docs/operations/vfx_packets/FIST08_R1_PHAN_CHAN_QUYEN_V4.json'
 permissions:
   contents: read
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   native-guard:
     runs-on: ubuntu-latest

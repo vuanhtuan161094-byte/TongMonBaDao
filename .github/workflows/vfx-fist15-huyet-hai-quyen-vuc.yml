@@ -1,17 +1,12 @@
 name: VFX-FIST-15 Huyet Hai Quyen Vuc R2 White-Core Qi V4 native
 on:
   workflow_dispatch:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - '.github/workflows/vfx-fist15-huyet-hai-quyen-vuc.yml'
-      - 'godot/labs/combat_lab/fist15/**'
-      - 'godot/tests/labs/combat_lab/vfx_fist15_contract_test.gd'
-      - 'tools/vfx/generate_fist15_huyet_hai_quyen_vuc.py'
-      - 'tools/qa/check_fist15_native_visibility.py'
-      - 'docs/operations/vfx_packets/FIST15_R1_HUYET_HAI_QUYEN_VUC_V4.json'
 permissions:
   contents: read
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   godot-v4:
     runs-on: ubuntu-latest

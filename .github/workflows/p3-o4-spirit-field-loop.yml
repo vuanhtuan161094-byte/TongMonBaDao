@@ -3,22 +3,12 @@ name: P3 O4 Real Spirit Field Loop
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'godot/src/presentation/p3/sect_map_presentation.gd'
-      - 'godot/src/presentation/p3_1_landscape_sect.gd'
-      - 'godot/src/presentation/p3_2_landscape_sect.gd'
-      - 'godot/src/simulation/workforce/workforce_system.gd'
-      - 'godot/src/simulation/core/simulation_scheduler.gd'
-      - 'godot/src/presentation/p3/sect_map_presentation.gd'
-      - 'godot/src/presentation/p3_1_landscape_sect.gd'
-      - 'godot/tests/presentation/p3_o4_spirit_field_loop_test.gd'
-      - 'godot/tests/presentation/p3_b_second_spirit_field_test.gd'
-      - '.github/workflows/p3-o4-spirit-field-loop.yml'
-
-      - 'godot/tests/presentation/p3_o6_m1_release_rehearsal_test.gd'
 permissions:
   contents: read
+
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   p3-o4-focused:

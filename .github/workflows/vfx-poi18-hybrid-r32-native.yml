@@ -1,18 +1,12 @@
 name: VFX POI18 R3.2 Hybrid - original jade gu cels and native Godot
 on:
   workflow_dispatch:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - 'tools/vfx/generate_poi18_hybrid_r32.py'
-      - 'godot/labs/combat_lab/poison18_phu_cot_co_tien_a/r32/*.gd'
-      - 'godot/labs/combat_lab/poison18_phu_cot_co_tien_a/r32/*.tscn'
-      - 'godot/tests/labs/combat_lab/vfx_poi18_hybrid_r32_contract_test.gd'
-      - 'docs/operations/vfx_packets/POI18_R32_V4_PREFLIGHT.json'
-      - 'docs/handoffs/VFX_POISON_CURRENT.md'
-      - '.github/workflows/vfx-poi18-hybrid-r32-native.yml'
 permissions:
   contents: write
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   poi18-native:
     runs-on: ubuntu-24.04

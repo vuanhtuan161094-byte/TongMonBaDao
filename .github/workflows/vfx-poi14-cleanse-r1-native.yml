@@ -1,17 +1,12 @@
 name: VFX POI14 R1 Single-target Cleanse - Godot native
 on:
   workflow_dispatch:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - 'tools/vfx/generate_poi14_cleanse_r1.py'
-      - 'godot/labs/combat_lab/poison14_cleanse/**'
-      - 'godot/tests/labs/combat_lab/vfx_poi14_cleanse_r1_contract_test.gd'
-      - 'docs/operations/vfx_packets/POI14_R1_V4_PREFLIGHT.json'
-      - 'docs/operations/VFX_POI14_NGHICH_DOC_PHAN_CHE_R1_20261117.md'
-      - '.github/workflows/vfx-poi14-cleanse-r1-native.yml'
 permissions:
   contents: write
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   poi14-native:
     runs-on: ubuntu-24.04

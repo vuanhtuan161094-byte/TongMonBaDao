@@ -1,13 +1,10 @@
 name: Sword02 R1E exact-source import (one-time)
 on:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - '.github/workflows/sword02-r1e-import.yml'
+  workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: sword02-r1e-exact-source-import
+  group: sword02-r1e-exact-source-import-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   import-exact-source:

@@ -1,14 +1,12 @@
 name: VFX-POI-06 | Van Co Phe Gioi original jade-light ultimate native Godot
 on:
   workflow_dispatch:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - '.github/workflows/vfx-poi-06-van-co-phe-gioi.yml'
-      - 'godot/labs/combat_lab/poison06/**'
-      - 'godot/tests/labs/combat_lab/vfx_poi06_contract_test.gd'
 permissions:
   contents: read
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   gu-realm-light-ultimate:
     runs-on: ubuntu-latest

@@ -1,0 +1,49 @@
+name: PR72 OneGame Smoke
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - integration/pve-p0-playable-ui-20261103
+    paths:
+      - 'godot/**'
+      - '!godot/tests/**'
+      - '!godot/outputs/**'
+      - '.github/workflows/**'
+      - 'tools/qa/run_godot_strict.sh'
+
+permissions:
+  contents: read
+
+# Only the deployment smoke may replace stale automated work. A newer push on
+# this branch supersedes the previous smoke; manual acceptance runs are kept.
+concurrency:
+  group: pr72-onegame-smoke-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GODOT_AUDIO_DRIVER: Dummy
+      XDG_DATA_HOME: ${{ runner.temp }}/godot-data
+      XDG_CONFIG_HOME: ${{ runner.temp }}/godot-config
+      XDG_CACHE_HOME: ${{ runner.temp }}/godot-cache
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Godot 4.7.2
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+          echo "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  $RUNNER_TEMP/godot.zip" | sha256sum --check --strict
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          sudo install -m 0755 "$RUNNER_TEMP/godot/Godot_v4.7.2-stable_linux.x86_64" /usr/local/bin/godot
+      - name: Strict project import and script scan
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash tools/qa/run_godot_strict.sh --headless --path godot --editor --quit
+      - name: Canonical save and warehouse smoke
+        run: godot --headless --path godot --script res://tests/simulation/safe_02_warehouse_migration_test.gd

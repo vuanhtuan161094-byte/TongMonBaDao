@@ -3,20 +3,13 @@ name: TRI03 Focused Residence Art + Recruit HS09 Save
 # Uses the identical official Godot setup as P3 O2. No extra game or art fork.
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - integration/pve-p0-playable-ui-20261103
-    paths:
-      - 'godot/tests/presentation/tri_facility_recruited_hs09_flow_test.gd'
-      - 'godot/tests/presentation/tri_facility_recruited_hs09_reload_verify.gd'
-      - 'godot/src/presentation/uiux/sect_facility_art_v2.gd'
-      - 'godot/src/presentation/p3/tmb_building_art_ab_v7.gd'
-      - 'godot/src/presentation/p3_2_landscape_sect.gd'
-      - 'godot/src/presentation/art05_onegame_cinematic_ui.gd'
-      - '.github/workflows/tri03-recruitment-save-focused.yml'
 permissions:
   contents: read
   issues: write # focused CI posts exact-SHA run receipt to existing Draft PR #72
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   tri03:
     name: TRI03 VIS11 pixel / Recruit HS09 / cold Save

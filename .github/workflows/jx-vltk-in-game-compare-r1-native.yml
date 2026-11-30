@@ -1,15 +1,12 @@
 name: JX VLTK existing-asset in-Godot comparison R1 (internal)
 on:
   workflow_dispatch:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - 'godot/labs/combat_lab/jx_reference_preview/r1/**'
-      - 'godot/tests/labs/combat_lab/jx_vltk_reference_preview_r1_contract_test.gd'
-      - 'docs/operations/JX_VLTK_VFX_IN_GAME_PREVIEW_R1_20261117.md'
-      - '.github/workflows/jx-vltk-in-game-compare-r1-native.yml'
 permissions:
   contents: read
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   in-game-compare:
     runs-on: ubuntu-24.04

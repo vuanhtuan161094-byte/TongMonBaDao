@@ -1,16 +1,12 @@
 name: VFX RESEARCH 02 | Flowing Sword Qi exact SHA Godot 4.7.2
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - integration/pve-p0-playable-ui-20261103
-    paths:
-      - '.github/workflows/vfx-research02-godot.yml'
-      - 'godot/labs/combat_lab/research02/*.gd'
-      - 'godot/labs/combat_lab/research02/*.tscn'
-      - 'godot/tests/labs/combat_lab/research02_contract_test.gd'
 permissions:
   contents: read
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   research02:
     runs-on: ubuntu-latest

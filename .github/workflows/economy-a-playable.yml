@@ -3,30 +3,12 @@ name: Economy-A Playable V2 Timers Ledger UI
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'godot/tests/simulation/economy_a_playable_test.gd'
-      - 'godot/tests/simulation/sx_w2_wage_arrears_save_test.gd'
-      - 'godot/tests/presentation/economy_a_landscape_ui_test.gd'
-      - 'godot/src/simulation/economy/economy_system.gd'
-      - '.github/workflows/economy-a-playable.yml'
-      - 'godot/src/simulation/state/disciple_state.gd'
-      - 'godot/src/simulation/state/sect_state.gd'
-      - 'godot/src/simulation/state/simulation_state.gd'
-      - 'godot/src/simulation/combat/hunting_pve_run_v2.gd'
-      - 'godot/src/simulation/core/simulation_scheduler.gd'
-      - 'godot/src/simulation/workforce/workforce_system.gd'
-      - 'godot/src/simulation/building/building_system.gd'
-      - 'godot/src/simulation/cultivation/disciple_training_action_v2.gd'
-      - 'godot/src/simulation/cultivation/disciple_body_training_facility_v2.gd'
-      - 'godot/src/presentation/disciple_presentation_snapshot_v2.gd'
-      - 'godot/src/presentation/p3_2_landscape_sect.gd'
-      - 'godot/tests/simulation/gp_02c1_injury_settlement_test.gd'
-      - 'godot/tests/presentation/gp_02c1_injury_presentation_test.gd'
-      - '.github/workflows/gp-02c1-injury-settlement.yml'
-
 permissions:
   contents: read
+
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   economy-a-focused:

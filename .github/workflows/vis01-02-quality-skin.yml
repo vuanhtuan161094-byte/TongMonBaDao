@@ -1,43 +1,12 @@
 name: VIS-01/02 Quality Skin Godot 4.7.2
 on:
-  push:
-    branches:
-      - integration/pve-p0-playable-ui-20261103
-    paths:
-      - 'godot/src/presentation/art05_onegame_cinematic_ui.gd'
-      - 'godot/src/presentation/uiux/dan_tien_screen_b1_v1.gd'
-      - 'godot/src/presentation/uiux/sect_quality_visual_v1.gd'
-      - 'godot/src/presentation/uiux/sect_prismatic_motes_v1.gd'
-      - 'godot/src/presentation/uiux/shaders/vis0*.gdshader'
-      - 'godot/tests/presentation/vis01_02_quality_visual_test.gd'
-      - 'godot/tests/presentation/vis02_06_compact_material_test.gd'
-      - 'godot/src/presentation/uiux/sect_equipment_material_v1.gd'
-      - 'godot/src/presentation/p3/v63_combat_hud_v1.gd'
-      - 'godot/art/uiux/quality/vis02_heaven_crystal_frame.svg'
-      - 'godot/art/tmb_original_v1/**'
-      - 'godot/art/tmb_approved_v4/**'
-      - 'godot/art/tmb_original_buildings_v5/**'
-      - 'godot/art/tmb_buildings_ab_v7/**'
-      - 'godot/src/presentation/p3/tmb_building_art_ab_v7.gd'
-      - 'godot/tests/presentation/vis11_ab_sprite_contract_test.gd'
-      - 'godot/art/tmb_rotation_b_candidates_v1/**'
-      - 'godot/src/presentation/p3/tmb_rotation_b_candidate_v1.gd'
-      - 'godot/tests/presentation/vis10_rotation_b_candidates_test.gd'
-      - 'godot/art/tmb_handpaint_v6/**'
-      - 'godot/src/presentation/p3/tmb_handpaint_building_art_v6.gd'
-      - 'godot/tests/presentation/vis09_handpaint_native_test.gd'
-      - 'godot/src/presentation/p3/tmb_original_building_art_v5.gd'
-      - 'godot/tests/presentation/vis08_original_buildings_test.gd'
-      - 'godot/src/presentation/p3/tmb_approved_building_art_v4.gd'
-      - 'godot/tests/presentation/vis07_r4_owner_approved_paths_test.gd'
-      - 'godot/src/presentation/p3/tmb_original_world_art_v1.gd'
-      - 'godot/src/presentation/p3/sect_isometric_world_v1.gd'
-      - 'godot/src/presentation/uiux/sect_facility_art_v2.gd'
-      - 'godot/tests/presentation/vis07_original_environment_test.gd'
-      - '.github/workflows/vis01-02-quality-skin.yml'
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   focused:
     runs-on: ubuntu-latest

@@ -1,21 +1,12 @@
 name: Sword02 R1E isolated Godot 4.7.2 native QA
 on:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - 'godot/labs/combat_lab/sword_human_kiem_vu_hoi_phong/r1e/**'
-      - 'godot/tests/labs/combat_lab/vfx_sword02_r1e_contract_test.gd'
-      - 'docs/operations/vfx_web_catalog_v1.json'
-      - 'godot/labs/visual_bridge_v1/vfx_web_review_hub.gd'
-      - 'godot/labs/combat_lab/sword_batch6_20261124/**'
-      - 'godot/labs/combat_lab/sword_batch9_20261124/**'
-      - 'tools/vfx/build_sword_batch9.py'
-      - 'tools/vfx/stage_vfx_web_review.py'
-      - 'tools/qa/check_sword02_r1e_source.py'
-      - '.github/workflows/sword02-r1e-native.yml'
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   native:
     runs-on: ubuntu-24.04

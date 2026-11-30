@@ -1,17 +1,12 @@
 name: VFX PAF06 | Tinh Gioi Tinh Tam passive native QA
 on:
   workflow_dispatch:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - '.github/workflows/vfx-paf06-passive-native.yml'
-      - 'tools/vfx/paint_paf06_tinh_gioi.py'
-      - 'tools/qa/check_paf06_passive.py'
-      - 'godot/labs/combat_lab/talisman16/**'
-      - 'godot/tests/labs/combat_lab/vfx_paf06_r1_contract_test.gd'
-      - 'docs/operations/vfx_packets/PAF06_R1_PASSIVE_CUE_PACKET.json'
 permissions:
   contents: read
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   paf06-passive-native:
     runs-on: ubuntu-latest

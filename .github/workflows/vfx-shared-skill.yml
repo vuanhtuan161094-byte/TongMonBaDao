@@ -37,16 +37,11 @@ on:
         required: true
         type: number
         default: 0
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - 'tools/qa/run_vfx_shared_packet.py'
-      - '.github/workflows/vfx-shared-skill.yml'
 permissions:
   contents: read
 concurrency:
-  group: vfx-shared-packet-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: vfx-shared-packet-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
 jobs:
   skill-packet:
     runs-on: ubuntu-24.04

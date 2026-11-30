@@ -1,19 +1,12 @@
 name: VFX V4 | HF02 genuine Godot preflight (ART review manual)
 on:
   workflow_dispatch:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - '.github/workflows/vfx-v4-hf02-preflight.yml'
-      - 'tools/qa/validate_vfx_v4_packet.py'
-      - 'docs/operations/vfx_packets/HF02_V4_PREFLIGHT.json'
-      - 'tools/vfx/hf02_r5_source_painted.py'
-      - 'tools/vfx/hf02_r6_talisman_motion.py'
-      - 'tools/vfx/paint_tal07_lien_diem.py'
-      - 'godot/labs/combat_lab/talisman07/**'
-      - 'godot/tests/labs/combat_lab/vfx_tal07_contract_test.gd'
 permissions:
   contents: read
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   hf02-native-v4:
     runs-on: ubuntu-latest

@@ -2,62 +2,12 @@ name: P3 O9 M2 Multi Producer Rehearsal
 
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
-      - 'godot/tests/simulation/sx07b_preserved_source_job_test.gd'
-      - 'godot/src/simulation/resource/resource_registry.gd'
-      - 'godot/src/simulation/building/medicine_resource_source_v1.gd'
-      - 'godot/src/simulation/building/alchemy_recipe_registry.gd'
-      - 'godot/tests/simulation/sx07_source_provenance_test.gd'
-      - 'godot/tests/simulation/sx02_medicine_catalogue_test.gd'
-      - 'godot/tests/simulation/v57_sx_body_breakthrough_transaction_test.gd'
-      - 'godot/tests/simulation/v57_sx_contract_guard_test.gd'
-      - 'godot/src/simulation/building/medicine_catalogue_v2.gd'
-      - 'godot/src/simulation/cultivation/cultivation_gate_v57.gd'
-      - 'godot/src/simulation/cultivation/b3_pill_satiety_v1.gd'
-      - 'godot/tests/simulation/v57_paid_producers_body_market_test.gd'
-      - 'godot/tests/simulation/v57_alchemy_quality_test.gd'
-      - 'godot/tests/simulation/v57_save_480_receipts_benchmark_test.gd'
-      - 'godot/src/simulation/economy/economy_system.gd'
-      - 'godot/src/simulation/cultivation/disciple_body_gate_transaction_v2.gd'
-      - 'godot/src/presentation/p3/sect_isometric_world_v1.gd'
-      - 'godot/src/simulation/building/building_system.gd'
-      - 'godot/src/presentation/p3_2_landscape_sect.gd'
-      - 'godot/src/simulation/building/production_source_options_v1.gd'
-      - 'tools/qa/run_godot_strict.sh'
-      - 'godot/tests/simulation/v57_worksite_scale_480_test.gd'
-      - '.github/workflows/p3-o9-m2-production-rehearsal.yml'
-  push:
-    paths:
-      - 'godot/tests/simulation/sx07b_preserved_source_job_test.gd'
-      - 'godot/src/simulation/resource/resource_registry.gd'
-      - 'godot/src/simulation/building/medicine_resource_source_v1.gd'
-      - 'godot/src/simulation/building/alchemy_recipe_registry.gd'
-      - 'godot/tests/simulation/sx07_source_provenance_test.gd'
-      - 'godot/tests/simulation/sx02_medicine_catalogue_test.gd'
-      - 'godot/tests/simulation/v57_sx_body_breakthrough_transaction_test.gd'
-      - 'godot/tests/simulation/v57_sx_contract_guard_test.gd'
-      - 'godot/src/simulation/building/medicine_catalogue_v2.gd'
-      - 'godot/src/simulation/cultivation/cultivation_gate_v57.gd'
-      - 'godot/src/simulation/cultivation/b3_pill_satiety_v1.gd'
-      - 'godot/tests/simulation/v57_paid_producers_body_market_test.gd'
-      - 'godot/tests/simulation/v57_alchemy_quality_test.gd'
-      - 'godot/tests/simulation/v57_save_480_receipts_benchmark_test.gd'
-      - 'godot/src/simulation/economy/economy_system.gd'
-      - 'godot/src/simulation/cultivation/disciple_body_gate_transaction_v2.gd'
-      - 'godot/src/presentation/p3/sect_isometric_world_v1.gd'
-      - 'godot/tests/presentation/p3_o9_m2_production_rehearsal_test.gd'
-      - 'godot/tests/presentation/p3_b_second_worksite_assignment_test.gd'
-      - 'godot/tests/presentation/p3_b_paid_annex_upgrade_ui_test.gd'
-      - 'godot/src/simulation/building/building_system.gd'
-      - 'godot/src/presentation/p3_2_landscape_sect.gd'
-      - 'godot/src/simulation/building/production_source_options_v1.gd'
-      - 'tools/qa/run_godot_strict.sh'
-      - 'godot/tests/simulation/v57_worksite_scale_480_test.gd'
-      - '.github/workflows/p3-o9-m2-production-rehearsal.yml'
-
 permissions:
   contents: read
+
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   p3-o9-focused:

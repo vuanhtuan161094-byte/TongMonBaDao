@@ -1,18 +1,12 @@
 name: VFX POI18 R2 Phu Cot Co Tien A - soft-spirit-silk original RGBA Godot
 on:
   workflow_dispatch:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - 'tools/vfx/generate_poi18_phu_cot_co_tien_a_r2.py'
-      - 'godot/labs/combat_lab/poison18_phu_cot_co_tien_a/r2/*.gd'
-      - 'godot/labs/combat_lab/poison18_phu_cot_co_tien_a/r2/*.tscn'
-      - 'godot/tests/labs/combat_lab/vfx_poi18_immortal_mark_r2_contract_test.gd'
-      - 'docs/operations/vfx_packets/POI18_R2_V4_PREFLIGHT.json'
-      - 'docs/operations/VFX_POI18_PHU_COT_CO_TIENA_R2_20261117.md'
-      - '.github/workflows/vfx-poi18-phu-cot-co-tien-a-r2-native.yml'
 permissions:
   contents: write
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   poi18-native:
     runs-on: ubuntu-24.04

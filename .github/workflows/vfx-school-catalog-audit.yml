@@ -1,15 +1,12 @@
 name: VFX School Catalog | 12 Schools 2196 Skill Identity Audit
 on:
   workflow_dispatch:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - '.github/workflows/vfx-school-catalog-audit.yml'
-      - 'tools/qa/audit_vfx_school_catalogs.py'
-      - 'docs/operations/vfx_school_ledgers/**'
-      - 'godot/data/combat/v63_*_combat_catalog.json'
 permissions:
   contents: read
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   source-ledger-audit:
     runs-on: ubuntu-latest

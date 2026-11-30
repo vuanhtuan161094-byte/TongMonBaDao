@@ -1,17 +1,12 @@
 name: VFX-FIST-07 R6 Production V4 guardian burst / persistent small status / moving guarded hit
 on:
   workflow_dispatch:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - '.github/workflows/vfx-fist-07-kim-cang-ho-the.yml'
-      - 'godot/labs/combat_lab/fist07/**'
-      - 'tools/vfx/generate_fist07_jx_buff_r5.py'
-      - 'godot/tests/labs/combat_lab/vfx_fist07_contract_test.gd'
-      - 'docs/operations/vfx_packets/FIST07_R5_PERSISTENT_GUARD_V4.json'
-      - 'tools/qa/validate_vfx_v4_packet.py'
 permissions:
   contents: read
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   f7-r5-godot-v4:
     runs-on: ubuntu-latest

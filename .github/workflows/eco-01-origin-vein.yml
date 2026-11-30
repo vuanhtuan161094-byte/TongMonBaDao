@@ -2,27 +2,12 @@ name: ECO-01 Origin Vein Real Capital Recovery
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'godot/src/simulation/economy/eco01_origin_vein.gd'
-      - 'godot/src/simulation/building/building_system.gd'
-      - 'godot/src/simulation/workforce/workforce_system.gd'
-      - 'godot/src/presentation/p3_2_landscape_sect.gd'
-      - 'godot/tests/simulation/eco01_origin_vein_loop_test.gd'
-      - 'godot/tests/presentation/eco01_origin_vein_hall_ui_test.gd'
-      - '.github/workflows/eco-01-origin-vein.yml'
-  pull_request:
-    paths:
-      - 'godot/src/simulation/economy/eco01_origin_vein.gd'
-      - 'godot/src/simulation/building/building_system.gd'
-      - 'godot/src/simulation/workforce/workforce_system.gd'
-      - 'godot/src/presentation/p3_2_landscape_sect.gd'
-      - 'godot/tests/simulation/eco01_origin_vein_loop_test.gd'
-      - 'godot/tests/presentation/eco01_origin_vein_hall_ui_test.gd'
-      - '.github/workflows/eco-01-origin-vein.yml'
-
 permissions:
   contents: read
+
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   eco01:

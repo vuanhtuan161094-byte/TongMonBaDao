@@ -2,20 +2,9 @@ name: Gameplay E - One Game functional audit
 
 on:
   workflow_dispatch:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - 'godot/src/presentation/art05_onegame_cinematic_ui.gd'
-      - 'godot/src/presentation/p3_2_landscape_sect.gd'
-      - 'godot/src/presentation/p3/sect_school_skills_screen_v1.gd'
-      - 'godot/tests/simulation/gameplay_e_*'
-      - 'godot/tests/presentation/gameplay_e_*'
-      - '.github/workflows/gameplay-e-audit.yml'
-
 concurrency:
   group: gameplay-e-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
-
+  cancel-in-progress: false
 permissions:
   contents: read
 

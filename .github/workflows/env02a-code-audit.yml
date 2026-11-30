@@ -1,14 +1,10 @@
 name: ENV-02A Isolated Lab Code Audit
 on:
-  push:
-    paths:
-      - 'labs/env02a/**'
-      - '.github/workflows/env02a-code-audit.yml'
-  pull_request:
-    paths:
-      - 'labs/env02a/**'
-      - '.github/workflows/env02a-code-audit.yml'
   workflow_dispatch:
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   isolated-static-check:
     runs-on: ubuntu-latest

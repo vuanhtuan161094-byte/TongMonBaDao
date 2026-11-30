@@ -2,21 +2,12 @@ name: VFX V8 Official Godot Focused QA
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - integration/pve-p0-playable-ui-20261103
-    paths:
-      - '.github/workflows/vfx-v8-godot-focused.yml'
-      - 'godot/labs/combat_lab/combat_lab_vfx_v8_jian_serpent.gd'
-      - 'godot/labs/combat_lab/combat_lab_v8_showcase.gd'
-      - 'godot/labs/combat_lab/combat_lab_v8_showcase.tscn'
-      - 'godot/labs/combat_lab/combat_lab_arena.gd'
-      - 'godot/labs/combat_lab/combat_lab.gd'
-      - 'godot/labs/combat_lab/combat_lab_poison_v4_layers.gd'
-      - 'godot/tests/labs/combat_lab/v8_jian_serpent_contract_test.gd'
-
 permissions:
   contents: read
+
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
 
 jobs:
   v8-import-parse-render:

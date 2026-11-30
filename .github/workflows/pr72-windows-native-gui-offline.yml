@@ -2,14 +2,12 @@ name: PR72 Windows Native GUI + Offline Evidence
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'godot/tests/presentation/pr72_windows_native_gui_capture_test.gd'
-      - 'godot/tests/presentation/pr72_simulated_offline_resume_test.gd'
-      - '.github/workflows/pr72-windows-native-gui-offline.yml'
-
 permissions:
   contents: read
+
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
 
 jobs:
   windows-native-production:

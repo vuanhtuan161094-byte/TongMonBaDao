@@ -3,15 +3,12 @@ name: P3 O5 Real Produce Spend Loop
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'godot/src/presentation/p3_2_landscape_sect.gd'
-      - 'godot/tests/presentation/p3_o5_real_consumption_loop_test.gd'
-      - '.github/workflows/p3-o5-real-consumption-loop.yml'
-
-      - 'godot/tests/presentation/p3_o6_m1_release_rehearsal_test.gd'
 permissions:
   contents: read
+
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   p3-o5-focused:

@@ -1,18 +1,12 @@
 name: PAF05 R5F | Charge Only Native G3.5 Candidate
 on:
   workflow_dispatch:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - '.github/workflows/vfx-v4-paf05-r5f-charge-native.yml'
-      - 'godot/labs/combat_lab/talisman15/r5f/**'
-      - 'godot/tests/labs/combat_lab/vfx_paf05_r5f_contract_test.gd'
-      - 'docs/operations/vfx_packets/PAF05_R5F_CHARGE_G35.json'
-      - 'tools/vfx/paf05_paint_master.py'
-      - 'tools/vfx/paf05_luminous_raster.py'
-      - 'tools/vfx/paf05_r5f_charge_master.py'
 permissions:
   contents: read
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   g35-charge:
     runs-on: ubuntu-latest

@@ -1,18 +1,12 @@
 name: VFX POI12 R1 | Tay Mach Linh Duoc wood damage V4.1
 on:
   workflow_dispatch:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - 'tools/vfx/generate_poi12_elixir.py'
-      - 'godot/labs/combat_lab/poison12/*.gd'
-      - 'godot/labs/combat_lab/poison12/*.tscn'
-      - 'godot/tests/labs/combat_lab/vfx_poi12_r1_contract_test.gd'
-      - 'docs/operations/vfx_packets/POI12_R1_V4_PREFLIGHT.json'
-      - 'docs/operations/VFX_POI12_TAY_MACH_LINH_DUOC_R1.md'
-      - '.github/workflows/vfx-poi-12-r1-native.yml'
 permissions:
   contents: write
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   poi12-art-preflight:
     runs-on: ubuntu-24.04

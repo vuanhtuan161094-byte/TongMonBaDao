@@ -1,13 +1,12 @@
 name: Sword Batch6 Transfer exact-SHA approved atlas bytes (source only)
 on:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - '.github/workflows/sword-batch6-import-atlases.yml'
-      - '.vfx_transfer/batch6_20261124/**'
-      - 'tools/vfx/import_batch6_atlases.py'
+  workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   import:
     runs-on: ubuntu-24.04

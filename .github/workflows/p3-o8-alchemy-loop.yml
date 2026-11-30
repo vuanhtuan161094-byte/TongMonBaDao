@@ -2,39 +2,12 @@ name: P3 O8 Alchemy Field Pill Consumer
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'godot/src/simulation/building/medicine_catalogue_v2.gd'
-      - 'godot/src/simulation/building/medicine_allocation_v2.gd'
-      - 'godot/src/simulation/building/spirit_crop_registry.gd'
-      - 'godot/src/simulation/building/medicine_resource_source_v1.gd'
-      - 'godot/src/simulation/building/sx01_pill_policy.gd'
-      - 'godot/src/simulation/cultivation/b3_pill_satiety_v1.gd'
-      - 'godot/src/simulation/cultivation/disciple_progression_balance_v2.gd'
-      - 'godot/src/simulation/combat/b3_medical_autoplay_v1.gd'
-      - 'godot/tests/simulation/sx01_pill_policy_test.gd'
-      - 'godot/tests/simulation/sx02_medicine_catalogue_test.gd'
-      - 'godot/tests/simulation/sx02_medicine_runtime_test.gd'
-      - 'godot/tests/simulation/sx02_alchemy_profession_availability_test.gd'
-      - 'godot/tests/simulation/sx03_source_consumer_stage_contract_test.gd'
-      - 'godot/tests/simulation/sx03_bal04a_legacy_save_medicine_test.gd'
-      - 'godot/tests/simulation/sx03_satiety_cap_migration_test.gd'
-      - 'godot/tests/simulation/v57_sx_contract_guard_test.gd'
-      - 'godot/src/simulation/building/alchemy_recipe_registry.gd'
-      - 'godot/src/simulation/building/building_system.gd'
-      - 'godot/src/simulation/state/building_state.gd'
-      - 'godot/src/simulation/resource/resource_registry.gd'
-      - 'godot/src/simulation/needs/needs_system.gd'
-      - 'godot/src/simulation/workforce/workforce_system.gd'
-      - 'godot/src/simulation/core/simulation_scheduler.gd'
-      - 'godot/src/presentation/p3/sect_map_presentation.gd'
-      - 'godot/src/presentation/p3_1_landscape_sect.gd'
-      - 'godot/src/presentation/p3_2_landscape_sect.gd'
-      - 'godot/tests/presentation/p3_o8_alchemy_loop_test.gd'
-      - '.github/workflows/p3-o8-alchemy-loop.yml'
-
 permissions:
   contents: read
+
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   p3-o8-focused:

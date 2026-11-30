@@ -1,15 +1,10 @@
 name: Sword02 R1E V2 Art-First 24-sample RGBA bake
 on:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - '.github/workflows/sword02-r1e-v2-bake.yml'
-      - 'tools/vfx/build_r1e_v2_24.py'
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: r1e-v2-art-bake-${{ github.ref }}
+  group: r1e-v2-art-bake-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   bake:

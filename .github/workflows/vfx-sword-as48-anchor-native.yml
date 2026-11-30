@@ -1,15 +1,12 @@
 name: VFX Sword Human R2B | AS48 illustrated RGBA native proof
 on:
-  push:
-    branches:
-      - integration/pve-p0-playable-ui-20261103
-    paths:
-      - 'godot/labs/combat_lab/sword_human_phi_kiem_truy_anh/r2b/**'
-      - 'godot/tests/labs/combat_lab/vfx_sword_r2b_contract_test.gd'
-      - '.github/workflows/vfx-sword-as48-anchor-native.yml'
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   native-proof:
     runs-on: ubuntu-24.04

@@ -1,17 +1,12 @@
 name: VFX FIST12 R9 full native mark review
 on:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - '.github/workflows/vfx-fist12-r9-full-preview.yml'
-      - 'godot/labs/combat_lab/fist12/r9/**'
-      - 'godot/labs/combat_lab/fist12/assets/r9_sources/**'
-      - 'tools/vfx/generate_fist12_r9.py'
-      - 'godot/tests/labs/combat_lab/vfx_fist12_r9_contract_test.gd'
-      - 'docs/operations/vfx_packets/FIST12_R9_DOAN_MACH_LIEN_QUYEN_V4.json'
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   r9-native-g35:
     runs-on: ubuntu-latest

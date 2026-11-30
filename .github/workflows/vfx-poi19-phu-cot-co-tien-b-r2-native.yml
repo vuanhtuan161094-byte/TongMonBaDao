@@ -1,19 +1,12 @@
 name: VFX POI19 R2 Phu Cot Co Tien B - layered violet-jade orchid original VFX native Godot
 on:
   workflow_dispatch:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - 'tools/vfx/generate_poi19_phu_cot_co_tien_b_r2.py'
-      - 'tools/qa/check_poi19_r2_native_visibility.py'
-      - 'godot/labs/combat_lab/poison19_phu_cot_co_tien_b/r2/*.gd'
-      - 'godot/labs/combat_lab/poison19_phu_cot_co_tien_b/r2/*.tscn'
-      - 'godot/tests/labs/combat_lab/vfx_poi19_immortal_mark_r2_contract_test.gd'
-      - 'docs/operations/vfx_packets/POI19_R2_V4_PREFLIGHT.json'
-      - 'docs/operations/VFX_POI19_PHU_COT_CO_TIENB_R2_20261117.md'
-      - '.github/workflows/vfx-poi19-phu-cot-co-tien-b-r2-native.yml'
 permissions:
   contents: write
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   poi19-native:
     runs-on: ubuntu-24.04

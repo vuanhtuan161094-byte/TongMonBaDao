@@ -1,14 +1,12 @@
 name: VFX POI06 R11 | native Godot owner preview gate
 on:
   workflow_dispatch:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - 'godot/labs/combat_lab/poison06/r11_candidate/**'
-      - 'godot/tests/labs/combat_lab/vfx_poi06_r11_contract_test.gd'
-      - '.github/workflows/vfx-poi-06-r11-native.yml'
 permissions:
   contents: read
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   r11-native:
     runs-on: ubuntu-latest

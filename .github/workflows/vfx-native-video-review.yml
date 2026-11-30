@@ -1,15 +1,12 @@
 name: VFX native MP4 and individual GIF review
 on:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - 'tools/vfx/build_native_video_review.py'
-      - 'godot/labs/combat_lab/**/review/native/*.mp4'
-      - 'godot/labs/combat_lab/**/review/native/*capture_index.json'
-      - '.github/workflows/vfx-native-video-review.yml'
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   native-review:
     runs-on: ubuntu-24.04

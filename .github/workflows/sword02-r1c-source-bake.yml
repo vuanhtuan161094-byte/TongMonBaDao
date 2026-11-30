@@ -1,19 +1,12 @@
 name: Sword02 R1C source bake (G3 before Godot)
 on:
-  push:
-    branches:
-      - integration/pve-p0-playable-ui-20261103
-    paths:
-      - .github/workflows/sword02-r1c-source-bake.yml
-      - godot/labs/combat_lab/sword_human_kiem_vu_hoi_phong/r1c/source/r1c_source.py.gz.b64
-      - godot/labs/combat_lab/sword_human_kiem_vu_hoi_phong/r1c/source/enhance_r1c_artfirst_v4.py.gz.b64
-      - godot/labs/combat_lab/sword_human_kiem_vu_hoi_phong/r1c/source/generate_kiem_vu_hoi_phong_r1c.py
+  workflow_dispatch:
 permissions:
   contents: write
 env:
   PYTHONDONTWRITEBYTECODE: "1"
 concurrency:
-  group: sword02-r1c-source-${{ github.ref }}
+  group: sword02-r1c-source-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   source:

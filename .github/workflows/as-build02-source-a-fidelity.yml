@@ -1,14 +1,12 @@
 name: AS-BUILD-02 Source A Original Art Fidelity
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'godot/data/presentation/as_build02_source_a_contract.json'
-      - 'godot/tests/presentation/as_build02_source_a_originals_capture.gd'
-      - 'godot/art/source_a_env02a/pv01_assets/**'
-      - '.github/workflows/as-build02-source-a-fidelity.yml'
 permissions:
   contents: read
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   source_a_gallery:
     name: True Godot 4.7.2 five-building art reference 1280x720

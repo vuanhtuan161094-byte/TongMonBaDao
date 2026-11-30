@@ -1,26 +1,6 @@
 name: Publish canonical One Game and Tàng Kinh Các (GitHub Pages)
 
 on:
-  push:
-    branches:
-      - integration/pve-p0-playable-ui-20261103
-    paths:
-      - 'godot/**'
-      # QA-only changes do not modify the exported game or canonical Web.
-      - '!godot/tests/**'
-      - '!godot/outputs/**'
-      - 'wiki/**'
-      - 'tools/wiki/tests/**'
-      - 'tools/ui/optimize_premium_web_imports.py'
-      - 'tools/ui/check_aschar_web_assets.py'
-      - 'tools/vfx/stage_vfx_web_review.py'
-      - 'tools/vfx/build_native_video_review.py'
-      - 'tools/vfx/build_sword_batch9.py'
-      - 'tools/vfx/check_web_visual.cjs'
-      - 'tools/vfx/check_web_sword02_r1e.cjs'
-      - 'docs/operations/vfx_web_catalog_v1.json'
-      - 'tools/qa/check_as48_sword_bridge_sources.py'
-      - '.github/workflows/wiki-player-pages.yml'
   workflow_dispatch:
 
 permissions:

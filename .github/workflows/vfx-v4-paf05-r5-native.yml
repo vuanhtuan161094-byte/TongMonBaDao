@@ -1,24 +1,12 @@
 name: PAF05 R5B | Engraved Jade Wind Glyph Godot VFX
 on:
   workflow_dispatch:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - '.github/workflows/vfx-v4-paf05-r5-native.yml'
-      - 'tools/vfx/paint_paf05_r5_mark.py'
-      - 'godot/labs/combat_lab/talisman15/r5/**'
-      - 'godot/tests/labs/combat_lab/vfx_paf05_r5_contract_test.gd'
-      - 'godot/labs/combat_lab/talisman15/r4/**'
-      - 'godot/tests/labs/combat_lab/vfx_paf05_r4_contract_test.gd'
-      - 'tools/vfx/paf05_paint_master.py'
-      - 'tools/vfx/paf05_luminous_raster.py'
-      - 'tools/qa/check_paf05_native_visibility.py'
-      - 'docs/operations/vfx_packets/PAF05_V4_PREFLIGHT.json'
-      - 'godot/labs/combat_lab/talisman15/**'
-      - 'godot/tests/labs/combat_lab/vfx_paf05_contract_test.gd'
-      - 'tools/qa/validate_vfx_v4_packet.py'
 permissions:
   contents: read
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   paf05-native:
     runs-on: ubuntu-latest

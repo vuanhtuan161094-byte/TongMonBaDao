@@ -1,16 +1,13 @@
 name: VFX POI07 R6 | NEW Original Bone-Needle Native Godot
 on:
   workflow_dispatch:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - 'godot/labs/combat_lab/poison07/r6_original/**'
-      - 'godot/tests/labs/combat_lab/vfx_poi07_r6_contract_test.gd'
-      - 'tools/vfx/generate_poi07_r6_original_sprites.py'
-      - '.github/workflows/vfx-poi-07-r6-original-native.yml'
 permissions:
   contents: write
   actions: write
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   poi07-r6-native:
     runs-on: ubuntu-latest

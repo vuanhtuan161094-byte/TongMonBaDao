@@ -3,19 +3,12 @@ name: GP-01 Disciple V2 Mine Vertical Slice
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'godot/tests/presentation/gp_01_v2_mine_vertical_slice_test.gd'
-      - 'godot/src/presentation/p3/sect_map_presentation.gd'
-      - 'godot/src/presentation/p3_1_landscape_sect.gd'
-      - 'godot/src/presentation/p3_2_landscape_sect.gd'
-      - 'godot/src/simulation/workforce/workforce_system.gd'
-      - 'godot/tests/presentation/p3_o3_real_mine_loop_test.gd'
-      - '.github/workflows/p3-o3-real-mine-loop.yml'
-
-      - 'godot/tests/presentation/p3_o6_m1_release_rehearsal_test.gd'
 permissions:
   contents: read
+
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   gp-01-focused:

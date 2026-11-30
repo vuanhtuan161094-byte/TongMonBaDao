@@ -1,19 +1,12 @@
 name: VFX POI20 R1 Xa Anh Quan Mach Tien A - true RGBA light serpent Godot
 on:
   workflow_dispatch:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - 'tools/vfx/generate_poi20_xa_anh_quan_mach_tien_a_r1.py'
-      - 'tools/qa/check_poi20_native_visibility.py'
-      - 'godot/labs/combat_lab/poison20_xa_anh_quan_mach_tien_a/r1/*.gd'
-      - 'godot/labs/combat_lab/poison20_xa_anh_quan_mach_tien_a/r1/*.tscn'
-      - 'godot/tests/labs/combat_lab/vfx_poi20_xa_anh_r1_contract_test.gd'
-      - 'docs/operations/vfx_packets/POI20_R1_V4_PREFLIGHT.json'
-      - 'docs/operations/VFX_POI20_XA_ANH_R1_20261117.md'
-      - '.github/workflows/vfx-poi20-xa-anh-tien-a-r1-native.yml'
 permissions:
   contents: write
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   poi20-native:
     runs-on: ubuntu-24.04

@@ -1,16 +1,12 @@
 name: VFX-TAL-09 | HF04 Chu Tuoc Hoi Hoan native Godot 4.7.2 movie
 on:
   workflow_dispatch:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - '.github/workflows/vfx-tal-09-chu-tuoc-hoi-hoan.yml'
-      - 'tools/vfx/hf04_r1_que_tuoc.py'
-      - 'godot/labs/combat_lab/talisman09/**'
-      - 'godot/tests/labs/combat_lab/vfx_tal09_contract_test.gd'
-      - 'docs/operations/vfx_packets/HF04_V4_PREFLIGHT.json'
 permissions:
   contents: read
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   hf04-native-godot:
     runs-on: ubuntu-latest

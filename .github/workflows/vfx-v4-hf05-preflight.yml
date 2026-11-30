@@ -1,18 +1,12 @@
 name: VFX V4 | HF05 Vạn Phù Phần Thiên native preflight (ART review manual)
 on:
   workflow_dispatch:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - '.github/workflows/vfx-v4-hf05-preflight.yml'
-      - 'tools/qa/validate_vfx_v4_packet.py'
-      - 'docs/operations/vfx_packets/HF05_V4_PREFLIGHT.json'
-      - 'tools/vfx/hf05_r1_van_phu.py'
-      - 'tools/vfx/hf05_r7_solar_pillar.py'
-      - 'godot/labs/combat_lab/talisman10/**'
-      - 'godot/tests/labs/combat_lab/vfx_tal10_contract_test.gd'
 permissions:
   contents: read
+concurrency:
+  group: tmb-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
 jobs:
   hf05-native-v4:
     runs-on: ubuntu-latest
