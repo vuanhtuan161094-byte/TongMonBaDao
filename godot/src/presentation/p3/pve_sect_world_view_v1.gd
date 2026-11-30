@@ -41,6 +41,9 @@ var _cached_minimap: Texture2D
 var _container: SubViewportContainer
 var _viewport: SubViewport
 var _overlay: InputOverlay
+var _p2_world_layer: Node2D
+var _p2_fx_nodes: Dictionary = {}
+var _p2_fx_atlases: Dictionary = {}
 var _disciples: Dictionary = {}
 var _view_rows: Dictionary = {}
 var _zoom_in_button: Button
@@ -112,6 +115,10 @@ func _ready() -> void:
 	world.name = "SectIsometricWorldV1PveAdapter"
 	world.configure_pve_landscape()
 	_viewport.add_child(world)
+	_p2_world_layer = Node2D.new()
+	_p2_world_layer.name = "ReceiptBoundP2WorldSprites"
+	_p2_world_layer.z_index = 20
+	_viewport.add_child(_p2_world_layer)
 	_overlay = InputOverlay.new()
 	_overlay.name = "PveWorldInputAndMinimap"
 	_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -133,8 +140,66 @@ func _notification(what: int) -> void:
 			_overlay.queue_redraw()
 
 func _process(_delta: float) -> void:
-	if world != null and world.pve_jx_sword_vfx.active_count() > 0:
+	if world == null:
+		return
+	if world.pve_jx_sword_vfx.active_count() > 0:
 		_queue_overlay_redraw()
+	if world.pve_v9_p2_spell_vfx.active_count() > 0:
+		_sync_p2_spell_sprites()
+	else:
+		_clear_p2_spell_sprites()
+
+func _sync_p2_spell_sprites() -> void:
+	if _p2_world_layer == null or world == null:
+		return
+	var active_casts: Dictionary = {}
+	for visual in world.pve_v9_p2_spell_vfx.render_cues(world.pve_render_positions,
+			Callable(world,"_a3_project")):
+		var cast_id := str(visual.get("cast_id",""))
+		if cast_id.is_empty():
+			continue
+		active_casts[cast_id] = true
+		var sprite: Sprite2D = _p2_fx_nodes.get(cast_id) as Sprite2D
+		var atlas_texture: AtlasTexture = _p2_fx_atlases.get(cast_id) as AtlasTexture
+		if sprite == null:
+			sprite = Sprite2D.new()
+			sprite.name = "P2Spell_%s" % str(_p2_fx_nodes.size()+1)
+			sprite.centered = true
+			sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+			sprite.z_index = 1
+			_p2_world_layer.add_child(sprite)
+			_p2_fx_nodes[cast_id] = sprite
+			atlas_texture = AtlasTexture.new()
+			atlas_texture.atlas = visual["texture"] as Texture2D
+			_p2_fx_atlases[cast_id] = atlas_texture
+		elif atlas_texture == null:
+			atlas_texture = AtlasTexture.new()
+			atlas_texture.atlas = visual["texture"] as Texture2D
+			_p2_fx_atlases[cast_id] = atlas_texture
+		var region: Rect2 = visual["region"]
+		atlas_texture.region = region
+		sprite.texture = atlas_texture
+		var world_size: Vector2 = visual["size"]
+		sprite.scale = world_size/region.size
+		sprite.position = visual["center"]
+		sprite.rotation = float(visual["angle"])
+		sprite.modulate = Color(1.0,1.0,1.0,float(visual["alpha"]))
+	for cast_id in _p2_fx_nodes.keys().duplicate():
+		if active_casts.has(str(cast_id)):
+			continue
+		var stale_sprite: Sprite2D = _p2_fx_nodes[cast_id] as Sprite2D
+		if stale_sprite != null:
+			stale_sprite.queue_free()
+		_p2_fx_nodes.erase(cast_id)
+		_p2_fx_atlases.erase(cast_id)
+
+func _clear_p2_spell_sprites() -> void:
+	for cast_id in _p2_fx_nodes.keys().duplicate():
+		var sprite: Sprite2D = _p2_fx_nodes[cast_id] as Sprite2D
+		if sprite != null:
+			sprite.queue_free()
+		_p2_fx_nodes.erase(cast_id)
+		_p2_fx_atlases.erase(cast_id)
 
 func _input(event: InputEvent) -> void:
 	# Handle the wheel in the input phase before fullscreen HUD parents or other

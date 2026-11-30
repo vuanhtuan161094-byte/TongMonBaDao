@@ -1860,7 +1860,6 @@ func _draw() -> void:
         _draw_pve_actor_depth_merge()
         pve_a3_sword_vfx.draw_on(self,pve_render_positions,Callable(self,"_a3_project"),1.0)
         pve_v8_blade_vfx.draw_on(self,pve_render_positions,Callable(self,"_a3_project"),1.0)
-        pve_v9_p2_spell_vfx.draw_on(self,pve_render_positions,Callable(self,"_a3_project"))
         pve_r2_formation.draw_on(self,pve_render_positions,Callable(self,"_a3_project"))
         pve_r2_factory.draw_on(self,pve_render_positions,Callable(self,"_a3_project"))
         _draw_pve_damage_feedback()

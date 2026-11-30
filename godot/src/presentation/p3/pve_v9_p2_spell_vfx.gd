@@ -45,7 +45,7 @@ func observe(events: Array[Dictionary],battle: MapBattleV2) -> void:
             if _cues.has(cast_id) or _cues.size() >= LIMIT:
                 continue
             var deadline := maxf(0.05,float(event.get("release_at",battle.now))-float(event.get("time",battle.now)))
-            _cues[cast_id] = {"skill":id,"caster":caster,"target":target,"from":event.get("caster_position",actor.get("position",Vector2.ZERO)),"to":event.get("target_position",victim.get("position",Vector2.ZERO)),"started":_clock,"duration":deadline,"released":false,"released_at":-1.0,"hit":false,"contact_at":-1.0}
+            _cues[cast_id] = {"cast_id":cast_id,"skill":id,"caster":caster,"target":target,"from":event.get("caster_position",actor.get("position",Vector2.ZERO)),"to":event.get("target_position",victim.get("position",Vector2.ZERO)),"started":_clock,"duration":deadline,"released":false,"released_at":-1.0,"hit":false,"contact_at":-1.0}
         elif _cues.has(cast_id):
             var cue: Dictionary = _cues[cast_id]
             if cue["skill"] != id or cue["caster"] != caster or cue["target"] != target:
@@ -103,7 +103,8 @@ func advance(delta: float) -> void:
         if hit_faded or stale_released_miss or stale_windup:
             _cues.erase(key)
 
-func draw_on(canvas: CanvasItem,positions: Dictionary,projection: Callable) -> void:
+func render_cues(positions: Dictionary,projection: Callable) -> Array[Dictionary]:
+    var result: Array[Dictionary] = []
     for value in _cues.values():
         var cue: Dictionary = value
         var origin: Vector2 = projection.call(positions.get(cue["caster"],cue["from"]))
@@ -139,7 +140,20 @@ func draw_on(canvas: CanvasItem,positions: Dictionary,projection: Callable) -> v
         var col := clampi(int(q*float(columns)),0,columns-1)
         var frame_size := Vector2(float(atlas.get_width())/float(columns),float(atlas.get_height())/4.0)
         var size := Vector2.ONE*extent
-        canvas.draw_set_transform(at,angle)
         var region_position := Vector2(float(col)*frame_size.x,float(phase)*frame_size.y)
-        canvas.draw_texture_rect_region(atlas,Rect2(-size*0.5,size),Rect2(region_position,frame_size))
+        result.append({"cast_id":str(cue.get("cast_id","")),"texture":atlas,
+            "region":Rect2(region_position,frame_size),"center":at,"size":size,
+            "angle":angle,"alpha":1.0-q if phase == 3 else 1.0})
+    return result
+
+func draw_on(canvas: CanvasItem,positions: Dictionary,projection: Callable) -> void:
+    for visual in render_cues(positions,projection):
+        var center: Vector2 = visual["center"]
+        var size: Vector2 = visual["size"]
+        var angle := float(visual["angle"])
+        var atlas: Texture2D = visual["texture"]
+        var region: Rect2 = visual["region"]
+        canvas.draw_set_transform(center,angle)
+        canvas.draw_texture_rect_region(atlas,Rect2(-size*0.5,size),region,
+            Color(1.0,1.0,1.0,float(visual["alpha"])))
         canvas.draw_set_transform(Vector2.ZERO)
