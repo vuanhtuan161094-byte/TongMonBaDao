@@ -50,9 +50,17 @@
   "review": {
     "image_created": true,
     "file_exported": true,
-    "asset_qc": "PENDING native UI scale review",
+    "asset_qc": "PASS alpha/dimensions and exact-SHA native 1280x720 UI fit; visual owner review still pending",
     "integrated_in_game": true,
     "owner_visual_approval": "PENDING",
     "release_approval": "PENDING"
+  },
+  "runtime_evidence": {
+    "code_sha": "3243dfda70e0bce394e75c2ef9949f9a760fe856",
+    "capture_kind": "Godot 4.7.2 X11/Mesa actual OneGame New Game scene at 1280x720",
+    "screenshot": "godot/outputs/onegame_pve_runtime_20261130/boss_portrait_3243dfda/00_real_party_picker.png",
+    "capture_report": "godot/outputs/onegame_pve_runtime_20261130/boss_portrait_3243dfda/pve_capture_report.json",
+    "boss_gate": "OFF",
+    "owner_visual_approval": "PENDING"
   }
 }
