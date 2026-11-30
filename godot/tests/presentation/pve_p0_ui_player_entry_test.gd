@@ -108,8 +108,10 @@ func _run() -> void:
     var boss := ui.get_node_or_null(
         "PvePartyPickerShade/PvePartyPicker/PvePartyPickerBossStart") as Button
     var boss_claim := ui.get("b3_boss_claim_button") as Button
+    var boss_history := ui.get("pve_party_picker_boss_result_button") as Button
     if not _check(shade != null and shade.visible and start != null
             and boss != null and boss_claim != null and not boss_claim.visible
+            and boss_history != null and not boss_history.visible
             and ui.get("pve_party_selected_ids").is_empty(),
             "P0 picker must not force six players or auto-select all hunters"):
         return
@@ -361,6 +363,23 @@ func _run() -> void:
             and result_arena != null and not result_arena.visible,
             "latest saved Boss settlement/result is not visible after cold reload: "
             + (result_facts.text if result_facts != null else "missing facts panel")):
+        return
+    state.sect.v63_archive_opt_in = false
+    state.sect.v63_skill_combat_opt_in = false
+    ui.set("state",state)
+    ui.call("_open_pve_party_picker")
+    boss_history = ui.get("pve_party_picker_boss_result_button") as Button
+    if not _check(boss_history != null and boss_history.visible
+            and boss_history.text.contains("Thiết Giáp Sơn Viên")
+            and boss.disabled and boss.text == "Boss chưa mở",
+            "saved Boss result should remain viewable from PvE entry while the Boss start gate stays OFF"):
+        return
+    boss_history.pressed.emit()
+    await process_frame
+    if not _check(not (ui.get("pve_party_picker_shade") as Control).visible
+            and ui.get("multicamp_encounter_id") == boss_result_id
+            and (ui.get("b3_hunt_title") as Label).text.contains("THIẾT GIÁP SƠN VIÊN"),
+            "Boss history button did not reopen the saved result panel"):
         return
     print("PVE_P0_UI_PLAYER_ENTRY_PASS checks=%d" % checks)
     _cleanup()

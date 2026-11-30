@@ -274,6 +274,7 @@ var pve_party_picker_reasons: Label
 var pve_party_picker_feedback: Label
 var pve_party_picker_list: GridContainer
 var pve_party_picker_start: Button
+var pve_party_picker_boss_result_button: Button
 var pve_party_picker_boss_selector: OptionButton
 var pve_party_picker_boss_start: Button
 var v63_combat_hud: V63CombatHudV1
@@ -1862,6 +1863,19 @@ func _build_pve_party_picker() -> void:
     pve_party_picker_feedback.add_theme_color_override("font_color",CINNABAR)
     pve_party_picker_panel.add_child(pve_party_picker_feedback)
 
+    pve_party_picker_boss_result_button = Button.new()
+    pve_party_picker_boss_result_button.name = "PvePartyPickerLatestBossResult"
+    pve_party_picker_boss_result_button.text = "Xem kết quả Boss gần nhất"
+    pve_party_picker_boss_result_button.position = Vector2(628,516)
+    pve_party_picker_boss_result_button.size = Vector2(288,34)
+    pve_party_picker_boss_result_button.add_theme_font_size_override("font_size",12)
+    pve_party_picker_boss_result_button.add_theme_color_override("font_color",PAPER_LIGHT)
+    pve_party_picker_boss_result_button.add_theme_stylebox_override("normal",_style(JADE_DARK,PAPER_LIGHT,1,7))
+    pve_party_picker_boss_result_button.tooltip_text = "Mở biên nhận Boss mới nhất trong Save này; không bắt đầu trận và không cần bật gate xem trước."
+    pve_party_picker_boss_result_button.visible = false
+    pve_party_picker_boss_result_button.pressed.connect(_open_latest_v63_boss_result)
+    pve_party_picker_panel.add_child(pve_party_picker_boss_result_button)
+
     var cancel := Button.new()
     cancel.name = "PvePartyPickerCancel"
     cancel.text = "Đóng"
@@ -2128,11 +2142,7 @@ func _refresh_v63_boss_panel() -> void:
             b3_hunt_facts.text = "Chưa có kết quả Boss được lưu trong Save này."
             b3_hunt_title.text = "BOSS · CHƯA CÓ KẾT QUẢ"
         else:
-            var boss_id := str(receipt.get("v63_boss_id",""))
-            var boss_definition := V63HumanSkillCombatSystem.boss_definition(boss_id) if not boss_id.is_empty() else {}
-            var boss_name := str(boss_definition.get("name_vi",boss_definition.get("name", "Boss"))).strip_edges()
-            if boss_name.is_empty():
-                boss_name = "Boss"
+            var boss_name := _v63_boss_display_name(str(receipt.get("v63_boss_id","")))
             var result_line := "Kết quả: %s." % outcome
             if outcome == "win":
                 b3_hunt_title.text = "%s · CHIẾN THẮNG" % boss_name.to_upper()
@@ -2212,6 +2222,34 @@ func _latest_v63_boss_receipt_id() -> String:
             best_tick = settled_tick
             best_sequence = sequence
     return best_id
+
+func _v63_boss_display_name(boss_id: String) -> String:
+    if boss_id.is_empty():
+        return "Boss"
+    var definition := V63HumanSkillCombatSystem.boss_definition(boss_id)
+    var display_name := str(definition.get("name_vi",definition.get("name","Boss"))).strip_edges()
+    return display_name if not display_name.is_empty() else "Boss"
+
+func _open_latest_v63_boss_result() -> void:
+    var encounter_id := _latest_v63_boss_receipt_id()
+    if encounter_id.is_empty() or state == null or b3_hunt_panel == null:
+        if pve_party_picker_feedback != null:
+            pve_party_picker_feedback.text = "Chưa có kết quả Boss đã lưu để mở."
+        return
+    _close_pve_party_picker()
+    active_hunt_mode = "v63_boss"
+    multicamp_encounter_id = encounter_id
+    if selected_id == &"" or not state.disciples.has(selected_id):
+        var ids: Array = state.disciples.keys()
+        ids.sort()
+        selected_id = StringName(str(ids[0])) if not ids.is_empty() else &""
+    b3_hunt_disciple_id = selected_id
+    _hide_disciple_summary()
+    b3_hunt_panel.get_parent().visible = true
+    b3_hunt_panel.visible = true
+    _set_production_underlay_frozen(true)
+    _set_hunt_presentation_layout(false)
+    _refresh_v63_boss_panel()
 
 func _claim_v63_boss_rewards() -> void:
     if not _runtime_ui_write_ready():
@@ -2486,6 +2524,17 @@ func _update_pve_party_picker_controls(eligible_count: int) -> void:
             "Danh sách Boss xem trước; yêu cầu bật Kỹ năng trong bảng trận."
             if not boss_preview_enabled else "Chọn Boss phù hợp với tiến độ đội hình."
         )
+    if pve_party_picker_boss_result_button != null:
+        var latest_boss_id := _latest_v63_boss_receipt_id()
+        var latest_boss_receipt: Dictionary = state.sect.v2_pve_settlement_receipts.get(latest_boss_id,{})
+        var latest_outcome := str(latest_boss_receipt.get("outcome",""))
+        var latest_status := "đã thắng" if latest_outcome == "win" else "đã kết thúc"
+        var latest_name := _v63_boss_display_name(str(latest_boss_receipt.get("v63_boss_id","")))
+        pve_party_picker_boss_result_button.visible = not latest_boss_id.is_empty() \
+            and not pve_party_picker_join_mode and new_world_ready and not active_elsewhere
+        pve_party_picker_boss_result_button.disabled = latest_boss_id.is_empty()
+        pve_party_picker_boss_result_button.text = "Boss gần nhất · %s" % latest_name
+        pve_party_picker_boss_result_button.tooltip_text = "Kết quả %s: %s. Mở receipt đã lưu, không bắt đầu trận." % [latest_name,latest_status]
 
 func _start_multicamp_hunt_for_picked_party() -> void:
     if runtime_session == null or runtime_session.owner == null or state == null:
