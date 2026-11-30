@@ -1,3 +1,9 @@
+## ACTIVE CHECKPOINT — live PvE movement feedback — 2026-11-30
+
+- Local code `f165a37b54559f4f469349aca3e345685d189274` draws the selected team's movement path and goal from real Combat V2 actor destinations already persisted by PveP0Commands/SaveService. The exact 4.7.2 X11/Mesa P0 UI journey **PASS 122 checks**. Runtime capture `godot/outputs/onegame_pve_runtime_20261130/pve_move_order_feedback_20261130/01_live_move_goal.png`, SHA-256 `b5da02315f45801226bb564f3dbc2c21874794821cfd616108b5ffef5129d221`; virtual capture only, physical touch and owner visual approval pending.
+- Remote parent was `8d674996dd0a8f63c934bea4c9f6211432075036`; exact-HEAD smoke #46467267650 **SUCCESS**. Verify remote before pushing this code and checkpoint together as one fast-forward; inspect the resulting single smoke. Lean CI remains one automatic workflow across 175; no stale run to cancel.
+- No combat, movement, SaveService or gate authority changed. V6.3 **OFF**, public PvE **HOLD**. Continue the full-game mission after checkpointing.
+
 ## ACTIVE CHECKPOINT — truthful PvE retreat rewards — 2026-11-30
 
 - Local code `5835892a530c414f03b1af0ffc6e1300efb15290` reports **“Chưa hạ gục · chưa có thưởng”** on a zero-kill retreat and directs earned kills to their existing receipt. No reward authority changed. Exact Godot 4.7.2 X11/Mesa P0 player flow **PASS 120 checks**, with the updated result screenshot at `godot/outputs/onegame_pve_runtime_20261130/whole_team_retreat_result_20261130/whole_team_return_result.png` (SHA-256 `670db391608a0d0657376f4196ba8aae388c00bd4c97042be6c925b9430984f3`). Physical device and owner visual acceptance remain pending.

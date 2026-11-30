@@ -1,5 +1,12 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — show real PvE movement goals — 2026-11-30
+
+- The P0 world now draws a dashed path and a destination marker from the selected living hunters' actual saved Combat V2 `move_order_position` values. Group orders summarize the actual formation destinations; terminal maps remain view-only. No command, movement, combat or Save authority changed.
+- Code commit `f165a37b54559f4f469349aca3e345685d189274`; exact Godot 4.7.2 X11/Mesa `pve_p0_ui_player_entry_test.gd` **PASS 122 checks**. The test orders the real selected hunter through the existing P3.2 → PveP0Commands → SaveService path and compares the drawn goal with the persisted actor target. Reviewed 1280×720 capture: `godot/outputs/onegame_pve_runtime_20261130/pve_move_order_feedback_20261130/01_live_move_goal.png` (SHA-256 `b5da02315f45801226bb564f3dbc2c21874794821cfd616108b5ffef5129d221`). X11/Mesa virtual capture; physical touch/device and owner visual acceptance pending.
+- Remote parent is `8d674996dd0a8f63c934bea4c9f6211432075036`; exact-HEAD Lean CI smoke #46467267650 **SUCCESS**. Push this code plus current checkpoint as one fast-forward, inspect the single next smoke. Lean CI remains one automatic workflow among 175; no stale run needs cancellation.
+- V6.3 **OFF**, public PvE **HOLD**. Continue the next unfinished game priority; whole-game completion remains open.
+
 ## Latest checkpoint — truthful PvE reward summary — 2026-11-30
 
 - A zero-kill retreat now says **“Chưa hạ gục · chưa có thưởng”** instead of claiming Tu Vi, Luyện Thể and items. For nonzero kills the UI points to the existing reward receipt. It reads current settlement data and does not create or alter rewards.
