@@ -144,7 +144,7 @@ func _notification(what: int) -> void:
 func _process(_delta: float) -> void:
 	if world == null:
 		return
-	if world.pve_jx_sword_vfx.active_count() > 0:
+	if world.pve_jx_sword_vfx.active_count() > 0 or world.pve_v9_p2_spell_vfx.active_count() > 0:
 		_queue_overlay_redraw()
 	_sync_p2_spell_sprites()
 
@@ -661,6 +661,7 @@ func _draw_overlay(canvas: CanvasItem) -> void:
 		canvas.draw_string(font,Vector2(12,44),source_error,HORIZONTAL_ALIGNMENT_LEFT,-1,10,Color("f0a474"))
 	if world == null:
 		return
+	_sync_p2_spell_sprites()
 	if world.pve_jx_sword_vfx.comparison_style == "source_a":
 		return
 	var vfx_draw_started_usec := Time.get_ticks_usec() if performance_logging_enabled else 0
