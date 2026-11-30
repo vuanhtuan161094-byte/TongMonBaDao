@@ -1,16 +1,16 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
-## Latest checkpoint — PvE Boss picker briefing — runtime capture pending
+## Latest checkpoint — PvE Boss picker briefing — 2026-11-30
 
-- The active local UI batch turns the empty right side of the party picker into a Boss briefing card. It reads the Boss name and challenge floor from the existing catalogue, shows the selected team count, and states the Boss gate's real OFF/ON preview state. It does not launch a Boss or alter eligibility, combat, Save or reward authority.
-- `pve_p0_ui_player_entry_test.gd` **PASS 92 checks** on the local code tree, including the source-backed Thiết Giáp Sơn Viên requirement, a live 0→1 team-count update, and that the Boss start gate remains OFF. Native capture exposed and fixed two UI defects: legacy 424px rows overflowed beside the new card, and the briefing count did not refresh on selection. Exact-source recapture is pending.
-- Re-capture and inspect the real picker at play scale; keep Boss start disabled while the gate is OFF. No PvE/V6.3 gate is bypassed; public PvE remains HOLD.
+- Local UI commits `d7bdd608`–`d8337537` add a source-backed Boss briefing card to PvE party selection: catalogue identity/challenge floor, live selected-team count, and explicit Boss preview-gate state. It does not start a Boss or change eligibility, combat, Save or reward authority.
+- `pve_p0_ui_player_entry_test.gd` **PASS 92 checks** on exact code SHA `d8337537faf5c7c9db578d3e4a4c4eb17bb32602`. Godot 4.7.2 1280×720 New Game capture on the same SHA: six real hunters, saved Hỏa Cầu, 176 positive hit receipts, one receipt-matched contact cue; no forced damage or feature gates. `outputs/onegame_pve_runtime_20261130/boss_picker_briefing_d8337537/00_real_party_picker.png` was reviewed: names fit, the selected count reads 6/6, the boss requirement comes from the catalogue, and the OFF gate stays explicit. Earlier captures exposed and fixed roster overflow and stale selection count.
+- Status **ART/UX_SELF_REVIEWED / OWNER_VISUAL_PENDING**; no physical-device or owner acceptance. PvE Boss gate remains OFF and public PvE HOLD. UI commits/evidence are local above remote `1e906867`; fetch and verify before one fast-forward push.
 
 ## Latest checkpoint — PVE forest stream art candidate — 2026-11-30
 
-- Local commits `c5a88993` and `4e2f97dc` replace only the PvE stream's wide flat cyan stripe with generated painterly water texture and a narrower surface ribbon. Source/provenance are `godot/art/onegame_world_r2/pve_stream_water_candidate.png` and `.json`; rendering is in `godot/src/presentation/p3/sect_isometric_world_v1.gd`.
+- Code commits `c5a88993` and `4e2f97dc` replace only the PvE stream's wide flat cyan stripe with generated painterly water texture and a narrower surface ribbon. Source/provenance are `godot/art/onegame_world_r2/pve_stream_water_candidate.png` and `.json`; rendering is in `godot/src/presentation/p3/sect_isometric_world_v1.gd`.
 - Godot 4.7.2 import and exact-source native New Game capture **PASS** on `4e2f97dc99a92a679bb7a8f76c44688cd1d5f730`: 1280×720, virtual zoom 1.35, six real disciples, saved Hỏa Cầu, 176 positive hit receipts, one receipt-matched VFX contact cue, no injected damage or gates. Screenshot/report are in `outputs/onegame_pve_runtime_20261130/pve_stream_art_4e2f97dc/`.
-- Runtime self-review sees a clearer turquoise water surface and readable actors/HUD. The bank silhouette is still a regular ribbon candidate for later polish. Status remains **ART_CANDIDATE / ART_SELF_REVIEWED / OWNER_VISUAL_PENDING**; no physical-device or owner approval. Stream path, bridges, navigation, collision, combat events, rewards, Save and feature gates are unchanged. These local commits and evidence still need one fast-forward push after fetching the remote.
+- Runtime self-review sees a clearer turquoise water surface and readable actors/HUD. The bank silhouette is still a regular ribbon candidate for later polish. Status remains **ART_CANDIDATE / ART_SELF_REVIEWED / OWNER_VISUAL_PENDING**; no physical-device or owner approval. Stream path, bridges, navigation, collision, combat events, rewards, Save and feature gates are unchanged. Pushed with map evidence at `1e906867`; smoke #46422422769 **SUCCESS**.
 
 ## Latest checkpoint — Lean CI V2 and receipt-bound Hỏa Cầu sprites — 2026-11-30
 
