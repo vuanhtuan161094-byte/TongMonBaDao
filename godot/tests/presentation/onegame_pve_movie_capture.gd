@@ -185,9 +185,6 @@ func _run() -> void:
     await ui.call("_on_p0_hunt_policy_ordered",selected,"auto")
     view.camera_zoom = PveSectWorldViewV1.MAX_ZOOM
     view._clamp_camera()
-    if not await _capture("01_live_world_entry.png"):
-        _fail("World entry frame missing")
-        return
     var observed_hit := false
     var observed_cast := false
     var skill_cast_receipts := {}
@@ -199,6 +196,7 @@ func _run() -> void:
     var skill_cast_target_present := false
     var p2_vfx_renderer_present := false
     var p2_vfx_encounter := ""
+    var skill_cast_capture_frame := ""
     var world_renderer := view.get("world") as SectIsometricWorldV1
     var spell_renderer: Object = world_renderer.get("pve_v9_p2_spell_vfx") if world_renderer != null else null
     var initial_battle := session.battle
@@ -210,8 +208,10 @@ func _run() -> void:
             var receipt_id := str(event.get("event_id",""))
             if not receipt_id.is_empty():
                 initial_receipts[receipt_id] = true
+                skill_cast_receipts[receipt_id] = true
                 observed_cast = true
                 skill_cast_target_present = initial_battle.actors.has(str(event.get("target","")))
+    var opening_skill_cast_cue := false
     if spell_renderer != null:
         p2_vfx_renderer_present = true
         p2_vfx_encounter = str(spell_renderer.get("_encounter"))
@@ -221,18 +221,21 @@ func _run() -> void:
             if str(cue.get("skill","")) != "hoa_cau" or not initial_battle.actors.has(str(cue.get("caster",""))) \
                     or not initial_battle.actors.has(str(cue.get("target",""))):
                 continue
-            var tied_to_receipt := false
             for event in initial_battle.events:
                 if str(event.get("type","")) == "skill_cast" \
                         and str(event.get("cast_id","")) == str(raw_cast_id) \
                         and initial_receipts.has(str(event.get("event_id",""))):
-                    tied_to_receipt = true
+                    opening_skill_cast_cue = true
                     break
-            if not tied_to_receipt:
-                continue
-            p2_vfx_cues_seen = maxi(p2_vfx_cues_seen,1)
-            captured_skill_cast = await _capture("02_live_skill_cast.png")
-            break
+            if opening_skill_cast_cue:
+                break
+    if not await _capture("01_live_world_entry.png"):
+        _fail("World entry frame missing")
+        return
+    if opening_skill_cast_cue:
+        p2_vfx_cues_seen = 1
+        captured_skill_cast = true
+        skill_cast_capture_frame = "01_live_world_entry.png"
     var hit_receipts := {}
     var hunter_hits := {}
     var captured_hit := false
@@ -274,8 +277,6 @@ func _run() -> void:
         if spell_renderer != null:
             p2_vfx_renderer_present = true
             p2_vfx_encounter = str(spell_renderer.get("_encounter"))
-            var initial_cues: Dictionary = spell_renderer.get("_cues")
-            p2_vfx_cues_seen = maxi(p2_vfx_cues_seen,initial_cues.size())
         var actor: Dictionary = battle.actors.get(str(ids[0]),{})
         if not actor.is_empty():
             view.camera_center = actor.get("position",view.camera_center)
@@ -297,16 +298,16 @@ func _run() -> void:
                 if str(event.get("attacker","")) in party_actor_ids and not receipt.is_empty():
                     hunter_hits[receipt] = true
         if not captured_skill_cast and skill_cast_receipts.size() > 0:
-            if spell_renderer != null:
-                var natural_cues: Dictionary = spell_renderer.get("_cues")
-                p2_vfx_cues_seen = maxi(p2_vfx_cues_seen,natural_cues.size())
+            p2_vfx_cues_seen = maxi(p2_vfx_cues_seen,
+                _matching_skill_cue_count(spell_renderer,skill_cast_receipts))
             if p2_vfx_cues_seen > 0:
                 captured_skill_cast = await _capture("02_live_skill_cast.png")
+                if captured_skill_cast:
+                    skill_cast_capture_frame = "02_live_skill_cast.png"
             for _frame in range(2):
                 await process_frame
-                if spell_renderer != null:
-                    var cues: Dictionary = spell_renderer.get("_cues")
-                    p2_vfx_cues_seen = maxi(p2_vfx_cues_seen,cues.size())
+                p2_vfx_cues_seen = maxi(p2_vfx_cues_seen,
+                    _matching_skill_cue_count(spell_renderer,skill_cast_receipts))
         for _frame in range(24):
             await process_frame
         if observed_hit and not captured_hit:
@@ -326,6 +327,7 @@ func _run() -> void:
         "learned_skill_loadout":loaded_actor.get("skill_loadout",[]),
         "skill_cast_receipts":skill_cast_receipts.size(),
         "captured_skill_cast":captured_skill_cast,"p2_vfx_cues_seen":p2_vfx_cues_seen,
+        "skill_cast_capture_frame":skill_cast_capture_frame,
         "native_p2_vfx_cue_observed":p2_vfx_cues_seen > 0,
         "skill_cast_target_present":skill_cast_target_present,
         "p2_vfx_renderer_present":p2_vfx_renderer_present,"p2_vfx_encounter":p2_vfx_encounter,
@@ -350,3 +352,15 @@ func _scroll_item_into_view(scroll: ScrollContainer,control: Control) -> void:
         scroll.scroll_vertical -= ceili(view.position.y-item.position.y)
     elif item.end.y > view.end.y:
         scroll.scroll_vertical += ceili(item.end.y-view.end.y)
+
+func _matching_skill_cue_count(renderer: Object,cast_receipts: Dictionary) -> int:
+    if renderer == null:
+        return 0
+    var cues: Dictionary = renderer.get("_cues")
+    var count := 0
+    for raw_cast_id in cues:
+        var cue: Dictionary = cues[raw_cast_id]
+        if str(cue.get("skill","")) == "hoa_cau" \
+                and cast_receipts.has(str(raw_cast_id)+"/skill_cast"):
+            count += 1
+    return count
