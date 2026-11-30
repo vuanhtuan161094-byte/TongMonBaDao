@@ -1,10 +1,10 @@
-## NEXT HANDOFF — Continue whole-game work on PR #72 — 2026-11-29
+## NEXT HANDOFF — Continue, do not stop at a batch — 2026-11-30
 
-- Current PR #72 branch tip `9944fffee84048b1f5d1eacb74569bc3ab82cb8f` (test-only P3.2 expectation update; code tip `8d5cc7ca065bcc548bca09cf942ce0b8e8e8724a`). PR remains Draft/open; verify remote HEAD before every write/push.
-- Web P3.1/P3.2 persistence uses synchronous canonical runtime saves/polls on Godot's single-thread Web export; native still uses async. No SaveService, Combat V2 authority, gameplay balance, or PvE gate changes.
-- Exact code `8d5cc7ca`: Pages build+deploy #46264665465 SUCCESS and focused PVE workflow #46264665477 SUCCESS. Live One Game browser journey: 1280×720, six-member hunt, actual combat, reload, resume saved hunt; no page/JS/request errors. See `CURRENT_CHECKPOINT.md` for captures and native P3.2 checks.
-- Local official Godot 4.7.2 P3.2 continuous-world integration PASS on test tree `9944fffe`, including current ART-05 `Săn Yêu` entry/tooltip, AS-CHAR animations, correct left-gutter minimap, scaled actors, six-move formation, Save/Load, natural HP0/injury and real canonical loot receipts. Physical Windows/Android and mouse touch QA remain pending.
-- Preserve the six unrelated dirty tracked files, restored Stage-A QA files, and generated `.import` sidecars. Do not stage them. Stay on this branch; no force push, merge/main, gate opening, SaveService changes or Combat V2 authority changes. V6.3 OFF, PvE HOLD, full game incomplete.
+- Active code SHA `fde810b2fed7e7f005db7fc7cf3798587f16afde` is pushed fast-forward on PR #72 branch `integration/pve-p0-playable-ui-20261103`. Recheck live remote HEAD before each write/push; no merge/main.
+- Continue the owner’s total-game mission under `.agents/skills/tmb-luna-final/SKILL.md` and `docs/operations/luna/final/PLAYBOOK.md`: each checkpoint is a save point; choose the next unfinished authorized product priority and start it immediately. Do not stop just because this UI batch or its tests pass.
+- Latest actual 1280×720 image `/tmp/tmb-onegame-4739/08_school_skill_browser.png` exposed internal enums/raw cooldowns and low-contrast disabled actions. Code localizes skill labels and states. Exact local Godot 4.7.2 `aschar_game_school_selection_test.gd` **PASS** on `fde810b2`; new runtime screenshot review is pending.
+- First resume action: inspect ART-05 run [#46341616592](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/46341616592); download and review exact-SHA `facility-fullscreen-fde810b2...` and school-screen screenshots. Also resolve the other exact-SHA runs listed in `CURRENT_CHECKPOINT.md`, then continue coding from the next unfinished player journey.
+- Do not stage six unrelated dirty tracked files or generated `.import` files. Keep V6.3 OFF and PvE HOLD until existing exact-SHA and owner-approval gates pass. Full game, final release, physical Windows/Android and owner visual approval remain incomplete.
 
 ## PRIOR HANDOFF — One Game production on PR #72 — 2026-11-29
 

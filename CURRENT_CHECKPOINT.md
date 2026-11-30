@@ -1,5 +1,14 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — School skill browser legibility — 2026-11-30
+
+- Code commit `fde810b2fed7e7f005db7fc7cf3798587f16afde` is pushed fast-forward to PR #72 branch `integration/pve-p0-playable-ui-20261103`; PR remains open and unmerged.
+- Reviewed the actual 1280×720 Godot screenshot `/tmp/tmb-onegame-4739/08_school_skill_browser.png`. The 12-school/36-branch skill list exposed internal slot/effect names and raw cooldown decimals; locked “TRA CỨU” buttons were too dark to read.
+- `godot/src/presentation/p3/sect_school_skills_screen_v1.gd` now localizes slot/effect names, displays rounded Vietnamese cooldown/range values, removes internal IDs from player tooltips, clarifies read-only/equipped state, and styles disabled actions at ≥4.5:1 contrast. No learning, loadout, combat, Save or V6.3 gate behavior changed.
+- Official local Godot 4.7.2 `aschar_game_school_selection_test.gd` **PASS** on the exact code tree: 24 candidate sex/school actors, 36 branches, real profile, one-time school choice, Save roundtrip and locked skills; it also checks localized catalog text, read-only styling and disabled contrast. New screen screenshot is pending exact-SHA capture/review.
+- Exact-SHA workflows queued/in progress: ART-05 [#46341616592](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/46341616592), Gameplay E [#46341616429](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/46341616429), PVE [#46341616419](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/46341616419), P3.6A [#46341616405](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/46341616405), and canonical Pages [#46341616455](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/46341616455). Review exact-SHA visual/Web evidence before claims.
+- The skill and PLAYBOOK already require **CONTINUOUS MULTI-BATCH EXECUTION UNTIL PRODUCT COMPLETION**. Keep V6.3 OFF and PvE HOLD until their existing evidence and approval gates pass. Continue the next unfinished player journey after capture; the full game, remaining school/VFX production, endgame and Windows/Android acceptance remain open.
+
 ## Latest checkpoint — Residence art identity — 2026-11-30
 
 - Code commit `4739c7004e2b1961786a55b0a1196b1d80d1be76` is pushed fast-forward to PR #72 branch `integration/pve-p0-playable-ui-20261103`; PR remains open, not merged.
