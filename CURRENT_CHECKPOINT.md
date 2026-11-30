@@ -1,5 +1,12 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — per-member PvE Boss readiness — 2026-11-30
+
+- Every eligible roster row now shows the selected Boss's catalogue floor and whether that disciple meets it. Tooltip values come from canonical Tu Vi/Luyện Thể progress. The selected-team total and per-row badge share `_pve_boss_member_readiness`; party eligibility, encounter, combat, Save and gate authority are unchanged.
+- Focused Godot 4.7.2 `pve_p0_ui_player_entry_test.gd` **PASS 96 checks**. Exact code SHA `e765253dcb361c3e2cbe16f5165c0920e081e745` native capture at 1280×720: `godot/outputs/onegame_pve_runtime_20261130/boss_roster_readiness_e765253d/`. The live picker shows six selected members meeting Cảnh 1, tầng 1; portrait and details remain in bounds; Boss stays locked and free Hunt remains available.
+- Capture reports six real party members, saved Hỏa Cầu, one receipt-matched P2 contact cue, 178 positive hit receipts (81 hunter hits), and no forced damage or feature gates. Status **UX_SELF_REVIEWED / OWNER_VISUAL_PENDING**; Linux virtual display only.
+- Smoke #46431000580 for the previous pushed tip `a14ee310` **SUCCESS**. This batch is a fast-forward from that tip.
+
 ## Latest checkpoint — Boss briefing portrait candidate — 2026-11-30
 
 - Added an original AI-generated full-body illustration candidate for `tmb.boss.thiet_giap_son_vien`, shown only in that Boss's locked party-picker briefing. The 1254×1254 RGBA master, 512×512 UI derivative, prompt, hashes and usage boundary are recorded in `godot/art/pve_boss_candidates/thiet_giap_son_vien_manifest.json`.

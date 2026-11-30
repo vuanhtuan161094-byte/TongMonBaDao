@@ -62,5 +62,10 @@
     "capture_report": "godot/outputs/onegame_pve_runtime_20261130/boss_portrait_3243dfda/pve_capture_report.json",
     "boss_gate": "OFF",
     "owner_visual_approval": "PENDING"
+  },
+  "latest_selector_evidence": {
+    "code_sha": "e765253dcb361c3e2cbe16f5165c0920e081e745",
+    "screenshot": "godot/outputs/onegame_pve_runtime_20261130/boss_roster_readiness_e765253d/00_real_party_picker.png",
+    "capture_report": "godot/outputs/onegame_pve_runtime_20261130/boss_roster_readiness_e765253d/pve_capture_report.json"
   }
 }
