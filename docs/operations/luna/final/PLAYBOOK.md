@@ -1,4 +1,11 @@
 # Practical execution and knowledge retrieval
+## CONTINUOUS MULTI-BATCH EXECUTION UNTIL PRODUCT COMPLETION
+For an active owner mission that spans systems or production batches, work continuously until its product-completion criteria are met. Do not stop or hand off merely because a single batch, milestone, CI run, or Web update passes. Preserve owner-approved mechanics, design decisions, and release gates throughout.
+
+After each coherent batch, verify the affected behavior, save a short checkpoint with the exact SHA and honest QA status, commit only owned files, and push to the authorized current PR branch after checking remote HEAD for concurrent work. Then select the next unfinished priority from the active mission and start it immediately. Never force-push, reset, merge, overwrite another writer, or stage unrelated work. A candidate or QA-pending batch may be checkpointed when accurately labeled.
+
+Only stop when the mission's product conditions are satisfied or a genuine hard execution/environment boundary prevents further work. At that boundary, record exact in-progress paths, completed and uncompleted requirements, evidence, blocker, and the next resumable command; do not describe the product as complete. A checkpoint is a save point, not a task boundary.
+
 ## First 5 minutes (not a fixed deadline)
 Read active owner scope, root AGENTS, git status, current branch/HEAD, latest relevant sections of handoff and checkpoint; remote fetch if safe/available. Do not reset, stash, rebase or overwrite concurrent files without coordination. Verify actual main scene and route, not a demo. If an existing owner packet is active, resume it. A task plan is not a deliverable.
 Use one entry skill and one specialist per active subsystem. Prefer targeted rg and bounded results; after 12 hits inspect the best 2–4 source ranges; expand when uncertain. Do not load binary asset archives or 200KB historical logs into context. Read applicable legacy owner rules before writes, especially VFX. Latest explicit owner choice beats stale instructions; actual code and evidence determine implementation status.

@@ -4,13 +4,25 @@ description: Finish authorized Tông Môn Bá Đạo Godot game batches with rea
 ---
 # TMB Luna FINAL — single entry point
 Use this router instead of loading every skill. AGENTS.md, owner scope and locked mechanics remain authoritative. This does not authorize new gameplay or release changes.
+
+## CONTINUOUS MULTI-BATCH EXECUTION UNTIL PRODUCT COMPLETION
+This is the governing execution rule for a multi-system production mission. A checkpoint, passing batch, successful CI run, Web update, or handoff is a progress save, never a reason to stop. Continue implementing the next unfinished authorized product priority immediately after each batch.
+
+After every coherent batch:
+1. Verify only the affected gameplay, save-integrity, runtime, visual, or export behavior; preserve existing tests and gates.
+2. Record an accurate short checkpoint, including candidate/QA-pending status where applicable.
+3. Commit the owned files and push the commit to the current authorized PR branch after confirming its remote head can be advanced without overwriting another writer. Never force-push, reset, merge, or stage unrelated user/agent changes.
+4. Select the next unfinished item from the active owner mission and continue in this session. Do not wait for per-skill, per-school, or per-batch approval when the scope and approved decisions already cover the work.
+
+Do not voluntarily conclude after one batch or after a milestone passes. Continue until the stated product-completion conditions are met. If a hard execution/environment limit prevents further work, leave an exact-SHA checkpoint with owned paths, verified results, remaining priorities, blocker, and the next command; describe the product as incomplete. Never claim completion from CI, a checkpoint, a prototype, or a report alone.
+
 1. Safely check git status, branch and remote HEAD; reconcile without overwriting dirty files or other writers. Read current owner task and applicable latest checkpoint entries. Continue existing work, never restart the game.
 2. Load docs/operations/luna/final/PLAYBOOK.md. Open only the relevant specialist/reference below; do not ingest the whole kit, history or art folder.
-3. Choose one substantial authorized player-facing batch; inspect existing live scene and screenshot before change. Trace UI command -> real runtime authority -> state/receipt/save -> refreshed UI. Avoid fake controls, new authorities, new broad inheritance layers and checklist-only implementation.
+3. Choose the next substantial authorized player-facing batch in the active mission; inspect the existing live scene and screenshot before change. Trace UI command -> real runtime authority -> state/receipt/save -> refreshed UI. Avoid fake controls, new authorities, new broad inheritance layers and checklist-only implementation. Continue to the next batch after checkpointing.
 4. Use bounded search tools: V2 tmb_inspect.py for symbols/API/assets/CI; tmb_final.py for knowledge, literal resource dependencies, coarse image similarity and before/after diff. Read actual source and relevant owner decisions after search. Tool output is evidence lead, not authority or aesthetic approval.
 5. Implement real gameplay and visual improvements with reusable existing code/assets. Missing art is a localized gap: preserve approved sources, use honest temporary presentation only where permitted, record gap and finish independent work. No rig, no unauthorized VFX unlock, no merge, no Cloud launch. Do not weaken mandatory gates.
 6. Run the smallest meaningful checks while editing, then affected cumulative gates plus an integrated real journey at closure; reuse existing Godot/CI scripts. For visual work review actual before/after frames at 1x and same state; do not use hash as aesthetic score. Fix substantive failures, not test expectations. Preserve physical/owner acceptance distinctions.
-7. Deliver commit, playable canonical Web if authorized, exact-SHA evidence, known gaps and next actionable scope. Save concise handoff before context exhaustion. No claims of usage savings without benchmark.
+7. For each batch, deliver its commit, authorized canonical Web update if applicable, exact-SHA evidence, known gaps, and a concise checkpoint, then continue implementation. At genuine session/environment exhaustion, save a resumable handoff. Only declare the overall mission complete when its product criteria are met. No claims of usage savings without benchmark.
 ## Route references only as needed
 - Gameplay, economy, progression: existing tmb-gameplay-closure / tmb-balance-lab / tmb-autoplay-ai; canonical source specs and V2 JOURNEYS.csv.
 - UI/world: existing tmb-ui-playtest, V2 UI_ENGINEERING.md, final VISUAL_REVIEW.md.
