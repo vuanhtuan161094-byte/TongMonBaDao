@@ -322,15 +322,30 @@ func _run() -> void:
     if not _check(bool(terminal_save.get("ok",false)),
             "canonical Boss terminal receipt did not reach SaveService: " + str(terminal_save)):
         return
-    ui.set("active_hunt_mode","v63_boss")
-    ui.set("multicamp_encounter_id",boss_result_id)
-    ui.call("_refresh_v63_boss_panel")
-    if not _check(boss_claim.visible and not boss_claim.disabled,
+    ui.call("_open_v63_boss_panel",first_id,boss_result_id)
+    var boss_save_button := ui.get("b3_hunt_save_button") as Button
+    if not _check(boss_claim.visible and not boss_claim.disabled
+            and boss_save_button != null and not boss_save_button.disabled
+            and (ui.get("b3_hunt_feedback") as Label).text.is_empty(),
             "saved Boss win did not expose the enabled real claim control; receipt="
             + JSON.stringify(state.sect.v2_pve_settlement_receipts.get(boss_result_id,{}))
             + " active=" + HuntingPveRunV2.active_single_encounter_id(state)
-            + " write_ready=" + str(ui.call("_runtime_ui_write_ready"))):
+            + " write_ready=" + str(ui.call("_runtime_ui_write_ready"))
+            + " save_disabled=" + str(boss_save_button.disabled if boss_save_button != null else "missing")):
         return
+    var boss_save_surface := boss_save_button.get_theme_stylebox("normal") as StyleBoxFlat
+    if not _check(boss_save_surface != null
+            and _contrast_ratio(boss_save_button.get_theme_color("font_color"),boss_save_surface.bg_color) >= 4.5,
+            "Boss result Save button text does not meet readable contrast"):
+        return
+    var capture_path := OS.get_environment("TMB_BOSS_CLAIM_CAPTURE_PATH")
+    if not capture_path.is_empty():
+        await process_frame
+        var claim_frame := root.get_texture().get_image()
+        if not _check(claim_frame != null and claim_frame.get_size() == Vector2i(1280,720)
+                and claim_frame.save_png(capture_path) == OK,
+                "could not save the actual terminal Boss claim screen"):
+            return
     _freeze_test_clock(state)
     await ui.call("_claim_v63_boss_rewards")
     var claimed_boss_receipt: Dictionary = state.sect.v2_pve_settlement_receipts.get(boss_result_id,{})

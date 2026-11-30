@@ -2105,6 +2105,7 @@ func _open_v63_boss_panel(disciple_id: StringName,encounter_id: String) -> void:
     multicamp_encounter_id = encounter_id
     b3_hunt_disciple_id = disciple_id
     selected_id = disciple_id
+    _set_b3_hunt_feedback("")
     _hide_disciple_summary()
     b3_hunt_panel.get_parent().visible = true
     b3_hunt_panel.visible = true
@@ -2153,7 +2154,7 @@ func _refresh_v63_boss_panel() -> void:
                 elif not state.sect.p3_7_resources_enabled:
                     result_line = "Chiến thắng đã được lưu.\n\nKho tài nguyên chưa mở nên chưa thể nhận chiến lợi phẩm."
                 elif saved_session:
-                    result_line = "Chiến thắng đã được lưu.\n\nNhận chiến lợi phẩm vùng một lần để chuyển vật phẩm vào Kho."
+                    result_line = "Chiến thắng đã được lưu.\n\nNhận phần thưởng đã ghi cho trận này một lần để chuyển vào Kho."
                 else:
                     result_line = "Chiến thắng đã được lưu, nhưng snapshot nhận đồ không còn. Biên nhận cần được kiểm tra."
             else:
@@ -2244,6 +2245,7 @@ func _open_latest_v63_boss_result() -> void:
         ids.sort()
         selected_id = StringName(str(ids[0])) if not ids.is_empty() else &""
     b3_hunt_disciple_id = selected_id
+    _set_b3_hunt_feedback("")
     _hide_disciple_summary()
     b3_hunt_panel.get_parent().visible = true
     b3_hunt_panel.visible = true
@@ -9032,6 +9034,10 @@ func _build_b3_hunt_panel() -> void:
     b3_hunt_save_button.position = Vector2(550,580)
     b3_hunt_save_button.size = Vector2(132,46)
     b3_hunt_save_button.add_theme_font_size_override("font_size",14)
+    b3_hunt_save_button.add_theme_color_override("font_color",INK)
+    b3_hunt_save_button.add_theme_color_override("font_hover_color",INK)
+    b3_hunt_save_button.add_theme_color_override("font_pressed_color",INK)
+    b3_hunt_save_button.add_theme_color_override("font_disabled_color",Color("766e5b"))
     b3_hunt_save_button.add_theme_stylebox_override("normal",_style(Color("d7c695"),INK,1,8))
     b3_hunt_save_button.pressed.connect(_save_b3_main_runtime)
     b3_hunt_panel.add_child(b3_hunt_save_button)
