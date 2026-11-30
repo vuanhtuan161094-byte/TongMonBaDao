@@ -59,6 +59,12 @@ var _screen_touch_index := -1
 var _screen_touch_map_start := false
 var _screen_touch_start_position := Vector2.ZERO
 var _screen_touch_drag_distance := 0.0
+var _screen_touch_points: Dictionary = {}
+var _screen_touch_pinching := false
+var _screen_pinch_first_index := -1
+var _screen_pinch_second_index := -1
+var _screen_pinch_distance := 0.0
+var _screen_pinch_midpoint := Vector2.ZERO
 
 var camera_zoom: float:
 	get: return world.camera.zoom.x if world != null and world.camera != null else 0.0
@@ -415,16 +421,44 @@ func _handle_pointer_event(event: InputEvent) -> void:
 	elif event is InputEventScreenTouch:
 		var touch := event as InputEventScreenTouch
 		if touch.pressed:
+			if _screen_touch_pinching:
+				return
 			if _screen_touch_index >= 0:
+				if not _screen_touch_map_start \
+					or not map_rect().has_point(touch.position) \
+					or minimap_rect().has_point(touch.position):
+					return
+				_screen_pinch_first_index = _screen_touch_index
+				_screen_pinch_second_index = touch.index
+				_screen_touch_points[touch.index] = touch.position
+				_screen_touch_pinching = true
+				_screen_touch_index = -1
+				_screen_touch_map_start = false
+				var first_position: Vector2 = _screen_touch_points.get(
+					_screen_pinch_first_index,_screen_touch_start_position)
+				_screen_touch_points[_screen_pinch_first_index] = first_position
+				_screen_pinch_distance = first_position.distance_to(touch.position)
+				_screen_pinch_midpoint = (first_position+touch.position)*0.5
 				return
 			_screen_touch_index = touch.index
 			_screen_touch_start_position = touch.position
 			_screen_touch_drag_distance = 0.0
+			_screen_touch_points[touch.index] = touch.position
 			_screen_touch_map_start = map_rect().has_point(touch.position) \
 				and not minimap_rect().has_point(touch.position)
 			if minimap_rect().has_point(touch.position):
 				_focus_minimap(touch.position)
+		elif _screen_touch_pinching:
+			_screen_touch_points.erase(touch.index)
+			if _screen_touch_points.size() < 2:
+				_screen_touch_points.clear()
+				_screen_touch_pinching = false
+				_screen_pinch_first_index = -1
+				_screen_pinch_second_index = -1
+				_screen_pinch_distance = 0.0
+			return
 		elif touch.index == _screen_touch_index:
+			_screen_touch_points.erase(touch.index)
 			_screen_touch_drag_distance = maxf(_screen_touch_drag_distance,
 				_screen_touch_start_position.distance_to(touch.position))
 			var is_tap := _screen_touch_drag_distance < 6.0
@@ -438,6 +472,23 @@ func _handle_pointer_event(event: InputEvent) -> void:
 				_select_or_move_map(touch.position,false)
 	elif event is InputEventScreenDrag:
 		var drag := event as InputEventScreenDrag
+		if _screen_touch_pinching:
+			if not _screen_touch_points.has(drag.index):
+				return
+			_screen_touch_points[drag.index] = drag.position
+			if not _screen_touch_points.has(_screen_pinch_first_index) \
+				or not _screen_touch_points.has(_screen_pinch_second_index):
+				return
+			var first_position: Vector2 = _screen_touch_points[_screen_pinch_first_index]
+			var second_position: Vector2 = _screen_touch_points[_screen_pinch_second_index]
+			var next_distance := first_position.distance_to(second_position)
+			var next_midpoint := (first_position+second_position)*0.5
+			if _screen_pinch_distance > 1.0 and next_distance > 1.0:
+				_zoom_between_map_points(_screen_pinch_midpoint,next_midpoint,
+					next_distance/_screen_pinch_distance)
+			_screen_pinch_distance = next_distance
+			_screen_pinch_midpoint = next_midpoint
+			return
 		if drag.index != _screen_touch_index or not _screen_touch_map_start:
 			return
 		_screen_touch_drag_distance += drag.relative.length()
@@ -478,11 +529,14 @@ func _select_or_move_map(screen: Vector2,shift: bool) -> void:
 		move_ordered.emit(selected_actor_ids.duplicate(),Vector2(target)+Vector2(0.5,0.5))
 
 func _zoom_at_map(screen: Vector2,factor: float) -> void:
+	_zoom_between_map_points(screen,screen,factor)
+
+func _zoom_between_map_points(previous_screen: Vector2,next_screen: Vector2,factor: float) -> void:
 	var old_zoom := world.camera.zoom.x
-	var projected_anchor := world.camera.position+(screen-size*0.5)/old_zoom
+	var projected_anchor := world.camera.position+(previous_screen-size*0.5)/old_zoom
 	var next_zoom := clampf(old_zoom*factor,MIN_ZOOM,MAX_ZOOM)
 	world.camera.zoom = Vector2.ONE*next_zoom
-	world.camera.position = projected_anchor-(screen-size*0.5)/next_zoom
+	world.camera.position = projected_anchor-(next_screen-size*0.5)/next_zoom
 	_clamp_camera()
 
 func _focus_minimap(screen: Vector2) -> void:

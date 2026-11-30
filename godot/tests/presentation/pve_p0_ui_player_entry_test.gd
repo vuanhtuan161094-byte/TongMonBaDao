@@ -263,6 +263,39 @@ func _run() -> void:
     if not _check(move_order_events.is_empty() and touch_drag_panned,
             "touch swipe must pan the camera without emitting a disciple move order"):
         return
+    view.move_ordered.connect(move_order_observer)
+    view.camera_zoom = 0.8
+    view.camera_center = Vector2(16.0,16.0)
+    var zoom_before_pinch := view.camera_zoom
+    var pinch_first := InputEventScreenTouch.new()
+    pinch_first.index = 0
+    pinch_first.position = Vector2(420,340)
+    pinch_first.pressed = true
+    view._handle_pointer_event(pinch_first)
+    var pinch_second := InputEventScreenTouch.new()
+    pinch_second.index = 1
+    pinch_second.position = Vector2(620,340)
+    pinch_second.pressed = true
+    view._handle_pointer_event(pinch_second)
+    var pinch_drag := InputEventScreenDrag.new()
+    pinch_drag.index = 1
+    pinch_drag.position = Vector2(680,340)
+    pinch_drag.relative = Vector2(60,0)
+    view._handle_pointer_event(pinch_drag)
+    var pinch_release_first := InputEventScreenTouch.new()
+    pinch_release_first.index = 0
+    pinch_release_first.position = Vector2(420,340)
+    pinch_release_first.pressed = false
+    view._handle_pointer_event(pinch_release_first)
+    var pinch_release_second := InputEventScreenTouch.new()
+    pinch_release_second.index = 1
+    pinch_release_second.position = Vector2(680,340)
+    pinch_release_second.pressed = false
+    view._handle_pointer_event(pinch_release_second)
+    view.move_ordered.disconnect(move_order_observer)
+    if not _check(view.camera_zoom > zoom_before_pinch and move_order_events.is_empty(),
+            "two-finger pinch must zoom without emitting a disciple move order"):
+        return
     var selected: Array[String] = view.selected_actor_ids.duplicate()
     _freeze_test_clock(state)
     await ui.call("_on_p0_hunt_policy_ordered",selected,"hold")
