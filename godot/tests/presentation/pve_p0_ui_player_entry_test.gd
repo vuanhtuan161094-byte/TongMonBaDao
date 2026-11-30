@@ -435,6 +435,41 @@ func _run() -> void:
         return
     _freeze_test_clock(state)
     await ui.call("_withdraw_selected_p0_hunter")
+    var single_return := ui.get("p0_single_hunter_return_confirmation") as ConfirmationDialog
+    if not _check(single_return != null and single_return.visible
+            and StringName(str(ui.get("p0_pending_withdraw_actor_id"))) == second_id
+            and session.battle.active and session.battle._count_alive("disciple") == 2,
+            "single-member withdrawal must ask before changing the active party"):
+        return
+    var single_return_capture := OS.get_environment("TMB_PVE_SINGLE_RETURN_CONFIRM_CAPTURE_PATH")
+    if not single_return_capture.is_empty():
+        await process_frame
+        var single_return_frame := root.get_texture().get_image()
+        if not _check(single_return_frame != null
+                and single_return_frame.get_size() == Vector2i(1280,720)
+                and single_return_frame.save_png(single_return_capture) == OK,
+                "could not capture the real single-member return confirmation"):
+            return
+    single_return.get_cancel_button().pressed.emit()
+    if not _check(not single_return.visible
+            and str(ui.get("p0_pending_withdraw_actor_id")).is_empty()
+            and session.battle.active and session.battle._count_alive("disciple") == 2,
+            "canceling single-member return changed the active PvE party"):
+        return
+    await ui.call("_withdraw_selected_p0_hunter")
+    var returning_disciple: DiscipleState = state.disciples[second_id]
+    var confirm_single_return := single_return.get_ok_button()
+    if not _check(single_return.visible
+            and single_return.dialog_text.contains(returning_disciple.display_name)
+            and single_return.dialog_text.contains("HP")
+            and confirm_single_return.text == "Rút người này",
+            "single-member confirmation does not identify the selected disciple and action"):
+        return
+    confirm_single_return.pressed.emit()
+    for _frame in range(120):
+        await process_frame
+        if not session.battle.actors.has(str(second_id)):
+            break
     if not _check(session.battle.active
             and session.battle._count_alive("disciple") == 1
             and session.battle.actors.has(str(first_id))

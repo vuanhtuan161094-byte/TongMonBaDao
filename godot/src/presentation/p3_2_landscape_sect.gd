@@ -259,6 +259,8 @@ var b3_hunt_auto_button: Button
 var b3_hunt_deploy_button: Button
 var b3_hunt_return_button: Button
 var p0_whole_team_return_confirmation: ConfirmationDialog
+var p0_single_hunter_return_confirmation: ConfirmationDialog
+var p0_pending_withdraw_actor_id: StringName = &""
 var b3_hunt_save_button: Button
 var b3_boss_claim_button: Button
 var p0_add_hunter_button: Button
@@ -2906,7 +2908,40 @@ func _withdraw_selected_p0_hunter() -> void:
     if selected.size() != 1:
         _set_b3_hunt_feedback("Chọn đúng một đệ tử trên bản đồ để rút riêng.")
         return
-    var returned := PveP0CommandsV1.return_one(runtime_session.owner,str(selected[0]))
+    if p0_single_hunter_return_confirmation == null:
+        return
+    var actor_id := str(selected[0])
+    var battle: MapBattleV2 = b3_pve_world_view.battle
+    var actor: Dictionary = battle.actors.get(actor_id,{}) if battle != null else {}
+    if actor.is_empty() or str(actor.get("side","")) != "disciple" \
+            or float(actor.get("hp",0.0)) <= 0.0:
+        _set_b3_hunt_feedback("Đệ tử này không còn ở bãi săn để rút riêng.")
+        return
+    var disciple: DiscipleState = state.disciples.get(StringName(actor_id))
+    var display_name := disciple.display_name if disciple != null else actor_id
+    p0_pending_withdraw_actor_id = StringName(actor_id)
+    p0_single_hunter_return_confirmation.dialog_text = (
+        "%s · HP %.0f/%.0f\nĐưa đệ tử này về tông môn. Những người còn lại vẫn tiếp tục săn."
+    ) % [display_name,float(actor.get("hp",0.0)),float(actor.get("max_hp",1.0))]
+    _set_b3_hunt_feedback("")
+    p0_single_hunter_return_confirmation.popup_centered(Vector2i(460,180))
+
+func _cancel_selected_p0_hunter_return() -> void:
+    p0_pending_withdraw_actor_id = &""
+    if p0_single_hunter_return_confirmation != null:
+        p0_single_hunter_return_confirmation.hide()
+
+func _confirm_selected_p0_hunter_return() -> void:
+    if p0_pending_withdraw_actor_id == &"" or runtime_session == null \
+            or runtime_session.owner == null or b3_pve_world_view == null:
+        return
+    var requested_id := p0_pending_withdraw_actor_id
+    p0_pending_withdraw_actor_id = &""
+    var selected: Array[String] = b3_pve_world_view.selected_actor_ids
+    if selected.size() != 1 or StringName(selected[0]) != requested_id:
+        _set_b3_hunt_feedback("Lựa chọn đã thay đổi; chọn lại đệ tử muốn rút.")
+        return
+    var returned := PveP0CommandsV1.return_one(runtime_session.owner,str(requested_id))
     if not bool(returned.get("ok",false)):
         _set_b3_hunt_feedback("Chưa rút được: %s" % str(returned.get("reason","unknown")))
         return
@@ -9684,6 +9719,35 @@ func _build_b3_hunt_panel() -> void:
     p0_whole_team_return_confirmation.get_cancel_button().pressed.connect(
         p0_whole_team_return_confirmation.hide)
     add_child(p0_whole_team_return_confirmation)
+    p0_single_hunter_return_confirmation = ConfirmationDialog.new()
+    p0_single_hunter_return_confirmation.name = "P0SingleHunterReturnConfirmation"
+    p0_single_hunter_return_confirmation.title = "Rút một đệ tử?"
+    p0_single_hunter_return_confirmation.dialog_text = "Chọn một đệ tử trên bản đồ để rút riêng."
+    p0_single_hunter_return_confirmation.add_theme_stylebox_override(
+        "panel",_style(Color("0d292b"),Color("8f7849"),2,12))
+    p0_single_hunter_return_confirmation.get_label().autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    p0_single_hunter_return_confirmation.get_label().add_theme_color_override(
+        "font_color",Color("f2ead2"))
+    var keep_hunting_button := p0_single_hunter_return_confirmation.get_cancel_button()
+    keep_hunting_button.text = "Giữ ở lại"
+    keep_hunting_button.add_theme_stylebox_override(
+        "normal",_style(JADE_DARK,GOLD,1,8))
+    keep_hunting_button.add_theme_stylebox_override(
+        "hover",_style(Color("17443d"),GOLD,1,8))
+    keep_hunting_button.add_theme_color_override("font_color",PAPER_LIGHT)
+    var confirm_single_return_button := p0_single_hunter_return_confirmation.get_ok_button()
+    confirm_single_return_button.text = "Rút người này"
+    confirm_single_return_button.add_theme_stylebox_override(
+        "normal",_style(CINNABAR,PAPER_LIGHT,2,8))
+    confirm_single_return_button.add_theme_stylebox_override(
+        "hover",_style(Color("c04b2d"),PAPER_LIGHT,2,8))
+    confirm_single_return_button.add_theme_color_override("font_color",PAPER_LIGHT)
+    p0_single_hunter_return_confirmation.confirmed.connect(
+        _confirm_selected_p0_hunter_return)
+    keep_hunting_button.pressed.connect(_cancel_selected_p0_hunter_return)
+    p0_single_hunter_return_confirmation.canceled.connect(
+        _cancel_selected_p0_hunter_return)
+    add_child(p0_single_hunter_return_confirmation)
     p0_add_hunter_button = Button.new()
     p0_add_hunter_button.name = "PveP0AddHunter"
     p0_add_hunter_button.text = "+ Đệ tử"
