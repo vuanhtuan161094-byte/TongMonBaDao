@@ -1,3 +1,9 @@
+## ACTIVE CHECKPOINT — truthful PvE retreat rewards — 2026-11-30
+
+- Local code `5835892a530c414f03b1af0ffc6e1300efb15290` reports **“Chưa hạ gục · chưa có thưởng”** on a zero-kill retreat and directs earned kills to their existing receipt. No reward authority changed. Exact Godot 4.7.2 X11/Mesa P0 player flow **PASS 120 checks**, with the updated result screenshot at `godot/outputs/onegame_pve_runtime_20261130/whole_team_retreat_result_20261130/whole_team_return_result.png` (SHA-256 `670db391608a0d0657376f4196ba8aae388c00bd4c97042be6c925b9430984f3`). Physical device and owner visual acceptance remain pending.
+- Remote parent was `21b397b9ed7fe085edb421b96166084d135de287`; exact-HEAD Lean CI smoke #46466224797 **SUCCESS**. Verify remote HEAD before pushing code and current checkpoint together; inspect the single next smoke. Lean CI stays one automatic workflow among 175 and no stale runs need cancellation.
+- No combat/reward/SaveService/gate change. V6.3 **OFF**, public PvE **HOLD**. Continue product work after this checkpoint.
+
 ## ACTIVE CHECKPOINT — terminal hunt view — 2026-11-30
 
 - Code `00e86616` hides hunt/group commands and blocks map/minimap orders when the retained PvE battle is terminal. The saved result remains inspectable; **Đóng kết quả** keeps the durable receipt. Godot 4.7.2 X11/Mesa P0 player journey **PASS 120**; auxiliary world-input contract **PASS 2207**. Updated runtime capture is `godot/outputs/onegame_pve_runtime_20261130/whole_team_retreat_result_20261130/whole_team_return_result.png`, SHA-256 `1b3bcb7756e0a1c73e9d0870ca26e0a9cca3e136c228828746f268516c9aa914`. Physical-device/owner review pending.

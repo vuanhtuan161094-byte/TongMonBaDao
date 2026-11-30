@@ -1,5 +1,12 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — truthful PvE reward summary — 2026-11-30
+
+- A zero-kill retreat now says **“Chưa hạ gục · chưa có thưởng”** instead of claiming Tu Vi, Luyện Thể and items. For nonzero kills the UI points to the existing reward receipt. It reads current settlement data and does not create or alter rewards.
+- Code commit `5835892a530c414f03b1af0ffc6e1300efb15290`; exact Godot 4.7.2 X11/Mesa `pve_p0_ui_player_entry_test.gd` **PASS 120 checks**, including the zero-kill copy assertion, retained result, read-only commands, canonical save and cold reload. Reviewed 1280×720 capture `godot/outputs/onegame_pve_runtime_20261130/whole_team_retreat_result_20261130/whole_team_return_result.png` (SHA-256 `670db391608a0d0657376f4196ba8aae388c00bd4c97042be6c925b9430984f3`). Physical-device and owner UI/art acceptance remain pending.
+- Remote branch parent `21b397b9ed7fe085edb421b96166084d135de287` has exact-HEAD smoke #46466224797 **SUCCESS**. Push this UI/test/evidence update and checkpoint as a fast-forward batch; inspect its single smoke. Lean CI remains exactly one automatic workflow among 175; no stale run needs cancellation.
+- V6.3 **OFF**, public PvE **HOLD**. Continue next unfinished game work; completion is open.
+
 ## Latest checkpoint — terminal PvE map is read-only — 2026-11-30
 
 - The saved retreat result keeps its map for inspection but hides hunt/group controls and refuses map, minimap and AUTO/HOLD orders after Combat V2 marks the battle terminal. The result still shows its receipt and **Đóng kết quả** action. Presentation/input only; Combat V2, rewards, SaveService and gates are unchanged.
