@@ -165,12 +165,14 @@ func _run() -> void:
         return
     state.runtime_last_wall_unix = int(Time.get_unix_time_from_system())
     state.runtime_unconsumed_wall_seconds = 0.0
-    await ui.call("_start_multicamp_hunt_for_picked_party")
-    await process_frame
+    var start_capture: Dictionary = await _start_and_capture_live_cue(start,state,ids,runtime)
+    if not bool(start_capture.get("ok",false)):
+        _fail(str(start_capture.get("reason","real hunt did not open")))
+        return
     ui.set_process(false)
-    var encounter := HuntingPveRunV2.active_multicamp_id(state)
-    var session: HuntingPveRunV2 = runtime.owner.get_active_multicamp_session(encounter)
-    var view := ui.get("b3_pve_world_view") as PveSectWorldViewV1
+    var encounter := str(start_capture.get("encounter",""))
+    var session := start_capture.get("session") as HuntingPveRunV2
+    var view := start_capture.get("view") as PveSectWorldViewV1
     if session == null or view == null or not view.is_visible_in_tree():
         _fail("Real hunting map did not open")
         return
@@ -186,56 +188,33 @@ func _run() -> void:
     view.camera_zoom = PveSectWorldViewV1.MAX_ZOOM
     view._clamp_camera()
     var observed_hit := false
-    var observed_cast := false
-    var skill_cast_receipts := {}
+    var observed_cast := bool(start_capture.get("observed_cast",false))
+    var skill_cast_receipts: Dictionary = start_capture.get("skill_cast_receipts",{}).duplicate()
     var party_actor_ids: Array[String] = []
     for party_member in ids:
         party_actor_ids.append(str(party_member))
-    var captured_skill_cast := false
-    var p2_vfx_cues_seen := 0
-    var skill_cast_target_present := false
-    var p2_vfx_renderer_present := false
-    var p2_vfx_encounter := ""
-    var skill_cast_capture_frame := ""
+    var captured_skill_cast := bool(start_capture.get("captured_skill_cast",false))
+    var p2_vfx_cues_seen := int(start_capture.get("p2_vfx_cues_seen",0))
+    var skill_cast_target_present := bool(start_capture.get("skill_cast_target_present",false))
+    var p2_vfx_renderer_present := bool(start_capture.get("p2_vfx_renderer_present",false))
+    var p2_vfx_encounter := str(start_capture.get("p2_vfx_encounter",""))
+    var skill_cast_capture_frame := str(start_capture.get("skill_cast_capture_frame",""))
     var world_renderer := view.get("world") as SectIsometricWorldV1
     var spell_renderer: Object = world_renderer.get("pve_v9_p2_spell_vfx") if world_renderer != null else null
-    var initial_battle := session.battle
-    var initial_receipts: Dictionary = {}
+    var initial_battle: MapBattleV2 = view.battle if view.battle != null else session.battle
     for event in initial_battle.events:
         if str(event.get("type","")) == "skill_cast" \
                 and str(event.get("skill_id","")) == "hoa_cau" \
                 and str(event.get("caster","")) in [str(ids[0]),str(ids[1])]:
             var receipt_id := str(event.get("event_id",""))
             if not receipt_id.is_empty():
-                initial_receipts[receipt_id] = true
                 skill_cast_receipts[receipt_id] = true
                 observed_cast = true
                 skill_cast_target_present = initial_battle.actors.has(str(event.get("target","")))
-    var opening_skill_cast_cue := false
+    var opening_skill_cast_cue := bool(start_capture.get("opening_skill_cast_cue",false))
     if spell_renderer != null:
         p2_vfx_renderer_present = true
         p2_vfx_encounter = str(spell_renderer.get("_encounter"))
-        var opening_cues: Dictionary = spell_renderer.get("_cues")
-        for raw_cast_id in opening_cues:
-            var cue: Dictionary = opening_cues[raw_cast_id]
-            if str(cue.get("skill","")) != "hoa_cau" or not initial_battle.actors.has(str(cue.get("caster",""))) \
-                    or not initial_battle.actors.has(str(cue.get("target",""))):
-                continue
-            for event in initial_battle.events:
-                if str(event.get("type","")) == "skill_cast" \
-                        and str(event.get("cast_id","")) == str(raw_cast_id) \
-                        and initial_receipts.has(str(event.get("event_id",""))):
-                    opening_skill_cast_cue = true
-                    break
-            if opening_skill_cast_cue:
-                break
-    if not await _capture("01_live_world_entry.png"):
-        _fail("World entry frame missing")
-        return
-    if opening_skill_cast_cue:
-        p2_vfx_cues_seen = 1
-        captured_skill_cast = true
-        skill_cast_capture_frame = "01_live_world_entry.png"
     var hit_receipts := {}
     var hunter_hits := {}
     var captured_hit := false
@@ -282,6 +261,7 @@ func _run() -> void:
             view.camera_center = actor.get("position",view.camera_center)
             view._clamp_camera()
         ui.call("_refresh_multicamp_hunt_panel")
+        battle = view.battle if view.battle != null else session.battle
         view.camera_zoom = PveSectWorldViewV1.MAX_ZOOM
         view._clamp_camera()
         for event in battle.events:
@@ -352,6 +332,83 @@ func _scroll_item_into_view(scroll: ScrollContainer,control: Control) -> void:
         scroll.scroll_vertical -= ceili(view.position.y-item.position.y)
     elif item.end.y > view.end.y:
         scroll.scroll_vertical += ceili(item.end.y-view.end.y)
+
+func _start_and_capture_live_cue(start_button: Button,state: SimulationState,
+        ids: Array,runtime: LiveGameRuntimeV2) -> Dictionary:
+    var encounter := ""
+    var session: HuntingPveRunV2 = null
+    var view: PveSectWorldViewV1 = null
+    var renderer: Object = null
+    var receipts: Dictionary = {}
+    var observed_cast := false
+    var target_present := false
+    var cues_seen := 0
+    var captured := false
+    var capture_frame := ""
+    var opening_cue := false
+    var entry_frame_captured := false
+    var renderer_present := false
+    var renderer_encounter := ""
+    var action_complete := false
+    var action_complete_frame := -1
+    var picker_shade := ui.get_node_or_null("PvePartyPickerShade") as Control
+    var hunt_panel := ui.get("b3_hunt_panel") as Control
+    start_button.pressed.emit()
+    for frame in range(900):
+        await process_frame
+        encounter = HuntingPveRunV2.active_multicamp_id(state)
+        if not encounter.is_empty():
+            session = runtime.owner.get_active_multicamp_session(encounter)
+            view = ui.get("b3_pve_world_view") as PveSectWorldViewV1
+            var world_renderer := view.get("world") as SectIsometricWorldV1 if view != null else null
+            renderer = world_renderer.get("pve_v9_p2_spell_vfx") if world_renderer != null else null
+            var observed_battle: MapBattleV2 = view.battle if view != null else null
+            if session != null and observed_battle != null and renderer != null:
+                renderer_present = true
+                renderer_encounter = str(renderer.get("_encounter"))
+                for event in observed_battle.events:
+                    if str(event.get("type","")) != "skill_cast" \
+                            or str(event.get("skill_id","")) != "hoa_cau" \
+                            or str(event.get("caster","")) not in [str(ids[0]),str(ids[1])]:
+                        continue
+                    var receipt_id := str(event.get("event_id",""))
+                    if receipt_id.is_empty():
+                        continue
+                    receipts[receipt_id] = true
+                    observed_cast = true
+                    target_present = observed_battle.actors.has(str(event.get("target","")))
+                cues_seen = maxi(cues_seen,_matching_skill_cue_count(renderer,receipts))
+                if cues_seen > 0 and not captured:
+                    var cue_frame := "01_live_world_entry.png" if not entry_frame_captured else "02_live_skill_cast.png"
+                    captured = await _capture(cue_frame)
+                    if captured:
+                        capture_frame = cue_frame
+                        opening_cue = cue_frame == "01_live_world_entry.png"
+                        entry_frame_captured = true
+            if view != null and view.is_visible_in_tree() and not entry_frame_captured:
+                view.camera_zoom = PveSectWorldViewV1.MAX_ZOOM
+                view._clamp_camera()
+                entry_frame_captured = await _capture("01_live_world_entry.png")
+            if view != null and view.is_visible_in_tree() and picker_shade != null \
+                    and not picker_shade.visible and hunt_panel != null and hunt_panel.visible \
+                    and not runtime.owner.runtime_write_blocked:
+                if not action_complete:
+                    action_complete = true
+                    action_complete_frame = frame
+                elif captured or frame-action_complete_frame >= 90:
+                    break
+    if encounter.is_empty() or session == null or view == null or not view.is_visible_in_tree():
+        return {"ok":false,"reason":"Real hunting map did not open through the player start button"}
+    if not entry_frame_captured:
+        entry_frame_captured = await _capture("01_live_world_entry.png")
+    if not entry_frame_captured:
+        return {"ok":false,"reason":"World entry frame missing"}
+    return {"ok":true,"encounter":encounter,"session":session,"view":view,
+        "observed_cast":observed_cast,"skill_cast_receipts":receipts,
+        "skill_cast_target_present":target_present,"p2_vfx_cues_seen":cues_seen,
+        "captured_skill_cast":captured,"skill_cast_capture_frame":capture_frame,
+        "opening_skill_cast_cue":opening_cue,"p2_vfx_renderer_present":renderer_present,
+        "p2_vfx_encounter":renderer_encounter}
 
 func _matching_skill_cue_count(renderer: Object,cast_receipts: Dictionary) -> int:
     if renderer == null:
