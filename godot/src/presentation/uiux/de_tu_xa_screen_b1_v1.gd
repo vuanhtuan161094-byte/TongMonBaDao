@@ -111,8 +111,11 @@ func _build_rooms_panel() -> Control:
 	content.add_theme_constant_override("separation", 9)
 	card.add_child(content)
 	content.add_child(UI.section_heading("Khu cư trú", "bed", UI.GOLD))
-	var residence_art: Control = UI.scene_picture("residence",Vector2(360,208))
-	residence_art.name = "ResidenceSourceAArtwork"
+	var residence_art: Control = FACILITY_ART.new()
+	residence_art.set("facility_kind","residence")
+	residence_art.name = "ResidenceBuildingIllustration"
+	residence_art.custom_minimum_size = Vector2(360,208)
+	residence_art.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	residence_art.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	content.add_child(residence_art)
 	var metrics := HBoxContainer.new()

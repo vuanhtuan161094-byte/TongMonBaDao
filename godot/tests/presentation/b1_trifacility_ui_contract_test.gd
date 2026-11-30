@@ -4,6 +4,7 @@ const HALL = preload("res://src/presentation/uiux/dai_dien_screen_b1_v1.gd")
 const RESIDENCE = preload("res://src/presentation/uiux/de_tu_xa_screen_b1_v1.gd")
 const GUIDANCE = preload("res://src/presentation/uiux/dan_tien_screen_b1_v1.gd")
 const RADAR = preload("res://src/presentation/uiux/sect_d7_radar_v1.gd")
+const VIS11_ART = preload("res://src/presentation/p3/tmb_building_art_ab_v7.gd")
 const UI = preload("res://src/presentation/uiux/sect_ui_theme_v1.gd")
 
 func _init() -> void:
@@ -125,6 +126,12 @@ func _run() -> void:
 	residence.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	residence.bind_view_model(residence_model)
 	await process_frame
+	var residence_illustration := residence.find_child("ResidenceBuildingIllustration",true,false) as Control
+	var residence_texture: Texture2D = residence_illustration.get("_art") as Texture2D if residence_illustration != null else null
+	if residence_illustration == null or str(residence_illustration.get("facility_kind")) != "residence" \
+			or residence_texture == null or residence_texture != VIS11_ART.texture_for(&"residence",&"A"):
+		_fail("Residence must show its existing VIS-11 residence building sprite inside the dormitory screen.")
+		return
 	var bed_grid := residence.find_child("ResidenceBedSlots",true,false) as GridContainer
 	if bed_grid == null or bed_grid.get_child_count() != all_beds.size() or residence.find_child("ResidenceBedScroll",true,false) == null:
 		_fail("Residence must keep every canonical bed in its scroll list.")

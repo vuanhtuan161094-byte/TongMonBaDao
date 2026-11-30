@@ -282,13 +282,13 @@ func _open_from_map(kind: String, destination: StringName, button_name: String, 
         _fail("Live B1 %s has no visible facility art control." % kind)
         return false
     var ui_texture: Texture2D = (facility_art as TextureRect).texture if facility_art is TextureRect else facility_art.get("_art") as Texture2D
-    var approved_source: Texture2D = load("res://art/uiux/premium/%s_scene.webp" % kind) as Texture2D
+    var approved_source: Texture2D = VIS11_AB.texture_for(&"residence",&"A") if kind == "residence" else load("res://art/uiux/premium/%s_scene.webp" % kind) as Texture2D
     if ui_texture == null or approved_source == null \
             or ui_texture.resource_path != approved_source.resource_path \
             or ui_texture.get_size() != approved_source.get_size():
-        _fail("Live B1 %s did not bind the actual VIS-11 A texture in its visible panel." % kind)
+        _fail("Live B1 %s did not bind its verified building illustration in the visible panel." % kind)
         return false
-    print("TRI02_B1_PREMIUM_TEXTURE_PASS kind=%s path=%s size=%s" % [
+    print("TRI02_B1_ART_TEXTURE_PASS kind=%s path=%s size=%s" % [
         kind,ui_texture.resource_path,str(ui_texture.get_size())])
     if kind == "guidance":
         var has_approved_portrait := screen.find_child("ASCharCandidatePreview",true,false) != null
@@ -321,6 +321,8 @@ func _open_from_map(kind: String, destination: StringName, button_name: String, 
     return true
 
 func _find_facility_art(node: Node, kind: String) -> Control:
+    if kind == "residence" and node.name == "ResidenceBuildingIllustration" and node.is_visible_in_tree():
+        return node as Control
     if node is TextureRect and str(node.get_meta("premium_facility_kind","")) == kind and node.is_visible_in_tree():
         return node as Control
     for child in node.get_children():

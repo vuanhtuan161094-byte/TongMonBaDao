@@ -1,7 +1,8 @@
 extends SceneTree
-## TRI-02 visual contract: original buildings are exact-SHA Source A sprites; candidate art stays anonymous.
+## TRI-02 visual contract: Source A imports retain alpha; live buildings use mapped VIS-11 art; candidate stays anonymous.
 const ART = preload("res://src/presentation/uiux/sect_facility_art_v2.gd")
 const SOURCE_A = preload("res://src/presentation/p3/sect_map25_source_art.gd")
+const VIS11_ART = preload("res://src/presentation/p3/tmb_building_art_ab_v7.gd")
 
 func _initialize() -> void:
     call_deferred("_run")
@@ -63,15 +64,16 @@ func _run() -> void:
         if not (rendered is Texture2D) or rendered.get_width() < 100 or rendered.get_height() < 100:
             _fail("%s must show an imported texture, not a legacy QA glyph" % kind)
             return
-        var original := bool(art.get("_original_source"))
+        var visible_texture: Texture2D = art.get("_art") as Texture2D
         if kind == "candidate":
-            if original or str(art.get("_source_model_id")) != "":
+            if bool(art.get("_original_source")) or str(art.get("_source_model_id")) != "":
                 _fail("candidate must stay an anonymous non-Source-A fallback until an approved portrait exists")
                 return
-        elif not original or str(art.get("_source_model_id")) != str(required_sources[kind]["model"]):
-            _fail("%s did not resolve to its verified Source A building sprite" % kind)
+        elif visible_texture != VIS11_ART.texture_for(StringName(kind),&"A") \
+                or str(art.get("_source_model_id")) != "" or bool(art.get("_owner_approved")):
+            _fail("%s must use its mapped VIS-11 building sprite without implying Source A identity or owner approval" % kind)
             return
         art.queue_free()
         await process_frame
-    print("TRI_B1_ART_V2_PASS source_a_models=510052,510076,510111 candidate=anonymous_fallback")
+    print("TRI_B1_ART_V2_PASS source_a_alpha=510052,510076,510111 vis11=hall,residence,guidance candidate=anonymous_fallback")
     quit(0)
