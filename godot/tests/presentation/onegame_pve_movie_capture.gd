@@ -78,6 +78,67 @@ func _run() -> void:
             _fail("Canonical school assignment rejected: "+str(school))
             return
         ids.append(id)
+    # Follow the shipped player route: open the disciple profile, enter the
+    # existing school/skills screen, and learn a real P2.5 skill through its
+    # visible action button. This isolated New Game Save is removed at exit.
+    var learner: DiscipleState = state.disciples[ids[0]]
+    ui.call("_open_disciple_deep_screen",ids[0],"Tổng Quan")
+    await process_frame
+    var school_button := ui.find_child("DeepSchoolSkillsButton",true,false) as Button
+    if school_button == null:
+        _fail("Player disciple profile did not expose school/skills entry")
+        return
+    school_button.pressed.emit()
+    await process_frame
+    var skill_screen := ui.find_child("SectSchoolSkillsScreenV1",true,false)
+    var skill_button := ui.find_child("BasicSkillLearn_hoa_cau",true,false) as Button
+    if skill_screen == null or skill_button == null or skill_button.disabled:
+        _fail("Player skill screen could not offer eligible Hỏa Cầu")
+        return
+    var scroll_node: Node = skill_button.get_parent()
+    while scroll_node != null and scroll_node != skill_screen and not (scroll_node is ScrollContainer):
+        scroll_node = scroll_node.get_parent()
+    if not (scroll_node is ScrollContainer):
+        _fail("Player skill card is not inside its scrollable skill list")
+        return
+    var skill_scroll := scroll_node as ScrollContainer
+    _scroll_item_into_view(skill_scroll,skill_button)
+    await process_frame
+    await process_frame
+    if not skill_scroll.get_global_rect().encloses(skill_button.get_global_rect()):
+        _fail("Player could not scroll Hỏa Cầu into the visible skill list")
+        return
+    skill_button.pressed.emit()
+    var skill_save_completed := false
+    for _frame in range(300):
+        await process_frame
+        if bool(learner.learned_combat_skills.get("hoa_cau",false)) \
+                and str(skill_screen.get("_feedback")).contains("Đã lưu"):
+            skill_save_completed = true
+            break
+    if not skill_save_completed:
+        _fail("Player skill action did not learn and Save Hỏa Cầu")
+        return
+    for _frame in range(3):
+        await process_frame
+    var learned_skill_button := ui.find_child("BasicSkillLearn_hoa_cau",true,false) as Button
+    var learned_scroll_node: Node = learned_skill_button.get_parent() if learned_skill_button != null else null
+    while learned_scroll_node != null and learned_scroll_node != skill_screen \
+            and not (learned_scroll_node is ScrollContainer):
+        learned_scroll_node = learned_scroll_node.get_parent()
+    if learned_skill_button == null or not (learned_scroll_node is ScrollContainer):
+        _fail("Saved Hỏa Cầu card was not restored in the school screen")
+        return
+    var learned_scroll := learned_scroll_node as ScrollContainer
+    _scroll_item_into_view(learned_scroll,learned_skill_button)
+    for _frame in range(3):
+        await process_frame
+    if not learned_scroll.get_global_rect().encloses(learned_skill_button.get_global_rect()):
+        _fail("Saved Hỏa Cầu card did not remain visible after the player scroll")
+        return
+    if not await _capture("00_real_school_skill_learning.png"):
+        _fail("Learned P2.5 player screen frame missing")
+        return
     ui.call("_open_pve_party_picker")
     ui.set("pve_party_selected_ids",ids)
     ui.call("_populate_pve_party_picker")
@@ -96,6 +157,10 @@ func _run() -> void:
     if session == null or view == null or not view.is_visible_in_tree():
         _fail("Real hunting map did not open")
         return
+    var loaded_actor: Dictionary = session.battle.actors.get(str(ids[0]),{})
+    if not loaded_actor.get("skill_loadout",[]).has("hoa_cau"):
+        _fail("A learned player skill was not carried into the authoritative hunt loadout")
+        return
     var selected: Array[String] = [str(ids[0])]
     view.selected_actor_ids = selected
     view.camera_zoom = PveSectWorldViewV1.MAX_ZOOM
@@ -108,6 +173,7 @@ func _run() -> void:
         return
     var observed_hit := false
     var observed_cast := false
+    var skill_cast_receipts := {}
     var hit_receipts := {}
     var hunter_hits := {}
     var captured_hit := false
@@ -147,6 +213,8 @@ func _run() -> void:
         for event in battle.events:
             if str(event.get("type","")) == "skill_cast" and str(event.get("caster","")) in [str(ids[0]),str(ids[1])]:
                 observed_cast = true
+                if str(event.get("skill_id","")) == "hoa_cau":
+                    skill_cast_receipts[str(event.get("event_id",""))] = true
             if str(event.get("type","")) == "hit" and float(event.get("damage",0.0)) > 0.0:
                 var receipt := str(event.get("event_id",""))
                 if not receipt.is_empty():
@@ -169,6 +237,9 @@ func _run() -> void:
         "source_sha":OS.get_environment("GITHUB_SHA"),"new_game":true,
         "real_recruits":ids,"observed_positive_hit":observed_hit,
         "observed_skill_cast":observed_cast,"unique_hit_receipts":hit_receipts.size(),
+        "learned_skill":"hoa_cau","learned_skill_saved":skill_save_completed,
+        "learned_skill_loadout":loaded_actor.get("skill_loadout",[]),
+        "skill_cast_receipts":skill_cast_receipts.size(),
         "hunter_hit_receipts":hunter_hits.size(),
         "simulated_wall_ticks":elapsed_ticks,"forced_damage":false,"forced_feature_gates":false,
         "camera_zoom":view.camera_zoom,"camera_max_zoom":PveSectWorldViewV1.MAX_ZOOM,
@@ -180,4 +251,13 @@ func _run() -> void:
         file.close()
     print("ONEGAME_PVE_CAPTURE "+JSON.stringify(report))
     _cleanup()
-    quit(0 if observed_hit and not hunter_hits.is_empty() and captured_hit and final_frame else 1)
+    quit(0 if observed_hit and not hunter_hits.is_empty() and captured_hit and final_frame \
+        and skill_cast_receipts.size() > 0 else 1)
+
+func _scroll_item_into_view(scroll: ScrollContainer,control: Control) -> void:
+    var view := scroll.get_global_rect()
+    var item := control.get_global_rect()
+    if item.position.y < view.position.y:
+        scroll.scroll_vertical -= ceili(view.position.y-item.position.y)
+    elif item.end.y > view.end.y:
+        scroll.scroll_vertical += ceili(item.end.y-view.end.y)

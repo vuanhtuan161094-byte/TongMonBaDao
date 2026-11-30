@@ -21,6 +21,8 @@ func _run() -> void:
         var id := "d7_hud_%02d" % index
         state.disciples[StringName(id)] = DiscipleState.new({"id":id,"name":"Đội %d" % index})
         battle.actors[id] = {"id":id,"side":"disciple","hp":80.0-float(index),"max_hp":100.0,
+            "skill_loadout":["hoa_cau"] if index == 0 else [],
+            "skill_ready":{"hoa_cau":2.5} if index == 0 else {},
             "v63_skill_loadout":loadout.duplicate(),"v63_skill_ready":{SKILL_ID:0.0}}
     battle.actors["boss"] = {"id":"boss","side":"monster","hp":700.0,"max_hp":1000.0,
         "v63_boss_id":BOSS_ID,"v63_boss_phase":2,"v63_boss_counter_window":{"until":5.0}}
@@ -33,6 +35,7 @@ func _run() -> void:
     var boss_name := hud.get("_boss_name") as Label
     var event_label := hud.get("_event") as Label
     var gate_button := hud.get("_gate_button") as Button
+    var skill_summary := hud.get("_skills") as Label
     var vfx := hud.get_node_or_null("CombatHudColumn/OriginalCombatVFX")
     if rows == null or rows.get_child_count() != 6:
         _fail("HUD did not render exactly six authoritative party cards")
@@ -59,13 +62,17 @@ func _run() -> void:
     if event_label == null or not event_label.text.contains("BÁO CHIÊU"):
         _fail("HUD did not surface the actual Combat V2 telegraph")
         return
+    if skill_summary == null or not skill_summary.text.contains("P2 tự thi triển · Hỏa Cầu · hồi 2.5s") \
+            or not skill_summary.text.contains("V6.3 thử nghiệm: bật"):
+        _fail("HUD must distinguish the learned P2 cooldown from the V6.3 preview state")
+        return
     var gate_changes: Array[bool] = []
     hud.preview_gate_toggled.connect(func(enabled: bool) -> void: gate_changes.append(enabled))
-    if gate_button == null or gate_button.text != "Kỹ năng: Bật":
+    if gate_button == null or gate_button.text != "V6.3: Bật":
         _fail("HUD did not show the saved skill-preview state accurately")
         return
     gate_button.emit_signal("pressed")
-    if gate_button.text != "Kỹ năng: Tắt" or gate_changes != [false]:
+    if gate_button.text != "V6.3: Tắt" or gate_changes != [false]:
         _fail("explicit skill-preview toggle did not update its player-facing label and signal")
         return
     if vfx == null or (vfx as Control).size.y < 52.0 or (vfx as Control).get_parent() != hud.get("_rows").get_parent():

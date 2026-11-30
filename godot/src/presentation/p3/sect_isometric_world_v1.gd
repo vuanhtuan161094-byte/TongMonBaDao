@@ -305,6 +305,9 @@ const PVE_FEEDBACK_LIMIT := 48
 const PVE_FEEDBACK_LIFETIME := 0.85
 const PVE_BASIC_CONTACT := preload("res://art/pve_v7/basic_contact_6cel.svg")
 const PVE_BASIC_CONTACT_SECONDS := 0.24
+# Contact atlas cels are 128px; at 28 projected pixels they read as a short
+# torso-sized accent at the native hunt camera instead of covering the actors.
+const PVE_BASIC_CONTACT_SIZE := 28.0
 const PVE_SCHOOL_CONTACT := {
     "spear":preload("res://art/pve_v8/spear_contact_6cel.svg"),
     "bow":preload("res://art/pve_v8/bow_contact_6cel.svg"),
@@ -2185,8 +2188,8 @@ func _draw_pve_damage_feedback() -> void:
         if bool(item.get("basic_contact",false)) and elapsed < PVE_BASIC_CONTACT_SECONDS:
             var frame := clampi(int(elapsed/PVE_BASIC_CONTACT_SECONDS*6.0),0,5)
             var region := Rect2(Vector2(frame%3,floori(float(frame)/3.0))*128.0,Vector2(128,128))
-            var extent := Vector2(94,94)
-            draw_set_transform(foot+Vector2(0,-40),float(item.get("angle",0.0)))
+            var extent := Vector2.ONE*PVE_BASIC_CONTACT_SIZE
+            draw_set_transform(foot+Vector2(0,-22),float(item.get("angle",0.0)))
             var atlas: Texture2D = PVE_SCHOOL_CONTACT.get(str(item.get("contact_school","")),PVE_BASIC_CONTACT)
             draw_texture_rect_region(atlas,Rect2(-extent*0.5,extent),region)
             draw_set_transform(Vector2.ZERO)

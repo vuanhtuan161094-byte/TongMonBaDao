@@ -42,7 +42,7 @@ func _ready() -> void:
     head.add_child(title)
     _gate_button = Button.new()
     _gate_button.custom_minimum_size = Vector2(104, 30)
-    _gate_button.tooltip_text = "Bật hoặc tắt chế độ thử nghiệm kỹ năng nâng cao. Không tự mở khóa hay học kỹ năng."
+    _gate_button.tooltip_text = "Bật hoặc tắt thử nghiệm kỹ năng chiến đấu V6.3. Kỹ năng P2 đã học vẫn tự thi triển; nút này không học kỹ năng hay tự mở khóa phát hành."
     _gate_button.add_theme_stylebox_override("normal",UI.primary_button_skin())
     _gate_button.add_theme_font_override("font",UI.font_face("strong"))
     _gate_button.add_theme_stylebox_override("hover",_panel_style(Color("28534c"),Color("e1c58f")))
@@ -135,14 +135,14 @@ func set_authority(authoritative_state: SimulationState, snapshot: MapBattleV2,
     state = authoritative_state
     battle = snapshot
     gate_enabled = preview_enabled
-    _gate_button.text = "Kỹ năng: Bật" if gate_enabled else "Kỹ năng: Tắt"
+    _gate_button.text = "V6.3: Bật" if gate_enabled else "V6.3: Tắt"
     _render()
     if _vfx != null:
         _vfx.call("consume_battle_events", snapshot)
 
 func _toggle_gate() -> void:
     gate_enabled = not gate_enabled
-    _gate_button.text = "Kỹ năng: Bật" if gate_enabled else "Kỹ năng: Tắt"
+    _gate_button.text = "V6.3: Bật" if gate_enabled else "V6.3: Tắt"
     preview_gate_toggled.emit(gate_enabled)
 
 func _select_actor(actor_id: String) -> void:
@@ -287,11 +287,22 @@ func _render_skills() -> void:
         _skills.text = "Chọn thành viên để xem kỹ năng / mastery."
         return
     var actor: Dictionary = battle.actors[selected_actor_id]
+    var p2_loadout: Array = actor.get("skill_loadout", [])
     var loadout: Array = actor.get("v63_skill_loadout", [])
     var display_name := selected_actor_id
     if state != null and state.disciples.has(StringName(selected_actor_id)):
         display_name = state.disciples[StringName(selected_actor_id)].display_name
     var lines: Array[String] = ["Kỹ năng · %s" % display_name]
+    for raw_id in p2_loadout.slice(0, 2):
+        var p2_id := str(raw_id)
+        var p2_definition: Dictionary = CombatSkillSystem.SKILLS.get(p2_id,{})
+        if p2_definition.is_empty():
+            continue
+        var p2_ready := float(actor.get("skill_ready",{}).get(p2_id,0.0))
+        var p2_status := "hồi %.1fs" % maxf(0.0,p2_ready-battle.now) if p2_ready > battle.now else "sẵn sàng"
+        lines.append("P2 tự thi triển · %s · %s" % [str(p2_definition.get("name",p2_id)),p2_status])
+    if p2_loadout.size() > 2:
+        lines.append("+ %d kỹ năng P2" % (p2_loadout.size()-2))
     var slot_index := 0
     for raw_id in loadout.slice(0, 5):
         var skill_id := str(raw_id)
@@ -305,11 +316,16 @@ func _render_skills() -> void:
         info.tooltip_text = name+" · "+("Hồi %.1fs" % cooldown if cooldown > 0.0 else "Sẵn sàng")
         info.get_parent().show()
         slot_index += 1
-    if lines.size() == 1:
-        lines.append("Chưa trang bị kỹ năng nâng cao. Đệ tử vẫn đánh thường.")
+    if slot_index == 0 and p2_loadout.is_empty():
+        lines.append("Chưa học kỹ năng P2; đệ tử vẫn đánh thường.")
+    if slot_index == 0 or not p2_loadout.is_empty():
+        lines.append("V6.3 thử nghiệm: "+("bật" if gate_enabled else "tắt"))
+    if slot_index > 0 and not p2_loadout.is_empty():
+        lines.append("Đã trang bị %d kỹ năng nâng cao." % slot_index)
     _skills.text = "\n".join(lines)
     if slot_index > 0:
-        _skills.hide()
+        if p2_loadout.is_empty():
+            _skills.hide()
         _skill_strip.show()
 
 func _latest_event_text() -> String:
