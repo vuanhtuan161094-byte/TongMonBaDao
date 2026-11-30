@@ -2028,6 +2028,9 @@ func _close_v63_archive() -> void:
 
 
 func _start_v63_boss_for_picked_party() -> void:
+    if not V63FeatureGates.is_enabled("boss_encounters",_current_v63_preview_overrides()):
+        pve_party_picker_feedback.text = "Boss đang khóa. Săn thường vẫn mở; hãy bật Kỹ năng trong bảng trận nếu muốn thử Boss."
+        return
     if pve_party_selected_ids.size() != 6 or pve_party_picker_boss_selector == null:
         pve_party_picker_feedback.text = "Hãy chọn đủ sáu đệ tử và một Boss."
         return
@@ -2060,10 +2063,6 @@ func _start_v63_boss_for_picked_party() -> void:
     var map_choice := HuntingMapV2.choose_level(state,"thanh_truc_lam",selected_level)
     if not bool(map_choice.get("ok",false)):
         pve_party_picker_feedback.text = "Bản đồ Boss chưa sẵn sàng: %s" % str(map_choice.get("reason","không đủ điều kiện"))
-        return
-    var gate_saved := await _set_v63_preview_gate(true,true)
-    if not gate_saved:
-        pve_party_picker_feedback.text = "Chưa lưu được opt-in V6.5; trận chưa bắt đầu."
         return
     var encounter_id := "pve:v63_boss:%s:%d:%d" % [
         boss_id.validate_node_name(),state.seed,state.sect.v2_pve_settlement_receipts.size()]
@@ -2346,14 +2345,24 @@ func _update_pve_party_picker_controls(eligible_count: int) -> void:
     var active_elsewhere := not state.sect.b3_hunt.is_empty()         or HuntingPveRunV2.active_single_encounter_id(state) != ""
     var new_world_ready := active_world.is_empty() and state.sect.v2_pve_active_runs.is_empty()
     var join_ready := not active_world.is_empty() and not active_elsewhere
+    var boss_preview_enabled := V63FeatureGates.is_enabled("boss_encounters",_current_v63_preview_overrides())
     var can_start := selected_count > 0 and selected_count <= limit         and not active_elsewhere and (join_ready if pve_party_picker_join_mode else new_world_ready)
     if pve_party_picker_start != null:
         pve_party_picker_start.disabled = not can_start
         pve_party_picker_start.text = "Thêm vào bãi săn" if pve_party_picker_join_mode else "Vào bãi săn"
     if pve_party_picker_boss_start != null:
-        pve_party_picker_boss_start.disabled = pve_party_picker_join_mode             or selected_count != 6 or not new_world_ready or active_elsewhere             or pve_party_picker_boss_selector == null             or pve_party_picker_boss_selector.item_count == 0
+        pve_party_picker_boss_start.disabled = not boss_preview_enabled or pve_party_picker_join_mode             or selected_count != 6 or not new_world_ready or active_elsewhere             or pve_party_picker_boss_selector == null             or pve_party_picker_boss_selector.item_count == 0
+        pve_party_picker_boss_start.text = "Thách Boss" if boss_preview_enabled else "Boss chưa mở"
+        pve_party_picker_boss_start.tooltip_text = (
+            "Thử thách Boss bằng chế độ xem trước kỹ năng đã bật trên bản lưu."
+            if boss_preview_enabled else "Săn thường vẫn khả dụng. Bật Kỹ năng trong bảng trận để mở Boss xem trước."
+        )
     if pve_party_picker_boss_selector != null:
-        pve_party_picker_boss_selector.disabled = pve_party_picker_join_mode
+        pve_party_picker_boss_selector.disabled = pve_party_picker_join_mode or not boss_preview_enabled
+        pve_party_picker_boss_selector.tooltip_text = (
+            "Danh sách Boss xem trước; yêu cầu bật Kỹ năng trong bảng trận."
+            if not boss_preview_enabled else "Chọn Boss phù hợp với tiến độ đội hình."
+        )
 
 func _start_multicamp_hunt_for_picked_party() -> void:
     if runtime_session == null or runtime_session.owner == null or state == null:

@@ -142,7 +142,7 @@ func set_authority(authoritative_state: SimulationState, snapshot: MapBattleV2,
 
 func _toggle_gate() -> void:
     gate_enabled = not gate_enabled
-    _gate_button.text = "V6.5: ON" if gate_enabled else "V6.5: OFF"
+    _gate_button.text = "Kỹ năng: Bật" if gate_enabled else "Kỹ năng: Tắt"
     preview_gate_toggled.emit(gate_enabled)
 
 func _select_actor(actor_id: String) -> void:

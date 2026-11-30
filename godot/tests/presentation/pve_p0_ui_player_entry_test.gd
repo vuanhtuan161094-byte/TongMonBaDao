@@ -143,6 +143,33 @@ func _run() -> void:
                 return
     if not _check(readable_rows > 0,"party picker has no eligible rows to review"):
         return
+    var eligible_checks: Dictionary = ui.get("pve_party_picker_checks")
+    var eligible_ids: Array = eligible_checks.keys()
+    eligible_ids.sort()
+    if not _check(eligible_ids.size() >= 6,
+            "fresh playable roster should provide six actual Boss-candidate members"):
+        return
+    if not _check(V63FeatureGates.persisted_preview_overrides(state).is_empty()
+            and not V63FeatureGates.is_enabled("boss_encounters"),
+            "new Save unexpectedly enabled the V6.3 Boss preview gate"):
+        return
+    var six: Array[StringName] = []
+    for raw_id in eligible_ids.slice(0,6):
+        six.append(StringName(str(raw_id)))
+    ui.set("pve_party_selected_ids",six)
+    ui.call("_update_pve_party_picker_controls",eligible_ids.size())
+    var boss_selector := ui.get("pve_party_picker_boss_selector") as OptionButton
+    if not _check(boss.disabled and boss_selector != null and boss_selector.disabled
+            and boss.text == "Boss chưa mở",
+            "six real eligible members must not expose a Boss behind the default OFF gate"):
+        return
+    await ui.call("_start_v63_boss_for_picked_party")
+    if not _check(not state.sect.v63_archive_opt_in
+            and not state.sect.v63_skill_combat_opt_in
+            and HuntingPveRunV2.active_single_encounter_id(state).is_empty()
+            and (ui.get("pve_party_picker_feedback") as Label).text.contains("Săn thường vẫn mở"),
+            "a programmatic Boss attempt turned on preview flags or started a battle"):
+        return
     var one: Array[StringName] = [first_id]
     ui.set("pve_party_selected_ids",one)
     ui.call("_populate_pve_party_picker")
