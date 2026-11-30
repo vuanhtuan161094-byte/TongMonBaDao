@@ -11490,10 +11490,21 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
         if authentic_v2 and disciple.injury_level == 1:
             var remaining := maxi(0,disciple.injury_recover_at_tick-state.tick)
             var quote := PveInjuryTreatmentV1.quote(state,disciple)
-            var clinic_note := "Trọng thương: còn %d phút mô phỏng. Hồi sinh đã đầy HP." % remaining
-            if bool(quote.get("ok",false)):
-                clinic_note += " Điều trị: %d LT / %d phút (không hồi HP)." % [
-                    int(quote["cost"]),int(quote["duration_ticks"])]
+            var treatment_active := PveInjuryTreatmentV1.treatment_in_progress(state,disciple)
+            var clinic_note := "Trọng thương: tự hồi phục sau %d phút mô phỏng." % remaining
+            if treatment_active:
+                clinic_note = "Đang điều trị trọng thương · còn %d phút mô phỏng. HP không đổi." % remaining
+            elif bool(quote.get("ok",false)) and remaining > PveInjuryTreatmentV1.TREATMENT_TICKS:
+                var treatment_cost := int(quote["cost"])
+                clinic_note += " Điều trị cần %d LT cá nhân; hiện có %d" % [
+                    treatment_cost,disciple.spirit_stones]
+                if disciple.spirit_stones < treatment_cost:
+                    clinic_note += " (thiếu %d)" % (treatment_cost-disciple.spirit_stones)
+                clinic_note += ". Mất %d phút, không hồi HP." % int(quote["duration_ticks"])
+            elif bool(quote.get("ok",false)):
+                clinic_note += " Điều trị trả phí mất %d phút nên không nhanh hơn chờ. HP không đổi." % int(quote["duration_ticks"])
+            else:
+                clinic_note += " Điều trị hiện chưa khả dụng; HP không đổi."
             content.text += "\n"+clinic_note
         details_scroll.position = Vector2(302, 118)
         details_scroll.size = Vector2(content_width - 324.0, 220)
@@ -11575,10 +11586,20 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
             var affordable := bool(clinic_quote.get("ok",false)) and disciple.spirit_stones >= int(clinic_quote.get("cost",0))
             var busy_clinic := PveInjuryTreatmentV1.treatment_in_progress(state,disciple)
             clinic_button.disabled = not affordable or remaining_ticks <= PveInjuryTreatmentV1.TREATMENT_TICKS or busy_clinic
-            clinic_button.tooltip_text = "Đang điều trị, còn %d phút." % remaining_ticks if busy_clinic else (
-                "%d LT cá nhân · 30 phút mô phỏng · chỉ xóa trọng thương, không hồi HP." % int(clinic_quote.get("cost",0))
-                if affordable else "Không đủ LT, điều trị chưa mở, hoặc sắp tự khỏi. Có thể chờ miễn phí."
-            )
+            if busy_clinic:
+                clinic_button.tooltip_text = "Đang điều trị, còn %d phút mô phỏng. HP không đổi." % remaining_ticks
+            elif not bool(clinic_quote.get("ok",false)):
+                clinic_button.tooltip_text = "Điều trị chưa khả dụng. Có thể chờ tự hồi phục sau %d phút." % remaining_ticks
+            elif remaining_ticks <= PveInjuryTreatmentV1.TREATMENT_TICKS:
+                clinic_button.tooltip_text = "Tự hồi phục sau %d phút; điều trị trả phí mất %d phút." % [
+                    remaining_ticks,PveInjuryTreatmentV1.TREATMENT_TICKS]
+            elif not affordable:
+                clinic_button.tooltip_text = "Cần %d LT cá nhân, hiện có %d; còn thiếu %d. Có thể chờ tự hồi phục sau %d phút." % [
+                    int(clinic_quote.get("cost",0)),disciple.spirit_stones,
+                    maxi(0,int(clinic_quote.get("cost",0))-disciple.spirit_stones),remaining_ticks]
+            else:
+                clinic_button.tooltip_text = "%d LT cá nhân · %d phút mô phỏng · chỉ xóa trọng thương, không hồi HP." % [
+                    int(clinic_quote.get("cost",0)),PveInjuryTreatmentV1.TREATMENT_TICKS]
             clinic_button.pressed.connect(Callable(self,"_disciple_tab_action").bind("v2_injury_treatment"))
             content_panel.add_child(clinic_button)
         else:

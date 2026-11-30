@@ -618,8 +618,10 @@ func _run() -> void:
     var first_injury_before_recovery: int = state.disciples[first_id].injury_level
     var first_recovery_tick_before: int = state.disciples[first_id].injury_recover_at_tick
     var first_hp_before_recovery: float = state.disciples[first_id].hp
+    var first_wallet_before_recovery: int = state.disciples[first_id].spirit_stones
     state.disciples[first_id].injury_level = 1
-    state.disciples[first_id].injury_recover_at_tick = state.tick+20
+    state.disciples[first_id].injury_recover_at_tick = state.tick+120
+    state.disciples[first_id].spirit_stones = 500
     hunt_result["outcome"] = "defeat"
     state.sect.v2_pve_settlement_receipts[hunt_result_id] = hunt_result
     ui.call("_refresh_multicamp_hunt_panel")
@@ -635,13 +637,22 @@ func _run() -> void:
     var recovery_profile := ui.find_child("DiscipleDeepScreen",true,false) as Control
     var recovery_profile_text := recovery_profile.find_child(
         "DiscipleTabContentText",true,false) as Label if recovery_profile != null else null
+    var clinic_action := recovery_profile.find_child(
+        "SectInjuryTreatmentAction",true,false) as Button if recovery_profile != null else null
+    var treatment_quote := PveInjuryTreatmentV1.quote(state,state.disciples[first_id])
+    var treatment_cost := int(treatment_quote.get("cost",0))
     var profile_route_ok: bool = not hunt_panel.get_parent().visible \
         and bool(ui.get("opened_disciple_profile")) \
         and StringName(str(ui.get("selected_id"))) == first_id \
         and recovery_profile != null and recovery_profile.visible \
         and recovery_profile_text != null and recovery_profile_text.text.contains("Trọng thương") \
+        and recovery_profile_text.text.contains("cần %d LT cá nhân" % treatment_cost) \
+        and recovery_profile_text.text.contains("hiện có 500") \
+        and recovery_profile_text.text.contains("thiếu %d" % maxi(0,treatment_cost-500)) \
+        and clinic_action != null and clinic_action.disabled \
+        and clinic_action.tooltip_text.contains("còn thiếu") \
         and state.disciples[first_id].injury_level == 1 \
-        and state.disciples[first_id].injury_recover_at_tick == state.tick+20 \
+        and state.disciples[first_id].injury_recover_at_tick == state.tick+120 \
         and is_equal_approx(state.disciples[first_id].hp,first_hp_before_recovery)
     if not _check(profile_route_ok,
             "defeat result did not open the injured disciple's full profile without auto-treatment"):
@@ -658,6 +669,7 @@ func _run() -> void:
     hunt_result["outcome"] = original_hunt_outcome
     state.disciples[first_id].injury_level = first_injury_before_recovery
     state.disciples[first_id].injury_recover_at_tick = first_recovery_tick_before
+    state.disciples[first_id].spirit_stones = first_wallet_before_recovery
     if not _check(not hunt_panel.get_parent().visible
             and state.sect.v2_pve_settlement_receipts.has(hunt_result_id),
             "opening recovery hid the result or removed its durable receipt"):
