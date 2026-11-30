@@ -6713,26 +6713,39 @@ func _build_alchemy_management() -> void:
             building_management_container.add_child(button)
 
 func _v57_alchemy_quality_from_ui(hall_id: StringName, grade: int) -> void:
+    if not _runtime_ui_write_ready():
+        building_management_feedback = "Save trò chơi chưa sẵn sàng; phẩm chất mẻ mới chưa đổi."
+        _refresh_building_operation_content()
+        return
     var result := BuildingSystem.new().set_alchemy_quality(state,hall_id,grade)
     building_management_feedback = (
         "Đã chọn Q%d cho mẻ mới; mẻ đang chạy giữ nguyên sản phẩm." % grade
         if bool(result.get("ok",false)) else "Không chọn được phẩm: "+str(result.get("reason",""))
     )
     if bool(result.get("ok",false)):
-        _autosave_runtime()
+        building_management_feedback += await _persist_ui_action_feedback()
     _refresh_building_operation_content()
 
 func _sx01_enable_from_ui() -> void:
+    if not _runtime_ui_write_ready():
+        building_management_feedback = "Save trò chơi chưa sẵn sàng; chính sách Đan Dược chưa bật."
+        _refresh_building_operation_content()
+        return
     SX01PillPolicy.install_new_game(state)
     building_management_feedback = "Đã bật chính sách Tông Chủ." if SX01PillPolicy.active(state) else "Cần Kho và Tu Vi V2 hợp lệ."
-    _autosave_runtime()
+    if SX01PillPolicy.active(state):
+        building_management_feedback += await _persist_ui_action_feedback()
     _refresh_building_operation_content()
 
 func _sx01_configure_from_ui(key: String, value: Variant) -> void:
+    if not _runtime_ui_write_ready():
+        building_management_feedback = "Save trò chơi chưa sẵn sàng; chính sách Đan Dược chưa đổi."
+        _refresh_building_operation_content()
+        return
     var result := SX01PillPolicy.configure(state, key, value)
     building_management_feedback = "Đã điều chỉnh chính sách." if bool(result.get("ok",false)) else str(result.get("reason","Không thể đổi chính sách."))
     if bool(result.get("ok",false)):
-        _autosave_runtime()
+        building_management_feedback += await _persist_ui_action_feedback()
     _refresh_building_operation_content()
 
 func _sx01_adjust_target_from_ui(key: String, delta: int) -> void:
@@ -6740,17 +6753,25 @@ func _sx01_adjust_target_from_ui(key: String, delta: int) -> void:
     _sx01_configure_from_ui(key, clampi(current + delta, 0, 1000))
 
 func _sx01_select_recipe_from_ui(hall_id: StringName, pill_id: StringName) -> void:
+    if not _runtime_ui_write_ready():
+        building_management_feedback = "Save trò chơi chưa sẵn sàng; Đan phương chưa đổi."
+        _refresh_building_operation_content()
+        return
     var ok := BuildingSystem.new().set_alchemy_recipe(state, hall_id, pill_id)
     building_management_feedback = "Đã cố định Đan phương, các mẻ đang luyện giữ nguyên." if ok else "Không thể chọn Đan phương."
     if ok:
-        _autosave_runtime()
+        building_management_feedback += await _persist_ui_action_feedback()
     _refresh_building_operation_content()
 
 func _set_alchemy_recipe_enabled_from_ui(hall_id: StringName, enabled: bool) -> void:
+    if not _runtime_ui_write_ready():
+        building_management_feedback = "Save trò chơi chưa sẵn sàng; chế độ luyện mẻ mới chưa đổi."
+        _refresh_building_operation_content()
+        return
     var ok := BuildingSystem.new().set_alchemy_recipe_enabled(state, hall_id, enabled)
     building_management_feedback = ("Đã bật Đan Lô." if enabled else "Đã tắt mẻ mới; mẻ đang luyện vẫn hoàn thành.") if ok else "Không thể đổi chính sách Luyện Đan."
     if ok:
-        _autosave_runtime()
+        building_management_feedback += await _persist_ui_action_feedback()
     _refresh_building_operation_content()
 
 # Compact, stock-driven, no new medicine clock or HUD action authority.
@@ -6921,16 +6942,24 @@ func _sx01_cycle_soft_reserve_from_ui() -> void:
     _sx01_configure_from_ui("medical_soft_reserve", choices[(index + 1) % choices.size()])
 
 func _sx01_toggle_priority_from_ui(disciple_id: StringName) -> void:
+    if not _runtime_ui_write_ready():
+        building_management_feedback = "Save trò chơi chưa sẵn sàng; ưu tiên Tụ Khí chưa đổi."
+        _refresh_building_operation_content()
+        return
     var flags: Dictionary = state.sect.sx01_pill_policy.get("priority_tuvi_ids", {})
     var selected := not bool(flags.get(str(disciple_id), false))
     var result := SX01PillPolicy.set_tuvi_priority(state, disciple_id, selected)
     building_management_feedback = "Đã đổi ưu tiên Tu Vi." if bool(result.get("ok",false)) else "Không thể đổi ưu tiên Tu Vi."
     if bool(result.get("ok",false)):
-        _autosave_runtime()
+        building_management_feedback += await _persist_ui_action_feedback()
     _refresh_building_operation_content()
 
 func _use_healing_pill_from_ui(disciple_id: StringName) -> void:
     if not state.disciples.has(disciple_id):
+        return
+    if not _runtime_ui_write_ready():
+        building_management_feedback = "Save trò chơi chưa sẵn sàng; Hồi Xuân Đan chưa được dùng."
+        _refresh_building_operation_content()
         return
     var disciple: DiscipleState = state.disciples[disciple_id]
     if DiscipleRealmProgressV2.progression_ready(disciple) and runtime_session != null:
@@ -6943,14 +6972,22 @@ func _use_healing_pill_from_ui(disciple_id: StringName) -> void:
         if ok else "Không thể dùng Hồi Xuân Đan cho mục tiêu này."
     )
     if ok:
-        _autosave_runtime()
+        building_management_feedback += await _persist_ui_action_feedback()
     _refresh_building_operation_content()
 
 func _sx01_use_pill_from_ui(disciple_id: StringName, pill_id: StringName) -> void:
-    if runtime_session == null or runtime_session.owner == null or not state.disciples.has(disciple_id):
+    if not _runtime_ui_write_ready() or not state.disciples.has(disciple_id):
         building_management_feedback = "Chưa có phiên Tu Vi V2 hợp lệ."
         _refresh_building_operation_content()
         return
+    # The canonical B3 pill command writes synchronously through its owner.
+    # Join an in-flight runtime Save first so that older snapshots cannot win.
+    if runtime_poll_pending or runtime_session.owner.saves.has_async_save_pending():
+        var prior_save := await _save_runtime_async_barrier()
+        if not bool(prior_save.get("ok",false)):
+            building_management_feedback = "Chưa dùng được đan: Save trước đó chưa hoàn tất."
+            _refresh_building_operation_content()
+            return
     var disciple: DiscipleState = state.disciples[disciple_id]
     var sequence := B3PillSatietyV1.next_sequence(disciple)
     var medicine := MedicineCatalogueV2.definition(pill_id)

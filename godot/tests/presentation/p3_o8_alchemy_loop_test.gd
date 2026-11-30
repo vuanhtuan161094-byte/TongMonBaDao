@@ -54,6 +54,8 @@ func _run() -> void:
     if enable_v2_policy != null:
         enable_v2_policy.emit_signal("pressed")
         await process_frame
+        if not await _wait_for_runtime_save():
+            return
     var original_recipe_mode := str(state.sect.sx01_pill_policy.get("recipe_mode","demand"))
     var v2_recipe_button := ui.find_child("SX02Recipe_%s" % str(v2_recipe),true,false) as Button
     if v2_recipe_button == null or v2_recipe_button.disabled:
@@ -61,9 +63,17 @@ func _run() -> void:
         return
     v2_recipe_button.emit_signal("pressed")
     await process_frame
+    if not await _wait_for_runtime_save():
+        return
     hall = buildings.primary_building(state,BuildingSystem.TYPE_ALCHEMY_HALL)
     if StringName(hall.production_state.get("recipe_id","")) != v2_recipe:
         _fail("O8 clicking the authored V2 recipe did not update canonical Alchemy state.")
+        return
+    var immediate_save := SaveService.new().load_from_path(SAVE_PATH)
+    var immediate_hall := buildings.primary_building(immediate_save,BuildingSystem.TYPE_ALCHEMY_HALL) if immediate_save != null else null
+    if immediate_hall == null or StringName(immediate_hall.production_state.get("recipe_id","")) != v2_recipe \
+            or str(immediate_save.sect.sx01_pill_policy.get("recipe_mode","")) != "fixed":
+        _fail("O8 V2 recipe selection/mode did not survive immediate Save reload.")
         return
     var v2_recipe_summary := str(ui.call("_alchemy_operation_text"))
     if not v2_recipe_summary.contains("Thanh Linh Thảo ×3") or not v2_recipe_summary.contains("Hồi Nguyên Đan") or v2_recipe_summary.contains("Linh Cốc ×"):
@@ -92,8 +102,14 @@ func _run() -> void:
             return
         mode_button.emit_signal("pressed")
         await process_frame
+        if not await _wait_for_runtime_save():
+            return
         if str(state.sect.sx01_pill_policy.get("recipe_mode","")) != original_recipe_mode:
             _fail("O8 recipe policy mode did not return to its pre-test value.")
+            return
+        immediate_save = SaveService.new().load_from_path(SAVE_PATH)
+        if immediate_save == null or str(immediate_save.sect.sx01_pill_policy.get("recipe_mode","")) != original_recipe_mode:
+            _fail("O8 recipe policy mode did not survive immediate Save reload.")
             return
     # Restore the legacy recipe after the V2 UI selection probe; the first loop below specifically validates the existing Hoi Xuan consumer.
     var legacy_recipe_button := ui.find_child("SX01Recipe_HXD",true,false) as Button
@@ -102,9 +118,16 @@ func _run() -> void:
         return
     legacy_recipe_button.emit_signal("pressed")
     await process_frame
+    if not await _wait_for_runtime_save():
+        return
     hall = buildings.primary_building(state,BuildingSystem.TYPE_ALCHEMY_HALL)
     if StringName(hall.production_state.get("recipe_id","")) != AlchemyRecipeRegistry.RECIPE_HOI_XUAN_DAN:
         _fail("O8 legacy Hoi Xuan recipe selection did not update canonical state.")
+        return
+    immediate_save = SaveService.new().load_from_path(SAVE_PATH)
+    immediate_hall = buildings.primary_building(immediate_save,BuildingSystem.TYPE_ALCHEMY_HALL) if immediate_save != null else null
+    if immediate_hall == null or StringName(immediate_hall.production_state.get("recipe_id","")) != AlchemyRecipeRegistry.RECIPE_HOI_XUAN_DAN:
+        _fail("O8 legacy recipe selection did not survive immediate Save reload.")
         return
     if not await _press("Group_alchemy_crew_%s" % str(alchemist_id)):
         return
@@ -116,6 +139,11 @@ func _run() -> void:
     hall = buildings.primary_building(state, BuildingSystem.TYPE_ALCHEMY_HALL)
     if bool(hall.production_state.get("recipe_enabled", true)):
         _fail("O8 test isolation failed to disable standing recipe.")
+        return
+    immediate_save = SaveService.new().load_from_path(SAVE_PATH)
+    immediate_hall = buildings.primary_building(immediate_save,BuildingSystem.TYPE_ALCHEMY_HALL) if immediate_save != null else null
+    if immediate_hall == null or bool(immediate_hall.production_state.get("recipe_enabled",true)):
+        _fail("O8 recipe-enable policy did not survive immediate Save reload.")
         return
     if not workforce.issue_command(state, alchemist_id, WorkforceSystem.COMMAND_HOLD, "", 1200):
         _fail("O8 could not hold isolated alchemist before first herb batch.")
@@ -405,9 +433,15 @@ func _exercise_v2_recipe_cycle(field_worker_id: StringName, alchemist_id: String
         return _fail("O8 authored realm-1 recipe button is missing or gated in the real game state.")
     recipe_button.emit_signal("pressed")
     await process_frame
+    if not await _wait_for_runtime_save():
+        return false
     hall = buildings.primary_building(state,BuildingSystem.TYPE_ALCHEMY_HALL)
     if StringName(hall.production_state.get("recipe_id","")) != recipe_id:
         return _fail("O8 UI recipe selection did not persist the canonical V2 recipe ID.")
+    var immediate_save := SaveService.new().load_from_path(SAVE_PATH)
+    var immediate_hall := buildings.primary_building(immediate_save,BuildingSystem.TYPE_ALCHEMY_HALL) if immediate_save != null else null
+    if immediate_hall == null or StringName(immediate_hall.production_state.get("recipe_id","")) != recipe_id:
+        return _fail("O8 V2 recipe selection did not survive immediate Save reload.")
     var summary := str(ui.call("_alchemy_operation_text"))
     if not summary.contains("Thanh Linh Thảo ×3") or not summary.contains("Hồi Nguyên Đan") or summary.contains("Linh Cốc ×"):
         return _fail("O8 selected V2 recipe summary does not match its canonical ingredients/product.")
@@ -694,7 +728,25 @@ func _press(node_name: String) -> bool:
         return _fail("O8 required button is disabled: %s." % node_name)
     button.emit_signal("pressed")
     await process_frame
-    return true
+    return await _wait_for_runtime_save()
+
+func _wait_for_runtime_save() -> bool:
+    if ui == null:
+        return _fail("O8 cannot wait for Save without the live scene.")
+    var frames := 0
+    while bool(ui.get("runtime_poll_pending")) and frames < 600:
+        await process_frame
+        frames += 1
+    if bool(ui.get("runtime_poll_pending")):
+        return _fail("O8 UI Save barrier did not finish.")
+    var live := ui.get("runtime_session") as LiveGameRuntimeV2
+    if live == null or live.owner == null:
+        return _fail("O8 cannot verify a missing live Save owner.")
+    if live.owner.saves.has_async_save_pending():
+        var joined: Dictionary = await live.wait_for_pending_save(self)
+        if not bool(joined.get("ok",false)):
+            return _fail("O8 UI Save failed: %s" % str(joined))
+    return not live.owner.saves.has_async_save_pending()
 
 func _open_building(destination: StringName) -> bool:
     var hit := ui.find_child("BuildingHit_%s" % str(destination), true, false) as Button
