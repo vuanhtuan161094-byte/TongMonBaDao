@@ -1,6 +1,16 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
-## Latest checkpoint — Dẫn Tiên candidate realm readability — 2026-11-30
+## Latest checkpoint — Residence art identity — 2026-11-30
+
+- Code commit `4739c7004e2b1961786a55b0a1196b1d80d1be76` is pushed fast-forward to PR #72 branch `integration/pve-p0-playable-ui-20261103`; PR remains open, not merged.
+- The real B1 Residence screen previously showed the broad main-hall courtyard as the residence illustration. It now mounts the existing VIS-11 `residence_A.png` through the shared renderer. No new art, occupancy, cost or building-state rules were added.
+- Official Godot 4.7.2 local runs before commit: `tri_facility_b1_art_v2_test.gd` **PASS** (Source A alpha gate + exact VIS-11 mappings + anonymous candidate fallback); `b1_trifacility_ui_contract_test.gd` **PASS** (canonical residence controls plus exact residence texture). Exact-SHA [ART-05 #46339727993](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/46339727993), [P3 O2 #46339728028](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/46339728028), and Pages #46339727972 are in progress. Exact runtime residence capture still needs visual review.
+- On the previous code SHA `6758c341`, the actual 1280×720 candidate screen was captured and reviewed at `/tmp/tmb-art05-6758-facilities/facility_guidance_0.png`; the full realm is preserved in the scrollable profile and its no-truncation contract passes. Exact-`6758c341` canonical Web export/Pages deploy [#46338269626](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/46338269626) succeeded. The new art change is not yet exported/deployed.
+- Gate review: `V63FeatureGates.DEFAULT_FLAGS` are all false. Persisted preview activation requires the existing explicit archive + skill-combat opt-ins, and school combat additionally requires learning opt-in. The ALL36 packet still classifies source/effects/balance/VFX/owner visual approvals as incomplete; its G7 requires full exact-SHA evidence and owner approval before public activation. D1 Tâm Tính coefficients are explicitly unapproved. Keep V6.3 OFF and PvE release HOLD; do not bypass or treat simulation coverage as live player acceptance.
+- The exact-`ff9308ab` gameplay E1 audit passed its 12 scoped runs, including 36 normalized human branch profiles and a boss-spawn contract; the log explicitly labels the combat profiles as **not live player acceptance**. These results do not close the release gate.
+- Continue next player-facing priority after exact-`4739c700` screenshots. The full game, 24 animation sets, remaining school/VFX assets, final gate acceptance and physical Windows/Android QA remain open.
+
+## Prior checkpoint — Dẫn Tiên candidate realm readability — 2026-11-30
 
 - Code commit `6758c341c2ad4e17f853b201c27575c4ffa6469d` is pushed fast-forward to PR #72 branch `integration/pve-p0-playable-ui-20261103`; PR remains open, not merged.
 - The real 1280×720 ART-05 capture on parent `ff9308ab` showed the candidate realm clipped inside a half-width identity badge. Dẫn Tiên now renders the canonical realm as a full-width, wrapping profile line while quality remains in its badge. Candidate data, filters, recruitment, costs and eligibility are unchanged.
