@@ -180,8 +180,14 @@ func _run() -> void:
     if not loaded_actor.get("skill_loadout",[]).has("hoa_cau"):
         _fail("A learned player skill was not carried into the authoritative hunt loadout")
         return
-    var selected: Array[String] = [str(ids[0])]
-    view.selected_actor_ids = selected
+    var combat_command_selection_synced := bool(start_capture.get("combat_command_selection_synced",false))
+    if not combat_command_selection_synced:
+        _fail("Selecting the real combat HUD disciple did not enable its live map commands")
+        return
+    var selected: Array[String] = view.selected_actor_ids.duplicate()
+    if selected != [str(ids[0])]:
+        _fail("The real combat HUD row selected a different hunter for map commands")
+        return
     view.camera_zoom = PveSectWorldViewV1.MAX_ZOOM
     view._clamp_camera()
     await ui.call("_on_p0_hunt_policy_ordered",selected,"auto")
@@ -311,6 +317,7 @@ func _run() -> void:
         "native_p2_vfx_cue_observed":p2_vfx_cues_seen > 0,
         "skill_cast_target_present":skill_cast_target_present,
         "p2_vfx_renderer_present":p2_vfx_renderer_present,"p2_vfx_encounter":p2_vfx_encounter,
+        "combat_command_selection_synced":combat_command_selection_synced,
         "hunter_hit_receipts":hunter_hits.size(),
         "simulated_wall_ticks":elapsed_ticks,"forced_damage":false,"forced_feature_gates":false,
         "camera_zoom":view.camera_zoom,"camera_max_zoom":PveSectWorldViewV1.MAX_ZOOM,
@@ -351,6 +358,8 @@ func _start_and_capture_live_cue(start_button: Button,state: SimulationState,
     var renderer_encounter := ""
     var action_complete := false
     var action_complete_frame := -1
+    var hud_selection_requested := false
+    var command_selection_synced := false
     var picker_shade := ui.get_node_or_null("PvePartyPickerShade") as Control
     var hunt_panel := ui.get("b3_hunt_panel") as Control
     start_button.pressed.emit()
@@ -360,6 +369,22 @@ func _start_and_capture_live_cue(start_button: Button,state: SimulationState,
         if not encounter.is_empty():
             session = runtime.owner.get_active_multicamp_session(encounter)
             view = ui.get("b3_pve_world_view") as PveSectWorldViewV1
+            if view != null and view.is_visible_in_tree() and not hud_selection_requested:
+                var combat_hud := ui.get("v63_combat_hud") as V63CombatHudV1
+                var row_ids: Array = combat_hud.get("_party_row_actor_ids") if combat_hud != null else []
+                var rows: Array = combat_hud.get("_party_rows") if combat_hud != null else []
+                var row_index := row_ids.find(str(ids[0]))
+                if row_index >= 0 and row_index < rows.size():
+                    var row := rows[row_index] as Button
+                    if row != null and row.is_visible_in_tree():
+                        row.pressed.emit()
+                        hud_selection_requested = true
+                        var auto_button := view.get("_hunt_auto_button") as Button
+                        var hold_button := view.get("_hunt_hold_button") as Button
+                        command_selection_synced = view.selected_actor_ids == [str(ids[0])] \
+                            and view.world.pve_selected_actor_ids.has(str(ids[0])) \
+                            and auto_button != null and hold_button != null \
+                            and not auto_button.disabled and not hold_button.disabled
             var world_renderer := view.get("world") as SectIsometricWorldV1 if view != null else null
             renderer = world_renderer.get("pve_v9_p2_spell_vfx") if world_renderer != null else null
             var observed_battle: MapBattleV2 = view.battle if view != null else null
@@ -403,12 +428,15 @@ func _start_and_capture_live_cue(start_button: Button,state: SimulationState,
         entry_frame_captured = await _capture("01_live_world_entry.png")
     if not entry_frame_captured:
         return {"ok":false,"reason":"World entry frame missing"}
+    if not hud_selection_requested or not command_selection_synced:
+        return {"ok":false,"reason":"Combat HUD selection did not sync to enabled live map commands"}
     return {"ok":true,"encounter":encounter,"session":session,"view":view,
         "observed_cast":observed_cast,"skill_cast_receipts":receipts,
         "skill_cast_target_present":target_present,"p2_vfx_cues_seen":cues_seen,
         "captured_skill_cast":captured,"skill_cast_capture_frame":capture_frame,
         "opening_skill_cast_cue":opening_cue,"p2_vfx_renderer_present":renderer_present,
-        "p2_vfx_encounter":renderer_encounter}
+        "p2_vfx_encounter":renderer_encounter,
+        "combat_command_selection_synced":command_selection_synced}
 
 func _matching_skill_cue_count(renderer: Object,cast_receipts: Dictionary) -> int:
     if renderer == null:

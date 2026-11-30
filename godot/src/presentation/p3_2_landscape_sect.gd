@@ -9058,6 +9058,7 @@ func _build_b3_hunt_panel() -> void:
     v63_combat_hud.visible = false
     v63_combat_hud.archive_requested.connect(_open_v63_archive)
     v63_combat_hud.preview_gate_toggled.connect(_on_v63_preview_gate_toggled)
+    v63_combat_hud.actor_selection_requested.connect(_on_v63_combat_hud_actor_selection_requested)
     b3_hunt_panel.add_child(v63_combat_hud)
     b3_hunt_world_status = Label.new()
     b3_hunt_world_status.name = "B3MainHuntStatus"
@@ -9471,6 +9472,11 @@ func _on_pve_world_inspection_selection_changed(actor_ids: Array) -> void:
         if str(actor.get("side","")) == "disciple" and float(actor.get("hp",0.0)) > 0.0:
             v63_combat_hud.inspect_actor(actor_id)
             return
+
+func _on_v63_combat_hud_actor_selection_requested(actor_id: String) -> void:
+    if b3_pve_world_view == null:
+        return
+    b3_pve_world_view.select_actor_for_orders(actor_id)
 
 func _open_world_group_formation_offsets(count: int) -> Array[Vector2i]:
     match count:

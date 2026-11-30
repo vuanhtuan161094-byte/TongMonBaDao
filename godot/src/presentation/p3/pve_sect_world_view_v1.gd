@@ -199,6 +199,25 @@ func refresh_hunt_controls() -> void:
 		if p0 and authoritative_listener:
 			button.tooltip_text = "Chọn đệ tử còn sống trên bản đồ trước khi giao lệnh." if selected_actor_ids.is_empty() else ("%d đệ tử đang được chọn · %s" % [selected_actor_ids.size(),"Tự săn quanh vị trí" if button == _hunt_auto_button else "Giữ vị trí, đánh trong tầm"])
 
+func select_actor_for_orders(actor_id: String) -> bool:
+	if battle == null or not battle.world_mode \
+		or not PveDistributedWorldV1.enabled(population):
+		return false
+	var actor: Dictionary = battle.actors.get(actor_id,{})
+	if str(actor.get("side","")) != "disciple" or float(actor.get("hp",0.0)) <= 0.0:
+		return false
+	selected_actor_ids = [actor_id]
+	_publish_selection()
+	return true
+
+func _publish_selection() -> void:
+	selection_changed.emit(selected_actor_ids.duplicate())
+	refresh_hunt_controls()
+	world.pve_selected_actor_ids = selected_actor_ids.duplicate()
+	world.queue_redraw()
+	if _overlay != null:
+		_overlay.queue_redraw()
+
 func _emit_hunt_policy(policy: String) -> void:
 	if not ["auto","hold"].has(policy) or selected_actor_ids.is_empty() \
 		or not hunt_policy_ordered.has_connections() \
@@ -421,11 +440,7 @@ func _select_or_move_map(screen: Vector2,shift: bool) -> void:
 				selected_actor_ids.append(nearest)
 		else:
 			selected_actor_ids = [nearest]
-		selection_changed.emit(selected_actor_ids.duplicate())
-		refresh_hunt_controls()
-		world.pve_selected_actor_ids = selected_actor_ids.duplicate()
-		world.queue_redraw()
-		_overlay.queue_redraw()
+		_publish_selection()
 		return
 	if selected_actor_ids.is_empty() or battle == null:
 		return

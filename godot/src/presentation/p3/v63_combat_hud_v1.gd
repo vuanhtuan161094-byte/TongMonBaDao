@@ -3,6 +3,7 @@ extends PanelContainer
 
 signal archive_requested
 signal preview_gate_toggled(enabled: bool)
+signal actor_selection_requested(actor_id: String)
 
 const VFX_SCRIPT = preload("res://src/presentation/p3/v63_original_combat_vfx_v1.gd")
 const UI = preload("res://src/presentation/uiux/sect_ui_theme_v1.gd")
@@ -67,7 +68,7 @@ func _ready() -> void:
     _boss_state.add_theme_color_override("font_color", Color("c7d6cd"))
     column.add_child(_boss_state)
     var party_title := Label.new()
-    party_title.text = "ĐỘI HÌNH · chọn đệ tử để xem kỹ năng"
+    party_title.text = "ĐỘI HÌNH · chọn đệ tử để xem kỹ năng và ra lệnh"
     party_title.add_theme_font_size_override("font_size", 11)
     party_title.add_theme_color_override("font_color", Color("e6ce94"))
     column.add_child(party_title)
@@ -157,6 +158,7 @@ func _toggle_gate() -> void:
 func _select_actor(actor_id: String) -> void:
     selected_actor_id = actor_id
     _render()
+    actor_selection_requested.emit(actor_id)
 
 func inspect_actor(actor_id: String) -> bool:
     if battle == null:

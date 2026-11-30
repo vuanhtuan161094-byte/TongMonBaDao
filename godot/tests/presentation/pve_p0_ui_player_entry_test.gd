@@ -211,14 +211,32 @@ func _run() -> void:
             and view.move_ordered.has_connections(),
             "P3.2 entry must inspect the deployed member and retain P0 AUTO/HOLD/movement callbacks"):
         return
-    view.selection_changed.emit([str(first_id)])
-    if not _check(str(combat_hud.get("selected_actor_id")) == str(first_id),
+    if not _check(view.select_actor_for_orders(str(first_id))
+            and str(combat_hud.get("selected_actor_id")) == str(first_id),
             "map selection did not sync the combat HUD inspection to that disciple"):
         return
     var hunt_feedback := ui.get("b3_hunt_feedback") as Label
     var error_feedback_color := hunt_feedback.get_theme_color("font_color") if hunt_feedback != null else Color.TRANSPARENT
-    var selected: Array[String] = [str(first_id)]
-    view.selected_actor_ids = selected
+    var row_ids: Array = combat_hud.get("_party_row_actor_ids")
+    var rows: Array = combat_hud.get("_party_rows")
+    var first_row_index := row_ids.find(str(first_id))
+    var auto_button := view.get("_hunt_auto_button") as Button
+    var hold_button := view.get("_hunt_hold_button") as Button
+    if not _check(first_row_index >= 0 and first_row_index < rows.size()
+            and auto_button != null and hold_button != null,
+            "combat HUD did not expose the real deployed disciple row or hunt commands"):
+        return
+    view.selected_actor_ids.clear()
+    view.world.pve_selected_actor_ids.clear()
+    view.refresh_hunt_controls()
+    (rows[first_row_index] as Button).pressed.emit()
+    if not _check(view.selected_actor_ids.size() == 1
+            and str(view.selected_actor_ids[0]) == str(first_id)
+            and view.world.pve_selected_actor_ids.has(str(first_id))
+            and not auto_button.disabled and not hold_button.disabled,
+            "HUD row selection did not select the live world actor and enable its real hunt commands"):
+        return
+    var selected: Array[String] = view.selected_actor_ids.duplicate()
     _freeze_test_clock(state)
     await ui.call("_on_p0_hunt_policy_ordered",selected,"hold")
     if not _check(str(session.battle.actors[str(first_id)].get("hunt_policy","")) == "hold",
@@ -288,11 +306,10 @@ func _run() -> void:
     if not _check(str(combat_hud.get("selected_actor_id")) == str(second_id),
             "authority refresh stopped inspecting the joined disciple selected by the player"):
         return
-    view.selection_changed.emit([str(second_id)])
-    if not _check(str(combat_hud.get("selected_actor_id")) == str(second_id),
+    if not _check(view.select_actor_for_orders(str(second_id))
+            and str(combat_hud.get("selected_actor_id")) == str(second_id),
             "joined disciple map selection did not update inspected skills in the combat HUD"):
         return
-    view.selected_actor_ids = [str(second_id)]
     _freeze_test_clock(state)
     await ui.call("_withdraw_selected_p0_hunter")
     if not _check(session.battle.active
