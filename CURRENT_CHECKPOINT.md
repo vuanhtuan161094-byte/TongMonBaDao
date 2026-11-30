@@ -1,12 +1,20 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — natural PvE camp opening — 2026-11-30
+
+- C01 no longer packs ten monsters into the nearest cells beside the player start. The real Source A topology keeps one local engagement slot and spreads the other nine around a 6-cell camp ring, reserving the six party entry cells; all 20 camps and 200 slots remain. Distributed P0 monsters use a 2.5-cell aggro radius, including initial setup and restored/respawned lives. Existing HP, attack, loot, respawn, Save and reward authorities are unchanged.
+- Godot 4.7.2 `pve_p0_natural_solo_reward_test.gd` **PASS 83 checks**: genuine New Game solo survives a natural 3.5-second opening with one attacking monster, followed by real command/reward checks and two-process Save/Reload/respawn validation. `pve_p0_30_independent_hunters_test.gd` **PASS 31 checks**: 30 hunters, 20 camps, 40 active / 200 registered monsters, LOD and restore. An additional 60-second natural six-disciple probe produced 15 kills with five alive and the world still active; this is a diagnostic sample, not long-run balance approval.
+- The isolated natural solo trial still ends in defeat after one kill at 21 seconds against a camp. The spawn/aggro correction prevents the opening dogpile, but it does not establish that a new solo recruit can clear or sustain the full camp. The 2.5-cell rule is implementation candidate tuning pending owner approval; public PvE remains **HOLD**, and Boss/V6.3 gates remain **OFF**.
+- Code commit `8f87a0a236dd14c956fe6588fb821783224168ec`. Lean CI smoke #46450556183 on parent `5c9668ca` **SUCCESS**. No Web publication, gate activation, main merge, or other gameplay authority change.
+- Continue product work with solo retreat/recovery and early hunt progression, then move to the next unfinished player-facing system. Overall game, balance acceptance, final export, owner visual review and device acceptance remain incomplete.
+
 ## Latest checkpoint — complete saved PvE history — 2026-11-30
 
 - PvE history no longer drops entries after the latest eight. It keeps the full sorted set of valid terminal Boss/multicamp receipts and renders eight per page with bounded previous/next controls. Opening a saved row still uses the existing receipt/snapshot validator and remains view-only.
 - Code commit `91c2d2b4c5af5e830d0ba684fa3d9e865d3bca6b`; Godot 4.7.2 X11/Mesa llvmpipe **PASS 113 checks** at 1280×720, including actual New Game → P0 hunt → terminal receipt → SaveService cold reload → history pagination → open original receipt. The overflow probe used ephemeral in-memory copies and restored the original Save receipt before result review. Runtime images/report: `godot/outputs/onegame_pve_runtime_20261130/pve_saved_history_pages_91c2d2b4/`; owner visual and physical device review remain pending.
 - No gameplay, SaveService, combat, reward, V6.3 or PvE-gate authority changed. Boss gate OFF; public PvE HOLD.
 - Lean CI V2 was pushed at `89aa8315e3b6a08a8e67fc434de1f545999094ab`. Smoke #46447772952 **SUCCESS** on exact SHA in 38 seconds: all 175 workflows audited, 185 class-registry entries source-validated/seeded, canonical Save/Warehouse smoke passed, manual strict scan skipped by design. No queued/in-progress runs existed to cancel on this branch. Web was not published.
-- The PvE pagination code, runtime evidence and this checkpoint are committed locally but not yet pushed; push them together after checking remote HEAD. Continue product work after checkpointing.
+- The PvE pagination code, runtime evidence and checkpoint were pushed together in `5c9668ca2360152298d1efaecaed33ddb8eee66c`; smoke #46450556183 on that exact SHA **SUCCESS**. Continue product work after checkpointing.
 
 ## Latest checkpoint — PvE saved-result journal and Lean CI V2 — 2026-11-30
 
