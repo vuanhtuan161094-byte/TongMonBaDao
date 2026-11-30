@@ -30,12 +30,29 @@ func _run() -> void:
     var hud := V63CombatHudV1.new()
     root.add_child(hud)
     await process_frame
-    hud.set_authority(state,battle,true)
+    hud.set_authority(state,battle,true,"d7_hud_03")
+    if str(hud.get("selected_actor_id")) != "d7_hud_03":
+        _fail("new battle should inspect the caller's real selected participant")
+        return
+    var skill_summary := hud.get("_skills") as Label
+    if skill_summary == null or skill_summary.text.contains("Hỏa Cầu"):
+        _fail("selected participant's own empty skill loadout was not shown")
+        return
+    hud.set_authority(state,battle,true,"d7_hud_00")
+    if str(hud.get("selected_actor_id")) != "d7_hud_03":
+        _fail("routine authority refresh overrode the player's current inspected actor")
+        return
+    if not hud.inspect_actor("d7_hud_00") or str(hud.get("selected_actor_id")) != "d7_hud_00":
+        _fail("world selection could not move the combat HUD inspection to that disciple")
+        return
+    if not skill_summary.text.contains("Kỹ năng · Đội 0") \
+            or not skill_summary.text.contains("P2 tự thi triển · Hỏa Cầu · hồi 2.5s"):
+        _fail("inspecting a different disciple did not show that actor's learned skill and cooldown")
+        return
     var rows := hud.get("_rows") as VBoxContainer
     var boss_name := hud.get("_boss_name") as Label
     var event_label := hud.get("_event") as Label
     var gate_button := hud.get("_gate_button") as Button
-    var skill_summary := hud.get("_skills") as Label
     var vfx := hud.get_node_or_null("CombatHudColumn/OriginalCombatVFX")
     if rows == null or rows.get_child_count() != 6:
         _fail("HUD did not render exactly six authoritative party cards")

@@ -204,9 +204,16 @@ func _run() -> void:
             "player-facing P0 button failed to deploy one real recruit: "+JSON.stringify(diagnostic)):
         return
     var view := ui.get("b3_pve_world_view") as PveSectWorldViewV1
-    if not _check(view != null and view.hunt_policy_ordered.has_connections()
+    var combat_hud := ui.get("v63_combat_hud") as V63CombatHudV1
+    if not _check(view != null and combat_hud != null
+            and str(combat_hud.get("selected_actor_id")) == str(first_id)
+            and view.hunt_policy_ordered.has_connections()
             and view.move_ordered.has_connections(),
-            "P3.2 map is missing P0 authoritative AUTO/HOLD/movement callbacks"):
+            "P3.2 entry must inspect the deployed member and retain P0 AUTO/HOLD/movement callbacks"):
+        return
+    view.selection_changed.emit([str(first_id)])
+    if not _check(str(combat_hud.get("selected_actor_id")) == str(first_id),
+            "map selection did not sync the combat HUD inspection to that disciple"):
         return
     var selected: Array[String] = [str(first_id)]
     view.selected_actor_ids = selected
@@ -262,6 +269,10 @@ func _run() -> void:
             and session.battle.actors.has(str(second_id))
             and state.disciples[second_id].active_pve_encounter_id == encounter,
             "second recruit did not join active P0 world"):
+        return
+    view.selection_changed.emit([str(second_id)])
+    if not _check(str(combat_hud.get("selected_actor_id")) == str(second_id),
+            "joined disciple map selection did not update inspected skills in the combat HUD"):
         return
     view.selected_actor_ids = [str(second_id)]
     _freeze_test_clock(state)

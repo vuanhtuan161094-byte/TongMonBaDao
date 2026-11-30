@@ -9030,6 +9030,7 @@ func _build_b3_hunt_panel() -> void:
     b3_pve_world_view = b3_hunt_arena.sect_world
     b3_pve_world_view.move_ordered.connect(_on_open_world_move_ordered)
     b3_pve_world_view.hunt_policy_ordered.connect(_on_p0_hunt_policy_ordered)
+    b3_pve_world_view.selection_changed.connect(_on_pve_world_inspection_selection_changed)
 
     var facts_panel := Panel.new()
     facts_panel.name = "B3MainHuntFactsPanel"
@@ -9459,6 +9460,16 @@ func _on_open_world_move_ordered(actor_ids: Array, destination: Vector2) -> void
     _set_b3_hunt_feedback("Đã ra lệnh đội %d người tới ô địa hình; trạng thái đã lưu." % actor_ids.size() if bool(saved.get("ok",false)) else "Di chuyển đã ra lệnh; Save cần thử lại.")
     _refresh_b3_hunt_panel()
 
+func _on_pve_world_inspection_selection_changed(actor_ids: Array) -> void:
+    if v63_combat_hud == null or b3_pve_world_view == null or b3_pve_world_view.battle == null:
+        return
+    for raw_id in actor_ids:
+        var actor_id := str(raw_id)
+        var actor: Dictionary = b3_pve_world_view.battle.actors.get(actor_id,{})
+        if str(actor.get("side","")) == "disciple" and float(actor.get("hp",0.0)) > 0.0:
+            v63_combat_hud.inspect_actor(actor_id)
+            return
+
 func _open_world_group_formation_offsets(count: int) -> Array[Vector2i]:
     match count:
         1:
@@ -9737,7 +9748,8 @@ func _refresh_multicamp_hunt_panel() -> void:
     _set_hunt_status(battle,camp_id,total_monsters,alive_monsters,population)
     b3_hunt_facts.visible = false
     v63_combat_hud.visible = true
-    v63_combat_hud.set_authority(state,battle,not _current_v63_preview_overrides().is_empty())
+    v63_combat_hud.set_authority(state,battle,
+        not _current_v63_preview_overrides().is_empty(),first_disciple_id)
     var member_text := "\n".join(team_lines)
     b3_hunt_facts.text = (
         "%s · %s\n%s\n"

@@ -24,6 +24,7 @@ var _skill_slots: Array[Label] = []
 var _event: Label
 var _gate_button: Button
 var _vfx: Control
+var _authority_encounter_id := ""
 
 func _ready() -> void:
     add_theme_stylebox_override("panel", _panel_style(Color("0b242a"), Color("c6a873")))
@@ -131,9 +132,17 @@ func _ready() -> void:
     _render()
 
 func set_authority(authoritative_state: SimulationState, snapshot: MapBattleV2,
-        preview_enabled: bool) -> void:
+        preview_enabled: bool, preferred_actor_id: String = "") -> void:
+    var next_encounter_id := snapshot.encounter_id if snapshot != null else ""
+    if next_encounter_id != _authority_encounter_id:
+        _authority_encounter_id = next_encounter_id
+        selected_actor_id = ""
     state = authoritative_state
     battle = snapshot
+    if battle != null and (selected_actor_id.is_empty() or not battle.actors.has(selected_actor_id)):
+        var preferred_actor: Dictionary = battle.actors.get(preferred_actor_id,{})
+        if str(preferred_actor.get("side","")) == "disciple":
+            selected_actor_id = preferred_actor_id
     gate_enabled = preview_enabled
     _gate_button.text = "V6.3: Bật" if gate_enabled else "V6.3: Tắt"
     _render()
@@ -148,6 +157,16 @@ func _toggle_gate() -> void:
 func _select_actor(actor_id: String) -> void:
     selected_actor_id = actor_id
     _render()
+
+func inspect_actor(actor_id: String) -> bool:
+    if battle == null:
+        return false
+    var actor: Dictionary = battle.actors.get(actor_id,{})
+    if str(actor.get("side","")) != "disciple":
+        return false
+    selected_actor_id = actor_id
+    _render()
+    return true
 
 func _render() -> void:
     if _rows == null:
