@@ -2143,7 +2143,8 @@ func _refresh_v63_boss_panel() -> void:
             b3_hunt_facts.text = "Chưa có kết quả Boss được lưu trong Save này."
             b3_hunt_title.text = "BOSS · CHƯA CÓ KẾT QUẢ"
         else:
-            var boss_name := _v63_boss_display_name(str(receipt.get("v63_boss_id","")))
+            var boss_name := _v63_boss_display_name(
+                str(receipt.get("v63_boss_id","")),multicamp_encounter_id)
             var result_line := "Kết quả: %s." % outcome
             if outcome == "win":
                 b3_hunt_title.text = "%s · CHIẾN THẮNG" % boss_name.to_upper()
@@ -2159,7 +2160,9 @@ func _refresh_v63_boss_panel() -> void:
                     result_line = "Chiến thắng đã được lưu, nhưng snapshot nhận đồ không còn. Biên nhận cần được kiểm tra."
             else:
                 b3_hunt_title.text = "%s · TRẬN ĐÃ KẾT THÚC" % boss_name.to_upper()
-                result_line = "Kết quả: %s.\n\nThất bại hoặc rút lui không cấp chiến lợi phẩm chiến thắng." % outcome
+                var outcome_label := "Thất bại" if outcome == "defeat" else (
+                    "Đã rút lui" if outcome == "timeout_retreat" else "Đã kết thúc")
+                result_line = "Kết quả: %s.\n\nThất bại hoặc rút lui không cấp chiến lợi phẩm chiến thắng." % outcome_label
             b3_hunt_facts.text = "%s\n\n%s" % [boss_name,result_line]
         b3_hunt_arena.visible = false
         b3_hunt_facts_panel.position = Vector2(174,82)
@@ -2224,10 +2227,29 @@ func _latest_v63_boss_receipt_id() -> String:
             best_sequence = sequence
     return best_id
 
-func _v63_boss_display_name(boss_id: String) -> String:
-    if boss_id.is_empty():
+func _v63_boss_display_name(boss_id: String, encounter_id: String = "") -> String:
+    var resolved_id := boss_id
+    if resolved_id.is_empty() and encounter_id.begins_with("pve:v63_boss:"):
+        var parts := encounter_id.split(":",false)
+        if parts.size() >= 5:
+            var encoded_id := parts[2]
+            var catalogues := [V63HumanSkillCombatSystem.load_catalogue(),
+                V63ImmortalSkillCombatSystem.load_catalogue(),V63DivineSkillCombatSystem.load_catalogue()]
+            for catalogue in catalogues:
+                if not bool(catalogue.get("ok",false)):
+                    continue
+                for raw_boss in catalogue.get("data",{}).get("bosses",[]):
+                    if not (raw_boss is Dictionary):
+                        continue
+                    var candidate_id := str(raw_boss.get("id",""))
+                    if not candidate_id.is_empty() and candidate_id.validate_node_name() == encoded_id:
+                        resolved_id = candidate_id
+                        break
+                if not resolved_id.is_empty():
+                    break
+    if resolved_id.is_empty():
         return "Boss"
-    var definition := V63HumanSkillCombatSystem.boss_definition(boss_id)
+    var definition := V63HumanSkillCombatSystem.boss_definition(resolved_id)
     var display_name := str(definition.get("name_vi",definition.get("name","Boss"))).strip_edges()
     return display_name if not display_name.is_empty() else "Boss"
 
@@ -2531,7 +2553,8 @@ func _update_pve_party_picker_controls(eligible_count: int) -> void:
         var latest_boss_receipt: Dictionary = state.sect.v2_pve_settlement_receipts.get(latest_boss_id,{})
         var latest_outcome := str(latest_boss_receipt.get("outcome",""))
         var latest_status := "đã thắng" if latest_outcome == "win" else "đã kết thúc"
-        var latest_name := _v63_boss_display_name(str(latest_boss_receipt.get("v63_boss_id","")))
+        var latest_name := _v63_boss_display_name(
+            str(latest_boss_receipt.get("v63_boss_id","")),latest_boss_id)
         pve_party_picker_boss_result_button.visible = not latest_boss_id.is_empty() \
             and not pve_party_picker_join_mode and new_world_ready and not active_elsewhere
         pve_party_picker_boss_result_button.disabled = latest_boss_id.is_empty()

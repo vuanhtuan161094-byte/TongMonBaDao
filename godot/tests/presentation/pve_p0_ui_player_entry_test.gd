@@ -396,6 +396,23 @@ func _run() -> void:
             and (ui.get("b3_hunt_title") as Label).text.contains("THIẾT GIÁP SƠN VIÊN"),
             "Boss history button did not reopen the saved result panel"):
         return
+    # Older receipts may not have the additive boss ID field. Their validated
+    # encounter key still resolves through the authored Boss catalogues.
+    var legacy_defeat_id := "pve:v63_boss:%s:%d:999" % [BOSS_ID.validate_node_name(),state.seed]
+    state.sect.v2_pve_settlement_receipts[legacy_defeat_id] = {
+        "outcome":"defeat","settled_tick":state.tick+1,"members":{}
+    }
+    if not _check(str(ui.call("_v63_boss_display_name","",legacy_defeat_id)) == "Thiết Giáp Sơn Viên",
+            "legacy encounter key did not resolve its Boss through the authored catalogue"):
+        return
+    ui.set("multicamp_encounter_id","")
+    ui.call("_refresh_v63_boss_panel")
+    result_facts = ui.get("b3_hunt_facts") as Label
+    if not _check(result_facts != null and result_facts.text.contains("Thiết Giáp Sơn Viên")
+            and result_facts.text.contains("Kết quả: Thất bại.")
+            and not result_facts.text.contains("defeat") and not boss_claim.visible,
+            "legacy Boss defeat receipt did not render with a player-facing result"):
+        return
     print("PVE_P0_UI_PLAYER_ENTRY_PASS checks=%d" % checks)
     _cleanup()
     quit(0)
