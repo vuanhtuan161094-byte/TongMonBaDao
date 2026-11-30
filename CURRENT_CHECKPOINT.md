@@ -1,5 +1,12 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — explicit Boss preview gate — 2026-11-30
+
+- Code `df4c7fec` is pushed to the existing PR #72 branch. The Boss selector/action now require the already-saved per-Save skill-preview opt-in. Attempting Boss while it is OFF produces no run and does not set either opt-in flag; ordinary P0 hunting remains available. Starting a Boss no longer silently opts a save into V6.3 preview. The Combat HUD also keeps its “Kỹ năng: Bật/Tắt” label consistent.
+- Exact-tree official Godot 4.7.2 checks **PASS**: `pve_p0_ui_player_entry_test.gd` (**64 checks**, including six eligible disciples, disabled Boss selector/action, direct-call rejection without Save mutation, and working normal hunt); `v63_d7_combat_hud_test.gd`; `v63_d8_preview_resume_gate_test.gd` (default OFF and explicit opt-in cold reload); and `v63_d7_runtime_boss_encounter_test.gd` (explicit preview Boss session/receipt). No Combat V2 authority, Boss data, rewards, balance, or default feature-gate values changed.
+- Exact-SHA ART-05 capture for `df4c7fec9e25628ff906fd81ba7db9bb1d271191` is queued at [run #46356382981](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/46356382981); 1280×720 visual review remains pending. Full public/live V6.3 activation still requires the documented full evidence and owner approval.
+- Continue with the next unfinished gameplay journey and resolve non-gated gaps. V6.3 defaults stay OFF and PvE public release stays HOLD.
+
 ## Latest checkpoint — O9 multi-producer and equipment inventory — 2026-11-30
 
 - Code `af8889dd` is pushed to the existing PR #72 branch. The Warehouse list/recall action now disables itself and says it is saving while the shared Save barrier is pending, preventing a misleading second click.
