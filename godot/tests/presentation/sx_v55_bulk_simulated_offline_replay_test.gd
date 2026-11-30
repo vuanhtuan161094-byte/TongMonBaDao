@@ -15,6 +15,11 @@ func _init() -> void:
     call_deferred("_run")
 
 func _run() -> void:
+    if not _same_canonical_value({"paid":2,"nested":{"due":2}},
+            {"paid":2.0,"nested":{"due":2.0}}) \
+            or _same_canonical_value({"paid":2},{"paid":3.0}):
+        _fail("receipt comparison must accept exact int/float wire normalization and reject value changes")
+        return
     for target in [
         {"crop":"linh_coc","minutes":60},
         {"crop":"thanh_linh_thao","minutes":90},
@@ -118,10 +123,11 @@ func _run_crop(crop_id: StringName, offline_minutes: int) -> bool:
     if not bool(retry.get("ok",false)) or int(retry.get("catch_up_steps",-1)) != 0:
         return _fail("same-time reload re-ran previous minutes: "+str(retry))
     var again: SimulationState = reopened.state()
+    var receipts_unchanged := _same_canonical_value(again.sect.economy_a_receipts,before_retry_receipts)
     if again.tick != before_retry_tick or warehouse.quantity(again,crop_id) != after_stock \
             or not is_equal_approx(float((again.disciples[chosen.id] as DiscipleState).profession_xp.get("herbalism",0.0)),after_xp) \
             or again.sect.spirit_stones != before_retry_stones \
-            or again.sect.economy_a_receipts != before_retry_receipts:
+            or not receipts_unchanged:
         var changed_receipts: Array = []
         for receipt_id in before_retry_receipts:
             if not again.sect.economy_a_receipts.has(receipt_id) or again.sect.economy_a_receipts[receipt_id] != before_retry_receipts[receipt_id]:
@@ -148,6 +154,39 @@ func _cleanup() -> void:
         var path := SAVE_PATH+str(suffix)
         if FileAccess.file_exists(path):
             DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+
+func _same_canonical_value(expected: Variant, actual: Variant) -> bool:
+    var expected_type := typeof(expected)
+    var actual_type := typeof(actual)
+    var expected_integer := expected_type == TYPE_INT
+    var actual_integer := actual_type == TYPE_INT
+    var expected_float := expected_type == TYPE_FLOAT
+    var actual_float := actual_type == TYPE_FLOAT
+    if expected_integer or expected_float or actual_integer or actual_float:
+        if expected_integer and actual_integer:
+            return int(expected) == int(actual)
+        if expected_float and actual_float:
+            return is_finite(float(expected)) and is_finite(float(actual)) and float(expected) == float(actual)
+        var integer_value := int(expected) if expected_integer else int(actual)
+        var float_value := float(actual) if expected_integer else float(expected)
+        return is_finite(float_value) and float_value == floor(float_value) and int(float_value) == integer_value
+    if expected_type != actual_type:
+        return false
+    if expected is Dictionary:
+        if expected.size() != actual.size():
+            return false
+        for key in expected:
+            if not actual.has(key) or not _same_canonical_value(expected[key],actual[key]):
+                return false
+        return true
+    if expected is Array:
+        if expected.size() != actual.size():
+            return false
+        for index in expected.size():
+            if not _same_canonical_value(expected[index],actual[index]):
+                return false
+        return true
+    return expected == actual
 
 func _fail(reason: String) -> bool:
     push_error("SX V55 LIVE OFFLINE CHECK FAIL: "+reason)
