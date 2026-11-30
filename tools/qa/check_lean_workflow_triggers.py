@@ -64,6 +64,8 @@ def main() -> int:
         errors.append("ci-smoke.yml: push trigger must stay scoped to the deployment branch")
     if "cancel-in-progress: ${{ github.event_name == 'push' }}" not in smoke_text:
         errors.append("ci-smoke.yml: only a superseded push smoke may be canceled")
+    if "github.event_name == 'push' && 'push' || github.run_id" not in smoke_text:
+        errors.append("ci-smoke.yml: each manual acceptance run must have an isolated concurrency group")
     manual_only = "if: ${{ github.event_name == 'workflow_dispatch' }}"
     if (
         "actions/cache@v4" not in smoke_text
@@ -78,10 +80,21 @@ def main() -> int:
         errors.append("ci-smoke.yml: strict scan and its cache must be limited to manual acceptance runs")
     if "'godot/src/**'" not in smoke_text or "'godot/scenes/**'" not in smoke_text:
         errors.append("ci-smoke.yml: automatic smoke must stay scoped to product code and scenes")
+    if "'!godot/tests/**'" not in smoke_text or "'!godot/outputs/**'" not in smoke_text:
+        errors.append("ci-smoke.yml: automatic smoke must exclude standalone test and evidence changes")
     if "'godot/labs/**'" in smoke_text:
         errors.append("ci-smoke.yml: experimental Labs must stay out of automatic smoke paths")
     if "Canonical save and warehouse smoke" not in smoke_text or "safe_02_warehouse_migration_test.gd" not in smoke_text:
         errors.append("ci-smoke.yml: canonical Save/Warehouse smoke must stay enabled")
+    seed_script = ROOT / "tools/qa/seed_godot_global_class_registry.py"
+    seed_registry = ROOT / "tools/qa/cache/godot_4_7_2/global_script_class_cache.cfg"
+    if (
+        "Seed validated Godot 4.7.2 class registry for push smoke" not in smoke_text
+        or "if: ${{ github.event_name == 'push' }}" not in smoke_text
+        or not seed_script.is_file()
+        or not seed_registry.is_file()
+    ):
+        errors.append("ci-smoke.yml: push smoke must bootstrap the validated, pinned Godot class registry")
 
     if errors:
         print("LEAN_CI FAIL", file=sys.stderr)

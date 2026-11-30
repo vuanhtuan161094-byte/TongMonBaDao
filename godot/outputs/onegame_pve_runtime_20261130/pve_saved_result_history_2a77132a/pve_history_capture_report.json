@@ -1,0 +1,32 @@
+{
+  "code_sha": "2a77132a20dcd7b0404b675bb87c444b71d6161f",
+  "capture_kind": "saved_pve_history_ui_review",
+  "resolution": "1280x720",
+  "engine": "Godot 4.7.2.stable.official.ed1daf0bf",
+  "renderer": "X11 virtual display; Mesa llvmpipe OpenGL 4.5 Compatibility",
+  "focused_test": "res://tests/presentation/pve_p0_ui_player_entry_test.gd",
+  "focused_test_result": "PASS",
+  "focused_test_checks": 110,
+  "journey": "Fresh New Game -> actual P0 free hunt -> terminal receipt -> SaveService cold reload -> reopen PvE -> browse saved history -> reopen selected result.",
+  "history_contract": "Shows up to eight newest terminal saved Boss or multicamp receipts using stored outcome, settled tick, camp and kill count; selected rows route through existing receipt/snapshot validation.",
+  "history_view_mutated_save": false,
+  "combat_or_reward_authority_changed": false,
+  "screenshots": [
+    {
+      "file": "00_pve_party_entry.png",
+      "sha256": "fd422bc509fcd3fc51703dac30cc1bf100714d9e2dcc30c9a12cf6b02b75792f"
+    },
+    {
+      "file": "01_pve_saved_history.png",
+      "sha256": "31d7076457238dd28f42c7c41664b6dfa71e5daa32295c46f814ee17b2428637"
+    },
+    {
+      "file": "02_pve_history_result.png",
+      "sha256": "16527aa3b6c19b89e2bf08a7b69fad243f0fc87cb8807293a141b325f2432c88"
+    }
+  ],
+  "owner_visual_review": "PENDING",
+  "physical_windows_android_qa": "PENDING",
+  "v63_boss_gate": "OFF",
+  "public_pve_gate": "HOLD"
+}

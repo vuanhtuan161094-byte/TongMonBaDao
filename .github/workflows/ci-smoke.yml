@@ -16,6 +16,8 @@ on:
       - '!godot/outputs/**'
       - '.github/workflows/**'
       - 'tools/qa/check_lean_workflow_triggers.py'
+      - 'tools/qa/seed_godot_global_class_registry.py'
+      - 'tools/qa/cache/godot_4_7_2/**'
 
 permissions:
   contents: read
@@ -23,7 +25,7 @@ permissions:
 # A newer push may replace only an older push smoke. Manual acceptance runs use
 # a separate concurrency group and are never canceled by a subsequent commit.
 concurrency:
-  group: pr72-onegame-smoke-${{ github.ref }}-${{ github.event_name }}
+  group: pr72-onegame-smoke-${{ github.ref }}-${{ github.event_name == 'push' && 'push' || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'push' }}
 
 jobs:
@@ -55,6 +57,9 @@ jobs:
           key: godot-import-${{ runner.os }}-4.7.2-${{ hashFiles('godot/project.godot', 'godot/**/*.import') }}
           restore-keys: |
             godot-import-${{ runner.os }}-4.7.2-
+      - name: Seed validated Godot 4.7.2 class registry for push smoke
+        if: ${{ github.event_name == 'push' }}
+        run: python3 tools/qa/seed_godot_global_class_registry.py
       - name: Strict project import and script scan
         if: ${{ github.event_name == 'workflow_dispatch' }}
         shell: bash
