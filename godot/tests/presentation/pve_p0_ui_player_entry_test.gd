@@ -449,6 +449,12 @@ func _run() -> void:
             and return_button.text == "Đóng kết quả",
             "whole-team retreat did not leave its saved result open for player review"):
         return
+    var terminal_world_status := ui.get("b3_hunt_world_status") as Label
+    if not _check(terminal_world_status != null
+            and terminal_world_status.text.contains("Chưa hạ gục · chưa có thưởng")
+            and not terminal_world_status.text.contains("Thưởng: Tu Vi"),
+            "zero-kill retreat result still advertises rewards that were not earned"):
+        return
     var result_actions_hidden := true
     var visible_result_actions: Array[String] = []
     for raw_control in [ui.get("b3_hunt_auto_button"),ui.get("p0_add_hunter_button"),

@@ -10478,12 +10478,14 @@ func _set_hunt_status(battle: MapBattleV2, camp_id: String, total_monsters: int,
         maximum_hp += maxf(1.0,float(actor.get("max_hp",1.0)))
     if PveDistributedWorldV1.enabled(population) or battle.world_mode:
         var rewarded_kills := int(population.get("world_total_kills",fallback_kills))
+        var reward_status := "Chưa hạ gục · chưa có thưởng" if rewarded_kills <= 0 else \
+            "Thưởng được ghi theo biên nhận"
         b3_hunt_world_status.text = (
             "Thợ săn %d/30 · sống %d · HP %.0f/%.0f\n"
             + "%s · quái %d/%d · đã hạ %d\n"
-            + "Thưởng: Tu Vi / Luyện Thể · đồ vào Kho"
+            + "%s"
         ) % [members,battle._count_alive("disciple"),total_hp,maximum_hp,
-            camp_id,alive_monsters,total_monsters,rewarded_kills]
+            camp_id,alive_monsters,total_monsters,rewarded_kills,reward_status]
     else:
         b3_hunt_world_status.text = (
             "Đội săn %d/6 · sống %d · HP %.0f/%.0f\n"
