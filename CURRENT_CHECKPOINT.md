@@ -1,11 +1,11 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
-## Latest checkpoint — show real PvE movement goals — 2026-11-30
+## Latest checkpoint — PvE offscreen move goal — 2026-11-30
 
-- The P0 world now draws a dashed path and a destination marker from the selected living hunters' actual saved Combat V2 `move_order_position` values. Group orders summarize the actual formation destinations; terminal maps remain view-only. No command, movement, combat or Save authority changed.
-- Code commit `f165a37b54559f4f469349aca3e345685d189274`; exact Godot 4.7.2 X11/Mesa `pve_p0_ui_player_entry_test.gd` **PASS 122 checks**. The test orders the real selected hunter through the existing P3.2 → PveP0Commands → SaveService path and compares the drawn goal with the persisted actor target. Reviewed 1280×720 capture: `godot/outputs/onegame_pve_runtime_20261130/pve_move_order_feedback_20261130/01_live_move_goal.png` (SHA-256 `b5da02315f45801226bb564f3dbc2c21874794821cfd616108b5ffef5129d221`). X11/Mesa virtual capture; physical touch/device and owner visual acceptance pending.
-- Remote parent is `8d674996dd0a8f63c934bea4c9f6211432075036`; exact-HEAD Lean CI smoke #46467267650 **SUCCESS**. Push this code plus current checkpoint as one fast-forward, inspect the single next smoke. Lean CI remains one automatic workflow among 175; no stale run needs cancellation.
-- V6.3 **OFF**, public PvE **HOLD**. Continue the next unfinished game priority; whole-game completion remains open.
+- The minimap now marks the actual selected team's saved movement destination even after the player scrolls the camera elsewhere. Reuses `_selected_move_goal_feedback()` and `_minimap_point()`; no command, movement, combat or Save authority changed.
+- Code commit `dd4455b86f2b38f328b3305ae09a24aca36f8a3b`; Godot 4.7.2 X11/Mesa `pve_p0_ui_player_entry_test.gd` **PASS 124 checks**. The test sends a real movement order through P3.2 → PveP0Commands → SaveService, scrolls the destination offscreen, verifies the destination remains inside the minimap and captures both views. Runtime captures: `godot/outputs/onegame_pve_runtime_20261130/pve_move_order_feedback_20261130/01_live_move_goal.png` (SHA-256 `68e1303d8165fd4fdb05f5b18af9af5ffbaaf436e4d9f49ee654322a64dfb301`) and `02_offscreen_goal_on_minimap.png` (SHA-256 `cc6559ef59923fefced693224a5d64b94bcd46ef7b7d0cd305e478aaae89f9f1`). Reviewed 1280×720 X11/Mesa virtual capture; physical touch/device and owner visual acceptance pending.
+- Remote PR #72 is still exact parent `d160670af4a4c4ec9437878861499e83c752aebd`; smoke #46469771358 **SUCCESS**. Push this code, evidence and checkpoint as one fast-forward batch and inspect its single resulting smoke. Lean CI remains one automatic workflow among 175; no stale workflow needs cancellation.
+- No Combat V2, SaveService, reward or gate authority changed. V6.3 **OFF**, public PvE **HOLD**. Whole-game completion remains open; continue implementation after this checkpoint.
 
 ## Latest checkpoint — truthful PvE reward summary — 2026-11-30
 

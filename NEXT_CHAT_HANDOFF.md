@@ -1,8 +1,8 @@
-## ACTIVE CHECKPOINT — live PvE movement feedback — 2026-11-30
+## ACTIVE CHECKPOINT — PvE offscreen movement goal — 2026-11-30
 
-- Local code `f165a37b54559f4f469349aca3e345685d189274` draws the selected team's movement path and goal from real Combat V2 actor destinations already persisted by PveP0Commands/SaveService. The exact 4.7.2 X11/Mesa P0 UI journey **PASS 122 checks**. Runtime capture `godot/outputs/onegame_pve_runtime_20261130/pve_move_order_feedback_20261130/01_live_move_goal.png`, SHA-256 `b5da02315f45801226bb564f3dbc2c21874794821cfd616108b5ffef5129d221`; virtual capture only, physical touch and owner visual approval pending.
-- Remote parent was `8d674996dd0a8f63c934bea4c9f6211432075036`; exact-HEAD smoke #46467267650 **SUCCESS**. Verify remote before pushing this code and checkpoint together as one fast-forward; inspect the resulting single smoke. Lean CI remains one automatic workflow across 175; no stale run to cancel.
-- No combat, movement, SaveService or gate authority changed. V6.3 **OFF**, public PvE **HOLD**. Continue the full-game mission after checkpointing.
+- Code `dd4455b86f2b38f328b3305ae09a24aca36f8a3b` shows the selected team's persisted move destination on the minimap after the camera scrolls away. Godot 4.7.2 X11/Mesa `pve_p0_ui_player_entry_test.gd` **PASS 124 checks**; the test validates real P3.2 → PveP0Commands → SaveService movement, offscreen placement, minimap bounds and terminal-view behavior. Captures: `godot/outputs/onegame_pve_runtime_20261130/pve_move_order_feedback_20261130/01_live_move_goal.png` (SHA-256 `68e1303d8165fd4fdb05f5b18af9af5ffbaaf436e4d9f49ee654322a64dfb301`) and `02_offscreen_goal_on_minimap.png` (SHA-256 `cc6559ef59923fefced693224a5d64b94bcd46ef7b7d0cd305e478aaae89f9f1`). Virtual 1280×720 capture; physical touch and owner visual approval pending.
+- PR #72 parent remains `d160670af4a4c4ec9437878861499e83c752aebd`, exact-HEAD smoke #46469771358 **SUCCESS**. Push this code/evidence and checkpoint as a fast-forward; inspect only its resulting smoke. Lean CI is one automatic workflow across 175; no stale run needs cancellation.
+- No Combat V2, SaveService, reward or gate authority changed. V6.3 **OFF**, public PvE **HOLD**. Continue the next unfinished product area; whole-game completion remains open.
 
 ## ACTIVE CHECKPOINT — truthful PvE retreat rewards — 2026-11-30
 
