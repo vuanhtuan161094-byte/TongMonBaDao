@@ -97,6 +97,7 @@ func _run() -> void:
     var recovery_profile := root_popup.get_node_or_null("DiscipleDeepScreen") as Control
     var cultivation_action: Button = null
     var body_training_action: Button = null
+    var quick_assignment_action: Button = null
     for _frame in range(60):
         recovery_profile = root_popup.get_node_or_null("DiscipleDeepScreen") as Control
         if recovery_profile != null:
@@ -104,8 +105,12 @@ func _run() -> void:
                 "ProfileAction_v2_cultivate",true,false) as Button
             body_training_action = recovery_profile.find_child(
                 "ProfileAction_v2_body_train",true,false) as Button
+            quick_assignment_action = recovery_profile.get_node_or_null(
+                "DeepQuickAssignment") as Button
         if cultivation_action != null and body_training_action != null \
-                and cultivation_action.disabled and body_training_action.disabled:
+                and quick_assignment_action != null \
+                and cultivation_action.disabled and body_training_action.disabled \
+                and quick_assignment_action.disabled:
             break
         await process_frame
     var action_before_training_probe := d.current_action
@@ -116,8 +121,10 @@ func _run() -> void:
     if not _check(cultivation_action != null and cultivation_action.disabled
             and cultivation_action.tooltip_text.contains("Đang điều trị")
             and body_training_action != null and body_training_action.disabled
-            and body_training_action.tooltip_text.contains("Đang điều trị"),
-            "profile exposed training controls during the reserved paid-clinic appointment "
+            and body_training_action.tooltip_text.contains("Đang điều trị")
+            and quick_assignment_action != null and quick_assignment_action.disabled
+            and quick_assignment_action.tooltip_text.contains("Đang điều trị"),
+            "profile exposed job controls during the reserved paid-clinic appointment "
             +"cultivation=%s body=%s" % [
                 "missing" if cultivation_action == null else "%s / %s" % [
                     str(cultivation_action.disabled),cultivation_action.tooltip_text],

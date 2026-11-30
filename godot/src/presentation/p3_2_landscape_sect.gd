@@ -11154,6 +11154,8 @@ func _aschar_skill_action(disciple_id: StringName, skill_id: String, action: Str
 func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "Tổng Quan", preserve_feedback: bool = false) -> void:
     if not state.disciples.has(disciple_id):
         return
+    var injury_clinic_reservation := PveInjuryTreatmentV1.treatment_in_progress(
+        state,state.disciples[disciple_id])
     if opened_disciple_profile and popup_layer != null:
         var prior_scroll := popup_layer.find_child("DiscipleTabContentScroll",true,false) as ScrollContainer
         if prior_scroll != null:
@@ -11190,6 +11192,10 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
     quick_assign.add_theme_font_size_override("font_size",14)
     quick_assign.add_theme_color_override("font_color",PAPER_LIGHT)
     quick_assign.add_theme_stylebox_override("normal",_style(JADE_DARK,INK,1,8))
+    quick_assign.disabled = injury_clinic_reservation
+    if injury_clinic_reservation:
+        var clinic_remaining := maxi(0,state.disciples[disciple_id].injury_recover_at_tick-state.tick)
+        quick_assign.tooltip_text = "Đang điều trị trọng thương; còn %d phút mô phỏng." % clinic_remaining
     quick_assign.pressed.connect(Callable(self,"_open_disciple_quick_assignment").bind(disciple_id))
     panel.add_child(quick_assign)
 
@@ -11478,7 +11484,7 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
     var is_overview_tab := tab_name == "Tổng Quan"
     var progression_snapshot: Dictionary = profile_snapshot.get("progression", {})
     var track_ready := authentic_v2 and bool(progression_snapshot.get("ready", false))
-    var clinic_occupies_disciple := PveInjuryTreatmentV1.treatment_in_progress(state,disciple)
+    var clinic_occupies_disciple := injury_clinic_reservation
     var training_unavailable_tooltip := "Hồ sơ V2 chưa sẵn sàng."
     if clinic_occupies_disciple:
         var clinic_remaining := maxi(0,disciple.injury_recover_at_tick-state.tick)
