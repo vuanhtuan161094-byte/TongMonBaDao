@@ -64,6 +64,16 @@ def main() -> int:
         errors.append("ci-smoke.yml: push trigger must stay scoped to the deployment branch")
     if "cancel-in-progress: true" not in smoke_text:
         errors.append("ci-smoke.yml: stale deployment smoke runs must be cancellable")
+    if (
+        "actions/cache@v4" not in smoke_text
+        or "path: godot/.godot" not in smoke_text
+        or "key: godot-import-${{ runner.os }}-4.7.2-" not in smoke_text
+    ):
+        errors.append("ci-smoke.yml: Godot project import products must use the version-scoped cache")
+    if "4.7.2" not in smoke_text or "Strict project import and script scan" not in smoke_text:
+        errors.append("ci-smoke.yml: pinned Godot strict project/script scan must stay enabled")
+    if "Canonical save and warehouse smoke" not in smoke_text:
+        errors.append("ci-smoke.yml: canonical Save/Warehouse smoke must stay enabled")
 
     if errors:
         print("LEAN_CI FAIL", file=sys.stderr)

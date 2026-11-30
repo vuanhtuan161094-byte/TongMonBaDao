@@ -43,6 +43,13 @@ jobs:
           echo "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  $RUNNER_TEMP/godot.zip" | sha256sum --check --strict
           unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
           sudo install -m 0755 "$RUNNER_TEMP/godot/Godot_v4.7.2-stable_linux.x86_64" /usr/local/bin/godot
+      - name: Restore Godot 4.7.2 project import cache
+        uses: actions/cache@v4
+        with:
+          path: godot/.godot
+          key: godot-import-${{ runner.os }}-4.7.2-${{ hashFiles('godot/project.godot', 'godot/**/*.import') }}
+          restore-keys: |
+            godot-import-${{ runner.os }}-4.7.2-
       - name: Strict project import and script scan
         shell: bash
         run: |
