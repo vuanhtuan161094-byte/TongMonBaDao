@@ -232,9 +232,12 @@ func _run() -> void:
     var candidate_school := "fist"
     var branches := SectASCharCandidateBridgeV1.branches_for(candidate_school)
     var branch_id := str(branches[0]["id"])
-    var check := SectASCharCandidateBridgeV1.assign_branch(state,disciple,branch_id)
-    if not bool(check.get("ok",false)):
-        _fail("failed to assign one real school branch: "+str(check))
+    await game.call("_aschar_choose_branch",disciple_id,branch_id)
+    if str(disciple.v63_combat_branch_id) != branch_id:
+        _fail("player branch choice did not update the canonical affiliation")
+        return
+    if not await _wait_for_scene_save(game):
+        _fail("branch assignment Save barrier did not finish")
         return
     if bool(SectASCharCandidateBridgeV1.assign_branch(state,disciple,str(branches[1]["id"])).get("ok",false)):
         _fail("branch can be switched without a respec authority")
@@ -254,6 +257,11 @@ func _run() -> void:
         return
     if str(DiscipleState.from_dict(disciple.to_dict()).v63_combat_branch_id) != branch_id:
         _fail("canonical Save roundtrip lost school branch")
+        return
+    var branch_save := SaveService.new().load_from_path(SAVE)
+    if branch_save == null or not branch_save.disciples.has(disciple_id) \
+            or str(branch_save.disciples[disciple_id].v63_combat_branch_id) != branch_id:
+        _fail("player branch choice did not survive immediate Save reload")
         return
     if SectASCharCandidateBridgeV1.scene_for_disciple(disciple) == null:
         _fail("assigned school actor not available")
@@ -301,11 +309,19 @@ func _run() -> void:
     var basic_skill := &"thanh_phong_tram"
     var can_basic := CombatSkillSystem.new().can_learn_skill(state,disciple,basic_skill)
     var prev_known := disciple.learned_combat_skills.duplicate(true)
-    game.call("_aschar_skill_action",disciple_id,str(basic_skill),"learn_basic")
+    await game.call("_aschar_skill_action",disciple_id,str(basic_skill),"learn_basic")
     var basic_learned := bool(disciple.learned_combat_skills.get(str(basic_skill),false))
     if can_basic and not basic_learned:
         _fail("P2 combat skill did not learn through real profile action")
         return
+    if can_basic:
+        if not await _wait_for_scene_save(game):
+            _fail("basic skill Save barrier did not finish")
+            return
+        var skill_save := SaveService.new().load_from_path(SAVE)
+        if skill_save == null or not bool(skill_save.disciples[disciple_id].learned_combat_skills.get(str(basic_skill),false)):
+            _fail("learned P2 skill did not survive immediate Save reload")
+            return
     if not can_basic and disciple.learned_combat_skills != prev_known:
         _fail("P2 stage/feature gate bypassed")
         return
@@ -315,6 +331,21 @@ func _run() -> void:
 func _fail(message: String) -> void:
     push_error("ASCHAR GAME FAIL: "+message)
     quit(1)
+
+func _wait_for_scene_save(game: Control) -> bool:
+    var started := Time.get_ticks_msec()
+    while bool(game.get("runtime_poll_pending")):
+        if Time.get_ticks_msec()-started > 10000:
+            return false
+        await process_frame
+    var live := game.get("runtime_session") as LiveGameRuntimeV2
+    if live == null or live.owner == null:
+        return false
+    if live.owner.saves.has_async_save_pending():
+        var saved: Dictionary = await live.wait_for_pending_save(self)
+        if not bool(saved.get("ok",false)):
+            return false
+    return not live.owner.saves.has_async_save_pending()
 
 func _contrast_ratio(first: Color,second: Color) -> float:
     var high := maxf(_relative_luminance(first),_relative_luminance(second))

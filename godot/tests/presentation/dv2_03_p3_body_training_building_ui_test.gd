@@ -173,15 +173,22 @@ func _run() -> void:
         "E3 management controls were not built from the authentic roster."):
         return
 
-    ui.call("_start_body_training_from_building",a.id)
-    ui.call("_start_body_training_from_building",b.id)
+    await ui.call("_start_body_training_from_building",a.id)
+    await ui.call("_start_body_training_from_building",b.id)
     var holders := BuildingSystem.new().active_worker_ids(state,hall)
     if not _check(holders.size() == 2 and a.current_action == &"TRAIN_BODY" and
         b.current_action == &"TRAIN_BODY" and state.sect.spirit_stones == 9 and
         float(a.v2_realm_progress["body"]["xp"]) == 0.0,
         "E3 assignment failed or charged/awarded before a real minute."):
         return
-    ui.call("_start_body_training_from_building",c.id)
+    var assigned_save := SaveService.new().load_from_path(SAVE_PATH)
+    var assigned_hall := BuildingSystem.new().primary_building(assigned_save,BuildingSystem.TYPE_BODY_TRAINING) if assigned_save != null else null
+    if not _check(assigned_hall != null and BuildingSystem.new().active_worker_ids(assigned_save,assigned_hall).size() == 2 \
+        and assigned_save.disciples[a.id].current_action == &"TRAIN_BODY" \
+        and assigned_save.disciples[b.id].current_action == &"TRAIN_BODY",
+        "E3 real training assignments did not survive immediate Save reload."):
+        return
+    await ui.call("_start_body_training_from_building",c.id)
     if not _check(BuildingSystem.new().active_worker_ids(state,hall).size() == 2 and
         c.current_action == &"EVALUATE" and c.work_group_id != &"body_training_crew" and
         str(ui.get("building_management_feedback")).contains("kín 2 chỗ"),
@@ -192,13 +199,23 @@ func _run() -> void:
     if not _check(release_button is Button,"E3 did not create real slot-release control."):
         return
     (release_button as Button).pressed.emit()
+    await process_frame
+    var release_barrier: Dictionary = await ui.call("_save_runtime_async_barrier")
+    if not _check(bool(release_barrier.get("ok",false)),"E3 slot-release Save barrier failed."):
+        return
     if not _check(a.work_group_id == &"" and a.worksite_building_id == &"" and
         a.current_action != &"TRAIN_BODY" and
         str(a.v2_realm_progress.get("training_policy","")) == "manual" and
         state.sect.spirit_stones == 9,
         "E3 releasing a slot failed to stop training or incorrectly changed funds."):
         return
-    ui.call("_start_body_training_from_building",c.id)
+    var released_save := SaveService.new().load_from_path(SAVE_PATH)
+    var released_member: DiscipleState = released_save.disciples.get(a.id) if released_save != null else null
+    if not _check(released_member != null and released_member.work_group_id == &"" \
+        and released_member.worksite_building_id == &"" and released_member.current_action != &"TRAIN_BODY",
+        "E3 released training slot did not survive immediate Save reload."):
+        return
+    await ui.call("_start_body_training_from_building",c.id)
     holders = BuildingSystem.new().active_worker_ids(state,hall)
     if not _check(holders.size() == 2 and holders.has(b.id) and holders.has(c.id),
         "E3 freed slot cannot be reused for another authentic disciple."):
@@ -220,6 +237,17 @@ func _run() -> void:
     if not _check(body.contains("Linh Thạch Tông Môn: 8") and
         body.contains("Lượt đã thanh toán: 1") and body.contains("Linh Thạch đã tiêu: 1"),
         "E3 building panel is not refreshed from the real paid minute."):
+        return
+
+    var minute_barrier: Dictionary = await ui.call("_save_runtime_async_barrier")
+    if not _check(bool(minute_barrier.get("ok",false)),"E3 paid-minute Save barrier failed."):
+        return
+    var minute_save := SaveService.new().load_from_path(SAVE_PATH)
+    var saved_minute_hall := BuildingSystem.new().primary_building(minute_save,BuildingSystem.TYPE_BODY_TRAINING) if minute_save != null else null
+    if not _check(saved_minute_hall != null and minute_save.sect.spirit_stones == 8 \
+        and float(minute_save.disciples[b.id].v2_realm_progress["body"]["xp"]) == float(b.v2_realm_progress["body"]["xp"]) \
+        and int(saved_minute_hall.production_state.get("paid_training_minutes",0)) == 1,
+        "E3 paid Body EXP, treasury and minute count did not survive cold Save reload."):
         return
 
     var loaded := SimulationState.from_dict(

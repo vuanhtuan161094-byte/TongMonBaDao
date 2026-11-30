@@ -1504,6 +1504,9 @@ func _quick_assignment_withdraw_block_reason(disciple: DiscipleState) -> String:
 func _withdraw_disciple_from_quick_assignment(disciple_id: StringName, to_summary: bool) -> void:
     if not state.disciples.has(disciple_id):
         return
+    if not _runtime_ui_write_ready():
+        _open_disciple_quick_assignment(disciple_id,to_summary,"Save trò chơi chưa sẵn sàng; chưa rút đệ tử khỏi công việc.")
+        return
     var disciple: DiscipleState = state.disciples[disciple_id]
     var blocked := _quick_assignment_withdraw_block_reason(disciple)
     if not blocked.is_empty():
@@ -1516,12 +1519,7 @@ func _withdraw_disciple_from_quick_assignment(disciple_id: StringName, to_summar
         _open_disciple_quick_assignment(disciple_id,to_summary,"Workforce V2 chưa thể rút đệ tử khỏi việc này.")
         return
     var message := "Đã rút đệ tử khỏi công việc. Sản phẩm đã nhập Kho được giữ nguyên."
-    if runtime_session == null or runtime_session.owner == null:
-        message += " Cảnh báo: phiên lưu chưa sẵn sàng."
-    else:
-        var persisted: Dictionary = runtime_session.save()
-        if not bool(persisted.get("ok",false)):
-            message += " Cảnh báo: SaveService chưa lưu được thay đổi."
+    message += await _persist_ui_action_feedback()
     _open_disciple_quick_assignment(disciple_id,to_summary,message)
 
 
@@ -1676,12 +1674,15 @@ func _cancel_quick_assignment_pending_command(disciple_id: StringName, to_summar
     var disciple: DiscipleState = state.disciples[disciple_id]
     if not _can_cancel_queued_assignment_command(disciple):
         return
+    if not _runtime_ui_write_ready():
+        _open_disciple_quick_assignment(disciple_id,to_summary,"Save trò chơi chưa sẵn sàng; lệnh chưa bị hủy.")
+        return
     workforce.clear_command(state,disciple)
     if not disciple.direct_command.is_empty():
         return
-    if runtime_session != null:
-        runtime_session.save()
-    _open_disciple_quick_assignment(disciple_id,to_summary,"Đã hủy lệnh chờ. Chọn công trình phù hợp để nhận việc.")
+    var feedback := "Đã hủy lệnh chờ. Chọn công trình phù hợp để nhận việc."
+    feedback += await _persist_ui_action_feedback()
+    _open_disciple_quick_assignment(disciple_id,to_summary,feedback)
 
 func _return_from_disciple_quick_assignment(disciple_id: StringName, to_summary: bool) -> void:
     if not state.disciples.has(disciple_id):
@@ -1696,6 +1697,9 @@ func _return_from_disciple_quick_assignment(disciple_id: StringName, to_summary:
 
 func _disciple_quick_assign_target(disciple_id: StringName, building_id: StringName) -> void:
     if not state.disciples.has(disciple_id) or not state.buildings.has(str(building_id)):
+        return
+    if not _runtime_ui_write_ready():
+        _open_disciple_quick_assignment(disciple_id,disciple_quick_assignment_return_to_summary,"Save trò chơi chưa sẵn sàng; chưa đổi phân công.")
         return
     var building: BuildingState = state.buildings[str(building_id)]
     var destination := _sect_production_destination(building.building_type)
@@ -1735,14 +1739,7 @@ func _disciple_quick_assign_target(disciple_id: StringName, building_id: StringN
         assignment_feedback += " Có lệnh chờ xử lý."
     else:
         assignment_feedback += " Chưa có mã tác vụ/chu kỳ chạy; giao việc không đồng nghĩa đã thu sản phẩm."
-    if runtime_session == null:
-        assignment_feedback += " Phiên Save chưa sẵn sàng."
-    else:
-        var persisted: Dictionary = runtime_session.save()
-        if bool(persisted.get("ok",false)):
-            assignment_feedback += " Đã lưu phân công."
-        else:
-            assignment_feedback += " CẢNH BÁO: Save thất bại (%s)." % str(persisted.get("reason",persisted.get("error","unknown")))
+    assignment_feedback += await _persist_ui_action_feedback()
     _refresh_all()
     # Keep the player in the same assignment flow; the drawer shows the real
     # group/worksite and does not claim production started until a job exists.
@@ -4973,7 +4970,7 @@ func _move_equipment_inventory_item_from_ui(picker: OptionButton) -> void:
     if picker == null or not is_instance_valid(picker) or bool(picker.get_meta("equipment_move_pending",false)):
         return
     picker.set_meta("equipment_move_pending",true)
-    if runtime_session == null or runtime_session.owner == null or runtime_session.owner.runtime_write_blocked:
+    if not _runtime_ui_write_ready():
         building_management_feedback = "Runtime lưu đang bận; vật phẩm chưa được chuyển."
         _refresh_building_operation_content()
         return
@@ -4993,7 +4990,6 @@ func _move_equipment_inventory_item_from_ui(picker: OptionButton) -> void:
         building_management_feedback = "Không chuyển được vật phẩm; chỉ hàng chưa mặc mới đổi được vị trí."
         _refresh_building_operation_content()
         return
-    var saved: Dictionary = runtime_session.save()
     var updated: Dictionary = state.sect.equipment_items.get(str(item_id),{})
     var new_location := StringName(updated.get("location",""))
     building_management_feedback = (
@@ -5002,8 +4998,7 @@ func _move_equipment_inventory_item_from_ui(picker: OptionButton) -> void:
         if new_location == EquipmentSystem.LOCATION_SHOP
         else "Đã thu hồi %s chưa bán về Kho Tông Môn." % str(updated.get("name",item_id))
     )
-    if not bool(saved.get("ok",false)):
-        building_management_feedback += " Cảnh báo: SaveService chưa xác nhận lưu."
+    building_management_feedback += await _persist_ui_action_feedback()
     _refresh_building_operation_content()
 
 
@@ -6384,34 +6379,54 @@ func _new_management_row(disciple: DiscipleState) -> HBoxContainer:
 func _assign_building_group(disciple_id: StringName, group_id: StringName, success_text: String) -> void:
     if not state.disciples.has(disciple_id):
         return
+    if not _runtime_ui_write_ready():
+        building_management_feedback = "Save trò chơi chưa sẵn sàng; phân công chưa đổi."
+        call_deferred("_refresh_building_operation_content")
+        return
     var ok := workforce.assign_group(state, disciple_id, group_id)
     building_management_feedback = success_text if ok else "Không thể đổi phân công lúc này."
+    if ok:
+        building_management_feedback += await _persist_ui_action_feedback()
     # Rebuild outside the pressed-button signal to keep the active UI stable.
     call_deferred("_refresh_building_operation_content")
 
 func _assign_mine_worksite(disciple_id: StringName, building_id: StringName) -> void:
     if not state.disciples.has(disciple_id):
         return
+    if not _runtime_ui_write_ready():
+        building_management_feedback = "Save trò chơi chưa sẵn sàng; điểm làm việc chưa đổi."
+        call_deferred("_refresh_building_operation_content")
+        return
     var ok := workforce.assign_worksite(state, disciple_id, building_id)
     building_management_feedback = (
         "Đã cập nhật điểm làm việc; slot hoạt động do công trình quyết định."
         if ok else "Không thể cập nhật điểm làm việc lúc này."
     )
+    if ok:
+        building_management_feedback += await _persist_ui_action_feedback()
     call_deferred("_refresh_building_operation_content")
 
 func _issue_building_order(disciple_id: StringName, kind: StringName, target: String, success_text: String) -> void:
     if not state.disciples.has(disciple_id):
         return
+    if not _runtime_ui_write_ready():
+        building_management_feedback = "Save trò chơi chưa sẵn sàng; lệnh chưa được thêm."
+        call_deferred("_refresh_building_operation_content")
+        return
     var disciple: DiscipleState = state.disciples[disciple_id]
+    var accepted := false
     if kind == WorkforceSystem.COMMAND_CULTIVATE and DiscipleRealmProgressV2.owns_v2_progression(disciple):
         # GP-02A: the Cultivation Platform must use the same preflight as the
         # authentic V2 profile, never the legacy direct-command shortcut.
-        building_management_feedback = _v2_training_ui_feedback(
-            _queue_v2_training("cultivation", disciple_id), "cultivation"
-        )
+        var result := _queue_v2_training("cultivation", disciple_id)
+        accepted = bool(result.get("ok",false))
+        building_management_feedback = _v2_training_ui_feedback(result, "cultivation")
     else:
         var ok := workforce.issue_command(state, disciple_id, kind, target, 40)
+        accepted = ok
         building_management_feedback = success_text if ok else "Không thể ra lệnh lúc này."
+    if accepted:
+        building_management_feedback += await _persist_ui_action_feedback()
     call_deferred("_refresh_building_operation_content")
 
 # Display only two actual slots, rather than offering imaginary building
@@ -6491,17 +6506,29 @@ func _build_body_training_management() -> void:
         _add_management_section_label("Đang hiển thị 12 đệ tử đầu; danh sách lớn sẽ bổ sung lọc/tìm kiếm.")
 
 func _start_body_training_from_building(disciple_id: StringName) -> void:
+    if not _runtime_ui_write_ready():
+        building_management_feedback = "Save trò chơi chưa sẵn sàng; chưa xếp lịch Rèn Thân."
+        _refresh_building_operation_content()
+        return
     var result := _queue_v2_training("body",disciple_id)
     building_management_feedback = _v2_training_ui_feedback(result,"body")
+    if bool(result.get("ok",false)):
+        building_management_feedback += await _persist_ui_action_feedback()
     _refresh_building_operation_content()
 
 func _release_body_training_from_building(disciple_id: StringName) -> void:
+    if not _runtime_ui_write_ready():
+        building_management_feedback = "Save trò chơi chưa sẵn sàng; vị trí Rèn Thân chưa đổi."
+        _refresh_building_operation_content()
+        return
     var result := DiscipleBodyTrainingFacilityV2.release_slot(state,disciple_id)
     building_management_feedback = (
         "Đã trả vị trí Rèn Thân; không trừ hoặc hoàn phí phút đã luyện."
         if bool(result.get("ok",false))
         else _v2_training_ui_feedback(result,"body")
     )
+    if bool(result.get("ok",false)):
+        building_management_feedback += await _persist_ui_action_feedback()
     _refresh_building_operation_content()
 
 func _body_training_operation_text() -> String:
@@ -9970,13 +9997,21 @@ func _direct_command_label(disciple: DiscipleState) -> String:
 func _issue_summary_order(kind: StringName, target: String, label: String) -> void:
     if selected_id == &"" or not state.disciples.has(selected_id):
         return
-    var disciple: DiscipleState = state.disciples[selected_id]
-    if kind == WorkforceSystem.COMMAND_CULTIVATE and DiscipleRealmProgressV2.owns_v2_progression(disciple):
-        summary_feedback = _v2_training_ui_feedback(_queue_v2_training("cultivation"),"cultivation")
+    if not _runtime_ui_write_ready():
+        summary_feedback = "Save trò chơi chưa sẵn sàng; lệnh chưa được thêm."
         _refresh_disciple_summary_content()
         return
-    var ok := workforce.issue_command(state, selected_id, kind, target, 40)
-    summary_feedback = "Đã ra lệnh: %s" % label if ok else "Không thể ra lệnh lúc này."
+    var disciple: DiscipleState = state.disciples[selected_id]
+    var accepted := false
+    if kind == WorkforceSystem.COMMAND_CULTIVATE and DiscipleRealmProgressV2.owns_v2_progression(disciple):
+        var result := _queue_v2_training("cultivation")
+        accepted = bool(result.get("ok",false))
+        summary_feedback = _v2_training_ui_feedback(result,"cultivation")
+    else:
+        accepted = workforce.issue_command(state, selected_id, kind, target, 40)
+        summary_feedback = "Đã ra lệnh: %s" % label if accepted else "Không thể ra lệnh lúc này."
+    if accepted:
+        summary_feedback += await _persist_ui_action_feedback()
     _refresh_disciple_summary_content()
 
 # Player actions use the same V2 command boundary as scheduler/AI. This
@@ -10038,7 +10073,14 @@ func _v2_training_ui_feedback(result: Dictionary, track: String) -> String:
             return "Chưa thể thực hiện: %s" % reason
 
 func _issue_v2_summary_body() -> void:
-    summary_feedback = _v2_training_ui_feedback(_queue_v2_training("body"),"body")
+    if not _runtime_ui_write_ready():
+        summary_feedback = "Save trò chơi chưa sẵn sàng; chưa xếp lịch Rèn Thân."
+        _refresh_disciple_summary_content()
+        return
+    var result := _queue_v2_training("body")
+    summary_feedback = _v2_training_ui_feedback(result,"body")
+    if bool(result.get("ok",false)):
+        summary_feedback += await _persist_ui_action_feedback()
     _refresh_disciple_summary_content()
 
 func _open_selected_disciple_detail() -> void:
@@ -10070,7 +10112,7 @@ func _aschar_choose_branch(disciple_id: StringName, branch_id: String) -> void:
     if disciple == null:
         return
     var result := {"ok":false,"reason":"Phiên chơi chưa cho phép ghi dữ liệu"}
-    if runtime_session != null and runtime_session.owner != null and not runtime_session.owner.runtime_write_blocked:
+    if _runtime_ui_write_ready():
         result = SectASCharCandidateBridgeV1.assign_branch(state,disciple,branch_id)
     var screen := popup_layer.find_child("SectSchoolSkillsScreenV1",true,false) as SectSchoolSkillsScreenV1
     if bool(result.get("ok",false)):
@@ -10083,8 +10125,7 @@ func _aschar_choose_branch(disciple_id: StringName, branch_id: String) -> void:
                 actor.sync_action(disciple.current_action)
     var feedback := "Đã bái môn: "+str(result.get("name",branch_id)) if bool(result.get("ok",false)) else "Không thể chọn nhánh: "+str(result.get("reason",""))
     if bool(result.get("ok",false)):
-        var saved := runtime_session.save()
-        feedback += " · Đã lưu" if bool(saved.get("ok",false)) else " · Chưa xác nhận lưu"
+        feedback += await _persist_ui_action_feedback()
     if screen != null:
         screen.show_feedback(feedback)
         screen.refresh()
@@ -10096,7 +10137,7 @@ func _aschar_skill_action(disciple_id: StringName, skill_id: String, action: Str
     var ok := false
     var reason := "không đủ điều kiện"
     var overrides := _current_v63_preview_overrides()
-    var writable := runtime_session != null and runtime_session.owner != null and not runtime_session.owner.runtime_write_blocked
+    var writable := _runtime_ui_write_ready()
     if not writable:
         reason = "Phiên chơi chưa cho phép ghi dữ liệu"
     elif disciple.region_id != &"sect" or not disciple.active_pve_encounter_id.is_empty() or disciple.injury_level != 0 or disciple.hp <= 0.0:
@@ -10135,8 +10176,7 @@ func _aschar_skill_action(disciple_id: StringName, skill_id: String, action: Str
     var screen := popup_layer.find_child("SectSchoolSkillsScreenV1",true,false) as SectSchoolSkillsScreenV1
     var feedback := ("Đã cập nhật công pháp" if action.contains("method") else "Đã cập nhật kỹ năng") if ok else "Không thể thực hiện: "+reason
     if ok:
-        var saved := runtime_session.save()
-        feedback += " · Đã lưu" if bool(saved.get("ok",false)) else " · Chưa xác nhận lưu"
+        feedback += await _persist_ui_action_feedback()
     if screen != null:
         screen.show_feedback(feedback)
         screen.refresh()
@@ -10881,7 +10921,7 @@ func _disciple_tab_action(action: String) -> void:
     var disciple: DiscipleState = state.disciples[selected_id]
     var snapshot := _disciple_snapshot(disciple)
     if action == "v2_injury_treatment":
-        if runtime_session == null or not runtime_ready:
+        if not _runtime_ui_write_ready():
             tab_status_text = "Chưa thể lưu điều trị; vui lòng mở phiên chơi trước."
             _open_disciple_deep_screen(selected_id,disciple_profile_active_tab_name,true)
             return
@@ -10895,9 +10935,7 @@ func _disciple_tab_action(action: String) -> void:
             tab_status_text = "Đã điều trị trọng thương: %d Linh Thạch, %d phút mô phỏng. HP không đổi." % [
                 int(receipt.get("cost",0)),PveInjuryTreatmentV1.TREATMENT_TICKS
             ]
-            var persisted := runtime_session.save()
-            if not bool(persisted.get("ok",false)):
-                tab_status_text += " CẢNH BÁO: chưa lưu được; không bấm lại."
+            tab_status_text += await _persist_ui_action_feedback()
         else:
             tab_status_text = "Chưa thể điều trị: "+str(treated.get("reason","không đủ điều kiện"))
         _open_disciple_deep_screen(selected_id,disciple_profile_active_tab_name,true)
@@ -10906,10 +10944,14 @@ func _disciple_tab_action(action: String) -> void:
         _v57_show_tuvi_gate_choices()
         return
     if action == "v57_body_buy_missing":
-        _v57_buy_first_body_material(selected_id)
+        await _v57_buy_first_body_material(selected_id)
         _open_disciple_deep_screen(selected_id,disciple_profile_active_tab_name,true)
         return
     if action == "v2_body_gate":
+        if not _runtime_ui_write_ready():
+            tab_status_text = "Save trò chơi chưa sẵn sàng; chưa đột phá Luyện Thể."
+            _open_disciple_deep_screen(selected_id,disciple_profile_active_tab_name,true)
+            return
         var gate := DiscipleBodyGateTransactionV2.new()
         var checked := gate.preview_gate(state,selected_id)
         if not bool(checked.get("can_commit",false)):
@@ -10918,15 +10960,20 @@ func _disciple_tab_action(action: String) -> void:
             var request_id := "ui:body-gate:%s:%d" % [str(selected_id),int(checked["source_realm"])]
             var applied := gate.commit_gate(state,selected_id,request_id)
             tab_status_text = "Đột phá Luyện Thể thành công." if bool(applied.get("ok",false)) else _body_gate_reason(str(applied.get("reason","")))
-            if bool(applied.get("ok",false)) and runtime_ready and runtime_session != null:
-                var persisted := runtime_session.save()
-                if not bool(persisted.get("ok",false)):
-                    tab_status_text += " CẢNH BÁO: chưa lưu được tiến độ."
+            if bool(applied.get("ok",false)):
+                tab_status_text += await _persist_ui_action_feedback()
         _open_disciple_deep_screen(selected_id,disciple_profile_active_tab_name,true)
         return
     if action == "v2_cultivate" or action == "v2_body_train":
+        if not _runtime_ui_write_ready():
+            tab_status_text = "Save trò chơi chưa sẵn sàng; lịch tu luyện chưa đổi."
+            _open_disciple_deep_screen(selected_id,disciple_profile_active_tab_name,true)
+            return
         var track := "body" if action == "v2_body_train" else "cultivation"
-        tab_status_text = _v2_training_ui_feedback(_queue_v2_training(track),track)
+        var training := _queue_v2_training(track)
+        tab_status_text = _v2_training_ui_feedback(training,track)
+        if bool(training.get("ok",false)):
+            tab_status_text += await _persist_ui_action_feedback()
         # Normal tab navigation clears old feedback; this explicit action
         # refresh must retain the real backend receipt/rejection for the player.
         _open_disciple_deep_screen(selected_id,disciple_profile_active_tab_name,true)
@@ -10935,6 +10982,11 @@ func _disciple_tab_action(action: String) -> void:
     if bool(snapshot.get("ok", false)) and bool(snapshot.get("authentic_v2", false)):
         tab_status_text = "Cơ chế cũ không áp dụng cho hồ sơ này."
         _open_disciple_tab(requested_tab)
+        return
+
+    if not _runtime_ui_write_ready():
+        tab_status_text = "Save trò chơi chưa sẵn sàng; thay đổi đệ tử chưa áp dụng."
+        _open_disciple_deep_screen(selected_id,disciple_profile_active_tab_name,true)
         return
 
     var result: Dictionary = {}
@@ -10955,6 +11007,8 @@ func _disciple_tab_action(action: String) -> void:
         _:
             return
     tab_status_text = _action_result_text(result)
+    if bool(result.get("ok",false)):
+        tab_status_text += await _persist_ui_action_feedback()
     _open_disciple_tab(tab_name)
 
 func _action_result_text(result: Dictionary) -> String:
@@ -11057,6 +11111,10 @@ func _v57_show_tuvi_gate_choices() -> void:
 func _v57_commit_tuvi_gate(quality: int) -> void:
     if selected_id == &"" or not state.disciples.has(selected_id):
         return
+    if not _runtime_ui_write_ready():
+        tab_status_text = "Save trò chơi chưa sẵn sàng; chưa thử đột phá."
+        _open_disciple_deep_screen(selected_id,disciple_profile_active_tab_name,true)
+        return
     var d: DiscipleState = state.disciples[selected_id]
     var realm := int(d.v2_realm_progress.get("cultivation",{}).get("realm",0))
     var pill := MedicineCatalogueV2.item_id(MedicineCatalogueV2.FAMILY_BREAK,realm,quality) if quality > 0 else &""
@@ -11083,16 +11141,16 @@ func _v57_commit_tuvi_gate(quality: int) -> void:
             ]
         if str(outcome.get("pill_spent","")) != "":
             tab_status_text += " Đã dùng Đột Phá Đan Q%d." % quality
-        if runtime_ready and runtime_session != null:
-            var saved := runtime_session.save()
-            if not bool(saved.get("ok",false)):
-                tab_status_text += " Chưa xác nhận lưu."
+        tab_status_text += await _persist_ui_action_feedback()
     else:
         tab_status_text = "Không thể đột phá: "+str(outcome.get("reason",""))
     _open_disciple_deep_screen(selected_id,disciple_profile_active_tab_name,true)
 
 func _v57_buy_first_body_material(disciple_id: StringName) -> void:
     if disciple_id == &"" or not state.disciples.has(disciple_id):
+        return
+    if not _runtime_ui_write_ready():
+        tab_status_text = "Save trò chơi chưa sẵn sàng; vật liệu chưa mua."
         return
     var disciple: DiscipleState = state.disciples[disciple_id]
     var body: Dictionary = disciple.v2_realm_progress.get("body",{})
@@ -11107,10 +11165,7 @@ func _v57_buy_first_body_material(disciple_id: StringName) -> void:
         ]
         if not bool(result.get("complete",false)):
             tab_status_text += " Vẫn còn vật liệu cần kiếm hoặc mua."
-        if runtime_ready and runtime_session != null:
-            var saved := runtime_session.save()
-            if not bool(saved.get("ok",false)):
-                tab_status_text += " Chưa xác nhận lưu."
+        tab_status_text += await _persist_ui_action_feedback()
     else:
         tab_status_text = "Không mua được: "+str(result.get("reason",""))
 
@@ -11702,7 +11757,7 @@ func _update_disciple_equipment_action(index: int, picker: OptionButton, action:
 
 
 func _equip_selected_disciple_item(disciple_id: StringName, slot: StringName, picker: OptionButton) -> void:
-    if not state.sect.equipment_enabled or runtime_session == null or runtime_session.owner == null or runtime_session.owner.runtime_write_blocked:
+    if not state.sect.equipment_enabled or not _runtime_ui_write_ready():
         tab_status_text = "Runtime hoặc hệ trang bị chưa sẵn sàng; chưa thay đổi vật phẩm."
         _open_disciple_deep_screen(disciple_id,"Trang bị",true)
         return
@@ -11734,37 +11789,31 @@ func _equip_selected_disciple_item(disciple_id: StringName, slot: StringName, pi
         message = "Vật phẩm đã được đệ tử khác mặc."
     tab_status_text = message
     if changed:
-        var saved: Dictionary = runtime_session.save()
-        if not bool(saved.get("ok",false)):
-            tab_status_text += " Cảnh báo: SaveService chưa xác nhận lưu."
+        tab_status_text += await _persist_ui_action_feedback()
     _open_disciple_deep_screen(disciple_id,"Trang bị",true)
 
 
 func _toggle_disciple_equipment_slot(disciple_id: StringName, slot: StringName, locked: bool) -> void:
-    if not state.sect.equipment_enabled or runtime_session == null or runtime_session.owner == null or runtime_session.owner.runtime_write_blocked:
+    if not state.sect.equipment_enabled or not _runtime_ui_write_ready():
         tab_status_text = "Runtime hoặc hệ trang bị chưa sẵn sàng; ô chưa đổi."
         _open_disciple_deep_screen(disciple_id,"Trang bị",true)
         return
     var changed := equipment_system.return_slot_to_auto(state,disciple_id,slot) if locked else equipment_system.set_slot_lock(state,disciple_id,slot,true)
     tab_status_text = "Ô đã trả về tự động." if changed and locked else ("Ô đã khóa." if changed else "Không thể đổi trạng thái ô.")
     if changed:
-        var saved: Dictionary = runtime_session.save()
-        if not bool(saved.get("ok",false)):
-            tab_status_text += " Cảnh báo: SaveService chưa xác nhận lưu."
+        tab_status_text += await _persist_ui_action_feedback()
     _open_disciple_deep_screen(disciple_id,"Trang bị",true)
 
 
 func _unequip_disciple_item_to_storage(disciple_id: StringName, slot: StringName) -> void:
-    if not state.sect.equipment_enabled or runtime_session == null or runtime_session.owner == null or runtime_session.owner.runtime_write_blocked:
+    if not state.sect.equipment_enabled or not _runtime_ui_write_ready():
         tab_status_text = "Runtime hoặc hệ trang bị chưa sẵn sàng; vật phẩm chưa tháo."
         _open_disciple_deep_screen(disciple_id,"Trang bị",true)
         return
     var changed := equipment_system.unequip_to_storage(state,disciple_id,slot)
     tab_status_text = "Đã tháo vật phẩm và đưa về Kho." if changed else "Ô này hiện không có vật phẩm để tháo."
     if changed:
-        var saved: Dictionary = runtime_session.save()
-        if not bool(saved.get("ok",false)):
-            tab_status_text += " Cảnh báo: SaveService chưa xác nhận lưu."
+        tab_status_text += await _persist_ui_action_feedback()
     _open_disciple_deep_screen(disciple_id,"Trang bị",true)
 
 

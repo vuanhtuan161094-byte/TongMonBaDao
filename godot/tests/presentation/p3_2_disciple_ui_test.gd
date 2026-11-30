@@ -41,9 +41,9 @@ func _run() -> void:
         return
     if not _verify_physique_tab_uses_real_profile():
         return
-    if not _verify_real_physique_action_path():
+    if not await _verify_real_physique_action_path():
         return
-    if not _verify_real_bloodline_action_path():
+    if not await _verify_real_bloodline_action_path():
         return
     if not _verify_real_other_tabs():
         return
@@ -165,12 +165,16 @@ func _verify_real_physique_action_path() -> bool:
         return _fail("P3.2 legacy fixture could not provision canonical Yêu Đan.")
     var before_material := _yao_dan_quantity()
     ui.set("selected_id", disciple.id)
-    ui.call("_disciple_tab_action", "physique_temper")
+    await ui.call("_disciple_tab_action", "physique_temper")
     var profile: Dictionary = state.sect.physique_profiles[str(disciple.id)]
     if int(profile.get("temper_level", 0)) != 1:
         return _fail("P3.2 Tôi thể button path did not mutate the real PhysiqueSystem profile.")
     if _yao_dan_quantity() != before_material - 1:
         return _fail("P3.2 Tôi thể button path did not consume the real Yêu Đan cost.")
+    var durable := SaveService.new().load_from_path(TEST_SAVE_PATH)
+    if durable == null or int(durable.sect.physique_profiles[str(disciple.id)].get("temper_level",0)) != 1 \
+            or WarehouseSystem.new().quantity(durable,&"yeu_dan") != before_material-1:
+        return _fail("P3.2 Tôi thể transaction did not survive immediate Save reload.")
     return true
 
 func _verify_real_bloodline_action_path() -> bool:
@@ -186,12 +190,16 @@ func _verify_real_bloodline_action_path() -> bool:
         return _fail("P3.2 legacy fixture could not provision canonical Yêu Đan.")
     var before_material := _yao_dan_quantity()
     ui.set("selected_id", disciple.id)
-    ui.call("_disciple_tab_action", "bloodline_awaken")
+    await ui.call("_disciple_tab_action", "bloodline_awaken")
     var profile: Dictionary = state.sect.bloodline_profiles[str(disciple.id)]
     if not bool(profile.get("awakened", false)):
         return _fail("P3.2 Thức tỉnh button path did not invoke the real BloodlineSystem.")
     if _yao_dan_quantity() != before_material - 1:
         return _fail("P3.2 Thức tỉnh button path did not consume the real Yêu Đan cost.")
+    var durable := SaveService.new().load_from_path(TEST_SAVE_PATH)
+    if durable == null or not bool(durable.sect.bloodline_profiles[str(disciple.id)].get("awakened",false)) \
+            or WarehouseSystem.new().quantity(durable,&"yeu_dan") != before_material-1:
+        return _fail("P3.2 Huyết Mạch transaction did not survive immediate Save reload.")
     var text := str(ui.call("_disciple_tab_text", "Huyết Mạch", disciple))
     if not text.contains("Chân Long Huyết") or not text.contains("Đã thức tỉnh"):
         return _fail("P3.2 Huyết Mạch tab did not refresh from the real awakened state.")

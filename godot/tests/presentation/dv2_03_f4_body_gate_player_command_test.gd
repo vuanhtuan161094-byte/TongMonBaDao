@@ -93,7 +93,7 @@ func _run() -> void:
         return
 
     var old_tuvi: Dictionary = disciple.v2_realm_progress["cultivation"].duplicate(true)
-    ui.call("_disciple_tab_action","v2_body_gate")
+    await ui.call("_disciple_tab_action","v2_body_gate")
     await process_frame
     if (
         int(disciple.v2_realm_progress["body"]["realm"])!=2 or
@@ -116,7 +116,7 @@ func _run() -> void:
         _fail("UI gate success did not persist progression and receipt.")
         return
     var resources_before := state.sect.warehouse_resources.duplicate(true)
-    ui.call("_disciple_tab_action","v2_body_gate")
+    await ui.call("_disciple_tab_action","v2_body_gate")
     await process_frame
     if (
         resources_before!=state.sect.warehouse_resources or

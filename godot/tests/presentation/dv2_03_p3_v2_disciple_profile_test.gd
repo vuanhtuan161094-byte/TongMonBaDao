@@ -169,7 +169,7 @@ func _run() -> void:
 
     var birth_before := disciple.v2_birth_profile.duplicate(true)
     var legacy_map_before := state.sect.bloodline_profiles.duplicate(true)
-    ui.call("_disciple_tab_action","bloodline_awaken")
+    await ui.call("_disciple_tab_action","bloodline_awaken")
     await process_frame
     if disciple.v2_birth_profile != birth_before:
         _fail("Blocked P2 Bloodline action mutated V2 birth identity.")
@@ -204,7 +204,7 @@ func _run() -> void:
     var before_group := disciple.work_group_id
     var before_action := disciple.current_action
     var before_body := float(disciple.v2_realm_progress["body"]["xp"])
-    ui.call("_disciple_tab_action","v2_body_train")
+    await ui.call("_disciple_tab_action","v2_body_train")
     if disciple.work_group_id != before_group or disciple.current_action != before_action or (
         float(disciple.v2_realm_progress["body"]["xp"]) != before_body
     ) or not str(ui.get("tab_status_text")).contains("Không đủ Linh Thạch"):
@@ -212,7 +212,7 @@ func _run() -> void:
         return
 
     state.sect.spirit_stones = 3 # Explicit QA fixture, never a production reward.
-    ui.call("_disciple_tab_action","v2_body_train")
+    await ui.call("_disciple_tab_action","v2_body_train")
     if disciple.current_action != &"TRAIN_BODY" or not str(
         ui.get("tab_status_text")
     ).contains("chưa trừ phí/cộng EXP") or state.sect.spirit_stones != 3 or (
@@ -224,6 +224,13 @@ func _run() -> void:
     if facility == null or not BuildingSystem.new().active_worker_ids(state,facility).has(disciple.id):
         _fail("V2 UI Rèn Thân command did not reserve a real facility slot.")
         return
+    var body_training_save := SaveService.new().load_from_path(TEST_SAVE_PATH)
+    var saved_body_facility := BuildingSystem.new().primary_building(body_training_save,BuildingSystem.TYPE_BODY_TRAINING) if body_training_save != null else null
+    if body_training_save == null or body_training_save.sect.spirit_stones != 3 \
+            or body_training_save.disciples[disciple.id].current_action != &"TRAIN_BODY" \
+            or saved_body_facility == null or not BuildingSystem.new().active_worker_ids(body_training_save,saved_body_facility).has(disciple.id):
+        _fail("V2 Rèn Thân assignment did not survive immediate Save reload.")
+        return
     state.tick = maxi(state.tick+1,1)
     var real_grant := DiscipleTrainingActionV2.resolve(state,disciple,"TRAIN_BODY")
     if not bool(real_grant.get("ok",false)) or state.sect.spirit_stones != 2 or (
@@ -234,11 +241,15 @@ func _run() -> void:
 
     disciple.current_action = &"EVALUATE"
     var before_tuvi := float(disciple.v2_realm_progress["cultivation"]["xp"])
-    ui.call("_disciple_tab_action","v2_cultivate")
+    await ui.call("_disciple_tab_action","v2_cultivate")
     if disciple.current_action != &"CULTIVATE" or (
         float(disciple.v2_realm_progress["cultivation"]["xp"]) != before_tuvi
     ) or not str(ui.get("tab_status_text")).contains("EXP chỉ cộng"):
         _fail("V2 Chuyên Tu UI did not queue the real action without immediate EXP.")
+        return
+    var cultivation_save := SaveService.new().load_from_path(TEST_SAVE_PATH)
+    if cultivation_save == null or cultivation_save.disciples[disciple.id].current_action != &"CULTIVATE":
+        _fail("V2 Chuyên Tu command did not survive immediate Save reload.")
         return
 
     # Authentic identity + malformed progression must display fail-closed text,
