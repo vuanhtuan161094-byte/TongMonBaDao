@@ -2209,9 +2209,10 @@ func _draw_pve_damage_feedback() -> void:
         var label_width := maxf(36.0,font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,14).x+8.0)
         var zoom := maxf(camera.zoom.x,0.01)
         var base_lane := (float(item["lane"])-1.0)*34.0
-        var base_rise := 54.0+age*42.0
+        # Start above actor nameplates and float farther upward as the hit fades.
+        var base_rise := 100.0+age*36.0
         var alternatives := [Vector2.ZERO,Vector2(0,-20),Vector2(-38,-10),
-            Vector2(38,-10),Vector2(0,-40),Vector2(-76,-24),Vector2(76,-24),Vector2(0,22)]
+            Vector2(38,-10),Vector2(0,-40),Vector2(-76,-24),Vector2(76,-24),Vector2(0,-54)]
         var chosen_at := Vector2.ZERO
         var chosen_bounds := Rect2()
         var found_slot := false
