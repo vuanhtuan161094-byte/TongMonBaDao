@@ -1,5 +1,13 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — durable Forge craft and Warehouse chain — 2026-11-30
+
+- Code `1b449f9afc2bd5cc29fea7b00737970f1ec3b743` is pushed fast-forward to PR #72's existing branch; no merge. Owned files: `godot/src/presentation/p3_2_landscape_sect.gd` and `godot/tests/presentation/p3_4c_building_system_actions_test.gd`.
+- Forge craft now requires a live writable runtime and commits successful material debit, support-point spend, forge index and equipment result through `LiveGameRuntimeV2.save()`. The UI distinguishes an unavailable/blocked Save from a successful durable craft. No SaveService or equipment authority code changed.
+- The P3.4C test now provisions only its isolated P3.7 Warehouse fixture, verifies exact input debit and reloads the produced item/index/support state from the runtime Save. It also checks the current Warehouse market/receipt UI instead of asserting the superseded empty-container behavior. This preserves the real craft and missing-material assertions.
+- Official local Godot 4.7.2 **PASS** on the exact code tree: `p3_4c_building_system_actions_test.gd`, `p3_o1_canonical_warehouse_ui_test.gd`, and strict parse / `git diff --check`. Exact-SHA ART-05 `#46349022319`, P3 O1 `#46349022364`, O9 `#46349022365`, O6 `#46349022353`, GP-02C1 `#46349022471`, and ECO-07 `#46349022404` are queued; visual rendering/review is pending.
+- Continue with next unfinished player-facing production/economy journey. Preserve the unrelated dirty files; V6.3 stays OFF, PvE stays HOLD, and full-game/final export/device acceptance remain incomplete.
+
 ## Latest checkpoint — truthful Tu Vi breakthrough choices — 2026-11-30
 
 - Gameplay code `162aea363dc013a0400d8d27b73ee3c8e7b68022`, outcome-feedback follow-up `0ad884c4ff623a8b41902ca24337846cc1e0d088`, and capture checkpoint `0c09a9293452b8aea35f208440236edde36ab347` are pushed fast-forward to PR #72's existing branch; no merge. Owned paths: `godot/src/presentation/p3_2_landscape_sect.gd`, `godot/tests/presentation/eco07_virtual_gui_playtest_capture.gd`, and `.github/workflows/art05-screenshot-compare.yml`.
