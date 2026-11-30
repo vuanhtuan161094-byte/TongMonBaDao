@@ -20,6 +20,14 @@
   "alpha": "RGBA; source transparency retained; only uniform resize to exact 4x4 cells was applied",
   "external_references": [],
   "license_note": "New image-generated candidate; no third-party source art included.",
-  "review": "Not owner-approved. Runtime readability, style fit and Android/Windows device review remain pending.",
+  "review": {
+    "status": "ART_CANDIDATE / ART_SELF_REVIEWED / OWNER_VISUAL_PENDING",
+    "runtime_self_review": "The 1280x720 native New Game capture shows an identifiable fire contact over the target; the 0.70s contact and 154-world-unit burst are still candidates. The Linux virtual render fades the effect quickly across its sampled frames.",
+    "runtime_evidence": "outputs/onegame_pve_runtime_20261130/p2_contact_tuned_78264d11/p2_contact_00.png",
+    "contact_sheet": "outputs/onegame_pve_runtime_20261130/p2_contact_tuned_78264d11/p2_contact_sheet_8frames.png",
+    "video": "outputs/onegame_pve_runtime_20261130/p2_contact_tuned_78264d11/p2_contact_24fps.mp4",
+    "physical_device_review": "Pending Windows/Android",
+    "owner_approved": false
+  },
   "prompt": "Create one game-ready 2D VFX sprite atlas for wuxia skill Hỏa Cầu. Transparent RGBA. Exact 4x4 equal square cells, no gaps/borders/text/background. Bold when reduced to 90–135 px. Premium hand-painted JX/Võ Lâm/Kiếm Thế game FX: vermilion fire silk, pale gold-white hot core, translucent orange flames and sparse gold sparks; crisp painterly silhouette, not a generic geometric icon. Consistent identity/pivot. Travel points right with tail left. Rows: charge ember to coiling flame lotus; four directional fireball travel poses; asymmetrical impact bursts (no ring/neon circle/star polygon); fading cinders and wisps. Keep each frame inside its cell with transparent padding and no neighboring-frame spill."
 }
