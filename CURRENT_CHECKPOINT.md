@@ -1,5 +1,10 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — equipped item cold reload — 2026-11-30
+
+- Test checkpoint `2f79a42243e69ab971a7ab3a4f66f4c4bae837ef` is pushed to PR #72. `p3_2_disciple_ui_test.gd` now crafts a real weapon from canonical Warehouse ingredients, chooses and equips it through the player's actual profile handler, then verifies that the equipped item survives immediate SaveService reload. Official local Godot 4.7.2 **PASS**.
+- Continue with remaining PvE/learned-skill use and end-to-end progression/art/export gaps. The profile save and equipment transaction were tested; full-game and native visual acceptance remain incomplete.
+
 ## Latest checkpoint — durable disciple, skill and training actions — 2026-11-30
 
 - Code `b5aa5612e3ff94d894aa797cf10654836105fcc7` is pushed fast-forward to PR #72. Real disciple UI mutations now guard the live runtime and await the existing Save barrier: quick assign/withdraw/cancel, worksite/group and work orders, Body Training slot reservation/release, Chuyên Tu, manual progression/Body gate/breakthrough/material buy, school branch and skill learning/equipment, inventory/equipment changes, and injury treatment. Transaction authority and gate rules are unchanged; no SaveService or Combat V2 code changed.
