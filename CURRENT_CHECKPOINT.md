@@ -1,5 +1,12 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — Lean CI verification and PvE HUD selection — 2026-11-30
+
+- Lean CI is active on PR #72: inventory of all 174 workflow files reports `push=1`, `workflow_dispatch=174`, `workflow_call=1`; focused/regression/Save-integrity/VFX/native-capture/release jobs remain available, and Web publication is manual. `.agents/skills/tmb-luna-final/SKILL.md` and `docs/operations/luna/final/PLAYBOOK.md` both preserve this policy. Latest smoke before this local follow-up, #46384778752, succeeded on `3ceaf94d`; branch queries then showed no queued or in-progress runs, so no evidence or other-branch work was canceled.
+- Commit `3ceaf94d` syncs Combat HUD inspection to real map selection and initializes it from the deployed member. HUD focused test **PASS**. Follow-up `4eafe79bf800942513917b8919a64bbba636c1a3` preserves the joined member through authority refresh and selects that member when opening their PvE view. Official local Godot 4.7.2 `pve_p0_ui_player_entry_test.gd` **PASS 83 checks**. V6.3 remains OFF; public PvE remains HOLD.
+- The exact-source runtime re-capture attempt on the `cf53e694` parent working tree observed real hit/cast receipts but no transient P2 cue and exited nonzero; it is **not** VFX acceptance evidence and no artifacts from that attempt were committed. Preserve the earlier exact capture on `a6ba5cc8` as a technical receipt-bound cue observation only; owner art approval and composition rework remain open.
+- `4eafe79b` is local and awaits one fast-forward push with this checkpoint/handoff after verifying the remote still points to `3ceaf94d`. Keep unrelated dirty paths unstaged. After push, let the single smoke finish, then continue the next unfinished player-facing PvE/gameplay slice. Whole-game completion, Web export, Windows/Android physical QA, and owner art approval remain incomplete.
+
 ## Latest checkpoint — receipt-bound P2 capture and localized combat feedback — 2026-11-30
 
 - Local code `df15e1e6` translates status feedback (`burn`, `weaken`, `guard`) and resolves real disciple, monster-catalogue, or Boss names in the Combat HUD; the raw status/encounter IDs no longer leak into player copy. Focused Godot 4.7.2 D7 HUD test **PASS**, including a receipt-backed burn message using the authored Boss name.
