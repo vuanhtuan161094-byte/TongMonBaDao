@@ -139,7 +139,14 @@ func draw_on(canvas: CanvasItem,positions: Dictionary,projection: Callable) -> v
         var col := clampi(int(q*float(columns)),0,columns-1)
         var frame_size := Vector2(float(atlas.get_width())/float(columns),float(atlas.get_height())/4.0)
         var size := Vector2.ONE*extent
-        canvas.draw_set_transform(at,angle)
         var region_position := Vector2(float(col)*frame_size.x,float(phase)*frame_size.y)
-        canvas.draw_texture_rect_region(atlas,Rect2(-size*0.5,size),Rect2(region_position,frame_size))
+        var region := Rect2(region_position,frame_size)
+        if phase >= 2:
+            # Contact/fade do not rotate. Use a direct canvas-space rectangle
+            # so the burst remains registered over its live target in crowds.
+            canvas.draw_set_transform(Vector2.ZERO)
+            canvas.draw_texture_rect_region(atlas,Rect2(at-size*0.5,size),region)
+        else:
+            canvas.draw_set_transform(at,angle)
+            canvas.draw_texture_rect_region(atlas,Rect2(-size*0.5,size),region)
         canvas.draw_set_transform(Vector2.ZERO)
