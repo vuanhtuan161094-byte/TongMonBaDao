@@ -1,9 +1,9 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
-## Latest checkpoint — Android PvE touch commands — 2026-11-30
+## Latest checkpoint — Android PvE touch controls — 2026-11-30
 
-- Code `36dde927dae3f3da90f412b664433656a149f428` separates screen-touch swipes from taps in `PveSectWorldViewV1`: a swipe that pans the map no longer emits a hunter move command on release; a short tap still follows the existing select/move path. It tracks the initiating touch and ignores unrelated contacts. No gameplay authority, SaveService, Combat V2, reward, or gate changed.
-- Focused Godot 4.7.2 `pve_p0_ui_player_entry_test.gd` **PASS 88 checks**, including actual touch-pan camera movement with zero emitted move orders. No new image was needed because this input-only change does not alter rendered output; the latest visual check remains the exact `af9c8ef8` frame at `outputs/onegame_pve_runtime_20261130/combat_command_selection_af9c8ef8/`. Push after the in-progress parent smoke finishes, grouped with the previous unpushed checkpoint batch; inspect the one resulting smoke. Whole-game work continues; V6.3 OFF, public PvE HOLD.
+- Code `36dde927` separates screen-touch swipes from taps so map panning cannot issue a hunter move command on release; short taps still use the existing select/move path. Follow-up `05129a2d1ea9d4715460031c72829ea754ecbfd` adds anchored two-finger zoom and midpoint movement on the same live map view. No gameplay authority, SaveService, Combat V2, reward, or gate changed.
+- Focused Godot 4.7.2 `pve_p0_ui_player_entry_test.gd` **PASS 89 checks**: one-finger swipe pans with zero move signals, and two-finger pinch zooms with zero move signals. No new image was needed because these input-only changes do not alter rendered output; latest visual check is exact `af9c8ef8` evidence at `outputs/onegame_pve_runtime_20261130/combat_command_selection_af9c8ef8/`. Push after parent smoke #46399008496 finishes, grouped with the previous unpushed checkpoint batch; inspect the one resulting smoke. Whole-game work continues; V6.3 OFF, public PvE HOLD.
 
 ## Latest checkpoint — live PvE roster selection — 2026-11-30
 
