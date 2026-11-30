@@ -1,5 +1,10 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — Android PvE touch commands — 2026-11-30
+
+- Code `36dde927dae3f3da90f412b664433656a149f428` separates screen-touch swipes from taps in `PveSectWorldViewV1`: a swipe that pans the map no longer emits a hunter move command on release; a short tap still follows the existing select/move path. It tracks the initiating touch and ignores unrelated contacts. No gameplay authority, SaveService, Combat V2, reward, or gate changed.
+- Focused Godot 4.7.2 `pve_p0_ui_player_entry_test.gd` **PASS 88 checks**, including actual touch-pan camera movement with zero emitted move orders. No new image was needed because this input-only change does not alter rendered output; the latest visual check remains the exact `af9c8ef8` frame at `outputs/onegame_pve_runtime_20261130/combat_command_selection_af9c8ef8/`. Push after the in-progress parent smoke finishes, grouped with the previous unpushed checkpoint batch; inspect the one resulting smoke. Whole-game work continues; V6.3 OFF, public PvE HOLD.
+
 ## Latest checkpoint — live PvE roster selection — 2026-11-30
 
 - Code `af9c8ef8b437da96b942bb467c75fc49f39d0fe4` connects a player's combat roster row to the same living disciple selection used by existing P0 map commands. The world view publishes selection/redraw and enables its existing AUTO/HOLD controls; the guard limits this to enabled world-mode hunts. No command is issued by selecting a row, and no Combat V2, SaveService, reward, or gate authority changed.
