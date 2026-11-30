@@ -1,6 +1,14 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
-## Latest checkpoint — offline production receipt stability — 2026-11-30
+## Latest checkpoint — facility overview readability — 2026-11-30
+
+- Code checkpoint `ff9308ab9d8147bd1b4456cbaf7d6bccb8f84791` is pushed on PR #72's existing branch; Draft/open, no merge.
+- Reviewed the seven real 1280×720 Xvfb screenshots from exact prior code SHA `8d5cc7ca` at `/tmp/tmb-eco07-review/`. In all six ordinary facility overviews, the action-area `HSeparator` crossed the first live summary line. `art05_onegame_cinematic_ui.gd` now hides that divider in Tổng quan and retains it in Điều hành/Tình trạng. No game data or feature gate changed.
+- `art05_real_gui_layout_test.gd` now exercises overview → action → overview and asserts correct divider/command visibility on each facility. Its old tab-position oracle incorrectly required every horizontal tab to end before x=200; the actual rail is x=24..514 above the art. The test now asserts the tabs stay within that rail and above the artwork.
+- Official Godot 4.7.2 strict parse: PASS. Exact-`ff9308ab` ART-05 virtual-GUI screenshot workflow [#46335475798](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/46335475798) is in progress and will capture all 12 facilities; review its new screenshots before claiming visual closure. These are Linux Xvfb captures, not physical device or owner acceptance.
+- Exact-`8601682b` SX V55 economy/source workflow [#46334512238](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/46334512238) now passes its strict parse, 30-realm design/funding checks, five-producer chain, 60/90/180 offline cold-replay, source provenance, W2 payment, CARE corruption, and Economy-A receipt steps; its cumulative P3.7 step is still running. Continue on the next unfinished player-facing priority while both workflows finish.
+
+## PRIOR CHECKPOINT — offline production receipt stability — 2026-11-30
 
 - Code checkpoint `8601682bd8b16dc9c849bf1ae320122e8fcdf189` is pushed to the existing PR #72 branch `integration/pve-p0-playable-ui-20261103`; PR remains Draft/open, not merged.
 - `godot/tests/presentation/sx_v55_bulk_simulated_offline_replay_test.gd` now compares persisted receipt values recursively and exactly, treating an integral JSON int/float wire normalization (for example `2` ↔ `2.0`) as equal while still rejecting changed numbers. Goods, XP, tick, Stones, receipt count and invariants remain independently asserted. No production or `SaveService` code changed.
