@@ -1,5 +1,9 @@
 ## NEXT HANDOFF — Continue, do not stop at a batch — 2026-11-30
 
+- New local PVE UI batch: code commits `05c4e171`, `1e14cfff`, `cde8b7f9` reserve actor/nameplate space and spread real damage labels; no combat/Save/gate changes. Exact Godot 4.7.2 capture/report at `outputs/onegame_pve_runtime_20261130/combat_feedback_cde8b7f9/`; six-person New Game, Hỏa Cầu saved, receipt-matched cue, 149 hit receipts, no injected damage/gates. Screenshot visually checked; owner art and physical QA remain pending.
+- Smoke #46393044008 for Lean CI code HEAD `1c45e60e` **SUCCESS**. Confirm GitHub HEAD is still `1c45e60e`, then fast-forward the three PVE code commits plus evidence/checkpoint as one push. The push will trigger only `ci-smoke.yml`.
+- Continue another unfinished player-facing gameplay slice after this checkpoint. Keep V6.3 OFF, PvE HOLD, no merge to main, and no SaveService/Combat V2 authority changes. Whole game remains incomplete.
+
 - PR #72 live base at intake was `f925fd252fd6364998d1355ae6f6bde85a5426ee`. Local code commits `84e6a82b` (enforce one automatic workflow; preserve toolchain verification as manual) and `f34315e9` (observe/capture the live receipt-matched P2 cue; add actual New Game frames/report). The compact checkpoint is in `CURRENT_CHECKPOINT.md`.
 - Trigger audit: 175 workflows; only `ci-smoke.yml` is automatic; all 175 have `workflow_dispatch` or `workflow_call`. Guard: `python3 -B tools/qa/check_lean_workflow_triggers.py`. No runs were cancelled. Push the code and checkpoint as one fast-forward only if GitHub still reports intake HEAD `f925fd25`; otherwise reconcile the new remote first. Verify the resulting single smoke.
 - Godot 4.7.2 runtime capture: `outputs/onegame_pve_runtime_20261130/lean_ci_v2/967c750f/`; real six-person New Game party, saved Hỏa Cầu, one receipt-matched P2 cue, 154 positive-hit receipts, no injected damage/gates. Linux virtual display is not physical Windows/Android acceptance or owner art approval.

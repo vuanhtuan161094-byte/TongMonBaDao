@@ -1,5 +1,11 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — PvE hit feedback readability — 2026-11-30
+
+- Local presentation commits `05c4e171`, `1e14cfff`, and `cde8b7f9` revise only `_draw_pve_damage_feedback()` in `godot/src/presentation/p3/sect_isometric_world_v1.gd`: newest real hits get first placement, screen-space label bounds avoid other labels, live actor/nameplate/HP regions are reserved, and labels use a shorter upward float. Damage, targeting, Combat V2 events, reward receipts, SaveService, and feature gates are unchanged.
+- Exact-source Godot 4.7.2 X11/Mesa New Game capture at `cde8b7f9` **PASS**: six real disciples, saved `hoa_cau`, one skill receipt matched to a live P2 cue, 149 unique positive-hit receipts (67 hunter hits), 15 wall ticks, no forced damage or gates. Reviewed 1280×720 frame: live damage labels are separated from the actor/nameplate cluster. Evidence: `outputs/onegame_pve_runtime_20261130/combat_feedback_cde8b7f9/`. This is Linux virtual-display UI evidence, not owner art approval or physical-device acceptance.
+- The Lean CI smoke on `1c45e60e` (#46393044008) **SUCCESS**. Push the three code commits, this evidence and checkpoint as one fast-forward after confirming the remote HEAD remains `1c45e60e`; then continue another unfinished gameplay journey. V6.3 remains OFF, public PvE remains HOLD, and whole-game completion remains open.
+
 ## Latest checkpoint — Lean CI V2 and receipt-bound PvE cue — 2026-11-30
 
 - PR live HEAD at intake was `f925fd252fd6364998d1355ae6f6bde85a5426ee`. It had gained a second `push` workflow (`game-production-toolchain.yml`) after the earlier Lean CI audit. Commit `84e6a82b` removes that trigger, preserves the toolchain workflow as manual, serializes manual runs without cancelling active evidence, and adds `tools/qa/check_lean_workflow_triggers.py` to the sole automatic smoke. Commit `f34315e9` updates the live PvE capture runner and saves its native frames/report.
