@@ -1,5 +1,11 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — durable Alchemy, SX-01 and pill UI paths — 2026-11-30
+
+- Code `ebfe5670ae40a9bb117cffa70be028020b212b4a` is pushed fast-forward to PR #72. Alchemy quality/recipe/enable controls and SX-01 policy/priority controls now reject mutation before live Save is ready and await the existing Save barrier. Manual healing uses the same barrier. The canonical B3 pill transaction first joins any in-flight async runtime save, then retains its synchronous owner commit and exact-once receipt. No SaveService, B3 authority, economy or cultivation formula changed.
+- Official local Godot 4.7.2 `p3_o8_alchemy_loop_test.gd` **PASS** with immediate Save reload checks for V2/legacy recipe, recipe mode and enable policy. `b3_pill_satiety_test.gd` **PASS, 49 checks**, including day 1,440 refill/use, cold reload, duplicate receipt, one inventory debit and no duplicate Tu Vi. Corrupt/downgraded save messages are expected fail-closed fixtures within the passing test. `git diff --check` passes.
+- Next: make paid facility construction, Origin Vein start/cancel, SX-V55 activation and wage-arrear payment use the same awaited barrier; verify the real Economy-A UI before moving on to disciple training/progression persistence. Preserve the six unrelated dirty tracked files and generated `.import` files. V6.3 remains OFF and PvE remains HOLD.
+
 ## Latest checkpoint — durable Market transactions and care settings — 2026-11-30
 
 - Code `17c627f937b51bcc8da37c4992ea1194b922169b` is pushed fast-forward to PR #72. Main Hall self-heal and spend-limit settings plus Phường Thị NPC buy/sell now require a writable live runtime and await the existing serialized Save barrier after successful mutation. Replayed receipts stay idempotent; invalid/expired quotes remain unchanged. No prices, quotas, formula, or transaction authority changed.
