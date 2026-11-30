@@ -10921,11 +10921,28 @@ func _v57_commit_tuvi_gate(quality: int) -> void:
     var d: DiscipleState = state.disciples[selected_id]
     var realm := int(d.v2_realm_progress.get("cultivation",{}).get("realm",0))
     var pill := MedicineCatalogueV2.item_id(MedicineCatalogueV2.FAMILY_BREAK,realm,quality) if quality > 0 else &""
+    var before_progress: Dictionary = d.v2_realm_progress.get("cultivation",{}).duplicate(true)
+    var before_xp := float(before_progress.get("xp",0.0))
+    var required_xp := float(DiscipleProgressionBalanceV2.floor_cost(realm,10))
     var event_id := "ui:v57:gate:%s:%d:%d" % [str(selected_id),realm,state.tick]
     var outcome := CultivationGateV57.attempt(state,selected_id,event_id,pill)
     if bool(outcome.get("ok",false)):
-        tab_status_text = "Đột phá thành công!" if bool(outcome.get("success",false)) else "Thất bại: mất 10% EXP tầng 10."
-        if pill != &"":
+        var chance_percent := int(round(float(outcome.get("chance",0.0))*100.0))
+        if bool(outcome.get("success",false)):
+            var next_progress: Dictionary = d.v2_realm_progress.get("cultivation",{})
+            var next_realm := int(next_progress.get("realm",realm))
+            var next_floor := int(next_progress.get("floor",1))
+            var next_name := DiscipleRealmProgressV2.realm_name("cultivation",next_realm)
+            tab_status_text = "Đột phá thành công · %d%% · %s tầng %d." % [chance_percent,next_name,next_floor]
+        else:
+            var failed_progress: Dictionary = d.v2_realm_progress.get("cultivation",{})
+            var remaining_xp := float(failed_progress.get("xp",0.0))
+            var lost_xp := maxf(0.0,before_xp-remaining_xp)
+            var failures := int(failed_progress.get("gate_failures",0))
+            tab_status_text = "Chưa đột phá · %d%% · mất %.0f/%.0f EXP, còn %.0f/%.0f ở tầng 10 · thất bại cùng cửa %d lần." % [
+                chance_percent,lost_xp,required_xp,remaining_xp,required_xp,failures
+            ]
+        if str(outcome.get("pill_spent","")) != "":
             tab_status_text += " Đã dùng Đột Phá Đan Q%d." % quality
         if runtime_ready and runtime_session != null:
             var saved := runtime_session.save()
