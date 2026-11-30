@@ -433,6 +433,25 @@ func _run() -> void:
             and str(combat_hud.get("selected_actor_id")) == str(second_id),
             "joined disciple map selection did not update inspected skills in the combat HUD"):
         return
+    var first_injury_before: int = state.disciples[first_id].injury_level
+    var second_injury_before: int = state.disciples[second_id].injury_level
+    state.disciples[first_id].injury_level = 1
+    state.disciples[second_id].injury_level = 2
+    var defeat_return_action: Dictionary = ui.call(
+        "_p0_result_return_action","defeat",session.battle)
+    var retreat_return_action: Dictionary = ui.call(
+        "_p0_result_return_action","timeout_retreat",session.battle)
+    var recovery_member: DiscipleState = state.disciples[second_id]
+    var recovery_navigation_ok := str(defeat_return_action.get("text","")) == "Kiểm tra thương thế" \
+        and str(defeat_return_action.get("actor_id","")) == str(second_id) \
+        and str(defeat_return_action.get("tooltip","" )).contains(recovery_member.display_name) \
+        and str(defeat_return_action.get("tooltip","" )).contains("không tự thay đổi") \
+        and str(retreat_return_action.get("text","")) == "Đóng kết quả"
+    state.disciples[first_id].injury_level = first_injury_before
+    state.disciples[second_id].injury_level = second_injury_before
+    if not _check(recovery_navigation_ok,
+            "defeat result must route to the most injured member without auto-healing"):
+        return
     _freeze_test_clock(state)
     await ui.call("_withdraw_selected_p0_hunter")
     var single_return := ui.get("p0_single_hunter_return_confirmation") as ConfirmationDialog

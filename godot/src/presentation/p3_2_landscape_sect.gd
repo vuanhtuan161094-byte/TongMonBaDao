@@ -10217,6 +10217,15 @@ func _return_from_b3_hunt() -> void:
             multicamp_encounter_id = active_id
             _refresh_multicamp_hunt_panel()
             return
+        var terminal_receipt: Dictionary = state.sect.v2_pve_settlement_receipts.get(
+            multicamp_encounter_id,{})
+        if str(terminal_receipt.get("outcome","")) == "defeat":
+            var terminal_battle: MapBattleV2 = b3_pve_world_view.battle \
+                if b3_pve_world_view != null else null
+            var recovery_action := _p0_result_return_action("defeat",terminal_battle)
+            var recovery_id := StringName(str(recovery_action.get("actor_id","")))
+            if not recovery_id.is_empty() and state.disciples.has(recovery_id):
+                selected_id = recovery_id
         b3_hunt_panel.get_parent().visible = false
         active_hunt_mode = "care"
         multicamp_encounter_id = ""
@@ -10235,6 +10244,39 @@ func _return_from_b3_hunt() -> void:
     _refresh_all()
     if selected_id != &"" and state.disciples.has(selected_id):
         _show_disciple_summary()
+
+func _p0_result_return_action(outcome: String,battle: MapBattleV2) -> Dictionary:
+    var recovery_id := _p0_most_injured_party_member(battle)
+    if outcome == "defeat" and not recovery_id.is_empty() \
+            and state != null and state.disciples.has(recovery_id):
+        var disciple: DiscipleState = state.disciples[recovery_id]
+        return {"text":"Kiểm tra thương thế","actor_id":str(recovery_id),
+            "tooltip":"Đóng biên nhận đã lưu và mở hồ sơ %s. HP và Injury không tự thay đổi." % disciple.display_name}
+    return {"text":"Đóng kết quả","actor_id":"",
+        "tooltip":"Đóng kết quả đã lưu; không xóa lịch sử săn."}
+
+func _p0_most_injured_party_member(battle: MapBattleV2) -> StringName:
+    if state == null or battle == null:
+        return &""
+    var ids: Array = battle.actors.keys()
+    ids.sort()
+    var best_id := &""
+    var best_injury := -1
+    var best_hp_ratio := INF
+    for raw_id in ids:
+        var id := StringName(str(raw_id))
+        var actor: Dictionary = battle.actors[raw_id]
+        if str(actor.get("side","")) != "disciple" or not state.disciples.has(id):
+            continue
+        var disciple: DiscipleState = state.disciples[id]
+        var injury := disciple.injury_level
+        var hp_ratio := clampf(float(actor.get("hp",0.0))
+                / maxf(1.0,float(actor.get("max_hp",1.0))),0.0,1.0)
+        if injury > best_injury or (injury == best_injury and hp_ratio < best_hp_ratio):
+            best_id = id
+            best_injury = injury
+            best_hp_ratio = hp_ratio
+    return best_id
 
 func _request_b3_hunt_return() -> void:
     if active_hunt_mode == "multicamp" \
@@ -10344,10 +10386,6 @@ func _refresh_multicamp_hunt_panel() -> void:
         b3_hunt_auto_button.text = "Combat V2"
     b3_hunt_auto_button.disabled = not running or not battle.world_mode or runtime_session == null or runtime_session.owner.runtime_write_blocked
     b3_hunt_deploy_button.visible = false
-    b3_hunt_return_button.text = "Rút tổ đội" if running else "Đóng kết quả"
-    b3_hunt_return_button.tooltip_text = (
-        "Kết thúc lượt săn cho cả tổ đội; cần xác nhận trước khi lưu kết quả rút lui."
-        if running else "Đóng kết quả đã lưu; không xóa lịch sử săn.")
     b3_hunt_save_button.disabled = runtime_session == null or runtime_session.owner.runtime_write_blocked
     var p0_running := running and PveDistributedWorldV1.enabled(population)
     p0_add_hunter_button.visible = p0_running
@@ -10390,6 +10428,13 @@ func _refresh_multicamp_hunt_panel() -> void:
     var alive_monsters := battle._count_alive("monster")
     b3_hunt_title.text = "THANH TRÚC LÂM · THẾ GIỚI LIỀN MẠCH" if running else (
         "KẾT QUẢ SĂN · %s" % status.to_upper())
+    if running:
+        b3_hunt_return_button.text = "Rút tổ đội"
+        b3_hunt_return_button.tooltip_text = "Kết thúc lượt săn cho cả tổ đội; cần xác nhận trước khi lưu kết quả rút lui."
+    else:
+        var return_action := _p0_result_return_action(outcome,battle)
+        b3_hunt_return_button.text = str(return_action["text"])
+        b3_hunt_return_button.tooltip_text = str(return_action["tooltip"])
     _set_hunt_status(battle,camp_id,total_monsters,alive_monsters,population,kill_count)
     b3_hunt_facts.visible = false
     v63_combat_hud.visible = true
