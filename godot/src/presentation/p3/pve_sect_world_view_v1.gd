@@ -28,6 +28,8 @@ var battle: MapBattleV2
 var population: Dictionary = {}
 var camp_index := 0
 var selected_actor_ids: Array[String] = []
+var touch_group_select_enabled := false
+var _selection_encounter_id := ""
 var source_error := ""
 var world: SectIsometricWorldV1
 var prepare_world_call_count := 0
@@ -50,6 +52,7 @@ var _zoom_in_button: Button
 var _zoom_out_button: Button
 var _hunt_auto_button: Button
 var _hunt_hold_button: Button
+var _hunt_group_select_button: Button
 var performance_logging_enabled := false
 var performance_vfx_draw_count := 0
 var performance_vfx_draw_usec_total := 0
@@ -246,7 +249,11 @@ func _create_hunt_controls() -> void:
 		"PveP0HuntAuto","⚔ Tự săn","Đệ tử đã chọn tự săn gần vị trí đang đứng")
 	_hunt_hold_button = _make_zoom_button(
 		"PveP0HuntHold","◆ Giữ","Đệ tử đã chọn giữ vị trí, đánh trong tầm")
-	for entry in [[_hunt_auto_button,280.0],[_hunt_hold_button,326.0]]:
+	_hunt_group_select_button = _make_zoom_button(
+		"PveP0HuntGroupSelect","☷ Nhóm: Tắt",
+		"Bật để chạm chọn nhiều đệ tử; tắt để chạm chọn một người. Chạm đất để ra lệnh cho nhóm.")
+	for entry in [[_hunt_auto_button,280.0],[_hunt_hold_button,326.0],
+		[_hunt_group_select_button,372.0]]:
 		var button: Button = entry[0]
 		button.set_anchors_preset(Control.PRESET_TOP_LEFT)
 		button.offset_left = 12.0
@@ -258,10 +265,13 @@ func _create_hunt_controls() -> void:
 		add_child(button)
 	_hunt_auto_button.pressed.connect(func(): _emit_hunt_policy("auto"))
 	_hunt_hold_button.pressed.connect(func(): _emit_hunt_policy("hold"))
+	_hunt_group_select_button.pressed.connect(_toggle_touch_group_select)
+	_apply_touch_group_select_style()
 	refresh_hunt_controls()
 
 func refresh_hunt_controls() -> void:
-	if _hunt_auto_button == null or _hunt_hold_button == null:
+	if _hunt_auto_button == null or _hunt_hold_button == null \
+		or _hunt_group_select_button == null:
 		return
 	var p0 := battle != null and battle.world_mode \
 		and PveDistributedWorldV1.enabled(population)
@@ -272,6 +282,30 @@ func refresh_hunt_controls() -> void:
 			or selected_actor_ids.is_empty()
 		if p0 and authoritative_listener:
 			button.tooltip_text = "Chọn đệ tử còn sống trên bản đồ trước khi giao lệnh." if selected_actor_ids.is_empty() else ("%d đệ tử đang được chọn · %s" % [selected_actor_ids.size(),"Tự săn quanh vị trí" if button == _hunt_auto_button else "Giữ vị trí, đánh trong tầm"])
+	_hunt_group_select_button.visible = p0 and authoritative_listener
+	_hunt_group_select_button.disabled = not p0 or not authoritative_listener
+	_hunt_group_select_button.text = "☷ Nhóm: Bật" if touch_group_select_enabled else "☷ Nhóm: Tắt"
+	_hunt_group_select_button.tooltip_text = (
+		"Đang chọn nhóm: chạm đệ tử để thêm/bỏ; chạm đất để ra lệnh cho những người đang chọn."
+		if touch_group_select_enabled else
+		"Chạm chọn một đệ tử. Bật chế độ nhóm để chạm thêm hoặc bỏ nhiều người.")
+
+func _apply_touch_group_select_style() -> void:
+	if _hunt_group_select_button == null:
+		return
+	var group_style := StyleBoxFlat.new()
+	group_style.bg_color = Color("276653") if touch_group_select_enabled else Color(0.035,0.105,0.085,0.96)
+	group_style.border_color = Color("f1d488") if touch_group_select_enabled else Color("d7c695")
+	group_style.set_border_width_all(2 if touch_group_select_enabled else 1)
+	group_style.set_corner_radius_all(6)
+	_hunt_group_select_button.add_theme_stylebox_override("normal",group_style)
+	_hunt_group_select_button.add_theme_stylebox_override("hover",group_style)
+
+func _toggle_touch_group_select() -> void:
+	touch_group_select_enabled = not touch_group_select_enabled
+	_apply_touch_group_select_style()
+	refresh_hunt_controls()
+	_queue_overlay_redraw()
 
 func select_actor_for_orders(actor_id: String) -> bool:
 	if battle == null or not battle.world_mode \
@@ -410,6 +444,11 @@ func show_authority_snapshot(snapshot: MapBattleV2, world_population: Dictionary
 	if _viewport != null:
 		_viewport.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
 	battle = snapshot
+	var next_encounter_id := snapshot.encounter_id if snapshot != null else ""
+	if next_encounter_id != _selection_encounter_id:
+		_selection_encounter_id = next_encounter_id
+		touch_group_select_enabled = false
+		_apply_touch_group_select_style()
 	population = world_population.duplicate(false)
 	camp_index = clampi(current_camp_index,0,PveMultiCampPopulationV1.CAMP_COUNT-1)
 	_disciples = disciples.duplicate(false)
@@ -576,7 +615,7 @@ func _select_or_move_map(screen: Vector2,shift: bool) -> void:
 				best = distance
 				nearest = str(raw_id)
 	if not nearest.is_empty():
-		if shift:
+		if shift or touch_group_select_enabled:
 			if selected_actor_ids.has(nearest):
 				selected_actor_ids.erase(nearest)
 			else:
@@ -728,7 +767,7 @@ func _draw_overlay(canvas: CanvasItem) -> void:
 		canvas.draw_string(font,frame.position+Vector2(5,14),"BẢN ĐỒ NHỎ",HORIZONTAL_ALIGNMENT_LEFT,-1,9,Color("f1d488"))
 		var controls_rect := Rect2(Vector2(310.0,size.y-80.0),Vector2(368.0,20.0))
 		canvas.draw_rect(controls_rect,Color(0.03,0.07,0.06,0.84))
-		var controls_text := "Bấm/chạm map: chọn hoặc đi · Kéo: camera · Chụm/lăn/±: zoom"
+		var controls_text := "Nhóm: bật/tắt · Chạm: chọn/đi · Kéo: camera · Chụm/±: zoom"
 		canvas.draw_string_outline(font,Vector2(316.0,size.y-66.0),controls_text,HORIZONTAL_ALIGNMENT_LEFT,-1,9,2,Color(0.01,0.02,0.02,0.9))
 		canvas.draw_string(font,Vector2(316.0,size.y-66.0),controls_text,HORIZONTAL_ALIGNMENT_LEFT,-1,9,Color("f3efdd"))
 	if not source_error.is_empty() and font != null:

@@ -69,6 +69,8 @@ func _run() -> void:
 	# selection cannot turn a minimap camera-focus click into a move order.
 	map.show_authority_snapshot(battle, {"p0_distributed_world": true}, 0, {}, {})
 	map.move_ordered.connect(_on_move_ordered)
+	map.hunt_policy_ordered.connect(_on_hunt_policy_ordered)
+	map.refresh_hunt_controls()
 	if not _check(_actors_walkable(battle),
 		"one of the six fixture actors starts outside walkable bounds"):
 		return
@@ -232,8 +234,33 @@ func _run() -> void:
 	if not _check(open_cell.x >= 0 and safe_open_cell.x >= 0 and blocked_cell.x >= 0,
 		"could not find visible walkable and blocked Source A click targets"):
 		return
-	# P0 starts with no implicit selection. Build the six-member selection via
-	# the production map click path before expecting a group movement order.
+	# Mobile touch has no Shift modifier. The visible group-mode control must let
+	# a player add six hunters by tapping them, then keep the selection after mode
+	# is turned off so the next ground tap can issue one group order.
+	var group_button := map.get_node_or_null("PveP0HuntGroupSelect") as Button
+	if not _check(group_button != null and group_button.visible and not group_button.disabled
+		and not map.touch_group_select_enabled,
+		"touch group selection control was hidden or started active without player input"):
+		return
+	group_button.pressed.emit()
+	if not _check(map.touch_group_select_enabled and group_button.text.contains("Bật"),
+		"touch group-selection mode did not turn on from its visible control"):
+		return
+	for raw_id in actor_ids:
+		var actor: Dictionary = battle.actors[raw_id]
+		var rendered: Vector2 = map._render_positions.get(str(raw_id),actor.get("position",Vector2.ZERO))
+		_inject_touch_tap(map.world_to_screen(rendered))
+	if not _check(map.selected_actor_ids.size() == 6,
+		"six screen taps in group mode did not select the six live hunters: "+str(map.selected_actor_ids)):
+		return
+	group_button.pressed.emit()
+	if not _check(not map.touch_group_select_enabled and map.selected_actor_ids.size() == 6,
+		"turning off touch group mode unexpectedly cleared the live group selection"):
+		return
+	map.selected_actor_ids.clear()
+	map._publish_selection()
+	# Desktop Shift-click continues to build the same group independently of
+	# touch mode; P0 still starts with no implicit selection.
 	for raw_id in actor_ids:
 		var actor: Dictionary = battle.actors[raw_id]
 		map._select_or_move_map(map.world_to_screen(actor.get("position", Vector2.ZERO)), true)
@@ -423,7 +450,7 @@ func _run() -> void:
 		return
 
 	if findings.is_empty():
-		print("PVE AUX-02 WORLD INPUT CONTRACT PASS checks=%d source_sha=%s map=%s zones=20 group=6 transitions=20 minimap=20/20 camera=roundtrip_zoom_pan injected_pointer=true blocked_snap=true movement_save_restore=6/6 pursuit=true physical_mouse=NOT_TESTED" % [
+		print("PVE AUX-02 WORLD INPUT CONTRACT PASS checks=%d source_sha=%s map=%s zones=20 group=6 touch_group_taps=6 desktop_shift_click=true transitions=20 minimap=20/20 camera=roundtrip_zoom_pan injected_pointer=true blocked_snap=true movement_save_restore=6/6 pursuit=true physical_mouse=NOT_TESTED" % [
 			checks, source_sha, str(navigation.get("source_map", ""))])
 	else:
 		print("PVE AUX-02 WORLD INPUT CONTRACT FAIL checks=%d findings=%d source_sha=%s physical_mouse=NOT_TESTED" % [
@@ -462,6 +489,21 @@ func _make_party_from_positions(positions: Array[Vector2]) -> Array:
 func _on_move_ordered(ids: Array, destination: Vector2) -> void:
 	move_count += 1
 	last_move = battle.order_group_move(ids, destination)
+
+func _on_hunt_policy_ordered(_ids: Array, _policy: String) -> void:
+	pass
+
+func _inject_touch_tap(point: Vector2) -> void:
+	var down := InputEventScreenTouch.new()
+	down.index = 0
+	down.pressed = true
+	down.position = point
+	map._handle_pointer_event(down)
+	var up := InputEventScreenTouch.new()
+	up.index = 0
+	up.pressed = false
+	up.position = point
+	map._handle_pointer_event(up)
 
 func _inject_click(point: Vector2) -> void:
 	var down := InputEventMouseButton.new()
