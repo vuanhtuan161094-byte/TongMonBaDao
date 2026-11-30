@@ -1,5 +1,13 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — Disciple profile release-status copy — 2026-11-30
+
+- Code commit `1071972219eac04daf20a3063e1b6db9fa02df47` is pushed fast-forward to PR #72 branch `integration/pve-p0-playable-ui-20261103`; PR remains open and unmerged.
+- Reviewed `/tmp/tmb-onegame-4739/10_disciple_cultivation_1280x720.png`: the real profile exposed developer strings (`Gate`, `ON/OFF`, `V6.3`, `tick`, and “Profile không tự học”). `p3_2_landscape_sect.gd` now presents truthful Vietnamese availability, uses “nhịp”, and removes internal release terminology without changing any gate value or learning behavior.
+- Official local Godot 4.7.2 `aschar_game_school_selection_test.gd` **PASS** on the exact code tree. Its live profile snapshot checks locked status, and cloned read-model cases verify localized open status plus active study progress wording. The prior browser-localization and 36-branch checks remain in the same passing test.
+- Exact-SHA ART-05 [#46342287638](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/46342287638) is queued for 1280×720 runtime review. Exact-SHA P3 O7 [#46342287570](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/46342287570) and O8 [#46342287485](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/46342287485) are also queued/in progress; inspect relevant results, then continue the next unfinished product journey.
+- V6.3 stays OFF and PvE stays HOLD under their current acceptance rules. The full game, exact-SHA visual review, endgame, final delivery and physical Windows/Android playtest remain incomplete.
+
 ## Latest checkpoint — School skill browser legibility — 2026-11-30
 
 - Code commit `fde810b2fed7e7f005db7fc7cf3798587f16afde` is pushed fast-forward to PR #72 branch `integration/pve-p0-playable-ui-20261103`; PR remains open and unmerged.
