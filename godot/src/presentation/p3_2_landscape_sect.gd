@@ -4970,6 +4970,10 @@ func _move_equipment_inventory_item_from_ui(picker: OptionButton) -> void:
     if picker == null or not is_instance_valid(picker) or bool(picker.get_meta("equipment_move_pending",false)):
         return
     picker.set_meta("equipment_move_pending",true)
+    var transfer_button := building_management_container.find_child("EquipmentInventoryMove",true,false) as Button
+    if transfer_button != null:
+        transfer_button.disabled = true
+        transfer_button.text = "Đang lưu giao dịch…"
     if not _runtime_ui_write_ready():
         building_management_feedback = "Runtime lưu đang bận; vật phẩm chưa được chuyển."
         _refresh_building_operation_content()

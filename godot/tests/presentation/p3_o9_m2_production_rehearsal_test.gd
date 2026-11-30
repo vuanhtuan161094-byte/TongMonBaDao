@@ -178,8 +178,16 @@ func _run() -> void:
     if inventory_detail == null or not inventory_detail.text.contains(str(crafted_item.get("price",0))):
         _fail("O9 Warehouse UI did not show the canonical listing price.")
         return
+    var equipment_events_before_listing := state.sect.equipment_event_count
     inventory_move.emit_signal("pressed")
     inventory_move.emit_signal("pressed")
+    if not inventory_move.disabled or inventory_move.text != "Đang lưu giao dịch…":
+        _fail("O9 duplicate inventory click was not visibly locked while Save was pending.")
+        return
+    await process_frame
+    if not await _wait_for_scene_save():
+        _fail("O9 listing did not finish its canonical Save barrier.")
+        return
     await process_frame
     crafted_item = state.sect.equipment_items.get(str(crafted_item_id),{})
     if (
@@ -187,6 +195,7 @@ func _run() -> void:
         or buyer.wallet != buyer_wallet_before
         or state.sect.treasury != treasury_before_purchase
         or state.sect.equipment_items.size() != item_count_before + 1
+        or state.sect.equipment_event_count != equipment_events_before_listing + 1
     ):
         _fail("O9 listing changed money or duplicated the forged item.")
         return
@@ -215,13 +224,19 @@ func _run() -> void:
     if inventory_move.disabled or inventory_move.text != "Thu hồi hàng chưa bán về Kho":
         _fail("O9 shop listing did not expose an unsold-item recall action.")
         return
+    var equipment_events_before_recall := state.sect.equipment_event_count
     inventory_move.emit_signal("pressed")
+    await process_frame
+    if not await _wait_for_scene_save():
+        _fail("O9 recall did not finish its canonical Save barrier.")
+        return
     await process_frame
     crafted_item = state.sect.equipment_items.get(str(crafted_item_id),{})
     if (
         StringName(crafted_item.get("location","")) != EquipmentSystem.LOCATION_STORAGE
         or str(crafted_item.get("owner_id","")) != ""
         or state.sect.equipment_items.size() != item_count_before + 1
+        or state.sect.equipment_event_count != equipment_events_before_recall + 1
         or buyer.wallet != buyer_wallet_before
         or state.sect.treasury != treasury_before_purchase
     ):
@@ -250,6 +265,10 @@ func _run() -> void:
         return
     equip_button.emit_signal("pressed")
     await process_frame
+    if not await _wait_for_scene_save():
+        _fail("O9 free warehouse issue did not finish its canonical Save barrier.")
+        return
+    await process_frame
     var equipped_item: Dictionary = state.sect.equipment_items.get(str(crafted_item_id),{})
     if (
         StringName(equipped_item.get("location","")) != EquipmentSystem.LOCATION_EQUIPPED
@@ -270,6 +289,10 @@ func _run() -> void:
         return
     slot_lock_button.emit_signal("pressed")
     await process_frame
+    if not await _wait_for_scene_save():
+        _fail("O9 equipment policy unlock did not finish its canonical Save barrier.")
+        return
+    await process_frame
     if bool(buyer.locked_equipment_slots.get(str(EquipmentSystem.SLOT_WEAPON),false)):
         _fail("O9 auto-policy action did not unlock the slot.")
         return
@@ -278,6 +301,10 @@ func _run() -> void:
         _fail("O9 unlocked slot did not expose its relock action.")
         return
     slot_lock_button.emit_signal("pressed")
+    await process_frame
+    if not await _wait_for_scene_save():
+        _fail("O9 equipment policy relock did not finish its canonical Save barrier.")
+        return
     await process_frame
     if not bool(buyer.locked_equipment_slots.get(str(EquipmentSystem.SLOT_WEAPON),false)):
         _fail("O9 player relock action failed.")
@@ -288,6 +315,10 @@ func _run() -> void:
         _fail("O9 equipped item did not expose unequip-to-storage.")
         return
     unequip_button.emit_signal("pressed")
+    await process_frame
+    if not await _wait_for_scene_save():
+        _fail("O9 unequip did not finish its canonical Save barrier.")
+        return
     await process_frame
     equipped_item = state.sect.equipment_items.get(str(crafted_item_id),{})
     if (
@@ -316,6 +347,10 @@ func _run() -> void:
         _fail("O9 canonical storage item did not expose a no-cost manual equip action.")
         return
     equip_button.emit_signal("pressed")
+    await process_frame
+    if not await _wait_for_scene_save():
+        _fail("O9 storage re-equip did not finish its canonical Save barrier.")
+        return
     await process_frame
     equipped_item = state.sect.equipment_items.get(str(crafted_item_id),{})
     if (
@@ -600,6 +635,10 @@ func _run() -> void:
         return
     use.emit_signal("pressed")
     await process_frame
+    if not await _wait_for_scene_save():
+        _fail("O9 pill use did not finish its canonical Save barrier.")
+        return
+    await process_frame
     if not is_equal_approx(target.hp, minf(target.max_hp, hp_before + NeedsSystem.HEALING_PILL_HP)):
         _fail("O9 Hồi Xuân Đan did not heal exactly +55 HP capped.")
         return
@@ -704,23 +743,20 @@ func _run() -> void:
         _fail("O9 read-only Warehouse projection mutated genuine herb inventory.")
         return
 
-    var final_tick := state.tick
-    var final_iron := warehouse.quantity(state, &"thanh_thiet")
-    var final_wood := warehouse.quantity(state, &"linh_moc")
-    var final_herb := warehouse.quantity(state, &"thanh_linh_thao")
-    var final_pill := warehouse.quantity(state, NeedsSystem.HEALING_PILL_ID)
-    var final_items := state.sect.equipment_items.size()
     var final_save: Dictionary = await ui.call("_save_runtime_async_barrier")
     if not bool(final_save.get("ok",false)):
         _fail("O9 canonical async SaveService barrier failed before final reload.")
         return
+    # Save may first settle real elapsed wall-clock time through the canonical
+    # runtime owner. Snapshot the values that were actually committed, not the
+    # pre-barrier state from before that time settlement.
     var final_expected := {
-        "tick":final_tick,
-        "thanh_thiet":final_iron,
-        "linh_moc":final_wood,
-        "thanh_linh_thao":final_herb,
-        "healing_pill":final_pill,
-        "equipment_items":final_items
+        "tick":state.tick,
+        "thanh_thiet":warehouse.quantity(state, &"thanh_thiet"),
+        "linh_moc":warehouse.quantity(state, &"linh_moc"),
+        "thanh_linh_thao":warehouse.quantity(state, &"thanh_linh_thao"),
+        "healing_pill":warehouse.quantity(state, NeedsSystem.HEALING_PILL_ID),
+        "equipment_items":state.sect.equipment_items.size()
     }
     _dispose_scene()
     await process_frame
@@ -879,7 +915,24 @@ func _press(node_name: String) -> bool:
         return _fail("O9 required button is disabled: %s" % node_name)
     button.emit_signal("pressed")
     await process_frame
+    if not await _wait_for_scene_save():
+        return _fail("O9 player action %s did not finish its canonical Save barrier." % node_name)
     return true
+
+func _wait_for_scene_save() -> bool:
+    var started := Time.get_ticks_msec()
+    while ui != null and bool(ui.get("runtime_poll_pending")):
+        if Time.get_ticks_msec()-started > 10000:
+            return false
+        await process_frame
+    var live := ui.get("runtime_session") as LiveGameRuntimeV2 if ui != null else null
+    if live == null or live.owner == null:
+        return false
+    if live.owner.saves.has_async_save_pending():
+        var saved: Dictionary = await live.wait_for_pending_save(self)
+        if not bool(saved.get("ok",false)):
+            return false
+    return not live.owner.saves.has_async_save_pending()
 
 func _open_scene() -> bool:
     var scene := load("res://scenes/p3/p3_2_landscape_sect.tscn") as PackedScene
