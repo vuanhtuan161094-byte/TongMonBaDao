@@ -2126,22 +2126,44 @@ func _refresh_v63_boss_panel() -> void:
     if not battle_running:
         if receipt.is_empty():
             b3_hunt_facts.text = "Chưa có kết quả Boss được lưu trong Save này."
+            b3_hunt_title.text = "BOSS · CHƯA CÓ KẾT QUẢ"
         else:
+            var boss_id := str(receipt.get("v63_boss_id",""))
+            var boss_definition := V63HumanSkillCombatSystem.boss_definition(boss_id) if not boss_id.is_empty() else {}
+            var boss_name := str(boss_definition.get("name_vi",boss_definition.get("name", "Boss"))).strip_edges()
+            if boss_name.is_empty():
+                boss_name = "Boss"
             var result_line := "Kết quả: %s." % outcome
             if outcome == "win":
+                b3_hunt_title.text = "%s · CHIẾN THẮNG" % boss_name.to_upper()
                 if claimed:
                     var detail := _format_v63_reward_items(reward_items)
-                    result_line += "\nChiến lợi phẩm đã vào Kho: %s" % (detail if not detail.is_empty() else "đã nhận theo biên nhận trước")
+                    result_line = "Chiến thắng đã được lưu.\n\nChiến lợi phẩm đã vào Kho:\n%s" % (
+                        detail if not detail.is_empty() else "đã nhận theo biên nhận trước")
                 elif not state.sect.p3_7_resources_enabled:
-                    result_line += "\nKho tài nguyên chưa mở nên chưa thể nhận chiến lợi phẩm."
+                    result_line = "Chiến thắng đã được lưu.\n\nKho tài nguyên chưa mở nên chưa thể nhận chiến lợi phẩm."
                 elif saved_session:
-                    result_line += "\nNhận chiến lợi phẩm vùng một lần để chuyển vật phẩm vào Kho."
+                    result_line = "Chiến thắng đã được lưu.\n\nNhận chiến lợi phẩm vùng một lần để chuyển vật phẩm vào Kho."
                 else:
-                    result_line += "\nKhông còn snapshot để nhận vật phẩm; biên nhận cần được kiểm tra."
+                    result_line = "Chiến thắng đã được lưu, nhưng snapshot nhận đồ không còn. Biên nhận cần được kiểm tra."
             else:
-                result_line += "\nThất bại hoặc rút lui không cấp chiến lợi phẩm chiến thắng."
-            b3_hunt_facts.text = "Boss đã kết thúc · %s\n%s" % [multicamp_encounter_id,result_line]
-    b3_hunt_title.text = "V6.5 BOSS · COMBAT V2"
+                b3_hunt_title.text = "%s · TRẬN ĐÃ KẾT THÚC" % boss_name.to_upper()
+                result_line = "Kết quả: %s.\n\nThất bại hoặc rút lui không cấp chiến lợi phẩm chiến thắng." % outcome
+            b3_hunt_facts.text = "%s\n\n%s" % [boss_name,result_line]
+        b3_hunt_arena.visible = false
+        b3_hunt_facts_panel.position = Vector2(174,82)
+        b3_hunt_facts_panel.size = Vector2(804,484)
+        b3_hunt_facts.position = Vector2(34,30)
+        b3_hunt_facts.size = Vector2(736,420)
+        b3_hunt_facts.add_theme_font_size_override("font_size",22)
+    else:
+        b3_hunt_title.text = "V6.5 BOSS · COMBAT V2"
+        b3_hunt_arena.visible = true
+        b3_hunt_facts_panel.position = Vector2(746,82)
+        b3_hunt_facts_panel.size = Vector2(382,484)
+        b3_hunt_facts.position = Vector2(16,14)
+        b3_hunt_facts.size = Vector2(350,452)
+        b3_hunt_facts.add_theme_font_size_override("font_size",15)
     b3_hunt_subtitle.visible = false
     b3_hunt_facts.visible = not battle_running
     b3_hunt_combat_view.visible = false

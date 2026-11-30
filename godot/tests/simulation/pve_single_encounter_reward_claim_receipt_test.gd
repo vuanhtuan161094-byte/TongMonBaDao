@@ -80,6 +80,7 @@ func _run() -> void:
 	var loaded_receipt: Dictionary = loaded.sect.v2_pve_settlement_receipts.get(ENCOUNTER_ID,{}) if loaded != null else {}
 	if not _check(loaded != null and loaded.sect.v2_pve_reward_claims.has(ENCOUNTER_ID)
 			and bool(loaded_receipt.get("reward_claimed",false))
+			and str(loaded_receipt.get("v63_boss_id","")) == BOSS_ID
 			and _same_items(loaded_receipt.get("items",{}),claimed["items"]),
 			"cold reload lost the exact Boss reward receipt; loaded=" + JSON.stringify(loaded_receipt)
 			+ " claimed=" + JSON.stringify(claimed.get("items",{}))

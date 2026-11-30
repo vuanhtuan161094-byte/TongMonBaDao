@@ -938,6 +938,9 @@ func _settle_terminal() -> Dictionary:
     var terminal_receipt := {
         "outcome":battle.outcome,"settled_tick":when,"members":members.duplicate(true)
     }
+    var boss_id := str(spawn_data.get("v63_boss_id",""))
+    if not boss_id.is_empty():
+        terminal_receipt["v63_boss_id"] = boss_id
     if mode == "multicamp":
         terminal_receipt["mode"] = mode
         terminal_receipt["camp_id"] = PveMultiCampPopulationV1.camp_id(camp_index)

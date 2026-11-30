@@ -278,7 +278,8 @@ func _run() -> void:
     var boss_result_id := "pve:v63_boss:recovery_fixture:7:99"
     state.sect.v2_pve_settlement_receipts[boss_result_id] = {
         "outcome":"win","settled_tick":state.tick,"reward_claimed":true,
-        "reward_claim_tick":state.tick,"items":{"linh_moc":3},"members":{}
+        "reward_claim_tick":state.tick,"items":{"linh_moc":3},"members":{},
+        "v63_boss_id":"tmb.boss.thiet_giap_son_vien"
     }
     state.sect.v2_pve_reward_claims[boss_result_id] = true
     var boss_result_save := SaveService.new().save_to_path(state,qa_path)
@@ -292,9 +293,13 @@ func _run() -> void:
     ui.set("multicamp_encounter_id","")
     ui.call("_refresh_v63_boss_panel")
     var result_facts := ui.get("b3_hunt_facts") as Label
-    if not _check(result_facts != null and result_facts.text.contains(boss_result_id)
+    var result_panel := ui.get("b3_hunt_facts_panel") as Control
+    var result_arena := ui.get("b3_hunt_arena") as Control
+    if not _check(result_facts != null and result_facts.text.contains("Thiết Giáp Sơn Viên")
             and result_facts.text.contains("Chiến lợi phẩm đã vào Kho")
-            and not boss_claim.visible,
+            and (ui.get("b3_hunt_title") as Label).text.contains("THIẾT GIÁP SƠN VIÊN")
+            and not boss_claim.visible and result_panel != null and result_panel.size.x >= 800.0
+            and result_arena != null and not result_arena.visible,
             "latest saved Boss settlement/result is not visible after cold reload: "
             + (result_facts.text if result_facts != null else "missing facts panel")):
         return
