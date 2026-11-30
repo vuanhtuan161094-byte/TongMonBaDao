@@ -95,7 +95,7 @@ func advance(delta: float) -> void:
     _clock += maxf(delta,0.0)
     for key in _cues.keys():
         var cue: Dictionary = _cues[key]
-        var hit_faded := bool(cue["hit"]) and _clock-float(cue["contact_at"]) > 0.42
+        var hit_faded := bool(cue["hit"]) and _clock-float(cue["contact_at"]) > 0.70
         var stale_released_miss := bool(cue["released"]) and not bool(cue["hit"]) \
             and _clock-float(cue["released_at"]) > 1.0
         var stale_windup := not bool(cue["released"]) \
@@ -121,11 +121,11 @@ func render_cues(positions: Dictionary,projection: Callable) -> Array[Dictionary
         var extent := 90.0
         if bool(cue["hit"]):
             var age := _clock-float(cue["contact_at"])
-            phase = 2 if age < 0.21 else 3
-            q = age/0.21 if phase == 2 else (age-0.21)/0.21
+            phase = 2 if age < 0.35 else 3
+            q = age/0.35 if phase == 2 else (age-0.35)/0.35
             at = destination
             angle = 0.0
-            extent = 134.0
+            extent = 154.0
         elif bool(cue["released"]):
             var flight_age := _clock-float(cue["released_at"])
             if flight_age >= 0.18:
