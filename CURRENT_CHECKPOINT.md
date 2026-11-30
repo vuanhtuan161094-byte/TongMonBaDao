@@ -1,5 +1,14 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — Dẫn Tiên candidate realm readability — 2026-11-30
+
+- Code commit `6758c341c2ad4e17f853b201c27575c4ffa6469d` is pushed fast-forward to PR #72 branch `integration/pve-p0-playable-ui-20261103`; PR remains open, not merged.
+- The real 1280×720 ART-05 capture on parent `ff9308ab` showed the candidate realm clipped inside a half-width identity badge. Dẫn Tiên now renders the canonical realm as a full-width, wrapping profile line while quality remains in its badge. Candidate data, filters, recruitment, costs and eligibility are unchanged.
+- Official Godot 4.7.2 local `b1_trifacility_ui_contract_test.gd`: **PASS** (`TRI01_B1_UI_CONTRACT_PASS`). The contract now verifies the complete `Phàm Nhân · Phàm Thân tầng 1` value is present with wrapping and no text truncation.
+- Exact-`6758c341` Actions [ART-05 #46338269657](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/46338269657), [VIS-01/02 #46338269723](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/46338269723), [P3 O2 #46338269606](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/46338269606), and canonical Pages #46338269626 were in progress when checkpointed. The fresh Godot runtime image has not yet been reviewed; the visual fix remains pending capture confirmation.
+- The earlier exact-`ff9308ab` E1 audit passed its scoped 12 checks, including 36 human branch simulation profiles and boss-spawn contract. The report labels normalized combat as **not live player acceptance**; it does not close PvE readiness or release gates.
+- Continue the next unfinished player-facing production and progression priority after inspecting exact-SHA captures. V6.3 stays OFF and PvE remains HOLD pending their existing criteria and approval. Full-game completion, final export, owner art approval and physical Windows/Android acceptance remain open.
+
 ## Latest checkpoint — facility overview readability — 2026-11-30
 
 - Code checkpoint `ff9308ab9d8147bd1b4456cbaf7d6bccb8f84791` is pushed on PR #72's existing branch; Draft/open, no merge.
