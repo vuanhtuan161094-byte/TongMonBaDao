@@ -105,8 +105,10 @@ func _run() -> void:
         "PvePartyPickerShade/PvePartyPicker/PvePartyPickerStart") as Button
     var boss := ui.get_node_or_null(
         "PvePartyPickerShade/PvePartyPicker/PvePartyPickerBossStart") as Button
+    var boss_claim := ui.get("b3_boss_claim_button") as Button
     if not _check(shade != null and shade.visible and start != null
-            and boss != null and ui.get("pve_party_selected_ids").is_empty(),
+            and boss != null and boss_claim != null and not boss_claim.visible
+            and ui.get("pve_party_selected_ids").is_empty(),
             "P0 picker must not force six players or auto-select all hunters"):
         return
     var picker_panel := ui.get_node_or_null("PvePartyPickerShade/PvePartyPicker") as Panel
@@ -269,6 +271,32 @@ func _run() -> void:
         return
     if not _check(FileAccess.file_exists(qa_path),
             "SaveService did not produce isolated persisted New Game"):
+        return
+
+    # A claimed Boss result remains readable after a new UI instance loses its
+    # in-memory encounter ID. Persist/reload through the canonical SaveService.
+    var boss_result_id := "pve:v63_boss:recovery_fixture:7:99"
+    state.sect.v2_pve_settlement_receipts[boss_result_id] = {
+        "outcome":"win","settled_tick":state.tick,"reward_claimed":true,
+        "reward_claim_tick":state.tick,"items":{"linh_moc":3},"members":{}
+    }
+    state.sect.v2_pve_reward_claims[boss_result_id] = true
+    var boss_result_save := SaveService.new().save_to_path(state,qa_path)
+    if not _check(boss_result_save == OK,"isolated Boss result Save failed"):
+        return
+    state = SaveService.new().load_from_path(qa_path)
+    if not _check(state != null,"isolated Boss result cold reload failed"):
+        return
+    ui.set("state",state)
+    ui.set("active_hunt_mode","v63_boss")
+    ui.set("multicamp_encounter_id","")
+    ui.call("_refresh_v63_boss_panel")
+    var result_facts := ui.get("b3_hunt_facts") as Label
+    if not _check(result_facts != null and result_facts.text.contains(boss_result_id)
+            and result_facts.text.contains("Chiến lợi phẩm đã vào Kho")
+            and not boss_claim.visible,
+            "latest saved Boss settlement/result is not visible after cold reload: "
+            + (result_facts.text if result_facts != null else "missing facts panel")):
         return
     print("PVE_P0_UI_PLAYER_ENTRY_PASS checks=%d" % checks)
     _cleanup()

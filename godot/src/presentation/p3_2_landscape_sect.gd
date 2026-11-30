@@ -257,6 +257,7 @@ var b3_hunt_auto_button: Button
 var b3_hunt_deploy_button: Button
 var b3_hunt_return_button: Button
 var b3_hunt_save_button: Button
+var b3_boss_claim_button: Button
 var p0_add_hunter_button: Button
 var p0_withdraw_hunter_button: Button
 var p0_close_map_button: Button
@@ -2103,38 +2104,138 @@ func _refresh_v63_boss_panel() -> void:
     _set_hunt_presentation_layout(false)
     var encounter := HuntingPveRunV2.active_single_encounter_id(state)
     var battle: MapBattleV2
-    var running := not encounter.is_empty()
-    if running:
+    var saved_session := not encounter.is_empty()
+    if saved_session:
         multicamp_encounter_id = encounter
         var restored := HuntingPveRunV2.resume_active(state,encounter,_current_v63_preview_overrides())
         if not bool(restored.get("ok",false)):
             b3_hunt_facts.visible = active_hunt_mode == "care"
             b3_hunt_facts.text = "Không thể khôi phục Boss đã lưu: %s" % str(restored.get("reason","save không hợp lệ"))
             v63_combat_hud.visible = false
+            b3_boss_claim_button.visible = false
             return
         var session: HuntingPveRunV2 = restored["session"]
         battle = session.battle
     else:
-        var receipt: Dictionary = state.sect.v2_pve_settlement_receipts.get(multicamp_encounter_id,{})
-        b3_hunt_facts.text = "Boss đã kết thúc · %s · kết quả %s · phần thưởng theo Settlement hiện có." % [
-            multicamp_encounter_id,str(receipt.get("outcome","đang chờ xác nhận"))]
+        multicamp_encounter_id = _latest_v63_boss_receipt_id()
+    var battle_running := battle != null and battle.active
+    var receipt: Dictionary = state.sect.v2_pve_settlement_receipts.get(multicamp_encounter_id,{})
+    var outcome := str(receipt.get("outcome","đang chờ xác nhận"))
+    var claimed := state.sect.v2_pve_reward_claims.has(multicamp_encounter_id)
+    var reward_items: Dictionary = receipt.get("items",{})
+    if not battle_running:
+        if receipt.is_empty():
+            b3_hunt_facts.text = "Chưa có kết quả Boss được lưu trong Save này."
+        else:
+            var result_line := "Kết quả: %s." % outcome
+            if outcome == "win":
+                if claimed:
+                    var detail := _format_v63_reward_items(reward_items)
+                    result_line += "\nChiến lợi phẩm đã vào Kho: %s" % (detail if not detail.is_empty() else "đã nhận theo biên nhận trước")
+                elif not state.sect.p3_7_resources_enabled:
+                    result_line += "\nKho tài nguyên chưa mở nên chưa thể nhận chiến lợi phẩm."
+                elif saved_session:
+                    result_line += "\nNhận chiến lợi phẩm vùng một lần để chuyển vật phẩm vào Kho."
+                else:
+                    result_line += "\nKhông còn snapshot để nhận vật phẩm; biên nhận cần được kiểm tra."
+            else:
+                result_line += "\nThất bại hoặc rút lui không cấp chiến lợi phẩm chiến thắng."
+            b3_hunt_facts.text = "Boss đã kết thúc · %s\n%s" % [multicamp_encounter_id,result_line]
     b3_hunt_title.text = "V6.5 BOSS · COMBAT V2"
     b3_hunt_subtitle.visible = false
-    b3_hunt_facts.visible = not running
+    b3_hunt_facts.visible = not battle_running
     b3_hunt_combat_view.visible = false
-    v63_combat_hud.visible = running
-    if running:
+    v63_combat_hud.visible = battle_running
+    if battle != null:
         var rows := _b3_hunt_visual_rows(battle)
         b3_hunt_arena.show_authority_snapshot(battle,rows,{},false)
-        v63_combat_hud.set_authority(
-            state,battle,not _current_v63_preview_overrides().is_empty())
-        b3_hunt_return_button.text = "Rời màn trận"
+        if battle_running:
+            v63_combat_hud.set_authority(
+                state,battle,not _current_v63_preview_overrides().is_empty())
     else:
         b3_hunt_arena.show_authority_snapshot(null,{})
+    if battle_running:
+        b3_hunt_return_button.text = "Rời màn trận"
+    else:
         b3_hunt_return_button.text = "Đóng kết quả"
     b3_hunt_auto_button.visible = false
     b3_hunt_deploy_button.visible = false
+    b3_boss_claim_button.visible = not battle_running and outcome == "win" and not claimed \
+        and state.sect.p3_7_resources_enabled and saved_session
+    b3_boss_claim_button.disabled = not _runtime_ui_write_ready()
+    b3_boss_claim_button.text = "Nhận chiến lợi phẩm"
     b3_hunt_save_button.disabled = runtime_session == null or runtime_session.owner == null or runtime_session.owner.runtime_write_blocked
+
+func _latest_v63_boss_receipt_id() -> String:
+    if state == null:
+        return ""
+    var best_id := ""
+    var best_tick := -1
+    var best_sequence := -1
+    for raw_id in state.sect.v2_pve_settlement_receipts.keys():
+        var encounter_id := str(raw_id)
+        if not encounter_id.begins_with("pve:v63_boss:"):
+            continue
+        var raw_receipt = state.sect.v2_pve_settlement_receipts[raw_id]
+        if not (raw_receipt is Dictionary):
+            continue
+        var receipt: Dictionary = raw_receipt
+        if not ["win","defeat","timeout_retreat"].has(str(receipt.get("outcome",""))):
+            continue
+        var parts := encounter_id.split(":",false)
+        var sequence := int(parts[parts.size()-1]) if parts.size() >= 5 else -1
+        var settled_tick := int(receipt.get("settled_tick",-1))
+        if settled_tick > best_tick or (settled_tick == best_tick and sequence > best_sequence):
+            best_id = encounter_id
+            best_tick = settled_tick
+            best_sequence = sequence
+    return best_id
+
+func _claim_v63_boss_rewards() -> void:
+    if not _runtime_ui_write_ready():
+        _set_b3_hunt_feedback("Chưa thể nhận: Runtime hoặc Save đang chờ phục hồi.")
+        return
+    var encounter := HuntingPveRunV2.active_single_encounter_id(state)
+    if encounter.is_empty() or encounter != multicamp_encounter_id:
+        _set_b3_hunt_feedback("Không còn snapshot Boss để xác nhận chiến lợi phẩm.")
+        _refresh_v63_boss_panel()
+        return
+    var restored := HuntingPveRunV2.resume_active(state,encounter,_current_v63_preview_overrides())
+    if not bool(restored.get("ok",false)):
+        _set_b3_hunt_feedback("Không khôi phục được biên nhận Boss: %s" % str(restored.get("reason","Save không hợp lệ")))
+        return
+    var session: HuntingPveRunV2 = restored["session"]
+    if session.battle.active or session.battle.outcome != "win":
+        _set_b3_hunt_feedback("Chỉ có thể nhận chiến lợi phẩm sau khi Boss đã thắng trận.")
+        _refresh_v63_boss_panel()
+        return
+    b3_boss_claim_button.disabled = true
+    b3_boss_claim_button.text = "Đang xác nhận…"
+    var claim := session.claim()
+    if not bool(claim.get("ok",false)):
+        _set_b3_hunt_feedback("Chưa nhận được chiến lợi phẩm: %s" % str(claim.get("reason","giao dịch bị từ chối")))
+        _refresh_v63_boss_panel()
+        return
+    var saved := await _save_runtime_async_barrier()
+    var reward_text := _format_v63_reward_items(claim.get("items",{}))
+    if bool(saved.get("ok",false)):
+        _set_b3_hunt_feedback("Đã lưu chiến lợi phẩm vào Kho: %s" % reward_text)
+    else:
+        _set_b3_hunt_feedback("Đã nhận trong phiên; Save cần thử lại: %s" % str(saved.get("reason",saved.get("error","unknown"))))
+    _refresh_all()
+    _refresh_v63_boss_panel()
+
+func _format_v63_reward_items(items: Dictionary) -> String:
+    var registry := ResourceRegistry.new()
+    var ids: Array = items.keys()
+    ids.sort()
+    var lines: Array[String] = []
+    for raw_id in ids:
+        var count := int(items[raw_id])
+        if count <= 0:
+            continue
+        lines.append("%s ×%d" % [registry.display_name(StringName(str(raw_id))),count])
+    return " · ".join(lines)
 
 
 func _open_pve_party_picker() -> void:
@@ -8864,6 +8965,19 @@ func _build_b3_hunt_panel() -> void:
     b3_hunt_save_button.pressed.connect(_save_b3_main_runtime)
     b3_hunt_panel.add_child(b3_hunt_save_button)
 
+    b3_boss_claim_button = Button.new()
+    b3_boss_claim_button.name = "V63BossClaimRewards"
+    b3_boss_claim_button.text = "Nhận chiến lợi phẩm"
+    b3_boss_claim_button.position = Vector2(746,580)
+    b3_boss_claim_button.size = Vector2(240,46)
+    b3_boss_claim_button.add_theme_font_size_override("font_size",14)
+    b3_boss_claim_button.add_theme_color_override("font_color",PAPER_LIGHT)
+    b3_boss_claim_button.add_theme_stylebox_override("normal",_style(JADE_DARK,PAPER_LIGHT,2,8))
+    b3_boss_claim_button.tooltip_text = "Chỉ nhận vật phẩm từ chiến thắng Combat V2 đã được lưu; mỗi trận nhận một lần."
+    b3_boss_claim_button.pressed.connect(_claim_v63_boss_rewards)
+    b3_boss_claim_button.visible = false
+    b3_hunt_panel.add_child(b3_boss_claim_button)
+
     var summary_hunt_button: Button = disciple_summary_panel.get_node_or_null("SummaryCampHunt")
     if summary_hunt_button != null:
         summary_hunt_button.text = "Vào Thanh Trúc Lâm · thế giới liên tục"
@@ -9668,6 +9782,8 @@ func _set_hunt_status(battle: MapBattleV2, camp_id: String, total_monsters: int,
 func _refresh_b3_hunt_panel() -> void:
     if b3_hunt_panel == null or not b3_hunt_panel.get_parent().visible or state == null:
         return
+    if b3_boss_claim_button != null:
+        b3_boss_claim_button.visible = false
     if active_hunt_mode == "v63_boss":
         _refresh_v63_boss_panel()
         return

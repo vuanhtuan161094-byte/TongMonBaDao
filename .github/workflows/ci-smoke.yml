@@ -27,9 +27,9 @@ jobs:
     timeout-minutes: 15
     env:
       GODOT_AUDIO_DRIVER: Dummy
-      XDG_DATA_HOME: ${{ runner.temp }}/godot-data
-      XDG_CONFIG_HOME: ${{ runner.temp }}/godot-config
-      XDG_CACHE_HOME: ${{ runner.temp }}/godot-cache
+      XDG_DATA_HOME: /tmp/tmb-godot-data
+      XDG_CONFIG_HOME: /tmp/tmb-godot-config
+      XDG_CACHE_HOME: /tmp/tmb-godot-cache
     steps:
       - uses: actions/checkout@v4
       - name: Install pinned Godot 4.7.2

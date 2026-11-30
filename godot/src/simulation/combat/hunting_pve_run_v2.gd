@@ -802,12 +802,15 @@ func claim() -> Dictionary:
     var result := HuntingMapV2.claim_reward(owner_state,spawn_data,battle,v63_preview_overrides)
     if bool(result.get("ok",false)):
         owner_state.sect.v2_pve_active_runs.erase(battle.encounter_id)
-        if mode == "multicamp" and owner_state.sect.v2_pve_settlement_receipts.has(battle.encounter_id):
+        if owner_state.sect.v2_pve_settlement_receipts.has(battle.encounter_id):
             var receipt: Dictionary = owner_state.sect.v2_pve_settlement_receipts[battle.encounter_id]
-            receipt["mode"] = mode
-            receipt["camp_id"] = PveMultiCampPopulationV1.camp_id(camp_index)
-            receipt["kills"] = _camp_kill_count()
             receipt["items"] = result.get("items",{}).duplicate(true)
+            receipt["reward_claimed"] = true
+            receipt["reward_claim_tick"] = owner_state.tick
+            if mode == "multicamp":
+                receipt["mode"] = mode
+                receipt["camp_id"] = PveMultiCampPopulationV1.camp_id(camp_index)
+                receipt["kills"] = _camp_kill_count()
     return result
 
 func snapshot() -> Dictionary:
