@@ -1838,6 +1838,7 @@ func _build_pve_party_picker() -> void:
     scroll.position = Vector2(24,124)
     scroll.size = Vector2(536,326)
     scroll.clip_contents = true
+    scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
     pve_party_picker_panel.add_child(scroll)
     # Two columns keep the full starting roster visible while retaining a
     # touch-friendly row height; larger rosters continue to scroll normally.
@@ -2540,10 +2541,10 @@ func _populate_pve_party_picker() -> void:
         var disciple: DiscipleState = state.disciples[id]
         var check := CheckBox.new()
         check.name = "PvePartyMember_"+str(id).validate_node_name()
-        check.text = "%s   ·   HP %.0f / %.0f" % [disciple.display_name,disciple.hp,disciple.max_hp]
-        check.custom_minimum_size = Vector2(424,44)
+        check.text = "%s   ·   HP %.0f/%.0f" % [disciple.display_name,disciple.hp,disciple.max_hp]
+        check.custom_minimum_size = Vector2(250,44)
         check.button_pressed = pve_party_selected_ids.has(id)
-        check.add_theme_font_size_override("font_size",14)
+        check.add_theme_font_size_override("font_size",13)
         # ART-05 skins the party-picker surface deep jade after this screen is
         # built. These rows are created later, so give every readable state the
         # same high-contrast light ink instead of the paper-panel dark INK.
