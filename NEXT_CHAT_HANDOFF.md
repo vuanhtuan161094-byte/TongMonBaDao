@@ -1,3 +1,10 @@
+## ACTIVE CHECKPOINT — protect paid injury treatment reservations — 2026-11-30
+
+- Code f45bd627531087cac4d5581cad41a2bb92d6c299 closes a real job-lock gap: active treatment blocks Chuyên tu, Rèn Thân slot reservation and training commit. The deep-profile buttons are disabled with remaining time, and direct action paths fail clearly without changing action, work assignment, currency, EXP or HP. Ordinary Injury without an active paid clinic remains trainable.
+- Godot 4.7.2 pve_care03_injury_clinic_ui_test.gd **PASS** after actual treatment start and cold Save reload; existing gp_02c1_injury_settlement_test.gd **PASS T01–T23**, including T18 compatibility. Reviewed 1280×720 active-clinic capture: godot/outputs/onegame_pve_runtime_20261130/clinic_reservation_guard_20261130/01_in_treatment_profile.png, SHA-256 7971e322794e93c5219f2a1647e8fefad20a93c914b3b2f89e29793372c8cc44. Virtual X11/Mesa only.
+- Parent remote SHA baa1fd8004acc89b9e406d461fd59d4dd1fa8ed3, exact-HEAD smoke #46479232470 **SUCCESS**. Verify branch HEAD, then push the coherent feature/test/evidence and checkpoint; inspect the single new smoke.
+- No balance, SaveService, combat/reward or release-gate logic changed. V6.3 **OFF**, public PvE **HOLD**. Continue the total-game mission.
+
 ## ACTIVE CHECKPOINT — explain injury recovery and clinic affordability — 2026-11-30
 
 - Code 908b81259e14f88f884681ff66b30b4febe9b091 clarifies the full disciple profile: free-recovery time, paid treatment cost in personal LT, current balance and shortfall. Disabled clinic tooltips now explain the exact state (low funds, clinic unavailable, recovery within 30 minutes, or appointment already running). Removed copy implying HP was already full. Injury and treatment authority are unchanged.

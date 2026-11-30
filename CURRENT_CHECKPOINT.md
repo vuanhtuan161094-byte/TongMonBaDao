@@ -1,5 +1,12 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — protect paid injury treatment reservations — 2026-11-30
+
+- A disciple with an active paid clinic appointment can no longer queue Chuyên tu, reserve Rèn Thân, or commit either training track until treatment finishes. Deep-profile training buttons are disabled and explain the remaining clinic time; direct UI commands also show a player-facing denial. The clinic reservation still allows training for an ordinary untreated Injury after its payment completes as designed.
+- Code commit f45bd627531087cac4d5581cad41a2bb92d6c299; Godot 4.7.2 pve_care03_injury_clinic_ui_test.gd **PASS** through the real 1,500-LT/30-minute appointment, canonical Save reload, blocked cultivation/body UI and backend requests, unchanged work slot/wallet/XP/HP. Existing gp_02c1_injury_settlement_test.gd **PASS T01–T23**, including T18 that ordinary Injury still permits legitimate training/production. Reviewed 1280×720 screenshot godot/outputs/onegame_pve_runtime_20261130/clinic_reservation_guard_20261130/01_in_treatment_profile.png (SHA-256 7971e322794e93c5219f2a1647e8fefad20a93c914b3b2f89e29793372c8cc44).
+- Remote PR #72 parent is baa1fd8004acc89b9e406d461fd59d4dd1fa8ed3; exact-HEAD Lean CI smoke #46479232470 **SUCCESS**. Push this source/test/evidence/checkpoint batch as a fast-forward and inspect its single next smoke.
+- This aligns all job commands with the existing clinic time reservation. No balance, SaveService, combat/reward, or gate rules changed. V6.3 **OFF**, public PvE **HOLD**. Continue whole-game production.
+
 ## Latest checkpoint — explain injury recovery and clinic affordability — 2026-11-30
 
 - The disciple profile now states the free-recovery time and the paid clinic's personal-Linh-Thạch cost, current balance and shortfall. Clinic tooltips distinguish low funds, unavailable service, recovery already within the 30-minute treatment window, and treatment already in progress. Removed the misleading “resurrection has full HP” copy; treatment still does not restore HP.
