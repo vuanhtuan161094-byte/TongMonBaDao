@@ -1,5 +1,11 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — reopen saved free-hunt results — 2026-11-30
+
+- PvE entry now opens the newest saved result across ordinary open-world hunts and Boss runs. The hunt path reads only a terminal `multicamp` receipt, validates its saved battle snapshot against encounter/outcome, and renders the actual ended run; it does not restart combat, mutate rewards or enable a gate. The result screen distinguishes win, defeat and return, and displays the saved kill count after load.
+- Exact code SHA `9a53f822214c36a72b1472ded43020a9b621fca9`. Godot 4.7.2 focused `pve_p0_ui_player_entry_test.gd` **PASS 100 headless checks / 102 X11 virtual-display checks**. The test creates a real isolated New Game hunt, returns the team, writes/loads its receipt through SaveService, and reopens the history view. Reviewed 1280×720 screenshots and report: `godot/outputs/onegame_pve_runtime_20261130/pve_saved_hunt_result_9a53f822/`.
+- X11 capture uses Mesa llvmpipe, not physical Windows/Android. Owner UI/art review remains pending. V6.3 Boss gate is OFF; public PvE remains HOLD. Combat V2, SaveService and reward authority are unchanged. This local batch is not yet pushed; remote PR HEAD was `63e21323beefe3e9f816c440149e3c64e17dfd49` at last fetch.
+
 ## Latest checkpoint — per-member PvE Boss readiness — 2026-11-30
 
 - Every eligible roster row now shows the selected Boss's catalogue floor and whether that disciple meets it. Tooltip values come from canonical Tu Vi/Luyện Thể progress. The selected-team total and per-row badge share `_pve_boss_member_readiness`; party eligibility, encounter, combat, Save and gate authority are unchanged.

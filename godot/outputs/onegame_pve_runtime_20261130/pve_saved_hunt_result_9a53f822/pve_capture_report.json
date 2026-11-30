@@ -1,0 +1,36 @@
+{
+  "code_sha": "9a53f822214c36a72b1472ded43020a9b621fca9",
+  "capture_kind": "actual_OneGame_scene_linux_x11_virtual_display",
+  "resolution": "1280x720",
+  "renderer": "Godot 4.7.2 GL Compatibility / Mesa llvmpipe",
+  "focused_test": "pve_p0_ui_player_entry_test.gd",
+  "focused_test_result": "PASS",
+  "focused_test_checks": 102,
+  "headless_focused_test_checks": 100,
+  "test_command": "godot4 --path godot -s res://tests/presentation/pve_p0_ui_player_entry_test.gd",
+  "journey": [
+    "New Game P0 world with real recruited disciples",
+    "manual return writes terminal timeout_retreat receipt through SaveService",
+    "receipt is loaded from the isolated Save with SaveService.load_from_path",
+    "player opens the latest ordinary-hunt result from PvE entry"
+  ],
+  "receipt_outcome": "timeout_retreat",
+  "receipt_is_from_actual_isolated_new_game_hunt": true,
+  "screenshots": [
+    {
+      "file": "00_pve_history_entry.png",
+      "sha256": "57ad3f6461f97fe2d94642246e0c456c144e338104453053f30560fbe08b8cc7"
+    },
+    {
+      "file": "01_saved_hunt_result.png",
+      "sha256": "dd2ae85e9e9b1407641609f0f2871e8d7d8dfd6351d2b651b826242a87517b17"
+    }
+  ],
+  "save_mutation_by_history_view": false,
+  "reward_or_combat_authority_changed": false,
+  "forced_damage": false,
+  "v63_boss_gate": "OFF",
+  "public_pve_release_gate": "HOLD",
+  "physical_windows_android_review": "PENDING",
+  "owner_visual_review": "PENDING"
+}
