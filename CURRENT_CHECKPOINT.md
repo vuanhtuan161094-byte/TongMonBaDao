@@ -1,5 +1,13 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — facility workforce action readability — 2026-11-30
+
+- Code commit `93fd8714` is pushed fast-forward on PR #72 branch `integration/pve-p0-playable-ui-20261103`; no merge. Only owned files in this batch: `p3_2_landscape_sect.gd`, `p3_4b_building_people_management_test.gd`, and `art05_real_gui_layout_test.gd`.
+- Reviewed the existing 1280×720 Godot forge actions capture. “Rút đội” and “Luyện khí” were clipped by 70px/76px controls while the row had room. Workforce, worksite, and profession buttons now reserve 96px/92px/112px so labels fit within the same facility pane; commands, eligibility, state and Save behavior are unchanged. ART-05 now includes Luyện Khí Đường in its authentic facility capture pass.
+- Official local Godot 4.7.2 `p3_4b_building_people_management_test.gd` **PASS** on the exact code tree, including full-label width and real Forge command controls. The same test now checks V2 Tu Luyện through its current Chuyên Tu action/policy path with no instant EXP, while keeping legacy P2 direct-command coverage. No source mechanics changed.
+- Exact-SHA ART-05 screenshot/layout review is pending on `93fd8714`. A local headless ART-05 attempt reached the missing imported V3 building texture assertion before the new Forge capture; it is not claimed as a pass. Physical Windows/Android and owner art acceptance remain pending. V6.3 stays OFF; PvE stays HOLD.
+- Continue from exact-SHA visual evidence and the next unfinished gameplay journey; the full game and final delivery remain incomplete.
+
 ## Latest checkpoint — Disciple profile release-status copy — 2026-11-30
 
 - Code commit `1071972219eac04daf20a3063e1b6db9fa02df47` is pushed fast-forward to PR #72 branch `integration/pve-p0-playable-ui-20261103`; PR remains open and unmerged.
