@@ -1,5 +1,12 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — defeated party recovery navigation — 2026-11-30
+
+- A terminal defeat now offers **“Kiểm tra thương thế”** and routes to the party member with the highest saved Injury level (battle HP breaks ties). It closes the result through the existing return path and opens the disciple profile; no HP/Injury is automatically changed and no combat/reward authority changed.
+- Code commit `94cb1e1acc6f43f9b091e7eca0862a63dddeb669`; exact-tree Godot 4.7.2 X11/Mesa `pve_p0_ui_player_entry_test.gd` **PASS 126 checks**, including deterministic most-injured selection and keeping timeout retreat on **“Đóng kết quả”**. This branch has no new defeat-state screenshot yet; the preceding withdrawal confirmation capture is not evidence of this state. Physical-device and owner visual approval remain pending.
+- Remote PR #72 parent `82407d55338561ded48fbcd226d47e262fd74116`; exact-HEAD Lean CI smoke #46473631059 **SUCCESS**. Push this code and checkpoint as one fast-forward, then inspect its single smoke. Lean CI remains one automatic workflow across 175; the prior work found no stale PR-branch run to cancel. Do not cancel other-branch work or acceptance evidence.
+- No SaveService, Combat V2, reward or gate authority changed. V6.3 **OFF**, public PvE **HOLD**. Whole-game completion remains open; continue implementation after checkpointing.
+
 ## Latest checkpoint — confirm one-member PvE withdrawal — 2026-11-30
 
 - “Rút 1 người” now opens a themed confirmation identifying the selected disciple and current battle HP. Cancel leaves both hunters in the live encounter; confirm calls the existing return command and Save barrier, leaving other hunters active. Stale HUD feedback clears when the dialog opens.

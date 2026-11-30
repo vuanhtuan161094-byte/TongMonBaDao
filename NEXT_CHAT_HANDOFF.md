@@ -1,3 +1,10 @@
+## ACTIVE CHECKPOINT — defeated party recovery navigation — 2026-11-30
+
+- Local code commit `94cb1e1acc6f43f9b091e7eca0862a63dddeb669` adds **“Kiểm tra thương thế”** for a defeated party. It selects the member with highest saved Injury (battle HP breaks ties), closes the terminal result, then opens that member's existing profile. This is presentation/navigation only: it does not heal or change HP/Injury, combat, rewards or SaveService.
+- Exact-tree Godot 4.7.2 X11/Mesa `pve_p0_ui_player_entry_test.gd` **PASS 126 checks**. The test covers recovery action selection and leaves timeout retreat at **“Đóng kết quả”**. No defeat-state capture exists for this batch; the prior withdrawal screenshot does not show it. Physical-device and owner visual approval pending.
+- Parent remote PR #72 SHA `82407d55338561ded48fbcd226d47e262fd74116`, smoke #46473631059 **SUCCESS**. Verify the branch HEAD before fast-forward push and inspect its one new smoke. Lean CI remains one auto workflow across 175; no PR-branch stale runs were available for safe cancellation.
+- Preserve V6.3 **OFF** and public PvE **HOLD**. Continue product implementation after checkpoint; the whole game is not complete.
+
 ## ACTIVE CHECKPOINT — confirm one-member PvE withdrawal — 2026-11-30
 
 - Code `c0106e986d12dce813c049662399b83ae67fac02` adds a themed “Rút 1 người” confirmation with the selected disciple's name and battle HP. Cancel preserves the live party; confirm delegates to the existing PveP0Commands and SaveService path, leaving the rest of the encounter active. Stale feedback clears behind the modal.
