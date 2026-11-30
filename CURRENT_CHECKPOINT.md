@@ -1,5 +1,12 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — protect whole-team PvE retreat — 2026-11-30
+
+- The live multicamp action now says **Rút tổ đội** and opens an explicit confirmation. The dialog distinguishes **Tiếp tục săn**, whole-team retreat, and the existing **Rút 1 người** flow. Cancel leaves the encounter active; confirmation still ends it through the existing settlement and canonical SaveService barrier. No combat, reward, SaveService or feature-gate authority changed.
+- Code commit `5524cae16db886e50b563d1e8b811e473e241577`; official Godot 4.7.2 X11/Mesa `pve_p0_ui_player_entry_test.gd` **PASS 115 checks**, including cancel, confirmation, terminal receipt, canonical save barrier and cold reload. Reviewed 1280×720 runtime capture: `godot/outputs/onegame_pve_runtime_20261130/whole_team_retreat_confirmation_20261130/whole_team_return_confirmation.png` (SHA-256 `677e988fbaf498526f334a99ceeacf500d1967f714d19bb05dfac222b77919c5`). Virtual Linux render only; owner visual and physical device review remain pending.
+- Parent remote HEAD is `5abf88a9d4995fcc0f951c3887f03f9777a68148`. Stage and push this code plus the short checkpoint as one fast-forward batch, then inspect its one automatic smoke. The Lean CI audit is already on branch: 175 workflow files, exactly one automatic smoke; PR branch currently has no queued or in-progress runs to cancel. No other-branch run or evidence was canceled. Web was not published.
+- V6.3 remains **OFF**, public PvE remains **HOLD**. Keep whole-game completion open and continue the next unfinished player journey after checkpointing.
+
 ## Latest checkpoint — touch-friendly PvE group selection — 2026-11-30
 
 - V6.3 remains **OFF**, public PvE remains **HOLD**. This is not owner UI approval or full-game acceptance. Continue with the next unfinished player journey.
