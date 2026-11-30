@@ -31,8 +31,13 @@
     "image_created": true,
     "file_exported": true,
     "asset_qc_pass": false,
-    "integrated_in_game": false,
-    "status": "ART_CANDIDATE / RUNTIME_QA_PENDING / OWNER_VISUAL_PENDING",
+    "asset_qc_note": "Godot import and exact-source runtime rendering passed; self-review sees clearer water texture at 1280x720, while the bank silhouette remains a regular ribbon candidate for later art polish.",
+    "integrated_in_game": true,
+    "status": "ART_CANDIDATE / ART_SELF_REVIEWED / OWNER_VISUAL_PENDING",
+    "source_sha": "4e2f97dc99a92a679bb7a8f76c44688cd1d5f730",
+    "runtime_capture": "outputs/onegame_pve_runtime_20261130/pve_stream_art_4e2f97dc/02_live_skill_cast.png",
+    "runtime_report": "outputs/onegame_pve_runtime_20261130/pve_stream_art_4e2f97dc/pve_capture_report.json",
+    "runtime_review": "Godot 4.7.2 1280x720 New Game at virtual max zoom 1.35. Six real disciples, saved Hỏa Cầu, 176 positive hit receipts, one receipt-matched contact cue; no forced damage or feature gate. Water remains distinct from the forest ground and HUD/actors stay readable.",
     "owner_approved": false
   }
 }

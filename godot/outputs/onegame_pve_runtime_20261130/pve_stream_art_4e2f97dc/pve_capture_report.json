@@ -1,0 +1,40 @@
+{
+  "camera_max_zoom": 1.35,
+  "camera_zoom": 1.35000002384186,
+  "capture_kind": "actual_OneGame_scene_virtual_display_max_native_zoom",
+  "captured_skill_cast": true,
+  "combat_command_selection_synced": true,
+  "forced_damage": false,
+  "forced_feature_gates": false,
+  "hunter_hit_receipts": 79,
+  "learned_skill": "hoa_cau",
+  "learned_skill_loadout": [
+    "hoa_cau"
+  ],
+  "learned_skill_saved": true,
+  "native_p2_vfx_contact_cue_observed": true,
+  "native_p2_vfx_contact_sequence_captured": true,
+  "native_p2_vfx_cue_observed": true,
+  "new_game": true,
+  "observed_positive_hit": true,
+  "observed_skill_cast": true,
+  "p2_vfx_contact_cues_seen": 1,
+  "p2_vfx_contact_sequence_frames": 24,
+  "p2_vfx_cues_seen": 1,
+  "p2_vfx_encounter": "pve:thanh_truc_lam:c01:31012026:0:0",
+  "p2_vfx_renderer_present": true,
+  "real_party_members": [
+    "candidate_0001",
+    "candidate_0002",
+    "lam_an",
+    "co_truong_phong",
+    "tran_mac",
+    "bach_nguyet"
+  ],
+  "simulated_wall_ticks": 15,
+  "skill_cast_capture_frame": "02_live_skill_cast.png",
+  "skill_cast_receipts": 1,
+  "skill_cast_target_present": true,
+  "source_sha": "4e2f97dc99a92a679bb7a8f76c44688cd1d5f730",
+  "unique_hit_receipts": 176
+}

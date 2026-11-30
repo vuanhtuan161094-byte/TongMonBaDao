@@ -1,10 +1,10 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
-## Latest checkpoint — PVE forest stream art candidate — 2026-11-30 (runtime capture pending)
+## Latest checkpoint — PVE forest stream art candidate — 2026-11-30
 
-- The active local batch replaces only the PvE stream's wide flat cyan stripe with generated painterly water texture on the existing stream ribbon. Source asset and provenance are `godot/art/onegame_world_r2/pve_stream_water_candidate.png` and `.json`; runtime rendering is wired in `godot/src/presentation/p3/sect_isometric_world_v1.gd`.
-- Godot 4.7.2 editor import passed and imported the new PNG. The 1280×720 New Game capture is still pending at this checkpoint; the texture remains `ART_CANDIDATE / RUNTIME_QA_PENDING / OWNER_VISUAL_PENDING` until the native screen is inspected.
-- Only presentation changes: stream centerline, bridges, navigation, collision, combat events, damage, rewards, Save, V6.3 and PvE gate authority are unchanged. Capture exact committed SHA, inspect texture tiling, width, character/readability at play scale, then record the result and continue product work.
+- Local commits `c5a88993` and `4e2f97dc` replace only the PvE stream's wide flat cyan stripe with generated painterly water texture and a narrower surface ribbon. Source/provenance are `godot/art/onegame_world_r2/pve_stream_water_candidate.png` and `.json`; rendering is in `godot/src/presentation/p3/sect_isometric_world_v1.gd`.
+- Godot 4.7.2 import and exact-source native New Game capture **PASS** on `4e2f97dc99a92a679bb7a8f76c44688cd1d5f730`: 1280×720, virtual zoom 1.35, six real disciples, saved Hỏa Cầu, 176 positive hit receipts, one receipt-matched VFX contact cue, no injected damage or gates. Screenshot/report are in `outputs/onegame_pve_runtime_20261130/pve_stream_art_4e2f97dc/`.
+- Runtime self-review sees a clearer turquoise water surface and readable actors/HUD. The bank silhouette is still a regular ribbon candidate for later polish. Status remains **ART_CANDIDATE / ART_SELF_REVIEWED / OWNER_VISUAL_PENDING**; no physical-device or owner approval. Stream path, bridges, navigation, collision, combat events, rewards, Save and feature gates are unchanged. These local commits and evidence still need one fast-forward push after fetching the remote.
 
 ## Latest checkpoint — Lean CI V2 and receipt-bound Hỏa Cầu sprites — 2026-11-30
 
