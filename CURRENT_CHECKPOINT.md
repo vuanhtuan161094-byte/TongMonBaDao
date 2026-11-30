@@ -1,5 +1,12 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — PvE renderer attach and actual New Game capture — 2026-11-30
+
+- Code `a2841344` starts the visible hunting world immediately after deploy's durable checkpoint, before the follow-up Save barrier catches up wall time. The PvE spell renderer now seeds only cast receipts that remain in Combat V2's pending queue on its first snapshot; old receipts in a resumed Save do not replay. No SaveService, combat authority, damage, feature gate, or reward behavior changed.
+- Godot 4.7.2 checks: focused P0 UI player-entry test **PASS 79 checks**; strict capture-script check **PASS**; a focused renderer smoke **PASS** for active-pending cast recovery and historical-receipt suppression. X11/Mesa actual OneGame capture at 1280×720, exact source SHA `a28413441f5dbcded85022ae1c4e4f213e105a47`: real six-member party, saved Hỏa Cầu, 15 simulated wall ticks, 149 unique hit receipts, 67 party hit receipts. V6.3 remained OFF and no damage/gate was forced.
+- The capture reports `native_p2_vfx_cue_observed=false`; this is not an art pass. Runtime video and screenshots are under `outputs/onegame_pve_runtime_20261130/`. I reviewed the actual 1280×720 frames and the 10-second X11-derived clip (30 fps encoding; not a runtime-FPS measurement). Virtual Linux only; no physical-device or owner visual approval.
+- Branch is two code commits ahead of the last remote HEAD `e5c4b798` (`02c9ea46`, `a2841344`). Push both together, then continue product work. Lean CI remains the one path-filtered automatic smoke. Whole-game completion remains open; keep V6.3 OFF and public PvE HOLD.
+
 ## Latest checkpoint — PvE skill readiness and school-screen polish — 2026-11-30
 
 - Code `2bc0ae79` consolidates the live legacy-skill/PvE support boundary in `CombatSkillSystem`, and the loadout builder, battle runner and player screen now read the same effect capability. The school screen separates seven effects used in ordinary hunting from two learnable effects that are not yet used there, and displays each skill's translated style, element, reach, cooldown and effect. It also wraps the branch-choice guidance inside its panel. Combat values, learning gates and Save behavior are unchanged.
