@@ -1,0 +1,38 @@
+{
+  "asset_id": "pve_forest_stream_water_candidate_v1",
+  "file": "pve_stream_water_candidate.png",
+  "sha256": "627f4a6c193e8c09cccf30962d58f70bf0a850eca4e6dde6760863625db5c680",
+  "dimensions": [1254, 1254],
+  "format": "PNG, 8-bit RGB, opaque",
+  "filesize_bytes": 2188128,
+  "provenance": {
+    "tool": "OpenAI image_gen",
+    "generated_file": "/workspace/generated_images/exec-8a14c070-2f6b-4872-aac6-97136e721f4d.png",
+    "created_at": "unknown",
+    "generation_requested_at": "2026-11-30T12:40:08Z",
+    "source_art": [
+      {
+        "file": "pve_forest_ground_candidate.png",
+        "sha256": "2d286b5d816760a243d633ef3490b56649fe1c43ce36ec6c5ea5c340114ab5e2",
+        "use": "palette and brushwork reference only"
+      }
+    ],
+    "prompt_version": 1,
+    "prompt": "A seamless square hand-painted game texture tile, overhead surface of a shallow forest stream for a refined East Asian cultivation fantasy game. Match the attached lush forest ground's painterly finish and subdued green palette. The full canvas is flowing clear jade-turquoise water with muted deep teal pools, layered translucent depth, fine irregular current streaks, small broken ripples and a few pale moss-green highlights. Natural brush texture and gentle variation, calm saturation so characters remain the focus. Flat top-down, evenly lit, fill edge-to-edge and tile seamlessly on all four edges. No bank, shoreline, rocks, plants, leaves, lily pads, bridge, object, perspective, border, vignette, lettering, geometric or neon shapes.",
+    "estimated_cost": "unknown; provider did not return a cost"
+  },
+  "integration": {
+    "scene": "OneGame PvE isometric world",
+    "use": "Textured visual surface clipped to the existing stream ribbon; the non-PvE sect map is unchanged.",
+    "navigation_or_collision_changed": false,
+    "bridge_cells_or_combat_changed": false
+  },
+  "review": {
+    "image_created": true,
+    "file_exported": true,
+    "asset_qc_pass": false,
+    "integrated_in_game": false,
+    "status": "ART_CANDIDATE / RUNTIME_QA_PENDING / OWNER_VISUAL_PENDING",
+    "owner_approved": false
+  }
+}

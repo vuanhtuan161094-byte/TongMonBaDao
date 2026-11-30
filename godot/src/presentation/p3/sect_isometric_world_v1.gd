@@ -10,6 +10,9 @@ const STARTER := Rect2i(72,72,48,48)
 const HALF_W := 25.0
 const HALF_H := 13.0
 const R2_GROUND: Texture2D = preload("res://art/onegame_world_r2/pve_forest_ground_candidate.png")
+const PVE_STREAM_WATER: Texture2D = preload("res://art/onegame_world_r2/pve_stream_water_candidate.png")
+const PVE_STREAM_HALF_WIDTH := 18.0
+const PVE_STREAM_TEXTURE_PERIOD := 240.0
 const MAP01_MEADOW: Texture2D = preload("res://art/onegame_world_r2/map01_meadow.svg")
 const MAP01_PAVING: Texture2D = preload("res://art/onegame_world_r2/map01_paving.svg")
 const SECT_FLAGSTONE: Texture2D = preload("res://art/onegame_world_r2/map01_sect_flagstone.svg")
@@ -2012,18 +2015,51 @@ func _draw_pve_stream() -> void:
         points.append(project(Vector2(pve_stream_center_x(float(y)),float(y))))
     if points.size() < 2:
         return
-    draw_polyline(points,Color(0.25,0.37,0.31,0.92),72.0,true)
-    draw_polyline(points,Color(0.63,0.63,0.44,0.96),61.0,true)
-    draw_polyline(points,Color(0.16,0.41,0.44,0.99),46.0,true)
-    draw_polyline(points,Color(0.31,0.63,0.62,0.85),29.0,true)
-    # Broken current highlights follow the real river instead of a single
-    # artificial bright centerline. Navigation and bridges are unchanged.
-    for i in range(1,points.size()-1,3):
+    # Narrow mossy banks frame a textured water surface instead of the former
+    # broad, flat cyan stripe. This remains a view layer over the same stream
+    # path; topology, bridge cells, collision and combat are unchanged.
+    draw_polyline(points,Color(0.19,0.31,0.26,0.82),58.0,true)
+    draw_polyline(points,Color(0.48,0.53,0.39,0.88),49.0,true)
+    draw_polyline(points,Color(0.13,0.34,0.34,0.94),41.0,true)
+
+    # Map one square of hand-painted water texture across an equal world-space
+    # repeat period. Averaged tangents keep the ribbon continuous around bends.
+    var previous_repeat := texture_repeat
+    texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+    var distance := 0.0
+    for i in range(points.size()-1):
+        var direction_start := (points[mini(i+1,points.size()-1)]-points[maxi(i-1,0)]).normalized()
+        var direction_end := (points[mini(i+2,points.size()-1)]-points[i]).normalized()
+        var normal_start := direction_start.orthogonal()
+        var normal_end := direction_end.orthogonal()
+        var p0: Vector2 = points[i]
+        var p1: Vector2 = points[i+1]
+        var next_distance := distance+p0.distance_to(p1)
+        var half_width := PVE_STREAM_HALF_WIDTH
+        var u0 := distance/PVE_STREAM_TEXTURE_PERIOD
+        var u1 := next_distance/PVE_STREAM_TEXTURE_PERIOD
+        var v0 := 0.5-half_width/PVE_STREAM_TEXTURE_PERIOD
+        var v1 := 0.5+half_width/PVE_STREAM_TEXTURE_PERIOD
+        draw_polygon(
+            PackedVector2Array([
+                p0+normal_start*half_width,p1+normal_end*half_width,
+                p1-normal_end*half_width,p0-normal_start*half_width
+            ]),
+            PackedColorArray([Color(0.88,0.97,0.91,0.94),Color(0.88,0.97,0.91,0.94),
+                Color(0.88,0.97,0.91,0.94),Color(0.88,0.97,0.91,0.94)]),
+            PackedVector2Array([Vector2(u0,v0),Vector2(u1,v0),Vector2(u1,v1),Vector2(u0,v1)]),
+            PVE_STREAM_WATER
+        )
+        distance = next_distance
+    texture_repeat = previous_repeat
+
+    # A few broken, low-contrast glints add scale without making one bright
+    # artificial centerline. They follow the same existing stream points.
+    for i in range(1,points.size()-1,4):
         var direction := (points[i+1]-points[i-1]).normalized()
         var normal := direction.orthogonal()
-        var p := points[i]+normal*float((i%5-2)*4)
-        draw_line(p-direction*8,p+direction*9,Color(0.78,0.90,0.82,0.48),1.7,true)
-        draw_line(p-direction*4+normal*6,p+direction*6+normal*6,Color(0.58,0.82,0.76,0.32),1.1,true)
+        var p := points[i]+normal*float((i%5-2)*3)
+        draw_line(p-direction*6,p+direction*7,Color(0.84,0.92,0.79,0.30),1.2,true)
 
 func selected_actor_ring_radius_screen(actor_id: String) -> float:
     if camera == null or pve_battle == null or not pve_selected_actor_ids.has(actor_id):
