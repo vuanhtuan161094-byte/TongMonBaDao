@@ -182,7 +182,8 @@ func setup(id: String, party: Array, monsters: Array, keep_encounter_open: bool 
             "range":1.65 if tier == "boss" else 1.50,
             "move_speed":1.9 if tier == "boss" else 2.2,
             "next_basic":0.0,"next_skill":3.5 if tier == "boss" else 4.0,"guard_until":-1.0,
-            "linked_disciple":null,"context_sources":[]
+            "linked_disciple":null,"context_sources":[],
+            "aggro_range":float(row.get("aggro_range",8.0))
         })
         var v63_monster_actor: Dictionary = entries[entries.size()-1]
         for field in ["v63_boss_id","v63_custom_boss_ai","v63_combat_enabled","v63_boss_phase","v63_skill_ready","v63_boss_counter_window","v63_boss_break_gauge","v63_boss_stagger_until","v63_combat_lineage"]:

@@ -9,6 +9,9 @@ extends RefCounted
 const MAX_HUNTERS := MapBattleV2.MAX_DISCIPLES
 const MAX_ACTIVE_MONSTERS := MapBattleV2.MAX_MONSTERS
 const HUNT_RADIUS := 18.0
+# Normal camp monsters respond to nearby hunters. The registered camp remains
+# ten strong, but distant slots should not dogpile a solo hunter on entry.
+const MONSTER_AGGRO_RANGE := 2.5
 const MAX_DORMANT_BYTES := 32768
 
 static func enabled(population: Dictionary) -> bool:
@@ -196,6 +199,11 @@ static func synchronize(session: HuntingPveRunV2) -> Dictionary:
         return {"ok":false,"reason":"p0_distributed_world_not_active"}
     if not enabled(session.camp_population):
         return {"ok":true,"changed":false,"activated":0,"deactivated":0}
+    # Canonicalize the local leash for active lives loaded from older P0 saves.
+    # The actor's HP, generation, position and reward identity remain intact.
+    for actor in session.battle.actors.values():
+        if str(actor.get("side","")) == "monster":
+            actor["aggro_range"] = MONSTER_AGGRO_RANGE
     var plan := desired_slots(session)
     if not bool(plan.get("ok",false)):
         return plan
@@ -249,6 +257,7 @@ static func synchronize(session: HuntingPveRunV2) -> Dictionary:
         if not loaded.is_empty():
             if not _validate_dormant_actor(session,slot_id,loaded):
                 return {"ok":false,"reason":"p0_corrupt_dormant_actor"}
+            loaded["aggro_range"] = MONSTER_AGGRO_RANGE
             var restored := session.battle.reactivate_world_monster(loaded)
             if not bool(restored.get("ok",false)):
                 return restored
@@ -280,6 +289,7 @@ static func synchronize(session: HuntingPveRunV2) -> Dictionary:
                 continue
             row["position"] = spawn_position
             row["home_position"] = position
+            row["aggro_range"] = MONSTER_AGGRO_RANGE
             var added := session.battle.add_continuous_monster(row)
             if not bool(added.get("ok",false)):
                 return {"ok":false,"reason":"p0_spawn_failed","detail":added.get("reason","unknown")}

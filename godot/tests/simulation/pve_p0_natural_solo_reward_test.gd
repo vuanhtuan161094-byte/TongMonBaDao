@@ -3,8 +3,9 @@ extends SceneTree
 # PVE-P0: genuine fresh LiveGameRuntime/P37Factory, one authentic B1 V2
 # recruit, actual Source A solo PvE actor, canonical HP0 domain kill events,
 # per-kill warehouse/XP receipts, unattended clock and cold Save/Reload.
-# Combat kills are triggered by the engine's test damage API; this is NOT
-# proof that a natural solo hunter survives ten monsters organically.
+# The opening combat sample is natural. The later ten HP0 events use the
+# engine's test damage API only to verify exact-once reward/save settlement;
+# this does not claim a solo hunter can clear the whole camp unaided.
 
 const SAVE_PREFIX := "user://qa_pve_p0_natural_solo_"
 const NOW := 1801000000
@@ -79,6 +80,26 @@ func _run() -> void:
     if not _ok(bool(options.get("ok",false)) and options.get("camp_positions",[]).size() == 20,
             "actual Source A world with 20 zones missing"):
         return
+    var party_cells: Dictionary = {}
+    for point in options["party_spawn_points"]:
+        var spawn: Vector2 = point
+        party_cells[Vector2i(floori(spawn.x),floori(spawn.y))] = true
+    var first_camp_center: Vector2 = options["camp_positions"][0]
+    var ring_min := INF
+    var ring_max := 0.0
+    for ordinal in range(PveOpenWorldTopologyV1.SLOTS_PER_CAMP):
+        var point: Vector2 = options["slot_positions"][PveMultiCampPopulationV1.slot_id(0,ordinal)]
+        var cell := Vector2i(floori(point.x),floori(point.y))
+        if not _ok(not party_cells.has(cell),
+                "C01 live monster spawn overlaps one of the genuine party entry cells"):
+            return
+        var distance: float = first_camp_center.distance_to(point)
+        ring_min = minf(ring_min,distance)
+        ring_max = maxf(ring_max,distance)
+    if not _ok(ring_min <= 0.71 and ring_max >= 5.5 and ring_max <= 7.0,
+            "C01 spawns need one local target and a separated outer ring; min=%.2f max=%.2f" % [
+            ring_min,ring_max]):
+        return
     var solo_formed := PveP0CommandsV1.build_members(state,[str(picked)])
     var duplicate_refused := PveP0CommandsV1.build_members(
         state,[str(picked),str(picked)])
@@ -98,6 +119,38 @@ func _run() -> void:
             and PveDistributedWorldV1.enabled(session.camp_population),
             "one authentic V2 hunter cannot enter real distributed Source A world: "+str(opened)):
         return
+    var initial_monster_aggro_matches := true
+    for actor in session.battle.actors.values():
+        if str(actor.get("side","")) == "monster" and not is_equal_approx(
+                float(actor.get("aggro_range",-1.0)),PveDistributedWorldV1.MONSTER_AGGRO_RANGE):
+            initial_monster_aggro_matches = false
+    if not _ok(initial_monster_aggro_matches,
+            "distributed camp actors did not use the local monster aggro rule"):
+        return
+    for _step in range(14):
+        var natural_step := session.advance(false)
+        if not _ok(bool(natural_step.get("ok",false)),
+                "natural solo opening stopped before 3.5 seconds: "+str(natural_step)):
+            return
+        if not session.battle.active:
+            break
+    var opening_attackers: Dictionary = {}
+    for event in session.battle.events:
+        if str(event.get("type","")) == "hit" \
+                and str(event.get("target","")) == str(picked) \
+                and str(event.get("attacker","")) != str(picked):
+            opening_attackers[str(event.get("attacker",""))] = true
+    var opening_hunter: Dictionary = session.battle.actors.get(str(picked),{})
+    if not _ok(session.battle.active and float(opening_hunter.get("hp",0.0)) > 0.0
+            and state.disciples[picked].injury_level == 0
+            and int(session.camp_population.get("world_total_kills",0)) == 0
+            and opening_attackers.size() <= 1,
+            "natural solo opening must keep the genuine hunter alive and avoid a full-camp dogpile"):
+        return
+    print("PVE_P0_NATURAL_OPENING_PASS "+JSON.stringify({
+        "combat_seconds":session.battle.now,"remaining_hp":opening_hunter.get("hp",0.0),
+        "monster_attackers":opening_attackers.size(),"camp_monsters":session.battle._count_alive("monster")
+    }))
     var before_xp: Dictionary = DiscipleRealmProgressV2.current(disciple)
     var before_warehouse: Dictionary = state.sect.warehouse_resources.duplicate(true)
     var monster_ids: Array[String] = []

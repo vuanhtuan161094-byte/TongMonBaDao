@@ -198,6 +198,8 @@ func begin_multicamp(owner: SimulationRuntimeOwnerV2, encounter_id: String,
         _rollback_uncommitted_begin()
         return {"ok":false,"reason":"camp_catalogue_spawn_failed"}
     if distributed:
+        for monster in monsters:
+            monster["aggro_range"] = PveDistributedWorldV1.MONSTER_AGGRO_RANGE
         for actor in party:
             actor["hunt_policy"] = "auto"
             actor["hunt_radius"] = PveDistributedWorldV1.HUNT_RADIUS

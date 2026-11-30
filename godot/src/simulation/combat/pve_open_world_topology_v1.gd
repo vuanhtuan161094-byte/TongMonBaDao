@@ -5,6 +5,7 @@ extends RefCounted
 # grid. Regions are spawn behavior zones over one map, never separate battles.
 const CAMP_COUNT := 20
 const SLOTS_PER_CAMP := 10
+const SLOT_RING_RADIUS := 6.0
 
 static func build(navigation: Dictionary, spawn_hint: Vector2 = Vector2(7.0,40.0)) -> Dictionary:
     var width := int(navigation.get("width",0))
@@ -52,35 +53,7 @@ static func build(navigation: Dictionary, spawn_hint: Vector2 = Vector2(7.0,40.0
     var camp_positions: Array[Vector2] = []
     for cell in ordered_centres:
         camp_positions.append(Vector2(cell)+Vector2(0.5,0.5))
-    var slot_positions: Dictionary = {}
-    var used_slots: Dictionary = {}
     var party_spawn_points: Array[Vector2] = []
-    for camp_index in range(CAMP_COUNT):
-        var center := camp_positions[camp_index]
-        var candidates: Array[Vector2i] = []
-        for cell in reachable:
-            var distance := Vector2(cell).distance_squared_to(center)
-            if distance <= 49.0:
-                candidates.append(cell)
-        candidates.sort_custom(func(a: Vector2i,b: Vector2i) -> bool:
-            var da := Vector2(a).distance_squared_to(center)
-            var db := Vector2(b).distance_squared_to(center)
-            if is_equal_approx(da,db):
-                return a.y*width+a.x < b.y*width+b.x
-            return da < db)
-        var ordinal := 0
-        for cell in candidates:
-            var key: int = cell.y*width+cell.x
-            if used_slots.has(key):
-                continue
-            used_slots[key] = true
-            var position := Vector2(cell)+Vector2(0.5,0.5)
-            slot_positions[PveMultiCampPopulationV1.slot_id(camp_index,ordinal)] = position
-            ordinal += 1
-            if ordinal == SLOTS_PER_CAMP:
-                break
-        if ordinal != SLOTS_PER_CAMP:
-            return {"ok":false,"reason":"jx_map_region_has_too_few_nearby_spawn_cells","camp":PveMultiCampPopulationV1.camp_id(camp_index)}
     # Spawn the six real actors in visible walkable slots around the camp.
     # At presentation scale a sub-cell offset made their JX sprites overlap.
     # Keep the team close enough to engage nearby monsters while reserving
@@ -100,6 +73,30 @@ static func build(navigation: Dictionary, spawn_hint: Vector2 = Vector2(7.0,40.0
             return {"ok":false,"reason":"jx_map_has_too_few_nearby_party_spawn_cells"}
         party_cells.append(selected_cell)
         party_spawn_points.append(Vector2(selected_cell)+Vector2(0.5,0.5))
+    var reserved_party_cells: Dictionary = {}
+    for cell in party_cells:
+        reserved_party_cells[cell.y*width+cell.x] = true
+    var slot_positions: Dictionary = {}
+    var used_slots: Dictionary = {}
+    for camp_index in range(CAMP_COUNT):
+        var center := camp_positions[camp_index]
+        var candidates: Array[Vector2i] = []
+        for cell in reachable:
+            if Vector2(cell).distance_squared_to(center) <= 49.0:
+                candidates.append(cell)
+        var slot_targets: Array[Vector2] = [center]
+        for ring_index in range(SLOTS_PER_CAMP-1):
+            var angle := TAU*float(ring_index)/float(SLOTS_PER_CAMP-1)
+            slot_targets.append(center+Vector2(cos(angle),sin(angle))*SLOT_RING_RADIUS)
+        for ordinal in range(SLOTS_PER_CAMP):
+            var excluded := reserved_party_cells if camp_index == 0 else {}
+            var cell := _nearest_slot_cell(candidates,slot_targets[ordinal],used_slots,
+                excluded,width)
+            if cell.x < 0:
+                return {"ok":false,"reason":"jx_map_region_has_too_few_nearby_spawn_cells","camp":PveMultiCampPopulationV1.camp_id(camp_index)}
+            var key: int = cell.y*width+cell.x
+            used_slots[key] = true
+            slot_positions[PveMultiCampPopulationV1.slot_id(camp_index,ordinal)] = Vector2(cell)+Vector2(0.5,0.5)
     return {"ok":true,"bounds":Rect2(Vector2.ZERO,Vector2(width,height)),
         "navigation":navigation.duplicate(true),"camp_positions":camp_positions,
         "slot_positions":slot_positions,"party_spawn_points":party_spawn_points,
@@ -184,6 +181,21 @@ static func _nearest_spaced_party_cell(reachable: Array, desired: Vector2i,
         if not spaced:
             continue
         var distance := candidate_position.distance_squared_to(desired_position)
+        if distance < best_distance or (is_equal_approx(distance,best_distance)
+                and candidate.y*100000+candidate.x < best_cell.y*100000+best_cell.x):
+            best_cell = candidate
+            best_distance = distance
+    return best_cell
+
+static func _nearest_slot_cell(candidates: Array[Vector2i], target: Vector2,
+        excluded: Dictionary, reserved: Dictionary, width: int) -> Vector2i:
+    var best_cell := Vector2i(-1,-1)
+    var best_distance := INF
+    for candidate in candidates:
+        var key := candidate.y*width+candidate.x
+        if excluded.has(key) or reserved.has(key):
+            continue
+        var distance := Vector2(candidate).distance_squared_to(target)
         if distance < best_distance or (is_equal_approx(distance,best_distance)
                 and candidate.y*100000+candidate.x < best_cell.y*100000+best_cell.x):
             best_cell = candidate
