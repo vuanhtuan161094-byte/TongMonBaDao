@@ -11292,11 +11292,12 @@ func _v63_technique_tab_text(snapshot: Dictionary) -> String:
             continue
         var definition_row := V63LearningSystem.definition(StringName(technique_id))
         var knowledge: Dictionary = known.get(technique_id,{})
+        var technique_name := str(definition_row.get("name","Bí kíp chưa xác định"))
         var mastery_xp := float(knowledge.get("mastery_xp",0.0))
         var mastery_stage := int(knowledge.get("mastery_stage",V63LearningSystem.mastery_stage_for_xp(mastery_xp)))
         lines.append("• %s: %s · Tầng tinh thông %d · XP %.0f" % [
             slot_label,
-            str(definition_row.get("name",technique_id)),
+            technique_name,
             mastery_stage,
             mastery_xp
         ])
@@ -11306,27 +11307,27 @@ func _v63_technique_tab_text(snapshot: Dictionary) -> String:
         var job: Dictionary = study.get("job",{})
         var technique_id := StringName(job.get("technique_id",""))
         var study_definition := V63LearningSystem.definition(technique_id)
-        study_text = "%s · %.0f%% · còn %d tick" % [
-            str(study_definition.get("name",str(technique_id))),
+        study_text = "%s · %.0f%% · còn %d nhịp" % [
+            str(study_definition.get("name","Bí kíp chưa xác định")),
             float(study.get("progress",0.0))*100.0,
             int(study.get("remaining_ticks",0))
         ]
     if known.is_empty():
-        lines.append("• Chưa có công pháp V6.3 được lưu")
+        lines.append("• Chưa có công pháp nâng cao được lưu")
     return (
         "Bí kíp đã lưu: %d · Kỹ năng đã biết: %d\n%s\n\n"
         + "Nghiên cứu: %s\n"
-        + "Gate Tàng Kinh Các: %s · Học: %s · Nhân kỹ năng: %s · Thần kỹ năng: %s\n\n"
-        + "Dữ liệu và tinh thông được đọc từ hồ sơ đã lưu. Profile không tự học, trang bị hay cộng hiệu ứng."
+        + "Tàng Kinh Các: %s · Học công pháp: %s · Kỹ năng Nhân giai: %s · Kỹ năng Thần giai: %s\n\n"
+        + "Tiến trình này được lưu cùng hồ sơ đệ tử."
     ) % [
         archived_codices.size(),
         known.size(),
         "\n".join(lines),
         study_text,
-        "ON" if bool(gates.get("sect_codex",false)) else "OFF",
-        "ON" if bool(gates.get("technique_learning",false)) else "OFF",
-        "ON" if bool(gates.get("human_skill_combat",false)) else "OFF",
-        "ON" if bool(gates.get("divine_skill_combat",false)) else "OFF"
+        "Đã mở" if bool(gates.get("sect_codex",false)) else "Chưa khả dụng",
+        "Đã mở" if bool(gates.get("technique_learning",false)) else "Chưa khả dụng",
+        "Đã mở" if bool(gates.get("human_skill_combat",false)) else "Chưa khả dụng",
+        "Đã mở" if bool(gates.get("divine_skill_combat",false)) else "Chưa khả dụng"
     ]
 
 

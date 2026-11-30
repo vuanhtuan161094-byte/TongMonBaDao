@@ -108,6 +108,39 @@ func _run() -> void:
         dan.free()
     game.call("_open_disciple_deep_screen",disciple_id)
     await process_frame
+    var actual_snapshot := DisciplePresentationSnapshotV2.build(state,disciple)
+    var technique_copy := str(game.call("_v63_technique_tab_text",actual_snapshot))
+    if technique_copy.contains("Gate ") or technique_copy.contains(": ON") \
+            or technique_copy.contains(": OFF") or technique_copy.contains("Profile") \
+            or technique_copy.contains("tick") or technique_copy.contains("V6.3") \
+            or not technique_copy.contains("Tàng Kinh Các: Chưa khả dụng") \
+            or not technique_copy.contains("Học công pháp: Chưa khả dụng") \
+            or not technique_copy.contains("Kỹ năng Nhân giai: Chưa khả dụng") \
+            or not technique_copy.contains("Kỹ năng Thần giai: Chưa khả dụng"):
+        _fail("disciple profile exposed internal release flags instead of player status: "+technique_copy)
+        return
+    var enabled_snapshot: Dictionary = actual_snapshot.duplicate(true)
+    var enabled_gates: Dictionary = enabled_snapshot["v63"]["feature_gates"]
+    for gate in ["sect_codex","technique_learning","human_skill_combat","divine_skill_combat"]:
+        enabled_gates[gate] = true
+    var enabled_copy := str(game.call("_v63_technique_tab_text",enabled_snapshot))
+    if not enabled_copy.contains("Tàng Kinh Các: Đã mở") \
+            or not enabled_copy.contains("Học công pháp: Đã mở") \
+            or not enabled_copy.contains("Kỹ năng Nhân giai: Đã mở") \
+            or not enabled_copy.contains("Kỹ năng Thần giai: Đã mở"):
+        _fail("enabled feature state did not render as player-facing status: "+enabled_copy)
+        return
+    var techniques := V63LearningSystem.techniques()
+    if techniques.is_empty():
+        _fail("player-facing learning summary has no authored technique for active-study copy")
+        return
+    var learning_snapshot: Dictionary = actual_snapshot.duplicate(true)
+    learning_snapshot["v63"]["study"] = {"active":true,"progress":0.5,"remaining_ticks":2,
+        "job":{"technique_id":str(techniques[0].get("id",""))}}
+    var learning_copy := str(game.call("_v63_technique_tab_text",learning_snapshot))
+    if not learning_copy.contains("còn 2 nhịp") or learning_copy.contains("tick"):
+        _fail("active study progress leaked a simulation tick label: "+learning_copy)
+        return
     var button := game.find_child("DeepSchoolSkillsButton",true,false) as Button
     if button == null:
         _fail("school selection missing in real profile")
