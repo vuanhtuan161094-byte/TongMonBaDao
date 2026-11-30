@@ -5702,9 +5702,14 @@ func _build_forge_craft_controls() -> void:
         craft.text = "Luyện vào kho"
         craft.custom_minimum_size = Vector2(128, 34)
         craft.add_theme_font_size_override("font_size", 10)
-        craft.disabled = not equipment_system.can_craft(state, recipe_id)
-        if craft.disabled:
+        var runtime_can_write := runtime_ready and runtime_session != null \
+            and runtime_session.owner != null and not runtime_session.owner.runtime_write_blocked
+        var materials_ready := equipment_system.can_craft(state, recipe_id)
+        craft.disabled = not runtime_can_write or not materials_ready
+        if not materials_ready:
             craft.tooltip_text = _recipe_material_status(recipe_id)
+        elif not runtime_can_write:
+            craft.tooltip_text = "Lưu trò chơi chưa sẵn sàng; chưa thể luyện chế."
         craft.pressed.connect(Callable(self, "_craft_from_building").bind(recipe_id))
         top.add_child(craft)
 
@@ -5763,6 +5768,11 @@ func _expand_lodging_from_building() -> void:
     _refresh_building_operation_content()
 
 func _craft_from_building(recipe_id: StringName) -> void:
+    if not runtime_ready or runtime_session == null or runtime_session.owner == null \
+            or runtime_session.owner.runtime_write_blocked:
+        building_management_feedback = "Save trò chơi chưa sẵn sàng; chưa tiêu nguyên liệu và chưa luyện chế."
+        _refresh_building_operation_content()
+        return
     var item := equipment_system.craft(state, recipe_id, false)
     if item.is_empty():
         building_management_feedback = "Không đủ nguyên liệu: %s" % _recipe_material_status(recipe_id)
@@ -5771,6 +5781,11 @@ func _craft_from_building(recipe_id: StringName) -> void:
             str(item.get("name", recipe_id)),
             equipment_system.quality_name(StringName(item.get("quality", "pham")))
         ]
+        var saved: Dictionary = runtime_session.save()
+        if bool(saved.get("ok",false)):
+            building_management_feedback += " Đã lưu mẻ rèn và vật liệu."
+        else:
+            building_management_feedback += " Save chưa xác nhận; thao tác ghi mới đang khóa để thử lưu lại."
     _refresh_building_operation_content()
 
 func _filter_building_workers(query: String) -> void:

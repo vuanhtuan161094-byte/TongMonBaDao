@@ -1,5 +1,6 @@
 extends SceneTree
 
+const SAVE_PATH := "user://p3_4c_building_actions.json"
 var ui: Control
 var state: SimulationState
 
@@ -7,6 +8,8 @@ func _init() -> void:
     call_deferred("_run")
 
 func _run() -> void:
+    _cleanup_save()
+    ProjectSettings.set_setting("runtime/live_save_path",SAVE_PATH)
     var packed_scene := load("res://scenes/p3/p3_2_landscape_sect.tscn") as PackedScene
     if packed_scene == null:
         _fail("P3.4C could not load live map scene.")
@@ -45,13 +48,14 @@ func _run() -> void:
     if not missing_ok:
         return
 
-    var warehouse_ok: bool = await _verify_warehouse_baseline_read_only()
+    var warehouse_ok: bool = await _verify_warehouse_current_controls()
     if not warehouse_ok:
         return
 
     print("P3.4C BUILDING SYSTEM ACTIONS TEST PASS")
     ui.queue_free()
     await process_frame
+    _cleanup_save()
     quit(0)
 
 func _verify_main_hall_policies() -> bool:
@@ -136,11 +140,21 @@ func _verify_real_forge_craft() -> bool:
     var recipe_id := &"thanh_thiet_kiem"
     var recipe := EquipmentSystem.new().recipe(recipe_id)
     var materials: Dictionary = recipe.get("materials", {})
+    var warehouse := WarehouseSystem.new()
+    var stock_before: Dictionary = {}
 
     for material_id in EquipmentSystem.MATERIAL_NAMES.keys():
         state.sect.forge_materials[str(material_id)] = 0
+        if state.sect.p3_7_resources_enabled:
+            stock_before[str(material_id)] = warehouse.quantity(state,StringName(material_id))
+            if not warehouse.set_rule(state,StringName(material_id),0,false):
+                return _fail("P3.4C could not clear a test-only Warehouse material lock.")
     for raw_id in materials.keys():
-        state.sect.forge_materials[str(raw_id)] = int(materials[raw_id])
+        if state.sect.p3_7_resources_enabled:
+            if not warehouse.add(state,StringName(raw_id),int(materials[raw_id])):
+                return _fail("P3.4C could not provision the isolated canonical Warehouse recipe inputs.")
+        else:
+            state.sect.forge_materials[str(raw_id)] = int(materials[raw_id])
 
     state.sect.forge_support_points = 1
     var before_items := state.sect.equipment_items.size()
@@ -157,7 +171,10 @@ func _verify_real_forge_craft() -> bool:
         return _fail("Forge craft did not consume the real support point.")
 
     for raw_id in materials.keys():
-        if int(state.sect.forge_materials.get(str(raw_id), -1)) != 0:
+        if state.sect.p3_7_resources_enabled:
+            if warehouse.quantity(state,StringName(raw_id)) != int(stock_before.get(str(raw_id),0)):
+                return _fail("Forge craft did not consume exact canonical Warehouse material %s." % str(raw_id))
+        elif int(state.sect.forge_materials.get(str(raw_id), -1)) != 0:
             return _fail("Forge craft did not consume recipe material %s." % str(raw_id))
 
     var item_id := "equip_%06d" % state.sect.equipment_forge_index
@@ -167,12 +184,31 @@ func _verify_real_forge_craft() -> bool:
     if StringName(item.get("location", "")) != EquipmentSystem.LOCATION_STORAGE:
         return _fail("P3.4C manual craft must place the real item in storage.")
 
+    var runtime := ui.get("runtime_session") as LiveGameRuntimeV2
+    if runtime == null:
+        return _fail("P3.4C live runtime missing after Forge craft.")
+    var durable := SaveService.new().load_from_path(runtime.save_path)
+    if durable == null or not durable.sect.equipment_items.has(item_id):
+        return _fail("P3.4C Forge craft was not durably saved through the live runtime.")
+    if durable.sect.equipment_forge_index != before_index+1 or durable.sect.forge_support_points != 0:
+        return _fail("P3.4C Save lost the forge index or support-point debit.")
+    for raw_id in materials.keys():
+        if durable.sect.p3_7_resources_enabled:
+            if warehouse.quantity(durable,StringName(raw_id)) != int(stock_before.get(str(raw_id),0)):
+                return _fail("P3.4C Save did not preserve exact Warehouse material debit %s." % str(raw_id))
+        elif int(durable.sect.forge_materials.get(str(raw_id),-1)) != 0:
+            return _fail("P3.4C Save restored consumed legacy forge material %s." % str(raw_id))
+
     return true
 
 func _verify_missing_material_failure() -> bool:
     var recipe_id := &"hoa_van_ngoc"
     for material_id in EquipmentSystem.MATERIAL_NAMES.keys():
         state.sect.forge_materials[str(material_id)] = 0
+        if state.sect.p3_7_resources_enabled:
+            var warehouse := WarehouseSystem.new()
+            if not warehouse.set_rule(state,StringName(material_id),0,true):
+                return _fail("P3.4C could not lock stock for the no-material fixture.")
 
     var before_items := state.sect.equipment_items.size()
     var before_index := state.sect.equipment_forge_index
@@ -190,19 +226,32 @@ func _verify_missing_material_failure() -> bool:
 
     return true
 
-func _verify_warehouse_baseline_read_only() -> bool:
+func _verify_warehouse_current_controls() -> bool:
     ui.call("_open_building", SectMapPresentation.DEST_WAREHOUSE)
     await process_frame
     var controls := ui.get("building_management_container") as VBoxContainer
     if controls == null:
         return _fail("Warehouse building-management container is missing.")
-    if controls.get_child_count() != 0:
-        return _fail("P3.4C baseline unexpectedly added warehouse mutation controls.")
+    if controls.find_child("ECO02MarketQuota",true,false) == null \
+            or controls.find_child("ECO06MarketSummary",true,false) == null:
+        return _fail("Warehouse is missing real market capacity and receipt controls.")
+    if not str(ui.call("_warehouse_operation_text")).contains("NGUYÊN LIỆU"):
+        return _fail("Warehouse did not show its canonical resource projection.")
+    if not state.sect.equipment_items.is_empty() \
+            and controls.find_child("EquipmentInventoryItemPicker",true,false) == null:
+        return _fail("Warehouse cannot inspect the genuine crafted equipment item.")
     return true
 
 func _fail(message: String) -> bool:
     push_error(message)
     if ui != null:
         ui.queue_free()
+    _cleanup_save()
     quit(1)
     return false
+
+func _cleanup_save() -> void:
+    for suffix in ["",".tmp",".bak"]:
+        var path := ProjectSettings.globalize_path(SAVE_PATH+suffix)
+        if FileAccess.file_exists(path):
+            DirAccess.remove_absolute(path)
