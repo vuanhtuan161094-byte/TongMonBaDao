@@ -1,0 +1,33 @@
+{
+  "code_sha": "91c2d2b4c5af5e830d0ba684fa3d9e865d3bca6b",
+  "capture_kind": "saved_pve_history_pagination_ui_review",
+  "resolution": "1280x720",
+  "engine": "Godot 4.7.2.stable.official.ed1daf0bf",
+  "renderer": "X11 virtual display; Mesa llvmpipe OpenGL 4.5 Compatibility",
+  "focused_test": "res://tests/presentation/pve_p0_ui_player_entry_test.gd",
+  "focused_test_result": "PASS",
+  "focused_test_checks": 113,
+  "journey": "Fresh New Game -> real P0 free hunt -> terminal receipt -> SaveService cold reload -> browse history -> open saved result in view-only mode.",
+  "history_contract": "All valid terminal Boss and multicamp receipts remain accessible in newest-first pages of eight; previous and next controls are bounded at the first and last page.",
+  "pagination_qa_fixture": "Eight temporary copies of the authentic in-memory receipt exercised page overflow; the fixture was never saved or opened as combat and the original receipt dictionary was restored before the view-only result check.",
+  "history_view_mutated_save": false,
+  "combat_or_reward_authority_changed": false,
+  "screenshots": [
+    {
+      "file": "00_pve_party_entry.png",
+      "sha256": "07244f95e33825f0b62f8a07ca84a6d73efbca0b8640771631255223f17b46c6"
+    },
+    {
+      "file": "01_pve_saved_history.png",
+      "sha256": "8d2e914a85c3e5ffa3e62556e97db7599e83117772da25ccbcc5ca0640bd4fed"
+    },
+    {
+      "file": "02_pve_history_result.png",
+      "sha256": "eedf95f4542b28585eea09613a12b340c66069b807ac6628edfcb6784c648bac"
+    }
+  ],
+  "owner_visual_review": "PENDING",
+  "physical_windows_android_qa": "PENDING",
+  "v63_boss_gate": "OFF",
+  "public_pve_gate": "HOLD"
+}
