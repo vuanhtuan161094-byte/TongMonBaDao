@@ -20,7 +20,8 @@ func _run() -> void:
         SectMapPresentation.DEST_LINH_FOREST,
         SectMapPresentation.DEST_SPIRIT_FIELD,
         SectMapPresentation.DEST_WAREHOUSE,
-        SectMapPresentation.DEST_ALCHEMY_HALL
+        SectMapPresentation.DEST_ALCHEMY_HALL,
+        SectMapPresentation.DEST_FORGE
     ]:
         game.call("_open_building",destination)
         for i in range(3):

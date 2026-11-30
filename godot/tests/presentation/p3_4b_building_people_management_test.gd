@@ -97,6 +97,12 @@ func _verify_forge_flow(disciple: DiscipleState) -> bool:
     await process_frame
     if disciple.work_group_id != &"forge_hall":
         return _fail("Forge assignment did not use real work-group authority.")
+    var group_action := ui.find_child("Group_forge_hall_%s" % str(disciple.id), true, false) as Button
+    var work_action := ui.find_child("Work_forging_%s" % str(disciple.id), true, false) as Button
+    if group_action == null or group_action.text != "Rút đội" or group_action.custom_minimum_size.x < 92.0:
+        return _fail("Forge group action label must be fully readable in the player-facing roster.")
+    if work_action == null or work_action.text != "Luyện khí" or work_action.custom_minimum_size.x < 108.0:
+        return _fail("Forge profession action label must be fully readable in the player-facing roster.")
     if disciple.current_action != before_action or disciple.region_id != before_region:
         return _fail("Forge group assignment directly mutated action/region.")
 
@@ -118,8 +124,30 @@ func _verify_direct_order_flow(disciple: DiscipleState, destination: StringName,
 
     var before_action := disciple.current_action
     var before_region := disciple.region_id
+    var before_v2_cultivation_xp := float(disciple.v2_realm_progress.get("cultivation", {}).get("xp", 0.0))
     ui.call("_issue_building_order", disciple.id, kind, target, "test")
     await process_frame
+
+    if kind == WorkforceSystem.COMMAND_CULTIVATE and DiscipleRealmProgressV2.owns_v2_progression(disciple):
+        if not (
+            disciple.current_action == &"CULTIVATE"
+            and disciple.direct_command.is_empty()
+            and DiscipleTrainingPolicyV2.current_policy(disciple) == DiscipleTrainingPolicyV2.POLICY_CULTIVATION
+            and is_equal_approx(
+                float(disciple.v2_realm_progress.get("cultivation", {}).get("xp", 0.0)),
+                before_v2_cultivation_xp
+            )
+            and str(ui.get("building_management_feedback")).contains("Đã xếp Chuyên Tu")
+        ):
+            return _fail("Cultivation UI must queue V2 Chuyên Tu without a legacy command or instant EXP; action=%s policy=%s feedback=%s xp=%.3f→%.3f ready=%s" % [
+                str(disciple.current_action),
+                DiscipleTrainingPolicyV2.current_policy(disciple),
+                str(ui.get("building_management_feedback")),
+                before_v2_cultivation_xp,
+                float(disciple.v2_realm_progress.get("cultivation", {}).get("xp",0.0)),
+                str(DiscipleRealmProgressV2.progression_ready(disciple))
+            ])
+        return true
 
     if StringName(disciple.direct_command.get("kind", "")) != kind:
         return _fail("%s did not write the real direct command." % label)

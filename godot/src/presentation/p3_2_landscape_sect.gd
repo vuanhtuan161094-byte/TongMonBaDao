@@ -5872,7 +5872,10 @@ func _build_work_management(profession_id: StringName, group_id: StringName, gro
         var group_button := Button.new()
         group_button.name = "Group_%s_%s" % [str(group_id), str(disciple.id)]
         group_button.text = "Rút đội" if in_group else "Phân đội"
-        group_button.custom_minimum_size = Vector2(70, 44)
+        # The 70px version clipped the final word on the real 1280x720 forge
+        # screen. Keep complete action labels visible without widening the
+        # facility pane or changing the underlying workforce command.
+        group_button.custom_minimum_size = Vector2(96, 44)
         group_button.add_theme_font_size_override("font_size", 11)
         if timed_recipe_busy:
             group_button.disabled = true
@@ -5895,7 +5898,7 @@ func _build_work_management(profession_id: StringName, group_id: StringName, gro
             var assigned_here := disciple.worksite_building_id == active_producer.id
             var site_label := "Mỏ" if profession_id == WorkforceSystem.PROF_MINING else "Lâm"
             site_button.text = "Bỏ điểm" if assigned_here else "Chọn " + site_label
-            site_button.custom_minimum_size = Vector2(70, 44)
+            site_button.custom_minimum_size = Vector2(92, 44)
             site_button.add_theme_font_size_override("font_size", 11)
             site_button.disabled = not in_group or timed_recipe_busy
             site_button.tooltip_text = (
@@ -5910,7 +5913,7 @@ func _build_work_management(profession_id: StringName, group_id: StringName, gro
         var order_button := Button.new()
         order_button.name = "Work_%s_%s" % [str(profession_id), str(disciple.id)]
         order_button.text = order_label
-        order_button.custom_minimum_size = Vector2(76, 44)
+        order_button.custom_minimum_size = Vector2(112, 44)
         order_button.add_theme_font_size_override("font_size", 11)
         if building_system.is_building_profession(profession_id):
             var has_active_slot := active_building_ids.has(disciple.id)
