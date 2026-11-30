@@ -504,6 +504,15 @@ func _run() -> void:
             and boss_brief_gate != null and boss_brief_gate.text.contains("Boss đang khóa"),
             "Boss briefing must show catalogue identity, real challenge floor and the unchanged OFF gate"):
         return
+    var picker_member_ids: Array = (ui.get("pve_party_picker_checks") as Dictionary).keys()
+    if not _check(not picker_member_ids.is_empty(),"Boss picker test needs a real eligible roster row"):
+        return
+    var picker_member_id := StringName(str(picker_member_ids[0]))
+    ui.call("_on_pve_party_member_toggled",true,picker_member_id)
+    if not _check(boss_brief_details.text.contains("Đội hiện tại: 1 / 6"),
+            "Boss briefing did not follow actual party selection changes"):
+        return
+    ui.call("_on_pve_party_member_toggled",false,picker_member_id)
     boss_history.pressed.emit()
     await process_frame
     if not _check(not (ui.get("pve_party_picker_shade") as Control).visible

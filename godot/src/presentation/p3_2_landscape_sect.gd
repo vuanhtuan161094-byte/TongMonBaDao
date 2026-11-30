@@ -2633,6 +2633,7 @@ func _update_pve_party_picker_controls(eligible_count: int) -> void:
         pve_party_picker_boss_result_button.disabled = latest_boss_id.is_empty()
         pve_party_picker_boss_result_button.text = "Boss gần nhất · %s" % latest_name
         pve_party_picker_boss_result_button.tooltip_text = "Kết quả %s: %s. Mở receipt đã lưu, không bắt đầu trận." % [latest_name,latest_status]
+    _refresh_v63_boss_selection_details()
 
 func _start_multicamp_hunt_for_picked_party() -> void:
     if runtime_session == null or runtime_session.owner == null or state == null:

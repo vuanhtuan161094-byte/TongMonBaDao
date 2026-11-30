@@ -3,7 +3,7 @@
 ## Latest checkpoint — PvE Boss picker briefing — runtime capture pending
 
 - The active local UI batch turns the empty right side of the party picker into a Boss briefing card. It reads the Boss name and challenge floor from the existing catalogue, shows the selected team count, and states the Boss gate's real OFF/ON preview state. It does not launch a Boss or alter eligibility, combat, Save or reward authority.
-- `pve_p0_ui_player_entry_test.gd` **PASS 90 checks** on the local code tree, including the source-backed Thiết Giáp Sơn Viên requirement and that the Boss start gate remains OFF. The first native capture exposed horizontal overflow from legacy 424px roster rows; the follow-up narrows rows to fit the new two-column roster and disables horizontal scrolling. Exact-source recapture is pending.
+- `pve_p0_ui_player_entry_test.gd` **PASS 92 checks** on the local code tree, including the source-backed Thiết Giáp Sơn Viên requirement, a live 0→1 team-count update, and that the Boss start gate remains OFF. Native capture exposed and fixed two UI defects: legacy 424px rows overflowed beside the new card, and the briefing count did not refresh on selection. Exact-source recapture is pending.
 - Re-capture and inspect the real picker at play scale; keep Boss start disabled while the gate is OFF. No PvE/V6.3 gate is bypassed; public PvE remains HOLD.
 
 ## Latest checkpoint — PVE forest stream art candidate — 2026-11-30
