@@ -32,8 +32,23 @@ func _run() -> void:
         return
     if not await _press("EconomyA_AutoSpendLimit"):
         return
+    if not await _wait_for_runtime_save():
+        _fail("Main Hall spending-limit Save barrier did not finish")
+        return
     if int(state.sect.economy_a_policy.get("auto_hp_daily_stone_limit",-1)) != 12:
         _fail("Main Hall did not change canonical personal spending limit")
+        return
+    var durable := SaveService.new().load_from_path(SAVE_PATH)
+    if durable == null or int(durable.sect.economy_a_policy.get("auto_hp_daily_stone_limit",-1)) != 12:
+        _fail("Main Hall spending limit did not survive immediate Save reload")
+        return
+    if not await _press("EconomyA_AutoHP") or not await _wait_for_runtime_save():
+        _fail("Main Hall auto-heal toggle Save barrier did not finish")
+        return
+    var auto_heal := bool(state.sect.economy_a_policy.get("auto_hp_service",false))
+    durable = SaveService.new().load_from_path(SAVE_PATH)
+    if durable == null or bool(durable.sect.economy_a_policy.get("auto_hp_service",false)) != auto_heal:
+        _fail("Main Hall auto-heal policy did not survive immediate Save reload")
         return
     var before := state.sect.spirit_stones
     var warehouse := WarehouseSystem.new()
@@ -51,18 +66,35 @@ func _run() -> void:
         return
     if not await _press("EconomyA_Sell_linh_moc"):
         return
+    if not await _wait_for_runtime_save():
+        _fail("Market sale Save barrier did not finish")
+        return
     if not (state.sect.spirit_stones > before and warehouse.quantity(state,&"linh_moc") < qty):
         _fail("Economy-A Phuong Thi UI did not settle actual stock and Stones")
+        return
+    durable = SaveService.new().load_from_path(SAVE_PATH)
+    if durable == null or durable.sect.spirit_stones != state.sect.spirit_stones \
+        or WarehouseSystem.new().quantity(durable,&"linh_moc") != warehouse.quantity(state,&"linh_moc"):
+        _fail("Market sale did not survive immediate Save reload")
         return
     var market_before := int(state.sect.economy_a_market_stock.get("linh_moc",0))
     var stones_before_buy := state.sect.spirit_stones
     var wood_before_buy := warehouse.quantity(state,&"linh_moc")
     if not await _press("EconomyA_Buy_linh_moc"):
         return
+    if not await _wait_for_runtime_save():
+        _fail("Market purchase Save barrier did not finish")
+        return
     if not (state.sect.spirit_stones < stones_before_buy
         and warehouse.quantity(state,&"linh_moc") > wood_before_buy
         and int(state.sect.economy_a_market_stock.get("linh_moc",0)) < market_before):
         _fail("Economy-A Phuong Thi UI buy did not settle real stock and Stones")
+        return
+    durable = SaveService.new().load_from_path(SAVE_PATH)
+    if durable == null or durable.sect.spirit_stones != state.sect.spirit_stones \
+        or WarehouseSystem.new().quantity(durable,&"linh_moc") != warehouse.quantity(state,&"linh_moc") \
+        or int(durable.sect.economy_a_market_stock.get("linh_moc",0)) != int(state.sect.economy_a_market_stock.get("linh_moc",0)):
+        _fail("Market purchase did not survive immediate Save reload")
         return
     # QA-only unpaid historical receipt: the Hall must show and settle real
     # wage debt without injecting currency or overwriting the player Save.
@@ -158,6 +190,14 @@ func _dispose() -> void:
     for name in [SAVE_PATH,SAVE_PATH+".bak",SAVE_PATH+".tmp"]:
         if FileAccess.file_exists(name):
             DirAccess.remove_absolute(ProjectSettings.globalize_path(name))
+
+func _wait_for_runtime_save() -> bool:
+    var started := Time.get_ticks_msec()
+    while ui != null and bool(ui.get("runtime_poll_pending")):
+        if Time.get_ticks_msec()-started > 10000:
+            return false
+        await process_frame
+    return ui != null and not bool(ui.get("runtime_poll_pending"))
 
 func _fail(message: String) -> void:
     push_error("ECONOMY-A UI FAIL: "+message)

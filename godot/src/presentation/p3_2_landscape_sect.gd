@@ -4741,19 +4741,31 @@ func _economy_a_pay_arrears_from_ui() -> void:
     _refresh_building_operation_content()
 
 func _economy_a_toggle_heal_from_ui() -> void:
+    if not _runtime_ui_write_ready():
+        building_management_feedback = "Save trò chơi chưa sẵn sàng; chính sách tự chữa chưa đổi."
+        _refresh_building_operation_content()
+        return
     var economy := EconomySystem.new()
     var old := bool(state.sect.economy_a_policy.get("auto_hp_service",false))
     var result := economy.configure_v1(state,"auto_hp_service",not old)
     building_management_feedback = "Đã đổi chính sách chi tiêu cá nhân." if bool(result.get("ok",false)) else "Chính sách bị từ chối."
+    if bool(result.get("ok",false)):
+        building_management_feedback += await _persist_ui_action_feedback()
     _refresh_building_operation_content()
 
 func _economy_a_cycle_spend_limit_from_ui() -> void:
+    if not _runtime_ui_write_ready():
+        building_management_feedback = "Save trò chơi chưa sẵn sàng; hạn mức tự chữa chưa đổi."
+        _refresh_building_operation_content()
+        return
     var choices := [0,3,6,12]
     var current := int(state.sect.economy_a_policy.get("auto_hp_daily_stone_limit",6))
     var index := choices.find(current)
     var next_value := int(choices[(index+1) % choices.size()])
     var result := EconomySystem.new().configure_v1(state,"auto_hp_daily_stone_limit",next_value)
     building_management_feedback = "Đã đổi hạn mức tự chữa." if bool(result.get("ok",false)) else "Không đổi được hạn mức."
+    if bool(result.get("ok",false)):
+        building_management_feedback += await _persist_ui_action_feedback()
     _refresh_building_operation_content()
 
 func _build_economy_a_market_controls() -> void:
@@ -4976,6 +4988,10 @@ func _move_equipment_inventory_item_from_ui(picker: OptionButton) -> void:
 
 
 func _economy_a_buy_from_ui(resource_id: StringName, qty: int) -> void:
+    if not _runtime_ui_write_ready():
+        building_management_feedback = "Save trò chơi chưa sẵn sàng; giao dịch mua chưa thực hiện."
+        _refresh_building_operation_content()
+        return
     var request_id := "panel-buy:%s:%d" % [str(resource_id),state.sect.economy_a_event_count+1]
     var result := EconomySystem.new().buy_from_npc_v1(state,resource_id,qty,request_id)
     var receipt: Dictionary = result.get("receipt",{})
@@ -4984,6 +5000,8 @@ func _economy_a_buy_from_ui(resource_id: StringName, qty: int) -> void:
         if bool(result.get("ok",false)) and not bool(result.get("already_settled",false))
         else ("Lệnh mua đã xử lý trước đó." if bool(result.get("already_settled",false)) else "Không mua được: %s" % str(result.get("reason","unknown")))
     )
+    if bool(result.get("ok",false)) and not bool(result.get("already_settled",false)):
+        building_management_feedback += await _persist_ui_action_feedback()
     _refresh_building_operation_content()
 
 func _eco02_prepare_sell_from_ui(resource_id: StringName, qty: int) -> void:
@@ -5012,6 +5030,10 @@ func _economy_a_sell_from_ui(resource_id: StringName, qty: int) -> void:
     var pending: Dictionary = get_meta("eco02_pending_sale",{})
     if has_meta("eco02_pending_sale"):
         remove_meta("eco02_pending_sale")
+    if not _runtime_ui_write_ready():
+        building_management_feedback = "Save trò chơi chưa sẵn sàng; giao dịch bán chưa thực hiện."
+        _refresh_building_operation_content()
+        return
     var quote := EconomySystem.new().sell_quote_v1(state,resource_id,qty)
     if str(pending.get("resource_id","")) != str(resource_id) \
             or int(pending.get("quantity",0)) != qty \
@@ -5028,6 +5050,8 @@ func _economy_a_sell_from_ui(resource_id: StringName, qty: int) -> void:
         if bool(result.get("ok",false)) and not bool(result.get("already_settled",false))
         else ("Lệnh bán đã xử lý trước đó." if bool(result.get("already_settled",false)) else "Không bán được: %s" % str(result.get("reason","unknown")))
     )
+    if bool(result.get("ok",false)) and not bool(result.get("already_settled",false)):
+        building_management_feedback += await _persist_ui_action_feedback()
     _refresh_building_operation_content()
 
 func _build_needs_priority_controls(title: String) -> void:
