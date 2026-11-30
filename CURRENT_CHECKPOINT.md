@@ -1,6 +1,14 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
-## Latest checkpoint — continuous execution policy + pill rollover/Cold Reload — 2026-11-30
+## Latest checkpoint — offline production receipt stability — 2026-11-30
+
+- Code checkpoint `8601682bd8b16dc9c849bf1ae320122e8fcdf189` is pushed to the existing PR #72 branch `integration/pve-p0-playable-ui-20261103`; PR remains Draft/open, not merged.
+- `godot/tests/presentation/sx_v55_bulk_simulated_offline_replay_test.gd` now compares persisted receipt values recursively and exactly, treating an integral JSON int/float wire normalization (for example `2` ↔ `2.0`) as equal while still rejecting changed numbers. Goods, XP, tick, Stones, receipt count and invariants remain independently asserted. No production or `SaveService` code changed.
+- Official local Godot `4.7.2.stable.official.ed1daf0bf` run on the identical tracked tree immediately before commit (no edits after): **PASS** for 60/90/180 minute real `LiveGameRuntimeV2` offline production, frozen Field yield, wage receipts, canonical save, cold reload and no-time replay. The earlier exact-`8d5cc7ca` CI failure showed the wage receipt values were unchanged; only `int` vs `float` wire types differed.
+- Exact-SHA workflow [#46334512238](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/46334512238), `SX V55 ECO 30-Realm Source Feasibility Gate`, was queued for `8601682b` when this checkpoint was written; do not claim its result until complete.
+- Continue after the workflow result into the next unfinished production/workforce/crafting/economy slice; then review the existing V6.3 OFF and PvE HOLD criteria without bypassing them. Preserve unresolved source-provenance holds and all unrelated workspace changes.
+
+## PRIOR CHECKPOINT — continuous execution policy + pill rollover/Cold Reload — 2026-11-30
 
 - PR #72 remains Draft/open on `integration/pve-p0-playable-ui-20261103`; code checkpoint `3000247a4ceebd13e8a7cdb3d7eef8c035ad91ab` is pushed. This status update is documentation-only. No merge/main.
 - `0fd5b9079658dfd96ffec98edc6849234fe1fd54` updates `.agents/skills/tmb-luna-final/SKILL.md` and `docs/operations/luna/final/PLAYBOOK.md`: **CONTINUOUS MULTI-BATCH EXECUTION UNTIL PRODUCT COMPLETION**. Each checkpoint now requires continuing to the next unfinished owner priority; it is not a stop boundary.
