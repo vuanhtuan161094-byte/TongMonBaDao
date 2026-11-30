@@ -1,5 +1,11 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — durable paid production and wage actions — 2026-11-30
+
+- Code `90958273e189f99cd20a9e40ce54dfa9477bbb4f` is pushed fast-forward to PR #72. Building paid production annexes, starting/canceling Origin Vein work, enabling SX-V55 for new batches, and paying wage arrears now require a writable runtime and wait for the shared Save barrier after success. No costs, yields, wage receipts or gate policy changed.
+- Exact-tree Godot 4.7.2 focused UI PASS: `economy_a_landscape_ui_test.gd` (cash/worker/remaining debt after wage payment and SX-V55 activation survive cold reload), `eco01_origin_vein_hall_ui_test.gd` (start/cancel/restart durable), and `p3_b_paid_annex_upgrade_ui_test.gd` (paid Mine/Forest/Field annex and upgrade cold Save, time and ledger). `git diff --check` passed.
+- Continue with disciple-work assignment and training/progression write paths, then test the complete player route. Keep V6.3 OFF, PvE HOLD, and all unrelated working-tree edits untouched.
+
 ## Latest checkpoint — durable Alchemy, SX-01 and pill UI paths — 2026-11-30
 
 - Code `ebfe5670ae40a9bb117cffa70be028020b212b4a` is pushed fast-forward to PR #72. Alchemy quality/recipe/enable controls and SX-01 policy/priority controls now reject mutation before live Save is ready and await the existing Save barrier. Manual healing uses the same barrier. The canonical B3 pill transaction first joins any in-flight async runtime save, then retains its synchronous owner commit and exact-once receipt. No SaveService, B3 authority, economy or cultivation formula changed.
