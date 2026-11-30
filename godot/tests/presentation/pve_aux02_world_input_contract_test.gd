@@ -250,12 +250,20 @@ func _run() -> void:
 		var actor: Dictionary = battle.actors[raw_id]
 		var rendered: Vector2 = map._render_positions.get(str(raw_id),actor.get("position",Vector2.ZERO))
 		_inject_touch_tap(map.world_to_screen(rendered))
-	if not _check(map.selected_actor_ids.size() == 6,
+	if not _check(map.selected_actor_ids.size() == 6 and group_button.text.contains("6 chọn"),
 		"six screen taps in group mode did not select the six live hunters: "+str(map.selected_actor_ids)):
 		return
 	group_button.pressed.emit()
-	if not _check(not map.touch_group_select_enabled and map.selected_actor_ids.size() == 6,
+	if not _check(not map.touch_group_select_enabled and map.selected_actor_ids.size() == 6
+		and group_button.text.contains("6 chọn") and group_button.text.contains("Tắt"),
 		"turning off touch group mode unexpectedly cleared the live group selection"):
+		return
+	var before_touch_group_move := move_count
+	_inject_click(map.world_to_screen(Vector2(open_cell)+Vector2(0.5,0.5)))
+	if not _check(move_count == before_touch_group_move+1
+		and bool(last_move.get("ok",false))
+		and last_move.get("actor_ids",[]).size() == 6,
+		"a touch-selected group did not issue one six-member ground move"):
 		return
 	map.selected_actor_ids.clear()
 	map._publish_selection()
@@ -450,7 +458,7 @@ func _run() -> void:
 		return
 
 	if findings.is_empty():
-		print("PVE AUX-02 WORLD INPUT CONTRACT PASS checks=%d source_sha=%s map=%s zones=20 group=6 touch_group_taps=6 desktop_shift_click=true transitions=20 minimap=20/20 camera=roundtrip_zoom_pan injected_pointer=true blocked_snap=true movement_save_restore=6/6 pursuit=true physical_mouse=NOT_TESTED" % [
+		print("PVE AUX-02 WORLD INPUT CONTRACT PASS checks=%d source_sha=%s map=%s zones=20 group=6 touch_group_taps=6 touch_group_move=true desktop_shift_click=true transitions=20 minimap=20/20 camera=roundtrip_zoom_pan injected_pointer=true blocked_snap=true movement_save_restore=6/6 pursuit=true physical_mouse=NOT_TESTED" % [
 			checks, source_sha, str(navigation.get("source_map", ""))])
 	else:
 		print("PVE AUX-02 WORLD INPUT CONTRACT FAIL checks=%d findings=%d source_sha=%s physical_mouse=NOT_TESTED" % [

@@ -284,11 +284,14 @@ func refresh_hunt_controls() -> void:
 			button.tooltip_text = "Chọn đệ tử còn sống trên bản đồ trước khi giao lệnh." if selected_actor_ids.is_empty() else ("%d đệ tử đang được chọn · %s" % [selected_actor_ids.size(),"Tự săn quanh vị trí" if button == _hunt_auto_button else "Giữ vị trí, đánh trong tầm"])
 	_hunt_group_select_button.visible = p0 and authoritative_listener
 	_hunt_group_select_button.disabled = not p0 or not authoritative_listener
-	_hunt_group_select_button.text = "☷ Nhóm: Bật" if touch_group_select_enabled else "☷ Nhóm: Tắt"
+	_hunt_group_select_button.add_theme_font_size_override("font_size",13)
+	var selection_summary := "Nhóm" if selected_actor_ids.is_empty() else "%d chọn" % selected_actor_ids.size()
+	_hunt_group_select_button.text = "☷ %s · %s" % [selection_summary,
+		"Bật" if touch_group_select_enabled else "Tắt"]
 	_hunt_group_select_button.tooltip_text = (
-		"Đang chọn nhóm: chạm đệ tử để thêm/bỏ; chạm đất để ra lệnh cho những người đang chọn."
+		"Đang chọn %d đệ tử; chạm người trên bản đồ để thêm/bỏ, chạm đất để ra lệnh cho nhóm." % selected_actor_ids.size()
 		if touch_group_select_enabled else
-		"Chạm chọn một đệ tử. Bật chế độ nhóm để chạm thêm hoặc bỏ nhiều người.")
+		("Đang chọn %d đệ tử. Chạm để chọn một người; bật chế độ nhóm để thêm/bỏ nhiều người." % selected_actor_ids.size()))
 
 func _apply_touch_group_select_style() -> void:
 	if _hunt_group_select_button == null:
