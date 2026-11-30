@@ -200,6 +200,39 @@ func _run() -> void:
     var p2_vfx_renderer_present := false
     var p2_vfx_encounter := ""
     var world_renderer := view.get("world") as SectIsometricWorldV1
+    var spell_renderer: Object = world_renderer.get("pve_v9_p2_spell_vfx") if world_renderer != null else null
+    var initial_battle := session.battle
+    var initial_receipts: Dictionary = {}
+    for event in initial_battle.events:
+        if str(event.get("type","")) == "skill_cast" \
+                and str(event.get("skill_id","")) == "hoa_cau" \
+                and str(event.get("caster","")) in [str(ids[0]),str(ids[1])]:
+            var receipt_id := str(event.get("event_id",""))
+            if not receipt_id.is_empty():
+                initial_receipts[receipt_id] = true
+                observed_cast = true
+                skill_cast_target_present = initial_battle.actors.has(str(event.get("target","")))
+    if spell_renderer != null:
+        p2_vfx_renderer_present = true
+        p2_vfx_encounter = str(spell_renderer.get("_encounter"))
+        var opening_cues: Dictionary = spell_renderer.get("_cues")
+        for raw_cast_id in opening_cues:
+            var cue: Dictionary = opening_cues[raw_cast_id]
+            if str(cue.get("skill","")) != "hoa_cau" or not initial_battle.actors.has(str(cue.get("caster",""))) \
+                    or not initial_battle.actors.has(str(cue.get("target",""))):
+                continue
+            var tied_to_receipt := false
+            for event in initial_battle.events:
+                if str(event.get("type","")) == "skill_cast" \
+                        and str(event.get("cast_id","")) == str(raw_cast_id) \
+                        and initial_receipts.has(str(event.get("event_id",""))):
+                    tied_to_receipt = true
+                    break
+            if not tied_to_receipt:
+                continue
+            p2_vfx_cues_seen = maxi(p2_vfx_cues_seen,1)
+            captured_skill_cast = await _capture("02_live_skill_cast.png")
+            break
     var hit_receipts := {}
     var hunter_hits := {}
     var captured_hit := false
@@ -238,7 +271,6 @@ func _run() -> void:
             break
         elapsed_ticks = tick+1
         var battle := session.battle
-        var spell_renderer: Object = world_renderer.get("pve_v9_p2_spell_vfx") if world_renderer != null else null
         if spell_renderer != null:
             p2_vfx_renderer_present = true
             p2_vfx_encounter = str(spell_renderer.get("_encounter"))
@@ -309,7 +341,7 @@ func _run() -> void:
     print("ONEGAME_PVE_CAPTURE "+JSON.stringify(report))
     _cleanup()
     quit(0 if observed_hit and not hunter_hits.is_empty() and captured_hit and final_frame \
-        and skill_cast_receipts.size() > 0 else 1)
+        and skill_cast_receipts.size() > 0 and captured_skill_cast and p2_vfx_cues_seen > 0 else 1)
 
 func _scroll_item_into_view(scroll: ScrollContainer,control: Control) -> void:
     var view := scroll.get_global_rect()

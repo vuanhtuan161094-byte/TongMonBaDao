@@ -81,6 +81,13 @@ func _run() -> void:
     if vfx == null or str(vfx.get("_cue_kind")) != "telegraph":
         _fail("original vector VFX did not consume the authoritative telegraph event")
         return
+    battle.events.append({"sequence":2,"type":"status_applied","status":"burn",
+        "skill_id":"hoa_cau","target":"boss"})
+    hud.set_authority(state,battle,true)
+    if not event_label.text.contains("HIỆU ỨNG · Thiêu đốt → "+expected_boss_name) \
+            or event_label.text.contains("boss") or event_label.text.contains("burn"):
+        _fail("combat HUD must translate status and resolve authored target names")
+        return
     print("V63 D7 COMBAT HUD PASS: six party cards, localized Boss label, compact nameplates, phase/HP/counter, real telegraph and original event VFX")
     presenter.free()
     hud.queue_free()

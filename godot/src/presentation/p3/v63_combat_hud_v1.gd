@@ -343,8 +343,38 @@ func _latest_event_text() -> String:
         if kind in ["v63_skill_hit", "skill_cast"]:
             return "KỸ NĂNG THẬT · %s" % str(event.get("skill_id", "Combat V2"))
         if kind == "status_applied":
-            return "HIỆU ỨNG · %s → %s" % [str(event.get("status", "")), str(event.get("target", ""))]
+            var status_id := str(event.get("status",""))
+            var status_names := {
+                "burn":"Thiêu đốt","weaken":"Suy yếu","guard":"Hộ thể",
+                "capacity_shield":"Lá chắn"
+            }
+            return "HIỆU ỨNG · %s → %s" % [
+                str(status_names.get(status_id,"Trạng thái")),
+                _combat_event_actor_name(str(event.get("target","")))
+            ]
     return "Đang săn quái · %d đòn đã thực hiện" % battle.actions if battle.active else "Phiên săn đã kết thúc"
+
+func _combat_event_actor_name(actor_id: String) -> String:
+    if battle == null or actor_id.is_empty() or not battle.actors.has(actor_id):
+        return "mục tiêu"
+    if state != null and state.disciples.has(StringName(actor_id)):
+        var disciple: DiscipleState = state.disciples[StringName(actor_id)]
+        if not disciple.display_name.strip_edges().is_empty():
+            return disciple.display_name
+    var actor: Dictionary = battle.actors[actor_id]
+    var authored_name := str(actor.get("display_name",actor.get("name",""))).strip_edges()
+    if not authored_name.is_empty():
+        return authored_name
+    var boss_id := str(actor.get("v63_boss_id",""))
+    if not boss_id.is_empty():
+        var boss := V63HumanSkillCombatSystem.boss_definition(boss_id)
+        var boss_name := str(boss.get("name_vi",boss.get("name",boss.get("display_name","")))).strip_edges()
+        if not boss_name.is_empty():
+            return boss_name
+    var species_id := str(actor.get("species_id",""))
+    if not species_id.is_empty() and MonsterCatalogueV2.SPECIES.has(species_id):
+        return str(MonsterCatalogueV2.SPECIES[species_id].get("name","Quái"))
+    return "đối thủ" if str(actor.get("side","")) == "monster" else "đệ tử"
 
 func _health_style(fill: Color) -> StyleBoxFlat:
     var style := StyleBoxFlat.new()
