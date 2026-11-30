@@ -10442,7 +10442,17 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
             tuvi_button.position = Vector2(266,344)
             tuvi_button.size = Vector2(170,40)
             tuvi_button.disabled = not bool(tuvi_gate.get("ok",false))
-            tuvi_button.tooltip_text = "Tỷ lệ gốc 25%, thất bại mất 10% EXP tầng 10. Đột Phá Đan có thể tăng xác suất."
+            if bool(tuvi_gate.get("ok",false)):
+                var realm := int(tuvi_gate.get("realm",0))
+                var base_percent := DiscipleBreakthroughBalanceV2.cultivation_base_chance_percent(realm)
+                var current_percent := int(round(float(tuvi_gate.get("chance_without_pill",0.0))*100.0))
+                var pity_percent := maxi(0,current_percent-base_percent)
+                var failures := int(tuvi_gate.get("pity",0))
+                tuvi_button.tooltip_text = "Tỷ lệ hiện tại %d%% (gốc %d%%, tích lũy +%d điểm %% sau %d lần thất bại). Thất bại mất 10%% EXP yêu cầu tầng 10. Có thể chọn Đột Phá Đan." % [
+                    current_percent,base_percent,pity_percent,failures
+                ]
+            else:
+                tuvi_button.tooltip_text = "Cần đủ điều kiện tại tầng 10 trước khi đột phá."
             tuvi_button.pressed.connect(Callable(self,"_disciple_tab_action").bind("v57_tuvi_gate"))
             content_panel.add_child(tuvi_button)
     if tab_name == "Thuộc tính":
@@ -10871,17 +10881,36 @@ func _v57_show_tuvi_gate_choices() -> void:
         return
     var popup := PopupMenu.new()
     popup.name = "V57TuViPillChoice"
-    popup.add_item("Không dùng đan — 25% + pity",0)
+    var current_percent := int(round(float(check.get("chance_without_pill",0.0))*100.0))
+    var base_percent := DiscipleBreakthroughBalanceV2.cultivation_base_chance_percent(int(check.get("realm",0)))
+    var pity_percent := maxi(0,current_percent-base_percent)
+    var no_pill_index := popup.get_item_count()
+    popup.add_item("Không dùng đan · %d%%" % current_percent,0)
+    popup.set_item_tooltip(no_pill_index,"Tỷ lệ hiện tại đã tính +%d điểm %% tích lũy từ %d lần thất bại cùng cửa. Mỗi lần thất bại tiếp theo tăng 5 điểm %% và mất 10%% EXP yêu cầu tầng 10." % [
+        pity_percent,int(check.get("pity",0))
+    ])
     var realm := int(check["realm"])
     var warehouse := WarehouseSystem.new()
     for quality in range(1,5):
+        # At a guaranteed no-pill chance, showing a medicine option would
+        # imply a debit while CultivationGateV57 correctly ignores the pill.
+        if float(check.get("chance_without_pill",0.0)) >= 1.0:
+            break
         var item := MedicineCatalogueV2.item_id(MedicineCatalogueV2.FAMILY_BREAK,realm,quality)
         if item == &"" or not warehouse.can_consume(state,item,1):
             continue
-        var info := MedicineCatalogueV2.definition(item)
-        popup.add_item("Dùng Q%d — +%d điểm %% (Kho: %d)" % [
-            quality,int(info.get("potency",0)),warehouse.available_quantity(state,item)
+        var pill_check := CultivationGateV57.preview(state,selected_id,item)
+        if not bool(pill_check.get("ok",false)):
+            continue
+        var bonus_percent := int(pill_check.get("bonus_pp",0))
+        var item_index := popup.get_item_count()
+        popup.add_item("Dùng Q%d · %d%% (+%d điểm %%; Kho: %d)" % [
+            quality,int(round(float(pill_check.get("chance",0.0))*100.0)),bonus_percent,
+            warehouse.available_quantity(state,item)
         ],quality)
+        popup.set_item_tooltip(item_index,"Tỷ lệ sau khi dùng đan: %d%%. Đột Phá Đan Q%d bị tiêu thụ một viên cho lần thử này." % [
+            int(round(float(pill_check.get("chance",0.0))*100.0)),quality
+        ])
     popup.id_pressed.connect(_v57_commit_tuvi_gate)
     popup_layer.add_child(popup)
     popup.popup_centered(Vector2i(420,280))
