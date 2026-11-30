@@ -9211,6 +9211,8 @@ func _open_multicamp_panel(disciple_id: StringName, encounter_id: String) -> voi
     _set_production_underlay_frozen(true)
     b3_hunt_refresh_elapsed = B3_HUNT_REFRESH_SECONDS
     _refresh_b3_hunt_panel()
+    if v63_combat_hud != null:
+        v63_combat_hud.inspect_actor(str(disciple_id))
 
 func _start_b3_hunt_for_selected() -> void:
     if selected_id == &"" or not state.disciples.has(selected_id) or runtime_session == null:
@@ -9733,7 +9735,9 @@ func _refresh_multicamp_hunt_panel() -> void:
                 disciple.display_name,float(actor.get("hp",0.0)),float(actor.get("max_hp",1.0)),life
             ])
     team_lines.sort()
-    if not first_disciple_id.is_empty() and state.disciples.has(StringName(first_disciple_id)):
+    var inspected_actor: Dictionary = battle.actors.get(str(b3_hunt_disciple_id),{})
+    if str(inspected_actor.get("side","")) != "disciple" \
+            or float(inspected_actor.get("hp",0.0)) <= 0.0:
         b3_hunt_disciple_id = StringName(first_disciple_id)
     var total_monsters := battle._count_monster_records()
     var dead_monsters := 0
@@ -9749,7 +9753,7 @@ func _refresh_multicamp_hunt_panel() -> void:
     b3_hunt_facts.visible = false
     v63_combat_hud.visible = true
     v63_combat_hud.set_authority(state,battle,
-        not _current_v63_preview_overrides().is_empty(),first_disciple_id)
+        not _current_v63_preview_overrides().is_empty(),str(b3_hunt_disciple_id))
     var member_text := "\n".join(team_lines)
     b3_hunt_facts.text = (
         "%s · %s\n%s\n"

@@ -270,6 +270,13 @@ func _run() -> void:
             and state.disciples[second_id].active_pve_encounter_id == encounter,
             "second recruit did not join active P0 world"):
         return
+    if not _check(StringName(str(ui.get("b3_hunt_disciple_id"))) == second_id,
+            "opening the joined disciple's view was overwritten by another party member"):
+        return
+    ui.call("_refresh_multicamp_hunt_panel")
+    if not _check(str(combat_hud.get("selected_actor_id")) == str(second_id),
+            "authority refresh stopped inspecting the joined disciple selected by the player"):
+        return
     view.selection_changed.emit([str(second_id)])
     if not _check(str(combat_hud.get("selected_actor_id")) == str(second_id),
             "joined disciple map selection did not update inspected skills in the combat HUD"):
