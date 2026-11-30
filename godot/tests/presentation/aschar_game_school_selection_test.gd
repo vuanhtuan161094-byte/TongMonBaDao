@@ -118,6 +118,19 @@ func _run() -> void:
     if overlay == null:
         _fail("school skill screen did not open")
         return
+    var basic_list := overlay.find_child("SchoolSkillList",true,false)
+    if basic_list == null or basic_list.get_child_count() != CombatSkillSystem.SKILLS.size():
+        _fail("active P2 skill browser does not expose its real catalogue")
+        return
+    for row in basic_list.get_children():
+        for control in row.get_children():
+            if control is Label:
+                var copy := str((control as Label).text)
+                if not copy.contains("Hồi chiêu") or copy.contains("CD ") \
+                        or copy.contains("sword") or copy.contains("body") or copy.contains("spell") \
+                        or copy.contains("burn") or copy.contains("weaken") or copy.contains("fire_combo"):
+                    _fail("P2 skill card exposes an internal enum instead of player copy: "+copy)
+                    return
     for school in SectASCharCandidateBridgeV1.SCHOOL_IDS:
         var seal := overlay.find_child("SchoolChoice_"+school,true,false) as Button
         if seal == null or seal.icon == null or seal.icon.get_size() != Vector2(64,64):
@@ -150,11 +163,36 @@ func _run() -> void:
     if str(overlay.get("_skill_tier")) != "immortal" or list == null or list.get_child_count() <= 10:
         _fail("higher-tier browse still truncated or unavailable")
         return
+    for definition in V63HumanSkillCombatSystem.skill_definitions().values():
+        var slot := str(definition.get("slot",""))
+        var effect := str(definition.get("effect",""))
+        if str(overlay.call("_slot_label",slot)) == slot \
+                or str(overlay.call("_effect_summary",definition)) == effect:
+            _fail("school browser does not translate catalogue slot/effect: "+slot+"/"+effect)
+            return
+    var localized_rows := 0
     for row in list.get_children():
         for control in row.get_children():
-            if control is Button and not control.disabled:
-                _fail("unassigned preview allowed skill action")
-                return
+            if control is Label:
+                var copy := str((control as Label).text)
+                if not copy.contains("Hồi chiêu") or copy.contains("CD ") \
+                        or copy.contains("\nbasic") or copy.contains("\nactive"):
+                    _fail("skill preview exposes internal slot/cooldown notation: "+copy)
+                    return
+                localized_rows += 1
+            elif control is Button:
+                var action := control as Button
+                if not action.disabled or action.text != "CHỈ XEM":
+                    _fail("unassigned preview allowed skill action or hid its read-only state")
+                    return
+                var disabled_style := action.get_theme_stylebox("disabled") as StyleBoxFlat
+                var disabled_ink := action.get_theme_color("font_disabled_color")
+                if disabled_style == null or _contrast_ratio(disabled_ink,disabled_style.bg_color) < 4.5:
+                    _fail("read-only skill action is not readable at 4.5:1 contrast")
+                    return
+    if localized_rows == 0:
+        _fail("higher-tier skill list has no player-facing rows")
+        return
     if overlay.find_child("SchoolConfirmBranch",true,false) == null:
         _fail("missing explicit branch confirmation")
         return
@@ -244,3 +282,15 @@ func _run() -> void:
 func _fail(message: String) -> void:
     push_error("ASCHAR GAME FAIL: "+message)
     quit(1)
+
+func _contrast_ratio(first: Color,second: Color) -> float:
+    var high := maxf(_relative_luminance(first),_relative_luminance(second))
+    var low := minf(_relative_luminance(first),_relative_luminance(second))
+    return (high+0.05)/(low+0.05)
+
+func _relative_luminance(color: Color) -> float:
+    var channels := [color.r,color.g,color.b]
+    for index in range(channels.size()):
+        var channel := float(channels[index])
+        channels[index] = channel/12.92 if channel <= 0.04045 else pow((channel+0.055)/1.055,2.4)
+    return 0.2126*float(channels[0])+0.7152*float(channels[1])+0.0722*float(channels[2])

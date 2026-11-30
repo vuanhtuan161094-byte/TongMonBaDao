@@ -20,6 +20,8 @@ const JADE := Color(0.032,0.143,0.146)
 const GOLD := Color(0.94,0.76,0.43)
 const IVORY := Color(0.96,0.94,0.85)
 const SOFT := Color(0.75,0.83,0.75)
+const DISABLED_JADE := Color(0.105,0.22,0.215)
+const DISABLED_INK := Color(0.84,0.91,0.84)
 
 func attach(state: SimulationState,disciple_id: StringName) -> void:
     _state = state
@@ -68,6 +70,17 @@ func _button(host: Control,t: String,pos: Vector2,dims: Vector2,selected: bool =
     b.add_theme_stylebox_override("hover",_style(Color(0.13,0.30,0.28),GOLD))
     host.add_child(b)
     return b
+
+func _style_action_button(button: Button) -> void:
+    button.add_theme_font_size_override("font_size",12)
+    button.add_theme_color_override("font_color",Color(0.045,0.12,0.12))
+    button.add_theme_color_override("font_hover_color",IVORY)
+    button.add_theme_color_override("font_pressed_color",Color(0.045,0.12,0.12))
+    button.add_theme_color_override("font_disabled_color",DISABLED_INK)
+    button.add_theme_stylebox_override("normal",_style(GOLD,Color(0.99,0.90,0.64)))
+    button.add_theme_stylebox_override("hover",_style(Color(0.13,0.30,0.28),GOLD))
+    button.add_theme_stylebox_override("pressed",_style(Color(0.76,0.61,0.31),GOLD))
+    button.add_theme_stylebox_override("disabled",_style(DISABLED_JADE,Color(0.42,0.64,0.57)))
 
 func show_feedback(message: String) -> void:
     _feedback = message
@@ -242,17 +255,18 @@ func refresh() -> void:
             row.add_theme_constant_override("separation",5)
             stack.add_child(row)
             var text := Label.new()
-            text.custom_minimum_size = Vector2(326,48)
-            text.text = str(def.get("name",id))+"\n"+str(def.get("path",""))+" · CD "+str(def.get("cooldown",0))+"s"
+            text.custom_minimum_size = Vector2(326,64)
+            text.text = str(def.get("name",id))+"\nHồi chiêu "+_format_ui_number(float(def.get("cooldown",0)))+" giây · "+_effect_summary(def)
             text.add_theme_font_size_override("font_size",12)
             text.add_theme_color_override("font_color",IVORY)
-            text.tooltip_text = id+" · "+str(def.get("effect",""))+" · Cần cảnh giới "+str(def.get("min_stage",0))
+            text.tooltip_text = text.text
             row.add_child(text)
             var action := Button.new()
             action.name = "BasicSkillLearn_"+id
             action.custom_minimum_size = Vector2(118,42)
             action.text = "ĐÃ HỌC" if known else ("HỌC" if can_learn else "CHƯA ĐỦ")
             action.disabled = known or not can_learn
+            _style_action_button(action)
             var available_in_pve := str(def.get("effect","")) in ["damage","burn","weaken","guard"]
             action.tooltip_text = ("Đã học · dùng trong PvE" if available_in_pve else "Đã học · adapter PvE chưa hỗ trợ") if known else (
                 "Không đủ điều kiện học" if not can_learn else ("Học bằng CombatSkillSystem thật" if available_in_pve else "Có thể học · adapter PvE chưa hỗ trợ"))
@@ -284,26 +298,25 @@ func refresh() -> void:
             text.custom_minimum_size = Vector2(326,64)
             var lineage := str(definition.get("lineage",""))
             var lineage_label := " · Nhánh "+lineage.to_upper() if lineage in ["a","b"] else ""
-            text.text = str(definition.get("name",id))+lineage_label+"\n"+str(definition.get("slot",""))
-            text.text += " · CD "+str(definition.get("cooldown",0))+"s"
-            text.text += " · Tầm "+str(definition.get("range",0))
+            text.text = str(definition.get("name",id))+lineage_label+"\n"+_slot_label(str(definition.get("slot","")))
+            text.text += " · Hồi chiêu "+_format_ui_number(float(definition.get("cooldown",0)))+" giây"
+            text.text += " · Tầm "+_format_ui_number(float(definition.get("range",0)))
             text.text += "\n"+_effect_summary(definition)
             text.add_theme_font_size_override("font_size",12)
             text.add_theme_color_override("font_color",IVORY)
-            text.tooltip_text = id+"\n"+str(definition.get("effect",""))
-            text.tooltip_text += " · "+str(definition.get("damage_ratio",1.0))+"× sát thương"
+            text.tooltip_text = text.text
             row.add_child(text)
             var known := d.v63_learned_skill_nodes.has(id)
             var equipped := d.v63_equipped_skill_ids.has(id)
             var action := Button.new()
             action.name = "SchoolSkillAction_"+str(displayed)
             action.custom_minimum_size = Vector2(118,42)
-            action.text = "ĐÃ DÙNG" if equipped else ("TRANG BỊ" if known else "HỌC")
+            action.text = "ĐÃ TRANG BỊ" if equipped else ("TRANG BỊ" if known else "HỌC")
             var own_branch := _school == selected_school and (str(definition.get("branch","")).is_empty() or str(definition.get("branch","")) == assigned)
             var reason := ""
             if not own_branch or assigned.is_empty():
                 reason = "Chỉ học kỹ năng thuộc môn phái và nhánh đã chọn."
-                action.text = "TRA CỨU"
+                action.text = "CHỈ XEM"
             elif equipped:
                 reason = "Đã trang bị."
             elif not _can_change_loadout(d):
@@ -332,7 +345,8 @@ func refresh() -> void:
                 reason = "Cần bí kíp đã lưu tại Tàng Kinh Các và đủ quyền truyền thừa."
                 action.text = "THIẾU BÍ KÍP"
             action.disabled = not reason.is_empty()
-            action.tooltip_text = id if reason.is_empty() else reason
+            action.tooltip_text = ("Trang bị "+str(definition.get("name",id))+"." if known else "Học "+str(definition.get("name",id))+".") if reason.is_empty() else reason
+            _style_action_button(action)
             action.pressed.connect(Callable(self,"_ask_skill").bind(id,
                 "equip" if known else "learn"))
             row.add_child(action)
@@ -438,6 +452,7 @@ func _method_action(row: HBoxContainer,caption: String,id: String,action: String
     button.custom_minimum_size = Vector2(118,42)
     button.text = caption
     button.disabled = not enabled
+    _style_action_button(button)
     button.pressed.connect(Callable(self,"_ask_skill").bind(id,action))
     row.add_child(button)
     return button
@@ -453,14 +468,34 @@ func _school_seal(school: String) -> Texture2D:
 
 func _effect_summary(definition: Dictionary) -> String:
     var effect := str(definition.get("effect",""))
-    var names := {"damage":"Sát thương","guard":"Hộ thể","heal":"Hồi phục","cleanse":"Thanh tẩy","mobility":"Thân pháp","mark":"Đánh dấu","passive":"Bị động","innate":"Thiên phú","consume_poison":"Kích độc"}
+    var names := {
+        "damage":"Gây sát thương","burn":"Thiêu đốt","weaken":"Làm suy yếu",
+        "fire_combo":"Liên kích hỏa","dash":"Lướt nhanh","poison":"Gây độc",
+        "guard":"Hộ thể","heal":"Hồi phục","cleanse":"Thanh tẩy",
+        "mobility":"Thân pháp","mark":"Đánh dấu","consume_poison":"Kích độc",
+        "slow":"Làm chậm","formation_zone":"Trận địa","summon":"Triệu hồi",
+        "passive":"Nội công","innate":"Thiên phú"
+    }
     var summary := str(names.get(effect,effect))
     if effect == "damage":
-        summary += " "+str(definition.get("damage_ratio",0))+"×"
+        summary += " "+_format_ui_number(float(definition.get("damage_ratio",0)))+"×"
         summary += " · "+str(definition.get("target_limit",1))+" mục tiêu"
     elif float(definition.get("duration",0)) > 0:
-        summary += " · "+str(definition.get("duration",0))+"s"
+        summary += " · "+_format_ui_number(float(definition.get("duration",0)))+" giây"
     return summary
+
+func _slot_label(slot: String) -> String:
+    var names := {
+        "basic":"Chiêu cơ bản","active":"Chiêu chủ động","ultimate":"Tuyệt kỹ",
+        "mobility":"Thân pháp","passive":"Nội công","innate":"Thiên phú"
+    }
+    return str(names.get(slot,"Kỹ năng"))
+
+func _format_ui_number(value: float) -> String:
+    var formatted := str(snappedf(value,0.1))
+    if formatted.ends_with(".0"):
+        formatted = formatted.trim_suffix(".0")
+    return formatted.replace(".",",")
 
 func _selected_preview_branch(branches: Array[Dictionary]) -> String:
     if branches.is_empty():
