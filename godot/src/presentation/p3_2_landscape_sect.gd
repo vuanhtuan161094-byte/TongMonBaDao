@@ -33,6 +33,7 @@ const IDLE_AMBIENT_LINES := [
     "Linh Điền xanh tốt quá."
 ]
 const PERFORMANCE_SAMPLE_SECONDS := 3.0
+const PVE_RESULT_HISTORY_PAGE_SIZE := 8
 var _v63_hunt_resource_registry := ResourceRegistry.new()
 var sx02_selected_medicine: StringName = &""
 const RAW_FRAME_LOG_ENV := "TMB_PVE_RAW_FRAME_LOG_PATH"
@@ -279,6 +280,8 @@ var pve_party_picker_result_button: Button
 var pve_party_picker_history_button: Button
 var pve_party_picker_history_panel: Panel
 var pve_party_picker_history_list: VBoxContainer
+var pve_party_picker_history_page := 0
+var pve_party_picker_history_page_label: Label
 var pve_party_picker_boss_selector: OptionButton
 var pve_party_picker_boss_title: Label
 var pve_party_picker_boss_details: Label
@@ -1956,7 +1959,7 @@ func _build_pve_party_picker() -> void:
     pve_party_picker_history_button.add_theme_color_override("font_color",PAPER_LIGHT)
     pve_party_picker_history_button.add_theme_stylebox_override("normal",_style(JADE_DARK,PAPER_LIGHT,1,7))
     pve_party_picker_history_button.add_theme_stylebox_override("hover",_style(Color("20574b"),Color("d7c695"),1,7))
-    pve_party_picker_history_button.tooltip_text = "Xem tối đa tám biên nhận PvE đã lưu; chỉ xem, không đổi phần thưởng."
+    pve_party_picker_history_button.tooltip_text = "Duyệt các biên nhận PvE đã lưu; chỉ xem, không đổi phần thưởng."
     pve_party_picker_history_button.visible = false
     pve_party_picker_history_button.pressed.connect(_open_pve_result_history)
     pve_party_picker_panel.add_child(pve_party_picker_history_button)
@@ -1984,7 +1987,7 @@ func _build_pve_party_picker() -> void:
 
     var history_hint := Label.new()
     history_hint.name = "PvePartyPickerHistoryHint"
-    history_hint.text = "Biên nhận đã lưu trong Save · chọn một lượt để xem lại kết quả."
+    history_hint.text = "Biên nhận trong Save · mới nhất trước · 8 lượt mỗi trang · chọn để xem lại."
     history_hint.position = Vector2(32,62)
     history_hint.size = Vector2(872,24)
     history_hint.add_theme_font_size_override("font_size",13)
@@ -2002,6 +2005,39 @@ func _build_pve_party_picker() -> void:
     pve_party_picker_history_list.custom_minimum_size = Vector2(842,0)
     pve_party_picker_history_list.add_theme_constant_override("separation",7)
     history_scroll.add_child(pve_party_picker_history_list)
+
+    var history_previous := Button.new()
+    history_previous.name = "PveHistoryPreviousPage"
+    history_previous.text = "‹ Trước"
+    history_previous.position = Vector2(32,558)
+    history_previous.size = Vector2(124,38)
+    history_previous.add_theme_font_size_override("font_size",13)
+    history_previous.add_theme_color_override("font_color",PAPER_LIGHT)
+    history_previous.add_theme_stylebox_override("normal",_style(JADE_DARK,PAPER_LIGHT,1,7))
+    history_previous.add_theme_stylebox_override("hover",_style(Color("20574b"),Color("d7c695"),1,7))
+    history_previous.pressed.connect(_change_pve_result_history_page.bind(-1))
+    pve_party_picker_history_panel.add_child(history_previous)
+
+    pve_party_picker_history_page_label = Label.new()
+    pve_party_picker_history_page_label.name = "PveHistoryPageLabel"
+    pve_party_picker_history_page_label.position = Vector2(166,565)
+    pve_party_picker_history_page_label.size = Vector2(140,24)
+    pve_party_picker_history_page_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    pve_party_picker_history_page_label.add_theme_font_size_override("font_size",12)
+    pve_party_picker_history_page_label.add_theme_color_override("font_color",Color("d9d8cb"))
+    pve_party_picker_history_panel.add_child(pve_party_picker_history_page_label)
+
+    var history_next := Button.new()
+    history_next.name = "PveHistoryNextPage"
+    history_next.text = "Sau ›"
+    history_next.position = Vector2(316,558)
+    history_next.size = Vector2(124,38)
+    history_next.add_theme_font_size_override("font_size",13)
+    history_next.add_theme_color_override("font_color",PAPER_LIGHT)
+    history_next.add_theme_stylebox_override("normal",_style(JADE_DARK,PAPER_LIGHT,1,7))
+    history_next.add_theme_stylebox_override("hover",_style(Color("20574b"),Color("d7c695"),1,7))
+    history_next.pressed.connect(_change_pve_result_history_page.bind(1))
+    pve_party_picker_history_panel.add_child(history_next)
 
     var history_close := Button.new()
     history_close.name = "PvePartyPickerHistoryClose"
@@ -2765,15 +2801,20 @@ func _saved_pve_result_history() -> Array[Dictionary]:
             return a_tick > b_tick
         return str(a.get("encounter_id","")) > str(b.get("encounter_id",""))
     )
-    if rows.size() > 8:
-        rows.resize(8)
     return rows
 
 func _open_pve_result_history() -> void:
     if state == null or pve_party_picker_history_panel == null:
         return
+    pve_party_picker_history_page = 0
     _refresh_pve_result_history()
     pve_party_picker_history_panel.visible = true
+
+func _change_pve_result_history_page(delta: int) -> void:
+    var rows := _saved_pve_result_history()
+    var last_page := maxi(0,ceili(float(rows.size())/float(PVE_RESULT_HISTORY_PAGE_SIZE))-1)
+    pve_party_picker_history_page = clampi(pve_party_picker_history_page+delta,0,last_page)
+    _refresh_pve_result_history()
 
 func _close_pve_result_history() -> void:
     if pve_party_picker_history_panel != null:
@@ -2786,6 +2827,16 @@ func _refresh_pve_result_history() -> void:
         pve_party_picker_history_list.remove_child(child)
         child.queue_free()
     var rows := _saved_pve_result_history()
+    var page_count := ceili(float(rows.size())/float(PVE_RESULT_HISTORY_PAGE_SIZE))
+    pve_party_picker_history_page = clampi(pve_party_picker_history_page,0,maxi(0,page_count-1))
+    if pve_party_picker_history_page_label != null:
+        pve_party_picker_history_page_label.text = "TRANG %d / %d" % [pve_party_picker_history_page+1,page_count] if page_count > 0 else "CHƯA CÓ KẾT QUẢ"
+    var previous := pve_party_picker_history_panel.get_node_or_null("PveHistoryPreviousPage") as Button
+    var next := pve_party_picker_history_panel.get_node_or_null("PveHistoryNextPage") as Button
+    if previous != null:
+        previous.disabled = pve_party_picker_history_page <= 0
+    if next != null:
+        next.disabled = page_count == 0 or pve_party_picker_history_page >= page_count-1
     if rows.is_empty():
         var empty := Label.new()
         empty.name = "PveHistoryEmpty"
@@ -2795,7 +2846,9 @@ func _refresh_pve_result_history() -> void:
         empty.add_theme_color_override("font_color",Color("d9d8cb"))
         pve_party_picker_history_list.add_child(empty)
         return
-    for index in range(rows.size()):
+    var first_index := pve_party_picker_history_page*PVE_RESULT_HISTORY_PAGE_SIZE
+    var past_last_index := mini(rows.size(),first_index+PVE_RESULT_HISTORY_PAGE_SIZE)
+    for index in range(first_index,past_last_index):
         var entry: Dictionary = rows[index]
         var receipt: Dictionary = entry.get("receipt",{})
         var outcome := str(receipt.get("outcome",""))

@@ -471,6 +471,38 @@ func _run() -> void:
     if not _check(history_panel.visible and saved_history_row != null,
             "PvE history browser failed to reopen after returning to the picker"):
         return
+    # Exercise pagination with temporary in-memory copies of this authentic
+    # terminal receipt. These copies are never saved or opened as combat; the
+    # original Save receipt is restored before the view-only result check.
+    var receipts_before_page_fixture := state.sect.v2_pve_settlement_receipts.duplicate(true)
+    var terminal_receipt_for_page: Dictionary = receipts_before_page_fixture.get(hunt_result_id,{})
+    for fixture_index in range(8):
+        var fixture_receipt := terminal_receipt_for_page.duplicate(true)
+        fixture_receipt["settled_tick"] = int(terminal_receipt_for_page.get("settled_tick",0))+fixture_index+1
+        state.sect.v2_pve_settlement_receipts["pve:history_fixture:%02d" % fixture_index] = fixture_receipt
+    ui.call("_refresh_pve_result_history")
+    var history_next_page := history_panel.get_node_or_null("PveHistoryNextPage") as Button
+    var history_page_label := history_panel.get_node_or_null("PveHistoryPageLabel") as Label
+    if not _check(history_next_page != null and not history_next_page.disabled
+            and history_page_label != null and history_page_label.text == "TRANG 1 / 2",
+            "PvE history did not expose a second page when more than eight saved receipts exist"):
+        return
+    history_next_page.pressed.emit()
+    await process_frame
+    var paged_actual_row := history_list.get_node_or_null("PveHistoryRow_8") as Button
+    if not _check(history_page_label.text == "TRANG 2 / 2"
+            and paged_actual_row != null
+            and paged_actual_row.text.contains("Săn tự do")
+            and paged_actual_row.text.contains("hạ 0"),
+            "older authentic hunt receipt was inaccessible after the first eight rows"):
+        return
+    state.sect.v2_pve_settlement_receipts = receipts_before_page_fixture
+    ui.call("_open_pve_result_history")
+    await process_frame
+    saved_history_row = history_list.get_node_or_null("PveHistoryRow_0") as Button
+    if not _check(history_page_label.text == "TRANG 1 / 1" and saved_history_row != null,
+            "history fixture did not restore the original single saved receipt"):
+        return
     var history_list_capture := OS.get_environment("TMB_PVE_HISTORY_LIST_CAPTURE_PATH")
     if not history_list_capture.is_empty():
         await process_frame
