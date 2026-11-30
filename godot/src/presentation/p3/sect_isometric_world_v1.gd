@@ -2180,7 +2180,13 @@ func _draw_pve_damage_feedback() -> void:
     var font := ThemeDB.fallback_font
     if font == null or camera == null:
         return
-    for item in pve_damage_feedback:
+    # Resolve labels from newest to oldest so a crowded battle keeps the
+    # latest real hit visible. Collision checks use the post-camera screen
+    # transform; combat positions and receipts remain untouched.
+    var canvas_transform := get_global_transform_with_canvas()
+    var occupied_labels: Array[Rect2] = []
+    for index in range(pve_damage_feedback.size()-1,-1,-1):
+        var item: Dictionary = pve_damage_feedback[index]
         var foot := project(item["origin"])
         if not _visible_world(foot):
             continue
@@ -2197,10 +2203,39 @@ func _draw_pve_damage_feedback() -> void:
         var opacity := 1.0-smoothstep(0.55,1.0,age)
         var color: Color = item["color"]
         color.a = opacity
-        var at := foot+Vector2((float(item["lane"])-1.0)*35.0,-120.0-age*36.0)
+        if opacity <= 0.04:
+            continue
         var label := str(item["label"])
-        draw_string_outline(font,at-Vector2(48,0),label,HORIZONTAL_ALIGNMENT_CENTER,96,14,2,Color(0.03,0.035,0.02,opacity))
-        draw_string(font,at-Vector2(48,0),label,HORIZONTAL_ALIGNMENT_CENTER,96,14,color)
+        var label_width := maxf(36.0,font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,14).x+8.0)
+        var zoom := maxf(camera.zoom.x,0.01)
+        var base_lane := (float(item["lane"])-1.0)*34.0
+        var base_rise := 54.0+age*42.0
+        var alternatives := [Vector2.ZERO,Vector2(0,-20),Vector2(-38,-10),
+            Vector2(38,-10),Vector2(0,-40),Vector2(-76,-24),Vector2(76,-24),Vector2(0,22)]
+        var chosen_at := Vector2.ZERO
+        var chosen_bounds := Rect2()
+        var found_slot := false
+        for offset in alternatives:
+            var at := foot+Vector2(base_lane+offset.x,-base_rise+offset.y)/zoom
+            var top_left := canvas_transform*(at-Vector2(label_width*0.5,16.0))
+            var screen_extent := canvas_transform.basis_xform(Vector2(label_width,20.0)).abs()
+            var bounds := Rect2(top_left,screen_extent)
+            var overlaps := false
+            for occupied in occupied_labels:
+                if occupied.intersects(bounds):
+                    overlaps = true
+                    break
+            if not overlaps:
+                chosen_at = at
+                chosen_bounds = bounds
+                found_slot = true
+                break
+        if not found_slot:
+            continue
+        occupied_labels.append(chosen_bounds)
+        var start := chosen_at-Vector2(label_width*0.5,0.0)
+        draw_string_outline(font,start,label,HORIZONTAL_ALIGNMENT_LEFT,label_width,14,2,Color(0.03,0.035,0.02,opacity))
+        draw_string(font,start,label,HORIZONTAL_ALIGNMENT_LEFT,label_width,14,color)
 
 # Screen-stable nameplates are drawn after world sprites and effects.
 func _draw_pve_nameplates() -> void:
