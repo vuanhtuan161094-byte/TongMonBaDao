@@ -128,7 +128,34 @@ func execute() -> bool:
     check(B3PillSatietyV1.spent_today(state,d) == 1000000,"no reset before canonical day boundary")
     if not advance(owner,1440): return false
     check(B3PillSatietyV1.spent_today(state,d) == 0,"same clock resets budget at day1440")
-    check(B3PillSatietyV1.consume(state,d,&"tu_khi_dan",sequence+1)["ok"] and B3PillSatietyV1.spent_today(state,d) == 25,"new day permits pill with monotonic sequence")
+    # The whole sect keeps simulating across the day boundary, so shared stock
+    # may legitimately be consumed or reserved while this actor is at satiety
+    # cap. Replenish the fixture stock only after the boundary; this test
+    # isolates the actor's daily counter without freezing other systems.
+    warehouse.add(state,&"tu_khi_dan",1)
+    var stock_before_new_day_use := warehouse.quantity(state,&"tu_khi_dan")
+    if not check(warehouse.can_consume(state,&"tu_khi_dan",1),"new-day pill fixture has one available unit"): return false
+    var next_day_use := B3MedicalAutoplayV1.use_pill(owner,id,&"tu_khi_dan",sequence+1)
+    check(next_day_use.get("ok",false) and B3PillSatietyV1.spent_today(state,d) == 25
+        and warehouse.quantity(state,&"tu_khi_dan") == stock_before_new_day_use-1,
+        "new day permits one durable pill with monotonic sequence: "+JSON.stringify(next_day_use))
+    var day_one_progress := d.v2_realm_progress.duplicate(true)
+    var cold_reload := LiveGameRuntimeV2.new()
+    if not check(cold_reload.start(path,state.runtime_last_wall_unix)["ok"],"cold reload day-one pill receipt"): return false
+    runtime = cold_reload
+    owner = cold_reload.owner
+    state = cold_reload.state()
+    d = state.disciples[id]
+    check(B3PillSatietyV1.spent_today(state,d) == 25
+        and int(d.b3_pill_state.get("sequence",0)) == sequence+1
+        and warehouse.quantity(state,&"tu_khi_dan") == stock_before_new_day_use-1
+        and d.v2_realm_progress == day_one_progress,
+        "cold reload preserves day-one satiety, stock and Tu Vi")
+    var replay_after_cold_reload := B3MedicalAutoplayV1.use_pill(owner,id,&"tu_khi_dan",sequence+1)
+    check(replay_after_cold_reload.get("ok",false) and replay_after_cold_reload.get("replay",false)
+        and warehouse.quantity(state,&"tu_khi_dan") == stock_before_new_day_use-1
+        and d.v2_realm_progress == day_one_progress,
+        "cold reload replay cannot debit or grant Tu Vi twice")
     var progress := d.v2_realm_progress.duplicate(true)
     d.v2_realm_progress["cultivation"]["floor"] = 10
     d.v2_realm_progress["cultivation"]["xp"] = float(state.sect.v2_training_rules["cultivation"]["floor_costs"]["%d:10" % int(progress["cultivation"]["realm"])])
