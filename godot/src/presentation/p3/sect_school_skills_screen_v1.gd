@@ -164,6 +164,7 @@ func refresh() -> void:
         b.pressed.connect(Callable(self,"_choose_school").bind(school))
         selector.add_child(b)
     var mid := Panel.new()
+    mid.name = "SchoolBranchPanel"
     mid.position = Vector2(381,81)
     mid.size = Vector2(258,432)
     mid.add_theme_stylebox_override("panel",_style(JADE,Color(0.37,0.63,0.60)))
@@ -190,13 +191,14 @@ func refresh() -> void:
     confirm.disabled = not assigned.is_empty() or current_preview.is_empty() \
         or not _can_change_loadout(d)
     confirm.pressed.connect(Callable(self,"_ask_branch").bind(current_preview))
-    var branch_hint := "Đã bái môn. Các nhánh khác chỉ được tra cứu."
+    var branch_hint := "Đã bái môn.\nNhánh khác chỉ để tra cứu."
     if assigned.is_empty():
-        branch_hint = "Chọn một lần. Kỹ năng nâng cao cần bí kíp."
+        branch_hint = "Chọn nhánh một lần.\nKỹ năng nâng cao cần bí kíp."
         if _school not in ["bow","fist","poison"]:
-            branch_hint = "Chọn một lần. Nhân giai học tại tông môn theo tầng Tu Vi."
-    _label(mid,branch_hint,
-        Vector2(15,363),Vector2(231,62),12,SOFT)
+            branch_hint = "Chọn nhánh một lần.\nNhân giai học theo tầng Tu Vi."
+    var branch_hint_label := _label(mid,branch_hint,
+        Vector2(15,360),Vector2(231,60),11,SOFT)
+    branch_hint_label.name = "SchoolBranchHint"
     var right := Panel.new()
     right.position = Vector2(654,81)
     right.size = Vector2(508,432)
@@ -204,9 +206,14 @@ func refresh() -> void:
     add_child(right)
     _label(right,"KỸ NĂNG CỦA ĐỆ TỬ",Vector2(15,12),Vector2(475,30),17,GOLD)
     var v63_live := V63HumanSkillCombatSystem.is_enabled(_state,V63FeatureGates.persisted_preview_overrides(_state))
-    _label(right,("Công pháp · nguồn học, chi phí và thành thạo" if _skill_page == "method" else "Kỹ năng P2 đang chơi dùng được trong PvE") if _skill_page != "v63"
-        else ("Học và trang bị theo quyền V6.3" if v63_live
-            else "Kỹ năng nâng cao đang khóa · tra cứu trước khi mở"),
+    var skill_subtitle := "Kỹ năng nâng cao đang khóa · tra cứu trước khi mở"
+    if _skill_page == "method":
+        skill_subtitle = "Công pháp · nguồn học, chi phí và thành thạo"
+    elif _skill_page == "basic":
+        skill_subtitle = "Chiêu đã học tự lựa thời điểm thi triển; từng chiêu ghi rõ trạng thái săn thường."
+    elif v63_live:
+        skill_subtitle = "Học và trang bị theo quyền V6.3"
+    _label(right,skill_subtitle,
         Vector2(15,43),Vector2(477,27),12,SOFT)
     var basic_tab := _button(right,"KỸ NĂNG P2",Vector2(12,77),
         Vector2(152,38),_skill_page == "basic")
@@ -243,36 +250,20 @@ func refresh() -> void:
     elif _skill_page == "basic":
         # Actual nine P2.5 combat skills; teach through the existing backend,
         # whose stage/feature gates and combat loadout already drive real PvE.
-        var basic_system := CombatSkillSystem.new()
         var basic_ids: Array = CombatSkillSystem.SKILLS.keys()
         basic_ids.sort()
+        var pve_ids: Array[String] = []
+        var deferred_ids: Array[String] = []
         for raw_id in basic_ids:
             var id := str(raw_id)
-            var def: Dictionary = CombatSkillSystem.SKILLS[id]
-            var known := bool(d.learned_combat_skills.get(id,false))
-            var can_learn := basic_system.can_learn_skill(_state,d,StringName(id)) and _can_change_loadout(d)
-            var row := HBoxContainer.new()
-            row.add_theme_constant_override("separation",5)
-            stack.add_child(row)
-            var text := Label.new()
-            text.custom_minimum_size = Vector2(326,64)
-            text.text = str(def.get("name",id))+"\nHồi chiêu "+_format_ui_number(float(def.get("cooldown",0)))+" giây · "+_effect_summary(def)
-            text.add_theme_font_size_override("font_size",12)
-            text.add_theme_color_override("font_color",IVORY)
-            text.tooltip_text = text.text
-            row.add_child(text)
-            var action := Button.new()
-            action.name = "BasicSkillLearn_"+id
-            action.custom_minimum_size = Vector2(118,42)
-            action.text = "ĐÃ HỌC" if known else ("HỌC" if can_learn else "CHƯA ĐỦ")
-            action.disabled = known or not can_learn
-            _style_action_button(action)
-            var available_in_pve := str(def.get("effect","")) in ["damage","burn","weaken","guard"]
-            action.tooltip_text = ("Đã học · dùng trong PvE" if available_in_pve else "Đã học · adapter PvE chưa hỗ trợ") if known else (
-                "Không đủ điều kiện học" if not can_learn else ("Học bằng CombatSkillSystem thật" if available_in_pve else "Có thể học · adapter PvE chưa hỗ trợ"))
-            action.pressed.connect(Callable(self,"_ask_skill").bind(id,"learn_basic"))
-            row.add_child(action)
-            displayed += 1
+            if CombatSkillSystem.is_skill_supported_in_pve(StringName(id)):
+                pve_ids.append(id)
+            else:
+                deferred_ids.append(id)
+        displayed += _append_basic_skill_group(stack,d,pve_ids,
+            "DÙNG TRONG SĂN THƯỜNG · %d" % pve_ids.size(),true)
+        displayed += _append_basic_skill_group(stack,d,deferred_ids,
+            "CHƯA DÙNG TRONG SĂN THƯỜNG · %d" % deferred_ids.size(),false)
     else:
         if _v63_defs_cache.is_empty():
             _v63_defs_cache = V63HumanSkillCombatSystem.skill_definitions()
@@ -360,6 +351,72 @@ func refresh() -> void:
 
 func _can_change_loadout(d: DiscipleState) -> bool:
     return d.region_id == &"sect" and d.active_pve_encounter_id.is_empty() and d.injury_level == 0 and d.hp > 0.0
+
+func _append_basic_skill_group(stack: VBoxContainer,d: DiscipleState,ids: Array[String],heading: String,pve_supported: bool) -> int:
+    if ids.is_empty():
+        return 0
+    var title := Label.new()
+    title.name = "SchoolBasicGroupInHunt" if pve_supported else "SchoolBasicGroupPending"
+    title.text = heading
+    title.custom_minimum_size.y = 22
+    title.add_theme_font_size_override("font_size",12)
+    title.add_theme_color_override("font_color",GOLD if pve_supported else Color(0.91,0.72,0.48))
+    stack.add_child(title)
+    for id in ids:
+        var definition: Dictionary = CombatSkillSystem.SKILLS.get(id,{})
+        if definition.is_empty():
+            continue
+        var card := PanelContainer.new()
+        card.name = "BasicSkillRow_"+id
+        card.custom_minimum_size.y = 78
+        var surface := StyleBoxFlat.new()
+        surface.bg_color = Color(0.055,0.205,0.194) if pve_supported else Color(0.12,0.19,0.175)
+        surface.border_color = Color(0.31,0.53,0.48) if pve_supported else Color(0.53,0.43,0.30)
+        surface.set_border_width_all(1)
+        surface.set_corner_radius_all(7)
+        surface.content_margin_left = 5
+        surface.content_margin_right = 5
+        surface.content_margin_top = 3
+        surface.content_margin_bottom = 3
+        card.add_theme_stylebox_override("panel",surface)
+        stack.add_child(card)
+        var row := HBoxContainer.new()
+        row.add_theme_constant_override("separation",5)
+        card.add_child(row)
+        var path_names := {"sword":"Kiếm","body":"Thể","spell":"Pháp"}
+        var element_names := {"metal":"Kim","wood":"Mộc","water":"Thủy","fire":"Hỏa","earth":"Thổ"}
+        var status := "Săn thường: Tự thi triển" if pve_supported else "Săn thường: Chưa hỗ trợ"
+        var text := Label.new()
+        text.custom_minimum_size = Vector2(310,68)
+        text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        text.text = str(definition.get("name",id))+"\n"
+        text.text += "%s · %s · %s\n" % [
+            str(path_names.get(str(definition.get("path","")),"Chiêu thức")),
+            str(element_names.get(str(definition.get("element","")),"Linh lực")),status]
+        text.text += "Phạm vi "+_format_ui_number(float(definition.get("range",0)))
+        text.text += " · Hồi chiêu "+_format_ui_number(float(definition.get("cooldown",0)))+" giây\n"
+        text.text += _effect_summary(definition)
+        text.add_theme_font_size_override("font_size",11)
+        text.add_theme_color_override("font_color",IVORY)
+        text.tooltip_text = text.text
+        row.add_child(text)
+        var known := bool(d.learned_combat_skills.get(id,false))
+        var can_learn := CombatSkillSystem.new().can_learn_skill(_state,d,StringName(id)) and _can_change_loadout(d)
+        var action := Button.new()
+        action.name = "BasicSkillLearn_"+id
+        action.custom_minimum_size = Vector2(112,44)
+        action.text = "ĐÃ HỌC" if known else ("HỌC" if can_learn else "CHƯA ĐỦ")
+        action.disabled = known or not can_learn
+        _style_action_button(action)
+        if known:
+            action.tooltip_text = "Đã học · tự thi triển khi đủ điều kiện giao tranh." if pve_supported else "Đã học · chiêu này chưa dùng trong săn thường."
+        else:
+            action.tooltip_text = "Học · tự thi triển khi đủ điều kiện giao tranh." if can_learn and pve_supported else (
+                "Học được, nhưng chiêu này chưa dùng trong săn thường." if can_learn else "Không đủ điều kiện học lúc này.")
+        action.pressed.connect(Callable(self,"_ask_skill").bind(id,"learn_basic"))
+        row.add_child(action)
+    return ids.size()
 
 func _append_techniques(stack: VBoxContainer,d: DiscipleState) -> int:
     var intro := Label.new()

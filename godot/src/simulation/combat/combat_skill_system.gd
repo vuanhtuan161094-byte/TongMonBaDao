@@ -12,6 +12,12 @@ const EFFECT_BURN := &"burn"
 const EFFECT_WEAKEN := &"weaken"
 const EFFECT_FIRE_COMBO := &"fire_combo"
 
+# The open-world Combat V2 bridge currently executes these legacy P2 effects.
+# Keep player readiness, loadout construction and battle execution on one
+# compatibility boundary; unsupported legacy effects remain learnable but do
+# not appear in an active PvE loadout.
+const PVE_SUPPORTED_EFFECTS := ["damage","burn","weaken","guard"]
+
 const SKILLS := {
     "thanh_phong_tram": {
         "name":"Thanh Phong Trảm", "path":"sword", "element":"metal", "min_stage":0,
@@ -67,6 +73,13 @@ func initialize(state: SimulationState) -> void:
 
 func definition(skill_id: StringName) -> Dictionary:
     return SKILLS.get(str(skill_id), {})
+
+static func is_pve_effect_supported(effect: String) -> bool:
+    return PVE_SUPPORTED_EFFECTS.has(effect)
+
+static func is_skill_supported_in_pve(skill_id: StringName) -> bool:
+    var data: Dictionary = SKILLS.get(str(skill_id),{})
+    return not data.is_empty() and is_pve_effect_supported(str(data.get("effect","")))
 
 func skill_name(skill_id: StringName) -> String:
     return str(definition(skill_id).get("name", skill_id))

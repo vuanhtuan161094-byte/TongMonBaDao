@@ -1242,7 +1242,7 @@ func _try_learned_skill(actor: Dictionary, target: Dictionary, guard_only: bool 
         var skill_id := str(raw_id)
         var data: Dictionary = CombatSkillSystem.SKILLS.get(skill_id,{})
         var effect := str(data.get("effect",""))
-        if not ["damage","burn","weaken","guard"].has(effect):
+        if not CombatSkillSystem.is_pve_effect_supported(effect):
             continue
         if guard_only and (effect != "guard" or not bool(data.get("self_target",false))):
             continue

@@ -151,19 +151,58 @@ func _run() -> void:
     if overlay == null:
         _fail("school skill screen did not open")
         return
+    var branch_panel := overlay.find_child("SchoolBranchPanel",true,false) as Panel
+    var branch_hint := overlay.find_child("SchoolBranchHint",true,false) as Label
+    if branch_panel == null or branch_hint == null \
+            or not branch_hint.text.contains("\n") \
+            or branch_hint.position.x+branch_hint.size.x > branch_panel.size.x-8.0 \
+            or branch_hint.position.y+branch_hint.size.y > branch_panel.size.y-8.0:
+        _fail("branch guidance clips past the branch panel at the playable layout: panel="
+            +str(branch_panel.size if branch_panel != null else Vector2.ZERO)
+            +" hint_pos="+str(branch_hint.position if branch_hint != null else Vector2.ZERO)
+            +" hint_size="+str(branch_hint.size if branch_hint != null else Vector2.ZERO))
+        return
     var basic_list := overlay.find_child("SchoolSkillList",true,false)
-    if basic_list == null or basic_list.get_child_count() != CombatSkillSystem.SKILLS.size():
+    if basic_list == null:
         _fail("active P2 skill browser does not expose its real catalogue")
         return
-    for row in basic_list.get_children():
-        for control in row.get_children():
-            if control is Label:
-                var copy := str((control as Label).text)
-                if not copy.contains("Hồi chiêu") or copy.contains("CD ") \
-                        or copy.contains("sword") or copy.contains("body") or copy.contains("spell") \
-                        or copy.contains("burn") or copy.contains("weaken") or copy.contains("fire_combo"):
-                    _fail("P2 skill card exposes an internal enum instead of player copy: "+copy)
-                    return
+    if overlay.find_child("SchoolBasicGroupInHunt",true,false) == null \
+            or overlay.find_child("SchoolBasicGroupPending",true,false) == null:
+        _fail("P2 skill page does not distinguish live hunting moves from deferred effects")
+        return
+    var p2_rows := 0
+    for raw_skill_id in CombatSkillSystem.SKILLS:
+        var skill_id := str(raw_skill_id)
+        var card := basic_list.find_child("BasicSkillRow_"+skill_id,true,false) as PanelContainer
+        if card == null or card.get_child_count() != 1:
+            _fail("P2 skill card missing from the classified browser: "+skill_id)
+            return
+        var row := card.get_child(0) as HBoxContainer
+        var detail := row.get_child(0) as Label if row != null and row.get_child_count() == 2 else null
+        var action := row.get_child(1) as Button if row != null and row.get_child_count() == 2 else null
+        if detail == null or action == null or not detail.text.contains("Hồi chiêu") \
+                or detail.text.contains("CD ") or detail.text.contains("sword") \
+                or detail.text.contains("body") or detail.text.contains("spell") \
+                or detail.text.contains("burn") or detail.text.contains("weaken") \
+                or detail.text.contains("fire_combo"):
+            _fail("P2 skill card exposes internal enums or omits player details: "+skill_id)
+            return
+        var supported := CombatSkillSystem.is_skill_supported_in_pve(StringName(skill_id))
+        var status_copy := "Săn thường: Tự thi triển" if supported else "Săn thường: Chưa hỗ trợ"
+        if not detail.text.contains(status_copy) or action.tooltip_text.is_empty():
+            _fail("P2 skill readiness differs from the live combat-loadout contract: "+skill_id)
+            return
+        p2_rows += 1
+    if p2_rows != CombatSkillSystem.SKILLS.size():
+        _fail("P2 skill browser row count differs from canonical catalogue")
+        return
+    var p2_capture := OS.get_environment("TMB_SCHOOL_P2_CAPTURE_PATH")
+    if not p2_capture.is_empty() and DisplayServer.get_name() != "headless":
+        await RenderingServer.frame_post_draw
+        var p2_image := root.get_texture().get_image()
+        if p2_image == null or p2_image.save_png(p2_capture) != OK:
+            _fail("P2 combat skill screen capture failed")
+            return
     for school in SectASCharCandidateBridgeV1.SCHOOL_IDS:
         var seal := overlay.find_child("SchoolChoice_"+school,true,false) as Button
         if seal == null or seal.icon == null or seal.icon.get_size() != Vector2(64,64):
