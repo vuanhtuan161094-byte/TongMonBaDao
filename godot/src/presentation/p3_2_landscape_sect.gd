@@ -2590,17 +2590,33 @@ func _start_multicamp_hunt_for_picked_party() -> void:
     if not state.sect.b3_hunt.is_empty() or not state.sect.v2_pve_active_runs.is_empty():
         pve_party_picker_feedback.text = "Đang có một phiên săn khác; hãy mở lại phiên đó."
         return
-    var encounter_id := "pve:thanh_truc_lam:c01:%d:%d:%d" % [
-        state.seed,state.tick,state.sect.v2_pve_settlement_receipts.size()]
     var world_options := b3_pve_world_view.get_open_world_options()
     if not bool(world_options.get("ok",false)):
         pve_party_picker_feedback.text = "Không dựng được Source A: %s" % str(world_options.get("reason","map unavailable"))
         return
+    # Commit any elapsed production time before creating a live battle. If the
+    # Save barrier catches the wall clock after deploy, combat can already
+    # advance behind the picker and its opening cast has no visible frame.
+    if pve_party_picker_start != null:
+        pve_party_picker_start.disabled = true
+    pve_party_picker_feedback.text = "Đang lưu tiến trình trước khi vào bãi săn..."
+    var preflight_save := await _save_runtime_async_barrier()
+    if not bool(preflight_save.get("ok",false)):
+        pve_party_picker_feedback.text = "Chưa vào bãi: Save chưa hoàn tất (%s)." % str(preflight_save.get("reason",preflight_save.get("error","unknown")))
+        _update_pve_party_picker_controls(pve_party_picker_checks.size())
+        return
+    if not state.sect.b3_hunt.is_empty() or not state.sect.v2_pve_active_runs.is_empty():
+        pve_party_picker_feedback.text = "Phiên săn đã thay đổi trong lúc lưu; hãy mở lại danh sách đội."
+        _update_pve_party_picker_controls(pve_party_picker_checks.size())
+        return
+    var encounter_id := "pve:thanh_truc_lam:c01:%d:%d:%d" % [
+        state.seed,state.tick,state.sect.v2_pve_settlement_receipts.size()]
     var result := PveP0CommandsV1.deploy(runtime_session.owner,encounter_id,
         state.seed ^ state.tick ^ state.sect.v2_pve_settlement_receipts.size(),
         selected,world_options)
     if not bool(result.get("ok",false)):
         pve_party_picker_feedback.text = "Không thể vào bãi: %s" % str(result.get("reason","unknown"))
+        _update_pve_party_picker_controls(pve_party_picker_checks.size())
         return
     var first_id := StringName(str(selected[0]))
     _close_pve_party_picker()
