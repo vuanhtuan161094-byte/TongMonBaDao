@@ -150,7 +150,7 @@ func _run() -> void:
         "mean_engine_fps_observed": fps_sum/float(maxi(fps_samples,1)),
         "static_memory_bytes": OS.get_static_memory_usage(),
         "workforce_rows": found,
-        "screenshots": 11 if extended else 7,
+        "screenshots": 12 if extended else 7,
         "physical_windows_owner_acceptance": false,
         "linux_virtual_display_only": true,
         "android_device_tested": false
@@ -306,6 +306,8 @@ func _capture_playbook(out: String) -> bool:
         return false
     if not await _capture_equipment_preview(out):
         return false
+    if not await _capture_tuvi_breakthrough_choices(out):
+        return false
     screen.call("_bottom_action","home")
     await process_frame
     print("ONEGAME_PLAYBOOK_REAL_NAV_PASS")
@@ -359,6 +361,59 @@ func _capture_equipment_preview(out: String) -> bool:
     if not preview.text.contains("Chiến lực từ món này:"):
         return _fail("Real equipment comparison omitted the compatible Combat V2 contribution.")
     return await _capture(out.path_join("11_disciple_equipment_preview_fixture_1280x720.png"))
+
+func _capture_tuvi_breakthrough_choices(out: String) -> bool:
+    var state: SimulationState = screen.get("state")
+    var disciple_id := StringName(screen.get("selected_id"))
+    if state == null or disciple_id == &"" or not state.disciples.has(disciple_id):
+        return _fail("Breakthrough capture requires a real selected disciple.")
+    var disciple: DiscipleState = state.disciples[disciple_id]
+    if not DiscipleRealmProgressV2.progression_ready(disciple) or not state.sect.v2_training_enabled:
+        return _fail("Breakthrough capture requires the real V2 progression authority.")
+
+    # Unsaved isolated presentation fixture: configure an eligible real gate,
+    # then provision one test-only Q4 pill via the canonical Warehouse.
+    # The capture state is discarded when this virtual-GUI process exits.
+    var cultivation: Dictionary = disciple.v2_realm_progress["cultivation"]
+    cultivation["realm"] = 1
+    cultivation["floor"] = 10
+    cultivation["xp"] = float(DiscipleProgressionBalanceV2.floor_cost(1,10))
+    cultivation["gate_failures"] = 1
+    cultivation["lifetime_failures"] = maxi(1,int(cultivation.get("lifetime_failures",0)))
+    disciple.current_action = &"HOLD"
+    disciple.region_id = &"sect"
+    disciple.active_pve_encounter_id = &""
+    var pill := MedicineCatalogueV2.item_id(MedicineCatalogueV2.FAMILY_BREAK,1,4)
+    if pill == &"" or not WarehouseSystem.new().add(state,pill,1):
+        return _fail("Could not provision the isolated breakthrough choice fixture.")
+    var eligible := CultivationGateV57.preview(state,disciple_id)
+    var with_pill := CultivationGateV57.preview(state,disciple_id,pill)
+    if not bool(eligible.get("ok",false)) or not bool(with_pill.get("ok",false)):
+        return _fail("Canonical breakthrough preview rejected its eligible unsaved fixture.")
+    if not is_equal_approx(float(eligible.get("chance_without_pill",0.0)),0.30) \
+            or not is_equal_approx(float(with_pill.get("chance",0.0)),0.38):
+        return _fail("Breakthrough UI fixture differs from canonical 30% / Q4 38% preview.")
+
+    screen.call("_open_disciple_deep_screen",disciple_id,"Tổng Quan")
+    for _frame in range(3):
+        await process_frame
+    var button := screen.find_child("V57TuViGateAction",true,false) as Button
+    if button == null or button.disabled:
+        return _fail("Eligible real V2 disciple did not expose the breakthrough action.")
+    button.pressed.emit()
+    await process_frame
+    var popup := screen.find_child("V57TuViPillChoice",true,false) as PopupMenu
+    if popup == null or not popup.visible or popup.item_count != 2:
+        return _fail("Breakthrough menu must show no-pill and one stocked Q4 option.")
+    var no_pill := popup.get_item_text(0)
+    var q4_index := -1
+    for index in range(popup.item_count):
+        if popup.get_item_id(index) == 4:
+            q4_index = index
+    if no_pill != "Không dùng đan · 30%" or q4_index < 0 \
+            or popup.get_item_text(q4_index) != "Dùng Q4 · 38% (+8 điểm %; Kho: 1)":
+        return _fail("Breakthrough menu does not show canonical final chances and stock: "+no_pill)
+    return await _capture(out.path_join("12_disciple_breakthrough_choices_fixture_1280x720.png"))
 
 func _capture(path: String) -> bool:
     for _i in range(3):
