@@ -33,6 +33,18 @@ func _capture(name: String) -> bool:
     var image := root.get_texture().get_image()
     return image != null and image.get_size() == Vector2i(1280,720) and image.save_png(out.path_join(name)) == OK
 
+func _capture_sequence(stem: String,frame_count: int) -> int:
+    var captured := 0
+    for frame in range(frame_count):
+        await process_frame
+        await RenderingServer.frame_post_draw
+        var image := root.get_texture().get_image()
+        var filename := "%s_%02d.png" % [stem,frame]
+        if image != null and image.get_size() == Vector2i(1280,720) \
+                and image.save_png(out.path_join(filename)) == OK:
+            captured += 1
+    return captured
+
 func _run() -> void:
     if DisplayServer.get_name() == "headless" or OS.get_cmdline_user_args().is_empty():
         _fail("Real display and evidence directory required")
@@ -202,6 +214,7 @@ func _run() -> void:
     var captured_skill_cast := bool(start_capture.get("captured_skill_cast",false))
     var p2_vfx_cues_seen := int(start_capture.get("p2_vfx_cues_seen",0))
     var p2_vfx_contact_cues_seen := int(start_capture.get("p2_vfx_contact_cues_seen",0))
+    var p2_vfx_contact_sequence_frames := int(start_capture.get("p2_vfx_contact_sequence_frames",0))
     var skill_cast_target_present := bool(start_capture.get("skill_cast_target_present",false))
     var p2_vfx_renderer_present := bool(start_capture.get("p2_vfx_renderer_present",false))
     var p2_vfx_encounter := str(start_capture.get("p2_vfx_encounter",""))
@@ -228,6 +241,7 @@ func _run() -> void:
     var hunter_hits := {}
     var captured_hit := false
     var elapsed_ticks := 0
+    var contact_sequence_attempted := p2_vfx_contact_sequence_frames > 0
     for tick in range(45):
         var wall_target := int(state.runtime_last_wall_unix)+1
         var step := runtime.poll(wall_target)
@@ -286,6 +300,13 @@ func _run() -> void:
                 observed_hit = true
                 if str(event.get("attacker","")) in party_actor_ids and not receipt.is_empty():
                     hunter_hits[receipt] = true
+        p2_vfx_cues_seen = maxi(p2_vfx_cues_seen,
+            _matching_skill_cue_count(spell_renderer,skill_cast_receipts))
+        var current_contact_cues := _matching_skill_hit_cue_count(spell_renderer,skill_cast_receipts)
+        p2_vfx_contact_cues_seen = maxi(p2_vfx_contact_cues_seen,current_contact_cues)
+        if current_contact_cues > 0 and not contact_sequence_attempted:
+            contact_sequence_attempted = true
+            p2_vfx_contact_sequence_frames = await _capture_sequence("p2_contact",24)
         if not captured_skill_cast and skill_cast_receipts.size() > 0:
             p2_vfx_cues_seen = maxi(p2_vfx_cues_seen,
                 _matching_skill_cue_count(spell_renderer,skill_cast_receipts))
@@ -321,9 +342,11 @@ func _run() -> void:
         "skill_cast_receipts":skill_cast_receipts.size(),
         "captured_skill_cast":captured_skill_cast,"p2_vfx_cues_seen":p2_vfx_cues_seen,
         "p2_vfx_contact_cues_seen":p2_vfx_contact_cues_seen,
+        "p2_vfx_contact_sequence_frames":p2_vfx_contact_sequence_frames,
         "skill_cast_capture_frame":skill_cast_capture_frame,
         "native_p2_vfx_cue_observed":p2_vfx_cues_seen > 0,
         "native_p2_vfx_contact_cue_observed":p2_vfx_contact_cues_seen > 0,
+        "native_p2_vfx_contact_sequence_captured":p2_vfx_contact_sequence_frames >= 8,
         "skill_cast_target_present":skill_cast_target_present,
         "p2_vfx_renderer_present":p2_vfx_renderer_present,"p2_vfx_encounter":p2_vfx_encounter,
         "combat_command_selection_synced":combat_command_selection_synced,
@@ -360,6 +383,8 @@ func _start_and_capture_live_cue(start_button: Button,state: SimulationState,
     var target_present := false
     var cues_seen := 0
     var contact_cues_seen := 0
+    var contact_sequence_frames := 0
+    var contact_sequence_attempted := false
     var captured := false
     var capture_frame := ""
     var opening_cue := false
@@ -413,8 +438,11 @@ func _start_and_capture_live_cue(start_button: Button,state: SimulationState,
                     observed_cast = true
                     target_present = observed_battle.actors.has(str(event.get("target","")))
                 cues_seen = maxi(cues_seen,_matching_skill_cue_count(renderer,receipts))
-                contact_cues_seen = maxi(contact_cues_seen,
-                    _matching_skill_hit_cue_count(renderer,receipts))
+                var current_contact_cues := _matching_skill_hit_cue_count(renderer,receipts)
+                contact_cues_seen = maxi(contact_cues_seen,current_contact_cues)
+                if current_contact_cues > 0 and not contact_sequence_attempted:
+                    contact_sequence_attempted = true
+                    contact_sequence_frames = await _capture_sequence("p2_contact",24)
                 if cues_seen > 0 and not captured:
                     var cue_frame := "01_live_world_entry.png" if not entry_frame_captured else "02_live_skill_cast.png"
                     captured = await _capture(cue_frame)
@@ -446,6 +474,7 @@ func _start_and_capture_live_cue(start_button: Button,state: SimulationState,
         "observed_cast":observed_cast,"skill_cast_receipts":receipts,
         "skill_cast_target_present":target_present,"p2_vfx_cues_seen":cues_seen,
         "p2_vfx_contact_cues_seen":contact_cues_seen,
+        "p2_vfx_contact_sequence_frames":contact_sequence_frames,
         "captured_skill_cast":captured,"skill_cast_capture_frame":capture_frame,
         "opening_skill_cast_cue":opening_cue,"p2_vfx_renderer_present":renderer_present,
         "p2_vfx_encounter":renderer_encounter,
