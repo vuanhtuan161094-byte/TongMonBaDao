@@ -197,7 +197,7 @@ func _run() -> void:
 	guidance.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	guidance.bind_view_model({
 		"candidates": [
-			{"id": "cand-1", "name": "Ứng viên", "foundation_model_version": 3, "tam_values": [30, 50, 60], "tu_values": [10, 20, 30, 40], "tam_summary": "Tư Chất 30 · Căn Cốt 50 · Tâm Tính 60", "tu_summary": "Tiềm Lực 10 · Thông Tuệ 20 · Cơ Duyên 30 · Mị Lực 40", "tam_note": "Tâm Tính được tính trong tổng phẩm chất D7; hiện chưa có hiệu ứng gameplay riêng.", "can_accept": true, "can_reject": true},
+			{"id": "cand-1", "name": "Ứng viên", "quality": "Phẩm Thường", "realm": "Phàm Nhân · Phàm Thân tầng 1", "foundation_model_version": 3, "tam_values": [30, 50, 60], "tu_values": [10, 20, 30, 40], "tam_summary": "Tư Chất 30 · Căn Cốt 50 · Tâm Tính 60", "tu_summary": "Tiềm Lực 10 · Thông Tuệ 20 · Cơ Duyên 30 · Mị Lực 40", "tam_note": "Tâm Tính được tính trong tổng phẩm chất D7; hiện chưa có hiệu ứng gameplay riêng.", "can_accept": true, "can_reject": true},
 			{"id": "cand-2", "name": "Liễu Vân", "foundation_model_version": 3, "tam_values": [40, 50, 60], "tu_values": [11, 21, 31, 41], "tam_summary": "Tư Chất 40 · Căn Cốt 50 · Tâm Tính 60", "tu_summary": "Tiềm Lực 11 · Thông Tuệ 21 · Cơ Duyên 31 · Mị Lực 41", "can_accept": false, "can_reject": true},
 			{"id": "cand-3", "name": "Tô Minh", "foundation_model_version": 3, "tam_values": [50, 60, 70], "tu_values": [12, 22, 32, 42], "tam_summary": "Tư Chất 50 · Căn Cốt 60 · Tâm Tính 70", "tu_summary": "Tiềm Lực 12 · Thông Tuệ 22 · Cơ Duyên 32 · Mị Lực 42", "can_accept": true, "can_reject": true}
 		],
@@ -222,6 +222,12 @@ func _run() -> void:
 	var guidance_text := _all_node_text(guidance)
 	if candidate_stats == null or not guidance_text.contains("Tam Căn / Tứ Tính") or not guidance_text.contains("Tâm Tính được tính trong tổng phẩm chất D7") or guidance_text.contains("Lục Duy"):
 		_fail("Dẫn Tiên must label Tam Căn/Tứ Tính and explain Tâm Tính without a gameplay claim.")
+		return
+	var realm_line := guidance.find_child("CandidateRealmValue", true, false) as Label
+	if realm_line == null or realm_line.text != "CẢNH GIỚI · Phàm Nhân · Phàm Thân tầng 1" \
+			or realm_line.autowrap_mode == TextServer.AUTOWRAP_OFF \
+			or realm_line.text_overrun_behavior != TextServer.OVERRUN_NO_TRIMMING:
+		_fail("Dẫn Tiên must show the candidate's complete cultivation realm without badge-width truncation.")
 		return
 	var candidate_ids: Array[String] = []
 	guidance.accept_candidate_requested.connect(func(id: String): candidate_ids.append(id))

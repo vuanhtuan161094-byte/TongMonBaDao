@@ -291,13 +291,24 @@ func _build_candidate_panel() -> Control:
 	var identity_badges := HBoxContainer.new()
 	identity_badges.add_theme_constant_override("separation", 6)
 	identity_badges.add_child(_candidate_badge("PHẨM", str(candidate.get("quality", "—")), "rank", VIS_QUALITY.color_for(quality_id)))
-	identity_badges.add_child(_candidate_badge("CẢNH GIỚI", str(candidate.get("realm", "—")), "root", UI.JADE))
 	detail.add_child(identity_badges)
 	detail.add_child(_candidate_info_row("search", str(candidate.get("origin", "—")), UI.MUTED))
 	detail.add_child(_candidate_info_row("person", str(candidate.get("personality", "—")), UI.TEXT))
 	detail.add_child(_candidate_info_row("check", str(candidate.get("status", "Chờ đánh giá")), UI.GOLD))
 	profile.add_child(detail)
 	content.add_child(profile)
+	var realm_text := str(candidate.get("realm", "—"))
+	var realm_row := _candidate_info_row("root", "CẢNH GIỚI · " + realm_text, UI.JADE)
+	realm_row.name = "CandidateRealmLine"
+	var realm_value := realm_row.get_child(1) as Label
+	realm_value.name = "CandidateRealmValue"
+	# The canonical realm includes both stage and body-training tier; keep the
+	# full value readable across the profile column instead of clipping it into
+	# half-width quality badges.
+	realm_value.add_theme_font_size_override("font_size", 12)
+	realm_value.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+	realm_value.tooltip_text = realm_text
+	content.add_child(realm_row)
 	content.add_child(_candidate_info_row("root", str(candidate.get("root_values", "Linh Căn chưa có dữ liệu")), UI.JADE))
 	content.add_child(_candidate_info_row("root", str(candidate.get("special_identity", "Các tầng ẩn chưa được khai mở")), UI.MUTED))
 	content.add_child(_candidate_info_row("assignment", str(candidate.get("role_fit", "Chưa đủ dữ liệu tương hợp")), UI.JADE))
