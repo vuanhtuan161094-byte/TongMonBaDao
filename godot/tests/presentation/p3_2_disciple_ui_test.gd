@@ -45,7 +45,7 @@ func _run() -> void:
         return
     if not await _verify_real_bloodline_action_path():
         return
-    if not _verify_real_other_tabs():
+    if not await _verify_real_other_tabs():
         return
     if not _verify_tab_builds_popup():
         return
@@ -233,7 +233,7 @@ func _verify_real_other_tabs() -> bool:
         return _fail("P3.2 Trang bị tab is not connected to equipment state.")
     if not relation_text.contains("Đồng hành ưu tiên"):
         return _fail("P3.2 Quan hệ tab is not connected to relationship state.")
-    if not _verify_equipment_preview():
+    if not await _verify_equipment_preview():
         return false
     return true
 
@@ -276,6 +276,18 @@ func _verify_equipment_preview() -> bool:
     var expected_line := "Chiến lực từ món này: +%.1f → +%.1f" % [before_power,after_power]
     if not preview.text.contains(expected_line):
         return _fail("P3.2 gear comparison must show the selected disciple's exact Combat V2 compatible bonus.")
+    var equip_button := ui.find_child("EquipmentEquip_weapon",true,false) as Button
+    if equip_button == null or equip_button.disabled:
+        return _fail("P3.2 could not use the real equip command for its crafted weapon.")
+    await ui.call("_equip_selected_disciple_item",disciple.id,EquipmentSystem.SLOT_WEAPON,picker)
+    var equipped := gear.equipped_item(state,disciple,EquipmentSystem.SLOT_WEAPON)
+    if str(equipped.get("id","")) != str(crafted.get("id","")):
+        return _fail("P3.2 equip command did not equip the chosen crafted weapon.")
+    var durable := SaveService.new().load_from_path(TEST_SAVE_PATH)
+    var durable_disciple: DiscipleState = durable.disciples.get(disciple.id) if durable != null else null
+    var durable_item := EquipmentSystem.new().equipped_item(durable,durable_disciple,EquipmentSystem.SLOT_WEAPON) if durable_disciple != null else {}
+    if durable == null or durable_disciple == null or str(durable_item.get("id","")) != str(crafted.get("id","")):
+        return _fail("P3.2 crafted item equip did not survive immediate Save reload.")
     return true
 
 func _verify_tab_builds_popup() -> bool:
