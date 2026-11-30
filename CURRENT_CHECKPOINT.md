@@ -1,5 +1,12 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — terminal PvE map is read-only — 2026-11-30
+
+- The saved retreat result keeps its map for inspection but hides hunt/group controls and refuses map, minimap and AUTO/HOLD orders after Combat V2 marks the battle terminal. The result still shows its receipt and **Đóng kết quả** action. Presentation/input only; Combat V2, rewards, SaveService and gates are unchanged.
+- Code commit `00e86616`; Godot 4.7.2 X11/Mesa `pve_p0_ui_player_entry_test.gd` **PASS 120 checks**, including no terminal movement/policy event; `pve_aux02_world_input_contract_test.gd` **PASS 2207 checks**, preserving touch group selection, movement, desktop Shift-click, navigation, camera and Save/Restore. Updated 1280×720 result capture: `godot/outputs/onegame_pve_runtime_20261130/whole_team_retreat_result_20261130/whole_team_return_result.png` (SHA-256 `1b3bcb7756e0a1c73e9d0870ca26e0a9cca3e136c228828746f268516c9aa914`). Virtual Linux only; owner visual and physical-device review pending.
+- Remote PR #72 parent is `a4f68c7422555186c333f6022a2b6b420f7ad7c9`; its only automatic smoke #46464901423 **SUCCESS**. Push this code and concise checkpoint as one fast-forward and inspect the resulting single smoke. Lean CI remains one automatic workflow among 175; no queued/in-progress stale run was available to cancel.
+- V6.3 **OFF**, public PvE **HOLD**. Continue unfinished game work; overall product completion remains open.
+
 ## Latest checkpoint — show the saved retreat result — 2026-11-30
 
 - A confirmed whole-team retreat now stays on its terminal PvE map long enough to show the durable outcome and ends on **Đóng kết quả**. Closing the result hides the hunt view while preserving the exact settlement receipt. This reuses the existing terminal snapshot and receipt; no combat, reward, SaveService or gate authority changed.

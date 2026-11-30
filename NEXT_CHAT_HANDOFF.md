@@ -1,3 +1,9 @@
+## ACTIVE CHECKPOINT — terminal hunt view — 2026-11-30
+
+- Code `00e86616` hides hunt/group commands and blocks map/minimap orders when the retained PvE battle is terminal. The saved result remains inspectable; **Đóng kết quả** keeps the durable receipt. Godot 4.7.2 X11/Mesa P0 player journey **PASS 120**; auxiliary world-input contract **PASS 2207**. Updated runtime capture is `godot/outputs/onegame_pve_runtime_20261130/whole_team_retreat_result_20261130/whole_team_return_result.png`, SHA-256 `1b3bcb7756e0a1c73e9d0870ca26e0a9cca3e136c228828746f268516c9aa914`. Physical-device/owner review pending.
+- Verify remote parent `a4f68c7422555186c333f6022a2b6b420f7ad7c9`, then push the code plus current checkpoint as one fast-forward and inspect its single automatic smoke. Smoke #46464901423 on that parent **SUCCESS**. The Lean CI policy remains one automatic smoke across 175 workflows; no stale queued/in-progress run was available to cancel.
+- No Combat V2, reward, SaveService or gate authority changed. V6.3 **OFF**, public PvE **HOLD**; continue the whole-game mission after this checkpoint.
+
 ## ACTIVE CHECKPOINT — saved PvE retreat result — 2026-11-30
 
 - Local code `bdc7e96e` leaves a confirmed whole-team retreat on its saved terminal map. **Đóng kết quả** returns to the sect while preserving the exact durable receipt. Official Godot 4.7.2 X11/Mesa `pve_p0_ui_player_entry_test.gd` **PASS 118 checks**, including cancel, confirm, result display/close, canonical SaveService barrier and cold reload. Reviewed screenshot `godot/outputs/onegame_pve_runtime_20261130/whole_team_retreat_result_20261130/whole_team_return_result.png` (SHA-256 `bf5e9d43d76ec9a35328ef53679cc58bf9489128930448f0996c27fa26ad9dc3`); the confirmation screenshot/hash is in CURRENT_CHECKPOINT.md. Physical-device and owner visual reviews are pending.
