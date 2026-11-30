@@ -9,7 +9,7 @@ const CHUNK := 16
 const STARTER := Rect2i(72,72,48,48)
 const HALF_W := 25.0
 const HALF_H := 13.0
-const R2_GROUND: Texture2D = preload("res://art/onegame_world_r2/terrain_grain.svg")
+const R2_GROUND: Texture2D = preload("res://art/onegame_world_r2/pve_forest_ground_candidate.png")
 const MAP01_MEADOW: Texture2D = preload("res://art/onegame_world_r2/map01_meadow.svg")
 const MAP01_PAVING: Texture2D = preload("res://art/onegame_world_r2/map01_paving.svg")
 const SECT_FLAGSTONE: Texture2D = preload("res://art/onegame_world_r2/map01_sect_flagstone.svg")
@@ -1437,7 +1437,9 @@ func _ground_mesh_for_chunk(chunk_id: Vector2i) -> ArrayMesh:
             var center := project(Vector2(cell))
             # Slow coherent terrain variation and district palettes replace
             # the old repeated checkerboard; this remains VIEW ONLY.
-            var tone := _pve_ground_color(cell) if pve_landscape else SectMapD2Landscape.ground_color(cell,STARTER,preview_roads,map_layout_version)
+            # PVE uses its hand-painted forest-ground candidate directly;
+            # route and river readability come from their separate overlays.
+            var tone := Color.WHITE if pve_landscape else SectMapD2Landscape.ground_color(cell,STARTER,preview_roads,map_layout_version)
             var base := vertices.size()
             vertices.append_array(PackedVector2Array([
                 center+Vector2(0,-HALF_H),center+Vector2(HALF_W,0),
@@ -1755,22 +1757,6 @@ func _draw_sect_civic_axis() -> void:
         for side in [-1.0,1.0]:
             var edge_x: float = gate.x+float(side)*76.0
             draw_line(Vector2(edge_x,walk_top),Vector2(edge_x,edge+150.0),Color("8f8c7c"),3.0,true)
-
-func _pve_ground_color(cell: Vector2i) -> Color:
-    var slow := sin(float(cell.x)*0.18+float(cell.y)*0.11)*0.5
-    slow += cos(float(cell.y)*0.16-float(cell.x)*0.09)*0.30
-    var tint := clampf(slow*0.05,-0.05,0.05)
-    var ground := Color(0.335+tint,0.46+tint,0.345+tint*0.7)
-    var biome := sin(float(cell.x)*0.044+float(cell.y)*0.033)+cos(float(cell.y)*0.049-float(cell.x)*0.021)
-    if biome > 0.55:
-        ground = ground.lerp(Color(0.47,0.50,0.32),clampf((biome-0.55)*0.40,0.0,0.5))
-    elif biome < -0.35:
-        ground = ground.lerp(Color(0.25,0.42,0.36),clampf((-biome-0.35)*0.40,0.0,0.5))
-    if pve_path_cells.has(cell):
-        ground = ground.blend(Color("ad986d",0.65))
-    if absf(float(cell.x)-pve_stream_center_x(float(cell.y))) < 5.5:
-        ground = ground.blend(Color("52746a",0.50))
-    return ground
 
 # Small diegetic district labels, on the real isometric surface. They never
 # intercept a tap, block the verified artwork, or affect the AStar road graph.

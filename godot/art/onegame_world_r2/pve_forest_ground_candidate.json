@@ -1,0 +1,26 @@
+{
+  "asset_id": "pve_forest_ground_candidate_v1",
+  "file": "pve_forest_ground_candidate.png",
+  "sha256": "2d286b5d816760a243d633ef3490b56649fe1c43ce36ec6c5ea5c340114ab5e2",
+  "dimensions": [1254, 1254],
+  "format": "PNG, 8-bit sRGB, opaque",
+  "provenance": {
+    "tool": "OpenAI image_gen",
+    "generated_file": "/workspace/generated_images/exec-421099cc-1e99-4f03-a983-b75a516f9b60.png",
+    "source_art": [],
+    "prompt": "Create a production-ready seamless repeating ground texture for a Chinese xianxia martial sect PvE map in a 2D isometric RPG. Square 1024x1024 seamless tile viewed directly from above, orthographic. Natural temperate bamboo-forest meadow floor: layered jade grass, moss, muted fern fronds, scattered tiny pale blossoms, a few fallen leaves and subtle exposed earth. Hand-painted JX / Wulin / Sword World game environment art, painterly but crisp enough at 25-50 pixel tile scale. Soft overcast daylight, consistent lighting, richly varied close detail, no large focal object and no clearings. Keep contrast low and midtones calm so small character sprites, combat effects, and health bars remain readable. Every edge must blend seamlessly with the opposite edge for uninterrupted tiling. No paths, stream, rocks larger than tiny ground pebbles, buildings, trees, characters, weapons, text, UI, grids, borders or tile outlines."
+  },
+  "integration": {
+    "scene": "OneGame PvE isometric world",
+    "use": "Ground texture only; non-PvE sect world retains its original MAP01 texture.",
+    "vertex_tint": "white for this layer to preserve the generated palette; routes, stream, bridges, and collision remain separate authored/runtime layers.",
+    "navigation_or_collision_changed": false
+  },
+  "review": {
+    "status": "ART_CANDIDATE / OWNER_VISUAL_PENDING",
+    "tiling_preview": "/tmp/pve-ground-tiling-review.png",
+    "tiling_review": "Repeated 3x3 preview reviewed for hard seams; subtle texture repetition remains visible at preview scale.",
+    "runtime_art_review": "Pending exact-SHA Godot capture at 1280x720.",
+    "owner_approved": false
+  }
+}
