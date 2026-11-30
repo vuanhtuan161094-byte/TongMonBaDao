@@ -225,6 +225,49 @@ func _verify_real_other_tabs() -> bool:
         return _fail("P3.2 Trang bị tab is not connected to equipment state.")
     if not relation_text.contains("Đồng hành ưu tiên"):
         return _fail("P3.2 Quan hệ tab is not connected to relationship state.")
+    if not _verify_equipment_preview():
+        return false
+    return true
+
+func _verify_equipment_preview() -> bool:
+    if not state.sect.equipment_enabled:
+        return _fail("P3.2 equipment preview requires the real enabled equipment authority.")
+    var gear := EquipmentSystem.new()
+    var requirements := gear.crafting_requirements(state,&"thanh_thiet_kiem")
+    if state.sect.p3_7_resources_enabled:
+        var warehouse := WarehouseSystem.new()
+        for raw_id in requirements.keys():
+            if not warehouse.add(state,StringName(raw_id),int(requirements[raw_id])):
+                return _fail("P3.2 equipment preview could not provision its isolated forge materials.")
+    else:
+        for raw_id in requirements.keys():
+            state.sect.forge_materials[str(raw_id)] = int(
+                state.sect.forge_materials.get(str(raw_id),0)
+            ) + int(requirements[raw_id])
+    var crafted := gear.craft(state,&"thanh_thiet_kiem",false)
+    if crafted.is_empty() or str(crafted.get("location","")) != EquipmentSystem.LOCATION_STORAGE:
+        return _fail("P3.2 equipment preview fixture must use a real crafted Warehouse item.")
+
+    ui.call("_open_disciple_deep_screen",disciple.id,"Trang bị")
+    var picker := ui.find_child("EquipmentPicker_weapon",true,false) as OptionButton
+    var preview := ui.find_child("EquipmentPreview_weapon",true,false) as Label
+    if picker == null or preview == null or preview.custom_minimum_size.y < 64.0:
+        return _fail("P3.2 weapon picker must expose the expanded live equipment comparison.")
+    var selected_index := -1
+    for index in range(picker.item_count):
+        if str(picker.get_item_metadata(index)) == str(crafted.get("id","")):
+            selected_index = index
+            break
+    if selected_index < 0:
+        return _fail("P3.2 player could not select the actual crafted weapon from sect storage.")
+    var currently_equipped := gear.equipped_item(state,disciple,EquipmentSystem.SLOT_WEAPON)
+    var before_power := gear.effective_combat_bonus_for_item(disciple,currently_equipped)
+    var after_power := gear.effective_combat_bonus_for_item(disciple,crafted)
+    picker.select(selected_index)
+    picker.item_selected.emit(selected_index)
+    var expected_line := "Chiến lực từ món này: +%.1f → +%.1f" % [before_power,after_power]
+    if not preview.text.contains(expected_line):
+        return _fail("P3.2 gear comparison must show the selected disciple's exact Combat V2 compatible bonus.")
     return true
 
 func _verify_tab_builds_popup() -> bool:

@@ -11462,26 +11462,32 @@ func _build_disciple_equipment_manager(parent: ScrollContainer, disciple: Discip
 
         var comparison := Label.new()
         comparison.name = "EquipmentPreview_%s" % slot_key
-        comparison.custom_minimum_size = Vector2(manager.custom_minimum_size.x,46)
+        comparison.custom_minimum_size = Vector2(manager.custom_minimum_size.x,64)
         comparison.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         comparison.add_theme_font_size_override("font_size",11)
         comparison.add_theme_color_override("font_color",INK)
         manager.add_child(comparison)
         if picker.item_count > 0:
             picker.item_selected.connect(Callable(self,"_update_disciple_equipment_action").bind(picker,equip_button,disciple.wallet))
-            picker.item_selected.connect(Callable(self,"_update_disciple_equipment_preview").bind(picker,comparison,equipped))
+            picker.item_selected.connect(Callable(self,"_update_disciple_equipment_preview").bind(picker,comparison,disciple,equipped))
             _update_disciple_equipment_action(picker.selected,picker,equip_button,disciple.wallet)
-            _update_disciple_equipment_preview(picker.selected,picker,comparison,equipped)
+            _update_disciple_equipment_preview(picker.selected,picker,comparison,disciple,equipped)
     _ensure_disabled_controls_readable(manager)
 
 
-func _update_disciple_equipment_preview(index: int, picker: OptionButton, comparison: Label, currently_equipped: Dictionary) -> void:
+func _update_disciple_equipment_preview(index: int, picker: OptionButton, comparison: Label, disciple: DiscipleState, currently_equipped: Dictionary) -> void:
     var old_text := "Không có" if currently_equipped.is_empty() else _disciple_equipment_effect_text(currently_equipped).trim_prefix("Thuộc tính vật phẩm: ")
     var chosen: Dictionary = {}
     if index >= 0 and index < picker.item_count:
         chosen = state.sect.equipment_items.get(str(picker.get_item_metadata(index)), {})
     var new_text := "Chưa có vật phẩm" if chosen.is_empty() else _disciple_equipment_effect_text(chosen).trim_prefix("Thuộc tính vật phẩm: ")
-    comparison.text = "Đang mặc: %s\nSẽ mặc: %s" % [old_text, new_text]
+    var before_power := equipment_system.effective_combat_bonus_for_item(disciple,currently_equipped)
+    var after_power := equipment_system.effective_combat_bonus_for_item(disciple,chosen)
+    var delta := after_power-before_power
+    var delta_sign := "+" if delta >= 0.0 else ""
+    comparison.text = "Đang mặc: %s\nSẽ mặc: %s\nChiến lực từ món này: +%.1f → +%.1f (%s%.1f)" % [
+        old_text,new_text,before_power,after_power,delta_sign,delta
+    ]
     comparison.tooltip_text = comparison.text
 
 

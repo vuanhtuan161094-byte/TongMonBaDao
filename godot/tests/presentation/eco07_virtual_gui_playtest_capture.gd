@@ -150,7 +150,7 @@ func _run() -> void:
         "mean_engine_fps_observed": fps_sum/float(maxi(fps_samples,1)),
         "static_memory_bytes": OS.get_static_memory_usage(),
         "workforce_rows": found,
-        "screenshots": 10 if extended else 7,
+        "screenshots": 11 if extended else 7,
         "physical_windows_owner_acceptance": false,
         "linux_virtual_display_only": true,
         "android_device_tested": false
@@ -304,10 +304,61 @@ func _capture_playbook(out: String) -> bool:
         return _fail("Playbook cultivation link must show the actual canonical technique tab.")
     if not await _capture(out.path_join("10_disciple_cultivation_1280x720.png")):
         return false
+    if not await _capture_equipment_preview(out):
+        return false
     screen.call("_bottom_action","home")
     await process_frame
     print("ONEGAME_PLAYBOOK_REAL_NAV_PASS")
     return true
+
+func _capture_equipment_preview(out: String) -> bool:
+    var state: SimulationState = screen.get("state")
+    var disciple_id := StringName(screen.get("selected_id"))
+    if state == null or disciple_id == &"" or not state.disciples.has(disciple_id):
+        return _fail("Equipment preview capture requires the real selected disciple.")
+    if not state.sect.equipment_enabled:
+        return _fail("Equipment preview capture requires the existing equipment authority.")
+
+    # Isolated GUI fixture: craft through the canonical EquipmentSystem, then
+    # discard this unsaved capture state. This proves the player comparison
+    # renders a genuine item without granting anything to a game save.
+    var gear := EquipmentSystem.new()
+    var requirements := gear.crafting_requirements(state,&"thanh_thiet_kiem")
+    if state.sect.p3_7_resources_enabled:
+        var warehouse := WarehouseSystem.new()
+        for raw_id in requirements.keys():
+            if not warehouse.add(state,StringName(raw_id),int(requirements[raw_id])):
+                return _fail("Could not provision the isolated equipment comparison fixture.")
+    else:
+        for raw_id in requirements.keys():
+            state.sect.forge_materials[str(raw_id)] = int(
+                state.sect.forge_materials.get(str(raw_id),0)
+            )+int(requirements[raw_id])
+    var crafted := gear.craft(state,&"thanh_thiet_kiem",false)
+    if crafted.is_empty():
+        return _fail("Canonical EquipmentSystem could not create the isolated comparison fixture.")
+
+    screen.call("_open_disciple_deep_screen",disciple_id,"Trang bị")
+    for _frame in range(3):
+        await process_frame
+    var picker := screen.find_child("EquipmentPicker_weapon",true,false) as OptionButton
+    var preview := screen.find_child("EquipmentPreview_weapon",true,false) as Label
+    if picker == null or preview == null:
+        return _fail("Real disciple equipment controls are absent from the OneGame profile.")
+    var selected_index := -1
+    for index in range(picker.item_count):
+        if str(picker.get_item_metadata(index)) == str(crafted.get("id","")):
+            selected_index = index
+            break
+    if selected_index < 0:
+        return _fail("Crafted Warehouse item was not selectable in the real disciple profile.")
+    picker.select(selected_index)
+    picker.item_selected.emit(selected_index)
+    for _frame in range(2):
+        await process_frame
+    if not preview.text.contains("Chiến lực từ món này:"):
+        return _fail("Real equipment comparison omitted the compatible Combat V2 contribution.")
+    return await _capture(out.path_join("11_disciple_equipment_preview_fixture_1280x720.png"))
 
 func _capture(path: String) -> bool:
     for _i in range(3):
