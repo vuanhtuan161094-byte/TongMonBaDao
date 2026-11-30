@@ -133,7 +133,8 @@ func _notification(what: int) -> void:
 			_overlay.queue_redraw()
 
 func _process(_delta: float) -> void:
-	if world != null and world.pve_jx_sword_vfx.active_count() > 0:
+	if world != null and (world.pve_jx_sword_vfx.active_count() > 0
+			or world.pve_v9_p2_spell_vfx.active_count() > 0):
 		_queue_overlay_redraw()
 
 func _input(event: InputEvent) -> void:
@@ -647,7 +648,13 @@ func _draw_overlay(canvas: CanvasItem) -> void:
 		canvas.draw_string(font,Vector2(316.0,size.y-66.0),controls_text,HORIZONTAL_ALIGNMENT_LEFT,-1,9,Color("f3efdd"))
 	if not source_error.is_empty() and font != null:
 		canvas.draw_string(font,Vector2(12,44),source_error,HORIZONTAL_ALIGNMENT_LEFT,-1,10,Color("f0a474"))
-	if world == null or world.pve_jx_sword_vfx.comparison_style == "source_a":
+	if world == null:
+		return
+	# Render receipt-bound spell FX in the same screen-space overlay used for
+	# live sword cues so SubViewport scaling cannot bury sprites in actor/UI layers.
+	world.pve_v9_p2_spell_vfx.draw_on(canvas,world.pve_render_positions,
+		Callable(self,"_world_to_screen"),world.camera.zoom.x)
+	if world.pve_jx_sword_vfx.comparison_style == "source_a":
 		return
 	var vfx_draw_started_usec := Time.get_ticks_usec() if performance_logging_enabled else 0
 	for cue in world.pve_jx_sword_vfx.render_cues():

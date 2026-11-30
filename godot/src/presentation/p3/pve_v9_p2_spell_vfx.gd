@@ -103,25 +103,28 @@ func advance(delta: float) -> void:
         if hit_faded or stale_released_miss or stale_windup:
             _cues.erase(key)
 
-func draw_on(canvas: CanvasItem,positions: Dictionary,projection: Callable) -> void:
+func active_count() -> int:
+    return _cues.size()
+
+func draw_on(canvas: CanvasItem,positions: Dictionary,projection: Callable,scale_amount: float = 1.0) -> void:
     for value in _cues.values():
         var cue: Dictionary = value
         var origin: Vector2 = projection.call(positions.get(cue["caster"],cue["from"]))
         var destination: Vector2 = projection.call(cue["to"])
-        origin += Vector2(0,-42)
-        destination += Vector2(0,-42)
+        origin += Vector2(0,-42)*scale_amount
+        destination += Vector2(0,-42)*scale_amount
         var at := origin
         var angle := (destination-origin).angle()
         var phase := 0
         var q := 0.0
-        var extent := 90.0
+        var extent := 90.0*scale_amount
         if bool(cue["hit"]):
             var age := _clock-float(cue["contact_at"])
             phase = 2 if age < 0.21 else 3
             q = age/0.21 if phase == 2 else (age-0.21)/0.21
             at = destination
             angle = 0.0
-            extent = 134.0
+            extent = 134.0*scale_amount
         elif bool(cue["released"]):
             var flight_age := _clock-float(cue["released_at"])
             if flight_age >= 0.18:
@@ -129,7 +132,7 @@ func draw_on(canvas: CanvasItem,positions: Dictionary,projection: Callable) -> v
             phase = 1
             q = flight_age/0.18
             at = origin.lerp(destination,q)
-            extent = 100.0
+            extent = 100.0*scale_amount
         else:
             var progress := clampf((_clock-float(cue["started"]))/float(cue["duration"]),0.0,1.0)
             q = progress
