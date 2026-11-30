@@ -568,6 +568,11 @@ func _facility_apply_tab() -> void:
     building_operation_body.visible = overview
     building_operation_scroll.visible = actions
     building_operation_live_panel.visible = _facility_tab_index == 2
+    # This divider belongs to the action/status work area. In the overview
+    # layout it crossed the first live-data row beside the hero artwork.
+    for child in building_operation_panel.get_children():
+        if child is HSeparator:
+            child.visible = not overview
     var picker := building_operation_panel.get_node_or_null("MineOreHero") as Control
     if picker != null:
         picker.visible = actions and selected_building in [

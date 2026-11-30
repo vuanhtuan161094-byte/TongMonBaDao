@@ -38,8 +38,11 @@ func _run() -> void:
             "Each shared full-screen facility tab must have a usable command and status width")
         for index in range(3):
             var facility_tab := panel.find_child("FacilityTab_%d" % index,true,false) as Button
-            assert(facility_tab != null and facility_tab.get_global_rect().end.x <= 200.0,
-                "Missing common facility navigation or rail overlaps artwork")
+            assert(facility_tab != null,"Missing common facility navigation")
+            var tab_rect := facility_tab.get_global_rect()
+            assert(tab_rect.position.x >= 16.0 and tab_rect.end.x <= 520.0
+                and tab_rect.position.y >= 88.0 and tab_rect.end.y <= 145.0,
+                "Facility navigation must stay inside its top rail and above hero artwork")
         var scene_art := panel.find_child("BuildingOperationArtFrame",true,false) as Control
         assert(scene_art != null and scene_art.size.x >= 400.0 and scene_art.size.y >= 340.0,
             "Shared facility hero asset must remain prominent on every tab")
@@ -51,6 +54,27 @@ func _run() -> void:
         var section := panel.find_child("FacilitySectionTitle",true,false) as Label
         assert(section != null and section.get_global_rect().end.y < action_scroll.get_global_rect().position.y,
             "Shared full-screen facility section heading must not overlap controls")
+        var divider: HSeparator
+        for child in panel.get_children():
+            if child is HSeparator:
+                divider = child
+                break
+        assert(divider != null and not divider.visible,
+            "Overview separator must not cross the live facility summary")
+        var actions_tab := panel.get_node_or_null("FacilityStandardNav/FacilityTab_1") as Button
+        assert(actions_tab != null,"Facility action tab missing")
+        actions_tab.emit_signal("pressed")
+        await process_frame
+        var live_panel := panel.find_child("BuildingOperationLivePanel",true,false) as Control
+        assert(live_panel != null and divider.visible and action_scroll.visible and not live_panel.visible,
+            "Action view must reveal its divider and real command controls")
+        var overview_tab := panel.get_node_or_null("FacilityStandardNav/FacilityTab_0") as Button
+        assert(overview_tab != null,"Facility overview tab missing")
+        overview_tab.emit_signal("pressed")
+        await process_frame
+        var overview_body := panel.find_child("BuildingOperationBody",true,false) as Control
+        assert(overview_body != null and not divider.visible and not action_scroll.visible and overview_body.visible,
+            "Returning to overview must hide action divider and restore its summary")
         var host := panel.get_node_or_null("BuildingOperationArtFrame/BuildingOperationArt") as Control
         assert(host != null,"Real building art host missing")
         var before_count := host.get_child_count()
