@@ -1,0 +1,38 @@
+{
+  "camera_max_zoom": 1.35,
+  "camera_zoom": 1.35000002384186,
+  "capture_kind": "actual_OneGame_scene_virtual_display_max_native_zoom",
+  "captured_skill_cast": false,
+  "forced_damage": false,
+  "forced_feature_gates": false,
+  "hunter_hit_receipts": 67,
+  "learned_skill": "hoa_cau",
+  "learned_skill_loadout": [
+    "hoa_cau"
+  ],
+  "learned_skill_saved": true,
+  "native_p2_vfx_cue_observed": false,
+  "new_game": true,
+  "observed_positive_hit": true,
+  "observed_skill_cast": true,
+  "p2_vfx_cues_seen": 0,
+  "p2_vfx_encounter": "pve:thanh_truc_lam:c01:31012026:0:0",
+  "p2_vfx_renderer_present": true,
+  "real_party_members": [
+    "candidate_0001",
+    "candidate_0002",
+    "lam_thanh_vu",
+    "tran_mac",
+    "bach_nguyet",
+    "co_truong_phong"
+  ],
+  "simulated_wall_ticks": 15,
+  "skill_cast_capture_frame": "",
+  "skill_cast_receipts": 1,
+  "skill_cast_target_present": true,
+  "source_sha": "2ecaec7c8e001c40cca738e84aa6b8f69716b209",
+  "unique_hit_receipts": 149,
+  "capture_source_state": "working tree; relevant source subsequently committed unchanged",
+  "capture_exit_code": 1,
+  "capture_status": "HUD runtime screenshot captured; receipt-bound P2 cue criterion not met"
+}
