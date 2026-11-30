@@ -2185,6 +2185,16 @@ func _draw_pve_damage_feedback() -> void:
     # transform; combat positions and receipts remain untouched.
     var canvas_transform := get_global_transform_with_canvas()
     var occupied_labels: Array[Rect2] = []
+    if pve_battle != null:
+        for raw_id in pve_battle.actors:
+            var actor: Dictionary = pve_battle.actors[raw_id]
+            if float(actor.get("hp",0.0)) <= 0.0:
+                continue
+            var actor_foot := project(pve_render_positions.get(
+                str(raw_id),actor.get("position",Vector2.ZERO)))
+            var actor_screen := canvas_transform*actor_foot
+            # Reserve the sprite, HP bar, and optional selected nameplate.
+            occupied_labels.append(Rect2(actor_screen-Vector2(30,96),Vector2(60,96)))
     for index in range(pve_damage_feedback.size()-1,-1,-1):
         var item: Dictionary = pve_damage_feedback[index]
         var foot := project(item["origin"])
