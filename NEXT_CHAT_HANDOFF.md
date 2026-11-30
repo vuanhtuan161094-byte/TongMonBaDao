@@ -1,3 +1,10 @@
+## ACTIVE CHECKPOINT — keep clinic patients out of assignment UI — 2026-11-30
+
+- Code 8679172ea690aecc15e039aab6036b8972e49eb9 disables the deep-profile **Điều phối đệ tử** shortcut while that member's paid treatment is active. Tooltip shows the remaining clinic time; read-only map and skill navigation remain available.
+- Godot 4.7.2 clinic UI test **PASS** after Save reload and training-command guard. Updated 1280×720 capture: godot/outputs/onegame_pve_runtime_20261130/clinic_reservation_guard_20261130/01_in_treatment_profile.png, SHA-256 326dae5f445190e6f546ce08b1c6762cc672741ac1fada5d274dc40f8b288e96. Virtual X11/Mesa only; owner/device review pending.
+- Parent remote SHA 03f9428612d7e26fe01dd939a81b9bd775f85377, exact-HEAD smoke #46481417598 **SUCCESS**. Verify HEAD, push the correction/checkpoint fast-forward, and inspect the single smoke.
+- Continue the whole-game mission. V6.3 **OFF**, public PvE **HOLD**.
+
 ## ACTIVE CHECKPOINT — protect paid injury treatment reservations — 2026-11-30
 
 - Code f45bd627531087cac4d5581cad41a2bb92d6c299 closes a real job-lock gap: active treatment blocks Chuyên tu, Rèn Thân slot reservation and training commit. The deep-profile buttons are disabled with remaining time, and direct action paths fail clearly without changing action, work assignment, currency, EXP or HP. Ordinary Injury without an active paid clinic remains trainable.

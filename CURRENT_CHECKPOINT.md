@@ -1,5 +1,12 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — keep clinic patients out of assignment UI — 2026-11-30
+
+- The deep disciple profile also disables **Điều phối đệ tử** while that member's paid Injury appointment is active, with remaining treatment time in its tooltip. Read-only map locate and school/skill navigation remain available.
+- Code 8679172ea690aecc15e039aab6036b8972e49eb9; Godot 4.7.2 clinic UI test **PASS** after paid treatment, direct training denial and Save reload. Reviewed the updated active-treatment profile at 1280×720: godot/outputs/onegame_pve_runtime_20261130/clinic_reservation_guard_20261130/01_in_treatment_profile.png, SHA-256 326dae5f445190e6f546ce08b1c6762cc672741ac1fada5d274dc40f8b288e96. Buttons for assignment, cultivation, body training and repeat treatment are visibly disabled; map locate remains available. Virtual X11/Mesa only.
+- Parent remote PR #72 SHA 03f9428612d7e26fe01dd939a81b9bd775f85377; exact-HEAD Lean CI smoke #46481417598 **SUCCESS**. Push this profile correction and checkpoint as one fast-forward; inspect the single new smoke.
+- No gameplay or economy authority changed. V6.3 **OFF**, public PvE **HOLD**. Continue product work.
+
 ## Latest checkpoint — protect paid injury treatment reservations — 2026-11-30
 
 - A disciple with an active paid clinic appointment can no longer queue Chuyên tu, reserve Rèn Thân, or commit either training track until treatment finishes. Deep-profile training buttons are disabled and explain the remaining clinic time; direct UI commands also show a player-facing denial. The clinic reservation still allows training for an ordinary untreated Injury after its payment completes as designed.
