@@ -108,10 +108,10 @@ func _run() -> void:
     var boss := ui.get_node_or_null(
         "PvePartyPickerShade/PvePartyPicker/PvePartyPickerBossStart") as Button
     var boss_claim := ui.get("b3_boss_claim_button") as Button
-    var boss_history := ui.get("pve_party_picker_boss_result_button") as Button
+    var pve_history := ui.get("pve_party_picker_result_button") as Button
     if not _check(shade != null and shade.visible and start != null
             and boss != null and boss_claim != null and not boss_claim.visible
-            and boss_history != null and not boss_history.visible
+            and pve_history != null and not pve_history.visible
             and ui.get("pve_party_selected_ids").is_empty(),
             "P0 picker must not force six players or auto-select all hunters"):
         return
@@ -391,6 +391,58 @@ func _run() -> void:
     if not _check(HuntingPveRunV2.active_multicamp_id(state).is_empty(),
             "could not close the isolated P0 world before the Boss claim fixture"):
         return
+    var hunt_result_id := str(ui.call("_latest_multicamp_result_id"))
+    var hunt_result: Dictionary = state.sect.v2_pve_settlement_receipts.get(hunt_result_id,{})
+    if not _check(not hunt_result_id.is_empty()
+            and str(hunt_result.get("mode","")) == "multicamp"
+            and str(hunt_result.get("outcome","")) == "timeout_retreat"
+            and hunt_result.get("battle",{}) is Dictionary,
+            "returning from the real P0 world did not preserve its terminal receipt for history"):
+        return
+    var runtime_state_before_hunt_reload := state
+    var loaded_hunt_state: SimulationState = SaveService.new().load_from_path(qa_path)
+    if not _check(loaded_hunt_state != null
+            and loaded_hunt_state.sect.v2_pve_settlement_receipts.has(hunt_result_id),
+            "ordinary-hunt terminal receipt did not survive SaveService cold reload"):
+        return
+    state = loaded_hunt_state
+    ui.set("state",state)
+    ui.call("_open_pve_party_picker")
+    pve_history = ui.get("pve_party_picker_result_button") as Button
+    if not _check(pve_history != null and pve_history.visible
+            and pve_history.text.contains("Săn gần nhất")
+            and pve_history.text.contains("Săn tự do"),
+            "PvE entry does not expose the latest saved ordinary-hunt result"):
+        return
+    var history_entry_capture := OS.get_environment("TMB_PVE_HISTORY_ENTRY_CAPTURE_PATH")
+    if not history_entry_capture.is_empty():
+        await process_frame
+        var history_entry_frame := root.get_texture().get_image()
+        if not _check(history_entry_frame != null
+                and history_entry_frame.get_size() == Vector2i(1280,720)
+                and history_entry_frame.save_png(history_entry_capture) == OK,
+                "could not capture the real PvE entry with the saved-result button"):
+            return
+    pve_history.pressed.emit()
+    await process_frame
+    if not _check(not (ui.get("pve_party_picker_shade") as Control).visible
+            and str(ui.get("active_hunt_mode")) == "multicamp"
+            and str(ui.get("multicamp_encounter_id")) == hunt_result_id
+            and (ui.get("b3_hunt_title") as Label).text.contains("KẾT QUẢ SĂN")
+            and (ui.get("b3_hunt_title") as Label).text.contains("RÚT VỀ TÔNG MÔN")
+            and (ui.get("b3_hunt_world_status") as Label).text.contains("đã hạ"),
+            "latest ordinary-hunt history did not reopen the receipt-bound terminal view"):
+        return
+    var hunt_capture := OS.get_environment("TMB_PVE_RESULT_CAPTURE_PATH")
+    if not hunt_capture.is_empty():
+        await process_frame
+        var hunt_frame := root.get_texture().get_image()
+        if not _check(hunt_frame != null and hunt_frame.get_size() == Vector2i(1280,720)
+                and hunt_frame.save_png(hunt_capture) == OK,
+                "could not capture the actual saved ordinary-hunt result screen"):
+            return
+    state = runtime_state_before_hunt_reload
+    ui.set("state",state)
     state.sect.p3_7_resources_enabled = true
     state.sect.v63_archive_opt_in = true
     state.sect.v63_skill_combat_opt_in = true
@@ -489,9 +541,10 @@ func _run() -> void:
     state.sect.v63_skill_combat_opt_in = false
     ui.set("state",state)
     ui.call("_open_pve_party_picker")
-    boss_history = ui.get("pve_party_picker_boss_result_button") as Button
-    if not _check(boss_history != null and boss_history.visible
-            and boss_history.text.contains("Thiết Giáp Sơn Viên")
+    pve_history = ui.get("pve_party_picker_result_button") as Button
+    if not _check(pve_history != null and pve_history.visible
+            and pve_history.text.contains("Boss gần nhất")
+            and pve_history.text.contains("Thiết Giáp Sơn Viên")
             and boss.disabled and boss.text == "Boss chưa mở",
             "saved Boss result should remain viewable from PvE entry while the Boss start gate stays OFF"):
         return
@@ -542,7 +595,7 @@ func _run() -> void:
             "Boss briefing did not follow actual party selection and canonical Tu Vi/Luyện Thể readiness"):
         return
     ui.call("_on_pve_party_member_toggled",false,picker_member_id)
-    boss_history.pressed.emit()
+    pve_history.pressed.emit()
     await process_frame
     if not _check(not (ui.get("pve_party_picker_shade") as Control).visible
             and ui.get("multicamp_encounter_id") == boss_result_id
