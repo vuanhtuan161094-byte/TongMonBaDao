@@ -82,8 +82,7 @@ var camera_center: Vector2:
 	set(value):
 		if world != null and world.camera != null:
 			world.camera.position = SectIsometricWorldV1.project(value)
-			world._update_chunks()
-			_queue_overlay_redraw()
+			_clamp_camera()
 
 var source_a_atlas: CombatV5SourceAAtlas:
 	get: return world.pve_source_atlas if world != null else null
@@ -453,6 +452,7 @@ func show_authority_snapshot(snapshot: MapBattleV2, world_population: Dictionary
 	selected_actor_ids = kept
 	refresh_hunt_controls()
 	world.set_pve_snapshot(battle,_view_rows,selected_actor_ids,topology.get("camp_positions",[]))
+	_clamp_camera()
 	_overlay.queue_redraw()
 
 func _handle_pointer_event(event: InputEvent) -> void:
@@ -660,8 +660,29 @@ func _clamp_camera() -> void:
 	if world == null or world.camera == null:
 		return
 	var center := SectIsometricWorldV1.inverse(world.camera.position)
-	center.x = clampf(center.x,0.0,float(SectIsometricWorldV1.GRID.x-1))
-	center.y = clampf(center.y,0.0,float(SectIsometricWorldV1.GRID.y-1))
+	var view_size := size
+	if view_size.x > 0.0 and view_size.y > 0.0:
+		# Keep the complete viewport over the authored isometric ground, not just
+		# its center. The old center-only clamp exposed the SubViewport's gray
+		# clear color whenever the player or camera approached a map edge.
+		var half_view := view_size*0.5/maxf(world.camera.zoom.x,0.001)
+		var min_view_cell := Vector2(INF,INF)
+		var max_view_cell := Vector2(-INF,-INF)
+		for corner in [Vector2(-half_view.x,-half_view.y),
+			Vector2(half_view.x,-half_view.y),Vector2(half_view.x,half_view.y),
+			Vector2(-half_view.x,half_view.y)]:
+			var offset_cell := SectIsometricWorldV1.inverse(corner)
+			min_view_cell = min_view_cell.min(offset_cell)
+			max_view_cell = max_view_cell.max(offset_cell)
+		var ground_min := Vector2(-0.5,-0.5)
+		var ground_max := Vector2(SectIsometricWorldV1.GRID)-Vector2(0.5,0.5)
+		var min_center := ground_min-min_view_cell
+		var max_center := ground_max-max_view_cell
+		center.x = clampf(center.x,min_center.x,max_center.x) if min_center.x <= max_center.x else (min_center.x+max_center.x)*0.5
+		center.y = clampf(center.y,min_center.y,max_center.y) if min_center.y <= max_center.y else (min_center.y+max_center.y)*0.5
+	else:
+		center.x = clampf(center.x,0.0,float(SectIsometricWorldV1.GRID.x-1))
+		center.y = clampf(center.y,0.0,float(SectIsometricWorldV1.GRID.y-1))
 	world.camera.position = SectIsometricWorldV1.project(center)
 	world._update_chunks()
 	_queue_overlay_redraw()

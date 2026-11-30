@@ -38,6 +38,18 @@ func _contrast_ratio(foreground: Color,background: Color) -> float:
     var second := _relative_luminance(background)
     return (maxf(first,second)+0.05)/(minf(first,second)+0.05)
 
+func _pve_camera_viewport_inside_ground(view: PveSectWorldViewV1) -> bool:
+    if view == null or view.world == null or view.size.x <= 0.0 or view.size.y <= 0.0:
+        return false
+    var last_ground_cell := Vector2(SectIsometricWorldV1.GRID)-Vector2(0.5,0.5)
+    for screen_corner in [Vector2.ZERO,Vector2(view.size.x,0.0),view.size,
+            Vector2(0.0,view.size.y)]:
+        var cell := view._screen_to_cell(screen_corner)
+        if cell.x < -0.51 or cell.y < -0.51 \
+                or cell.x > last_ground_cell.x+0.01 or cell.y > last_ground_cell.y+0.01:
+            return false
+    return true
+
 func _freeze_test_clock(state: SimulationState) -> void:
     # This UI contract pauses its timers; advance the canonical wall baseline
     # to now before each SaveService barrier to avoid artificial offline catch-up.
@@ -211,6 +223,9 @@ func _run() -> void:
             and view.move_ordered.has_connections(),
             "P3.2 entry must inspect the deployed member and retain P0 AUTO/HOLD/movement callbacks"):
         return
+    if not _check(_pve_camera_viewport_inside_ground(view),
+            "P3.2 camera shows the SubViewport clear area outside the playable ground"):
+        return
     if not _check(view.select_actor_for_orders(str(first_id))
             and str(combat_hud.get("selected_actor_id")) == str(first_id),
             "map selection did not sync the combat HUD inspection to that disciple"):
@@ -240,7 +255,7 @@ func _run() -> void:
     var move_order_observer := func(actor_ids: Array,destination: Vector2) -> void:
         move_order_events.append({"actors":actor_ids,"destination":destination})
     view.move_ordered.connect(move_order_observer)
-    view.camera_center = Vector2(16.0,16.0)
+    view.camera_center = Vector2(80.0,80.0)
     var camera_before_touch_drag := view.world.camera.position
     var touch_start := InputEventScreenTouch.new()
     touch_start.index = 0
@@ -260,8 +275,9 @@ func _run() -> void:
     view.move_ordered.disconnect(move_order_observer)
     var touch_drag_panned := view.world.camera.position.distance_to(camera_before_touch_drag) > 0.1
     view.camera_center = Vector2(16.0,16.0)
-    if not _check(move_order_events.is_empty() and touch_drag_panned,
-            "touch swipe must pan the camera without emitting a disciple move order"):
+    if not _check(move_order_events.is_empty() and touch_drag_panned
+            and _pve_camera_viewport_inside_ground(view),
+            "touch swipe must pan inside the authored ground without issuing a move order or exposing the SubViewport clear area"):
         return
     view.move_ordered.connect(move_order_observer)
     view.camera_zoom = 0.8
