@@ -495,6 +495,15 @@ func _run() -> void:
             and boss.disabled and boss.text == "Boss chưa mở",
             "saved Boss result should remain viewable from PvE entry while the Boss start gate stays OFF"):
         return
+    var boss_brief_title := ui.get("pve_party_picker_boss_title") as Label
+    var boss_brief_details := ui.get("pve_party_picker_boss_details") as Label
+    var boss_brief_gate := ui.get("pve_party_picker_boss_gate") as Label
+    if not _check(boss_brief_title != null and boss_brief_title.text.contains("Thiết Giáp Sơn Viên")
+            and boss_brief_details != null and boss_brief_details.text.contains("Cảnh 1, tầng 1")
+            and boss_brief_details.text.contains("Đội hiện tại")
+            and boss_brief_gate != null and boss_brief_gate.text.contains("Boss đang khóa"),
+            "Boss briefing must show catalogue identity, real challenge floor and the unchanged OFF gate"):
+        return
     boss_history.pressed.emit()
     await process_frame
     if not _check(not (ui.get("pve_party_picker_shade") as Control).visible

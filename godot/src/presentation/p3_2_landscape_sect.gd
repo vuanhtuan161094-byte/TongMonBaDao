@@ -276,6 +276,9 @@ var pve_party_picker_list: GridContainer
 var pve_party_picker_start: Button
 var pve_party_picker_boss_result_button: Button
 var pve_party_picker_boss_selector: OptionButton
+var pve_party_picker_boss_title: Label
+var pve_party_picker_boss_details: Label
+var pve_party_picker_boss_gate: Label
 var pve_party_picker_boss_start: Button
 var v63_combat_hud: V63CombatHudV1
 var v63_archive_screen: Control
@@ -1833,7 +1836,7 @@ func _build_pve_party_picker() -> void:
     var scroll := ScrollContainer.new()
     scroll.name = "PvePartyEligibleListScroll"
     scroll.position = Vector2(24,124)
-    scroll.size = Vector2(892,326)
+    scroll.size = Vector2(536,326)
     scroll.clip_contents = true
     pve_party_picker_panel.add_child(scroll)
     # Two columns keep the full starting roster visible while retaining a
@@ -1845,6 +1848,36 @@ func _build_pve_party_picker() -> void:
     pve_party_picker_list.add_theme_constant_override("h_separation",8)
     pve_party_picker_list.add_theme_constant_override("v_separation",4)
     scroll.add_child(pve_party_picker_list)
+
+    var boss_brief := Panel.new()
+    boss_brief.name = "PvePartyPickerBossBriefing"
+    boss_brief.position = Vector2(574,124)
+    boss_brief.size = Vector2(342,326)
+    boss_brief.add_theme_stylebox_override("panel",_style(Color("0d292b"),Color("8f7849"),1,11))
+    pve_party_picker_panel.add_child(boss_brief)
+    pve_party_picker_boss_title = Label.new()
+    pve_party_picker_boss_title.name = "PvePartyPickerBossTitle"
+    pve_party_picker_boss_title.position = Vector2(14,13)
+    pve_party_picker_boss_title.size = Vector2(314,48)
+    pve_party_picker_boss_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    pve_party_picker_boss_title.add_theme_font_size_override("font_size",17)
+    pve_party_picker_boss_title.add_theme_color_override("font_color",Color("e4c77f"))
+    boss_brief.add_child(pve_party_picker_boss_title)
+    pve_party_picker_boss_details = Label.new()
+    pve_party_picker_boss_details.name = "PvePartyPickerBossDetails"
+    pve_party_picker_boss_details.position = Vector2(14,68)
+    pve_party_picker_boss_details.size = Vector2(314,174)
+    pve_party_picker_boss_details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    pve_party_picker_boss_details.add_theme_font_size_override("font_size",13)
+    pve_party_picker_boss_details.add_theme_color_override("font_color",Color("e7e4d8"))
+    boss_brief.add_child(pve_party_picker_boss_details)
+    pve_party_picker_boss_gate = Label.new()
+    pve_party_picker_boss_gate.name = "PvePartyPickerBossGateStatus"
+    pve_party_picker_boss_gate.position = Vector2(14,253)
+    pve_party_picker_boss_gate.size = Vector2(314,57)
+    pve_party_picker_boss_gate.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    pve_party_picker_boss_gate.add_theme_font_size_override("font_size",12)
+    boss_brief.add_child(pve_party_picker_boss_gate)
 
     pve_party_picker_reasons = Label.new()
     pve_party_picker_reasons.name = "PvePartyEligibilityReasons"
@@ -1891,6 +1924,7 @@ func _build_pve_party_picker() -> void:
     pve_party_picker_boss_selector.position = Vector2(26,558)
     pve_party_picker_boss_selector.size = Vector2(286,38)
     pve_party_picker_boss_selector.add_theme_font_size_override("font_size",11)
+    pve_party_picker_boss_selector.item_selected.connect(_refresh_v63_boss_selection_details)
     _populate_v63_boss_selector()
     pve_party_picker_panel.add_child(pve_party_picker_boss_selector)
 
@@ -1973,6 +2007,44 @@ func _populate_v63_boss_selector() -> void:
             if playable and boss_id == previous:
                 restore_index = index
     selector.select(restore_index if restore_index >= 0 else first_available)
+    _refresh_v63_boss_selection_details()
+
+
+func _refresh_v63_boss_selection_details(_selected_index: int = -1) -> void:
+    if pve_party_picker_boss_title == null or pve_party_picker_boss_selector == null:
+        return
+    var selector := pve_party_picker_boss_selector
+    if selector.selected < 0:
+        pve_party_picker_boss_title.text = "HỒ SƠ BOSS"
+        pve_party_picker_boss_details.text = "Danh mục hiện không có Boss phù hợp cho thử thách."
+        pve_party_picker_boss_gate.text = "Săn tự do vẫn khả dụng."
+        pve_party_picker_boss_gate.add_theme_color_override("font_color",Color("b9d6bd"))
+        return
+    var boss_id := str(selector.get_selected_metadata())
+    var boss := V63HumanSkillCombatSystem.boss_definition(boss_id)
+    if boss.is_empty():
+        pve_party_picker_boss_title.text = "HỒ SƠ BOSS"
+        pve_party_picker_boss_details.text = "Không thể đọc định nghĩa Boss từ danh mục."
+        pve_party_picker_boss_gate.text = "Không thể bắt đầu thử thách."
+        pve_party_picker_boss_gate.add_theme_color_override("font_color",CINNABAR)
+        return
+    var display_name := str(boss.get("name_vi",boss.get("name",boss_id))).strip_edges()
+    var tier := str(boss.get("tier_band",boss.get("band","human")))
+    var tier_label := "Nhân" if tier == "human" else ("Tiên" if tier == "immortal" else "Thần")
+    var coordinates := V63HumanSkillCombatSystem.boss_challenge_coordinates(boss)
+    pve_party_picker_boss_title.text = display_name
+    if coordinates.x <= 0:
+        pve_party_picker_boss_details.text = "Hạng: %s\nSân đấu: Thanh Trúc Lâm\n\nDanh mục chưa có mốc tiến độ dùng được cho thử thách này." % tier_label
+    else:
+        pve_party_picker_boss_details.text = "Hạng: %s\nSân đấu: Thanh Trúc Lâm\n\nĐiều kiện đội: đủ 6 đệ tử; mỗi người đạt Cảnh %d, tầng %d bằng Tu Vi hoặc Luyện Thể.\n\nĐội hiện tại: %d / 6" % [
+            tier_label,coordinates.x,coordinates.y,pve_party_selected_ids.size()]
+    var preview_open := V63FeatureGates.is_enabled("boss_encounters",_current_v63_preview_overrides())
+    pve_party_picker_boss_gate.text = (
+        "Boss preview đang mở trong Save này. Săn thường không bị thay đổi."
+        if preview_open else "Boss đang khóa. Chỉ xem hồ sơ; săn thường vẫn khả dụng."
+    )
+    pve_party_picker_boss_gate.add_theme_color_override(
+        "font_color",Color("b9d6bd") if preview_open else Color("e6a783"))
 
 
 func _on_v63_preview_gate_toggled(enabled: bool) -> void:

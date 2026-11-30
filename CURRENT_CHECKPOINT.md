@@ -1,5 +1,11 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — PvE Boss picker briefing — runtime capture pending
+
+- The active local UI batch turns the empty right side of the party picker into a Boss briefing card. It reads the Boss name and challenge floor from the existing catalogue, shows the selected team count, and states the Boss gate's real OFF/ON preview state. It does not launch a Boss or alter eligibility, combat, Save or reward authority.
+- `pve_p0_ui_player_entry_test.gd` **PASS 90 checks** on the local code tree, including the source-backed Thiết Giáp Sơn Viên requirement and that the Boss start gate remains OFF. Exact-source native 1280×720 party-picker capture is still pending.
+- Capture and inspect the real picker at play scale; keep the boss start disabled while the gate is OFF. No PvE/V6.3 gate is bypassed; public PvE remains HOLD.
+
 ## Latest checkpoint — PVE forest stream art candidate — 2026-11-30
 
 - Local commits `c5a88993` and `4e2f97dc` replace only the PvE stream's wide flat cyan stripe with generated painterly water texture and a narrower surface ribbon. Source/provenance are `godot/art/onegame_world_r2/pve_stream_water_candidate.png` and `.json`; rendering is in `godot/src/presentation/p3/sect_isometric_world_v1.gd`.
