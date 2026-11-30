@@ -276,6 +276,9 @@ var pve_party_picker_feedback: Label
 var pve_party_picker_list: GridContainer
 var pve_party_picker_start: Button
 var pve_party_picker_result_button: Button
+var pve_party_picker_history_button: Button
+var pve_party_picker_history_panel: Panel
+var pve_party_picker_history_list: VBoxContainer
 var pve_party_picker_boss_selector: OptionButton
 var pve_party_picker_boss_title: Label
 var pve_party_picker_boss_details: Label
@@ -1944,6 +1947,74 @@ func _build_pve_party_picker() -> void:
     pve_party_picker_result_button.pressed.connect(_open_latest_pve_result)
     pve_party_picker_panel.add_child(pve_party_picker_result_button)
 
+    pve_party_picker_history_button = Button.new()
+    pve_party_picker_history_button.name = "PvePartyPickerHistory"
+    pve_party_picker_history_button.text = "Nhật ký PvE"
+    pve_party_picker_history_button.position = Vector2(328,516)
+    pve_party_picker_history_button.size = Vector2(288,34)
+    pve_party_picker_history_button.add_theme_font_size_override("font_size",12)
+    pve_party_picker_history_button.add_theme_color_override("font_color",PAPER_LIGHT)
+    pve_party_picker_history_button.add_theme_stylebox_override("normal",_style(JADE_DARK,PAPER_LIGHT,1,7))
+    pve_party_picker_history_button.add_theme_stylebox_override("hover",_style(Color("20574b"),Color("d7c695"),1,7))
+    pve_party_picker_history_button.tooltip_text = "Xem tối đa tám biên nhận PvE đã lưu; chỉ xem, không đổi phần thưởng."
+    pve_party_picker_history_button.visible = false
+    pve_party_picker_history_button.pressed.connect(_open_pve_result_history)
+    pve_party_picker_panel.add_child(pve_party_picker_history_button)
+
+    pve_party_picker_history_panel = Panel.new()
+    pve_party_picker_history_panel.name = "PvePartyPickerHistoryPanel"
+    pve_party_picker_history_panel.position = Vector2.ZERO
+    pve_party_picker_history_panel.size = pve_party_picker_panel.size
+    pve_party_picker_history_panel.z_index = 5
+    pve_party_picker_history_panel.clip_contents = true
+    pve_party_picker_history_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+    pve_party_picker_history_panel.add_theme_stylebox_override(
+        "panel",_style(Color("0b2325"),Color("d1b475"),2,14))
+    pve_party_picker_history_panel.visible = false
+    pve_party_picker_panel.add_child(pve_party_picker_history_panel)
+
+    var history_title := Label.new()
+    history_title.name = "PvePartyPickerHistoryTitle"
+    history_title.text = "NHẬT KÝ SĂN"
+    history_title.position = Vector2(30,22)
+    history_title.size = Vector2(850,42)
+    history_title.add_theme_font_size_override("font_size",24)
+    history_title.add_theme_color_override("font_color",Color("e4c77f"))
+    pve_party_picker_history_panel.add_child(history_title)
+
+    var history_hint := Label.new()
+    history_hint.name = "PvePartyPickerHistoryHint"
+    history_hint.text = "Biên nhận đã lưu trong Save · chọn một lượt để xem lại kết quả."
+    history_hint.position = Vector2(32,62)
+    history_hint.size = Vector2(872,24)
+    history_hint.add_theme_font_size_override("font_size",13)
+    history_hint.add_theme_color_override("font_color",Color("d9d8cb"))
+    pve_party_picker_history_panel.add_child(history_hint)
+
+    var history_scroll := ScrollContainer.new()
+    history_scroll.name = "PvePartyPickerHistoryScroll"
+    history_scroll.position = Vector2(30,96)
+    history_scroll.size = Vector2(880,432)
+    history_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+    pve_party_picker_history_panel.add_child(history_scroll)
+    pve_party_picker_history_list = VBoxContainer.new()
+    pve_party_picker_history_list.name = "PvePartyPickerHistoryList"
+    pve_party_picker_history_list.custom_minimum_size = Vector2(842,0)
+    pve_party_picker_history_list.add_theme_constant_override("separation",7)
+    history_scroll.add_child(pve_party_picker_history_list)
+
+    var history_close := Button.new()
+    history_close.name = "PvePartyPickerHistoryClose"
+    history_close.text = "Quay lại"
+    history_close.position = Vector2(790,558)
+    history_close.size = Vector2(126,38)
+    history_close.add_theme_font_size_override("font_size",14)
+    history_close.add_theme_color_override("font_color",PAPER_LIGHT)
+    history_close.add_theme_stylebox_override("normal",_style(JADE_DARK,PAPER_LIGHT,1,7))
+    history_close.add_theme_stylebox_override("hover",_style(Color("20574b"),Color("d7c695"),1,7))
+    history_close.pressed.connect(_close_pve_result_history)
+    pve_party_picker_history_panel.add_child(history_close)
+
     var cancel := Button.new()
     cancel.name = "PvePartyPickerCancel"
     cancel.text = "Đóng"
@@ -2492,6 +2563,9 @@ func _v63_boss_display_name(boss_id: String, encounter_id: String = "") -> Strin
 
 func _open_latest_v63_boss_result() -> void:
     var encounter_id := _latest_v63_boss_receipt_id()
+    _open_saved_v63_boss_result(encounter_id)
+
+func _open_saved_v63_boss_result(encounter_id: String) -> void:
     if encounter_id.is_empty() or state == null or b3_hunt_panel == null:
         if pve_party_picker_feedback != null:
             pve_party_picker_feedback.text = "Chưa có kết quả Boss đã lưu để mở."
@@ -2520,8 +2594,13 @@ func _open_latest_pve_result() -> void:
         if pve_party_picker_feedback != null:
             pve_party_picker_feedback.text = "Chưa có kết quả PvE đã lưu để mở."
         return
+    _open_saved_pve_result(encounter_id)
+
+func _open_saved_pve_result(encounter_id: String) -> void:
+    if state == null or encounter_id.is_empty():
+        return
     if encounter_id.begins_with("pve:v63_boss:"):
-        _open_latest_v63_boss_result()
+        _open_saved_v63_boss_result(encounter_id)
         return
     var receipt: Dictionary = state.sect.v2_pve_settlement_receipts.get(encounter_id,{})
     var snapshot = receipt.get("battle",{})
@@ -2608,6 +2687,7 @@ func _format_v63_reward_items(items: Dictionary) -> String:
 func _open_pve_party_picker() -> void:
     if not runtime_ready or state == null or pve_party_picker_shade == null:
         return
+    _close_pve_result_history()
     var active_boss_encounter := HuntingPveRunV2.active_single_encounter_id(state)
     if not active_boss_encounter.is_empty():
         var restored_boss := HuntingPveRunV2.resume_active(state,active_boss_encounter,_current_v63_preview_overrides())
@@ -2648,7 +2728,104 @@ func _open_pve_party_picker() -> void:
 func _close_pve_party_picker() -> void:
     if pve_party_picker_shade != null:
         pve_party_picker_shade.visible = false
+    if pve_party_picker_history_panel != null:
+        pve_party_picker_history_panel.visible = false
     pve_party_picker_join_mode = false
+
+func _saved_pve_result_history() -> Array[Dictionary]:
+    var rows: Array[Dictionary] = []
+    if state == null:
+        return rows
+    for raw_id in state.sect.v2_pve_settlement_receipts.keys():
+        var encounter_id := str(raw_id)
+        var raw_receipt = state.sect.v2_pve_settlement_receipts[raw_id]
+        if not (raw_receipt is Dictionary):
+            continue
+        var receipt: Dictionary = raw_receipt
+        if not ["win","defeat","timeout_retreat"].has(str(receipt.get("outcome",""))):
+            continue
+        var is_boss := encounter_id.begins_with("pve:v63_boss:")
+        var is_hunt := str(receipt.get("mode","")) == "multicamp" \
+            and receipt.get("battle",{}) is Dictionary
+        if not is_boss and not is_hunt:
+            continue
+        var settled_tick := int(receipt.get("settled_tick",-1))
+        if settled_tick < 0:
+            continue
+        rows.append({
+            "encounter_id":encounter_id,
+            "receipt":receipt,
+            "settled_tick":settled_tick,
+            "is_boss":is_boss
+        })
+    rows.sort_custom(func(a: Dictionary,b: Dictionary) -> bool:
+        var a_tick := int(a.get("settled_tick",-1))
+        var b_tick := int(b.get("settled_tick",-1))
+        if a_tick != b_tick:
+            return a_tick > b_tick
+        return str(a.get("encounter_id","")) > str(b.get("encounter_id",""))
+    )
+    if rows.size() > 8:
+        rows.resize(8)
+    return rows
+
+func _open_pve_result_history() -> void:
+    if state == null or pve_party_picker_history_panel == null:
+        return
+    _refresh_pve_result_history()
+    pve_party_picker_history_panel.visible = true
+
+func _close_pve_result_history() -> void:
+    if pve_party_picker_history_panel != null:
+        pve_party_picker_history_panel.visible = false
+
+func _refresh_pve_result_history() -> void:
+    if pve_party_picker_history_list == null:
+        return
+    for child in pve_party_picker_history_list.get_children():
+        pve_party_picker_history_list.remove_child(child)
+        child.queue_free()
+    var rows := _saved_pve_result_history()
+    if rows.is_empty():
+        var empty := Label.new()
+        empty.name = "PveHistoryEmpty"
+        empty.text = "Save này chưa có biên nhận săn hoặc Boss đã kết thúc."
+        empty.custom_minimum_size = Vector2(820,44)
+        empty.add_theme_font_size_override("font_size",14)
+        empty.add_theme_color_override("font_color",Color("d9d8cb"))
+        pve_party_picker_history_list.add_child(empty)
+        return
+    for index in range(rows.size()):
+        var entry: Dictionary = rows[index]
+        var receipt: Dictionary = entry.get("receipt",{})
+        var outcome := str(receipt.get("outcome",""))
+        var outcome_label := "Thắng" if outcome == "win" else (
+            "Thất bại" if outcome == "defeat" else "Đã rút về")
+        var day := floori(float(entry.get("settled_tick",0))/1440.0)+1
+        var title := ""
+        if bool(entry.get("is_boss",false)):
+            title = "Boss · %s" % _v63_boss_display_name(
+                str(receipt.get("v63_boss_id","")),str(entry.get("encounter_id","")))
+        else:
+            var camp_id := str(receipt.get("camp_id","C01"))
+            title = "Săn tự do · %s · hạ %d" % [camp_id,int(receipt.get("kills",0))]
+        var result_button := Button.new()
+        result_button.name = "PveHistoryRow_%d" % index
+        result_button.text = "Ngày %d  ·  %s  ·  %s" % [day,outcome_label,title]
+        result_button.tooltip_text = "Mở biên nhận đã lưu để xem; không bắt đầu trận và không đổi phần thưởng."
+        result_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+        result_button.custom_minimum_size = Vector2(842,42)
+        result_button.add_theme_font_size_override("font_size",13)
+        result_button.add_theme_color_override("font_color",PAPER_LIGHT)
+        result_button.add_theme_stylebox_override("normal",_style(JADE_DARK,PAPER_LIGHT,1,6))
+        result_button.add_theme_stylebox_override("hover",_style(Color("20574b"),Color("d7c695"),1,6))
+        result_button.pressed.connect(_open_pve_history_result.bind(str(entry.get("encounter_id",""))))
+        pve_party_picker_history_list.add_child(result_button)
+
+func _open_pve_history_result(encounter_id: String) -> void:
+    if pve_party_picker_history_panel != null:
+        pve_party_picker_history_panel.visible = false
+    _open_saved_pve_result(encounter_id)
 
 func _open_p0_join_picker() -> void:
     if runtime_session == null or runtime_session.owner == null or state == null:
@@ -2848,6 +3025,10 @@ func _update_pve_party_picker_controls(eligible_count: int) -> void:
         pve_party_picker_result_button.text = "%s gần nhất · %s" % [
             "Boss" if latest_is_boss else "Săn",latest_name]
         pve_party_picker_result_button.tooltip_text = "Kết quả %s: %s. Mở biên nhận đã lưu để xem; không bắt đầu trận." % [latest_name,latest_status]
+        if pve_party_picker_history_button != null:
+            pve_party_picker_history_button.visible = not latest_result_id.is_empty() \
+                and not pve_party_picker_join_mode and new_world_ready and not active_elsewhere
+            pve_party_picker_history_button.disabled = latest_result_id.is_empty()
     _refresh_v63_boss_selection_details()
 
 func _start_multicamp_hunt_for_picked_party() -> void:

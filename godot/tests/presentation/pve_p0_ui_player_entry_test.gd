@@ -430,6 +430,11 @@ func _run() -> void:
             and pve_history.text.contains("Săn tự do"),
             "PvE entry does not expose the latest saved ordinary-hunt result"):
         return
+    var history_button := ui.get("pve_party_picker_history_button") as Button
+    if not _check(history_button != null and history_button.visible
+            and history_button.text == "Nhật ký PvE",
+            "PvE entry does not expose the saved hunt-history browser"):
+        return
     var history_entry_capture := OS.get_environment("TMB_PVE_HISTORY_ENTRY_CAPTURE_PATH")
     if not history_entry_capture.is_empty():
         await process_frame
@@ -439,15 +444,53 @@ func _run() -> void:
                 and history_entry_frame.save_png(history_entry_capture) == OK,
                 "could not capture the real PvE entry with the saved-result button"):
             return
-    pve_history.pressed.emit()
+    history_button.pressed.emit()
+    await process_frame
+    var history_panel := ui.get("pve_party_picker_history_panel") as Control
+    var history_list := ui.get("pve_party_picker_history_list") as VBoxContainer
+    var saved_history_row := history_list.get_node_or_null("PveHistoryRow_0") as Button \
+        if history_list != null else null
+    if not _check(history_panel != null and history_panel.visible
+            and saved_history_row != null
+            and saved_history_row.text.contains("Săn tự do")
+            and saved_history_row.text.contains("hạ 0"),
+            "saved PvE history does not show the actual persisted hunt receipt"):
+        return
+    var history_close := history_panel.get_node_or_null("PvePartyPickerHistoryClose") as Button
+    if not _check(history_close != null,"PvE history browser is missing its return control"):
+        return
+    history_close.pressed.emit()
+    await process_frame
+    if not _check(not history_panel.visible
+            and (ui.get("pve_party_picker_shade") as Control).visible,
+            "history return control should return to the party picker"):
+        return
+    history_button.pressed.emit()
+    await process_frame
+    saved_history_row = history_list.get_node_or_null("PveHistoryRow_0") as Button
+    if not _check(history_panel.visible and saved_history_row != null,
+            "PvE history browser failed to reopen after returning to the picker"):
+        return
+    var history_list_capture := OS.get_environment("TMB_PVE_HISTORY_LIST_CAPTURE_PATH")
+    if not history_list_capture.is_empty():
+        await process_frame
+        var history_list_frame := root.get_texture().get_image()
+        if not _check(history_list_frame != null
+                and history_list_frame.get_size() == Vector2i(1280,720)
+                and history_list_frame.save_png(history_list_capture) == OK,
+                "could not capture the real saved PvE history screen"):
+            return
+    var receipts_before_history_review := state.sect.v2_pve_settlement_receipts.duplicate(true)
+    saved_history_row.pressed.emit()
     await process_frame
     if not _check(not (ui.get("pve_party_picker_shade") as Control).visible
             and str(ui.get("active_hunt_mode")) == "multicamp"
             and str(ui.get("multicamp_encounter_id")) == hunt_result_id
             and (ui.get("b3_hunt_title") as Label).text.contains("KẾT QUẢ SĂN")
             and (ui.get("b3_hunt_title") as Label).text.contains("RÚT VỀ TÔNG MÔN")
-            and (ui.get("b3_hunt_world_status") as Label).text.contains("đã hạ"),
-            "latest ordinary-hunt history did not reopen the receipt-bound terminal view"):
+            and (ui.get("b3_hunt_world_status") as Label).text.contains("đã hạ")
+            and state.sect.v2_pve_settlement_receipts == receipts_before_history_review,
+            "saved hunt-history row did not reopen the exact receipt as a view-only terminal result"):
         return
     var hunt_capture := OS.get_environment("TMB_PVE_RESULT_CAPTURE_PATH")
     if not hunt_capture.is_empty():
@@ -457,6 +500,13 @@ func _run() -> void:
                 and hunt_frame.save_png(hunt_capture) == OK,
                 "could not capture the actual saved ordinary-hunt result screen"):
             return
+    pve_history.pressed.emit()
+    await process_frame
+    if not _check(str(ui.get("multicamp_encounter_id")) == hunt_result_id
+            and (ui.get("b3_hunt_title") as Label).text.contains("KẾT QUẢ SĂN")
+            and state.sect.v2_pve_settlement_receipts == receipts_before_history_review,
+            "direct latest-result action changed the saved hunt while reopening its view"):
+        return
     state = runtime_state_before_hunt_reload
     ui.set("state",state)
     state.sect.p3_7_resources_enabled = true
