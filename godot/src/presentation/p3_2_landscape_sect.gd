@@ -258,6 +258,7 @@ var b3_hunt_feedback: Label
 var b3_hunt_auto_button: Button
 var b3_hunt_deploy_button: Button
 var b3_hunt_return_button: Button
+var p0_whole_team_return_confirmation: ConfirmationDialog
 var b3_hunt_save_button: Button
 var b3_boss_claim_button: Button
 var p0_add_hunter_button: Button
@@ -9654,8 +9655,35 @@ func _build_b3_hunt_panel() -> void:
     b3_hunt_return_button.size = Vector2(122,46)
     b3_hunt_return_button.add_theme_font_size_override("font_size",14)
     b3_hunt_return_button.add_theme_stylebox_override("normal",_style(CINNABAR,PAPER_LIGHT,2,8))
-    b3_hunt_return_button.pressed.connect(_return_from_b3_hunt)
+    b3_hunt_return_button.pressed.connect(_request_b3_hunt_return)
     b3_hunt_panel.add_child(b3_hunt_return_button)
+    p0_whole_team_return_confirmation = ConfirmationDialog.new()
+    p0_whole_team_return_confirmation.name = "P0WholeTeamReturnConfirmation"
+    p0_whole_team_return_confirmation.title = "Rút cả tổ đội?"
+    p0_whole_team_return_confirmation.dialog_text = "Lượt săn sẽ kết thúc và lưu kết quả rút lui.\nMuốn đưa một người về, hãy chọn “Rút 1 người”.\nChọn “Tiếp tục săn” để quay lại khu rừng."
+    p0_whole_team_return_confirmation.add_theme_stylebox_override(
+        "panel", _style(Color("0d292b"), Color("8f7849"), 2, 12))
+    p0_whole_team_return_confirmation.get_label().autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    p0_whole_team_return_confirmation.get_label().add_theme_color_override(
+        "font_color", Color("f2ead2"))
+    var continue_hunt_button := p0_whole_team_return_confirmation.get_cancel_button()
+    continue_hunt_button.text = "Tiếp tục săn"
+    continue_hunt_button.add_theme_stylebox_override(
+        "normal", _style(JADE_DARK, GOLD, 1, 8))
+    continue_hunt_button.add_theme_stylebox_override(
+        "hover", _style(Color("17443d"), GOLD, 1, 8))
+    continue_hunt_button.add_theme_color_override("font_color", PAPER_LIGHT)
+    var confirm_return_button := p0_whole_team_return_confirmation.get_ok_button()
+    confirm_return_button.text = "Rút tổ đội"
+    confirm_return_button.add_theme_stylebox_override(
+        "normal", _style(CINNABAR, PAPER_LIGHT, 2, 8))
+    confirm_return_button.add_theme_stylebox_override(
+        "hover", _style(Color("c04b2d"), PAPER_LIGHT, 2, 8))
+    confirm_return_button.add_theme_color_override("font_color", PAPER_LIGHT)
+    p0_whole_team_return_confirmation.confirmed.connect(_return_from_b3_hunt)
+    p0_whole_team_return_confirmation.get_cancel_button().pressed.connect(
+        p0_whole_team_return_confirmation.hide)
+    add_child(p0_whole_team_return_confirmation)
     p0_add_hunter_button = Button.new()
     p0_add_hunter_button.name = "PveP0AddHunter"
     p0_add_hunter_button.text = "+ Đệ tử"
@@ -10139,6 +10167,14 @@ func _return_from_b3_hunt() -> void:
     if selected_id != &"" and state.disciples.has(selected_id):
         _show_disciple_summary()
 
+func _request_b3_hunt_return() -> void:
+    if active_hunt_mode == "multicamp" \
+            and not HuntingPveRunV2.active_multicamp_id(state).is_empty():
+        if p0_whole_team_return_confirmation != null:
+            p0_whole_team_return_confirmation.popup_centered(Vector2i(440,190))
+            return
+    _return_from_b3_hunt()
+
 func _active_b3_hunt_disciple_id() -> StringName:
     if state == null or state.sect.b3_hunt.is_empty():
         return &""
@@ -10239,7 +10275,10 @@ func _refresh_multicamp_hunt_panel() -> void:
         b3_hunt_auto_button.text = "Combat V2"
     b3_hunt_auto_button.disabled = not running or not battle.world_mode or runtime_session == null or runtime_session.owner.runtime_write_blocked
     b3_hunt_deploy_button.visible = false
-    b3_hunt_return_button.text = "Về tông môn" if running else "Đóng kết quả"
+    b3_hunt_return_button.text = "Rút tổ đội" if running else "Đóng kết quả"
+    b3_hunt_return_button.tooltip_text = (
+        "Kết thúc lượt săn cho cả tổ đội; cần xác nhận trước khi lưu kết quả rút lui."
+        if running else "Đóng kết quả đã lưu; không xóa lịch sử săn.")
     b3_hunt_save_button.disabled = runtime_session == null or runtime_session.owner.runtime_write_blocked
     var p0_running := running and PveDistributedWorldV1.enabled(population)
     p0_add_hunter_button.visible = p0_running

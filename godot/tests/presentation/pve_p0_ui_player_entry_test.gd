@@ -403,9 +403,44 @@ func _run() -> void:
     # The test fixture supplies a resolved win; combat outcome remains covered
     # by the simulation Boss regression tests above.
     _freeze_test_clock(state)
-    await ui.call("_return_from_b3_hunt")
+    var whole_team_return := ui.get("p0_whole_team_return_confirmation") as ConfirmationDialog
+    var return_button := ui.get("b3_hunt_return_button") as Button
+    if not _check(whole_team_return != null and return_button != null
+            and return_button.text == "Rút tổ đội",
+            "active multicamp return must be labelled and protected as a whole-team action"):
+        return
+    return_button.pressed.emit()
+    if not _check(whole_team_return.visible
+            and HuntingPveRunV2.active_multicamp_id(state) == encounter,
+            "opening whole-team confirmation ended the saved hunt before a choice"):
+        return
+    var whole_team_return_capture := OS.get_environment("TMB_PVE_TEAM_RETURN_CONFIRM_CAPTURE_PATH")
+    if not whole_team_return_capture.is_empty():
+        await process_frame
+        var whole_team_return_frame := root.get_texture().get_image()
+        if not _check(whole_team_return_frame != null
+                and whole_team_return_frame.get_size() == Vector2i(1280,720)
+                and whole_team_return_frame.save_png(whole_team_return_capture) == OK,
+                "could not capture the real whole-team return confirmation"):
+            return
+    whole_team_return.get_cancel_button().pressed.emit()
+    if not _check(not whole_team_return.visible
+            and HuntingPveRunV2.active_multicamp_id(state) == encounter,
+            "choosing continue did not leave the hunt active visible=%s active=%s" % [
+                str(whole_team_return.visible),HuntingPveRunV2.active_multicamp_id(state)]):
+        return
+    return_button.pressed.emit()
+    whole_team_return.get_ok_button().pressed.emit()
+    for _frame in range(120):
+        await process_frame
+        if HuntingPveRunV2.active_multicamp_id(state).is_empty():
+            break
+    var return_save: Dictionary = await ui.call("_save_runtime_async_barrier")
     if not _check(HuntingPveRunV2.active_multicamp_id(state).is_empty(),
-            "could not close the isolated P0 world before the Boss claim fixture"):
+            "confirming whole-team return did not close the isolated P0 world"):
+        return
+    if not _check(bool(return_save.get("ok",false)),
+            "whole-team confirmation did not finish a canonical SaveService barrier: "+str(return_save)):
         return
     var hunt_result_id := str(ui.call("_latest_multicamp_result_id"))
     var hunt_result: Dictionary = state.sect.v2_pve_settlement_receipts.get(hunt_result_id,{})
