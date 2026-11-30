@@ -1,8 +1,9 @@
 extends RefCounted
 const ATLASES := {
-    "hoa_cau":preload("res://art/pve_v9/hoa_cau_12cel.svg"),
+    "hoa_cau":preload("res://art/pve_v10/hoa_cau_16cel_ai_candidate.png"),
     "han_suong_an":preload("res://art/pve_v9/han_suong_an_12cel.svg")
 }
+const COLUMNS := {"hoa_cau":4,"han_suong_an":3}
 const LIMIT := 32
 var _encounter := ""
 var _clock := 0.0
@@ -133,9 +134,12 @@ func draw_on(canvas: CanvasItem,positions: Dictionary,projection: Callable) -> v
             var progress := clampf((_clock-float(cue["started"]))/float(cue["duration"]),0.0,1.0)
             q = progress
             angle = 0.0
-        var col := clampi(int(q*3.0),0,2)
         var atlas: Texture2D = ATLASES[cue["skill"]]
+        var columns := int(COLUMNS.get(str(cue["skill"]),3))
+        var col := clampi(int(q*float(columns)),0,columns-1)
+        var frame_size := Vector2(float(atlas.get_width())/float(columns),float(atlas.get_height())/4.0)
         var size := Vector2.ONE*extent
         canvas.draw_set_transform(at,angle)
-        canvas.draw_texture_rect_region(atlas,Rect2(-size*0.5,size),Rect2(Vector2(col,phase)*128.0,Vector2(128,128)))
+        var region_position := Vector2(float(col)*frame_size.x,float(phase)*frame_size.y)
+        canvas.draw_texture_rect_region(atlas,Rect2(-size*0.5,size),Rect2(region_position,frame_size))
         canvas.draw_set_transform(Vector2.ZERO)

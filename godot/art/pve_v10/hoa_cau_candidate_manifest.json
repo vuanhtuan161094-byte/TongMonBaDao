@@ -1,0 +1,25 @@
+{
+  "asset_id": "pve_v10.hoa_cau.16cel",
+  "state": "CANDIDATE_OWNER_VISUAL_PENDING",
+  "source_state": "RECREATED",
+  "route": "OpenAI image_gen",
+  "source_file": "hoa_cau_ai_source_4x4.png",
+  "source_sha256": "e0dc1c7de0816a67c58db3c3810d853c48e0c9f107853115cf9eeb19465fed8b",
+  "runtime_atlas": "hoa_cau_16cel_ai_candidate.png",
+  "runtime_sha256": "0fe904cbab19a04e55cbf121ffbcddcdd1ed43efaadba7073bf89930ff303251",
+  "source_dimensions": [1261, 1247],
+  "runtime_dimensions": [1280, 1280],
+  "layout": {
+    "columns": 4,
+    "rows": 4,
+    "frame_width": 320,
+    "frame_height": 320,
+    "row_states": ["charge", "travel", "contact", "fade"],
+    "orientation": "travel frames point right; renderer rotates toward the matched target"
+  },
+  "alpha": "RGBA; source transparency retained; only uniform resize to exact 4x4 cells was applied",
+  "external_references": [],
+  "license_note": "New image-generated candidate; no third-party source art included.",
+  "review": "Not owner-approved. Runtime readability, style fit and Android/Windows device review remain pending.",
+  "prompt": "Create one game-ready 2D VFX sprite atlas for wuxia skill Hỏa Cầu. Transparent RGBA. Exact 4x4 equal square cells, no gaps/borders/text/background. Bold when reduced to 90–135 px. Premium hand-painted JX/Võ Lâm/Kiếm Thế game FX: vermilion fire silk, pale gold-white hot core, translucent orange flames and sparse gold sparks; crisp painterly silhouette, not a generic geometric icon. Consistent identity/pivot. Travel points right with tail left. Rows: charge ember to coiling flame lotus; four directional fireball travel poses; asymmetrical impact bursts (no ring/neon circle/star polygon); fading cinders and wisps. Keep each frame inside its cell with transparent padding and no neighboring-frame spill."
+}
