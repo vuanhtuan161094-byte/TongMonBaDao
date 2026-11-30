@@ -55,6 +55,10 @@ var _dragging := false
 var _left_dragging := false
 var _drag_position := Vector2.ZERO
 var _drag_distance := 0.0
+var _screen_touch_index := -1
+var _screen_touch_map_start := false
+var _screen_touch_start_position := Vector2.ZERO
+var _screen_touch_drag_distance := 0.0
 
 var camera_zoom: float:
 	get: return world.camera.zoom.x if world != null and world.camera != null else 0.0
@@ -410,12 +414,35 @@ func _handle_pointer_event(event: InputEvent) -> void:
 		_drag_position = motion.position
 	elif event is InputEventScreenTouch:
 		var touch := event as InputEventScreenTouch
-		if touch.pressed and minimap_rect().has_point(touch.position):
-			_focus_minimap(touch.position)
-		elif not touch.pressed and map_rect().has_point(touch.position) and not minimap_rect().has_point(touch.position):
-			_select_or_move_map(touch.position,false)
+		if touch.pressed:
+			if _screen_touch_index >= 0:
+				return
+			_screen_touch_index = touch.index
+			_screen_touch_start_position = touch.position
+			_screen_touch_drag_distance = 0.0
+			_screen_touch_map_start = map_rect().has_point(touch.position) \
+				and not minimap_rect().has_point(touch.position)
+			if minimap_rect().has_point(touch.position):
+				_focus_minimap(touch.position)
+		elif touch.index == _screen_touch_index:
+			_screen_touch_drag_distance = maxf(_screen_touch_drag_distance,
+				_screen_touch_start_position.distance_to(touch.position))
+			var is_tap := _screen_touch_drag_distance < 6.0
+			var issue_map_command := _screen_touch_map_start \
+				and map_rect().has_point(touch.position) \
+				and not minimap_rect().has_point(touch.position)
+			_screen_touch_index = -1
+			_screen_touch_map_start = false
+			_screen_touch_drag_distance = 0.0
+			if is_tap and issue_map_command:
+				_select_or_move_map(touch.position,false)
 	elif event is InputEventScreenDrag:
 		var drag := event as InputEventScreenDrag
+		if drag.index != _screen_touch_index or not _screen_touch_map_start:
+			return
+		_screen_touch_drag_distance += drag.relative.length()
+		if _screen_touch_drag_distance < 6.0:
+			return
 		world.camera.position -= drag.relative/maxf(world.camera.zoom.x,0.001)
 		_clamp_camera()
 

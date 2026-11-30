@@ -236,6 +236,33 @@ func _run() -> void:
             and not auto_button.disabled and not hold_button.disabled,
             "HUD row selection did not select the live world actor and enable its real hunt commands"):
         return
+    var move_order_events: Array = []
+    var move_order_observer := func(actor_ids: Array,destination: Vector2) -> void:
+        move_order_events.append({"actors":actor_ids,"destination":destination})
+    view.move_ordered.connect(move_order_observer)
+    view.camera_center = Vector2(16.0,16.0)
+    var camera_before_touch_drag := view.world.camera.position
+    var touch_start := InputEventScreenTouch.new()
+    touch_start.index = 0
+    touch_start.position = Vector2(500,500)
+    touch_start.pressed = true
+    view._handle_pointer_event(touch_start)
+    var touch_drag := InputEventScreenDrag.new()
+    touch_drag.index = 0
+    touch_drag.position = Vector2(532,500)
+    touch_drag.relative = Vector2(32,0)
+    view._handle_pointer_event(touch_drag)
+    var touch_end := InputEventScreenTouch.new()
+    touch_end.index = 0
+    touch_end.position = Vector2(532,500)
+    touch_end.pressed = false
+    view._handle_pointer_event(touch_end)
+    view.move_ordered.disconnect(move_order_observer)
+    var touch_drag_panned := view.world.camera.position.distance_to(camera_before_touch_drag) > 0.1
+    view.camera_center = Vector2(16.0,16.0)
+    if not _check(move_order_events.is_empty() and touch_drag_panned,
+            "touch swipe must pan the camera without emitting a disciple move order"):
+        return
     var selected: Array[String] = view.selected_actor_ids.duplicate()
     _freeze_test_clock(state)
     await ui.call("_on_p0_hunt_policy_ordered",selected,"hold")
