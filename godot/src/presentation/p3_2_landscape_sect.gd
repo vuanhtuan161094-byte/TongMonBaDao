@@ -2009,6 +2009,7 @@ func _populate_v63_boss_selector() -> void:
     if pve_party_picker_boss_selector == null:
         return
     var selector := pve_party_picker_boss_selector
+    _refresh_pve_party_readiness_rows()
     var previous := str(selector.get_selected_metadata()) if selector.selected >= 0 else ""
     selector.clear()
     var sources := [V63HumanSkillCombatSystem.load_catalogue(),
@@ -2049,6 +2050,7 @@ func _refresh_v63_boss_selection_details(_selected_index: int = -1) -> void:
     if pve_party_picker_boss_title == null or pve_party_picker_boss_selector == null:
         return
     var selector := pve_party_picker_boss_selector
+    _refresh_pve_party_readiness_rows()
     if pve_party_picker_boss_art_frame != null:
         pve_party_picker_boss_art_frame.visible = false
     pve_party_picker_boss_details.position = Vector2(14,68)
@@ -2087,15 +2089,8 @@ func _refresh_v63_boss_selection_details(_selected_index: int = -1) -> void:
                 var member: DiscipleState = state.disciples.get(member_id) as DiscipleState
                 if member == null:
                     continue
-                var progression := DiscipleRealmProgressV2.current(member)
-                if not bool(progression.get("ok",false)):
-                    continue
-                var cultivation: Dictionary = progression["cultivation"]
-                var body: Dictionary = progression["body"]
-                var member_floor := maxi(
-                    DiscipleRealmProgressV2.global_floor(int(cultivation["realm"]), int(cultivation["floor"])),
-                    DiscipleRealmProgressV2.global_floor(int(body["realm"]), int(body["floor"])))
-                if member_floor >= required_floor:
+                var readiness := _pve_boss_member_readiness(member,required_floor)
+                if bool(readiness.get("ok",false)) and bool(readiness.get("qualified",false)):
                     qualified_count += 1
         pve_party_picker_boss_details.text = "Hạng: %s\nSân đấu: Thanh Trúc Lâm\n\nĐiều kiện đội: đủ 6 đệ tử; mỗi người đạt Cảnh %d, tầng %d bằng Tu Vi hoặc Luyện Thể.\n\nĐội hiện tại: %d / 6" % [
             tier_label,coordinates.x,coordinates.y,pve_party_selected_ids.size()]
@@ -2107,6 +2102,76 @@ func _refresh_v63_boss_selection_details(_selected_index: int = -1) -> void:
     )
     pve_party_picker_boss_gate.add_theme_color_override(
         "font_color",Color("b9d6bd") if preview_open else Color("e6a783"))
+
+
+func _pve_selected_boss_requirement() -> Dictionary:
+    if pve_party_picker_boss_selector == null or pve_party_picker_boss_selector.selected < 0:
+        return {}
+    var boss_id := str(pve_party_picker_boss_selector.get_selected_metadata())
+    var boss := V63HumanSkillCombatSystem.boss_definition(boss_id)
+    if boss.is_empty():
+        return {}
+    var coordinates := V63HumanSkillCombatSystem.boss_challenge_coordinates(boss)
+    if coordinates.x <= 0:
+        return {}
+    return {
+        "realm":coordinates.x,
+        "floor":coordinates.y,
+        "global_floor":DiscipleRealmProgressV2.global_floor(coordinates.x,coordinates.y)
+    }
+
+
+func _pve_boss_member_readiness(member: DiscipleState,required_floor: int) -> Dictionary:
+    if member == null:
+        return {"ok":false}
+    var progression := DiscipleRealmProgressV2.current(member)
+    if not bool(progression.get("ok",false)):
+        return {"ok":false}
+    var cultivation: Dictionary = progression["cultivation"]
+    var body: Dictionary = progression["body"]
+    var cultivation_realm := int(cultivation.get("realm",0))
+    var cultivation_floor := int(cultivation.get("floor",0))
+    var body_realm := int(body.get("realm",0))
+    var body_floor := int(body.get("floor",0))
+    var member_floor := maxi(
+        DiscipleRealmProgressV2.global_floor(cultivation_realm,cultivation_floor),
+        DiscipleRealmProgressV2.global_floor(body_realm,body_floor))
+    return {
+        "ok":true,
+        "qualified":member_floor >= required_floor,
+        "cultivation_realm":cultivation_realm,
+        "cultivation_floor":cultivation_floor,
+        "body_realm":body_realm,
+        "body_floor":body_floor
+    }
+
+
+func _refresh_pve_party_readiness_rows() -> void:
+    if pve_party_picker_checks.is_empty() or state == null:
+        return
+    var requirement := _pve_selected_boss_requirement()
+    for raw_id in pve_party_picker_checks:
+        var id := StringName(str(raw_id))
+        var check := pve_party_picker_checks[raw_id] as CheckBox
+        var member := state.disciples.get(id) as DiscipleState
+        if check == null or member == null:
+            continue
+        var row_title := "%s   ·   HP %.0f/%.0f" % [member.display_name,member.hp,member.max_hp]
+        if requirement.is_empty():
+            check.text = row_title+"\nMốc Boss chưa có dữ liệu"
+            check.tooltip_text = "Danh mục chưa cung cấp mốc Boss có thể đối chiếu."
+            continue
+        var readiness := _pve_boss_member_readiness(member,int(requirement["global_floor"]))
+        if not bool(readiness.get("ok",false)):
+            check.text = row_title+"\nMốc Boss chưa xác định"
+            check.tooltip_text = "Không đọc được tiến trình Tu Vi/Luyện Thể hiện tại."
+            continue
+        var status := "Đạt" if bool(readiness["qualified"]) else "Chưa đạt"
+        check.text = "%s\nBoss C%d tầng %d: %s" % [
+            row_title,int(requirement["realm"]),int(requirement["floor"]),status]
+        check.tooltip_text = "Tu Vi C%d tầng %d · Luyện Thể C%d tầng %d" % [
+            int(readiness["cultivation_realm"]),int(readiness["cultivation_floor"]),
+            int(readiness["body_realm"]),int(readiness["body_floor"])]
 
 
 func _on_v63_preview_gate_toggled(enabled: bool) -> void:
@@ -2604,8 +2669,9 @@ func _populate_pve_party_picker() -> void:
         check.name = "PvePartyMember_"+str(id).validate_node_name()
         check.text = "%s   ·   HP %.0f/%.0f" % [disciple.display_name,disciple.hp,disciple.max_hp]
         check.custom_minimum_size = Vector2(250,44)
+        check.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         check.button_pressed = pve_party_selected_ids.has(id)
-        check.add_theme_font_size_override("font_size",13)
+        check.add_theme_font_size_override("font_size",12)
         # ART-05 skins the party-picker surface deep jade after this screen is
         # built. These rows are created later, so give every readable state the
         # same high-contrast light ink instead of the paper-panel dark INK.
@@ -2617,6 +2683,7 @@ func _populate_pve_party_picker() -> void:
         check.toggled.connect(_on_pve_party_member_toggled.bind(id))
         pve_party_picker_list.add_child(check)
         pve_party_picker_checks[id] = check
+    _refresh_pve_party_readiness_rows()
     var blocked_lines: Array[String] = []
     var blocked_keys: Array = blocked.keys()
     blocked_keys.sort()

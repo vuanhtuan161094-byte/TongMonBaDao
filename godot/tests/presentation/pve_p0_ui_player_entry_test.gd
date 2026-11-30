@@ -529,6 +529,13 @@ func _run() -> void:
     if not _check(not picker_member_ids.is_empty(),"Boss picker test needs a real eligible roster row"):
         return
     var picker_member_id := StringName(str(picker_member_ids[0]))
+    var readiness_row := (ui.get("pve_party_picker_checks") as Dictionary).get(picker_member_id) as CheckBox
+    if not _check(readiness_row != null
+            and readiness_row.text.contains("Boss C1 tầng 1: Đạt")
+            and readiness_row.tooltip_text.contains("Tu Vi")
+            and readiness_row.tooltip_text.contains("Luyện Thể"),
+            "eligible roster row must show its canonical progression against the Boss floor"):
+        return
     ui.call("_on_pve_party_member_toggled",true,picker_member_id)
     if not _check(boss_brief_details.text.contains("Đội hiện tại: 1 / 6")
             and boss_brief_details.text.contains("Đạt mốc Tu Vi/Luyện Thể: 1 / 6"),
