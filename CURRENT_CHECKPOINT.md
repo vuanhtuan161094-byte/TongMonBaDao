@@ -1,5 +1,12 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — O9 multi-producer and equipment inventory — 2026-11-30
+
+- Code `af8889dd` is pushed to the existing PR #72 branch. The Warehouse list/recall action now disables itself and says it is saving while the shared Save barrier is pending, preventing a misleading second click.
+- Exact-tree official Godot 4.7.2 `p3_o9_m2_production_rehearsal_test.gd` **PASS** (exit 0). The integrated rehearsal covers genuine Mine/Forest/Field inputs, Forge item creation, listing/recall/equip, timed Alchemy and canonical pill use, production Save/reload, and invariants. It now waits for asynchronous UI Saves, asserts the double listing creates one equipment event, and snapshots state after the final runtime Save barrier settles real elapsed time. This fixes test synchronization; no recipe, yield, cost, clock or combat rule changed.
+- The preceding O9 run first exposed a test race after the new Save barrier was added, then a pre-barrier expected-tick snapshot. Neither failure was hidden: the updated exact-tree rehearsal now passes the same player transactions and checks the actually persisted values. Native visual/device acceptance is still pending.
+- Continue with the next authorized whole-game player journey and gate evidence. V6.3 remains OFF; PvE release remains HOLD until existing conditions and approvals pass.
+
 ## Latest checkpoint — equipped item cold reload — 2026-11-30
 
 - Test checkpoint `2f79a42243e69ab971a7ab3a4f66f4c4bae837ef` is pushed to PR #72. `p3_2_disciple_ui_test.gd` now crafts a real weapon from canonical Warehouse ingredients, chooses and equips it through the player's actual profile handler, then verifies that the equipped item survives immediate SaveService reload. Official local Godot 4.7.2 **PASS**.
