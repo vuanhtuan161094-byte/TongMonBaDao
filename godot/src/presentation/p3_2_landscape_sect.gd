@@ -2602,14 +2602,18 @@ func _start_multicamp_hunt_for_picked_party() -> void:
     if not bool(result.get("ok",false)):
         pve_party_picker_feedback.text = "Không thể vào bãi: %s" % str(result.get("reason","unknown"))
         return
-    var saved := await _save_runtime_async_barrier()
-    if not bool(saved.get("ok",false)):
-        pve_party_picker_feedback.text = "Bãi đã khởi tạo nhưng Save chưa hoàn tất: %s" % str(saved.get("reason",saved.get("error","unknown")))
-        return
     var first_id := StringName(str(selected[0]))
     _close_pve_party_picker()
     _open_multicamp_panel(first_id,encounter_id)
     _refresh_all()
+    # Attach the live world renderer before the caller's durability barrier
+    # advances any accrued wall time. The deployment command already stored
+    # its initial active-run checkpoint; this second barrier still protects
+    # the UI action, then the refreshed view observes only events after attach.
+    var saved := await _save_runtime_async_barrier()
+    if not bool(saved.get("ok",false)):
+        _set_b3_hunt_feedback("Bãi đã mở nhưng Save chưa hoàn tất: %s" % str(saved.get("reason",saved.get("error","unknown"))))
+    _refresh_multicamp_hunt_panel()
 
 func _open_disciple(disciple_id: StringName) -> void:
     if not state.disciples.has(disciple_id):

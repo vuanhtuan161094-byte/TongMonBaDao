@@ -20,6 +20,12 @@ func observe(events: Array[Dictionary],battle: MapBattleV2) -> void:
     if _encounter != battle.encounter_id:
         reset()
         _encounter = battle.encounter_id
+        # A newly opened world can receive its first snapshot after combat
+        # has already started. The shared event cursor intentionally treats
+        # that first snapshot as a no-replay baseline, so recover only casts
+        # that still exist in Combat V2's pending queue. Historical receipts
+        # from a restored Save never start an old projectile.
+        events = _active_pending_cast_events(battle) + events
     for event in events:
         var id := str(event.get("skill_id",""))
         var cast_id := str(event.get("cast_id",""))
@@ -50,6 +56,37 @@ func observe(events: Array[Dictionary],battle: MapBattleV2) -> void:
                 cue["contact_at"] = _clock
                 cue["to"] = event.get("target_position",victim.get("position",Vector2.ZERO))
             _cues[cast_id] = cue
+
+func _active_pending_cast_events(battle: MapBattleV2) -> Array[Dictionary]:
+    var pending_by_cast: Dictionary = {}
+    for raw_cast in battle.pending_casts:
+        if not (raw_cast is Dictionary):
+            continue
+        var pending: Dictionary = raw_cast
+        var cast_id := str(pending.get("cast_id",""))
+        if cast_id.is_empty() or not ATLASES.has(str(pending.get("skill_id",""))):
+            continue
+        if float(pending.get("ready",battle.now)) <= battle.now:
+            continue
+        pending_by_cast[cast_id] = pending
+    var active_events: Array[Dictionary] = []
+    for raw_event in battle.events:
+        if not (raw_event is Dictionary):
+            continue
+        var event: Dictionary = raw_event
+        var cast_id := str(event.get("cast_id",""))
+        if str(event.get("type","")) != "skill_cast" or not pending_by_cast.has(cast_id):
+            continue
+        var pending: Dictionary = pending_by_cast[cast_id]
+        if str(event.get("event_id","")) != cast_id+"/skill_cast" \
+                or str(event.get("encounter_id","")) != battle.encounter_id \
+                or str(event.get("skill_id","")) != str(pending.get("skill_id","")) \
+                or str(event.get("caster","")) != str(pending.get("caster","")) \
+                or str(event.get("target","")) != str(pending.get("target_id","")) \
+                or float(event.get("release_at",battle.now)) <= battle.now:
+            continue
+        active_events.append(event)
+    return active_events
 
 func advance(delta: float) -> void:
     _clock += maxf(delta,0.0)

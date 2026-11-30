@@ -78,6 +78,23 @@ func _run() -> void:
             _fail("Canonical school assignment rejected: "+str(school))
             return
         ids.append(id)
+    # Field a complete real starter squad so this runtime review can observe
+    # more than the first damage exchange and the actual learned-skill cooldown.
+    var roster_ids: Array = state.disciples.keys()
+    roster_ids.sort()
+    for raw_id in roster_ids:
+        if ids.size() >= 6:
+            break
+        var party_id := StringName(str(raw_id))
+        if ids.has(party_id):
+            continue
+        var member: DiscipleState = state.disciples[party_id]
+        if not DiscipleRealmProgressV2.progression_ready(member) or member.hp <= 0.0 \
+                or member.injury_level > 0 or member.region_id != &"sect" \
+                or not [&"EVALUATE",&"IDLE",&"HOLD"].has(member.current_action) \
+                or not member.active_pve_encounter_id.is_empty():
+            continue
+        ids.append(party_id)
     # Follow the shipped player route: open the disciple profile, enter the
     # existing school/skills screen, and learn a real P2.5 skill through its
     # visible action button. This isolated New Game Save is removed at exit.
@@ -174,6 +191,15 @@ func _run() -> void:
     var observed_hit := false
     var observed_cast := false
     var skill_cast_receipts := {}
+    var party_actor_ids: Array[String] = []
+    for party_member in ids:
+        party_actor_ids.append(str(party_member))
+    var captured_skill_cast := false
+    var p2_vfx_cues_seen := 0
+    var skill_cast_target_present := false
+    var p2_vfx_renderer_present := false
+    var p2_vfx_encounter := ""
+    var world_renderer := view.get("world") as SectIsometricWorldV1
     var hit_receipts := {}
     var hunter_hits := {}
     var captured_hit := false
@@ -198,11 +224,26 @@ func _run() -> void:
                 _fail("Runtime backlog did not drain")
                 return
             step = runtime.poll(wall_target)
-        session = runtime.owner.get_active_multicamp_session(encounter)
+        # Use the same cache-or-restore path as the shipped hunt panel. Runtime
+        # Save may evict the in-memory session; reading the cache directly here
+        # would end the review before the next actual skill cooldown expires.
+        var restored: Dictionary = ui.call("_active_multicamp_session",encounter)
+        if not bool(restored.get("ok",false)):
+            if HuntingPveRunV2.active_multicamp_id(state).is_empty():
+                break # The real party ended; capture its actual result screen.
+            _fail("Real hunt session could not resume after its Save barrier: "+str(restored))
+            return
+        session = restored.get("session") as HuntingPveRunV2
         if session == null or session.battle == null:
             break
         elapsed_ticks = tick+1
         var battle := session.battle
+        var spell_renderer: Object = world_renderer.get("pve_v9_p2_spell_vfx") if world_renderer != null else null
+        if spell_renderer != null:
+            p2_vfx_renderer_present = true
+            p2_vfx_encounter = str(spell_renderer.get("_encounter"))
+            var initial_cues: Dictionary = spell_renderer.get("_cues")
+            p2_vfx_cues_seen = maxi(p2_vfx_cues_seen,initial_cues.size())
         var actor: Dictionary = battle.actors.get(str(ids[0]),{})
         if not actor.is_empty():
             view.camera_center = actor.get("position",view.camera_center)
@@ -215,31 +256,47 @@ func _run() -> void:
                 observed_cast = true
                 if str(event.get("skill_id","")) == "hoa_cau":
                     skill_cast_receipts[str(event.get("event_id",""))] = true
+                    skill_cast_target_present = battle.actors.has(str(event.get("target","")))
             if str(event.get("type","")) == "hit" and float(event.get("damage",0.0)) > 0.0:
                 var receipt := str(event.get("event_id",""))
                 if not receipt.is_empty():
                     hit_receipts[receipt] = true
                 observed_hit = true
-                if str(event.get("attacker","")) in [str(ids[0]),str(ids[1])] and not receipt.is_empty():
+                if str(event.get("attacker","")) in party_actor_ids and not receipt.is_empty():
                     hunter_hits[receipt] = true
+        if not captured_skill_cast and skill_cast_receipts.size() > 0:
+            if spell_renderer != null:
+                var natural_cues: Dictionary = spell_renderer.get("_cues")
+                p2_vfx_cues_seen = maxi(p2_vfx_cues_seen,natural_cues.size())
+            if p2_vfx_cues_seen > 0:
+                captured_skill_cast = await _capture("02_live_skill_cast.png")
+            for _frame in range(2):
+                await process_frame
+                if spell_renderer != null:
+                    var cues: Dictionary = spell_renderer.get("_cues")
+                    p2_vfx_cues_seen = maxi(p2_vfx_cues_seen,cues.size())
         for _frame in range(24):
             await process_frame
         if observed_hit and not captured_hit:
-            captured_hit = await _capture("02_live_positive_hit.png")
+            captured_hit = await _capture("03_live_positive_hit.png")
         # Capture the actual evolving fight, not just the first burst of
         # receipts. Never invent hits or keep a defeated battle advancing.
         if battle._count_alive("disciple") <= 0:
             break
         if elapsed_ticks >= 15 and hunter_hits.size() >= 4:
             break
-    var final_frame := await _capture("03_live_world_end.png")
+    var final_frame := await _capture("04_live_world_end.png")
     var report := {
         "source_sha":OS.get_environment("GITHUB_SHA"),"new_game":true,
-        "real_recruits":ids,"observed_positive_hit":observed_hit,
+        "real_party_members":ids,"observed_positive_hit":observed_hit,
         "observed_skill_cast":observed_cast,"unique_hit_receipts":hit_receipts.size(),
         "learned_skill":"hoa_cau","learned_skill_saved":skill_save_completed,
         "learned_skill_loadout":loaded_actor.get("skill_loadout",[]),
         "skill_cast_receipts":skill_cast_receipts.size(),
+        "captured_skill_cast":captured_skill_cast,"p2_vfx_cues_seen":p2_vfx_cues_seen,
+        "native_p2_vfx_cue_observed":p2_vfx_cues_seen > 0,
+        "skill_cast_target_present":skill_cast_target_present,
+        "p2_vfx_renderer_present":p2_vfx_renderer_present,"p2_vfx_encounter":p2_vfx_encounter,
         "hunter_hit_receipts":hunter_hits.size(),
         "simulated_wall_ticks":elapsed_ticks,"forced_damage":false,"forced_feature_gates":false,
         "camera_zoom":view.camera_zoom,"camera_max_zoom":PveSectWorldViewV1.MAX_ZOOM,
