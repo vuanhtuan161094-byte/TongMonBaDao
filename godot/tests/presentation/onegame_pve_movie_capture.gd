@@ -201,6 +201,7 @@ func _run() -> void:
         party_actor_ids.append(str(party_member))
     var captured_skill_cast := bool(start_capture.get("captured_skill_cast",false))
     var p2_vfx_cues_seen := int(start_capture.get("p2_vfx_cues_seen",0))
+    var p2_vfx_contact_cues_seen := int(start_capture.get("p2_vfx_contact_cues_seen",0))
     var skill_cast_target_present := bool(start_capture.get("skill_cast_target_present",false))
     var p2_vfx_renderer_present := bool(start_capture.get("p2_vfx_renderer_present",false))
     var p2_vfx_encounter := str(start_capture.get("p2_vfx_encounter",""))
@@ -221,6 +222,8 @@ func _run() -> void:
     if spell_renderer != null:
         p2_vfx_renderer_present = true
         p2_vfx_encounter = str(spell_renderer.get("_encounter"))
+        p2_vfx_contact_cues_seen = maxi(p2_vfx_contact_cues_seen,
+            _matching_skill_hit_cue_count(spell_renderer,skill_cast_receipts))
     var hit_receipts := {}
     var hunter_hits := {}
     var captured_hit := false
@@ -286,6 +289,8 @@ func _run() -> void:
         if not captured_skill_cast and skill_cast_receipts.size() > 0:
             p2_vfx_cues_seen = maxi(p2_vfx_cues_seen,
                 _matching_skill_cue_count(spell_renderer,skill_cast_receipts))
+            p2_vfx_contact_cues_seen = maxi(p2_vfx_contact_cues_seen,
+                _matching_skill_hit_cue_count(spell_renderer,skill_cast_receipts))
             if p2_vfx_cues_seen > 0:
                 captured_skill_cast = await _capture("02_live_skill_cast.png")
                 if captured_skill_cast:
@@ -294,6 +299,8 @@ func _run() -> void:
                 await process_frame
                 p2_vfx_cues_seen = maxi(p2_vfx_cues_seen,
                     _matching_skill_cue_count(spell_renderer,skill_cast_receipts))
+                p2_vfx_contact_cues_seen = maxi(p2_vfx_contact_cues_seen,
+                    _matching_skill_hit_cue_count(spell_renderer,skill_cast_receipts))
         for _frame in range(24):
             await process_frame
         if observed_hit and not captured_hit:
@@ -313,8 +320,10 @@ func _run() -> void:
         "learned_skill_loadout":loaded_actor.get("skill_loadout",[]),
         "skill_cast_receipts":skill_cast_receipts.size(),
         "captured_skill_cast":captured_skill_cast,"p2_vfx_cues_seen":p2_vfx_cues_seen,
+        "p2_vfx_contact_cues_seen":p2_vfx_contact_cues_seen,
         "skill_cast_capture_frame":skill_cast_capture_frame,
         "native_p2_vfx_cue_observed":p2_vfx_cues_seen > 0,
+        "native_p2_vfx_contact_cue_observed":p2_vfx_contact_cues_seen > 0,
         "skill_cast_target_present":skill_cast_target_present,
         "p2_vfx_renderer_present":p2_vfx_renderer_present,"p2_vfx_encounter":p2_vfx_encounter,
         "combat_command_selection_synced":combat_command_selection_synced,
@@ -350,6 +359,7 @@ func _start_and_capture_live_cue(start_button: Button,state: SimulationState,
     var observed_cast := false
     var target_present := false
     var cues_seen := 0
+    var contact_cues_seen := 0
     var captured := false
     var capture_frame := ""
     var opening_cue := false
@@ -403,6 +413,8 @@ func _start_and_capture_live_cue(start_button: Button,state: SimulationState,
                     observed_cast = true
                     target_present = observed_battle.actors.has(str(event.get("target","")))
                 cues_seen = maxi(cues_seen,_matching_skill_cue_count(renderer,receipts))
+                contact_cues_seen = maxi(contact_cues_seen,
+                    _matching_skill_hit_cue_count(renderer,receipts))
                 if cues_seen > 0 and not captured:
                     var cue_frame := "01_live_world_entry.png" if not entry_frame_captured else "02_live_skill_cast.png"
                     captured = await _capture(cue_frame)
@@ -433,6 +445,7 @@ func _start_and_capture_live_cue(start_button: Button,state: SimulationState,
     return {"ok":true,"encounter":encounter,"session":session,"view":view,
         "observed_cast":observed_cast,"skill_cast_receipts":receipts,
         "skill_cast_target_present":target_present,"p2_vfx_cues_seen":cues_seen,
+        "p2_vfx_contact_cues_seen":contact_cues_seen,
         "captured_skill_cast":captured,"skill_cast_capture_frame":capture_frame,
         "opening_skill_cast_cue":opening_cue,"p2_vfx_renderer_present":renderer_present,
         "p2_vfx_encounter":renderer_encounter,
@@ -447,5 +460,18 @@ func _matching_skill_cue_count(renderer: Object,cast_receipts: Dictionary) -> in
         var cue: Dictionary = cues[raw_cast_id]
         if str(cue.get("skill","")) == "hoa_cau" \
                 and cast_receipts.has(str(raw_cast_id)+"/skill_cast"):
+            count += 1
+    return count
+
+func _matching_skill_hit_cue_count(renderer: Object,cast_receipts: Dictionary) -> int:
+    if renderer == null:
+        return 0
+    var cues: Dictionary = renderer.get("_cues")
+    var count := 0
+    for raw_cast_id in cues:
+        var cue: Dictionary = cues[raw_cast_id]
+        if str(cue.get("skill","")) == "hoa_cau" \
+                and cast_receipts.has(str(raw_cast_id)+"/skill_cast") \
+                and bool(cue.get("hit",false)):
             count += 1
     return count

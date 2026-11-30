@@ -44,14 +44,16 @@ func observe(events: Array[Dictionary],battle: MapBattleV2) -> void:
             if _cues.has(cast_id) or _cues.size() >= LIMIT:
                 continue
             var deadline := maxf(0.05,float(event.get("release_at",battle.now))-float(event.get("time",battle.now)))
-            _cues[cast_id] = {"skill":id,"caster":caster,"target":target,"from":event.get("caster_position",actor.get("position",Vector2.ZERO)),"to":event.get("target_position",victim.get("position",Vector2.ZERO)),"started":_clock,"duration":deadline,"released":false,"hit":false,"contact_at":-1.0}
+            _cues[cast_id] = {"skill":id,"caster":caster,"target":target,"from":event.get("caster_position",actor.get("position",Vector2.ZERO)),"to":event.get("target_position",victim.get("position",Vector2.ZERO)),"started":_clock,"duration":deadline,"released":false,"released_at":-1.0,"hit":false,"contact_at":-1.0}
         elif _cues.has(cast_id):
             var cue: Dictionary = _cues[cast_id]
             if cue["skill"] != id or cue["caster"] != caster or cue["target"] != target:
                 continue
-            if kind == "skill_release":
+            if kind == "skill_release" and not bool(cue["released"]):
                 cue["released"] = true
-            elif kind == "skill_hit" and bool(cue["released"]) and not bool(cue["hit"]) and float(event.get("damage",0.0)) > 0.0:
+                cue["released_at"] = _clock
+            elif kind in ["skill_hit","v63_skill_hit"] and bool(cue["released"]) \
+                    and not bool(cue["hit"]) and float(event.get("damage",0.0)) > 0.0:
                 cue["hit"] = true
                 cue["contact_at"] = _clock
                 cue["to"] = event.get("target_position",victim.get("position",Vector2.ZERO))
@@ -92,7 +94,12 @@ func advance(delta: float) -> void:
     _clock += maxf(delta,0.0)
     for key in _cues.keys():
         var cue: Dictionary = _cues[key]
-        if (bool(cue["hit"]) and _clock-float(cue["contact_at"]) > 0.42) or _clock-float(cue["started"]) > float(cue["duration"])+1.0:
+        var hit_faded := bool(cue["hit"]) and _clock-float(cue["contact_at"]) > 0.42
+        var stale_released_miss := bool(cue["released"]) and not bool(cue["hit"]) \
+            and _clock-float(cue["released_at"]) > 1.0
+        var stale_windup := not bool(cue["released"]) \
+            and _clock-float(cue["started"]) > float(cue["duration"])+1.0
+        if hit_faded or stale_released_miss or stale_windup:
             _cues.erase(key)
 
 func draw_on(canvas: CanvasItem,positions: Dictionary,projection: Callable) -> void:
@@ -115,17 +122,17 @@ func draw_on(canvas: CanvasItem,positions: Dictionary,projection: Callable) -> v
             angle = 0.0
             extent = 134.0
         elif bool(cue["released"]):
-            continue
+            var flight_age := _clock-float(cue["released_at"])
+            if flight_age >= 0.18:
+                continue
+            phase = 1
+            q = flight_age/0.18
+            at = origin.lerp(destination,q)
+            extent = 100.0
         else:
             var progress := clampf((_clock-float(cue["started"]))/float(cue["duration"]),0.0,1.0)
-            if progress >= 0.55:
-                phase = 1
-                q = (progress-0.55)/0.45
-                at = origin.lerp(destination,q)
-                extent = 100.0
-            else:
-                q = progress/0.55
-                angle = 0.0
+            q = progress
+            angle = 0.0
         var col := clampi(int(q*3.0),0,2)
         var atlas: Texture2D = ATLASES[cue["skill"]]
         var size := Vector2.ONE*extent
