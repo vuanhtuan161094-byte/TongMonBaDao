@@ -10148,6 +10148,11 @@ func _return_from_b3_hunt() -> void:
             if not bool(saved.get("ok",false)):
                 _set_b3_hunt_feedback("Đã rút; lưu cần thử lại: %s" % str(saved.get("reason",saved.get("error","unknown"))))
                 return
+            # Keep the exact terminal receipt in the hunt view so the player
+            # sees the saved retreat outcome before leaving the results screen.
+            multicamp_encounter_id = active_id
+            _refresh_multicamp_hunt_panel()
+            return
         b3_hunt_panel.get_parent().visible = false
         active_hunt_mode = "care"
         multicamp_encounter_id = ""

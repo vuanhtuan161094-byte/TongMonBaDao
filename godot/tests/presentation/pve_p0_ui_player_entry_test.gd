@@ -442,6 +442,22 @@ func _run() -> void:
     if not _check(bool(return_save.get("ok",false)),
             "whole-team confirmation did not finish a canonical SaveService barrier: "+str(return_save)):
         return
+    var hunt_panel := ui.get("b3_hunt_panel") as Control
+    if not _check(hunt_panel != null and hunt_panel.get_parent().visible
+            and (ui.get("b3_hunt_title") as Label).text.contains("KẾT QUẢ SĂN")
+            and (ui.get("b3_hunt_title") as Label).text.contains("RÚT VỀ TÔNG MÔN")
+            and return_button.text == "Đóng kết quả",
+            "whole-team retreat did not leave its saved result open for player review"):
+        return
+    var whole_team_result_capture := OS.get_environment("TMB_PVE_TEAM_RETURN_RESULT_CAPTURE_PATH")
+    if not whole_team_result_capture.is_empty():
+        await process_frame
+        var whole_team_result_frame := root.get_texture().get_image()
+        if not _check(whole_team_result_frame != null
+                and whole_team_result_frame.get_size() == Vector2i(1280,720)
+                and whole_team_result_frame.save_png(whole_team_result_capture) == OK,
+                "could not capture the saved whole-team retreat result"):
+            return
     var hunt_result_id := str(ui.call("_latest_multicamp_result_id"))
     var hunt_result: Dictionary = state.sect.v2_pve_settlement_receipts.get(hunt_result_id,{})
     if not _check(not hunt_result_id.is_empty()
@@ -455,6 +471,12 @@ func _run() -> void:
     if not _check(loaded_hunt_state != null
             and loaded_hunt_state.sect.v2_pve_settlement_receipts.has(hunt_result_id),
             "ordinary-hunt terminal receipt did not survive SaveService cold reload"):
+        return
+    return_button.pressed.emit()
+    await process_frame
+    if not _check(not hunt_panel.get_parent().visible
+            and state.sect.v2_pve_settlement_receipts.has(hunt_result_id),
+            "closing the saved retreat result hid or removed the durable receipt"):
         return
     state = loaded_hunt_state
     ui.set("state",state)
