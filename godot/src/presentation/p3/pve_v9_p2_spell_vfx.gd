@@ -45,7 +45,7 @@ func observe(events: Array[Dictionary],battle: MapBattleV2) -> void:
             if _cues.has(cast_id) or _cues.size() >= LIMIT:
                 continue
             var deadline := maxf(0.05,float(event.get("release_at",battle.now))-float(event.get("time",battle.now)))
-            _cues[cast_id] = {"skill":id,"caster":caster,"target":target,"from":event.get("caster_position",actor.get("position",Vector2.ZERO)),"to":event.get("target_position",victim.get("position",Vector2.ZERO)),"started":_clock,"duration":deadline,"released":false,"released_at":-1.0,"hit":false,"contact_at":-1.0}
+            _cues[cast_id] = {"cast_id":cast_id,"skill":id,"caster":caster,"target":target,"from":event.get("caster_position",actor.get("position",Vector2.ZERO)),"to":event.get("target_position",victim.get("position",Vector2.ZERO)),"started":_clock,"duration":deadline,"released":false,"released_at":-1.0,"hit":false,"contact_at":-1.0}
         elif _cues.has(cast_id):
             var cue: Dictionary = _cues[cast_id]
             if cue["skill"] != id or cue["caster"] != caster or cue["target"] != target:
@@ -106,7 +106,8 @@ func advance(delta: float) -> void:
 func active_count() -> int:
     return _cues.size()
 
-func draw_on(canvas: CanvasItem,positions: Dictionary,projection: Callable,scale_amount: float = 1.0) -> void:
+func render_cues(positions: Dictionary,projection: Callable,scale_amount: float = 1.0) -> Array[Dictionary]:
+    var result: Array[Dictionary] = []
     for value in _cues.values():
         var cue: Dictionary = value
         var origin: Vector2 = projection.call(positions.get(cue["caster"],cue["from"]))
@@ -144,12 +145,23 @@ func draw_on(canvas: CanvasItem,positions: Dictionary,projection: Callable,scale
         var size := Vector2.ONE*extent
         var region_position := Vector2(float(col)*frame_size.x,float(phase)*frame_size.y)
         var region := Rect2(region_position,frame_size)
+        result.append({"cast_id":str(cue.get("cast_id","")),"texture":atlas,"region":region,
+            "center":at,"size":size,"angle":angle,"alpha":1.0-q if phase == 3 else 1.0,
+            "phase":phase})
+    return result
+
+func draw_on(canvas: CanvasItem,positions: Dictionary,projection: Callable,scale_amount: float = 1.0) -> void:
+    for visual in render_cues(positions,projection,scale_amount):
+        var atlas: Texture2D = visual["texture"]
+        var center: Vector2 = visual["center"]
+        var size: Vector2 = visual["size"]
+        var region: Rect2 = visual["region"]
+        var phase := int(visual["phase"])
+        var angle := float(visual["angle"])
         if phase >= 2:
-            # Contact/fade do not rotate. Use a direct canvas-space rectangle
-            # so the burst remains registered over its live target in crowds.
             canvas.draw_set_transform(Vector2.ZERO)
-            canvas.draw_texture_rect_region(atlas,Rect2(at-size*0.5,size),region)
+            canvas.draw_texture_rect_region(atlas,Rect2(center-size*0.5,size),region)
         else:
-            canvas.draw_set_transform(at,angle)
+            canvas.draw_set_transform(center,angle)
             canvas.draw_texture_rect_region(atlas,Rect2(-size*0.5,size),region)
         canvas.draw_set_transform(Vector2.ZERO)
