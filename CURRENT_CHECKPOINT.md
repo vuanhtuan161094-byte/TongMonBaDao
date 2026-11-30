@@ -1,4 +1,15 @@
-# CURRENT CHECKPOINT — single-thread Web persistence + live hunt — 2026-11-29
+# CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
+
+## Latest checkpoint — continuous execution policy + pill rollover/Cold Reload — 2026-11-30
+
+- PR #72 remains Draft/open on `integration/pve-p0-playable-ui-20261103`; code checkpoint `3000247a4ceebd13e8a7cdb3d7eef8c035ad91ab` is pushed. This status update is documentation-only. No merge/main.
+- `0fd5b9079658dfd96ffec98edc6849234fe1fd54` updates `.agents/skills/tmb-luna-final/SKILL.md` and `docs/operations/luna/final/PLAYBOOK.md`: **CONTINUOUS MULTI-BATCH EXECUTION UNTIL PRODUCT COMPLETION**. Each checkpoint now requires continuing to the next unfinished owner priority; it is not a stop boundary.
+- `3000247a4ceebd13e8a7cdb3d7eef8c035ad91ab` updates only `godot/tests/simulation/b3_pill_satiety_test.gd`. Official local Godot `4.7.2.stable.official.ed1daf0bf` run completed **PASS, 49 checks** (test run immediately before commit; no source/test edits after the run). The earlier exact-`8d5cc7ca` P3 O8 workflow failure was in the B3 daily-boundary regression assertion; the O8 Field→Alchemy→pill consumer and O9 production/save checks passed.
+- Root cause: at canonical tick 1440, `spent_today` correctly reset to 0, the target was idle, and its sequence was still valid; the test had placed one Tụ Khí Đan in the shared Warehouse before simulating the entire sect for 1,440 ticks. Other simulation could consume/reserve that stock, so the test's manual command correctly returned `pill_out_of_stock_or_reserved`. The fixture now adds one available unit after rollover and preserves the real clock advance.
+- New coverage executes the actual durable pill command on the new day, cold-loads a fresh `LiveGameRuntimeV2`, checks satiety=25, stock debit and unchanged Tu Vi, then replays the same receipt and verifies no second debit/effect. No `SaveService`, pill formula, gameplay authority, or balance constant changed.
+- Await/inspect the exact-`3000247a` P3 O8 workflow, then continue the next unfinished product priority: production/workforce/warehouse/crafting/economy. Preserve all pre-existing unrelated edits and generated `.import` files. V6.3 stays OFF and PvE release stays HOLD until each existing gate is satisfied and approved. The full game, facility art/UI, 24 character/monster animation sets, endgame journey, final export, and owner/physical acceptance remain incomplete.
+
+## PRIOR CHECKPOINT — single-thread Web persistence + live hunt — 2026-11-29
 
 - PR #72 remains Draft/open on `integration/pve-p0-playable-ui-20261103`; current HEAD `9944fffee84048b1f5d1eacb74569bc3ab82cb8f`. Code checkpoint `8d5cc7ca065bcc548bca09cf942ce0b8e8e8724a`; `9944fffe` updates only the P3.2 integration test's stale ART-05/AS-CHAR/minimap expectations. No merge/main.
 - In the shared P3.1/P3.2 presentation runtime, Godot Web now uses the existing synchronous `LiveGameRuntimeV2.poll()` / `save()` path because the shipped Web template is single-threaded. Native platforms retain `poll_async()` / `save_async()`. This does not edit SaveService, simulation authority, combat rules or reward receipts.
