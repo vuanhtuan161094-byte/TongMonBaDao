@@ -1,5 +1,11 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — receipt-bound P2 VFX phases — 2026-11-30
+
+- Code `b216b13a6353098b180fbc04bfd2f2c981adfb65` fixes the existing P2 renderer: a real `skill_release` now begins the launch/travel sprite, and only a matched positive `skill_hit` / `v63_skill_hit` receipt shows contact. Cues fade/expire without inventing damage. The capture runner now reports cast and contact cue matches separately. No Combat V2, targeting, damage, SaveService, reward, or gate authority changed.
+- Godot 4.7.2 X11/Mesa New Game capture at exact SHA `b216b13a` **PASS** in `outputs/onegame_pve_runtime_20261130/p2_release_contact_b216b13a/`: six real disciples, saved Hỏa Cầu, one cast receipt plus one matching live contact cue, 155 positive hit receipts (71 hunter), no forced damage/gates. The capture includes native 1280×720 entry/cast/hit frames. Technical cue contract passes; **OWNER_VISUAL_PENDING** because this still needs owner art review and physical Windows/Android QA. Public PvE remains HOLD.
+- Prior smoke #46400160274 on `29d916b1` **SUCCESS**; verify PR remote HEAD remains `29d916b1`, push code/evidence once, then inspect the single resulting smoke. Continue product work after this checkpoint.
+
 ## Latest checkpoint — Android PvE touch controls — 2026-11-30
 
 - Code `36dde927` separates screen-touch swipes from taps, preventing pan gestures from issuing hunter move orders; `05129a2d` adds midpoint-preserving two-finger pan/zoom; `bfc87f00c1790eb3dd8721ea51ae8d64d0e1fa44` updates the live gesture hint for mouse and touch. No gameplay authority, SaveService, Combat V2, reward, or gate changed.
