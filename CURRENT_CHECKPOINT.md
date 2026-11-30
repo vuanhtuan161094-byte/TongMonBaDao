@@ -1,5 +1,13 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — truthful Tu Vi breakthrough choices — 2026-11-30
+
+- Code `162aea363dc013a0400d8d27b73ee3c8e7b68022` is pushed fast-forward to PR #72's existing branch; no merge. Only owned path in this code batch: `godot/src/presentation/p3_2_landscape_sect.gd`.
+- Eligible Tu Vi breakthrough now exposes the canonical live chance and its accrued same-gate bonus; the choice menu shows each available pill's final chance, bonus and Warehouse count. It explains the locked 10% floor-10 EXP failure cost and hides pills when no-pill chance is already 100%, avoiding an option that would not debit the item. Chance, pity, pill debit, progression and gates are unchanged.
+- Official local Godot 4.7.2 checks on the exact code tree before commit: `p3_2_disciple_ui_test.gd` **PASS**; `v57_sx_body_breakthrough_transaction_test.gd` **PASS, 20 checks**; strict script check and `git diff --check` pass. ART-05 screenshot review for the revised popup/tooltip is still pending; no visual acceptance is claimed.
+- Also rechecked the previous alchemy/day-boundary priority on parent `271c7077`: O9 **PASS**, O8 **PASS**, B3 pill/alchemy/rollover/cold-reload **PASS, 49 checks**. B3 confirmed day-1440 refill/use, durable receipt, one Warehouse debit and no duplicate Tu Vi after cold reload. These are focused Linux headless checks, not physical-device acceptance.
+- Continue with the next unfinished authorized gameplay journey. V6.3 remains OFF, PvE remains HOLD, and the full game/endgame/export/Windows/Android acceptance remain incomplete.
+
 ## Latest checkpoint — disciple equipment impact preview — 2026-11-30
 
 - Code commit `88778810` is pushed fast-forward to PR #72 branch `integration/pve-p0-playable-ui-20261103`; no merge. Owned paths: `p3_2_landscape_sect.gd`, `p3_2_disciple_ui_test.gd`, `eco07_virtual_gui_playtest_capture.gd`, and the ART-05 workflow.
