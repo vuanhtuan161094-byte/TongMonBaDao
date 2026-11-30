@@ -312,6 +312,37 @@ func _run() -> void:
     if not _check(view.camera_zoom > zoom_before_pinch and move_order_events.is_empty(),
             "two-finger pinch must zoom without emitting a disciple move order"):
         return
+    var move_actor_before: Dictionary = session.battle.actors[str(first_id)]
+    var move_start: Vector2 = move_actor_before.get("position",Vector2.ZERO)
+    var move_target_cell := PveOpenWorldTopologyV1._nearest_walkable(
+        session.battle.world_navigation,
+        Vector2i(floori(move_start.x)+5,floori(move_start.y)+2))
+    if not _check(move_target_cell.x >= 0,
+            "could not find a real reachable Source A cell for the movement-feedback journey"):
+        return
+    _freeze_test_clock(state)
+    await ui.call("_on_open_world_move_ordered",[str(first_id)],
+        Vector2(move_target_cell)+Vector2(0.5,0.5))
+    var moved_actor: Dictionary = session.battle.actors[str(first_id)]
+    var moved_goal: Dictionary = view._selected_move_goal_feedback()
+    var actual_move_goal: Vector2 = moved_actor.get("move_order_position",Vector2.ZERO)
+    var feedback_destination: Vector2 = moved_goal.get("destination",Vector2.INF)
+    if not _check(bool(moved_actor.get("move_order_active",false))
+            and int(moved_goal.get("count",0)) == 1
+            and feedback_destination.distance_to(actual_move_goal) < 0.01,
+            "live movement feedback did not use the durable actor destination"):
+        return
+    var move_order_capture := OS.get_environment("TMB_PVE_MOVE_ORDER_CAPTURE_PATH")
+    if not move_order_capture.is_empty():
+        view.camera_zoom = 0.72
+        view.camera_center = (move_start+actual_move_goal)*0.5
+        await process_frame
+        var move_order_frame := root.get_texture().get_image()
+        if not _check(move_order_frame != null
+                and move_order_frame.get_size() == Vector2i(1280,720)
+                and move_order_frame.save_png(move_order_capture) == OK,
+                "could not capture the live movement goal on the real PvE map"):
+            return
     var selected: Array[String] = view.selected_actor_ids.duplicate()
     _freeze_test_clock(state)
     await ui.call("_on_p0_hunt_policy_ordered",selected,"hold")

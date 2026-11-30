@@ -743,6 +743,7 @@ func _draw_overlay(canvas: CanvasItem) -> void:
 		if index == camp_index and font != null:
 			canvas.draw_string_outline(font,point+Vector2(7,-6),"C%02d" % (index+1),HORIZONTAL_ALIGNMENT_LEFT,-1,9,2,Color(0.02,0.03,0.02,0.9))
 			canvas.draw_string(font,point+Vector2(7,-6),"C%02d" % (index+1),HORIZONTAL_ALIGNMENT_LEFT,-1,9,Color("f1d488"))
+	_draw_move_order_feedback(canvas,font)
 	var frame := minimap_rect()
 	canvas.draw_rect(frame,Color("09110e",0.94))
 	var inner := minimap_inner_rect()
@@ -798,6 +799,56 @@ func _draw_overlay(canvas: CanvasItem) -> void:
 		performance_vfx_draw_count += 1
 		performance_vfx_draw_usec_total += elapsed_usec
 		performance_vfx_draw_usec_max = maxi(performance_vfx_draw_usec_max,elapsed_usec)
+
+func _selected_move_goal_feedback() -> Dictionary:
+	if battle == null or not battle.active or not battle.world_mode or selected_actor_ids.is_empty():
+		return {}
+	var source_sum := Vector2.ZERO
+	var destination_sum := Vector2.ZERO
+	var count := 0
+	for raw_id in selected_actor_ids:
+		var id := str(raw_id)
+		var actor: Dictionary = battle.actors.get(id,{})
+		if str(actor.get("side","")) != "disciple" or float(actor.get("hp",0.0)) <= 0.0 \
+				or not bool(actor.get("move_order_active",false)):
+			continue
+		var raw_destination: Variant = actor.get("move_order_position",Vector2.INF)
+		if not (raw_destination is Vector2):
+			continue
+		var destination: Vector2 = raw_destination
+		if destination == Vector2.INF:
+			continue
+		var current: Vector2 = world.pve_render_positions.get(
+			id,actor.get("position",Vector2.ZERO))
+		source_sum += current
+		destination_sum += destination
+		count += 1
+	if count == 0:
+		return {}
+	return {"source":source_sum/float(count),
+		"destination":destination_sum/float(count),"count":count}
+
+func _draw_move_order_feedback(canvas: CanvasItem,font: Font) -> void:
+	var feedback := _selected_move_goal_feedback()
+	if feedback.is_empty():
+		return
+	var source := _world_to_screen(feedback["source"])
+	var destination := _world_to_screen(feedback["destination"])
+	if not map_rect().grow(24.0).has_point(destination):
+		return
+	canvas.draw_dashed_line(source,destination,Color("09110e",0.86),3.4,6.0,true)
+	canvas.draw_dashed_line(source,destination,Color("f1d488",0.92),1.6,6.0,true)
+	canvas.draw_circle(destination,10.0,Color("0d292b",0.94))
+	canvas.draw_arc(destination,9.0,0.0,TAU,24,Color("f1d488"),1.8,true)
+	canvas.draw_line(destination+Vector2(-4,0),destination+Vector2(4,0),Color("fff0be"),1.3,true)
+	canvas.draw_line(destination+Vector2(0,-4),destination+Vector2(0,4),Color("fff0be"),1.3,true)
+	if font == null:
+		return
+	var count := int(feedback.get("count",0))
+	var caption := "ĐÍCH NHÓM · %d" % count if count > 1 else "ĐÍCH"
+	var text_position := destination+Vector2(12,-7)
+	canvas.draw_string_outline(font,text_position,caption,HORIZONTAL_ALIGNMENT_LEFT,-1,9,2,Color("09110e"))
+	canvas.draw_string(font,text_position,caption,HORIZONTAL_ALIGNMENT_LEFT,-1,9,Color("fff0be"))
 
 func _minimap_point(cell: Vector2,inner: Rect2) -> Vector2:
 	var bounds: Rect2 = topology.get("bounds",Rect2(Vector2.ZERO,Vector2(SectIsometricWorldV1.GRID)))
