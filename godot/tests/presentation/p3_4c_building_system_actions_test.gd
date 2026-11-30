@@ -64,18 +64,33 @@ func _verify_main_hall_policies() -> bool:
 
     ui.call("_set_work_policy_from_building", WorkforceSystem.POLICY_PRODUCTION)
     await process_frame
+    if not await _wait_for_runtime_save():
+        return _fail("Main Hall work-policy Save barrier did not finish.")
     if state.sect.work_policy != WorkforceSystem.POLICY_PRODUCTION:
         return _fail("Main Hall did not mutate real workforce policy.")
+    var durable := SaveService.new().load_from_path(SAVE_PATH)
+    if durable == null or durable.sect.work_policy != WorkforceSystem.POLICY_PRODUCTION:
+        return _fail("Main Hall work policy did not survive immediate Save reload.")
 
     ui.call("_set_needs_priority_from_building", NeedsSystem.PRIORITY_MEDICINE)
     await process_frame
+    if not await _wait_for_runtime_save():
+        return _fail("Main Hall needs-policy Save barrier did not finish.")
     if state.sect.needs_priority != NeedsSystem.PRIORITY_MEDICINE:
         return _fail("Main Hall did not mutate real needs priority.")
+    durable = SaveService.new().load_from_path(SAVE_PATH)
+    if durable == null or durable.sect.needs_priority != NeedsSystem.PRIORITY_MEDICINE:
+        return _fail("Main Hall needs priority did not survive immediate Save reload.")
 
     ui.call("_set_equipment_policy_from_building", EquipmentSystem.POLICY_COMBAT)
     await process_frame
+    if not await _wait_for_runtime_save():
+        return _fail("Main Hall equipment-policy Save barrier did not finish.")
     if state.sect.equipment_policy != EquipmentSystem.POLICY_COMBAT:
         return _fail("Main Hall did not mutate real equipment policy.")
+    durable = SaveService.new().load_from_path(SAVE_PATH)
+    if durable == null or durable.sect.equipment_policy != EquipmentSystem.POLICY_COMBAT:
+        return _fail("Main Hall equipment policy did not survive immediate Save reload.")
 
     return true
 
@@ -124,8 +139,13 @@ func _verify_medicine_priority() -> bool:
 
     ui.call("_set_needs_priority_from_building", NeedsSystem.PRIORITY_SUPPLIES)
     await process_frame
+    if not await _wait_for_runtime_save():
+        return _fail("Medicine-priority Save barrier did not finish.")
     if state.sect.needs_priority != NeedsSystem.PRIORITY_SUPPLIES:
         return _fail("Medicine Hall did not mutate real logistics priority.")
+    var durable := SaveService.new().load_from_path(SAVE_PATH)
+    if durable == null or durable.sect.needs_priority != NeedsSystem.PRIORITY_SUPPLIES:
+        return _fail("Medicine Hall priority did not survive immediate Save reload.")
 
     var controls := ui.get("building_management_container") as VBoxContainer
     if controls == null or controls.get_child_count() == 0:
@@ -161,6 +181,8 @@ func _verify_real_forge_craft() -> bool:
     var before_index := state.sect.equipment_forge_index
 
     ui.call("_craft_from_building", recipe_id)
+    if not await _wait_for_runtime_save():
+        return _fail("Forge craft Save barrier did not finish.")
     await process_frame
 
     if state.sect.equipment_items.size() != before_items + 1:
@@ -255,3 +277,11 @@ func _cleanup_save() -> void:
         var path := ProjectSettings.globalize_path(SAVE_PATH+suffix)
         if FileAccess.file_exists(path):
             DirAccess.remove_absolute(path)
+
+func _wait_for_runtime_save() -> bool:
+    var started := Time.get_ticks_msec()
+    while ui != null and bool(ui.get("runtime_poll_pending")):
+        if Time.get_ticks_msec()-started > 10000:
+            return false
+        await process_frame
+    return ui != null and not bool(ui.get("runtime_poll_pending"))

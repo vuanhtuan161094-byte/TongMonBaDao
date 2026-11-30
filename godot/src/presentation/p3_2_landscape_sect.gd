@@ -4718,8 +4718,14 @@ func _sx_v55_enable_bulk_from_ui() -> void:
     _refresh_building_operation_content()
 
 func _economy_a_enable_from_ui() -> void:
+    if not _runtime_ui_write_ready():
+        building_management_feedback = "Save trò chơi chưa sẵn sàng; Phường Thị chưa được kích hoạt."
+        _refresh_building_operation_content()
+        return
     var result := EconomySystem.new().enable_v1(state)
     building_management_feedback = "Đã bật Kinh tế V1; các mẻ mới của đệ tử V2 dùng timer." if bool(result.get("ok",false)) else str(result.get("reason","Không thể bật kinh tế."))
+    if bool(result.get("ok",false)):
+        building_management_feedback += await _persist_ui_action_feedback()
     _refresh_building_operation_content()
 
 func _economy_a_pay_arrears_from_ui() -> void:
@@ -5606,18 +5612,27 @@ func _add_spirit_field_plot_cards(building: BuildingState) -> void:
         building_operation_live_content.add_child(card)
 
 func _start_building_upgrade_from_ui(building_id: StringName) -> void:
+    if not _runtime_ui_write_ready():
+        building_management_feedback = "Save trò chơi chưa sẵn sàng; chưa nâng cấp và chưa trừ vật liệu."
+        _refresh_building_operation_content()
+        return
     var buildings := BuildingSystem.new()
     var building = state.buildings.get(str(building_id))
     var display := _building_name(building_id)
     var result := buildings.start_upgrade(state, building_id)
     if bool(result.get("ok", false)):
         building_management_feedback = "Đã bắt đầu nâng cấp %s lên Lv%d; chi phí canonical đã trừ một lần." % [display, int(result.get("target_level", 0))]
+        building_management_feedback += await _persist_ui_action_feedback()
     else:
         building_management_feedback = "Không thể nâng cấp %s: %s" % [display, _building_upgrade_reason(result)]
     _refresh_all()
     _refresh_building_management_controls_only()
 
 func _start_dan_tien_upgrade_from_ui() -> void:
+    if not _runtime_ui_write_ready():
+        building_management_feedback = "Save trò chơi chưa sẵn sàng; Dẫn Tiên Đài chưa nâng cấp."
+        _refresh_building_operation_content()
+        return
     var buildings := BuildingSystem.new()
     var platform := buildings.primary_building(state, BuildingSystem.TYPE_GUIDANCE_PLATFORM)
     if platform == null:
@@ -5626,6 +5641,7 @@ func _start_dan_tien_upgrade_from_ui() -> void:
         var result := buildings.start_upgrade(state, platform.id)
         if bool(result.get("ok", false)):
             building_management_feedback = "Đã bắt đầu nâng cấp Dẫn Tiên Đài lên Lv%d; chi phí do BuildingSystem trừ một lần." % int(result.get("target_level", 0))
+            building_management_feedback += await _persist_ui_action_feedback()
         else:
             building_management_feedback = "Không thể nâng cấp Dẫn Tiên Đài: %s" % _building_upgrade_reason(result)
     _refresh_all()
@@ -5745,31 +5761,53 @@ func _recipe_material_status(recipe_id: StringName) -> String:
     return "Nguyên liệu (tồn / dùng / cần): %s%s" % [" · ".join(parts), suffix]
 
 func _set_work_policy_from_building(policy: StringName) -> void:
+    if not _runtime_ui_write_ready():
+        building_management_feedback = "Save trò chơi chưa sẵn sàng; chính sách lao động chưa đổi."
+        _refresh_building_operation_content()
+        return
     var ok := workforce.set_work_policy(state, policy)
     building_management_feedback = "Đã đổi chính sách lao động: %s." % _work_policy_label(policy) if ok else "Không thể đổi chính sách lao động."
+    if ok:
+        building_management_feedback += await _persist_ui_action_feedback()
     _refresh_building_operation_content()
 
 func _set_needs_priority_from_building(priority: StringName) -> void:
+    if not _runtime_ui_write_ready():
+        building_management_feedback = "Save trò chơi chưa sẵn sàng; ưu tiên hậu cần chưa đổi."
+        _refresh_building_operation_content()
+        return
     var ok := needs_system.set_priority(state, priority)
     building_management_feedback = "Đã đổi ưu tiên hậu cần: %s." % _needs_priority_label(priority) if ok else "Không thể đổi ưu tiên hậu cần."
+    if ok:
+        building_management_feedback += await _persist_ui_action_feedback()
     _refresh_building_operation_content()
 
 func _set_equipment_policy_from_building(policy: StringName) -> void:
+    if not _runtime_ui_write_ready():
+        building_management_feedback = "Save trò chơi chưa sẵn sàng; chính sách trang bị chưa đổi."
+        _refresh_building_operation_content()
+        return
     var ok := equipment_system.set_policy(state, policy)
     building_management_feedback = "Đã đổi chính sách trang bị: %s." % _equipment_policy_label(policy) if ok else "Không thể đổi chính sách trang bị."
+    if ok:
+        building_management_feedback += await _persist_ui_action_feedback()
     _refresh_building_operation_content()
 
 func _expand_lodging_from_building() -> void:
+    if not _runtime_ui_write_ready():
+        building_management_feedback = "Save trò chơi chưa sẵn sàng; chỗ nghỉ chưa mở rộng."
+        _refresh_building_operation_content()
+        return
     var ok := needs_system.expand_lodging(state, 1)
     if ok:
         building_management_feedback = "Đã mở rộng +1 chỗ nghỉ, tốn %d vật tư." % NeedsSystem.LODGING_EXPANSION_COST_PER_SLOT
+        building_management_feedback += await _persist_ui_action_feedback()
     else:
         building_management_feedback = "Không đủ %d vật tư để mở rộng +1 chỗ." % NeedsSystem.LODGING_EXPANSION_COST_PER_SLOT
     _refresh_building_operation_content()
 
 func _craft_from_building(recipe_id: StringName) -> void:
-    if not runtime_ready or runtime_session == null or runtime_session.owner == null \
-            or runtime_session.owner.runtime_write_blocked:
+    if not _runtime_ui_write_ready():
         building_management_feedback = "Save trò chơi chưa sẵn sàng; chưa tiêu nguyên liệu và chưa luyện chế."
         _refresh_building_operation_content()
         return
@@ -5781,11 +5819,7 @@ func _craft_from_building(recipe_id: StringName) -> void:
             str(item.get("name", recipe_id)),
             equipment_system.quality_name(StringName(item.get("quality", "pham")))
         ]
-        var saved: Dictionary = runtime_session.save()
-        if bool(saved.get("ok",false)):
-            building_management_feedback += " Đã lưu mẻ rèn và vật liệu."
-        else:
-            building_management_feedback += " Save chưa xác nhận; thao tác ghi mới đang khóa để thử lưu lại."
+        building_management_feedback += await _persist_ui_action_feedback()
     _refresh_building_operation_content()
 
 func _filter_building_workers(query: String) -> void:
@@ -9128,6 +9162,15 @@ func _save_runtime_async_barrier() -> Dictionary:
     if performance_logging_enabled:
         _record_pve_save_duration(Time.get_ticks_usec()-started_usec)
     return result
+
+func _runtime_ui_write_ready() -> bool:
+    return runtime_ready and runtime_session != null and runtime_session.owner != null \
+        and not runtime_session.owner.runtime_write_blocked
+
+func _persist_ui_action_feedback() -> String:
+    var persisted := await _save_runtime_async_barrier()
+    return " Đã lưu." if bool(persisted.get("ok",false)) else \
+        " Save chưa xác nhận; lượt ghi mới đang chờ phục hồi."
 
 func _save_b3_main_runtime() -> void:
     if runtime_session == null:
