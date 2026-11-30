@@ -1,0 +1,28 @@
+{
+  "code_sha": "6b7f1ce8594337b553cf020c70528bba23aee6ca",
+  "capture_kind": "pve_map_camera_boundary_review",
+  "resolution": "1280x720",
+  "engine": "Godot 4.7.2.stable.official.ed1daf0bf",
+  "renderer": "X11 virtual display; Mesa llvmpipe OpenGL 4.5 Compatibility",
+  "focused_test": "res://tests/presentation/pve_p0_ui_player_entry_test.gd",
+  "focused_test_result": "PASS",
+  "focused_test_checks": 103,
+  "camera_boundary_contract": "All four viewport corners remain within the authored isometric ground after initial hunt framing, camera pan, and pinch zoom.",
+  "visual_self_review": "The gray SubViewport clear-color wedges are no longer visible at the initial hunt edge; existing forest, stream, actors, minimap and HUD remain readable.",
+  "screenshots": [
+    {
+      "file": "00_pve_hunt_entry.png",
+      "sha256": "a886b78dd27fa42ba4bee4f754f5a905d21faf68b839bb42b533f206207912ae"
+    },
+    {
+      "file": "01_pve_saved_result.png",
+      "sha256": "eedf95f4542b28585eea09613a12b340c66069b807ac6628edfcb6784c648bac"
+    }
+  ],
+  "save_or_reward_authority_changed": false,
+  "combat_v2_changed": false,
+  "v63_boss_gate": "OFF",
+  "public_pve_gate": "HOLD",
+  "physical_windows_android_qa": "PENDING",
+  "owner_visual_review": "PENDING"
+}
