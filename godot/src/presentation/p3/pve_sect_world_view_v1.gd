@@ -642,7 +642,7 @@ func _draw_overlay(canvas: CanvasItem) -> void:
 		canvas.draw_string(font,frame.position+Vector2(5,14),"BẢN ĐỒ NHỎ",HORIZONTAL_ALIGNMENT_LEFT,-1,9,Color("f1d488"))
 		var controls_rect := Rect2(Vector2(310.0,size.y-80.0),Vector2(368.0,20.0))
 		canvas.draw_rect(controls_rect,Color(0.03,0.07,0.06,0.84))
-		var controls_text := "Bấm đất: di chuyển · Kéo trái/phải: camera · Lăn / + −: zoom"
+		var controls_text := "Bấm/chạm map: chọn hoặc đi · Kéo: camera · Chụm/lăn/±: zoom"
 		canvas.draw_string_outline(font,Vector2(316.0,size.y-66.0),controls_text,HORIZONTAL_ALIGNMENT_LEFT,-1,9,2,Color(0.01,0.02,0.02,0.9))
 		canvas.draw_string(font,Vector2(316.0,size.y-66.0),controls_text,HORIZONTAL_ALIGNMENT_LEFT,-1,9,Color("f3efdd"))
 	if not source_error.is_empty() and font != null:
