@@ -94,6 +94,72 @@ func _run() -> void:
         return
     # Paid care is an occupied 30-tick job, not an optional visual label.
     # Outside callers cannot steal this patient for production or training.
+    var recovery_profile := root_popup.get_node_or_null("DiscipleDeepScreen") as Control
+    var cultivation_action: Button = null
+    var body_training_action: Button = null
+    for _frame in range(60):
+        recovery_profile = root_popup.get_node_or_null("DiscipleDeepScreen") as Control
+        if recovery_profile != null:
+            cultivation_action = recovery_profile.find_child(
+                "ProfileAction_v2_cultivate",true,false) as Button
+            body_training_action = recovery_profile.find_child(
+                "ProfileAction_v2_body_train",true,false) as Button
+        if cultivation_action != null and body_training_action != null \
+                and cultivation_action.disabled and body_training_action.disabled:
+            break
+        await process_frame
+    var action_before_training_probe := d.current_action
+    var group_before_training_probe := d.work_group_id
+    var site_before_training_probe := d.worksite_building_id
+    var wallet_before_training_probe := d.spirit_stones
+    var body_xp_before_training_probe := float(d.v2_realm_progress["body"]["xp"])
+    if not _check(cultivation_action != null and cultivation_action.disabled
+            and cultivation_action.tooltip_text.contains("Đang điều trị")
+            and body_training_action != null and body_training_action.disabled
+            and body_training_action.tooltip_text.contains("Đang điều trị"),
+            "profile exposed training controls during the reserved paid-clinic appointment "
+            +"cultivation=%s body=%s" % [
+                "missing" if cultivation_action == null else "%s / %s" % [
+                    str(cultivation_action.disabled),cultivation_action.tooltip_text],
+                "missing" if body_training_action == null else "%s / %s" % [
+                    str(body_training_action.disabled),body_training_action.tooltip_text]
+            ]):
+        return
+    var blocked_cultivation := DiscipleTrainingActionV2.request_training(
+        state,id,"cultivation")
+    var blocked_body_slot := DiscipleBodyTrainingFacilityV2.reserve_slot(state,id)
+    var blocked_body_request := DiscipleTrainingActionV2.request_training(state,id,"body")
+    if not _check(str(blocked_cultivation.get("reason","")) == "injury_treatment_in_progress"
+            and str(blocked_body_slot.get("reason","")) == "injury_treatment_in_progress"
+            and str(blocked_body_request.get("reason","")) == "injury_treatment_in_progress"
+            and d.current_action == action_before_training_probe
+            and d.work_group_id == group_before_training_probe
+            and d.worksite_building_id == site_before_training_probe
+            and d.spirit_stones == wallet_before_training_probe
+            and is_equal_approx(float(d.v2_realm_progress["body"]["xp"]),body_xp_before_training_probe),
+            "training authority mutated a disciple reserved by paid injury treatment"):
+        return
+    await ui.call("_disciple_tab_action","v2_cultivate")
+    if not _check(d.current_action == action_before_training_probe
+            and str(ui.get("tab_status_text")).contains("Đang điều trị trọng thương"),
+            "the profile's direct Chuyên tu action hid the reserved-clinic denial"):
+        return
+    await ui.call("_disciple_tab_action","v2_body_train")
+    if not _check(d.current_action == action_before_training_probe
+            and d.work_group_id == group_before_training_probe
+            and d.worksite_building_id == site_before_training_probe
+            and str(ui.get("tab_status_text")).contains("Đang điều trị trọng thương"),
+            "the profile's direct Rèn thân action escaped the reserved clinic"):
+        return
+    var clinic_guard_capture := OS.get_environment("TMB_PVE_CARE03_ACTIVE_CLINIC_CAPTURE_PATH")
+    if not clinic_guard_capture.is_empty():
+        await process_frame
+        var clinic_guard_frame := root.get_texture().get_image()
+        if not _check(clinic_guard_frame != null
+                and clinic_guard_frame.get_size() == Vector2i(1280,720)
+                and clinic_guard_frame.save_png(clinic_guard_capture) == OK,
+                "could not capture the reserved-clinic disciple profile"):
+            return
     var workforce := WorkforceSystem.new()
     if not _check(not workforce.issue_command(
             state,id,WorkforceSystem.COMMAND_WORK,"mining",10)

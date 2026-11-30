@@ -26,6 +26,8 @@ static func preview_training(state: SimulationState, disciple: DiscipleState, tr
         return {"ok":false,"reason":"training_actor_not_owned_by_state"}
     if not DiscipleRealmProgressV2.progression_ready(disciple):
         return {"ok":false,"reason":"training_profile_not_ready"}
+    if PveInjuryTreatmentV1.treatment_in_progress(state,disciple):
+        return {"ok":false,"reason":"injury_treatment_in_progress"}
     if disciple.region_id != &"sect" or disciple.hp <= 0.0:
         return {"ok":false,"reason":"training_disciple_not_present"}
     var ready := (
@@ -68,6 +70,8 @@ static func request_training(state: SimulationState, disciple_id: StringName, tr
     if not state.disciples.has(disciple_id):
         return {"ok":false,"reason":"unknown_training_disciple"}
     var disciple: DiscipleState = state.disciples[disciple_id]
+    if PveInjuryTreatmentV1.treatment_in_progress(state,disciple):
+        return {"ok":false,"reason":"injury_treatment_in_progress"}
     if not DiscipleRealmProgressV2.progression_ready(disciple):
         return {"ok":false,"reason":"training_profile_not_ready"}
     if disciple.region_id != &"sect" or disciple.hp <= 0.0:
@@ -108,6 +112,8 @@ static func resolve(state: SimulationState, disciple: DiscipleState, action: Str
         return {"ok":false,"reason":"unsupported_training_action"}
     if not state.disciples.has(disciple.id) or state.disciples[disciple.id] != disciple:
         return {"ok":false,"reason":"training_actor_not_owned_by_state"}
+    if PveInjuryTreatmentV1.treatment_in_progress(state,disciple):
+        return {"ok":false,"reason":"injury_treatment_in_progress"}
     if not disciple.active_pve_encounter_id.is_empty():
         return {"ok":false,"reason":"disciple_in_v2_pve"}
     if disciple.current_action != StringName(action):

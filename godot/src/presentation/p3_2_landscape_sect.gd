@@ -11021,6 +11021,8 @@ func _v2_training_ui_feedback(result: Dictionary, track: String) -> String:
         return "Đã xếp Chuyên Tu. EXP chỉ cộng khi mô phỏng chạy đủ phút."
     var reason := str(result.get("reason","unknown_training_error"))
     match reason:
+        "injury_treatment_in_progress":
+            return "Đang điều trị trọng thương; hãy hoàn tất hẹn khám trước khi tu luyện."
         "body_training_slots_full":
             return "Rèn Thân Đường đã kín 2 chỗ."
         "insufficient_training_spirit_stones":
@@ -11476,6 +11478,11 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
     var is_overview_tab := tab_name == "Tổng Quan"
     var progression_snapshot: Dictionary = profile_snapshot.get("progression", {})
     var track_ready := authentic_v2 and bool(progression_snapshot.get("ready", false))
+    var clinic_occupies_disciple := PveInjuryTreatmentV1.treatment_in_progress(state,disciple)
+    var training_unavailable_tooltip := "Hồ sơ V2 chưa sẵn sàng."
+    if clinic_occupies_disciple:
+        var clinic_remaining := maxi(0,disciple.injury_recover_at_tick-state.tick)
+        training_unavailable_tooltip = "Đang điều trị trọng thương; còn %d phút mô phỏng." % clinic_remaining
     if track_ready:
         var cultivation_snapshot: Dictionary = progression_snapshot.get("cultivation", {})
         var body_snapshot: Dictionary = progression_snapshot.get("body", {})
@@ -11567,8 +11574,11 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
                 _add_profile_action(content_panel, "Tôi thể", Vector2(18, 344), "physique_temper", true)
                 _add_profile_action(content_panel, "Cải thể", Vector2(140, 344), "physique_transform", true)
         _:
-            _add_profile_action(content_panel, "Chuyên tu", Vector2(18, 344), "v2_cultivate", track_ready)
-            _add_profile_action(content_panel, "Rèn thân", Vector2(140, 344), "v2_body_train", track_ready)
+            var training_actions_available := track_ready and not clinic_occupies_disciple
+            _add_profile_action(content_panel, "Chuyên tu", Vector2(18, 344), "v2_cultivate",
+                training_actions_available,training_unavailable_tooltip)
+            _add_profile_action(content_panel, "Rèn thân", Vector2(140, 344), "v2_body_train",
+                training_actions_available,training_unavailable_tooltip)
     if tab_name == "Tổng Quan" and track_ready:
         if disciple.injury_level == 1:
             # The same profile for old/new recruits. Injury clinic is not an
@@ -11878,7 +11888,8 @@ func _open_disciple_tab(tab_name: String) -> void:
         return
     _open_disciple_deep_screen(selected_id, tab_name)
 
-func _add_profile_action(parent: Control, text: String, pos: Vector2, action: String, available: bool) -> void:
+func _add_profile_action(parent: Control, text: String, pos: Vector2, action: String,
+        available: bool, unavailable_tooltip: String = "Chưa có dữ liệu/cơ chế phù hợp cho hành động này.") -> void:
     var button := Button.new()
     button.name = "ProfileAction_%s" % action
     button.text = text
@@ -11887,7 +11898,7 @@ func _add_profile_action(parent: Control, text: String, pos: Vector2, action: St
     button.add_theme_font_size_override("font_size", 13)
     button.add_theme_stylebox_override("normal", _style(CINNABAR, PAPER_LIGHT, 2, 8))
     button.disabled = not available
-    button.tooltip_text = "Chưa có dữ liệu/cơ chế phù hợp cho hành động này." if not available else text
+    button.tooltip_text = unavailable_tooltip if not available else text
     if available:
         button.pressed.connect(Callable(self, "_disciple_tab_action").bind(action))
     parent.add_child(button)

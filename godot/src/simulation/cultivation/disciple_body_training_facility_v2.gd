@@ -14,6 +14,8 @@ static func reserve_slot(state: SimulationState, disciple_id: StringName) -> Dic
     if state == null or not state.disciples.has(disciple_id):
         return {"ok":false,"reason":"body_training_disciple_missing"}
     var disciple: DiscipleState = state.disciples[disciple_id]
+    if PveInjuryTreatmentV1.treatment_in_progress(state,disciple):
+        return {"ok":false,"reason":"injury_treatment_in_progress"}
     if not DiscipleRealmProgressV2.progression_ready(disciple):
         return {"ok":false,"reason":"training_profile_not_ready"}
     if disciple.region_id != &"sect" or disciple.hp <= 0.0 or not disciple.active_pve_encounter_id.is_empty():
@@ -169,6 +171,8 @@ static func _prepare(state: SimulationState, disciple: DiscipleState) -> Diction
         return {"ok":false,"reason":"body_training_authority_disabled"}
     if not state.disciples.has(disciple.id) or state.disciples[disciple.id] != disciple:
         return {"ok":false,"reason":"body_training_disciple_not_owned"}
+    if PveInjuryTreatmentV1.treatment_in_progress(state,disciple):
+        return {"ok":false,"reason":"injury_treatment_in_progress"}
     if not DiscipleRealmProgressV2.progression_ready(disciple):
         return {"ok":false,"reason":"training_profile_not_ready"}
     if disciple.region_id != &"sect" or disciple.hp <= 0.0 or not disciple.active_pve_encounter_id.is_empty():

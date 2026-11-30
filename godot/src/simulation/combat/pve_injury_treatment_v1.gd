@@ -51,10 +51,20 @@ static func start(state: SimulationState, disciple_id: StringName,
             or not actor.v63_study_job.is_empty():
         return {"ok":false,"reason":"injured_disciple_has_occupied_job"}
     var buildings := BuildingSystem.new()
+    var body_training_slot_reserved := false
+    if state.p3_7_buildings_enabled:
+        var training_facility := buildings.primary_building(
+            state,BuildingSystem.TYPE_BODY_TRAINING)
+        if training_facility != null \
+                and actor.work_group_id == training_facility.worker_group_id \
+                and (actor.worksite_building_id == &"" \
+                    or actor.worksite_building_id == training_facility.id):
+            body_training_slot_reserved = buildings.active_worker_ids(
+                state,training_facility).has(disciple_id)
     if buildings.disciple_has_active_spirit_plot(state,disciple_id) \
             or buildings.disciple_has_active_timed_recipe(state,disciple_id) \
             or not buildings.active_resource_timer_for_worker(state,disciple_id).is_empty() \
-            or DiscipleBodyTrainingFacilityV2.has_reserved_slot(state,actor):
+            or body_training_slot_reserved:
         return {"ok":false,"reason":"injured_disciple_has_reserved_work"}
     # O(1) persisted active appointment index; never scan an unbounded
     # economy receipt history once per character/minute in 30-hunter PvE.
