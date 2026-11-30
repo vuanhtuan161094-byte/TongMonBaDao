@@ -11444,6 +11444,7 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
     identity_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     identity_line.add_theme_color_override("font_color", GOLD)
     var center_status := _label(showcase, _deep_status_text(disciple), Vector2(22, 284), Vector2(256, 96), 12)
+    center_status.name = "DiscipleDeepCurrentStatus"
     center_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     center_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     center_status.add_theme_color_override("font_color", PAPER_LIGHT)
@@ -11779,12 +11780,17 @@ func _deep_status_text(disciple: DiscipleState) -> String:
         var legacy_system := CultivationSystem.new()
         tuvi_text = legacy_system.stage_name(disciple)
     var destination := StringName(actor_destinations.get(str(disciple.id), str(SectMapPresentation.DEST_COURTYARD)))
-    return "Tu Vi: %s\nLuyện Thể: %s\nHP %.0f/%.0f · Thể lực %.0f/100\n%s · %s" % [
-        tuvi_text, body_text,
-        float(life.get("hp", disciple.hp)), float(life.get("max_hp", disciple.max_hp)),
-        float(life.get("expedition_stamina", disciple.stamina)),
+    var activity_text := "%s · %s" % [
         SectMapPresentation.action_label(disciple.current_action),
         _building_name(destination)
+    ]
+    if PveInjuryTreatmentV1.treatment_in_progress(state,disciple):
+        var remaining := maxi(0,disciple.injury_recover_at_tick-state.tick)
+        activity_text = "Đang điều trị trọng thương · còn %d phút mô phỏng" % remaining
+    return "Tu Vi: %s\nLuyện Thể: %s\nHP %.0f/%.0f · Thể lực %.0f/100\n%s" % [
+        tuvi_text, body_text,
+        float(life.get("hp", disciple.hp)), float(life.get("max_hp", disciple.max_hp)),
+        float(life.get("expedition_stamina", disciple.stamina)),activity_text
     ]
 
 

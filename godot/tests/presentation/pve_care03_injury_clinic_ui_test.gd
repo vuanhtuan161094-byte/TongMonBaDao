@@ -98,6 +98,7 @@ func _run() -> void:
     var cultivation_action: Button = null
     var body_training_action: Button = null
     var quick_assignment_action: Button = null
+    var member_status: Label = null
     for _frame in range(60):
         recovery_profile = root_popup.get_node_or_null("DiscipleDeepScreen") as Control
         if recovery_profile != null:
@@ -107,8 +108,11 @@ func _run() -> void:
                 "ProfileAction_v2_body_train",true,false) as Button
             quick_assignment_action = recovery_profile.get_node_or_null(
                 "DeepQuickAssignment") as Button
+            member_status = recovery_profile.find_child(
+                "DiscipleDeepCurrentStatus",true,false) as Label
         if cultivation_action != null and body_training_action != null \
                 and quick_assignment_action != null \
+                and member_status != null and member_status.text.contains("Đang điều trị") \
                 and cultivation_action.disabled and body_training_action.disabled \
                 and quick_assignment_action.disabled:
             break
@@ -123,7 +127,9 @@ func _run() -> void:
             and body_training_action != null and body_training_action.disabled
             and body_training_action.tooltip_text.contains("Đang điều trị")
             and quick_assignment_action != null and quick_assignment_action.disabled
-            and quick_assignment_action.tooltip_text.contains("Đang điều trị"),
+            and quick_assignment_action.tooltip_text.contains("Đang điều trị")
+            and member_status != null and member_status.text.contains("Đang điều trị trọng thương")
+            and not member_status.text.contains("Săn Tông Môn"),
             "profile exposed job controls during the reserved paid-clinic appointment "
             +"cultivation=%s body=%s" % [
                 "missing" if cultivation_action == null else "%s / %s" % [
