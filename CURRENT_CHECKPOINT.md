@@ -1,5 +1,12 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — touch-friendly PvE group selection — 2026-11-30
+
+- The P0 open-world map now exposes an explicit touch group mode. On Android, tap the control, tap live disciples to add/remove them, then tap walkable ground or the minimap to issue the existing group command. Turning group mode off keeps the selected team. Desktop Shift-click remains supported; a new encounter starts with group mode off.
+- The change is presentation/input only. It emits the existing movement and AUTO/HOLD callbacks; Combat V2, SaveService, team admission, rewards and release gates are unchanged.
+- Code/test/runtime-evidence commit `8e3e7694`. Godot 4.7.2 X11/Mesa `pve_aux02_world_input_contract_test.gd` **PASS 2206 checks**, including six touch taps selecting six hunters, preserved selection after toggling off, desktop Shift-click, movement, blocked-cell snap, Save/Restore and 20-zone routes. `pve_p0_ui_player_entry_test.gd` **PASS 111 checks** on the actual 1280×720 New Game → P0 hunt UI. Reviewed runtime capture: `godot/outputs/onegame_pve_runtime_20261130/touch_group_select_live_20261130/01_open_world_touch_group.png` (SHA-256 `1df743f84d02affce22be85221c10da66ef43a0eb192ac482d733fc51763e9c1`); the control sits in the left rail without covering minimap or status. This is virtual X11 evidence; physical touchscreen acceptance remains pending.
+- V6.3 remains **OFF**, public PvE remains **HOLD**. This is not owner UI approval or full-game acceptance. Continue with the next unfinished player journey.
+
 ## Latest checkpoint — natural PvE camp opening — 2026-11-30
 
 - C01 no longer packs ten monsters into the nearest cells beside the player start. The real Source A topology keeps one local engagement slot and spreads the other nine around a 6-cell camp ring, reserving the six party entry cells; all 20 camps and 200 slots remain. Distributed P0 monsters use a 2.5-cell aggro radius, including initial setup and restored/respawned lives. Existing HP, attack, loot, respawn, Save and reward authorities are unchanged.
