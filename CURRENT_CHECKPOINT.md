@@ -1,5 +1,11 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — durable Market transactions and care settings — 2026-11-30
+
+- Code `17c627f937b51bcc8da37c4992ea1194b922169b` is pushed fast-forward to PR #72. Main Hall self-heal and spend-limit settings plus Phường Thị NPC buy/sell now require a writable live runtime and await the existing serialized Save barrier after successful mutation. Replayed receipts stay idempotent; invalid/expired quotes remain unchanged. No prices, quotas, formula, or transaction authority changed.
+- `economy_a_landscape_ui_test.gd` passes under official local Godot 4.7.2. It now cold-loads immediately after the two Main Hall policy actions and each NPC sale/purchase, checking the exact cash, Warehouse quantity, and market stock. `git diff --check` passed. This is headless gameplay/UI-path evidence, not screenshot or physical-device acceptance.
+- Continue with the next Save-sensitive player path: Alchemy recipe/quality and SX-01 policy UI actions currently call fire-and-forget `_autosave_runtime()`, which deliberately skips if another runtime poll/save is pending. Replace only these UI call sites with the existing awaited barrier and verify through O8/cold-load coverage; preserve B3's canonical pill-consumption receipt boundary.
+
 ## Latest checkpoint — durable facility and sect-management actions — 2026-11-30
 
 - Code `06434e71349c78c8fce63a77d6c9f2c247209416` is pushed fast-forward to PR #72's existing branch; no merge. It extends the durable Forge craft fix with the existing async Save barrier for work/needs/equipment policies, lodging expansion, building and Dẫn Tiên upgrades, and Economy-A activation. These actions are rejected before mutation when the live runtime is unavailable or write-blocked. No SaveService, gameplay authority, or formulas changed.
