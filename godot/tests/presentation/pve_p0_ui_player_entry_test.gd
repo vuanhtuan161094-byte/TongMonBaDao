@@ -215,12 +215,23 @@ func _run() -> void:
     if not _check(str(combat_hud.get("selected_actor_id")) == str(first_id),
             "map selection did not sync the combat HUD inspection to that disciple"):
         return
+    var hunt_feedback := ui.get("b3_hunt_feedback") as Label
+    var error_feedback_color := hunt_feedback.get_theme_color("font_color") if hunt_feedback != null else Color.TRANSPARENT
     var selected: Array[String] = [str(first_id)]
     view.selected_actor_ids = selected
     _freeze_test_clock(state)
     await ui.call("_on_p0_hunt_policy_ordered",selected,"hold")
     if not _check(str(session.battle.actors[str(first_id)].get("hunt_policy","")) == "hold",
             "selected human HOLD command did not reach Combat V2 authority"):
+        return
+    if not _check(hunt_feedback != null and hunt_feedback.get_theme_color("font_color") != error_feedback_color,
+            "successful hunting command is still styled with the error color"):
+        return
+    await ui.call("_on_p0_hunt_policy_ordered",selected,"invalid")
+    if not _check(hunt_feedback != null
+            and hunt_feedback.text.contains("Lệnh săn không hợp lệ")
+            and hunt_feedback.get_theme_color("font_color") == error_feedback_color,
+            "rejected hunting command did not retain the error styling"):
         return
     _freeze_test_clock(state)
     await ui.call("_close_p0_hunt_map")

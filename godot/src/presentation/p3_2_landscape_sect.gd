@@ -10037,6 +10037,17 @@ func _b3_hunt_visual_rows(battle: MapBattleV2) -> Dictionary:
 func _set_b3_hunt_feedback(value: String) -> void:
     if b3_hunt_feedback != null:
         b3_hunt_feedback.text = value
+        var normalized := value.strip_edges().to_lower()
+        var success := normalized.begins_with("đã ") \
+            or normalized.contains("đã bật") or normalized.contains("đã tắt")
+        for failure_marker in ["chưa", "cần thử", "không thành công", "lỗi", "thất bại"]:
+            if normalized.contains(failure_marker):
+                success = false
+                break
+        var feedback_color := Color("98d5a6") if success else CINNABAR
+        if not success and (normalized.begins_with("đang ") or normalized.begins_with("chọn ")):
+            feedback_color = Color("e4c982")
+        b3_hunt_feedback.add_theme_color_override("font_color",feedback_color)
 
 
 func _disciple_summary_text(disciple: DiscipleState) -> String:
