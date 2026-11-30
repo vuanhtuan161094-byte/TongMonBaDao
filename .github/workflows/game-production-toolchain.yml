@@ -1,15 +1,13 @@
 name: Game production toolchain - on demand
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'tools/game-production/**'
-      - '.github/workflows/game-production-toolchain.yml'
 permissions:
   contents: read
 concurrency:
+  # Explicit tool checks can produce evidence. Keep active evidence; newer
+  # dispatches replace only an older pending run for this branch.
   group: game-toolchain-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   verify:
     runs-on: ubuntu-24.04

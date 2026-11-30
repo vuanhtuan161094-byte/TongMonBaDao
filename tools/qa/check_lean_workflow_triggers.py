@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Keep the deployment branch to one automatic CI smoke workflow."""
+
+from pathlib import Path
+import re
+import sys
+
+
+ROOT = Path(__file__).resolve().parents[2]
+WORKFLOWS = ROOT / ".github" / "workflows"
+ALLOWED_EVENTS = {"push", "workflow_dispatch", "workflow_call"}
+
+
+def workflow_events(path: Path) -> set[str]:
+    lines = path.read_text(encoding="utf-8").splitlines()
+    start = next((index for index, line in enumerate(lines) if re.match(r"^on\s*:", line)), None)
+    if start is None:
+        raise ValueError(f"{path.name}: missing top-level on: trigger block")
+
+    header = lines[start].split(":", 1)[1].strip()
+    if header.startswith("[") and header.endswith("]"):
+        return {item.strip().strip("'\" ") for item in header[1:-1].split(",") if item.strip()}
+    if header:
+        return {header.strip("'\" ")}
+
+    events: set[str] = set()
+    for line in lines[start + 1 :]:
+        if line and not line[0].isspace() and not line.lstrip().startswith("#"):
+            break
+        match = re.match(r"^  ([A-Za-z_][A-Za-z0-9_-]*)\s*:", line)
+        if match:
+            events.add(match.group(1))
+    return events
+
+
+def main() -> int:
+    files = sorted(WORKFLOWS.glob("*.yml")) + sorted(WORKFLOWS.glob("*.yaml"))
+    if not files:
+        print("LEAN_CI FAIL: no workflow files found", file=sys.stderr)
+        return 1
+
+    event_map: dict[str, set[str]] = {}
+    errors: list[str] = []
+    for path in files:
+        try:
+            events = workflow_events(path)
+        except ValueError as error:
+            errors.append(str(error))
+            continue
+        event_map[path.name] = events
+        unexpected = events - ALLOWED_EVENTS
+        if unexpected:
+            errors.append(f"{path.name}: unexpected automatic/event trigger(s): {', '.join(sorted(unexpected))}")
+        if not events.intersection({"workflow_dispatch", "workflow_call"}):
+            errors.append(f"{path.name}: deep/manual workflow must expose workflow_dispatch or workflow_call")
+
+    push_workflows = sorted(name for name, events in event_map.items() if "push" in events)
+    if push_workflows != ["ci-smoke.yml"]:
+        errors.append(f"expected only ci-smoke.yml to trigger on push; found {push_workflows}")
+
+    smoke = WORKFLOWS / "ci-smoke.yml"
+    smoke_text = smoke.read_text(encoding="utf-8") if smoke.exists() else ""
+    if "integration/pve-p0-playable-ui-20261103" not in smoke_text:
+        errors.append("ci-smoke.yml: push trigger must stay scoped to the deployment branch")
+    if "cancel-in-progress: true" not in smoke_text:
+        errors.append("ci-smoke.yml: stale deployment smoke runs must be cancellable")
+
+    if errors:
+        print("LEAN_CI FAIL", file=sys.stderr)
+        for error in errors:
+            print(f"- {error}", file=sys.stderr)
+        return 1
+
+    print(
+        f"LEAN_CI PASS workflows={len(files)} automatic=ci-smoke.yml "
+        f"dispatch_or_call={len(event_map)}"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
