@@ -1,5 +1,13 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — disciple equipment impact preview — 2026-11-30
+
+- Code commit `88778810` is pushed fast-forward to PR #72 branch `integration/pve-p0-playable-ui-20261103`; no merge. Owned paths: `p3_2_landscape_sect.gd`, `p3_2_disciple_ui_test.gd`, `eco07_virtual_gui_playtest_capture.gd`, and the ART-05 workflow.
+- The disciple equipment picker now shows the selected disciple's before/after *per-item* Combat V2 compatible combat-power contribution. Values come from `EquipmentSystem.effective_combat_bonus_for_item`; no combat math, item data, payment, equip, Save or gate behavior changed. The comparison has enough vertical space for three lines.
+- Official local Godot 4.7.2 `p3_2_disciple_ui_test.gd` **PASS** on this code tree. Its isolated test fixture crafts a real `EquipmentSystem` item from test-only Warehouse materials, selects it in the actual profile control, and compares the displayed value with the canonical read API. The capture helper parses with Godot `--check-only`; it will render an explicitly named unsaved fixture image and extend the navigation movie from 10 to 11 screenshots.
+- Exact-SHA ART-05 virtual GUI/screenshots/video are pending on `88778810`; review the new `11_disciple_equipment_preview_fixture_1280x720.png` before visual claims. It is a Linux virtual display capture, not physical Windows/Android acceptance. V6.3 stays OFF and PvE stays HOLD.
+- Continue the next unfinished player journey after exact-SHA capture; full gameplay, art, endgame, export and final delivery remain incomplete.
+
 ## Latest checkpoint — facility workforce action readability — 2026-11-30
 
 - Code commit `93fd8714` is pushed fast-forward on PR #72 branch `integration/pve-p0-playable-ui-20261103`; no merge. Only owned files in this batch: `p3_2_landscape_sect.gd`, `p3_4b_building_people_management_test.gd`, and `art05_real_gui_layout_test.gd`.

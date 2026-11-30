@@ -1,5 +1,6 @@
 ## NEXT HANDOFF — Continue, do not stop at a batch — 2026-11-30
 
+- Active code SHA `88778810` adds the disciple equipment impact preview via the canonical EquipmentSystem API; local Godot 4.7.2 P3.2 UI compatibility test PASS. Exact-SHA ART-05 capture/video review is pending and will include the unsaved crafted equipment fixture screenshot. Continue to the next incomplete owner journey after reviewing it; this is not product completion.
 - Active code SHA `93fd8714` is pushed to the existing PR #72 branch. Forge roster buttons now fit complete “Rút đội” / “Luyện khí” labels; local Godot 4.7.2 P3.4B PASS verifies label sizing, actual Forge control wiring, and V2 Chuyên Tu queue semantics without instant EXP. ART-05 exact-SHA screenshot/layout review for the newly included Forge view is pending. Continue implementation after capture; this checkpoint is not a stopping point.
 - Recheck live remote HEAD before each write/push. Preserve the six unrelated dirty tracked files and generated `.import` files; no merge/main.
 - Continue the owner’s total-game mission under `.agents/skills/tmb-luna-final/SKILL.md` and `docs/operations/luna/final/PLAYBOOK.md`: each checkpoint is a save point; choose the next unfinished authorized product priority and start it immediately. Do not stop just because the latest UI batch or its tests pass.
