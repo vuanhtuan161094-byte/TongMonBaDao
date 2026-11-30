@@ -501,6 +501,7 @@ func _run() -> void:
     if not _check(boss_brief_title != null and boss_brief_title.text.contains("Thiết Giáp Sơn Viên")
             and boss_brief_details != null and boss_brief_details.text.contains("Cảnh 1, tầng 1")
             and boss_brief_details.text.contains("Đội hiện tại")
+            and boss_brief_details.text.contains("Đạt mốc Tu Vi/Luyện Thể:")
             and boss_brief_gate != null and boss_brief_gate.text.contains("Boss đang khóa"),
             "Boss briefing must show catalogue identity, real challenge floor and the unchanged OFF gate"):
         return
@@ -509,8 +510,9 @@ func _run() -> void:
         return
     var picker_member_id := StringName(str(picker_member_ids[0]))
     ui.call("_on_pve_party_member_toggled",true,picker_member_id)
-    if not _check(boss_brief_details.text.contains("Đội hiện tại: 1 / 6"),
-            "Boss briefing did not follow actual party selection changes"):
+    if not _check(boss_brief_details.text.contains("Đội hiện tại: 1 / 6")
+            and boss_brief_details.text.contains("Đạt mốc Tu Vi/Luyện Thể: 1 / 6"),
+            "Boss briefing did not follow actual party selection and canonical Tu Vi/Luyện Thể readiness"):
         return
     ui.call("_on_pve_party_member_toggled",false,picker_member_id)
     boss_history.pressed.emit()

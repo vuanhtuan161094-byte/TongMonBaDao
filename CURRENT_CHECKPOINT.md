@@ -1,5 +1,12 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — PvE Boss party readiness — runtime capture pending
+
+- The PvE Boss briefing now counts selected members whose canonical Tu Vi or Luyện Thể progress meets the selected catalogue requirement. It reads `DiscipleRealmProgressV2.current()`; it remains view-only and does not change party eligibility or encounter authority.
+- Focused Godot 4.7.2 `pve_p0_ui_player_entry_test.gd` **PASS 92 checks**, including a selected member changing to 1/6 when their real progress meets the threshold. Native 1280×720 recapture on the committed SHA is pending.
+- Asset audit: the only located Source A boss-slot actor `410041` visually shows a white crane, while the authored Thiết Giáp Sơn Viên is a stone-armored ape. It is not mapped to this Boss briefing. Keep the card text-only until a correctly sourced/mapped portrait exists; do not mislabel the slot asset.
+- Capture and inspect the actual selected-team readiness count, Boss OFF status and readability. No combat, reward, Save, PvE/V6.3 gate authority changed.
+
 ## Latest checkpoint — PvE Boss picker briefing — 2026-11-30
 
 - Local UI commits `d7bdd608`–`d8337537` add a source-backed Boss briefing card to PvE party selection: catalogue identity/challenge floor, live selected-team count, and explicit Boss preview-gate state. It does not start a Boss or change eligibility, combat, Save or reward authority.

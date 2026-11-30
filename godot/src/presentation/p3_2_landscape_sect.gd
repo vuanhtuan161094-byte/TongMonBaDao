@@ -2037,8 +2037,27 @@ func _refresh_v63_boss_selection_details(_selected_index: int = -1) -> void:
     if coordinates.x <= 0:
         pve_party_picker_boss_details.text = "Hạng: %s\nSân đấu: Thanh Trúc Lâm\n\nDanh mục chưa có mốc tiến độ dùng được cho thử thách này." % tier_label
     else:
+        var required_floor := DiscipleRealmProgressV2.global_floor(coordinates.x, coordinates.y)
+        var qualified_count := 0
+        if state != null:
+            for raw_member_id in pve_party_selected_ids:
+                var member_id := StringName(str(raw_member_id))
+                var member: DiscipleState = state.disciples.get(member_id) as DiscipleState
+                if member == null:
+                    continue
+                var progression := DiscipleRealmProgressV2.current(member)
+                if not bool(progression.get("ok",false)):
+                    continue
+                var cultivation: Dictionary = progression["cultivation"]
+                var body: Dictionary = progression["body"]
+                var member_floor := maxi(
+                    DiscipleRealmProgressV2.global_floor(int(cultivation["realm"]), int(cultivation["floor"])),
+                    DiscipleRealmProgressV2.global_floor(int(body["realm"]), int(body["floor"])))
+                if member_floor >= required_floor:
+                    qualified_count += 1
         pve_party_picker_boss_details.text = "Hạng: %s\nSân đấu: Thanh Trúc Lâm\n\nĐiều kiện đội: đủ 6 đệ tử; mỗi người đạt Cảnh %d, tầng %d bằng Tu Vi hoặc Luyện Thể.\n\nĐội hiện tại: %d / 6" % [
             tier_label,coordinates.x,coordinates.y,pve_party_selected_ids.size()]
+        pve_party_picker_boss_details.text += "\nĐạt mốc Tu Vi/Luyện Thể: %d / 6" % qualified_count
     var preview_open := V63FeatureGates.is_enabled("boss_encounters",_current_v63_preview_overrides())
     pve_party_picker_boss_gate.text = (
         "Boss preview đang mở trong Save này. Săn thường không bị thay đổi."
