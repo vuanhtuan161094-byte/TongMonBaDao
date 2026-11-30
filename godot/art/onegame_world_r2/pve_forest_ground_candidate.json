@@ -17,10 +17,13 @@
     "navigation_or_collision_changed": false
   },
   "review": {
-    "status": "ART_CANDIDATE / OWNER_VISUAL_PENDING",
+    "status": "ART_CANDIDATE / ART_SELF_REVIEWED / OWNER_VISUAL_PENDING",
     "tiling_preview": "/tmp/pve-ground-tiling-review.png",
-    "tiling_review": "Repeated 3x3 preview reviewed for hard seams; subtle texture repetition remains visible at preview scale.",
-    "runtime_art_review": "Pending exact-SHA Godot capture at 1280x720.",
+    "tiling_review": "Repeated 3x3 preview shows no hard border, with subtle texture repetition visible at preview scale.",
+    "runtime_art_review": "Godot 4.7.2 1280x720 New Game capture reviewed; the painterly grass detail is visible and the existing route, river, bridge, actor and HUD layers remain readable.",
+    "runtime_capture": "outputs/onegame_pve_runtime_20261130/pve_forest_ground_ec693c01/02_live_skill_cast.png",
+    "contact_sheet": "outputs/onegame_pve_runtime_20261130/pve_forest_ground_ec693c01/pve_ground_combat_contact_sheet.png",
+    "video": "outputs/onegame_pve_runtime_20261130/pve_forest_ground_ec693c01/pve_live_combat_24fps.mp4",
     "owner_approved": false
   }
 }
