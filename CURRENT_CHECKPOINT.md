@@ -1,17 +1,18 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
-## Latest checkpoint — PvE Boss party readiness — runtime capture pending
+## Latest checkpoint — PvE Boss party readiness — 2026-11-30
 
 - The PvE Boss briefing now counts selected members whose canonical Tu Vi or Luyện Thể progress meets the selected catalogue requirement. It reads `DiscipleRealmProgressV2.current()`; it remains view-only and does not change party eligibility or encounter authority.
-- Focused Godot 4.7.2 `pve_p0_ui_player_entry_test.gd` **PASS 92 checks**, including a selected member changing to 1/6 when their real progress meets the threshold. Native 1280×720 recapture on the committed SHA is pending.
+- Focused Godot 4.7.2 `pve_p0_ui_player_entry_test.gd` **PASS 92 checks**, including a selected member changing to 1/6 when their real progress meets the threshold. Exact code SHA `cd00a525a9894e72becbbb9df88b5aa9032ba2b0` was captured in Godot 4.7.2 at 1280×720. The actual New Game party picker shows 6/6 selected and 6/6 meeting the catalogue floor; Boss remains locked while ordinary Hunt is available. Screenshot and capture report: `godot/outputs/onegame_pve_runtime_20261130/boss_picker_readiness_cd00a525/`.
+- The same capture records six real party members, saved Hỏa Cầu, one cast/contact cue, 176 positive hit receipts (79 hunter hits), and no forced damage or feature gates. Runtime screenshot was visually reviewed for clipping and legibility; status remains **UX_SELF_REVIEWED / OWNER_VISUAL_PENDING**.
 - Asset audit: the only located Source A boss-slot actor `410041` visually shows a white crane, while the authored Thiết Giáp Sơn Viên is a stone-armored ape. It is not mapped to this Boss briefing. Keep the card text-only until a correctly sourced/mapped portrait exists; do not mislabel the slot asset.
-- Capture and inspect the actual selected-team readiness count, Boss OFF status and readability. No combat, reward, Save, PvE/V6.3 gate authority changed.
+- No combat, reward, Save, PvE/V6.3 gate authority changed.
 
 ## Latest checkpoint — PvE Boss picker briefing — 2026-11-30
 
 - Local UI commits `d7bdd608`–`d8337537` add a source-backed Boss briefing card to PvE party selection: catalogue identity/challenge floor, live selected-team count, and explicit Boss preview-gate state. It does not start a Boss or change eligibility, combat, Save or reward authority.
 - `pve_p0_ui_player_entry_test.gd` **PASS 92 checks** on exact code SHA `d8337537faf5c7c9db578d3e4a4c4eb17bb32602`. Godot 4.7.2 1280×720 New Game capture on the same SHA: six real hunters, saved Hỏa Cầu, 176 positive hit receipts, one receipt-matched contact cue; no forced damage or feature gates. `outputs/onegame_pve_runtime_20261130/boss_picker_briefing_d8337537/00_real_party_picker.png` was reviewed: names fit, the selected count reads 6/6, the boss requirement comes from the catalogue, and the OFF gate stays explicit. Earlier captures exposed and fixed roster overflow and stale selection count.
-- Status **ART/UX_SELF_REVIEWED / OWNER_VISUAL_PENDING**; no physical-device or owner acceptance. PvE Boss gate remains OFF and public PvE HOLD. UI commits/evidence are local above remote `1e906867`; fetch and verify before one fast-forward push.
+- Superseded by the readiness capture above. The earlier picker briefing and screenshot are pushed at `743c56a0`; smoke #46425270906 **SUCCESS**. PvE Boss gate remains OFF and public PvE HOLD.
 
 ## Latest checkpoint — PVE forest stream art candidate — 2026-11-30
 
@@ -21,7 +22,7 @@
 
 ## Latest checkpoint — Lean CI V2 and receipt-bound Hỏa Cầu sprites — 2026-11-30
 
-- Trigger policy covers all 175 `.github/workflows`: only `ci-smoke.yml` is automatic, all 175 remain available by `workflow_dispatch` or `workflow_call`; `python3 tools/qa/check_lean_workflow_triggers.py` **PASS**. The current `tmb-luna-final` Skill and PLAYBOOK enforce this and continuous multi-batch execution. Map-batch push smoke #46415092283 for `03a34c5f` **SUCCESS** in 3m39s. P2 code/evidence smoke #46418061080 for `f7578364` **SUCCESS** in 5m10s; GitHub confirmed PR #72 HEAD `75c2c4e1` and zero queued runs. No workflows were canceled; no other branch or acceptance evidence was touched.
+- Trigger policy covers all 175 `.github/workflows`: only `ci-smoke.yml` is automatic, all 175 remain available by `workflow_dispatch` or `workflow_call`; `python3 tools/qa/check_lean_workflow_triggers.py` **PASS**. The current `tmb-luna-final` Skill and PLAYBOOK enforce this and continuous multi-batch execution. Smoke #46425270906 for `743c56a0` **SUCCESS**; the branch has no queued/running jobs on the latest check. No workflows were canceled; no other branch or acceptance evidence was touched.
 - Local code `ec693c01` adds a generated 1254×1254 forest-ground tile candidate with provenance at `godot/art/onegame_world_r2/pve_forest_ground_candidate.json` and uses it only for the PvE ground mesh. The exact Godot 4.7.2 1280×720 New Game capture at `outputs/onegame_pve_runtime_20261130/pve_forest_ground_ec693c01/` includes a screenshot, 24 actual viewport frames, contact sheet, report and fixed-rate 24fps MP4. Six real disciples, saved Hỏa Cầu, one cast/contact cue, 173 positive hit receipts (81 hunter), no injected damage/gates. Map collision/navigation and separate stream, road and bridge layers are unchanged.
 - Runtime self-review shows the detailed ground at play scale while characters, combat labels and HUD remain readable. Status: **ART_CANDIDATE / ART_SELF_REVIEWED / OWNER_VISUAL_PENDING**. This is not physical Windows/Android QA or owner approval. V6.3 remains OFF; public PvE remains HOLD.
 - Local code `b9c4a6fe`/`ed8eea8b` moves the existing receipt-bound P2 animation to a Sprite2D layer in the SubViewport's world/camera coordinates; `78264d11` holds positive-hit contact for 0.70s and scales the burst to 154 world units. This is presentation-only: `skill_release` starts travel, matched positive `skill_hit` starts contact, and no damage/events/gates are invented.
