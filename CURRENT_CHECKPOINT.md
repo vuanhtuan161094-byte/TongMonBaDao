@@ -1,5 +1,12 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — open injury profile from PvE defeat — 2026-11-30
+
+- The defeat result now routes through **“Kiểm tra thương thế”** to the selected party member's full **Hồ sơ đệ tử** screen. The profile displays the current injury and existing treatment quote/action; opening it does not treat the member or change HP/Injury.
+- Code commit 7608c1cc420769ae64fcbee8fb733dff09fce4d3; Godot 4.7.2 X11/Mesa pve_p0_ui_player_entry_test.gd **PASS 128 checks**. A test-only in-memory defeat projection over the saved retreat battle verified the actual result button, profile route, unchanged HP/Injury and retained receipt; settlement authority itself remains covered elsewhere. Reviewed 1280×720 capture godot/outputs/onegame_pve_runtime_20261130/defeat_recovery_profile_20261130/01_injured_disciple_profile.png (SHA-256 b884af9a7ab5122338b1df75fa77a057ff629baa3308c511e9454574a0fd1d11). This is virtual X11/Mesa evidence, not physical-device or owner art approval.
+- Remote PR #72 parent is e23cfc01dafa0cf1e69309f24c2d97621f091e24; exact-HEAD smoke #46477019634 **SUCCESS**. Push this batch plus checkpoint as one fast-forward and inspect the single next smoke. No other branch or acceptance run was canceled.
+- No Combat V2, SaveService, reward or gate authority changed. V6.3 **OFF**, public PvE **HOLD**. Continue product implementation; the full game remains unfinished.
+
 ## Latest checkpoint — defeated party recovery navigation — 2026-11-30
 
 - A terminal defeat now offers **“Kiểm tra thương thế”** and routes to the party member with the highest saved Injury level (battle HP breaks ties). It closes the result through the existing return path and opens the disciple profile; no HP/Injury is automatically changed and no combat/reward authority changed.

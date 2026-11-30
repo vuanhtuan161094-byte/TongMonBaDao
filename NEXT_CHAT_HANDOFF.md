@@ -1,3 +1,10 @@
+## ACTIVE CHECKPOINT — open injury profile from PvE defeat — 2026-11-30
+
+- Code 7608c1cc420769ae64fcbee8fb733dff09fce4d3 makes **“Kiểm tra thương thế”** open the actual **Hồ sơ đệ tử** top-level screen for the selected injured party member. The existing injury treatment quote/action is visible there; opening the screen does not heal or mutate HP/Injury.
+- Exact Godot 4.7.2 X11/Mesa P0 player-entry test **PASS 128 checks**. The UI integration used an explicitly test-only in-memory defeat projection over a real saved battle snapshot, verified navigation and unchanged HP/Injury, and preserved the original cold-reloaded retreat receipt. Reviewed 1280×720 image: godot/outputs/onegame_pve_runtime_20261130/defeat_recovery_profile_20261130/01_injured_disciple_profile.png, SHA-256 b884af9a7ab5122338b1df75fa77a057ff629baa3308c511e9454574a0fd1d11. Virtual display only; owner and physical-device acceptance remain pending.
+- Parent PR #72 SHA e23cfc01dafa0cf1e69309f24c2d97621f091e24; smoke #46477019634 **SUCCESS**. Verify remote HEAD and push this batch plus checkpoint as a fast-forward; inspect its single smoke.
+- V6.3 **OFF**, public PvE **HOLD**. No Combat V2, SaveService or reward logic changed. Continue product work after checkpointing.
+
 ## ACTIVE CHECKPOINT — defeated party recovery navigation — 2026-11-30
 
 - Local code commit `94cb1e1acc6f43f9b091e7eca0862a63dddeb669` adds **“Kiểm tra thương thế”** for a defeated party. It selects the member with highest saved Injury (battle HP breaks ties), closes the terminal result, then opens that member's existing profile. This is presentation/navigation only: it does not heal or change HP/Injury, combat, rewards or SaveService.
