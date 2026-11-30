@@ -41,9 +41,6 @@ var _cached_minimap: Texture2D
 var _container: SubViewportContainer
 var _viewport: SubViewport
 var _overlay: InputOverlay
-var _p2_fx_layer: Control
-var _p2_fx_nodes: Dictionary = {}
-var _p2_fx_atlases: Dictionary = {}
 var _disciples: Dictionary = {}
 var _view_rows: Dictionary = {}
 var _zoom_in_button: Button
@@ -122,12 +119,6 @@ func _ready() -> void:
 	_overlay.event_handler = Callable(self,"_handle_pointer_event")
 	_overlay.draw_handler = Callable(self,"_draw_overlay")
 	add_child(_overlay)
-	_p2_fx_layer = Control.new()
-	_p2_fx_layer.name = "ReceiptBoundP2SpellSprites"
-	_p2_fx_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_p2_fx_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_p2_fx_layer.clip_contents = false
-	_overlay.add_child(_p2_fx_layer)
 	_create_zoom_controls()
 	_create_hunt_controls()
 	_overlay.queue_redraw()
@@ -142,11 +133,9 @@ func _notification(what: int) -> void:
 			_overlay.queue_redraw()
 
 func _process(_delta: float) -> void:
-	if world == null:
-		return
-	if world.pve_jx_sword_vfx.active_count() > 0:
+	if world != null and (world.pve_jx_sword_vfx.active_count() > 0
+			or world.pve_v9_p2_spell_vfx.active_count() > 0):
 		_queue_overlay_redraw()
-	_sync_p2_spell_sprites()
 
 func _input(event: InputEvent) -> void:
 	# Handle the wheel in the input phase before fullscreen HUD parents or other
@@ -661,6 +650,10 @@ func _draw_overlay(canvas: CanvasItem) -> void:
 		canvas.draw_string(font,Vector2(12,44),source_error,HORIZONTAL_ALIGNMENT_LEFT,-1,10,Color("f0a474"))
 	if world == null:
 		return
+	# Render receipt-bound spell FX in the same screen-space overlay used for
+	# live sword cues so SubViewport scaling cannot bury sprites in actor/UI layers.
+	world.pve_v9_p2_spell_vfx.draw_on(canvas,world.pve_render_positions,
+		Callable(self,"_world_to_screen"),world.camera.zoom.x)
 	if world.pve_jx_sword_vfx.comparison_style == "source_a":
 		return
 	var vfx_draw_started_usec := Time.get_ticks_usec() if performance_logging_enabled else 0
@@ -683,55 +676,6 @@ func _draw_overlay(canvas: CanvasItem) -> void:
 		performance_vfx_draw_count += 1
 		performance_vfx_draw_usec_total += elapsed_usec
 		performance_vfx_draw_usec_max = maxi(performance_vfx_draw_usec_max,elapsed_usec)
-
-func _sync_p2_spell_sprites() -> void:
-	if _p2_fx_layer == null or world == null or world.camera == null:
-		return
-	var active_casts: Dictionary = {}
-	for visual in world.pve_v9_p2_spell_vfx.render_cues(world.pve_render_positions,
-			Callable(self,"_world_to_screen"),world.camera.zoom.x):
-		var cast_id := str(visual.get("cast_id",""))
-		if cast_id.is_empty():
-			continue
-		active_casts[cast_id] = true
-		var sprite: TextureRect = _p2_fx_nodes.get(cast_id) as TextureRect
-		var atlas_texture: AtlasTexture = _p2_fx_atlases.get(cast_id) as AtlasTexture
-		if sprite == null:
-			sprite = TextureRect.new()
-			sprite.name = "P2Spell_%s" % str(_p2_fx_nodes.size()+1)
-			sprite.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
-			sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			sprite.stretch_mode = TextureRect.STRETCH_SCALE
-			sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-			_p2_fx_layer.add_child(sprite)
-			_p2_fx_nodes[cast_id] = sprite
-			atlas_texture = AtlasTexture.new()
-			atlas_texture.atlas = visual["texture"] as Texture2D
-			_p2_fx_atlases[cast_id] = atlas_texture
-		elif atlas_texture == null:
-			atlas_texture = AtlasTexture.new()
-			atlas_texture.atlas = visual["texture"] as Texture2D
-			_p2_fx_atlases[cast_id] = atlas_texture
-		var region: Rect2 = visual["region"]
-		atlas_texture.region = region
-		sprite.texture = atlas_texture
-		var sprite_size: Vector2 = visual["size"]
-		sprite.size = sprite_size
-		var sprite_center: Vector2 = visual["center"]
-		sprite.position = sprite_center-sprite_size*0.5
-		sprite.pivot_offset = sprite_size*0.5
-		sprite.rotation = float(visual["angle"])
-		sprite.modulate = Color(1.0,1.0,1.0,float(visual["alpha"]))
-		sprite.visible = true
-	for cast_id in _p2_fx_nodes.keys().duplicate():
-		if active_casts.has(str(cast_id)):
-			continue
-		var stale_sprite: TextureRect = _p2_fx_nodes[cast_id] as TextureRect
-		if stale_sprite != null:
-			stale_sprite.queue_free()
-		_p2_fx_nodes.erase(cast_id)
-		_p2_fx_atlases.erase(cast_id)
 
 func _minimap_point(cell: Vector2,inner: Rect2) -> Vector2:
 	var bounds: Rect2 = topology.get("bounds",Rect2(Vector2.ZERO,Vector2(SectIsometricWorldV1.GRID)))
