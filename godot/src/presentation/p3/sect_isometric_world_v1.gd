@@ -11,7 +11,7 @@ const HALF_W := 25.0
 const HALF_H := 13.0
 const R2_GROUND: Texture2D = preload("res://art/onegame_world_r2/pve_forest_ground_candidate.png")
 const PVE_STREAM_WATER: Texture2D = preload("res://art/onegame_world_r2/pve_stream_water_candidate.png")
-const PVE_STREAM_HALF_WIDTH := 18.0
+const PVE_STREAM_HALF_WIDTH := 13.0
 const PVE_STREAM_TEXTURE_PERIOD := 240.0
 const MAP01_MEADOW: Texture2D = preload("res://art/onegame_world_r2/map01_meadow.svg")
 const MAP01_PAVING: Texture2D = preload("res://art/onegame_world_r2/map01_paving.svg")
@@ -2018,9 +2018,9 @@ func _draw_pve_stream() -> void:
     # Narrow mossy banks frame a textured water surface instead of the former
     # broad, flat cyan stripe. This remains a view layer over the same stream
     # path; topology, bridge cells, collision and combat are unchanged.
-    draw_polyline(points,Color(0.19,0.31,0.26,0.82),58.0,true)
-    draw_polyline(points,Color(0.48,0.53,0.39,0.88),49.0,true)
-    draw_polyline(points,Color(0.13,0.34,0.34,0.94),41.0,true)
+    draw_polyline(points,Color(0.19,0.31,0.26,0.74),46.0,true)
+    draw_polyline(points,Color(0.48,0.53,0.39,0.82),39.0,true)
+    draw_polyline(points,Color(0.13,0.34,0.34,0.90),33.0,true)
 
     # Map one square of hand-painted water texture across an equal world-space
     # repeat period. Averaged tangents keep the ribbon continuous around bends.
@@ -2045,8 +2045,8 @@ func _draw_pve_stream() -> void:
                 p0+normal_start*half_width,p1+normal_end*half_width,
                 p1-normal_end*half_width,p0-normal_start*half_width
             ]),
-            PackedColorArray([Color(0.88,0.97,0.91,0.94),Color(0.88,0.97,0.91,0.94),
-                Color(0.88,0.97,0.91,0.94),Color(0.88,0.97,0.91,0.94)]),
+            PackedColorArray([Color(1.0,1.28,1.52,0.96),Color(1.0,1.28,1.52,0.96),
+                Color(1.0,1.28,1.52,0.96),Color(1.0,1.28,1.52,0.96)]),
             PackedVector2Array([Vector2(u0,v0),Vector2(u1,v0),Vector2(u1,v1),Vector2(u0,v1)]),
             PVE_STREAM_WATER
         )
@@ -2059,7 +2059,7 @@ func _draw_pve_stream() -> void:
         var direction := (points[i+1]-points[i-1]).normalized()
         var normal := direction.orthogonal()
         var p := points[i]+normal*float((i%5-2)*3)
-        draw_line(p-direction*6,p+direction*7,Color(0.84,0.92,0.79,0.30),1.2,true)
+        draw_line(p-direction*7,p+direction*8,Color(0.84,0.92,0.79,0.36),1.4,true)
 
 func selected_actor_ring_radius_screen(actor_id: String) -> float:
     if camera == null or pve_battle == null or not pve_selected_actor_ids.has(actor_id):
