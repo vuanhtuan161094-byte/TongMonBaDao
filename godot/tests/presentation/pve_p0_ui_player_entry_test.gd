@@ -343,6 +343,22 @@ func _run() -> void:
                 and move_order_frame.save_png(move_order_capture) == OK,
                 "could not capture the live movement goal on the real PvE map"):
             return
+    var movement_minimap_capture := OS.get_environment("TMB_PVE_MOVE_ORDER_MINIMAP_CAPTURE_PATH")
+    if not movement_minimap_capture.is_empty():
+        view.camera_center = Vector2(150.0,150.0)
+        await process_frame
+        var offscreen_goal := view._world_to_screen(actual_move_goal)
+        var minimap_goal := view._minimap_point(actual_move_goal,view.minimap_inner_rect())
+        if not _check(not view.map_rect().has_point(offscreen_goal)
+                and view.minimap_inner_rect().has_point(minimap_goal),
+                "movement goal probe did not place the saved target offscreen and on the minimap"):
+            return
+        var movement_minimap_frame := root.get_texture().get_image()
+        if not _check(movement_minimap_frame != null
+                and movement_minimap_frame.get_size() == Vector2i(1280,720)
+                and movement_minimap_frame.save_png(movement_minimap_capture) == OK,
+                "could not capture the offscreen movement goal on the minimap"):
+            return
     var selected: Array[String] = view.selected_actor_ids.duplicate()
     _freeze_test_clock(state)
     await ui.call("_on_p0_hunt_policy_ordered",selected,"hold")

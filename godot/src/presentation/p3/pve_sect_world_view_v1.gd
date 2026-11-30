@@ -760,6 +760,13 @@ func _draw_overlay(canvas: CanvasItem) -> void:
 			var is_disciple := str(actor.get("side","")) == "disciple"
 			var alive := float(actor.get("hp",0.0)) > 0.0
 			canvas.draw_circle(point,2.0,Color("65ddc6") if is_disciple else Color("ed806b") if alive else Color("888a7e"))
+	var move_goal := _selected_move_goal_feedback()
+	if not move_goal.is_empty():
+		var goal_point := _minimap_point(move_goal["destination"],inner)
+		canvas.draw_circle(goal_point,5.0,Color("09110e",0.96))
+		canvas.draw_arc(goal_point,4.0,0.0,TAU,16,Color("fff0be"),1.1,true)
+		canvas.draw_line(goal_point+Vector2(-2.5,0),goal_point+Vector2(2.5,0),Color("f1d488"),1.2,true)
+		canvas.draw_line(goal_point+Vector2(0,-2.5),goal_point+Vector2(0,2.5),Color("f1d488"),1.2,true)
 	var corners: Array[Vector2] = []
 	for screen_corner in [Vector2.ZERO,Vector2(size.x,0),size,Vector2(0,size.y)]:
 		corners.append(_minimap_point(_screen_to_cell(screen_corner),inner))
