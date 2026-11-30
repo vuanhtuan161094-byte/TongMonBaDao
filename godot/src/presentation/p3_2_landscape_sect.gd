@@ -36,6 +36,7 @@ const PERFORMANCE_SAMPLE_SECONDS := 3.0
 var _v63_hunt_resource_registry := ResourceRegistry.new()
 var sx02_selected_medicine: StringName = &""
 const RAW_FRAME_LOG_ENV := "TMB_PVE_RAW_FRAME_LOG_PATH"
+const PVE_THIET_GIAP_BOSS_PORTRAIT: Texture2D = preload("res://art/pve_boss_candidates/thiet_giap_son_vien_ui_candidate.png")
 
 class B3MainHuntArena:
     extends Control
@@ -279,6 +280,9 @@ var pve_party_picker_boss_selector: OptionButton
 var pve_party_picker_boss_title: Label
 var pve_party_picker_boss_details: Label
 var pve_party_picker_boss_gate: Label
+var pve_party_picker_boss_art_frame: Panel
+var pve_party_picker_boss_art: TextureRect
+var pve_party_picker_boss_art_caption: Label
 var pve_party_picker_boss_start: Button
 var v63_combat_hud: V63CombatHudV1
 var v63_archive_screen: Control
@@ -1856,6 +1860,34 @@ func _build_pve_party_picker() -> void:
     boss_brief.size = Vector2(342,326)
     boss_brief.add_theme_stylebox_override("panel",_style(Color("0d292b"),Color("8f7849"),1,11))
     pve_party_picker_panel.add_child(boss_brief)
+    pve_party_picker_boss_art_frame = Panel.new()
+    pve_party_picker_boss_art_frame.name = "PvePartyPickerBossArtFrame"
+    pve_party_picker_boss_art_frame.position = Vector2(210,62)
+    pve_party_picker_boss_art_frame.size = Vector2(118,176)
+    pve_party_picker_boss_art_frame.visible = false
+    pve_party_picker_boss_art_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    pve_party_picker_boss_art_frame.add_theme_stylebox_override("panel",_style(Color("123032"),Color("8f7849"),1,7))
+    boss_brief.add_child(pve_party_picker_boss_art_frame)
+    pve_party_picker_boss_art = TextureRect.new()
+    pve_party_picker_boss_art.name = "PvePartyPickerBossArt"
+    pve_party_picker_boss_art.texture = PVE_THIET_GIAP_BOSS_PORTRAIT
+    pve_party_picker_boss_art.position = Vector2(4,4)
+    pve_party_picker_boss_art.size = Vector2(110,144)
+    pve_party_picker_boss_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    pve_party_picker_boss_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    pve_party_picker_boss_art.tooltip_text = "Minh họa Thiết Giáp Sơn Viên"
+    pve_party_picker_boss_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    pve_party_picker_boss_art_frame.add_child(pve_party_picker_boss_art)
+    pve_party_picker_boss_art_caption = Label.new()
+    pve_party_picker_boss_art_caption.name = "PvePartyPickerBossArtCaption"
+    pve_party_picker_boss_art_caption.text = "HÌNH MINH HỌA"
+    pve_party_picker_boss_art_caption.position = Vector2(4,150)
+    pve_party_picker_boss_art_caption.size = Vector2(110,19)
+    pve_party_picker_boss_art_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    pve_party_picker_boss_art_caption.add_theme_font_size_override("font_size",11)
+    pve_party_picker_boss_art_caption.add_theme_color_override("font_color",Color("cfbf98"))
+    pve_party_picker_boss_art_caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    pve_party_picker_boss_art_frame.add_child(pve_party_picker_boss_art_caption)
     pve_party_picker_boss_title = Label.new()
     pve_party_picker_boss_title.name = "PvePartyPickerBossTitle"
     pve_party_picker_boss_title.position = Vector2(14,13)
@@ -1869,7 +1901,7 @@ func _build_pve_party_picker() -> void:
     pve_party_picker_boss_details.position = Vector2(14,68)
     pve_party_picker_boss_details.size = Vector2(314,174)
     pve_party_picker_boss_details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    pve_party_picker_boss_details.add_theme_font_size_override("font_size",13)
+    pve_party_picker_boss_details.add_theme_font_size_override("font_size",12)
     pve_party_picker_boss_details.add_theme_color_override("font_color",Color("e7e4d8"))
     boss_brief.add_child(pve_party_picker_boss_details)
     pve_party_picker_boss_gate = Label.new()
@@ -2015,6 +2047,10 @@ func _refresh_v63_boss_selection_details(_selected_index: int = -1) -> void:
     if pve_party_picker_boss_title == null or pve_party_picker_boss_selector == null:
         return
     var selector := pve_party_picker_boss_selector
+    if pve_party_picker_boss_art_frame != null:
+        pve_party_picker_boss_art_frame.visible = false
+    pve_party_picker_boss_details.position = Vector2(14,68)
+    pve_party_picker_boss_details.size = Vector2(314,174)
     if selector.selected < 0:
         pve_party_picker_boss_title.text = "HỒ SƠ BOSS"
         pve_party_picker_boss_details.text = "Danh mục hiện không có Boss phù hợp cho thử thách."
@@ -2033,6 +2069,10 @@ func _refresh_v63_boss_selection_details(_selected_index: int = -1) -> void:
     var tier := str(boss.get("tier_band",boss.get("band","human")))
     var tier_label := "Nhân" if tier == "human" else ("Tiên" if tier == "immortal" else "Thần")
     var coordinates := V63HumanSkillCombatSystem.boss_challenge_coordinates(boss)
+    var has_portrait := boss_id == "tmb.boss.thiet_giap_son_vien"
+    pve_party_picker_boss_art_frame.visible = has_portrait
+    if has_portrait:
+        pve_party_picker_boss_details.size = Vector2(182,174)
     pve_party_picker_boss_title.text = display_name
     if coordinates.x <= 0:
         pve_party_picker_boss_details.text = "Hạng: %s\nSân đấu: Thanh Trúc Lâm\n\nDanh mục chưa có mốc tiến độ dùng được cho thử thách này." % tier_label

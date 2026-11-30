@@ -1,0 +1,58 @@
+{
+  "schema": "tmb_generated_art_candidate_v1",
+  "asset_id": "tmb.boss.thiet_giap_son_vien.menu_portrait.v1",
+  "status": "ART_CANDIDATE",
+  "role": "full_body_menu_portrait_candidate",
+  "mapping": {
+    "boss_id": "tmb.boss.thiet_giap_son_vien",
+    "catalogue_name": "Thiết Giáp Sơn Viên",
+    "catalogue_species": "nham_giap_thu",
+    "reference_basis": "Authored boss catalogue identity and stone-armor mechanic only; no validated source sprite mapping was found.",
+    "allowed_use": "PvE party-picker Boss briefing portrait only",
+    "prohibited_use": "Do not attach to a live Boss actor, spawn, combat animation, reward, or any other Boss identity."
+  },
+  "generation": {
+    "provider_tool": "OpenAI image_gen",
+    "source_output_id": "exec-dbf90132-6b87-47bb-a6b7-7e04a69a88ad",
+    "source_output_path": "/workspace/generated_images/exec-dbf90132-6b87-47bb-a6b7-7e04a69a88ad.png",
+    "generated_at_utc": "2026-11-30T13:28Z",
+    "prompt_version": "thiet_giap_son_vien_menu_sprite_v1",
+    "prompt": "Create ONE original 2D enemy sprite master for a Vietnamese wuxia/xianxia MMORPG, square 1:1 canvas, transparent background. Full body, whole silhouette visible, no cropping. The character is Thiết Giáp Sơn Viên: a powerful upright mountain macaque with broad hunched shoulders and long heavy forearms, unmistakably an ape (not a bear, not a human, not a bird). Its weathered charcoal and warm granite stone armor is fused in layered plates across shoulders, back and forearms; coarse dark-brown fur is visible at joints and face; small moss and pale lichen accents, restrained jade-green eyes, tiny muted amber glints in natural stone seams. Clear stone shoulder plates, thick brow and short ear tufts, confident grounded stance with one heavy fist lowered, three-quarter view facing slightly toward the player, classic East Asian 2000s wuxia MMORPG hand-painted sprite art with crisp small-scale readable shapes, slightly chibi proportions to match polished isometric game actors, painterly cel shading, nuanced brush texture, strong clean silhouette and restrained colors. Keep fine detail around face and armor readable when displayed at about 120 pixels. Isolated on transparent alpha, only a faint compact ground contact shadow if any. No scenery, no UI, no frame, no text, no logo, no weapons, no animation grid, no extra characters, no photorealism, no neon glow, no sketch lines.",
+    "input_images": [],
+    "external_source_art_used": false,
+    "estimated_cost": "unknown; provider did not return a spend estimate"
+  },
+  "files": {
+    "master": {
+      "path": "thiet_giap_son_vien_master.png",
+      "sha256": "620a1f871c7943f053416afab849f164842ca1123593deb048369b83e4be5a02",
+      "bytes": 2107544,
+      "resolution": [1254, 1254],
+      "format": "PNG RGBA",
+      "alpha_range": [0, 255],
+      "alpha_content_bounds": [65, 27, 1240, 1238]
+    },
+    "ui_candidate": {
+      "path": "thiet_giap_son_vien_ui_candidate.png",
+      "sha256": "4ca3ecc96f059a7f197b465458aeccfc33e56591f00fb5aa1f599857c110f6d9",
+      "bytes": 409120,
+      "resolution": [512, 512],
+      "format": "PNG RGBA",
+      "derivation": "ImageMagick Lanczos downsample from the preserved master; no content edit."
+    }
+  },
+  "animation": {
+    "frames": 1,
+    "state": "static menu illustration only",
+    "rigged": false,
+    "pivot": "not applicable to menu portrait"
+  },
+  "review": {
+    "image_created": true,
+    "file_exported": true,
+    "asset_qc": "PENDING native UI scale review",
+    "integrated_in_game": true,
+    "owner_visual_approval": "PENDING",
+    "release_approval": "PENDING"
+  }
+}

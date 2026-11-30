@@ -498,12 +498,32 @@ func _run() -> void:
     var boss_brief_title := ui.get("pve_party_picker_boss_title") as Label
     var boss_brief_details := ui.get("pve_party_picker_boss_details") as Label
     var boss_brief_gate := ui.get("pve_party_picker_boss_gate") as Label
+    var boss_art_frame := ui.get("pve_party_picker_boss_art_frame") as Panel
+    var boss_art := ui.get("pve_party_picker_boss_art") as TextureRect
     if not _check(boss_brief_title != null and boss_brief_title.text.contains("Thiết Giáp Sơn Viên")
             and boss_brief_details != null and boss_brief_details.text.contains("Cảnh 1, tầng 1")
             and boss_brief_details.text.contains("Đội hiện tại")
             and boss_brief_details.text.contains("Đạt mốc Tu Vi/Luyện Thể:")
-            and boss_brief_gate != null and boss_brief_gate.text.contains("Boss đang khóa"),
-            "Boss briefing must show catalogue identity, real challenge floor and the unchanged OFF gate"):
+            and boss_brief_gate != null and boss_brief_gate.text.contains("Boss đang khóa")
+            and boss_art_frame != null and boss_art_frame.visible
+            and boss_art != null and boss_art.texture.resource_path.ends_with("thiet_giap_son_vien_ui_candidate.png"),
+            "Boss briefing must show its mapped portrait, catalogue floor and unchanged OFF gate"):
+        return
+    var initial_boss_index := boss_selector.selected
+    var alternate_boss_index := -1
+    for index in range(boss_selector.item_count):
+        if str(boss_selector.get_item_metadata(index)) != BOSS_ID:
+            alternate_boss_index = index
+            break
+    if not _check(alternate_boss_index >= 0,"Boss selector needs an alternate catalogue entry for portrait mapping QA"):
+        return
+    boss_selector.select(alternate_boss_index)
+    ui.call("_refresh_v63_boss_selection_details",alternate_boss_index)
+    if not _check(not boss_art_frame.visible,"Thiết Giáp Sơn Viên portrait leaked onto another Boss identity"):
+        return
+    boss_selector.select(initial_boss_index)
+    ui.call("_refresh_v63_boss_selection_details",initial_boss_index)
+    if not _check(boss_art_frame.visible,"Thiết Giáp Sơn Viên portrait did not return with its catalogue identity"):
         return
     var picker_member_ids: Array = (ui.get("pve_party_picker_checks") as Dictionary).keys()
     if not _check(not picker_member_ids.is_empty(),"Boss picker test needs a real eligible roster row"):
