@@ -10217,6 +10217,7 @@ func _return_from_b3_hunt() -> void:
             multicamp_encounter_id = active_id
             _refresh_multicamp_hunt_panel()
             return
+        var open_recovery_profile := false
         var terminal_receipt: Dictionary = state.sect.v2_pve_settlement_receipts.get(
             multicamp_encounter_id,{})
         if str(terminal_receipt.get("outcome","")) == "defeat":
@@ -10226,11 +10227,14 @@ func _return_from_b3_hunt() -> void:
             var recovery_id := StringName(str(recovery_action.get("actor_id","")))
             if not recovery_id.is_empty() and state.disciples.has(recovery_id):
                 selected_id = recovery_id
+                open_recovery_profile = true
         b3_hunt_panel.get_parent().visible = false
         active_hunt_mode = "care"
         multicamp_encounter_id = ""
         _refresh_all()
-        if selected_id != &"" and state.disciples.has(selected_id):
+        if open_recovery_profile:
+            _open_disciple_deep_screen(selected_id,"Tổng Quan")
+        elif selected_id != &"" and state.disciples.has(selected_id):
             _show_disciple_summary()
         return
     var world: Dictionary = state.sect.b3_hunt

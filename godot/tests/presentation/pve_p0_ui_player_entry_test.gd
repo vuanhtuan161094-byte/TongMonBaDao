@@ -611,11 +611,56 @@ func _run() -> void:
             and loaded_hunt_state.sect.v2_pve_settlement_receipts.has(hunt_result_id),
             "ordinary-hunt terminal receipt did not survive SaveService cold reload"):
         return
+    # Project a defeat-only receipt over this saved battle snapshot to exercise
+    # the recovery navigation in the real UI. This test fixture is in-memory;
+    # combat outcome and settlement authority remain covered by simulation tests.
+    var original_hunt_outcome := str(hunt_result.get("outcome",""))
+    var first_injury_before_recovery: int = state.disciples[first_id].injury_level
+    var first_recovery_tick_before: int = state.disciples[first_id].injury_recover_at_tick
+    var first_hp_before_recovery: float = state.disciples[first_id].hp
+    state.disciples[first_id].injury_level = 1
+    state.disciples[first_id].injury_recover_at_tick = state.tick+20
+    hunt_result["outcome"] = "defeat"
+    state.sect.v2_pve_settlement_receipts[hunt_result_id] = hunt_result
+    ui.call("_refresh_multicamp_hunt_panel")
+    var injury_disciple: DiscipleState = state.disciples[first_id]
+    if not _check(return_button.text == "Kiểm tra thương thế"
+            and return_button.tooltip_text.contains(injury_disciple.display_name)
+            and return_button.tooltip_text.contains("HP và Injury không tự thay đổi"),
+            "defeat receipt did not surface the recovery-profile action for its injured party"):
+        return
     return_button.pressed.emit()
-    await process_frame
+    for _frame in range(4):
+        await process_frame
+    var recovery_profile := ui.find_child("DiscipleDeepScreen",true,false) as Control
+    var recovery_profile_text := recovery_profile.find_child(
+        "DiscipleTabContentText",true,false) as Label if recovery_profile != null else null
+    var profile_route_ok: bool = not hunt_panel.get_parent().visible \
+        and bool(ui.get("opened_disciple_profile")) \
+        and StringName(str(ui.get("selected_id"))) == first_id \
+        and recovery_profile != null and recovery_profile.visible \
+        and recovery_profile_text != null and recovery_profile_text.text.contains("Trọng thương") \
+        and state.disciples[first_id].injury_level == 1 \
+        and state.disciples[first_id].injury_recover_at_tick == state.tick+20 \
+        and is_equal_approx(state.disciples[first_id].hp,first_hp_before_recovery)
+    if not _check(profile_route_ok,
+            "defeat result did not open the injured disciple's full profile without auto-treatment"):
+        return
+    var recovery_profile_capture := OS.get_environment("TMB_PVE_DEFEAT_RECOVERY_PROFILE_CAPTURE_PATH")
+    if not recovery_profile_capture.is_empty():
+        await process_frame
+        var recovery_profile_frame := root.get_texture().get_image()
+        if not _check(recovery_profile_frame != null
+                and recovery_profile_frame.get_size() == Vector2i(1280,720)
+                and recovery_profile_frame.save_png(recovery_profile_capture) == OK,
+                "could not capture the live injury-recovery disciple profile"):
+            return
+    hunt_result["outcome"] = original_hunt_outcome
+    state.disciples[first_id].injury_level = first_injury_before_recovery
+    state.disciples[first_id].injury_recover_at_tick = first_recovery_tick_before
     if not _check(not hunt_panel.get_parent().visible
             and state.sect.v2_pve_settlement_receipts.has(hunt_result_id),
-            "closing the saved retreat result hid or removed the durable receipt"):
+            "opening recovery hid the result or removed its durable receipt"):
         return
     state = loaded_hunt_state
     ui.set("state",state)
