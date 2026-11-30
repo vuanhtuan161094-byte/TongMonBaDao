@@ -37,10 +37,17 @@ func _run() -> void:
     var worker := StringName(str(pick.get_item_metadata(pick.selected)))
     button.emit_signal("pressed")
     await process_frame
+    if not await _wait_for_runtime_save():
+        _fail("Hall start Save barrier did not finish")
+        return
     var live := Eco01OriginVein.new().snapshot(state)
     if not bool(live.get("busy",false)) or StringName(str(live.get("worker_id",""))) != worker \
             or state.sect.spirit_stones != 0:
         _fail("Hall Start did not launch canonical unpaid 60-minute job")
+        return
+    var durable := SaveService.new().load_from_path(SAVE_PATH)
+    if durable == null or not bool(Eco01OriginVein.new().snapshot(durable).get("busy",false)):
+        _fail("Hall start receipt did not survive immediate Save reload")
         return
     var begin_again := ui.find_child("ECO01OriginVeinStart",true,false)
     var cancel := ui.find_child("ECO01OriginVeinCancel",true,false) as Button
@@ -49,9 +56,17 @@ func _run() -> void:
         return
     cancel.emit_signal("pressed")
     await process_frame
+    if not await _wait_for_runtime_save():
+        _fail("Hall cancel Save barrier did not finish")
+        return
     if bool(Eco01OriginVein.new().snapshot(state).get("busy",false)) \
             or state.sect.spirit_stones != 0:
         _fail("Hall cancellation minted cash or left an active worker")
+        return
+    durable = SaveService.new().load_from_path(SAVE_PATH)
+    if durable == null or bool(Eco01OriginVein.new().snapshot(durable).get("busy",false)) \
+            or durable.sect.spirit_stones != 0:
+        _fail("Hall cancellation did not survive immediate Save reload")
         return
     button = ui.find_child("ECO01OriginVeinStart",true,false) as Button
     if button == null or button.disabled:
@@ -59,6 +74,9 @@ func _run() -> void:
         return
     button.emit_signal("pressed")
     await process_frame
+    if not await _wait_for_runtime_save():
+        _fail("Hall restart Save barrier did not finish")
+        return
     if not bool(Eco01OriginVein.new().snapshot(state).get("busy",false)):
         _fail("Hall did not restart real worker after cancellation")
         return
@@ -84,6 +102,24 @@ func _stop_timers(n: Node) -> void:
         (n as Timer).stop()
     for child in n.get_children():
         _stop_timers(child)
+
+func _wait_for_runtime_save() -> bool:
+    if ui == null:
+        return false
+    var frames := 0
+    while bool(ui.get("runtime_poll_pending")) and frames < 600:
+        await process_frame
+        frames += 1
+    if bool(ui.get("runtime_poll_pending")):
+        return false
+    var live := ui.get("runtime_session") as LiveGameRuntimeV2
+    if live == null or live.owner == null:
+        return false
+    if live.owner.saves.has_async_save_pending():
+        var joined: Dictionary = await live.wait_for_pending_save(self)
+        if not bool(joined.get("ok",false)):
+            return false
+    return not live.owner.saves.has_async_save_pending()
 
 func _cleanup() -> void:
     if ui != null and is_instance_valid(ui):

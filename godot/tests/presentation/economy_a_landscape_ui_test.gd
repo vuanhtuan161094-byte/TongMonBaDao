@@ -121,8 +121,18 @@ func _run() -> void:
     await process_frame
     if not await _press("EconomyA_PayWageArrears"):
         return
+    if not await _wait_for_runtime_save():
+        _fail("Main Hall wage-arrears Save barrier did not finish")
+        return
     if state.sect.spirit_stones != 0 or worker.spirit_stones != worker_before+treasury_before or int(economy.unpaid_work_wages(state).get("total",-1)) != 1:
         _fail("Hall debt payment did not transfer actual available Stones")
+        return
+    durable = SaveService.new().load_from_path(SAVE_PATH)
+    var durable_worker: DiscipleState = durable.disciples.get(worker.id) if durable != null else null
+    if durable == null or durable.sect.spirit_stones != 0 or durable_worker == null \
+        or durable_worker.spirit_stones != worker_before+treasury_before \
+        or int(EconomySystem.new().unpaid_work_wages(durable).get("total",-1)) != 1:
+        _fail("Main Hall wage payment did not survive immediate Save reload")
         return
     # Real 1280x720 scene exposes a player-activated SX-V55 gate, not a
     # hidden automatic migration of existing production/Save profiles.
@@ -131,9 +141,16 @@ func _run() -> void:
         return
     if not await _press("SXV55_EnableBulk"):
         return
+    if not await _wait_for_runtime_save():
+        _fail("SX-V55 activation Save barrier did not finish")
+        return
     var bulk := BuildingSystem.new()
     if not bulk.sx_v55_bulk_enabled(state):
         _fail("Hall player button did not activate real Economy-A bulk authority")
+        return
+    durable = SaveService.new().load_from_path(SAVE_PATH)
+    if durable == null or not bulk.sx_v55_bulk_enabled(durable):
+        _fail("SX-V55 activation did not survive immediate Save reload")
         return
     var bulk_button := ui.find_child("SXV55_EnableBulk",true,false) as Button
     if bulk_button == null or not bulk_button.disabled:
@@ -180,7 +197,24 @@ func _press(name: String) -> bool:
         return false
     button.emit_signal("pressed")
     await process_frame
-    return true
+    return await _wait_for_runtime_save()
+
+func _wait_for_runtime_save() -> bool:
+    var started := Time.get_ticks_msec()
+    while ui != null and bool(ui.get("runtime_poll_pending")):
+        if Time.get_ticks_msec()-started > 10000:
+            return false
+        await process_frame
+    if ui == null or bool(ui.get("runtime_poll_pending")):
+        return false
+    var live := ui.get("runtime_session") as LiveGameRuntimeV2
+    if live == null or live.owner == null:
+        return false
+    if live.owner.saves.has_async_save_pending():
+        var joined: Dictionary = await live.wait_for_pending_save(self)
+        if not bool(joined.get("ok",false)):
+            return false
+    return not live.owner.saves.has_async_save_pending()
 
 func _dispose() -> void:
     if ui != null and is_instance_valid(ui):
@@ -190,14 +224,6 @@ func _dispose() -> void:
     for name in [SAVE_PATH,SAVE_PATH+".bak",SAVE_PATH+".tmp"]:
         if FileAccess.file_exists(name):
             DirAccess.remove_absolute(ProjectSettings.globalize_path(name))
-
-func _wait_for_runtime_save() -> bool:
-    var started := Time.get_ticks_msec()
-    while ui != null and bool(ui.get("runtime_poll_pending")):
-        if Time.get_ticks_msec()-started > 10000:
-            return false
-        await process_frame
-    return ui != null and not bool(ui.get("runtime_poll_pending"))
 
 func _fail(message: String) -> void:
     push_error("ECONOMY-A UI FAIL: "+message)

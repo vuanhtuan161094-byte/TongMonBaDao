@@ -4433,13 +4433,17 @@ func _build_v57_paid_producer_control() -> void:
     building_management_container.add_child(button)
 
 func _v57_build_producer_from_ui(kind: StringName) -> void:
+    if not _runtime_ui_write_ready():
+        building_management_feedback = "Save trò chơi chưa sẵn sàng; chưa xây thêm công trình và chưa trừ vật liệu."
+        _refresh_building_operation_content()
+        return
     var request_id := "ui:v57:annex:%s:%d:%d" % [
         str(kind),state.tick,state.building_event_count+1
     ]
     var result := BuildingSystem.new().build_paid_production_annex(state,kind,request_id)
     if bool(result.get("ok",false)):
         building_management_feedback = "Đã xây công trình %s; vật liệu và Linh Thạch đã trừ thật." % str(result.get("building_id",""))
-        _autosave_runtime()
+        building_management_feedback += await _persist_ui_action_feedback()
         _refresh_all()
     else:
         building_management_feedback = "Không xây được: "+str(result.get("reason",""))
@@ -4689,29 +4693,41 @@ func _build_economy_a_hall_controls() -> void:
 func _eco01_start_selected_from_ui(choose: OptionButton) -> void:
     if choose == null or choose.selected < 0 or choose.disabled:
         return
+    if not _runtime_ui_write_ready():
+        building_management_feedback = "Save trò chơi chưa sẵn sàng; Linh Mạch chưa nhận việc."
+        _refresh_building_operation_content()
+        return
     var worker := StringName(str(choose.get_item_metadata(choose.selected)))
     var result := Eco01OriginVein.new().start(state,worker)
     if bool(result.get("ok",false)):
         building_management_feedback = "Linh Mạch đã nhận việc thật · hoàn thành sau 60 phút mô phỏng."
-        _autosave_runtime()
+        building_management_feedback += await _persist_ui_action_feedback()
     else:
         building_management_feedback = "Chưa thể khai thác Linh Mạch: " + str(result.get("reason","không hợp lệ"))
     _refresh_building_operation_content()
 
 func _eco01_cancel_from_ui(worker_id: StringName, job_id: String) -> void:
+    if not _runtime_ui_write_ready():
+        building_management_feedback = "Save trò chơi chưa sẵn sàng; Linh Mạch chưa bị hủy."
+        _refresh_building_operation_content()
+        return
     var result := Eco01OriginVein.new().cancel(state,worker_id,job_id)
     if bool(result.get("ok",false)):
         building_management_feedback = "Đã hủy mẻ Linh Mạch chưa hoàn thành · không sinh Linh Thạch."
-        _autosave_runtime()
+        building_management_feedback += await _persist_ui_action_feedback()
     else:
         building_management_feedback = "Không thể hủy Linh Mạch: " + str(result.get("reason","không hợp lệ"))
     _refresh_building_operation_content()
 
 func _sx_v55_enable_bulk_from_ui() -> void:
+    if not _runtime_ui_write_ready():
+        building_management_feedback = "Save trò chơi chưa sẵn sàng; chưa mở sản xuất theo lô."
+        _refresh_building_operation_content()
+        return
     var result := BuildingSystem.new().sx_v55_enable_bulk(state)
     if bool(result.get("ok",false)):
         building_management_feedback = "Đã bật nguồn thật 60/90/180 phút cho mẻ MỚI; mẻ cũ giữ nguyên. Công thức phổ thông ×1.000."
-        _autosave_runtime()
+        building_management_feedback += await _persist_ui_action_feedback()
         _refresh_all()
     else:
         building_management_feedback = "Chưa thể mở SX-V55: " + str(result.get("reason","không đủ nguồn"))
@@ -4729,12 +4745,16 @@ func _economy_a_enable_from_ui() -> void:
     _refresh_building_operation_content()
 
 func _economy_a_pay_arrears_from_ui() -> void:
+    if not _runtime_ui_write_ready():
+        building_management_feedback = "Save trò chơi chưa sẵn sàng; khoản nợ lương chưa thanh toán."
+        _refresh_building_operation_content()
+        return
     var request_id := "ui:w2:arrears:%d:%d" % [state.tick,state.sect.economy_a_event_count+1]
     var result := EconomySystem.new().pay_work_wage_arrears(state,request_id)
     if bool(result.get("ok",false)):
         var receipt: Dictionary = result.get("receipt",{})
         building_management_feedback = "Đã trả %d LT nợ lương từ quỹ thật." % int(receipt.get("paid",0))
-        _autosave_runtime()
+        building_management_feedback += await _persist_ui_action_feedback()
         _refresh_all()
     else:
         building_management_feedback = "Chưa thể trả nợ lương: " + str(result.get("reason","không đủ quỹ"))
