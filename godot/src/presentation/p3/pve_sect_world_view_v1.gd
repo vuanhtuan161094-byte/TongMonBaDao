@@ -753,14 +753,22 @@ func _draw_overlay(canvas: CanvasItem) -> void:
 	for index in range(topology.get("camp_positions",[]).size()):
 		var center: Vector2 = topology["camp_positions"][index]
 		canvas.draw_circle(_minimap_point(center,inner),2.0,Color("f2d385") if index == camp_index else Color(0.84,0.71,0.46,0.82))
+	var move_goal := _selected_move_goal_feedback()
+	if not move_goal.is_empty():
+		var source_point := _minimap_point(move_goal["source"],inner)
+		var destination_point := _minimap_point(move_goal["destination"],inner)
+		canvas.draw_dashed_line(source_point,destination_point,Color("09110e",0.94),3.0,4.0,true)
+		canvas.draw_dashed_line(source_point,destination_point,Color("f1d488",0.92),1.25,4.0,true)
 	if battle != null:
 		for raw_id in battle.actors:
 			var actor: Dictionary = battle.actors[raw_id]
 			var point := _minimap_point(actor.get("position",Vector2.ZERO),inner)
 			var is_disciple := str(actor.get("side","")) == "disciple"
 			var alive := float(actor.get("hp",0.0)) > 0.0
+			if battle.active and is_disciple and alive and selected_actor_ids.has(str(raw_id)):
+				canvas.draw_circle(point,4.0,Color("09110e",0.96))
+				canvas.draw_arc(point,3.4,0.0,TAU,16,Color("fff0be"),1.0,true)
 			canvas.draw_circle(point,2.0,Color("65ddc6") if is_disciple else Color("ed806b") if alive else Color("888a7e"))
-	var move_goal := _selected_move_goal_feedback()
 	if not move_goal.is_empty():
 		var goal_point := _minimap_point(move_goal["destination"],inner)
 		canvas.draw_circle(goal_point,5.0,Color("09110e",0.96))
