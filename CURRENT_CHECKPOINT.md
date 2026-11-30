@@ -1,10 +1,10 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
-## Latest checkpoint — PvE minimap route and selection — 2026-11-30
+## Latest checkpoint — confirm one-member PvE withdrawal — 2026-11-30
 
-- The minimap now draws the selected live team's dashed route to the persisted destination and rings selected disciples. The target stays visible after camera scroll; terminal maps remain view-only. This extends the P3.2 presentation over existing Combat V2 position/order snapshots without changing command or Save authority.
-- Code commit `6093b8a59ed1a46fec90aac638e31a6732194d28`; Godot 4.7.2 X11/Mesa `pve_p0_ui_player_entry_test.gd` **PASS 124 checks** on the exact code tree. The journey issues a real order through P3.2 → PveP0Commands → SaveService, moves the camera away, verifies the target's offscreen/minimap placement and captures both views. Reviewed 1280×720 X11/Mesa captures: `godot/outputs/onegame_pve_runtime_20261130/pve_move_order_feedback_20261130/01_live_move_goal.png` (SHA-256 `074a708814d015cbe998bc0bc49f1b9a60da6c187e8981d8facadcf4f3443075`) and `02_offscreen_goal_on_minimap.png` (SHA-256 `9216b0f9cc2e1cc6ec52daa5d0e9fc14854b38ef0e103249a49e91b0b658fd7a`). Physical touch/device and owner visual acceptance pending.
-- Remote PR #72 parent is `32912f81d1bdce0059e2fe2ecb463c07b18c1a91`; exact-HEAD Lean CI smoke #46471078900 **SUCCESS**. Push this grouped code/evidence/checkpoint batch as a fast-forward and inspect its one smoke. Lean CI remains one automatic workflow among 175; no stale workflow needs cancellation.
+- “Rút 1 người” now opens a themed confirmation identifying the selected disciple and current battle HP. Cancel leaves both hunters in the live encounter; confirm calls the existing return command and Save barrier, leaving other hunters active. Stale HUD feedback clears when the dialog opens.
+- Code commit `c0106e986d12dce813c049662399b83ae67fac02`; Godot 4.7.2 X11/Mesa `pve_p0_ui_player_entry_test.gd` **PASS 125 checks** on this exact code tree, covering dialog identity, cancel with unchanged party, confirm, one hunter's return, remaining battle, and SaveService. Reviewed 1280×720 X11/Mesa screenshot `godot/outputs/onegame_pve_runtime_20261130/single_hunter_return_confirmation_20261130/01_single_return_confirmation.png` (SHA-256 `ad19f521a48ea6807c7e28bf378d36311146d4ae7b318b1c41ffa20067f81a26`). Physical-device/owner visual approval remains pending.
+- Remote PR #72 parent is `cd669b99441b939f41afdd74d30c766e514fb060`; exact-HEAD Lean CI smoke #46472227229 **SUCCESS**. Push this code/evidence/checkpoint fast-forward and inspect its one smoke. Lean CI remains one automatic workflow among 175; no stale workflow needs cancellation.
 - No Combat V2, SaveService, reward or gate authority changed. V6.3 **OFF**, public PvE **HOLD**. Whole-game completion remains open; continue implementation after this checkpoint.
 
 ## Latest checkpoint — truthful PvE reward summary — 2026-11-30
