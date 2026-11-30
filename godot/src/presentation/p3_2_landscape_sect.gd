@@ -10290,7 +10290,7 @@ func _refresh_multicamp_hunt_panel() -> void:
     p0_withdraw_hunter_button.visible = p0_running
     p0_close_map_button.visible = p0_running
     p0_withdraw_hunter_button.disabled = not p0_running         or b3_pve_world_view.selected_actor_ids.size() != 1
-    b3_hunt_auto_button.visible = not p0_running
+    b3_hunt_auto_button.visible = running and not p0_running
 
     var team_lines: Array[String] = []
     var first_disciple_id := ""

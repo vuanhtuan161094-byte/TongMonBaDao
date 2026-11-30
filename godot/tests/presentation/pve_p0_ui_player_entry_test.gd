@@ -449,6 +449,20 @@ func _run() -> void:
             and return_button.text == "Đóng kết quả",
             "whole-team retreat did not leave its saved result open for player review"):
         return
+    var result_actions_hidden := true
+    var visible_result_actions: Array[String] = []
+    for raw_control in [ui.get("b3_hunt_auto_button"),ui.get("p0_add_hunter_button"),
+            ui.get("p0_withdraw_hunter_button"),ui.get("p0_close_map_button"),
+            view.get("_hunt_auto_button"),view.get("_hunt_hold_button"),
+            view.get("_hunt_group_select_button")]:
+        var result_action := raw_control as Button
+        if result_action == null or result_action.visible:
+            result_actions_hidden = false
+            visible_result_actions.append("missing" if result_action == null else result_action.name)
+    if not _check(result_actions_hidden,
+            "saved result still exposes live hunt commands or group selection: "
+            +str(visible_result_actions)):
+        return
     var whole_team_result_capture := OS.get_environment("TMB_PVE_TEAM_RETURN_RESULT_CAPTURE_PATH")
     if not whole_team_result_capture.is_empty():
         await process_frame
@@ -458,6 +472,24 @@ func _run() -> void:
                 and whole_team_result_frame.save_png(whole_team_result_capture) == OK,
                 "could not capture the saved whole-team retreat result"):
             return
+    var result_selection: Array[String] = view.selected_actor_ids.duplicate()
+    view.selected_actor_ids = [str(first_id)]
+    view._publish_selection()
+    move_order_events.clear()
+    view.move_ordered.connect(move_order_observer)
+    view._focus_minimap(view.minimap_inner_rect().get_center())
+    view.move_ordered.disconnect(move_order_observer)
+    var terminal_policy_events: Array = []
+    var terminal_policy_observer := func(actor_ids: Array,policy: String) -> void:
+        terminal_policy_events.append({"actors":actor_ids,"policy":policy})
+    view.hunt_policy_ordered.connect(terminal_policy_observer)
+    view._emit_hunt_policy("auto")
+    view.hunt_policy_ordered.disconnect(terminal_policy_observer)
+    view.selected_actor_ids = result_selection
+    view._publish_selection()
+    if not _check(move_order_events.is_empty() and terminal_policy_events.is_empty(),
+            "terminal map accepted a movement or hunting-policy command"):
+        return
     var hunt_result_id := str(ui.call("_latest_multicamp_result_id"))
     var hunt_result: Dictionary = state.sect.v2_pve_settlement_receipts.get(hunt_result_id,{})
     if not _check(not hunt_result_id.is_empty()

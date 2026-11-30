@@ -273,7 +273,7 @@ func refresh_hunt_controls() -> void:
 	if _hunt_auto_button == null or _hunt_hold_button == null \
 		or _hunt_group_select_button == null:
 		return
-	var p0 := battle != null and battle.world_mode \
+	var p0 := battle != null and battle.active and battle.world_mode \
 		and PveDistributedWorldV1.enabled(population)
 	var authoritative_listener := hunt_policy_ordered.has_connections()
 	for button in [_hunt_auto_button,_hunt_hold_button]:
@@ -332,7 +332,7 @@ func _publish_selection() -> void:
 func _emit_hunt_policy(policy: String) -> void:
 	if not ["auto","hold"].has(policy) or selected_actor_ids.is_empty() \
 		or not hunt_policy_ordered.has_connections() \
-		or battle == null or not battle.world_mode \
+		or battle == null or not battle.active or not battle.world_mode \
 		or not PveDistributedWorldV1.enabled(population):
 		return
 	var selected: Array[String] = []
@@ -627,7 +627,7 @@ func _select_or_move_map(screen: Vector2,shift: bool) -> void:
 			selected_actor_ids = [nearest]
 		_publish_selection()
 		return
-	if selected_actor_ids.is_empty() or battle == null:
+	if selected_actor_ids.is_empty() or battle == null or not battle.active:
 		return
 	var cell := world.pve_screen_to_cell(screen,size)
 	var nav: Dictionary = battle.world_navigation if battle.world_mode else topology.get("navigation",{})
@@ -653,7 +653,8 @@ func _focus_minimap(screen: Vector2) -> void:
 	# Age-of-Empires-style minimap command: selected hunters GO to the
 	# clicked area. No selected actors means an ordinary camera focus.
 	# Only emit an order; the canonical P3.2 owner validates and persists it.
-	if not selected_actor_ids.is_empty() and battle != null and battle.world_mode:
+	if not selected_actor_ids.is_empty() and battle != null and battle.active \
+		and battle.world_mode:
 		var navigation: Dictionary = battle.world_navigation
 		var walkable := PveOpenWorldTopologyV1._nearest_walkable(
 			navigation,Vector2i(floori(cell.x),floori(cell.y)))
