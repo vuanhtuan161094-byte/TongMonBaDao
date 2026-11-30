@@ -1,5 +1,14 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — LEAN CI V2 and local OneGame capture — 2026-11-30
+
+- Code `ec49cb43` (local pending push to the existing PR #72 branch) audits and manualizes the 173 pre-existing workflows. The repository now has one push-triggered smoke on the deployment branch, one reusable `workflow_call`, and manual dispatch available for all 174 workflow files. Save-integrity, PVE, regression, VFX, screenshot/video, native and final release tests remain intact. Only the smoke cancels an older run; manual acceptance runs keep active work, while visual evidence is grouped by exact SHA. Canonical Pages/Web publishing is manual.
+- Workflow syntax audit: all 174 YAML files parse; event audit reports `push=1`, `workflow_dispatch=174`, `workflow_call=1`, with no other automatic event. The sole smoke is path-filtered to game/workflow changes and performs pinned Godot 4.7.2 strict project scan plus SAFE-02.
+- Local official Godot 4.7.2 smoke **PASS**: strict import/script scan and `safe_02_warehouse_migration_test.gd`. Strict scan reported only the existing nested `project.godot` warning; no script/engine errors.
+- Safely pruned old queued/in-progress runs on the PR branch only. The latest code SHA `df4c7fec` visual/release checks and canonical Web publish were preserved; the branch fell to 32 queued/active runs, all at that latest code SHA. No jobs on other branches were targeted.
+- Recovered a private local Xvfb under `/tmp` without system installation. Exact OneGame scene capture **PASS** at 1280×720, Godot 4.7.2 X11/Mesa llvmpipe: seven actual map/facility PNGs plus a 24 FPS, 169-frame MP4 at `/tmp/tmb-current-gui/onegame-navigation.mp4`. Reviewed the map, Main Hall, Mine, Forest, Field, Warehouse and Alchemy images. This is virtual-display inspection only; not Windows/Android hardware QA or owner visual approval.
+- Continue product work immediately. Game remains incomplete; V6.3 stays OFF and public PvE stays HOLD pending the existing gates/approval.
+
 ## Latest checkpoint — explicit Boss preview gate — 2026-11-30
 
 - Code `df4c7fec` is pushed to the existing PR #72 branch. The Boss selector/action now require the already-saved per-Save skill-preview opt-in. Attempting Boss while it is OFF produces no run and does not set either opt-in flag; ordinary P0 hunting remains available. Starting a Boss no longer silently opts a save into V6.3 preview. The Combat HUD also keeps its “Kỹ năng: Bật/Tắt” label consistent.
