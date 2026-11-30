@@ -1865,16 +1865,18 @@ func _build_pve_party_picker() -> void:
     pve_party_picker_boss_art_frame.position = Vector2(210,62)
     pve_party_picker_boss_art_frame.size = Vector2(118,176)
     pve_party_picker_boss_art_frame.visible = false
+    pve_party_picker_boss_art_frame.clip_contents = true
     pve_party_picker_boss_art_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
     pve_party_picker_boss_art_frame.add_theme_stylebox_override("panel",_style(Color("123032"),Color("8f7849"),1,7))
     boss_brief.add_child(pve_party_picker_boss_art_frame)
     pve_party_picker_boss_art = TextureRect.new()
     pve_party_picker_boss_art.name = "PvePartyPickerBossArt"
+    pve_party_picker_boss_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    pve_party_picker_boss_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    pve_party_picker_boss_art.custom_minimum_size = Vector2.ZERO
     pve_party_picker_boss_art.texture = PVE_THIET_GIAP_BOSS_PORTRAIT
     pve_party_picker_boss_art.position = Vector2(4,4)
     pve_party_picker_boss_art.size = Vector2(110,144)
-    pve_party_picker_boss_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-    pve_party_picker_boss_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
     pve_party_picker_boss_art.tooltip_text = "Minh họa Thiết Giáp Sơn Viên"
     pve_party_picker_boss_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
     pve_party_picker_boss_art_frame.add_child(pve_party_picker_boss_art)
