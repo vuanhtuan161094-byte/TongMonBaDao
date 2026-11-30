@@ -1,5 +1,12 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — show treatment as the disciple's current activity — 2026-11-30
+
+- While a paid clinic reservation is active, the disciple profile now says **Đang điều trị trọng thương** and shows remaining time instead of the stale expedition destination. This keeps the status consistent with the disabled assignment and training controls.
+- Code fa21c6f2e85da87e7778e616e5a42686ab276767; Godot 4.7.2 pve_care03_injury_clinic_ui_test.gd **PASS** through treatment start, job-lock checks and Save reload. Reviewed 1280×720 capture godot/outputs/onegame_pve_runtime_20261130/clinic_reservation_guard_20261130/01_in_treatment_profile.png, SHA-256 fa7ebc9c43922f2b513b4b8152191e9bf37f32d98498554443f224db84c7869b. Injury, HP and treatment timing are unchanged.
+- Parent PR #72 SHA 99913546b5a64d9774432b7e95904e336acbbfed; exact-HEAD smoke #46481926498 **SUCCESS**. Push this profile correction and checkpoint as a fast-forward; inspect the single new smoke.
+- V6.3 **OFF**, public PvE **HOLD**. Continue product work; no overall completion claim.
+
 ## Latest checkpoint — keep clinic patients out of assignment UI — 2026-11-30
 
 - The deep disciple profile also disables **Điều phối đệ tử** while that member's paid Injury appointment is active, with remaining treatment time in its tooltip. Read-only map locate and school/skill navigation remain available.

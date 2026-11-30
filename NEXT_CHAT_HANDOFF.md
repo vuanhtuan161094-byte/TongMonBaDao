@@ -1,3 +1,10 @@
+## ACTIVE CHECKPOINT — show treatment as the disciple's current activity — 2026-11-30
+
+- Code fa21c6f2e85da87e7778e616e5a42686ab276767 shows **Đang điều trị trọng thương · còn N phút** in the disciple profile instead of the stale expedition destination. This matches the disabled assignment/training controls without changing treatment state.
+- Godot 4.7.2 pve_care03_injury_clinic_ui_test.gd **PASS**. Reviewed 1280×720 image godot/outputs/onegame_pve_runtime_20261130/clinic_reservation_guard_20261130/01_in_treatment_profile.png, SHA-256 fa7ebc9c43922f2b513b4b8152191e9bf37f32d98498554443f224db84c7869b. Virtual X11/Mesa only.
+- Parent remote SHA 99913546b5a64d9774432b7e95904e336acbbfed, exact-HEAD smoke #46481926498 **SUCCESS**. Verify HEAD; push the correction and checkpoint, then inspect the single smoke.
+- Keep V6.3 **OFF** and public PvE **HOLD**. Continue the full product mission.
+
 ## ACTIVE CHECKPOINT — keep clinic patients out of assignment UI — 2026-11-30
 
 - Code 8679172ea690aecc15e039aab6036b8972e49eb9 disables the deep-profile **Điều phối đệ tử** shortcut while that member's paid treatment is active. Tooltip shows the remaining clinic time; read-only map and skill navigation remain available.
