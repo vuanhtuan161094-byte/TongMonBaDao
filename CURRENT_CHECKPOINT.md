@@ -1,5 +1,12 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — durable disciple, skill and training actions — 2026-11-30
+
+- Code `b5aa5612e3ff94d894aa797cf10654836105fcc7` is pushed fast-forward to PR #72. Real disciple UI mutations now guard the live runtime and await the existing Save barrier: quick assign/withdraw/cancel, worksite/group and work orders, Body Training slot reservation/release, Chuyên Tu, manual progression/Body gate/breakthrough/material buy, school branch and skill learning/equipment, inventory/equipment changes, and injury treatment. Transaction authority and gate rules are unchanged; no SaveService or Combat V2 code changed.
+- Exact-tree official Godot 4.7.2 tests **PASS**: `dv2_03_p3_body_training_building_ui_test.gd` (assignment/release and paid minute cold reload), `dv2_03_f4_body_gate_player_command_test.gd` (receipt, cold reload and replay block), `dv2_03_p3_v2_disciple_profile_test.gd` (Body/Chuyên Tu Save reload), `p3_2_disciple_ui_test.gd` (legacy Huyết Mạch/Thể Chất Save reload), and `aschar_game_school_selection_test.gd` (branch and learned skill Save reload, 24 candidate art identities / 36 branches). `git diff --check` passes.
+- The HS-09 end-to-end runner `tri_facility_recruited_hs09_flow_test.gd` did not complete under local `--headless`; after 4 minutes it remained waiting for rendered frames. I terminated that test process. This is not PASS, screenshot evidence, or owner visual acceptance. Existing Xvfb is unavailable locally; use the dedicated native/ART-05 runner for visuals.
+- Continue with an equipment purchase/equip cold-reload check and complete journey coverage, then resume remaining player-facing systems/art/export. Preserve unrelated dirty files. V6.3 remains OFF and PvE remains HOLD.
+
 ## Latest checkpoint — durable paid production and wage actions — 2026-11-30
 
 - Code `90958273e189f99cd20a9e40ce54dfa9477bbb4f` is pushed fast-forward to PR #72. Building paid production annexes, starting/canceling Origin Vein work, enabling SX-V55 for new batches, and paying wage arrears now require a writable runtime and wait for the shared Save barrier after success. No costs, yields, wage receipts or gate policy changed.
