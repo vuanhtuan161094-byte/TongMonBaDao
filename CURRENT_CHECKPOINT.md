@@ -1,10 +1,17 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## Latest checkpoint — Lean CI audit and P2 contact sequence — 2026-11-30
+
+- Re-audited all 175 `.github/workflows` files with `python3 tools/qa/check_lean_workflow_triggers.py`: **PASS**, exactly one automatic workflow (`ci-smoke.yml`), all 175 dispatchable/reusable. `gh run list` shows the latest smoke #46402019854 on `e77819dd` **SUCCESS** and zero queued/in-progress runs on PR #72, so no cancellation was appropriate. No other branch or acceptance evidence was touched. The existing Agent Skill and PLAYBOOK already enforce LEAN CI V2 and continuous batch execution.
+- Capture runner code `f6934706b65af12dffcbed37115bb7318469a746` records 24 consecutive Godot viewport frames for a receipt-matched positive P2 contact. Exact-SHA Godot 4.7.2 New Game evidence is in `outputs/onegame_pve_runtime_20261130/p2_release_contact_sequence_f6934706/`: six real disciples, saved Hỏa Cầu, one cast receipt, one matched contact cue, 160 positive hit receipts (73 hunter), no forced damage or gates. Contact sheet and video are derived from those real viewport frames; the MP4 is fixed-rate encoded at 24fps and does not establish in-game/physical playback FPS.
+- Self-review shows the orange Hỏa Cầu contact is not distinct/readable enough in the 1280×720 combat crowd. Mark **ART_REWORK_REQUIRED / OWNER_VISUAL_PENDING**; renderer receipt linkage is technically observed, not an art pass. Windows/Android physical QA remains pending; public PvE remains HOLD. The 24-frame review also confirms the issue. No Combat V2, targeting, damage, SaveService, rewards, or gate authority changed.
+- Verify live PR #72 is still `e77819dd7c4a8bd59e295e32f88ddbd37e9aadc2`, push the queued capture-runner + exact-SHA evidence/checkpoint batch once, then inspect its single smoke. Continue into the next unfinished gameplay/art slice immediately; whole-game completion remains open.
+
 ## Latest checkpoint — receipt-bound P2 VFX phases — 2026-11-30
 
-- Code `b216b13a6353098b180fbc04bfd2f2c981adfb65` fixes the existing P2 renderer: a real `skill_release` now begins the launch/travel sprite, and only a matched positive `skill_hit` / `v63_skill_hit` receipt shows contact. Cues fade/expire without inventing damage. The capture runner now reports cast and contact cue matches separately. No Combat V2, targeting, damage, SaveService, reward, or gate authority changed.
-- Godot 4.7.2 X11/Mesa New Game capture at exact SHA `b216b13a` **PASS** in `outputs/onegame_pve_runtime_20261130/p2_release_contact_b216b13a/`: six real disciples, saved Hỏa Cầu, one cast receipt plus one matching live contact cue, 155 positive hit receipts (71 hunter), no forced damage/gates. The capture includes native 1280×720 entry/cast/hit frames. Technical cue contract passes; **OWNER_VISUAL_PENDING** because this still needs owner art review and physical Windows/Android QA. Public PvE remains HOLD.
-- Prior smoke #46400160274 on `29d916b1` **SUCCESS**; verify PR remote HEAD remains `29d916b1`, push code/evidence once, then inspect the single resulting smoke. Continue product work after this checkpoint.
+- Code `b216b13a6353098b180fbc04bfd2f2c981adfb65` fixes the existing P2 renderer: a real `skill_release` now begins the launch/travel sprite, and only a matched positive `skill_hit` / `v63_skill_hit` receipt shows contact. Cues fade/expire without inventing damage. The capture runner reports cast and contact cue matches separately. No Combat V2, targeting, damage, SaveService, reward, or gate authority changed.
+- Godot 4.7.2 X11/Mesa New Game capture at exact SHA `b216b13a` in `outputs/onegame_pve_runtime_20261130/p2_release_contact_b216b13a/`: six real disciples, saved Hỏa Cầu, one cast receipt plus one matching live contact cue, no forced damage/gates. The cue contract is technical only; later review found the effect not distinct enough. Public PvE remains HOLD.
+- Smoke #46402019854 on `e77819dd` **SUCCESS**. Continue product work; do not stop at this checkpoint.
 
 ## Latest checkpoint — Android PvE touch controls — 2026-11-30
 
