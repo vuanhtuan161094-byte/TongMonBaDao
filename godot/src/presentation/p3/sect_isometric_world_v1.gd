@@ -1148,7 +1148,7 @@ func set_pve_camera(center_cell: Vector2, requested_zoom: float = 0.55) -> void:
     if camera == null:
         return
     camera.position = project(center_cell)
-    camera.zoom = Vector2.ONE*clampf(requested_zoom,0.25,1.35)
+    camera.zoom = Vector2.ONE*clampf(requested_zoom,0.25,1.65)
     _update_chunks()
 
 func pve_screen_to_cell(screen_point: Vector2, viewport_size: Vector2) -> Vector2:
@@ -1525,9 +1525,12 @@ func _pve_ground_tone(cell: Vector2i) -> Color:
     var variation := clampf(0.50+0.27*sin(x*0.19+sin(y*0.14)*1.6)+0.18*cos(y*0.27+x*0.08),0.0,1.0)
     var tone := Color(0.79,0.87,0.73).lerp(Color(1.0,0.98,0.85),variation)
     if is_pve_open_field():
-        # Broad soft dry-earth clearings, no roads/props or tile diamonds.
-        var clearing := smoothstep(0.48,0.95,0.5+0.5*sin(x*0.105+y*0.065)*cos(y*0.12-x*0.031))
-        return tone.lerp(Color(1.0,0.91,0.74),clearing*0.48)
+        # Ground-only material variation. No new colliders, trees, roads or
+        # props; low-frequency meadow and dry-earth patches retain readability.
+        var patch := 0.50+0.24*sin(x*0.21+y*0.09)+0.17*cos(y*0.25-x*0.10)
+        var grass := Color(0.65,0.82,0.57).lerp(Color(1.0,0.99,0.85),clampf(patch,0.0,1.0))
+        var clearing := smoothstep(0.38,0.82,0.5+0.5*sin(x*0.105+y*0.065)*cos(y*0.12-x*0.031))
+        return grass.lerp(Color(1.0,0.88,0.64),clearing*0.68)
     var path_weight := 0.0
     var blocked_weight := 0.0
     for dy in range(-1,2):
@@ -2421,13 +2424,13 @@ func _draw_pve_damage_feedback() -> void:
             continue
         var critical := bool(item["critical"])
         var pop := sin(clampf(elapsed/0.18,0.0,1.0)*PI)*0.24 if critical else sin(clampf(elapsed/0.13,0.0,1.0)*PI)*0.10
-        var font_size := roundi((27.0 if critical else 20.0)*(1.0+pop))
+        var font_size := roundi((30.0 if critical else 23.0)*(1.0+pop))
         var label := str(item["label"])
         var width := font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x
         var lane := int(item["lane"])
         var side := -1.0 if lane%2 == 1 else 1.0
         var lane_x := side*ceilf(float(lane)/2.0)*23.0 if lane > 0 else 0.0
-        var rise := 63.0+age*55.0+floorf(float(lane)/3.0)*17.0
+        var rise := maxf(63.0,48.0*zoom)+age*55.0+floorf(float(lane)/3.0)*19.0
         var at := foot*zoom+Vector2(lane_x+side*age*10.0-width*0.5,-rise)
         var color: Color = item["color"]
         color.a = opacity

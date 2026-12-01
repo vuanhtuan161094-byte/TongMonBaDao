@@ -7,7 +7,7 @@ signal hunt_policy_ordered(actor_ids: Array, policy: String)
 
 const MINIMAP_MARGIN := 10.0
 const MIN_ZOOM := 0.28
-const MAX_ZOOM := 1.35
+const MAX_ZOOM := 1.65
 
 class InputOverlay:
 	extends Control
@@ -481,7 +481,7 @@ func prepare_world(saved_navigation: Dictionary = {}) -> Dictionary:
 	if not world.pve_camera_initialized:
 		var camps: Array = topology.get("camp_positions",[])
 		if not camps.is_empty():
-			world.set_pve_camera(camps[0],1.0)
+			world.set_pve_camera(camps[0],1.15)
 	_overlay.queue_redraw()
 	return {"ok":true,"topology":topology,"source_map":str(topology.get("source_map",""))}
 

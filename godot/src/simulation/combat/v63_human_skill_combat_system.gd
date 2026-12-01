@@ -796,7 +796,7 @@ static func _lineage_enemy_target(battle: MapBattleV2, actor: Dictionary, skill:
                 return {}
             if str(skill.get("shape","")) == "circle":
                 return _best_circle_target(battle,actor,skill,valid,false)
-            return _best_line_target(actor,skill,valid)
+            return _best_line_target(actor,skill,valid,battle)
         return fallback
     var branch := str(skill.get("branch",""))
     var lineage := str(skill.get("lineage",""))
@@ -815,7 +815,7 @@ static func _lineage_enemy_target(battle: MapBattleV2, actor: Dictionary, skill:
             return _best_near_carry_enemy(battle,actor,candidates)
         "loi_phu":
             if lineage == "a" and str(skill.get("shape","")) == "line":
-                return _best_line_target(actor,skill,candidates)
+                return _best_line_target(actor,skill,candidates,battle)
             if lineage == "b":
                 return _best_owner_marked_enemy(actor,candidates,battle.now)
         "hoa_phu":
@@ -832,10 +832,10 @@ static func _lineage_enemy_target(battle: MapBattleV2, actor: Dictionary, skill:
                 return _best_owner_marked_enemy(actor,candidates,battle.now)
     return fallback if not fallback.is_empty() else candidates[0]
 
-static func _valid_enemy_targets(battle: MapBattleV2, actor: Dictionary, skill: Dictionary) -> Array[Dictionary]:
+static func _valid_enemy_targets(battle: MapBattleV2, actor: Dictionary, skill: Dictionary, range_override: float = -1.0) -> Array[Dictionary]:
     var result: Array[Dictionary] = []
     var origin: Vector2 = actor.get("position",Vector2.ZERO)
-    var range_limit := maxf(0.0,float(skill.get("range",0.0)))
+    var range_limit := range_override if range_override >= 0.0 else maxf(0.0,float(skill.get("range",0.0)))
     var ids: Array = battle.actors.keys()
     ids.sort()
     for raw_id in ids:
@@ -854,10 +854,16 @@ static func _best_circle_target(battle: MapBattleV2, actor: Dictionary, skill: D
     var owner_id := str(actor.get("id",""))
     var radius := maxf(0.0,float(skill.get("radius",0.0)))
     var limit := mini(int(skill.get("target_limit",1)),MAX_TARGETS)
+    # Legal cast centres are constrained by cast range; victims are not.
+    # In an open world, include enemies inside the actual impact radius
+    # beyond that range, just as _cast_targets does at release.
+    var victims := candidates
+    if battle.world_mode:
+        victims = _valid_enemy_targets(battle,actor,skill,maxf(0.0,float(skill.get("range",0.0)))+radius)
     for center in candidates:
         var center_position: Vector2 = center.get("position",Vector2.ZERO)
         var count := 0
-        for target in candidates:
+        for target in victims:
             if (target.get("position",Vector2.ZERO) as Vector2).distance_to(center_position) > radius:
                 continue
             if unmarked_only and _has_live_owner_mark(target,owner_id,battle.now):
@@ -871,7 +877,7 @@ static func _best_circle_target(battle: MapBattleV2, actor: Dictionary, skill: D
             best_count = count
     return best
 
-static func _best_line_target(actor: Dictionary, skill: Dictionary, candidates: Array[Dictionary]) -> Dictionary:
+static func _best_line_target(actor: Dictionary, skill: Dictionary, candidates: Array[Dictionary], battle: MapBattleV2 = null) -> Dictionary:
     var best: Dictionary = {}
     var best_count := -1
     var origin: Vector2 = actor.get("position",Vector2.ZERO)
@@ -880,12 +886,16 @@ static func _best_line_target(actor: Dictionary, skill: Dictionary, candidates: 
     if length <= 0.0 or str(skill.get("id","")) in BOW_LINE_RANGE_SKILL_IDS or (str(skill.get("branch","")) == "loi_phu" and _is_p1_lineage_skill(skill)):
         length = maxf(length,float(skill.get("range",length)))
     var limit := mini(int(skill.get("target_limit",1)),MAX_TARGETS)
+    # Aim at a legal in-range enemy, but score the full authored line.
+    var victims := candidates
+    if battle != null and battle.world_mode:
+        victims = _valid_enemy_targets(battle,actor,skill,Vector2(length,0.85).length())
     for endpoint in candidates:
         var direction := ((endpoint.get("position",Vector2.ZERO) as Vector2)-origin).normalized()
         if direction.length_squared() <= 0.000001:
             continue
         var count := 0
-        for candidate in candidates:
+        for candidate in victims:
             var offset: Vector2 = candidate.get("position",Vector2.ZERO)-origin
             var along := offset.dot(direction)
             if along >= 0.0 and along <= length and absf(offset.cross(direction)) <= 0.85:

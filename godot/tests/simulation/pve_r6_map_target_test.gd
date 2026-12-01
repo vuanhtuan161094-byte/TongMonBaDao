@@ -61,5 +61,26 @@ func _run() -> void:
     selected = V63HumanSkillCombatSystem._cast_targets(b,caster,circle,"damage")
     if not _check(selected.size() == 1 and str(selected[0]["id"]) == "z_near","circle prioritizes nearest actual centre"):
         return
-    print("PVE R6 MAP/TARGET PASS checks=%d slots=300" % checks)
+    # R7: the legal aim target is not the same as the full damage footprint.
+    b.actors = {
+        "caster":caster,
+        "near":_actor("near","monster",Vector2(4,5)),
+        "edge":_actor("edge","monster",Vector2(7,4)),
+        "outer_1":_actor("outer_1","monster",Vector2(8,4)),
+        "outer_2":_actor("outer_2","monster",Vector2(8.5,4)),
+        "dead":_actor("dead","monster",Vector2(4,5.2)),
+        "friend":_actor("friend","disciple",Vector2(4,5.1),"party_a")}
+    b.actors["dead"]["hp"] = 0.0
+    var circle_skill := {"shape":"circle","range":3.0,"radius":1.6,"target_limit":3}
+    var candidates := V63HumanSkillCombatSystem._valid_enemy_targets(b,caster,circle_skill)
+    if not _check(candidates.size() == 2,"only in-range living enemy aim targets"):
+        return
+    var aim := V63HumanSkillCombatSystem._best_circle_target(b,caster,circle_skill,candidates,false)
+    if not _check(str(aim.get("id","")) == "edge","AoE AI counts victims beyond cast range"):
+        return
+    var line_skill := {"shape":"line","range":3.0,"radius":5.0,"target_limit":3}
+    aim = V63HumanSkillCombatSystem._best_line_target(caster,line_skill,candidates,b)
+    if not _check(str(aim.get("id","")) == "edge","line AI scores full authored length"):
+        return
+    print("PVE R6/R7 MAP/TARGET PASS checks=%d slots=300" % checks)
     quit(0)
