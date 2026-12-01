@@ -125,7 +125,7 @@ func render_cues(positions: Dictionary,projection: Callable) -> Array[Dictionary
             q = age/0.35 if phase == 2 else (age-0.35)/0.35
             at = destination
             angle = 0.0
-            extent = 94.0
+            extent = 86.0
         elif bool(cue["released"]):
             var flight_age := _clock-float(cue["released_at"])
             if flight_age >= 0.18:

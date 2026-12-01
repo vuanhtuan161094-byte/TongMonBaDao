@@ -285,11 +285,8 @@ func _run() -> void:
         if spell_renderer != null:
             p2_vfx_renderer_present = true
             p2_vfx_encounter = str(spell_renderer.get("_encounter"))
-        var actor: Dictionary = battle.actors.get(str(ids[0]),{})
-        if not actor.is_empty():
-            view.camera_center = actor.get("position",view.camera_center)
-            view._clamp_camera()
         ui.call("_refresh_multicamp_hunt_panel")
+        view.focus_living_hunters(0.70)
         battle = view.battle if view.battle != null else session.battle
         view.camera_zoom = PveSectWorldViewV1.MAX_ZOOM
         view._clamp_camera()
@@ -365,7 +362,7 @@ func _run() -> void:
         # receipts. Never invent hits or keep a defeated battle advancing.
         if battle._count_alive("disciple") <= 0:
             break
-        if elapsed_ticks >= 15 and hunter_hits.size() >= 4:
+        if elapsed_ticks >= 30 and hunter_hits.size() >= 4:
             break
     var final_frame := await _capture("04_live_world_end.png")
     var report := {

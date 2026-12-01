@@ -1,5 +1,10 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## ACTIVE CHECKPOINT — R4 KIẾM THẾ visual direction — 2026-12-01
+
+Owner approved Kiếm Thế-style PvE, individual floating hit numbers (gold normal, orange critical, red incoming, green heal; bounce/rise/fade). Candidate: per-receipt number renderer with screen-stable bold italic typography and actual contact frame; calmer regraded terrain master, remove non-bridge diamond overlays, moving water/shallow and deep bands, grounded/tinted wolf cels, corpse fade/expiry, compact real P2/V6.3 skill cooldown strip and optional nearby-squad camera. Capture target 30 simulated seconds; R3 spacing logic retained. No new authored monster master (Trúc Thử remains proxy). No changes to combat formulas, saved navigation, save schema, feature gates or export. Receipt-to-frame precision beyond snapshot refresh remains unproven. R4 runtime and visual acceptance pending; no merge. R3 run #46562287781 succeeded.
+
+
 ## ACTIVE CHECKPOINT — PvE R3 combat readability — 2026-12-01
 
 R2 actual video #46559893932 SUCCESS; downloaded and reviewed entry/positive-hit frames. 15 simulated seconds: 65 disciple hits / 1178 damage; 34 monster hits / 376.219 damage, max monster hit 13.697. Identified missing monster sprites (orange diamonds), oversized humanoid monster proxy, oversized Hỏa Cầu and HUD. R3 adds deterministic local monster avoidance and flank separation, real same-cell distance, safer respawn separation; preserves attack/HP/loot formulas, navigation and save schema. Reuses existing Source VL 8-direction wolf sprites for wolves; Trúc Thử is explicitly a smaller temporary wolf proxy pending authentic rat art. Adds receipt-bound hit reactions and compact action cues, smaller P2 spell VFX, larger disciple scale, compact collapsible HUD. Capture records monster-pair spacing; candidate pending runtime. No new export or merge; V6.3 OFF, PvE HOLD.

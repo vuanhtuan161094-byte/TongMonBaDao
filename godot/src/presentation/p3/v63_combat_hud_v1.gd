@@ -32,7 +32,7 @@ var _detail_button: Button
 var _archive_button: Button
 
 func _ready() -> void:
-    add_theme_stylebox_override("panel", _panel_style(Color(0.06,0.10,0.075,0.88), Color("bda66e")))
+    add_theme_stylebox_override("panel", _panel_style(Color(0.075,0.085,0.060,0.80), Color("bca36b")))
     var column := VBoxContainer.new()
     column.name = "CombatHudColumn"
     column.add_theme_constant_override("separation", 3)
@@ -101,7 +101,7 @@ func _ready() -> void:
     for i in range(5):
         var slot := PanelContainer.new()
         slot.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        slot.custom_minimum_size = Vector2(0,38)
+        slot.custom_minimum_size = Vector2(0,30)
         var skin := UI.primary_button_skin(Color.WHITE,"ivory")
         skin.set_content_margin(SIDE_LEFT,6)
         skin.set_content_margin(SIDE_RIGHT,6)
@@ -163,7 +163,6 @@ func _apply_compact_visibility() -> void:
     _vfx.visible = expanded
     if not expanded:
         _skills.hide()
-        _skill_strip.hide()
     if _compact_live:
         # Reset only height after container visibility changes; keep readable width.
         size = Vector2(246,1)
@@ -352,18 +351,22 @@ func _render_skills() -> void:
     if state != null and state.disciples.has(StringName(selected_actor_id)):
         display_name = state.disciples[StringName(selected_actor_id)].display_name
     var lines: Array[String] = ["Kỹ năng · %s" % display_name]
-    for raw_id in p2_loadout.slice(0, 2):
+    var slot_index := 0
+    for raw_id in p2_loadout.slice(0, 5):
         var p2_id := str(raw_id)
         var p2_definition: Dictionary = CombatSkillSystem.SKILLS.get(p2_id,{})
         if p2_definition.is_empty():
             continue
         var p2_ready := float(actor.get("skill_ready",{}).get(p2_id,0.0))
         var p2_status := "hồi %.1fs" % maxf(0.0,p2_ready-battle.now) if p2_ready > battle.now else "sẵn sàng"
-        lines.append("Tự thi triển · %s · %s" % [str(p2_definition.get("name",p2_id)),p2_status])
-    if p2_loadout.size() > 2:
-        lines.append("+ %d kỹ năng P2" % (p2_loadout.size()-2))
-    var slot_index := 0
-    for raw_id in loadout.slice(0, 5):
+        var p2_name := str(p2_definition.get("name",p2_id))
+        lines.append("Tự thi triển · %s · %s" % [p2_name,p2_status])
+        var info := _skill_slots[slot_index]
+        info.text = p2_name+"\n"+p2_status
+        info.tooltip_text = "Tự thi triển · "+p2_name+" · "+p2_status
+        info.get_parent().show()
+        slot_index += 1
+    for raw_id in loadout.slice(0, maxi(0,5-slot_index)):
         var skill_id := str(raw_id)
         var definition := V63HumanSkillCombatSystem.skill_definition(skill_id)
         var name := str(definition.get("name_vi", definition.get("display_name", skill_id)))

@@ -53,6 +53,8 @@ var _zoom_out_button: Button
 var _hunt_auto_button: Button
 var _hunt_hold_button: Button
 var _hunt_group_select_button: Button
+var _follow_button: Button
+var follow_squad := false
 var performance_logging_enabled := false
 var performance_vfx_draw_count := 0
 var performance_vfx_draw_usec_total := 0
@@ -144,6 +146,8 @@ func _notification(what: int) -> void:
 func _process(_delta: float) -> void:
 	if world == null:
 		return
+	if follow_squad and battle != null and battle.active and is_visible_in_tree():
+		focus_living_hunters(clampf(_delta*4.0,0.0,1.0))
 	if world.pve_jx_sword_vfx.active_count() > 0:
 		_queue_overlay_redraw()
 	if world.pve_v9_p2_spell_vfx.active_count() > 0:
@@ -252,8 +256,9 @@ func _create_hunt_controls() -> void:
 	_hunt_group_select_button = _make_zoom_button(
 		"PveP0HuntGroupSelect","☷ Nhóm: Tắt",
 		"Bật để chạm chọn nhiều đệ tử; tắt để chạm chọn một người. Chạm đất để ra lệnh cho nhóm.")
-	for entry in [[_hunt_auto_button,404.0],[_hunt_hold_button,450.0],
-		[_hunt_group_select_button,496.0]]:
+	_follow_button = _make_zoom_button("PveFollowSquad","Theo đội: Tắt","Theo nhóm đang săn gần đệ tử được chọn. Kéo bản đồ để ngừng theo.")
+	for entry in [[_hunt_auto_button,386.0],[_hunt_hold_button,430.0],
+		[_hunt_group_select_button,474.0],[_follow_button,518.0]]:
 		var button: Button = entry[0]
 		button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 		button.offset_left = -132.0
@@ -266,6 +271,7 @@ func _create_hunt_controls() -> void:
 	_hunt_auto_button.pressed.connect(func(): _emit_hunt_policy("auto"))
 	_hunt_hold_button.pressed.connect(func(): _emit_hunt_policy("hold"))
 	_hunt_group_select_button.pressed.connect(_toggle_touch_group_select)
+	_follow_button.pressed.connect(_toggle_follow_squad)
 	_apply_touch_group_select_style()
 	refresh_hunt_controls()
 
@@ -284,6 +290,9 @@ func refresh_hunt_controls() -> void:
 			button.tooltip_text = "Chọn đệ tử còn sống trên bản đồ trước khi giao lệnh." if selected_actor_ids.is_empty() else ("%d đệ tử đang được chọn · %s" % [selected_actor_ids.size(),"Tự săn quanh vị trí" if button == _hunt_auto_button else "Giữ vị trí, đánh trong tầm"])
 	_hunt_group_select_button.visible = p0 and authoritative_listener
 	_hunt_group_select_button.disabled = not p0 or not authoritative_listener
+	if _follow_button != null:
+		_follow_button.visible = p0
+		_follow_button.text = "Theo đội: Bật" if follow_squad else "Theo đội: Tắt"
 	_hunt_group_select_button.add_theme_font_size_override("font_size",13)
 	var selection_summary := "Nhóm" if selected_actor_ids.is_empty() else "%d chọn" % selected_actor_ids.size()
 	_hunt_group_select_button.text = "☷ %s · %s" % [selection_summary,
@@ -292,6 +301,45 @@ func refresh_hunt_controls() -> void:
 		"Đang chọn %d đệ tử; chạm người trên bản đồ để thêm/bỏ, chạm đất để ra lệnh cho nhóm." % selected_actor_ids.size()
 		if touch_group_select_enabled else
 		("Đang chọn %d đệ tử. Chạm để chọn một người; bật chế độ nhóm để thêm/bỏ nhiều người." % selected_actor_ids.size()))
+
+func _toggle_follow_squad() -> void:
+	follow_squad = not follow_squad
+	refresh_hunt_controls()
+	if follow_squad:
+		focus_living_hunters()
+
+func focus_living_hunters(weight: float = 1.0) -> void:
+	if battle == null or world == null or world.camera == null:
+		return
+	var points: Array[Vector2] = []
+	var anchor := camera_center
+	for raw_id in selected_actor_ids:
+		var actor: Dictionary = battle.actors.get(str(raw_id),{})
+		if float(actor.get("hp",0.0)) > 0.0:
+			anchor = world.pve_render_positions.get(str(raw_id),actor.get("position",anchor))
+			break
+	for raw_id in battle.actors:
+		var actor: Dictionary = battle.actors[raw_id]
+		if str(actor.get("side","")) != "disciple" or float(actor.get("hp",0.0)) <= 0.0:
+			continue
+		var point: Vector2 = world.pve_render_positions.get(str(raw_id),actor.get("position",Vector2.ZERO))
+		if point.distance_to(anchor) <= 12.0:
+			points.append(point)
+	if points.is_empty():
+		return
+	var low := points[0]
+	var high := points[0]
+	for point in points:
+		low = low.min(point)
+		high = high.max(point)
+	var goal := (low+high)*0.5
+	if camera_center.distance_to(goal) > 0.05:
+		camera_center = camera_center.lerp(goal,weight)
+
+func _stop_follow_squad() -> void:
+	if follow_squad:
+		follow_squad = false
+		refresh_hunt_controls()
 
 func _apply_touch_group_select_style() -> void:
 	if _hunt_group_select_button == null:
@@ -450,6 +498,7 @@ func show_authority_snapshot(snapshot: MapBattleV2, world_population: Dictionary
 	var next_encounter_id := snapshot.encounter_id if snapshot != null else ""
 	if next_encounter_id != _selection_encounter_id:
 		_selection_encounter_id = next_encounter_id
+		follow_squad = false
 		touch_group_select_enabled = false
 		_apply_touch_group_select_style()
 	population = world_population.duplicate(false)
@@ -522,6 +571,7 @@ func _handle_pointer_event(event: InputEvent) -> void:
 		_drag_distance += motion.relative.length()
 		if _left_dragging and _drag_distance < 6.0:
 			return
+		_stop_follow_squad()
 		world.camera.position -= motion.relative/maxf(world.camera.zoom.x,0.001)
 		_clamp_camera()
 		_drag_position = motion.position
@@ -601,6 +651,7 @@ func _handle_pointer_event(event: InputEvent) -> void:
 		_screen_touch_drag_distance += drag.relative.length()
 		if _screen_touch_drag_distance < 6.0:
 			return
+		_stop_follow_squad()
 		world.camera.position -= drag.relative/maxf(world.camera.zoom.x,0.001)
 		_clamp_camera()
 

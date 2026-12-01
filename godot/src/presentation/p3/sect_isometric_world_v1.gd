@@ -304,8 +304,11 @@ var pve_actor_actions: Dictionary = {}
 var pve_actor_facings: Dictionary = {}
 # Presentation only: consume the same fresh receipt stream as the existing VFX.
 var pve_damage_feedback: Array[Dictionary] = []
-const PVE_FEEDBACK_LIMIT := 48
-const PVE_FEEDBACK_LIFETIME := 0.85
+const PVE_FEEDBACK_LIMIT := 96
+const PVE_FEEDBACK_LIFETIME := 0.95
+const PVE_CORPSE_SECONDS := 1.15
+var pve_ground_texture: Texture2D
+var pve_damage_font: Font
 const PVE_BASIC_CONTACT := preload("res://art/pve_v7/basic_contact_6cel.svg")
 const PVE_BASIC_CONTACT_SECONDS := 0.24
 # Contact atlas cels are 128px; at 28 projected pixels they read as a short
@@ -398,6 +401,12 @@ func configure_pve_landscape() -> void:
 
 func _seed_pve_landscape() -> void:
     lab_geometry = SectIsoMapModelV1.new(GRID,PVE_SPAWN_CELL)
+    _prepare_pve_ground_art()
+    var number_font := FontVariation.new()
+    number_font.base_font = ThemeDB.fallback_font
+    number_font.variation_embolden = 0.9
+    number_font.variation_transform = Transform2D(Vector2(1,0),Vector2(-0.12,1),Vector2.ZERO)
+    pve_damage_font = number_font
     pve_obstacle_cells = _pve_obstacles()
     pve_navigation = pve_navigation_grid()
     var navigation := _pve_astar()
@@ -414,6 +423,25 @@ func _seed_pve_landscape() -> void:
     preview_roads = pve_path_cells.duplicate(true)
     pve_mini_texture = _pve_minimap_texture(pve_navigation,pve_path_cells)
     lab_routes_ready = true
+
+# Keep the original master unchanged; regrade the live landscape once.
+func _prepare_pve_ground_art() -> void:
+    var source := R2_GROUND.get_image()
+    if source == null or source.is_empty():
+        pve_ground_texture = R2_GROUND
+        return
+    if source.is_compressed() and source.decompress() != OK:
+        pve_ground_texture = R2_GROUND
+        return
+    source.convert(Image.FORMAT_RGBA8)
+    source.resize(512,512,Image.INTERPOLATE_LANCZOS)
+    source.adjust_bcs(1.02,0.48,0.58)
+    for y in range(source.get_height()):
+        for x in range(source.get_width()):
+            var c := source.get_pixel(x,y)
+            var earth := Color(0.54,0.58,0.38).lerp(Color(0.77,0.75,0.55),c.get_luminance())
+            source.set_pixel(x,y,c.lerp(earth,0.64))
+    pve_ground_texture = ImageTexture.create_from_image(source)
 
 static func pve_stream_center_x(y: float) -> float:
     return 97.0+sin(y*0.052)*17.0+sin(y*0.117)*5.0
@@ -817,8 +845,7 @@ func _terrain_texture_key(cell: Vector2i) -> String:
     if pve_landscape:
         if pve_bridge_at(cell):
             return "env01_assets/terrain/stone_variant.png"
-        if pve_obstacle_cells.has(cell) and absf(float(cell.x)-pve_stream_center_x(float(cell.y))) > 4.0:
-            return "env01_assets/terrain/stone_variant.png"
+        # Existing blocked cells are softly distinguished in the ground tone.
         return ""
     if not STARTER.has_point(cell):
         return ""
@@ -1440,13 +1467,23 @@ func _cache_static_overlays() -> void:
 # PVE presentation only: mute busy forest details and reveal warm travel lanes.
 # Preserve the source texture, collision cells and source map identity.
 func _pve_ground_tone(cell: Vector2i) -> Color:
-    var variation := 0.5+0.5*sin(float(cell.x)*0.18+sin(float(cell.y)*0.12)*1.7)
-    var tone := Color(0.88,0.92,0.82).lerp(Color(0.99,1.0,0.91),variation)
-    if pve_path_cells.has(cell):
-        return Color(1.0,0.89,0.73)
-    if pve_obstacle_cells.has(cell) and absf(float(cell.x)-pve_stream_center_x(float(cell.y))) > 4.0:
-        return Color(0.60,0.65,0.52)
-    return tone
+    var x := float(cell.x)
+    var y := float(cell.y)
+    var variation := clampf(0.50+0.27*sin(x*0.19+sin(y*0.14)*1.6)+0.18*cos(y*0.27+x*0.08),0.0,1.0)
+    var tone := Color(0.79,0.87,0.73).lerp(Color(1.0,0.98,0.85),variation)
+    var path_weight := 0.0
+    var blocked_weight := 0.0
+    for dy in range(-1,2):
+        for dx in range(-1,2):
+            var near := cell+Vector2i(dx,dy)
+            var weight := maxf(0.0,1.0-Vector2(dx,dy).length()/1.8)
+            if pve_path_cells.has(near):
+                path_weight = maxf(path_weight,weight)
+            if pve_obstacle_cells.has(near) and absf(float(near.x)-pve_stream_center_x(float(near.y))) > 4.0:
+                blocked_weight = maxf(blocked_weight,weight)
+    tone = tone.lerp(Color(0.79,0.78,0.65),blocked_weight*0.44)
+    return tone.lerp(Color(1.0,0.89,0.68),path_weight*0.68)
+
 
 func _ground_mesh_for_chunk(chunk_id: Vector2i) -> ArrayMesh:
     if ground_chunk_meshes.has(chunk_id):
@@ -1856,7 +1893,7 @@ func _draw() -> void:
     # Ground layer first: cached meshes remain valid for all camera positions.
     # Visibility still uses the original active_chunks and the existing camera.
     for chunk_id in active_chunks:
-        draw_mesh(_ground_mesh_for_chunk(chunk_id),R2_GROUND if pve_landscape else MAP01_MEADOW)
+        draw_mesh(_ground_mesh_for_chunk(chunk_id),pve_ground_texture if pve_landscape and pve_ground_texture != null else (R2_GROUND if pve_landscape else MAP01_MEADOW))
     if not pve_landscape:
         # Unified paved estate. Roads are still used by the simulation and
         # construction checks, but are no longer painted as separate strips.
@@ -1996,6 +2033,10 @@ func _draw_pve_actor_depth_merge() -> void:
             var actor: Dictionary = pve_battle.actors[raw_id]
             var cell: Vector2 = pve_render_positions.get(id,actor.get("position",Vector2.ZERO))
             var foot := project(cell)
+            if str(actor.get("side","")) == "monster" and float(actor.get("hp",0.0)) <= 0.0:
+                var death: Dictionary = pve_actor_actions.get(id,{})
+                if pve_clock-float(death.get("started",pve_clock)) >= PVE_CORPSE_SECONDS:
+                    continue
             if _visible_world(foot):
                 actors.append({"y":foot.y,"data":{"id":id,"actor":actor,"cell":cell}})
     actors.sort_custom(func(a: Dictionary,b: Dictionary) -> bool:
@@ -2058,17 +2099,22 @@ func _draw_pve_stream() -> void:
             draw_polygon(PackedVector2Array([inner0,inner1,outer1,outer0]),
                 PackedColorArray([Color(0.30,0.46,0.37,0.94),Color(0.30,0.46,0.37,0.94),
                     Color(0.65,0.70,0.52,0.0),Color(0.65,0.70,0.52,0.0)]))
-        var u0 := distance/PVE_STREAM_TEXTURE_PERIOD
-        var u1 := next_distance/PVE_STREAM_TEXTURE_PERIOD
+        var flow := fposmod(pve_clock*0.045,1.0)
+        var u0 := distance/PVE_STREAM_TEXTURE_PERIOD-flow
+        var u1 := next_distance/PVE_STREAM_TEXTURE_PERIOD-flow
         var left0 := project(Vector2(x0-PVE_STREAM_HALF_WIDTH,y0))
         var left1 := project(Vector2(x1-PVE_STREAM_HALF_WIDTH,y1))
         var right0 := project(Vector2(x0+PVE_STREAM_HALF_WIDTH,y0))
         var right1 := project(Vector2(x1+PVE_STREAM_HALF_WIDTH,y1))
-        draw_polygon(PackedVector2Array([left0,left1,right1,right0]),
-            PackedColorArray([Color(0.88,1.0,1.04),Color(0.88,1.0,1.04),
-                Color(0.88,1.0,1.04),Color(0.88,1.0,1.04)]),
-            PackedVector2Array([Vector2(u0,0.0),Vector2(u1,0.0),Vector2(u1,1.0),Vector2(u0,1.0)]),
-            PVE_STREAM_WATER)
+        var bands := [Color(0.83,1.00,0.94),Color(0.69,0.86,0.86),Color(0.61,0.76,0.80),Color(0.69,0.86,0.86),Color(0.83,1.00,0.94)]
+        for band in range(4):
+            var a := float(band)/4.0
+            var z := float(band+1)/4.0
+            draw_polygon(PackedVector2Array([left0.lerp(right0,a),left1.lerp(right1,a),
+                left1.lerp(right1,z),left0.lerp(right0,z)]),
+                PackedColorArray([bands[band],bands[band],bands[band+1],bands[band+1]]),
+                PackedVector2Array([Vector2(u0,a),Vector2(u1,a),Vector2(u1,z),Vector2(u0,z)]),
+                PVE_STREAM_WATER)
         distance = next_distance
     texture_repeat = previous_repeat
 
@@ -2193,7 +2239,17 @@ func _draw_pve_actor(data: Dictionary) -> void:
     var species := str(actor.get("species_id",""))
     if not drawn and side == "monster" and species in ["truc_thu","thanh_lang","hac_lang"]:
         var animal_scale := 0.68 if species == "truc_thu" else (1.02 if species == "thanh_lang" else 1.12)
-        drawn = pve_animal_atlas.draw_actor(self,"wolf","attack" if action == "cast" else action,foot,project(facing),age,animal_scale*crowd_scale)
+        var frame: Dictionary = pve_animal_atlas.frame_region("wolf","attack" if action == "cast" else action,project(facing),age)
+        if not frame.is_empty():
+            var source: Rect2 = frame["source"]
+            var anchor: Vector2 = frame["anchor"]
+            anchor.y = minf(anchor.y,source.size.y-3.0)
+            var scale_factor := animal_scale*crowd_scale*float(frame["scale"])*0.86
+            var tint := Color(0.88,0.80,0.66) if species == "truc_thu" else (Color(0.63,0.68,0.70) if species == "hac_lang" else Color(0.91,0.95,0.92))
+            if not alive:
+                tint.a = 1.0-smoothstep(0.65,PVE_CORPSE_SECONDS,age)
+            draw_texture_rect_region(frame["texture"],Rect2(foot-anchor*scale_factor,source.size*scale_factor),source,tint)
+            drawn = true
     # Source A remains available for other monsters/Bosses, never for disciples.
     if not drawn and side != "disciple":
         var actor_key := str(row.get("source_a_visual_key",""))
@@ -2207,8 +2263,8 @@ func _draw_pve_actor(data: Dictionary) -> void:
     # Different, compact ground cues: white/amber attacks, cyan cast,
     # red impact ring only on the actual receipt-driven reaction.
     if alive and action in ["attack","cast","hit"]:
-        var cue_color := Color(1.0,0.83,0.42,0.74) if action == "attack" else (Color(0.48,0.88,1.0,0.80) if action == "cast" else Color(1.0,0.35,0.24,0.65))
-        draw_arc(foot,17.0 if side == "disciple" else 20.0,0.0,TAU,28,cue_color,1.5,true)
+        if action == "cast":
+            draw_arc(foot,15.0,0.0,TAU,28,Color(0.53,0.84,0.91,0.40),1.2,true)
     if side == "disciple" and pve_selected_actor_ids.has(id):
         var ring_radius_screen := selected_actor_ring_radius_screen(id)
         if ring_radius_screen > 0.0:
@@ -2232,7 +2288,7 @@ func _draw_pve_actor(data: Dictionary) -> void:
 
 # One label per real authoritative hit/heal, never per derived skill_hit/pilot_impact.
 func _ingest_pve_damage_feedback(events: Array[Dictionary], snapshot: MapBattleV2) -> void:
-    var groups: Dictionary = {}
+    # One real receipt = one number; no summing or duplicate derived hits.
     for event in events:
         var kind := str(event.get("type",""))
         if kind not in ["hit","heal","pilot_hot_tick","pilot_poison_tick"]:
@@ -2242,124 +2298,87 @@ func _ingest_pve_damage_feedback(events: Array[Dictionary], snapshot: MapBattleV
             continue
         var healing := kind in ["heal","pilot_hot_tick"]
         var amount := float(event.get("amount",0.0)) if healing else float(event.get("damage",0.0))
-        if amount <= 0.0 or is_nan(amount) or is_inf(amount):
+        if amount <= 0.0 or not is_finite(amount):
             continue
         var critical := not healing and bool(event.get("critical",false))
-        var poison := kind == "pilot_poison_tick" or str(event.get("kind","")) == "dot"
         var incoming := str(snapshot.actors[target].get("side","")) == "disciple"
-        var tint := Color("8df5a1") if healing else (Color("ff8e76") if incoming else (Color("ffe093") if critical else (Color("c3e586") if poison else Color("fff1d2"))))
-        var label := ("+" if healing else ("BẠO " if critical else "−")) + ("%.0f" % amount if amount >= 1.0 else "%.1f" % amount)
+        var tint := Color("a6f879") if healing else (Color("ff6554") if incoming else (Color("ffae35") if critical else Color("ffe58a")))
+        var label := ("+" if healing else ("−" if incoming else ""))+("%.0f" % amount if amount >= 1.0 else "%.1f" % amount)
         var origin: Vector2 = pve_render_positions.get(target,snapshot.actors[target].get("position",Vector2.ZERO))
-        var source := str(event.get("attacker",""))
-        var basic_contact := kind == "hit" and str(event.get("kind","")) in ["basic","basic_followup"] and snapshot.actors.has(source)
+        var attacker := str(event.get("attacker",""))
+        var basic_contact := kind == "hit" and str(event.get("kind","")) in ["basic","basic_followup"] and snapshot.actors.has(attacker)
         var angle := 0.0
-        var contact_school := ""
+        var school := ""
         if basic_contact:
-            if str(snapshot.actors[source].get("side","")) == "disciple":
-                contact_school = str((pve_view_rows.get(source,{}) as Dictionary).get("aschar_school",""))
-            var from: Vector2 = pve_render_positions.get(source,snapshot.actors[source].get("position",Vector2.ZERO))
+            if str(snapshot.actors[attacker].get("side","")) == "disciple":
+                school = str((pve_view_rows.get(attacker,{}) as Dictionary).get("aschar_school",""))
+            var from: Vector2 = pve_render_positions.get(attacker,snapshot.actors[attacker].get("position",Vector2.ZERO))
             var heading := project(origin)-project(from)
             if heading.length_squared() > 0.001:
-                angle = heading.angle() if contact_school in PVE_SCHOOL_CONTACT else heading.angle()+PI*0.25
-        var key := target+("/heal" if healing else "/damage")
-        var group: Dictionary = groups.get(key,{})
-        var total := float(group.get("amount",0.0))+amount
-        var count := int(group.get("count",0))+1
-        var any_critical := critical or bool(group.get("critical",false))
-        label = ("+" if healing else "−")+("%.0f" % total if total >= 1.0 else "%.1f" % total)
-        if count > 1:
-            label += " (%d)" % count
-        elif any_critical:
-            label = "Bạo "+label
-        groups[key] = {"target":target,"origin":origin,"started":pve_clock,
-            "label":label,"amount":total,"count":count,"critical":any_critical,
-            "healing":healing,"color":tint,"lane":0 if healing else 1,
-            "basic_contact":basic_contact or bool(group.get("basic_contact",false)),
-            "angle":angle if basic_contact else float(group.get("angle",0.0)),
-            "contact_school":contact_school if basic_contact else str(group.get("contact_school",""))}
-    for group in groups.values():
+                angle = heading.angle() if school in PVE_SCHOOL_CONTACT else heading.angle()+PI*0.25
+        var lane := 0
+        for item in pve_damage_feedback:
+            if str(item.get("target","")) == target:
+                lane += 1
         if pve_damage_feedback.size() >= PVE_FEEDBACK_LIMIT:
             pve_damage_feedback.pop_front()
-        pve_damage_feedback.append(group)
+        pve_damage_feedback.append({"target":target,"origin":origin,"started":pve_clock,
+            "label":label,"amount":amount,"critical":critical,"healing":healing,
+            "color":tint,"lane":lane%7,"basic_contact":basic_contact,"angle":angle,"contact_school":school,
+            "receipt_id":str(event.get("event_id",""))})
+
 
 func _draw_pve_damage_feedback() -> void:
-    var font := ThemeDB.fallback_font
+    var font: Font = pve_damage_font if pve_damage_font != null else ThemeDB.fallback_font
     if font == null or camera == null:
         return
-    # Resolve labels from newest to oldest so a crowded battle keeps the
-    # latest real hit visible. Collision checks use the post-camera screen
-    # transform; combat positions and receipts remain untouched.
-    var canvas_transform := get_global_transform_with_canvas()
-    var occupied_labels: Array[Rect2] = []
-    if pve_battle != null:
-        for raw_id in pve_battle.actors:
-            var actor: Dictionary = pve_battle.actors[raw_id]
-            if float(actor.get("hp",0.0)) <= 0.0:
-                continue
-            var actor_foot := project(pve_render_positions.get(
-                str(raw_id),actor.get("position",Vector2.ZERO)))
-            var actor_screen := canvas_transform*actor_foot
-            # Reserve the sprite, HP bar, and optional selected nameplate.
-            occupied_labels.append(Rect2(actor_screen-Vector2(30,96),Vector2(60,96)))
-    var shown_targets: Dictionary = {}
+    var zoom := maxf(camera.zoom.x,0.01)
+    var contacts: Dictionary = {}
     for index in range(pve_damage_feedback.size()-1,-1,-1):
         var item: Dictionary = pve_damage_feedback[index]
-        var key := str(item.get("target",""))+("/heal" if bool(item.get("healing",false)) else "/damage")
-        if shown_targets.has(key):
+        var elapsed := pve_clock-float(item["started"])
+        var target := str(item["target"])
+        var foot := project(item["origin"])
+        if not _visible_world(foot):
             continue
-        shown_targets[key] = true
+        if bool(item["basic_contact"]) and elapsed < PVE_BASIC_CONTACT_SECONDS and not contacts.has(target):
+            contacts[target] = true
+            var frame := clampi(int(elapsed/PVE_BASIC_CONTACT_SECONDS*6.0),0,5)
+            var region := Rect2(Vector2(frame%3,floori(float(frame)/3.0))*128.0,Vector2(128,128))
+            var extent := Vector2.ONE*PVE_BASIC_CONTACT_SIZE*0.72
+            draw_set_transform(foot+Vector2(0,-22),float(item["angle"]))
+            var atlas: Texture2D = PVE_SCHOOL_CONTACT.get(str(item["contact_school"]),PVE_BASIC_CONTACT)
+            draw_texture_rect_region(atlas,Rect2(-extent*0.5,extent),region)
+            draw_set_transform(Vector2.ZERO)
+    # World anchors, fixed screen font sizes, pop / rise / fade.
+    draw_set_transform(Vector2.ZERO,0.0,Vector2.ONE/zoom)
+    for item in pve_damage_feedback:
         var foot := project(item["origin"])
         if not _visible_world(foot):
             continue
         var elapsed := pve_clock-float(item["started"])
-        if bool(item.get("basic_contact",false)) and elapsed < PVE_BASIC_CONTACT_SECONDS:
-            var frame := clampi(int(elapsed/PVE_BASIC_CONTACT_SECONDS*6.0),0,5)
-            var region := Rect2(Vector2(frame%3,floori(float(frame)/3.0))*128.0,Vector2(128,128))
-            var extent := Vector2.ONE*PVE_BASIC_CONTACT_SIZE*0.78
-            draw_set_transform(foot+Vector2(0,-22),float(item.get("angle",0.0)))
-            var atlas: Texture2D = PVE_SCHOOL_CONTACT.get(str(item.get("contact_school","")),PVE_BASIC_CONTACT)
-            draw_texture_rect_region(atlas,Rect2(-extent*0.5,extent),region)
-            draw_set_transform(Vector2.ZERO)
         var age := clampf(elapsed/PVE_FEEDBACK_LIFETIME,0.0,1.0)
-        var opacity := 1.0-smoothstep(0.55,1.0,age)
+        var opacity := minf(1.0,elapsed*30.0+0.25)*(1.0-smoothstep(0.58,1.0,age))
+        if opacity <= 0.03:
+            continue
+        var critical := bool(item["critical"])
+        var pop := sin(clampf(elapsed/0.18,0.0,1.0)*PI)*0.24 if critical else sin(clampf(elapsed/0.13,0.0,1.0)*PI)*0.10
+        var font_size := roundi((27.0 if critical else 20.0)*(1.0+pop))
+        var label := str(item["label"])
+        var width := font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x
+        var lane := int(item["lane"])
+        var side := -1.0 if lane%2 == 1 else 1.0
+        var lane_x := side*ceilf(float(lane)/2.0)*23.0 if lane > 0 else 0.0
+        var rise := 63.0+age*55.0+floorf(float(lane)/3.0)*17.0
+        var at := foot*zoom+Vector2(lane_x+side*age*10.0-width*0.5,-rise)
         var color: Color = item["color"]
         color.a = opacity
-        if opacity <= 0.04:
-            continue
-        var label := str(item["label"])
-        var label_width := maxf(36.0,font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,14).x+8.0)
-        var zoom := maxf(camera.zoom.x,0.01)
-        var base_lane := (float(item["lane"])-1.0)*34.0
-        # Start above actor nameplates and float farther upward as the hit fades.
-        var base_rise := 88.0+age*24.0
-        var alternatives := [Vector2.ZERO,Vector2(0,-20),Vector2(-38,-10),
-            Vector2(38,-10),Vector2(0,-40),Vector2(-76,-24),Vector2(76,-24),Vector2(0,-54)]
-        var chosen_at := Vector2.ZERO
-        var chosen_bounds := Rect2()
-        var found_slot := false
-        for offset in alternatives:
-            var at := foot+Vector2(base_lane+offset.x,-base_rise+offset.y)/zoom
-            var top_left := canvas_transform*(at-Vector2(label_width*0.5,16.0))
-            var screen_extent := canvas_transform.basis_xform(Vector2(label_width,20.0)).abs()
-            var bounds := Rect2(top_left,screen_extent)
-            var overlaps := false
-            for occupied in occupied_labels:
-                if occupied.intersects(bounds):
-                    overlaps = true
-                    break
-            if not overlaps:
-                chosen_at = at
-                chosen_bounds = bounds
-                found_slot = true
-                break
-        if not found_slot:
-            continue
-        occupied_labels.append(chosen_bounds)
-        var start := chosen_at-Vector2(label_width*0.5,0.0)
-        draw_string_outline(font,start,label,HORIZONTAL_ALIGNMENT_LEFT,label_width,14,2,Color(0.03,0.035,0.02,opacity))
-        draw_string(font,start,label,HORIZONTAL_ALIGNMENT_LEFT,label_width,14,color)
+        draw_string_outline(font,at+Vector2(0,2),label,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size,5,Color(0.12,0.08,0.04,opacity*0.55))
+        draw_string_outline(font,at,label,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size,3,Color(0.10,0.08,0.035,opacity))
+        draw_string(font,at,label,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size,color)
+    draw_set_transform(Vector2.ZERO)
 
-# Screen-stable nameplates are drawn after world sprites and effects.
+
 func _draw_pve_nameplates() -> void:
     if pve_battle == null or camera == null:
         return
