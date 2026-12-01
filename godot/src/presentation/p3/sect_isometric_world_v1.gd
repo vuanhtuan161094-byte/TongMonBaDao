@@ -715,7 +715,7 @@ func _load_verified_source_art() -> void:
                 for tile in lab_geometry.cells_for(landmark,placed["origin"],0):
                     occupied[tile] = true
     # PvE uses an unobstructed visual field; saved collision is retained below.
-    var placement_rows: Array = []
+    var placement_rows: Array = _pve_meadow_scenery() if pve_landscape else []
     for item in placement_rows:
         var tile: Vector2i = item["cell"]
         if pve_landscape:
@@ -738,7 +738,7 @@ func _load_verified_source_art() -> void:
             art_id = str(PVE_TREE_ASSETS[posmod(tile.x+tile.y,PVE_TREE_ASSETS.size())])
         var rel := "env01_assets/vegetation/%s.png" % art_id
         var vegetation := source_art.texture_for(rel)
-        if pve_landscape:
+        if pve_landscape and not is_pve_open_field():
             # The topology's density roll was also used as a species roll,
             # making every accepted prop a normal tree. Keep the exact saved
             # obstacle grid and choose a separate display-only species.
@@ -765,7 +765,7 @@ func _load_verified_source_art() -> void:
             (decoration_items_by_chunk[chunk] as Array).append({
                 "world":project(Vector2(tile)+(Vector2(0.5,0.5) if pve_landscape else Vector2.ZERO)),
                 "texture":vegetation,
-                "scale":float(item["scale"])*0.74 if pve_landscape else minf(0.35,float(item["scale"])*0.82),
+                "scale":float(item.get("height",64.0))/maxf(1.0,float(vegetation.get_height())) if pve_landscape else minf(0.35,float(item["scale"])*0.82),
                 "cell":tile
             })
     if not pve_landscape:
@@ -842,6 +842,54 @@ func _load_verified_source_art() -> void:
     fallback_art_count = HOUSE_TEXTURES.size()-_verified_house_art_count()
     queue_redraw()
 
+# Deterministic, presentation-only scattering; the R6 navigation identity,
+# spawn positions and collision remain byte-for-byte unchanged.
+func _pve_meadow_scenery() -> Array[Dictionary]:
+    var result: Array[Dictionary] = []
+    if not is_pve_open_field():
+        return result
+    for y in range(3,GRID.y-2,4):
+        for x in range(3,GRID.x-2,4):
+            var roll := posmod(x*7919+y*104729+x*y*31,997)
+            var cell := Vector2i(x+roll%3-1,y+int(roll/3)%3-1)
+            var nearest := INF
+            for row in range(4):
+                for column in range(5):
+                    var centre := Vector2(roundi((float(column)+0.5)*GRID.x/5.0),roundi((float(row)+0.5)*GRID.y/4.0))
+                    nearest = minf(nearest,Vector2(cell).distance_to(centre))
+            # Central six-person deployment and inner monster ring remain open.
+            if nearest < 6.0 or roll%100 >= 48:
+                continue
+            var palette: Array = PVE_BAMBOO_ASSETS
+            var height := 31.0+float(roll%15)
+            if nearest > 9.0:
+                height = 58.0+float(roll%33)
+                if roll%5 == 0:
+                    palette = PVE_TREE_ASSETS
+                    height += 16.0
+                elif roll%11 == 0:
+                    palette = PVE_RARE_BLOSSOM_ASSETS
+            result.append({"id":str(palette[roll%palette.size()]),"cell":cell,"height":height,"scale":1.0})
+    return result
+
+# Subtle windborne leaves in world space. No gameplay clock, collisions or
+# weather modifiers; deterministic seed by world cell, capped by visible chunks.
+func _draw_pve_breeze() -> void:
+    if not is_pve_open_field() or camera == null:
+        return
+    for chunk in active_chunks:
+        for i in range(5):
+            var seed := posmod(chunk.x*7919+chunk.y*104729+i*1717,997)
+            var drift := fposmod(pve_clock*(3.5+float(seed%5))+float(seed),float(CHUNK*HALF_W))
+            var anchor := project(Vector2(chunk*CHUNK)+Vector2(float(seed%CHUNK),float((seed/CHUNK)%CHUNK)))
+            var at := anchor+Vector2(drift-CHUNK*HALF_W*0.5,-12.0+sin(pve_clock*0.9+seed)*11.0)
+            if not _visible_world(at):
+                continue
+            var angle := sin(pve_clock*1.4+seed)*0.75+0.3
+            var axis := Vector2.from_angle(angle)*3.1
+            var normal := axis.orthogonal()*0.38
+            draw_colored_polygon(PackedVector2Array([at-axis,at+normal,at+axis,at-normal]),Color(0.78,0.87,0.47,0.42))
+ 
 func _verified_house_art_count() -> int:
     var loaded := 0
     for value in HOUSE_TEXTURES.values():
@@ -1232,7 +1280,7 @@ func set_pve_snapshot(snapshot: MapBattleV2, view_rows: Dictionary,
         for raw_id in snapshot.actors:
             var actor: Dictionary = snapshot.actors[raw_id]
             if str(actor.get("side","")) == "disciple":
-                set_pve_camera(Vector2(actor.get("position",Vector2.ZERO)),0.55)
+                set_pve_camera(Vector2(actor.get("position",Vector2.ZERO)),1.15)
                 pve_camera_initialized = true
                 break
     queue_redraw()
@@ -1312,8 +1360,9 @@ func _pve_visual_action_seconds(actor: Dictionary, skill_id: String = "") -> flo
         if definition.is_empty():
             definition = V63HumanSkillCombatSystem.skill_definition(skill_id)
         var cast_seconds := float(definition.get("cast_time",0.35))
-        # Keep actual catalogue windup, not cooldown or projectile flight.
-        return maxf(MapBattleV2.STEP_SECONDS,cast_seconds/maxf(0.1,1.0+float(stats.get("cast_speed",0.0))))
+        # Same authoritative windup as the runtime, quantized to its step.
+        var seconds := maxf(MapBattleV2.STEP_SECONDS,cast_seconds/maxf(0.1,1.0+float(stats.get("cast_speed",0.0))))
+        return ceilf(seconds/MapBattleV2.STEP_SECONDS-0.000001)*MapBattleV2.STEP_SECONDS
     var timing := MapBattleV2.world_basic_timing(actor)
     return float(timing["windup"])+float(timing["recovery"])
 
@@ -1347,7 +1396,14 @@ func _apply_pve_actor_events(events: Array[Dictionary],snapshot: MapBattleV2) ->
         elif kind == "skill_cast" and snapshot.actors.has(source_id):
             var skill_id := str(event.get("skill_id", ""))
             var cast_window := _pve_visual_action_seconds(snapshot.actors[source_id], skill_id)
-            pve_actor_actions[source_id] = {"action":"cast","started":pve_clock,"until":pve_clock+cast_window}
+            var cast_age := clampf(snapshot.now-float(event.get("time",snapshot.now)),0.0,cast_window)
+            pve_actor_actions[source_id] = {"action":"cast","started":pve_clock-cast_age,"until":pve_clock+maxf(0.0,cast_window-cast_age)}
+        elif kind == "skill_release" and snapshot.actors.has(source_id):
+            # Receipt-driven recovery pose, never restart the charge at impact.
+            var current_cast: Dictionary = pve_actor_actions.get(source_id,{})
+            if str(current_cast.get("action","")) == "cast":
+                var cast_window := _pve_visual_action_seconds(snapshot.actors[source_id],str(event.get("skill_id","")))
+                pve_actor_actions[source_id] = {"action":"cast","started":pve_clock-cast_window,"until":pve_clock+0.25}
         elif kind == "hit":
             if str(event.get("kind","")) == "basic" and snapshot.actors.has(source_id):
                 var attack_window := _pve_visual_action_seconds(snapshot.actors[source_id])
@@ -1976,9 +2032,9 @@ func _draw() -> void:
                 draw_colored_polygon(row["shoulder"],row["shoulder_color"])
                 draw_texture_rect(row["texture"],row["rect"],false,Color(0.96,0.95,0.88,0.96))
     if pve_landscape:
-        # Existing crossings use flat stone terrain, no building or tall prop.
         _draw_pve_monster_warnings()
         _draw_pve_actor_depth_merge()
+        _draw_pve_breeze()
         pve_a3_sword_vfx.draw_on(self,pve_render_positions,Callable(self,"_a3_project"),1.0)
         pve_v8_blade_vfx.draw_on(self,pve_render_positions,Callable(self,"_a3_project"),1.0)
         pve_r2_formation.draw_on(self,pve_render_positions,Callable(self,"_a3_project"))
@@ -2110,8 +2166,21 @@ func _draw_pve_actor_depth_merge() -> void:
         if not is_equal_approx(float(a["y"]),float(b["y"])):
             return float(a["y"]) < float(b["y"])
         return str(a["data"]["id"]) < str(b["data"]["id"]))
+    # Merge the actual scenery and actor foot positions. Foreground plants
+    # fade when they would cover a hunter; older saved map stays unchanged.
+    var scenery: Array[Dictionary] = []
+    if is_pve_open_field():
+        _ensure_pve_static_draw_queue()
+        scenery = pve_static_draw_queue
+    var cursor := 0
     for entry in actors:
+        while cursor < scenery.size() and float(scenery[cursor]["y"]) <= float(entry["y"]):
+            _draw_pve_static_item(scenery[cursor])
+            cursor += 1
         _draw_pve_actor(entry["data"])
+    while cursor < scenery.size():
+        _draw_pve_static_item(scenery[cursor])
+        cursor += 1
 
 func _draw_pve_static_item(entry: Dictionary) -> void:
     var item: Dictionary = entry["data"]
@@ -2121,6 +2190,11 @@ func _draw_pve_static_item(entry: Dictionary) -> void:
         var place: Vector2 = item["world"]
         var art_rect := Rect2(place-Vector2(scaled.x*0.5,scaled.y-4.0),scaled)
         var opacity := 1.0
+        if is_pve_open_field():
+            # Low-amplitude lean keeps roots fixed; source art remains intact.
+            var sway := sin(pve_clock*1.3+place.x*0.019+place.y*0.013)*0.012
+            draw_set_transform(place, sway)
+            art_rect.position -= place
         # Fade only foreground props that would obscure a living combatant.
         # Picking and collision stay at the original authoritative foot point.
         if pve_battle != null:
@@ -2129,10 +2203,11 @@ func _draw_pve_static_item(entry: Dictionary) -> void:
                 if float(actor.get("hp",0.0)) <= 0.0:
                     continue
                 var actor_foot := project(pve_render_positions.get(str(raw_id),actor.get("position",Vector2.ZERO)))
-                if actor_foot.y <= place.y and art_rect.intersects(Rect2(actor_foot-Vector2(18,65),Vector2(36,67))):
+                if actor_foot.y <= place.y and Rect2(art_rect.position+(place if is_pve_open_field() else Vector2.ZERO),art_rect.size).intersects(Rect2(actor_foot-Vector2(22,80),Vector2(44,82))):
                     opacity = 0.24
                     break
         draw_texture_rect(tex,art_rect,false,Color(1,1,1,opacity))
+        draw_set_transform(Vector2.ZERO)
     else:
         var place: Vector2 = item["world"]
         _draw_building(place,str(item["destination"]),bool(item["managed"]),
@@ -2288,7 +2363,9 @@ func _draw_pve_actor(data: Dictionary) -> void:
     # Grounded oval shadow makes the foot position legible even on detailed grass.
     if alive:
         draw_set_transform(foot,0.0,Vector2(1.0,0.42))
-        draw_circle(Vector2.ZERO,14.0 if side == "disciple" else 19.0,Color(0.035,0.045,0.025,0.30))
+        var shadow_radius := 14.0 if side == "disciple" else 19.0
+        for layer in range(3):
+            draw_circle(Vector2.ZERO,shadow_radius*(1.0-float(layer)*0.17),Color(0.035,0.045,0.025,0.08))
         draw_set_transform(Vector2.ZERO)
     var drawn := false
     if side == "disciple" and row.has("aschar_school"):
@@ -2466,7 +2543,7 @@ func _draw_pve_nameplates() -> void:
             continue
         var width := 44.0 if tier == "boss" else (34.0 if ally else 28.0)
         var height := 4.0
-        var offset := 59.0 if ally else (94.0 if tier == "boss" else 69.0)
+        var offset := 55.0 if ally else (94.0 if tier == "boss" else (44.0 if str(actor.get("species_id","")) == "truc_thu" else 60.0))
         var at := foot*zoom+Vector2(-width*0.5,-offset*zoom)
         var show_name := selected and pve_selected_actor_ids.size() == 1 and font != null
         var bounds := Rect2(at-Vector2(2,15 if show_name else 2),Vector2(width+4,20 if show_name else 7))

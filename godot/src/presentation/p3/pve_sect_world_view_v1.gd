@@ -505,7 +505,7 @@ func show_authority_snapshot(snapshot: MapBattleV2, world_population: Dictionary
 	var next_encounter_id := snapshot.encounter_id if snapshot != null else ""
 	if next_encounter_id != _selection_encounter_id:
 		_selection_encounter_id = next_encounter_id
-		follow_squad = false
+		follow_squad = snapshot != null
 		touch_group_select_enabled = false
 		_apply_touch_group_select_style()
 	population = world_population.duplicate(false)
@@ -843,11 +843,11 @@ func _draw_overlay(canvas: CanvasItem) -> void:
 	canvas.draw_rect(Rect2(frame.position+Vector2(1,1),Vector2(frame.size.x-2,18)),Color(0.035,0.075,0.072,0.92))
 	if font != null:
 		canvas.draw_string(font,frame.position+Vector2(5,14),"BẢN ĐỒ NHỎ",HORIZONTAL_ALIGNMENT_LEFT,-1,9,Color("f1d488"))
-		var controls_rect := Rect2(Vector2(310.0,size.y-92.0),Vector2(430.0,22.0))
-		canvas.draw_rect(controls_rect,Color(0.03,0.07,0.06,0.84))
-		var controls_text := "Nhóm: bật/tắt · Chạm: chọn/đi · Kéo: camera · Chụm/±: zoom"
-		canvas.draw_string_outline(font,Vector2(316.0,size.y-77.0),controls_text,HORIZONTAL_ALIGNMENT_LEFT,-1,11,2,Color(0.01,0.02,0.02,0.9))
-		canvas.draw_string(font,Vector2(316.0,size.y-77.0),controls_text,HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("f3efdd"))
+		# Avoid a permanent tutorial banner covering the active battlefield.
+		# Existing selection and movement buttons retain contextual tooltips.
+		if world.is_pve_open_field():
+			canvas.draw_string_outline(font,frame.position+Vector2(4,frame.size.y+17),"Thanh Trúc Lâm · Gió nhẹ",HORIZONTAL_ALIGNMENT_LEFT,-1,12,3,Color(0.01,0.02,0.02,0.9))
+			canvas.draw_string(font,frame.position+Vector2(4,frame.size.y+17),"Thanh Trúc Lâm · Gió nhẹ",HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("f3efdd"))
 	if not source_error.is_empty() and font != null:
 		canvas.draw_string(font,Vector2(12,44),source_error,HORIZONTAL_ALIGNMENT_LEFT,-1,10,Color("f0a474"))
 	if world == null or world.pve_jx_sword_vfx.comparison_style == "source_a":

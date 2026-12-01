@@ -45,7 +45,11 @@ func observe(events: Array[Dictionary],battle: MapBattleV2) -> void:
             if _cues.has(cast_id) or _cues.size() >= LIMIT:
                 continue
             var deadline := maxf(0.05,float(event.get("release_at",battle.now))-float(event.get("time",battle.now)))
-            _cues[cast_id] = {"cast_id":cast_id,"skill":id,"caster":caster,"target":target,"from":event.get("caster_position",actor.get("position",Vector2.ZERO)),"to":event.get("target_position",victim.get("position",Vector2.ZERO)),"started":_clock,"duration":deadline,"released":false,"released_at":-1.0,"hit":false,"contact_at":-1.0}
+            var definition: Dictionary = CombatSkillSystem.SKILLS.get(id,{})
+            var stats: Dictionary = actor.get("stats",{})
+            var windup := clampf(maxf(MapBattleV2.STEP_SECONDS,float(definition.get("cast_time",0.65))/maxf(0.1,1.0+float(stats.get("cast_speed",0.0)))),0.05,deadline)
+            var age := clampf(battle.now-float(event.get("time",battle.now)),0.0,deadline)
+            _cues[cast_id] = {"cast_id":cast_id,"skill":id,"caster":caster,"target":target,"from":event.get("caster_position",actor.get("position",Vector2.ZERO)),"to":event.get("target_position",victim.get("position",Vector2.ZERO)),"started":_clock-age,"duration":deadline,"windup":windup,"released":false,"released_at":-1.0,"hit":false,"contact_at":-1.0}
         elif _cues.has(cast_id):
             var cue: Dictionary = _cues[cast_id]
             if cue["skill"] != id or cue["caster"] != caster or cue["target"] != target:
@@ -127,17 +131,27 @@ func render_cues(positions: Dictionary,projection: Callable) -> Array[Dictionary
             angle = 0.0
             extent = 86.0
         elif bool(cue["released"]):
-            var flight_age := _clock-float(cue["released_at"])
-            if flight_age >= 0.18:
+            # Release and hit share the authoritative deadline; never replay
+            # a projectile AFTER impact. A missed cast fades at destination.
+            var miss_age := _clock-float(cue["released_at"])
+            if miss_age >= 0.18:
                 continue
-            phase = 1
-            q = flight_age/0.18
-            at = origin.lerp(destination,q)
-            extent = 72.0
-        else:
-            var progress := clampf((_clock-float(cue["started"]))/float(cue["duration"]),0.0,1.0)
-            q = progress
+            phase = 3
+            q = miss_age/0.18
+            at = destination
             angle = 0.0
+        else:
+            var elapsed := maxf(0.0,_clock-float(cue["started"]))
+            var windup := float(cue["windup"])
+            var flight := maxf(0.0,float(cue["duration"])-windup)
+            if elapsed >= windup and flight > 0.001:
+                phase = 1
+                q = clampf((elapsed-windup)/flight,0.0,0.98)
+                at = origin.lerp(destination,q)
+                extent = 72.0
+            else:
+                q = clampf(elapsed/maxf(0.05,windup),0.0,1.0)
+                angle = 0.0
         var atlas: Texture2D = ATLASES[cue["skill"]]
         var columns := int(COLUMNS.get(str(cue["skill"]),3))
         var col := clampi(int(q*float(columns)),0,columns-1)
