@@ -13,6 +13,59 @@ static var _cel_cache: Dictionary = {}
 static var _cel_order: Array[String] = []
 const MAX_CACHED_CELS := 160
 
+# PF01 pilot: an explicitly reversible raster derivative of the existing
+# AS48/49 frames. No rig, source mutation, new poses or attachment coordinates.
+# Preserve the logical authored canvas; quantize only the sampled pixels.
+const PIXEL_BODY_GRID := 64
+const PIXEL_CACHE_LIMIT := 112
+static var _pixel_cache: Dictionary = {}
+static var _pixel_order: Array[String] = []
+
+static func pixel_candidate_texture(texture: Texture2D, key: String, region: Rect2i = Rect2i()) -> Texture2D:
+    if _pixel_cache.has(key):
+        return _pixel_cache[key] as Texture2D
+    if texture == null:
+        return null
+    var image := texture.get_image()
+    if image == null or image.is_empty():
+        return null
+    if image.is_compressed() and image.decompress() != OK:
+        return null
+    image.convert(Image.FORMAT_RGBA8)
+    if region.has_area():
+        if not Rect2i(Vector2i.ZERO,image.get_size()).encloses(region):
+            return null
+        image = image.get_region(region)
+    var source_size := image.get_size()
+    var small := Vector2i(maxi(1,roundi(float(source_size.x)*PIXEL_BODY_GRID/maxi(1,source_size.y))),PIXEL_BODY_GRID)
+    # Area-like cubic sampling keeps the established silhouette. A binary
+    # alpha edge and fixed channel quantization avoid smooth painted ramps
+    # and frame-dependent palette selection.
+    image.resize(small.x,small.y,Image.INTERPOLATE_LANCZOS)
+    for y in range(small.y):
+        for x in range(small.x):
+            var color := image.get_pixel(x,y)
+            if color.a < 0.46:
+                image.set_pixel(x,y,Color(0,0,0,0))
+                continue
+            var luma := color.get_luminance()
+            var value := clampf((luma-0.5)*0.10,-0.05,0.05)
+            color.r = roundf(clampf(color.r+value,0.0,1.0)*31.0)/31.0
+            color.g = roundf(clampf(color.g+value,0.0,1.0)*31.0)/31.0
+            color.b = roundf(clampf(color.b+value,0.0,1.0)*31.0)/31.0
+            color.a = 1.0
+            image.set_pixel(x,y,color)
+    # Upsample with nearest-neighbor only, so the existing world texture
+    # filter does not blur an entire pixel into its neighbors. No global
+    # filter changes to existing terrain, monsters, UI or legacy previews.
+    image.resize(small.x*4,small.y*4,Image.INTERPOLATE_NEAREST)
+    var result := ImageTexture.create_from_image(image)
+    _pixel_cache[key] = result
+    _pixel_order.append(key)
+    if _pixel_order.size() > PIXEL_CACHE_LIMIT:
+        _pixel_cache.erase(_pixel_order.pop_front())
+    return result
+
 # The actual PvE world presenter uses 0.22 for its 1x AS-CHAR drawing baseline
 # (with camera/spectator zoom applied separately). Keep this shared and actor-
 # agnostic; frame dimensions, baselines, sockets, weapon scale and pivots remain
@@ -104,8 +157,9 @@ static func _source_canvas_size(row: Dictionary,manifest: Dictionary,texture: Te
 
 static func draw_actor(canvas: CanvasItem,school: String,sex: String,action: String,
         foot: Vector2,facing: Vector2,age: float,scale: float,action_seconds: float = 0.0,
-        preview_attachment_override: Dictionary = {}) -> bool:
+        preview_attachment_override: Dictionary = {}, pixel_candidate: bool = false) -> bool:
     var actor_id := BRIDGE.actor_id(school,sex)
+    pixel_candidate = pixel_candidate and actor_id in [48,49]
     if actor_id < 0:
         return false
     var manifest := _manifest(actor_id)
@@ -149,8 +203,14 @@ static func draw_actor(canvas: CanvasItem,school: String,sex: String,action: Str
         var authored_height := maxf(1.0,float(canvas_size[1]))
         var atlas_scale := scale*authored_height/maxf(1.0,cell.y)
         var baseline := float(manifest.get("foot_baseline_y_px",359.0))*cell.y/authored_height
-        canvas.draw_texture_rect_region(sheet,Rect2(foot-Vector2(cell.x*0.5,baseline)*atlas_scale,
-            cell*atlas_scale),src)
+        var destination := Rect2(foot-Vector2(cell.x*0.5,baseline)*atlas_scale,cell*atlas_scale)
+        var pixel: Texture2D = null
+        if pixel_candidate:
+            pixel = pixel_candidate_texture(sheet,str(atlas.get("path",""))+"#%d:%d" % [row_index,index],Rect2i(src))
+        if pixel != null:
+            canvas.draw_texture_rect(pixel,destination,false)
+        else:
+            canvas.draw_texture_rect_region(sheet,destination,src)
         # Do not invent side-facing grip positions absent from the manifest.
         return true
     if not frames.has(clip):
@@ -170,7 +230,12 @@ static func draw_actor(canvas: CanvasItem,school: String,sex: String,action: Str
     var source_canvas := _source_canvas_size(row,manifest,texture)
     var center := Vector2(source_canvas.x*0.5,baseline)
     _draw_props(canvas,manifest,row,foot,center,scale,true,preview_attachment_override)
-    canvas.draw_texture_rect(texture,Rect2(foot-center*scale,source_canvas*scale),false)
+    var body_texture := texture
+    if pixel_candidate:
+        var pixel := pixel_candidate_texture(texture,str(row.get("path","")))
+        if pixel != null:
+            body_texture = pixel
+    canvas.draw_texture_rect(body_texture,Rect2(foot-center*scale,source_canvas*scale),false)
     _draw_props(canvas,manifest,row,foot,center,scale,false,preview_attachment_override)
     if not preview_attachment_override.is_empty():
         _restore_preview_hands(canvas,row,texture,foot,center,scale,
