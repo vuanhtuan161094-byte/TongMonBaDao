@@ -308,6 +308,7 @@ const PVE_FEEDBACK_LIMIT := 96
 const PVE_FEEDBACK_LIFETIME := 0.95
 const PVE_CORPSE_SECONDS := 1.15
 var pve_ground_texture: Texture2D
+var pve_ambient_mask: Texture2D
 var pve_damage_font: Font
 const PVE_BASIC_CONTACT := preload("res://art/pve_v7/basic_contact_6cel.svg")
 const PVE_BASIC_CONTACT_SECONDS := 0.24
@@ -402,6 +403,14 @@ func configure_pve_landscape() -> void:
 func _seed_pve_landscape() -> void:
     lab_geometry = SectIsoMapModelV1.new(GRID,PVE_SPAWN_CELL)
     _prepare_pve_ground_art()
+    # One tiny atmospheric alpha mask, shared by shadow and sun patches.
+    # It is not a replacement for authored vegetation or skill source art.
+    var mask := Image.create(64,64,false,Image.FORMAT_RGBA8)
+    for y in range(64):
+        for x in range(64):
+            var distance := (Vector2(x,y)-Vector2(31.5,31.5)).length()/31.5
+            mask.set_pixel(x,y,Color(1.0,1.0,1.0,1.0-smoothstep(0.1,1.0,distance)))
+    pve_ambient_mask = ImageTexture.create_from_image(mask)
     var number_font := FontVariation.new()
     number_font.base_font = ThemeDB.fallback_font
     number_font.variation_embolden = 0.9
@@ -421,12 +430,12 @@ func _prepare_pve_ground_art() -> void:
         return
     source.convert(Image.FORMAT_RGBA8)
     source.resize(512,512,Image.INTERPOLATE_LANCZOS)
-    source.adjust_bcs(1.02,0.48,0.58)
+    source.adjust_bcs(1.04,0.82,0.76)
     for y in range(source.get_height()):
         for x in range(source.get_width()):
             var c := source.get_pixel(x,y)
-            var earth := Color(0.54,0.58,0.38).lerp(Color(0.77,0.75,0.55),c.get_luminance())
-            source.set_pixel(x,y,c.lerp(earth,0.64))
+            var earth := Color(0.45,0.55,0.34).lerp(Color(0.83,0.83,0.65),c.get_luminance())
+            source.set_pixel(x,y,c.lerp(earth,0.36))
     pve_ground_texture = ImageTexture.create_from_image(source)
 
 static func pve_stream_center_x(y: float) -> float:
@@ -857,23 +866,60 @@ func _pve_meadow_scenery() -> Array[Dictionary]:
                 for column in range(5):
                     var centre := Vector2(roundi((float(column)+0.5)*GRID.x/5.0),roundi((float(row)+0.5)*GRID.y/4.0))
                     nearest = minf(nearest,Vector2(cell).distance_to(centre))
-            # Central six-person deployment and inner monster ring remain open.
-            if nearest < 6.0 or roll%100 >= 48:
+            # Cluster vegetation into coherent groves, with small accents
+            # on the edges of each combat clearing instead of uniform scatter.
+            if nearest < 6.0:
+                continue
+            var grove := 0.5+0.5*sin(float(x)*0.16+sin(float(y)*0.13)*2.0)*cos(float(y)*0.19)
+            var threshold := int(18.0+grove*56.0)
+            if nearest < 9.0:
+                threshold = 24
+            if roll%100 >= threshold:
                 continue
             var palette: Array = PVE_BAMBOO_ASSETS
-            var height := 31.0+float(roll%15)
-            if nearest > 9.0:
-                height = 58.0+float(roll%33)
-                if roll%5 == 0:
+            var height := 30.0+float(roll%21)
+            if nearest >= 9.0:
+                height = 70.0+float(roll%42)
+                if roll%5 == 0 and grove > 0.50:
                     palette = PVE_TREE_ASSETS
-                    height += 16.0
-                elif roll%11 == 0:
+                    height += 24.0
+                elif roll%17 == 0:
                     palette = PVE_RARE_BLOSSOM_ASSETS
+                    height = 76.0+float(roll%22)
             result.append({"id":str(palette[roll%palette.size()]),"cell":cell,"height":height,"scale":1.0})
+            # A companion bamboo at the base reads as a grove, not one
+            # identical sapling on every grid. Keep the inner ring untouched.
+            if nearest > 10.0 and grove > 0.64 and roll%3 == 0:
+                var companion := cell+Vector2i(1,-1)
+                if companion.x < GRID.x and companion.y >= 0:
+                    result.append({"id":str(PVE_BAMBOO_ASSETS[(roll+1)%PVE_BAMBOO_ASSETS.size()]),"cell":companion,"height":height*0.62,"scale":1.0})
     return result
 
 # Subtle windborne leaves in world space. No gameplay clock, collisions or
 # weather modifiers; deterministic seed by world cell, capped by visible chunks.
+func _draw_pve_ground_atmosphere() -> void:
+    if not is_pve_open_field() or pve_ambient_mask == null or camera == null:
+        return
+    # Grounded canopy shadows and broad drifting sunlight; draw below all
+    # actors/telegraphs, so no loss of combat legibility and no stat effects.
+    for chunk in active_chunks:
+        for item in decoration_items_by_chunk.get(chunk,[]):
+            var at: Vector2 = item["world"]
+            if not _visible_world(at):
+                continue
+            var tex: Texture2D = item["texture"]
+            var height := float(tex.get_height())*float(item["scale"])
+            var extent := Vector2(height*0.96,height*0.32)
+            draw_texture_rect(pve_ambient_mask,Rect2(at+Vector2(height*0.15,2.0)-extent*0.5,extent),false,Color(0.12,0.22,0.09,0.29))
+        for i in range(2):
+            var seed := posmod(chunk.x*7919+chunk.y*104729+i*3137,997)
+            var anchor := project(Vector2(chunk*CHUNK)+Vector2(float(seed%CHUNK),float(int(seed/CHUNK)%CHUNK)))
+            var at := anchor+Vector2(sin(pve_clock*0.10+seed)*52.0,cos(pve_clock*0.08+seed)*27.0)
+            if not _visible_world(at):
+                continue
+            var extent := Vector2(230.0+float(seed%70),100.0+float(seed%30))
+            draw_texture_rect(pve_ambient_mask,Rect2(at-extent*0.5,extent),false,Color(1.0,0.96,0.72,0.14))
+
 func _draw_pve_breeze() -> void:
     if not is_pve_open_field() or camera == null:
         return
@@ -1583,10 +1629,10 @@ func _pve_ground_tone(cell: Vector2i) -> Color:
     if is_pve_open_field():
         # Ground-only material variation. No new colliders, trees, roads or
         # props; low-frequency meadow and dry-earth patches retain readability.
-        var patch := 0.50+0.24*sin(x*0.21+y*0.09)+0.17*cos(y*0.25-x*0.10)
-        var grass := Color(0.65,0.82,0.57).lerp(Color(1.0,0.99,0.85),clampf(patch,0.0,1.0))
-        var clearing := smoothstep(0.38,0.82,0.5+0.5*sin(x*0.105+y*0.065)*cos(y*0.12-x*0.031))
-        return grass.lerp(Color(1.0,0.88,0.64),clearing*0.68)
+        var patch := 0.50+0.30*sin(x*0.27+y*0.09)+0.19*cos(y*0.31-x*0.10)
+        var grass := Color(0.53,0.74,0.52).lerp(Color(0.98,1.0,0.81),clampf(patch,0.0,1.0))
+        var clearing := smoothstep(0.35,0.80,0.5+0.5*sin(x*0.16+y*0.09)*cos(y*0.19-x*0.061))
+        return grass.lerp(Color(1.0,0.86,0.63),clearing*0.81)
     var path_weight := 0.0
     var blocked_weight := 0.0
     for dy in range(-1,2):
@@ -2032,6 +2078,7 @@ func _draw() -> void:
                 draw_colored_polygon(row["shoulder"],row["shoulder_color"])
                 draw_texture_rect(row["texture"],row["rect"],false,Color(0.96,0.95,0.88,0.96))
     if pve_landscape:
+        _draw_pve_ground_atmosphere()
         _draw_pve_monster_warnings()
         _draw_pve_actor_depth_merge()
         _draw_pve_breeze()
@@ -2206,7 +2253,8 @@ func _draw_pve_static_item(entry: Dictionary) -> void:
                 if actor_foot.y <= place.y and Rect2(art_rect.position+(place if is_pve_open_field() else Vector2.ZERO),art_rect.size).intersects(Rect2(actor_foot-Vector2(22,80),Vector2(44,82))):
                     opacity = 0.24
                     break
-        draw_texture_rect(tex,art_rect,false,Color(1,1,1,opacity))
+        var tint := Color(0.91,1.0,0.79,opacity) if is_pve_open_field() else Color(1,1,1,opacity)
+        draw_texture_rect(tex,art_rect,false,tint)
         draw_set_transform(Vector2.ZERO)
     else:
         var place: Vector2 = item["world"]
@@ -2536,13 +2584,14 @@ func _draw_pve_nameplates() -> void:
         var tier := str(actor.get("tier","normal"))
         var selected := pve_selected_actor_ids.has(id)
         var ratio := clampf(hp/maxf(1.0,float(actor.get("max_hp",1.0))),0.0,1.0)
-        if not ally and not selected and tier not in ["boss","elite"] and ratio >= 0.999 and zoom < 0.9:
+        # Healthy unengaged ordinary mobs need no permanent floating bar.
+        if not ally and not selected and tier not in ["boss","elite"] and ratio >= 0.999:
             continue
         var foot := project(pve_render_positions.get(id,actor.get("position",Vector2.ZERO)))
         if not _visible_world(foot):
             continue
         var width := 44.0 if tier == "boss" else (34.0 if ally else 28.0)
-        var height := 4.0
+        var height := 3.0 if tier != "boss" else 6.0
         var offset := 55.0 if ally else (94.0 if tier == "boss" else (44.0 if str(actor.get("species_id","")) == "truc_thu" else 60.0))
         var at := foot*zoom+Vector2(-width*0.5,-offset*zoom)
         var show_name := selected and pve_selected_actor_ids.size() == 1 and font != null
@@ -2562,7 +2611,10 @@ func _draw_pve_nameplates() -> void:
         draw_set_transform(Vector2.ZERO,0.0,Vector2.ONE/zoom)
         draw_rect(Rect2(at-Vector2(1,1),Vector2(width+2,height+2)),Color("182021"))
         draw_rect(Rect2(at,Vector2(width,height)),Color("433e3a"))
-        draw_rect(Rect2(at,Vector2(width*ratio,height)),Color("8ed66d") if ally else Color("e87558"))
+        var health_tone := Color("8ed66d") if ally else Color("e87558")
+        if ally and ratio < 0.30:
+            health_tone = Color("e4a65d")
+        draw_rect(Rect2(at,Vector2(width*ratio,height)),health_tone)
         if tier == "boss":
             draw_rect(Rect2(at-Vector2(1,1),Vector2(width+2,height+2)),Color("d6b16a"),false,1.0)
         if show_name:

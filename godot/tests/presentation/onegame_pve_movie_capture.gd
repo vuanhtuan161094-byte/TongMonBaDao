@@ -387,6 +387,7 @@ func _run() -> void:
         "monster_spacing":{"closest_cells":closest_monster_pair if not is_inf(closest_monster_pair) else -1.0,
             "crowded_pair_samples":crowded_monster_pair_samples,"total_pair_samples":monster_pair_samples},
         "simulated_wall_ticks":elapsed_ticks,"forced_damage":false,"forced_feature_gates":false,
+        "natural_entry_zoom":float(start_capture.get("natural_entry_zoom",-1.0)),
         "camera_zoom":view.camera_zoom,"camera_max_zoom":PveSectWorldViewV1.MAX_ZOOM,
         "capture_kind":"actual_OneGame_scene_virtual_display_max_native_zoom"
     }
@@ -424,6 +425,7 @@ func _start_and_capture_live_cue(start_button: Button,state: SimulationState,
     var capture_frame := ""
     var opening_cue := false
     var entry_frame_captured := false
+    var natural_entry_zoom := -1.0
     var renderer_present := false
     var renderer_encounter := ""
     var action_complete := false
@@ -485,9 +487,10 @@ func _start_and_capture_live_cue(start_button: Button,state: SimulationState,
                         capture_frame = cue_frame
                         opening_cue = cue_frame == "01_live_world_entry.png"
                         entry_frame_captured = true
+            if view != null and view.is_visible_in_tree() and natural_entry_zoom < 0.0 and observed_battle != null:
+                natural_entry_zoom = view.camera_zoom
+                await _capture("01_natural_entry_zoom.png")
             if view != null and view.is_visible_in_tree() and not entry_frame_captured:
-                view.camera_zoom = PveSectWorldViewV1.MAX_ZOOM
-                view._clamp_camera()
                 entry_frame_captured = await _capture("01_live_world_entry.png")
             if view != null and view.is_visible_in_tree() and picker_shade != null \
                     and not picker_shade.visible and hunt_panel != null and hunt_panel.visible \
@@ -511,7 +514,7 @@ func _start_and_capture_live_cue(start_button: Button,state: SimulationState,
         "p2_vfx_contact_cues_seen":contact_cues_seen,
         "p2_vfx_contact_sequence_frames":contact_sequence_frames,
         "captured_skill_cast":captured,"skill_cast_capture_frame":capture_frame,
-        "opening_skill_cast_cue":opening_cue,"p2_vfx_renderer_present":renderer_present,
+        "opening_skill_cast_cue":opening_cue,"natural_entry_zoom":natural_entry_zoom,"p2_vfx_renderer_present":renderer_present,
         "p2_vfx_encounter":renderer_encounter,
         "combat_command_selection_synced":command_selection_synced}
 

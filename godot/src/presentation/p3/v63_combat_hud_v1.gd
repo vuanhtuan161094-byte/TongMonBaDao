@@ -32,7 +32,7 @@ var _detail_button: Button
 var _archive_button: Button
 
 func _ready() -> void:
-    add_theme_stylebox_override("panel", _panel_style(Color(0.075,0.085,0.060,0.80), Color("bca36b")))
+    add_theme_stylebox_override("panel", _panel_style(Color(0.055,0.075,0.065,0.86), Color("867b59")))
     var column := VBoxContainer.new()
     column.name = "CombatHudColumn"
     column.add_theme_constant_override("separation", 3)
@@ -165,7 +165,9 @@ func _apply_compact_visibility() -> void:
         _skills.hide()
     if _compact_live:
         # Reset only height after container visibility changes; keep readable width.
-        size = Vector2(246,1)
+        _boss_state.visible = expanded
+        _event.visible = expanded
+        size = Vector2(224,1)
 
 func set_authority(authoritative_state: SimulationState, snapshot: MapBattleV2,
         preview_enabled: bool, preferred_actor_id: String = "") -> void:
@@ -315,9 +317,11 @@ func _ensure_party_rows() -> void:
         row.add_theme_font_size_override("font_size", 12)
         for style_name in ["normal","hover","pressed"]:
             var selected: bool = str(style_name) != "normal"
-            var row_style := _panel_style(Color("435c37") if selected else Color("223b2a"),Color("c6a873") if selected else Color("54766a"))
-            row_style.content_margin_top = 2
-            row_style.content_margin_bottom = 10
+            var row_style := _panel_style(Color("374a32") if selected else Color("172820"),Color("c6a873") if selected else Color("43564a"))
+            row_style.content_margin_left = 5
+            row_style.content_margin_right = 5
+            row_style.content_margin_top = 1
+            row_style.content_margin_bottom = 7
             row.add_theme_stylebox_override(style_name,row_style)
         row.pressed.connect(_select_party_row.bind(row_index))
         _rows.add_child(row)
