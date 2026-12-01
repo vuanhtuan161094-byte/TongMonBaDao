@@ -28,10 +28,10 @@ var _vfx: Control
 var _authority_encounter_id := ""
 
 func _ready() -> void:
-    add_theme_stylebox_override("panel", _panel_style(Color("0b242a"), Color("c6a873")))
+    add_theme_stylebox_override("panel", _panel_style(Color(0.06,0.10,0.075,0.88), Color("bda66e")))
     var column := VBoxContainer.new()
     column.name = "CombatHudColumn"
-    column.add_theme_constant_override("separation", 5)
+    column.add_theme_constant_override("separation", 3)
     add_child(column)
     var head := HBoxContainer.new()
     column.add_child(head)
@@ -62,13 +62,13 @@ func _ready() -> void:
     _boss_hp.add_theme_stylebox_override("fill",_health_style(Color("bb5349")))
     column.add_child(_boss_hp)
     _boss_state = Label.new()
-    _boss_state.custom_minimum_size = Vector2(0, 34)
+    _boss_state.custom_minimum_size = Vector2(0, 24)
     _boss_state.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     _boss_state.add_theme_font_size_override("font_size", 11)
     _boss_state.add_theme_color_override("font_color", Color("c7d6cd"))
     column.add_child(_boss_state)
     var party_title := Label.new()
-    party_title.text = "ĐỘI HÌNH · chọn đệ tử để xem kỹ năng và ra lệnh"
+    party_title.text = "ĐỆ TỬ · Chạm để chọn"
     party_title.add_theme_font_size_override("font_size", 11)
     party_title.add_theme_color_override("font_color", Color("e6ce94"))
     column.add_child(party_title)
@@ -76,7 +76,7 @@ func _ready() -> void:
     _rows.add_theme_constant_override("separation", 1)
     column.add_child(_rows)
     _skills = Label.new()
-    _skills.custom_minimum_size = Vector2(0, 62)
+    _skills.custom_minimum_size = Vector2(0, 48)
     _skills.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     _skills.add_theme_font_size_override("font_size", 11)
     _skills.add_theme_color_override("font_color", Color("f0ead7"))
@@ -111,7 +111,7 @@ func _ready() -> void:
         _skill_slots.append(info)
     _skill_strip.hide()
     _event = Label.new()
-    _event.custom_minimum_size = Vector2(0, 44)
+    _event.custom_minimum_size = Vector2(0, 32)
     _event.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     _event.add_theme_font_size_override("font_size", 11)
     _event.add_theme_color_override("font_color", Color("f1ad85"))
@@ -256,7 +256,7 @@ func _ensure_party_rows() -> void:
     while _party_rows.size() < 6:
         var row_index := _party_rows.size()
         var row := Button.new()
-        row.custom_minimum_size = Vector2(0, 36)
+        row.custom_minimum_size = Vector2(0, 34)
         row.toggle_mode = true
         row.clip_text = true
         row.clip_contents = true
@@ -278,7 +278,7 @@ func _ensure_party_rows() -> void:
         row.add_theme_font_size_override("font_size", 12)
         for style_name in ["normal","hover","pressed"]:
             var selected: bool = str(style_name) != "normal"
-            var row_style := _panel_style(Color("28534c") if selected else Color("153b3c"),Color("c6a873") if selected else Color("54766a"))
+            var row_style := _panel_style(Color("435c37") if selected else Color("223b2a"),Color("c6a873") if selected else Color("54766a"))
             row_style.content_margin_top = 2
             row_style.content_margin_bottom = 10
             row.add_theme_stylebox_override(style_name,row_style)
@@ -321,7 +321,7 @@ func _render_skills() -> void:
             continue
         var p2_ready := float(actor.get("skill_ready",{}).get(p2_id,0.0))
         var p2_status := "hồi %.1fs" % maxf(0.0,p2_ready-battle.now) if p2_ready > battle.now else "sẵn sàng"
-        lines.append("P2 tự thi triển · %s · %s" % [str(p2_definition.get("name",p2_id)),p2_status])
+        lines.append("Tự thi triển · %s · %s" % [str(p2_definition.get("name",p2_id)),p2_status])
     if p2_loadout.size() > 2:
         lines.append("+ %d kỹ năng P2" % (p2_loadout.size()-2))
     var slot_index := 0

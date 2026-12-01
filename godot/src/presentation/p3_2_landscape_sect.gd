@@ -10483,16 +10483,16 @@ func _set_hunt_presentation_layout(use_live_map: bool) -> void:
         b3_hunt_arena.offset_right = 0.0
         b3_hunt_arena.offset_bottom = 0.0
         b3_hunt_arena.add_theme_stylebox_override("panel",StyleBoxEmpty.new())
-        b3_hunt_facts_panel.position = Vector2(16,56)
-        b3_hunt_facts_panel.size = Vector2(292,104)
+        b3_hunt_facts_panel.position = Vector2(968,8)
+        b3_hunt_facts_panel.size = Vector2(296,100)
         b3_hunt_facts_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
         b3_hunt_facts_panel.add_theme_stylebox_override("panel",_style(Color(0.025,0.055,0.045,0.90),Color("d7c695"),1,8))
         b3_hunt_facts.position = Vector2(16,14)
         b3_hunt_facts.size = Vector2(258,78)
         b3_hunt_facts.visible = false
         if v63_combat_hud != null:
-            v63_combat_hud.position = Vector2(968,58)
-            v63_combat_hud.size = Vector2(296,516)
+            v63_combat_hud.position = Vector2(12,58)
+            v63_combat_hud.size = Vector2(278,516)
             v63_combat_hud.visible = active_hunt_mode == "multicamp"
         b3_hunt_world_status.visible = true
         b3_hunt_title.text = "THANH TRÚC LÂM · THẾ GIỚI LIỀN MẠCH"
@@ -10500,8 +10500,8 @@ func _set_hunt_presentation_layout(use_live_map: bool) -> void:
         b3_hunt_title.size = Vector2(600,32)
         b3_hunt_title.add_theme_color_override("font_color",Color("f3efdd"))
         b3_hunt_subtitle.visible = false
-        b3_hunt_feedback.position = Vector2(640,16)
-        b3_hunt_feedback.size = Vector2(430,30)
+        b3_hunt_feedback.position = Vector2(318,48)
+        b3_hunt_feedback.size = Vector2(620,30)
         b3_hunt_feedback.mouse_filter = Control.MOUSE_FILTER_IGNORE
         b3_hunt_save_button.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
         b3_hunt_save_button.offset_left = 18.0

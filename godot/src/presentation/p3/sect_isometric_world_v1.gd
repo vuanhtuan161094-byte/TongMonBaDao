@@ -702,7 +702,7 @@ func _load_verified_source_art() -> void:
             (decoration_items_by_chunk[chunk] as Array).append({
                 "world":project(Vector2(tile)+(Vector2(0.5,0.5) if pve_landscape else Vector2.ZERO)),
                 "texture":vegetation,
-                "scale":float(item["scale"]) if pve_landscape else minf(0.35,float(item["scale"])*0.82),
+                "scale":float(item["scale"])*0.74 if pve_landscape else minf(0.35,float(item["scale"])*0.82),
                 "cell":tile
             })
     if not pve_landscape:
@@ -1425,6 +1425,15 @@ func _cache_static_overlays() -> void:
             })
 
 
+# PVE presentation only: mute busy forest details and reveal warm travel lanes.
+# Preserve the source texture, collision cells and source map identity.
+func _pve_ground_tone(cell: Vector2i) -> Color:
+    var variation := 0.5+0.5*sin(float(cell.x)*0.18+sin(float(cell.y)*0.12)*1.7)
+    var tone := Color(0.83,0.88,0.78).lerp(Color(0.97,0.98,0.88),variation)
+    if pve_path_cells.has(cell):
+        return Color(1.0,0.82,0.63)
+    return tone
+
 func _ground_mesh_for_chunk(chunk_id: Vector2i) -> ArrayMesh:
     if ground_chunk_meshes.has(chunk_id):
         return ground_chunk_meshes[chunk_id] as ArrayMesh
@@ -1442,7 +1451,7 @@ func _ground_mesh_for_chunk(chunk_id: Vector2i) -> ArrayMesh:
             # the old repeated checkerboard; this remains VIEW ONLY.
             # PVE uses its hand-painted forest-ground candidate directly;
             # route and river readability come from their separate overlays.
-            var tone := Color.WHITE if pve_landscape else SectMapD2Landscape.ground_color(cell,STARTER,preview_roads,map_layout_version)
+            var tone := _pve_ground_tone(cell) if pve_landscape else SectMapD2Landscape.ground_color(cell,STARTER,preview_roads,map_layout_version)
             var base := vertices.size()
             vertices.append_array(PackedVector2Array([
                 center+Vector2(0,-HALF_H),center+Vector2(HALF_W,0),
@@ -1454,8 +1463,11 @@ func _ground_mesh_for_chunk(chunk_id: Vector2i) -> ArrayMesh:
             # Interpolate adjacent non-road material at corners to soften the
             # visible tile grid without changing routes or collision.
             if pve_landscape:
-                for _vertex in range(4):
-                    colors.append(tone)
+                # Shared corner sampling gives continuous clearings and soft path shoulders.
+                for direction in [Vector2i(-1,-1),Vector2i(1,-1),Vector2i(1,1),Vector2i(-1,1)]:
+                    var d: Vector2i = direction
+                    colors.append((tone+_pve_ground_tone(cell+Vector2i(d.x,0))
+                        +_pve_ground_tone(cell+Vector2i(0,d.y))+_pve_ground_tone(cell+d))*0.25)
             else:
                 # A shared diamond corner has four identical cell samples
                 # regardless of which tile owns it. Remove diagonal seams.
@@ -2001,7 +2013,20 @@ func _draw_pve_static_item(entry: Dictionary) -> void:
         var tex: Texture2D = item["texture"]
         var scaled := tex.get_size()*float(item["scale"])
         var place: Vector2 = item["world"]
-        draw_texture_rect(tex,Rect2(place-Vector2(scaled.x*0.5,scaled.y-4.0),scaled),false)
+        var art_rect := Rect2(place-Vector2(scaled.x*0.5,scaled.y-4.0),scaled)
+        var opacity := 1.0
+        # Fade only foreground props that would obscure a living combatant.
+        # Picking and collision stay at the original authoritative foot point.
+        if pve_battle != null:
+            for raw_id in pve_battle.actors:
+                var actor: Dictionary = pve_battle.actors[raw_id]
+                if float(actor.get("hp",0.0)) <= 0.0:
+                    continue
+                var actor_foot := project(pve_render_positions.get(str(raw_id),actor.get("position",Vector2.ZERO)))
+                if actor_foot.y <= place.y and art_rect.intersects(Rect2(actor_foot-Vector2(18,65),Vector2(36,67))):
+                    opacity = 0.24
+                    break
+        draw_texture_rect(tex,art_rect,false,Color(1,1,1,opacity))
     else:
         var place: Vector2 = item["world"]
         _draw_building(place,str(item["destination"]),bool(item["managed"]),
@@ -2094,6 +2119,22 @@ func pve_actor_draw_scale() -> float:
     # and selection rings remain separated.
     return minf(camera.zoom.x*0.82,0.82)
 
+# Use actual projected distances, not arbitrary sprite offsets. Crowd scaling
+# is bounded and never moves collision, target, damage or VFX coordinates.
+func _pve_crowd_scale(id: String, foot: Vector2) -> float:
+    if pve_battle == null:
+        return 1.0
+    var nearest := INF
+    for raw_id in pve_battle.actors:
+        if str(raw_id) == id:
+            continue
+        var other: Dictionary = pve_battle.actors[raw_id]
+        if float(other.get("hp",0.0)) <= 0.0:
+            continue
+        var other_foot := project(pve_render_positions.get(str(raw_id),other.get("position",Vector2.ZERO)))
+        nearest = minf(nearest,foot.distance_to(other_foot))
+    return clampf(nearest/43.0,0.74,1.0)
+
 func _a3_project(cell: Vector2) -> Vector2:
     return project(cell)
 
@@ -2124,18 +2165,24 @@ func _draw_pve_actor(data: Dictionary) -> void:
     var age := maxf(0.0,pve_clock-float(visual.get("started",pve_clock)))
     # Real PvE now prioritizes the saved 12-school/24-sex AS-CHAR identity.
     # This is a visual adapter only; all battle events still come from MapBattleV2.
+    var crowd_scale := _pve_crowd_scale(id,foot) if alive else 1.0
+    # Grounded oval shadow makes the foot position legible even on detailed grass.
+    if alive:
+        draw_set_transform(foot,0.0,Vector2(1.0,0.42))
+        draw_circle(Vector2.ZERO,14.0 if side == "disciple" else 19.0,Color(0.035,0.045,0.025,0.30))
+        draw_set_transform(Vector2.ZERO)
     var drawn := false
     if side == "disciple" and row.has("aschar_school"):
         drawn = PveASCharFrameRendererV1.draw_actor(self,
             str(row.get("aschar_school","")),str(row.get("aschar_sex","male")),
-            action,foot,project(facing),age,0.145,maxf(0.0,float(visual.get("until",pve_clock))-float(visual.get("started",pve_clock))))
+            action,foot,project(facing),age,0.132*crowd_scale,maxf(0.0,float(visual.get("until",pve_clock))-float(visual.get("started",pve_clock))))
     # Source A remains available for monsters/Bosses, never for disciples.
     if not drawn and side != "disciple":
         var actor_key := str(row.get("source_a_visual_key",""))
         drawn = not actor_key.is_empty() and pve_source_atlas.has_actor(actor_key)
         if drawn:
             drawn = pve_source_atlas.draw_actor(self,actor_key,action,foot,facing,
-                age,pve_actor_draw_scale()*(1.35 if tier == "boss" else (1.18 if tier == "elite" else 1.12)))
+                age,pve_actor_draw_scale()*(1.35 if tier == "boss" else (1.18 if tier == "elite" else 1.12))*(1.0 if tier == "boss" else crowd_scale))
     if not drawn:
         var shade := Color("73d6ad") if side == "disciple" else Color("dc9370")
         draw_colored_polygon(PackedVector2Array([foot+Vector2(0,-10),foot+Vector2(8,0),foot+Vector2(0,7),foot+Vector2(-8,0)]),shade)
@@ -2289,14 +2336,14 @@ func _draw_pve_nameplates() -> void:
         var tier := str(actor.get("tier","normal"))
         var selected := pve_selected_actor_ids.has(id)
         var ratio := clampf(hp/maxf(1.0,float(actor.get("max_hp",1.0))),0.0,1.0)
-        if not selected and tier not in ["boss","elite"] and ratio >= 0.999:
+        if not ally and not selected and tier not in ["boss","elite"] and ratio >= 0.999:
             continue
         var foot := project(pve_render_positions.get(id,actor.get("position",Vector2.ZERO)))
         if not _visible_world(foot):
             continue
-        var width := 38.0 if tier == "boss" else 28.0
-        var height := 3.0
-        var offset := 62.0 if ally else (94.0 if tier == "boss" else 68.0)
+        var width := 44.0 if tier == "boss" else (34.0 if ally else 28.0)
+        var height := 4.0
+        var offset := 54.0 if ally else (94.0 if tier == "boss" else 68.0)
         var at := foot*zoom+Vector2(-width*0.5,-offset*zoom)
         var show_name := selected and pve_selected_actor_ids.size() == 1 and font != null
         var bounds := Rect2(at-Vector2(2,15 if show_name else 2),Vector2(width+4,20 if show_name else 7))
@@ -2315,7 +2362,7 @@ func _draw_pve_nameplates() -> void:
         draw_set_transform(Vector2.ZERO,0.0,Vector2.ONE/zoom)
         draw_rect(Rect2(at-Vector2(1,1),Vector2(width+2,height+2)),Color("182021"))
         draw_rect(Rect2(at,Vector2(width,height)),Color("433e3a"))
-        draw_rect(Rect2(at,Vector2(width*ratio,height)),Color("71cba5") if ally else Color("d66b57"))
+        draw_rect(Rect2(at,Vector2(width*ratio,height)),Color("8ed66d") if ally else Color("e87558"))
         if tier == "boss":
             draw_rect(Rect2(at-Vector2(1,1),Vector2(width+2,height+2)),Color("d6b16a"),false,1.0)
         if show_name:

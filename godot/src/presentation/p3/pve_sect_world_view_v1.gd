@@ -227,15 +227,15 @@ func _input(event: InputEvent) -> void:
 func _create_zoom_controls() -> void:
 	_zoom_in_button = _make_zoom_button("PveWorldZoomIn","+","Phóng to bản đồ")
 	_zoom_out_button = _make_zoom_button("PveWorldZoomOut","−","Thu nhỏ bản đồ")
-	for entry in [[_zoom_in_button,176.0],[_zoom_out_button,226.0]]:
+	for entry in [[_zoom_in_button,278.0],[_zoom_out_button,326.0]]:
 		var button: Button = entry[0]
 		# The right edge is covered by the live Combat V2 facts panel in the
 		# 1280x720 P3.2 layout. Keep the controls in the clear left gutter below
 		# the status card so both mouse and touch can reach them.
-		button.set_anchors_preset(Control.PRESET_TOP_LEFT)
-		button.offset_left = 12.0
+		button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+		button.offset_left = -60.0
 		button.offset_top = float(entry[1])
-		button.offset_right = 60.0
+		button.offset_right = -12.0
 		button.offset_bottom = float(entry[1])+44.0
 		add_child(button)
 	_zoom_in_button.pressed.connect(_zoom_in_at_center)
@@ -252,13 +252,13 @@ func _create_hunt_controls() -> void:
 	_hunt_group_select_button = _make_zoom_button(
 		"PveP0HuntGroupSelect","☷ Nhóm: Tắt",
 		"Bật để chạm chọn nhiều đệ tử; tắt để chạm chọn một người. Chạm đất để ra lệnh cho nhóm.")
-	for entry in [[_hunt_auto_button,280.0],[_hunt_hold_button,326.0],
-		[_hunt_group_select_button,372.0]]:
+	for entry in [[_hunt_auto_button,404.0],[_hunt_hold_button,450.0],
+		[_hunt_group_select_button,496.0]]:
 		var button: Button = entry[0]
-		button.set_anchors_preset(Control.PRESET_TOP_LEFT)
-		button.offset_left = 12.0
+		button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+		button.offset_left = -132.0
 		button.offset_top = float(entry[1])
-		button.offset_right = 124.0
+		button.offset_right = -12.0
 		button.offset_bottom = float(entry[1])+40.0
 		button.custom_minimum_size = Vector2(112,40)
 		button.add_theme_font_size_override("font_size",15)
@@ -427,7 +427,7 @@ func prepare_world() -> Dictionary:
 	if not world.pve_camera_initialized:
 		var camps: Array = topology.get("camp_positions",[])
 		if not camps.is_empty():
-			world.set_pve_camera(camps[0],0.72)
+			world.set_pve_camera(camps[0],1.0)
 	_overlay.queue_redraw()
 	return {"ok":true,"topology":topology,"source_map":str(topology.get("source_map",""))}
 
@@ -678,7 +678,7 @@ func minimap_rect() -> Rect2:
 	# The full-screen world HUD occupies the upper right. Keep the minimap
 	# in the free left gutter, under zoom and hunt controls, above action buttons.
 	if size.x >= 1100.0 and size.y >= 620.0:
-		return Rect2(Vector2(12.0,size.y-230.0),Vector2(160.0,156.0))
+		return Rect2(Vector2(size.x-182.0,112.0),Vector2(170.0,156.0))
 	return Rect2(Vector2(size.x-170.0,10.0),Vector2(160.0,156.0))
 
 func minimap_inner_rect() -> Rect2:
@@ -785,11 +785,11 @@ func _draw_overlay(canvas: CanvasItem) -> void:
 	canvas.draw_rect(Rect2(frame.position+Vector2(1,1),Vector2(frame.size.x-2,18)),Color(0.035,0.075,0.072,0.92))
 	if font != null:
 		canvas.draw_string(font,frame.position+Vector2(5,14),"BẢN ĐỒ NHỎ",HORIZONTAL_ALIGNMENT_LEFT,-1,9,Color("f1d488"))
-		var controls_rect := Rect2(Vector2(310.0,size.y-80.0),Vector2(368.0,20.0))
+		var controls_rect := Rect2(Vector2(310.0,size.y-92.0),Vector2(430.0,22.0))
 		canvas.draw_rect(controls_rect,Color(0.03,0.07,0.06,0.84))
 		var controls_text := "Nhóm: bật/tắt · Chạm: chọn/đi · Kéo: camera · Chụm/±: zoom"
-		canvas.draw_string_outline(font,Vector2(316.0,size.y-66.0),controls_text,HORIZONTAL_ALIGNMENT_LEFT,-1,9,2,Color(0.01,0.02,0.02,0.9))
-		canvas.draw_string(font,Vector2(316.0,size.y-66.0),controls_text,HORIZONTAL_ALIGNMENT_LEFT,-1,9,Color("f3efdd"))
+		canvas.draw_string_outline(font,Vector2(316.0,size.y-77.0),controls_text,HORIZONTAL_ALIGNMENT_LEFT,-1,11,2,Color(0.01,0.02,0.02,0.9))
+		canvas.draw_string(font,Vector2(316.0,size.y-77.0),controls_text,HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("f3efdd"))
 	if not source_error.is_empty() and font != null:
 		canvas.draw_string(font,Vector2(12,44),source_error,HORIZONTAL_ALIGNMENT_LEFT,-1,10,Color("f0a474"))
 	if world == null or world.pve_jx_sword_vfx.comparison_style == "source_a":

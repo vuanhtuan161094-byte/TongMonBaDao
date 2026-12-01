@@ -20,7 +20,7 @@ const MAX_EXTERNAL_DAMAGE_IDS := 4096
 const MAX_CONTINUOUS_BATCH_STEPS := 20000
 const MAX_REMEMBERED_SPAWN_SLOTS := 1024
 const MAX_WORLD_PATH_CACHE_ENTRIES := 128
-const WORLD_MOVE_FORMATION_MIN_GAP_CELLS := 3.5
+const WORLD_MOVE_FORMATION_MIN_GAP_CELLS := 4.0
 # Ordinary attack ranges by battlefield role (world grid cells). Explicit
 # basic_range supplied by canonical roster overrides these fallbacks unchanged.
 # Skill range comes independently from the V6.3 catalogue.
@@ -297,7 +297,7 @@ func order_group_move(actor_ids: Array, destination: Vector2,
     var base_cell := _nearest_walkable_unreserved_cell(base_origin,{},actor_regions)
     if base_cell.x < 0:
         return {"ok":false,"reason":"move_target_is_not_reachable"}
-    var offsets := [Vector2i(0,0),Vector2i(1,0),Vector2i(0,1),Vector2i(-1,0),Vector2i(0,-1),Vector2i(1,1)]
+    var offsets := [Vector2i(0,0),Vector2i(4,0),Vector2i(0,4),Vector2i(-4,0),Vector2i(0,-4),Vector2i(4,4)]
     var reserved: Dictionary = {}
     var destinations: Array[Vector2] = []
     # Plan every destination before changing actor state. Formation offsets can
