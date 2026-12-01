@@ -118,14 +118,14 @@ func render_cues(positions: Dictionary,projection: Callable) -> Array[Dictionary
         var angle := (destination-origin).angle()
         var phase := 0
         var q := 0.0
-        var extent := 90.0
+        var extent := 68.0
         if bool(cue["hit"]):
             var age := _clock-float(cue["contact_at"])
             phase = 2 if age < 0.35 else 3
             q = age/0.35 if phase == 2 else (age-0.35)/0.35
             at = destination
             angle = 0.0
-            extent = 154.0
+            extent = 94.0
         elif bool(cue["released"]):
             var flight_age := _clock-float(cue["released_at"])
             if flight_age >= 0.18:
@@ -133,7 +133,7 @@ func render_cues(positions: Dictionary,projection: Callable) -> Array[Dictionary
             phase = 1
             q = flight_age/0.18
             at = origin.lerp(destination,q)
-            extent = 100.0
+            extent = 72.0
         else:
             var progress := clampf((_clock-float(cue["started"]))/float(cue["duration"]),0.0,1.0)
             q = progress

@@ -26,6 +26,10 @@ var _event: Label
 var _gate_button: Button
 var _vfx: Control
 var _authority_encounter_id := ""
+var _compact_live := false
+var _details_open := false
+var _detail_button: Button
+var _archive_button: Button
 
 func _ready() -> void:
     add_theme_stylebox_override("panel", _panel_style(Color(0.06,0.10,0.075,0.88), Color("bda66e")))
@@ -51,6 +55,12 @@ func _ready() -> void:
     _gate_button.add_theme_color_override("font_color",Color("f0ead7"))
     _gate_button.pressed.connect(_toggle_gate)
     head.add_child(_gate_button)
+    _detail_button = Button.new()
+    _detail_button.text = "Chi tiết"
+    _detail_button.custom_minimum_size = Vector2(68,28)
+    _detail_button.pressed.connect(_toggle_details)
+    _detail_button.hide()
+    head.add_child(_detail_button)
     _boss_name = Label.new()
     _boss_name.add_theme_font_size_override("font_size", 14)
     _boss_name.add_theme_color_override("font_color", Color("f1ad85"))
@@ -125,12 +135,38 @@ func _ready() -> void:
     archive.custom_minimum_size = Vector2(0, 34)
     archive.pressed.connect(func() -> void: archive_requested.emit())
     column.add_child(archive)
+    _archive_button = archive
     _vfx = VFX_SCRIPT.new()
     _vfx.name = "OriginalCombatVFX"
     _vfx.custom_minimum_size = Vector2(52, 52)
     _vfx.mouse_filter = Control.MOUSE_FILTER_IGNORE
     column.add_child(_vfx)
     _render()
+
+func set_compact_live(enabled: bool) -> void:
+    _compact_live = enabled
+    _details_open = false
+    _render()
+
+func _toggle_details() -> void:
+    _details_open = not _details_open
+    _render()
+
+func _apply_compact_visibility() -> void:
+    if _detail_button == null:
+        return
+    var expanded := not _compact_live or _details_open
+    _detail_button.visible = _compact_live
+    _detail_button.text = "Thu gọn" if _details_open else "Chi tiết"
+    _gate_button.visible = expanded
+    _archive_button.visible = expanded
+    _vfx.visible = expanded
+    if not expanded:
+        _skills.hide()
+        _skill_strip.hide()
+    if _compact_live:
+        # Reset only height after container visibility changes; keep readable width.
+        size = Vector2(246,1)
 
 func set_authority(authoritative_state: SimulationState, snapshot: MapBattleV2,
         preview_enabled: bool, preferred_actor_id: String = "") -> void:
@@ -183,6 +219,7 @@ func _render() -> void:
         _skills.show()
         _skill_strip.hide()
         _event.text = ""
+        _apply_compact_visibility()
         return
     var boss_actor: Dictionary = {}
     var party_ids: Array[String] = []
@@ -234,7 +271,7 @@ func _render() -> void:
         var hp := float(actor.get("hp", 0.0))
         var max_hp := maxf(1.0, float(actor.get("max_hp", 1.0)))
         var injury_text := " · Thương %d" % actor_state.injury_level if actor_state != null and actor_state.injury_level > 0 else ""
-        row.text = "%s   HP %.0f/%.0f%s" % [display_name, hp, max_hp, injury_text]
+        row.text = "%s  %.0f/%.0f%s" % [display_name, hp, max_hp, injury_text]
         row.icon = SectASCharCandidateBridgeV1.preview_texture_for_disciple(actor_state) if actor_state != null else null
         var health := row.get_node_or_null("LiveHP") as ProgressBar
         if health != null:
@@ -251,12 +288,13 @@ func _render() -> void:
         row.show()
     _render_skills()
     _event.text = _latest_event_text()
+    _apply_compact_visibility()
 
 func _ensure_party_rows() -> void:
     while _party_rows.size() < 6:
         var row_index := _party_rows.size()
         var row := Button.new()
-        row.custom_minimum_size = Vector2(0, 34)
+        row.custom_minimum_size = Vector2(0, 30)
         row.toggle_mode = true
         row.clip_text = true
         row.clip_contents = true

@@ -21,6 +21,9 @@ const MAX_CONTINUOUS_BATCH_STEPS := 20000
 const MAX_REMEMBERED_SPAWN_SLOTS := 1024
 const MAX_WORLD_PATH_CACHE_ENTRIES := 128
 const WORLD_MOVE_FORMATION_MIN_GAP_CELLS := 4.0
+# Local body spacing in continuous world only. No change to attack ranges.
+const WORLD_MONSTER_BODY_GAP := 1.25
+const WORLD_OPPOSING_BODY_GAP := 0.80
 # Ordinary attack ranges by battlefield role (world grid cells). Explicit
 # basic_range supplied by canonical roster overrides these fallbacks unchanged.
 # Skill range comes independently from the V6.3 catalogue.
@@ -543,6 +546,77 @@ func _world_route_distance(start_position: Vector2, path: Array[Vector2i]) -> fl
         previous = waypoint
     return distance
 
+# Deterministic local avoidance; never teleport or change target identity.
+# Existing overlaps may escape instead of freezing behind an impossible gap.
+func _world_body_penalty(actor: Dictionary, point: Vector2) -> float:
+    var penalty := 0.0
+    var side := str(actor.get("side",""))
+    var id := str(actor.get("id",""))
+    var ids: Array = actors.keys()
+    ids.sort()
+    for raw_id in ids:
+        var other: Dictionary = actors[raw_id]
+        if str(raw_id) == id or float(other.get("hp",0.0)) <= 0.0:
+            continue
+        var gap := WORLD_MONSTER_BODY_GAP if str(other.get("side","")) == side else WORLD_OPPOSING_BODY_GAP
+        var distance := point.distance_to(other.get("position",Vector2.ZERO))
+        penalty += pow(maxf(0.0,gap-distance),2.0)
+    return penalty
+
+func _world_monster_step(actor: Dictionary, desired: Vector2, destination: Vector2) -> Vector2:
+    var origin: Vector2 = actor["position"]
+    if str(actor.get("side","")) != "monster":
+        return desired
+    var motion := desired-origin
+    if motion.length_squared() <= 0.000001:
+        return origin
+    var previous := _world_body_penalty(actor,origin)
+    var best := origin
+    var best_score := INF
+    # Try forward first, then alternate tangential approach to an occupied flank.
+    for angle_value in [0.0,PI/4.0,-PI/4.0,PI/2.0,-PI/2.0]:
+        var candidate := origin+motion.rotated(float(angle_value))
+        if not _position_allowed(candidate) or not _position_allowed(origin.lerp(candidate,0.5)):
+            continue
+        var overlap := _world_body_penalty(actor,candidate)
+        if overlap > 0.00001 and overlap >= previous-0.00001:
+            continue
+        var score := overlap*1000.0+candidate.distance_squared_to(destination)
+        if score < best_score:
+            best = candidate
+            best_score = score
+    return best
+
+# When an existing crowd has already arrived, open a small flank without
+# changing the monster's target or allowing an out-of-range attack.
+func _spread_world_monster(actor: Dictionary, target: Dictionary, reach: float) -> bool:
+    if str(actor.get("side","")) != "monster" or not world_mode:
+        return false
+    var origin: Vector2 = actor["position"]
+    var goal: Vector2 = target["position"]
+    if origin.distance_to(goal) > reach:
+        return false
+    var previous := _world_body_penalty(actor,origin)
+    if previous <= 0.00001:
+        return false
+    var best := origin
+    var best_penalty := previous
+    var distance := minf(0.35,_effective_move_speed(actor)*STEP_SECONDS)
+    for index in range(8):
+        var direction := Vector2.from_angle(TAU*float(index)/8.0)
+        var candidate := origin+direction*distance
+        if candidate.distance_to(goal) > reach or not _position_allowed(candidate) or not _position_allowed(origin.lerp(candidate,0.5)):
+            continue
+        var penalty := _world_body_penalty(actor,candidate)
+        if penalty < best_penalty-0.00001:
+            best = candidate
+            best_penalty = penalty
+    if best == origin:
+        return false
+    actor["position"] = best
+    _event("move",{"actor_id":str(actor["id"]),"position":best,"world_path":true})
+    return true
+
 func _move_world_actor(actor: Dictionary, destination: Vector2, speed: float, stop_distance: float = 0.0) -> bool:
     var position: Vector2 = actor["position"]
     # A* works on grid cells, while orders target cell centres. Finish the
@@ -557,8 +631,8 @@ func _move_world_actor(actor: Dictionary, destination: Vector2, speed: float, st
         var local_step := minf(maxf(speed,0.0)*STEP_SECONDS,position.distance_to(destination))
         if local_step <= 0.0001:
             return false
-        var local_position := position.move_toward(destination,local_step)
-        if not _position_allowed(local_position):
+        var local_position := _world_monster_step(actor,position.move_toward(destination,local_step),destination)
+        if local_position == position or not _position_allowed(local_position):
             return false
         actor["position"] = local_position
         _event("move",{"actor_id":str(actor["id"]),"position":local_position,"world_path":true})
@@ -573,8 +647,8 @@ func _move_world_actor(actor: Dictionary, destination: Vector2, speed: float, st
     var delta := minf(maxf(speed,0.0)*STEP_SECONDS,position.distance_to(waypoint))
     if delta <= 0.0001:
         return false
-    var moved := position.move_toward(waypoint,delta)
-    if _position_allowed(moved):
+    var moved := _world_monster_step(actor,position.move_toward(waypoint,delta),destination)
+    if moved != position and _position_allowed(moved):
         actor["position"] = moved
         _event("move",{"actor_id":str(actor["id"]),"position":moved,"world_path":true})
         return true
@@ -648,13 +722,15 @@ func step(viewed_map: bool = false) -> Dictionary:
         var distance := (actor["position"] as Vector2).distance_to(target["position"])
         var basic_attack_range := float(actor["range"])
         var attack_range := V63HumanSkillCombatSystem.preferred_offensive_range(actor)
+        if world_mode and _spread_world_monster(actor,target,basic_attack_range):
+            continue
         # No advancing into basic-attack range while an equipped ranged spell
         # already covers the target. Cast cooldown never causes a melee rush.
         if not world_mode and distance <= attack_range and distance > basic_attack_range:
             continue
         if world_mode:
             var path := _world_path(actor["position"],target["position"])
-            var route_distance := 0.0 if floori((actor["position"] as Vector2).x) == floori((target["position"] as Vector2).x) and floori((actor["position"] as Vector2).y) == floori((target["position"] as Vector2).y) else _world_route_distance(actor["position"],path)
+            var route_distance := distance if floori((actor["position"] as Vector2).x) == floori((target["position"] as Vector2).x) and floori((actor["position"] as Vector2).y) == floori((target["position"] as Vector2).y) else _world_route_distance(actor["position"],path)
             if route_distance > attack_range+0.08:
                 if holding:
                     continue

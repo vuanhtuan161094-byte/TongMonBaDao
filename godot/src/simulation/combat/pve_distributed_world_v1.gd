@@ -187,7 +187,7 @@ static func safe_spawn_position(battle: MapBattleV2,slot_position: Vector2) -> V
                     if float(actor.get("hp",0.0)) <= 0.0:
                         continue
                     var other: Vector2 = actor.get("position",Vector2.INF)
-                    if point.distance_squared_to(other) < 0.64:
+                    if point.distance_squared_to(other) < 1.44:
                         occupied = true
                         break
                 if not occupied:

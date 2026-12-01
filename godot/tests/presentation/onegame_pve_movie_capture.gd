@@ -242,6 +242,9 @@ func _run() -> void:
     var damage_summary := {"monster_hits":0,"monster_damage":0.0,"monster_max_hit":0.0,
         "disciple_hits":0,"disciple_damage":0.0,"disciple_max_hit":0.0}
     var monster_examples: Dictionary = {}
+    var closest_monster_pair := INF
+    var crowded_monster_pair_samples := 0
+    var monster_pair_samples := 0
     var captured_hit := false
     var elapsed_ticks := 0
     var contact_sequence_attempted := p2_vfx_contact_sequence_frames > 0
@@ -290,6 +293,18 @@ func _run() -> void:
         battle = view.battle if view.battle != null else session.battle
         view.camera_zoom = PveSectWorldViewV1.MAX_ZOOM
         view._clamp_camera()
+        var living_monsters: Array[Vector2] = []
+        for actor_id in battle.actors:
+            var monster: Dictionary = battle.actors[actor_id]
+            if str(monster.get("side","")) == "monster" and float(monster.get("hp",0.0)) > 0.0:
+                living_monsters.append(monster.get("position",Vector2.ZERO))
+        for i in range(living_monsters.size()):
+            for j in range(i+1,living_monsters.size()):
+                var gap := living_monsters[i].distance_to(living_monsters[j])
+                closest_monster_pair = minf(closest_monster_pair,gap)
+                monster_pair_samples += 1
+                if gap < 1.25:
+                    crowded_monster_pair_samples += 1
         for actor_id in battle.actors:
             var monster: Dictionary = battle.actors[actor_id]
             if str(monster.get("side","")) == "monster":
@@ -372,6 +387,8 @@ func _run() -> void:
         "combat_command_selection_synced":combat_command_selection_synced,
         "hunter_hit_receipts":hunter_hits.size(),"damage_summary":damage_summary,
         "observed_monster_stats":monster_examples,
+        "monster_spacing":{"closest_cells":closest_monster_pair if not is_inf(closest_monster_pair) else -1.0,
+            "crowded_pair_samples":crowded_monster_pair_samples,"total_pair_samples":monster_pair_samples},
         "simulated_wall_ticks":elapsed_ticks,"forced_damage":false,"forced_feature_gates":false,
         "camera_zoom":view.camera_zoom,"camera_max_zoom":PveSectWorldViewV1.MAX_ZOOM,
         "capture_kind":"actual_OneGame_scene_virtual_display_max_native_zoom"

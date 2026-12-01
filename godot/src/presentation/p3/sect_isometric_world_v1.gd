@@ -320,6 +320,7 @@ const PVE_SCHOOL_CONTACT := {
 var pve_clock := 0.0
 var _pve_last_visual_encounter_id := ""
 var pve_source_atlas := CombatV5SourceAAtlas.new()
+var pve_animal_atlas := CombatV4SpriteAtlas.new()
 var pve_jx_sword_vfx = PVE_JX_VFX_ADAPTER_SCRIPT.new()
 var pve_a3_sword_vfx = A3_SWORD_VFX.new()
 var pve_r2_formation = R2_FORMATION.new()
@@ -1279,8 +1280,14 @@ func _apply_pve_actor_events(events: Array[Dictionary],snapshot: MapBattleV2) ->
             if str(event.get("kind","")) in ["basic","basic_followup"] and snapshot.actors.has(source_id):
                 var attack_window := _pve_visual_action_seconds(snapshot.actors[source_id])
                 pve_actor_actions[source_id] = {"action":"attack","started":pve_clock,"until":pve_clock+attack_window}
-            # Basic hit/DoT do not interrupt the victim clip. A separate
-            # receipt-driven contact sprite supplies the visible impact.
+            # An actual positive hit may play a short reaction, without
+            # interrupting the victim's own cast or attack animation.
+            if float(event.get("damage",0.0)) > 0.0 and snapshot.actors.has(target_id):
+                var victim: Dictionary = snapshot.actors[target_id]
+                var victim_cue: Dictionary = pve_actor_actions.get(target_id,{})
+                var victim_busy := str(victim_cue.get("action","idle")) in ["attack","cast"] and pve_clock < float(victim_cue.get("until",-1.0))
+                if float(victim.get("hp",0.0)) > 0.0 and not victim_busy and str(event.get("kind","")) not in ["dot","v63_poison"]:
+                    pve_actor_actions[target_id] = {"action":"hit","started":pve_clock,"until":pve_clock+0.19}
         elif kind == "status_applied" and snapshot.actors.has(target_id) and \
                 str(event.get("status","")) in ["stun","freeze","knockback","knock_up","stagger"]:
             pve_actor_actions[target_id] = {"action":"hit","started":pve_clock,"until":pve_clock+0.30}
@@ -2156,7 +2163,7 @@ func _draw_pve_actor(data: Dictionary) -> void:
     if alive and pve_clock > float(visual.get("until",-1.0)):
         action = "run" if (pve_target_positions.get(id,cell) as Vector2).distance_to(cell) > 0.035 else "idle"
     # AS-CHAR has a real cast clip; the legacy JX comparison must not hide it.
-    if action == "cast" and pve_jx_sword_vfx.comparison_style == "jx1" and not (pve_view_rows.get(id,{}) as Dictionary).has("aschar_school"):
+    if action == "cast" and side == "disciple" and pve_jx_sword_vfx.comparison_style == "jx1" and not (pve_view_rows.get(id,{}) as Dictionary).has("aschar_school"):
         action = "idle"
     var facing: Vector2 = pve_actor_facings.get(id,
         Vector2.RIGHT if side == "disciple" else Vector2.LEFT)
@@ -2180,8 +2187,14 @@ func _draw_pve_actor(data: Dictionary) -> void:
     if side == "disciple" and row.has("aschar_school"):
         drawn = PveASCharFrameRendererV1.draw_actor(self,
             str(row.get("aschar_school","")),str(row.get("aschar_sex","male")),
-            action,foot,project(facing),age,0.132*crowd_scale,maxf(0.0,float(visual.get("until",pve_clock))-float(visual.get("started",pve_clock))))
-    # Source A remains available for monsters/Bosses, never for disciples.
+            action,foot,project(facing),age,0.155*crowd_scale,maxf(0.0,float(visual.get("until",pve_clock))-float(visual.get("started",pve_clock))))
+    # Existing eight-direction Source VL wolf frames, including real hit/death.
+    # Trúc Thử uses a smaller temporary animal proxy, never a fake species ID.
+    var species := str(actor.get("species_id",""))
+    if not drawn and side == "monster" and species in ["truc_thu","thanh_lang","hac_lang"]:
+        var animal_scale := 0.68 if species == "truc_thu" else (1.02 if species == "thanh_lang" else 1.12)
+        drawn = pve_animal_atlas.draw_actor(self,"wolf","attack" if action == "cast" else action,foot,project(facing),age,animal_scale*crowd_scale)
+    # Source A remains available for other monsters/Bosses, never for disciples.
     if not drawn and side != "disciple":
         var actor_key := str(row.get("source_a_visual_key",""))
         drawn = not actor_key.is_empty() and pve_source_atlas.has_actor(actor_key)
@@ -2191,6 +2204,11 @@ func _draw_pve_actor(data: Dictionary) -> void:
     if not drawn:
         var shade := Color("73d6ad") if side == "disciple" else Color("dc9370")
         draw_colored_polygon(PackedVector2Array([foot+Vector2(0,-10),foot+Vector2(8,0),foot+Vector2(0,7),foot+Vector2(-8,0)]),shade)
+    # Different, compact ground cues: white/amber attacks, cyan cast,
+    # red impact ring only on the actual receipt-driven reaction.
+    if alive and action in ["attack","cast","hit"]:
+        var cue_color := Color(1.0,0.83,0.42,0.74) if action == "attack" else (Color(0.48,0.88,1.0,0.80) if action == "cast" else Color(1.0,0.35,0.24,0.65))
+        draw_arc(foot,17.0 if side == "disciple" else 20.0,0.0,TAU,28,cue_color,1.5,true)
     if side == "disciple" and pve_selected_actor_ids.has(id):
         var ring_radius_screen := selected_actor_ring_radius_screen(id)
         if ring_radius_screen > 0.0:
@@ -2297,7 +2315,7 @@ func _draw_pve_damage_feedback() -> void:
         if bool(item.get("basic_contact",false)) and elapsed < PVE_BASIC_CONTACT_SECONDS:
             var frame := clampi(int(elapsed/PVE_BASIC_CONTACT_SECONDS*6.0),0,5)
             var region := Rect2(Vector2(frame%3,floori(float(frame)/3.0))*128.0,Vector2(128,128))
-            var extent := Vector2.ONE*PVE_BASIC_CONTACT_SIZE
+            var extent := Vector2.ONE*PVE_BASIC_CONTACT_SIZE*0.78
             draw_set_transform(foot+Vector2(0,-22),float(item.get("angle",0.0)))
             var atlas: Texture2D = PVE_SCHOOL_CONTACT.get(str(item.get("contact_school","")),PVE_BASIC_CONTACT)
             draw_texture_rect_region(atlas,Rect2(-extent*0.5,extent),region)
@@ -2361,14 +2379,14 @@ func _draw_pve_nameplates() -> void:
         var tier := str(actor.get("tier","normal"))
         var selected := pve_selected_actor_ids.has(id)
         var ratio := clampf(hp/maxf(1.0,float(actor.get("max_hp",1.0))),0.0,1.0)
-        if not ally and not selected and tier not in ["boss","elite"] and ratio >= 0.999:
+        if not ally and not selected and tier not in ["boss","elite"] and ratio >= 0.999 and zoom < 0.9:
             continue
         var foot := project(pve_render_positions.get(id,actor.get("position",Vector2.ZERO)))
         if not _visible_world(foot):
             continue
         var width := 44.0 if tier == "boss" else (34.0 if ally else 28.0)
         var height := 4.0
-        var offset := 54.0 if ally else (94.0 if tier == "boss" else 68.0)
+        var offset := 59.0 if ally else (94.0 if tier == "boss" else 69.0)
         var at := foot*zoom+Vector2(-width*0.5,-offset*zoom)
         var show_name := selected and pve_selected_actor_ids.size() == 1 and font != null
         var bounds := Rect2(at-Vector2(2,15 if show_name else 2),Vector2(width+4,20 if show_name else 7))

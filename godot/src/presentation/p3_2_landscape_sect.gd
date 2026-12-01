@@ -10492,7 +10492,8 @@ func _set_hunt_presentation_layout(use_live_map: bool) -> void:
         b3_hunt_facts.visible = false
         if v63_combat_hud != null:
             v63_combat_hud.position = Vector2(12,58)
-            v63_combat_hud.size = Vector2(278,516)
+            v63_combat_hud.size = Vector2(246,1)
+            v63_combat_hud.set_compact_live(true)
             v63_combat_hud.visible = active_hunt_mode == "multicamp"
         b3_hunt_world_status.visible = true
         b3_hunt_title.text = "THANH TRÚC LÂM · THẾ GIỚI LIỀN MẠCH"
@@ -10549,6 +10550,7 @@ func _set_hunt_presentation_layout(use_live_map: bool) -> void:
         b3_hunt_facts.visible = active_hunt_mode == "care"
         if v63_combat_hud != null:
             v63_combat_hud.position = Vector2(752,88)
+            v63_combat_hud.set_compact_live(false)
             v63_combat_hud.size = Vector2(370,472)
             v63_combat_hud.visible = false
         b3_hunt_world_status.visible = false
