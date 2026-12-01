@@ -156,8 +156,9 @@ func begin_multicamp(owner: SimulationRuntimeOwnerV2, encounter_id: String,
         return {"ok":false,"reason":"another_hunt_world_is_active"}
     if party_members.is_empty() or party_members.size() > MapBattleV2.MAX_DISCIPLES:
         return {"ok":false,"reason":"p0_hunters_must_be_one_to_thirty"}
-    if slots_per_camp != 10:
-        return {"ok":false,"reason":"playable_pilot_requires_ten_monsters"}
+    var expected_slots := PveOpenWorldTopologyV1.slots_for_navigation(open_world_options.get("navigation",{}))
+    if slots_per_camp != expected_slots or (slots_per_camp != 10 and not bool(open_world_options.get("p0_distributed_world",false))):
+        return {"ok":false,"reason":"invalid_playable_map_population"}
     if party_members.size() > 6 and open_world_options.is_empty():
         return {"ok":false,"reason":"distributed_pve_requires_real_world_topology"}
     if not open_world_options.is_empty():
@@ -291,7 +292,8 @@ func _validate_open_world_options(options: Dictionary) -> String:
     var party_points = options["party_spawn_points"]
     if not (bounds is Rect2) or not (navigation is Dictionary) or not (camps is Array) or not (slots is Dictionary) or not (party_points is Array):
         return "open_world_topology_invalid_type"
-    if camps.size() != PveMultiCampPopulationV1.CAMP_COUNT or slots.size() != PveMultiCampPopulationV1.CAMP_COUNT*PveMultiCampPopulationV1.MIN_SLOTS_PER_CAMP or party_points.size() != 6:
+    var per_camp := PveOpenWorldTopologyV1.slots_for_navigation(navigation)
+    if camps.size() != PveMultiCampPopulationV1.CAMP_COUNT or slots.size() != PveMultiCampPopulationV1.CAMP_COUNT*per_camp or party_points.size() != 6:
         return "open_world_topology_population_invalid"
     if str(options["source_blob_sha"]).length() != 40 or str(navigation.get("source_blob_sha","")) != str(options["source_blob_sha"]):
         return "open_world_map_identity_invalid"
@@ -303,7 +305,7 @@ func _validate_open_world_options(options: Dictionary) -> String:
         var center = camps[camp_index]
         if not (center is Vector2) or not PveOpenWorldTopologyV1._walkable(navigation,Vector2i(floori(center.x),floori(center.y))):
             return "open_world_camp_not_walkable"
-        for ordinal in range(PveMultiCampPopulationV1.MIN_SLOTS_PER_CAMP):
+        for ordinal in range(per_camp):
             var id := PveMultiCampPopulationV1.slot_id(camp_index,ordinal)
             var point = slots.get(id,null)
             if not (point is Vector2) or not PveOpenWorldTopologyV1._walkable(navigation,Vector2i(floori(point.x),floori(point.y))):

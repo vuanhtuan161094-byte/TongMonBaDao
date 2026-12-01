@@ -3151,7 +3151,7 @@ func _start_multicamp_hunt_for_picked_party() -> void:
         return
     var world_options := b3_pve_world_view.get_open_world_options()
     if not bool(world_options.get("ok",false)):
-        pve_party_picker_feedback.text = "Không dựng được Source A: %s" % str(world_options.get("reason","map unavailable"))
+        pve_party_picker_feedback.text = "Không dựng được bãi săn: %s" % str(world_options.get("reason","map unavailable"))
         return
     # Commit any elapsed production time before creating a live battle. If the
     # Save barrier catches the wall clock after deploy, combat can already
@@ -10345,7 +10345,7 @@ func _refresh_multicamp_hunt_panel() -> void:
                 if bool(decoded.get("ok",false)):
                     battle = decoded["battle"]
     if battle == null:
-        b3_hunt_facts.text = "Chọn đệ tử V2 khỏe, rảnh rồi vào một world JX liên tục. C01 là vùng xuất phát, không phải màn trận riêng."
+        b3_hunt_facts.text = "Chọn đệ tử khỏe, rảnh rồi vào bãi săn liên tục. Các cụm quái là khu vực trong cùng một thế giới."
         b3_hunt_arena.show_open_world_snapshot(null,{})
         v63_combat_hud.visible = false
         b3_hunt_auto_button.disabled = true
@@ -10359,7 +10359,7 @@ func _refresh_multicamp_hunt_panel() -> void:
     var hud_update_started_usec := Time.get_ticks_usec() if performance_logging_enabled else 0
     if battle.world_mode:
         var prepare_world_started_usec := Time.get_ticks_usec() if performance_logging_enabled else 0
-        var map_ready := b3_pve_world_view.prepare_world()
+        var map_ready := b3_pve_world_view.prepare_world(battle.world_navigation)
         if performance_logging_enabled:
             _record_hunt_refresh_stage("world_view_update",Time.get_ticks_usec()-prepare_world_started_usec)
         if bool(map_ready.get("ok",false)) and str(battle.world_navigation.get("source_blob_sha","")) == str(map_ready.get("topology",{}).get("source_blob_sha","")):

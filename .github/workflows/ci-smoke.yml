@@ -121,6 +121,9 @@ jobs:
       - name: Focused R5 combat cadence and pending-hit save test
         run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/pve_r5_combat_timing_test.gd
 
+      - name: Focused R6 field topology and target geometry
+        run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/pve_r6_map_target_test.gd
+
       - name: Capture actual New Game open-world PvE movie
         shell: bash
         run: |

@@ -407,21 +407,7 @@ func _seed_pve_landscape() -> void:
     number_font.variation_embolden = 0.9
     number_font.variation_transform = Transform2D(Vector2(1,0),Vector2(-0.12,1),Vector2.ZERO)
     pve_damage_font = number_font
-    pve_obstacle_cells = _pve_obstacles()
-    pve_navigation = pve_navigation_grid()
-    var navigation := _pve_astar()
-    var start := PVE_SPAWN_CELL
-    for row in range(4):
-        for column in range(5):
-            var center := Vector2i(roundi((float(column)+0.5)*float(GRID.x)/5.0),roundi((float(row)+0.5)*float(GRID.y)/4.0))
-            var target := PveOpenWorldTopologyV1._nearest_walkable(pve_navigation,center)
-            if target.x < 0:
-                continue
-            for cell in navigation.get_id_path(start,target):
-                pve_path_cells[cell] = true
-            start = target
-    preview_roads = pve_path_cells.duplicate(true)
-    pve_mini_texture = _pve_minimap_texture(pve_navigation,pve_path_cells)
+    apply_pve_navigation(pve_open_field_navigation_grid(),false)
     lab_routes_ready = true
 
 # Keep the original master unchanged; regrade the live landscape once.
@@ -490,6 +476,52 @@ static func pve_forest_layout() -> Array[Dictionary]:
             asset_index += 1
     return rows
 
+# The legacy Source A topology stays addressable for existing in-progress
+# saves and pinned evidence. New hunts explicitly use the flat R6 profile.
+static func pve_open_field_navigation_grid() -> Dictionary:
+    var blocked := PackedByteArray()
+    blocked.resize(GRID.x*GRID.y)
+    var identity := "tmb-open-field-r6|%s|%s|20x15|all-walkable" % [str(GRID),str(PVE_SPAWN_CELL)]
+    return {"width":GRID.x,"height":GRID.y,"blocked":blocked,
+        "source_blob_sha":identity.sha1_text(),"source_map":PveOpenWorldTopologyV1.OPEN_FIELD_MAP}
+
+func is_pve_open_field() -> bool:
+    return str(pve_navigation.get("source_map","")) == PveOpenWorldTopologyV1.OPEN_FIELD_MAP
+
+func apply_pve_navigation(navigation: Dictionary,rebuild: bool = true) -> void:
+    if str(pve_navigation.get("source_blob_sha","")) == str(navigation.get("source_blob_sha","")) and not pve_navigation.is_empty():
+        return
+    pve_navigation = navigation.duplicate(true)
+    pve_navigation["blocked"] = PackedByteArray(navigation.get("blocked",[]))
+    pve_obstacle_cells.clear()
+    pve_path_cells.clear()
+    preview_roads.clear()
+    pve_topology.clear()
+    var blocked: PackedByteArray = pve_navigation["blocked"]
+    for y in range(GRID.y):
+        for x in range(GRID.x):
+            if int(blocked[y*GRID.x+x]) != 0:
+                pve_obstacle_cells[Vector2i(x,y)] = true
+    if not is_pve_open_field():
+        var astar := _pve_astar()
+        var start := PVE_SPAWN_CELL
+        for row in range(4):
+            for column in range(5):
+                var center := Vector2i(roundi((float(column)+0.5)*float(GRID.x)/5.0),roundi((float(row)+0.5)*float(GRID.y)/4.0))
+                var target := PveOpenWorldTopologyV1._nearest_walkable(pve_navigation,center)
+                if target.x < 0:
+                    continue
+                for cell in astar.get_id_path(start,target):
+                    pve_path_cells[cell] = true
+                start = target
+    preview_roads = pve_path_cells.duplicate(true)
+    pve_mini_texture = _pve_minimap_texture(pve_navigation,pve_path_cells)
+    ground_chunk_meshes.clear()
+    if rebuild:
+        _cache_static_overlays()
+        _update_chunks()
+        queue_redraw()
+
 static func pve_navigation_grid() -> Dictionary:
     var blocked := PackedByteArray()
     blocked.resize(GRID.x*GRID.y)
@@ -535,12 +567,13 @@ static func _pve_minimap_texture(navigation: Dictionary,path_cells: Dictionary =
         for x in range(GRID.x):
             var cell := Vector2i(x,y)
             var color := Color("54794f") if int(blocked[y*GRID.x+x]) == 0 else Color("334b39")
-            if absf(float(x)-pve_stream_center_x(float(y))) <= 2.5:
-                color = Color("538786")
-            if pve_bridge_at(cell):
-                color = Color("a18e64")
-            elif path_cells.has(cell):
-                color = Color("9b8b5e")
+            if str(navigation.get("source_map","")) != PveOpenWorldTopologyV1.OPEN_FIELD_MAP:
+                if absf(float(x)-pve_stream_center_x(float(y))) <= 2.5:
+                    color = Color("538786")
+                if pve_bridge_at(cell):
+                    color = Color("a18e64")
+                elif path_cells.has(cell):
+                    color = Color("9b8b5e")
             image.set_pixel(x,y,color)
     return ImageTexture.create_from_image(image)
 
@@ -843,7 +876,7 @@ func _road_key(cell: Vector2i) -> String:
 
 func _terrain_texture_key(cell: Vector2i) -> String:
     if pve_landscape:
-        if pve_bridge_at(cell):
+        if not is_pve_open_field() and pve_bridge_at(cell):
             return "env01_assets/terrain/stone_variant.png"
         # Existing blocked cells are softly distinguished in the ground tone.
         return ""
@@ -1491,6 +1524,10 @@ func _pve_ground_tone(cell: Vector2i) -> Color:
     var y := float(cell.y)
     var variation := clampf(0.50+0.27*sin(x*0.19+sin(y*0.14)*1.6)+0.18*cos(y*0.27+x*0.08),0.0,1.0)
     var tone := Color(0.79,0.87,0.73).lerp(Color(1.0,0.98,0.85),variation)
+    if is_pve_open_field():
+        # Broad soft dry-earth clearings, no roads/props or tile diamonds.
+        var clearing := smoothstep(0.48,0.95,0.5+0.5*sin(x*0.105+y*0.065)*cos(y*0.12-x*0.031))
+        return tone.lerp(Color(1.0,0.91,0.74),clearing*0.48)
     var path_weight := 0.0
     var blocked_weight := 0.0
     for dy in range(-1,2):
@@ -1926,7 +1963,8 @@ func _draw() -> void:
             _draw_approved_district_inlays()
         _draw_sect_civic_axis()
     else:
-        _draw_pve_stream()
+        if not is_pve_open_field():
+            _draw_pve_stream()
         for chunk_id in active_chunks:
             for row in terrain_overlays_by_chunk.get(chunk_id,[]):
                 draw_texture_rect(row["texture"],row["rect"],false,row["tint"])
@@ -2465,7 +2503,7 @@ func _is_road(cell: Vector2i) -> bool:
     # Rebuildable read-only ENV-02A map-model route projection.
     var in_world := cell.x >= 0 and cell.y >= 0 and cell.x < GRID.x and cell.y < GRID.y
     if pve_landscape:
-        return in_world and pve_bridge_at(cell) and preview_roads.has(cell)
+        return in_world and not is_pve_open_field() and pve_bridge_at(cell) and preview_roads.has(cell)
     return SectResidenceSiteV1.construction_bounds(map_layout_version).has_point(cell) and preview_roads.has(cell)
 
 func _draw_placement_preview() -> void:

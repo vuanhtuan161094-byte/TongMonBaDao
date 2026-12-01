@@ -431,7 +431,7 @@ func consume_vfx_draw_metrics() -> Dictionary:
 	performance_vfx_draw_usec_max = 0
 	return result
 
-func prepare_world() -> Dictionary:
+func prepare_world(saved_navigation: Dictionary = {}) -> Dictionary:
 	prepare_world_call_count += 1
 	if world == null:
 		source_error = "source_a_world_renderer_missing"
@@ -440,6 +440,12 @@ func prepare_world() -> Dictionary:
 	# during _ready. Reuse those exact objects: the live HUD refreshes every
 	# 250 ms, while generating forest identity, topology BFS and a 192x192 image
 	# on every refresh caused visible stutter without changing gameplay state.
+	if not saved_navigation.is_empty() and (str(saved_navigation.get("source_blob_sha","")) != str(world.pve_navigation.get("source_blob_sha","")) or str(saved_navigation.get("source_map","")) != str(world.pve_navigation.get("source_map",""))):
+		var canonical := SectIsometricWorldV1.pve_open_field_navigation_grid() if str(saved_navigation.get("source_map","")) == PveOpenWorldTopologyV1.OPEN_FIELD_MAP else SectIsometricWorldV1.pve_navigation_grid()
+		if str(saved_navigation.get("source_blob_sha","")) != str(canonical["source_blob_sha"]) or str(saved_navigation.get("source_map","")) != str(canonical["source_map"]) or int(saved_navigation.get("width",0)) != int(canonical["width"]) or int(saved_navigation.get("height",0)) != int(canonical["height"]) or PackedByteArray(saved_navigation.get("blocked",[])) != PackedByteArray(canonical["blocked"]):
+			source_error = "unknown_or_modified_saved_map"
+			return {"ok":false,"reason":source_error}
+		world.apply_pve_navigation(canonical)
 	var navigation: Dictionary = world.pve_navigation
 	var source_sha := str(navigation.get("source_blob_sha",""))
 	var source_map := str(navigation.get("source_map",""))
@@ -480,7 +486,8 @@ func prepare_world() -> Dictionary:
 	return {"ok":true,"topology":topology,"source_map":str(topology.get("source_map",""))}
 
 func get_open_world_options() -> Dictionary:
-	var result := prepare_world()
+	# New hunts always use R6. In-progress old hunts keep their stored grid.
+	var result := prepare_world(SectIsometricWorldV1.pve_open_field_navigation_grid())
 	if not bool(result.get("ok",false)):
 		return result
 	var options: Dictionary = topology.duplicate(true)

@@ -6,6 +6,11 @@ extends RefCounted
 const CAMP_COUNT := 20
 const SLOTS_PER_CAMP := 10
 const SLOT_RING_RADIUS := 6.0
+const OPEN_FIELD_MAP := "tmb_open_field_r6"
+const OPEN_FIELD_SLOTS := 15
+
+static func slots_for_navigation(navigation: Dictionary) -> int:
+    return OPEN_FIELD_SLOTS if str(navigation.get("source_map","")) == OPEN_FIELD_MAP else SLOTS_PER_CAMP
 
 static func build(navigation: Dictionary, spawn_hint: Vector2 = Vector2(7.0,40.0)) -> Dictionary:
     var width := int(navigation.get("width",0))
@@ -17,7 +22,8 @@ static func build(navigation: Dictionary, spawn_hint: Vector2 = Vector2(7.0,40.0
     if start.x < 0:
         return {"ok":false,"reason":"no_walkable_jx_spawn"}
     var reachable := _reachable_cells(navigation,start)
-    if reachable.size() < CAMP_COUNT*SLOTS_PER_CAMP+6:
+    var per_camp := slots_for_navigation(navigation)
+    if reachable.size() < CAMP_COUNT*per_camp+6:
         return {"ok":false,"reason":"jx_map_connected_walkable_area_too_small"}
 
     var raw_centres: Array[Vector2i] = []
@@ -81,14 +87,26 @@ static func build(navigation: Dictionary, spawn_hint: Vector2 = Vector2(7.0,40.0
     for camp_index in range(CAMP_COUNT):
         var center := camp_positions[camp_index]
         var candidates: Array[Vector2i] = []
+        var open_field := per_camp == OPEN_FIELD_SLOTS
         for cell in reachable:
-            if Vector2(cell).distance_squared_to(center) <= 49.0:
+            if Vector2(cell).distance_squared_to(center) <= (144.0 if open_field else 49.0):
                 candidates.append(cell)
-        var slot_targets: Array[Vector2] = [center]
-        for ring_index in range(SLOTS_PER_CAMP-1):
-            var angle := TAU*float(ring_index)/float(SLOTS_PER_CAMP-1)
-            slot_targets.append(center+Vector2(cos(angle),sin(angle))*SLOT_RING_RADIUS)
-        for ordinal in range(SLOTS_PER_CAMP):
+        var slot_targets: Array[Vector2] = []
+        if open_field:
+            # Ten inner and five staggered outer spawns. No monster starts
+            # in the centre of the player's six-person deployment.
+            for ordinal in range(per_camp):
+                var inner := ordinal < 10
+                var angle := TAU*float(ordinal if inner else ordinal-10)/(10.0 if inner else 5.0)
+                if not inner:
+                    angle += PI/10.0
+                slot_targets.append(center+Vector2.from_angle(angle)*(6.0 if inner else 10.0))
+        else:
+            slot_targets.append(center)
+            for ring_index in range(SLOTS_PER_CAMP-1):
+                var angle := TAU*float(ring_index)/float(SLOTS_PER_CAMP-1)
+                slot_targets.append(center+Vector2(cos(angle),sin(angle))*SLOT_RING_RADIUS)
+        for ordinal in range(per_camp):
             var excluded := reserved_party_cells if camp_index == 0 else {}
             var cell := _nearest_slot_cell(candidates,slot_targets[ordinal],used_slots,
                 excluded,width)
@@ -102,7 +120,7 @@ static func build(navigation: Dictionary, spawn_hint: Vector2 = Vector2(7.0,40.0
         "slot_positions":slot_positions,"party_spawn_points":party_spawn_points,
         "source_map":str(navigation.get("source_map","")),
         "source_blob_sha":str(navigation.get("source_blob_sha","")),
-        "camp_count":CAMP_COUNT,"slots_per_camp":SLOTS_PER_CAMP}
+        "camp_count":CAMP_COUNT,"slots_per_camp":per_camp}
 
 static func _walkable(navigation: Dictionary, cell: Vector2i) -> bool:
     var width := int(navigation["width"])

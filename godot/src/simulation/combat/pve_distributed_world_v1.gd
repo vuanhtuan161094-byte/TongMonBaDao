@@ -70,8 +70,8 @@ static func desired_slots(session: HuntingPveRunV2) -> Dictionary:
         return {"ok":false,"reason":"distributed_world_has_no_living_hunters"}
     # At 20 occupied zones this selects 2 monsters per zone; at one zone,
     # all ten local slots can be active. Registered 200 stay persistent.
-    var per_zone := mini(PveMultiCampPopulationV1.MIN_SLOTS_PER_CAMP,
-        maxi(1,int(MAX_ACTIVE_MONSTERS/zones.size())))
+    var registered := int(session.camp_population.get("slots_per_camp",PveMultiCampPopulationV1.MIN_SLOTS_PER_CAMP))
+    var per_zone := mini(registered,maxi(1,int(MAX_ACTIVE_MONSTERS/zones.size())))
     var ids: Array[String] = []
     for zone in zones:
         for ordinal in range(per_zone):
@@ -119,7 +119,7 @@ static func validate_saved(session: HuntingPveRunV2) -> String:
         return ""
     var dormant = registry.get("p0_dormant_monsters",{})
     var camps = registry.get("p0_active_camps",[])
-    if not (dormant is Dictionary) or dormant.size() > 200 or not (camps is Array) \
+    if not (dormant is Dictionary) or dormant.size() > (registry.get("slots",{}) as Dictionary).size() or not (camps is Array) \
             or camps.size() > PveMultiCampPopulationV1.CAMP_COUNT:
         return "p0_dormant_payload_invalid"
     for raw_id in dormant.keys():
@@ -274,7 +274,7 @@ static func synchronize(session: HuntingPveRunV2) -> Dictionary:
             var ordinal := slot_id.get_slice("S",1).to_int()-1
             var rows := session._build_camp_monsters(session.battle.encounter_id,
                 int(session.spawn_data.get("reward_seed",0)),registry,zone,
-                PveMultiCampPopulationV1.MIN_SLOTS_PER_CAMP)
+                int(registry.get("slots_per_camp",PveMultiCampPopulationV1.MIN_SLOTS_PER_CAMP)))
             if ordinal < 0 or ordinal >= rows.size():
                 return {"ok":false,"reason":"p0_spawn_ordinal_missing"}
             var row: Dictionary = rows[ordinal]

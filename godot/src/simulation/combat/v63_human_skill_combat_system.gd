@@ -788,6 +788,15 @@ static func _is_p1_lineage_skill(skill: Dictionary) -> bool:
 
 static func _lineage_enemy_target(battle: MapBattleV2, actor: Dictionary, skill: Dictionary, fallback: Dictionary) -> Dictionary:
     if not _is_p1_lineage_skill(skill):
+        # In the open field, choose an actual target/heading maximizing
+        # geometry rather than always casting at the nearest enemy.
+        if battle.world_mode and str(skill.get("shape","")) in ["circle","line"]:
+            var valid := _valid_enemy_targets(battle,actor,skill)
+            if valid.is_empty():
+                return {}
+            if str(skill.get("shape","")) == "circle":
+                return _best_circle_target(battle,actor,skill,valid,false)
+            return _best_line_target(actor,skill,valid)
         return fallback
     var branch := str(skill.get("branch",""))
     var lineage := str(skill.get("lineage",""))
@@ -873,6 +882,8 @@ static func _best_line_target(actor: Dictionary, skill: Dictionary, candidates: 
     var limit := mini(int(skill.get("target_limit",1)),MAX_TARGETS)
     for endpoint in candidates:
         var direction := ((endpoint.get("position",Vector2.ZERO) as Vector2)-origin).normalized()
+        if direction.length_squared() <= 0.000001:
+            continue
         var count := 0
         for candidate in candidates:
             var offset: Vector2 = candidate.get("position",Vector2.ZERO)-origin
@@ -1644,6 +1655,15 @@ static func _cast_targets(battle: MapBattleV2, caster: Dictionary, cast: Diction
                     var a_distance := center.distance_squared_to(a.get("position",Vector2.ZERO))
                     var b_distance := center.distance_squared_to(b.get("position",Vector2.ZERO))
                     return a_distance < b_distance if not is_equal_approx(a_distance,b_distance) else str(a.get("id","")) < str(b.get("id","")))
+        elif battle.world_mode:
+            # Nearest to the real AoE centre, not actor-ID order. Support
+            # party/effect filtering below still applies before the cap.
+            ids.sort_custom(func(a_id: Variant,b_id: Variant) -> bool:
+                var a: Dictionary = battle.actors[a_id]
+                var b: Dictionary = battle.actors[b_id]
+                var da := center.distance_squared_to(a.get("position",Vector2.ZERO))
+                var db := center.distance_squared_to(b.get("position",Vector2.ZERO))
+                return da < db if not is_equal_approx(da,db) else str(a_id) < str(b_id))
         else:
             ids.sort()
         for raw_id in ids:
@@ -1664,8 +1684,24 @@ static func _cast_targets(battle: MapBattleV2, caster: Dictionary, cast: Diction
         var definition := skill_definition(str(cast.get("v63_skill_id", "")))
         if length <= 0.0 or BOW_LINE_RANGE_SKILL_IDS.has(str(cast.get("v63_skill_id", ""))) or (str(definition.get("branch", "")) == "loi_phu" and _is_p1_lineage_skill(definition)):
             length = maxf(length, float(cast.get("range", length)))
+        if direction.length_squared() <= 0.000001:
+            return result
         var ids: Array = battle.actors.keys()
-        ids.sort()
+        if battle.world_mode:
+            # The frontmost valid enemies are hit first along a line. Keep
+            # the authored length, width, target cap and party rules.
+            ids.sort_custom(func(a_id: Variant,b_id: Variant) -> bool:
+                var a: Vector2 = battle.actors[a_id].get("position",Vector2.ZERO)-origin
+                var b: Vector2 = battle.actors[b_id].get("position",Vector2.ZERO)-origin
+                var da := a.dot(direction)
+                var db := b.dot(direction)
+                if not is_equal_approx(da,db):
+                    return da < db
+                var wa := absf(a.cross(direction))
+                var wb := absf(b.cross(direction))
+                return wa < wb if not is_equal_approx(wa,wb) else str(a_id) < str(b_id))
+        else:
+            ids.sort()
         for raw_id in ids:
             var candidate: Dictionary = battle.actors[raw_id]
             var same_side := str(candidate.get("side", "")) == str(caster.get("side", ""))

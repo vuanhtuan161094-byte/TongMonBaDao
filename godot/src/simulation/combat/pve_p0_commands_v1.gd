@@ -80,7 +80,8 @@ static func deploy(owner: SimulationRuntimeOwnerV2, encounter_id: String,
     options["p0_distributed_world"] = true
     var session := HuntingPveRunV2.new()
     var launched := session.begin_multicamp(
-        owner,encounter_id,seed,formed["members"],10,options)
+        owner,encounter_id,seed,formed["members"],
+        PveOpenWorldTopologyV1.slots_for_navigation(options.get("navigation",{})),options)
     if not bool(launched.get("ok",false)):
         return launched
     launched["p0_distributed_world"] = true
