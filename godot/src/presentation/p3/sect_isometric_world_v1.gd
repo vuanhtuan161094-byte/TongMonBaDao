@@ -11,8 +11,8 @@ const HALF_W := 25.0
 const HALF_H := 13.0
 const R2_GROUND: Texture2D = preload("res://art/onegame_world_r2/pve_forest_ground_candidate.png")
 const PVE_STREAM_WATER: Texture2D = preload("res://art/onegame_world_r2/pve_stream_water_candidate.png")
-const PVE_STREAM_HALF_WIDTH := 13.0
-const PVE_STREAM_TEXTURE_PERIOD := 240.0
+const PVE_STREAM_HALF_WIDTH := 2.9 # navigation cells
+const PVE_STREAM_TEXTURE_PERIOD := 150.0
 const MAP01_MEADOW: Texture2D = preload("res://art/onegame_world_r2/map01_meadow.svg")
 const MAP01_PAVING: Texture2D = preload("res://art/onegame_world_r2/map01_paving.svg")
 const SECT_FLAGSTONE: Texture2D = preload("res://art/onegame_world_r2/map01_sect_flagstone.svg")
@@ -652,7 +652,8 @@ func _load_verified_source_art() -> void:
             if not placed.is_empty():
                 for tile in lab_geometry.cells_for(landmark,placed["origin"],0):
                     occupied[tile] = true
-    var placement_rows: Array = pve_forest_layout() if pve_landscape else []
+    # PvE uses an unobstructed visual field; saved collision is retained below.
+    var placement_rows: Array = []
     for item in placement_rows:
         var tile: Vector2i = item["cell"]
         if pve_landscape:
@@ -813,7 +814,11 @@ func _road_key(cell: Vector2i) -> String:
 
 func _terrain_texture_key(cell: Vector2i) -> String:
     if pve_landscape:
-        return "env01_assets/terrain/stone_variant.png" if pve_bridge_at(cell) else ""
+        if pve_bridge_at(cell):
+            return "env01_assets/terrain/stone_variant.png"
+        if pve_obstacle_cells.has(cell) and absf(float(cell.x)-pve_stream_center_x(float(cell.y))) > 4.0:
+            return "env01_assets/terrain/stone_variant.png"
+        return ""
     if not STARTER.has_point(cell):
         return ""
     if COURTYARD_RECT.has_point(cell):
@@ -1429,9 +1434,11 @@ func _cache_static_overlays() -> void:
 # Preserve the source texture, collision cells and source map identity.
 func _pve_ground_tone(cell: Vector2i) -> Color:
     var variation := 0.5+0.5*sin(float(cell.x)*0.18+sin(float(cell.y)*0.12)*1.7)
-    var tone := Color(0.83,0.88,0.78).lerp(Color(0.97,0.98,0.88),variation)
+    var tone := Color(0.88,0.92,0.82).lerp(Color(0.99,1.0,0.91),variation)
     if pve_path_cells.has(cell):
-        return Color(1.0,0.82,0.63)
+        return Color(1.0,0.89,0.73)
+    if pve_obstacle_cells.has(cell) and absf(float(cell.x)-pve_stream_center_x(float(cell.y))) > 4.0:
+        return Color(0.60,0.65,0.52)
     return tone
 
 func _ground_mesh_for_chunk(chunk_id: Vector2i) -> ArrayMesh:
@@ -1864,14 +1871,8 @@ func _draw() -> void:
                 draw_colored_polygon(row["shoulder"],row["shoulder_color"])
                 draw_texture_rect(row["texture"],row["rect"],false,Color(0.96,0.95,0.88,0.96))
     if pve_landscape:
-        # Render a real crossing at each existing navigation bridge, below
-        # characters; the illustration never creates a walkable cell.
-        for bridge_y in PVE_BRIDGE_ROWS:
-            var bridge_center := project(Vector2(roundf(pve_stream_center_x(float(bridge_y))),float(bridge_y)))
-            if _visible_world(bridge_center):
-                var bridge_extent := Vector2(326,183)
-                draw_texture_rect(R2_BRIDGE,Rect2(bridge_center-Vector2(163,95),bridge_extent),false)
-        _ensure_pve_static_draw_queue()
+        # Existing crossings use flat stone terrain, no building or tall prop.
+        _draw_pve_monster_warnings()
         _draw_pve_actor_depth_merge()
         pve_a3_sword_vfx.draw_on(self,pve_render_positions,Callable(self,"_a3_project"),1.0)
         pve_v8_blade_vfx.draw_on(self,pve_render_positions,Callable(self,"_a3_project"),1.0)
@@ -1991,21 +1992,17 @@ func _draw_pve_actor_depth_merge() -> void:
             if _visible_world(foot):
                 actors.append({"y":foot.y,"data":{"id":id,"actor":actor,"cell":cell}})
     actors.sort_custom(func(a: Dictionary,b: Dictionary) -> bool:
-        return float(a["y"]) < float(b["y"])
-    )
-    var static_index := 0
-    var actor_index := 0
-    while static_index < pve_static_draw_queue.size() or actor_index < actors.size():
-        var draw_actor := actor_index < actors.size() and (
-            static_index >= pve_static_draw_queue.size()
-            or float(actors[actor_index]["y"]) < float(pve_static_draw_queue[static_index]["y"]))
-        if draw_actor:
-            _draw_pve_actor(actors[actor_index]["data"])
-            actor_index += 1
-        else:
-            _draw_pve_static_item(pve_static_draw_queue[static_index])
-            static_index += 1
-
+        var aa: Dictionary = a["data"]["actor"]
+        var bb: Dictionary = b["data"]["actor"]
+        var alive_a := float(aa.get("hp",0.0)) > 0.0
+        var alive_b := float(bb.get("hp",0.0)) > 0.0
+        if alive_a != alive_b:
+            return not alive_a
+        if not is_equal_approx(float(a["y"]),float(b["y"])):
+            return float(a["y"]) < float(b["y"])
+        return str(a["data"]["id"]) < str(b["data"]["id"]))
+    for entry in actors:
+        _draw_pve_actor(entry["data"])
 
 func _draw_pve_static_item(entry: Dictionary) -> void:
     var item: Dictionary = entry["data"]
@@ -2034,57 +2031,65 @@ func _draw_pve_static_item(entry: Dictionary) -> void:
             str(item["building_id"]),str(item.get("view_direction","A")))
 
 
+# Water follows actual navigation-space river width, with soft banks.
 func _draw_pve_stream() -> void:
-    var points := PackedVector2Array()
-    for y in range(4,GRID.y,3):
-        points.append(project(Vector2(pve_stream_center_x(float(y)),float(y))))
-    if points.size() < 2:
-        return
-    # Narrow mossy banks frame a textured water surface instead of the former
-    # broad, flat cyan stripe. This remains a view layer over the same stream
-    # path; topology, bridge cells, collision and combat are unchanged.
-    draw_polyline(points,Color(0.19,0.31,0.26,0.74),46.0,true)
-    draw_polyline(points,Color(0.48,0.53,0.39,0.82),39.0,true)
-    draw_polyline(points,Color(0.13,0.34,0.34,0.90),33.0,true)
-
-    # Map one square of hand-painted water texture across an equal world-space
-    # repeat period. Averaged tangents keep the ribbon continuous around bends.
     var previous_repeat := texture_repeat
     texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
     var distance := 0.0
-    for i in range(points.size()-1):
-        var direction_start := (points[mini(i+1,points.size()-1)]-points[maxi(i-1,0)]).normalized()
-        var direction_end := (points[mini(i+2,points.size()-1)]-points[i]).normalized()
-        var normal_start := direction_start.orthogonal()
-        var normal_end := direction_end.orthogonal()
-        var p0: Vector2 = points[i]
-        var p1: Vector2 = points[i+1]
-        var next_distance := distance+p0.distance_to(p1)
-        var half_width := PVE_STREAM_HALF_WIDTH
+    for y in range(0,GRID.y-1,2):
+        var y0 := float(y)
+        var y1 := float(mini(y+2,GRID.y-1))
+        var x0 := pve_stream_center_x(y0)
+        var x1 := pve_stream_center_x(y1)
+        var next_distance := distance+project(Vector2(x0,y0)).distance_to(project(Vector2(x1,y1)))
+        for bank_value in [-1.0,1.0]:
+            var bank := float(bank_value)
+            var inner0 := project(Vector2(x0+bank*(PVE_STREAM_HALF_WIDTH-0.35),y0))
+            var inner1 := project(Vector2(x1+bank*(PVE_STREAM_HALF_WIDTH-0.35),y1))
+            var outer0 := project(Vector2(x0+bank*(PVE_STREAM_HALF_WIDTH+0.70),y0))
+            var outer1 := project(Vector2(x1+bank*(PVE_STREAM_HALF_WIDTH+0.70),y1))
+            draw_polygon(PackedVector2Array([inner0,inner1,outer1,outer0]),
+                PackedColorArray([Color(0.30,0.46,0.37,0.94),Color(0.30,0.46,0.37,0.94),
+                    Color(0.65,0.70,0.52,0.0),Color(0.65,0.70,0.52,0.0)]))
         var u0 := distance/PVE_STREAM_TEXTURE_PERIOD
         var u1 := next_distance/PVE_STREAM_TEXTURE_PERIOD
-        var v0 := 0.5-half_width/PVE_STREAM_TEXTURE_PERIOD
-        var v1 := 0.5+half_width/PVE_STREAM_TEXTURE_PERIOD
-        draw_polygon(
-            PackedVector2Array([
-                p0+normal_start*half_width,p1+normal_end*half_width,
-                p1-normal_end*half_width,p0-normal_start*half_width
-            ]),
-            PackedColorArray([Color(1.0,1.28,1.52,0.96),Color(1.0,1.28,1.52,0.96),
-                Color(1.0,1.28,1.52,0.96),Color(1.0,1.28,1.52,0.96)]),
-            PackedVector2Array([Vector2(u0,v0),Vector2(u1,v0),Vector2(u1,v1),Vector2(u0,v1)]),
-            PVE_STREAM_WATER
-        )
+        var left0 := project(Vector2(x0-PVE_STREAM_HALF_WIDTH,y0))
+        var left1 := project(Vector2(x1-PVE_STREAM_HALF_WIDTH,y1))
+        var right0 := project(Vector2(x0+PVE_STREAM_HALF_WIDTH,y0))
+        var right1 := project(Vector2(x1+PVE_STREAM_HALF_WIDTH,y1))
+        draw_polygon(PackedVector2Array([left0,left1,right1,right0]),
+            PackedColorArray([Color(0.88,1.0,1.04),Color(0.88,1.0,1.04),
+                Color(0.88,1.0,1.04),Color(0.88,1.0,1.04)]),
+            PackedVector2Array([Vector2(u0,0.0),Vector2(u1,0.0),Vector2(u1,1.0),Vector2(u0,1.0)]),
+            PVE_STREAM_WATER)
         distance = next_distance
     texture_repeat = previous_repeat
 
-    # A few broken, low-contrast glints add scale without making one bright
-    # artificial centerline. They follow the same existing stream points.
-    for i in range(1,points.size()-1,4):
-        var direction := (points[i+1]-points[i-1]).normalized()
-        var normal := direction.orthogonal()
-        var p := points[i]+normal*float((i%5-2)*3)
-        draw_line(p-direction*7,p+direction*8,Color(0.84,0.92,0.79,0.36),1.4,true)
+# Show only actual pending monster AoE, not decorative danger circles.
+func _draw_pve_monster_warnings() -> void:
+    if pve_battle == null or not pve_battle.active:
+        return
+    for cast_value in pve_battle.pending_casts:
+        if not (cast_value is Dictionary):
+            continue
+        var cast: Dictionary = cast_value
+        var caster: Dictionary = pve_battle.actors.get(str(cast.get("caster","")),{})
+        if str(caster.get("side","")) != "monster" or float(caster.get("hp",0.0)) <= 0.0:
+            continue
+        if not cast.has("center") or not cast.has("radius") or float(cast.get("ready",0.0)) <= pve_battle.now:
+            continue
+        var center: Vector2 = cast["center"]
+        var radius := float(cast["radius"])
+        if radius <= 0.0 or not _visible_world(project(center)):
+            continue
+        var points := PackedVector2Array()
+        for index in range(48):
+            var angle := TAU*float(index)/48.0
+            points.append(project(center+Vector2(cos(angle),sin(angle))*radius))
+        draw_colored_polygon(points,Color(0.9,0.23,0.12,0.18))
+        points.append(points[0])
+        draw_polyline(points,Color(1.0,0.56,0.30,0.9),2.0/maxf(camera.zoom.x,0.01),true)
+
 
 func selected_actor_ring_radius_screen(actor_id: String) -> float:
     if camera == null or pve_battle == null or not pve_selected_actor_ids.has(actor_id):
@@ -2209,6 +2214,7 @@ func _draw_pve_actor(data: Dictionary) -> void:
 
 # One label per real authoritative hit/heal, never per derived skill_hit/pilot_impact.
 func _ingest_pve_damage_feedback(events: Array[Dictionary], snapshot: MapBattleV2) -> void:
+    var groups: Dictionary = {}
     for event in events:
         var kind := str(event.get("type",""))
         if kind not in ["hit","heal","pilot_hot_tick","pilot_poison_tick"]:
@@ -2222,15 +2228,10 @@ func _ingest_pve_damage_feedback(events: Array[Dictionary], snapshot: MapBattleV
             continue
         var critical := not healing and bool(event.get("critical",false))
         var poison := kind == "pilot_poison_tick" or str(event.get("kind","")) == "dot"
-        var tint := Color("8df5a1") if healing else (Color("ffe093") if critical else (Color("c3e586") if poison else Color("fff1d2")))
+        var incoming := str(snapshot.actors[target].get("side","")) == "disciple"
+        var tint := Color("8df5a1") if healing else (Color("ff8e76") if incoming else (Color("ffe093") if critical else (Color("c3e586") if poison else Color("fff1d2"))))
         var label := ("+" if healing else ("BẠO " if critical else "−")) + ("%.0f" % amount if amount >= 1.0 else "%.1f" % amount)
         var origin: Vector2 = pve_render_positions.get(target,snapshot.actors[target].get("position",Vector2.ZERO))
-        var lane := 0
-        for item in pve_damage_feedback:
-            if str(item.get("target","")) == target:
-                lane += 1
-        if pve_damage_feedback.size() >= PVE_FEEDBACK_LIMIT:
-            pve_damage_feedback.pop_front()
         var source := str(event.get("attacker",""))
         var basic_contact := kind == "hit" and str(event.get("kind","")) in ["basic","basic_followup"] and snapshot.actors.has(source)
         var angle := 0.0
@@ -2242,7 +2243,26 @@ func _ingest_pve_damage_feedback(events: Array[Dictionary], snapshot: MapBattleV
             var heading := project(origin)-project(from)
             if heading.length_squared() > 0.001:
                 angle = heading.angle() if contact_school in PVE_SCHOOL_CONTACT else heading.angle()+PI*0.25
-        pve_damage_feedback.append({"target":target,"origin":origin,"started":pve_clock,"label":label,"color":tint,"lane":lane%3,"basic_contact":basic_contact,"angle":angle,"contact_school":contact_school})
+        var key := target+("/heal" if healing else "/damage")
+        var group: Dictionary = groups.get(key,{})
+        var total := float(group.get("amount",0.0))+amount
+        var count := int(group.get("count",0))+1
+        var any_critical := critical or bool(group.get("critical",false))
+        label = ("+" if healing else "−")+("%.0f" % total if total >= 1.0 else "%.1f" % total)
+        if count > 1:
+            label += " (%d)" % count
+        elif any_critical:
+            label = "Bạo "+label
+        groups[key] = {"target":target,"origin":origin,"started":pve_clock,
+            "label":label,"amount":total,"count":count,"critical":any_critical,
+            "healing":healing,"color":tint,"lane":0 if healing else 1,
+            "basic_contact":basic_contact or bool(group.get("basic_contact",false)),
+            "angle":angle if basic_contact else float(group.get("angle",0.0)),
+            "contact_school":contact_school if basic_contact else str(group.get("contact_school",""))}
+    for group in groups.values():
+        if pve_damage_feedback.size() >= PVE_FEEDBACK_LIMIT:
+            pve_damage_feedback.pop_front()
+        pve_damage_feedback.append(group)
 
 func _draw_pve_damage_feedback() -> void:
     var font := ThemeDB.fallback_font
@@ -2263,8 +2283,13 @@ func _draw_pve_damage_feedback() -> void:
             var actor_screen := canvas_transform*actor_foot
             # Reserve the sprite, HP bar, and optional selected nameplate.
             occupied_labels.append(Rect2(actor_screen-Vector2(30,96),Vector2(60,96)))
+    var shown_targets: Dictionary = {}
     for index in range(pve_damage_feedback.size()-1,-1,-1):
         var item: Dictionary = pve_damage_feedback[index]
+        var key := str(item.get("target",""))+("/heal" if bool(item.get("healing",false)) else "/damage")
+        if shown_targets.has(key):
+            continue
+        shown_targets[key] = true
         var foot := project(item["origin"])
         if not _visible_world(foot):
             continue
@@ -2288,7 +2313,7 @@ func _draw_pve_damage_feedback() -> void:
         var zoom := maxf(camera.zoom.x,0.01)
         var base_lane := (float(item["lane"])-1.0)*34.0
         # Start above actor nameplates and float farther upward as the hit fades.
-        var base_rise := 100.0+age*36.0
+        var base_rise := 88.0+age*24.0
         var alternatives := [Vector2.ZERO,Vector2(0,-20),Vector2(-38,-10),
             Vector2(38,-10),Vector2(0,-40),Vector2(-76,-24),Vector2(76,-24),Vector2(0,-54)]
         var chosen_at := Vector2.ZERO

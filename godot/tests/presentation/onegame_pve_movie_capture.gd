@@ -239,6 +239,9 @@ func _run() -> void:
             _matching_skill_hit_cue_count(spell_renderer,skill_cast_receipts))
     var hit_receipts := {}
     var hunter_hits := {}
+    var damage_summary := {"monster_hits":0,"monster_damage":0.0,"monster_max_hit":0.0,
+        "disciple_hits":0,"disciple_damage":0.0,"disciple_max_hit":0.0}
+    var monster_examples: Dictionary = {}
     var captured_hit := false
     var elapsed_ticks := 0
     var contact_sequence_attempted := p2_vfx_contact_sequence_frames > 0
@@ -287,6 +290,15 @@ func _run() -> void:
         battle = view.battle if view.battle != null else session.battle
         view.camera_zoom = PveSectWorldViewV1.MAX_ZOOM
         view._clamp_camera()
+        for actor_id in battle.actors:
+            var monster: Dictionary = battle.actors[actor_id]
+            if str(monster.get("side","")) == "monster":
+                var species := str(monster.get("species_id",""))
+                if not species.is_empty() and not monster_examples.has(species):
+                    monster_examples[species] = {"tier":str(monster.get("tier","")),
+                        "max_hp":float(monster.get("max_hp",0.0)),
+                        "attack":float(monster.get("stats",{}).get("attack",0.0)),
+                        "defense":float(monster.get("stats",{}).get("defense",0.0))}
         for event in battle.events:
             if str(event.get("type","")) == "skill_cast" and str(event.get("caster","")) in [str(ids[0]),str(ids[1])]:
                 observed_cast = true
@@ -296,6 +308,14 @@ func _run() -> void:
             if str(event.get("type","")) == "hit" and float(event.get("damage",0.0)) > 0.0:
                 var receipt := str(event.get("event_id",""))
                 if not receipt.is_empty():
+                    if not hit_receipts.has(receipt):
+                        var attacker: Dictionary = battle.actors.get(str(event.get("attacker","")),{})
+                        var side := str(attacker.get("side",""))
+                        if side in ["monster","disciple"]:
+                            var damage := float(event.get("damage",0.0))
+                            damage_summary[side+"_hits"] = int(damage_summary[side+"_hits"])+1
+                            damage_summary[side+"_damage"] = float(damage_summary[side+"_damage"])+damage
+                            damage_summary[side+"_max_hit"] = maxf(float(damage_summary[side+"_max_hit"]),damage)
                     hit_receipts[receipt] = true
                 observed_hit = true
                 if str(event.get("attacker","")) in party_actor_ids and not receipt.is_empty():
@@ -350,7 +370,8 @@ func _run() -> void:
         "skill_cast_target_present":skill_cast_target_present,
         "p2_vfx_renderer_present":p2_vfx_renderer_present,"p2_vfx_encounter":p2_vfx_encounter,
         "combat_command_selection_synced":combat_command_selection_synced,
-        "hunter_hit_receipts":hunter_hits.size(),
+        "hunter_hit_receipts":hunter_hits.size(),"damage_summary":damage_summary,
+        "observed_monster_stats":monster_examples,
         "simulated_wall_ticks":elapsed_ticks,"forced_damage":false,"forced_feature_gates":false,
         "camera_zoom":view.camera_zoom,"camera_max_zoom":PveSectWorldViewV1.MAX_ZOOM,
         "capture_kind":"actual_OneGame_scene_virtual_display_max_native_zoom"

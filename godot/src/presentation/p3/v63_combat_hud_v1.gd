@@ -111,7 +111,7 @@ func _ready() -> void:
         _skill_slots.append(info)
     _skill_strip.hide()
     _event = Label.new()
-    _event.custom_minimum_size = Vector2(0, 32)
+    _event.custom_minimum_size = Vector2(0, 46)
     _event.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     _event.add_theme_font_size_override("font_size", 11)
     _event.add_theme_color_override("font_color", Color("f1ad85"))
@@ -352,11 +352,45 @@ func _render_skills() -> void:
 func _latest_event_text() -> String:
     if battle == null:
         return ""
+    for cast_value in battle.pending_casts:
+        if not (cast_value is Dictionary):
+            continue
+        var cast: Dictionary = cast_value
+        var caster: Dictionary = battle.actors.get(str(cast.get("caster","")),{})
+        if str(caster.get("side","")) == "monster" and cast.has("center") and cast.has("radius") and float(cast.get("ready",0.0)) > battle.now:
+            return "%s · Báo chiêu diện rộng\nCòn %.1fs · tránh vùng đỏ" % [
+                _combat_event_actor_name(str(cast.get("caster",""))),float(cast["ready"])-battle.now]
+    var last_hit: Dictionary = {}
+    var incoming_hit: Dictionary = {}
+    for index in range(battle.events.size()-1,maxi(-1,battle.events.size()-100),-1):
+        var event: Dictionary = battle.events[index]
+        if battle.now-float(event.get("time",battle.now)) > 3.0:
+            break
+        if str(event.get("type","")) != "hit" or float(event.get("damage",0.0)) <= 0.0:
+            continue
+        if last_hit.is_empty():
+            last_hit = event
+        var victim: Dictionary = battle.actors.get(str(event.get("target","")),{})
+        if str(victim.get("side","")) == "disciple" and incoming_hit.is_empty():
+            incoming_hit = event
+    var hit: Dictionary = incoming_hit if not incoming_hit.is_empty() else last_hit
+    if not hit.is_empty():
+        var action := str(hit.get("kind","basic"))
+        var skill_id := str(hit.get("skill_id",""))
+        var action_name := "Đánh thường" if action in ["basic","basic_followup"] else ("Độc / thiêu đốt" if action in ["dot","v63_poison"] else ("Chiêu diện rộng" if action in ["area_slam","area_burst"] else "Kỹ năng"))
+        if not skill_id.is_empty():
+            var definition: Dictionary = CombatSkillSystem.SKILLS.get(skill_id,{})
+            if definition.is_empty():
+                definition = V63HumanSkillCombatSystem.skill_definition(skill_id)
+            action_name = str(definition.get("name_vi",definition.get("name",definition.get("display_name",action_name))))
+        return "%s → %s\n%s · −%.1f HP%s" % [_combat_event_actor_name(str(hit.get("attacker",""))),
+            _combat_event_actor_name(str(hit.get("target",""))),action_name,float(hit.get("damage",0.0)),
+            " · Bạo kích" if bool(hit.get("critical",false)) else ""]
     for index in range(battle.events.size() - 1, maxi(-1, battle.events.size() - 60), -1):
         var event: Dictionary = battle.events[index]
         var kind := str(event.get("type", ""))
         if kind == "telegraph":
-            return "BÁO CHIÊU · %s · còn %.1fs · né khỏi vùng đỏ" % [str(event.get("skill_id", event.get("skill", "Boss"))), maxf(0.0, float(event.get("release_at", battle.now)) - battle.now)]
+            continue
         if kind == "v63_boss_phase":
             return "BOSS ĐỔI PHASE · phase %d · HP %.0f%%" % [int(event.get("phase", 1)), float(event.get("hp_ratio", 0.0)) * 100.0]
         if kind == "boss_counter_hit":

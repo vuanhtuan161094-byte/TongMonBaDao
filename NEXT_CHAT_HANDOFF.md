@@ -1,3 +1,7 @@
+## ACTIVE CHECKPOINT — PvE open field R2 — 2026-12-01
+
+Owner requests no trees or Source A structures, simpler combat field, better river and clear HP/skill feedback. R2 removes tall props and structures from PvE draw, preserves saved map identity and depicts blocked forest cells as flat stone terrain. River follows navigation width; true pending monster AoE warnings and actual hit receipt summaries clarify damage. Capture adds per-side hit statistics and observed monster stats. No combat math, rewards, Save, feature gates, or deployment changes. Prior R1 video run #46557194527 SUCCESS. R2 requested by [pve-video]; runtime and art review pending. V6.3 OFF; public PvE HOLD. No Web/APK/merge. Actual collision removal requires topology migration; no speculative stat nerf.
+
 ## ACTIVE CHECKPOINT — show treatment as the disciple's current activity — 2026-11-30
 
 - Code fa21c6f2e85da87e7778e616e5a42686ab276767 shows **Đang điều trị trọng thương · còn N phút** in the disciple profile instead of the stale expedition destination. This matches the disabled assignment/training controls without changing treatment state.
