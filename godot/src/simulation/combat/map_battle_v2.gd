@@ -1454,6 +1454,7 @@ func _try_learned_skill(actor: Dictionary, target: Dictionary, guard_only: bool 
         actor["skill_ready"] = ready
         _event("skill_cast",{"actor_id":caster_id,"caster":caster_id,"target":caster_id if self_cast else target["id"],
             "target_id":caster_id if self_cast else target["id"],"skill_id":skill_id,"release_at":ready_at,
+            "windup_seconds":cast_seconds,"projectile_seconds":travel,
             "cast_id":cast_id,"event_id":cast_id+"/skill_cast","caster_position":caster_position,
             "target_position":target_position,"caster_position_at_cast":caster_position,
             "target_position_at_cast":target_position})

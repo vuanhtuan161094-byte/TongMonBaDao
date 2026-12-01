@@ -309,6 +309,10 @@ const PVE_FEEDBACK_LIFETIME := 0.95
 const PVE_CORPSE_SECONDS := 1.15
 var pve_ground_texture: Texture2D
 var pve_ambient_mask: Texture2D
+var pve_daylight: CanvasModulate
+var pve_weather: Dictionary = {}
+var pve_dust: Array[Dictionary] = []
+var pve_dust_last: Dictionary = {}
 var pve_damage_font: Font
 const PVE_BASIC_CONTACT := preload("res://art/pve_v7/basic_contact_6cel.svg")
 const PVE_BASIC_CONTACT_SECONDS := 0.24
@@ -411,6 +415,10 @@ func _seed_pve_landscape() -> void:
             var distance := (Vector2(x,y)-Vector2(31.5,31.5)).length()/31.5
             mask.set_pixel(x,y,Color(1.0,1.0,1.0,1.0-smoothstep(0.1,1.0,distance)))
     pve_ambient_mask = ImageTexture.create_from_image(mask)
+    pve_daylight = CanvasModulate.new()
+    pve_daylight.name = "PveAmbientLight"
+    pve_daylight.color = Color.WHITE
+    add_child(pve_daylight)
     var number_font := FontVariation.new()
     number_font.base_font = ThemeDB.fallback_font
     number_font.variation_embolden = 0.9
@@ -920,6 +928,59 @@ func _draw_pve_ground_atmosphere() -> void:
             var extent := Vector2(230.0+float(seed%70),100.0+float(seed%30))
             draw_texture_rect(pve_ambient_mask,Rect2(at-extent*0.5,extent),false,Color(1.0,0.96,0.72,0.14))
 
+# Visual-only local weather. Use the existing authoritative hunt clock so
+# reloads recover the same atmospheric phase, without new Save fields.
+static func pve_weather_at(seconds: float) -> Dictionary:
+    var t := fposmod(maxf(0.0,seconds),240.0)
+    var mist := smoothstep(45.0,62.0,t)*(1.0-smoothstep(95.0,120.0,t))
+    var rain := smoothstep(108.0,130.0,t)*(1.0-smoothstep(166.0,192.0,t))
+    var sun := 0.5+0.5*cos(TAU*fposmod(seconds,1200.0)/1200.0)
+    var light := Color(0.72,0.81,0.99).lerp(Color(1.0,0.99,0.94),smoothstep(0.10,0.65,sun))
+    light = light.lerp(Color(0.81,0.90,0.94),rain*0.33)
+    var label := "Mưa nhẹ" if rain > 0.3 else ("Sương nhẹ" if mist > 0.3 else "Gió nhẹ")
+    label += " · Đêm" if sun < 0.30 else (" · Hoàng hôn" if sun < 0.60 else " · Sáng")
+    return {"mist":mist,"rain":rain,"sun":sun,"light":light,"label":label}
+
+func pve_weather_label() -> String:
+    return str(pve_weather.get("label","Gió nhẹ · Sáng"))
+
+func _draw_pve_weather_ground() -> void:
+    if not is_pve_open_field() or pve_ambient_mask == null or camera == null:
+        return
+    var mist := float(pve_weather.get("mist",0.0))
+    if mist > 0.01:
+        var count := 0
+        for chunk in active_chunks:
+            var seed := posmod(chunk.x*7919+chunk.y*104729,997)
+            var at := project(Vector2(chunk*CHUNK)+Vector2(8,8))+Vector2(sin(pve_clock*0.18+seed)*95.0,cos(pve_clock*0.09+seed)*38.0)
+            if not _visible_world(at):
+                continue
+            var extent := Vector2(440.0,155.0)
+            draw_texture_rect(pve_ambient_mask,Rect2(at-extent*0.5,extent),false,Color(0.78,0.87,0.78,mist*0.24))
+            count += 1
+            if count >= 20:
+                break
+    for puff in pve_dust:
+        var age := maxf(0.0,pve_clock-float(puff["started"]))
+        var at: Vector2 = puff["position"]
+        var extent := Vector2(14.0,7.0)*(1.0+age*2.0)
+        draw_texture_rect(pve_ambient_mask,Rect2(at-extent*0.5,extent),false,Color(0.78,0.72,0.51,0.22*(1.0-clampf(age/0.42,0.0,1.0))))
+
+func _draw_pve_rain() -> void:
+    if not is_pve_open_field() or camera == null:
+        return
+    var rain := float(pve_weather.get("rain",0.0))
+    if rain < 0.01:
+        return
+    var half := _view_size()*0.5/maxf(camera.zoom.x,0.01)
+    var area := half*2.0+Vector2(80,80)
+    var start := camera.position-half-Vector2(40,40)
+    # Bounded screen-density rain, below damage numbers/nameplates.
+    for i in range(64):
+        var seed := i*7919
+        var at := start+Vector2(fposmod(float(seed)+pve_clock*42.0,area.x),fposmod(float(seed%1879)+pve_clock*225.0,area.y))
+        draw_line(at,at+Vector2(-3.0,-12.0),Color(0.76,0.88,0.96,0.35*rain),0.8,true)
+ 
 func _draw_pve_breeze() -> void:
     if not is_pve_open_field() or camera == null:
         return
@@ -1257,6 +1318,11 @@ func set_pve_snapshot(snapshot: MapBattleV2, view_rows: Dictionary,
     pve_selected_actor_ids = selected_actor_ids.duplicate()
     if snapshot == null:
         _pve_last_visual_encounter_id = ""
+        pve_dust.clear()
+        pve_dust_last.clear()
+        pve_weather.clear()
+        if pve_daylight != null:
+            pve_daylight.color = Color.WHITE
         pve_target_positions.clear()
         pve_render_positions.clear()
         pve_actor_actions.clear()
@@ -1274,6 +1340,8 @@ func set_pve_snapshot(snapshot: MapBattleV2, view_rows: Dictionary,
         # Actor IDs can be reused across PvE runs. Do not interpolate or
         # continue a one-shot animation from the previous encounter.
         _pve_last_visual_encounter_id = snapshot.encounter_id
+        pve_dust.clear()
+        pve_dust_last.clear()
         pve_damage_feedback.clear()
         pve_target_positions.clear()
         pve_render_positions.clear()
@@ -1351,6 +1419,15 @@ func _process(delta: float) -> void:
     if not pve_landscape or pve_battle == null:
         return
     pve_clock += maxf(0.0,delta)
+    if is_pve_open_field():
+        pve_weather = pve_weather_at(pve_battle.now)
+        if pve_daylight != null:
+            pve_daylight.color = pve_weather["light"]
+    elif pve_daylight != null:
+        pve_daylight.color = Color.WHITE
+    for i in range(pve_dust.size()-1,-1,-1):
+        if pve_clock-float(pve_dust[i]["started"]) >= 0.42:
+            pve_dust.remove_at(i)
     for index in range(pve_damage_feedback.size()-1,-1,-1):
         if pve_clock-float(pve_damage_feedback[index]["started"]) >= PVE_FEEDBACK_LIFETIME:
             pve_damage_feedback.remove_at(index)
@@ -1375,8 +1452,14 @@ func _process(delta: float) -> void:
             var visual_action := str((pve_actor_actions.get(id,{}) as Dictionary).get("action","idle"))
             if visual_action in ["idle","run"] and destination.distance_squared_to(current) > 0.001:
                 pve_actor_facings[id] = destination-current
-            pve_render_positions[id] = current.move_toward(
-                destination,maxf(0.1,float(actor.get("move_speed",3.0)))*delta)
+            var next := current.move_toward(destination,maxf(0.1,float(actor.get("move_speed",3.0)))*delta)
+            pve_render_positions[id] = next
+            if is_pve_open_field() and float(actor.get("hp",0.0)) > 0.0 and current.distance_to(next) > 0.018 and float(pve_weather.get("rain",0.0)) < 0.3:
+                if pve_clock-float(pve_dust_last.get(id,-1.0)) >= 0.18 and _visible_world(project(current)):
+                    pve_dust_last[id] = pve_clock
+                    if pve_dust.size() >= 64:
+                        pve_dust.pop_front()
+                    pve_dust.append({"position":project(current),"started":pve_clock})
     for raw_id in pve_actor_actions.keys():
         var id := str(raw_id)
         var actor: Dictionary = pve_battle.actors.get(id,{})
@@ -1441,15 +1524,20 @@ func _apply_pve_actor_events(events: Array[Dictionary],snapshot: MapBattleV2) ->
                 pve_actor_actions[source_id] = {"action":"idle","started":pve_clock,"until":-1.0}
         elif kind == "skill_cast" and snapshot.actors.has(source_id):
             var skill_id := str(event.get("skill_id", ""))
-            var cast_window := _pve_visual_action_seconds(snapshot.actors[source_id], skill_id)
-            var cast_age := clampf(snapshot.now-float(event.get("time",snapshot.now)),0.0,cast_window)
-            pve_actor_actions[source_id] = {"action":"cast","started":pve_clock-cast_age,"until":pve_clock+maxf(0.0,cast_window-cast_age)}
+            var windup := maxf(0.05,float(event.get("windup_seconds",_pve_visual_action_seconds(snapshot.actors[source_id],skill_id))))
+            var cast_age := maxf(0.0,snapshot.now-float(event.get("time",snapshot.now)))
+            # Preserve charge pose and short follow-through, without replaying
+            # an expired cast when several combat receipts arrive together.
+            var cast_window := windup+0.25
+            if cast_age < cast_window:
+                pve_actor_actions[source_id] = {"action":"cast","started":pve_clock-cast_age,"until":pve_clock+cast_window-cast_age,"cast_id":str(event.get("cast_id",""))}
         elif kind == "skill_release" and snapshot.actors.has(source_id):
-            # Receipt-driven recovery pose, never restart the charge at impact.
             var current_cast: Dictionary = pve_actor_actions.get(source_id,{})
-            if str(current_cast.get("action","")) == "cast":
-                var cast_window := _pve_visual_action_seconds(snapshot.actors[source_id],str(event.get("skill_id","")))
-                pve_actor_actions[source_id] = {"action":"cast","started":pve_clock-cast_window,"until":pve_clock+0.25}
+            var cast_id := str(event.get("cast_id",""))
+            if str(current_cast.get("action","")) == "cast" and not cast_id.is_empty() and str(current_cast.get("cast_id","")) == cast_id:
+                # A projectile hitting later must not restart its caster pose.
+                current_cast["until"] = minf(float(current_cast["until"]),pve_clock+0.25)
+                pve_actor_actions[source_id] = current_cast
         elif kind == "hit":
             if str(event.get("kind","")) == "basic" and snapshot.actors.has(source_id):
                 var attack_window := _pve_visual_action_seconds(snapshot.actors[source_id])
@@ -2079,6 +2167,7 @@ func _draw() -> void:
                 draw_texture_rect(row["texture"],row["rect"],false,Color(0.96,0.95,0.88,0.96))
     if pve_landscape:
         _draw_pve_ground_atmosphere()
+        _draw_pve_weather_ground()
         _draw_pve_monster_warnings()
         _draw_pve_actor_depth_merge()
         _draw_pve_breeze()
@@ -2086,6 +2175,7 @@ func _draw() -> void:
         pve_v8_blade_vfx.draw_on(self,pve_render_positions,Callable(self,"_a3_project"),1.0)
         pve_r2_formation.draw_on(self,pve_render_positions,Callable(self,"_a3_project"))
         pve_r2_factory.draw_on(self,pve_render_positions,Callable(self,"_a3_project"))
+        _draw_pve_rain()
         _draw_pve_damage_feedback()
         _draw_pve_nameplates()
         return

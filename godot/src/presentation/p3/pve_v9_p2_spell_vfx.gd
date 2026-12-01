@@ -47,7 +47,8 @@ func observe(events: Array[Dictionary],battle: MapBattleV2) -> void:
             var deadline := maxf(0.05,float(event.get("release_at",battle.now))-float(event.get("time",battle.now)))
             var definition: Dictionary = CombatSkillSystem.SKILLS.get(id,{})
             var stats: Dictionary = actor.get("stats",{})
-            var windup := clampf(maxf(MapBattleV2.STEP_SECONDS,float(definition.get("cast_time",0.65))/maxf(0.1,1.0+float(stats.get("cast_speed",0.0)))),0.05,deadline)
+            var fallback_windup := maxf(MapBattleV2.STEP_SECONDS,float(definition.get("cast_time",0.65))/maxf(0.1,1.0+float(stats.get("cast_speed",0.0))))
+            var windup := clampf(float(event.get("windup_seconds",fallback_windup)),0.05,deadline)
             var age := clampf(battle.now-float(event.get("time",battle.now)),0.0,deadline)
             _cues[cast_id] = {"cast_id":cast_id,"skill":id,"caster":caster,"target":target,"from":event.get("caster_position",actor.get("position",Vector2.ZERO)),"to":event.get("target_position",victim.get("position",Vector2.ZERO)),"started":_clock-age,"duration":deadline,"windup":windup,"released":false,"released_at":-1.0,"hit":false,"contact_at":-1.0}
         elif _cues.has(cast_id):

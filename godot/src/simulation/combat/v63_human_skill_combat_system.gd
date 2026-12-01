@@ -1275,7 +1275,9 @@ static func _begin_cast(battle: MapBattleV2, actor: Dictionary, target: Dictiona
     var cooldown_rate := maxf(0.1,1.0+float(stats.get("cooldown_recovery",0.0)))
     var distance := (actor["position"] as Vector2).distance_to(target["position"])
     var speed := float(skill.get("projectile_speed",0.0))
-    var deadline := battle.now+maxf(MapBattleV2.STEP_SECONDS,float(skill.cast_time)/cast_rate)+(distance/speed if speed > 0.0 else 0.0)
+    var windup_seconds := maxf(MapBattleV2.STEP_SECONDS,float(skill.cast_time)/cast_rate)
+    var projectile_seconds := distance/speed if speed > 0.0 else 0.0
+    var deadline := battle.now+windup_seconds+projectile_seconds
     actor["v63_cast_sequence"] = int(actor.get("v63_cast_sequence", 0)) + 1
     var cast := _cast_record(actor,target,id,skill,deadline)
     cast["mastery_event_id"] = "%s/%s/%d" % [battle.encounter_id,str(actor.id),int(actor.v63_cast_sequence)]
@@ -1292,6 +1294,7 @@ static func _begin_cast(battle: MapBattleV2, actor: Dictionary, target: Dictiona
     var cast_event := {"actor_id":str(actor.id),"caster":str(actor.id),"target":str(target.id),"target_id":str(target.id),
         "skill_id":id,"generation":str(skill.get("generation",skill.get("tier","human"))),
         "lineage":str(skill.get("lineage","")),"release_at":deadline,
+        "windup_seconds":windup_seconds,"projectile_seconds":projectile_seconds,
         "cooldown_ready_at":float(ready[id]),"combat_family":"v63_human","effect":str(skill.effect),
         "shape":str(skill.get("shape","single_target")),"target_limit":int(skill.get("target_limit",1)),
         "radius":float(skill.get("radius",0.0)),"caster_position":actor.get("position",Vector2.ZERO),

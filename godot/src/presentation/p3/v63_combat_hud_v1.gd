@@ -93,7 +93,7 @@ func _ready() -> void:
     column.add_child(_skills)
     # Status display only: the combat engine still owns all casts.
     _skill_strip = GridContainer.new()
-    _skill_strip.columns = 2
+    _skill_strip.columns = 1
     _skill_strip.name = "LiveSkillCooldowns"
     _skill_strip.add_theme_constant_override("h_separation",4)
     _skill_strip.add_theme_constant_override("v_separation",4)
@@ -101,8 +101,8 @@ func _ready() -> void:
     for i in range(5):
         var slot := PanelContainer.new()
         slot.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        slot.custom_minimum_size = Vector2(0,30)
-        var skin := UI.primary_button_skin(Color.WHITE,"ivory")
+        slot.custom_minimum_size = Vector2(140,37)
+        var skin := _panel_style(Color("253a2c"),Color("7e8c68"))
         skin.set_content_margin(SIDE_LEFT,6)
         skin.set_content_margin(SIDE_RIGHT,6)
         skin.set_content_margin(SIDE_TOP,3)
@@ -114,7 +114,7 @@ func _ready() -> void:
         info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         info.clip_text = true
         info.add_theme_font_size_override("font_size",12)
-        info.add_theme_color_override("font_color",UI.TEXT)
+        info.add_theme_color_override("font_color",Color("f2eacb"))
         info.add_theme_font_override("font",UI.font_face("strong"))
         slot.add_child(info)
         _skill_strip.add_child(slot)
@@ -366,7 +366,8 @@ func _render_skills() -> void:
         var p2_name := str(p2_definition.get("name",p2_id))
         lines.append("Tự thi triển · %s · %s" % [p2_name,p2_status])
         var info := _skill_slots[slot_index]
-        info.text = p2_name+"\n"+p2_status
+        info.text = p2_name+" · "+p2_status
+        info.add_theme_color_override("font_color",Color("b7d6a0") if p2_ready <= battle.now else Color("e5d1a5"))
         info.tooltip_text = "Tự thi triển · "+p2_name+" · "+p2_status
         info.get_parent().show()
         slot_index += 1
@@ -378,7 +379,8 @@ func _render_skills() -> void:
         lines.append("• %s%s" % [name, " · hồi %.1fs" % maxf(0.0, ready - battle.now) if ready > battle.now else " · sẵn sàng"])
         var info := _skill_slots[slot_index]
         var cooldown := maxf(0.0,ready-battle.now)
-        info.text = name+"\n"+("%.1fs" % cooldown if cooldown > 0.0 else "Sẵn sàng")
+        info.text = name+" · "+("%.1fs" % cooldown if cooldown > 0.0 else "Sẵn sàng")
+        info.add_theme_color_override("font_color",Color("b7d6a0") if cooldown <= 0.0 else Color("e5d1a5"))
         info.tooltip_text = name+" · "+("Hồi %.1fs" % cooldown if cooldown > 0.0 else "Sẵn sàng")
         info.get_parent().show()
         slot_index += 1

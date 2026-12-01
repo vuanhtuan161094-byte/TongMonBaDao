@@ -18,6 +18,12 @@ func _actor(id: String, side: String, p: Vector2, party: String = "") -> Diction
     return {"id":id,"side":side,"position":p,"hp":100.0,"max_hp":100.0,"party_id":party}
 
 func _run() -> void:
+    var sunny := SectIsometricWorldV1.pve_weather_at(0.0)
+    var mist := SectIsometricWorldV1.pve_weather_at(75.0)
+    var rain := SectIsometricWorldV1.pve_weather_at(145.0)
+    var night := SectIsometricWorldV1.pve_weather_at(600.0)
+    if not _check(float(sunny["mist"]) == 0.0 and float(sunny["rain"]) == 0.0 and float(mist["mist"]) > 0.9 and float(rain["rain"]) > 0.9 and float(night["sun"]) < 0.1,"R7 weather has distinct clear/mist/rain/night visual phases"):
+        return
     var legacy := SectIsometricWorldV1.pve_navigation_grid()
     var nav := SectIsometricWorldV1.pve_open_field_navigation_grid()
     if not _check(str(nav["source_blob_sha"]) != str(legacy["source_blob_sha"])

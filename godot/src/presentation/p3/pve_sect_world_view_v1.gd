@@ -842,7 +842,7 @@ func _draw_overlay(canvas: CanvasItem) -> void:
 	canvas.draw_rect(frame,Color("d3c494"),false,1.0)
 	canvas.draw_rect(Rect2(frame.position+Vector2(1,1),Vector2(frame.size.x-2,18)),Color(0.035,0.075,0.072,0.92))
 	if font != null:
-		var minimap_label := "GIÓ NHẸ · NẮNG" if world.is_pve_open_field() else "BẢN ĐỒ NHỎ"
+		var minimap_label := world.pve_weather_label().to_upper() if world.is_pve_open_field() else "BẢN ĐỒ NHỎ"
 		canvas.draw_string(font,frame.position+Vector2(5,14),minimap_label,HORIZONTAL_ALIGNMENT_LEFT,-1,10,Color("f1d488"))
 		# Avoid a permanent tutorial banner covering the active battlefield.
 		# Existing selection and movement buttons retain contextual tooltips.
