@@ -202,22 +202,6 @@ func _run() -> void:
         return
     view.camera_zoom = PveSectWorldViewV1.MAX_ZOOM
     view._clamp_camera()
-    # PF01 compare the actual same live world/actor state, not a concept.
-    # Freeze presentation only during the two frames; runtime remains unchanged.
-    var previous_follow := view.follow_squad
-    view.follow_squad = false
-    view.world.set_process(false)
-    view.world.pve_pixel_sword_candidate = false
-    view.world.queue_redraw()
-    var pixel_before := await _capture("pf01_original_same_state.png")
-    view.world.pve_pixel_sword_candidate = true
-    view.world.queue_redraw()
-    var pixel_after := await _capture("pf01_pixel_same_state.png")
-    view.world.set_process(true)
-    view.follow_squad = previous_follow
-    if not pixel_before or not pixel_after:
-        _fail("PF01 same-state pixel comparison capture failed")
-        return
     await ui.call("_on_p0_hunt_policy_ordered",selected,"auto")
     view.camera_zoom = PveSectWorldViewV1.MAX_ZOOM
     view._clamp_camera()
@@ -405,8 +389,6 @@ func _run() -> void:
         "simulated_wall_ticks":elapsed_ticks,"forced_damage":false,"forced_feature_gates":false,
         "natural_entry_zoom":float(start_capture.get("natural_entry_zoom",-1.0)),
         "camera_zoom":view.camera_zoom,"camera_max_zoom":PveSectWorldViewV1.MAX_ZOOM,
-        "pf01_pixel_same_state_comparison":pixel_before and pixel_after,
-        "pf01_candidate_scope":"AS48/49 Sword body frames only; original weapons and other schools unchanged",
         "capture_kind":"actual_OneGame_scene_virtual_display_max_native_zoom"
     }
     var file := FileAccess.open(out.path_join("pve_capture_report.json"),FileAccess.WRITE)

@@ -291,8 +291,6 @@ var pve_static_queue_has_view := false
 var art_loaded_count := 0
 var art_source_status: Dictionary = {}
 var pve_landscape := false
-# PF01 reversible live candidate; only AS48/49 opt in inside the renderer.
-var pve_pixel_sword_candidate := true
 var pve_path_cells: Dictionary = {}
 var pve_obstacle_cells: Dictionary = {}
 var pve_navigation: Dictionary = {}
@@ -2511,7 +2509,7 @@ func _draw_pve_actor(data: Dictionary) -> void:
     if side == "disciple" and row.has("aschar_school"):
         drawn = PveASCharFrameRendererV1.draw_actor(self,
             str(row.get("aschar_school","")),str(row.get("aschar_sex","male")),
-            action,foot,project(facing),age,0.155*crowd_scale,maxf(0.0,float(visual.get("until",pve_clock))-float(visual.get("started",pve_clock))),{},pve_pixel_sword_candidate)
+            action,foot,project(facing),age,0.155*crowd_scale,maxf(0.0,float(visual.get("until",pve_clock))-float(visual.get("started",pve_clock))))
     # Existing eight-direction Source VL wolf frames, including real hit/death.
     # Trúc Thử uses a smaller temporary animal proxy, never a fake species ID.
     var species := str(actor.get("species_id",""))
