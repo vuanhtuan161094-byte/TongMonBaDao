@@ -118,6 +118,9 @@ jobs:
       - name: Import canonical Godot project
         run: godot --headless --path godot --import
 
+      - name: Focused R5 combat cadence and pending-hit save test
+        run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/pve_r5_combat_timing_test.gd
+
       - name: Capture actual New Game open-world PvE movie
         shell: bash
         run: |

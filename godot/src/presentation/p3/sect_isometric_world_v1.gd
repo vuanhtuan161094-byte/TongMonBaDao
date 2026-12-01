@@ -1275,19 +1275,21 @@ func _pve_visual_action_seconds(actor: Dictionary, skill_id: String = "") -> flo
     var stats: Dictionary = V63HumanSkillCombatSystem.effective_attack_stats(
         actor, actor.get("stats", {}))
     if not skill_id.is_empty():
-        var definition: Dictionary = V63HumanSkillCombatSystem.skill_definition(skill_id)
-        var cast_seconds := float(definition.get("cast_time", 0.35))
-        return clampf(cast_seconds / maxf(0.1, 1.0 + float(stats.get("cast_speed", 0.0))),
-            0.10, 0.65)
-    return clampf(0.29 / maxf(0.45, 1.0 + float(stats.get("attack_speed", 0.0))),
-        0.10, 0.42)
+        var definition: Dictionary = CombatSkillSystem.SKILLS.get(skill_id,{})
+        if definition.is_empty():
+            definition = V63HumanSkillCombatSystem.skill_definition(skill_id)
+        var cast_seconds := float(definition.get("cast_time",0.35))
+        # Keep actual catalogue windup, not cooldown or projectile flight.
+        return maxf(MapBattleV2.STEP_SECONDS,cast_seconds/maxf(0.1,1.0+float(stats.get("cast_speed",0.0))))
+    var timing := MapBattleV2.world_basic_timing(actor)
+    return float(timing["windup"])+float(timing["recovery"])
 
 func _apply_pve_actor_events(events: Array[Dictionary],snapshot: MapBattleV2) -> void:
     for event in events:
         var kind := str(event.get("type",""))
         var source_id := str(event.get("actor_id",event.get("attacker",event.get("caster",""))))
         var target_id := str(event.get("target",event.get("target_id","")))
-        if snapshot.actors.has(source_id) and snapshot.actors.has(target_id) and kind in ["skill_cast","hit","skill_hit","basic_hit"]:
+        if snapshot.actors.has(source_id) and snapshot.actors.has(target_id) and kind in ["skill_cast","hit","skill_hit","basic_hit","basic_windup"]:
             var to_target: Vector2 = Vector2(snapshot.actors[target_id].get("position",Vector2.ZERO))-Vector2(snapshot.actors[source_id].get("position",Vector2.ZERO))
             if to_target.length_squared() > 0.001:
                 pve_actor_facings[source_id] = to_target
@@ -1299,14 +1301,32 @@ func _apply_pve_actor_events(events: Array[Dictionary],snapshot: MapBattleV2) ->
                 else:
                     current_cue["until"] = pve_clock+0.3
                     pve_actor_actions[source_id] = current_cue
+        elif kind == "basic_windup" and snapshot.actors.has(source_id):
+            var windup := float(event.get("windup_seconds",0.25))
+            var duration := float(event.get("animation_seconds",0.5))
+            pve_actor_actions[source_id] = {"action":"attack","started":pve_clock,
+                "until":pve_clock+duration,"windup":windup,
+                "impact_at":float(event.get("impact_at",-1.0))}
+        elif kind == "basic_cancel" and snapshot.actors.has(source_id):
+            var cue: Dictionary = pve_actor_actions.get(source_id,{})
+            if str(cue.get("action","")) == "attack":
+                pve_actor_actions[source_id] = {"action":"idle","started":pve_clock,"until":-1.0}
         elif kind == "skill_cast" and snapshot.actors.has(source_id):
             var skill_id := str(event.get("skill_id", ""))
             var cast_window := _pve_visual_action_seconds(snapshot.actors[source_id], skill_id)
             pve_actor_actions[source_id] = {"action":"cast","started":pve_clock,"until":pve_clock+cast_window}
         elif kind == "hit":
-            if str(event.get("kind","")) in ["basic","basic_followup"] and snapshot.actors.has(source_id):
+            if str(event.get("kind","")) == "basic" and snapshot.actors.has(source_id):
                 var attack_window := _pve_visual_action_seconds(snapshot.actors[source_id])
-                pve_actor_actions[source_id] = {"action":"attack","started":pve_clock,"until":pve_clock+attack_window}
+                var existing: Dictionary = pve_actor_actions.get(source_id,{})
+                # If both receipts arrive in one snapshot, start on contact,
+                # not a fresh swing after the actual HP has already changed.
+                var elapsed_windup := clampf(float(event.get("basic_impact_at",0.0))-float(event.get("basic_windup_at",0.0)),0.0,attack_window)
+                if event.has("basic_windup_at"):
+                    pve_actor_actions[source_id] = {"action":"attack","started":pve_clock-elapsed_windup,
+                        "until":pve_clock+maxf(0.18,attack_window-elapsed_windup)}
+                elif str(existing.get("action","")) != "attack":
+                    pve_actor_actions[source_id] = {"action":"attack","started":pve_clock,"until":pve_clock+attack_window}
             # An actual positive hit may play a short reaction, without
             # interrupting the victim's own cast or attack animation.
             if float(event.get("damage",0.0)) > 0.0 and snapshot.actors.has(target_id):
@@ -1314,7 +1334,7 @@ func _apply_pve_actor_events(events: Array[Dictionary],snapshot: MapBattleV2) ->
                 var victim_cue: Dictionary = pve_actor_actions.get(target_id,{})
                 var victim_busy := str(victim_cue.get("action","idle")) in ["attack","cast"] and pve_clock < float(victim_cue.get("until",-1.0))
                 if float(victim.get("hp",0.0)) > 0.0 and not victim_busy and str(event.get("kind","")) not in ["dot","v63_poison"]:
-                    pve_actor_actions[target_id] = {"action":"hit","started":pve_clock,"until":pve_clock+0.19}
+                    pve_actor_actions[target_id] = {"action":"hit","started":pve_clock,"until":pve_clock+0.28}
         elif kind == "status_applied" and snapshot.actors.has(target_id) and \
                 str(event.get("status","")) in ["stun","freeze","knockback","knock_up","stagger"]:
             pve_actor_actions[target_id] = {"action":"hit","started":pve_clock,"until":pve_clock+0.30}

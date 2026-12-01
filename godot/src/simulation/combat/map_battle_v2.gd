@@ -24,6 +24,10 @@ const WORLD_MOVE_FORMATION_MIN_GAP_CELLS := 4.0
 # Local body spacing in continuous world only. No change to attack ranges.
 const WORLD_MONSTER_BODY_GAP := 1.25
 const WORLD_OPPOSING_BODY_GAP := 0.80
+# World combat cadence, R5: preserve catalogue timings and speed bonuses.
+# Three simulation steps is the minimum basic cycle, not a global time scale.
+const WORLD_MIN_BASIC_INTERVAL := 0.75
+const WORLD_BASIC_RECOVERY := 0.25
 # Ordinary attack ranges by battlefield role (world grid cells). Explicit
 # basic_range supplied by canonical roster overrides these fallbacks unchanged.
 # Skill range comes independently from the V6.3 catalogue.
@@ -315,6 +319,7 @@ func order_group_move(actor_ids: Array, destination: Vector2,
         destinations.append(Vector2(walkable)+Vector2(0.5,0.5))
     for index in range(ordered.size()):
         var actor: Dictionary = actors[ordered[index]]
+        _cancel_world_basic(actor,"move_order")
         actor["move_order_position"] = destinations[index]
         actor["move_order_active"] = true
         # "keep" preserves each actor's own policy in mixed solo/team orders.
@@ -661,6 +666,83 @@ func _effective_move_speed(actor: Dictionary) -> float:
         speed *= clampf(float(slow.get("movement_factor",1.0)),0.5,1.0)
     return speed
 
+# The equipped basic skill's declared cooldown is the canonical school cycle.
+# Legacy P2/ungated disciples retain their actual cultivation style profile.
+static func world_basic_timing(actor: Dictionary) -> Dictionary:
+    var base := 1.65 if str(actor.get("side","")) == "monster" else float(actor.get("basic_interval",1.6))
+    var skill_id := str(actor.get("v63_basic_skill_id",""))
+    var school := ""
+    if not skill_id.is_empty():
+        var definition := V63HumanSkillCombatSystem.skill_definition(skill_id)
+        if str(definition.get("slot","")) == "basic":
+            base = float(definition.get("cooldown",base))
+            var parts := skill_id.split(".")
+            if parts.size() > 2:
+                school = parts[2]
+    var stats := V63HumanSkillCombatSystem.effective_attack_stats(actor,actor.get("stats",{}))
+    var effective := CombatStatsV2.effective_interval(base,float(stats.get("attack_speed",0.0)))
+    if effective <= 0.0:
+        return {"base":base,"interval":-1.0,"windup":0.25,"recovery":WORLD_BASIC_RECOVERY,"school":school}
+    var interval := maxf(WORLD_MIN_BASIC_INTERVAL,effective)
+    # Light weapons have a short commitment; heavy weapons, casters and
+    # boss swings have a readable two-step windup. Haste remains meaningful.
+    var heavy := school in ["blade","spear","palm","talisman","curse","formation","summon"] or str(actor.get("role","")) == "mage" or str(actor.get("tier","")) in ["elite","boss"]
+    var windup := 0.5 if heavy and interval >= 1.0 else 0.25
+    return {"base":base,"interval":interval,"windup":windup,"recovery":WORLD_BASIC_RECOVERY,"school":school}
+
+func _cancel_world_basic(actor: Dictionary, reason: String) -> void:
+    var target_id := str(actor.get("world_basic_target",""))
+    if target_id.is_empty():
+        return
+    actor.erase("world_basic_target")
+    actor.erase("world_basic_impact_at")
+    actor.erase("world_basic_started_at")
+    _event("basic_cancel",{"actor_id":str(actor.get("id","")),"target":target_id,"reason":reason})
+
+func _begin_world_basic(actor: Dictionary,target: Dictionary) -> void:
+    var timing := world_basic_timing(actor)
+    var interval := float(timing["interval"])
+    if interval <= 0.0:
+        actor["next_basic"] = now+STEP_SECONDS
+        return
+    var windup := float(timing["windup"])
+    var recovery := float(timing["recovery"])
+    actor["world_basic_target"] = str(target["id"])
+    actor["world_basic_started_at"] = now
+    actor["world_basic_impact_at"] = now+windup
+    actor["next_basic"] = now+interval
+    _event("basic_windup",{"actor_id":str(actor["id"]),"attacker":str(actor["id"]),
+        "target":str(target["id"]),"impact_at":now+windup,"animation_seconds":windup+recovery,
+        "windup_seconds":windup,"interval":interval,"school":str(timing["school"])})
+
+func _advance_world_basic(actor: Dictionary) -> bool:
+    var target_id := str(actor.get("world_basic_target",""))
+    if target_id.is_empty():
+        return false
+    if now+0.000001 < float(actor.get("world_basic_impact_at",now)):
+        return true
+    var start_at := float(actor.get("world_basic_started_at",now))
+    actor.erase("world_basic_target")
+    actor.erase("world_basic_impact_at")
+    actor.erase("world_basic_started_at")
+    actor["world_recover_until"] = now+WORLD_BASIC_RECOVERY
+    var target: Dictionary = actors.get(target_id,{})
+    if target.is_empty() or float(target.get("hp",0.0)) <= 0.0 or str(target.get("side","")) == str(actor.get("side","")):
+        _event("basic_cancel",{"actor_id":str(actor["id"]),"target":target_id,"reason":"target_unavailable"})
+        return true
+    var origin: Vector2 = actor["position"]
+    var destination: Vector2 = target["position"]
+    var reach := float(actor.get("range",1.5))+0.08
+    var route := _world_path(origin,destination)
+    var distance := origin.distance_to(destination) if Vector2i(origin.floor()) == Vector2i(destination.floor()) else _world_route_distance(origin,route)
+    if distance > reach or origin.distance_to(destination) > reach:
+        _event("basic_cancel",{"actor_id":str(actor["id"]),"target":target_id,"reason":"out_of_range"})
+        return true
+    _deal_direct(actor,target,float(actor.get("basic_ratio",1.0)),"basic",true,
+        V63HumanSkillCombatSystem.basic_element(actor),true,"",
+        {"basic_windup_at":start_at,"basic_impact_at":now})
+    return true
+
 func step(viewed_map: bool = false) -> Dictionary:
     # viewed_map deliberately not consulted; same deterministic simulation.
     if not active:
@@ -683,6 +765,13 @@ func step(viewed_map: bool = false) -> Dictionary:
             continue
         if _count_alive("disciple") == 0 or (_count_alive("monster") == 0 and not continuous_mode):
             break
+        # A world basic attack commits its target before HP is changed.
+        # Release once, then observe the recovery phase; no double action.
+        if world_mode:
+            if _advance_world_basic(actor):
+                continue
+            if now+0.000001 < float(actor.get("world_recover_until",0.0)):
+                continue
         # Pending cast commits an action and blocks another action by that actor.
         if _actor_casting(id):
             continue
@@ -759,6 +848,9 @@ func step(viewed_map: bool = false) -> Dictionary:
                 _cast_mage_aoe(actor,target)
                 continue
         if now >= float(actor["next_basic"]):
+            if world_mode:
+                _begin_world_basic(actor,target)
+                continue
             var action_stats: Dictionary = V63HumanSkillCombatSystem.effective_attack_stats(actor,actor.get("stats",{}))
             var interval := CombatStatsV2.effective_interval(
                 1.65 if str(actor["side"]) == "monster" else float(actor.get("basic_interval",1.6)),
@@ -1025,6 +1117,9 @@ func reactivate_world_monster(row: Dictionary) -> Dictionary:
                 and str(other.get("spawn_slot_id","")) == slot:
             return {"ok":false,"reason":"p0_duplicate_active_spawn_slot"}
     var restored: Dictionary = row.duplicate(true)
+    # A dormant monster must not replay a swing against an old target.
+    for key in ["world_basic_target","world_basic_impact_at","world_basic_started_at","world_recover_until"]:
+        restored.erase(key)
     restored["linked_disciple"] = null
     actors[id] = restored
     _event("monster_reactivated",{"actor_id":id,"spawn_slot_id":slot,"generation":generation})
@@ -1466,6 +1561,8 @@ func _release_casts() -> void:
                 release_event["event_id"] = cast_id+"/skill_release"
             _event("skill_release",release_event)
             V63HumanSkillCombatSystem.release_cast(self,v63_cast,actor)
+            if world_mode:
+                actor["world_recover_until"] = now+STEP_SECONDS*2.0
     var remaining: Array = []
     for cast_value in pending_casts:
         var cast: Dictionary = cast_value
@@ -1475,6 +1572,8 @@ func _release_casts() -> void:
         var caster: Dictionary = actors.get(str(cast["caster"]),{})
         if caster.is_empty() or float(caster["hp"]) <= 0.0:
             continue
+        if world_mode:
+            caster["world_recover_until"] = now+STEP_SECONDS*2.0
         if cast.has("v63_skill_id"):
             V63HumanSkillCombatSystem.release_cast(self,cast,caster)
             continue

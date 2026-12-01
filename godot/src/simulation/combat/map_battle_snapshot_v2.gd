@@ -197,6 +197,21 @@ static func _restore_payload(data: Dictionary) -> Dictionary:
                 is_nan(float(timer_value)) or is_inf(float(timer_value)) or
                 float(timer_value) < 0.0 or float(timer_value) > max_time+90.0):
                 return {"ok":false,"reason":"invalid_actor_action_timer"}
+        # Optional world timing fields are backward compatible with v4 saves.
+        # A removed/withdrawn target may be absent; the next step cancels safely.
+        for timer_key in ["world_basic_started_at","world_basic_impact_at","world_recover_until"]:
+            if actor.has(timer_key):
+                var value = actor[timer_key]
+                if not battle.world_mode or not (value is int or value is float) or not is_finite(float(value)) or float(value) < 0.0 or float(value) > max_time+90.0:
+                    return {"ok":false,"reason":"invalid_world_combat_timing"}
+        if actor.has("world_basic_target"):
+            var basic_target = actor["world_basic_target"]
+            if not (basic_target is String) or str(basic_target).is_empty() or str(basic_target).length() > 256 or str(basic_target) == actor_id or not actor.has("world_basic_started_at") or not actor.has("world_basic_impact_at"):
+                return {"ok":false,"reason":"invalid_world_basic_target"}
+            if float(actor["world_basic_impact_at"]) < float(actor["world_basic_started_at"]):
+                return {"ok":false,"reason":"invalid_world_basic_deadline"}
+        elif actor.has("world_basic_started_at") or actor.has("world_basic_impact_at"):
+            return {"ok":false,"reason":"orphan_world_basic_deadline"}
         var generic_guard_until = actor.get("guard_until",-1.0)
         if (not (generic_guard_until is int or generic_guard_until is float) or
             is_nan(float(generic_guard_until)) or is_inf(float(generic_guard_until)) or
