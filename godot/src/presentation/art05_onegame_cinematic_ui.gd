@@ -2,13 +2,13 @@ extends "res://src/presentation/art02_onegame_visual_layer.gd"
 ## ART-05: screenshot-led responsive OneGame polish, Godot 4.7.2.
 ## Pure presentation. Real BuildingSystem/Warehouse/Save/UI buttons are inherited unchanged.
 ## The 7 virtual GUI captures at d48d8d21 are the BEFORE visual baseline.
-const ART05_GOLD := Color(0.97,0.79,0.43)
+const ART05_GOLD := Color("c9b88f")
 const MAP01_HUD_TOP = preload("res://art/onegame_world_r2/map01_hud_top.svg")
 const MAP01_HUD_BOTTOM = preload("res://art/onegame_world_r2/map01_hud_bottom.svg")
-const ART05_WHITE := Color(0.96,0.94,0.86)
-const ART05_MUTE := Color(0.73,0.82,0.78)
-const ART05_DEEP := Color(0.025,0.09,0.108)
-const ART05_JADE := Color(0.08,0.205,0.216)
+const ART05_WHITE := Color("f0edf5")
+const ART05_MUTE := Color("b9adc8")
+const ART05_DEEP := Color("1a1727")
+const ART05_JADE := Color("3d304d")
 const ART05_FRAME = preload("res://src/presentation/uiux/sect_premium_panel_v1.gd")
 const ART06_WORLD = preload("res://src/presentation/uiux/sect_world_atmosphere_v1.gd")
 const SECT_RUNTIME_PERF_HUD = preload("res://src/presentation/p3/sect_runtime_perf_hud.gd")
