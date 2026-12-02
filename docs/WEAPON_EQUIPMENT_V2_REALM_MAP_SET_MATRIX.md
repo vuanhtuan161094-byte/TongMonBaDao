@@ -7,7 +7,11 @@ Parent authorities: `docs/REALM_LADDER_V2_SPEC.md`, `docs/BODY_CULTIVATION_V2_SP
 
 This document is map-to-equipment planning only. It does not authorize gameplay coding or claim authored map/content availability. The newer gear/set design structure has separate canonical documents. The actual Godot P0 map/content and P2.6 equipment remain compatibility baselines until an explicit implementation/migration phase.
 
-## 1. Prior map decision vs new extension — do not conflate
+## Current authority — G02 reconciliation (2026-12-03)
+
+The later owner-locked M01–M13 in [the canonical PvE design log](design/TMB_MONSTER_BOSS_V2_DESIGN_LOG.md) supersede the historical topology below: 30 primary maps, 10 ecological zones and 20 camps per map (300 zones, 600 camps), five difficulty levels, ordinary soft access, six disciples per party and 30 active hunters per world. The old cluster capacity and proposed-only topology statements below are historical, not current rules. The 30-row realm/gear matrix remains a planning crosswalk; `hunt_rNN` are design identifiers, not live map IDs. Preserve the three existing runtime region IDs and saves; no automatic realm assignment or map activation.
+
+## 1. Historical map decision vs new extension — superseded where conflicting
 
 **Previously user-locked map topology (2026-10-08 discussion):**
 - One hunting **map has 10 clusters/areas**.
@@ -127,5 +131,5 @@ Old Godot P2.6 weapon/armor/talisman, old quality list and old saves remain comp
 - deterministic auto-equip preserving set thresholds for 1,000–3,000 disciples;
 - legacy equipment+save migration and genuine official Godot 4.7.2 tests.
 
-**Only "one map has ten specialty clusters" is treated as prior user-accepted map topology.** The projection **30 primary maps × 10 clusters = 300** is still proposed content planning, NOT a separate explicitly approved count of playable maps.
+**Historical conclusion superseded by M01.** The approved topology is not evidence of authored or playable maps; see current authority above.
 
