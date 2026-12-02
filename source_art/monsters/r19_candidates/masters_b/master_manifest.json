@@ -1,0 +1,115 @@
+{
+  "schema": "tmb_monster_master_extraction_v1",
+  "status": "art_candidate_unassigned",
+  "source_sheet": "source_art/monsters/r19_candidates/monster_masters_r19b.png",
+  "source_sheet_sha256": "f0ab1ac5908c502d221e25069744cbd4728b707e0773dc20260387ec8fb0de60",
+  "config_sha256": "c4ae89239f688cc673de41ce68930f38e5d7ecd5c07fdc3a2808928f53ee956e",
+  "extractor": "tools/monster-art/extract_master_sheet.py",
+  "core_alpha": 72,
+  "edge_dilation": 4,
+  "alpha_floor": 8,
+  "reference_rights": "owner-provided references; redistribution rights not established",
+  "gameplay_registry_changed": false,
+  "species": [
+    {
+      "id": "art_candidate_133_frost_glass_sea_star",
+      "name": "Frost-Glass Sea Star",
+      "silhouette": "compact radial sea star with five tapered distinct arms, small beadlike eyes near each tip and icy crystalline mottling",
+      "path": "source_art/monsters/r19_candidates/masters_b/art_candidate_133_frost_glass_sea_star_master.png",
+      "sha256": "7cae982ece382897d70384585765694b3ba0484c9d8d6ded247bc5ec889392e8",
+      "dimensions": [
+        448,
+        414
+      ],
+      "bytes": 221103,
+      "source_component_bbox": [
+        16,
+        158,
+        440,
+        548
+      ],
+      "source_component_area": 71819,
+      "source_crop_bbox": [
+        4,
+        146,
+        452,
+        560
+      ]
+    },
+    {
+      "id": "art_candidate_134_bronze_feather_golden_pheasant",
+      "name": "Bronze-Feather Golden Pheasant",
+      "silhouette": "elegant compact ground bird with iridescent bronze-gold plumage, upright crest, curved neck and long narrow tail streamers",
+      "path": "source_art/monsters/r19_candidates/masters_b/art_candidate_134_bronze_feather_golden_pheasant_master.png",
+      "sha256": "a7804473fe52816e7fe680ef47029fb79e28c6eb6dcd26ca57a1f11035d22774",
+      "dimensions": [
+        563,
+        514
+      ],
+      "bytes": 316578,
+      "source_component_bbox": [
+        468,
+        94,
+        1007,
+        584
+      ],
+      "source_component_area": 93672,
+      "source_crop_bbox": [
+        456,
+        82,
+        1019,
+        596
+      ]
+    },
+    {
+      "id": "art_candidate_135_jade_burr_thorny_devil",
+      "name": "Jade-Burr Thorny Devil",
+      "silhouette": "very wide low desert lizard with short strong legs, tiny head, irregular thorny spines across back and tail, no throat frill",
+      "path": "source_art/monsters/r19_candidates/masters_b/art_candidate_135_jade_burr_thorny_devil_master.png",
+      "sha256": "d459bbaad0de370ac80cd53b1c4df6e1db31510b45e82f6c35957887f371471e",
+      "dimensions": [
+        568,
+        423
+      ],
+      "bytes": 345746,
+      "source_component_bbox": [
+        941,
+        169,
+        1485,
+        568
+      ],
+      "source_component_area": 111836,
+      "source_crop_bbox": [
+        929,
+        157,
+        1497,
+        580
+      ]
+    },
+    {
+      "id": "art_candidate_136_vermilion_brow_paddlefish",
+      "name": "Vermilion-Brow Paddlefish",
+      "silhouette": "streamlined freshwater fish with long flattened paddle rostrum, heavy smooth body, small eyes and tall dorsal fin",
+      "path": "source_art/monsters/r19_candidates/masters_b/art_candidate_136_vermilion_brow_paddlefish_master.png",
+      "sha256": "b98272019c6e5ca784c2823fadb2ad691ac30e0e6e5e96e2064b15d1f2883ffc",
+      "dimensions": [
+        700,
+        397
+      ],
+      "bytes": 247625,
+      "source_component_bbox": [
+        1481,
+        163,
+        2157,
+        536
+      ],
+      "source_component_area": 81030,
+      "source_crop_bbox": [
+        1469,
+        151,
+        2169,
+        548
+      ]
+    }
+  ]
+}

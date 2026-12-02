@@ -1,0 +1,254 @@
+{
+  "schema": "tmb_monster_art_candidate_library_v1",
+  "status": "art_only_candidate_unassigned",
+  "gameplay_registry_changed": false,
+  "spawnable": false,
+  "references": [
+    {
+      "path": "source_art/monsters/references/01_guofeng_character_reference.webp",
+      "sha256": "aafa63ad79f4729a543e2f78ec2bd6591ba5bbedc55c1973bae8920a16f96a41",
+      "use": "supporting_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/02_hac_giac_yeu_vien.webp",
+      "sha256": "4ca051afce7daa8191fdc81d8f9f65fb15270d806fc3fc045204c068afe2b1d0",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/03_huyen_lan_xa.webp",
+      "sha256": "a73314207d944ff79f0142b36702b99dde924325ce81fe11420d97ffca147b7d",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/04_bestiary_concept_sheet.webp",
+      "sha256": "7a0c7c5d1dd9a48b51cbc067bebdbfe7b0d589aa1af9aa14d87f6d5a957a57c4",
+      "use": "supporting_style_reference_only_not_species_copy",
+      "rights": "owner-provided; redistribution rights not established"
+    }
+  ],
+  "species": [
+    {
+      "id": "art_candidate_129_jade_mask_red_panda",
+      "name": "Jade-Mask Red Panda",
+      "silhouette": "upright arboreal mammal with russet coat, pale-dark face mask, round ears, dexterous forepaws and long ringed bushy tail",
+      "path": "source_art/monsters/r19_candidates/masters_a/art_candidate_129_jade_mask_red_panda_master.png",
+      "sha256": "241644143dba03dcf67ea9ee38a8f6056b3144951ee8fc5bf9338e9ff77b4787",
+      "dimensions": [
+        488,
+        600
+      ],
+      "bytes": 443628,
+      "source_component_bbox": [
+        19,
+        96,
+        483,
+        672
+      ],
+      "source_component_area": 162557,
+      "source_crop_bbox": [
+        7,
+        84,
+        495,
+        684
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_130_wind_cleaver_bearded_vulture",
+      "name": "Wind-Cleaver Bearded Vulture",
+      "silhouette": "large mountain bird with heavy hooked beak, feathered beard, broad layered wings, long legs and talons",
+      "path": "source_art/monsters/r19_candidates/masters_a/art_candidate_130_wind_cleaver_bearded_vulture_master.png",
+      "sha256": "79819f798691f828904c261c8e1801e4f727e61944a71de0af0b276e6637f6d3",
+      "dimensions": [
+        554,
+        706
+      ],
+      "bytes": 584513,
+      "source_component_bbox": [
+        469,
+        16,
+        999,
+        698
+      ],
+      "source_component_area": 210090,
+      "source_crop_bbox": [
+        457,
+        4,
+        1011,
+        710
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_131_cinder_fang_warthog",
+      "name": "Cinder-Fang Warthog",
+      "silhouette": "low muscular wild pig with high shoulder ridge, bristly mane, warted muzzle and two long outward tusks",
+      "path": "source_art/monsters/r19_candidates/masters_a/art_candidate_131_cinder_fang_warthog_master.png",
+      "sha256": "497018945ac0fef824f41723ef3fc554e60cd889247b8ac70a97130055c8f388",
+      "dimensions": [
+        644,
+        550
+      ],
+      "bytes": 541583,
+      "source_component_bbox": [
+        1011,
+        145,
+        1631,
+        671
+      ],
+      "source_component_area": 189900,
+      "source_crop_bbox": [
+        999,
+        133,
+        1643,
+        683
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_132_mist_veil_colugo",
+      "name": "Mist-Veil Colugo",
+      "silhouette": "small gliding mammal with large eyes, compact body, long limbs joined by a broad membrane and flattened tail",
+      "path": "source_art/monsters/r19_candidates/masters_a/art_candidate_132_mist_veil_colugo_master.png",
+      "sha256": "9483e3d2f33ff874e9da86cb80981bbfcb68e92439965b93310780f4870bf69f",
+      "dimensions": [
+        563,
+        657
+      ],
+      "bytes": 415588,
+      "source_component_bbox": [
+        1616,
+        68,
+        2155,
+        701
+      ],
+      "source_component_area": 151365,
+      "source_crop_bbox": [
+        1604,
+        56,
+        2167,
+        713
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_133_frost_glass_sea_star",
+      "name": "Frost-Glass Sea Star",
+      "silhouette": "compact radial sea star with five tapered distinct arms, small beadlike eyes near each tip and icy crystalline mottling",
+      "path": "source_art/monsters/r19_candidates/masters_b/art_candidate_133_frost_glass_sea_star_master.png",
+      "sha256": "7cae982ece382897d70384585765694b3ba0484c9d8d6ded247bc5ec889392e8",
+      "dimensions": [
+        448,
+        414
+      ],
+      "bytes": 221103,
+      "source_component_bbox": [
+        16,
+        158,
+        440,
+        548
+      ],
+      "source_component_area": 71819,
+      "source_crop_bbox": [
+        4,
+        146,
+        452,
+        560
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_134_bronze_feather_golden_pheasant",
+      "name": "Bronze-Feather Golden Pheasant",
+      "silhouette": "elegant compact ground bird with iridescent bronze-gold plumage, upright crest, curved neck and long narrow tail streamers",
+      "path": "source_art/monsters/r19_candidates/masters_b/art_candidate_134_bronze_feather_golden_pheasant_master.png",
+      "sha256": "a7804473fe52816e7fe680ef47029fb79e28c6eb6dcd26ca57a1f11035d22774",
+      "dimensions": [
+        563,
+        514
+      ],
+      "bytes": 316578,
+      "source_component_bbox": [
+        468,
+        94,
+        1007,
+        584
+      ],
+      "source_component_area": 93672,
+      "source_crop_bbox": [
+        456,
+        82,
+        1019,
+        596
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_135_jade_burr_thorny_devil",
+      "name": "Jade-Burr Thorny Devil",
+      "silhouette": "very wide low desert lizard with short strong legs, tiny head, irregular thorny spines across back and tail, no throat frill",
+      "path": "source_art/monsters/r19_candidates/masters_b/art_candidate_135_jade_burr_thorny_devil_master.png",
+      "sha256": "d459bbaad0de370ac80cd53b1c4df6e1db31510b45e82f6c35957887f371471e",
+      "dimensions": [
+        568,
+        423
+      ],
+      "bytes": 345746,
+      "source_component_bbox": [
+        941,
+        169,
+        1485,
+        568
+      ],
+      "source_component_area": 111836,
+      "source_crop_bbox": [
+        929,
+        157,
+        1497,
+        580
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_136_vermilion_brow_paddlefish",
+      "name": "Vermilion-Brow Paddlefish",
+      "silhouette": "streamlined freshwater fish with long flattened paddle rostrum, heavy smooth body, small eyes and tall dorsal fin",
+      "path": "source_art/monsters/r19_candidates/masters_b/art_candidate_136_vermilion_brow_paddlefish_master.png",
+      "sha256": "b98272019c6e5ca784c2823fadb2ad691ac30e0e6e5e96e2064b15d1f2883ffc",
+      "dimensions": [
+        700,
+        397
+      ],
+      "bytes": 247625,
+      "source_component_bbox": [
+        1481,
+        163,
+        2157,
+        536
+      ],
+      "source_component_area": 81030,
+      "source_crop_bbox": [
+        1469,
+        151,
+        2169,
+        548
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    }
+  ],
+  "contact_sheet": "source_art/monsters/r19_candidates/master_contact.png",
+  "contact_sheet_sha256": "ccac3b5127b7ac8c58da02cb94bda2e55835a55f676e1193198f47d8d6a0aee7",
+  "game_scale_contact_sheet": "source_art/monsters/r19_candidates/master_contact_128.png",
+  "game_scale_contact_sheet_sha256": "1df8212a4a66e84bdd371f0c2e8f02b631b0831b29b222aa9ff3bcdfe493f9f1"
+}

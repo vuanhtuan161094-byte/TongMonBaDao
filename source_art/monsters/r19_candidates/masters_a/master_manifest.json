@@ -1,0 +1,115 @@
+{
+  "schema": "tmb_monster_master_extraction_v1",
+  "status": "art_candidate_unassigned",
+  "source_sheet": "source_art/monsters/r19_candidates/monster_masters_r19a.png",
+  "source_sheet_sha256": "db9301ae702a7aa85140fbc6e0373f972367d2f145a9a074de13cd79f0df7712",
+  "config_sha256": "dd5754fdc1382b77bcff47b32c118d21bc1c6644462b05f1abd25e744cf1c5db",
+  "extractor": "tools/monster-art/extract_master_sheet.py",
+  "core_alpha": 72,
+  "edge_dilation": 4,
+  "alpha_floor": 8,
+  "reference_rights": "owner-provided references; redistribution rights not established",
+  "gameplay_registry_changed": false,
+  "species": [
+    {
+      "id": "art_candidate_129_jade_mask_red_panda",
+      "name": "Jade-Mask Red Panda",
+      "silhouette": "upright arboreal mammal with russet coat, pale-dark face mask, round ears, dexterous forepaws and long ringed bushy tail",
+      "path": "source_art/monsters/r19_candidates/masters_a/art_candidate_129_jade_mask_red_panda_master.png",
+      "sha256": "241644143dba03dcf67ea9ee38a8f6056b3144951ee8fc5bf9338e9ff77b4787",
+      "dimensions": [
+        488,
+        600
+      ],
+      "bytes": 443628,
+      "source_component_bbox": [
+        19,
+        96,
+        483,
+        672
+      ],
+      "source_component_area": 162557,
+      "source_crop_bbox": [
+        7,
+        84,
+        495,
+        684
+      ]
+    },
+    {
+      "id": "art_candidate_130_wind_cleaver_bearded_vulture",
+      "name": "Wind-Cleaver Bearded Vulture",
+      "silhouette": "large mountain bird with heavy hooked beak, feathered beard, broad layered wings, long legs and talons",
+      "path": "source_art/monsters/r19_candidates/masters_a/art_candidate_130_wind_cleaver_bearded_vulture_master.png",
+      "sha256": "79819f798691f828904c261c8e1801e4f727e61944a71de0af0b276e6637f6d3",
+      "dimensions": [
+        554,
+        706
+      ],
+      "bytes": 584513,
+      "source_component_bbox": [
+        469,
+        16,
+        999,
+        698
+      ],
+      "source_component_area": 210090,
+      "source_crop_bbox": [
+        457,
+        4,
+        1011,
+        710
+      ]
+    },
+    {
+      "id": "art_candidate_131_cinder_fang_warthog",
+      "name": "Cinder-Fang Warthog",
+      "silhouette": "low muscular wild pig with high shoulder ridge, bristly mane, warted muzzle and two long outward tusks",
+      "path": "source_art/monsters/r19_candidates/masters_a/art_candidate_131_cinder_fang_warthog_master.png",
+      "sha256": "497018945ac0fef824f41723ef3fc554e60cd889247b8ac70a97130055c8f388",
+      "dimensions": [
+        644,
+        550
+      ],
+      "bytes": 541583,
+      "source_component_bbox": [
+        1011,
+        145,
+        1631,
+        671
+      ],
+      "source_component_area": 189900,
+      "source_crop_bbox": [
+        999,
+        133,
+        1643,
+        683
+      ]
+    },
+    {
+      "id": "art_candidate_132_mist_veil_colugo",
+      "name": "Mist-Veil Colugo",
+      "silhouette": "small gliding mammal with large eyes, compact body, long limbs joined by a broad membrane and flattened tail",
+      "path": "source_art/monsters/r19_candidates/masters_a/art_candidate_132_mist_veil_colugo_master.png",
+      "sha256": "9483e3d2f33ff874e9da86cb80981bbfcb68e92439965b93310780f4870bf69f",
+      "dimensions": [
+        563,
+        657
+      ],
+      "bytes": 415588,
+      "source_component_bbox": [
+        1616,
+        68,
+        2155,
+        701
+      ],
+      "source_component_area": 151365,
+      "source_crop_bbox": [
+        1604,
+        56,
+        2167,
+        713
+      ]
+    }
+  ]
+}

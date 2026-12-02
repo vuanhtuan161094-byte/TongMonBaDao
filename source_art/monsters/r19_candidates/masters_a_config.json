@@ -1,0 +1,13 @@
+{
+  "schema":"tmb_monster_master_extraction_config_v1",
+  "generator":"OpenAI ImageGen",
+  "style_reference":"Premium Guofeng ink wash; Hac Giac Yeu Vien and Huyen Lan Xa primary refs",
+  "gameplay_registry_changed":false,
+  "core_alpha":72,"alpha_floor":8,"edge_dilation":4,"crop_margin":12,"min_component_pixels":10000,
+  "species":[
+    {"id":"art_candidate_129_jade_mask_red_panda","name":"Jade-Mask Red Panda","silhouette":"upright arboreal mammal with russet coat, pale-dark face mask, round ears, dexterous forepaws and long ringed bushy tail"},
+    {"id":"art_candidate_130_wind_cleaver_bearded_vulture","name":"Wind-Cleaver Bearded Vulture","silhouette":"large mountain bird with heavy hooked beak, feathered beard, broad layered wings, long legs and talons"},
+    {"id":"art_candidate_131_cinder_fang_warthog","name":"Cinder-Fang Warthog","silhouette":"low muscular wild pig with high shoulder ridge, bristly mane, warted muzzle and two long outward tusks"},
+    {"id":"art_candidate_132_mist_veil_colugo","name":"Mist-Veil Colugo","silhouette":"small gliding mammal with large eyes, compact body, long limbs joined by a broad membrane and flattened tail"}
+  ]
+}
