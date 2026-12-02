@@ -1,9 +1,10 @@
 config_version=5
 [application]
-config/name="Kiếm Tu static pose review"
+config/name="Kiem Tu motion candidate review"
 run/main_scene="res://main.tscn"
 [display]
 window/size/viewport_width=768
-window/size/viewport_height=192
+window/size/viewport_height=448
 [rendering]
 renderer/rendering_method="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
