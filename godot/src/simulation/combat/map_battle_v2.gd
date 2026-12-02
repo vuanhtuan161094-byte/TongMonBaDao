@@ -1183,7 +1183,49 @@ func apply_continuous_damage_tick(
         "damage":damage,"source":"dot"})
     return {"ok":true,"tick_id":tick_id,"damage":damage,"hp_before":before,"hp_after":float(target["hp"])}
 
+# M06: bounded coordination for existing pack-hunter species. Only follow an
+# already committed basic target of a living local packmate; no extra attacks,
+# summons, damage bonus, longer aggro range or new saved fields.
+func _world_pack_target(actor: Dictionary) -> Dictionary:
+    if not world_mode or str(actor.get("side","")) != "monster":
+        return {}
+    var species := str(actor.get("species_id",""))
+    var definition: Dictionary = MonsterCatalogueV2.SPECIES.get(species,{})
+    if str(definition.get("behavior_id","")) != "pack_hunter":
+        return {}
+    var slot := str(actor.get("spawn_slot_id",""))
+    if slot.length() < 3:
+        return {}
+    var origin: Vector2 = actor["position"]
+    var aggro := float(actor.get("aggro_range",8.0))
+    var ids: Array = actors.keys()
+    ids.sort()
+    var best: Dictionary = {}
+    var best_distance := INF
+    for raw_id in ids:
+        var ally: Dictionary = actors[raw_id]
+        if str(ally.get("id","")) == str(actor.get("id","")) \
+                or str(ally.get("side","")) != "monster" \
+                or str(ally.get("species_id","")) != species \
+                or str(ally.get("spawn_slot_id","")).substr(0,3) != slot.substr(0,3) \
+                or float(ally.get("hp",0.0)) <= 0.0:
+            continue
+        if origin.distance_to(ally["position"]) > aggro:
+            continue
+        var target: Dictionary = actors.get(str(ally.get("world_basic_target","")),{})
+        if target.is_empty() or str(target.get("side","")) == "monster" \
+                or float(target.get("hp",0.0)) <= 0.0:
+            continue
+        var distance := origin.distance_squared_to(target["position"])
+        if distance <= aggro*aggro and distance+0.00001 < best_distance:
+            best = target
+            best_distance = distance
+    return best
+
 func _nearest_enemy(actor: Dictionary) -> Dictionary:
+    var pack_target := _world_pack_target(actor)
+    if not pack_target.is_empty():
+        return pack_target
     var best: Dictionary = {}
     var best_distance := INF
     var ids: Array = actors.keys()
