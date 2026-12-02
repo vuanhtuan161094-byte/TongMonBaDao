@@ -1,0 +1,33 @@
+{
+  "schema": "tmb_monster_master_extraction_config_v1",
+  "generator": "OpenAI ImageGen",
+  "style_reference": "Premium Guofeng ink wash; Hac Giac Yeu Vien and Huyen Lan Xa primary references",
+  "gameplay_registry_changed": false,
+  "core_alpha": 64,
+  "alpha_floor": 8,
+  "edge_dilation": 4,
+  "crop_margin": 12,
+  "min_component_pixels": 10000,
+  "species": [
+    {
+      "id": "art_candidate_073_moon_sickle_narwhal",
+      "name": "Moon-Sickle Narwhal",
+      "silhouette": "large smooth whale body, single spiral forehead tusk, broad pectoral fins and horizontal tail flukes"
+    },
+    {
+      "id": "art_candidate_074_ember_crowned_chameleon",
+      "name": "Ember-Crowned Chameleon",
+      "silhouette": "lizard with independently rotating eyes, curled grasping tail, split feet and tall leaf-shaped casque"
+    },
+    {
+      "id": "art_candidate_075_pebbleback_wombat",
+      "name": "Pebbleback Wombat",
+      "silhouette": "low broad marsupial with blunt face, rounded ears, digging forepaws and tiny tail"
+    },
+    {
+      "id": "art_candidate_076_jade_antler_stag_beetle",
+      "name": "Jade-Antler Stag Beetle",
+      "silhouette": "six-legged insect with oval wing covers and branching antler-like mandibles"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "schema": "tmb_monster_master_extraction_v1",
+  "status": "art_candidate_unassigned",
+  "source_sheet": "source_art/monsters/r12_candidates/monster_masters_r12b.png",
+  "source_sheet_sha256": "9643be93d7edae37cfee16b70f3ef3ddda419a2c168e044123f292838fb74183",
+  "config_sha256": "0d8832f7694d0f91d1d69ea2f526245cf542ef6b5794a203c45eacfaf35f4c6b",
+  "extractor": "tools/monster-art/extract_master_sheet.py",
+  "core_alpha": 64,
+  "edge_dilation": 4,
+  "alpha_floor": 8,
+  "reference_rights": "owner-provided references; redistribution rights not established",
+  "gameplay_registry_changed": false,
+  "species": [
+    {
+      "id": "art_candidate_077_silver_crest_lyrebird",
+      "name": "Silver-Crest Lyrebird",
+      "silhouette": "compact bird with long curved ornamental ribbon tail feathers fanning behind, sturdy feet and slim beak",
+      "path": "source_art/monsters/r12_candidates/masters_b/art_candidate_077_silver_crest_lyrebird_master.png",
+      "sha256": "29d443a6a19c82fc583bb0ac3aa7b539b6b531f7a9ede963b635f582fe5ba5bc",
+      "dimensions": [
+        498,
+        548
+      ],
+      "bytes": 349249,
+      "source_component_bbox": [
+        29,
+        98,
+        503,
+        622
+      ],
+      "source_component_area": 101309,
+      "source_crop_bbox": [
+        17,
+        86,
+        515,
+        634
+      ]
+    },
+    {
+      "id": "art_candidate_078_mist_whisker_civet",
+      "name": "Mist-Whisker Civet",
+      "silhouette": "long low mammal with pointed muzzle, short legs and very long banded tail",
+      "path": "source_art/monsters/r12_candidates/masters_b/art_candidate_078_mist_whisker_civet_master.png",
+      "sha256": "c27d1729032bcdf150b5001b65d29ff41f5aca96da11f2af7f9e57c5fbbecfc2",
+      "dimensions": [
+        625,
+        426
+      ],
+      "bytes": 314445,
+      "source_component_bbox": [
+        451,
+        205,
+        1052,
+        607
+      ],
+      "source_component_area": 108089,
+      "source_crop_bbox": [
+        439,
+        193,
+        1064,
+        619
+      ]
+    },
+    {
+      "id": "art_candidate_079_coral_bell_axolotl",
+      "name": "Coral-Bell Axolotl",
+      "silhouette": "elongated aquatic amphibian with four small legs, external feathery gills and broad finned tail",
+      "path": "source_art/monsters/r12_candidates/masters_b/art_candidate_079_coral_bell_axolotl_master.png",
+      "sha256": "7f6097fd9ef482c498672c3e5c7c65ed62a8b902bc98cfaecf02488b4f4eedc2",
+      "dimensions": [
+        630,
+        412
+      ],
+      "bytes": 339394,
+      "source_component_bbox": [
+        1035,
+        218,
+        1641,
+        606
+      ],
+      "source_component_area": 117762,
+      "source_crop_bbox": [
+        1023,
+        206,
+        1653,
+        618
+      ]
+    },
+    {
+      "id": "art_candidate_080_stone_sleeping_stonefish",
+      "name": "Stone-Sleeping Stonefish",
+      "silhouette": "wide flattened bottom-dwelling fish with lumpy body, broad pectoral fins and short separate dorsal spines",
+      "path": "source_art/monsters/r12_candidates/masters_b/art_candidate_080_stone_sleeping_stonefish_master.png",
+      "sha256": "3294abc2472ab894ac27e5f1068c335fdf86f1e8eab5ff3466574bbfa6e6f83a",
+      "dimensions": [
+        567,
+        334
+      ],
+      "bytes": 280440,
+      "source_component_bbox": [
+        1614,
+        278,
+        2157,
+        588
+      ],
+      "source_component_area": 94767,
+      "source_crop_bbox": [
+        1602,
+        266,
+        2169,
+        600
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "schema": "tmb_monster_master_extraction_v1",
+  "status": "art_candidate_unassigned",
+  "source_sheet": "source_art/monsters/r12_candidates/monster_masters_r12a.png",
+  "source_sheet_sha256": "ee47a82d691914ffdac8fa4d1f27689f6620bdd16dd994b528e13163b46401a3",
+  "config_sha256": "dc3f321c2904aefe66680e7fecf6208a04544e9f0551c9a6c9fd60db789c3e53",
+  "extractor": "tools/monster-art/extract_master_sheet.py",
+  "core_alpha": 64,
+  "edge_dilation": 4,
+  "alpha_floor": 8,
+  "reference_rights": "owner-provided references; redistribution rights not established",
+  "gameplay_registry_changed": false,
+  "species": [
+    {
+      "id": "art_candidate_073_moon_sickle_narwhal",
+      "name": "Moon-Sickle Narwhal",
+      "silhouette": "large smooth whale body, single spiral forehead tusk, broad pectoral fins and horizontal tail flukes",
+      "path": "source_art/monsters/r12_candidates/masters_a/art_candidate_073_moon_sickle_narwhal_master.png",
+      "sha256": "e6bed5c04cb48978a2b0d658c2be4f1b7ce81974eabdd0a7371180b86d497946",
+      "dimensions": [
+        723,
+        573
+      ],
+      "bytes": 475045,
+      "source_component_bbox": [
+        14,
+        48,
+        713,
+        597
+      ],
+      "source_component_area": 165533,
+      "source_crop_bbox": [
+        2,
+        36,
+        725,
+        609
+      ]
+    },
+    {
+      "id": "art_candidate_074_ember_crowned_chameleon",
+      "name": "Ember-Crowned Chameleon",
+      "silhouette": "lizard with independently rotating eyes, curled grasping tail, split feet and tall leaf-shaped casque",
+      "path": "source_art/monsters/r12_candidates/masters_a/art_candidate_074_ember_crowned_chameleon_master.png",
+      "sha256": "955a439c99eed0a109f5e688d2c2325123af8dcc1bbd729be33c6b6319a4bdde",
+      "dimensions": [
+        426,
+        479
+      ],
+      "bytes": 289807,
+      "source_component_bbox": [
+        706,
+        134,
+        1108,
+        589
+      ],
+      "source_component_area": 92931,
+      "source_crop_bbox": [
+        694,
+        122,
+        1120,
+        601
+      ]
+    },
+    {
+      "id": "art_candidate_075_pebbleback_wombat",
+      "name": "Pebbleback Wombat",
+      "silhouette": "low broad marsupial with blunt face, rounded ears, digging forepaws and tiny tail",
+      "path": "source_art/monsters/r12_candidates/masters_a/art_candidate_075_pebbleback_wombat_master.png",
+      "sha256": "1b99fcc363ae899e11d5766e609b087b4589e318e6a415c8812dfe0ce4a2266b",
+      "dimensions": [
+        513,
+        393
+      ],
+      "bytes": 360460,
+      "source_component_bbox": [
+        1146,
+        217,
+        1635,
+        586
+      ],
+      "source_component_area": 128366,
+      "source_crop_bbox": [
+        1134,
+        205,
+        1647,
+        598
+      ]
+    },
+    {
+      "id": "art_candidate_076_jade_antler_stag_beetle",
+      "name": "Jade-Antler Stag Beetle",
+      "silhouette": "six-legged insect with oval wing covers and branching antler-like mandibles",
+      "path": "source_art/monsters/r12_candidates/masters_a/art_candidate_076_jade_antler_stag_beetle_master.png",
+      "sha256": "7aadf13210f9dccc2ce2c991bbb2ccddaf4e441c1a497eacada78dc121230fa8",
+      "dimensions": [
+        562,
+        532
+      ],
+      "bytes": 319164,
+      "source_component_bbox": [
+        1622,
+        97,
+        2160,
+        605
+      ],
+      "source_component_area": 96821,
+      "source_crop_bbox": [
+        1610,
+        85,
+        2172,
+        617
+      ]
+    }
+  ]
+}

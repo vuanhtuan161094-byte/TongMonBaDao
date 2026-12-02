@@ -2,9 +2,9 @@
 ## SK01 — Lore + archive integration (2026-12-02)
 - 420 distinct short origin/verse pairs; 2,196 tier/lineage descriptions generated from actual parent graph; 144 rare variants share family lore. Four linked world events. Narrative is a draft, not verified loot or 2,196 independently authored stories.
 - Read-only Thần Thông Chí in existing Tàng Kinh Các; Studio briefs carry lore. No combat/save/codex authority change. CI and UI visual acceptance pending at commit. Next: verify exact SHA, refine lore prose and PF01 native art.
-## ACTIVE CHECKPOINT — Monster Art R11 candidate batch — 2026-12-02
+## ACTIVE CHECKPOINT — Monster Art R12 candidate batch — 2026-12-02
 
-R11's eight masters are under `source_art/monsters/r11_candidates/` with source sheets, manifests, configs, hashes, prompt summary and reviewed contact. Extraction/hash/alpha checks are TECH_PASS. All remain unassigned art candidates. Seven catalogue monsters use R1/R2; R3–R11 contribute 72 new designs (79 masters total). Continue 8–12 original forms per batch; preserve accepted assets and do not alter gameplay assignments.
+R12's eight extracted RGBA masters are under `source_art/monsters/r12_candidates/` with source sheets, configs, manifests, hashes, prompt summaries and reviewed contact. Extraction/alpha/hash QA is TECH_PASS; all remain unassigned. Seven catalogue species are covered by R1/R2; R3–R12 add 80 art-only candidates (87 masters total). Continue with further 8–12-master batches and preserve accepted sources.
 
 ## ACTIVE CHECKPOINT — Monster Art R3 candidate library — 2026-12-02
 
