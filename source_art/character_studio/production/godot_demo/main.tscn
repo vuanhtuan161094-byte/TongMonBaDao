@@ -1,0 +1,33 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="SpriteFrames" path="res://poses.tres" id="1"]
+
+[node name="StaticPoseComparison" type="Node2D"]
+
+[node name="front" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, 0)
+centered = false
+sprite_frames = ExtResource("1")
+animation = &"pose_front"
+
+[node name="right" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(192, 0)
+centered = false
+sprite_frames = ExtResource("1")
+animation = &"pose_right"
+
+[node name="back" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(384, 0)
+centered = false
+sprite_frames = ExtResource("1")
+animation = &"pose_back"
+
+[node name="left" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(576, 0)
+centered = false
+sprite_frames = ExtResource("1")
+animation = &"pose_left"

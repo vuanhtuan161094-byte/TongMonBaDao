@@ -1,0 +1,49 @@
+[gd_resource type="SpriteFrames" load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://directions_comparison.png" id="1"]
+
+[sub_resource type="AtlasTexture" id="Atlas_front"]
+atlas = ExtResource("1")
+region = Rect2(0, 192, 192, 192)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Atlas_right"]
+atlas = ExtResource("1")
+region = Rect2(192, 192, 192, 192)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Atlas_back"]
+atlas = ExtResource("1")
+region = Rect2(384, 192, 192, 192)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Atlas_left"]
+atlas = ExtResource("1")
+region = Rect2(576, 192, 192, 192)
+filter_clip = true
+
+[resource]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("Atlas_front")}],
+"loop": false,
+"name": &"pose_front",
+"speed": 1.0
+},
+{
+"frames": [{"duration": 1.0, "texture": SubResource("Atlas_right")}],
+"loop": false,
+"name": &"pose_right",
+"speed": 1.0
+},
+{
+"frames": [{"duration": 1.0, "texture": SubResource("Atlas_back")}],
+"loop": false,
+"name": &"pose_back",
+"speed": 1.0
+},
+{
+"frames": [{"duration": 1.0, "texture": SubResource("Atlas_left")}],
+"loop": false,
+"name": &"pose_left",
+"speed": 1.0
+}]

@@ -1,0 +1,295 @@
+{
+  "schema": "tmb-character-production-ledger-v1",
+  "studio": "R4 existing engine",
+  "stage": "R5-R3",
+  "canvas": [
+    192,
+    192
+  ],
+  "foot": [
+    96,
+    174
+  ],
+  "target_frames": 168,
+  "existing_library_frames": 40,
+  "studio_static_poses": 4,
+  "approved_animated_frames": 0,
+  "approved_static_poses": [
+    "front"
+  ],
+  "layers": [
+    {
+      "id": "tail",
+      "name": "Đuôi · art nguồn (trước)",
+      "z": -20,
+      "visible": true,
+      "bind": ""
+    },
+    {
+      "id": "ears",
+      "name": "Tai · art nguồn (trước)",
+      "z": -10,
+      "visible": true,
+      "bind": ""
+    },
+    {
+      "id": "body",
+      "name": "Thân + trang phục R4",
+      "z": 0,
+      "visible": true,
+      "bind": ""
+    },
+    {
+      "id": "eye_red",
+      "name": "Mống mắt đỏ gốc",
+      "z": 10,
+      "visible": false,
+      "bind": ""
+    },
+    {
+      "id": "eye_gold",
+      "name": "Mống mắt vàng",
+      "z": 11,
+      "visible": true,
+      "bind": ""
+    },
+    {
+      "id": "eye_violet",
+      "name": "Mống mắt tím",
+      "z": 12,
+      "visible": false,
+      "bind": ""
+    }
+  ],
+  "clips": [
+    {
+      "direction": "front",
+      "action": "idle",
+      "expected": 8,
+      "existing_library_frames": 8,
+      "studio_frames": 1,
+      "approved_frames": 0,
+      "status": "SOURCE_BYTES_REQUIRED"
+    },
+    {
+      "direction": "front",
+      "action": "run",
+      "expected": 8,
+      "existing_library_frames": 0,
+      "studio_frames": 0,
+      "approved_frames": 0,
+      "status": "MISSING_AUTHORED_FRAMES"
+    },
+    {
+      "direction": "front",
+      "action": "attack",
+      "expected": 8,
+      "existing_library_frames": 0,
+      "studio_frames": 0,
+      "approved_frames": 0,
+      "status": "MISSING_AUTHORED_FRAMES"
+    },
+    {
+      "direction": "front",
+      "action": "cast",
+      "expected": 8,
+      "existing_library_frames": 0,
+      "studio_frames": 0,
+      "approved_frames": 0,
+      "status": "MISSING_AUTHORED_FRAMES"
+    },
+    {
+      "direction": "front",
+      "action": "hit",
+      "expected": 4,
+      "existing_library_frames": 0,
+      "studio_frames": 0,
+      "approved_frames": 0,
+      "status": "MISSING_AUTHORED_FRAMES"
+    },
+    {
+      "direction": "front",
+      "action": "die",
+      "expected": 6,
+      "existing_library_frames": 0,
+      "studio_frames": 0,
+      "approved_frames": 0,
+      "status": "MISSING_AUTHORED_FRAMES"
+    },
+    {
+      "direction": "right",
+      "action": "idle",
+      "expected": 8,
+      "existing_library_frames": 8,
+      "studio_frames": 1,
+      "approved_frames": 0,
+      "status": "SOURCE_BYTES_REQUIRED"
+    },
+    {
+      "direction": "right",
+      "action": "run",
+      "expected": 8,
+      "existing_library_frames": 8,
+      "studio_frames": 0,
+      "approved_frames": 0,
+      "status": "SOURCE_BYTES_REQUIRED"
+    },
+    {
+      "direction": "right",
+      "action": "attack",
+      "expected": 8,
+      "existing_library_frames": 0,
+      "studio_frames": 0,
+      "approved_frames": 0,
+      "status": "MISSING_AUTHORED_FRAMES"
+    },
+    {
+      "direction": "right",
+      "action": "cast",
+      "expected": 8,
+      "existing_library_frames": 0,
+      "studio_frames": 0,
+      "approved_frames": 0,
+      "status": "MISSING_AUTHORED_FRAMES"
+    },
+    {
+      "direction": "right",
+      "action": "hit",
+      "expected": 4,
+      "existing_library_frames": 0,
+      "studio_frames": 0,
+      "approved_frames": 0,
+      "status": "MISSING_AUTHORED_FRAMES"
+    },
+    {
+      "direction": "right",
+      "action": "die",
+      "expected": 6,
+      "existing_library_frames": 0,
+      "studio_frames": 0,
+      "approved_frames": 0,
+      "status": "MISSING_AUTHORED_FRAMES"
+    },
+    {
+      "direction": "back",
+      "action": "idle",
+      "expected": 8,
+      "existing_library_frames": 8,
+      "studio_frames": 1,
+      "approved_frames": 0,
+      "status": "SOURCE_BYTES_REQUIRED"
+    },
+    {
+      "direction": "back",
+      "action": "run",
+      "expected": 8,
+      "existing_library_frames": 0,
+      "studio_frames": 0,
+      "approved_frames": 0,
+      "status": "MISSING_AUTHORED_FRAMES"
+    },
+    {
+      "direction": "back",
+      "action": "attack",
+      "expected": 8,
+      "existing_library_frames": 0,
+      "studio_frames": 0,
+      "approved_frames": 0,
+      "status": "MISSING_AUTHORED_FRAMES"
+    },
+    {
+      "direction": "back",
+      "action": "cast",
+      "expected": 8,
+      "existing_library_frames": 0,
+      "studio_frames": 0,
+      "approved_frames": 0,
+      "status": "MISSING_AUTHORED_FRAMES"
+    },
+    {
+      "direction": "back",
+      "action": "hit",
+      "expected": 4,
+      "existing_library_frames": 0,
+      "studio_frames": 0,
+      "approved_frames": 0,
+      "status": "MISSING_AUTHORED_FRAMES"
+    },
+    {
+      "direction": "back",
+      "action": "die",
+      "expected": 6,
+      "existing_library_frames": 0,
+      "studio_frames": 0,
+      "approved_frames": 0,
+      "status": "MISSING_AUTHORED_FRAMES"
+    },
+    {
+      "direction": "left",
+      "action": "idle",
+      "expected": 8,
+      "existing_library_frames": 8,
+      "studio_frames": 1,
+      "approved_frames": 0,
+      "status": "SOURCE_BYTES_REQUIRED"
+    },
+    {
+      "direction": "left",
+      "action": "run",
+      "expected": 8,
+      "existing_library_frames": 0,
+      "studio_frames": 0,
+      "approved_frames": 0,
+      "status": "MISSING_AUTHORED_FRAMES"
+    },
+    {
+      "direction": "left",
+      "action": "attack",
+      "expected": 8,
+      "existing_library_frames": 0,
+      "studio_frames": 0,
+      "approved_frames": 0,
+      "status": "MISSING_AUTHORED_FRAMES"
+    },
+    {
+      "direction": "left",
+      "action": "cast",
+      "expected": 8,
+      "existing_library_frames": 0,
+      "studio_frames": 0,
+      "approved_frames": 0,
+      "status": "MISSING_AUTHORED_FRAMES"
+    },
+    {
+      "direction": "left",
+      "action": "hit",
+      "expected": 4,
+      "existing_library_frames": 0,
+      "studio_frames": 0,
+      "approved_frames": 0,
+      "status": "MISSING_AUTHORED_FRAMES"
+    },
+    {
+      "direction": "left",
+      "action": "die",
+      "expected": 6,
+      "existing_library_frames": 0,
+      "studio_frames": 0,
+      "approved_frames": 0,
+      "status": "MISSING_AUTHORED_FRAMES"
+    }
+  ],
+  "source_files": [
+    "KiemTu_Idle_Godot.zip",
+    "KiemTu_R5_Run_candidate.zip"
+  ],
+  "source_status": "Library metadata and preview inspected; original bytes not available to current session. Do not duplicate stills as animation.",
+  "provenance": {
+    "body": "dark_fantasy_sword_cultivator_sprite_sheet.png (ImageGen R4)",
+    "accessories": "a_clean_high_detail_pixel_art_sprite_sheet_asse.png (ImageGen concept; pixels extracted by mask, front candidate only)",
+    "body_source_sha256": "385579ec25e052caead3b04ecfa3af73ebc31925cc182e9d15fb7f161b7895dd",
+    "authoring": "Uniform resize, alpha cleanup, exact iris masks, hue variants; no procedural character art",
+    "r5r3": "Exact source body/iris preserved. Front accessory unchanged. Right/left/back accessory candidate placement by crop, translation and mirror of approved front art; no animation or runtime acceptance."
+  },
+  "scope": "isolated art production only; no runtime changes"
+}
