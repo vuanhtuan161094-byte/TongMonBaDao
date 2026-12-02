@@ -178,6 +178,8 @@ func observe(events: Array[Dictionary],battle: MapBattleV2) -> void:
             var frames: Array = source.get("frames",[])
             var max_duration := 1.2 if bool(entry.get("external_auxiliary",false)) else 0.85
             var duration := clampf(float(frames.size())/maxf(1.0,float(source.get("fps",12))),0.14,max_duration)
+            if battle.world_mode:
+                duration *= MapBattleV2.WORLD_COMBAT_TIME_FACTOR
             var expiry := float(event.get("until",event.get("expires_at",event.get("evasion_until",0.0))))
             if str(event.get("status","")) == "poison":
                 var stacks: Array = victim.get("status_effects",{}).get("v63_poison",[])

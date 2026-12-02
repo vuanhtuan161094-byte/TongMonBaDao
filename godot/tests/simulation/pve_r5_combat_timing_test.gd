@@ -27,11 +27,17 @@ func _run() -> void:
     var fast := MapBattleV2.world_basic_timing({"side":"disciple","basic_interval":1.1,"stats":{"attack_speed":2.0}})
     if not _check(float(fast["interval"]) >= MapBattleV2.WORLD_MIN_BASIC_INTERVAL,"basic cycle floor"):
         return
+    var factor := MapBattleV2.WORLD_COMBAT_TIME_FACTOR
     for school in expected:
-        var ordinary := MapBattleV2.world_skill_timing({"school":school,"slot":"active","cast_time":0.28,"cooldown":6.0},{})
-        var ultimate := MapBattleV2.world_skill_timing({"school":school,"slot":"ultimate","cast_time":0.5,"cooldown":12.0},{})
-        var haste := MapBattleV2.world_skill_timing({"school":school,"slot":"ultimate","cast_time":0.5,"cooldown":12.0},{"cast_speed":2.0,"cooldown_recovery":2.0})
-        if not _check(float(ordinary["windup"]) >= 1.0 and float(ultimate["windup"]) >= 2.5 and float(ultimate["recovery"]) > float(ordinary["recovery"]) and float(haste["windup"]) >= 1.75 and float(haste["cooldown"]) >= 14.0,"R8 cast pacing: "+school):
+        var skill := {"school":school,"slot":"active","cast_time":0.4,"cooldown":6.0}
+        var normal := MapBattleV2.world_skill_timing(skill,{})
+        var haste := MapBattleV2.world_skill_timing(skill,{"cast_speed":0.5,"cooldown_recovery":0.5})
+        if not _check(is_equal_approx(float(normal["windup"]),0.4*factor) and is_equal_approx(float(normal["cooldown"]),6.0*factor) and float(haste["windup"]) < float(normal["windup"]) and float(haste["cooldown"]) < float(normal["cooldown"]),"fixed pacing and haste: "+school):
+            return
+        var actor := {"side":"disciple","role":"frontline","basic_interval":1.1,
+            "v63_basic_skill_id":"tmb.skill.%s.basic.human" % school,"stats":{"attack_speed":0.0}}
+        var timing := MapBattleV2.world_basic_timing(actor)
+        if not _check(is_equal_approx(float(timing["interval"]),float(expected[school])*factor),"fixed basic cycle: "+school):
             return
     var blocked := PackedByteArray()
     blocked.resize(12*12)

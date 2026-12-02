@@ -1282,6 +1282,8 @@ static func _begin_cast(battle: MapBattleV2, actor: Dictionary, target: Dictiona
     if battle.world_mode:
         windup_seconds = float(world_timing["windup"])
     var projectile_seconds := distance/speed if speed > 0.0 else 0.0
+    if battle.world_mode:
+        projectile_seconds *= MapBattleV2.WORLD_COMBAT_TIME_FACTOR
     var deadline := battle.now+windup_seconds+projectile_seconds
     actor["v63_cast_sequence"] = int(actor.get("v63_cast_sequence", 0)) + 1
     var cast := _cast_record(actor,target,id,skill,deadline)

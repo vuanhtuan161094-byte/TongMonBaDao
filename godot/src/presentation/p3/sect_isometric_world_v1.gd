@@ -1491,6 +1491,8 @@ func _pve_visual_action_seconds(actor: Dictionary, skill_id: String = "") -> flo
         var cast_seconds := float(definition.get("cast_time",0.35))
         # Same authoritative windup as the runtime, quantized to its step.
         var seconds := maxf(MapBattleV2.STEP_SECONDS,cast_seconds/maxf(0.1,1.0+float(stats.get("cast_speed",0.0))))
+        if pve_battle != null and pve_battle.world_mode:
+            seconds = float(MapBattleV2.world_skill_timing(definition,stats)["windup"])
         return ceilf(seconds/MapBattleV2.STEP_SECONDS-0.000001)*MapBattleV2.STEP_SECONDS
     var timing := MapBattleV2.world_basic_timing(actor)
     return float(timing["windup"])+float(timing["recovery"])
@@ -1528,7 +1530,7 @@ func _apply_pve_actor_events(events: Array[Dictionary],snapshot: MapBattleV2) ->
             var cast_age := maxf(0.0,snapshot.now-float(event.get("time",snapshot.now)))
             # Preserve charge pose and short follow-through, without replaying
             # an expired cast when several combat receipts arrive together.
-            var cast_window := windup+0.25
+            var cast_window := windup+0.25*(MapBattleV2.WORLD_COMBAT_TIME_FACTOR if snapshot.world_mode else 1.0)
             if cast_age < cast_window:
                 pve_actor_actions[source_id] = {"action":"cast","started":pve_clock-cast_age,"until":pve_clock+cast_window-cast_age,"cast_id":str(event.get("cast_id",""))}
         elif kind == "skill_release" and snapshot.actors.has(source_id):
@@ -1536,7 +1538,7 @@ func _apply_pve_actor_events(events: Array[Dictionary],snapshot: MapBattleV2) ->
             var cast_id := str(event.get("cast_id",""))
             if str(current_cast.get("action","")) == "cast" and not cast_id.is_empty() and str(current_cast.get("cast_id","")) == cast_id:
                 # A projectile hitting later must not restart its caster pose.
-                current_cast["until"] = minf(float(current_cast["until"]),pve_clock+0.25)
+                current_cast["until"] = minf(float(current_cast["until"]),pve_clock+0.25*(MapBattleV2.WORLD_COMBAT_TIME_FACTOR if snapshot.world_mode else 1.0))
                 pve_actor_actions[source_id] = current_cast
         elif kind == "hit":
             if str(event.get("kind","")) == "basic" and snapshot.actors.has(source_id):
