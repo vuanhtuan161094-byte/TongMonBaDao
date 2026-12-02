@@ -966,6 +966,11 @@ func add_continuous_monster(row: Dictionary) -> Dictionary:
     }
     if float(actor["hp"]) <= 0.0 or float(actor["hp"]) > float(actor["max_hp"]):
         return {"ok":false,"reason":"invalid_continuous_monster_hp"}
+    # Preserve the same authored boss combat contract on late spawn as setup.
+    # This does not grant a boss ID or enable custom AI for ordinary monsters.
+    for field in ["v63_boss_id","v63_custom_boss_ai","v63_combat_enabled","v63_boss_phase","v63_skill_ready","v63_boss_counter_window","v63_boss_break_gauge","v63_boss_stagger_until","v63_combat_lineage"]:
+        if row.has(field):
+            actor[field] = row[field].duplicate(true) if row[field] is Array or row[field] is Dictionary else row[field]
     actors[actor_id] = actor
     _last_spawn_generation[slot_id] = generation
     _event("monster_spawned", {"actor_id":actor_id,"spawn_slot_id":actor["spawn_slot_id"],
