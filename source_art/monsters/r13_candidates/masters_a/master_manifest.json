@@ -1,0 +1,115 @@
+{
+  "schema": "tmb_monster_master_extraction_v1",
+  "status": "art_candidate_unassigned",
+  "source_sheet": "source_art/monsters/r13_candidates/monster_masters_r13a.png",
+  "source_sheet_sha256": "7fc2a7b877ea8120b97e40f5e57bddca4e91a536d8ab2637cc5c4dc3f946ea15",
+  "config_sha256": "049f1b6946b0cb29f2516a2ae31f2a3dab2523363cfc594d278203edaa88e4b2",
+  "extractor": "tools/monster-art/extract_master_sheet.py",
+  "core_alpha": 64,
+  "edge_dilation": 4,
+  "alpha_floor": 8,
+  "reference_rights": "owner-provided references; redistribution rights not established",
+  "gameplay_registry_changed": false,
+  "species": [
+    {
+      "id": "art_candidate_081_cloud_cross_albatross",
+      "name": "Cloud-Cross Albatross",
+      "silhouette": "soaring seabird with very long narrow spread wings, tubular curved beak and webbed feet",
+      "path": "source_art/monsters/r13_candidates/masters_a/art_candidate_081_cloud_cross_albatross_master.png",
+      "sha256": "249be5fda002c33778aed1a0009e09e22670098f1dc5926f4efe1a3c62607ed9",
+      "dimensions": [
+        833,
+        658
+      ],
+      "bytes": 401410,
+      "source_component_bbox": [
+        13,
+        24,
+        822,
+        658
+      ],
+      "source_component_area": 121201,
+      "source_crop_bbox": [
+        1,
+        12,
+        834,
+        670
+      ]
+    },
+    {
+      "id": "art_candidate_082_silt_veil_sloth",
+      "name": "Silt-Veil Sloth",
+      "silhouette": "shaggy mammal with long hooked foreclaws, very long forelimbs, curved hanging posture and short muzzle",
+      "path": "source_art/monsters/r13_candidates/masters_a/art_candidate_082_silt_veil_sloth_master.png",
+      "sha256": "b04d0067a7d07285f39933dee68217766f7525658c7d09901a86c402e699b958",
+      "dimensions": [
+        500,
+        608
+      ],
+      "bytes": 433788,
+      "source_component_bbox": [
+        741,
+        97,
+        1217,
+        681
+      ],
+      "source_component_area": 145576,
+      "source_crop_bbox": [
+        729,
+        85,
+        1229,
+        693
+      ]
+    },
+    {
+      "id": "art_candidate_083_gilded_longhorn_beetle",
+      "name": "Gilded Longhorn Beetle",
+      "silhouette": "elongated hard-bodied insect with six legs, long branching antennae and clear beetle wing covers",
+      "path": "source_art/monsters/r13_candidates/masters_a/art_candidate_083_gilded_longhorn_beetle_master.png",
+      "sha256": "6702f14e0e5f26a07082a4469e5e8eada4e2fa88d9f4e85bee5773ff8ff9cdec",
+      "dimensions": [
+        504,
+        615
+      ],
+      "bytes": 239689,
+      "source_component_bbox": [
+        1213,
+        36,
+        1693,
+        627
+      ],
+      "source_component_area": 67366,
+      "source_crop_bbox": [
+        1201,
+        24,
+        1705,
+        639
+      ]
+    },
+    {
+      "id": "art_candidate_084_amber_tooth_pronghorn",
+      "name": "Amber-Tooth Pronghorn",
+      "silhouette": "slender plains quadruped with split hooves, slim muzzle and branched horns with a forward prong",
+      "path": "source_art/monsters/r13_candidates/masters_a/art_candidate_084_amber_tooth_pronghorn_master.png",
+      "sha256": "26acd62b51a42101620b97d925379e4e4d1a130cc3635ef276a21bffb2b0e9bc",
+      "dimensions": [
+        429,
+        676
+      ],
+      "bytes": 285253,
+      "source_component_bbox": [
+        1745,
+        15,
+        2150,
+        667
+      ],
+      "source_component_area": 88715,
+      "source_crop_bbox": [
+        1733,
+        3,
+        2162,
+        679
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "schema": "tmb_monster_master_extraction_v1",
+  "status": "art_candidate_unassigned",
+  "source_sheet": "source_art/monsters/r13_candidates/monster_masters_r13b.png",
+  "source_sheet_sha256": "813efe8afd4b629f8cb4d574c3f6834e01a0fb5bef37d58e563b00ad31e73304",
+  "config_sha256": "1655fe5215b091f794d7f270325c0e7ea77bd3aeed5eba966e14ac1a8b9d1fb5",
+  "extractor": "tools/monster-art/extract_master_sheet.py",
+  "core_alpha": 64,
+  "edge_dilation": 4,
+  "alpha_floor": 8,
+  "reference_rights": "owner-provided references; redistribution rights not established",
+  "gameplay_registry_changed": false,
+  "species": [
+    {
+      "id": "art_candidate_085_pearl_pouch_pelican",
+      "name": "Pearl-Pouch Pelican",
+      "silhouette": "water bird with oversized broad bill and distinct hanging throat pouch, short sturdy legs and folded wings",
+      "path": "source_art/monsters/r13_candidates/masters_b/art_candidate_085_pearl_pouch_pelican_master.png",
+      "sha256": "a91c3f9ed0d67ff2fac1c38594224c63e59b20bd94b8529627a6e437cbf81906",
+      "dimensions": [
+        531,
+        581
+      ],
+      "bytes": 434191,
+      "source_component_bbox": [
+        48,
+        88,
+        555,
+        645
+      ],
+      "source_component_area": 146655,
+      "source_crop_bbox": [
+        36,
+        76,
+        567,
+        657
+      ]
+    },
+    {
+      "id": "art_candidate_086_blueglass_flying_squid",
+      "name": "Blueglass Flying Squid",
+      "silhouette": "streamlined mantle, two broad side fins, eight short arms and two longer tentacles",
+      "path": "source_art/monsters/r13_candidates/masters_b/art_candidate_086_blueglass_flying_squid_master.png",
+      "sha256": "bb976bc12fa03f2b4b10c65e7ae57dad500b230d4764ec01ca1f3f3e643b0762",
+      "dimensions": [
+        593,
+        650
+      ],
+      "bytes": 349970,
+      "source_component_bbox": [
+        534,
+        52,
+        1103,
+        678
+      ],
+      "source_component_area": 108783,
+      "source_crop_bbox": [
+        522,
+        40,
+        1115,
+        690
+      ]
+    },
+    {
+      "id": "art_candidate_087_bramble_crown_trapflower",
+      "name": "Bramble-Crown Trapflower",
+      "silhouette": "upright rooted carnivorous plant with trumpet trap head, thorny leaf crown and tendril arms",
+      "path": "source_art/monsters/r13_candidates/masters_b/art_candidate_087_bramble_crown_trapflower_master.png",
+      "sha256": "5419cb9df01ac125eec27ad3dd3c2303d61c5477805c2adbc6f42e24cef9b0bd",
+      "dimensions": [
+        537,
+        664
+      ],
+      "bytes": 495587,
+      "source_component_bbox": [
+        1080,
+        35,
+        1593,
+        675
+      ],
+      "source_component_area": 148201,
+      "source_crop_bbox": [
+        1068,
+        23,
+        1605,
+        687
+      ]
+    },
+    {
+      "id": "art_candidate_088_tide_ridge_oarfish",
+      "name": "Tide-Ridge Oarfish",
+      "silhouette": "very long ribbon-shaped fish with small head, continuous scarlet dorsal crest and tiny fins",
+      "path": "source_art/monsters/r13_candidates/masters_b/art_candidate_088_tide_ridge_oarfish_master.png",
+      "sha256": "62216295e253681ce9d945a95842cc1f0da4700f7e80d03d182c3e515a4ddc85",
+      "dimensions": [
+        557,
+        692
+      ],
+      "bytes": 419670,
+      "source_component_bbox": [
+        1592,
+        25,
+        2125,
+        693
+      ],
+      "source_component_area": 134285,
+      "source_crop_bbox": [
+        1580,
+        13,
+        2137,
+        705
+      ]
+    }
+  ]
+}

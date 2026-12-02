@@ -1,0 +1,252 @@
+{
+  "schema": "tmb_monster_art_candidate_library_v1",
+  "status": "art_only_candidate_unassigned",
+  "gameplay_registry_changed": false,
+  "spawnable": false,
+  "references": [
+    {
+      "path": "source_art/monsters/references/01_guofeng_character_reference.webp",
+      "sha256": "aafa63ad79f4729a543e2f78ec2bd6591ba5bbedc55c1973bae8920a16f96a41",
+      "use": "supporting_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/02_hac_giac_yeu_vien.webp",
+      "sha256": "4ca051afce7daa8191fdc81d8f9f65fb15270d806fc3fc045204c068afe2b1d0",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/03_huyen_lan_xa.webp",
+      "sha256": "a73314207d944ff79f0142b36702b99dde924325ce81fe11420d97ffca147b7d",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/04_bestiary_concept_sheet.webp",
+      "sha256": "7a0c7c5d1dd9a48b51cbc067bebdbfe7b0d589aa1af9aa14d87f6d5a957a57c4",
+      "use": "supporting_style_reference_only_not_species_copy",
+      "rights": "owner-provided; redistribution rights not established"
+    }
+  ],
+  "species": [
+    {
+      "id": "art_candidate_081_cloud_cross_albatross",
+      "name": "Cloud-Cross Albatross",
+      "silhouette": "soaring seabird with very long narrow spread wings, tubular curved beak and webbed feet",
+      "path": "source_art/monsters/r13_candidates/masters_a/art_candidate_081_cloud_cross_albatross_master.png",
+      "sha256": "249be5fda002c33778aed1a0009e09e22670098f1dc5926f4efe1a3c62607ed9",
+      "dimensions": [
+        833,
+        658
+      ],
+      "bytes": 401410,
+      "source_component_bbox": [
+        13,
+        24,
+        822,
+        658
+      ],
+      "source_component_area": 121201,
+      "source_crop_bbox": [
+        1,
+        12,
+        834,
+        670
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_082_silt_veil_sloth",
+      "name": "Silt-Veil Sloth",
+      "silhouette": "shaggy mammal with long hooked foreclaws, very long forelimbs, curved hanging posture and short muzzle",
+      "path": "source_art/monsters/r13_candidates/masters_a/art_candidate_082_silt_veil_sloth_master.png",
+      "sha256": "b04d0067a7d07285f39933dee68217766f7525658c7d09901a86c402e699b958",
+      "dimensions": [
+        500,
+        608
+      ],
+      "bytes": 433788,
+      "source_component_bbox": [
+        741,
+        97,
+        1217,
+        681
+      ],
+      "source_component_area": 145576,
+      "source_crop_bbox": [
+        729,
+        85,
+        1229,
+        693
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_083_gilded_longhorn_beetle",
+      "name": "Gilded Longhorn Beetle",
+      "silhouette": "elongated hard-bodied insect with six legs, long branching antennae and clear beetle wing covers",
+      "path": "source_art/monsters/r13_candidates/masters_a/art_candidate_083_gilded_longhorn_beetle_master.png",
+      "sha256": "6702f14e0e5f26a07082a4469e5e8eada4e2fa88d9f4e85bee5773ff8ff9cdec",
+      "dimensions": [
+        504,
+        615
+      ],
+      "bytes": 239689,
+      "source_component_bbox": [
+        1213,
+        36,
+        1693,
+        627
+      ],
+      "source_component_area": 67366,
+      "source_crop_bbox": [
+        1201,
+        24,
+        1705,
+        639
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_084_amber_tooth_pronghorn",
+      "name": "Amber-Tooth Pronghorn",
+      "silhouette": "slender plains quadruped with split hooves, slim muzzle and branched horns with a forward prong",
+      "path": "source_art/monsters/r13_candidates/masters_a/art_candidate_084_amber_tooth_pronghorn_master.png",
+      "sha256": "26acd62b51a42101620b97d925379e4e4d1a130cc3635ef276a21bffb2b0e9bc",
+      "dimensions": [
+        429,
+        676
+      ],
+      "bytes": 285253,
+      "source_component_bbox": [
+        1745,
+        15,
+        2150,
+        667
+      ],
+      "source_component_area": 88715,
+      "source_crop_bbox": [
+        1733,
+        3,
+        2162,
+        679
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_085_pearl_pouch_pelican",
+      "name": "Pearl-Pouch Pelican",
+      "silhouette": "water bird with oversized broad bill and distinct hanging throat pouch, short sturdy legs and folded wings",
+      "path": "source_art/monsters/r13_candidates/masters_b/art_candidate_085_pearl_pouch_pelican_master.png",
+      "sha256": "a91c3f9ed0d67ff2fac1c38594224c63e59b20bd94b8529627a6e437cbf81906",
+      "dimensions": [
+        531,
+        581
+      ],
+      "bytes": 434191,
+      "source_component_bbox": [
+        48,
+        88,
+        555,
+        645
+      ],
+      "source_component_area": 146655,
+      "source_crop_bbox": [
+        36,
+        76,
+        567,
+        657
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_086_blueglass_flying_squid",
+      "name": "Blueglass Flying Squid",
+      "silhouette": "streamlined mantle, two broad side fins, eight short arms and two longer tentacles",
+      "path": "source_art/monsters/r13_candidates/masters_b/art_candidate_086_blueglass_flying_squid_master.png",
+      "sha256": "bb976bc12fa03f2b4b10c65e7ae57dad500b230d4764ec01ca1f3f3e643b0762",
+      "dimensions": [
+        593,
+        650
+      ],
+      "bytes": 349970,
+      "source_component_bbox": [
+        534,
+        52,
+        1103,
+        678
+      ],
+      "source_component_area": 108783,
+      "source_crop_bbox": [
+        522,
+        40,
+        1115,
+        690
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_087_bramble_crown_trapflower",
+      "name": "Bramble-Crown Trapflower",
+      "silhouette": "upright rooted carnivorous plant with trumpet trap head, thorny leaf crown and tendril arms",
+      "path": "source_art/monsters/r13_candidates/masters_b/art_candidate_087_bramble_crown_trapflower_master.png",
+      "sha256": "5419cb9df01ac125eec27ad3dd3c2303d61c5477805c2adbc6f42e24cef9b0bd",
+      "dimensions": [
+        537,
+        664
+      ],
+      "bytes": 495587,
+      "source_component_bbox": [
+        1080,
+        35,
+        1593,
+        675
+      ],
+      "source_component_area": 148201,
+      "source_crop_bbox": [
+        1068,
+        23,
+        1605,
+        687
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_088_tide_ridge_oarfish",
+      "name": "Tide-Ridge Oarfish",
+      "silhouette": "very long ribbon-shaped fish with small head, continuous scarlet dorsal crest and tiny fins",
+      "path": "source_art/monsters/r13_candidates/masters_b/art_candidate_088_tide_ridge_oarfish_master.png",
+      "sha256": "62216295e253681ce9d945a95842cc1f0da4700f7e80d03d182c3e515a4ddc85",
+      "dimensions": [
+        557,
+        692
+      ],
+      "bytes": 419670,
+      "source_component_bbox": [
+        1592,
+        25,
+        2125,
+        693
+      ],
+      "source_component_area": 134285,
+      "source_crop_bbox": [
+        1580,
+        13,
+        2137,
+        705
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    }
+  ],
+  "contact_sheet": "source_art/monsters/r13_candidates/master_contact.png",
+  "contact_sheet_sha256": "1cb74acf55045691becc0006bc36a230a31128d0596a5b243d0545726d7f9c6f"
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "tmb_monster_master_extraction_config_v1",
+  "generator": "OpenAI ImageGen",
+  "style_reference": "Premium Guofeng ink wash; Hac Giac Yeu Vien and Huyen Lan Xa primary refs",
+  "gameplay_registry_changed": false,
+  "core_alpha": 64,
+  "alpha_floor": 8,
+  "edge_dilation": 4,
+  "crop_margin": 12,
+  "min_component_pixels": 10000,
+  "species": [
+    {
+      "id": "art_candidate_081_cloud_cross_albatross",
+      "name": "Cloud-Cross Albatross",
+      "silhouette": "soaring seabird with very long narrow spread wings, tubular curved beak and webbed feet"
+    },
+    {
+      "id": "art_candidate_082_silt_veil_sloth",
+      "name": "Silt-Veil Sloth",
+      "silhouette": "shaggy mammal with long hooked foreclaws, very long forelimbs, curved hanging posture and short muzzle"
+    },
+    {
+      "id": "art_candidate_083_gilded_longhorn_beetle",
+      "name": "Gilded Longhorn Beetle",
+      "silhouette": "elongated hard-bodied insect with six legs, long branching antennae and clear beetle wing covers"
+    },
+    {
+      "id": "art_candidate_084_amber_tooth_pronghorn",
+      "name": "Amber-Tooth Pronghorn",
+      "silhouette": "slender plains quadruped with split hooves, slim muzzle and branched horns with a forward prong"
+    }
+  ]
+}

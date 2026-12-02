@@ -4,12 +4,12 @@
 - Read-only Thần Thông Chí in existing Tàng Kinh Các; Studio briefs carry lore. No combat/save/codex authority change. CI and UI visual acceptance pending at commit. Next: verify exact SHA, refine lore prose and PF01 native art.
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
-## ACTIVE CHECKPOINT — Monster Art R12 candidate batch — 2026-12-02
+## ACTIVE CHECKPOINT — Monster Art R13 candidate batch — 2026-12-02
 
-- R12 adds Moon-Sickle Narwhal, Ember-Crowned Chameleon, Pebbleback Wombat, Jade-Antler Stag Beetle, Silver-Crest Lyrebird, Mist-Whisker Civet, Coral-Bell Axolotl and Stone-Sleeping Stonefish in `source_art/monsters/r12_candidates/`. Source, configs, manifests, hashes, prompts and contact sheet are retained.
-- Extraction/hash/in-canvas alpha QA **TECH_PASS** 8/8; contact reviewed. All remain art-only, unassigned and not spawnable. No gameplay/runtime changes.
-- R1/R2 cover 7 current catalogue monsters; R3–R12 add 80 candidates (87 master designs total). Real viewport capture is unavailable in this headless dummy-renderer environment. R3 animation is still rejected pending repaired source grid/action separation.
-- Continue with another batch of 8–12 species-specific masters; preserve cache and avoid adding unapproved gameplay identities.
+- R13 adds Cloud-Cross Albatross, Silt-Veil Sloth, Gilded Longhorn Beetle, Amber-Tooth Pronghorn, Pearl-Pouch Pelican, Blueglass Flying Squid, Bramble-Crown Trapflower and Tide-Ridge Oarfish under `source_art/monsters/r13_candidates/`. Source sheets, configs, manifests, prompts, hashes and contact are retained.
+- Extraction/hash/alpha bounds **TECH_PASS** 8/8; contact reviewed. All are unassigned art candidates, no runtime or gameplay mapping was changed.
+- R1/R2 cover seven catalogue monsters; R3–R13 add 88 candidates (95 total master designs). No real Godot viewport video can be produced in the current dummy headless renderer. R3 animation remains rejected pending corrected source layout.
+- Continue with another original 8–12-master batch, preserve source/cache and do not add new gameplay/spawn identities.
 
 ## ACTIVE CHECKPOINT — Monster Art R3 candidate library — 2026-12-02
 

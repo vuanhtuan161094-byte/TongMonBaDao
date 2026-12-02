@@ -1,0 +1,84 @@
+{
+  "schema": "tmb_monster_art_generation_record_v1",
+  "project": "TongMonBaDao",
+  "pr": 72,
+  "branch": "integration/pve-p0-playable-ui-20261103",
+  "base_head": "c3bdbaf0",
+  "recorded_date_utc": "2026-12-02",
+  "generator": {
+    "tool": "OpenAI ImageGen",
+    "model_version": "not provided",
+    "reported_cost": null,
+    "calls": 2,
+    "prompt_log": "source_art/monsters/r13_candidates/generation_prompts.md",
+    "prompt_log_verbatim": false,
+    "note": "Prompt entries are summaries, not verbatim payloads."
+  },
+  "reference_inputs": [
+    {
+      "path": "source_art/monsters/references/01_guofeng_character_reference.webp",
+      "sha256": "aafa63ad79f4729a543e2f78ec2bd6591ba5bbedc55c1973bae8920a16f96a41",
+      "use": "supporting_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/02_hac_giac_yeu_vien.webp",
+      "sha256": "4ca051afce7daa8191fdc81d8f9f65fb15270d806fc3fc045204c068afe2b1d0",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/03_huyen_lan_xa.webp",
+      "sha256": "a73314207d944ff79f0142b36702b99dde924325ce81fe11420d97ffca147b7d",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/04_bestiary_concept_sheet.webp",
+      "sha256": "7a0c7c5d1dd9a48b51cbc067bebdbfe7b0d589aa1af9aa14d87f6d5a957a57c4",
+      "use": "supporting_style_reference_only_not_species_copy",
+      "rights": "owner-provided; redistribution rights not established"
+    }
+  ],
+  "retained_source_sheets": [
+    {
+      "path": "source_art/monsters/r13_candidates/monster_masters_r13a.png",
+      "sha256": "7fc2a7b877ea8120b97e40f5e57bddca4e91a536d8ab2637cc5c4dc3f946ea15",
+      "bytes": 1669401,
+      "dimensions": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "transparent_fraction": 0.6675
+    },
+    {
+      "path": "source_art/monsters/r13_candidates/monster_masters_r13b.png",
+      "sha256": "813efe8afd4b629f8cb4d574c3f6834e01a0fb5bef37d58e563b00ad31e73304",
+      "bytes": 2279884,
+      "dimensions": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "transparent_fraction": 0.4345
+    }
+  ],
+  "master_extraction": "tools/monster-art/extract_master_sheet.py; 8 transparent RGBA components with per-master hashes",
+  "candidate_library": "source_art/monsters/r13_candidates/candidate_master_library.json",
+  "asset_state": "art_candidate_unassigned",
+  "owner_approval": "pending",
+  "source_rights": "Generated art candidates; reference redistribution rights remain unknown.",
+  "gameplay_registry_changed": false,
+  "spawn_or_behavior_changed": false,
+  "combat_save_economy_changed": false,
+  "runtime_integration": "none; no candidate added to catalogue or spawn tables",
+  "art_self_review": "R13 contact sheet reviewed; eight distinct silhouettes remain legible",
+  "qa": {
+    "source": "TECH_PASS: two RGBA transparent sheets",
+    "extraction": "TECH_PASS: 4+4 components, alpha cleaned and bounds checked",
+    "contact_sheet": "reviewed at contact size; no visible merging or clipping",
+    "animation": "not generated; masters only",
+    "runtime_integration": "none; art-only/unassigned"
+  }
+}
