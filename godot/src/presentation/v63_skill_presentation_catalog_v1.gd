@@ -4,6 +4,9 @@ extends RefCounted
 # Additive player-facing metadata only. Combat JSON remains the numeric authority.
 const MANIFEST_PATH := "res://data/presentation/v63_skill_presentation_manifest_v1.json"
 const REGISTRY_PATH := "res://data/combat/v63_content_registry.json"
+const PIXEL_ATLAS_PATH := "res://data/presentation/pixel_fantasy_skill_atlas_v1.json"
+static var _pixel_atlas_cache: Dictionary = {}
+static var _pixel_atlas_loaded := false
 const DUAL_BLADE_CATALOG_PATH := "res://data/combat/v63_dual_blade_combat_catalog.json"
 const DUAL_BLADE_REGISTRY_EXTENSION_PATH := "res://data/combat/v63_dual_blade_registry_extension.json"
 const DUAL_BLADE_PRESENTATION_EXTENSION_PATH := "res://data/presentation/v63_dual_blade_presentation_manifest_v1.json"
@@ -921,7 +924,30 @@ static func presentation_for(skill_id: String, manifest: Dictionary, catalogues:
 	var tooltip := build_mechanics_tooltip(runtime,actor_stats,target_distance)
 	if not bool(tooltip.get("ok",false)):
 		return {"ok":false,"errors":tooltip.get("errors",[])}
-	return {"ok":true,"errors":[],"presentation":presentation.duplicate(true),"runtime_definition":runtime.duplicate(true),"mechanics_tooltip":str(tooltip.get("text",""))}
+	var result_presentation := presentation.duplicate(true)
+	var collection_design := pixel_fantasy_design(skill_id)
+	if not collection_design.is_empty():
+		result_presentation["collection_design"] = collection_design
+	return {"ok":true,"errors":[],"presentation":result_presentation,"runtime_definition":runtime.duplicate(true),"mechanics_tooltip":str(tooltip.get("text",""))}
+
+# Additive collection and VFX authoring metadata only; no learn/unlock authority.
+static func pixel_fantasy_design(skill_id: String) -> Dictionary:
+	if not _pixel_atlas_loaded:
+		_pixel_atlas_loaded = true
+		var loaded := _read_json(PIXEL_ATLAS_PATH)
+		if bool(loaded.get("ok", false)):
+			var data: Dictionary = loaded.get("data", {})
+			if str(data.get("schema", "")) == "tmb.pixel_fantasy_skill_atlas.v1":
+				_pixel_atlas_cache = data
+	var node: Dictionary = _pixel_atlas_cache.get("nodes", {}).get(skill_id, {})
+	if node.is_empty():
+		return {}
+	var family: Dictionary = _pixel_atlas_cache.get("families", {}).get(str(node.get("family", "")), {})
+	if family.is_empty():
+		return {}
+	var profile_key := str(family.get("school", "")) + "/" + str(family.get("branch", ""))
+	var profile: Dictionary = _pixel_atlas_cache.get("profiles", {}).get(profile_key, {})
+	return {"node": node.duplicate(true), "family": family.duplicate(true), "profile": profile.duplicate(true), "authoring_only": true}
 
 static func runtime_skill_definition(catalogues: Dictionary, skill_id: String) -> Dictionary:
 	return _find_runtime_skill(catalogues,skill_id)

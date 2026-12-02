@@ -1,0 +1,33 @@
+name: TMB Pixel Fantasy | design and studio contract
+on:
+  push:
+    branches: [integration/pve-p0-playable-ui-20261103]
+    paths:
+      - 'godot/data/presentation/pixel_fantasy_skill_atlas_v1.json'
+      - 'tools/vfx/studio_v2/pixel_fantasy.py'
+      - '.github/workflows/tmb-pixel-fantasy-design.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            godot/data
+            tools/vfx/studio_v2
+      - name: Validate actual canonical IDs and export exact production queue
+        run: |
+          set -euo pipefail
+          python tools/vfx/studio_v2/pixel_fantasy.py --out "$RUNNER_TEMP/pixel-fantasy"
+          python tools/vfx/studio_v2/pixel_fantasy.py --skill tmb.skill.sword.ngu_kiem.ultimate.human --out "$RUNNER_TEMP/pixel-fantasy/sword-pilot"
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/pixel-fantasy/source-sha.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pixel-fantasy-design-${{ github.sha }}
+          path: ${{ runner.temp }}/pixel-fantasy/
+          retention-days: 14

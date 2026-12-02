@@ -9,3 +9,6 @@ Authoring only; reuse existing Factory and MapBattle receipt capture, never enab
 
 ## R2 material and motion
 Run studio.py without staging, then compose.py --out <same directory> --motion motion.json. It retains atlas_base.png and exports derived halo/trail/hero layers, composed atlas, comparison and hashes. The bright core is baked, not native additive. Factory opt-in studio_motion interpolates transform/opacity keys and fits source frames to actual phase windows; release remains receipt-gated and area contact draws once at a real accepted target. Existing 91 registry entries and gameplay remain unchanged. New illustrated master, independent native ADD/MIX tracks and final PvE acceptance are not delivered. R2 requires exact-SHA CI and visual review. Rollback reverts this commit.
+
+## Pixel Fantasy production entry (2026-12-02)
+Run `python tools/vfx/studio_v2/pixel_fantasy.py --school sword --out /tmp/pixel-sword` or `--skill <id>` for a canonical design brief. `--source <RGBA.png> --grid C R` inspects actual new source; no art approval. Read the atlas and new AGENTS owner update. R2 legacy compositor is not a new pixel-art generator. New native pixel renderer/atlas integration follows G3 review.
