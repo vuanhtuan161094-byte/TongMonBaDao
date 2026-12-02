@@ -83,5 +83,44 @@ func _run() -> void:
     replay.step()
     if not _check(is_equal_approx(float(replay.actors["monster"]["hp"]),after),"recovery must not repeat hit"):
         return
+    # G06 species AI: deterministic local choices, without activating
+    # unapproved new monster loot, skills or world spawns.
+    var tactics := MapBattleV2.new(20261203)
+    tactics.world_mode = true
+    var near := {"id":"near","side":"disciple","hp":100.0,"position":Vector2(4.5,4.5),"stats":{"effect_resistance":0.3}}
+    var vulnerable := {"id":"vulnerable","side":"disciple","hp":100.0,"position":Vector2(5.5,4.5),"stats":{"effect_resistance":0.0}}
+    var remote := {"id":"remote","side":"disciple","hp":100.0,"position":Vector2(11.5,11.5),"stats":{"effect_resistance":0.0}}
+    var wolf := {"id":"wolf","side":"monster","species_id":"thanh_lang","hp":100.0,"spawn_slot_id":"C01:S01","position":Vector2(3.5,4.5),"aggro_range":2.5}
+    var ally := {"id":"ally","side":"monster","species_id":"thanh_lang","hp":100.0,"spawn_slot_id":"C01:S02","position":Vector2(3.5,5.0),"world_basic_target":"vulnerable"}
+    tactics.actors = {"near":near,"vulnerable":vulnerable,"remote":remote,"wolf":wolf,"ally":ally}
+    if not _check(str(tactics._nearest_enemy(wolf).get("id","")) == "vulnerable","pack follows local committed target"):
+        return
+    ally["spawn_slot_id"] = "C02:S02"
+    if not _check(str(tactics._nearest_enemy(wolf).get("id","")) == "near","pack must not follow another camp"):
+        return
+    ally["spawn_slot_id"] = "C01:S02"
+    wolf["species_id"] = "huyet_lang_dau_dan"
+    if not _check(str(tactics._nearest_enemy(wolf).get("id","")) == "vulnerable","pack leader coordinates with wolves"):
+        return
+    wolf["species_id"] = "hac_lang"
+    if not _check(str(tactics._nearest_enemy(wolf).get("id","")) == "near","aggressive wolf keeps nearest target"):
+        return
+    wolf["species_id"] = "u_hon"
+    if not _check(str(tactics._nearest_enemy(wolf).get("id","")) == "vulnerable","caster selects vulnerable local target"):
+        return
+    vulnerable["hp"] = 0.0
+    if not _check(str(tactics._nearest_enemy(wolf).get("id","")) == "near","caster excludes dead and distant enemies"):
+        return
+    var old_mob: Dictionary = battle.actors["monster"]
+    old_mob["position"] = Vector2(5.5,4.5)
+    old_mob["home_position"] = Vector2(7.5,4.5)
+    old_mob["hp"] = 100.0
+    old_mob["next_basic"] = battle.now+2.0
+    battle.actors["hunter"]["position"] = Vector2(4.5,4.5)
+    if not _check(battle._try_skittish_withdraw(old_mob,battle.actors["hunter"]),"injured skittish monster retreats in cooldown"):
+        return
+    old_mob["next_basic"] = battle.now
+    if not _check(not battle._try_skittish_withdraw(old_mob,battle.actors["hunter"]),"retreat cannot prevent ready basic attack"):
+        return
     print("PVE R5 TIMING PASS checks=%d" % checks)
     quit(0)
