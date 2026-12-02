@@ -1,5 +1,13 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## ACTIVE CHECKPOINT — Monster Art R4 candidate batch — 2026-12-02
+
+- R3 checkpoint `c54dd5d4` is pushed. R4 art commit `b925aebf` adds eight more separate RGBA masters: Bronze-Pincer Crab, Moon-Glass Bat, Thousand-Ring Centipede, Mushroom Elder, Dusk-Shell Scorpion, Pearl-Eye Salamander, Ink-Cloud Koi and Golden-Crown Snail. The 1x contact sheet and master hashes are in `source_art/monsters/r4_candidates/`.
+- Component extraction and alpha-bound checks **PASS** for all 8; all remain unassigned art candidates. No gameplay registry, spawn table, AI, battle, Save or economy data changed. R4 includes masters only; no unreviewed animation atlas was added.
+- Across R1/R2 there are 7 current catalogue monsters on the shared renderer; R3/R4 add 16 art-only candidates (23 distinct masters total so far). R3 animation source sheets remain visually rejected pending improved grid spacing. No real Godot screenshot/video can be captured in the current headless environment.
+- Continue with the next 8–12 unique master candidates toward the 200-form library; keep unapproved forms out of gameplay and repair animation-cell separation before any reprocessing.
+
+
 ## ACTIVE CHECKPOINT — Monster Art R3 candidate library — 2026-12-02
 
 - R2 was checkpointed and pushed at `d43e164f`. R3 art-only commit `f02c0ab9` adds eight distinct RGBA master candidates: Jade-Shell Boar, Iron-Talon Crane, Ember-Horn Stag, Frost-Veil Moth, Reed-Coil Serpent, Bronze-Bell Toad, Cinder-Leaf Mantis and Ink-Bark Turtle. The ape-like draft was rejected in favor of the visually distinct mantis. `master_contact.png`, per-master hashes and candidate manifests are under `source_art/monsters/r3_candidates/`.
