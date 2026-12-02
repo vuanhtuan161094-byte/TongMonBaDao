@@ -1,0 +1,33 @@
+{
+  "schema": "tmb_monster_master_extraction_config_v1",
+  "generator": "OpenAI ImageGen",
+  "style_reference": "Premium Guofeng ink wash; Hac Giac Yeu Vien and Huyen Lan Xa primary refs",
+  "gameplay_registry_changed": false,
+  "core_alpha": 64,
+  "alpha_floor": 8,
+  "edge_dilation": 4,
+  "crop_margin": 12,
+  "min_component_pixels": 10000,
+  "species": [
+    {
+      "id": "art_candidate_089_jade_shoulder_panda",
+      "name": "Jade-Shoulder Panda",
+      "silhouette": "round stocky bear with dark shoulder/leg patches, round ears, broad face and powerful forepaws"
+    },
+    {
+      "id": "art_candidate_090_crescent_jaw_moray",
+      "name": "Crescent-Jaw Moray",
+      "silhouette": "long eel body, broad gaping jaw, small pectoral fins and continuous low dorsal fin"
+    },
+    {
+      "id": "art_candidate_091_vermilion_ant_matriarch",
+      "name": "Vermilion Ant Matriarch",
+      "silhouette": "single large queen ant, six legs, prominent oval abdomen, narrow waist, elbowed antennae and powerful mandibles"
+    },
+    {
+      "id": "art_candidate_092_reed_lantern_tarsier",
+      "name": "Reed-Lantern Tarsier",
+      "silhouette": "tiny upright primate with enormous eyes, long slender limbs, grasping toes and long balancing tail"
+    }
+  ]
+}

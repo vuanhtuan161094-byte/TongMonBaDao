@@ -4,12 +4,12 @@
 - Read-only Thần Thông Chí in existing Tàng Kinh Các; Studio briefs carry lore. No combat/save/codex authority change. CI and UI visual acceptance pending at commit. Next: verify exact SHA, refine lore prose and PF01 native art.
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
-## ACTIVE CHECKPOINT — Monster Art R13 candidate batch — 2026-12-02
+## ACTIVE CHECKPOINT — Monster Art R14 candidate batch — 2026-12-02
 
-- R13 adds Cloud-Cross Albatross, Silt-Veil Sloth, Gilded Longhorn Beetle, Amber-Tooth Pronghorn, Pearl-Pouch Pelican, Blueglass Flying Squid, Bramble-Crown Trapflower and Tide-Ridge Oarfish under `source_art/monsters/r13_candidates/`. Source sheets, configs, manifests, prompts, hashes and contact are retained.
-- Extraction/hash/alpha bounds **TECH_PASS** 8/8; contact reviewed. All are unassigned art candidates, no runtime or gameplay mapping was changed.
-- R1/R2 cover seven catalogue monsters; R3–R13 add 88 candidates (95 total master designs). No real Godot viewport video can be produced in the current dummy headless renderer. R3 animation remains rejected pending corrected source layout.
-- Continue with another original 8–12-master batch, preserve source/cache and do not add new gameplay/spawn identities.
+- R14 adds Jade-Shoulder Panda, Crescent-Jaw Moray, Vermilion Ant Matriarch, Reed-Lantern Tarsier, Black-Crest Secretary Bird, Moonwake Beluga, Rose-Window Nautilus and Firetail Tree Kangaroo under `source_art/monsters/r14_candidates/`. Sources, configs, manifests, hashes, prompt summary and reviewed contact are included.
+- Extraction/hash/alpha-bound QA **TECH_PASS** 8/8. All masters are art-only, unassigned and not spawnable; no runtime/gameplay changes.
+- R1/R2 cover 7 catalogue entries; R3–R14 add 96 candidates (103 master designs total). Real Godot viewport capture is unavailable in this headless environment; no R14 animation or runtime integration was made.
+- Continue with further batches of 8–12 distinct masters; maintain cache and keep unapproved forms out of gameplay registries.
 
 ## ACTIVE CHECKPOINT — Monster Art R3 candidate library — 2026-12-02
 

@@ -1,0 +1,115 @@
+{
+  "schema": "tmb_monster_master_extraction_v1",
+  "status": "art_candidate_unassigned",
+  "source_sheet": "source_art/monsters/r14_candidates/monster_masters_r14a.png",
+  "source_sheet_sha256": "dd22b0fd713058dbdd71f3b5de59a6993b3c9d5527f35b8542a7b6f229b51ddf",
+  "config_sha256": "0cc07ae7d11aafbd089fb43d3900e94c8722474839fb311fc48d33c64e55ad1a",
+  "extractor": "tools/monster-art/extract_master_sheet.py",
+  "core_alpha": 64,
+  "edge_dilation": 4,
+  "alpha_floor": 8,
+  "reference_rights": "owner-provided references; redistribution rights not established",
+  "gameplay_registry_changed": false,
+  "species": [
+    {
+      "id": "art_candidate_089_jade_shoulder_panda",
+      "name": "Jade-Shoulder Panda",
+      "silhouette": "round stocky bear with dark shoulder/leg patches, round ears, broad face and powerful forepaws",
+      "path": "source_art/monsters/r14_candidates/masters_a/art_candidate_089_jade_shoulder_panda_master.png",
+      "sha256": "c693378bb4d26f9d588c9c0b2e71a1dc1f9dc597e4ecdc4bf4685947a3726db8",
+      "dimensions": [
+        618,
+        522
+      ],
+      "bytes": 573797,
+      "source_component_bbox": [
+        16,
+        111,
+        610,
+        609
+      ],
+      "source_component_area": 227367,
+      "source_crop_bbox": [
+        4,
+        99,
+        622,
+        621
+      ]
+    },
+    {
+      "id": "art_candidate_090_crescent_jaw_moray",
+      "name": "Crescent-Jaw Moray",
+      "silhouette": "long eel body, broad gaping jaw, small pectoral fins and continuous low dorsal fin",
+      "path": "source_art/monsters/r14_candidates/masters_a/art_candidate_090_crescent_jaw_moray_master.png",
+      "sha256": "1495629a48607c4a8bef18afee96c64f408a7e255eedfe625bf6701dfdea74c9",
+      "dimensions": [
+        499,
+        516
+      ],
+      "bytes": 405418,
+      "source_component_bbox": [
+        589,
+        106,
+        1064,
+        598
+      ],
+      "source_component_area": 147269,
+      "source_crop_bbox": [
+        577,
+        94,
+        1076,
+        610
+      ]
+    },
+    {
+      "id": "art_candidate_091_vermilion_ant_matriarch",
+      "name": "Vermilion Ant Matriarch",
+      "silhouette": "single large queen ant, six legs, prominent oval abdomen, narrow waist, elbowed antennae and powerful mandibles",
+      "path": "source_art/monsters/r14_candidates/masters_a/art_candidate_091_vermilion_ant_matriarch_master.png",
+      "sha256": "7f24f18607b4d865e1c2beab0c0deb474b2be682b21ae50415d01e35e24e3638",
+      "dimensions": [
+        734,
+        486
+      ],
+      "bytes": 421456,
+      "source_component_bbox": [
+        1056,
+        140,
+        1766,
+        602
+      ],
+      "source_component_area": 143323,
+      "source_crop_bbox": [
+        1044,
+        128,
+        1778,
+        614
+      ]
+    },
+    {
+      "id": "art_candidate_092_reed_lantern_tarsier",
+      "name": "Reed-Lantern Tarsier",
+      "silhouette": "tiny upright primate with enormous eyes, long slender limbs, grasping toes and long balancing tail",
+      "path": "source_art/monsters/r14_candidates/masters_a/art_candidate_092_reed_lantern_tarsier_master.png",
+      "sha256": "4a6ba6a32163737bfd39f4880cf6447ce8f860564731d15b7924d66b587be73b",
+      "dimensions": [
+        403,
+        555
+      ],
+      "bytes": 280420,
+      "source_component_bbox": [
+        1781,
+        84,
+        2160,
+        615
+      ],
+      "source_component_area": 88837,
+      "source_crop_bbox": [
+        1769,
+        72,
+        2172,
+        627
+      ]
+    }
+  ]
+}

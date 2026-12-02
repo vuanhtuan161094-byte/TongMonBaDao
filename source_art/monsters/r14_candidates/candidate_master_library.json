@@ -1,0 +1,252 @@
+{
+  "schema": "tmb_monster_art_candidate_library_v1",
+  "status": "art_only_candidate_unassigned",
+  "gameplay_registry_changed": false,
+  "spawnable": false,
+  "references": [
+    {
+      "path": "source_art/monsters/references/01_guofeng_character_reference.webp",
+      "sha256": "aafa63ad79f4729a543e2f78ec2bd6591ba5bbedc55c1973bae8920a16f96a41",
+      "use": "supporting_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/02_hac_giac_yeu_vien.webp",
+      "sha256": "4ca051afce7daa8191fdc81d8f9f65fb15270d806fc3fc045204c068afe2b1d0",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/03_huyen_lan_xa.webp",
+      "sha256": "a73314207d944ff79f0142b36702b99dde924325ce81fe11420d97ffca147b7d",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/04_bestiary_concept_sheet.webp",
+      "sha256": "7a0c7c5d1dd9a48b51cbc067bebdbfe7b0d589aa1af9aa14d87f6d5a957a57c4",
+      "use": "supporting_style_reference_only_not_species_copy",
+      "rights": "owner-provided; redistribution rights not established"
+    }
+  ],
+  "species": [
+    {
+      "id": "art_candidate_089_jade_shoulder_panda",
+      "name": "Jade-Shoulder Panda",
+      "silhouette": "round stocky bear with dark shoulder/leg patches, round ears, broad face and powerful forepaws",
+      "path": "source_art/monsters/r14_candidates/masters_a/art_candidate_089_jade_shoulder_panda_master.png",
+      "sha256": "c693378bb4d26f9d588c9c0b2e71a1dc1f9dc597e4ecdc4bf4685947a3726db8",
+      "dimensions": [
+        618,
+        522
+      ],
+      "bytes": 573797,
+      "source_component_bbox": [
+        16,
+        111,
+        610,
+        609
+      ],
+      "source_component_area": 227367,
+      "source_crop_bbox": [
+        4,
+        99,
+        622,
+        621
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_090_crescent_jaw_moray",
+      "name": "Crescent-Jaw Moray",
+      "silhouette": "long eel body, broad gaping jaw, small pectoral fins and continuous low dorsal fin",
+      "path": "source_art/monsters/r14_candidates/masters_a/art_candidate_090_crescent_jaw_moray_master.png",
+      "sha256": "1495629a48607c4a8bef18afee96c64f408a7e255eedfe625bf6701dfdea74c9",
+      "dimensions": [
+        499,
+        516
+      ],
+      "bytes": 405418,
+      "source_component_bbox": [
+        589,
+        106,
+        1064,
+        598
+      ],
+      "source_component_area": 147269,
+      "source_crop_bbox": [
+        577,
+        94,
+        1076,
+        610
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_091_vermilion_ant_matriarch",
+      "name": "Vermilion Ant Matriarch",
+      "silhouette": "single large queen ant, six legs, prominent oval abdomen, narrow waist, elbowed antennae and powerful mandibles",
+      "path": "source_art/monsters/r14_candidates/masters_a/art_candidate_091_vermilion_ant_matriarch_master.png",
+      "sha256": "7f24f18607b4d865e1c2beab0c0deb474b2be682b21ae50415d01e35e24e3638",
+      "dimensions": [
+        734,
+        486
+      ],
+      "bytes": 421456,
+      "source_component_bbox": [
+        1056,
+        140,
+        1766,
+        602
+      ],
+      "source_component_area": 143323,
+      "source_crop_bbox": [
+        1044,
+        128,
+        1778,
+        614
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_092_reed_lantern_tarsier",
+      "name": "Reed-Lantern Tarsier",
+      "silhouette": "tiny upright primate with enormous eyes, long slender limbs, grasping toes and long balancing tail",
+      "path": "source_art/monsters/r14_candidates/masters_a/art_candidate_092_reed_lantern_tarsier_master.png",
+      "sha256": "4a6ba6a32163737bfd39f4880cf6447ce8f860564731d15b7924d66b587be73b",
+      "dimensions": [
+        403,
+        555
+      ],
+      "bytes": 280420,
+      "source_component_bbox": [
+        1781,
+        84,
+        2160,
+        615
+      ],
+      "source_component_area": 88837,
+      "source_crop_bbox": [
+        1769,
+        72,
+        2172,
+        627
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_093_black_crest_secretary_bird",
+      "name": "Black-Crest Secretary Bird",
+      "silhouette": "tall long-legged bird with rounded folded wings, backward black feather crest and hooked bill",
+      "path": "source_art/monsters/r14_candidates/masters_b/art_candidate_093_black_crest_secretary_bird_master.png",
+      "sha256": "6c926e03bb682e4f31f9dd82afe2ab5280964653343f22b98fecace5339a7755",
+      "dimensions": [
+        443,
+        721
+      ],
+      "bytes": 409638,
+      "source_component_bbox": [
+        44,
+        14,
+        463,
+        711
+      ],
+      "source_component_area": 133239,
+      "source_crop_bbox": [
+        32,
+        2,
+        475,
+        723
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_094_moonwake_beluga",
+      "name": "Moonwake Beluga",
+      "silhouette": "large smooth white whale with blunt rounded forehead, short broad flippers and no tusk",
+      "path": "source_art/monsters/r14_candidates/masters_b/art_candidate_094_moonwake_beluga_master.png",
+      "sha256": "dd253ef28e108e8bba25cb7f0e73de7054d704484002961fdf53a3a17d8b0a29",
+      "dimensions": [
+        693,
+        576
+      ],
+      "bytes": 528643,
+      "source_component_bbox": [
+        489,
+        16,
+        1158,
+        568
+      ],
+      "source_component_area": 204758,
+      "source_crop_bbox": [
+        477,
+        4,
+        1170,
+        580
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_095_rose_window_nautilus",
+      "name": "Rose-Window Nautilus",
+      "silhouette": "compact cephalopod with ornate chambered spiral shell, short tentacles and forward-facing eyes",
+      "path": "source_art/monsters/r14_candidates/masters_b/art_candidate_095_rose_window_nautilus_master.png",
+      "sha256": "c86f9aed2f49536b50df36a2bf359314aa25fce99219d59cd243d069828e8887",
+      "dimensions": [
+        562,
+        493
+      ],
+      "bytes": 467571,
+      "source_component_bbox": [
+        1035,
+        172,
+        1573,
+        641
+      ],
+      "source_component_area": 160167,
+      "source_crop_bbox": [
+        1023,
+        160,
+        1585,
+        653
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_096_firetail_tree_kangaroo",
+      "name": "Firetail Tree Kangaroo",
+      "silhouette": "compact arboreal marsupial with powerful hind legs, broad padded feet and very long thick tail",
+      "path": "source_art/monsters/r14_candidates/masters_b/art_candidate_096_firetail_tree_kangaroo_master.png",
+      "sha256": "120b69fbc01ab60d90ebc28dbbd3c618378cc785b79478e32b011b165a891152",
+      "dimensions": [
+        591,
+        624
+      ],
+      "bytes": 494725,
+      "source_component_bbox": [
+        1593,
+        60,
+        2171,
+        660
+      ],
+      "source_component_area": 178619,
+      "source_crop_bbox": [
+        1581,
+        48,
+        2172,
+        672
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    }
+  ],
+  "contact_sheet": "source_art/monsters/r14_candidates/master_contact.png",
+  "contact_sheet_sha256": "9d445a0e24f0af799cd7004fe742773f3b2af07eadcdb9515b7bf563738f043b"
+}

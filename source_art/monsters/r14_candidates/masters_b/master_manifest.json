@@ -1,0 +1,115 @@
+{
+  "schema": "tmb_monster_master_extraction_v1",
+  "status": "art_candidate_unassigned",
+  "source_sheet": "source_art/monsters/r14_candidates/monster_masters_r14b.png",
+  "source_sheet_sha256": "2c401487bd80c525ea8b9d045ff365fdb54c760a330b68d367700694863c4679",
+  "config_sha256": "c700894065aab7e766b5ed1502b89e26213888c7d3053e5f383cfb28cf77f2db",
+  "extractor": "tools/monster-art/extract_master_sheet.py",
+  "core_alpha": 64,
+  "edge_dilation": 4,
+  "alpha_floor": 8,
+  "reference_rights": "owner-provided references; redistribution rights not established",
+  "gameplay_registry_changed": false,
+  "species": [
+    {
+      "id": "art_candidate_093_black_crest_secretary_bird",
+      "name": "Black-Crest Secretary Bird",
+      "silhouette": "tall long-legged bird with rounded folded wings, backward black feather crest and hooked bill",
+      "path": "source_art/monsters/r14_candidates/masters_b/art_candidate_093_black_crest_secretary_bird_master.png",
+      "sha256": "6c926e03bb682e4f31f9dd82afe2ab5280964653343f22b98fecace5339a7755",
+      "dimensions": [
+        443,
+        721
+      ],
+      "bytes": 409638,
+      "source_component_bbox": [
+        44,
+        14,
+        463,
+        711
+      ],
+      "source_component_area": 133239,
+      "source_crop_bbox": [
+        32,
+        2,
+        475,
+        723
+      ]
+    },
+    {
+      "id": "art_candidate_094_moonwake_beluga",
+      "name": "Moonwake Beluga",
+      "silhouette": "large smooth white whale with blunt rounded forehead, short broad flippers and no tusk",
+      "path": "source_art/monsters/r14_candidates/masters_b/art_candidate_094_moonwake_beluga_master.png",
+      "sha256": "dd253ef28e108e8bba25cb7f0e73de7054d704484002961fdf53a3a17d8b0a29",
+      "dimensions": [
+        693,
+        576
+      ],
+      "bytes": 528643,
+      "source_component_bbox": [
+        489,
+        16,
+        1158,
+        568
+      ],
+      "source_component_area": 204758,
+      "source_crop_bbox": [
+        477,
+        4,
+        1170,
+        580
+      ]
+    },
+    {
+      "id": "art_candidate_095_rose_window_nautilus",
+      "name": "Rose-Window Nautilus",
+      "silhouette": "compact cephalopod with ornate chambered spiral shell, short tentacles and forward-facing eyes",
+      "path": "source_art/monsters/r14_candidates/masters_b/art_candidate_095_rose_window_nautilus_master.png",
+      "sha256": "c86f9aed2f49536b50df36a2bf359314aa25fce99219d59cd243d069828e8887",
+      "dimensions": [
+        562,
+        493
+      ],
+      "bytes": 467571,
+      "source_component_bbox": [
+        1035,
+        172,
+        1573,
+        641
+      ],
+      "source_component_area": 160167,
+      "source_crop_bbox": [
+        1023,
+        160,
+        1585,
+        653
+      ]
+    },
+    {
+      "id": "art_candidate_096_firetail_tree_kangaroo",
+      "name": "Firetail Tree Kangaroo",
+      "silhouette": "compact arboreal marsupial with powerful hind legs, broad padded feet and very long thick tail",
+      "path": "source_art/monsters/r14_candidates/masters_b/art_candidate_096_firetail_tree_kangaroo_master.png",
+      "sha256": "120b69fbc01ab60d90ebc28dbbd3c618378cc785b79478e32b011b165a891152",
+      "dimensions": [
+        591,
+        624
+      ],
+      "bytes": 494725,
+      "source_component_bbox": [
+        1593,
+        60,
+        2171,
+        660
+      ],
+      "source_component_area": 178619,
+      "source_crop_bbox": [
+        1581,
+        48,
+        2172,
+        672
+      ]
+    }
+  ]
+}

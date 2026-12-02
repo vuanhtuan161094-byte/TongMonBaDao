@@ -1,0 +1,33 @@
+{
+  "schema": "tmb_monster_master_extraction_config_v1",
+  "generator": "OpenAI ImageGen",
+  "style_reference": "Premium Guofeng ink wash; Hac Giac Yeu Vien and Huyen Lan Xa primary refs",
+  "gameplay_registry_changed": false,
+  "core_alpha": 64,
+  "alpha_floor": 8,
+  "edge_dilation": 4,
+  "crop_margin": 12,
+  "min_component_pixels": 10000,
+  "species": [
+    {
+      "id": "art_candidate_093_black_crest_secretary_bird",
+      "name": "Black-Crest Secretary Bird",
+      "silhouette": "tall long-legged bird with rounded folded wings, backward black feather crest and hooked bill"
+    },
+    {
+      "id": "art_candidate_094_moonwake_beluga",
+      "name": "Moonwake Beluga",
+      "silhouette": "large smooth white whale with blunt rounded forehead, short broad flippers and no tusk"
+    },
+    {
+      "id": "art_candidate_095_rose_window_nautilus",
+      "name": "Rose-Window Nautilus",
+      "silhouette": "compact cephalopod with ornate chambered spiral shell, short tentacles and forward-facing eyes"
+    },
+    {
+      "id": "art_candidate_096_firetail_tree_kangaroo",
+      "name": "Firetail Tree Kangaroo",
+      "silhouette": "compact arboreal marsupial with powerful hind legs, broad padded feet and very long thick tail"
+    }
+  ]
+}
