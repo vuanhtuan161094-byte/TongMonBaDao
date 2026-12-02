@@ -1,12 +1,5 @@
 name: TMB Combat R8 | focused pacing
 on:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - 'godot/src/simulation/combat/map_battle_v2.gd'
-      - 'godot/src/simulation/combat/v63_human_skill_combat_system.gd'
-      - 'godot/tests/simulation/pve_r5_combat_timing_test.gd'
-      - '.github/workflows/tmb-combat-r8-timing.yml'
   workflow_dispatch:
 permissions:
   contents: read
