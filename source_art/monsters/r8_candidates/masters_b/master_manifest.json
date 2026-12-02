@@ -1,0 +1,115 @@
+{
+  "schema": "tmb_monster_master_extraction_v1",
+  "status": "art_candidate_unassigned",
+  "source_sheet": "/tmp/TMB-Monster-Art-20261202-latest/source_art/monsters/r8_candidates/monster_masters_r8b.png",
+  "source_sheet_sha256": "2fb5d30adf72519810cda285edb31fb613a114f6e6efcb60f70f38c88bb59ac5",
+  "config_sha256": "80221f7f919025e9a3cbad27618f59ea38d992b2412b74b7f9f96e2983e3aca8",
+  "extractor": "tools/monster-art/extract_master_sheet.py",
+  "core_alpha": 64,
+  "edge_dilation": 4,
+  "alpha_floor": 8,
+  "reference_rights": "owner-provided references; redistribution rights not established",
+  "gameplay_registry_changed": false,
+  "species": [
+    {
+      "id": "art_candidate_045_sunstripe_zebra",
+      "name": "Sunstripe Zebra",
+      "silhouette": "lean long-legged equine with short upright mane, distinct muzzle and broken ink-stripe markings",
+      "path": "/tmp/TMB-Monster-Art-20261202-latest/source_art/monsters/r8_candidates/masters_b/art_candidate_045_sunstripe_zebra_master.png",
+      "sha256": "a821ffe542e40c9ffa91991f6246a8000d26a3da5226857cb2c9d92984f87a82",
+      "dimensions": [
+        437,
+        642
+      ],
+      "bytes": 375682,
+      "source_component_bbox": [
+        21,
+        57,
+        434,
+        675
+      ],
+      "source_component_area": 119600,
+      "source_crop_bbox": [
+        9,
+        45,
+        446,
+        687
+      ]
+    },
+    {
+      "id": "art_candidate_046_velvet_crown_peacock",
+      "name": "Velvet-Crown Peacock",
+      "silhouette": "compact bird body, elegant crest and enormous fully spread radial feather fan",
+      "path": "/tmp/TMB-Monster-Art-20261202-latest/source_art/monsters/r8_candidates/masters_b/art_candidate_046_velvet_crown_peacock_master.png",
+      "sha256": "0c223db8445e27d9eba9a194b379cb079ef0e4e8efce9db6b531ceabc353d31c",
+      "dimensions": [
+        664,
+        682
+      ],
+      "bytes": 758108,
+      "source_component_bbox": [
+        440,
+        16,
+        1080,
+        674
+      ],
+      "source_component_area": 262107,
+      "source_crop_bbox": [
+        428,
+        4,
+        1092,
+        686
+      ]
+    },
+    {
+      "id": "art_candidate_047_loam_claw_mole",
+      "name": "Loam-Claw Mole",
+      "silhouette": "low cylindrical burrowing mammal with shovel forepaws, tiny eyes and velvety coat",
+      "path": "/tmp/TMB-Monster-Art-20261202-latest/source_art/monsters/r8_candidates/masters_b/art_candidate_047_loam_claw_mole_master.png",
+      "sha256": "cd1fa90658b60510f81bdf2c1296680c59604ea1569e65165edae2b4d67f2e50",
+      "dimensions": [
+        571,
+        362
+      ],
+      "bytes": 306543,
+      "source_component_bbox": [
+        1044,
+        329,
+        1591,
+        667
+      ],
+      "source_component_area": 110581,
+      "source_crop_bbox": [
+        1032,
+        317,
+        1603,
+        679
+      ]
+    },
+    {
+      "id": "art_candidate_048_mist_saddle_camel",
+      "name": "Mist-Saddle Camel",
+      "silhouette": "tall long-necked desert mammal with two rounded humps, long legs and broad padded feet",
+      "path": "/tmp/TMB-Monster-Art-20261202-latest/source_art/monsters/r8_candidates/masters_b/art_candidate_048_mist_saddle_camel_master.png",
+      "sha256": "394173e5797f676b5a32a75ea42b3c9bab072a2aa1a154089ca2ce904fdadcd5",
+      "dimensions": [
+        600,
+        682
+      ],
+      "bytes": 575415,
+      "source_component_bbox": [
+        1583,
+        21,
+        2159,
+        679
+      ],
+      "source_component_area": 201290,
+      "source_crop_bbox": [
+        1571,
+        9,
+        2171,
+        691
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "schema": "tmb_monster_master_extraction_v1",
+  "status": "art_candidate_unassigned",
+  "source_sheet": "source_art/monsters/r8_candidates/monster_masters_r8a.png",
+  "source_sheet_sha256": "f9db9decf6c65a3d17a752595971f8881550e8f51ba259fe3e4760af6ccb1223",
+  "config_sha256": "e0105338d1a8feb8fba07dca3618e3860200234a056e0b29dd72d6b8dc3060c6",
+  "extractor": "tools/monster-art/extract_master_sheet.py",
+  "core_alpha": 96,
+  "edge_dilation": 4,
+  "alpha_floor": 8,
+  "reference_rights": "owner-provided references; redistribution rights not established",
+  "gameplay_registry_changed": false,
+  "species": [
+    {
+      "id": "art_candidate_041_cloud_gill_octopus",
+      "name": "Cloud-Gill Octopus",
+      "silhouette": "round mantle and eight clearly separate curling arms; no shell",
+      "path": "source_art/monsters/r8_candidates/masters_a/art_candidate_041_cloud_gill_octopus_master.png",
+      "sha256": "296514c179127bd5e47327be3b9d2eb15adb1b059eb16a7791c7a888eacf130c",
+      "dimensions": [
+        585,
+        515
+      ],
+      "bytes": 520699,
+      "source_component_bbox": [
+        15,
+        120,
+        576,
+        611
+      ],
+      "source_component_area": 197987,
+      "source_crop_bbox": [
+        3,
+        108,
+        588,
+        623
+      ]
+    },
+    {
+      "id": "art_candidate_042_pearlcrest_seahorse",
+      "name": "Pearlcrest Seahorse",
+      "silhouette": "upright curved marine body, curled grasping tail, small crown fin and ridged back",
+      "path": "source_art/monsters/r8_candidates/masters_a/art_candidate_042_pearlcrest_seahorse_master.png",
+      "sha256": "e54e1e23162a18eee84bc5c69cac924f9ebac4de56f7f83129932a74a1e83342",
+      "dimensions": [
+        320,
+        575
+      ],
+      "bytes": 325069,
+      "source_component_bbox": [
+        605,
+        69,
+        901,
+        620
+      ],
+      "source_component_area": 114338,
+      "source_crop_bbox": [
+        593,
+        57,
+        913,
+        632
+      ]
+    },
+    {
+      "id": "art_candidate_043_needlefin_archerfish",
+      "name": "Needlefin Archerfish",
+      "silhouette": "sleek torpedo fish with long tubular beak, broad paired fins and narrow tail",
+      "path": "source_art/monsters/r8_candidates/masters_a/art_candidate_043_needlefin_archerfish_master.png",
+      "sha256": "372b7f7d370bc67089b23de690dbf087a3ad6bbfa361da246e6ed8bc9fe1ff36",
+      "dimensions": [
+        669,
+        458
+      ],
+      "bytes": 348537,
+      "source_component_bbox": [
+        918,
+        136,
+        1563,
+        570
+      ],
+      "source_component_area": 122198,
+      "source_crop_bbox": [
+        906,
+        124,
+        1575,
+        582
+      ]
+    },
+    {
+      "id": "art_candidate_044_star_shell_horseshoe_crab",
+      "name": "Star-Shell Horseshoe Crab",
+      "silhouette": "broad domed crescent shell, small clustered legs and long pointed tail spine",
+      "path": "source_art/monsters/r8_candidates/masters_a/art_candidate_044_star_shell_horseshoe_crab_master.png",
+      "sha256": "f1f34ede2c26704d0a2c3bed4dbb38ae87db9d5ecc1ef16d4131749bf948d909",
+      "dimensions": [
+        638,
+        395
+      ],
+      "bytes": 314516,
+      "source_component_bbox": [
+        1544,
+        159,
+        2158,
+        530
+      ],
+      "source_component_area": 97651,
+      "source_crop_bbox": [
+        1532,
+        147,
+        2170,
+        542
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "tmb_monster_master_extraction_config_v1",
+  "generator": "OpenAI ImageGen",
+  "style_reference": "Premium Guofeng ink wash; Hac Giac Yeu Vien and Huyen Lan Xa are primary style refs",
+  "gameplay_registry_changed": false,
+  "core_alpha": 96,
+  "alpha_floor": 8,
+  "edge_dilation": 4,
+  "crop_margin": 12,
+  "min_component_pixels": 10000,
+  "species": [
+    {
+      "id": "art_candidate_041_cloud_gill_octopus",
+      "name": "Cloud-Gill Octopus",
+      "silhouette": "round mantle and eight clearly separate curling arms; no shell"
+    },
+    {
+      "id": "art_candidate_042_pearlcrest_seahorse",
+      "name": "Pearlcrest Seahorse",
+      "silhouette": "upright curved marine body, curled grasping tail, small crown fin and ridged back"
+    },
+    {
+      "id": "art_candidate_043_needlefin_archerfish",
+      "name": "Needlefin Archerfish",
+      "silhouette": "sleek torpedo fish with long tubular beak, broad paired fins and narrow tail"
+    },
+    {
+      "id": "art_candidate_044_star_shell_horseshoe_crab",
+      "name": "Star-Shell Horseshoe Crab",
+      "silhouette": "broad domed crescent shell, small clustered legs and long pointed tail spine"
+    }
+  ]
+}

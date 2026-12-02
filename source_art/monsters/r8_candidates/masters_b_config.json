@@ -1,0 +1,33 @@
+{
+  "schema": "tmb_monster_master_extraction_config_v1",
+  "generator": "OpenAI ImageGen",
+  "style_reference": "Premium Guofeng ink wash; Hac Giac Yeu Vien and Huyen Lan Xa are primary style refs",
+  "gameplay_registry_changed": false,
+  "core_alpha": 64,
+  "alpha_floor": 8,
+  "edge_dilation": 4,
+  "crop_margin": 12,
+  "min_component_pixels": 10000,
+  "species": [
+    {
+      "id": "art_candidate_045_sunstripe_zebra",
+      "name": "Sunstripe Zebra",
+      "silhouette": "lean long-legged equine with short upright mane, distinct muzzle and broken ink-stripe markings"
+    },
+    {
+      "id": "art_candidate_046_velvet_crown_peacock",
+      "name": "Velvet-Crown Peacock",
+      "silhouette": "compact bird body, elegant crest and enormous fully spread radial feather fan"
+    },
+    {
+      "id": "art_candidate_047_loam_claw_mole",
+      "name": "Loam-Claw Mole",
+      "silhouette": "low cylindrical burrowing mammal with shovel forepaws, tiny eyes and velvety coat"
+    },
+    {
+      "id": "art_candidate_048_mist_saddle_camel",
+      "name": "Mist-Saddle Camel",
+      "silhouette": "tall long-necked desert mammal with two rounded humps, long legs and broad padded feet"
+    }
+  ]
+}

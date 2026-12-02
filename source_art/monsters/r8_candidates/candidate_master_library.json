@@ -1,0 +1,252 @@
+{
+  "schema": "tmb_monster_art_candidate_library_v1",
+  "status": "art_only_candidate_unassigned",
+  "gameplay_registry_changed": false,
+  "spawnable": false,
+  "references": [
+    {
+      "path": "source_art/monsters/references/01_guofeng_character_reference.webp",
+      "sha256": "aafa63ad79f4729a543e2f78ec2bd6591ba5bbedc55c1973bae8920a16f96a41",
+      "use": "supporting_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/02_hac_giac_yeu_vien.webp",
+      "sha256": "4ca051afce7daa8191fdc81d8f9f65fb15270d806fc3fc045204c068afe2b1d0",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/03_huyen_lan_xa.webp",
+      "sha256": "a73314207d944ff79f0142b36702b99dde924325ce81fe11420d97ffca147b7d",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/04_bestiary_concept_sheet.webp",
+      "sha256": "7a0c7c5d1dd9a48b51cbc067bebdbfe7b0d589aa1af9aa14d87f6d5a957a57c4",
+      "use": "supporting_style_reference_only_not_species_copy",
+      "rights": "owner-provided; redistribution rights not established"
+    }
+  ],
+  "species": [
+    {
+      "id": "art_candidate_041_cloud_gill_octopus",
+      "name": "Cloud-Gill Octopus",
+      "silhouette": "round mantle and eight clearly separate curling arms; no shell",
+      "path": "source_art/monsters/r8_candidates/masters_a/art_candidate_041_cloud_gill_octopus_master.png",
+      "sha256": "296514c179127bd5e47327be3b9d2eb15adb1b059eb16a7791c7a888eacf130c",
+      "dimensions": [
+        585,
+        515
+      ],
+      "bytes": 520699,
+      "source_component_bbox": [
+        15,
+        120,
+        576,
+        611
+      ],
+      "source_component_area": 197987,
+      "source_crop_bbox": [
+        3,
+        108,
+        588,
+        623
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_042_pearlcrest_seahorse",
+      "name": "Pearlcrest Seahorse",
+      "silhouette": "upright curved marine body, curled grasping tail, small crown fin and ridged back",
+      "path": "source_art/monsters/r8_candidates/masters_a/art_candidate_042_pearlcrest_seahorse_master.png",
+      "sha256": "e54e1e23162a18eee84bc5c69cac924f9ebac4de56f7f83129932a74a1e83342",
+      "dimensions": [
+        320,
+        575
+      ],
+      "bytes": 325069,
+      "source_component_bbox": [
+        605,
+        69,
+        901,
+        620
+      ],
+      "source_component_area": 114338,
+      "source_crop_bbox": [
+        593,
+        57,
+        913,
+        632
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_043_needlefin_archerfish",
+      "name": "Needlefin Archerfish",
+      "silhouette": "sleek torpedo fish with long tubular beak, broad paired fins and narrow tail",
+      "path": "source_art/monsters/r8_candidates/masters_a/art_candidate_043_needlefin_archerfish_master.png",
+      "sha256": "372b7f7d370bc67089b23de690dbf087a3ad6bbfa361da246e6ed8bc9fe1ff36",
+      "dimensions": [
+        669,
+        458
+      ],
+      "bytes": 348537,
+      "source_component_bbox": [
+        918,
+        136,
+        1563,
+        570
+      ],
+      "source_component_area": 122198,
+      "source_crop_bbox": [
+        906,
+        124,
+        1575,
+        582
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_044_star_shell_horseshoe_crab",
+      "name": "Star-Shell Horseshoe Crab",
+      "silhouette": "broad domed crescent shell, small clustered legs and long pointed tail spine",
+      "path": "source_art/monsters/r8_candidates/masters_a/art_candidate_044_star_shell_horseshoe_crab_master.png",
+      "sha256": "f1f34ede2c26704d0a2c3bed4dbb38ae87db9d5ecc1ef16d4131749bf948d909",
+      "dimensions": [
+        638,
+        395
+      ],
+      "bytes": 314516,
+      "source_component_bbox": [
+        1544,
+        159,
+        2158,
+        530
+      ],
+      "source_component_area": 97651,
+      "source_crop_bbox": [
+        1532,
+        147,
+        2170,
+        542
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_045_sunstripe_zebra",
+      "name": "Sunstripe Zebra",
+      "silhouette": "lean long-legged equine with short upright mane, distinct muzzle and broken ink-stripe markings",
+      "path": "/tmp/TMB-Monster-Art-20261202-latest/source_art/monsters/r8_candidates/masters_b/art_candidate_045_sunstripe_zebra_master.png",
+      "sha256": "a821ffe542e40c9ffa91991f6246a8000d26a3da5226857cb2c9d92984f87a82",
+      "dimensions": [
+        437,
+        642
+      ],
+      "bytes": 375682,
+      "source_component_bbox": [
+        21,
+        57,
+        434,
+        675
+      ],
+      "source_component_area": 119600,
+      "source_crop_bbox": [
+        9,
+        45,
+        446,
+        687
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_046_velvet_crown_peacock",
+      "name": "Velvet-Crown Peacock",
+      "silhouette": "compact bird body, elegant crest and enormous fully spread radial feather fan",
+      "path": "/tmp/TMB-Monster-Art-20261202-latest/source_art/monsters/r8_candidates/masters_b/art_candidate_046_velvet_crown_peacock_master.png",
+      "sha256": "0c223db8445e27d9eba9a194b379cb079ef0e4e8efce9db6b531ceabc353d31c",
+      "dimensions": [
+        664,
+        682
+      ],
+      "bytes": 758108,
+      "source_component_bbox": [
+        440,
+        16,
+        1080,
+        674
+      ],
+      "source_component_area": 262107,
+      "source_crop_bbox": [
+        428,
+        4,
+        1092,
+        686
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_047_loam_claw_mole",
+      "name": "Loam-Claw Mole",
+      "silhouette": "low cylindrical burrowing mammal with shovel forepaws, tiny eyes and velvety coat",
+      "path": "/tmp/TMB-Monster-Art-20261202-latest/source_art/monsters/r8_candidates/masters_b/art_candidate_047_loam_claw_mole_master.png",
+      "sha256": "cd1fa90658b60510f81bdf2c1296680c59604ea1569e65165edae2b4d67f2e50",
+      "dimensions": [
+        571,
+        362
+      ],
+      "bytes": 306543,
+      "source_component_bbox": [
+        1044,
+        329,
+        1591,
+        667
+      ],
+      "source_component_area": 110581,
+      "source_crop_bbox": [
+        1032,
+        317,
+        1603,
+        679
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_048_mist_saddle_camel",
+      "name": "Mist-Saddle Camel",
+      "silhouette": "tall long-necked desert mammal with two rounded humps, long legs and broad padded feet",
+      "path": "/tmp/TMB-Monster-Art-20261202-latest/source_art/monsters/r8_candidates/masters_b/art_candidate_048_mist_saddle_camel_master.png",
+      "sha256": "394173e5797f676b5a32a75ea42b3c9bab072a2aa1a154089ca2ce904fdadcd5",
+      "dimensions": [
+        600,
+        682
+      ],
+      "bytes": 575415,
+      "source_component_bbox": [
+        1583,
+        21,
+        2159,
+        679
+      ],
+      "source_component_area": 201290,
+      "source_crop_bbox": [
+        1571,
+        9,
+        2171,
+        691
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    }
+  ],
+  "contact_sheet": "source_art/monsters/r8_candidates/master_contact.png",
+  "contact_sheet_sha256": "ce4f21f7351aa96424625b37c4d9afb654018f203a201c9404b8d1f746f73cac"
+}
