@@ -1,0 +1,31 @@
+{
+  "status": "STATIC_MASTER_CANDIDATE_ONLY",
+  "source": {
+    "repo": "vuanhtuan161094-byte/tutiennhandoi",
+    "ref": "fb3f38351b8e2996f7b9967674f53485d6cc2a5d",
+    "path": "labs/ultimate-sword-pixel-r10/dark/reference/approved-blade.png",
+    "blob": "1ae1c264b78f8df238629d9585f6719426daad62"
+  },
+  "candidate": {
+    "file": "jade-blade.png",
+    "sha256": "3d8be8a276eec45c91ff3622ac166175b5214e0d1be3334819dc2a821fdbd3d2",
+    "canvas": [
+      176,
+      80
+    ],
+    "anchor": [
+      47.448,
+      39.014
+    ],
+    "bbox": [
+      4,
+      5,
+      172,
+      74
+    ],
+    "sampling": "nearest"
+  },
+  "process": "Preserve original source. Grade original pixel RGB max thresholds 95/170/225 to locked jade palette and multiply alpha .45/.60/.85/1. Rotate right, pad 8px, run copied Studio V2 import_master.py with source anchor 54,44 and output 176x80. Static material trial only; no new authored animation, no runtime activation, no owner approval. Reuse rights pending confirmation before release.",
+  "pve": "HOLD",
+  "native": "NOT_EXECUTED"
+}
