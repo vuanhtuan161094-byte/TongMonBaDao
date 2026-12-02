@@ -16,14 +16,41 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Compile pilot from pinned existing art
+      - name: Stage SP01-A approved source timing controls
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          python -m pip install Pillow==11.3.0
-          python tools/vfx/studio_v2/studio.py --out "$RUNNER_TEMP/studio-proof"
-          python tools/vfx/studio_v2/compose.py --out "$RUNNER_TEMP/studio-proof"
-          python -c 'import sys; from pathlib import Path; sys.path.insert(0,"tools/vfx/studio_v2"); from studio import stage; stage(Path("godot"),Path(sys.argv[1]))' "$RUNNER_TEMP/studio-proof"
+          OUT="$RUNNER_TEMP/studio-proof"
+          mkdir -p "$OUT"
+          python - "$OUT" <<'PY'
+          import json, sys
+          from pathlib import Path
+          out = Path(sys.argv[1])
+          batch = json.loads(Path("tools/vfx/studio_v2/sp01_a.json").read_text())
+          path = Path("godot/labs/combat_lab/vfx_factory/registry.json")
+          registry = json.loads(path.read_text())
+          assert registry.get("review_only")
+          selected = []
+          for job in batch["jobs"]:
+              if job["state"] != "APPROVED_SOURCE_TIMING_CONTROL":
+                  continue
+              row = next(e for e in registry["entries"] if e["skill_id"] == job["skill_id"])
+              assert row["shape"] == job["shape"] and row["target_limit"] == job["cap"]
+              assert "owner-approved" in row["source_g3"].lower()
+              row["studio_world_timing"] = True
+              row["owner_status"] = "OWNER_VISUAL_PENDING"
+              row["native_ready"] = False
+              row["native_status"] = "NOT_EXECUTED"
+              row["motion_status"] = "SP01_A_TIMING_CONTROL"
+              if job["skill_id"].endswith("active_03.human"):
+                  row["review_timeline"]["charge_window_seconds"] = job["windup"]
+              selected.append(row)
+          assert len(selected) == 2
+          registry["entries"] = selected
+          registry["native_batches"] = {"sword": {"expected_count": len(selected)}}
+          path.write_text(json.dumps(registry, ensure_ascii=False, indent=2))
+          (out / "batch.json").write_text(json.dumps(batch, ensure_ascii=False, indent=2))
+          PY
       - name: Install existing pinned Godot
         run: |
           set -euo pipefail
@@ -40,30 +67,37 @@ jobs:
           OUT="$RUNNER_TEMP/studio-proof"
           "$GODOT" --headless --path godot --editor --import 2>&1 | tee "$OUT/import.log"
           if grep -Eiq 'SCRIPT ERROR|Parse Error|Failed to load script' "$OUT/import.log"; then exit 1; fi
-          xvfb-run -a -s '-screen 0 1280x720x24' "$GODOT" --path godot --resolution 1280x720 --fixed-fps 30 --write-movie "$OUT/native.avi" --quit-after 300 res://labs/combat_lab/vfx_factory/vfx_factory_formation_batch_capture.tscn -- --tmb-vfx-school=sword "--tmb-vfx-index=$OUT/index.json" 2>&1 | tee "$OUT/native.log"
-          grep -Fq 'VFX_FACTORY_SWORD_CAPTURE_COMPLETE skills=1' "$OUT/native.log"
-          python -c 'import json,sys; j=json.load(open(sys.argv[1])); assert len(j["skills"])==1; r=j["skills"][0]; assert r["fixture"]=="REAL_MAPBATTLE_VFX_TEST_FIXTURE" and r["synthetic_events"]==0 and r["event_count"]==r["accepted_event_count"] and r["accepted_event_count"]>0 and r["receipt_feed"]=="REAL_MAPBATTLE_RECEIPT_ACCEPTED"' "$OUT/index.json"
+          xvfb-run -a -s '-screen 0 1280x720x24' "$GODOT" --path godot --resolution 1280x720 --fixed-fps 30 --write-movie "$OUT/native.avi" --quit-after 600 res://labs/combat_lab/vfx_factory/vfx_factory_formation_batch_capture.tscn -- --tmb-vfx-school=sword "--tmb-vfx-index=$OUT/index.json" 2>&1 | tee "$OUT/native.log"
+          grep -Fq 'VFX_FACTORY_SWORD_CAPTURE_COMPLETE skills=2' "$OUT/native.log"
+          python -c 'import json,sys; j=json.load(open(sys.argv[1])); assert len(j["skills"])==2; assert all(r["fixture"]=="REAL_MAPBATTLE_VFX_TEST_FIXTURE" and r["synthetic_events"]==0 and r["event_count"]==r["accepted_event_count"] and r["accepted_event_count"]>0 and r["receipt_feed"]=="REAL_MAPBATTLE_RECEIPT_ACCEPTED" for r in j["skills"])' "$OUT/index.json"
           ffmpeg -y -hide_banner -loglevel error -i "$OUT/native.avi" -c:v libx264 -crf 18 -pix_fmt yuv420p "$OUT/native.mp4"
           ffmpeg -v error -i "$OUT/native.mp4" -f null -
           python - "$OUT" <<'PY'
           import json, math, subprocess, sys
           from pathlib import Path
           out = Path(sys.argv[1])
-          r = json.loads((out / "index.json").read_text())["skills"][0]
-          assert r["timing_fixture"] == "WORLD_PACING_MANUAL_TICK"
-          cast = next(e for e in r["event_trace"] if e["event_type"] == "skill_cast")
-          assert math.isclose(cast["windup_seconds"], 0.54, abs_tol=1e-5)
-          assert math.isclose(cast["renderer_windup_seconds"], cast["windup_seconds"], abs_tol=1e-5)
-          assert math.isclose(cast["cooldown_ready_at"] - cast["simulation_event_time_seconds"], 15.0, abs_tol=1e-5)
-          contact = r["contact_frame_seconds"]
-          assert contact >= cast["capture_frame_seconds"] + cast["windup_seconds"] + cast["projectile_seconds"] - 0.05
-          times = {"charge": cast["capture_frame_seconds"] + cast["windup_seconds"] / 2,
-                   "peak": cast["capture_frame_seconds"] + cast["windup_seconds"] + cast["projectile_seconds"] / 2,
-                   "contact": contact, "fade": contact + 0.38}
-          (out / "timing-proof.json").write_text(json.dumps({"fixture": r["timing_fixture"], "cast": cast, "capture_times": times, "owner": "PENDING", "pve": "HOLD"}, indent=2))
-          for name, time in times.items():
-              subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-ss", str(time), "-i", str(out / "native.mp4"), "-frames:v", "1", str(out / (name + ".png"))], check=True)
-              assert (out / (name + ".png")).stat().st_size > 0
+          jobs = {j["skill_id"]: j for j in json.loads((out / "batch.json").read_text())["jobs"]}
+          rows = json.loads((out / "index.json").read_text())["skills"]
+          proof = []
+          for r in rows:
+              job = jobs[r["skill_id"]]
+              assert r["timing_fixture"] == "WORLD_PACING_MANUAL_TICK"
+              cast = next(e for e in r["event_trace"] if e["event_type"] == "skill_cast")
+              assert math.isclose(cast["windup_seconds"], job["windup"], abs_tol=1e-5)
+              assert math.isclose(cast["renderer_windup_seconds"], cast["windup_seconds"], abs_tol=1e-5)
+              assert math.isclose(cast["cooldown_ready_at"] - cast["simulation_event_time_seconds"], job["cd"], abs_tol=1e-5)
+              contact = r["contact_frame_seconds"]
+              assert contact >= cast["capture_frame_seconds"] + cast["windup_seconds"] + cast["projectile_seconds"] - 0.05
+              times = {"charge": cast["capture_frame_seconds"] + cast["windup_seconds"] / 2,
+                       "delivery": cast["capture_frame_seconds"] + cast["windup_seconds"] + cast["projectile_seconds"] / 2,
+                       "contact": contact, "fade": contact + 0.20}
+              prefix = r["skill_id"].split(".")[-2]
+              for name, time in times.items():
+                  target = out / (prefix + "_" + name + ".png")
+                  subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-ss", str(time), "-i", str(out / "native.mp4"), "-frames:v", "1", str(target)], check=True)
+                  assert target.stat().st_size > 0
+              proof.append({"skill_id": r["skill_id"], "fixture": r["timing_fixture"], "cast": cast, "capture_times": times, "owner": "PENDING", "pve": "HOLD"})
+          (out / "timing-proof.json").write_text(json.dumps(proof, indent=2))
           PY
           rm "$OUT/native.avi"
           printf '%s\n' "$GITHUB_SHA" > "$OUT/source-sha.txt"

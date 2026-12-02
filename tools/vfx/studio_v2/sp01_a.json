@@ -1,0 +1,58 @@
+{
+  "schema": "tmb.studio.v2.batch",
+  "id": "SP01-A",
+  "palette": [
+    "#164D47",
+    "#35BBA6",
+    "#8CE5D5",
+    "#F0FFF2"
+  ],
+  "alpha": {
+    "body": [
+      0.35,
+      0.6
+    ],
+    "core": [
+      0.75,
+      1
+    ],
+    "trail": [
+      0.2,
+      0.35
+    ]
+  },
+  "sampling": "nearest for new Spirit Pixel masters",
+  "jobs": [
+    {
+      "skill_id": "tmb.skill.sword.ngu_kiem.active_01.human",
+      "windup": 0.42,
+      "cd": 12,
+      "shape": "single_target",
+      "cap": 1,
+      "silhouette": "one slender hilted flying sword, straight trail",
+      "state": "BLOCKED_NEW_MASTER_REQUIRED",
+      "reason": "R2B rejected silhouette; new generated images were composited presentation boards, not isolated transparent source."
+    },
+    {
+      "skill_id": "tmb.skill.sword.ngu_kiem.active_02.human",
+      "windup": 0.54,
+      "cd": 15,
+      "shape": "circle",
+      "cap": 3,
+      "silhouette": "curved sword images converging around impact area",
+      "state": "APPROVED_SOURCE_TIMING_CONTROL"
+    },
+    {
+      "skill_id": "tmb.skill.sword.ngu_kiem.active_03.human",
+      "windup": 0.66,
+      "cd": 16.5,
+      "shape": "line",
+      "cap": 3,
+      "silhouette": "multiple thin blade streams along line",
+      "state": "APPROVED_SOURCE_TIMING_CONTROL"
+    }
+  ],
+  "owner": "PENDING",
+  "pve": "HOLD",
+  "scope": "Reuse existing Studio V2 and approved original source bytes. Timing control only, not new Spirit Pixel art approval."
+}
