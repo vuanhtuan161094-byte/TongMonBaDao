@@ -81,9 +81,9 @@
       "action": "idle",
       "expected": 8,
       "existing_library_frames": 8,
-      "studio_frames": 1,
+      "studio_frames": 8,
       "approved_frames": 0,
-      "status": "SOURCE_BYTES_REQUIRED"
+      "status": "RECOVERED_SOURCE_BATCH_CANDIDATE"
     },
     {
       "direction": "front",
@@ -135,18 +135,18 @@
       "action": "idle",
       "expected": 8,
       "existing_library_frames": 8,
-      "studio_frames": 1,
+      "studio_frames": 8,
       "approved_frames": 0,
-      "status": "SOURCE_BYTES_REQUIRED"
+      "status": "RECOVERED_SOURCE_BATCH_CANDIDATE"
     },
     {
       "direction": "right",
       "action": "run",
       "expected": 8,
       "existing_library_frames": 8,
-      "studio_frames": 0,
+      "studio_frames": 8,
       "approved_frames": 0,
-      "status": "SOURCE_BYTES_REQUIRED"
+      "status": "RECOVERED_SOURCE_BATCH_CANDIDATE"
     },
     {
       "direction": "right",
@@ -189,9 +189,9 @@
       "action": "idle",
       "expected": 8,
       "existing_library_frames": 8,
-      "studio_frames": 1,
+      "studio_frames": 8,
       "approved_frames": 0,
-      "status": "SOURCE_BYTES_REQUIRED"
+      "status": "RECOVERED_SOURCE_BATCH_CANDIDATE"
     },
     {
       "direction": "back",
@@ -243,18 +243,18 @@
       "action": "idle",
       "expected": 8,
       "existing_library_frames": 8,
-      "studio_frames": 1,
+      "studio_frames": 8,
       "approved_frames": 0,
-      "status": "SOURCE_BYTES_REQUIRED"
+      "status": "RECOVERED_SOURCE_BATCH_CANDIDATE"
     },
     {
       "direction": "left",
       "action": "run",
       "expected": 8,
       "existing_library_frames": 0,
-      "studio_frames": 0,
+      "studio_frames": 8,
       "approved_frames": 0,
-      "status": "MISSING_AUTHORED_FRAMES"
+      "status": "MIRRORED_CANDIDATE"
     },
     {
       "direction": "left",
@@ -297,7 +297,7 @@
     "KiemTu_Idle_Godot.zip",
     "KiemTu_R5_Run_candidate.zip"
   ],
-  "source_status": "Library originals still inaccessible as raw bytes; missing actions not fabricated.",
+  "source_status": "RECOVERED_AND_ARCHIVED",
   "provenance": {
     "body": "dark_fantasy_sword_cultivator_sprite_sheet.png (ImageGen R4)",
     "accessories": "a_clean_high_detail_pixel_art_sprite_sheet_asse.png (ImageGen concept; pixels extracted by mask, front candidate only)",
@@ -321,7 +321,7 @@
     "animated_frames_imported": 0
   },
   "pipeline": {
-    "status": "IMPLEMENTED_NOT_BROWSER_TESTED",
+    "status": "BATCH_COMPOSITED_OFFLINE; editable project compatible with R4; browser and Godot not run",
     "entry": "Studio_R4.html",
     "preserves_master": true,
     "archives_original_png_with_sha256": true,
@@ -339,7 +339,22 @@
       "protect_motion",
       "allow_static_idle_backup"
     ],
-    "source_access": "BLOCKED_RAW_BYTES",
-    "imported_motion_frames": 0
+    "source_access": "RECOVERED",
+    "imported_motion_frames": 40,
+    "batch_candidate_frames": 48
+  },
+  "recovery": {
+    "original_frames": 40,
+    "original_archive": "recovered/KiemTu_R5_original.zip",
+    "original_git_blob": "99c1b927431dbe20e55c237311a75aa6c5da0250",
+    "original_sha256": "886f60fd7f052ee720a365aab50a33212bea0a225f3d3578bf085b04217d71f5",
+    "batch_archive": "recovered/KiemTu_R5R3_batch.zip",
+    "batch_git_blob": "6bd97e993c983915f39e2924aba61ca9ae88fb00",
+    "mirrored_candidate_frames": 8,
+    "frame_total_candidate": 48,
+    "missing_frames_if_mirror_accepted": 120,
+    "approved_new_frames": 0,
+    "review": "CANDIDATE; side ears and tails need art review; no Godot runtime test",
+    "source_preservation": "original body and three eye masks bit-identical; original ZIP and batch ZIP git blob hashes verified against local files"
   }
 }
