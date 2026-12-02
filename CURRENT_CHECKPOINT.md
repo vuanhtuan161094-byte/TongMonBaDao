@@ -1,5 +1,13 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
+## ACTIVE CHECKPOINT — Monster Art R2 atlas integration — 2026-12-02
+
+- Synced PR #72 from `43fffedb`; R1 is pushed at `e0285e60`. R2 code/art commit `e5cd6b75` covers the remaining four current catalogue entries: Nham Giáp Thú, U Hồn, Huyết Lang Đầu Đàn and Hắc Lang Vương. U Hồn remains catalogue-only. No IDs, spawn rules, behavior, loot, damage, Save, economy or gameplay authority changed.
+- Four RGBA masters and 138 authored cels (30 normal / 36 elite / 36 elite / 36 boss), SE/NE, idle/run/attack/hit/die. Lossless 2048² WebP atlas is 1,387,580 bytes, SHA-256 `cfc5084266d1a5244e2f3611217a7c22cd2c97f5aeac7d3c0c33458e14a600ff`. Source, cache key, generation log, cels and contact sheets are in `source_art/monsters/r2_catalogue/`. A uniform 90×90 fit removed edge clipping while preserving aspect ratio.
+- Shared P3/B3 atlas renderer consumes species textures, cast reuse and receipt windup; combat authority is unchanged. Batch validator **TECH_PASS**, 4 species/138 cels, zero warnings. Godot 4.7.2 editor import and main-scene headless launch exit 0. No real viewport screenshot/video is available; all new art remains candidate and owner approval pending.
+- Continue with an 8–12 form art-only candidate batch toward 200. Keep unapproved concepts out of gameplay registries and spawn tables; do not invent mechanics.
+
+
 ## ACTIVE CHECKPOINT — Monster Art R1 calibration — 2026-12-02
 
 - Latest synchronized parent `43fffedb`; art/runtime commit `3b32cdd9`. Three existing normal species now have distinct RGBA masters and 30 authored cels each (15 per SE/NE: idle/run/attack/hit/die), packed into one 2048² WebP atlas (1.2 MB, SHA-256 `fad85fce272d7cbfe009c828cb3e27cb00a368f5a7a2663c10046708efb383bf`). Source masters, original sheets, prompts, SHA/provenance records, individual cels and one contact sheet live in `source_art/monsters/r1_calibration/`.
