@@ -122,5 +122,22 @@ func _run() -> void:
     old_mob["next_basic"] = battle.now
     if not _check(not battle._try_skittish_withdraw(old_mob,battle.actors["hunter"]),"retreat cannot prevent ready basic attack"):
         return
+    wolf["species_id"] = "nham_giap_thu"
+    wolf["hp"] = 50.0
+    wolf["max_hp"] = 100.0
+    if not _check(tactics._monster_behavior(wolf) == "armored_brute" and tactics._guard_frontline(wolf) and float(wolf["guard_until"]) > tactics.now,"armored monster reuses existing guard action"):
+        return
+    wolf["species_id"] = "hac_lang_vuong"
+    wolf["tier"] = "boss"
+    wolf["range"] = 1.65
+    wolf["position"] = Vector2(5.0,5.0)
+    near["position"] = Vector2(3.5,5.0)
+    vulnerable["hp"] = 100.0
+    vulnerable["position"] = Vector2(6.5,5.0)
+    remote["position"] = Vector2(7.0,5.0)
+    tactics._begin_telegraphed_aoe(wolf,near)
+    var cast: Dictionary = tactics.pending_casts.back()
+    if not _check(cast["center"] == vulnerable["position"] and is_equal_approx(float(cast["ready"])-tactics.now,MapBattleV2.WORLD_COMBAT_TIME_FACTOR) and is_equal_approx(float(wolf["next_skill"])-tactics.now,7.5*MapBattleV2.WORLD_COMBAT_TIME_FACTOR),"boss targets clustered enemies with canonical world tempo"):
+        return
     print("PVE R5 TIMING PASS checks=%d" % checks)
     quit(0)
