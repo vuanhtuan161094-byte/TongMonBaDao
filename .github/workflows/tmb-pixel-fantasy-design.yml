@@ -1,11 +1,5 @@
 name: TMB Pixel Fantasy | design and studio contract
 on:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - 'godot/data/presentation/pixel_fantasy_skill_atlas_v1.json'
-      - 'tools/vfx/studio_v2/pixel_fantasy.py'
-      - '.github/workflows/tmb-pixel-fantasy-design.yml'
   workflow_dispatch:
 permissions:
   contents: read
