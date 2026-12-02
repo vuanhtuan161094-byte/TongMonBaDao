@@ -1,0 +1,17 @@
+{
+  "schema": "tmb_monster_master_extraction_config_v1",
+  "generator": "OpenAI ImageGen",
+  "style_reference": "Premium Guofeng ink wash; Hac Giac Yeu Vien and Huyen Lan Xa are primary style refs",
+  "gameplay_registry_changed": false,
+  "core_alpha": 64,
+  "alpha_floor": 8,
+  "edge_dilation": 4,
+  "crop_margin": 12,
+  "min_component_pixels": 10000,
+  "species": [
+    {"id":"art_candidate_009_bronze_pincer_crab","name":"Bronze-Pincer Crab","silhouette":"low lateral crab with eight legs and two heavy claws"},
+    {"id":"art_candidate_010_moon_glass_bat","name":"Moon-Glass Bat","silhouette":"compact flying bat with broad curved ears and membrane wings"},
+    {"id":"art_candidate_011_thousand_ring_centipede","name":"Thousand-Ring Centipede","silhouette":"long many-legged segmented arthropod with raised head"},
+    {"id":"art_candidate_012_mushroom_elder","name":"Mushroom Elder","silhouette":"stout forest fungus with layered cap and root-like legs"}
+  ]
+}

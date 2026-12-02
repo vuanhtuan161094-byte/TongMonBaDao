@@ -1,0 +1,148 @@
+{
+  "schema": "tmb_monster_art_candidate_library_v1",
+  "status": "art_only_candidate_unassigned",
+  "gameplay_registry_changed": false,
+  "spawnable": false,
+  "references": [
+    {
+      "path": "source_art/monsters/references/01_guofeng_character_reference.webp",
+      "sha256": "aafa63ad79f4729a543e2f78ec2bd6591ba5bbedc55c1973bae8920a16f96a41",
+      "use": "supporting_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/02_hac_giac_yeu_vien.webp",
+      "sha256": "4ca051afce7daa8191fdc81d8f9f65fb15270d806fc3fc045204c068afe2b1d0",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/03_huyen_lan_xa.webp",
+      "sha256": "a73314207d944ff79f0142b36702b99dde924325ce81fe11420d97ffca147b7d",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/04_bestiary_concept_sheet.webp",
+      "sha256": "7a0c7c5d1dd9a48b51cbc067bebdbfe7b0d589aa1af9aa14d87f6d5a957a57c4",
+      "use": "supporting_style_reference_only_not_species_copy",
+      "rights": "owner-provided; redistribution rights not established"
+    }
+  ],
+  "species": [
+    {
+      "id": "art_candidate_009_bronze_pincer_crab",
+      "name": "Bronze-Pincer Crab",
+      "silhouette": "low lateral crab with eight legs and two heavy claws",
+      "master_path": "source_art/monsters/r4_candidates/masters_a/art_candidate_009_bronze_pincer_crab_master.png",
+      "master_sha256": "343ddccff48072308aaa20e651b3b61c5357904bf18be4cd8513c21483a66c4e",
+      "bytes": 336436,
+      "dimensions": [
+        578,
+        407
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_010_moon_glass_bat",
+      "name": "Moon-Glass Bat",
+      "silhouette": "compact flying bat with broad curved ears and membrane wings",
+      "master_path": "source_art/monsters/r4_candidates/masters_a/art_candidate_010_moon_glass_bat_master.png",
+      "master_sha256": "399447d48fe0492ae8b04ad1f70c0fb0df6d36fbeadc4ee2d16294e55e308bd5",
+      "bytes": 298724,
+      "dimensions": [
+        591,
+        409
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_011_thousand_ring_centipede",
+      "name": "Thousand-Ring Centipede",
+      "silhouette": "long many-legged segmented arthropod with raised head",
+      "master_path": "source_art/monsters/r4_candidates/masters_a/art_candidate_011_thousand_ring_centipede_master.png",
+      "master_sha256": "2f9df49a012abf2043169f6523d08cac1000fe1dec29357e6a0210bf880cee86",
+      "bytes": 324547,
+      "dimensions": [
+        537,
+        480
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_012_mushroom_elder",
+      "name": "Mushroom Elder",
+      "silhouette": "stout forest fungus with layered cap and root-like legs",
+      "master_path": "source_art/monsters/r4_candidates/masters_a/art_candidate_012_mushroom_elder_master.png",
+      "master_sha256": "8d67530aaa947172b6196f3699fa428af33b327ba2c70f5f70bb199eb5d99c31",
+      "bytes": 444205,
+      "dimensions": [
+        546,
+        502
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_013_dusk_shell_scorpion",
+      "name": "Dusk-Shell Scorpion",
+      "silhouette": "eight-legged dark scorpion with small pincers and high arched segmented tail",
+      "master_path": "source_art/monsters/r4_candidates/masters_b/art_candidate_013_dusk_shell_scorpion_master.png",
+      "master_sha256": "174ffc093d6a4861ceb6bc5b04db0a0c0e9c27d6887bc093c47dc9a661313c43",
+      "bytes": 320623,
+      "dimensions": [
+        503,
+        527
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_014_pearl_eye_salamander",
+      "name": "Pearl-Eye Salamander",
+      "silhouette": "sleek four-legged amphibian with broad head and feathery gills",
+      "master_path": "source_art/monsters/r4_candidates/masters_b/art_candidate_014_pearl_eye_salamander_master.png",
+      "master_sha256": "697cc4364527533ef7cd66c881365c00a6dd98dcaace62c3c754988f2d9548ff",
+      "bytes": 392049,
+      "dimensions": [
+        576,
+        515
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_015_ink_cloud_koi",
+      "name": "Ink-Cloud Koi",
+      "silhouette": "plump scaled fish with fan fins and long flowing tail",
+      "master_path": "source_art/monsters/r4_candidates/masters_b/art_candidate_015_ink_cloud_koi_master.png",
+      "master_sha256": "e221999568b3f6a2f7030e64b376b73d5841d182847473ebc37427ab1137898f",
+      "bytes": 433220,
+      "dimensions": [
+        571,
+        576
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_016_golden_crown_snail",
+      "name": "Golden-Crown Snail",
+      "silhouette": "broad soft snail body with twin eyestalks and ornate whorled shell",
+      "master_path": "source_art/monsters/r4_candidates/masters_b/art_candidate_016_golden_crown_snail_master.png",
+      "master_sha256": "636bb07fd28e2b4aec9086617665f7d34859451652fea8b51382ca73fa57609b",
+      "bytes": 429093,
+      "dimensions": [
+        583,
+        478
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    }
+  ],
+  "contact_sheet": "source_art/monsters/r4_candidates/master_contact.png",
+  "contact_sheet_sha256": "df932c694b8fd13eeb6667705cec3a0b76a3a47e8638764a5821e2d763d0a0a9"
+}

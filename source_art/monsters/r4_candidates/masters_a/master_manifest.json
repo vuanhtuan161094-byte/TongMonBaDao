@@ -1,0 +1,115 @@
+{
+  "schema": "tmb_monster_master_extraction_v1",
+  "status": "art_candidate_unassigned",
+  "source_sheet": "source_art/monsters/r4_candidates/monster_masters_r4a.png",
+  "source_sheet_sha256": "eae043ad75a388d15866a3671375d32218470fa463fa0d227b2b02b35457e936",
+  "config_sha256": "2fdfeecc8043cbce0306d7d0b4c0f688dd4cd8bbeedd4d667110c4d91afe50c9",
+  "extractor": "tools/monster-art/extract_master_sheet.py",
+  "core_alpha": 64,
+  "edge_dilation": 4,
+  "alpha_floor": 8,
+  "reference_rights": "owner-provided references; redistribution rights not established",
+  "gameplay_registry_changed": false,
+  "species": [
+    {
+      "id": "art_candidate_009_bronze_pincer_crab",
+      "name": "Bronze-Pincer Crab",
+      "silhouette": "low lateral crab with eight legs and two heavy claws",
+      "path": "source_art/monsters/r4_candidates/masters_a/art_candidate_009_bronze_pincer_crab_master.png",
+      "sha256": "343ddccff48072308aaa20e651b3b61c5357904bf18be4cd8513c21483a66c4e",
+      "dimensions": [
+        578,
+        407
+      ],
+      "bytes": 336436,
+      "source_component_bbox": [
+        12,
+        200,
+        566,
+        583
+      ],
+      "source_component_area": 109196,
+      "source_crop_bbox": [
+        0,
+        188,
+        578,
+        595
+      ]
+    },
+    {
+      "id": "art_candidate_010_moon_glass_bat",
+      "name": "Moon-Glass Bat",
+      "silhouette": "compact flying bat with broad curved ears and membrane wings",
+      "path": "source_art/monsters/r4_candidates/masters_a/art_candidate_010_moon_glass_bat_master.png",
+      "sha256": "399447d48fe0492ae8b04ad1f70c0fb0df6d36fbeadc4ee2d16294e55e308bd5",
+      "dimensions": [
+        591,
+        409
+      ],
+      "bytes": 298724,
+      "source_component_bbox": [
+        548,
+        148,
+        1115,
+        533
+      ],
+      "source_component_area": 102593,
+      "source_crop_bbox": [
+        536,
+        136,
+        1127,
+        545
+      ]
+    },
+    {
+      "id": "art_candidate_011_thousand_ring_centipede",
+      "name": "Thousand-Ring Centipede",
+      "silhouette": "long many-legged segmented arthropod with raised head",
+      "path": "source_art/monsters/r4_candidates/masters_a/art_candidate_011_thousand_ring_centipede_master.png",
+      "sha256": "2f9df49a012abf2043169f6523d08cac1000fe1dec29357e6a0210bf880cee86",
+      "dimensions": [
+        537,
+        480
+      ],
+      "bytes": 324547,
+      "source_component_bbox": [
+        1104,
+        132,
+        1617,
+        588
+      ],
+      "source_component_area": 96390,
+      "source_crop_bbox": [
+        1092,
+        120,
+        1629,
+        600
+      ]
+    },
+    {
+      "id": "art_candidate_012_mushroom_elder",
+      "name": "Mushroom Elder",
+      "silhouette": "stout forest fungus with layered cap and root-like legs",
+      "path": "source_art/monsters/r4_candidates/masters_a/art_candidate_012_mushroom_elder_master.png",
+      "sha256": "8d67530aaa947172b6196f3699fa428af33b327ba2c70f5f70bb199eb5d99c31",
+      "dimensions": [
+        546,
+        502
+      ],
+      "bytes": 444205,
+      "source_component_bbox": [
+        1638,
+        110,
+        2160,
+        588
+      ],
+      "source_component_area": 152203,
+      "source_crop_bbox": [
+        1626,
+        98,
+        2172,
+        600
+      ]
+    }
+  ]
+}

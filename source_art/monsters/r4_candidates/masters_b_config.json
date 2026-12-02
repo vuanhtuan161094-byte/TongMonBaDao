@@ -1,0 +1,17 @@
+{
+  "schema": "tmb_monster_master_extraction_config_v1",
+  "generator": "OpenAI ImageGen",
+  "style_reference": "Premium Guofeng ink wash; Hac Giac Yeu Vien and Huyen Lan Xa are primary style refs",
+  "gameplay_registry_changed": false,
+  "core_alpha": 64,
+  "alpha_floor": 8,
+  "edge_dilation": 4,
+  "crop_margin": 12,
+  "min_component_pixels": 10000,
+  "species": [
+    {"id":"art_candidate_013_dusk_shell_scorpion","name":"Dusk-Shell Scorpion","silhouette":"eight-legged dark scorpion with small pincers and high arched segmented tail"},
+    {"id":"art_candidate_014_pearl_eye_salamander","name":"Pearl-Eye Salamander","silhouette":"sleek four-legged amphibian with broad head and feathery gills"},
+    {"id":"art_candidate_015_ink_cloud_koi","name":"Ink-Cloud Koi","silhouette":"plump scaled fish with fan fins and long flowing tail"},
+    {"id":"art_candidate_016_golden_crown_snail","name":"Golden-Crown Snail","silhouette":"broad soft snail body with twin eyestalks and ornate whorled shell"}
+  ]
+}

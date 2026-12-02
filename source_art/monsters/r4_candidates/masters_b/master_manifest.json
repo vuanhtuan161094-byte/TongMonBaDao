@@ -1,0 +1,115 @@
+{
+  "schema": "tmb_monster_master_extraction_v1",
+  "status": "art_candidate_unassigned",
+  "source_sheet": "source_art/monsters/r4_candidates/monster_masters_r4b.png",
+  "source_sheet_sha256": "8d870922fcdf7e6736c6eb2545ddab02e622fbea48f6da25f5caede1d5096142",
+  "config_sha256": "e10a23a9a789721ef20887c82ab62af5c2d004ef1cbfdf089c8bfc2afc7e1d94",
+  "extractor": "tools/monster-art/extract_master_sheet.py",
+  "core_alpha": 64,
+  "edge_dilation": 4,
+  "alpha_floor": 8,
+  "reference_rights": "owner-provided references; redistribution rights not established",
+  "gameplay_registry_changed": false,
+  "species": [
+    {
+      "id": "art_candidate_013_dusk_shell_scorpion",
+      "name": "Dusk-Shell Scorpion",
+      "silhouette": "eight-legged dark scorpion with small pincers and high arched segmented tail",
+      "path": "source_art/monsters/r4_candidates/masters_b/art_candidate_013_dusk_shell_scorpion_master.png",
+      "sha256": "174ffc093d6a4861ceb6bc5b04db0a0c0e9c27d6887bc093c47dc9a661313c43",
+      "dimensions": [
+        503,
+        527
+      ],
+      "bytes": 320623,
+      "source_component_bbox": [
+        18,
+        104,
+        497,
+        607
+      ],
+      "source_component_area": 103268,
+      "source_crop_bbox": [
+        6,
+        92,
+        509,
+        619
+      ]
+    },
+    {
+      "id": "art_candidate_014_pearl_eye_salamander",
+      "name": "Pearl-Eye Salamander",
+      "silhouette": "sleek four-legged amphibian with broad head and feathery gills",
+      "path": "source_art/monsters/r4_candidates/masters_b/art_candidate_014_pearl_eye_salamander_master.png",
+      "sha256": "697cc4364527533ef7cd66c881365c00a6dd98dcaace62c3c754988f2d9548ff",
+      "dimensions": [
+        576,
+        515
+      ],
+      "bytes": 392049,
+      "source_component_bbox": [
+        511,
+        108,
+        1063,
+        599
+      ],
+      "source_component_area": 137743,
+      "source_crop_bbox": [
+        499,
+        96,
+        1075,
+        611
+      ]
+    },
+    {
+      "id": "art_candidate_015_ink_cloud_koi",
+      "name": "Ink-Cloud Koi",
+      "silhouette": "plump scaled fish with fan fins and long flowing tail",
+      "path": "source_art/monsters/r4_candidates/masters_b/art_candidate_015_ink_cloud_koi_master.png",
+      "sha256": "e221999568b3f6a2f7030e64b376b73d5841d182847473ebc37427ab1137898f",
+      "dimensions": [
+        571,
+        576
+      ],
+      "bytes": 433220,
+      "source_component_bbox": [
+        1043,
+        58,
+        1590,
+        610
+      ],
+      "source_component_area": 159504,
+      "source_crop_bbox": [
+        1031,
+        46,
+        1602,
+        622
+      ]
+    },
+    {
+      "id": "art_candidate_016_golden_crown_snail",
+      "name": "Golden-Crown Snail",
+      "silhouette": "broad soft snail body with twin eyestalks and ornate whorled shell",
+      "path": "source_art/monsters/r4_candidates/masters_b/art_candidate_016_golden_crown_snail_master.png",
+      "sha256": "636bb07fd28e2b4aec9086617665f7d34859451652fea8b51382ca73fa57609b",
+      "dimensions": [
+        583,
+        478
+      ],
+      "bytes": 429093,
+      "source_component_bbox": [
+        1600,
+        114,
+        2159,
+        568
+      ],
+      "source_component_area": 158451,
+      "source_crop_bbox": [
+        1588,
+        102,
+        2171,
+        580
+      ]
+    }
+  ]
+}
