@@ -319,5 +319,27 @@
     "body": "Unchanged",
     "static_poses": 4,
     "animated_frames_imported": 0
+  },
+  "pipeline": {
+    "status": "IMPLEMENTED_NOT_BROWSER_TESTED",
+    "entry": "Studio_R4.html",
+    "preserves_master": true,
+    "archives_original_png_with_sha256": true,
+    "batch_idle_grid": "8x4, front/right/back/left",
+    "batch_run_grid": "8x1",
+    "reject_duplicate_source": true,
+    "reject_overwrite_motion": true,
+    "no_generated_frames": true,
+    "tests_passed": [
+      "idle_grid",
+      "run_alias",
+      "die_alias",
+      "hit_count",
+      "reject_unknown",
+      "protect_motion",
+      "allow_static_idle_backup"
+    ],
+    "source_access": "BLOCKED_RAW_BYTES",
+    "imported_motion_frames": 0
   }
 }
