@@ -1656,13 +1656,38 @@ func _begin_telegraphed_aoe(actor: Dictionary, target: Dictionary) -> void:
     var tier := str(actor["tier"])
     var center: Vector2 = target["position"]
     var radius := 2.8 if tier == "boss" else 2.2
+    # Generic boss chooses a dense local formation for its existing AoE.
+    # V6.3 custom boss AI never enters this fallback action.
+    if tier == "boss" and _monster_behavior(actor) == "boss_phase_authoring_pending":
+        var selected_count := _area_targets(str(actor["side"]),center,radius,MAX_TARGETS_AOE).size()
+        var origin: Vector2 = actor["position"]
+        var reach := float(actor.get("range",1.65))
+        if world_mode:
+            reach = minf(reach,float(actor.get("aggro_range",8.0)))
+        var ids: Array = actors.keys()
+        ids.sort()
+        for raw_id in ids:
+            var enemy: Dictionary = actors[raw_id]
+            if str(enemy.get("side","")) != "disciple" or float(enemy.get("hp",0.0)) <= 0.0:
+                continue
+            var at: Vector2 = enemy["position"]
+            if origin.distance_to(at) > reach:
+                continue
+            var count := _area_targets(str(actor["side"]),at,radius,MAX_TARGETS_AOE).size()
+            if count > selected_count:
+                center = at
+                selected_count = count
     var cast_time := 1.0 if tier == "boss" else 0.75
+    var cooldown := 7.5 if tier == "boss" else 8.0
+    if world_mode:
+        cast_time *= WORLD_COMBAT_TIME_FACTOR
+        cooldown *= WORLD_COMBAT_TIME_FACTOR
     pending_casts.append({
         "caster":str(actor["id"]),"center":center,"radius":radius,
         "ready":now+cast_time,"ratio":1.1 if tier == "boss" else 0.85,
         "maximum":MAX_TARGETS_AOE
     })
-    actor["next_skill"] = now+(7.5 if tier == "boss" else 8.0)
+    actor["next_skill"] = now+cooldown
     _event("telegraph",{"caster":actor["id"],"center":center,"radius":radius,
         "release_at":now+cast_time,"skill":"area_slam"})
 
