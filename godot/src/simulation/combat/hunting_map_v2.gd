@@ -177,6 +177,10 @@ static func claim_reward(state: SimulationState, spawn_data: Dictionary, battle:
         preview_overrides: Dictionary = {}) -> Dictionary:
     if not state.sect.p3_7_resources_enabled or battle == null or battle.active:
         return {"ok":false,"reason":"not_final_or_warehouse_disabled"}
+    # Continuous world rewards belong exclusively to the HP0 per-life ledger.
+    # Enforce the boundary here as well as at HuntingPveRunV2.claim().
+    if battle.world_mode:
+        return {"ok":false,"reason":"open_world_per_monster_loot_pending"}
     if battle.outcome != "win" or not bool(spawn_data.get("ok",false)):
         return {"ok":false,"reason":"not_victorious"}
     var encounter_id := str(spawn_data.get("encounter_id",""))
