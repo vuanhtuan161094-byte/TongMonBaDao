@@ -1,0 +1,13 @@
+{
+  "schema":"tmb_monster_master_extraction_config_v1",
+  "generator":"OpenAI ImageGen",
+  "style_reference":"Premium Guofeng ink wash; Hac Giac Yeu Vien and Huyen Lan Xa primary refs",
+  "gameplay_registry_changed":false,
+  "core_alpha":72,"alpha_floor":8,"edge_dilation":4,"crop_margin":12,"min_component_pixels":10000,
+  "species":[
+    {"id":"art_candidate_121_cinnabar_tufted_takin","name":"Cinnabar-Tufted Takin","silhouette":"shaggy compact mountain bovine with high shoulder hump, short thick legs, swept-back horns and flame-like forelock"},
+    {"id":"art_candidate_122_sable_crown_shoebill","name":"Sable-Crown Shoebill","silhouette":"tall swamp bird with long bare legs, huge broad shoe-shaped bill, oversized head and folded dark slate wings"},
+    {"id":"art_candidate_123_fern_mantled_giant_anteater","name":"Fern-Mantled Giant Anteater","silhouette":"long narrow tube muzzle, powerful forelegs with ivory claws, low hindquarters and enormous plume tail"},
+    {"id":"art_candidate_124_moon_glass_snow_leopard","name":"Moon-Glass Snow Leopard","silhouette":"powerful crouched mountain cat with broad paws, pale rosette coat and very long thick balancing tail"}
+  ]
+}

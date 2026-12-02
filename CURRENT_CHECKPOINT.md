@@ -4,13 +4,13 @@
 - Read-only Thần Thông Chí in existing Tàng Kinh Các; Studio briefs carry lore. No combat/save/codex authority change. CI and UI visual acceptance pending at commit. Next: verify exact SHA, refine lore prose and PF01 native art.
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
-## ACTIVE CHECKPOINT — Monster Art R17 candidate batch — 2026-12-02
+## ACTIVE CHECKPOINT — Monster Art R18 candidate batch — 2026-12-02
 
-- R17 adds Moon-Sickle Aye-Aye, Jade-Sail Mantis Shrimp, Spear-Snout Gharial, Cloud-Chime Saola, Shadow-Rook Harpy Eagle, Frost-Bell Wolverine, Vermilion-Loop Baku and Glass-Needle Leafy Seadragon in `source_art/monsters/r17_candidates/`. Two RGBA sheets, configs/manifests, prompts, hashes, candidate library and full/game-scale contacts are included.
-- Extraction/hash/alpha-bound QA **TECH_PASS** 8/8. Contact and 128px-per-cell review **ART_SELF_REVIEWED**: all eight forms remain distinct and readable. Art-only, unassigned, not spawnable; no gameplay registry changed.
-- HEAD inventory audit: 3 registered P0 regions, 7 V2 monster species, 9 V6.3 Boss records across human/immortal/divine catalogs. Active region species and Boss-origin species route through shared R1/R2 atlases; U Hồn has no active hunt spawn. This is route coverage, not owner art approval or device acceptance. No active species gap was found.
-- R1/R2 cover 7 catalogue entries; R3–R17 add 120 unique candidates (127 master designs total). R17 is master art only; no animation/runtime atlas or real Godot viewport capture was made.
-- R15 and R16 are checkpointed at `33e1be86` and `8b4ea059`. Continue toward 200, preserving cache and keeping unassigned designs out of gameplay.
+- R18 adds Cinnabar-Tufted Takin, Sable-Crown Shoebill, Fern-Mantled Giant Anteater, Moon-Glass Snow Leopard, Obsidian-Whisker Nutria, Orchid-Mask Raccoon, Copper-Scale Monitor Lizard and Jade-Back Coconut Crab in `source_art/monsters/r18_candidates/`. Two RGBA sheets, configs/manifests, prompts, hashes, candidate library and full/game-scale contacts are included.
+- Extraction/hash/alpha-bound QA **TECH_PASS** 8/8. Contact and 128px-per-cell review **ART_SELF_REVIEWED**: forms remain distinct/readable without visible clipping or merged silhouettes. Art-only, unassigned, not spawnable; no gameplay registry changed.
+- HEAD inventory audit: 3 registered P0 regions, 7 V2 monster species, 9 V6.3 Boss records across human/immortal/divine catalogs. Active region species and Boss-origin species route through shared R1/R2 atlases; U Hồn has no active hunt spawn. This confirms routes, not owner approval or device acceptance. No active species gap was found.
+- R1/R2 cover 7 catalogue entries; R3–R18 add 128 unique candidates (135 master designs total). R18 is master art only; no animation/runtime atlas or real Godot viewport capture was made.
+- R15–R17 are checkpointed at `33e1be86`, `8b4ea059` and `961c0302`. Continue toward 200, preserve cache and keep unassigned designs out of gameplay.
 
 ## ACTIVE CHECKPOINT — Monster Art R3 candidate library — 2026-12-02
 

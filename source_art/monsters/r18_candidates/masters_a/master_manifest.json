@@ -1,0 +1,115 @@
+{
+  "schema": "tmb_monster_master_extraction_v1",
+  "status": "art_candidate_unassigned",
+  "source_sheet": "source_art/monsters/r18_candidates/monster_masters_r18a.png",
+  "source_sheet_sha256": "3dcb1e108d97ed82416919325fe624efec44bbfa58e576dcd969835004cfe764",
+  "config_sha256": "2822a85bc0d8d25425bd6f527dff532a7dd67eb830d25a7983caf2196122ac17",
+  "extractor": "tools/monster-art/extract_master_sheet.py",
+  "core_alpha": 72,
+  "edge_dilation": 4,
+  "alpha_floor": 8,
+  "reference_rights": "owner-provided references; redistribution rights not established",
+  "gameplay_registry_changed": false,
+  "species": [
+    {
+      "id": "art_candidate_121_cinnabar_tufted_takin",
+      "name": "Cinnabar-Tufted Takin",
+      "silhouette": "shaggy compact mountain bovine with high shoulder hump, short thick legs, swept-back horns and flame-like forelock",
+      "path": "source_art/monsters/r18_candidates/masters_a/art_candidate_121_cinnabar_tufted_takin_master.png",
+      "sha256": "75c909d6a71ee9dc9e79bf9750cf975cba6d4248ef472838c6deb72c293eb02c",
+      "dimensions": [
+        533,
+        616
+      ],
+      "bytes": 526029,
+      "source_component_bbox": [
+        16,
+        56,
+        525,
+        648
+      ],
+      "source_component_area": 179059,
+      "source_crop_bbox": [
+        4,
+        44,
+        537,
+        660
+      ]
+    },
+    {
+      "id": "art_candidate_122_sable_crown_shoebill",
+      "name": "Sable-Crown Shoebill",
+      "silhouette": "tall swamp bird with long bare legs, huge broad shoe-shaped bill, oversized head and folded dark slate wings",
+      "path": "source_art/monsters/r18_candidates/masters_a/art_candidate_122_sable_crown_shoebill_master.png",
+      "sha256": "1de403a22b181466a6c4237307789f82e26d8b5529f372090fec95c76a12b1cd",
+      "dimensions": [
+        380,
+        652
+      ],
+      "bytes": 318873,
+      "source_component_bbox": [
+        537,
+        28,
+        893,
+        656
+      ],
+      "source_component_area": 102356,
+      "source_crop_bbox": [
+        525,
+        16,
+        905,
+        668
+      ]
+    },
+    {
+      "id": "art_candidate_123_fern_mantled_giant_anteater",
+      "name": "Fern-Mantled Giant Anteater",
+      "silhouette": "long narrow tube muzzle, powerful forelegs with ivory claws, low hindquarters and enormous plume tail",
+      "path": "source_art/monsters/r18_candidates/masters_a/art_candidate_123_fern_mantled_giant_anteater_master.png",
+      "sha256": "f9678340fe41564db8558f3819de16c34a3f5dd7a7e178e0c01c16354a71d869",
+      "dimensions": [
+        747,
+        584
+      ],
+      "bytes": 666827,
+      "source_component_bbox": [
+        907,
+        83,
+        1630,
+        643
+      ],
+      "source_component_area": 223486,
+      "source_crop_bbox": [
+        895,
+        71,
+        1642,
+        655
+      ]
+    },
+    {
+      "id": "art_candidate_124_moon_glass_snow_leopard",
+      "name": "Moon-Glass Snow Leopard",
+      "silhouette": "powerful crouched mountain cat with broad paws, pale rosette coat and very long thick balancing tail",
+      "path": "source_art/monsters/r18_candidates/masters_a/art_candidate_124_moon_glass_snow_leopard_master.png",
+      "sha256": "dde036c5cd693fc27d13d660bd71f8e84f5e445c93ba51843066b13f03314309",
+      "dimensions": [
+        545,
+        622
+      ],
+      "bytes": 522902,
+      "source_component_bbox": [
+        1639,
+        47,
+        2161,
+        645
+      ],
+      "source_component_area": 173151,
+      "source_crop_bbox": [
+        1627,
+        35,
+        2172,
+        657
+      ]
+    }
+  ]
+}

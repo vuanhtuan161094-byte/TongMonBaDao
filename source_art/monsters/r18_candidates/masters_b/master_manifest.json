@@ -1,0 +1,115 @@
+{
+  "schema": "tmb_monster_master_extraction_v1",
+  "status": "art_candidate_unassigned",
+  "source_sheet": "source_art/monsters/r18_candidates/monster_masters_r18b.png",
+  "source_sheet_sha256": "7339192aad6d84a8a9d7a52e30fbc470346dc665491744019e3390a20d972ae0",
+  "config_sha256": "2dcfc10847aae5de7ceabb9b685263eeef5c26d0955ed8f04a7c1c540bc5c873",
+  "extractor": "tools/monster-art/extract_master_sheet.py",
+  "core_alpha": 72,
+  "edge_dilation": 4,
+  "alpha_floor": 8,
+  "reference_rights": "owner-provided references; redistribution rights not established",
+  "gameplay_registry_changed": false,
+  "species": [
+    {
+      "id": "art_candidate_125_obsidian_whisker_nutria",
+      "name": "Obsidian-Whisker Nutria",
+      "silhouette": "semi-aquatic large rodent with blunt muzzle, small orange incisors, webbed hindfeet, long rounded tail and sleek dark fur",
+      "path": "source_art/monsters/r18_candidates/masters_b/art_candidate_125_obsidian_whisker_nutria_master.png",
+      "sha256": "22a3da8a519ded5a74ecfc6f5e4aa4893a25c0ccb1d60db7b3c220819b0746fe",
+      "dimensions": [
+        558,
+        511
+      ],
+      "bytes": 447422,
+      "source_component_bbox": [
+        10,
+        139,
+        546,
+        626
+      ],
+      "source_component_area": 145872,
+      "source_crop_bbox": [
+        0,
+        127,
+        558,
+        638
+      ]
+    },
+    {
+      "id": "art_candidate_126_orchid_mask_raccoon",
+      "name": "Orchid-Mask Raccoon",
+      "silhouette": "compact forest mammal with dark eye mask, pointed muzzle, ringed tail, nimble forepaws and visible ears",
+      "path": "source_art/monsters/r18_candidates/masters_b/art_candidate_126_orchid_mask_raccoon_master.png",
+      "sha256": "f89805079d8e7abe38378ac6b7964ca7efe1f3e89ea589f321aa49c23b8968bd",
+      "dimensions": [
+        513,
+        503
+      ],
+      "bytes": 426765,
+      "source_component_bbox": [
+        568,
+        127,
+        1057,
+        606
+      ],
+      "source_component_area": 145016,
+      "source_crop_bbox": [
+        556,
+        115,
+        1069,
+        618
+      ]
+    },
+    {
+      "id": "art_candidate_127_copper_scale_monitor_lizard",
+      "name": "Copper-Scale Monitor Lizard",
+      "silhouette": "robust long-bodied monitor with muscular short legs, thick sweeping tail, sharp small head and bronze-jade scales",
+      "path": "source_art/monsters/r18_candidates/masters_b/art_candidate_127_copper_scale_monitor_lizard_master.png",
+      "sha256": "60bd163b1395ed95852e4bdb706963a1af6d4ec556889ad1858608c48b00de2e",
+      "dimensions": [
+        594,
+        522
+      ],
+      "bytes": 484912,
+      "source_component_bbox": [
+        1064,
+        114,
+        1634,
+        612
+      ],
+      "source_component_area": 152705,
+      "source_crop_bbox": [
+        1052,
+        102,
+        1646,
+        624
+      ]
+    },
+    {
+      "id": "art_candidate_128_jade_back_coconut_crab",
+      "name": "Jade-Back Coconut Crab",
+      "silhouette": "large terrestrial crab with domed ridged shell, thick walking legs and one oversized crushing claw",
+      "path": "source_art/monsters/r18_candidates/masters_b/art_candidate_128_jade_back_coconut_crab_master.png",
+      "sha256": "a5d5547cbb24c116a550fc19cf2635fa95044025ef488f2189d3b5423e5e789e",
+      "dimensions": [
+        547,
+        487
+      ],
+      "bytes": 479517,
+      "source_component_bbox": [
+        1637,
+        137,
+        2167,
+        600
+      ],
+      "source_component_area": 157672,
+      "source_crop_bbox": [
+        1625,
+        125,
+        2172,
+        612
+      ]
+    }
+  ]
+}
