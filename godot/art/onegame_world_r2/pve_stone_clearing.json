@@ -1,0 +1,16 @@
+{
+  "asset_id": "pve_stone_clearing",
+  "file": "pve_stone_clearing.webp",
+  "source": "Owner-selected reference image(1).webp, 2026-12-02; clean terrain crop only",
+  "crop_px": [
+    450,
+    320,
+    790,
+    720
+  ],
+  "processing": "crop, mirrored seamless tile, downsample 256x256, WebP",
+  "sha256": "8ffd18a970f89b063a07f06e27e597294b17f323909dc0f0b48339ca66e18efa",
+  "scope": "open-field PvE rendering only; legacy topology, MAP01, combat, navigation and Save unchanged",
+  "owner_reference_approved": true,
+  "native_visual_approval": "PENDING"
+}

@@ -10,6 +10,9 @@ const STARTER := Rect2i(72,72,48,48)
 const HALF_W := 25.0
 const HALF_H := 13.0
 const R2_GROUND: Texture2D = preload("res://art/onegame_world_r2/pve_forest_ground_candidate.png")
+# Owner-selected neutral stone clearing; open-field PvE only.
+const PVE_STONE_CLEARING: Texture2D = preload("res://art/onegame_world_r2/pve_stone_clearing.webp")
+const PVE_STONE_PERIOD := Vector2(680.0,800.0)
 const PVE_STREAM_WATER: Texture2D = preload("res://art/onegame_world_r2/pve_stream_water_candidate.png")
 const PVE_STREAM_HALF_WIDTH := 2.9 # navigation cells
 const PVE_STREAM_TEXTURE_PERIOD := 150.0
@@ -877,28 +880,25 @@ func _pve_meadow_scenery() -> Array[Dictionary]:
                     nearest = minf(nearest,Vector2(cell).distance_to(centre))
             # Cluster vegetation into coherent groves, with small accents
             # on the edges of each combat clearing instead of uniform scatter.
-            if nearest < 6.0:
+            if nearest < 13.0 or Vector2(cell-PVE_SPAWN_CELL).length() < 13.0:
                 continue
             var grove := 0.5+0.5*sin(float(x)*0.16+sin(float(y)*0.13)*2.0)*cos(float(y)*0.19)
-            var threshold := int(18.0+grove*56.0)
-            if nearest < 9.0:
-                threshold = 24
+            var threshold := int(12.0+grove*28.0)
+            if nearest < 17.0:
+                threshold = 12
             if roll%100 >= threshold:
                 continue
             var palette: Array = PVE_BAMBOO_ASSETS
-            var height := 30.0+float(roll%21)
-            if nearest >= 9.0:
-                height = 70.0+float(roll%42)
+            var height := 32.0+float(roll%20)
+            if nearest >= 17.0:
+                height = 58.0+float(roll%30)
                 if roll%5 == 0 and grove > 0.50:
                     palette = PVE_TREE_ASSETS
-                    height += 24.0
-                elif roll%17 == 0:
-                    palette = PVE_RARE_BLOSSOM_ASSETS
-                    height = 76.0+float(roll%22)
+                    height += 12.0
             result.append({"id":str(palette[roll%palette.size()]),"cell":cell,"height":height,"scale":1.0})
             # A companion bamboo at the base reads as a grove, not one
             # identical sapling on every grid. Keep the inner ring untouched.
-            if nearest > 10.0 and grove > 0.64 and roll%3 == 0:
+            if nearest > 18.0 and grove > 0.72 and roll%4 == 0:
                 var companion := cell+Vector2i(1,-1)
                 if companion.x < GRID.x and companion.y >= 0:
                     result.append({"id":str(PVE_BAMBOO_ASSETS[(roll+1)%PVE_BAMBOO_ASSETS.size()]),"cell":companion,"height":height*0.62,"scale":1.0})
@@ -919,7 +919,7 @@ func _draw_pve_ground_atmosphere() -> void:
             var tex: Texture2D = item["texture"]
             var height := float(tex.get_height())*float(item["scale"])
             var extent := Vector2(height*0.96,height*0.32)
-            draw_texture_rect(pve_ambient_mask,Rect2(at+Vector2(height*0.15,2.0)-extent*0.5,extent),false,Color(0.12,0.22,0.09,0.29))
+            draw_texture_rect(pve_ambient_mask,Rect2(at+Vector2(height*0.15,2.0)-extent*0.5,extent),false,Color(0.10,0.12,0.10,0.20))
         for i in range(2):
             var seed := posmod(chunk.x*7919+chunk.y*104729+i*3137,997)
             var anchor := project(Vector2(chunk*CHUNK)+Vector2(float(seed%CHUNK),float(int(seed/CHUNK)%CHUNK)))
@@ -927,7 +927,7 @@ func _draw_pve_ground_atmosphere() -> void:
             if not _visible_world(at):
                 continue
             var extent := Vector2(230.0+float(seed%70),100.0+float(seed%30))
-            draw_texture_rect(pve_ambient_mask,Rect2(at-extent*0.5,extent),false,Color(1.0,0.96,0.72,0.14))
+            draw_texture_rect(pve_ambient_mask,Rect2(at-extent*0.5,extent),false,Color(1.0,0.97,0.91,0.035))
 
 # Visual-only local weather. Use the existing authoritative hunt clock so
 # reloads recover the same atmospheric phase, without new Save fields.
@@ -957,7 +957,7 @@ func _draw_pve_weather_ground() -> void:
             if not _visible_world(at):
                 continue
             var extent := Vector2(440.0,155.0)
-            draw_texture_rect(pve_ambient_mask,Rect2(at-extent*0.5,extent),false,Color(0.78,0.87,0.78,mist*0.24))
+            draw_texture_rect(pve_ambient_mask,Rect2(at-extent*0.5,extent),false,Color(0.78,0.82,0.82,mist*0.08))
             count += 1
             if count >= 20:
                 break
@@ -996,7 +996,7 @@ func _draw_pve_breeze() -> void:
             var angle := sin(pve_clock*1.4+seed)*0.75+0.3
             var axis := Vector2.from_angle(angle)*3.1
             var normal := axis.orthogonal()*0.38
-            draw_colored_polygon(PackedVector2Array([at-axis,at+normal,at+axis,at-normal]),Color(0.78,0.87,0.47,0.42))
+            draw_colored_polygon(PackedVector2Array([at-axis,at+normal,at+axis,at-normal]),Color(0.62,0.68,0.43,0.18))
  
 func _verified_house_art_count() -> int:
     var loaded := 0
@@ -1723,9 +1723,7 @@ func _pve_ground_tone(cell: Vector2i) -> Color:
         # Ground-only material variation. No new colliders, trees, roads or
         # props; low-frequency meadow and dry-earth patches retain readability.
         var patch := 0.50+0.30*sin(x*0.27+y*0.09)+0.19*cos(y*0.31-x*0.10)
-        var grass := Color(0.53,0.74,0.52).lerp(Color(0.98,1.0,0.81),clampf(patch,0.0,1.0))
-        var clearing := smoothstep(0.35,0.80,0.5+0.5*sin(x*0.16+y*0.09)*cos(y*0.19-x*0.061))
-        return grass.lerp(Color(1.0,0.86,0.63),clearing*0.81)
+        return Color(0.91,0.92,0.94).lerp(Color.WHITE,clampf(patch,0.0,1.0))
     var path_weight := 0.0
     var blocked_weight := 0.0
     for dy in range(-1,2):
@@ -1765,7 +1763,11 @@ func _ground_mesh_for_chunk(chunk_id: Vector2i) -> ArrayMesh:
             ]))
             for corner in [Vector2(0,-HALF_H),Vector2(HALF_W,0),Vector2(0,HALF_H),Vector2(-HALF_W,0)]:
                 var point: Vector2 = center+corner-texture_center
-                uvs.append(Vector2(point.x/(CHUNK*HALF_W*2.0)+0.5,point.y/(CHUNK*HALF_H*2.0)+0.5))
+                if pve_landscape and is_pve_open_field():
+                    # World-locked texture: no chunk reset, no screen-space backdrop.
+                    uvs.append((center+corner)/PVE_STONE_PERIOD)
+                else:
+                    uvs.append(Vector2(point.x/(CHUNK*HALF_W*2.0)+0.5,point.y/(CHUNK*HALF_H*2.0)+0.5))
             # Interpolate adjacent non-road material at corners to soften the
             # visible tile grid without changing routes or collision.
             if pve_landscape:
@@ -2147,8 +2149,14 @@ func _draw_masterplan_district_signs() -> void:
 func _draw() -> void:
     # Ground layer first: cached meshes remain valid for all camera positions.
     # Visibility still uses the original active_chunks and the existing camera.
+    var previous_repeat := texture_repeat
+    var stone_field := pve_landscape and is_pve_open_field()
+    if stone_field:
+        texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
     for chunk_id in active_chunks:
-        draw_mesh(_ground_mesh_for_chunk(chunk_id),pve_ground_texture if pve_landscape and pve_ground_texture != null else (R2_GROUND if pve_landscape else MAP01_MEADOW))
+        var ground := PVE_STONE_CLEARING if stone_field else (pve_ground_texture if pve_landscape and pve_ground_texture != null else (R2_GROUND if pve_landscape else MAP01_MEADOW))
+        draw_mesh(_ground_mesh_for_chunk(chunk_id),ground)
+    texture_repeat = previous_repeat
     if not pve_landscape:
         # Unified paved estate. Roads are still used by the simulation and
         # construction checks, but are no longer painted as separate strips.
@@ -2348,7 +2356,7 @@ func _draw_pve_static_item(entry: Dictionary) -> void:
                 if actor_foot.y <= place.y and Rect2(art_rect.position+(place if is_pve_open_field() else Vector2.ZERO),art_rect.size).intersects(Rect2(actor_foot-Vector2(22,80),Vector2(44,82))):
                     opacity = 0.24
                     break
-        var tint := Color(0.91,1.0,0.79,opacity) if is_pve_open_field() else Color(1,1,1,opacity)
+        var tint := Color(0.74,0.79,0.68,opacity) if is_pve_open_field() else Color(1,1,1,opacity)
         draw_texture_rect(tex,art_rect,false,tint)
         draw_set_transform(Vector2.ZERO)
     else:
