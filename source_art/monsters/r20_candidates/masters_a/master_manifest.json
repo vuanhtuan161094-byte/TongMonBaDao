@@ -1,0 +1,115 @@
+{
+  "schema": "tmb_monster_master_extraction_v1",
+  "status": "art_candidate_unassigned",
+  "source_sheet": "source_art/monsters/r20_candidates/monster_masters_r20a.png",
+  "source_sheet_sha256": "458a858c3eee707880afe24f3a02d7bf3089b485721cf67f66e877bfa1597b4b",
+  "config_sha256": "cc82b6c3f448e22d70d191d255d1cf270e07e9f953a84e61652d22bc4f6ed8bc",
+  "extractor": "tools/monster-art/extract_master_sheet.py",
+  "core_alpha": 72,
+  "edge_dilation": 4,
+  "alpha_floor": 8,
+  "reference_rights": "owner-provided references; redistribution rights not established",
+  "gameplay_registry_changed": false,
+  "species": [
+    {
+      "id": "art_candidate_137_cloud_shell_xuanwu",
+      "name": "Cloud-Shell Xuanwu",
+      "silhouette": "single armored tortoise-serpent creature with a broad domed shell, sturdy legs and one continuous scaled neck/tail curling around shell",
+      "path": "source_art/monsters/r20_candidates/masters_a/art_candidate_137_cloud_shell_xuanwu_master.png",
+      "sha256": "0ffcebf7acfa8a652726c3f86f4a29dddf8d7b3d545f681d9d8fbdccfb9cf60e",
+      "dimensions": [
+        553,
+        581
+      ],
+      "bytes": 559294,
+      "source_component_bbox": [
+        15,
+        87,
+        544,
+        644
+      ],
+      "source_component_area": 178345,
+      "source_crop_bbox": [
+        3,
+        75,
+        556,
+        656
+      ]
+    },
+    {
+      "id": "art_candidate_138_cinnabar_fin_yinglong",
+      "name": "Cinnabar-Fin Yinglong",
+      "silhouette": "long eastern dragon with four clawed legs, two broad feathered wings, antler crown, whiskers and flowing mane",
+      "path": "source_art/monsters/r20_candidates/masters_a/art_candidate_138_cinnabar_fin_yinglong_master.png",
+      "sha256": "f1a25be4cafbd732002c3afabed06b2f5719df3eb90091a97ca5755b610314d3",
+      "dimensions": [
+        683,
+        658
+      ],
+      "bytes": 693765,
+      "source_component_bbox": [
+        548,
+        43,
+        1207,
+        677
+      ],
+      "source_component_area": 206210,
+      "source_crop_bbox": [
+        536,
+        31,
+        1219,
+        689
+      ]
+    },
+    {
+      "id": "art_candidate_139_bronze_mask_taotie",
+      "name": "Bronze-Mask Taotie",
+      "silhouette": "squat broad quadruped with integrated masklike split jaw, curled horns, layered bronze-green scales and short thick limbs",
+      "path": "source_art/monsters/r20_candidates/masters_a/art_candidate_139_bronze_mask_taotie_master.png",
+      "sha256": "85b48188edff39ac5bcf266493ffc39eeaad93db689bf0a9dfe5aef3cd16d811",
+      "dimensions": [
+        585,
+        557
+      ],
+      "bytes": 591825,
+      "source_component_bbox": [
+        1152,
+        108,
+        1713,
+        641
+      ],
+      "source_component_area": 201952,
+      "source_crop_bbox": [
+        1140,
+        96,
+        1725,
+        653
+      ]
+    },
+    {
+      "id": "art_candidate_140_mist_eyed_bifang",
+      "name": "Mist-Eyed Bifang",
+      "silhouette": "tall celestial bird standing on one strong leg with second folded tight, hooked beak, layered red-ivory plumage and streamers",
+      "path": "source_art/monsters/r20_candidates/masters_a/art_candidate_140_mist_eyed_bifang_master.png",
+      "sha256": "16330e5fe54cd22cf52efab8791811ad71ba864a059a11be6fc3ada047236ebe",
+      "dimensions": [
+        455,
+        686
+      ],
+      "bytes": 459413,
+      "source_component_bbox": [
+        1729,
+        14,
+        2165,
+        676
+      ],
+      "source_component_area": 140213,
+      "source_crop_bbox": [
+        1717,
+        2,
+        2172,
+        688
+      ]
+    }
+  ]
+}

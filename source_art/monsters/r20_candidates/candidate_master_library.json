@@ -1,0 +1,254 @@
+{
+  "schema": "tmb_monster_art_candidate_library_v1",
+  "status": "art_only_candidate_unassigned",
+  "gameplay_registry_changed": false,
+  "spawnable": false,
+  "references": [
+    {
+      "path": "source_art/monsters/references/01_guofeng_character_reference.webp",
+      "sha256": "aafa63ad79f4729a543e2f78ec2bd6591ba5bbedc55c1973bae8920a16f96a41",
+      "use": "supporting_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/02_hac_giac_yeu_vien.webp",
+      "sha256": "4ca051afce7daa8191fdc81d8f9f65fb15270d806fc3fc045204c068afe2b1d0",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/03_huyen_lan_xa.webp",
+      "sha256": "a73314207d944ff79f0142b36702b99dde924325ce81fe11420d97ffca147b7d",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/04_bestiary_concept_sheet.webp",
+      "sha256": "7a0c7c5d1dd9a48b51cbc067bebdbfe7b0d589aa1af9aa14d87f6d5a957a57c4",
+      "use": "supporting_style_reference_only_not_species_copy",
+      "rights": "owner-provided; redistribution rights not established"
+    }
+  ],
+  "species": [
+    {
+      "id": "art_candidate_137_cloud_shell_xuanwu",
+      "name": "Cloud-Shell Xuanwu",
+      "silhouette": "single armored tortoise-serpent creature with a broad domed shell, sturdy legs and one continuous scaled neck/tail curling around shell",
+      "path": "source_art/monsters/r20_candidates/masters_a/art_candidate_137_cloud_shell_xuanwu_master.png",
+      "sha256": "0ffcebf7acfa8a652726c3f86f4a29dddf8d7b3d545f681d9d8fbdccfb9cf60e",
+      "dimensions": [
+        553,
+        581
+      ],
+      "bytes": 559294,
+      "source_component_bbox": [
+        15,
+        87,
+        544,
+        644
+      ],
+      "source_component_area": 178345,
+      "source_crop_bbox": [
+        3,
+        75,
+        556,
+        656
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_138_cinnabar_fin_yinglong",
+      "name": "Cinnabar-Fin Yinglong",
+      "silhouette": "long eastern dragon with four clawed legs, two broad feathered wings, antler crown, whiskers and flowing mane",
+      "path": "source_art/monsters/r20_candidates/masters_a/art_candidate_138_cinnabar_fin_yinglong_master.png",
+      "sha256": "f1a25be4cafbd732002c3afabed06b2f5719df3eb90091a97ca5755b610314d3",
+      "dimensions": [
+        683,
+        658
+      ],
+      "bytes": 693765,
+      "source_component_bbox": [
+        548,
+        43,
+        1207,
+        677
+      ],
+      "source_component_area": 206210,
+      "source_crop_bbox": [
+        536,
+        31,
+        1219,
+        689
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_139_bronze_mask_taotie",
+      "name": "Bronze-Mask Taotie",
+      "silhouette": "squat broad quadruped with integrated masklike split jaw, curled horns, layered bronze-green scales and short thick limbs",
+      "path": "source_art/monsters/r20_candidates/masters_a/art_candidate_139_bronze_mask_taotie_master.png",
+      "sha256": "85b48188edff39ac5bcf266493ffc39eeaad93db689bf0a9dfe5aef3cd16d811",
+      "dimensions": [
+        585,
+        557
+      ],
+      "bytes": 591825,
+      "source_component_bbox": [
+        1152,
+        108,
+        1713,
+        641
+      ],
+      "source_component_area": 201952,
+      "source_crop_bbox": [
+        1140,
+        96,
+        1725,
+        653
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_140_mist_eyed_bifang",
+      "name": "Mist-Eyed Bifang",
+      "silhouette": "tall celestial bird standing on one strong leg with second folded tight, hooked beak, layered red-ivory plumage and streamers",
+      "path": "source_art/monsters/r20_candidates/masters_a/art_candidate_140_mist_eyed_bifang_master.png",
+      "sha256": "16330e5fe54cd22cf52efab8791811ad71ba864a059a11be6fc3ada047236ebe",
+      "dimensions": [
+        455,
+        686
+      ],
+      "bytes": 459413,
+      "source_component_bbox": [
+        1729,
+        14,
+        2165,
+        676
+      ],
+      "source_component_area": 140213,
+      "source_crop_bbox": [
+        1717,
+        2,
+        2172,
+        688
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_141_gilded_hoofed_pixiu",
+      "name": "Gilded Hoofed Pixiu",
+      "silhouette": "low broad-chested guardian beast with leonine head, one short curled horn, scaled shoulders, cloven forepaws and thick upward-curled tail",
+      "path": "source_art/monsters/r20_candidates/masters_b/art_candidate_141_gilded_hoofed_pixiu_master.png",
+      "sha256": "9ac440e2e8dd4ab7e89ef93e3d475616f11c13f8e2c6ec8347b27087dbc5a039",
+      "dimensions": [
+        538,
+        523
+      ],
+      "bytes": 508013,
+      "source_component_bbox": [
+        15,
+        144,
+        529,
+        643
+      ],
+      "source_component_area": 161207,
+      "source_crop_bbox": [
+        3,
+        132,
+        541,
+        655
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_142_star_river_longma",
+      "name": "Star-River Longma",
+      "silhouette": "tall horse-dragon quadruped with long horse-like torso, flowing mane, small antler crest, luminous scales and finned tail",
+      "path": "source_art/monsters/r20_candidates/masters_b/art_candidate_142_star_river_longma_master.png",
+      "sha256": "25dff24d6788b23eef6d71f5697c0d0448b9480c50ffceb50a88e25648364328",
+      "dimensions": [
+        532,
+        606
+      ],
+      "bytes": 552850,
+      "source_component_bbox": [
+        548,
+        54,
+        1056,
+        636
+      ],
+      "source_component_area": 166105,
+      "source_crop_bbox": [
+        536,
+        42,
+        1068,
+        648
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_143_soot_bell_kui_ox",
+      "name": "Soot-Bell Kui Ox",
+      "silhouette": "huge dark shaggy ox spirit with one single central leg, one thick forward-curved horn, long mane and bronze bell",
+      "path": "source_art/monsters/r20_candidates/masters_b/art_candidate_143_soot_bell_kui_ox_master.png",
+      "sha256": "b684dbb6d74dfc12cac17696dcfa0f0491909abfa165b19d92c0b39098012101",
+      "dimensions": [
+        525,
+        653
+      ],
+      "bytes": 532621,
+      "source_component_bbox": [
+        1073,
+        20,
+        1574,
+        649
+      ],
+      "source_component_area": 180530,
+      "source_crop_bbox": [
+        1061,
+        8,
+        1586,
+        661
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_144_azure_cloud_kunpeng",
+      "name": "Azure-Cloud Kunpeng",
+      "silhouette": "immense fantasy fish with broad manta-like pectoral fins, blunt head, long tapered body and forked tail",
+      "path": "source_art/monsters/r20_candidates/masters_b/art_candidate_144_azure_cloud_kunpeng_master.png",
+      "sha256": "3b6b5daff49d1f68becd04290d06187dd894f30bf495b786f6f3526642a2aab9",
+      "dimensions": [
+        594,
+        680
+      ],
+      "bytes": 550105,
+      "source_component_bbox": [
+        1590,
+        44,
+        2163,
+        700
+      ],
+      "source_component_area": 181119,
+      "source_crop_bbox": [
+        1578,
+        32,
+        2172,
+        712
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    }
+  ],
+  "contact_sheet": "source_art/monsters/r20_candidates/master_contact.png",
+  "contact_sheet_sha256": "340e2b6b0046e2b24bb55b845d1347f438d5b913c5c90e9aea41f0f067d3282b",
+  "game_scale_contact_sheet": "source_art/monsters/r20_candidates/master_contact_128.png",
+  "game_scale_contact_sheet_sha256": "2e9e20f1be58538ef4c80d3893aa3ec7aeb90596afd147bf25b89322cb563bdf"
+}

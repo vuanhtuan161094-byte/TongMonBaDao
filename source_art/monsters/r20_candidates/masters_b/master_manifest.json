@@ -1,0 +1,115 @@
+{
+  "schema": "tmb_monster_master_extraction_v1",
+  "status": "art_candidate_unassigned",
+  "source_sheet": "source_art/monsters/r20_candidates/monster_masters_r20b.png",
+  "source_sheet_sha256": "807c3686c0135a8b5f51294bd7eb34353e416a487337163778aa22d99047dfdb",
+  "config_sha256": "84af55be26771ba38f6bb7bf74498a3b77c3480e60195772c7ecae64b5f92bf2",
+  "extractor": "tools/monster-art/extract_master_sheet.py",
+  "core_alpha": 72,
+  "edge_dilation": 4,
+  "alpha_floor": 8,
+  "reference_rights": "owner-provided references; redistribution rights not established",
+  "gameplay_registry_changed": false,
+  "species": [
+    {
+      "id": "art_candidate_141_gilded_hoofed_pixiu",
+      "name": "Gilded Hoofed Pixiu",
+      "silhouette": "low broad-chested guardian beast with leonine head, one short curled horn, scaled shoulders, cloven forepaws and thick upward-curled tail",
+      "path": "source_art/monsters/r20_candidates/masters_b/art_candidate_141_gilded_hoofed_pixiu_master.png",
+      "sha256": "9ac440e2e8dd4ab7e89ef93e3d475616f11c13f8e2c6ec8347b27087dbc5a039",
+      "dimensions": [
+        538,
+        523
+      ],
+      "bytes": 508013,
+      "source_component_bbox": [
+        15,
+        144,
+        529,
+        643
+      ],
+      "source_component_area": 161207,
+      "source_crop_bbox": [
+        3,
+        132,
+        541,
+        655
+      ]
+    },
+    {
+      "id": "art_candidate_142_star_river_longma",
+      "name": "Star-River Longma",
+      "silhouette": "tall horse-dragon quadruped with long horse-like torso, flowing mane, small antler crest, luminous scales and finned tail",
+      "path": "source_art/monsters/r20_candidates/masters_b/art_candidate_142_star_river_longma_master.png",
+      "sha256": "25dff24d6788b23eef6d71f5697c0d0448b9480c50ffceb50a88e25648364328",
+      "dimensions": [
+        532,
+        606
+      ],
+      "bytes": 552850,
+      "source_component_bbox": [
+        548,
+        54,
+        1056,
+        636
+      ],
+      "source_component_area": 166105,
+      "source_crop_bbox": [
+        536,
+        42,
+        1068,
+        648
+      ]
+    },
+    {
+      "id": "art_candidate_143_soot_bell_kui_ox",
+      "name": "Soot-Bell Kui Ox",
+      "silhouette": "huge dark shaggy ox spirit with one single central leg, one thick forward-curved horn, long mane and bronze bell",
+      "path": "source_art/monsters/r20_candidates/masters_b/art_candidate_143_soot_bell_kui_ox_master.png",
+      "sha256": "b684dbb6d74dfc12cac17696dcfa0f0491909abfa165b19d92c0b39098012101",
+      "dimensions": [
+        525,
+        653
+      ],
+      "bytes": 532621,
+      "source_component_bbox": [
+        1073,
+        20,
+        1574,
+        649
+      ],
+      "source_component_area": 180530,
+      "source_crop_bbox": [
+        1061,
+        8,
+        1586,
+        661
+      ]
+    },
+    {
+      "id": "art_candidate_144_azure_cloud_kunpeng",
+      "name": "Azure-Cloud Kunpeng",
+      "silhouette": "immense fantasy fish with broad manta-like pectoral fins, blunt head, long tapered body and forked tail",
+      "path": "source_art/monsters/r20_candidates/masters_b/art_candidate_144_azure_cloud_kunpeng_master.png",
+      "sha256": "3b6b5daff49d1f68becd04290d06187dd894f30bf495b786f6f3526642a2aab9",
+      "dimensions": [
+        594,
+        680
+      ],
+      "bytes": 550105,
+      "source_component_bbox": [
+        1590,
+        44,
+        2163,
+        700
+      ],
+      "source_component_area": 181119,
+      "source_crop_bbox": [
+        1578,
+        32,
+        2172,
+        712
+      ]
+    }
+  ]
+}
