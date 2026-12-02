@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="80" viewBox="0 0 480 80">
+<g stroke-linejoin="round" stroke-linecap="round">
+<!-- Three sparse, weathered floor decals; transparent surrounding pixels. -->
+<g>
+<path d="M9 44 28 29 58 28 69 21 100 22 110 30 143 31 153 40 141 53 117 58 91 55 75 62 45 60 18 54Z" fill="#393632" opacity=".38"/>
+<path d="M12 40 30 29 57 30 68 23 98 24 108 32 139 32 148 39 137 49 116 54 90 51 75 58 47 56 21 51Z" fill="#56534e" stroke="#46433e" stroke-width="1.2"/>
+<path d="M12 40 30 29 57 30 68 23 98 24 108 32 139 32" fill="none" stroke="#666159" stroke-width="1.2"/>
+<path d="M57 30 47 40 59 47 47 56 M98 24 91 36 103 42 90 51 M21 51 47 40 91 36 M116 54 112 47 137 49" fill="none" stroke="#45423f" stroke-width="1.2"/>
+<path d="M31 32 42 32 37 34 M73 27 85 27 M115 35 129 35 M64 51 71 48" fill="none" stroke="#777064" opacity=".42"/>
+<path d="M29 54 36 53 41 55 45 54 49 56 39 58 28 57Z" fill="#61654b" opacity=".7"/>
+</g>
+<g transform="translate(160)">
+<path d="M17 34 38 22 64 25 76 33 98 29 121 36 142 47 131 58 102 62 77 57 56 61 31 53 16 44Z" fill="#383531" opacity=".35"/>
+<path d="M18 31 39 21 63 24 76 31 98 27 120 34 139 45 129 55 102 59 77 54 56 58 31 50 18 42Z" fill="#59554f" stroke="#46423e" stroke-width="1.1"/>
+<path d="M18 31 39 21 63 24 76 31 98 27 120 34 139 45" stroke="#6a645a" stroke-width="1.2" fill="none"/>
+<path d="M39 21 46 36 31 50 M76 31 67 42 77 54 M98 27 105 40 102 59 M46 36 67 42 105 40 129 55" fill="none" stroke="#46423e" stroke-width="1.1"/>
+<path d="M24 36 29 31 35 32 M83 34 90 32 97 34 M109 51 120 48" stroke="#756e62" opacity=".45" fill="none"/>
+<path d="M75 54 80 50 85 54 90 52 97 55 91 58 81 57Z" fill="#65684c" opacity=".65"/>
+</g>
+<g transform="translate(320)">
+<path d="M23 45 41 36 59 39 72 32 95 35 113 42 126 50 114 57 83 58 66 55 43 58 25 52Z" fill="#3d3934" opacity=".4"/>
+<path d="M24 43 41 34 59 37 72 30 95 33 113 40 124 48 112 54 83 55 66 52 43 55 25 49Z" fill="#55534d" stroke="#47443f"/>
+<path d="M24 43 41 34 59 37 72 30 95 33 113 40" fill="none" stroke="#666156"/>
+<path d="M59 37 54 45 43 55 M72 30 80 43 83 55 M95 33 101 45 112 54 M54 45 80 43 101 45" fill="none" stroke="#46443e"/>
+<path d="M14 48 21 44 26 47 30 45 36 50 29 53 18 53Z M110 56 117 52 123 53 129 50 137 54 132 58 120 59Z" fill="#62654a" opacity=".8"/>
+<path d="M18 48 19 43 22 46 25 40 27 47 M121 55 124 48 127 54 131 49" stroke="#777959" fill="none" opacity=".6"/>
+</g>
+</g></svg>

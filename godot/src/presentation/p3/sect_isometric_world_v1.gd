@@ -12,7 +12,8 @@ const HALF_H := 13.0
 const R2_GROUND: Texture2D = preload("res://art/onegame_world_r2/pve_forest_ground_candidate.png")
 # Owner-selected neutral stone clearing; open-field PvE only.
 const PVE_STONE_CLEARING: Texture2D = preload("res://art/onegame_world_r2/pve_stone_clearing.webp")
-const PVE_STONE_PERIOD := Vector2(680.0,800.0)
+const PVE_STONE_TILE_CELLS := 8
+const PVE_STONE_DETAILS: Texture2D = preload("res://art/onegame_world_r2/pve_weathered_stone_details.svg")
 const PVE_STREAM_WATER: Texture2D = preload("res://art/onegame_world_r2/pve_stream_water_candidate.png")
 const PVE_STREAM_HALF_WIDTH := 2.9 # navigation cells
 const PVE_STREAM_TEXTURE_PERIOD := 150.0
@@ -906,6 +907,28 @@ func _pve_meadow_scenery() -> Array[Dictionary]:
 
 # Subtle windborne leaves in world space. No gameplay clock, collisions or
 # weather modifiers; deterministic seed by world cell, capped by visible chunks.
+# Scattered weathered flagstones; ground-only art, never collision or target areas.
+# Stable world-cell placement; no frame randomization and no screen-space overlay.
+func _draw_pve_stone_details() -> void:
+    for chunk_id in active_chunks:
+        var origin: Vector2i = chunk_id*CHUNK
+        for dy in range(1,CHUNK,4):
+            for dx in range(1,CHUNK,4):
+                var cell := origin+Vector2i(dx,dy)
+                if cell.x >= GRID.x or cell.y >= GRID.y:
+                    continue
+                var roll := posmod(cell.x*7919+cell.y*104729+cell.x*cell.y*31,997)
+                if roll%100 >= 43:
+                    continue
+                var jitter := Vector2(float(roll%13-6),float(int(roll/13)%9-4))*0.12
+                var at := project(Vector2(cell)+jitter)
+                if not _visible_world(at):
+                    continue
+                var variant := posmod(int(roll/100),3)
+                var extent := Vector2(116.0,60.0)*(0.78+float(roll%23)/60.0)
+                var region := Rect2(float(variant)*160.0,0,160,80)
+                draw_texture_rect_region(PVE_STONE_DETAILS,Rect2(at-extent*0.5,extent),region,Color(1,1,1,0.72))
+
 func _draw_pve_ground_atmosphere() -> void:
     if not is_pve_open_field() or pve_ambient_mask == null or camera == null:
         return
@@ -1761,12 +1784,16 @@ func _ground_mesh_for_chunk(chunk_id: Vector2i) -> ArrayMesh:
                 center+Vector2(0,-HALF_H),center+Vector2(HALF_W,0),
                 center+Vector2(0,HALF_H),center+Vector2(-HALF_W,0)
             ]))
-            for corner in [Vector2(0,-HALF_H),Vector2(HALF_W,0),Vector2(0,HALF_H),Vector2(-HALF_W,0)]:
-                var point: Vector2 = center+corner-texture_center
-                if pve_landscape and is_pve_open_field():
-                    # World-locked texture: no chunk reset, no screen-space backdrop.
-                    uvs.append((center+corner)/PVE_STONE_PERIOD)
-                else:
+            if pve_landscape and is_pve_open_field():
+                # Bound every UV to the repeating eight-cell material domain.
+                # Shared edges sample the same texels; no dependency on a
+                # mutable CanvasItem repeat state, no clamping to edge color.
+                var uv0 := Vector2(posmod(ix,PVE_STONE_TILE_CELLS),posmod(iy,PVE_STONE_TILE_CELLS))/float(PVE_STONE_TILE_CELLS)
+                var step_uv := 1.0/float(PVE_STONE_TILE_CELLS)
+                uvs.append_array(PackedVector2Array([uv0,uv0+Vector2(step_uv,0),uv0+Vector2(step_uv,step_uv),uv0+Vector2(0,step_uv)]))
+            else:
+                for corner in [Vector2(0,-HALF_H),Vector2(HALF_W,0),Vector2(0,HALF_H),Vector2(-HALF_W,0)]:
+                    var point: Vector2 = center+corner-texture_center
                     uvs.append(Vector2(point.x/(CHUNK*HALF_W*2.0)+0.5,point.y/(CHUNK*HALF_H*2.0)+0.5))
             # Interpolate adjacent non-road material at corners to soften the
             # visible tile grid without changing routes or collision.
@@ -2149,14 +2176,12 @@ func _draw_masterplan_district_signs() -> void:
 func _draw() -> void:
     # Ground layer first: cached meshes remain valid for all camera positions.
     # Visibility still uses the original active_chunks and the existing camera.
-    var previous_repeat := texture_repeat
     var stone_field := pve_landscape and is_pve_open_field()
-    if stone_field:
-        texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
     for chunk_id in active_chunks:
         var ground := PVE_STONE_CLEARING if stone_field else (pve_ground_texture if pve_landscape and pve_ground_texture != null else (R2_GROUND if pve_landscape else MAP01_MEADOW))
         draw_mesh(_ground_mesh_for_chunk(chunk_id),ground)
-    texture_repeat = previous_repeat
+    if stone_field:
+        _draw_pve_stone_details()
     if not pve_landscape:
         # Unified paved estate. Roads are still used by the simulation and
         # construction checks, but are no longer painted as separate strips.

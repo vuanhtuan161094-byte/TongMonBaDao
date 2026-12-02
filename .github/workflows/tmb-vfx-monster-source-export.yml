@@ -1,9 +1,5 @@
 name: TMB VFX | seven animated monster source pack
 on:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - '.github/workflows/tmb-vfx-monster-source-export.yml'
   workflow_dispatch:
 permissions:
   contents: read
