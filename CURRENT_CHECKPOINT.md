@@ -4,12 +4,12 @@
 - Read-only Thần Thông Chí in existing Tàng Kinh Các; Studio briefs carry lore. No combat/save/codex authority change. CI and UI visual acceptance pending at commit. Next: verify exact SHA, refine lore prose and PF01 native art.
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
-## ACTIVE CHECKPOINT — Monster Art R14 candidate batch — 2026-12-02
+## ACTIVE CHECKPOINT — Monster Art R15 candidate batch — 2026-12-02
 
-- R14 adds Jade-Shoulder Panda, Crescent-Jaw Moray, Vermilion Ant Matriarch, Reed-Lantern Tarsier, Black-Crest Secretary Bird, Moonwake Beluga, Rose-Window Nautilus and Firetail Tree Kangaroo under `source_art/monsters/r14_candidates/`. Sources, configs, manifests, hashes, prompt summary and reviewed contact are included.
-- Extraction/hash/alpha-bound QA **TECH_PASS** 8/8. All masters are art-only, unassigned and not spawnable; no runtime/gameplay changes.
-- R1/R2 cover 7 catalogue entries; R3–R14 add 96 candidates (103 master designs total). Real Godot viewport capture is unavailable in this headless environment; no R14 animation or runtime integration was made.
-- Continue with further batches of 8–12 distinct masters; maintain cache and keep unapproved forms out of gameplay registries.
+- R15 adds Cloud-Mirror Tapir, Red-Crowned Saiga, Ember-Torch Beetle, Pale-Moon Sea Cucumber, Sky-Bell Pterosaur, Mist-Bowl Pufferfish, Flint-Claw Groundhog and Peach-Blossom Starling under `source_art/monsters/r15_candidates/`. Two RGBA source sheets, per-sheet extraction configs/manifests, prompt summary, hashes, candidate library and full contact sheets are included.
+- Extraction/hash/alpha-bound QA **TECH_PASS** 8/8. Contact and 128px-per-cell game-scale review **ART_SELF_REVIEWED**: species silhouettes remain distinct/readable with no merged background. All are art-only, unassigned, not spawnable; no gameplay/runtime registry changed.
+- R1/R2 cover 7 catalogue entries; R3–R15 add 104 candidates (111 master designs total). R15 has no animation/runtime atlas; real Godot viewport capture was unavailable in this headless environment.
+- Continue in large batches. Audit catalogue, maps and spawn/Boss references to map missing/fake runtime art before assigning candidates; preserve cache and keep unapproved/unmapped forms out of gameplay.
 
 ## ACTIVE CHECKPOINT — Monster Art R3 candidate library — 2026-12-02
 

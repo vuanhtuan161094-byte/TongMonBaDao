@@ -1,0 +1,254 @@
+{
+  "schema": "tmb_monster_art_candidate_library_v1",
+  "status": "art_only_candidate_unassigned",
+  "gameplay_registry_changed": false,
+  "spawnable": false,
+  "references": [
+    {
+      "path": "source_art/monsters/references/01_guofeng_character_reference.webp",
+      "sha256": "aafa63ad79f4729a543e2f78ec2bd6591ba5bbedc55c1973bae8920a16f96a41",
+      "use": "supporting_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/02_hac_giac_yeu_vien.webp",
+      "sha256": "4ca051afce7daa8191fdc81d8f9f65fb15270d806fc3fc045204c068afe2b1d0",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/03_huyen_lan_xa.webp",
+      "sha256": "a73314207d944ff79f0142b36702b99dde924325ce81fe11420d97ffca147b7d",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/04_bestiary_concept_sheet.webp",
+      "sha256": "7a0c7c5d1dd9a48b51cbc067bebdbfe7b0d589aa1af9aa14d87f6d5a957a57c4",
+      "use": "supporting_style_reference_only_not_species_copy",
+      "rights": "owner-provided; redistribution rights not established"
+    }
+  ],
+  "species": [
+    {
+      "id": "art_candidate_097_cloud_mirror_tapir",
+      "name": "Cloud-Mirror Tapir",
+      "silhouette": "stocky low-slung tapir with a short curved trunk, rounded ears, heavy forequarters, pale cloud markings and a hanging bronze charm",
+      "path": "source_art/monsters/r15_candidates/masters_a/art_candidate_097_cloud_mirror_tapir_master.png",
+      "sha256": "bab6e48a26bfc960111f64138881f662df2e56b9fcfda0a4a378de9c5343761a",
+      "dimensions": [
+        584,
+        462
+      ],
+      "bytes": 421850,
+      "source_component_bbox": [
+        16,
+        192,
+        576,
+        630
+      ],
+      "source_component_area": 151496,
+      "source_crop_bbox": [
+        4,
+        180,
+        588,
+        642
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_098_red_crowned_saiga",
+      "name": "Red-Crowned Saiga",
+      "silhouette": "slender antelope with long ringed upright horns, a distinctive bulbous drooping saiga nose, narrow legs and rust-red crown",
+      "path": "source_art/monsters/r15_candidates/masters_a/art_candidate_098_red_crowned_saiga_master.png",
+      "sha256": "87230097446a8851e7cf58345d938f6997f248f421dedd8935421b84e184f4c4",
+      "dimensions": [
+        415,
+        638
+      ],
+      "bytes": 281515,
+      "source_component_bbox": [
+        559,
+        23,
+        950,
+        637
+      ],
+      "source_component_area": 89553,
+      "source_crop_bbox": [
+        547,
+        11,
+        962,
+        649
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_099_ember_torch_beetle",
+      "name": "Ember-Torch Beetle",
+      "silhouette": "low six-legged beetle with broad sculpted shell, oversized crescent horns, amber glowing underside and short antennae",
+      "path": "source_art/monsters/r15_candidates/masters_a/art_candidate_099_ember_torch_beetle_master.png",
+      "sha256": "7f8a5238324275df395cbd066781cb465217d4a4ff984b96aa857f5ddd931038",
+      "dimensions": [
+        562,
+        473
+      ],
+      "bytes": 336215,
+      "source_component_bbox": [
+        981,
+        189,
+        1519,
+        638
+      ],
+      "source_component_area": 110938,
+      "source_crop_bbox": [
+        969,
+        177,
+        1531,
+        650
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_100_pale_moon_sea_cucumber",
+      "name": "Pale-Moon Sea Cucumber",
+      "silhouette": "wide low marine body with many short underside tube feet and a crown of soft branching white feeding tentacles",
+      "path": "source_art/monsters/r15_candidates/masters_a/art_candidate_100_pale_moon_sea_cucumber_master.png",
+      "sha256": "5841dc86094151e8fd72eca3f0cc595574ec0ad29dce1569050188aebf8ff317",
+      "dimensions": [
+        632,
+        364
+      ],
+      "bytes": 328531,
+      "source_component_bbox": [
+        1544,
+        278,
+        2152,
+        618
+      ],
+      "source_component_area": 113055,
+      "source_crop_bbox": [
+        1532,
+        266,
+        2164,
+        630
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_101_sky_bell_pterosaur",
+      "name": "Sky-Bell Pterosaur",
+      "silhouette": "lean long-beaked pterosaur with very large rust-marked folded wings, crest and two grounded clawed hind feet",
+      "path": "source_art/monsters/r15_candidates/masters_b/art_candidate_101_sky_bell_pterosaur_master.png",
+      "sha256": "a808a664f41e28b46d0cf9f6089de4bb6ddce4a627bf97f2575766fe38f109dd",
+      "dimensions": [
+        679,
+        511
+      ],
+      "bytes": 451744,
+      "source_component_bbox": [
+        19,
+        104,
+        674,
+        591
+      ],
+      "source_component_area": 148900,
+      "source_crop_bbox": [
+        7,
+        92,
+        686,
+        603
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_102_mist_bowl_pufferfish",
+      "name": "Mist-Bowl Pufferfish",
+      "silhouette": "round inflated puffer with a short beak, four small fins, pale blue fanlike fins and evenly spaced blunt spines",
+      "path": "source_art/monsters/r15_candidates/masters_b/art_candidate_102_mist_bowl_pufferfish_master.png",
+      "sha256": "1f3928de8fa5e4927664e8ffa1348dc4573b9788f66db1a3c339e5676c2b620f",
+      "dimensions": [
+        532,
+        449
+      ],
+      "bytes": 361050,
+      "source_component_bbox": [
+        647,
+        148,
+        1155,
+        573
+      ],
+      "source_component_area": 126421,
+      "source_crop_bbox": [
+        635,
+        136,
+        1167,
+        585
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_103_flint_claw_groundhog",
+      "name": "Flint-Claw Groundhog",
+      "silhouette": "compact crouching burrowing rodent with massive digging foreclaws, layered brown fur, small rounded ears and bushy tail",
+      "path": "source_art/monsters/r15_candidates/masters_b/art_candidate_103_flint_claw_groundhog_master.png",
+      "sha256": "84e1e14bc441a75b7e062baf0cbf081f48d5c336185e532da6370b15b30e7945",
+      "dimensions": [
+        601,
+        423
+      ],
+      "bytes": 426872,
+      "source_component_bbox": [
+        1131,
+        184,
+        1708,
+        583
+      ],
+      "source_component_area": 149282,
+      "source_crop_bbox": [
+        1119,
+        172,
+        1720,
+        595
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_104_peach_blossom_starling",
+      "name": "Peach-Blossom Starling",
+      "silhouette": "small upright starling with hooked beak, pale chest, dark crown, pink blossom wing patches and long layered tail feathers",
+      "path": "source_art/monsters/r15_candidates/masters_b/art_candidate_104_peach_blossom_starling_master.png",
+      "sha256": "5f21d5f0786939a81be22b5847f5bf49e7b7f71d637feee8f64e2d1d2c7bfda1",
+      "dimensions": [
+        421,
+        473
+      ],
+      "bytes": 285725,
+      "source_component_bbox": [
+        1763,
+        134,
+        2161,
+        583
+      ],
+      "source_component_area": 93919,
+      "source_crop_bbox": [
+        1751,
+        122,
+        2172,
+        595
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    }
+  ],
+  "contact_sheet": "source_art/monsters/r15_candidates/master_contact.png",
+  "contact_sheet_sha256": "1c4e52a1aba0e893c8208202bc7398a104429118bed77f3c4467c448407a36f3",
+  "game_scale_contact_sheet": "source_art/monsters/r15_candidates/master_contact_128.png",
+  "game_scale_contact_sheet_sha256": "2a40872569ab9485b70ae614c7228afe9b6827ef9474259986c89b7265e833f4"
+}

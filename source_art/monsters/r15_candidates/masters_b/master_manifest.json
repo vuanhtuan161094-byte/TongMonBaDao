@@ -1,0 +1,115 @@
+{
+  "schema": "tmb_monster_master_extraction_v1",
+  "status": "art_candidate_unassigned",
+  "source_sheet": "source_art/monsters/r15_candidates/monster_masters_r15b.png",
+  "source_sheet_sha256": "4a852d0fa27fedf9b7220007725db7e0869305f6972a07662c3b14dbb1b28276",
+  "config_sha256": "d5dbeb0d3a2577a75aeb06c06a976cd66021cfff492f54d29628782c9b68be5e",
+  "extractor": "tools/monster-art/extract_master_sheet.py",
+  "core_alpha": 64,
+  "edge_dilation": 4,
+  "alpha_floor": 8,
+  "reference_rights": "owner-provided references; redistribution rights not established",
+  "gameplay_registry_changed": false,
+  "species": [
+    {
+      "id": "art_candidate_101_sky_bell_pterosaur",
+      "name": "Sky-Bell Pterosaur",
+      "silhouette": "lean long-beaked pterosaur with very large rust-marked folded wings, crest and two grounded clawed hind feet",
+      "path": "source_art/monsters/r15_candidates/masters_b/art_candidate_101_sky_bell_pterosaur_master.png",
+      "sha256": "a808a664f41e28b46d0cf9f6089de4bb6ddce4a627bf97f2575766fe38f109dd",
+      "dimensions": [
+        679,
+        511
+      ],
+      "bytes": 451744,
+      "source_component_bbox": [
+        19,
+        104,
+        674,
+        591
+      ],
+      "source_component_area": 148900,
+      "source_crop_bbox": [
+        7,
+        92,
+        686,
+        603
+      ]
+    },
+    {
+      "id": "art_candidate_102_mist_bowl_pufferfish",
+      "name": "Mist-Bowl Pufferfish",
+      "silhouette": "round inflated puffer with a short beak, four small fins, pale blue fanlike fins and evenly spaced blunt spines",
+      "path": "source_art/monsters/r15_candidates/masters_b/art_candidate_102_mist_bowl_pufferfish_master.png",
+      "sha256": "1f3928de8fa5e4927664e8ffa1348dc4573b9788f66db1a3c339e5676c2b620f",
+      "dimensions": [
+        532,
+        449
+      ],
+      "bytes": 361050,
+      "source_component_bbox": [
+        647,
+        148,
+        1155,
+        573
+      ],
+      "source_component_area": 126421,
+      "source_crop_bbox": [
+        635,
+        136,
+        1167,
+        585
+      ]
+    },
+    {
+      "id": "art_candidate_103_flint_claw_groundhog",
+      "name": "Flint-Claw Groundhog",
+      "silhouette": "compact crouching burrowing rodent with massive digging foreclaws, layered brown fur, small rounded ears and bushy tail",
+      "path": "source_art/monsters/r15_candidates/masters_b/art_candidate_103_flint_claw_groundhog_master.png",
+      "sha256": "84e1e14bc441a75b7e062baf0cbf081f48d5c336185e532da6370b15b30e7945",
+      "dimensions": [
+        601,
+        423
+      ],
+      "bytes": 426872,
+      "source_component_bbox": [
+        1131,
+        184,
+        1708,
+        583
+      ],
+      "source_component_area": 149282,
+      "source_crop_bbox": [
+        1119,
+        172,
+        1720,
+        595
+      ]
+    },
+    {
+      "id": "art_candidate_104_peach_blossom_starling",
+      "name": "Peach-Blossom Starling",
+      "silhouette": "small upright starling with hooked beak, pale chest, dark crown, pink blossom wing patches and long layered tail feathers",
+      "path": "source_art/monsters/r15_candidates/masters_b/art_candidate_104_peach_blossom_starling_master.png",
+      "sha256": "5f21d5f0786939a81be22b5847f5bf49e7b7f71d637feee8f64e2d1d2c7bfda1",
+      "dimensions": [
+        421,
+        473
+      ],
+      "bytes": 285725,
+      "source_component_bbox": [
+        1763,
+        134,
+        2161,
+        583
+      ],
+      "source_component_area": 93919,
+      "source_crop_bbox": [
+        1751,
+        122,
+        2172,
+        595
+      ]
+    }
+  ]
+}

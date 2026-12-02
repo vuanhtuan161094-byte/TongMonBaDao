@@ -1,0 +1,115 @@
+{
+  "schema": "tmb_monster_master_extraction_v1",
+  "status": "art_candidate_unassigned",
+  "source_sheet": "source_art/monsters/r15_candidates/monster_masters_r15a.png",
+  "source_sheet_sha256": "6876d49a8cdfb35fd214a368473544e3134bcd569aa61a782667dd63742273a7",
+  "config_sha256": "dbfc4dde44e7bee6bfd7bd31acc4cd0bee64fa80dbfa73a7e9d3bac94122683b",
+  "extractor": "tools/monster-art/extract_master_sheet.py",
+  "core_alpha": 64,
+  "edge_dilation": 4,
+  "alpha_floor": 8,
+  "reference_rights": "owner-provided references; redistribution rights not established",
+  "gameplay_registry_changed": false,
+  "species": [
+    {
+      "id": "art_candidate_097_cloud_mirror_tapir",
+      "name": "Cloud-Mirror Tapir",
+      "silhouette": "stocky low-slung tapir with a short curved trunk, rounded ears, heavy forequarters, pale cloud markings and a hanging bronze charm",
+      "path": "source_art/monsters/r15_candidates/masters_a/art_candidate_097_cloud_mirror_tapir_master.png",
+      "sha256": "bab6e48a26bfc960111f64138881f662df2e56b9fcfda0a4a378de9c5343761a",
+      "dimensions": [
+        584,
+        462
+      ],
+      "bytes": 421850,
+      "source_component_bbox": [
+        16,
+        192,
+        576,
+        630
+      ],
+      "source_component_area": 151496,
+      "source_crop_bbox": [
+        4,
+        180,
+        588,
+        642
+      ]
+    },
+    {
+      "id": "art_candidate_098_red_crowned_saiga",
+      "name": "Red-Crowned Saiga",
+      "silhouette": "slender antelope with long ringed upright horns, a distinctive bulbous drooping saiga nose, narrow legs and rust-red crown",
+      "path": "source_art/monsters/r15_candidates/masters_a/art_candidate_098_red_crowned_saiga_master.png",
+      "sha256": "87230097446a8851e7cf58345d938f6997f248f421dedd8935421b84e184f4c4",
+      "dimensions": [
+        415,
+        638
+      ],
+      "bytes": 281515,
+      "source_component_bbox": [
+        559,
+        23,
+        950,
+        637
+      ],
+      "source_component_area": 89553,
+      "source_crop_bbox": [
+        547,
+        11,
+        962,
+        649
+      ]
+    },
+    {
+      "id": "art_candidate_099_ember_torch_beetle",
+      "name": "Ember-Torch Beetle",
+      "silhouette": "low six-legged beetle with broad sculpted shell, oversized crescent horns, amber glowing underside and short antennae",
+      "path": "source_art/monsters/r15_candidates/masters_a/art_candidate_099_ember_torch_beetle_master.png",
+      "sha256": "7f8a5238324275df395cbd066781cb465217d4a4ff984b96aa857f5ddd931038",
+      "dimensions": [
+        562,
+        473
+      ],
+      "bytes": 336215,
+      "source_component_bbox": [
+        981,
+        189,
+        1519,
+        638
+      ],
+      "source_component_area": 110938,
+      "source_crop_bbox": [
+        969,
+        177,
+        1531,
+        650
+      ]
+    },
+    {
+      "id": "art_candidate_100_pale_moon_sea_cucumber",
+      "name": "Pale-Moon Sea Cucumber",
+      "silhouette": "wide low marine body with many short underside tube feet and a crown of soft branching white feeding tentacles",
+      "path": "source_art/monsters/r15_candidates/masters_a/art_candidate_100_pale_moon_sea_cucumber_master.png",
+      "sha256": "5841dc86094151e8fd72eca3f0cc595574ec0ad29dce1569050188aebf8ff317",
+      "dimensions": [
+        632,
+        364
+      ],
+      "bytes": 328531,
+      "source_component_bbox": [
+        1544,
+        278,
+        2152,
+        618
+      ],
+      "source_component_area": 113055,
+      "source_crop_bbox": [
+        1532,
+        266,
+        2164,
+        630
+      ]
+    }
+  ]
+}
