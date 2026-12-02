@@ -1,0 +1,254 @@
+{
+  "schema": "tmb_monster_art_candidate_library_v1",
+  "status": "art_only_candidate_unassigned",
+  "gameplay_registry_changed": false,
+  "spawnable": false,
+  "references": [
+    {
+      "path": "source_art/monsters/references/01_guofeng_character_reference.webp",
+      "sha256": "aafa63ad79f4729a543e2f78ec2bd6591ba5bbedc55c1973bae8920a16f96a41",
+      "use": "supporting_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/02_hac_giac_yeu_vien.webp",
+      "sha256": "4ca051afce7daa8191fdc81d8f9f65fb15270d806fc3fc045204c068afe2b1d0",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/03_huyen_lan_xa.webp",
+      "sha256": "a73314207d944ff79f0142b36702b99dde924325ce81fe11420d97ffca147b7d",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/04_bestiary_concept_sheet.webp",
+      "sha256": "7a0c7c5d1dd9a48b51cbc067bebdbfe7b0d589aa1af9aa14d87f6d5a957a57c4",
+      "use": "supporting_style_reference_only_not_species_copy",
+      "rights": "owner-provided; redistribution rights not established"
+    }
+  ],
+  "species": [
+    {
+      "id": "art_candidate_113_moon_sickle_aye_aye",
+      "name": "Moon-Sickle Aye-Aye",
+      "silhouette": "climbing nocturnal lemur with large rounded ears, narrow face, unusually long middle finger, shaggy coat and thick balancing tail",
+      "path": "source_art/monsters/r17_candidates/masters_a/art_candidate_113_moon_sickle_aye_aye_master.png",
+      "sha256": "61a8d2e54f8e40d583cddca5060ff789702bffba2fde4bbf5c083b4ffdb78815",
+      "dimensions": [
+        455,
+        595
+      ],
+      "bytes": 402067,
+      "source_component_bbox": [
+        20,
+        84,
+        451,
+        655
+      ],
+      "source_component_area": 134441,
+      "source_crop_bbox": [
+        8,
+        72,
+        463,
+        667
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_114_jade_sail_mantis_shrimp",
+      "name": "Jade-Sail Mantis Shrimp",
+      "silhouette": "elongated segmented marine crustacean with broad paddle tail, many small legs and two oversized folded raptorial club arms",
+      "path": "source_art/monsters/r17_candidates/masters_a/art_candidate_114_jade_sail_mantis_shrimp_master.png",
+      "sha256": "d4810ed31685723673f5417bfc845b6c26a5e7c6cd7b33fddf961169cd5c3187",
+      "dimensions": [
+        607,
+        510
+      ],
+      "bytes": 392955,
+      "source_component_bbox": [
+        476,
+        113,
+        1059,
+        599
+      ],
+      "source_component_area": 122250,
+      "source_crop_bbox": [
+        464,
+        101,
+        1071,
+        611
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_115_spear_snout_gharial",
+      "name": "Spear-Snout Gharial",
+      "silhouette": "low elongated crocodilian with extremely long narrow tooth-lined snout, raised eyes, four short legs and armored ridge",
+      "path": "source_art/monsters/r17_candidates/masters_a/art_candidate_115_spear_snout_gharial_master.png",
+      "sha256": "771af074cb39dee20e74140f653c3bd459d926136eb1e179f1fdd7bbf8435bbd",
+      "dimensions": [
+        598,
+        435
+      ],
+      "bytes": 343950,
+      "source_component_bbox": [
+        1096,
+        172,
+        1670,
+        583
+      ],
+      "source_component_area": 110720,
+      "source_crop_bbox": [
+        1084,
+        160,
+        1682,
+        595
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_116_cloud_chime_saola",
+      "name": "Cloud-Chime Saola",
+      "silhouette": "compact forest bovine with two very long parallel slim horns, sloping back, dark coat, pale face stripe and light ankle socks",
+      "path": "source_art/monsters/r17_candidates/masters_a/art_candidate_116_cloud_chime_saola_master.png",
+      "sha256": "c9fb02a0aa9b5f752ae9facb7bf088bf94568c4b91dc896f27e02b6aae818ee8",
+      "dimensions": [
+        469,
+        587
+      ],
+      "bytes": 266706,
+      "source_component_bbox": [
+        1704,
+        68,
+        2149,
+        631
+      ],
+      "source_component_area": 93723,
+      "source_crop_bbox": [
+        1692,
+        56,
+        2161,
+        643
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_117_shadow_rook_harpy_eagle",
+      "name": "Shadow-Rook Harpy Eagle",
+      "silhouette": "powerful upright eagle with hooked beak, folded broad wings, huge curled talons and deep charcoal feathers with bronze edges",
+      "path": "source_art/monsters/r17_candidates/masters_b/art_candidate_117_shadow_rook_harpy_eagle_master.png",
+      "sha256": "88efff67c11913068f55cff9991cd4435de3c1a976a01231403bf9970637b586",
+      "dimensions": [
+        465,
+        693
+      ],
+      "bytes": 496860,
+      "source_component_bbox": [
+        38,
+        17,
+        479,
+        686
+      ],
+      "source_component_area": 178807,
+      "source_crop_bbox": [
+        26,
+        5,
+        491,
+        698
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_118_frost_bell_wolverine",
+      "name": "Frost-Bell Wolverine",
+      "silhouette": "low stocky mustelid with broad shoulders, small ears, muscular short legs, large paws, shaggy coat and thick tail",
+      "path": "source_art/monsters/r17_candidates/masters_b/art_candidate_118_frost_bell_wolverine_master.png",
+      "sha256": "ed992baf1659ab03b42af5c8d063f628aabd093dd32d50efd5ec03f7ed004c85",
+      "dimensions": [
+        590,
+        527
+      ],
+      "bytes": 502163,
+      "source_component_bbox": [
+        513,
+        168,
+        1079,
+        671
+      ],
+      "source_component_area": 188378,
+      "source_crop_bbox": [
+        501,
+        156,
+        1091,
+        683
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_119_vermilion_loop_baku",
+      "name": "Vermilion-Loop Baku",
+      "silhouette": "compact mythic quadruped with flexible elephant-like trunk, curled lion ruff, tiger-striped forelegs and cloven hind hooves",
+      "path": "source_art/monsters/r17_candidates/masters_b/art_candidate_119_vermilion_loop_baku_master.png",
+      "sha256": "f546e4ffc2062307a6aeafcfd9c0191a189259ad2d2f9b23b3542b80bf8ffe72",
+      "dimensions": [
+        613,
+        575
+      ],
+      "bytes": 591196,
+      "source_component_bbox": [
+        1114,
+        111,
+        1703,
+        662
+      ],
+      "source_component_area": 204604,
+      "source_crop_bbox": [
+        1102,
+        99,
+        1715,
+        674
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_120_glass_needle_leafy_seadragon",
+      "name": "Glass-Needle Leafy Seadragon",
+      "silhouette": "slender marine fish with pipe-like snout, curled tail and many delicate leaf-shaped fins along its body",
+      "path": "source_art/monsters/r17_candidates/masters_b/art_candidate_120_glass_needle_leafy_seadragon_master.png",
+      "sha256": "52e8eded60a31d602a91f511bc7940fbf3a7084a9de6bf9d902a57e4639ef46b",
+      "dimensions": [
+        448,
+        695
+      ],
+      "bytes": 375841,
+      "source_component_bbox": [
+        1720,
+        27,
+        2144,
+        698
+      ],
+      "source_component_area": 103390,
+      "source_crop_bbox": [
+        1708,
+        15,
+        2156,
+        710
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    }
+  ],
+  "contact_sheet": "source_art/monsters/r17_candidates/master_contact.png",
+  "contact_sheet_sha256": "207743bbfa57471ec829f7fcd9e85a18453bbeffcede5a0699cb057785778eaf",
+  "game_scale_contact_sheet": "source_art/monsters/r17_candidates/master_contact_128.png",
+  "game_scale_contact_sheet_sha256": "0f1c401d55f31e562f3c9ee93ee947c5d86d4e908a079672bfc55eda74535918"
+}

@@ -1,0 +1,13 @@
+{
+  "schema":"tmb_monster_master_extraction_config_v1",
+  "generator":"OpenAI ImageGen",
+  "style_reference":"Premium Guofeng ink wash; Hac Giac Yeu Vien and Huyen Lan Xa primary refs",
+  "gameplay_registry_changed":false,
+  "core_alpha":72,"alpha_floor":8,"edge_dilation":4,"crop_margin":12,"min_component_pixels":10000,
+  "species":[
+    {"id":"art_candidate_113_moon_sickle_aye_aye","name":"Moon-Sickle Aye-Aye","silhouette":"climbing nocturnal lemur with large rounded ears, narrow face, unusually long middle finger, shaggy coat and thick balancing tail"},
+    {"id":"art_candidate_114_jade_sail_mantis_shrimp","name":"Jade-Sail Mantis Shrimp","silhouette":"elongated segmented marine crustacean with broad paddle tail, many small legs and two oversized folded raptorial club arms"},
+    {"id":"art_candidate_115_spear_snout_gharial","name":"Spear-Snout Gharial","silhouette":"low elongated crocodilian with extremely long narrow tooth-lined snout, raised eyes, four short legs and armored ridge"},
+    {"id":"art_candidate_116_cloud_chime_saola","name":"Cloud-Chime Saola","silhouette":"compact forest bovine with two very long parallel slim horns, sloping back, dark coat, pale face stripe and light ankle socks"}
+  ]
+}

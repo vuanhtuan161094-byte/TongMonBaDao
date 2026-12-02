@@ -1,0 +1,115 @@
+{
+  "schema": "tmb_monster_master_extraction_v1",
+  "status": "art_candidate_unassigned",
+  "source_sheet": "source_art/monsters/r17_candidates/monster_masters_r17a.png",
+  "source_sheet_sha256": "d64cc404198e7f346f973b581ec144458bf8f7bc4f792376570b8e14608dcf00",
+  "config_sha256": "9e376a173942e7b7d66de751c89d33b3b8d2cfc3d9fb838bf7e8bb35fdb8e28f",
+  "extractor": "tools/monster-art/extract_master_sheet.py",
+  "core_alpha": 72,
+  "edge_dilation": 4,
+  "alpha_floor": 8,
+  "reference_rights": "owner-provided references; redistribution rights not established",
+  "gameplay_registry_changed": false,
+  "species": [
+    {
+      "id": "art_candidate_113_moon_sickle_aye_aye",
+      "name": "Moon-Sickle Aye-Aye",
+      "silhouette": "climbing nocturnal lemur with large rounded ears, narrow face, unusually long middle finger, shaggy coat and thick balancing tail",
+      "path": "source_art/monsters/r17_candidates/masters_a/art_candidate_113_moon_sickle_aye_aye_master.png",
+      "sha256": "61a8d2e54f8e40d583cddca5060ff789702bffba2fde4bbf5c083b4ffdb78815",
+      "dimensions": [
+        455,
+        595
+      ],
+      "bytes": 402067,
+      "source_component_bbox": [
+        20,
+        84,
+        451,
+        655
+      ],
+      "source_component_area": 134441,
+      "source_crop_bbox": [
+        8,
+        72,
+        463,
+        667
+      ]
+    },
+    {
+      "id": "art_candidate_114_jade_sail_mantis_shrimp",
+      "name": "Jade-Sail Mantis Shrimp",
+      "silhouette": "elongated segmented marine crustacean with broad paddle tail, many small legs and two oversized folded raptorial club arms",
+      "path": "source_art/monsters/r17_candidates/masters_a/art_candidate_114_jade_sail_mantis_shrimp_master.png",
+      "sha256": "d4810ed31685723673f5417bfc845b6c26a5e7c6cd7b33fddf961169cd5c3187",
+      "dimensions": [
+        607,
+        510
+      ],
+      "bytes": 392955,
+      "source_component_bbox": [
+        476,
+        113,
+        1059,
+        599
+      ],
+      "source_component_area": 122250,
+      "source_crop_bbox": [
+        464,
+        101,
+        1071,
+        611
+      ]
+    },
+    {
+      "id": "art_candidate_115_spear_snout_gharial",
+      "name": "Spear-Snout Gharial",
+      "silhouette": "low elongated crocodilian with extremely long narrow tooth-lined snout, raised eyes, four short legs and armored ridge",
+      "path": "source_art/monsters/r17_candidates/masters_a/art_candidate_115_spear_snout_gharial_master.png",
+      "sha256": "771af074cb39dee20e74140f653c3bd459d926136eb1e179f1fdd7bbf8435bbd",
+      "dimensions": [
+        598,
+        435
+      ],
+      "bytes": 343950,
+      "source_component_bbox": [
+        1096,
+        172,
+        1670,
+        583
+      ],
+      "source_component_area": 110720,
+      "source_crop_bbox": [
+        1084,
+        160,
+        1682,
+        595
+      ]
+    },
+    {
+      "id": "art_candidate_116_cloud_chime_saola",
+      "name": "Cloud-Chime Saola",
+      "silhouette": "compact forest bovine with two very long parallel slim horns, sloping back, dark coat, pale face stripe and light ankle socks",
+      "path": "source_art/monsters/r17_candidates/masters_a/art_candidate_116_cloud_chime_saola_master.png",
+      "sha256": "c9fb02a0aa9b5f752ae9facb7bf088bf94568c4b91dc896f27e02b6aae818ee8",
+      "dimensions": [
+        469,
+        587
+      ],
+      "bytes": 266706,
+      "source_component_bbox": [
+        1704,
+        68,
+        2149,
+        631
+      ],
+      "source_component_area": 93723,
+      "source_crop_bbox": [
+        1692,
+        56,
+        2161,
+        643
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "schema": "tmb_monster_master_extraction_v1",
+  "status": "art_candidate_unassigned",
+  "source_sheet": "source_art/monsters/r17_candidates/monster_masters_r17b.png",
+  "source_sheet_sha256": "7b6b913f067b81977ecafe2468c984449e90040d0bcb0077dfa78f01512e3479",
+  "config_sha256": "2657937bf0c4069a2b2828e190911cdb6d70e9528d785e0816d9b9f04168546d",
+  "extractor": "tools/monster-art/extract_master_sheet.py",
+  "core_alpha": 72,
+  "edge_dilation": 4,
+  "alpha_floor": 8,
+  "reference_rights": "owner-provided references; redistribution rights not established",
+  "gameplay_registry_changed": false,
+  "species": [
+    {
+      "id": "art_candidate_117_shadow_rook_harpy_eagle",
+      "name": "Shadow-Rook Harpy Eagle",
+      "silhouette": "powerful upright eagle with hooked beak, folded broad wings, huge curled talons and deep charcoal feathers with bronze edges",
+      "path": "source_art/monsters/r17_candidates/masters_b/art_candidate_117_shadow_rook_harpy_eagle_master.png",
+      "sha256": "88efff67c11913068f55cff9991cd4435de3c1a976a01231403bf9970637b586",
+      "dimensions": [
+        465,
+        693
+      ],
+      "bytes": 496860,
+      "source_component_bbox": [
+        38,
+        17,
+        479,
+        686
+      ],
+      "source_component_area": 178807,
+      "source_crop_bbox": [
+        26,
+        5,
+        491,
+        698
+      ]
+    },
+    {
+      "id": "art_candidate_118_frost_bell_wolverine",
+      "name": "Frost-Bell Wolverine",
+      "silhouette": "low stocky mustelid with broad shoulders, small ears, muscular short legs, large paws, shaggy coat and thick tail",
+      "path": "source_art/monsters/r17_candidates/masters_b/art_candidate_118_frost_bell_wolverine_master.png",
+      "sha256": "ed992baf1659ab03b42af5c8d063f628aabd093dd32d50efd5ec03f7ed004c85",
+      "dimensions": [
+        590,
+        527
+      ],
+      "bytes": 502163,
+      "source_component_bbox": [
+        513,
+        168,
+        1079,
+        671
+      ],
+      "source_component_area": 188378,
+      "source_crop_bbox": [
+        501,
+        156,
+        1091,
+        683
+      ]
+    },
+    {
+      "id": "art_candidate_119_vermilion_loop_baku",
+      "name": "Vermilion-Loop Baku",
+      "silhouette": "compact mythic quadruped with flexible elephant-like trunk, curled lion ruff, tiger-striped forelegs and cloven hind hooves",
+      "path": "source_art/monsters/r17_candidates/masters_b/art_candidate_119_vermilion_loop_baku_master.png",
+      "sha256": "f546e4ffc2062307a6aeafcfd9c0191a189259ad2d2f9b23b3542b80bf8ffe72",
+      "dimensions": [
+        613,
+        575
+      ],
+      "bytes": 591196,
+      "source_component_bbox": [
+        1114,
+        111,
+        1703,
+        662
+      ],
+      "source_component_area": 204604,
+      "source_crop_bbox": [
+        1102,
+        99,
+        1715,
+        674
+      ]
+    },
+    {
+      "id": "art_candidate_120_glass_needle_leafy_seadragon",
+      "name": "Glass-Needle Leafy Seadragon",
+      "silhouette": "slender marine fish with pipe-like snout, curled tail and many delicate leaf-shaped fins along its body",
+      "path": "source_art/monsters/r17_candidates/masters_b/art_candidate_120_glass_needle_leafy_seadragon_master.png",
+      "sha256": "52e8eded60a31d602a91f511bc7940fbf3a7084a9de6bf9d902a57e4639ef46b",
+      "dimensions": [
+        448,
+        695
+      ],
+      "bytes": 375841,
+      "source_component_bbox": [
+        1720,
+        27,
+        2144,
+        698
+      ],
+      "source_component_area": 103390,
+      "source_crop_bbox": [
+        1708,
+        15,
+        2156,
+        710
+      ]
+    }
+  ]
+}
