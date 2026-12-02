@@ -1,0 +1,2486 @@
+{
+  "schema": "tmb_monster_runtime_atlas_v1",
+  "status": "candidate_qa_pending",
+  "owner_approval": "pending",
+  "art_self_review": "candidate_reviewed_at_1x",
+  "generator": "OpenAI ImageGen",
+  "generator_model_version": "not_provided",
+  "generation_record": "source_art/monsters/r2_catalogue/generation_record.json",
+  "source_rights": "generated_candidate; owner-provided reference redistribution rights unknown",
+  "cache_key": "c48a5492cbbfcdb617206fd72c669ef8ab7eeadce70efdb968530efff604a519",
+  "source_sheet": "source_art/monsters/r2_catalogue/animation_sheet_r2.png",
+  "source_sheet_sha256": "2ef53ddfd5d8d7384222ed975bb4a5ea268944d2dcb5a350f37a0a348a091ea9",
+  "texture": "res://assets/monster_art/r2_catalogue/atlas-000.webp",
+  "texture_sha256": "cfc5084266d1a5244e2f3611217a7c22cd2c97f5aeac7d3c0c33458e14a600ff",
+  "texture_size": [
+    2048,
+    2048
+  ],
+  "atlas_padding": 2,
+  "cell_size": [
+    100,
+    100
+  ],
+  "foot_pivot": [
+    50,
+    98
+  ],
+  "directions_authored": [
+    "se",
+    "ne"
+  ],
+  "mirrored_playback": "horizontal_when_facing_left",
+  "contact_sheet": "source_art/monsters/r2_catalogue/contact_sheet.png",
+  "species": [
+    {
+      "id": "nham_giap_thu",
+      "name": "Nham Giáp Thú",
+      "tier": "elite",
+      "element": "earth",
+      "display_scale": 0.56,
+      "cast_reuse_action": "attack",
+      "integration_status": "active_route",
+      "existing_route": "thanh_truc_lam:elite",
+      "master_path": "source_art/monsters/r2_catalogue/masters/nham_giap_thu_master.png",
+      "master_sha256": "352e7552ce535a02661fb6e5862a82d55db4c99f7aab35e9388c4e79fa363b9a",
+      "asset_state": "candidate",
+      "source_max_bbox": [
+        99,
+        100
+      ],
+      "cel_fit_scale": 0.9,
+      "action_frame_counts": {
+        "idle": 4,
+        "run": 4,
+        "attack": 4,
+        "hit": 2,
+        "die": 4
+      },
+      "directions": {
+        "se": {
+          "idle": {
+            "fps": 6,
+            "loop": true,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  210,
+                  1458,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/idle/00.png",
+                "source_sha256": "b10dea9b3602f61c70683a9c05cb740be2077bc31567d2baac66d93a796c3537"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  210,
+                  1562,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/idle/01.png",
+                "source_sha256": "3dce008e25ba732147ab33b15078742b4231477b5e55cbe8780f71176e8a52e1"
+              },
+              {
+                "frame": 2,
+                "rect": [
+                  210,
+                  1666,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/idle/02.png",
+                "source_sha256": "a8496f58ddabd78f5827f6d8de5383997d6cefe80e9089ee44c15a8cc7a162b5"
+              },
+              {
+                "frame": 3,
+                "rect": [
+                  210,
+                  1770,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/idle/03.png",
+                "source_sha256": "e822b4355d75ee30c655cb3c43e8dc8b6df43726dd1e91a0181b134b4c47cbca"
+              }
+            ]
+          },
+          "run": {
+            "fps": 8,
+            "loop": true,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  210,
+                  1874,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/run/00.png",
+                "source_sha256": "74a74e3b5b7b4e0546178f15e98a6bdeebbf403c5c05bbd6c6c20ef63d64acbf"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  314,
+                  314,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/run/01.png",
+                "source_sha256": "e08c5290d6bc140e342191b9f0f0df9a6fdd94076ec8bc289545b18b8cf19e90"
+              },
+              {
+                "frame": 2,
+                "rect": [
+                  418,
+                  314,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/run/02.png",
+                "source_sha256": "0ae737015df68e3ecd54c932e8c401594bfe4928641f707dc94a6b01741666f0"
+              },
+              {
+                "frame": 3,
+                "rect": [
+                  522,
+                  314,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/run/03.png",
+                "source_sha256": "4fddd7ffee559449b4a50468ec7245c2496e8f3dd629148f63aa052313682e05"
+              }
+            ]
+          },
+          "attack": {
+            "fps": 8,
+            "loop": false,
+            "contact_frame": 2,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  210,
+                  418,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/attack/00.png",
+                "source_sha256": "53f5ff3cccd09d39f4719d48206054237596cd65f28d32e03259685786d7d8c9"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  210,
+                  522,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/attack/01.png",
+                "source_sha256": "f7bfb23e9c92085c9991d1f158571dcb6dfc6641f1d5acb5ae41fff04e431a1a"
+              },
+              {
+                "frame": 2,
+                "rect": [
+                  210,
+                  626,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/attack/02.png",
+                "source_sha256": "29dcad5a4584dce523d7955780ef27252ff332384812359df187da2c671ceba3"
+              },
+              {
+                "frame": 3,
+                "rect": [
+                  210,
+                  730,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/attack/03.png",
+                "source_sha256": "a14e3133a6484124e84ba9ac2614593f69de74f38ce13c56a31d0784273f60b9"
+              }
+            ]
+          },
+          "hit": {
+            "fps": 8,
+            "loop": false,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  210,
+                  1250,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/hit/00.png",
+                "source_sha256": "21731fab19d5033938a7a3f7e18252eab76a9663695844713b4456f6130ce4ce"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  210,
+                  1354,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/hit/01.png",
+                "source_sha256": "5012bfea5a340f1f0876aa5ecb0ff61486dfce6dd1bde2a6330fd495ed9f387a"
+              }
+            ]
+          },
+          "die": {
+            "fps": 8,
+            "loop": false,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  210,
+                  834,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/die/00.png",
+                "source_sha256": "c844b18135bb66d6ac5e6094a7ab4b3ba4fa944e2626ae3d009ee17659e99c6a"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  210,
+                  938,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/die/01.png",
+                "source_sha256": "9d66f7ce7f21766850f3a18669cc3d695bf81f8a975d9cde3ca20521a31ccd95"
+              },
+              {
+                "frame": 2,
+                "rect": [
+                  210,
+                  1042,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/die/02.png",
+                "source_sha256": "958b35f94e028e4fc4da880d8453432f29d8744b0ff5d521d649cc613082848b"
+              },
+              {
+                "frame": 3,
+                "rect": [
+                  210,
+                  1146,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/die/03.png",
+                "source_sha256": "b17293065a3dcc0250dd3ff4604ff2158950ee6192d0f334d87e343e4ddf9d4a"
+              }
+            ]
+          }
+        },
+        "ne": {
+          "idle": {
+            "fps": 6,
+            "loop": true,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  1250,
+                  210,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/idle/00.png",
+                "source_sha256": "a0b840f7af3cff811f94684050498b04be96c88bad054d2d4dec485f796b0ff2"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  1354,
+                  210,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/idle/01.png",
+                "source_sha256": "36194fb4f45b7562d0d1548f77110083ae97112b1ef572163f08f98466c7b375"
+              },
+              {
+                "frame": 2,
+                "rect": [
+                  1458,
+                  210,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/idle/02.png",
+                "source_sha256": "01ff7d51b9f8e205337fd5c25541164178d173efb27af5b477f1c4e7a238ca63"
+              },
+              {
+                "frame": 3,
+                "rect": [
+                  1562,
+                  210,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/idle/03.png",
+                "source_sha256": "9c4f2c8c8141426ef82fdebbc9c80b71f9db22dfd6a2e62ed5685fa3f8160be1"
+              }
+            ]
+          },
+          "run": {
+            "fps": 8,
+            "loop": true,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  1666,
+                  210,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/run/00.png",
+                "source_sha256": "ad1c49a532cae24148158b928b20ee80dd36c965a5da76c21c98a42f86dab03c"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  1770,
+                  210,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/run/01.png",
+                "source_sha256": "fd3ace12f44ff825e7b0fa5bb398c0599a15c64bbe2d0b00daa7fb0042e85c16"
+              },
+              {
+                "frame": 2,
+                "rect": [
+                  1874,
+                  210,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/run/02.png",
+                "source_sha256": "4540e6417ed101583a316d9385f044b66eae29568f726d4250251d87cdc41c85"
+              },
+              {
+                "frame": 3,
+                "rect": [
+                  210,
+                  314,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/run/03.png",
+                "source_sha256": "3843f91f27ae7cf1f9e356c3a6fa3688ef9c37b560e7b224bca0a8bfe2edef8e"
+              }
+            ]
+          },
+          "attack": {
+            "fps": 8,
+            "loop": false,
+            "contact_frame": 2,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  210,
+                  210,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/attack/00.png",
+                "source_sha256": "93336ec7ad3744bb4e45eaa8d36f0cf921a9fac8a681ee4ae1d007e94747a662"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  314,
+                  210,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/attack/01.png",
+                "source_sha256": "546614af762e3d9c6ceeb0b4ebe5f3bddf631296a75a7a7116ff98ac1b5cb625"
+              },
+              {
+                "frame": 2,
+                "rect": [
+                  418,
+                  210,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/attack/02.png",
+                "source_sha256": "90906873bdca254235cab1ebd539da59c1f9a3134b5b13b24b9303a4e446df2e"
+              },
+              {
+                "frame": 3,
+                "rect": [
+                  522,
+                  210,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/attack/03.png",
+                "source_sha256": "ce1ac0e82c3595dee9392b20e29eb5dc4f97fbf179d0147420ac7aac758db927"
+              }
+            ]
+          },
+          "hit": {
+            "fps": 8,
+            "loop": false,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  1042,
+                  210,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/hit/00.png",
+                "source_sha256": "3b4b212dc0831564635363cb400ecd511db1b72b2591303c6038f7167ac5e9a2"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  1146,
+                  210,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/hit/01.png",
+                "source_sha256": "2e2738757e5fe50c89f422b10ed406cba0a88ee9431648e0222c3e600279fd54"
+              }
+            ]
+          },
+          "die": {
+            "fps": 8,
+            "loop": false,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  626,
+                  210,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/die/00.png",
+                "source_sha256": "db5fea8d075aabcbd1864ad3ba5d3009b76f9656efae227646474af27f967e44"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  730,
+                  210,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/die/01.png",
+                "source_sha256": "cf33a54a773003a6c0b48d3dd3a0a4b3ea06218b050057b62c6f1a4d90607f3e"
+              },
+              {
+                "frame": 2,
+                "rect": [
+                  834,
+                  210,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/die/02.png",
+                "source_sha256": "f30ed3611ba144895ef9d417cfcb10e63c21f32e84863c72ef80da10dcefc0f7"
+              },
+              {
+                "frame": 3,
+                "rect": [
+                  938,
+                  210,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/die/03.png",
+                "source_sha256": "e04d962f8406ec3dcc62fcc8070fec300350fa1e35d7869a35e1d5ce94e029e9"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "u_hon",
+      "name": "U Hồn",
+      "tier": "normal",
+      "element": "nether",
+      "display_scale": 0.4,
+      "cast_reuse_action": "attack",
+      "integration_status": "catalogue_only_no_active_spawn",
+      "existing_route": "none in HuntingMapV2.REGION_CONTENT",
+      "master_path": "source_art/monsters/r2_catalogue/masters/u_hon_master.png",
+      "master_sha256": "630f245c2ead94acbd72e4d1b49a6641090c5b2c5008fb9feb5d32ce040a3f1f",
+      "asset_state": "candidate",
+      "source_max_bbox": [
+        99,
+        100
+      ],
+      "cel_fit_scale": 0.9,
+      "action_frame_counts": {
+        "idle": 3,
+        "run": 4,
+        "attack": 4,
+        "hit": 1,
+        "die": 3
+      },
+      "directions": {
+        "se": {
+          "idle": {
+            "fps": 6,
+            "loop": true,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  314,
+                  1458,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/u_hon/se/idle/00.png",
+                "source_sha256": "852d5d327d713fd5b84ecc7f4283cbf81cd6efc80562a1ef7ed7e171b7683905"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  314,
+                  1562,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/u_hon/se/idle/01.png",
+                "source_sha256": "0d721b4c230269c88a9d6351fcbf81ffdeb766f825a69ec00f490876752146cc"
+              },
+              {
+                "frame": 2,
+                "rect": [
+                  314,
+                  1666,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/u_hon/se/idle/02.png",
+                "source_sha256": "a28fd3f7d09a8f3d737c55f58ee226898b5b885cf5ce94996a9747e9844ba300"
+              }
+            ]
+          },
+          "run": {
+            "fps": 8,
+            "loop": true,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  314,
+                  1770,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/u_hon/se/run/00.png",
+                "source_sha256": "b142bb2ac6b4234755894c674e82854bcbcf034321d2f39ec54ab062ccee49b3"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  314,
+                  1874,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/u_hon/se/run/01.png",
+                "source_sha256": "1701087f41b88bdc63d54efc78159bc528208462fd05af319e4e8fc536ac8b7f"
+              },
+              {
+                "frame": 2,
+                "rect": [
+                  418,
+                  418,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/u_hon/se/run/02.png",
+                "source_sha256": "9062a9dd527aca2ddfc5baea1912e50a1d35179b7aaa6cf931eea6f9bf623836"
+              },
+              {
+                "frame": 3,
+                "rect": [
+                  522,
+                  418,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/u_hon/se/run/03.png",
+                "source_sha256": "ae4c672e6a65d035a4c61b94962d0cea0fa7a1473fb9682d64fb0a5b60a5dbfb"
+              }
+            ]
+          },
+          "attack": {
+            "fps": 8,
+            "loop": false,
+            "contact_frame": 2,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  314,
+                  626,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/u_hon/se/attack/00.png",
+                "source_sha256": "5426fa1e9893b61e2a414137fafa75fadf8825e5c62e3840b898613ba854465d"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  314,
+                  730,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/u_hon/se/attack/01.png",
+                "source_sha256": "94ba0305a7ec60ba41727f32965f3e6f1c8c0a5befe6b5cf73ce5cb2f0f058ab"
+              },
+              {
+                "frame": 2,
+                "rect": [
+                  314,
+                  834,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/u_hon/se/attack/02.png",
+                "source_sha256": "0401a262df78b9b0a88726d7c11e1d05478e188d832c769b0129a8163a918aa3"
+              },
+              {
+                "frame": 3,
+                "rect": [
+                  314,
+                  938,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/u_hon/se/attack/03.png",
+                "source_sha256": "b7a4726512b922c9040f9531d5460a752ce267528c48e54dd04a1c9dd0f3397e"
+              }
+            ]
+          },
+          "hit": {
+            "fps": 8,
+            "loop": false,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  314,
+                  1354,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/u_hon/se/hit/00.png",
+                "source_sha256": "38b8d1ebc7edb5e1e9fe2fd88a8ac0cd5bd3f0587f0e22192624a6ce72d212f3"
+              }
+            ]
+          },
+          "die": {
+            "fps": 8,
+            "loop": false,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  314,
+                  1042,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/u_hon/se/die/00.png",
+                "source_sha256": "a45ea33d1a04866fdedf7cd7ce1002f7a5888b5072470cfddf6c0a2e24b89e02"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  314,
+                  1146,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/u_hon/se/die/01.png",
+                "source_sha256": "7d663132988d9af36eb91470ef8a1fea8df87ad556c548d70389a7e05e29ea30"
+              },
+              {
+                "frame": 2,
+                "rect": [
+                  314,
+                  1250,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/u_hon/se/die/02.png",
+                "source_sha256": "ef0b17fc6e86df4e931d72263652d6ccc7aeeed99cf5315950ee16515e2950e9"
+              }
+            ]
+          }
+        },
+        "ne": {
+          "idle": {
+            "fps": 6,
+            "loop": true,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  1458,
+                  314,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/u_hon/ne/idle/00.png",
+                "source_sha256": "c9d906410c3399faf7a4eb880fc6ffce49a52fdb129228bb71aaed308c8081c5"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  1562,
+                  314,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/u_hon/ne/idle/01.png",
+                "source_sha256": "2b35acf570ae9b50083c9bc559a98d5fbda9745f1cdffe47a2d4852ead0d2faa"
+              },
+              {
+                "frame": 2,
+                "rect": [
+                  1666,
+                  314,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/u_hon/ne/idle/02.png",
+                "source_sha256": "86daab2a3707d2a581dd52573734859f62016058c393a817f1f007b93499ebf3"
+              }
+            ]
+          },
+          "run": {
+            "fps": 8,
+            "loop": true,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  1770,
+                  314,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/u_hon/ne/run/00.png",
+                "source_sha256": "9beb17f95010d32a2f89d81841a7bcc4361c7c3236362f2eeba663ddfe81e2b1"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  1874,
+                  314,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/u_hon/ne/run/01.png",
+                "source_sha256": "5f601c6a4c628b616d3b2a618ecdce8abbfbdc4a0fce524c97b446d162b0d474"
+              },
+              {
+                "frame": 2,
+                "rect": [
+                  314,
+                  418,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/u_hon/ne/run/02.png",
+                "source_sha256": "445c3fcee3bf529f5325f29776ae62c0c3eeb4b1b7234cd31d6b4b6520a6f7fa"
+              },
+              {
+                "frame": 3,
+                "rect": [
+                  314,
+                  522,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/u_hon/ne/run/03.png",
+                "source_sha256": "f0e36842b4746474bc666f3fcc2a40f6c4c8f44ada09c7f0e7d35bfd160bc4da"
+              }
+            ]
+          },
+          "attack": {
+            "fps": 8,
+            "loop": false,
+            "contact_frame": 2,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  626,
+                  314,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/u_hon/ne/attack/00.png",
+                "source_sha256": "3a772a56cd2cf73de5ff0cf9dd7292813ba1ea9bd6e401df66d9119772a5678e"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  730,
+                  314,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/u_hon/ne/attack/01.png",
+                "source_sha256": "ab2ba8c78f8b73479c44f9c061caa69f32e84fa28b4cf1a9731bf380c90922f3"
+              },
+              {
+                "frame": 2,
+                "rect": [
+                  834,
+                  314,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/u_hon/ne/attack/02.png",
+                "source_sha256": "ffc6968c6f7081a845c621f40f9612c4a905f0765ad13bd9711f49ce960b0086"
+              },
+              {
+                "frame": 3,
+                "rect": [
+                  938,
+                  314,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/u_hon/ne/attack/03.png",
+                "source_sha256": "0c8fadc608c8054984f860d1a8bcc189b873e7c697a4ec0722e9f72ae1f63f41"
+              }
+            ]
+          },
+          "hit": {
+            "fps": 8,
+            "loop": false,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  1354,
+                  314,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/u_hon/ne/hit/00.png",
+                "source_sha256": "6cfb9419296d0bc131fb2c98737aaf06146d75e6eccb1b5d5eace424805abcb6"
+              }
+            ]
+          },
+          "die": {
+            "fps": 8,
+            "loop": false,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  1042,
+                  314,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/u_hon/ne/die/00.png",
+                "source_sha256": "1b848182b379b8ac3de575415be5d15586690bffbc15f89492a513908d2b432f"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  1146,
+                  314,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/u_hon/ne/die/01.png",
+                "source_sha256": "071fafc8484ce10b2c9cad745ad6a8944e21d57bc4000025f4a89f2b6a9f5865"
+              },
+              {
+                "frame": 2,
+                "rect": [
+                  1250,
+                  314,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/u_hon/ne/die/02.png",
+                "source_sha256": "633d254c135387304b03d86183690bedc4167cbc36dadfa2a2093e1e99490a64"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "huyet_lang_dau_dan",
+      "name": "Huyết Lang Đầu Đàn",
+      "tier": "elite",
+      "element": "fire",
+      "display_scale": 0.54,
+      "cast_reuse_action": "attack",
+      "integration_status": "active_route",
+      "existing_route": "bach_thach_khe:elite; hac_phong_coc:elite",
+      "master_path": "source_art/monsters/r2_catalogue/masters/huyet_lang_dau_dan_master.png",
+      "master_sha256": "c3da37686ab38a3abc254e0359d55ddb75b5f18613c98d2f96cf65f5b1e978ee",
+      "asset_state": "candidate",
+      "source_max_bbox": [
+        99,
+        100
+      ],
+      "cel_fit_scale": 0.9,
+      "action_frame_counts": {
+        "idle": 4,
+        "run": 4,
+        "attack": 4,
+        "hit": 2,
+        "die": 4
+      },
+      "directions": {
+        "se": {
+          "idle": {
+            "fps": 6,
+            "loop": true,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  106,
+                  1146,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/idle/00.png",
+                "source_sha256": "ad522154fa7c26b325e39e8f265e2f93de54ff55104454f34d06972d22020d5d"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  106,
+                  1250,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/idle/01.png",
+                "source_sha256": "8f8f7a042bb55f628de20b64ee4ef0313fd5e1e2de1afe46a60859aaa487099d"
+              },
+              {
+                "frame": 2,
+                "rect": [
+                  106,
+                  1354,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/idle/02.png",
+                "source_sha256": "bd8068207c1dad69309db186a526a83126ae484ee925f03ddfae1baa2e1673eb"
+              },
+              {
+                "frame": 3,
+                "rect": [
+                  106,
+                  1458,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/idle/03.png",
+                "source_sha256": "701ddc9cb5d28cea8743c6a4de6580033f919399a914fbca0fbc1755796417ee"
+              }
+            ]
+          },
+          "run": {
+            "fps": 8,
+            "loop": true,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  106,
+                  1562,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/run/00.png",
+                "source_sha256": "b1937ec89d10d100b45e7ea6bf513504e6aca9e1d32799c3e9f5c3f950692c39"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  106,
+                  1666,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/run/01.png",
+                "source_sha256": "1d9f8e813cd516cdd7eba65c58dc4b4acf8166860ae217e025d6486e618fc76b"
+              },
+              {
+                "frame": 2,
+                "rect": [
+                  106,
+                  1770,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/run/02.png",
+                "source_sha256": "b340659f8a31280b6904b5afd9785dd320d2a92a75125e3222fa49054b10acde"
+              },
+              {
+                "frame": 3,
+                "rect": [
+                  106,
+                  1874,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/run/03.png",
+                "source_sha256": "b458bb9aa9eab6a2c0c4c16dffed5cb250c84367f10cabd60cfabd0d0e2f91a4"
+              }
+            ]
+          },
+          "attack": {
+            "fps": 8,
+            "loop": false,
+            "contact_frame": 2,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  1874,
+                  106,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/attack/00.png",
+                "source_sha256": "b4e6e41be265168d59d5b12ced1f13c8171fb51679567f7c0f9f7e490eaaad48"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  106,
+                  210,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/attack/01.png",
+                "source_sha256": "00209a62014358849d2e53819704c8128030b3f92b1ad2246823c5a554f6f62d"
+              },
+              {
+                "frame": 2,
+                "rect": [
+                  106,
+                  314,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/attack/02.png",
+                "source_sha256": "6252f81c6a27f867058c5df0c800bad172dcca188b435c88e3d0cc9dc3a31a6f"
+              },
+              {
+                "frame": 3,
+                "rect": [
+                  106,
+                  418,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/attack/03.png",
+                "source_sha256": "31c092900b9fded854d9eaa209b42db9d63a61f6b4a1350e899b03a8dd3cea31"
+              }
+            ]
+          },
+          "hit": {
+            "fps": 8,
+            "loop": false,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  106,
+                  938,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/hit/00.png",
+                "source_sha256": "1a0eb307d6e846e44a91e9845203cb4e65133b88759c2ee3a47d505b6ec0d63d"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  106,
+                  1042,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/hit/01.png",
+                "source_sha256": "2d740e38a271cc4c9b3a2fde6d56cb7b32b4257b309fea4d915693f1452781de"
+              }
+            ]
+          },
+          "die": {
+            "fps": 8,
+            "loop": false,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  106,
+                  522,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/die/00.png",
+                "source_sha256": "7f9aa54b9855b7842a76d548afb4c5f47e22bf57fb560ca87b9e0840c3980045"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  106,
+                  626,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/die/01.png",
+                "source_sha256": "d30dd0e18d3da53a707e099cbc46d9e3a5ad51f88e7281fcd759606a394820a9"
+              },
+              {
+                "frame": 2,
+                "rect": [
+                  106,
+                  730,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/die/02.png",
+                "source_sha256": "138a8636aea585627121d136f0bc2a09ad4fa5f50a28ceb6a843ce72ba8c79cf"
+              },
+              {
+                "frame": 3,
+                "rect": [
+                  106,
+                  834,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/die/03.png",
+                "source_sha256": "ed7beea18112549d89aa2ee277124b6550c2be499194e6452174ec179ce6b775"
+              }
+            ]
+          }
+        },
+        "ne": {
+          "idle": {
+            "fps": 6,
+            "loop": true,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  1042,
+                  106,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/idle/00.png",
+                "source_sha256": "fe911f105c6b67b43892ff7e469b9713975f19c80fca67666166b84c278a147b"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  1146,
+                  106,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/idle/01.png",
+                "source_sha256": "f807ebbb1d60d3b4f796b686f5e5555a387f09df776f6c58bc2c41abe1059ea1"
+              },
+              {
+                "frame": 2,
+                "rect": [
+                  1250,
+                  106,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/idle/02.png",
+                "source_sha256": "f389f14b692ca760ac6b3571ecf0766a273ed76b6eee68bf688b3d011739c80d"
+              },
+              {
+                "frame": 3,
+                "rect": [
+                  1354,
+                  106,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/idle/03.png",
+                "source_sha256": "15b2a8b276fcf234a3d98fb6c2ec666f14060e16691f43b3e74ace299a2194cf"
+              }
+            ]
+          },
+          "run": {
+            "fps": 8,
+            "loop": true,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  1458,
+                  106,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/run/00.png",
+                "source_sha256": "4567acd34e97ef682c901ec7eab919803239e8978bfa68fce09d3d54e3855459"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  1562,
+                  106,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/run/01.png",
+                "source_sha256": "13873442d31859b3ac04f8d5c2cbe0f72ddb06e4f567f472b1f4c7f964737fbf"
+              },
+              {
+                "frame": 2,
+                "rect": [
+                  1666,
+                  106,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/run/02.png",
+                "source_sha256": "9631888067ee5559cacaa1703b24c8385e2342eea582892868ed6251c033e849"
+              },
+              {
+                "frame": 3,
+                "rect": [
+                  1770,
+                  106,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/run/03.png",
+                "source_sha256": "6a054f67af074ca9fc0573fc55e2ffff60b5d499127e2ecc6c7518d34239c997"
+              }
+            ]
+          },
+          "attack": {
+            "fps": 8,
+            "loop": false,
+            "contact_frame": 2,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  2,
+                  1874,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/attack/00.png",
+                "source_sha256": "3010fc9e5db6630e646d5f2b02d10cf33e44a28453fbe5556caa82a2fdf679c0"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  106,
+                  106,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/attack/01.png",
+                "source_sha256": "7671b802935dceb759d39bad8eac4f1912db68ab178f63e54be47bba47c4a85d"
+              },
+              {
+                "frame": 2,
+                "rect": [
+                  210,
+                  106,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/attack/02.png",
+                "source_sha256": "4b1b42d24b450b13c2bcc72d05610608017d964f45db438d04723f7597754627"
+              },
+              {
+                "frame": 3,
+                "rect": [
+                  314,
+                  106,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/attack/03.png",
+                "source_sha256": "2109efe073977d0de6cae20621676ae301860a4095d8bb2a7ed122f34d2365bd"
+              }
+            ]
+          },
+          "hit": {
+            "fps": 8,
+            "loop": false,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  834,
+                  106,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/hit/00.png",
+                "source_sha256": "e7b356f9d3bf0d4921622eeb36f7a3c207fd6dd7d726e434a771d13714c4b9a8"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  938,
+                  106,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/hit/01.png",
+                "source_sha256": "734907a06b4e85ee973684dd1b984e9bbb541959149734bc121ec5c845f6ab42"
+              }
+            ]
+          },
+          "die": {
+            "fps": 8,
+            "loop": false,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  418,
+                  106,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/die/00.png",
+                "source_sha256": "a5a45995f697fade33d63eb0476c8207c6cec8a80e411b97bd1ee6e0e69dac0c"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  522,
+                  106,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/die/01.png",
+                "source_sha256": "d22f71c30e9ecb3c9f45c76753863020a5c866840e7d48f26468a535ee48591b"
+              },
+              {
+                "frame": 2,
+                "rect": [
+                  626,
+                  106,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/die/02.png",
+                "source_sha256": "867bcaf00a1005729e25d2a4227061505dc3391024c6bd2ace9d4d92e36180a6"
+              },
+              {
+                "frame": 3,
+                "rect": [
+                  730,
+                  106,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/die/03.png",
+                "source_sha256": "d7c66d7aac4edcacdbe84a1591211afaa34c0e213a4e6fc1ecde00600f32f919"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "hac_lang_vuong",
+      "name": "Hắc Lang Vương",
+      "tier": "boss",
+      "element": "nether",
+      "display_scale": 0.68,
+      "cast_reuse_action": "attack",
+      "integration_status": "active_route",
+      "existing_route": "boss in all current HuntingMapV2 regions",
+      "master_path": "source_art/monsters/r2_catalogue/masters/hac_lang_vuong_master.png",
+      "master_sha256": "4731b774d2ab14bd7600eb5c195eab31141939dfff9ecd8f560f7cfd104ae6c6",
+      "asset_state": "candidate",
+      "source_max_bbox": [
+        99,
+        100
+      ],
+      "cel_fit_scale": 0.9,
+      "action_frame_counts": {
+        "idle": 4,
+        "run": 4,
+        "attack": 4,
+        "hit": 2,
+        "die": 4
+      },
+      "directions": {
+        "se": {
+          "idle": {
+            "fps": 6,
+            "loop": true,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  2,
+                  1042,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/idle/00.png",
+                "source_sha256": "01f331be1cbed1ba1371aee4c49217fb1dfdc2161a0d93d84633a4caba61fc3a"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  2,
+                  1146,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/idle/01.png",
+                "source_sha256": "5429390582e0dc2c9da7ca8c1ba2029243d1bc16cda1673c8c983680b97d1c87"
+              },
+              {
+                "frame": 2,
+                "rect": [
+                  2,
+                  1250,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/idle/02.png",
+                "source_sha256": "2246bdb7b50fb02fd6627c8805e1df9881623ce5db9c8fac69d1ddfd4e13636c"
+              },
+              {
+                "frame": 3,
+                "rect": [
+                  2,
+                  1354,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/idle/03.png",
+                "source_sha256": "9beb55d380d068d7934908fdb5859941cc5cb90c3b8ccc9c1dec02f79998cf92"
+              }
+            ]
+          },
+          "run": {
+            "fps": 8,
+            "loop": true,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  2,
+                  1458,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/run/00.png",
+                "source_sha256": "6de23f4e660b1b334a00794a519f8acda3626606f6c1d8ca84643017ee6285eb"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  2,
+                  1562,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/run/01.png",
+                "source_sha256": "ae6e76f1d267095d8e17d5a0abe09aa5c329c4f9db034a344d8e5f1e59fc35e4"
+              },
+              {
+                "frame": 2,
+                "rect": [
+                  2,
+                  1666,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/run/02.png",
+                "source_sha256": "942c7120ceb76961c007def7b58c61cad87e227c707a0d1503679f62fd226b14"
+              },
+              {
+                "frame": 3,
+                "rect": [
+                  2,
+                  1770,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/run/03.png",
+                "source_sha256": "90840e395e27cd83ea5c817437e773f42fe0256689ba9ec9213445a8914a1d25"
+              }
+            ]
+          },
+          "attack": {
+            "fps": 8,
+            "loop": false,
+            "contact_frame": 2,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  1874,
+                  2,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/attack/00.png",
+                "source_sha256": "c533fb97543cfb6e8f771ea2d49b5caa240b5f77217c07ff42b872a641a430c6"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  2,
+                  106,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/attack/01.png",
+                "source_sha256": "053a69ff4395647303b1ea7940ac55415b4a91001e25e1f3f5b57fb9a07f92c2"
+              },
+              {
+                "frame": 2,
+                "rect": [
+                  2,
+                  210,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/attack/02.png",
+                "source_sha256": "e2df7f4e8825196f9c169997c598b1599d22ea1aa5c6d38d25c3e679c4e021a1"
+              },
+              {
+                "frame": 3,
+                "rect": [
+                  2,
+                  314,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/attack/03.png",
+                "source_sha256": "2b33b4f8ae0f662d886f19737838984527b082476303e5ec757e1f282cab2462"
+              }
+            ]
+          },
+          "hit": {
+            "fps": 8,
+            "loop": false,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  2,
+                  834,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/hit/00.png",
+                "source_sha256": "72594ebafd92346bd75258b705440b3c2ce435611a9e2954493af9b43bfae52e"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  2,
+                  938,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/hit/01.png",
+                "source_sha256": "e1da1180881b6d398b3bbf84a35ecfd3e4aa107dd2c2498606bf549c3753d5a7"
+              }
+            ]
+          },
+          "die": {
+            "fps": 8,
+            "loop": false,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  2,
+                  418,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/die/00.png",
+                "source_sha256": "ddad11d9ef58c4b427c5ccf8cbdb04469159713420bd21809499736bdd29016a"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  2,
+                  522,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/die/01.png",
+                "source_sha256": "5895f4b8d6b9aa646a63382e369527793a432a7c73c7995fb436eb0e1fbe632e"
+              },
+              {
+                "frame": 2,
+                "rect": [
+                  2,
+                  626,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/die/02.png",
+                "source_sha256": "d6d460c89d8f5a0fe21199a91ef8ef9d1ac09030e452041aa759f7c4c4d30530"
+              },
+              {
+                "frame": 3,
+                "rect": [
+                  2,
+                  730,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/die/03.png",
+                "source_sha256": "0ec943b4a505d831a25bf0e2cdcc1a04e6f6d266d4a025ee75ba8b86678f2683"
+              }
+            ]
+          }
+        },
+        "ne": {
+          "idle": {
+            "fps": 6,
+            "loop": true,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  1042,
+                  2,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/idle/00.png",
+                "source_sha256": "6729ee90889d7cb447ccad78bd861befe87d30e28707eb0ceb5e4367bc5e9dad"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  1146,
+                  2,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/idle/01.png",
+                "source_sha256": "42858a09f050125de2798f300fc96f276726efaae7a421f0f72882a9269daa31"
+              },
+              {
+                "frame": 2,
+                "rect": [
+                  1250,
+                  2,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/idle/02.png",
+                "source_sha256": "435e0082d60f14291aa8786230bc0311e1fa968ee2df48f4c0212434882d70a6"
+              },
+              {
+                "frame": 3,
+                "rect": [
+                  1354,
+                  2,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/idle/03.png",
+                "source_sha256": "28859500cfee98e9605bf21c75fed5612f7609dbc6b276fe55d189a6f732be01"
+              }
+            ]
+          },
+          "run": {
+            "fps": 8,
+            "loop": true,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  1458,
+                  2,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/run/00.png",
+                "source_sha256": "4df6b2971a65b7f532aa24783f73698f82ff305ef827a16b05f1031432a7dc41"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  1562,
+                  2,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/run/01.png",
+                "source_sha256": "e360e071851892f725d66cd2b806de29c9323db6a19f678a4cb30fdf9de4ff3b"
+              },
+              {
+                "frame": 2,
+                "rect": [
+                  1666,
+                  2,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/run/02.png",
+                "source_sha256": "e6205ec61ee119b0fec2a86f970d5677d6f0c9da91424d080d450328d9bde5b7"
+              },
+              {
+                "frame": 3,
+                "rect": [
+                  1770,
+                  2,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/run/03.png",
+                "source_sha256": "6c39042c103353615f47e09e8cda932abcd29080a15bb0f922b561869abee386"
+              }
+            ]
+          },
+          "attack": {
+            "fps": 8,
+            "loop": false,
+            "contact_frame": 2,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  2,
+                  2,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/attack/00.png",
+                "source_sha256": "42253089a2fa5c5a30ad54d3aa53c4a2519a91cd142aa2359c52ebd640f4e191"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  106,
+                  2,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/attack/01.png",
+                "source_sha256": "88e706200bff86a779693a4cf824994f908ccbc082152fde092feadefc8f9ab9"
+              },
+              {
+                "frame": 2,
+                "rect": [
+                  210,
+                  2,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/attack/02.png",
+                "source_sha256": "9a86c9415b36ad21992557728e838baa18f6b3a6b235a1f59f70f7e9cac00e1e"
+              },
+              {
+                "frame": 3,
+                "rect": [
+                  314,
+                  2,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/attack/03.png",
+                "source_sha256": "8ffc36e14932942e98506bf3eeef06d7b7fdc7fd97c9814ca84b73dba1841b8b"
+              }
+            ]
+          },
+          "hit": {
+            "fps": 8,
+            "loop": false,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  834,
+                  2,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/hit/00.png",
+                "source_sha256": "fe17124651e6b20c589ff20be687c08b2609cfd3b6d206e65c3a3a7722f2def7"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  938,
+                  2,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/hit/01.png",
+                "source_sha256": "d03e14ac28e200c015f163ac8f90ef53ab4ee6b7d55a4cc51e7790a7f6e7fda5"
+              }
+            ]
+          },
+          "die": {
+            "fps": 8,
+            "loop": false,
+            "frames": [
+              {
+                "frame": 0,
+                "rect": [
+                  418,
+                  2,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/die/00.png",
+                "source_sha256": "d1c9628621a5e7f39ac303aa4dc03238a454b341878d857b5f1281b072a00237"
+              },
+              {
+                "frame": 1,
+                "rect": [
+                  522,
+                  2,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/die/01.png",
+                "source_sha256": "36066250d660814a69a23dc4fa6c197e3d331b4234f4025cc64bd0e5f38c6dff"
+              },
+              {
+                "frame": 2,
+                "rect": [
+                  626,
+                  2,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/die/02.png",
+                "source_sha256": "eaa28f117d49a54552b8294a0f4be3d81a2a5ad7cc5e830d9f59c9bd56ec148f"
+              },
+              {
+                "frame": 3,
+                "rect": [
+                  730,
+                  2,
+                  100,
+                  100
+                ],
+                "pivot": [
+                  50,
+                  98
+                ],
+                "source_path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/die/03.png",
+                "source_sha256": "d9ce722c0066369a3f8d6a8a640001beb638cc91edb5807ebd30357a816e0963"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "max_frames_by_tier": {
+    "normal": 30,
+    "elite": 46,
+    "boss": 58
+  },
+  "gameplay_authority_changed": false,
+  "combat_timing_changed": false,
+  "save_or_economy_changed": false
+}

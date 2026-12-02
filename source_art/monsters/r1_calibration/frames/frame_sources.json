@@ -26,7 +26,8 @@
       "tier": "normal",
       "master_path": "source_art/monsters/r1_calibration/masters/truc_thu_master.png",
       "master_sha256": "bd0ab16c3e0c9b5b188212ebfe26764ec3932eab19248411853c64c0f76044c1",
-      "asset_state": "candidate"
+      "asset_state": "candidate",
+      "cast_reuse_action": "idle"
     },
     {
       "id": "thanh_lang",
@@ -36,7 +37,8 @@
       "tier": "normal",
       "master_path": "source_art/monsters/r1_calibration/masters/thanh_lang_master.png",
       "master_sha256": "c779bea9e986787cfe7e78491346a185b490d7ab47ec78f7348fb578294e92b6",
-      "asset_state": "candidate"
+      "asset_state": "candidate",
+      "cast_reuse_action": "idle"
     },
     {
       "id": "hac_lang",
@@ -46,7 +48,8 @@
       "tier": "normal",
       "master_path": "source_art/monsters/r1_calibration/masters/hac_lang_master.png",
       "master_sha256": "90494587b791f35f75e7bb482014f5d8b89cc91318faa9297d129015fce67487",
-      "asset_state": "candidate"
+      "asset_state": "candidate",
+      "cast_reuse_action": "idle"
     }
   ],
   "actions": {
@@ -2519,5 +2522,10 @@
     64,
     120
   ],
-  "cache_key": "b39e5986406ba8b82ab2a01e93ada0e3c87723a6258e7d955ee9cbff2a2af0a5"
+  "cache_key": "b39e5986406ba8b82ab2a01e93ada0e3c87723a6258e7d955ee9cbff2a2af0a5",
+  "max_frames_by_tier": {
+    "normal": 30,
+    "elite": 46,
+    "boss": 58
+  }
 }

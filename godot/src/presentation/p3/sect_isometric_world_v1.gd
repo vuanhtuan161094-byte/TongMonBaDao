@@ -1533,7 +1533,9 @@ func _apply_pve_actor_events(events: Array[Dictionary],snapshot: MapBattleV2) ->
             # an expired cast when several combat receipts arrive together.
             var cast_window := windup+0.25*(MapBattleV2.WORLD_COMBAT_TIME_FACTOR if snapshot.world_mode else 1.0)
             if cast_age < cast_window:
-                pve_actor_actions[source_id] = {"action":"cast","started":pve_clock-cast_age,"until":pve_clock+cast_window-cast_age,"cast_id":str(event.get("cast_id",""))}
+                pve_actor_actions[source_id] = {"action":"cast","started":pve_clock-cast_age,
+                    "until":pve_clock+cast_window-cast_age,"windup":windup,
+                    "cast_id":str(event.get("cast_id",""))}
         elif kind == "skill_release" and snapshot.actors.has(source_id):
             var current_cast: Dictionary = pve_actor_actions.get(source_id,{})
             var cast_id := str(event.get("cast_id",""))

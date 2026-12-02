@@ -1,0 +1,273 @@
+{
+  "schema": "tmb_monster_art_generation_record_v1",
+  "project": "TongMonBaDao",
+  "pr": 72,
+  "branch": "integration/pve-p0-playable-ui-20261103",
+  "base_head": "e0285e60",
+  "recorded_date_utc": "2026-12-02",
+  "generator": {
+    "tool": "OpenAI ImageGen",
+    "model_version": "not provided",
+    "reported_cost": null,
+    "calls": 4,
+    "retained_generated_outputs": 3,
+    "prompt_log": "generation_prompts.md",
+    "prompt_log_verbatim": false,
+    "note": "Prompt descriptions are reconstructed summaries; the exact request payloads were not retained in the recovered workspace. An initial opaque master-sheet result was rejected after alpha inspection. Only the requested alpha correction, standalone boss correction, and animation sheet are retained."
+  },
+  "reference_inputs": [
+    {
+      "file": "source_art/monsters/references/01_guofeng_character_reference.webp",
+      "sha256": "aafa63ad79f4729a543e2f78ec2bd6591ba5bbedc55c1973bae8920a16f96a41",
+      "use": "supporting_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "file": "source_art/monsters/references/02_hac_giac_yeu_vien.webp",
+      "sha256": "4ca051afce7daa8191fdc81d8f9f65fb15270d806fc3fc045204c068afe2b1d0",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "file": "source_art/monsters/references/03_huyen_lan_xa.webp",
+      "sha256": "a73314207d944ff79f0142b36702b99dde924325ce81fe11420d97ffca147b7d",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "file": "source_art/monsters/references/04_bestiary_concept_sheet.webp",
+      "sha256": "7a0c7c5d1dd9a48b51cbc067bebdbfe7b0d589aa1af9aa14d87f6d5a957a57c4",
+      "use": "supporting_style_reference_only_not_species_copy",
+      "rights": "owner-provided; redistribution rights not established"
+    }
+  ],
+  "generation_events": [
+    {
+      "call": 1,
+      "purpose": "Four-species master concept sheet",
+      "result_sha256": "da12d76f464ed3a599a0782c24266a0403bc66608405a85cb19ffe4d57a40c9f",
+      "status": "rejected_opaque_background",
+      "retained": false
+    },
+    {
+      "call": 2,
+      "purpose": "Alpha cleanup edit of the master sheet",
+      "output": "source_art/monsters/r2_catalogue/monster_masters_r2.png",
+      "output_sha256": "90e2faeb7ec0cca1bebfafa8265e89597867a7396a4d15e136a1b13c44c0faf6",
+      "status": "retained"
+    },
+    {
+      "call": 3,
+      "purpose": "Standalone Hac Lang Vuong master to replace edge-clipped sheet crop",
+      "raw_output_sha256": "0e44d14d008a0dd9ae4429eafe72527963cb2640c8919f66089890802d01b773",
+      "output": "source_art/monsters/r2_catalogue/masters/hac_lang_vuong_master.png",
+      "output_sha256": "4731b774d2ab14bd7600eb5c195eab31141939dfff9ecd8f560f7cfd104ae6c6",
+      "status": "retained_after_alpha_edge_cleanup"
+    },
+    {
+      "call": 4,
+      "purpose": "Two-direction five-action animation sheet using the four masters as visual references",
+      "output": "source_art/monsters/r2_catalogue/animation_sheet_r2.png",
+      "output_sha256": "2ef53ddfd5d8d7384222ed975bb4a5ea268944d2dcb5a350f37a0a348a091ea9",
+      "status": "retained"
+    }
+  ],
+  "retained_and_derived_outputs": [
+    {
+      "path": "source_art/monsters/r2_catalogue/monster_masters_r2.png",
+      "sha256": "90e2faeb7ec0cca1bebfafa8265e89597867a7396a4d15e136a1b13c44c0faf6",
+      "bytes": 1910850,
+      "dimensions": [
+        2172,
+        724
+      ],
+      "format": "PNG",
+      "mode": "RGBA"
+    },
+    {
+      "path": "source_art/monsters/r2_catalogue/masters/hac_lang_vuong_master.png",
+      "sha256": "4731b774d2ab14bd7600eb5c195eab31141939dfff9ecd8f560f7cfd104ae6c6",
+      "bytes": 1851716,
+      "dimensions": [
+        1258,
+        1006
+      ],
+      "format": "PNG",
+      "mode": "RGBA"
+    },
+    {
+      "path": "source_art/monsters/r2_catalogue/masters/huyet_lang_dau_dan_master.png",
+      "sha256": "c3da37686ab38a3abc254e0359d55ddb75b5f18613c98d2f96cf65f5b1e978ee",
+      "bytes": 432173,
+      "dimensions": [
+        646,
+        495
+      ],
+      "format": "PNG",
+      "mode": "RGBA"
+    },
+    {
+      "path": "source_art/monsters/r2_catalogue/masters/nham_giap_thu_master.png",
+      "sha256": "352e7552ce535a02661fb6e5862a82d55db4c99f7aab35e9388c4e79fa363b9a",
+      "bytes": 445032,
+      "dimensions": [
+        606,
+        463
+      ],
+      "format": "PNG",
+      "mode": "RGBA"
+    },
+    {
+      "path": "source_art/monsters/r2_catalogue/masters/u_hon_master.png",
+      "sha256": "630f245c2ead94acbd72e4d1b49a6641090c5b2c5008fb9feb5d32ce040a3f1f",
+      "bytes": 236839,
+      "dimensions": [
+        380,
+        562
+      ],
+      "format": "PNG",
+      "mode": "RGBA"
+    },
+    {
+      "path": "source_art/monsters/r2_catalogue/animation_sheet_r2.png",
+      "sha256": "2ef53ddfd5d8d7384222ed975bb4a5ea268944d2dcb5a350f37a0a348a091ea9",
+      "bytes": 3368537,
+      "dimensions": [
+        1586,
+        992
+      ],
+      "format": "PNG",
+      "mode": "RGBA"
+    },
+    {
+      "path": "source_art/monsters/r2_catalogue/master_contact.png",
+      "sha256": "98b0e7d6fd9ccdfdf5b3fb710678b343892f5e5e060a3cf2ead37d4f7a6bc1a0",
+      "bytes": 1436039,
+      "dimensions": [
+        1460,
+        1300
+      ],
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "path": "source_art/monsters/r2_catalogue/contact_sheet.png",
+      "sha256": "a1d032cbf924b342dc7421d8c915537d808288507dcf219c7aaba57cfcfc6644",
+      "bytes": 1359988,
+      "dimensions": [
+        1820,
+        1336
+      ],
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "path": "godot/assets/monster_art/r2_catalogue/atlas-000.webp",
+      "sha256": "cfc5084266d1a5244e2f3611217a7c22cd2c97f5aeac7d3c0c33458e14a600ff",
+      "bytes": 1387580,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "WEBP",
+      "mode": "RGBA"
+    }
+  ],
+  "pipeline": {
+    "config": "source_art/monsters/r2_catalogue/batch_config.json",
+    "config_sha256": "b764cecb1ff1fca6115e1aa14249980a30ef519737b5a38b8013d8cdc258eacc",
+    "source_frame_manifest": "source_art/monsters/r2_catalogue/frames/frame_sources.json",
+    "cache_key": "c48a5492cbbfcdb617206fd72c669ef8ab7eeadce70efdb968530efff604a519",
+    "source_sheet_sha256": "2ef53ddfd5d8d7384222ed975bb4a5ea268944d2dcb5a350f37a0a348a091ea9",
+    "pipeline": "tools/monster-art/build_animation_grid.py",
+    "pipeline_version": "monster-art-grid-v2",
+    "normalization": "uniform scale per species into 90x90 content box; bottom anchored to y=98; no frame-specific scale variation",
+    "runtime_manifest": "godot/assets/monster_art/r2_catalogue/atlas_manifest.json",
+    "frame_count": 138,
+    "species": [
+      {
+        "id": "nham_giap_thu",
+        "tier": "elite",
+        "authored_frames": 36,
+        "directions": [
+          "se",
+          "ne"
+        ],
+        "action_frame_counts": {
+          "idle": 4,
+          "run": 4,
+          "attack": 4,
+          "hit": 2,
+          "die": 4
+        },
+        "fit_scale": 0.9
+      },
+      {
+        "id": "u_hon",
+        "tier": "normal",
+        "authored_frames": 30,
+        "directions": [
+          "se",
+          "ne"
+        ],
+        "action_frame_counts": {
+          "idle": 3,
+          "run": 4,
+          "attack": 4,
+          "hit": 1,
+          "die": 3
+        },
+        "fit_scale": 0.9
+      },
+      {
+        "id": "huyet_lang_dau_dan",
+        "tier": "elite",
+        "authored_frames": 36,
+        "directions": [
+          "se",
+          "ne"
+        ],
+        "action_frame_counts": {
+          "idle": 4,
+          "run": 4,
+          "attack": 4,
+          "hit": 2,
+          "die": 4
+        },
+        "fit_scale": 0.9
+      },
+      {
+        "id": "hac_lang_vuong",
+        "tier": "boss",
+        "authored_frames": 36,
+        "directions": [
+          "se",
+          "ne"
+        ],
+        "action_frame_counts": {
+          "idle": 4,
+          "run": 4,
+          "attack": 4,
+          "hit": 2,
+          "die": 4
+        },
+        "fit_scale": 0.9
+      }
+    ]
+  },
+  "asset_state": "candidate_qa_pending",
+  "owner_approval": "pending",
+  "art_self_review": "contact_sheet_reviewed_at_1x; runtime_visual_capture_unavailable",
+  "source_rights": "Generated candidate artwork; owner-provided reference redistribution rights remain unknown.",
+  "gameplay_authority_changed": false,
+  "combat_timing_changed": false,
+  "save_or_economy_changed": false,
+  "qa": {
+    "batch_validator": "TECH_PASS",
+    "contact_sheet_reviewed": true,
+    "godot_editor_import": "PASS on Godot 4.7.2, headless editor exit 0",
+    "runtime_main_scene": "PASS on Godot 4.7.2, headless launch exit 0 after 5 frames",
+    "godot_screenshot_and_video": "blocked_by_headless_dummy_renderer_no_display",
+    "known_issue": "R2 animation sheet was generated as a 16x10 layout; transparent cleanup and per-species scale fitting are recorded in pipeline config."
+  }
+}

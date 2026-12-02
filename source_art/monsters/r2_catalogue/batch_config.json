@@ -1,0 +1,84 @@
+{
+  "schema": "tmb_monster_art_batch_config_v1",
+  "generator": "OpenAI ImageGen",
+  "generator_model_version": "not_provided",
+  "generation_record": "source_art/monsters/r2_catalogue/generation_record.json",
+  "source_rights": "generated_candidate; owner-provided reference redistribution rights unknown",
+  "max_frames_by_tier": {"normal": 30, "elite": 46, "boss": 58},
+  "grid": {
+    "columns": 16,
+    "rows": 10,
+    "frames_per_species_row": 4,
+    "cell_size": [100, 100],
+    "content_max_size": [90, 90],
+    "foot_pivot": [50, 98],
+    "alpha_floor": 8,
+    "core_alpha": 64,
+    "edge_dilation": 4
+  },
+  "species": [
+    {
+      "id": "nham_giap_thu",
+      "name": "Nham Giáp Thú",
+      "tier": "elite",
+      "element": "earth",
+      "display_scale": 0.56,
+      "cast_reuse_action": "attack",
+      "integration_status": "active_route",
+      "existing_route": "thanh_truc_lam:elite",
+      "master_path": "source_art/monsters/r2_catalogue/masters/nham_giap_thu_master.png"
+    },
+    {
+      "id": "u_hon",
+      "name": "U Hồn",
+      "tier": "normal",
+      "element": "nether",
+      "display_scale": 0.40,
+      "cast_reuse_action": "attack",
+      "integration_status": "catalogue_only_no_active_spawn",
+      "existing_route": "none in HuntingMapV2.REGION_CONTENT",
+      "master_path": "source_art/monsters/r2_catalogue/masters/u_hon_master.png"
+    },
+    {
+      "id": "huyet_lang_dau_dan",
+      "name": "Huyết Lang Đầu Đàn",
+      "tier": "elite",
+      "element": "fire",
+      "display_scale": 0.54,
+      "cast_reuse_action": "attack",
+      "integration_status": "active_route",
+      "existing_route": "bach_thach_khe:elite; hac_phong_coc:elite",
+      "master_path": "source_art/monsters/r2_catalogue/masters/huyet_lang_dau_dan_master.png"
+    },
+    {
+      "id": "hac_lang_vuong",
+      "name": "Hắc Lang Vương",
+      "tier": "boss",
+      "element": "nether",
+      "display_scale": 0.68,
+      "cast_reuse_action": "attack",
+      "integration_status": "active_route",
+      "existing_route": "boss in all current HuntingMapV2 regions",
+      "master_path": "source_art/monsters/r2_catalogue/masters/hac_lang_vuong_master.png"
+    }
+  ],
+  "actions": {
+    "idle": {"fps": 6, "loop": true},
+    "run": {"fps": 8, "loop": true},
+    "attack": {"fps": 8, "loop": false, "contact_frame": 2},
+    "hit": {"fps": 8, "loop": false},
+    "die": {"fps": 8, "loop": false}
+  },
+  "rows": [
+    {"direction": "se", "action": "idle", "row": 0, "frame_counts": {"nham_giap_thu": 4, "u_hon": 3, "huyet_lang_dau_dan": 4, "hac_lang_vuong": 4}},
+    {"direction": "se", "action": "run", "row": 1, "frame_counts": {"nham_giap_thu": 4, "u_hon": 4, "huyet_lang_dau_dan": 4, "hac_lang_vuong": 4}},
+    {"direction": "se", "action": "attack", "row": 2, "frame_counts": {"nham_giap_thu": 4, "u_hon": 4, "huyet_lang_dau_dan": 4, "hac_lang_vuong": 4}},
+    {"direction": "se", "action": "hit", "row": 3, "frame_counts": {"nham_giap_thu": 2, "u_hon": 1, "huyet_lang_dau_dan": 2, "hac_lang_vuong": 2}},
+    {"direction": "se", "action": "die", "row": 4, "frame_counts": {"nham_giap_thu": 4, "u_hon": 3, "huyet_lang_dau_dan": 4, "hac_lang_vuong": 4}},
+    {"direction": "ne", "action": "idle", "row": 5, "frame_counts": {"nham_giap_thu": 4, "u_hon": 3, "huyet_lang_dau_dan": 4, "hac_lang_vuong": 4}},
+    {"direction": "ne", "action": "run", "row": 6, "frame_counts": {"nham_giap_thu": 4, "u_hon": 4, "huyet_lang_dau_dan": 4, "hac_lang_vuong": 4}},
+    {"direction": "ne", "action": "attack", "row": 7, "frame_counts": {"nham_giap_thu": 4, "u_hon": 4, "huyet_lang_dau_dan": 4, "hac_lang_vuong": 4}},
+    {"direction": "ne", "action": "hit", "row": 8, "frame_counts": {"nham_giap_thu": 2, "u_hon": 1, "huyet_lang_dau_dan": 2, "hac_lang_vuong": 2}},
+    {"direction": "ne", "action": "die", "row": 9, "frame_counts": {"nham_giap_thu": 4, "u_hon": 3, "huyet_lang_dau_dan": 4, "hac_lang_vuong": 4}}
+  ]
+}

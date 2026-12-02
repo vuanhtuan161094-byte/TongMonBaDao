@@ -484,8 +484,16 @@ func _ingest_authority_events() -> void:
             if battle.actors.has(caster_id):
                 if str(event.get("skill_id","")) == "ngu_kiem_thuat":
                     _queue_source_fx("sword_cast",point_on_map(battle.actors[caster_id]["position"]),caster_id)
-                _action_cues[caster_id] = {"action":"cast" if jxqy2.active and str(event.get("skill_id","")) == "ngu_kiem_thuat" else "attack","started":_frame_clock,
-                    "until":_frame_clock+clampf(float(event.get("release_at",battle.now+0.45))-battle.now,0.15,1.0)}
+                var visual_duration := clampf(float(event.get("release_at",battle.now+0.45))-battle.now,0.15,1.0)
+                var release_windup := maxf(0.0,float(event.get("windup_seconds",visual_duration)))
+                var cast_action := "cast" if jxqy2.active and str(event.get("skill_id","")) == "ngu_kiem_thuat" else "attack"
+                var monster_species := str(battle.actors[caster_id].get("species_id",""))
+                if str(battle.actors[caster_id].get("side","")) == "monster" \
+                        and _monster_animation_atlas.has_species(monster_species):
+                    cast_action = "cast" # manifest selects an authored reusable clip or idle
+                    visual_duration = release_windup+0.18
+                _action_cues[caster_id] = {"action":cast_action,"started":_frame_clock,
+                    "until":_frame_clock+visual_duration,"windup":release_windup}
         elif kind in ["heal","guard","cast"]:
             var caster_id := str(event.get("caster",event.get("actor_id","")))
             if battle.actors.has(caster_id):

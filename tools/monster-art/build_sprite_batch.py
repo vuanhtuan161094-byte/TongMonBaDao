@@ -12,11 +12,11 @@ from PIL import Image
 
 SPECIES = [
     {"id": "truc_thu", "name": "Trúc Thử", "block": 0, "display_scale": 0.34,
-     "tier": "normal", "master_path": "source_art/monsters/r1_calibration/masters/truc_thu_master.png"},
+     "tier": "normal", "cast_reuse_action": "idle", "master_path": "source_art/monsters/r1_calibration/masters/truc_thu_master.png"},
     {"id": "thanh_lang", "name": "Thanh Lang", "block": 1, "display_scale": 0.48,
-     "tier": "normal", "master_path": "source_art/monsters/r1_calibration/masters/thanh_lang_master.png"},
+     "tier": "normal", "cast_reuse_action": "idle", "master_path": "source_art/monsters/r1_calibration/masters/thanh_lang_master.png"},
     {"id": "hac_lang", "name": "Hắc Lang", "block": 2, "display_scale": 0.52,
-     "tier": "normal", "master_path": "source_art/monsters/r1_calibration/masters/hac_lang_master.png"},
+     "tier": "normal", "cast_reuse_action": "idle", "master_path": "source_art/monsters/r1_calibration/masters/hac_lang_master.png"},
 ]
 ROWS = [
     ("se", "idle", 3), ("se", "run", 4), ("se", "attack", 4),
@@ -98,6 +98,7 @@ def main() -> None:
         "grid": {"columns": 12, "rows": 8, "cel": [cw, ch], "alpha_floor": args.alpha_floor},
         "directions": ["se", "ne"], "mirrored_playback": "horizontal_when_facing_left",
         "foot_pivot": list(args.pivot), "species": species,
+        "max_frames_by_tier": {"normal": 30, "elite": 46, "boss": 58},
         "actions": {
             "idle": {"frames_per_direction": 3, "fps": 6, "loop": True},
             "run": {"frames_per_direction": 4, "fps": 8, "loop": True},

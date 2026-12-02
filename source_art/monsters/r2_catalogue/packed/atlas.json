@@ -1,0 +1,1939 @@
+{
+  "size": 2048,
+  "padding": 2,
+  "rotation": false,
+  "frames": [
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/attack/00.png",
+      "page": 0,
+      "rect": [
+        2,
+        2,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/attack/01.png",
+      "page": 0,
+      "rect": [
+        106,
+        2,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/attack/02.png",
+      "page": 0,
+      "rect": [
+        210,
+        2,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/attack/03.png",
+      "page": 0,
+      "rect": [
+        314,
+        2,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/die/00.png",
+      "page": 0,
+      "rect": [
+        418,
+        2,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/die/01.png",
+      "page": 0,
+      "rect": [
+        522,
+        2,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/die/02.png",
+      "page": 0,
+      "rect": [
+        626,
+        2,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/die/03.png",
+      "page": 0,
+      "rect": [
+        730,
+        2,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/hit/00.png",
+      "page": 0,
+      "rect": [
+        834,
+        2,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/hit/01.png",
+      "page": 0,
+      "rect": [
+        938,
+        2,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/idle/00.png",
+      "page": 0,
+      "rect": [
+        1042,
+        2,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/idle/01.png",
+      "page": 0,
+      "rect": [
+        1146,
+        2,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/idle/02.png",
+      "page": 0,
+      "rect": [
+        1250,
+        2,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/idle/03.png",
+      "page": 0,
+      "rect": [
+        1354,
+        2,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/run/00.png",
+      "page": 0,
+      "rect": [
+        1458,
+        2,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/run/01.png",
+      "page": 0,
+      "rect": [
+        1562,
+        2,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/run/02.png",
+      "page": 0,
+      "rect": [
+        1666,
+        2,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/run/03.png",
+      "page": 0,
+      "rect": [
+        1770,
+        2,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/attack/00.png",
+      "page": 0,
+      "rect": [
+        1874,
+        2,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/attack/01.png",
+      "page": 0,
+      "rect": [
+        2,
+        106,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/attack/02.png",
+      "page": 0,
+      "rect": [
+        2,
+        210,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/attack/03.png",
+      "page": 0,
+      "rect": [
+        2,
+        314,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/die/00.png",
+      "page": 0,
+      "rect": [
+        2,
+        418,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/die/01.png",
+      "page": 0,
+      "rect": [
+        2,
+        522,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/die/02.png",
+      "page": 0,
+      "rect": [
+        2,
+        626,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/die/03.png",
+      "page": 0,
+      "rect": [
+        2,
+        730,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/hit/00.png",
+      "page": 0,
+      "rect": [
+        2,
+        834,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/hit/01.png",
+      "page": 0,
+      "rect": [
+        2,
+        938,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/idle/00.png",
+      "page": 0,
+      "rect": [
+        2,
+        1042,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/idle/01.png",
+      "page": 0,
+      "rect": [
+        2,
+        1146,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/idle/02.png",
+      "page": 0,
+      "rect": [
+        2,
+        1250,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/idle/03.png",
+      "page": 0,
+      "rect": [
+        2,
+        1354,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/run/00.png",
+      "page": 0,
+      "rect": [
+        2,
+        1458,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/run/01.png",
+      "page": 0,
+      "rect": [
+        2,
+        1562,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/run/02.png",
+      "page": 0,
+      "rect": [
+        2,
+        1666,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/run/03.png",
+      "page": 0,
+      "rect": [
+        2,
+        1770,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/attack/00.png",
+      "page": 0,
+      "rect": [
+        2,
+        1874,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/attack/01.png",
+      "page": 0,
+      "rect": [
+        106,
+        106,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/attack/02.png",
+      "page": 0,
+      "rect": [
+        210,
+        106,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/attack/03.png",
+      "page": 0,
+      "rect": [
+        314,
+        106,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/die/00.png",
+      "page": 0,
+      "rect": [
+        418,
+        106,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/die/01.png",
+      "page": 0,
+      "rect": [
+        522,
+        106,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/die/02.png",
+      "page": 0,
+      "rect": [
+        626,
+        106,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/die/03.png",
+      "page": 0,
+      "rect": [
+        730,
+        106,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/hit/00.png",
+      "page": 0,
+      "rect": [
+        834,
+        106,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/hit/01.png",
+      "page": 0,
+      "rect": [
+        938,
+        106,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/idle/00.png",
+      "page": 0,
+      "rect": [
+        1042,
+        106,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/idle/01.png",
+      "page": 0,
+      "rect": [
+        1146,
+        106,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/idle/02.png",
+      "page": 0,
+      "rect": [
+        1250,
+        106,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/idle/03.png",
+      "page": 0,
+      "rect": [
+        1354,
+        106,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/run/00.png",
+      "page": 0,
+      "rect": [
+        1458,
+        106,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/run/01.png",
+      "page": 0,
+      "rect": [
+        1562,
+        106,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/run/02.png",
+      "page": 0,
+      "rect": [
+        1666,
+        106,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/run/03.png",
+      "page": 0,
+      "rect": [
+        1770,
+        106,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/attack/00.png",
+      "page": 0,
+      "rect": [
+        1874,
+        106,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/attack/01.png",
+      "page": 0,
+      "rect": [
+        106,
+        210,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/attack/02.png",
+      "page": 0,
+      "rect": [
+        106,
+        314,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/attack/03.png",
+      "page": 0,
+      "rect": [
+        106,
+        418,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/die/00.png",
+      "page": 0,
+      "rect": [
+        106,
+        522,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/die/01.png",
+      "page": 0,
+      "rect": [
+        106,
+        626,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/die/02.png",
+      "page": 0,
+      "rect": [
+        106,
+        730,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/die/03.png",
+      "page": 0,
+      "rect": [
+        106,
+        834,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/hit/00.png",
+      "page": 0,
+      "rect": [
+        106,
+        938,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/hit/01.png",
+      "page": 0,
+      "rect": [
+        106,
+        1042,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/idle/00.png",
+      "page": 0,
+      "rect": [
+        106,
+        1146,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/idle/01.png",
+      "page": 0,
+      "rect": [
+        106,
+        1250,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/idle/02.png",
+      "page": 0,
+      "rect": [
+        106,
+        1354,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/idle/03.png",
+      "page": 0,
+      "rect": [
+        106,
+        1458,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/run/00.png",
+      "page": 0,
+      "rect": [
+        106,
+        1562,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/run/01.png",
+      "page": 0,
+      "rect": [
+        106,
+        1666,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/run/02.png",
+      "page": 0,
+      "rect": [
+        106,
+        1770,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/run/03.png",
+      "page": 0,
+      "rect": [
+        106,
+        1874,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/attack/00.png",
+      "page": 0,
+      "rect": [
+        210,
+        210,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/attack/01.png",
+      "page": 0,
+      "rect": [
+        314,
+        210,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/attack/02.png",
+      "page": 0,
+      "rect": [
+        418,
+        210,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/attack/03.png",
+      "page": 0,
+      "rect": [
+        522,
+        210,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/die/00.png",
+      "page": 0,
+      "rect": [
+        626,
+        210,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/die/01.png",
+      "page": 0,
+      "rect": [
+        730,
+        210,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/die/02.png",
+      "page": 0,
+      "rect": [
+        834,
+        210,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/die/03.png",
+      "page": 0,
+      "rect": [
+        938,
+        210,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/hit/00.png",
+      "page": 0,
+      "rect": [
+        1042,
+        210,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/hit/01.png",
+      "page": 0,
+      "rect": [
+        1146,
+        210,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/idle/00.png",
+      "page": 0,
+      "rect": [
+        1250,
+        210,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/idle/01.png",
+      "page": 0,
+      "rect": [
+        1354,
+        210,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/idle/02.png",
+      "page": 0,
+      "rect": [
+        1458,
+        210,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/idle/03.png",
+      "page": 0,
+      "rect": [
+        1562,
+        210,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/run/00.png",
+      "page": 0,
+      "rect": [
+        1666,
+        210,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/run/01.png",
+      "page": 0,
+      "rect": [
+        1770,
+        210,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/run/02.png",
+      "page": 0,
+      "rect": [
+        1874,
+        210,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/run/03.png",
+      "page": 0,
+      "rect": [
+        210,
+        314,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/attack/00.png",
+      "page": 0,
+      "rect": [
+        210,
+        418,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/attack/01.png",
+      "page": 0,
+      "rect": [
+        210,
+        522,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/attack/02.png",
+      "page": 0,
+      "rect": [
+        210,
+        626,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/attack/03.png",
+      "page": 0,
+      "rect": [
+        210,
+        730,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/die/00.png",
+      "page": 0,
+      "rect": [
+        210,
+        834,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/die/01.png",
+      "page": 0,
+      "rect": [
+        210,
+        938,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/die/02.png",
+      "page": 0,
+      "rect": [
+        210,
+        1042,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/die/03.png",
+      "page": 0,
+      "rect": [
+        210,
+        1146,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/hit/00.png",
+      "page": 0,
+      "rect": [
+        210,
+        1250,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/hit/01.png",
+      "page": 0,
+      "rect": [
+        210,
+        1354,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/idle/00.png",
+      "page": 0,
+      "rect": [
+        210,
+        1458,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/idle/01.png",
+      "page": 0,
+      "rect": [
+        210,
+        1562,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/idle/02.png",
+      "page": 0,
+      "rect": [
+        210,
+        1666,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/idle/03.png",
+      "page": 0,
+      "rect": [
+        210,
+        1770,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/run/00.png",
+      "page": 0,
+      "rect": [
+        210,
+        1874,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/run/01.png",
+      "page": 0,
+      "rect": [
+        314,
+        314,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/run/02.png",
+      "page": 0,
+      "rect": [
+        418,
+        314,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/run/03.png",
+      "page": 0,
+      "rect": [
+        522,
+        314,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/u_hon/ne/attack/00.png",
+      "page": 0,
+      "rect": [
+        626,
+        314,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/u_hon/ne/attack/01.png",
+      "page": 0,
+      "rect": [
+        730,
+        314,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/u_hon/ne/attack/02.png",
+      "page": 0,
+      "rect": [
+        834,
+        314,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/u_hon/ne/attack/03.png",
+      "page": 0,
+      "rect": [
+        938,
+        314,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/u_hon/ne/die/00.png",
+      "page": 0,
+      "rect": [
+        1042,
+        314,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/u_hon/ne/die/01.png",
+      "page": 0,
+      "rect": [
+        1146,
+        314,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/u_hon/ne/die/02.png",
+      "page": 0,
+      "rect": [
+        1250,
+        314,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/u_hon/ne/hit/00.png",
+      "page": 0,
+      "rect": [
+        1354,
+        314,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/u_hon/ne/idle/00.png",
+      "page": 0,
+      "rect": [
+        1458,
+        314,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/u_hon/ne/idle/01.png",
+      "page": 0,
+      "rect": [
+        1562,
+        314,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/u_hon/ne/idle/02.png",
+      "page": 0,
+      "rect": [
+        1666,
+        314,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/u_hon/ne/run/00.png",
+      "page": 0,
+      "rect": [
+        1770,
+        314,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/u_hon/ne/run/01.png",
+      "page": 0,
+      "rect": [
+        1874,
+        314,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/u_hon/ne/run/02.png",
+      "page": 0,
+      "rect": [
+        314,
+        418,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/u_hon/ne/run/03.png",
+      "page": 0,
+      "rect": [
+        314,
+        522,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/u_hon/se/attack/00.png",
+      "page": 0,
+      "rect": [
+        314,
+        626,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/u_hon/se/attack/01.png",
+      "page": 0,
+      "rect": [
+        314,
+        730,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/u_hon/se/attack/02.png",
+      "page": 0,
+      "rect": [
+        314,
+        834,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/u_hon/se/attack/03.png",
+      "page": 0,
+      "rect": [
+        314,
+        938,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/u_hon/se/die/00.png",
+      "page": 0,
+      "rect": [
+        314,
+        1042,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/u_hon/se/die/01.png",
+      "page": 0,
+      "rect": [
+        314,
+        1146,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/u_hon/se/die/02.png",
+      "page": 0,
+      "rect": [
+        314,
+        1250,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/u_hon/se/hit/00.png",
+      "page": 0,
+      "rect": [
+        314,
+        1354,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/u_hon/se/idle/00.png",
+      "page": 0,
+      "rect": [
+        314,
+        1458,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/u_hon/se/idle/01.png",
+      "page": 0,
+      "rect": [
+        314,
+        1562,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/u_hon/se/idle/02.png",
+      "page": 0,
+      "rect": [
+        314,
+        1666,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/u_hon/se/run/00.png",
+      "page": 0,
+      "rect": [
+        314,
+        1770,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/u_hon/se/run/01.png",
+      "page": 0,
+      "rect": [
+        314,
+        1874,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/u_hon/se/run/02.png",
+      "page": 0,
+      "rect": [
+        418,
+        418,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "file": "source_art/monsters/r2_catalogue/frames/u_hon/se/run/03.png",
+      "page": 0,
+      "rect": [
+        522,
+        418,
+        100,
+        100
+      ],
+      "original_size": [
+        100,
+        100
+      ]
+    }
+  ]
+}

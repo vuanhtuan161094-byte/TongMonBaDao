@@ -64,11 +64,11 @@ def main() -> None:
         "source_sheet": src["source_sheet"], "source_sheet_sha256": src["source_sheet_sha256"],
         "texture": args.resource_path, "texture_sha256": texture_sha,
         "texture_size": [width, height], "atlas_padding": packed["padding"],
-        "cell_size": src["grid"]["cel"], "foot_pivot": src.get("foot_pivot", [64, 120]),
+        "cell_size": src["grid"].get("cel", src["grid"].get("cell_size")), "foot_pivot": src.get("foot_pivot", [64, 120]),
         "directions_authored": src["directions"],
         "mirrored_playback": "horizontal_when_facing_left",
         "contact_sheet": str(args.contact_sheet), "species": species,
-        "max_authored_frames_per_species": 30,
+        "max_frames_by_tier": src.get("max_frames_by_tier", {"normal": 30, "elite": 46, "boss": 58}),
         "gameplay_authority_changed": False, "combat_timing_changed": False,
         "save_or_economy_changed": False,
     }
@@ -76,7 +76,7 @@ def main() -> None:
     args.runtime_manifest.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     # One contact sheet; each source cel remains at its native 128x128 pixels.
-    cell = int(src["grid"]["cel"][0]); label_w = 220; gap = 12
+    cell = int(src["grid"].get("cel", src["grid"].get("cell_size"))[0]); label_w = 220; gap = 12
     panel_header = 42; row_h = cell + 24; actions = list(src["actions"])
     sheet = Image.new("RGBA", (label_w + len(src["species"]) * 4 * cell, 2 * (panel_header + len(actions) * row_h) + gap), (238, 229, 210, 255))
     draw = ImageDraw.Draw(sheet)

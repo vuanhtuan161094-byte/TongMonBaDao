@@ -1,0 +1,4012 @@
+{
+  "schema": "tmb_monster_frame_sources_v1",
+  "status": "candidate_qa_pending",
+  "owner_approval": "pending",
+  "art_self_review": "candidate_master_and_animation_sheet_reviewed",
+  "generator": "OpenAI ImageGen",
+  "generator_model_version": "not_provided",
+  "generation_record": "source_art/monsters/r2_catalogue/generation_record.json",
+  "source_rights": "generated_candidate; owner-provided reference redistribution rights unknown",
+  "cache_key": "c48a5492cbbfcdb617206fd72c669ef8ab7eeadce70efdb968530efff604a519",
+  "config_sha256": "b764cecb1ff1fca6115e1aa14249980a30ef519737b5a38b8013d8cdc258eacc",
+  "source_sheet": "source_art/monsters/r2_catalogue/animation_sheet_r2.png",
+  "source_sheet_sha256": "2ef53ddfd5d8d7384222ed975bb4a5ea268944d2dcb5a350f37a0a348a091ea9",
+  "grid": {
+    "columns": 16,
+    "rows": 10,
+    "source_size": [
+      1586,
+      992
+    ],
+    "cell_size": [
+      100,
+      100
+    ],
+    "content_max_size": [
+      90,
+      90
+    ],
+    "alpha_floor": 8,
+    "core_alpha": 64,
+    "edge_dilation": 4
+  },
+  "directions": [
+    "se",
+    "ne"
+  ],
+  "mirrored_playback": "horizontal_when_facing_left",
+  "foot_pivot": [
+    50,
+    98
+  ],
+  "max_frames_by_tier": {
+    "normal": 30,
+    "elite": 46,
+    "boss": 58
+  },
+  "species": [
+    {
+      "id": "nham_giap_thu",
+      "name": "Nham Giáp Thú",
+      "tier": "elite",
+      "element": "earth",
+      "display_scale": 0.56,
+      "cast_reuse_action": "attack",
+      "integration_status": "active_route",
+      "existing_route": "thanh_truc_lam:elite",
+      "master_path": "source_art/monsters/r2_catalogue/masters/nham_giap_thu_master.png",
+      "master_sha256": "352e7552ce535a02661fb6e5862a82d55db4c99f7aab35e9388c4e79fa363b9a",
+      "asset_state": "candidate",
+      "source_max_bbox": [
+        99,
+        100
+      ],
+      "cel_fit_scale": 0.9,
+      "action_frame_counts": {
+        "idle": 4,
+        "run": 4,
+        "attack": 4,
+        "hit": 2,
+        "die": 4
+      }
+    },
+    {
+      "id": "u_hon",
+      "name": "U Hồn",
+      "tier": "normal",
+      "element": "nether",
+      "display_scale": 0.4,
+      "cast_reuse_action": "attack",
+      "integration_status": "catalogue_only_no_active_spawn",
+      "existing_route": "none in HuntingMapV2.REGION_CONTENT",
+      "master_path": "source_art/monsters/r2_catalogue/masters/u_hon_master.png",
+      "master_sha256": "630f245c2ead94acbd72e4d1b49a6641090c5b2c5008fb9feb5d32ce040a3f1f",
+      "asset_state": "candidate",
+      "source_max_bbox": [
+        99,
+        100
+      ],
+      "cel_fit_scale": 0.9,
+      "action_frame_counts": {
+        "idle": 3,
+        "run": 4,
+        "attack": 4,
+        "hit": 1,
+        "die": 3
+      }
+    },
+    {
+      "id": "huyet_lang_dau_dan",
+      "name": "Huyết Lang Đầu Đàn",
+      "tier": "elite",
+      "element": "fire",
+      "display_scale": 0.54,
+      "cast_reuse_action": "attack",
+      "integration_status": "active_route",
+      "existing_route": "bach_thach_khe:elite; hac_phong_coc:elite",
+      "master_path": "source_art/monsters/r2_catalogue/masters/huyet_lang_dau_dan_master.png",
+      "master_sha256": "c3da37686ab38a3abc254e0359d55ddb75b5f18613c98d2f96cf65f5b1e978ee",
+      "asset_state": "candidate",
+      "source_max_bbox": [
+        99,
+        100
+      ],
+      "cel_fit_scale": 0.9,
+      "action_frame_counts": {
+        "idle": 4,
+        "run": 4,
+        "attack": 4,
+        "hit": 2,
+        "die": 4
+      }
+    },
+    {
+      "id": "hac_lang_vuong",
+      "name": "Hắc Lang Vương",
+      "tier": "boss",
+      "element": "nether",
+      "display_scale": 0.68,
+      "cast_reuse_action": "attack",
+      "integration_status": "active_route",
+      "existing_route": "boss in all current HuntingMapV2 regions",
+      "master_path": "source_art/monsters/r2_catalogue/masters/hac_lang_vuong_master.png",
+      "master_sha256": "4731b774d2ab14bd7600eb5c195eab31141939dfff9ecd8f560f7cfd104ae6c6",
+      "asset_state": "candidate",
+      "source_max_bbox": [
+        99,
+        100
+      ],
+      "cel_fit_scale": 0.9,
+      "action_frame_counts": {
+        "idle": 4,
+        "run": 4,
+        "attack": 4,
+        "hit": 2,
+        "die": 4
+      }
+    }
+  ],
+  "actions": {
+    "idle": {
+      "fps": 6,
+      "loop": true
+    },
+    "run": {
+      "fps": 8,
+      "loop": true
+    },
+    "attack": {
+      "fps": 8,
+      "loop": false,
+      "contact_frame": 2
+    },
+    "hit": {
+      "fps": 8,
+      "loop": false
+    },
+    "die": {
+      "fps": 8,
+      "loop": false
+    }
+  },
+  "rows": [
+    {
+      "direction": "se",
+      "action": "idle",
+      "row": 0,
+      "frame_counts": {
+        "nham_giap_thu": 4,
+        "u_hon": 3,
+        "huyet_lang_dau_dan": 4,
+        "hac_lang_vuong": 4
+      }
+    },
+    {
+      "direction": "se",
+      "action": "run",
+      "row": 1,
+      "frame_counts": {
+        "nham_giap_thu": 4,
+        "u_hon": 4,
+        "huyet_lang_dau_dan": 4,
+        "hac_lang_vuong": 4
+      }
+    },
+    {
+      "direction": "se",
+      "action": "attack",
+      "row": 2,
+      "frame_counts": {
+        "nham_giap_thu": 4,
+        "u_hon": 4,
+        "huyet_lang_dau_dan": 4,
+        "hac_lang_vuong": 4
+      }
+    },
+    {
+      "direction": "se",
+      "action": "hit",
+      "row": 3,
+      "frame_counts": {
+        "nham_giap_thu": 2,
+        "u_hon": 1,
+        "huyet_lang_dau_dan": 2,
+        "hac_lang_vuong": 2
+      }
+    },
+    {
+      "direction": "se",
+      "action": "die",
+      "row": 4,
+      "frame_counts": {
+        "nham_giap_thu": 4,
+        "u_hon": 3,
+        "huyet_lang_dau_dan": 4,
+        "hac_lang_vuong": 4
+      }
+    },
+    {
+      "direction": "ne",
+      "action": "idle",
+      "row": 5,
+      "frame_counts": {
+        "nham_giap_thu": 4,
+        "u_hon": 3,
+        "huyet_lang_dau_dan": 4,
+        "hac_lang_vuong": 4
+      }
+    },
+    {
+      "direction": "ne",
+      "action": "run",
+      "row": 6,
+      "frame_counts": {
+        "nham_giap_thu": 4,
+        "u_hon": 4,
+        "huyet_lang_dau_dan": 4,
+        "hac_lang_vuong": 4
+      }
+    },
+    {
+      "direction": "ne",
+      "action": "attack",
+      "row": 7,
+      "frame_counts": {
+        "nham_giap_thu": 4,
+        "u_hon": 4,
+        "huyet_lang_dau_dan": 4,
+        "hac_lang_vuong": 4
+      }
+    },
+    {
+      "direction": "ne",
+      "action": "hit",
+      "row": 8,
+      "frame_counts": {
+        "nham_giap_thu": 2,
+        "u_hon": 1,
+        "huyet_lang_dau_dan": 2,
+        "hac_lang_vuong": 2
+      }
+    },
+    {
+      "direction": "ne",
+      "action": "die",
+      "row": 9,
+      "frame_counts": {
+        "nham_giap_thu": 4,
+        "u_hon": 3,
+        "huyet_lang_dau_dan": 4,
+        "hac_lang_vuong": 4
+      }
+    }
+  ],
+  "records": [
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "se",
+      "action": "idle",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/idle/00.png",
+      "source_cell": [
+        0,
+        0
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        11,
+        28,
+        88,
+        98
+      ],
+      "sha256": "b10dea9b3602f61c70683a9c05cb740be2077bc31567d2baac66d93a796c3537",
+      "bytes": 14289
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "se",
+      "action": "idle",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/idle/01.png",
+      "source_cell": [
+        0,
+        1
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        29,
+        94,
+        98
+      ],
+      "sha256": "3dce008e25ba732147ab33b15078742b4231477b5e55cbe8780f71176e8a52e1",
+      "bytes": 15608
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "se",
+      "action": "idle",
+      "frame": 2,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/idle/02.png",
+      "source_cell": [
+        0,
+        2
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        29,
+        94,
+        98
+      ],
+      "sha256": "a8496f58ddabd78f5827f6d8de5383997d6cefe80e9089ee44c15a8cc7a162b5",
+      "bytes": 15470
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "se",
+      "action": "idle",
+      "frame": 3,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/idle/03.png",
+      "source_cell": [
+        0,
+        3
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        29,
+        94,
+        98
+      ],
+      "sha256": "e822b4355d75ee30c655cb3c43e8dc8b6df43726dd1e91a0181b134b4c47cbca",
+      "bytes": 15167
+    },
+    {
+      "species_id": "u_hon",
+      "direction": "se",
+      "action": "idle",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/u_hon/se/idle/00.png",
+      "source_cell": [
+        0,
+        4
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        7,
+        19,
+        93,
+        98
+      ],
+      "sha256": "852d5d327d713fd5b84ecc7f4283cbf81cd6efc80562a1ef7ed7e171b7683905",
+      "bytes": 13210
+    },
+    {
+      "species_id": "u_hon",
+      "direction": "se",
+      "action": "idle",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/u_hon/se/idle/01.png",
+      "source_cell": [
+        0,
+        5
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        17,
+        20,
+        82,
+        98
+      ],
+      "sha256": "0d721b4c230269c88a9d6351fcbf81ffdeb766f825a69ec00f490876752146cc",
+      "bytes": 12508
+    },
+    {
+      "species_id": "u_hon",
+      "direction": "se",
+      "action": "idle",
+      "frame": 2,
+      "path": "source_art/monsters/r2_catalogue/frames/u_hon/se/idle/02.png",
+      "source_cell": [
+        0,
+        6
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        21,
+        20,
+        78,
+        98
+      ],
+      "sha256": "a28fd3f7d09a8f3d737c55f58ee226898b5b885cf5ce94996a9747e9844ba300",
+      "bytes": 11912
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "se",
+      "action": "idle",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/idle/00.png",
+      "source_cell": [
+        0,
+        8
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        7,
+        27,
+        92,
+        98
+      ],
+      "sha256": "ad522154fa7c26b325e39e8f265e2f93de54ff55104454f34d06972d22020d5d",
+      "bytes": 15339
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "se",
+      "action": "idle",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/idle/01.png",
+      "source_cell": [
+        0,
+        9
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        8,
+        26,
+        92,
+        98
+      ],
+      "sha256": "8f8f7a042bb55f628de20b64ee4ef0313fd5e1e2de1afe46a60859aaa487099d",
+      "bytes": 15126
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "se",
+      "action": "idle",
+      "frame": 2,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/idle/02.png",
+      "source_cell": [
+        0,
+        10
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        9,
+        26,
+        90,
+        98
+      ],
+      "sha256": "bd8068207c1dad69309db186a526a83126ae484ee925f03ddfae1baa2e1673eb",
+      "bytes": 15184
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "se",
+      "action": "idle",
+      "frame": 3,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/idle/03.png",
+      "source_cell": [
+        0,
+        11
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        8,
+        26,
+        91,
+        98
+      ],
+      "sha256": "701ddc9cb5d28cea8743c6a4de6580033f919399a914fbca0fbc1755796417ee",
+      "bytes": 15247
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "se",
+      "action": "idle",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/idle/00.png",
+      "source_cell": [
+        0,
+        12
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        7,
+        22,
+        93,
+        98
+      ],
+      "sha256": "01f331be1cbed1ba1371aee4c49217fb1dfdc2161a0d93d84633a4caba61fc3a",
+      "bytes": 16829
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "se",
+      "action": "idle",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/idle/01.png",
+      "source_cell": [
+        0,
+        13
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        21,
+        94,
+        98
+      ],
+      "sha256": "5429390582e0dc2c9da7ca8c1ba2029243d1bc16cda1673c8c983680b97d1c87",
+      "bytes": 17007
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "se",
+      "action": "idle",
+      "frame": 2,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/idle/02.png",
+      "source_cell": [
+        0,
+        14
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        21,
+        94,
+        98
+      ],
+      "sha256": "2246bdb7b50fb02fd6627c8805e1df9881623ce5db9c8fac69d1ddfd4e13636c",
+      "bytes": 16757
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "se",
+      "action": "idle",
+      "frame": 3,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/idle/03.png",
+      "source_cell": [
+        0,
+        15
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        8,
+        21,
+        92,
+        98
+      ],
+      "sha256": "9beb55d380d068d7934908fdb5859941cc5cb90c3b8ccc9c1dec02f79998cf92",
+      "bytes": 16505
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "se",
+      "action": "run",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/run/00.png",
+      "source_cell": [
+        1,
+        0
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        11,
+        9,
+        88,
+        98
+      ],
+      "sha256": "74a74e3b5b7b4e0546178f15e98a6bdeebbf403c5c05bbd6c6c20ef63d64acbf",
+      "bytes": 13731
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "se",
+      "action": "run",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/run/01.png",
+      "source_cell": [
+        1,
+        1
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        9,
+        94,
+        98
+      ],
+      "sha256": "e08c5290d6bc140e342191b9f0f0df9a6fdd94076ec8bc289545b18b8cf19e90",
+      "bytes": 14260
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "se",
+      "action": "run",
+      "frame": 2,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/run/02.png",
+      "source_cell": [
+        1,
+        2
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        9,
+        94,
+        98
+      ],
+      "sha256": "0ae737015df68e3ecd54c932e8c401594bfe4928641f707dc94a6b01741666f0",
+      "bytes": 13608
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "se",
+      "action": "run",
+      "frame": 3,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/run/03.png",
+      "source_cell": [
+        1,
+        3
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        9,
+        94,
+        98
+      ],
+      "sha256": "4fddd7ffee559449b4a50468ec7245c2496e8f3dd629148f63aa052313682e05",
+      "bytes": 14364
+    },
+    {
+      "species_id": "u_hon",
+      "direction": "se",
+      "action": "run",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/u_hon/se/run/00.png",
+      "source_cell": [
+        1,
+        4
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        6,
+        9,
+        93,
+        98
+      ],
+      "sha256": "b142bb2ac6b4234755894c674e82854bcbcf034321d2f39ec54ab062ccee49b3",
+      "bytes": 11909
+    },
+    {
+      "species_id": "u_hon",
+      "direction": "se",
+      "action": "run",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/u_hon/se/run/01.png",
+      "source_cell": [
+        1,
+        5
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        12,
+        9,
+        87,
+        98
+      ],
+      "sha256": "1701087f41b88bdc63d54efc78159bc528208462fd05af319e4e8fc536ac8b7f",
+      "bytes": 11800
+    },
+    {
+      "species_id": "u_hon",
+      "direction": "se",
+      "action": "run",
+      "frame": 2,
+      "path": "source_art/monsters/r2_catalogue/frames/u_hon/se/run/02.png",
+      "source_cell": [
+        1,
+        6
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        8,
+        15,
+        91,
+        98
+      ],
+      "sha256": "9062a9dd527aca2ddfc5baea1912e50a1d35179b7aaa6cf931eea6f9bf623836",
+      "bytes": 12016
+    },
+    {
+      "species_id": "u_hon",
+      "direction": "se",
+      "action": "run",
+      "frame": 3,
+      "path": "source_art/monsters/r2_catalogue/frames/u_hon/se/run/03.png",
+      "source_cell": [
+        1,
+        7
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        12,
+        9,
+        88,
+        98
+      ],
+      "sha256": "ae4c672e6a65d035a4c61b94962d0cea0fa7a1473fb9682d64fb0a5b60a5dbfb",
+      "bytes": 11468
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "se",
+      "action": "run",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/run/00.png",
+      "source_cell": [
+        1,
+        8
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        7,
+        9,
+        92,
+        98
+      ],
+      "sha256": "b1937ec89d10d100b45e7ea6bf513504e6aca9e1d32799c3e9f5c3f950692c39",
+      "bytes": 12418
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "se",
+      "action": "run",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/run/01.png",
+      "source_cell": [
+        1,
+        9
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        8,
+        9,
+        91,
+        98
+      ],
+      "sha256": "1d9f8e813cd516cdd7eba65c58dc4b4acf8166860ae217e025d6486e618fc76b",
+      "bytes": 13135
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "se",
+      "action": "run",
+      "frame": 2,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/run/02.png",
+      "source_cell": [
+        1,
+        10
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        8,
+        9,
+        92,
+        98
+      ],
+      "sha256": "b340659f8a31280b6904b5afd9785dd320d2a92a75125e3222fa49054b10acde",
+      "bytes": 13037
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "se",
+      "action": "run",
+      "frame": 3,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/run/03.png",
+      "source_cell": [
+        1,
+        11
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        9,
+        9,
+        91,
+        98
+      ],
+      "sha256": "b458bb9aa9eab6a2c0c4c16dffed5cb250c84367f10cabd60cfabd0d0e2f91a4",
+      "bytes": 13545
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "se",
+      "action": "run",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/run/00.png",
+      "source_cell": [
+        1,
+        12
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        7,
+        9,
+        92,
+        98
+      ],
+      "sha256": "6de23f4e660b1b334a00794a519f8acda3626606f6c1d8ca84643017ee6285eb",
+      "bytes": 15236
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "se",
+      "action": "run",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/run/01.png",
+      "source_cell": [
+        1,
+        13
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        8,
+        9,
+        91,
+        98
+      ],
+      "sha256": "ae6e76f1d267095d8e17d5a0abe09aa5c329c4f9db034a344d8e5f1e59fc35e4",
+      "bytes": 14608
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "se",
+      "action": "run",
+      "frame": 2,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/run/02.png",
+      "source_cell": [
+        1,
+        14
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        7,
+        9,
+        92,
+        98
+      ],
+      "sha256": "942c7120ceb76961c007def7b58c61cad87e227c707a0d1503679f62fd226b14",
+      "bytes": 15111
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "se",
+      "action": "run",
+      "frame": 3,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/run/03.png",
+      "source_cell": [
+        1,
+        15
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        8,
+        9,
+        92,
+        98
+      ],
+      "sha256": "90840e395e27cd83ea5c817437e773f42fe0256689ba9ec9213445a8914a1d25",
+      "bytes": 13846
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "se",
+      "action": "attack",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/attack/00.png",
+      "source_cell": [
+        2,
+        0
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        11,
+        8,
+        89,
+        98
+      ],
+      "sha256": "53f5ff3cccd09d39f4719d48206054237596cd65f28d32e03259685786d7d8c9",
+      "bytes": 13667
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "se",
+      "action": "attack",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/attack/01.png",
+      "source_cell": [
+        2,
+        1
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        8,
+        94,
+        98
+      ],
+      "sha256": "f7bfb23e9c92085c9991d1f158571dcb6dfc6641f1d5acb5ae41fff04e431a1a",
+      "bytes": 14093
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "se",
+      "action": "attack",
+      "frame": 2,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/attack/02.png",
+      "source_cell": [
+        2,
+        2
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        8,
+        94,
+        98
+      ],
+      "sha256": "29dcad5a4584dce523d7955780ef27252ff332384812359df187da2c671ceba3",
+      "bytes": 14403
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "se",
+      "action": "attack",
+      "frame": 3,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/attack/03.png",
+      "source_cell": [
+        2,
+        3
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        8,
+        94,
+        98
+      ],
+      "sha256": "a14e3133a6484124e84ba9ac2614593f69de74f38ce13c56a31d0784273f60b9",
+      "bytes": 14506
+    },
+    {
+      "species_id": "u_hon",
+      "direction": "se",
+      "action": "attack",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/u_hon/se/attack/00.png",
+      "source_cell": [
+        2,
+        4
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        6,
+        25,
+        93,
+        98
+      ],
+      "sha256": "5426fa1e9893b61e2a414137fafa75fadf8825e5c62e3840b898613ba854465d",
+      "bytes": 13085
+    },
+    {
+      "species_id": "u_hon",
+      "direction": "se",
+      "action": "attack",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/u_hon/se/attack/01.png",
+      "source_cell": [
+        2,
+        5
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        12,
+        25,
+        87,
+        98
+      ],
+      "sha256": "94ba0305a7ec60ba41727f32965f3e6f1c8c0a5befe6b5cf73ce5cb2f0f058ab",
+      "bytes": 12506
+    },
+    {
+      "species_id": "u_hon",
+      "direction": "se",
+      "action": "attack",
+      "frame": 2,
+      "path": "source_art/monsters/r2_catalogue/frames/u_hon/se/attack/02.png",
+      "source_cell": [
+        2,
+        6
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        6,
+        22,
+        93,
+        98
+      ],
+      "sha256": "0401a262df78b9b0a88726d7c11e1d05478e188d832c769b0129a8163a918aa3",
+      "bytes": 13699
+    },
+    {
+      "species_id": "u_hon",
+      "direction": "se",
+      "action": "attack",
+      "frame": 3,
+      "path": "source_art/monsters/r2_catalogue/frames/u_hon/se/attack/03.png",
+      "source_cell": [
+        2,
+        7
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        13,
+        29,
+        87,
+        98
+      ],
+      "sha256": "b7a4726512b922c9040f9531d5460a752ce267528c48e54dd04a1c9dd0f3397e",
+      "bytes": 12291
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "se",
+      "action": "attack",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/attack/00.png",
+      "source_cell": [
+        2,
+        8
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        8,
+        8,
+        92,
+        98
+      ],
+      "sha256": "b4e6e41be265168d59d5b12ced1f13c8171fb51679567f7c0f9f7e490eaaad48",
+      "bytes": 13652
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "se",
+      "action": "attack",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/attack/01.png",
+      "source_cell": [
+        2,
+        9
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        6,
+        8,
+        93,
+        98
+      ],
+      "sha256": "00209a62014358849d2e53819704c8128030b3f92b1ad2246823c5a554f6f62d",
+      "bytes": 13129
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "se",
+      "action": "attack",
+      "frame": 2,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/attack/02.png",
+      "source_cell": [
+        2,
+        10
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        6,
+        8,
+        93,
+        98
+      ],
+      "sha256": "6252f81c6a27f867058c5df0c800bad172dcca188b435c88e3d0cc9dc3a31a6f",
+      "bytes": 13092
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "se",
+      "action": "attack",
+      "frame": 3,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/attack/03.png",
+      "source_cell": [
+        2,
+        11
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        7,
+        8,
+        93,
+        98
+      ],
+      "sha256": "31c092900b9fded854d9eaa209b42db9d63a61f6b4a1350e899b03a8dd3cea31",
+      "bytes": 13661
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "se",
+      "action": "attack",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/attack/00.png",
+      "source_cell": [
+        2,
+        12
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        7,
+        8,
+        93,
+        98
+      ],
+      "sha256": "c533fb97543cfb6e8f771ea2d49b5caa240b5f77217c07ff42b872a641a430c6",
+      "bytes": 14945
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "se",
+      "action": "attack",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/attack/01.png",
+      "source_cell": [
+        2,
+        13
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        8,
+        94,
+        98
+      ],
+      "sha256": "053a69ff4395647303b1ea7940ac55415b4a91001e25e1f3f5b57fb9a07f92c2",
+      "bytes": 15173
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "se",
+      "action": "attack",
+      "frame": 2,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/attack/02.png",
+      "source_cell": [
+        2,
+        14
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        8,
+        94,
+        98
+      ],
+      "sha256": "e2df7f4e8825196f9c169997c598b1599d22ea1aa5c6d38d25c3e679c4e021a1",
+      "bytes": 15681
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "se",
+      "action": "attack",
+      "frame": 3,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/attack/03.png",
+      "source_cell": [
+        2,
+        15
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        7,
+        8,
+        93,
+        98
+      ],
+      "sha256": "2b33b4f8ae0f662d886f19737838984527b082476303e5ec757e1f282cab2462",
+      "bytes": 15249
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "se",
+      "action": "hit",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/hit/00.png",
+      "source_cell": [
+        3,
+        0
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        11,
+        9,
+        88,
+        98
+      ],
+      "sha256": "21731fab19d5033938a7a3f7e18252eab76a9663695844713b4456f6130ce4ce",
+      "bytes": 15109
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "se",
+      "action": "hit",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/hit/01.png",
+      "source_cell": [
+        3,
+        1
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        9,
+        94,
+        98
+      ],
+      "sha256": "5012bfea5a340f1f0876aa5ecb0ff61486dfce6dd1bde2a6330fd495ed9f387a",
+      "bytes": 14583
+    },
+    {
+      "species_id": "u_hon",
+      "direction": "se",
+      "action": "hit",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/u_hon/se/hit/00.png",
+      "source_cell": [
+        3,
+        4
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        8,
+        9,
+        92,
+        98
+      ],
+      "sha256": "38b8d1ebc7edb5e1e9fe2fd88a8ac0cd5bd3f0587f0e22192624a6ce72d212f3",
+      "bytes": 11819
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "se",
+      "action": "hit",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/hit/00.png",
+      "source_cell": [
+        3,
+        8
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        11,
+        9,
+        89,
+        98
+      ],
+      "sha256": "1a0eb307d6e846e44a91e9845203cb4e65133b88759c2ee3a47d505b6ec0d63d",
+      "bytes": 14087
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "se",
+      "action": "hit",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/hit/01.png",
+      "source_cell": [
+        3,
+        9
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        11,
+        9,
+        88,
+        98
+      ],
+      "sha256": "2d740e38a271cc4c9b3a2fde6d56cb7b32b4257b309fea4d915693f1452781de",
+      "bytes": 13058
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "se",
+      "action": "hit",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/hit/00.png",
+      "source_cell": [
+        3,
+        12
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        9,
+        9,
+        91,
+        98
+      ],
+      "sha256": "72594ebafd92346bd75258b705440b3c2ce435611a9e2954493af9b43bfae52e",
+      "bytes": 15132
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "se",
+      "action": "hit",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/hit/01.png",
+      "source_cell": [
+        3,
+        13
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        9,
+        9,
+        90,
+        98
+      ],
+      "sha256": "e1da1180881b6d398b3bbf84a35ecfd3e4aa107dd2c2498606bf549c3753d5a7",
+      "bytes": 14358
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "se",
+      "action": "die",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/die/00.png",
+      "source_cell": [
+        4,
+        0
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        12,
+        12,
+        88,
+        98
+      ],
+      "sha256": "c844b18135bb66d6ac5e6094a7ab4b3ba4fa944e2626ae3d009ee17659e99c6a",
+      "bytes": 13353
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "se",
+      "action": "die",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/die/01.png",
+      "source_cell": [
+        4,
+        1
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        13,
+        94,
+        98
+      ],
+      "sha256": "9d66f7ce7f21766850f3a18669cc3d695bf81f8a975d9cde3ca20521a31ccd95",
+      "bytes": 12936
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "se",
+      "action": "die",
+      "frame": 2,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/die/02.png",
+      "source_cell": [
+        4,
+        2
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        12,
+        94,
+        98
+      ],
+      "sha256": "958b35f94e028e4fc4da880d8453432f29d8744b0ff5d521d649cc613082848b",
+      "bytes": 11576
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "se",
+      "action": "die",
+      "frame": 3,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/se/die/03.png",
+      "source_cell": [
+        4,
+        3
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        12,
+        94,
+        98
+      ],
+      "sha256": "b17293065a3dcc0250dd3ff4604ff2158950ee6192d0f334d87e343e4ddf9d4a",
+      "bytes": 11700
+    },
+    {
+      "species_id": "u_hon",
+      "direction": "se",
+      "action": "die",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/u_hon/se/die/00.png",
+      "source_cell": [
+        4,
+        4
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        9,
+        11,
+        90,
+        98
+      ],
+      "sha256": "a45ea33d1a04866fdedf7cd7ce1002f7a5888b5072470cfddf6c0a2e24b89e02",
+      "bytes": 11957
+    },
+    {
+      "species_id": "u_hon",
+      "direction": "se",
+      "action": "die",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/u_hon/se/die/01.png",
+      "source_cell": [
+        4,
+        5
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        21,
+        11,
+        79,
+        98
+      ],
+      "sha256": "7d663132988d9af36eb91470ef8a1fea8df87ad556c548d70389a7e05e29ea30",
+      "bytes": 9691
+    },
+    {
+      "species_id": "u_hon",
+      "direction": "se",
+      "action": "die",
+      "frame": 2,
+      "path": "source_art/monsters/r2_catalogue/frames/u_hon/se/die/02.png",
+      "source_cell": [
+        4,
+        6
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        15,
+        12,
+        85,
+        98
+      ],
+      "sha256": "ef0b17fc6e86df4e931d72263652d6ccc7aeeed99cf5315950ee16515e2950e9",
+      "bytes": 10266
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "se",
+      "action": "die",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/die/00.png",
+      "source_cell": [
+        4,
+        8
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        9,
+        12,
+        90,
+        98
+      ],
+      "sha256": "7f9aa54b9855b7842a76d548afb4c5f47e22bf57fb560ca87b9e0840c3980045",
+      "bytes": 13954
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "se",
+      "action": "die",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/die/01.png",
+      "source_cell": [
+        4,
+        9
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        8,
+        14,
+        91,
+        98
+      ],
+      "sha256": "d30dd0e18d3da53a707e099cbc46d9e3a5ad51f88e7281fcd759606a394820a9",
+      "bytes": 11749
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "se",
+      "action": "die",
+      "frame": 2,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/die/02.png",
+      "source_cell": [
+        4,
+        10
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        7,
+        14,
+        93,
+        98
+      ],
+      "sha256": "138a8636aea585627121d136f0bc2a09ad4fa5f50a28ceb6a843ce72ba8c79cf",
+      "bytes": 10354
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "se",
+      "action": "die",
+      "frame": 3,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/se/die/03.png",
+      "source_cell": [
+        4,
+        11
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        7,
+        14,
+        92,
+        98
+      ],
+      "sha256": "ed7beea18112549d89aa2ee277124b6550c2be499194e6452174ec179ce6b775",
+      "bytes": 10158
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "se",
+      "action": "die",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/die/00.png",
+      "source_cell": [
+        4,
+        12
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        7,
+        12,
+        93,
+        98
+      ],
+      "sha256": "ddad11d9ef58c4b427c5ccf8cbdb04469159713420bd21809499736bdd29016a",
+      "bytes": 15171
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "se",
+      "action": "die",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/die/01.png",
+      "source_cell": [
+        4,
+        13
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        7,
+        12,
+        92,
+        98
+      ],
+      "sha256": "5895f4b8d6b9aa646a63382e369527793a432a7c73c7995fb436eb0e1fbe632e",
+      "bytes": 12956
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "se",
+      "action": "die",
+      "frame": 2,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/die/02.png",
+      "source_cell": [
+        4,
+        14
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        7,
+        12,
+        93,
+        98
+      ],
+      "sha256": "d6d460c89d8f5a0fe21199a91ef8ef9d1ac09030e452041aa759f7c4c4d30530",
+      "bytes": 11114
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "se",
+      "action": "die",
+      "frame": 3,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/se/die/03.png",
+      "source_cell": [
+        4,
+        15
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        6,
+        12,
+        93,
+        98
+      ],
+      "sha256": "0ec943b4a505d831a25bf0e2cdcc1a04e6f6d266d4a025ee75ba8b86678f2683",
+      "bytes": 10978
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "ne",
+      "action": "idle",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/idle/00.png",
+      "source_cell": [
+        5,
+        0
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        15,
+        33,
+        84,
+        98
+      ],
+      "sha256": "a0b840f7af3cff811f94684050498b04be96c88bad054d2d4dec485f796b0ff2",
+      "bytes": 12244
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "ne",
+      "action": "idle",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/idle/01.png",
+      "source_cell": [
+        5,
+        1
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        33,
+        94,
+        98
+      ],
+      "sha256": "36194fb4f45b7562d0d1548f77110083ae97112b1ef572163f08f98466c7b375",
+      "bytes": 12649
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "ne",
+      "action": "idle",
+      "frame": 2,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/idle/02.png",
+      "source_cell": [
+        5,
+        2
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        35,
+        94,
+        98
+      ],
+      "sha256": "01ff7d51b9f8e205337fd5c25541164178d173efb27af5b477f1c4e7a238ca63",
+      "bytes": 12371
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "ne",
+      "action": "idle",
+      "frame": 3,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/idle/03.png",
+      "source_cell": [
+        5,
+        3
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        34,
+        94,
+        98
+      ],
+      "sha256": "9c4f2c8c8141426ef82fdebbc9c80b71f9db22dfd6a2e62ed5685fa3f8160be1",
+      "bytes": 12490
+    },
+    {
+      "species_id": "u_hon",
+      "direction": "ne",
+      "action": "idle",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/u_hon/ne/idle/00.png",
+      "source_cell": [
+        5,
+        4
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        7,
+        24,
+        92,
+        98
+      ],
+      "sha256": "c9d906410c3399faf7a4eb880fc6ffce49a52fdb129228bb71aaed308c8081c5",
+      "bytes": 9064
+    },
+    {
+      "species_id": "u_hon",
+      "direction": "ne",
+      "action": "idle",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/u_hon/ne/idle/01.png",
+      "source_cell": [
+        5,
+        5
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        21,
+        25,
+        79,
+        98
+      ],
+      "sha256": "2b35acf570ae9b50083c9bc559a98d5fbda9745f1cdffe47a2d4852ead0d2faa",
+      "bytes": 9016
+    },
+    {
+      "species_id": "u_hon",
+      "direction": "ne",
+      "action": "idle",
+      "frame": 2,
+      "path": "source_art/monsters/r2_catalogue/frames/u_hon/ne/idle/02.png",
+      "source_cell": [
+        5,
+        6
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        23,
+        20,
+        76,
+        98
+      ],
+      "sha256": "86daab2a3707d2a581dd52573734859f62016058c393a817f1f007b93499ebf3",
+      "bytes": 9521
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "ne",
+      "action": "idle",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/idle/00.png",
+      "source_cell": [
+        5,
+        8
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        13,
+        34,
+        86,
+        98
+      ],
+      "sha256": "fe911f105c6b67b43892ff7e469b9713975f19c80fca67666166b84c278a147b",
+      "bytes": 11457
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "ne",
+      "action": "idle",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/idle/01.png",
+      "source_cell": [
+        5,
+        9
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        14,
+        35,
+        85,
+        98
+      ],
+      "sha256": "f807ebbb1d60d3b4f796b686f5e5555a387f09df776f6c58bc2c41abe1059ea1",
+      "bytes": 11051
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "ne",
+      "action": "idle",
+      "frame": 2,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/idle/02.png",
+      "source_cell": [
+        5,
+        10
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        12,
+        35,
+        88,
+        98
+      ],
+      "sha256": "f389f14b692ca760ac6b3571ecf0766a273ed76b6eee68bf688b3d011739c80d",
+      "bytes": 11607
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "ne",
+      "action": "idle",
+      "frame": 3,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/idle/03.png",
+      "source_cell": [
+        5,
+        11
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        16,
+        34,
+        84,
+        98
+      ],
+      "sha256": "15b2a8b276fcf234a3d98fb6c2ec666f14060e16691f43b3e74ace299a2194cf",
+      "bytes": 11116
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "ne",
+      "action": "idle",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/idle/00.png",
+      "source_cell": [
+        5,
+        12
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        9,
+        27,
+        90,
+        98
+      ],
+      "sha256": "6729ee90889d7cb447ccad78bd861befe87d30e28707eb0ceb5e4367bc5e9dad",
+      "bytes": 14396
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "ne",
+      "action": "idle",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/idle/01.png",
+      "source_cell": [
+        5,
+        13
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        9,
+        28,
+        90,
+        98
+      ],
+      "sha256": "42858a09f050125de2798f300fc96f276726efaae7a421f0f72882a9269daa31",
+      "bytes": 14143
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "ne",
+      "action": "idle",
+      "frame": 2,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/idle/02.png",
+      "source_cell": [
+        5,
+        14
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        9,
+        28,
+        90,
+        98
+      ],
+      "sha256": "435e0082d60f14291aa8786230bc0311e1fa968ee2df48f4c0212434882d70a6",
+      "bytes": 13779
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "ne",
+      "action": "idle",
+      "frame": 3,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/idle/03.png",
+      "source_cell": [
+        5,
+        15
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        10,
+        28,
+        89,
+        98
+      ],
+      "sha256": "28859500cfee98e9605bf21c75fed5612f7609dbc6b276fe55d189a6f732be01",
+      "bytes": 13831
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "ne",
+      "action": "run",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/run/00.png",
+      "source_cell": [
+        6,
+        0
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        10,
+        42,
+        89,
+        98
+      ],
+      "sha256": "ad1c49a532cae24148158b928b20ee80dd36c965a5da76c21c98a42f86dab03c",
+      "bytes": 11802
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "ne",
+      "action": "run",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/run/01.png",
+      "source_cell": [
+        6,
+        1
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        39,
+        94,
+        98
+      ],
+      "sha256": "fd3ace12f44ff825e7b0fa5bb398c0599a15c64bbe2d0b00daa7fb0042e85c16",
+      "bytes": 11791
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "ne",
+      "action": "run",
+      "frame": 2,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/run/02.png",
+      "source_cell": [
+        6,
+        2
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        38,
+        94,
+        98
+      ],
+      "sha256": "4540e6417ed101583a316d9385f044b66eae29568f726d4250251d87cdc41c85",
+      "bytes": 11611
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "ne",
+      "action": "run",
+      "frame": 3,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/run/03.png",
+      "source_cell": [
+        6,
+        3
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        40,
+        94,
+        98
+      ],
+      "sha256": "3843f91f27ae7cf1f9e356c3a6fa3688ef9c37b560e7b224bca0a8bfe2edef8e",
+      "bytes": 12197
+    },
+    {
+      "species_id": "u_hon",
+      "direction": "ne",
+      "action": "run",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/u_hon/ne/run/00.png",
+      "source_cell": [
+        6,
+        4
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        36,
+        94,
+        98
+      ],
+      "sha256": "9beb17f95010d32a2f89d81841a7bcc4361c7c3236362f2eeba663ddfe81e2b1",
+      "bytes": 10188
+    },
+    {
+      "species_id": "u_hon",
+      "direction": "ne",
+      "action": "run",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/u_hon/ne/run/01.png",
+      "source_cell": [
+        6,
+        5
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        13,
+        21,
+        87,
+        98
+      ],
+      "sha256": "5f601c6a4c628b616d3b2a618ecdce8abbfbdc4a0fce524c97b446d162b0d474",
+      "bytes": 9713
+    },
+    {
+      "species_id": "u_hon",
+      "direction": "ne",
+      "action": "run",
+      "frame": 2,
+      "path": "source_art/monsters/r2_catalogue/frames/u_hon/ne/run/02.png",
+      "source_cell": [
+        6,
+        6
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        8,
+        22,
+        91,
+        98
+      ],
+      "sha256": "445c3fcee3bf529f5325f29776ae62c0c3eeb4b1b7234cd31d6b4b6520a6f7fa",
+      "bytes": 9945
+    },
+    {
+      "species_id": "u_hon",
+      "direction": "ne",
+      "action": "run",
+      "frame": 3,
+      "path": "source_art/monsters/r2_catalogue/frames/u_hon/ne/run/03.png",
+      "source_cell": [
+        6,
+        7
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        10,
+        40,
+        90,
+        98
+      ],
+      "sha256": "f0e36842b4746474bc666f3fcc2a40f6c4c8f44ada09c7f0e7d35bfd160bc4da",
+      "bytes": 10514
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "ne",
+      "action": "run",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/run/00.png",
+      "source_cell": [
+        6,
+        8
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        9,
+        31,
+        91,
+        98
+      ],
+      "sha256": "4567acd34e97ef682c901ec7eab919803239e8978bfa68fce09d3d54e3855459",
+      "bytes": 12047
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "ne",
+      "action": "run",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/run/01.png",
+      "source_cell": [
+        6,
+        9
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        8,
+        38,
+        91,
+        98
+      ],
+      "sha256": "13873442d31859b3ac04f8d5c2cbe0f72ddb06e4f567f472b1f4c7f964737fbf",
+      "bytes": 11196
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "ne",
+      "action": "run",
+      "frame": 2,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/run/02.png",
+      "source_cell": [
+        6,
+        10
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        7,
+        35,
+        93,
+        98
+      ],
+      "sha256": "9631888067ee5559cacaa1703b24c8385e2342eea582892868ed6251c033e849",
+      "bytes": 11453
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "ne",
+      "action": "run",
+      "frame": 3,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/run/03.png",
+      "source_cell": [
+        6,
+        11
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        8,
+        35,
+        92,
+        98
+      ],
+      "sha256": "6a054f67af074ca9fc0573fc55e2ffff60b5d499127e2ecc6c7518d34239c997",
+      "bytes": 11878
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "ne",
+      "action": "run",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/run/00.png",
+      "source_cell": [
+        6,
+        12
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        6,
+        30,
+        93,
+        98
+      ],
+      "sha256": "4df6b2971a65b7f532aa24783f73698f82ff305ef827a16b05f1031432a7dc41",
+      "bytes": 13255
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "ne",
+      "action": "run",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/run/01.png",
+      "source_cell": [
+        6,
+        13
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        7,
+        30,
+        93,
+        98
+      ],
+      "sha256": "e360e071851892f725d66cd2b806de29c9323db6a19f678a4cb30fdf9de4ff3b",
+      "bytes": 12860
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "ne",
+      "action": "run",
+      "frame": 2,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/run/02.png",
+      "source_cell": [
+        6,
+        14
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        6,
+        19,
+        93,
+        98
+      ],
+      "sha256": "e6205ec61ee119b0fec2a86f970d5677d6f0c9da91424d080d450328d9bde5b7",
+      "bytes": 12766
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "ne",
+      "action": "run",
+      "frame": 3,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/run/03.png",
+      "source_cell": [
+        6,
+        15
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        8,
+        37,
+        92,
+        98
+      ],
+      "sha256": "6c39042c103353615f47e09e8cda932abcd29080a15bb0f922b561869abee386",
+      "bytes": 12439
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "ne",
+      "action": "attack",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/attack/00.png",
+      "source_cell": [
+        7,
+        0
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        11,
+        35,
+        89,
+        98
+      ],
+      "sha256": "93336ec7ad3744bb4e45eaa8d36f0cf921a9fac8a681ee4ae1d007e94747a662",
+      "bytes": 13294
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "ne",
+      "action": "attack",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/attack/01.png",
+      "source_cell": [
+        7,
+        1
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        15,
+        94,
+        98
+      ],
+      "sha256": "546614af762e3d9c6ceeb0b4ebe5f3bddf631296a75a7a7116ff98ac1b5cb625",
+      "bytes": 13248
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "ne",
+      "action": "attack",
+      "frame": 2,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/attack/02.png",
+      "source_cell": [
+        7,
+        2
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        11,
+        39,
+        89,
+        98
+      ],
+      "sha256": "90906873bdca254235cab1ebd539da59c1f9a3134b5b13b24b9303a4e446df2e",
+      "bytes": 12451
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "ne",
+      "action": "attack",
+      "frame": 3,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/attack/03.png",
+      "source_cell": [
+        7,
+        3
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        40,
+        94,
+        98
+      ],
+      "sha256": "ce1ac0e82c3595dee9392b20e29eb5dc4f97fbf179d0147420ac7aac758db927",
+      "bytes": 12498
+    },
+    {
+      "species_id": "u_hon",
+      "direction": "ne",
+      "action": "attack",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/u_hon/ne/attack/00.png",
+      "source_cell": [
+        7,
+        4
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        6,
+        12,
+        94,
+        98
+      ],
+      "sha256": "3a772a56cd2cf73de5ff0cf9dd7292813ba1ea9bd6e401df66d9119772a5678e",
+      "bytes": 11547
+    },
+    {
+      "species_id": "u_hon",
+      "direction": "ne",
+      "action": "attack",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/u_hon/ne/attack/01.png",
+      "source_cell": [
+        7,
+        5
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        6,
+        27,
+        94,
+        98
+      ],
+      "sha256": "ab2ba8c78f8b73479c44f9c061caa69f32e84fa28b4cf1a9731bf380c90922f3",
+      "bytes": 12999
+    },
+    {
+      "species_id": "u_hon",
+      "direction": "ne",
+      "action": "attack",
+      "frame": 2,
+      "path": "source_art/monsters/r2_catalogue/frames/u_hon/ne/attack/02.png",
+      "source_cell": [
+        7,
+        6
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        8,
+        94,
+        98
+      ],
+      "sha256": "ffc6968c6f7081a845c621f40f9612c4a905f0765ad13bd9711f49ce960b0086",
+      "bytes": 13038
+    },
+    {
+      "species_id": "u_hon",
+      "direction": "ne",
+      "action": "attack",
+      "frame": 3,
+      "path": "source_art/monsters/r2_catalogue/frames/u_hon/ne/attack/03.png",
+      "source_cell": [
+        7,
+        7
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        6,
+        41,
+        94,
+        98
+      ],
+      "sha256": "0c8fadc608c8054984f860d1a8bcc189b873e7c697a4ec0722e9f72ae1f63f41",
+      "bytes": 12075
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "ne",
+      "action": "attack",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/attack/00.png",
+      "source_cell": [
+        7,
+        8
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        8,
+        39,
+        92,
+        98
+      ],
+      "sha256": "3010fc9e5db6630e646d5f2b02d10cf33e44a28453fbe5556caa82a2fdf679c0",
+      "bytes": 12328
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "ne",
+      "action": "attack",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/attack/01.png",
+      "source_cell": [
+        7,
+        9
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        32,
+        94,
+        98
+      ],
+      "sha256": "7671b802935dceb759d39bad8eac4f1912db68ab178f63e54be47bba47c4a85d",
+      "bytes": 12941
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "ne",
+      "action": "attack",
+      "frame": 2,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/attack/02.png",
+      "source_cell": [
+        7,
+        10
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        28,
+        94,
+        98
+      ],
+      "sha256": "4b1b42d24b450b13c2bcc72d05610608017d964f45db438d04723f7597754627",
+      "bytes": 12791
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "ne",
+      "action": "attack",
+      "frame": 3,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/attack/03.png",
+      "source_cell": [
+        7,
+        11
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        7,
+        36,
+        93,
+        98
+      ],
+      "sha256": "2109efe073977d0de6cae20621676ae301860a4095d8bb2a7ed122f34d2365bd",
+      "bytes": 13442
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "ne",
+      "action": "attack",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/attack/00.png",
+      "source_cell": [
+        7,
+        12
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        7,
+        13,
+        92,
+        98
+      ],
+      "sha256": "42253089a2fa5c5a30ad54d3aa53c4a2519a91cd142aa2359c52ebd640f4e191",
+      "bytes": 14430
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "ne",
+      "action": "attack",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/attack/01.png",
+      "source_cell": [
+        7,
+        13
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        28,
+        94,
+        98
+      ],
+      "sha256": "88e706200bff86a779693a4cf824994f908ccbc082152fde092feadefc8f9ab9",
+      "bytes": 15286
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "ne",
+      "action": "attack",
+      "frame": 2,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/attack/02.png",
+      "source_cell": [
+        7,
+        14
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        28,
+        94,
+        98
+      ],
+      "sha256": "9a86c9415b36ad21992557728e838baa18f6b3a6b235a1f59f70f7e9cac00e1e",
+      "bytes": 15313
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "ne",
+      "action": "attack",
+      "frame": 3,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/attack/03.png",
+      "source_cell": [
+        7,
+        15
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        7,
+        29,
+        93,
+        98
+      ],
+      "sha256": "8ffc36e14932942e98506bf3eeef06d7b7fdc7fd97c9814ca84b73dba1841b8b",
+      "bytes": 16237
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "ne",
+      "action": "hit",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/hit/00.png",
+      "source_cell": [
+        8,
+        0
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        11,
+        29,
+        88,
+        98
+      ],
+      "sha256": "3b4b212dc0831564635363cb400ecd511db1b72b2591303c6038f7167ac5e9a2",
+      "bytes": 14085
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "ne",
+      "action": "hit",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/hit/01.png",
+      "source_cell": [
+        8,
+        1
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        12,
+        29,
+        88,
+        98
+      ],
+      "sha256": "2e2738757e5fe50c89f422b10ed406cba0a88ee9431648e0222c3e600279fd54",
+      "bytes": 13971
+    },
+    {
+      "species_id": "u_hon",
+      "direction": "ne",
+      "action": "hit",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/u_hon/ne/hit/00.png",
+      "source_cell": [
+        8,
+        4
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        8,
+        24,
+        92,
+        98
+      ],
+      "sha256": "6cfb9419296d0bc131fb2c98737aaf06146d75e6eccb1b5d5eace424805abcb6",
+      "bytes": 11343
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "ne",
+      "action": "hit",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/hit/00.png",
+      "source_cell": [
+        8,
+        8
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        12,
+        27,
+        88,
+        98
+      ],
+      "sha256": "e7b356f9d3bf0d4921622eeb36f7a3c207fd6dd7d726e434a771d13714c4b9a8",
+      "bytes": 13128
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "ne",
+      "action": "hit",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/hit/01.png",
+      "source_cell": [
+        8,
+        9
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        9,
+        31,
+        90,
+        98
+      ],
+      "sha256": "734907a06b4e85ee973684dd1b984e9bbb541959149734bc121ec5c845f6ab42",
+      "bytes": 13588
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "ne",
+      "action": "hit",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/hit/00.png",
+      "source_cell": [
+        8,
+        12
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        8,
+        25,
+        91,
+        98
+      ],
+      "sha256": "fe17124651e6b20c589ff20be687c08b2609cfd3b6d206e65c3a3a7722f2def7",
+      "bytes": 14988
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "ne",
+      "action": "hit",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/hit/01.png",
+      "source_cell": [
+        8,
+        13
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        7,
+        31,
+        92,
+        98
+      ],
+      "sha256": "d03e14ac28e200c015f163ac8f90ef53ab4ee6b7d55a4cc51e7790a7f6e7fda5",
+      "bytes": 14541
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "ne",
+      "action": "die",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/die/00.png",
+      "source_cell": [
+        9,
+        0
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        10,
+        37,
+        89,
+        98
+      ],
+      "sha256": "db5fea8d075aabcbd1864ad3ba5d3009b76f9656efae227646474af27f967e44",
+      "bytes": 12438
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "ne",
+      "action": "die",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/die/01.png",
+      "source_cell": [
+        9,
+        1
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        46,
+        94,
+        98
+      ],
+      "sha256": "cf33a54a773003a6c0b48d3dd3a0a4b3ea06218b050057b62c6f1a4d90607f3e",
+      "bytes": 11180
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "ne",
+      "action": "die",
+      "frame": 2,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/die/02.png",
+      "source_cell": [
+        9,
+        2
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        54,
+        94,
+        98
+      ],
+      "sha256": "f30ed3611ba144895ef9d417cfcb10e63c21f32e84863c72ef80da10dcefc0f7",
+      "bytes": 10143
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "direction": "ne",
+      "action": "die",
+      "frame": 3,
+      "path": "source_art/monsters/r2_catalogue/frames/nham_giap_thu/ne/die/03.png",
+      "source_cell": [
+        9,
+        3
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        54,
+        94,
+        98
+      ],
+      "sha256": "e04d962f8406ec3dcc62fcc8070fec300350fa1e35d7869a35e1d5ce94e029e9",
+      "bytes": 10617
+    },
+    {
+      "species_id": "u_hon",
+      "direction": "ne",
+      "action": "die",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/u_hon/ne/die/00.png",
+      "source_cell": [
+        9,
+        4
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        5,
+        26,
+        94,
+        98
+      ],
+      "sha256": "1b848182b379b8ac3de575415be5d15586690bffbc15f89492a513908d2b432f",
+      "bytes": 12492
+    },
+    {
+      "species_id": "u_hon",
+      "direction": "ne",
+      "action": "die",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/u_hon/ne/die/01.png",
+      "source_cell": [
+        9,
+        5
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        16,
+        34,
+        84,
+        98
+      ],
+      "sha256": "071fafc8484ce10b2c9cad745ad6a8944e21d57bc4000025f4a89f2b6a9f5865",
+      "bytes": 10598
+    },
+    {
+      "species_id": "u_hon",
+      "direction": "ne",
+      "action": "die",
+      "frame": 2,
+      "path": "source_art/monsters/r2_catalogue/frames/u_hon/ne/die/02.png",
+      "source_cell": [
+        9,
+        6
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        13,
+        40,
+        86,
+        98
+      ],
+      "sha256": "633d254c135387304b03d86183690bedc4167cbc36dadfa2a2093e1e99490a64",
+      "bytes": 10777
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "ne",
+      "action": "die",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/die/00.png",
+      "source_cell": [
+        9,
+        8
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        8,
+        44,
+        92,
+        98
+      ],
+      "sha256": "a5a45995f697fade33d63eb0476c8207c6cec8a80e411b97bd1ee6e0e69dac0c",
+      "bytes": 11952
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "ne",
+      "action": "die",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/die/01.png",
+      "source_cell": [
+        9,
+        9
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        8,
+        52,
+        91,
+        98
+      ],
+      "sha256": "d22f71c30e9ecb3c9f45c76753863020a5c866840e7d48f26468a535ee48591b",
+      "bytes": 10408
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "ne",
+      "action": "die",
+      "frame": 2,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/die/02.png",
+      "source_cell": [
+        9,
+        10
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        7,
+        59,
+        93,
+        98
+      ],
+      "sha256": "867bcaf00a1005729e25d2a4227061505dc3391024c6bd2ace9d4d92e36180a6",
+      "bytes": 9397
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "direction": "ne",
+      "action": "die",
+      "frame": 3,
+      "path": "source_art/monsters/r2_catalogue/frames/huyet_lang_dau_dan/ne/die/03.png",
+      "source_cell": [
+        9,
+        11
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        7,
+        64,
+        93,
+        98
+      ],
+      "sha256": "d7c66d7aac4edcacdbe84a1591211afaa34c0e213a4e6fc1ecde00600f32f919",
+      "bytes": 8180
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "ne",
+      "action": "die",
+      "frame": 0,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/die/00.png",
+      "source_cell": [
+        9,
+        12
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        7,
+        29,
+        93,
+        98
+      ],
+      "sha256": "d1c9628621a5e7f39ac303aa4dc03238a454b341878d857b5f1281b072a00237",
+      "bytes": 15445
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "ne",
+      "action": "die",
+      "frame": 1,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/die/01.png",
+      "source_cell": [
+        9,
+        13
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        7,
+        43,
+        93,
+        98
+      ],
+      "sha256": "36066250d660814a69a23dc4fa6c197e3d331b4234f4025cc64bd0e5f38c6dff",
+      "bytes": 12723
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "ne",
+      "action": "die",
+      "frame": 2,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/die/02.png",
+      "source_cell": [
+        9,
+        14
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        6,
+        52,
+        93,
+        98
+      ],
+      "sha256": "eaa28f117d49a54552b8294a0f4be3d81a2a5ad7cc5e830d9f59c9bd56ec148f",
+      "bytes": 10574
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "direction": "ne",
+      "action": "die",
+      "frame": 3,
+      "path": "source_art/monsters/r2_catalogue/frames/hac_lang_vuong/ne/die/03.png",
+      "source_cell": [
+        9,
+        15
+      ],
+      "size": [
+        100,
+        100
+      ],
+      "pivot": [
+        50,
+        98
+      ],
+      "alpha_bbox_16": [
+        6,
+        58,
+        93,
+        98
+      ],
+      "sha256": "d9ce722c0066369a3f8d6a8a640001beb638cc91edb5807ebd30357a816e0963",
+      "bytes": 9342
+    }
+  ]
+}
