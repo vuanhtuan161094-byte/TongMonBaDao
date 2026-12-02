@@ -1,0 +1,252 @@
+{
+  "schema": "tmb_monster_art_candidate_library_v1",
+  "status": "art_only_candidate_unassigned",
+  "gameplay_registry_changed": false,
+  "spawnable": false,
+  "references": [
+    {
+      "path": "source_art/monsters/references/01_guofeng_character_reference.webp",
+      "sha256": "aafa63ad79f4729a543e2f78ec2bd6591ba5bbedc55c1973bae8920a16f96a41",
+      "use": "supporting_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/02_hac_giac_yeu_vien.webp",
+      "sha256": "4ca051afce7daa8191fdc81d8f9f65fb15270d806fc3fc045204c068afe2b1d0",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/03_huyen_lan_xa.webp",
+      "sha256": "a73314207d944ff79f0142b36702b99dde924325ce81fe11420d97ffca147b7d",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/04_bestiary_concept_sheet.webp",
+      "sha256": "7a0c7c5d1dd9a48b51cbc067bebdbfe7b0d589aa1af9aa14d87f6d5a957a57c4",
+      "use": "supporting_style_reference_only_not_species_copy",
+      "rights": "owner-provided; redistribution rights not established"
+    }
+  ],
+  "species": [
+    {
+      "id": "art_candidate_065_dawn_whisker_manatee",
+      "name": "Dawn-Whisker Manatee",
+      "silhouette": "large smooth rounded marine mammal with broad paddle foreflippers, whiskered face and broad flat tail",
+      "path": "source_art/monsters/r11_candidates/masters_a/art_candidate_065_dawn_whisker_manatee_master.png",
+      "sha256": "db2842dfdb65f316f15ba8fac7e059ed873a41724854f1d14760003bda1e13d4",
+      "dimensions": [
+        563,
+        541
+      ],
+      "bytes": 455701,
+      "source_component_bbox": [
+        9,
+        113,
+        551,
+        630
+      ],
+      "source_component_area": 171624,
+      "source_crop_bbox": [
+        0,
+        101,
+        563,
+        642
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_066_reef_ribbon_nudibranch",
+      "name": "Reef-Ribbon Nudibranch",
+      "silhouette": "long soft sea slug with tall separated ribbon-like mantle frills and two rhinophores, no shell",
+      "path": "source_art/monsters/r11_candidates/masters_a/art_candidate_066_reef_ribbon_nudibranch_master.png",
+      "sha256": "0d959d16c8346fd09b84c7fd92de494a02c1500b8c81cecf43ca868ccaf332cf",
+      "dimensions": [
+        563,
+        417
+      ],
+      "bytes": 327100,
+      "source_component_bbox": [
+        531,
+        157,
+        1070,
+        550
+      ],
+      "source_component_area": 110791,
+      "source_crop_bbox": [
+        519,
+        145,
+        1082,
+        562
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_067_silver_saw_gar",
+      "name": "Silver-Saw Gar",
+      "silhouette": "long narrow armored fish with elongated saw-edged jaws, dorsal fin and tapered tail",
+      "path": "source_art/monsters/r11_candidates/masters_a/art_candidate_067_silver_saw_gar_master.png",
+      "sha256": "93ec2f2d77aaa162c8f7670ca64bfdaba7be5e1a4ed81d54904e76ca9e3d3aa7",
+      "dimensions": [
+        689,
+        451
+      ],
+      "bytes": 259736,
+      "source_component_bbox": [
+        1021,
+        124,
+        1686,
+        551
+      ],
+      "source_component_area": 76013,
+      "source_crop_bbox": [
+        1009,
+        112,
+        1698,
+        563
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_068_pearl_gate_giant_clam",
+      "name": "Pearl-Gate Giant Clam",
+      "silhouette": "two thick hinged shell valves around a soft mantle with eye spots and short siphons",
+      "path": "source_art/monsters/r11_candidates/masters_a/art_candidate_068_pearl_gate_giant_clam_master.png",
+      "sha256": "1ab839d658c03e8943d42d8573e5ebab5ebfa87d7d7342788de0a2a49461e77b",
+      "dimensions": [
+        562,
+        461
+      ],
+      "bytes": 457698,
+      "source_component_bbox": [
+        1622,
+        162,
+        2164,
+        599
+      ],
+      "source_component_area": 166871,
+      "source_crop_bbox": [
+        1610,
+        150,
+        2172,
+        611
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_069_meteor_club_ankylosaur",
+      "name": "Meteor-Club Ankylosaur",
+      "silhouette": "low armored quadrupedal dinosaur with plated back, blunt horned head and large bony tail club",
+      "path": "source_art/monsters/r11_candidates/masters_b/art_candidate_069_meteor_club_ankylosaur_master.png",
+      "sha256": "06d25e750754bffb4425292eab52016fa72ff6f724b49d93914f3f7351061297",
+      "dimensions": [
+        628,
+        576
+      ],
+      "bytes": 534771,
+      "source_component_bbox": [
+        18,
+        103,
+        622,
+        655
+      ],
+      "source_component_area": 188567,
+      "source_crop_bbox": [
+        6,
+        91,
+        634,
+        667
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_070_ember_crest_cockatrice",
+      "name": "Ember-Crest Cockatrice",
+      "silhouette": "upright bird-reptile with feathered crown, hooked beak, clawed feet and long scaled tail",
+      "path": "source_art/monsters/r11_candidates/masters_b/art_candidate_070_ember_crest_cockatrice_master.png",
+      "sha256": "fa04a04dfc3503d19fe57f41285cb7700f57d42e623dfec1cf27c10f596fe564",
+      "dimensions": [
+        517,
+        621
+      ],
+      "bytes": 436784,
+      "source_component_bbox": [
+        627,
+        66,
+        1120,
+        663
+      ],
+      "source_component_area": 140998,
+      "source_crop_bbox": [
+        615,
+        54,
+        1132,
+        675
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_071_gilt_eared_caracal",
+      "name": "Gilt-Eared Caracal",
+      "silhouette": "lean long-legged wildcat with very tall black-tuft ears, short tail and angular face",
+      "path": "source_art/monsters/r11_candidates/masters_b/art_candidate_071_gilt_eared_caracal_master.png",
+      "sha256": "780dd6be6169b5de4cf248594eefab95715ed20a23dc445a8811bcfb6bf0521b",
+      "dimensions": [
+        372,
+        630
+      ],
+      "bytes": 277687,
+      "source_component_bbox": [
+        1137,
+        41,
+        1485,
+        647
+      ],
+      "source_component_area": 91237,
+      "source_crop_bbox": [
+        1125,
+        29,
+        1497,
+        659
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_072_glacier_tooth_walrus",
+      "name": "Glacier-Tooth Walrus",
+      "silhouette": "barrel-shaped marine mammal with long paired tusks, dense whiskers and broad front flippers",
+      "path": "source_art/monsters/r11_candidates/masters_b/art_candidate_072_glacier_tooth_walrus_master.png",
+      "sha256": "7989124dbba09f845a182f35362b5722c714ab584708740195a8efc9c46f8cf0",
+      "dimensions": [
+        679,
+        545
+      ],
+      "bytes": 578823,
+      "source_component_bbox": [
+        1503,
+        134,
+        2158,
+        655
+      ],
+      "source_component_area": 211759,
+      "source_crop_bbox": [
+        1491,
+        122,
+        2170,
+        667
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    }
+  ],
+  "contact_sheet": "source_art/monsters/r11_candidates/master_contact.png",
+  "contact_sheet_sha256": "683394fab71c2932242bae79570f9c1dab28216600a8124daf1abb94d53017d0"
+}

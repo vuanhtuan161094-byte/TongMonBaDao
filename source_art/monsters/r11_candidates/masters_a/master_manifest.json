@@ -1,0 +1,115 @@
+{
+  "schema": "tmb_monster_master_extraction_v1",
+  "status": "art_candidate_unassigned",
+  "source_sheet": "source_art/monsters/r11_candidates/monster_masters_r11a.png",
+  "source_sheet_sha256": "4c4c9ffec97302fcbe7f5636d7c455068e845a14c86cd4fecd46d9c77f44a745",
+  "config_sha256": "314b03579a90cce44459e788f08def0c153cb424a8bbf9351933877f05bdda5a",
+  "extractor": "tools/monster-art/extract_master_sheet.py",
+  "core_alpha": 64,
+  "edge_dilation": 4,
+  "alpha_floor": 8,
+  "reference_rights": "owner-provided references; redistribution rights not established",
+  "gameplay_registry_changed": false,
+  "species": [
+    {
+      "id": "art_candidate_065_dawn_whisker_manatee",
+      "name": "Dawn-Whisker Manatee",
+      "silhouette": "large smooth rounded marine mammal with broad paddle foreflippers, whiskered face and broad flat tail",
+      "path": "source_art/monsters/r11_candidates/masters_a/art_candidate_065_dawn_whisker_manatee_master.png",
+      "sha256": "db2842dfdb65f316f15ba8fac7e059ed873a41724854f1d14760003bda1e13d4",
+      "dimensions": [
+        563,
+        541
+      ],
+      "bytes": 455701,
+      "source_component_bbox": [
+        9,
+        113,
+        551,
+        630
+      ],
+      "source_component_area": 171624,
+      "source_crop_bbox": [
+        0,
+        101,
+        563,
+        642
+      ]
+    },
+    {
+      "id": "art_candidate_066_reef_ribbon_nudibranch",
+      "name": "Reef-Ribbon Nudibranch",
+      "silhouette": "long soft sea slug with tall separated ribbon-like mantle frills and two rhinophores, no shell",
+      "path": "source_art/monsters/r11_candidates/masters_a/art_candidate_066_reef_ribbon_nudibranch_master.png",
+      "sha256": "0d959d16c8346fd09b84c7fd92de494a02c1500b8c81cecf43ca868ccaf332cf",
+      "dimensions": [
+        563,
+        417
+      ],
+      "bytes": 327100,
+      "source_component_bbox": [
+        531,
+        157,
+        1070,
+        550
+      ],
+      "source_component_area": 110791,
+      "source_crop_bbox": [
+        519,
+        145,
+        1082,
+        562
+      ]
+    },
+    {
+      "id": "art_candidate_067_silver_saw_gar",
+      "name": "Silver-Saw Gar",
+      "silhouette": "long narrow armored fish with elongated saw-edged jaws, dorsal fin and tapered tail",
+      "path": "source_art/monsters/r11_candidates/masters_a/art_candidate_067_silver_saw_gar_master.png",
+      "sha256": "93ec2f2d77aaa162c8f7670ca64bfdaba7be5e1a4ed81d54904e76ca9e3d3aa7",
+      "dimensions": [
+        689,
+        451
+      ],
+      "bytes": 259736,
+      "source_component_bbox": [
+        1021,
+        124,
+        1686,
+        551
+      ],
+      "source_component_area": 76013,
+      "source_crop_bbox": [
+        1009,
+        112,
+        1698,
+        563
+      ]
+    },
+    {
+      "id": "art_candidate_068_pearl_gate_giant_clam",
+      "name": "Pearl-Gate Giant Clam",
+      "silhouette": "two thick hinged shell valves around a soft mantle with eye spots and short siphons",
+      "path": "source_art/monsters/r11_candidates/masters_a/art_candidate_068_pearl_gate_giant_clam_master.png",
+      "sha256": "1ab839d658c03e8943d42d8573e5ebab5ebfa87d7d7342788de0a2a49461e77b",
+      "dimensions": [
+        562,
+        461
+      ],
+      "bytes": 457698,
+      "source_component_bbox": [
+        1622,
+        162,
+        2164,
+        599
+      ],
+      "source_component_area": 166871,
+      "source_crop_bbox": [
+        1610,
+        150,
+        2172,
+        611
+      ]
+    }
+  ]
+}

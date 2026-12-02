@@ -4,12 +4,12 @@
 - Read-only Thần Thông Chí in existing Tàng Kinh Các; Studio briefs carry lore. No combat/save/codex authority change. CI and UI visual acceptance pending at commit. Next: verify exact SHA, refine lore prose and PF01 native art.
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
-## ACTIVE CHECKPOINT — Monster Art R10 candidate batch — 2026-12-02
+## ACTIVE CHECKPOINT — Monster Art R11 candidate batch — 2026-12-02
 
-- R10 adds eight RGBA masters under `source_art/monsters/r10_candidates/`: Vermilion Sabretooth Tiger, Moon-Tail Flying Squirrel, Amber-Horn Rhinoceros, Sky-Crest Crowned Crane, Glasswing Flying Fish, Flint-Ridge Echidna, Coral-Bloom Sea Urchin and Spade-Beak Platypus. Source, configs, manifests, contact sheet, prompt summary and hashes are retained.
-- Extraction/hash/alpha bounds **TECH_PASS** 8/8; contact sheet reviewed. All are art-only/unassigned/not spawnable; no gameplay/runtime changes.
-- R1/R2 cover seven current catalogue species on the shared renderer; R3–R10 add 64 candidates (71 master designs total). R3 animation remains rejected until its source grid/action separation is repaired. Native Godot viewport/video capture remains unavailable in this dummy-renderer environment.
-- Continue with 8–12 original master designs; retain approved source/cache, and keep candidates outside gameplay pending approved mappings.
+- R11 adds Dawn-Whisker Manatee, Reef-Ribbon Nudibranch, Silver-Saw Gar, Pearl-Gate Giant Clam, Meteor-Club Ankylosaur, Ember-Crest Cockatrice, Gilt-Eared Caracal and Glacier-Tooth Walrus under `source_art/monsters/r11_candidates/`. Source, extraction configs, manifests, hashes, prompts and contact sheet are retained.
+- Extraction/hash/alpha-bound QA **TECH_PASS** 8/8; contact reviewed. Assets remain art-only, unassigned and not spawnable. No gameplay/runtime mapping changed.
+- R1/R2 cover seven current catalogue monsters; R3–R11 add 72 candidates (79 total master designs). Real Godot viewport/video capture remains unavailable in the headless dummy-renderer environment. R3 animation source is still rejected pending corrected grid/action separation.
+- Continue with the next distinct 8–12 master batch, preserve accepted source/cache, and keep gameplay/spawn registries unchanged.
 
 ## ACTIVE CHECKPOINT — Monster Art R3 candidate library — 2026-12-02
 

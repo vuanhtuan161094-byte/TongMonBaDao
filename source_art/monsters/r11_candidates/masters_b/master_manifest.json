@@ -1,0 +1,115 @@
+{
+  "schema": "tmb_monster_master_extraction_v1",
+  "status": "art_candidate_unassigned",
+  "source_sheet": "source_art/monsters/r11_candidates/monster_masters_r11b.png",
+  "source_sheet_sha256": "710649ed36f05a1fe7e09ba3264dcc65dcbb6a2dc8e3156ee0e2c02227a29d7f",
+  "config_sha256": "255f05a53ae1667ffb4cec8789a80b211b7d838ea3b396acbec7ed5f7301f482",
+  "extractor": "tools/monster-art/extract_master_sheet.py",
+  "core_alpha": 64,
+  "edge_dilation": 4,
+  "alpha_floor": 8,
+  "reference_rights": "owner-provided references; redistribution rights not established",
+  "gameplay_registry_changed": false,
+  "species": [
+    {
+      "id": "art_candidate_069_meteor_club_ankylosaur",
+      "name": "Meteor-Club Ankylosaur",
+      "silhouette": "low armored quadrupedal dinosaur with plated back, blunt horned head and large bony tail club",
+      "path": "source_art/monsters/r11_candidates/masters_b/art_candidate_069_meteor_club_ankylosaur_master.png",
+      "sha256": "06d25e750754bffb4425292eab52016fa72ff6f724b49d93914f3f7351061297",
+      "dimensions": [
+        628,
+        576
+      ],
+      "bytes": 534771,
+      "source_component_bbox": [
+        18,
+        103,
+        622,
+        655
+      ],
+      "source_component_area": 188567,
+      "source_crop_bbox": [
+        6,
+        91,
+        634,
+        667
+      ]
+    },
+    {
+      "id": "art_candidate_070_ember_crest_cockatrice",
+      "name": "Ember-Crest Cockatrice",
+      "silhouette": "upright bird-reptile with feathered crown, hooked beak, clawed feet and long scaled tail",
+      "path": "source_art/monsters/r11_candidates/masters_b/art_candidate_070_ember_crest_cockatrice_master.png",
+      "sha256": "fa04a04dfc3503d19fe57f41285cb7700f57d42e623dfec1cf27c10f596fe564",
+      "dimensions": [
+        517,
+        621
+      ],
+      "bytes": 436784,
+      "source_component_bbox": [
+        627,
+        66,
+        1120,
+        663
+      ],
+      "source_component_area": 140998,
+      "source_crop_bbox": [
+        615,
+        54,
+        1132,
+        675
+      ]
+    },
+    {
+      "id": "art_candidate_071_gilt_eared_caracal",
+      "name": "Gilt-Eared Caracal",
+      "silhouette": "lean long-legged wildcat with very tall black-tuft ears, short tail and angular face",
+      "path": "source_art/monsters/r11_candidates/masters_b/art_candidate_071_gilt_eared_caracal_master.png",
+      "sha256": "780dd6be6169b5de4cf248594eefab95715ed20a23dc445a8811bcfb6bf0521b",
+      "dimensions": [
+        372,
+        630
+      ],
+      "bytes": 277687,
+      "source_component_bbox": [
+        1137,
+        41,
+        1485,
+        647
+      ],
+      "source_component_area": 91237,
+      "source_crop_bbox": [
+        1125,
+        29,
+        1497,
+        659
+      ]
+    },
+    {
+      "id": "art_candidate_072_glacier_tooth_walrus",
+      "name": "Glacier-Tooth Walrus",
+      "silhouette": "barrel-shaped marine mammal with long paired tusks, dense whiskers and broad front flippers",
+      "path": "source_art/monsters/r11_candidates/masters_b/art_candidate_072_glacier_tooth_walrus_master.png",
+      "sha256": "7989124dbba09f845a182f35362b5722c714ab584708740195a8efc9c46f8cf0",
+      "dimensions": [
+        679,
+        545
+      ],
+      "bytes": 578823,
+      "source_component_bbox": [
+        1503,
+        134,
+        2158,
+        655
+      ],
+      "source_component_area": 211759,
+      "source_crop_bbox": [
+        1491,
+        122,
+        2170,
+        667
+      ]
+    }
+  ]
+}

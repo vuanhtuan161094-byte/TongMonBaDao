@@ -1,0 +1,33 @@
+{
+  "schema": "tmb_monster_master_extraction_config_v1",
+  "generator": "OpenAI ImageGen",
+  "style_reference": "Premium Guofeng ink wash; Hac Giac Yeu Vien and Huyen Lan Xa primary references",
+  "gameplay_registry_changed": false,
+  "core_alpha": 64,
+  "alpha_floor": 8,
+  "edge_dilation": 4,
+  "crop_margin": 12,
+  "min_component_pixels": 10000,
+  "species": [
+    {
+      "id": "art_candidate_065_dawn_whisker_manatee",
+      "name": "Dawn-Whisker Manatee",
+      "silhouette": "large smooth rounded marine mammal with broad paddle foreflippers, whiskered face and broad flat tail"
+    },
+    {
+      "id": "art_candidate_066_reef_ribbon_nudibranch",
+      "name": "Reef-Ribbon Nudibranch",
+      "silhouette": "long soft sea slug with tall separated ribbon-like mantle frills and two rhinophores, no shell"
+    },
+    {
+      "id": "art_candidate_067_silver_saw_gar",
+      "name": "Silver-Saw Gar",
+      "silhouette": "long narrow armored fish with elongated saw-edged jaws, dorsal fin and tapered tail"
+    },
+    {
+      "id": "art_candidate_068_pearl_gate_giant_clam",
+      "name": "Pearl-Gate Giant Clam",
+      "silhouette": "two thick hinged shell valves around a soft mantle with eye spots and short siphons"
+    }
+  ]
+}

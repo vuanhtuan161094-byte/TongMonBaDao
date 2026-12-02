@@ -1,0 +1,33 @@
+{
+  "schema": "tmb_monster_master_extraction_config_v1",
+  "generator": "OpenAI ImageGen",
+  "style_reference": "Premium Guofeng ink wash; Hac Giac Yeu Vien and Huyen Lan Xa primary references",
+  "gameplay_registry_changed": false,
+  "core_alpha": 64,
+  "alpha_floor": 8,
+  "edge_dilation": 4,
+  "crop_margin": 12,
+  "min_component_pixels": 10000,
+  "species": [
+    {
+      "id": "art_candidate_069_meteor_club_ankylosaur",
+      "name": "Meteor-Club Ankylosaur",
+      "silhouette": "low armored quadrupedal dinosaur with plated back, blunt horned head and large bony tail club"
+    },
+    {
+      "id": "art_candidate_070_ember_crest_cockatrice",
+      "name": "Ember-Crest Cockatrice",
+      "silhouette": "upright bird-reptile with feathered crown, hooked beak, clawed feet and long scaled tail"
+    },
+    {
+      "id": "art_candidate_071_gilt_eared_caracal",
+      "name": "Gilt-Eared Caracal",
+      "silhouette": "lean long-legged wildcat with very tall black-tuft ears, short tail and angular face"
+    },
+    {
+      "id": "art_candidate_072_glacier_tooth_walrus",
+      "name": "Glacier-Tooth Walrus",
+      "silhouette": "barrel-shaped marine mammal with long paired tusks, dense whiskers and broad front flippers"
+    }
+  ]
+}
