@@ -123,3 +123,23 @@ M11: 61C area conditions/progression/actual strength (preserve ordinary soft acc
 M12: 66C diversified production and trade; 67C craft/enhance/replace/recycle by realm; 68C trade policy per item group; 69C approved medicine/resource/combat costs; 70C lower materials retain recipes/new disciples/trade uses.
 M13: 71C objective/distance/strength/efficiency targeting; 72C owner objectives and AI bounded optimization; 73C retreat by HP/risk/medicine/team; 74C return for full bag/shortage/injury/objective; 75C resume under owner automation limits; 76C independent ordinary farming and suitable cooperative targets.
 No new direct cultivation XP authority is implied. Resolve legacy XP versus absorption conflict against canonical ledger before activation. No automatic 200-species activation. No runtime or numeric balance change in this commit.
+
+## M09 — nguyên văn quyết định chủ dự án (G01)
+| ID | Decision |
+|---|---|
+|41B|Toàn bộ thuộc Kho Tông Môn|
+|42C|Kết hợp rớt trực tiếp và chế tạo|
+|43C|Nguyên liệu chung kết hợp nguyên liệu đặc trưng|
+|44B|Nguyên liệu và cơ hội trang bị|
+|45C|Có cả vật phẩm riêng và tỷ lệ đồ hiếm cao hơn|
+|46C|Kết hợp trang bị, nguyên liệu, bản vẽ và truyền thừa|
+|47C|Theo cảnh giới, cấp quái và độ hiếm nguồn rớt|
+|48C|Chỉ bảo hiểm vật phẩm thiết yếu cho tiến trình|
+|49C|Tàng Kinh Các, truyền thừa, Boss và cơ duyên|
+|50C|Chủ yếu luyện đan, nguồn đặc biệt có thể nhận trực tiếp|
+|51C|Tự động đề xuất, tông chủ có quyền khóa và phân bổ|
+|52C|Bán, phân giải hoặc giữ trong kho|
+|53C|Túi chiến lợi phẩm tạm, đầy túi thì trở về|
+|54C|Một chiến lợi phẩm chung, EXP theo đóng góp và luật hợp lệ|
+
+One authoritative reward receipt per kill; idempotent delivery; temporary loot is not spendable stock; no duplicate reward for multi-team kills. Engineering invariants require runtime verification; exact thresholds, contribution eligibility, EXP authority, item IDs and drop rates remain unresolved. This section preserves the original Vietnamese wording; the M09–M13 owner lock above is authoritative.
