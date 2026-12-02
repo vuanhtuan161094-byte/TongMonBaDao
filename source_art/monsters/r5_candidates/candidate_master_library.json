@@ -1,0 +1,252 @@
+{
+  "schema": "tmb_monster_art_candidate_library_v1",
+  "status": "art_only_candidate_unassigned",
+  "gameplay_registry_changed": false,
+  "spawnable": false,
+  "references": [
+    {
+      "path": "source_art/monsters/references/01_guofeng_character_reference.webp",
+      "sha256": "aafa63ad79f4729a543e2f78ec2bd6591ba5bbedc55c1973bae8920a16f96a41",
+      "use": "supporting_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/02_hac_giac_yeu_vien.webp",
+      "sha256": "4ca051afce7daa8191fdc81d8f9f65fb15270d806fc3fc045204c068afe2b1d0",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/03_huyen_lan_xa.webp",
+      "sha256": "a73314207d944ff79f0142b36702b99dde924325ce81fe11420d97ffca147b7d",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/04_bestiary_concept_sheet.webp",
+      "sha256": "7a0c7c5d1dd9a48b51cbc067bebdbfe7b0d589aa1af9aa14d87f6d5a957a57c4",
+      "use": "supporting_style_reference_only_not_species_copy",
+      "rights": "owner-provided; redistribution rights not established"
+    }
+  ],
+  "species": [
+    {
+      "id": "art_candidate_017_bell_veil_jellyfish",
+      "name": "Bell-Veil Jellyfish",
+      "silhouette": "translucent bell-shaped jellyfish with trailing veil tentacles and pearl-like core",
+      "path": "source_art/monsters/r5_candidates/masters_a/art_candidate_017_bell_veil_jellyfish_master.png",
+      "sha256": "f43042d6e99e224ce628c78ce329fb2ceb4ed7af4090ba75e1e6d590c92c81fa",
+      "dimensions": [
+        437,
+        664
+      ],
+      "bytes": 363972,
+      "source_component_bbox": [
+        16,
+        112,
+        429,
+        752
+      ],
+      "source_component_area": 118273,
+      "source_crop_bbox": [
+        4,
+        100,
+        441,
+        764
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_018_amber_ring_spider",
+      "name": "Amber-Ring Spider",
+      "silhouette": "compact eight-legged silk spider with dark amber spiral carapace and pale hooked feet",
+      "path": "source_art/monsters/r5_candidates/masters_a/art_candidate_018_amber_ring_spider_master.png",
+      "sha256": "28f141f4ec49b101497ad472169949c7e04ba13c2cde003a25de1727c053f240",
+      "dimensions": [
+        487,
+        400
+      ],
+      "bytes": 264995,
+      "source_component_bbox": [
+        431,
+        297,
+        894,
+        673
+      ],
+      "source_component_area": 85898,
+      "source_crop_bbox": [
+        419,
+        285,
+        906,
+        685
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_019_pale_crest_phoenix",
+      "name": "Pale-Crest Phoenix",
+      "silhouette": "large elegant firebird with ivory wings, rose-gold feather crests and sweeping flame-like tail",
+      "path": "source_art/monsters/r5_candidates/masters_a/art_candidate_019_pale_crest_phoenix_master.png",
+      "sha256": "dac271c2c469621808b65af6859cfd4f22a8f37eecab020408b2b27d99d2d7ab",
+      "dimensions": [
+        596,
+        762
+      ],
+      "bytes": 585124,
+      "source_component_bbox": [
+        901,
+        33,
+        1473,
+        771
+      ],
+      "source_component_area": 193458,
+      "source_crop_bbox": [
+        889,
+        21,
+        1485,
+        783
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_020_monsoon_mudskipper",
+      "name": "Monsoon Mudskipper",
+      "silhouette": "low broad-headed amphibious fish with tall fan fins, sturdy forelimbs and storm-blue scales",
+      "path": "source_art/monsters/r5_candidates/masters_a/art_candidate_020_monsoon_mudskipper_master.png",
+      "sha256": "957ba49b56247a7cf99b489b353529b4e56bacb9ce9cfdffea29deed0903f822",
+      "dimensions": [
+        550,
+        353
+      ],
+      "bytes": 296369,
+      "source_component_bbox": [
+        1412,
+        334,
+        1938,
+        663
+      ],
+      "source_component_area": 102726,
+      "source_crop_bbox": [
+        1400,
+        322,
+        1950,
+        675
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_021_wind_carved_ram",
+      "name": "Wind-Carved Ram",
+      "silhouette": "stocky highland ram with thick curled horns, broad hooves and pale wind-swept mane",
+      "path": "source_art/monsters/r5_candidates/masters_b/art_candidate_021_wind_carved_ram_master.png",
+      "sha256": "305d946387d7c9070598978c22020df0cefaecd4d222e5a2ebf433577621e134",
+      "dimensions": [
+        577,
+        602
+      ],
+      "bytes": 559646,
+      "source_component_bbox": [
+        21,
+        46,
+        574,
+        624
+      ],
+      "source_component_area": 197210,
+      "source_crop_bbox": [
+        9,
+        34,
+        586,
+        636
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_022_forgerock_golem",
+      "name": "Forgerock Golem",
+      "silhouette": "compact natural stone creature with moss and mineral seams, rounded shoulders and short heavy legs; no man-made armor",
+      "path": "source_art/monsters/r5_candidates/masters_b/art_candidate_022_forgerock_golem_master.png",
+      "sha256": "22d8f1823567399fd9784577dc9959a5e59c91cd8d0f87cc5c2a5da58509e8be",
+      "dimensions": [
+        537,
+        516
+      ],
+      "bytes": 504942,
+      "source_component_bbox": [
+        571,
+        118,
+        1084,
+        610
+      ],
+      "source_component_area": 183065,
+      "source_crop_bbox": [
+        559,
+        106,
+        1096,
+        622
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_023_golden_pollen_bee",
+      "name": "Golden-Pollen Bee",
+      "silhouette": "round fuzzy bee with six clear legs, translucent veined wings and distinct gold-and-ink bands",
+      "path": "source_art/monsters/r5_candidates/masters_b/art_candidate_023_golden_pollen_bee_master.png",
+      "sha256": "c583a9ddd72ab321b8d78f5d6ca2bf384764d1d06975389cbf309be37d2f15df",
+      "dimensions": [
+        517,
+        493
+      ],
+      "bytes": 320119,
+      "source_component_bbox": [
+        1100,
+        123,
+        1593,
+        592
+      ],
+      "source_component_area": 116039,
+      "source_crop_bbox": [
+        1088,
+        111,
+        1605,
+        604
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_024_cloudcap_porcupine",
+      "name": "Cloudcap Porcupine",
+      "silhouette": "low round porcupine with pale layered quills, tiny dark feet and a distinct small mammal face",
+      "path": "source_art/monsters/r5_candidates/masters_b/art_candidate_024_cloudcap_porcupine_master.png",
+      "sha256": "cd0b0dc1a554d3cda3a0e2454077aa79d5fd2a0aaf7233b10a8dcb051da87dff",
+      "dimensions": [
+        562,
+        462
+      ],
+      "bytes": 418725,
+      "source_component_bbox": [
+        1613,
+        157,
+        2151,
+        595
+      ],
+      "source_component_area": 154770,
+      "source_crop_bbox": [
+        1601,
+        145,
+        2163,
+        607
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    }
+  ],
+  "contact_sheet": "source_art/monsters/r5_candidates/master_contact.png",
+  "contact_sheet_sha256": "17a26be53004ccb96773aa5c8f7f8eea2076b045af565e2c73456a4df75dfc66"
+}

@@ -1,12 +1,11 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
-## ACTIVE CHECKPOINT — Monster Art R4 candidate batch — 2026-12-02
+## ACTIVE CHECKPOINT — Monster Art R5 candidate batch — 2026-12-02
 
-- R3 checkpoint `c54dd5d4` is pushed. R4 art commit `b925aebf` adds eight more separate RGBA masters: Bronze-Pincer Crab, Moon-Glass Bat, Thousand-Ring Centipede, Mushroom Elder, Dusk-Shell Scorpion, Pearl-Eye Salamander, Ink-Cloud Koi and Golden-Crown Snail. The 1x contact sheet and master hashes are in `source_art/monsters/r4_candidates/`.
-- Component extraction and alpha-bound checks **PASS** for all 8; all remain unassigned art candidates. No gameplay registry, spawn table, AI, battle, Save or economy data changed. R4 includes masters only; no unreviewed animation atlas was added.
-- Across R1/R2 there are 7 current catalogue monsters on the shared renderer; R3/R4 add 16 art-only candidates (23 distinct masters total so far). R3 animation source sheets remain visually rejected pending improved grid spacing. No real Godot screenshot/video can be captured in the current headless environment.
-- Continue with the next 8–12 unique master candidates toward the 200-form library; keep unapproved forms out of gameplay and repair animation-cell separation before any reprocessing.
-
+- R5 source sheets and eight extracted RGBA masters are in `source_art/monsters/r5_candidates/`: Bell-Veil Jellyfish, Amber-Ring Spider, Pale-Crest Phoenix, Monsoon Mudskipper, Wind-Carved Ram, Forgerock Golem, Golden-Pollen Bee and Cloudcap Porcupine. `master_contact.png`, source/config hashes and per-master SHA-256 values are recorded with the candidate library.
+- Extraction/alpha/hash QA **TECH_PASS** for 8/8. The contact sheet was reviewed; silhouettes read as eight separate species. Masters are **art-only / unassigned / not spawnable**; no catalogue, spawn, renderer, combat, Save or economy files changed in R5. No animation was generated for this batch.
+- R1/R2 cover all 7 current catalogue species on the shared renderer. R3–R5 now add 24 unassigned candidates (31 distinct master designs total). The R3 animation source was rejected on visual cell-boundary/action-separation issues; do not reprocess it without correcting the source layout. Real viewport capture remains unavailable in the headless dummy-renderer environment.
+- Next: continue with another 8–12 distinct masters. Preserve accepted source/cache; add animation only from source layouts with clear isolated cells, then integrate only where approved gameplay presentation mappings exist.
 
 ## ACTIVE CHECKPOINT — Monster Art R3 candidate library — 2026-12-02
 

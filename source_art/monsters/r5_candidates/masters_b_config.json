@@ -1,0 +1,33 @@
+{
+  "schema": "tmb_monster_master_extraction_config_v1",
+  "generator": "OpenAI ImageGen",
+  "style_reference": "Premium Guofeng ink wash; Hac Giac Yeu Vien and Huyen Lan Xa are primary style refs",
+  "gameplay_registry_changed": false,
+  "core_alpha": 64,
+  "alpha_floor": 8,
+  "edge_dilation": 4,
+  "crop_margin": 12,
+  "min_component_pixels": 10000,
+  "species": [
+    {
+      "id": "art_candidate_021_wind_carved_ram",
+      "name": "Wind-Carved Ram",
+      "silhouette": "stocky highland ram with thick curled horns, broad hooves and pale wind-swept mane"
+    },
+    {
+      "id": "art_candidate_022_forgerock_golem",
+      "name": "Forgerock Golem",
+      "silhouette": "compact natural stone creature with moss and mineral seams, rounded shoulders and short heavy legs; no man-made armor"
+    },
+    {
+      "id": "art_candidate_023_golden_pollen_bee",
+      "name": "Golden-Pollen Bee",
+      "silhouette": "round fuzzy bee with six clear legs, translucent veined wings and distinct gold-and-ink bands"
+    },
+    {
+      "id": "art_candidate_024_cloudcap_porcupine",
+      "name": "Cloudcap Porcupine",
+      "silhouette": "low round porcupine with pale layered quills, tiny dark feet and a distinct small mammal face"
+    }
+  ]
+}

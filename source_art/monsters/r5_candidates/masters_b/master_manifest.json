@@ -1,0 +1,115 @@
+{
+  "schema": "tmb_monster_master_extraction_v1",
+  "status": "art_candidate_unassigned",
+  "source_sheet": "source_art/monsters/r5_candidates/monster_masters_r5b.png",
+  "source_sheet_sha256": "4c627f8e4777c9f0d0989a11a5b5cd2e103f7a041916193f48e1ba086ba1527c",
+  "config_sha256": "310ac61854d14dee56004f94ef412570b8fecf21fd1ce9278f8c9ffc02666edb",
+  "extractor": "tools/monster-art/extract_master_sheet.py",
+  "core_alpha": 64,
+  "edge_dilation": 4,
+  "alpha_floor": 8,
+  "reference_rights": "owner-provided references; redistribution rights not established",
+  "gameplay_registry_changed": false,
+  "species": [
+    {
+      "id": "art_candidate_021_wind_carved_ram",
+      "name": "Wind-Carved Ram",
+      "silhouette": "stocky highland ram with thick curled horns, broad hooves and pale wind-swept mane",
+      "path": "source_art/monsters/r5_candidates/masters_b/art_candidate_021_wind_carved_ram_master.png",
+      "sha256": "305d946387d7c9070598978c22020df0cefaecd4d222e5a2ebf433577621e134",
+      "dimensions": [
+        577,
+        602
+      ],
+      "bytes": 559646,
+      "source_component_bbox": [
+        21,
+        46,
+        574,
+        624
+      ],
+      "source_component_area": 197210,
+      "source_crop_bbox": [
+        9,
+        34,
+        586,
+        636
+      ]
+    },
+    {
+      "id": "art_candidate_022_forgerock_golem",
+      "name": "Forgerock Golem",
+      "silhouette": "compact natural stone creature with moss and mineral seams, rounded shoulders and short heavy legs; no man-made armor",
+      "path": "source_art/monsters/r5_candidates/masters_b/art_candidate_022_forgerock_golem_master.png",
+      "sha256": "22d8f1823567399fd9784577dc9959a5e59c91cd8d0f87cc5c2a5da58509e8be",
+      "dimensions": [
+        537,
+        516
+      ],
+      "bytes": 504942,
+      "source_component_bbox": [
+        571,
+        118,
+        1084,
+        610
+      ],
+      "source_component_area": 183065,
+      "source_crop_bbox": [
+        559,
+        106,
+        1096,
+        622
+      ]
+    },
+    {
+      "id": "art_candidate_023_golden_pollen_bee",
+      "name": "Golden-Pollen Bee",
+      "silhouette": "round fuzzy bee with six clear legs, translucent veined wings and distinct gold-and-ink bands",
+      "path": "source_art/monsters/r5_candidates/masters_b/art_candidate_023_golden_pollen_bee_master.png",
+      "sha256": "c583a9ddd72ab321b8d78f5d6ca2bf384764d1d06975389cbf309be37d2f15df",
+      "dimensions": [
+        517,
+        493
+      ],
+      "bytes": 320119,
+      "source_component_bbox": [
+        1100,
+        123,
+        1593,
+        592
+      ],
+      "source_component_area": 116039,
+      "source_crop_bbox": [
+        1088,
+        111,
+        1605,
+        604
+      ]
+    },
+    {
+      "id": "art_candidate_024_cloudcap_porcupine",
+      "name": "Cloudcap Porcupine",
+      "silhouette": "low round porcupine with pale layered quills, tiny dark feet and a distinct small mammal face",
+      "path": "source_art/monsters/r5_candidates/masters_b/art_candidate_024_cloudcap_porcupine_master.png",
+      "sha256": "cd0b0dc1a554d3cda3a0e2454077aa79d5fd2a0aaf7233b10a8dcb051da87dff",
+      "dimensions": [
+        562,
+        462
+      ],
+      "bytes": 418725,
+      "source_component_bbox": [
+        1613,
+        157,
+        2151,
+        595
+      ],
+      "source_component_area": 154770,
+      "source_crop_bbox": [
+        1601,
+        145,
+        2163,
+        607
+      ]
+    }
+  ]
+}

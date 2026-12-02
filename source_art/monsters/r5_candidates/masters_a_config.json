@@ -1,0 +1,33 @@
+{
+  "schema": "tmb_monster_master_extraction_config_v1",
+  "generator": "OpenAI ImageGen",
+  "style_reference": "Premium Guofeng ink wash; Hac Giac Yeu Vien and Huyen Lan Xa are primary style refs",
+  "gameplay_registry_changed": false,
+  "core_alpha": 64,
+  "alpha_floor": 8,
+  "edge_dilation": 4,
+  "crop_margin": 12,
+  "min_component_pixels": 10000,
+  "species": [
+    {
+      "id": "art_candidate_017_bell_veil_jellyfish",
+      "name": "Bell-Veil Jellyfish",
+      "silhouette": "translucent bell-shaped jellyfish with trailing veil tentacles and pearl-like core"
+    },
+    {
+      "id": "art_candidate_018_amber_ring_spider",
+      "name": "Amber-Ring Spider",
+      "silhouette": "compact eight-legged silk spider with dark amber spiral carapace and pale hooked feet"
+    },
+    {
+      "id": "art_candidate_019_pale_crest_phoenix",
+      "name": "Pale-Crest Phoenix",
+      "silhouette": "large elegant firebird with ivory wings, rose-gold feather crests and sweeping flame-like tail"
+    },
+    {
+      "id": "art_candidate_020_monsoon_mudskipper",
+      "name": "Monsoon Mudskipper",
+      "silhouette": "low broad-headed amphibious fish with tall fan fins, sturdy forelimbs and storm-blue scales"
+    }
+  ]
+}
