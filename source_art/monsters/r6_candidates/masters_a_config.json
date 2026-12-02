@@ -1,0 +1,33 @@
+{
+  "schema": "tmb_monster_master_extraction_config_v1",
+  "generator": "OpenAI ImageGen",
+  "style_reference": "Premium Guofeng ink wash; Hac Giac Yeu Vien and Huyen Lan Xa are primary style refs",
+  "gameplay_registry_changed": false,
+  "core_alpha": 64,
+  "alpha_floor": 8,
+  "edge_dilation": 4,
+  "crop_margin": 12,
+  "min_component_pixels": 10000,
+  "species": [
+    {
+      "id": "art_candidate_025_cloudstripe_lynx",
+      "name": "Cloudstripe Lynx",
+      "silhouette": "compact tuft-eared feline with cheek ruffs, broad paws and short ringed tail"
+    },
+    {
+      "id": "art_candidate_026_emerald_tail_pangolin",
+      "name": "Emerald-Tail Pangolin",
+      "silhouette": "low quadrupedal mammal covered in distinct overlapping scales with a long heavy tapering tail"
+    },
+    {
+      "id": "art_candidate_027_frostpetal_hare",
+      "name": "Frostpetal Hare",
+      "silhouette": "powerful folded hind legs, long upright ears, narrow face and subtle frost-flower markings"
+    },
+    {
+      "id": "art_candidate_028_riverstone_otter",
+      "name": "Riverstone Otter",
+      "silhouette": "long sleek low mammal with short legs, whiskered rounded muzzle and long tapering tail"
+    }
+  ]
+}

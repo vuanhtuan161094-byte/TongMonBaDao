@@ -1,0 +1,33 @@
+{
+  "schema": "tmb_monster_master_extraction_config_v1",
+  "generator": "OpenAI ImageGen",
+  "style_reference": "Premium Guofeng ink wash; Hac Giac Yeu Vien and Huyen Lan Xa are primary style refs",
+  "gameplay_registry_changed": false,
+  "core_alpha": 64,
+  "alpha_floor": 8,
+  "edge_dilation": 4,
+  "crop_margin": 12,
+  "min_component_pixels": 10000,
+  "species": [
+    {
+      "id": "art_candidate_029_soot_fan_cicada",
+      "name": "Soot-Fan Cicada",
+      "silhouette": "stout low insect body, broad smoky fan-shaped veined wings held open and short jointed legs"
+    },
+    {
+      "id": "art_candidate_030_silver_needle_dragonfly",
+      "name": "Silver-Needle Dragonfly",
+      "silhouette": "slender long abdomen with narrow head and four long needle-shaped veined wings stretched laterally"
+    },
+    {
+      "id": "art_candidate_031_copper_eyed_owl",
+      "name": "Copper-Eyed Owl",
+      "silhouette": "compact round-bodied owl with tufted brow, short hooked beak, large copper eyes and layered feathers"
+    },
+    {
+      "id": "art_candidate_032_stonebell_pika",
+      "name": "Stonebell Pika",
+      "silhouette": "tiny stout rock-dwelling mammal with rounded ears, arched body, short feet and almost no visible tail"
+    }
+  ]
+}

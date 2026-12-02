@@ -1,0 +1,252 @@
+{
+  "schema": "tmb_monster_art_candidate_library_v1",
+  "status": "art_only_candidate_unassigned",
+  "gameplay_registry_changed": false,
+  "spawnable": false,
+  "references": [
+    {
+      "path": "source_art/monsters/references/01_guofeng_character_reference.webp",
+      "sha256": "aafa63ad79f4729a543e2f78ec2bd6591ba5bbedc55c1973bae8920a16f96a41",
+      "use": "supporting_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/02_hac_giac_yeu_vien.webp",
+      "sha256": "4ca051afce7daa8191fdc81d8f9f65fb15270d806fc3fc045204c068afe2b1d0",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/03_huyen_lan_xa.webp",
+      "sha256": "a73314207d944ff79f0142b36702b99dde924325ce81fe11420d97ffca147b7d",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/04_bestiary_concept_sheet.webp",
+      "sha256": "7a0c7c5d1dd9a48b51cbc067bebdbfe7b0d589aa1af9aa14d87f6d5a957a57c4",
+      "use": "supporting_style_reference_only_not_species_copy",
+      "rights": "owner-provided; redistribution rights not established"
+    }
+  ],
+  "species": [
+    {
+      "id": "art_candidate_025_cloudstripe_lynx",
+      "name": "Cloudstripe Lynx",
+      "silhouette": "compact tuft-eared feline with cheek ruffs, broad paws and short ringed tail",
+      "path": "source_art/monsters/r6_candidates/masters_a/art_candidate_025_cloudstripe_lynx_master.png",
+      "sha256": "a1682755a6140c3c9e31a2833a328f55846fa0d7ea1ab5bccbfdbf74ac8f9fb2",
+      "dimensions": [
+        480,
+        474
+      ],
+      "bytes": 340835,
+      "source_component_bbox": [
+        28,
+        153,
+        484,
+        603
+      ],
+      "source_component_area": 117440,
+      "source_crop_bbox": [
+        16,
+        141,
+        496,
+        615
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_026_emerald_tail_pangolin",
+      "name": "Emerald-Tail Pangolin",
+      "silhouette": "low quadrupedal mammal covered in distinct overlapping scales with a long heavy tapering tail",
+      "path": "source_art/monsters/r6_candidates/masters_a/art_candidate_026_emerald_tail_pangolin_master.png",
+      "sha256": "6063d25a87082a927102c4b7e2a940fe8ccbb7c7ce6becd92ef661125643d94a",
+      "dimensions": [
+        557,
+        395
+      ],
+      "bytes": 351277,
+      "source_component_bbox": [
+        519,
+        270,
+        1052,
+        641
+      ],
+      "source_component_area": 116328,
+      "source_crop_bbox": [
+        507,
+        258,
+        1064,
+        653
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_027_frostpetal_hare",
+      "name": "Frostpetal Hare",
+      "silhouette": "powerful folded hind legs, long upright ears, narrow face and subtle frost-flower markings",
+      "path": "source_art/monsters/r6_candidates/masters_a/art_candidate_027_frostpetal_hare_master.png",
+      "sha256": "f3f1373e62b76d8a0c25b49aa80f5d5138eeb1a718427167d5cd565319d42334",
+      "dimensions": [
+        407,
+        607
+      ],
+      "bytes": 304266,
+      "source_component_bbox": [
+        1113,
+        24,
+        1496,
+        607
+      ],
+      "source_component_area": 101197,
+      "source_crop_bbox": [
+        1101,
+        12,
+        1508,
+        619
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_028_riverstone_otter",
+      "name": "Riverstone Otter",
+      "silhouette": "long sleek low mammal with short legs, whiskered rounded muzzle and long tapering tail",
+      "path": "source_art/monsters/r6_candidates/masters_a/art_candidate_028_riverstone_otter_master.png",
+      "sha256": "af163e77d14bc65fc4e18448ce11a0753aa16676e9b1e3a14abbfe4a002590fe",
+      "dimensions": [
+        573,
+        373
+      ],
+      "bytes": 270803,
+      "source_component_bbox": [
+        1587,
+        295,
+        2136,
+        644
+      ],
+      "source_component_area": 91090,
+      "source_crop_bbox": [
+        1575,
+        283,
+        2148,
+        656
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_029_soot_fan_cicada",
+      "name": "Soot-Fan Cicada",
+      "silhouette": "stout low insect body, broad smoky fan-shaped veined wings held open and short jointed legs",
+      "path": "source_art/monsters/r6_candidates/masters_b/art_candidate_029_soot_fan_cicada_master.png",
+      "sha256": "703d77f9d333cd45950ea999003fcb798954feae23fd9f29c9a273c9c3cbf90e",
+      "dimensions": [
+        644,
+        482
+      ],
+      "bytes": 470740,
+      "source_component_bbox": [
+        21,
+        148,
+        641,
+        606
+      ],
+      "source_component_area": 160752,
+      "source_crop_bbox": [
+        9,
+        136,
+        653,
+        618
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_030_silver_needle_dragonfly",
+      "name": "Silver-Needle Dragonfly",
+      "silhouette": "slender long abdomen with narrow head and four long needle-shaped veined wings stretched laterally",
+      "path": "source_art/monsters/r6_candidates/masters_b/art_candidate_030_silver_needle_dragonfly_master.png",
+      "sha256": "908dbb11eb9aec0dc2d33b4be199b47a114f5caaf2ab118708a3f7e824337ba2",
+      "dimensions": [
+        800,
+        528
+      ],
+      "bytes": 375854,
+      "source_component_bbox": [
+        549,
+        110,
+        1325,
+        614
+      ],
+      "source_component_area": 102802,
+      "source_crop_bbox": [
+        537,
+        98,
+        1337,
+        626
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_031_copper_eyed_owl",
+      "name": "Copper-Eyed Owl",
+      "silhouette": "compact round-bodied owl with tufted brow, short hooked beak, large copper eyes and layered feathers",
+      "path": "source_art/monsters/r6_candidates/masters_b/art_candidate_031_copper_eyed_owl_master.png",
+      "sha256": "5e210288ff22f2f393fbd1fcf6c50a602533f2888e5b5cd099d9cb462dfbf80e",
+      "dimensions": [
+        445,
+        500
+      ],
+      "bytes": 334780,
+      "source_component_bbox": [
+        1277,
+        121,
+        1698,
+        597
+      ],
+      "source_component_area": 114855,
+      "source_crop_bbox": [
+        1265,
+        109,
+        1710,
+        609
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_032_stonebell_pika",
+      "name": "Stonebell Pika",
+      "silhouette": "tiny stout rock-dwelling mammal with rounded ears, arched body, short feet and almost no visible tail",
+      "path": "source_art/monsters/r6_candidates/masters_b/art_candidate_032_stonebell_pika_master.png",
+      "sha256": "197b721b43aebdcef79c1041ab7d9423399703182560d04915222429e531126d",
+      "dimensions": [
+        464,
+        313
+      ],
+      "bytes": 225314,
+      "source_component_bbox": [
+        1708,
+        285,
+        2148,
+        574
+      ],
+      "source_component_area": 82325,
+      "source_crop_bbox": [
+        1696,
+        273,
+        2160,
+        586
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    }
+  ],
+  "contact_sheet": "source_art/monsters/r6_candidates/master_contact.png",
+  "contact_sheet_sha256": "2c8d25d3004808a8a0f3c08ad1abf79360381f82e2369232f4f18ddd9114ebcf"
+}

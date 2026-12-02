@@ -1,6 +1,6 @@
-## ACTIVE CHECKPOINT — Monster Art R5 candidate batch — 2026-12-02
+## ACTIVE CHECKPOINT — Monster Art R6 candidate batch — 2026-12-02
 
-R5 is in `source_art/monsters/r5_candidates/` (eight master PNGs, two retained transparent sheets, extractor configs, generation summary, hashes and reviewed contact sheet). Extraction/hash/in-bounds-alpha QA is TECH_PASS. Every R5 species is art-only, unassigned and not spawnable. No runtime/gameplay integration or animation was made for R5. Seven current catalogue species remain on the R1/R2 shared renderer; R3/R4/R5 add 24 art-only forms. Continue with another 8–12 distinct masters; do not rerender cached accepted source. Keep native Godot capture status honest: this workspace's dummy headless renderer cannot produce the requested real viewport video.
+R6 source and eight extracted RGBA masters are in `source_art/monsters/r6_candidates/` (source sheets, configs, summaries, hashes, and reviewed contact sheet). Extraction/hash/in-bounds-alpha QA is TECH_PASS; the eight art-only candidates remain unassigned and not spawnable. Seven current catalogue species are on the R1/R2 shared renderer; R3–R6 add 32 candidates. Continue with another 8–12 distinct masters without rerendering accepted cache. Do not claim runtime integration or Godot video for these candidates; this environment's dummy renderer cannot create a real viewport capture.
 
 ## ACTIVE CHECKPOINT — Monster Art R3 candidate library — 2026-12-02
 

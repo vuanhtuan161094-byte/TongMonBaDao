@@ -1,0 +1,115 @@
+{
+  "schema": "tmb_monster_master_extraction_v1",
+  "status": "art_candidate_unassigned",
+  "source_sheet": "source_art/monsters/r6_candidates/monster_masters_r6a.png",
+  "source_sheet_sha256": "a6448011275105864280656570ea53b22d7693b3acb919728466383f7806425a",
+  "config_sha256": "43507fcd3fbacc3ec7a88adbff8b5e5a92fc5a91408ed10790b0436a3f7687a0",
+  "extractor": "tools/monster-art/extract_master_sheet.py",
+  "core_alpha": 64,
+  "edge_dilation": 4,
+  "alpha_floor": 8,
+  "reference_rights": "owner-provided references; redistribution rights not established",
+  "gameplay_registry_changed": false,
+  "species": [
+    {
+      "id": "art_candidate_025_cloudstripe_lynx",
+      "name": "Cloudstripe Lynx",
+      "silhouette": "compact tuft-eared feline with cheek ruffs, broad paws and short ringed tail",
+      "path": "source_art/monsters/r6_candidates/masters_a/art_candidate_025_cloudstripe_lynx_master.png",
+      "sha256": "a1682755a6140c3c9e31a2833a328f55846fa0d7ea1ab5bccbfdbf74ac8f9fb2",
+      "dimensions": [
+        480,
+        474
+      ],
+      "bytes": 340835,
+      "source_component_bbox": [
+        28,
+        153,
+        484,
+        603
+      ],
+      "source_component_area": 117440,
+      "source_crop_bbox": [
+        16,
+        141,
+        496,
+        615
+      ]
+    },
+    {
+      "id": "art_candidate_026_emerald_tail_pangolin",
+      "name": "Emerald-Tail Pangolin",
+      "silhouette": "low quadrupedal mammal covered in distinct overlapping scales with a long heavy tapering tail",
+      "path": "source_art/monsters/r6_candidates/masters_a/art_candidate_026_emerald_tail_pangolin_master.png",
+      "sha256": "6063d25a87082a927102c4b7e2a940fe8ccbb7c7ce6becd92ef661125643d94a",
+      "dimensions": [
+        557,
+        395
+      ],
+      "bytes": 351277,
+      "source_component_bbox": [
+        519,
+        270,
+        1052,
+        641
+      ],
+      "source_component_area": 116328,
+      "source_crop_bbox": [
+        507,
+        258,
+        1064,
+        653
+      ]
+    },
+    {
+      "id": "art_candidate_027_frostpetal_hare",
+      "name": "Frostpetal Hare",
+      "silhouette": "powerful folded hind legs, long upright ears, narrow face and subtle frost-flower markings",
+      "path": "source_art/monsters/r6_candidates/masters_a/art_candidate_027_frostpetal_hare_master.png",
+      "sha256": "f3f1373e62b76d8a0c25b49aa80f5d5138eeb1a718427167d5cd565319d42334",
+      "dimensions": [
+        407,
+        607
+      ],
+      "bytes": 304266,
+      "source_component_bbox": [
+        1113,
+        24,
+        1496,
+        607
+      ],
+      "source_component_area": 101197,
+      "source_crop_bbox": [
+        1101,
+        12,
+        1508,
+        619
+      ]
+    },
+    {
+      "id": "art_candidate_028_riverstone_otter",
+      "name": "Riverstone Otter",
+      "silhouette": "long sleek low mammal with short legs, whiskered rounded muzzle and long tapering tail",
+      "path": "source_art/monsters/r6_candidates/masters_a/art_candidate_028_riverstone_otter_master.png",
+      "sha256": "af163e77d14bc65fc4e18448ce11a0753aa16676e9b1e3a14abbfe4a002590fe",
+      "dimensions": [
+        573,
+        373
+      ],
+      "bytes": 270803,
+      "source_component_bbox": [
+        1587,
+        295,
+        2136,
+        644
+      ],
+      "source_component_area": 91090,
+      "source_crop_bbox": [
+        1575,
+        283,
+        2148,
+        656
+      ]
+    }
+  ]
+}
