@@ -1,0 +1,33 @@
+{
+  "schema": "tmb_monster_master_extraction_config_v1",
+  "generator": "OpenAI ImageGen",
+  "style_reference": "Premium Guofeng ink wash; Hac Giac Yeu Vien and Huyen Lan Xa are primary style refs",
+  "gameplay_registry_changed": false,
+  "core_alpha": 64,
+  "alpha_floor": 8,
+  "edge_dilation": 4,
+  "crop_margin": 12,
+  "min_component_pixels": 10000,
+  "species": [
+    {
+      "id": "art_candidate_037_iron_bill_hornbill",
+      "name": "Iron-Bill Hornbill",
+      "silhouette": "compact upright bird with oversized curved bill and casque, short tail and strong clawed feet"
+    },
+    {
+      "id": "art_candidate_038_sable_mask_badger",
+      "name": "Sable-Mask Badger",
+      "silhouette": "low cylindrical burrowing mammal with pale facial stripes, broad digging forepaws and short tail"
+    },
+    {
+      "id": "art_candidate_039_frost_fur_musk_ox",
+      "name": "Frost-Fur Musk Ox",
+      "silhouette": "heavy shaggy shoulder mantle, low head, thick outward-curving horns and sturdy hooves"
+    },
+    {
+      "id": "art_candidate_040_lotus_eared_jerboa",
+      "name": "Lotus-Eared Jerboa",
+      "silhouette": "tiny upright hopping rodent with huge leaf-shaped ears, long hind feet, tiny forepaws and long balancing tail"
+    }
+  ]
+}

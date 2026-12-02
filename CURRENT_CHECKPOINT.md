@@ -1,11 +1,11 @@
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
-## ACTIVE CHECKPOINT — Monster Art R6 candidate batch — 2026-12-02
+## ACTIVE CHECKPOINT — Monster Art R7 candidate batch — 2026-12-02
 
-- R6 adds eight distinct RGBA master candidates under `source_art/monsters/r6_candidates/`: Cloudstripe Lynx, Emerald-Tail Pangolin, Frostpetal Hare, Riverstone Otter, Soot-Fan Cicada, Silver-Needle Dragonfly, Copper-Eyed Owl and Stonebell Pika. Both source sheets, configs, extracted masters, contact sheet and per-master hashes are retained.
-- Extraction/hash/alpha-bound QA **TECH_PASS** 8/8. Contact sheet reviewed; silhouettes remain legible and species-specific. All eight are **art-only / unassigned / not spawnable**; R6 changed no runtime or gameplay files.
-- R1/R2 cover all 7 current catalogue monsters on the shared renderer. R3–R6 add 32 unassigned candidates, bringing the library to 39 master designs. R3 animation source remains rejected for cell-boundary/action separation; do not reprocess without corrected source. Real Godot viewport capture remains unavailable in this headless dummy-renderer environment.
-- Next: continue with 8–12 distinct masters toward the art library goal. Preserve accepted cache/source; integrate only against existing approved gameplay mappings. Do not add concepts to spawn/catalogue tables.
+- R7 adds eight distinct RGBA masters under `source_art/monsters/r7_candidates/`: Moonveil Manta Ray, Cinnabar Crocodile, Hollow-Bell Tree Frog, Gilded Scarab Beetle, Iron-Bill Hornbill, Sable-Mask Badger, Frost-Fur Musk Ox and Lotus-Eared Jerboa. Retained source sheets, extraction configs, manifests, prompt summary, contact sheet and SHA-256 hashes are included.
+- Component/alpha/hash checks **TECH_PASS** 8/8; the contact sheet was reviewed and silhouettes remain legible. All are **art-only / unassigned / not spawnable**. R7 made no gameplay/runtime changes.
+- R1/R2 cover the 7 current catalogue species on the shared renderer. R3–R7 add 40 art-only candidates: 47 total master designs. R3 animation remains rejected for source cell-boundary/action separation. Real viewport capture is unavailable in this headless dummy-renderer environment.
+- Next: continue large batches toward the 200-design library. Keep accepted source/cache, assign only through approved catalogue/presentation mappings, and do not add unapproved spawn identities.
 
 ## ACTIVE CHECKPOINT — Monster Art R3 candidate library — 2026-12-02
 

@@ -1,6 +1,6 @@
-## ACTIVE CHECKPOINT — Monster Art R6 candidate batch — 2026-12-02
+## ACTIVE CHECKPOINT — Monster Art R7 candidate batch — 2026-12-02
 
-R6 source and eight extracted RGBA masters are in `source_art/monsters/r6_candidates/` (source sheets, configs, summaries, hashes, and reviewed contact sheet). Extraction/hash/in-bounds-alpha QA is TECH_PASS; the eight art-only candidates remain unassigned and not spawnable. Seven current catalogue species are on the R1/R2 shared renderer; R3–R6 add 32 candidates. Continue with another 8–12 distinct masters without rerendering accepted cache. Do not claim runtime integration or Godot video for these candidates; this environment's dummy renderer cannot create a real viewport capture.
+R7's eight extracted masters and source sheets are in `source_art/monsters/r7_candidates/`; configs, provenance summaries, hashes and the reviewed contact sheet are included. Component/alpha/hash QA is TECH_PASS 8/8. All are unassigned art candidates and not spawnable. R1/R2 cover seven current catalogue species; R3–R7 add 40 candidates (47 master designs total). Continue with another 8–12 distinct masters without rerendering accepted assets. Do not claim new runtime integration or real Godot video; this environment's dummy headless renderer cannot provide a viewport capture.
 
 ## ACTIVE CHECKPOINT — Monster Art R3 candidate library — 2026-12-02
 

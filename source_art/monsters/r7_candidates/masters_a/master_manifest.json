@@ -1,0 +1,115 @@
+{
+  "schema": "tmb_monster_master_extraction_v1",
+  "status": "art_candidate_unassigned",
+  "source_sheet": "source_art/monsters/r7_candidates/monster_masters_r7a.png",
+  "source_sheet_sha256": "b5215642f058162abc3146c5663825c77df168be77a4f5d7dd7b31ccb1501d7a",
+  "config_sha256": "b5cc6d6c335580cf2d8055e505cfad0ad27ac37e7e1c0d91346dcfff0c913ce4",
+  "extractor": "tools/monster-art/extract_master_sheet.py",
+  "core_alpha": 64,
+  "edge_dilation": 4,
+  "alpha_floor": 8,
+  "reference_rights": "owner-provided references; redistribution rights not established",
+  "gameplay_registry_changed": false,
+  "species": [
+    {
+      "id": "art_candidate_033_moonveil_manta_ray",
+      "name": "Moonveil Manta Ray",
+      "silhouette": "broad flat diamond-shaped ray with sweeping wing-fins, small face and long thin tail",
+      "path": "source_art/monsters/r7_candidates/masters_a/art_candidate_033_moonveil_manta_ray_master.png",
+      "sha256": "253b98f3a26d58419c51d62a7991bae03109950832b6d1093ed4ba821140c277",
+      "dimensions": [
+        617,
+        542
+      ],
+      "bytes": 344146,
+      "source_component_bbox": [
+        22,
+        126,
+        615,
+        644
+      ],
+      "source_component_area": 111959,
+      "source_crop_bbox": [
+        10,
+        114,
+        627,
+        656
+      ]
+    },
+    {
+      "id": "art_candidate_034_cinnabar_crocodile",
+      "name": "Cinnabar Crocodile",
+      "silhouette": "very low elongated reptile with broad blunt jaws, short powerful legs and plated back",
+      "path": "source_art/monsters/r7_candidates/masters_a/art_candidate_034_cinnabar_crocodile_master.png",
+      "sha256": "ff770b48fe1c00e103f0d5cb6a1bf40995828cd724076e3dd04b2a135e1bf9a0",
+      "dimensions": [
+        770,
+        363
+      ],
+      "bytes": 404126,
+      "source_component_bbox": [
+        550,
+        213,
+        1296,
+        552
+      ],
+      "source_component_area": 136925,
+      "source_crop_bbox": [
+        538,
+        201,
+        1308,
+        564
+      ]
+    },
+    {
+      "id": "art_candidate_035_hollow_bell_tree_frog",
+      "name": "Hollow-Bell Tree Frog",
+      "silhouette": "slender arboreal frog with long splayed limbs, adhesive toe pads and prominent throat bell",
+      "path": "source_art/monsters/r7_candidates/masters_a/art_candidate_035_hollow_bell_tree_frog_master.png",
+      "sha256": "e339e7500f3aa6b95c95c379b78f02149f9a3bbc1e03c1bb0d80c41052b3be09",
+      "dimensions": [
+        423,
+        410
+      ],
+      "bytes": 212592,
+      "source_component_bbox": [
+        1315,
+        194,
+        1714,
+        580
+      ],
+      "source_component_area": 62344,
+      "source_crop_bbox": [
+        1303,
+        182,
+        1726,
+        592
+      ]
+    },
+    {
+      "id": "art_candidate_036_gilded_scarab_beetle",
+      "name": "Gilded Scarab Beetle",
+      "silhouette": "compact domed beetle with hard shell, small curved forehead horn and six short legs",
+      "path": "source_art/monsters/r7_candidates/masters_a/art_candidate_036_gilded_scarab_beetle_master.png",
+      "sha256": "4bf1deb6c61ebe6c2dabeb1df6840807383d8c5738d3f9fb9cacceacee58d2e9",
+      "dimensions": [
+        417,
+        311
+      ],
+      "bytes": 196930,
+      "source_component_bbox": [
+        1757,
+        254,
+        2150,
+        541
+      ],
+      "source_component_area": 64757,
+      "source_crop_bbox": [
+        1745,
+        242,
+        2162,
+        553
+      ]
+    }
+  ]
+}

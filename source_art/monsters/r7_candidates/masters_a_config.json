@@ -1,0 +1,33 @@
+{
+  "schema": "tmb_monster_master_extraction_config_v1",
+  "generator": "OpenAI ImageGen",
+  "style_reference": "Premium Guofeng ink wash; Hac Giac Yeu Vien and Huyen Lan Xa are primary style refs",
+  "gameplay_registry_changed": false,
+  "core_alpha": 64,
+  "alpha_floor": 8,
+  "edge_dilation": 4,
+  "crop_margin": 12,
+  "min_component_pixels": 10000,
+  "species": [
+    {
+      "id": "art_candidate_033_moonveil_manta_ray",
+      "name": "Moonveil Manta Ray",
+      "silhouette": "broad flat diamond-shaped ray with sweeping wing-fins, small face and long thin tail"
+    },
+    {
+      "id": "art_candidate_034_cinnabar_crocodile",
+      "name": "Cinnabar Crocodile",
+      "silhouette": "very low elongated reptile with broad blunt jaws, short powerful legs and plated back"
+    },
+    {
+      "id": "art_candidate_035_hollow_bell_tree_frog",
+      "name": "Hollow-Bell Tree Frog",
+      "silhouette": "slender arboreal frog with long splayed limbs, adhesive toe pads and prominent throat bell"
+    },
+    {
+      "id": "art_candidate_036_gilded_scarab_beetle",
+      "name": "Gilded Scarab Beetle",
+      "silhouette": "compact domed beetle with hard shell, small curved forehead horn and six short legs"
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "schema": "tmb_monster_art_candidate_library_v1",
+  "status": "art_only_candidate_unassigned",
+  "gameplay_registry_changed": false,
+  "spawnable": false,
+  "references": [
+    {
+      "path": "source_art/monsters/references/01_guofeng_character_reference.webp",
+      "sha256": "aafa63ad79f4729a543e2f78ec2bd6591ba5bbedc55c1973bae8920a16f96a41",
+      "use": "supporting_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/02_hac_giac_yeu_vien.webp",
+      "sha256": "4ca051afce7daa8191fdc81d8f9f65fb15270d806fc3fc045204c068afe2b1d0",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/03_huyen_lan_xa.webp",
+      "sha256": "a73314207d944ff79f0142b36702b99dde924325ce81fe11420d97ffca147b7d",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/04_bestiary_concept_sheet.webp",
+      "sha256": "7a0c7c5d1dd9a48b51cbc067bebdbfe7b0d589aa1af9aa14d87f6d5a957a57c4",
+      "use": "supporting_style_reference_only_not_species_copy",
+      "rights": "owner-provided; redistribution rights not established"
+    }
+  ],
+  "species": [
+    {
+      "id": "art_candidate_033_moonveil_manta_ray",
+      "name": "Moonveil Manta Ray",
+      "silhouette": "broad flat diamond-shaped ray with sweeping wing-fins, small face and long thin tail",
+      "path": "source_art/monsters/r7_candidates/masters_a/art_candidate_033_moonveil_manta_ray_master.png",
+      "sha256": "253b98f3a26d58419c51d62a7991bae03109950832b6d1093ed4ba821140c277",
+      "dimensions": [
+        617,
+        542
+      ],
+      "bytes": 344146,
+      "source_component_bbox": [
+        22,
+        126,
+        615,
+        644
+      ],
+      "source_component_area": 111959,
+      "source_crop_bbox": [
+        10,
+        114,
+        627,
+        656
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_034_cinnabar_crocodile",
+      "name": "Cinnabar Crocodile",
+      "silhouette": "very low elongated reptile with broad blunt jaws, short powerful legs and plated back",
+      "path": "source_art/monsters/r7_candidates/masters_a/art_candidate_034_cinnabar_crocodile_master.png",
+      "sha256": "ff770b48fe1c00e103f0d5cb6a1bf40995828cd724076e3dd04b2a135e1bf9a0",
+      "dimensions": [
+        770,
+        363
+      ],
+      "bytes": 404126,
+      "source_component_bbox": [
+        550,
+        213,
+        1296,
+        552
+      ],
+      "source_component_area": 136925,
+      "source_crop_bbox": [
+        538,
+        201,
+        1308,
+        564
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_035_hollow_bell_tree_frog",
+      "name": "Hollow-Bell Tree Frog",
+      "silhouette": "slender arboreal frog with long splayed limbs, adhesive toe pads and prominent throat bell",
+      "path": "source_art/monsters/r7_candidates/masters_a/art_candidate_035_hollow_bell_tree_frog_master.png",
+      "sha256": "e339e7500f3aa6b95c95c379b78f02149f9a3bbc1e03c1bb0d80c41052b3be09",
+      "dimensions": [
+        423,
+        410
+      ],
+      "bytes": 212592,
+      "source_component_bbox": [
+        1315,
+        194,
+        1714,
+        580
+      ],
+      "source_component_area": 62344,
+      "source_crop_bbox": [
+        1303,
+        182,
+        1726,
+        592
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_036_gilded_scarab_beetle",
+      "name": "Gilded Scarab Beetle",
+      "silhouette": "compact domed beetle with hard shell, small curved forehead horn and six short legs",
+      "path": "source_art/monsters/r7_candidates/masters_a/art_candidate_036_gilded_scarab_beetle_master.png",
+      "sha256": "4bf1deb6c61ebe6c2dabeb1df6840807383d8c5738d3f9fb9cacceacee58d2e9",
+      "dimensions": [
+        417,
+        311
+      ],
+      "bytes": 196930,
+      "source_component_bbox": [
+        1757,
+        254,
+        2150,
+        541
+      ],
+      "source_component_area": 64757,
+      "source_crop_bbox": [
+        1745,
+        242,
+        2162,
+        553
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_037_iron_bill_hornbill",
+      "name": "Iron-Bill Hornbill",
+      "silhouette": "compact upright bird with oversized curved bill and casque, short tail and strong clawed feet",
+      "path": "source_art/monsters/r7_candidates/masters_b/art_candidate_037_iron_bill_hornbill_master.png",
+      "sha256": "317090b8336b3ea18f3ed358e09f1570c5a891b0119d44cebc5bce4836a8b08c",
+      "dimensions": [
+        472,
+        622
+      ],
+      "bytes": 411722,
+      "source_component_bbox": [
+        27,
+        47,
+        475,
+        645
+      ],
+      "source_component_area": 140491,
+      "source_crop_bbox": [
+        15,
+        35,
+        487,
+        657
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_038_sable_mask_badger",
+      "name": "Sable-Mask Badger",
+      "silhouette": "low cylindrical burrowing mammal with pale facial stripes, broad digging forepaws and short tail",
+      "path": "source_art/monsters/r7_candidates/masters_b/art_candidate_038_sable_mask_badger_master.png",
+      "sha256": "989ec35572e59bfc7beee94ce1d65872629365c4e31b0f4b838151c9fc12c04e",
+      "dimensions": [
+        569,
+        460
+      ],
+      "bytes": 366276,
+      "source_component_bbox": [
+        480,
+        204,
+        1025,
+        640
+      ],
+      "source_component_area": 131070,
+      "source_crop_bbox": [
+        468,
+        192,
+        1037,
+        652
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_039_frost_fur_musk_ox",
+      "name": "Frost-Fur Musk Ox",
+      "silhouette": "heavy shaggy shoulder mantle, low head, thick outward-curving horns and sturdy hooves",
+      "path": "source_art/monsters/r7_candidates/masters_b/art_candidate_039_frost_fur_musk_ox_master.png",
+      "sha256": "98a0f2ce5ebe7de37f2b0beaa9c3cf6b26e7558dc18bb006769fb2771a5afb88",
+      "dimensions": [
+        709,
+        594
+      ],
+      "bytes": 726016,
+      "source_component_bbox": [
+        1018,
+        59,
+        1703,
+        629
+      ],
+      "source_component_area": 272997,
+      "source_crop_bbox": [
+        1006,
+        47,
+        1715,
+        641
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_040_lotus_eared_jerboa",
+      "name": "Lotus-Eared Jerboa",
+      "silhouette": "tiny upright hopping rodent with huge leaf-shaped ears, long hind feet, tiny forepaws and long balancing tail",
+      "path": "source_art/monsters/r7_candidates/masters_b/art_candidate_040_lotus_eared_jerboa_master.png",
+      "sha256": "ddd690162a8647433ea285e13073470cd750e593f74869c3c4bac08fd7017dca",
+      "dimensions": [
+        446,
+        560
+      ],
+      "bytes": 254429,
+      "source_component_bbox": [
+        1738,
+        95,
+        2163,
+        631
+      ],
+      "source_component_area": 83564,
+      "source_crop_bbox": [
+        1726,
+        83,
+        2172,
+        643
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    }
+  ],
+  "contact_sheet": "source_art/monsters/r7_candidates/master_contact.png",
+  "contact_sheet_sha256": "f0a742533a557d6e012a8e2448306aae8dca69790980ea63c272e8312ad3952d"
+}
