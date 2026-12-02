@@ -810,6 +810,15 @@ func step(viewed_map: bool = false) -> Dictionary:
             if world_mode and str(actor["side"]) == "monster":
                 _patrol_world_actor(actor)
             continue
+        if _try_skittish_withdraw(actor,target):
+            continue
+        # Armored brute reuses the existing guard action and its counterplay.
+        # Preserve real-time guard duration; apply the fixed world CD tempo.
+        if _monster_behavior(actor) == "armored_brute" and now >= float(actor["next_skill"]):
+            if _guard_frontline(actor):
+                if world_mode:
+                    actor["next_skill"] = now+(float(actor["next_skill"])-now)*WORLD_COMBAT_TIME_FACTOR
+                continue
         if str(actor["role"]) == "healer" and now >= float(actor["next_skill"]):
             if _heal_ally(actor):
                 continue
@@ -1183,16 +1192,21 @@ func apply_continuous_damage_tick(
         "damage":damage,"source":"dot"})
     return {"ok":true,"tick_id":tick_id,"damage":damage,"hp_before":before,"hp_after":float(target["hp"])}
 
-# M06: bounded coordination for existing pack-hunter species. Only follow an
-# already committed basic target of a living local packmate; no extra attacks,
-# summons, damage bonus, longer aggro range or new saved fields.
+# M06: deterministic local tactics derived from the existing species registry.
+# No new stats, rewards, summon count, or persisted AI fields.
+func _monster_behavior(actor: Dictionary) -> String:
+    if str(actor.get("side","")) != "monster" or bool(actor.get("v63_custom_boss_ai",false)):
+        return ""
+    var definition: Dictionary = MonsterCatalogueV2.SPECIES.get(str(actor.get("species_id","")),{})
+    return str(definition.get("behavior_id",""))
+
 func _world_pack_target(actor: Dictionary) -> Dictionary:
-    if not world_mode or str(actor.get("side","")) != "monster":
+    if not world_mode:
+        return {}
+    var behavior := _monster_behavior(actor)
+    if behavior not in ["pack_hunter","pack_leader"]:
         return {}
     var species := str(actor.get("species_id",""))
-    var definition: Dictionary = MonsterCatalogueV2.SPECIES.get(species,{})
-    if str(definition.get("behavior_id","")) != "pack_hunter":
-        return {}
     var slot := str(actor.get("spawn_slot_id",""))
     if slot.length() < 3:
         return {}
@@ -1204,16 +1218,22 @@ func _world_pack_target(actor: Dictionary) -> Dictionary:
     var best_distance := INF
     for raw_id in ids:
         var ally: Dictionary = actors[raw_id]
+        var ally_species := str(ally.get("species_id",""))
+        var same_pack := ally_species == species
+        if behavior == "pack_leader":
+            same_pack = ally_species in ["thanh_lang","hac_lang","huyet_lang_dau_dan"]
+        elif ally_species == "huyet_lang_dau_dan":
+            same_pack = true
         if str(ally.get("id","")) == str(actor.get("id","")) \
                 or str(ally.get("side","")) != "monster" \
-                or str(ally.get("species_id","")) != species \
+                or not same_pack \
                 or str(ally.get("spawn_slot_id","")).substr(0,3) != slot.substr(0,3) \
                 or float(ally.get("hp",0.0)) <= 0.0:
             continue
         if origin.distance_to(ally["position"]) > aggro:
             continue
         var target: Dictionary = actors.get(str(ally.get("world_basic_target","")),{})
-        if target.is_empty() or str(target.get("side","")) == "monster" \
+        if target.is_empty() or str(target.get("side","")) != "disciple" \
                 or float(target.get("hp",0.0)) <= 0.0:
             continue
         var distance := origin.distance_squared_to(target["position"])
@@ -1222,10 +1242,55 @@ func _world_pack_target(actor: Dictionary) -> Dictionary:
             best_distance = distance
     return best
 
+# Retreat only during the existing basic cooldown, toward the authored home.
+# No permanent fleeing, invulnerability, healing or extra movement speed.
+func _try_skittish_withdraw(actor: Dictionary, target: Dictionary) -> bool:
+    if not world_mode or _monster_behavior(actor) != "skittish":
+        return false
+    if float(actor["hp"]) >= float(actor["max_hp"]) or now >= float(actor["next_basic"]):
+        return false
+    var origin: Vector2 = actor["position"]
+    var home: Vector2 = actor.get("home_position",origin)
+    var threat: Vector2 = target["position"]
+    if origin.distance_to(threat) > float(actor.get("range",1.5)):
+        return false
+    if home.distance_to(threat) <= origin.distance_to(threat):
+        return false
+    return _move_world_actor(actor,home,_effective_move_speed(actor))
+
+# Caster chooses the least effect-resistant reachable local enemy. The
+# actual curse payload is deliberately not invented from candidate data.
+func _debuff_target(actor: Dictionary) -> Dictionary:
+    if _monster_behavior(actor) != "debuff_caster":
+        return {}
+    var origin: Vector2 = actor["position"]
+    var aggro := float(actor.get("aggro_range",8.0))
+    var best: Dictionary = {}
+    var best_resist := INF
+    var best_distance := INF
+    var ids: Array = actors.keys()
+    ids.sort()
+    for raw_id in ids:
+        var enemy: Dictionary = actors[raw_id]
+        if str(enemy.get("side","")) != "disciple" or float(enemy.get("hp",0.0)) <= 0.0:
+            continue
+        var distance := origin.distance_squared_to(enemy["position"])
+        if distance > aggro*aggro:
+            continue
+        var resist := float(enemy.get("stats",{}).get("effect_resistance",0.0))
+        if resist < best_resist or (is_equal_approx(resist,best_resist) and distance < best_distance):
+            best = enemy
+            best_resist = resist
+            best_distance = distance
+    return best
+
 func _nearest_enemy(actor: Dictionary) -> Dictionary:
     var pack_target := _world_pack_target(actor)
     if not pack_target.is_empty():
         return pack_target
+    var curse_target := _debuff_target(actor)
+    if not curse_target.is_empty():
+        return curse_target
     var best: Dictionary = {}
     var best_distance := INF
     var ids: Array = actors.keys()
