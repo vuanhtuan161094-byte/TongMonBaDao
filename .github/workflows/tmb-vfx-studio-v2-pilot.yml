@@ -1,10 +1,5 @@
 name: TMB VFX Studio V2 | source compile + isolated native pilot
 on:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - 'tools/vfx/studio_v2/**'
-      - '.github/workflows/tmb-vfx-studio-v2-pilot.yml'
   workflow_dispatch:
 permissions:
   contents: read
