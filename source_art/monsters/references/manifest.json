@@ -1,7 +1,7 @@
 {
   "project": "TongMonBaDao",
   "date": "2026-12-02",
-  "binary_status": "not yet committed; import exact owner ZIP into repository working tree; do not claim local files exist until SHA verified",
+  "binary_status": "Three exact original WebP references plus full-resolution WebP concept preview committed to Git; original concept PNG archived privately in Google Drive.",
   "references": [
     {
       "file": "01_guofeng_character_reference.webp",
@@ -25,11 +25,15 @@
       "height": 1254
     },
     {
-      "file": "04_bestiary_concept_sheet.png",
+      "file": "04_bestiary_concept_sheet.webp",
       "status": "candidate_not_runtime",
-      "sha256": "e1ae04a722d954f5ae90b2872818b7107934587bf402662ef0f75e2a33c68b9a",
+      "sha256": "7a0c7c5d1dd9a48b51cbc067bebdbfe7b0d589aa1af9aa14d87f6d5a957a57c4",
       "width": 1536,
-      "height": 1024
+      "height": 1024,
+      "derived_from": "04_bestiary_concept_sheet.png",
+      "original_sha256": "e1ae04a722d954f5ae90b2872818b7107934587bf402662ef0f75e2a33c68b9a",
+      "original_archive_url": "https://drive.google.com/file/d/1SxPrf4tMoan9BvBQi1AZeODmQbQYLjp9/view?usp=drivesdk",
+      "conversion": "RGB WebP quality 88; no resize; reference only"
     }
   ],
   "policy": "Reference only; no automatic runtime import or license assumption."
