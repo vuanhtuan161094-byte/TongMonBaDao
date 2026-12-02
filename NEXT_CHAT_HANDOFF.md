@@ -1,3 +1,9 @@
+## ACTIVE CHECKPOINT — Monster Art R1 calibration — 2026-12-02
+
+- Synchronized from PR branch parent `43fffedb`; art/runtime checkpoint `3b32cdd9` covers Trúc Thử, Thanh Lang and Hắc Lang, 90 authored frames, shared atlas and both P3/B3 renderer paths. Batch TECH PASS; contact sheet reviewed, art remains candidate and owner approval pending. Source/prompts/hash/provenance are in `source_art/monsters/r1_calibration/`.
+- Godot 4.7.2 import and main-scene headless launch exit 0. The environment has the dummy headless renderer only; viewport capture returns null, so there is no Godot screenshot/video or native PvE visual pass yet. Do not claim one.
+- Next: continue with only the remaining four existing `MonsterCatalogueV2` species that have supported presentation paths. Reuse the imported project cache in this worktree; create separate real masters and correct elite/boss frame budgets. Then obtain one real-renderer capture when available. No new gameplay identity, rig, merge or main change.
+
 ## ACTIVE CHECKPOINT — PvE R3 combat readability — 2026-12-01
 
 ## ACTIVE CHECKPOINT — PF01 rejected; original AS-CHAR restored — 2026-12-01
