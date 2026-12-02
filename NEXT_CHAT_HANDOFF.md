@@ -2,9 +2,9 @@
 ## SK01 — Lore + archive integration (2026-12-02)
 - 420 distinct short origin/verse pairs; 2,196 tier/lineage descriptions generated from actual parent graph; 144 rare variants share family lore. Four linked world events. Narrative is a draft, not verified loot or 2,196 independently authored stories.
 - Read-only Thần Thông Chí in existing Tàng Kinh Các; Studio briefs carry lore. No combat/save/codex authority change. CI and UI visual acceptance pending at commit. Next: verify exact SHA, refine lore prose and PF01 native art.
-## ACTIVE CHECKPOINT — Monster Art R15 candidate batch — 2026-12-02
+## ACTIVE CHECKPOINT — Monster Art R16 candidate batch — 2026-12-02
 
-R15's eight RGBA masters are in `source_art/monsters/r15_candidates/`, with source sheets, extraction metadata, hashes, prompts, candidate library and both full-size and 128px-per-cell contacts. Extraction/alpha/bounds/hash checks **TECH_PASS**; contact-sheet art self-review confirms eight readable distinct forms. All remain unassigned candidates, not spawnable; no gameplay or runtime integration. R1/R2 cover seven catalogue species; R3–R15 add 104 candidates (111 total designs). Next: continue production while auditing actual catalogue/map/spawn/Boss sprite gaps so assignment replaces missing/proxy art without inventing content. No R15 animation or Godot capture was produced.
+R16's eight RGBA masters are in `source_art/monsters/r16_candidates/`, with source sheets, extraction configs/manifests, prompt and rejection record, hashes, library, full contact and 128px-per-cell review. Extraction/alpha/bounds/hash checks **TECH_PASS**; visual self-review confirms eight distinct readable forms. All remain unassigned, not spawnable; no gameplay/runtime registry integration. HEAD audit found 3 active P0 regions, 7 V2 species, and 9 V6.3 Boss entries whose 4 origin species all route through existing R1/R2 atlases; U Hồn has no active hunt spawn. This is route coverage, not owner art or device approval. R1/R2 cover seven existing catalogue species; R3–R16 add 112 candidates (119 total designs). R15 checkpoint is pushed at `33e1be86`. Continue toward 200 and resolve any real runtime gap without assigning unrelated concepts. No R16 animation or Godot viewport capture was produced.
 
 ## ACTIVE CHECKPOINT — Monster Art R3 candidate library — 2026-12-02
 

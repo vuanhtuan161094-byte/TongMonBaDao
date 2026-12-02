@@ -1,0 +1,115 @@
+{
+  "schema": "tmb_monster_master_extraction_v1",
+  "status": "art_candidate_unassigned",
+  "source_sheet": "source_art/monsters/r16_candidates/monster_masters_r16b.png",
+  "source_sheet_sha256": "11a2dfc6c8a5bb4711c8b8936c83476067b47c70f58c107e009c00e9558af981",
+  "config_sha256": "d0783f5dd614de2bec29f3b23452541feb64ac6f93527f1dfda015a9004bb5c3",
+  "extractor": "tools/monster-art/extract_master_sheet.py",
+  "core_alpha": 72,
+  "edge_dilation": 4,
+  "alpha_floor": 8,
+  "reference_rights": "owner-provided references; redistribution rights not established",
+  "gameplay_registry_changed": false,
+  "species": [
+    {
+      "id": "art_candidate_109_cloudcrest_cassowary",
+      "name": "Cloudcrest Cassowary",
+      "silhouette": "powerful flightless bird with tall casque, long curved neck, stout legs, dense black-blue plumage and vivid blue throat wattle",
+      "path": "source_art/monsters/r16_candidates/masters_b/art_candidate_109_cloudcrest_cassowary_master.png",
+      "sha256": "44c7a2c47a435f6a205fae59ddc9cf33850583c953eb7d6a8fe357f3c3d086b4",
+      "dimensions": [
+        494,
+        644
+      ],
+      "bytes": 437855,
+      "source_component_bbox": [
+        53,
+        58,
+        523,
+        678
+      ],
+      "source_component_area": 148848,
+      "source_crop_bbox": [
+        41,
+        46,
+        535,
+        690
+      ]
+    },
+    {
+      "id": "art_candidate_110_moon_crest_ringtail_lemur",
+      "name": "Moon-Crest Ringtail Lemur",
+      "silhouette": "upright nimble lemur with large pale eyes, long fingers and one spectacular banded tail swept upward",
+      "path": "source_art/monsters/r16_candidates/masters_b/art_candidate_110_moon_crest_ringtail_lemur_master.png",
+      "sha256": "88fe494bae7666a9648a927037a38d4897f07271768298822781fdc4f2c2fbe9",
+      "dimensions": [
+        404,
+        615
+      ],
+      "bytes": 359295,
+      "source_component_bbox": [
+        532,
+        77,
+        912,
+        668
+      ],
+      "source_component_area": 111898,
+      "source_crop_bbox": [
+        520,
+        65,
+        924,
+        680
+      ]
+    },
+    {
+      "id": "art_candidate_111_thunder_scale_qilin",
+      "name": "Thunder-Scale Qilin",
+      "silhouette": "auspicious mythic quadruped with horse-lion body, one branching horn, jade-scaled haunches, cloven hooves and cloud mane",
+      "path": "source_art/monsters/r16_candidates/masters_b/art_candidate_111_thunder_scale_qilin_master.png",
+      "sha256": "e803c97ea1547e494bd672f13da86faa2eaed07addb59c0abf3e20fc88ca14b1",
+      "dimensions": [
+        598,
+        652
+      ],
+      "bytes": 598864,
+      "source_component_bbox": [
+        1009,
+        32,
+        1583,
+        660
+      ],
+      "source_component_area": 175577,
+      "source_crop_bbox": [
+        997,
+        20,
+        1595,
+        672
+      ]
+    },
+    {
+      "id": "art_candidate_112_crimson_swordbill_marlin",
+      "name": "Crimson-Swordbill Marlin",
+      "silhouette": "streamlined muscular fish with extremely long straight swordlike upper bill, narrow torpedo body, crescent dorsal fin and forked tail",
+      "path": "source_art/monsters/r16_candidates/masters_b/art_candidate_112_crimson_swordbill_marlin_master.png",
+      "sha256": "42b46b2cbeb4c55eb8a2b08a2f2c49fa42f88b9aa8b64cf9a7485bb983d8385f",
+      "dimensions": [
+        554,
+        557
+      ],
+      "bytes": 279900,
+      "source_component_bbox": [
+        1629,
+        108,
+        2159,
+        641
+      ],
+      "source_component_area": 84890,
+      "source_crop_bbox": [
+        1617,
+        96,
+        2171,
+        653
+      ]
+    }
+  ]
+}

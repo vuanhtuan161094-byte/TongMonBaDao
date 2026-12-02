@@ -1,0 +1,130 @@
+{
+  "schema": "tmb_monster_art_generation_record_v1",
+  "project": "TongMonBaDao",
+  "pr": 72,
+  "branch": "integration/pve-p0-playable-ui-20261103",
+  "base_head": "33e1be86",
+  "recorded_date_utc": "2026-12-02",
+  "generator": {
+    "tool": "OpenAI ImageGen",
+    "model_version": "not provided",
+    "reported_cost": null,
+    "calls": 3,
+    "prompt_log": "source_art/monsters/r16_candidates/generation_prompts.md",
+    "prompt_log_verbatim": false,
+    "note": "Prompt entries are summaries, not verbatim payloads."
+  },
+  "rejected_outputs": [
+    {
+      "path": "source_art/monsters/r16_candidates/rejected/monster_masters_r16a_flat_checkerboard_rejected.png",
+      "sha256": "ac69da11fd7615a72caea1734e060d6d5e020c100d911ee207be886349f70740",
+      "reason": "checkerboard painted into opaque RGB; alpha absent; excluded from extraction and deliverable masters"
+    }
+  ],
+  "reference_inputs": [
+    {
+      "path": "source_art/monsters/references/01_guofeng_character_reference.webp",
+      "sha256": "aafa63ad79f4729a543e2f78ec2bd6591ba5bbedc55c1973bae8920a16f96a41",
+      "use": "supporting_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/02_hac_giac_yeu_vien.webp",
+      "sha256": "4ca051afce7daa8191fdc81d8f9f65fb15270d806fc3fc045204c068afe2b1d0",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/03_huyen_lan_xa.webp",
+      "sha256": "a73314207d944ff79f0142b36702b99dde924325ce81fe11420d97ffca147b7d",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/04_bestiary_concept_sheet.webp",
+      "sha256": "7a0c7c5d1dd9a48b51cbc067bebdbfe7b0d589aa1af9aa14d87f6d5a957a57c4",
+      "use": "supporting_style_reference_only_not_species_copy",
+      "rights": "owner-provided; redistribution rights not established"
+    }
+  ],
+  "retained_source_sheets": [
+    {
+      "path": "source_art/monsters/r16_candidates/monster_masters_r16a.png",
+      "sha256": "0cea32d336cf889f69a0056e190091e6f0b6716fd904aaef58461379f5789e13",
+      "bytes": 2063714,
+      "dimensions": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "transparent_fraction": 0.5431
+    },
+    {
+      "path": "source_art/monsters/r16_candidates/monster_masters_r16b.png",
+      "sha256": "11a2dfc6c8a5bb4711c8b8936c83476067b47c70f58c107e009c00e9558af981",
+      "bytes": 2374445,
+      "dimensions": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "transparent_fraction": 0.42
+    }
+  ],
+  "master_extraction": "tools/monster-art/extract_master_sheet.py; 8 transparent RGBA components with per-master hashes",
+  "candidate_library": "source_art/monsters/r16_candidates/candidate_master_library.json",
+  "asset_state": "art_candidate_unassigned",
+  "owner_approval": "pending",
+  "source_rights": "Generated art candidates; reference redistribution rights remain unknown.",
+  "gameplay_registry_changed": false,
+  "spawn_or_behavior_changed": false,
+  "combat_save_economy_changed": false,
+  "runtime_integration": "none; no candidate added to catalogue, spawn tables or maps",
+  "art_self_review": "Full and 128px-per-cell contacts reviewed. All eight forms read as separate, species-specific silhouettes at game-scale thumbnail size; alpha cleanup removed thin generation halo edges.",
+  "qa": {
+    "source": "TECH_PASS: two retained RGBA sheets with real alpha; first failed opaque checkerboard output retained in rejected/",
+    "extraction": "TECH_PASS: 4+4 isolated components; alpha and bounds checked",
+    "contact_sheet": "TECH_PASS + ART_SELF_REVIEWED: full and 128px-per-cell contact sheets inspected; eight distinct readable forms, no clipped/merged components.",
+    "animation": "not generated; masters only",
+    "runtime_integration": "none; candidates remain art-only/unassigned; no atlas or Godot runtime route added."
+  },
+  "game_scale_contact_sheet": "source_art/monsters/r16_candidates/master_contact_128.png",
+  "game_scale_contact_sheet_sha256": "d2be788be75aedfe7cf9db4d5e3d6e0d8de9f98b7bc5cfdd7889cfc6a1453c7d",
+  "scope_inventory_audit": {
+    "source": "HEAD 33e1be86; P0Content.MONSTERS, MonsterCatalogueV2.SPECIES, HuntingMapV2.REGION_CONTENT and V6.3 human/immortal/divine combat catalogues",
+    "p0_regions": [
+      "thanh_truc_lam",
+      "bach_thach_khe",
+      "hac_phong_coc"
+    ],
+    "legacy_monster_species": [
+      "truc_thu",
+      "thanh_lang",
+      "hac_lang"
+    ],
+    "v2_species": [
+      "truc_thu",
+      "thanh_lang",
+      "hac_lang",
+      "nham_giap_thu",
+      "u_hon",
+      "huyet_lang_dau_dan",
+      "hac_lang_vuong"
+    ],
+    "u_hon_spawn": "catalogue_only_no_active_hunt_spawn",
+    "v63_boss_catalogues": {
+      "human": 3,
+      "immortal": 3,
+      "divine": 3,
+      "total": 9
+    },
+    "boss_origin_species_covered_by_r1_r2_atlas": [
+      "nham_giap_thu",
+      "u_hon",
+      "huyet_lang_dau_dan",
+      "hac_lang_vuong"
+    ],
+    "atlas_gap_found_for_current_registered_species": false,
+    "qualification": "Coverage means an existing shared atlas route is present; R1/R2 manifest owner approval is still pending and this audit does not certify art approval or device QA."
+  }
+}

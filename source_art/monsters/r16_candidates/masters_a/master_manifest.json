@@ -1,0 +1,115 @@
+{
+  "schema": "tmb_monster_master_extraction_v1",
+  "status": "art_candidate_unassigned",
+  "source_sheet": "source_art/monsters/r16_candidates/monster_masters_r16a.png",
+  "source_sheet_sha256": "0cea32d336cf889f69a0056e190091e6f0b6716fd904aaef58461379f5789e13",
+  "config_sha256": "c1be6902ab75096206cdaeeb9f02d3a5e26f7ba129849e5bb72e308b69f687e6",
+  "extractor": "tools/monster-art/extract_master_sheet.py",
+  "core_alpha": 72,
+  "edge_dilation": 4,
+  "alpha_floor": 8,
+  "reference_rights": "owner-provided references; redistribution rights not established",
+  "gameplay_registry_changed": false,
+  "species": [
+    {
+      "id": "art_candidate_105_spirit_eared_fox",
+      "name": "Spirit-Eared Fox",
+      "silhouette": "nimble low quadruped fox with narrow muzzle, oversized upright ears and three separately readable flowing tail plumes",
+      "path": "source_art/monsters/r16_candidates/masters_a/art_candidate_105_spirit_eared_fox_master.png",
+      "sha256": "7b5969ea985d67dc7ee6300ffe03e362b89955c898039b974a3b75a1495fe861",
+      "dimensions": [
+        530,
+        514
+      ],
+      "bytes": 418509,
+      "source_component_bbox": [
+        50,
+        126,
+        556,
+        616
+      ],
+      "source_component_area": 138773,
+      "source_crop_bbox": [
+        38,
+        114,
+        568,
+        628
+      ]
+    },
+    {
+      "id": "art_candidate_106_drum_mane_guardian_lion",
+      "name": "Drum-Mane Guardian Lion",
+      "silhouette": "squat powerful living lion spirit with broad feline face, massive circular curly mane, stout forelegs and thick paws",
+      "path": "source_art/monsters/r16_candidates/masters_a/art_candidate_106_drum_mane_guardian_lion_master.png",
+      "sha256": "07ec0edb8ef10ff4f104deea0ecd9bf02ecacf107d6bf42c236822711c886946",
+      "dimensions": [
+        539,
+        541
+      ],
+      "bytes": 524451,
+      "source_component_bbox": [
+        562,
+        84,
+        1077,
+        601
+      ],
+      "source_component_area": 176287,
+      "source_crop_bbox": [
+        550,
+        72,
+        1089,
+        613
+      ]
+    },
+    {
+      "id": "art_candidate_107_jade_frill_basilisk",
+      "name": "Jade-Frill Basilisk",
+      "silhouette": "low four-legged lizard with a broad fan-shaped throat frill, long whip tail, claws and fine jade scales",
+      "path": "source_art/monsters/r16_candidates/masters_a/art_candidate_107_jade_frill_basilisk_master.png",
+      "sha256": "c8349192505277b3a21cde11a6619d79a978c477c7f65039e32c6bd9483077ee",
+      "dimensions": [
+        594,
+        490
+      ],
+      "bytes": 394720,
+      "source_component_bbox": [
+        1080,
+        144,
+        1650,
+        610
+      ],
+      "source_component_area": 126288,
+      "source_crop_bbox": [
+        1068,
+        132,
+        1662,
+        622
+      ]
+    },
+    {
+      "id": "art_candidate_108_amber_lantern_anglerfish",
+      "name": "Amber-Lantern Anglerfish",
+      "silhouette": "compact deep-sea fish with huge jaw, arched lure ending in amber glow, small fins and tapered tail",
+      "path": "source_art/monsters/r16_candidates/masters_a/art_candidate_108_amber_lantern_anglerfish_master.png",
+      "sha256": "d9ab27446b6ef09626cddcdda15d6e55304c50bc7e2815101d8c68292475af11",
+      "dimensions": [
+        523,
+        458
+      ],
+      "bytes": 322086,
+      "source_component_bbox": [
+        1638,
+        176,
+        2137,
+        610
+      ],
+      "source_component_area": 102007,
+      "source_crop_bbox": [
+        1626,
+        164,
+        2149,
+        622
+      ]
+    }
+  ]
+}

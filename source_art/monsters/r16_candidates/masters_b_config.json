@@ -1,0 +1,13 @@
+{
+  "schema":"tmb_monster_master_extraction_config_v1",
+  "generator":"OpenAI ImageGen",
+  "style_reference":"Premium Guofeng ink wash; Hac Giac Yeu Vien and Huyen Lan Xa primary refs",
+  "gameplay_registry_changed":false,
+  "core_alpha":72,"alpha_floor":8,"edge_dilation":4,"crop_margin":12,"min_component_pixels":10000,
+  "species":[
+    {"id":"art_candidate_109_cloudcrest_cassowary","name":"Cloudcrest Cassowary","silhouette":"powerful flightless bird with tall casque, long curved neck, stout legs, dense black-blue plumage and vivid blue throat wattle"},
+    {"id":"art_candidate_110_moon_crest_ringtail_lemur","name":"Moon-Crest Ringtail Lemur","silhouette":"upright nimble lemur with large pale eyes, long fingers and one spectacular banded tail swept upward"},
+    {"id":"art_candidate_111_thunder_scale_qilin","name":"Thunder-Scale Qilin","silhouette":"auspicious mythic quadruped with horse-lion body, one branching horn, jade-scaled haunches, cloven hooves and cloud mane"},
+    {"id":"art_candidate_112_crimson_swordbill_marlin","name":"Crimson-Swordbill Marlin","silhouette":"streamlined muscular fish with extremely long straight swordlike upper bill, narrow torpedo body, crescent dorsal fin and forked tail"}
+  ]
+}

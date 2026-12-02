@@ -1,0 +1,13 @@
+{
+  "schema":"tmb_monster_master_extraction_config_v1",
+  "generator":"OpenAI ImageGen",
+  "style_reference":"Premium Guofeng ink wash; Hac Giac Yeu Vien and Huyen Lan Xa primary refs",
+  "gameplay_registry_changed":false,
+  "core_alpha":72,"alpha_floor":8,"edge_dilation":4,"crop_margin":12,"min_component_pixels":10000,
+  "species":[
+    {"id":"art_candidate_105_spirit_eared_fox","name":"Spirit-Eared Fox","silhouette":"nimble low quadruped fox with narrow muzzle, oversized upright ears and three separately readable flowing tail plumes"},
+    {"id":"art_candidate_106_drum_mane_guardian_lion","name":"Drum-Mane Guardian Lion","silhouette":"squat powerful living lion spirit with broad feline face, massive circular curly mane, stout forelegs and thick paws"},
+    {"id":"art_candidate_107_jade_frill_basilisk","name":"Jade-Frill Basilisk","silhouette":"low four-legged lizard with a broad fan-shaped throat frill, long whip tail, claws and fine jade scales"},
+    {"id":"art_candidate_108_amber_lantern_anglerfish","name":"Amber-Lantern Anglerfish","silhouette":"compact deep-sea fish with huge jaw, arched lure ending in amber glow, small fins and tapered tail"}
+  ]
+}

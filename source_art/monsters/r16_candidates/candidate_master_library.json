@@ -1,0 +1,254 @@
+{
+  "schema": "tmb_monster_art_candidate_library_v1",
+  "status": "art_only_candidate_unassigned",
+  "gameplay_registry_changed": false,
+  "spawnable": false,
+  "references": [
+    {
+      "path": "source_art/monsters/references/01_guofeng_character_reference.webp",
+      "sha256": "aafa63ad79f4729a543e2f78ec2bd6591ba5bbedc55c1973bae8920a16f96a41",
+      "use": "supporting_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/02_hac_giac_yeu_vien.webp",
+      "sha256": "4ca051afce7daa8191fdc81d8f9f65fb15270d806fc3fc045204c068afe2b1d0",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/03_huyen_lan_xa.webp",
+      "sha256": "a73314207d944ff79f0142b36702b99dde924325ce81fe11420d97ffca147b7d",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/04_bestiary_concept_sheet.webp",
+      "sha256": "7a0c7c5d1dd9a48b51cbc067bebdbfe7b0d589aa1af9aa14d87f6d5a957a57c4",
+      "use": "supporting_style_reference_only_not_species_copy",
+      "rights": "owner-provided; redistribution rights not established"
+    }
+  ],
+  "species": [
+    {
+      "id": "art_candidate_105_spirit_eared_fox",
+      "name": "Spirit-Eared Fox",
+      "silhouette": "nimble low quadruped fox with narrow muzzle, oversized upright ears and three separately readable flowing tail plumes",
+      "path": "source_art/monsters/r16_candidates/masters_a/art_candidate_105_spirit_eared_fox_master.png",
+      "sha256": "7b5969ea985d67dc7ee6300ffe03e362b89955c898039b974a3b75a1495fe861",
+      "dimensions": [
+        530,
+        514
+      ],
+      "bytes": 418509,
+      "source_component_bbox": [
+        50,
+        126,
+        556,
+        616
+      ],
+      "source_component_area": 138773,
+      "source_crop_bbox": [
+        38,
+        114,
+        568,
+        628
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_106_drum_mane_guardian_lion",
+      "name": "Drum-Mane Guardian Lion",
+      "silhouette": "squat powerful living lion spirit with broad feline face, massive circular curly mane, stout forelegs and thick paws",
+      "path": "source_art/monsters/r16_candidates/masters_a/art_candidate_106_drum_mane_guardian_lion_master.png",
+      "sha256": "07ec0edb8ef10ff4f104deea0ecd9bf02ecacf107d6bf42c236822711c886946",
+      "dimensions": [
+        539,
+        541
+      ],
+      "bytes": 524451,
+      "source_component_bbox": [
+        562,
+        84,
+        1077,
+        601
+      ],
+      "source_component_area": 176287,
+      "source_crop_bbox": [
+        550,
+        72,
+        1089,
+        613
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_107_jade_frill_basilisk",
+      "name": "Jade-Frill Basilisk",
+      "silhouette": "low four-legged lizard with a broad fan-shaped throat frill, long whip tail, claws and fine jade scales",
+      "path": "source_art/monsters/r16_candidates/masters_a/art_candidate_107_jade_frill_basilisk_master.png",
+      "sha256": "c8349192505277b3a21cde11a6619d79a978c477c7f65039e32c6bd9483077ee",
+      "dimensions": [
+        594,
+        490
+      ],
+      "bytes": 394720,
+      "source_component_bbox": [
+        1080,
+        144,
+        1650,
+        610
+      ],
+      "source_component_area": 126288,
+      "source_crop_bbox": [
+        1068,
+        132,
+        1662,
+        622
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_108_amber_lantern_anglerfish",
+      "name": "Amber-Lantern Anglerfish",
+      "silhouette": "compact deep-sea fish with huge jaw, arched lure ending in amber glow, small fins and tapered tail",
+      "path": "source_art/monsters/r16_candidates/masters_a/art_candidate_108_amber_lantern_anglerfish_master.png",
+      "sha256": "d9ab27446b6ef09626cddcdda15d6e55304c50bc7e2815101d8c68292475af11",
+      "dimensions": [
+        523,
+        458
+      ],
+      "bytes": 322086,
+      "source_component_bbox": [
+        1638,
+        176,
+        2137,
+        610
+      ],
+      "source_component_area": 102007,
+      "source_crop_bbox": [
+        1626,
+        164,
+        2149,
+        622
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_109_cloudcrest_cassowary",
+      "name": "Cloudcrest Cassowary",
+      "silhouette": "powerful flightless bird with tall casque, long curved neck, stout legs, dense black-blue plumage and vivid blue throat wattle",
+      "path": "source_art/monsters/r16_candidates/masters_b/art_candidate_109_cloudcrest_cassowary_master.png",
+      "sha256": "44c7a2c47a435f6a205fae59ddc9cf33850583c953eb7d6a8fe357f3c3d086b4",
+      "dimensions": [
+        494,
+        644
+      ],
+      "bytes": 437855,
+      "source_component_bbox": [
+        53,
+        58,
+        523,
+        678
+      ],
+      "source_component_area": 148848,
+      "source_crop_bbox": [
+        41,
+        46,
+        535,
+        690
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_110_moon_crest_ringtail_lemur",
+      "name": "Moon-Crest Ringtail Lemur",
+      "silhouette": "upright nimble lemur with large pale eyes, long fingers and one spectacular banded tail swept upward",
+      "path": "source_art/monsters/r16_candidates/masters_b/art_candidate_110_moon_crest_ringtail_lemur_master.png",
+      "sha256": "88fe494bae7666a9648a927037a38d4897f07271768298822781fdc4f2c2fbe9",
+      "dimensions": [
+        404,
+        615
+      ],
+      "bytes": 359295,
+      "source_component_bbox": [
+        532,
+        77,
+        912,
+        668
+      ],
+      "source_component_area": 111898,
+      "source_crop_bbox": [
+        520,
+        65,
+        924,
+        680
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_111_thunder_scale_qilin",
+      "name": "Thunder-Scale Qilin",
+      "silhouette": "auspicious mythic quadruped with horse-lion body, one branching horn, jade-scaled haunches, cloven hooves and cloud mane",
+      "path": "source_art/monsters/r16_candidates/masters_b/art_candidate_111_thunder_scale_qilin_master.png",
+      "sha256": "e803c97ea1547e494bd672f13da86faa2eaed07addb59c0abf3e20fc88ca14b1",
+      "dimensions": [
+        598,
+        652
+      ],
+      "bytes": 598864,
+      "source_component_bbox": [
+        1009,
+        32,
+        1583,
+        660
+      ],
+      "source_component_area": 175577,
+      "source_crop_bbox": [
+        997,
+        20,
+        1595,
+        672
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_112_crimson_swordbill_marlin",
+      "name": "Crimson-Swordbill Marlin",
+      "silhouette": "streamlined muscular fish with extremely long straight swordlike upper bill, narrow torpedo body, crescent dorsal fin and forked tail",
+      "path": "source_art/monsters/r16_candidates/masters_b/art_candidate_112_crimson_swordbill_marlin_master.png",
+      "sha256": "42b46b2cbeb4c55eb8a2b08a2f2c49fa42f88b9aa8b64cf9a7485bb983d8385f",
+      "dimensions": [
+        554,
+        557
+      ],
+      "bytes": 279900,
+      "source_component_bbox": [
+        1629,
+        108,
+        2159,
+        641
+      ],
+      "source_component_area": 84890,
+      "source_crop_bbox": [
+        1617,
+        96,
+        2171,
+        653
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    }
+  ],
+  "contact_sheet": "source_art/monsters/r16_candidates/master_contact.png",
+  "contact_sheet_sha256": "98dbeef35b0f51edc46f1ccd7cd9767bd3f08628e27795983eabae2f5acfc7a5",
+  "game_scale_contact_sheet": "source_art/monsters/r16_candidates/master_contact_128.png",
+  "game_scale_contact_sheet_sha256": "d2be788be75aedfe7cf9db4d5e3d6e0d8de9f98b7bc5cfdd7889cfc6a1453c7d"
+}
