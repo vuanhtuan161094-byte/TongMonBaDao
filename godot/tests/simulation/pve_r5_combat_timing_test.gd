@@ -27,6 +27,12 @@ func _run() -> void:
     var fast := MapBattleV2.world_basic_timing({"side":"disciple","basic_interval":1.1,"stats":{"attack_speed":2.0}})
     if not _check(float(fast["interval"]) >= MapBattleV2.WORLD_MIN_BASIC_INTERVAL,"basic cycle floor"):
         return
+    for school in expected:
+        var ordinary := MapBattleV2.world_skill_timing({"school":school,"slot":"active","cast_time":0.28,"cooldown":6.0},{})
+        var ultimate := MapBattleV2.world_skill_timing({"school":school,"slot":"ultimate","cast_time":0.5,"cooldown":12.0},{})
+        var haste := MapBattleV2.world_skill_timing({"school":school,"slot":"ultimate","cast_time":0.5,"cooldown":12.0},{"cast_speed":2.0,"cooldown_recovery":2.0})
+        if not _check(float(ordinary["windup"]) >= 1.0 and float(ultimate["windup"]) >= 2.5 and float(ultimate["recovery"]) > float(ordinary["recovery"]) and float(haste["windup"]) >= 1.75 and float(haste["cooldown"]) >= 14.0,"R8 cast pacing: "+school):
+            return
     var blocked := PackedByteArray()
     blocked.resize(12*12)
     var battle := MapBattleV2.new(20261201)
@@ -52,8 +58,9 @@ func _run() -> void:
     if not _check(bool(restored.get("ok",false)),"pending basic save/restore: "+str(restored.get("reason",""))):
         return
     var replay: MapBattleV2 = restored["battle"]
-    battle.step()
-    replay.step()
+    while battle.now+0.000001 < float(battle.actors["hunter"].get("world_basic_impact_at",battle.now)):
+        battle.step()
+        replay.step()
     var after := float(battle.actors["monster"]["hp"])
     if not _check(after < before and is_equal_approx(float(replay.actors["monster"]["hp"]),after),
             "impact should apply once at deadline, including after reload"):

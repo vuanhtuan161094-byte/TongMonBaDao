@@ -26,8 +26,10 @@ const WORLD_MONSTER_BODY_GAP := 1.25
 const WORLD_OPPOSING_BODY_GAP := 0.80
 # World combat cadence, R5: preserve catalogue timings and speed bonuses.
 # Three simulation steps is the minimum basic cycle, not a global time scale.
-const WORLD_MIN_BASIC_INTERVAL := 0.75
-const WORLD_BASIC_RECOVERY := 0.25
+const WORLD_MIN_BASIC_INTERVAL := 1.5
+const WORLD_BASIC_RECOVERY := 0.5
+const WORLD_SKILL_RECOVERY := 0.75
+const WORLD_ULTIMATE_RECOVERY := 1.25
 # Ordinary attack ranges by battlefield role (world grid cells). Explicit
 # basic_range supplied by canonical roster overrides these fallbacks unchanged.
 # Skill range comes independently from the V6.3 catalogue.
@@ -683,12 +685,35 @@ static func world_basic_timing(actor: Dictionary) -> Dictionary:
     var effective := CombatStatsV2.effective_interval(base,float(stats.get("attack_speed",0.0)))
     if effective <= 0.0:
         return {"base":base,"interval":-1.0,"windup":0.25,"recovery":WORLD_BASIC_RECOVERY,"school":school}
-    var interval := maxf(WORLD_MIN_BASIC_INTERVAL,effective)
+    var interval := maxf(WORLD_MIN_BASIC_INTERVAL,effective * 1.25)
     # Light weapons have a short commitment; heavy weapons, casters and
     # boss swings have a readable two-step windup. Haste remains meaningful.
     var heavy := school in ["blade","spear","palm","talisman","curse","formation","summon"] or str(actor.get("role","")) == "mage" or str(actor.get("tier","")) in ["elite","boss"]
-    var windup := 0.5 if heavy and interval >= 1.0 else 0.25
+    var windup := 0.75 if heavy and interval >= 2.0 else 0.5
     return {"base":base,"interval":interval,"windup":windup,"recovery":WORLD_BASIC_RECOVERY,"school":school}
+
+# One PvE timing authority, applied only in the open-world simulation.
+# Numeric damage/status/target rules remain canonical; haste still matters.
+static func world_skill_timing(skill: Dictionary, stats: Dictionary) -> Dictionary:
+    var slot := str(skill.get("slot","active"))
+    var effect := str(skill.get("effect","damage"))
+    var school := str(skill.get("school",""))
+    var ultimate := slot == "ultimate"
+    var signature := str(skill.get("family_slot","")) == "active_04" or effect in ["summon","formation_zone","guard"]
+    var base_cast := 2.75 if ultimate else (1.65 if signature else 1.20)
+    if school in ["dual_blade","fist","bow"] and not ultimate:
+        base_cast *= 0.88
+    elif school in ["formation","summon","blade","talisman"]:
+        base_cast *= 1.12
+    var base_cd := 24.0 if ultimate else (12.0 if signature else 9.0)
+    var cast_rate := maxf(0.1,1.0+float(stats.get("cast_speed",0.0)))
+    var cd_rate := maxf(0.1,1.0+float(stats.get("cooldown_recovery",0.0)))
+    var minimum_cast := 1.75 if ultimate else (1.0 if signature else 0.75)
+    var minimum_cd := 14.0 if ultimate else 5.0
+    var windup := maxf(minimum_cast,maxf(float(skill.get("cast_time",0.0)),base_cast)/cast_rate)
+    var cooldown := maxf(minimum_cd,maxf(float(skill.get("cooldown",0.0))*1.15,base_cd)/cd_rate)
+    var recovery := WORLD_ULTIMATE_RECOVERY if ultimate else WORLD_SKILL_RECOVERY
+    return {"windup":windup,"cooldown":cooldown,"recovery":recovery}
 
 func _cancel_world_basic(actor: Dictionary, reason: String) -> void:
     var target_id := str(actor.get("world_basic_target",""))
@@ -1433,6 +1458,9 @@ func _try_learned_skill(actor: Dictionary, target: Dictionary, guard_only: bool 
         var cast_rate := maxf(0.1,1.0+float(caster_stats.get("cast_speed",0.0)))
         var cooldown_rate := maxf(0.1,1.0+float(caster_stats.get("cooldown_recovery",0.0)))
         var cast_seconds := maxf(STEP_SECONDS,float(data.get("cast_time",STEP_SECONDS))/cast_rate)
+        var world_timing := world_skill_timing(data,caster_stats) if world_mode else {}
+        if world_mode:
+            cast_seconds = float(world_timing["windup"])
         var distance := 0.0 if self_cast else (actor["position"] as Vector2).distance_to(target["position"])
         var projectile_speed := float(data.get("projectile_speed",0.0))
         var travel := distance/projectile_speed if projectile_speed > 0.0 else 0.0
@@ -1450,7 +1478,7 @@ func _try_learned_skill(actor: Dictionary, target: Dictionary, guard_only: bool 
             "element":str(data.get("element","")),"cast_id":cast_id,
             "caster_position_at_cast":caster_position,"target_position_at_cast":target_position
         })
-        ready[skill_id] = now+maxf(STEP_SECONDS,float(data.get("cooldown",0.0))/cooldown_rate)
+        ready[skill_id] = now+float(world_timing["cooldown"]) if world_mode else now+maxf(STEP_SECONDS,float(data.get("cooldown",0.0))/cooldown_rate)
         actor["skill_ready"] = ready
         _event("skill_cast",{"actor_id":caster_id,"caster":caster_id,"target":caster_id if self_cast else target["id"],
             "target_id":caster_id if self_cast else target["id"],"skill_id":skill_id,"release_at":ready_at,
@@ -1563,7 +1591,7 @@ func _release_casts() -> void:
             _event("skill_release",release_event)
             V63HumanSkillCombatSystem.release_cast(self,v63_cast,actor)
             if world_mode:
-                actor["world_recover_until"] = now+STEP_SECONDS*2.0
+                actor["world_recover_until"] = now+(WORLD_ULTIMATE_RECOVERY if str(v63_definition.get("slot","")) == "ultimate" else WORLD_SKILL_RECOVERY)
     var remaining: Array = []
     for cast_value in pending_casts:
         var cast: Dictionary = cast_value
@@ -1574,7 +1602,7 @@ func _release_casts() -> void:
         if caster.is_empty() or float(caster["hp"]) <= 0.0:
             continue
         if world_mode:
-            caster["world_recover_until"] = now+STEP_SECONDS*2.0
+            caster["world_recover_until"] = now+WORLD_SKILL_RECOVERY
         if cast.has("v63_skill_id"):
             V63HumanSkillCombatSystem.release_cast(self,cast,caster)
             continue

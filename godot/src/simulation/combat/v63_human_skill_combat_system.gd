@@ -1261,7 +1261,9 @@ static func _try_world_mobility(battle: MapBattleV2, actor: Dictionary, target: 
     actor["move_order_position"] = destination
     actor["move_order_active"] = true
     actor["v63_evasion_until"] = battle.now+maxf(MapBattleV2.STEP_SECONDS,float(skill.get("duration",1.0)))
-    ready[id] = battle.now+maxf(MapBattleV2.STEP_SECONDS,float(skill.cooldown))
+    var timing := MapBattleV2.world_skill_timing(skill,effective_attack_stats(actor,actor.get("stats",{})))
+    ready[id] = battle.now+float(timing["cooldown"])
+    actor["world_recover_until"] = battle.now+MapBattleV2.WORLD_SKILL_RECOVERY
     actor["v63_skill_ready"] = ready
     actor["next_skill"] = battle.now+MapBattleV2.STEP_SECONDS
     battle._event("v63_mobility",{"actor_id":str(actor.id),"skill_id":id,"position":destination,
@@ -1276,6 +1278,9 @@ static func _begin_cast(battle: MapBattleV2, actor: Dictionary, target: Dictiona
     var distance := (actor["position"] as Vector2).distance_to(target["position"])
     var speed := float(skill.get("projectile_speed",0.0))
     var windup_seconds := maxf(MapBattleV2.STEP_SECONDS,float(skill.cast_time)/cast_rate)
+    var world_timing := MapBattleV2.world_skill_timing(skill,stats) if battle.world_mode else {}
+    if battle.world_mode:
+        windup_seconds = float(world_timing["windup"])
     var projectile_seconds := distance/speed if speed > 0.0 else 0.0
     var deadline := battle.now+windup_seconds+projectile_seconds
     actor["v63_cast_sequence"] = int(actor.get("v63_cast_sequence", 0)) + 1
@@ -1287,7 +1292,7 @@ static func _begin_cast(battle: MapBattleV2, actor: Dictionary, target: Dictiona
         cast["line_origin"] = actor["position"]
         cast["line_direction"] = ((target["position"] as Vector2) - (actor["position"] as Vector2)).normalized()
     actor["v63_pending_cast"] = cast
-    ready[id] = battle.now+maxf(MapBattleV2.STEP_SECONDS,float(skill.cooldown)/cooldown_rate)
+    ready[id] = battle.now+float(world_timing["cooldown"]) if battle.world_mode else battle.now+maxf(MapBattleV2.STEP_SECONDS,float(skill.cooldown)/cooldown_rate)
     actor["v63_skill_ready"] = ready
     actor["next_skill"] = battle.now+MapBattleV2.STEP_SECONDS
     var cast_id := str(cast.get("mastery_event_id",""))
