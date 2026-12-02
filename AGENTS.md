@@ -20,3 +20,6 @@ Read [.agents/skills/game-production-toolchain/SKILL.md](.agents/skills/game-pro
 
 ## Owner art direction — 2026-12-01: restore original AS-CHAR
 Owner rejects PF01 automatic character conversion and subsequent generated concepts. Keep existing 24 AS-CHAR sets and frame-by-frame animations, original silhouettes, scales and sockets. Stop character redesign/pixel conversion; no whole-game pixel mandate. Pixel Fantasy may be explored for weapon/VFX candidates only, using Tu Tiên Nhàn Rỗi as style reference and the existing art/owner/runtime gates. World art separately reviewed; no Source A in replacement PvE vegetation. Preserve existing R7 gameplay, Save, combat, economy and release authority. No rig, no Codex Cloud, no merge.
+
+## Owner monster art direction — 2026-12-02
+For monster-only art tasks route to [.agents/skills/tmb-monster-art-production/SKILL.md](.agents/skills/tmb-monster-art-production/SKILL.md) and [monster handoff](docs/operations/luna/MONSTER_ART_HANDOFF_20261202.md). Guofeng Shuimo references, two authored directions + mirrored playback, compact 30/46/58 cel ceilings, batch production and focused QA. Keep original 24 AS-CHAR, no rig, no unrelated gameplay or release changes. Reference bytes are supplied in the owner ZIP; tracked manifest is not proof of binary ingestion. Existing mandatory VFX/gameplay/release gates unaffected.
