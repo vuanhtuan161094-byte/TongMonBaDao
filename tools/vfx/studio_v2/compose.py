@@ -67,6 +67,8 @@ def apply(out,m):
                     d.text((xx+5,yy+5),phase+(" V2" if k==0 else " R2"),fill="white" if b==0 else "black")
     sheet.save(out/"r2_source_comparison.png")
     c.update(studio_motion=m,source_revision=m["revision"],name_vi="Kiếm Vũ Hồi Phong — Studio R2",source_g3="DERIVED_MATERIAL_ART_PENDING",motion_status="R2_CANDIDATE")
+    # Only this disposable Studio pilot opts into world pacing.
+    c["studio_world_timing"] = True
     c["review_timeline"].update(contact_window_seconds=m["contact_window"],fade_window_seconds=m["fade_window"])
     c["phase_sources"]["fade"]["fade_seconds"]=m["fade_window"]
     write(out/"candidate.json",c)

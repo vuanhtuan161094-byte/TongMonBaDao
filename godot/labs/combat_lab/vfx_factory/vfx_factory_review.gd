@@ -41,6 +41,7 @@ var _timeline_event_local_time := -1.0
 var _authoritative_clock_started := false
 var _cast_local_time := -1.0
 var _cast_total_duration := 0.0
+var _cast_windup_duration := -1.0
 var _screen_positions: Dictionary = {}
 var _last_actor_asset_id := -1
 var _source_atlas: CombatV5SourceAAtlas
@@ -171,6 +172,7 @@ func _clear_receipts() -> void:
 	_authoritative_clock_started = false
 	_cast_local_time = -1.0
 	_cast_total_duration = 0.0
+	_cast_windup_duration = -1.0
 
 func _process(delta: float) -> void:
 	if not _paused:
@@ -300,10 +302,14 @@ func review_feed_authoritative_event(raw_event: Dictionary) -> Dictionary:
 			_authoritative_clock_started = true
 			if visual_phase == "charge" and float(_config.get("canonical_projectile_speed", 0.0)) > 0.0:
 				_cast_local_time = _elapsed
+				_cast_windup_duration = -1.0
 				var release_at: Variant = event.get("release_at", null)
 				var event_time: Variant = event.get("time", null)
 				if (release_at is float or release_at is int) and (event_time is float or event_time is int):
 					_cast_total_duration = maxf(0.0, float(release_at) - float(event_time))
+				var windup: Variant = event.get("windup_seconds", null)
+				if windup is float or windup is int:
+					_cast_windup_duration = clampf(float(windup), 0.0, _cast_total_duration)
 		elif visual_phase in ["start", "sustain", "end"]:
 			if _persistent_event.is_empty() or (not cast_id.is_empty() and cast_id != _persistent_cast_id) \
 					or (cast_id.is_empty() and visual_phase == "start"):
@@ -374,6 +380,7 @@ func review_state() -> Dictionary:
 		"frame_count": _phase_frame_count(),
 		"receipt_target_count": _receipt_target_ids.size(),
 		"receipt_duration": _receipt_duration,
+		"cast_windup_seconds": _receipt_windup(),
 		"persistent_receipt_target_count": _persistent_target_ids.size(),
 		"contact_receipt_target_count": _contact_target_ids.size(),
 		"actor_scale": ASCHAR.game_view_scale(2.0 if _zoomed else 1.0),
@@ -553,7 +560,7 @@ func _draw_phase_art(anchors: Dictionary, actor_foot: Vector2,
 	if phase in ["flight", "travel"] or (phase == "release" and source_key == "flight"):
 		var progress := 0.0
 		if _cast_local_time >= 0.0 and _cast_total_duration > 0.0:
-			var flight_start := _cast_local_time + minf(float(_config.get("canonical_cast_time", 0.0)), _cast_total_duration)
+			var flight_start := _cast_local_time + _receipt_windup()
 			var flight_end := _cast_local_time + _cast_total_duration
 			progress = clampf((_elapsed - flight_start) / maxf(0.01, flight_end - flight_start), 0.0, 1.0)
 		else:
@@ -630,16 +637,20 @@ func _resolve_configured_anchor(anchor_name: String, anchors: Dictionary, actor_
 		return {"ok": true, "position": raw}
 	return {"ok": false, "reason": "AUTHORED_ANCHOR_MISSING:" + anchor_name}
 
+func _receipt_windup() -> float:
+	# Current receipt includes world pacing and haste; canonical value is legacy fallback only.
+	return minf(_cast_windup_duration if _cast_windup_duration >= 0.0 else maxf(0.0, float(_config.get("canonical_cast_time", 0.0))), _cast_total_duration)
+
 func _studio_progress(phase: String, age: float) -> float:
 	var timeline: Dictionary = _config.get("review_timeline", {})
 	var span := maxf(0.01, float(timeline.get(phase + "_window_seconds", 0.18)))
 	var elapsed := age
 	if phase == "flight" and _cast_local_time >= 0.0 and _cast_total_duration > 0.0:
-		var charge_span := minf(float(_config.get("canonical_cast_time", 0.0)), _cast_total_duration)
+		var charge_span := _receipt_windup()
 		span = maxf(0.01, _cast_total_duration - charge_span)
 		elapsed = _elapsed - _cast_local_time - charge_span
 	elif phase == "charge" and _cast_local_time >= 0.0:
-		span = maxf(0.01, float(_config.get("canonical_cast_time", span)))
+		span = maxf(0.01, _receipt_windup())
 		elapsed = _elapsed - _cast_local_time
 	return clampf(elapsed / span, 0.0, 1.0)
 
@@ -769,7 +780,7 @@ func _phase_at_time(timeline: Dictionary) -> String:
 			and _phase_frames.has("flight") \
 			and str(_config.get("canonical_effect", "")) in ["damage", "poison", "mark"]:
 		var cast_age := _elapsed - _cast_local_time
-		var cast_time := minf(maxf(0.0, float(_config.get("canonical_cast_time", 0.0))), _cast_total_duration)
+		var cast_time := _receipt_windup()
 		if cast_age < cast_time:
 			return "charge" if _phase_frames.has("charge") else "waiting"
 		if cast_age < _cast_total_duration:

@@ -45,9 +45,26 @@ jobs:
           python -c 'import json,sys; j=json.load(open(sys.argv[1])); assert len(j["skills"])==1; r=j["skills"][0]; assert r["fixture"]=="REAL_MAPBATTLE_VFX_TEST_FIXTURE" and r["synthetic_events"]==0 and r["event_count"]==r["accepted_event_count"] and r["accepted_event_count"]>0 and r["receipt_feed"]=="REAL_MAPBATTLE_RECEIPT_ACCEPTED"' "$OUT/index.json"
           ffmpeg -y -hide_banner -loglevel error -i "$OUT/native.avi" -c:v libx264 -crf 18 -pix_fmt yuv420p "$OUT/native.mp4"
           ffmpeg -v error -i "$OUT/native.mp4" -f null -
-          ffmpeg -y -hide_banner -loglevel error -ss 0.25 -i "$OUT/native.mp4" -frames:v 1 "$OUT/charge.png"
-          ffmpeg -y -hide_banner -loglevel error -ss 0.60 -i "$OUT/native.mp4" -frames:v 1 "$OUT/contact.png"
-          ffmpeg -y -hide_banner -loglevel error -ss 0.92 -i "$OUT/native.mp4" -frames:v 1 "$OUT/fade.png"
+          python - "$OUT" <<'PY'
+          import json, math, subprocess, sys
+          from pathlib import Path
+          out = Path(sys.argv[1])
+          r = json.loads((out / "index.json").read_text())["skills"][0]
+          assert r["timing_fixture"] == "WORLD_PACING_MANUAL_TICK"
+          cast = next(e for e in r["event_trace"] if e["event_type"] == "skill_cast")
+          assert math.isclose(cast["windup_seconds"], 0.54, abs_tol=1e-5)
+          assert math.isclose(cast["renderer_windup_seconds"], cast["windup_seconds"], abs_tol=1e-5)
+          assert math.isclose(cast["cooldown_ready_at"] - cast["simulation_event_time_seconds"], 15.0, abs_tol=1e-5)
+          contact = r["contact_frame_seconds"]
+          assert contact >= cast["capture_frame_seconds"] + cast["windup_seconds"] + cast["projectile_seconds"] - 0.05
+          times = {"charge": cast["capture_frame_seconds"] + cast["windup_seconds"] / 2,
+                   "peak": cast["capture_frame_seconds"] + cast["windup_seconds"] + cast["projectile_seconds"] / 2,
+                   "contact": contact, "fade": contact + 0.38}
+          (out / "timing-proof.json").write_text(json.dumps({"fixture": r["timing_fixture"], "cast": cast, "capture_times": times, "owner": "PENDING", "pve": "HOLD"}, indent=2))
+          for name, time in times.items():
+              subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-ss", str(time), "-i", str(out / "native.mp4"), "-frames:v", "1", str(out / (name + ".png"))], check=True)
+              assert (out / (name + ".png")).stat().st_size > 0
+          PY
           rm "$OUT/native.avi"
           printf '%s\n' "$GITHUB_SHA" > "$OUT/source-sha.txt"
       - name: Upload candidate evidence only

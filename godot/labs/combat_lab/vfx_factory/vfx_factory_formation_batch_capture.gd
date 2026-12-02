@@ -160,6 +160,7 @@ func _activate_skill(next_index: int) -> void:
 		"fixture":"REAL_MAPBATTLE_VFX_TEST_FIXTURE",
 		"event_count":_events.size(),
 		"synthetic_events":0,
+		"timing_fixture":"WORLD_PACING_MANUAL_TICK" if _battle.world_mode else "LEGACY_FIXTURE",
 		"event_types":recorded_event_types,
 		"configured_event_types":allowed_types.duplicate(),
 		"event_trace":[],
@@ -232,7 +233,9 @@ func _capture_duration(events: Array[Dictionary], origin_time: float) -> float:
 			last_time = maxf(last_time, observed_poison_expiry - origin_time)
 	var release_window := maxf(0.08, float(_entries[_index].get("review_timeline", {}).get("release_window_seconds", 0.18)))
 	var release_tail := release_time + release_window + 0.32 if release_time > 0.0 else 0.0
-	return maxf(maxf(1.4, last_time + 0.48), release_tail)
+	var timeline: Dictionary = _entries[_index].get("review_timeline", {})
+	var tail := maxf(0.48, float(timeline.get("contact_window_seconds", 0.18)) + float(timeline.get("fade_window_seconds", 0.22)) + 0.08)
+	return maxf(maxf(1.4, last_time + tail), release_tail)
 
 func _process(delta: float) -> void:
 	if _finished:
@@ -332,6 +335,11 @@ func _feed_receipt(event: Dictionary) -> void:
 		"reason":str(result.get("reason", "")),
 		"contact_receipt_target_count":int(review_state.get("contact_receipt_target_count", 0))
 	}
+	if str(event.get("type", "")) == "skill_cast":
+		for timing_key in ["windup_seconds", "projectile_seconds", "release_at", "cooldown_ready_at"]:
+			if event.has(timing_key):
+				trace_row[timing_key] = float(event[timing_key])
+		trace_row["renderer_windup_seconds"] = float(review_state.get("cast_windup_seconds", -1.0))
 	for end_key in ["until", "expires_at", "evasion_until"]:
 		var end_value: Variant = event.get(end_key, null)
 		if end_value is float or end_value is int:
@@ -408,6 +416,8 @@ func _make_battle_fixture(skill_id: String, fixture_index: int) -> Dictionary:
 	battle.active = true
 	battle.outcome = "fighting"
 	var entry: Dictionary = _entries[fixture_index]
+	# Opt-in Studio timing fixture only; no production world, AI or economy.
+	battle.world_mode = bool(entry.get("studio_world_timing", false))
 	var caster := _actor("caster_%02d" % fixture_index, "disciple", Vector2(2.0, 3.0))
 	var caster_origin_position: Vector2 = caster.get("position", Vector2(2.0, 3.0))
 	caster["party_id"] = "vfx_factory_%s_party" % _school
@@ -564,7 +574,8 @@ func _make_battle_fixture(skill_id: String, fixture_index: int) -> Dictionary:
 		var outside_target: Dictionary = battle.actors.get(str(outside_row.get("id", "")), {})
 		if not outside_target.is_empty() and outside_motion.size() == 2:
 			outside_target["position"] = outside_target.get("position", Vector2.ZERO) + Vector2(float(outside_motion[0]), float(outside_motion[1]))
-		battle.now = float(pending.get("ready", battle.now))
+		var deadline := float(pending.get("ready", battle.now))
+		battle.now = ceilf((deadline - 0.000001) / MAP_BATTLE.STEP_SECONDS) * MAP_BATTLE.STEP_SECONDS if battle.world_mode else deadline
 		battle._release_casts()
 	if _school == "formation" and skill_id.begins_with("tmb.skill.formation.sat_phat_tran.") and str(HSC.skill_definition(skill_id).get("effect", "")) == "formation_zone":
 		var zones: Array = caster.get("v63_formation_zones", [])
