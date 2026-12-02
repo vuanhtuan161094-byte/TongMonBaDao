@@ -50,7 +50,13 @@ static func preview(state: SimulationState,battle: MapBattleV2,
     if not MonsterCatalogueV2.SPECIES.has(species):
         return {"ok":false,"reason":"p0_unknown_reward_species"}
     var items: Dictionary = {}
-    if bool(MonsterCatalogueV2.SPECIES[species].get("loot_ready",false)):
+    var loot_ready := bool(MonsterCatalogueV2.SPECIES[species].get("loot_ready",false))
+    # Fail closed if catalogue readiness and the authoritative drop table drift.
+    # An empty outcome is legal; a missing configured table is not.
+    var has_drop_table := DROP_TABLES.has(species) and not DROP_TABLES.get(species, []).is_empty()
+    if loot_ready != has_drop_table:
+        return {"ok":false,"reason":"p0_loot_catalogue_table_mismatch"}
+    if loot_ready:
         var rng := GameRng.new(world_seed ^ int(hash(kill_id)))
         var registry := ResourceRegistry.new()
         for row in DROP_TABLES.get(species,[]):
