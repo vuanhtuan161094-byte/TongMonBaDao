@@ -319,12 +319,14 @@ func review_feed_authoritative_event(raw_event: Dictionary) -> Dictionary:
 		elif visual_phase == "contact":
 			if _contact_event.is_empty() or (not cast_id.is_empty() and cast_id != _contact_cast_id):
 				_contact_target_ids.clear()
+				_contact_local_time = -1.0
 			for target_id in target_ids:
 				if not _contact_target_ids.has(target_id):
 					_contact_target_ids.append(target_id)
 			_contact_event = _receipt_event.duplicate(true)
 			_contact_cast_id = cast_id
-			_contact_local_time = _elapsed
+			if _contact_local_time < 0.0 or not bool(_config.get("studio_motion", {}).get("area_contact_once", false)):
+				_contact_local_time = _elapsed
 			_authoritative_clock_started = true
 	_last_receipt_result = "RECEIPT_BOUND" if admitted else "EVENT_UNBOUND"
 	queue_redraw()
@@ -558,6 +560,8 @@ func _draw_phase_art(anchors: Dictionary, actor_foot: Vector2,
 			var flight_start := float(timeline.get("flight_at", timeline.get("release_at", 0.25)))
 			progress = clampf((_elapsed - flight_start) /
 				maxf(0.01, float(timeline.get("contact_at", 0.90)) - flight_start), 0.0, 1.0)
+		if str(_config.get("studio_motion", {}).get("travel_easing", "")) == "smoothstep":
+			progress = smoothstep(0.0, 1.0, progress)
 		center = start.lerp(target_foot + Vector2(0.0, -36.0), progress)
 	var phase_offsets: Dictionary = _config.get("phase_offsets", {})
 	var offset_data: Array = phase_offsets.get(phase, [0.0, 0.0])
@@ -592,7 +596,13 @@ func _draw_bound_phase(phase: String, target_ids: Array[String], phase_age: floa
 	var source_key := _phase_source_name(phase)
 	if not _phase_frames.has(source_key):
 		return
-	for target_id in target_ids:
+	var draw_ids: Array[String] = target_ids.duplicate()
+	if bool(_config.get("studio_motion", {}).get("area_contact_once", false)) and phase in ["contact", "fade"] and not draw_ids.is_empty():
+		var primary := str(_config.get("target_actor_id", ""))
+		var chosen: String = primary if draw_ids.has(primary) else draw_ids[0]
+		draw_ids.clear()
+		draw_ids.append(chosen)
+	for target_id in draw_ids:
 		if not _screen_positions.has(target_id):
 			continue
 		var anchor_name := str(_config.get("phase_anchors", {}).get(phase, "target_foot"))
@@ -620,6 +630,39 @@ func _resolve_configured_anchor(anchor_name: String, anchors: Dictionary, actor_
 		return {"ok": true, "position": raw}
 	return {"ok": false, "reason": "AUTHORED_ANCHOR_MISSING:" + anchor_name}
 
+func _studio_progress(phase: String, age: float) -> float:
+	var timeline: Dictionary = _config.get("review_timeline", {})
+	var span := maxf(0.01, float(timeline.get(phase + "_window_seconds", 0.18)))
+	var elapsed := age
+	if phase == "flight" and _cast_local_time >= 0.0 and _cast_total_duration > 0.0:
+		var charge_span := minf(float(_config.get("canonical_cast_time", 0.0)), _cast_total_duration)
+		span = maxf(0.01, _cast_total_duration - charge_span)
+		elapsed = _elapsed - _cast_local_time - charge_span
+	elif phase == "charge" and _cast_local_time >= 0.0:
+		span = maxf(0.01, float(_config.get("canonical_cast_time", span)))
+		elapsed = _elapsed - _cast_local_time
+	return clampf(elapsed / span, 0.0, 1.0)
+
+func _studio_sample(phase: String, progress: float) -> Dictionary:
+	var row: Dictionary = _config.get("studio_motion", {}).get("phases", {}).get(phase, {})
+	var keys: Array = row.get("keys", [])
+	if keys.size() < 2:
+		return {}
+	for i in range(1, keys.size()):
+		var a: Dictionary = keys[i - 1]
+		var b: Dictionary = keys[i]
+		if progress > float(b.get("t", 1.0)) and i < keys.size() - 1:
+			continue
+		var f := clampf((progress - float(a.get("t", 0.0))) / maxf(0.001, float(b.get("t", 1.0)) - float(a.get("t", 0.0))), 0.0, 1.0)
+		f = smoothstep(0.0, 1.0, f)
+		var oa: Array = a.get("offset", [0.0, 0.0])
+		var ob: Array = b.get("offset", [0.0, 0.0])
+		return {"scale": lerpf(float(a.get("scale", 1.0)), float(b.get("scale", 1.0)), f),
+			"alpha": lerpf(float(a.get("alpha", 1.0)), float(b.get("alpha", 1.0)), f),
+			"angle": lerpf(float(a.get("angle", 0.0)), float(b.get("angle", 0.0)), f),
+			"offset": Vector2(lerpf(float(oa[0]), float(ob[0]), f), lerpf(float(oa[1]), float(ob[1]), f))}
+	return {}
+
 func _draw_texture_phase(phase: String, center: Vector2, _front_layer: bool,
 		phase_age: float = -1.0, receipt_duration: float = 0.0) -> void:
 	var source_phase := phase
@@ -632,6 +675,11 @@ func _draw_texture_phase(phase: String, center: Vector2, _front_layer: bool,
 	var frame_index := mini(int(floor(phase_time * fps)), frames.size() - 1)
 	if bool(phase_row.get("loop", false)):
 		frame_index = posmod(int(floor(phase_time * fps)), frames.size())
+	var studio_sample: Dictionary = {}
+	if _config.has("studio_motion"):
+		var progress := _studio_progress(source_phase, phase_time)
+		frame_index = mini(int(floor(progress * frames.size())), frames.size() - 1)
+		studio_sample = _studio_sample(source_phase, progress)
 	var frame: Dictionary = frames[frame_index]
 	var texture := frame.get("texture") as Texture2D
 	if texture == null:
@@ -648,7 +696,14 @@ func _draw_texture_phase(phase: String, center: Vector2, _front_layer: bool,
 		alpha = 1.0 - smoothstep(contact_window, contact_window + fade_seconds, maxf(0.0, phase_age))
 	elif phase == "sustain" and receipt_duration > 0.0 and phase_age > receipt_duration:
 		alpha = 1.0 - smoothstep(receipt_duration, receipt_duration + fade_seconds, phase_age)
-	draw_set_transform(center, float(phase_row.get("angle_radians", 0.0)), scale)
+	var angle := float(phase_row.get("angle_radians", 0.0))
+	if not studio_sample.is_empty():
+		scale *= float(studio_sample.get("scale", 1.0))
+		alpha *= float(studio_sample.get("alpha", 1.0))
+		angle += float(studio_sample.get("angle", 0.0))
+		var offset: Vector2 = studio_sample.get("offset", Vector2.ZERO)
+		center += offset
+	draw_set_transform(center, angle, scale)
 	draw_texture_rect_region(texture, Rect2(-source.size * 0.5, source.size), source,
 		Color(1.0, 1.0, 1.0, clampf(alpha, 0.0, 1.0)))
 	draw_set_transform(Vector2.ZERO)
@@ -703,6 +758,9 @@ func _phase_at_time(timeline: Dictionary) -> String:
 	var contact_phase := _contact_phase_at_time(timeline)
 	if not contact_phase.is_empty():
 		return contact_phase
+	if _config.has("studio_motion") and _timeline_event_phase == "release" and _timeline_event_local_time >= 0.0 and _contact_event.is_empty():
+		if _elapsed - _timeline_event_local_time < float(timeline.get("release_window_seconds", 0.12)) and _phase_frames.has("release"):
+			return "release"
 	# A real skill_cast receipt carries the simulation's release deadline. For
 	# projectile skills, let the configured flight sprite travel during that
 	# interval and stop at the exact later hit receipt. This is presentation-only:
@@ -778,6 +836,10 @@ func _contact_phase_at_time(timeline: Dictionary) -> String:
 func _draw_overlay(actor_ok: bool, school: String, target_foot: Vector2) -> void:
 	var fg := Color("eee1c5") if not _bright else Color("1b2420")
 	var secondary := Color("b9c7bd") if not _bright else Color("424b44")
+	if bool(_config.get("studio_motion", {}).get("clean_preview", false)):
+		draw_string(_font, Vector2(35.0, 42.0), str(_config.get("name_vi", "")) + " · 1× GODOT LAB", HORIZONTAL_ALIGNMENT_LEFT, 1000.0, 20, fg)
+		draw_string(_font, Vector2(35.0, 696.0), "RECEIPT TARGETS: " + str(_contact_target_ids.size()) + " · OWNER PENDING · PvE HOLD", HORIZONTAL_ALIGNMENT_LEFT, 1000.0, 14, secondary)
+		return
 	var id_line := _skill_id + " · " + str(_config.get("name_vi", ""))
 	draw_string(_font, Vector2(35.0, 43.0), "VFX FACTORY · DATA REVIEW · 1× GAME SCALE", HORIZONTAL_ALIGNMENT_LEFT, 940.0, 22, fg)
 	draw_string(_font, Vector2(36.0, 72.0), id_line, HORIZONTAL_ALIGNMENT_LEFT, 930.0, 14, secondary)

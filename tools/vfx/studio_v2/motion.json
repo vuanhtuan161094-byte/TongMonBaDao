@@ -1,0 +1,196 @@
+{
+  "schema": "tmb.studio.motion.v2",
+  "revision": "STUDIO_KVHP_R2",
+  "area_contact_once": true,
+  "clean_preview": true,
+  "contact_window": 0.24,
+  "fade_window": 0.36,
+  "travel_easing": "smoothstep",
+  "phases": {
+    "charge": {
+      "halo": 0.2,
+      "trail": 0.04,
+      "core": 0.12,
+      "keys": [
+        {
+          "t": 0,
+          "scale": 0.85,
+          "alpha": 0.75,
+          "offset": [
+            0,
+            0
+          ],
+          "angle": 0
+        },
+        {
+          "t": 0.5,
+          "scale": 1,
+          "alpha": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "angle": 0
+        },
+        {
+          "t": 1,
+          "scale": 1.04,
+          "alpha": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "angle": 0
+        }
+      ]
+    },
+    "release": {
+      "halo": 0.18,
+      "trail": 0.1,
+      "core": 0.14,
+      "keys": [
+        {
+          "t": 0,
+          "scale": 0.96,
+          "alpha": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "angle": 0
+        },
+        {
+          "t": 0.5,
+          "scale": 1.02,
+          "alpha": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "angle": 0
+        },
+        {
+          "t": 1,
+          "scale": 1.04,
+          "alpha": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "angle": 0
+        }
+      ]
+    },
+    "flight": {
+      "halo": 0.17,
+      "trail": 0.12,
+      "core": 0.1,
+      "keys": [
+        {
+          "t": 0,
+          "scale": 0.95,
+          "alpha": 0.93,
+          "offset": [
+            0,
+            0
+          ],
+          "angle": 0
+        },
+        {
+          "t": 0.5,
+          "scale": 1.03,
+          "alpha": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "angle": 0
+        },
+        {
+          "t": 1,
+          "scale": 1,
+          "alpha": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "angle": 0
+        }
+      ]
+    },
+    "contact": {
+      "halo": 0.16,
+      "trail": 0.03,
+      "core": 0.16,
+      "keys": [
+        {
+          "t": 0,
+          "scale": 0.96,
+          "alpha": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "angle": 0
+        },
+        {
+          "t": 0.5,
+          "scale": 1.08,
+          "alpha": 1,
+          "offset": [
+            0,
+            0
+          ],
+          "angle": 0
+        },
+        {
+          "t": 1,
+          "scale": 1,
+          "alpha": 0.86,
+          "offset": [
+            0,
+            0
+          ],
+          "angle": 0
+        }
+      ]
+    },
+    "fade": {
+      "halo": 0.08,
+      "trail": 0,
+      "core": 0,
+      "keys": [
+        {
+          "t": 0,
+          "scale": 1,
+          "alpha": 0.88,
+          "offset": [
+            0,
+            0
+          ],
+          "angle": 0
+        },
+        {
+          "t": 0.5,
+          "scale": 1.07,
+          "alpha": 0.43,
+          "offset": [
+            0,
+            0
+          ],
+          "angle": 0
+        },
+        {
+          "t": 1,
+          "scale": 1.1,
+          "alpha": 0,
+          "offset": [
+            0,
+            0
+          ],
+          "angle": 0
+        }
+      ]
+    }
+  }
+}
