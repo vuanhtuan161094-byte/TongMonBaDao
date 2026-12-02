@@ -1,3 +1,10 @@
+## ACTIVE CHECKPOINT — Monster Art R3 candidate library — 2026-12-02
+
+- R2 was checkpointed and pushed at `d43e164f`. R3 art-only commit `f02c0ab9` adds eight distinct RGBA master candidates: Jade-Shell Boar, Iron-Talon Crane, Ember-Horn Stag, Frost-Veil Moth, Reed-Coil Serpent, Bronze-Bell Toad, Cinder-Leaf Mantis and Ink-Bark Turtle. The ape-like draft was rejected in favor of the visually distinct mantis. `master_contact.png`, per-master hashes and candidate manifests are under `source_art/monsters/r3_candidates/`.
+- Automatic component extraction and alpha QA: **PASS**, eight unique masters, all within their transparent canvases. They remain art-only/unassigned and are absent from Godot runtime manifests and spawn/catalogue data.
+- R3 animation sheets were generated, but 1x review found cross-cell clipping and weakly differentiated action rows. Their extracted cels/atlas were excluded; source sheets and the rejection contact are retained with the QA record. The existing seven catalogue monsters continue using the R1/R2 runtime atlas. No gameplay, Save, economy or combat authority changed.
+- Continue with another 8–12 original art-only masters toward 200. Improve animation-cell separation before reprocessing these candidates. Do not add unapproved concepts to gameplay or spawn tables. Native Godot capture remains unavailable on the headless dummy renderer.
+
 ## ACTIVE CHECKPOINT — Monster Art R2 atlas integration — 2026-12-02
 
 - Synced PR #72 from `43fffedb`; R1 is pushed at `e0285e60`. R2 code/art commit `e5cd6b75` covers the remaining four current catalogue entries: Nham Giáp Thú, U Hồn, Huyết Lang Đầu Đàn and Hắc Lang Vương. U Hồn remains catalogue-only. No IDs, spawn rules, behavior, loot, damage, Save, economy or gameplay authority changed.
