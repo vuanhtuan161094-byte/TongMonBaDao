@@ -1,0 +1,32 @@
+name: TMB SK01 | lore and archive
+on:
+  push:
+    branches: [integration/pve-p0-playable-ui-20261103]
+    paths:
+      - 'godot/data/presentation/tmb_skill_lore_v1.json'
+      - 'godot/src/presentation/p2_skill_lore_view.gd'
+      - '.github/workflows/tmb-sk01-lore.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lore:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate lore and Studio briefs
+        run: python tools/qa/validate_sk01_lore.py
+      - name: Install pinned Godot
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 -o /tmp/godot.zip https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          echo "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  /tmp/godot.zip" | sha256sum -c -
+          unzip -oq /tmp/godot.zip -d /tmp
+          sudo install -m0755 /tmp/Godot_v4.7.2-stable_linux.x86_64 /usr/local/bin/godot
+      - name: Import and focused archive smoke
+        run: |
+          set -euo pipefail
+          godot --headless --path godot --editor --import 2>&1 | tee /tmp/sk01-import.log
+          if grep -Eiq 'SCRIPT ERROR|Parse Error|Failed to load script' /tmp/sk01-import.log; then exit 1; fi
+          godot --headless --path godot -s res://tests/presentation/sk01_lore_test.gd

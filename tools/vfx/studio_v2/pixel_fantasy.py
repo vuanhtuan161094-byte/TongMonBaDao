@@ -3,6 +3,7 @@
 import argparse, hashlib, json
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
+LORE = ROOT / "godot/data/presentation/tmb_skill_lore_v1.json"
 ATLAS = ROOT / "godot/data/presentation/pixel_fantasy_skill_atlas_v1.json"
 CAT = ROOT / "godot/data/combat"
 CATALOGUES = ("human","immortal","divine","sword","blade","dual_blade","spear","palm","formation","summon","curse","talisman")
@@ -35,11 +36,14 @@ def load():
             parent=skills[n["parent"]]
             compat=all(s[k]==parent[k] for k in ("effect","shape","target_limit"))
             assert n["parent_compatibility"]==("SAME_EVENT_SHAPE_CAP" if compat else "REVIEW_REQUIRED"),sid
+    lore=read(LORE)
+    assert lore["schema"]=="tmb.skill_lore.v1" and set(lore["nodes"])==set(nodes) and set(lore["families"])==set(families)
+    a["skill_lore"]=lore
     return a,skills
 def brief(a,skills,sid):
     n=a["nodes"][sid]; f=a["families"][n["family"]]; s=skills[sid]; h=skills[f["human_id"]]
     same=all(s[k]==h[k] for k in ("effect","shape","target_limit"))
-    return {"skill_id":sid,"source_state":"SOURCE_PENDING" if not n["codex"] else "CATALOG_SOURCE_DECLARED_VERIFY_EARNING",
+    return {"skill_id":sid,"lore":{"node":a["skill_lore"]["nodes"][sid],"family":a["skill_lore"]["families"][n["family"]],"school":a["skill_lore"]["schools"][f["school"]],"branch":a["skill_lore"]["branches"].get(f["school"]+"/"+f["branch"],{})},"source_state":"SOURCE_PENDING" if not n["codex"] else "CATALOG_SOURCE_DECLARED_VERIFY_EARNING",
       "node":n,"family":f,"profile":a["profiles"].get(f["school"]+"/"+f["branch"],{}),"style":a["style"],
       "actual_contract":{k:s.get(k) for k in ("effect","shape","target_limit","element","cast_time","cooldown","projectile_speed","range","radius","duration","animation_key","vfx_key")},
       "human_fallback":"CANDIDATE_REQUIRES_ART_AND_RECEIPT_REVIEW" if s["tier"]!="human" and same else "HOLD" if s["tier"]!="human" else "NOT_APPLICABLE",

@@ -55,6 +55,7 @@ var learning_aux_2_button: Button
 var learning_system := V63LearningSystem.new()
 var content_scroll: ScrollContainer
 var sections_grid: GridContainer
+var lore_overlay: Control
 
 func _ready() -> void:
     set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -181,6 +182,12 @@ func _build_ui() -> void:
     archive_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     archive_section.add_child(archive_label)
     var archive_actions := _make_action_flow(archive_section)
+    var lore_button := Button.new()
+    lore_button.name = "SkillLoreOpen"
+    lore_button.text = "Thần Thông Chí"
+    lore_button.pressed.connect(_open_skill_lore)
+    _prepare_action_button(lore_button)
+    archive_actions.add_child(lore_button)
     archive_codex_button = Button.new()
     archive_codex_button.text = "Chọn Bí Kíp kế"
     archive_codex_button.pressed.connect(_next_archive_codex)
@@ -757,3 +764,16 @@ func _learning_result_message(result: Dictionary, technique_id: StringName) -> S
         _: return "Đã hoàn tất thao tác nghiên tu %s." % name
 
 
+
+func _open_skill_lore() -> void:
+    if is_instance_valid(lore_overlay):
+        return
+    var script := load("res://src/presentation/p2_skill_lore_view.gd") as Script
+    if script == null:
+        return
+    lore_overlay = Control.new()
+    lore_overlay.set_script(script)
+    lore_overlay.set("game_state", state)
+    lore_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    lore_overlay.z_index = 20
+    add_child(lore_overlay)

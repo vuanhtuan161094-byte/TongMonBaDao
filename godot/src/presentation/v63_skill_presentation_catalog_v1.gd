@@ -4,6 +4,8 @@ extends RefCounted
 # Additive player-facing metadata only. Combat JSON remains the numeric authority.
 const MANIFEST_PATH := "res://data/presentation/v63_skill_presentation_manifest_v1.json"
 const REGISTRY_PATH := "res://data/combat/v63_content_registry.json"
+const SKILL_LORE_PATH := "res://data/presentation/tmb_skill_lore_v1.json"
+static var _skill_lore_cache: Dictionary = {}
 const PIXEL_ATLAS_PATH := "res://data/presentation/pixel_fantasy_skill_atlas_v1.json"
 static var _pixel_atlas_cache: Dictionary = {}
 static var _pixel_atlas_loaded := false
@@ -925,6 +927,9 @@ static func presentation_for(skill_id: String, manifest: Dictionary, catalogues:
 	if not bool(tooltip.get("ok",false)):
 		return {"ok":false,"errors":tooltip.get("errors",[])}
 	var result_presentation := presentation.duplicate(true)
+	var lore := skill_lore_for(skill_id)
+	if not lore.is_empty():
+		result_presentation["skill_lore"] = lore
 	var collection_design := pixel_fantasy_design(skill_id)
 	if not collection_design.is_empty():
 		result_presentation["collection_design"] = collection_design
@@ -948,6 +953,27 @@ static func pixel_fantasy_design(skill_id: String) -> Dictionary:
 	var profile_key := str(family.get("school", "")) + "/" + str(family.get("branch", ""))
 	var profile: Dictionary = _pixel_atlas_cache.get("profiles", {}).get(profile_key, {})
 	return {"node": node.duplicate(true), "family": family.duplicate(true), "profile": profile.duplicate(true), "authoring_only": true}
+
+static func skill_lore_catalog() -> Dictionary:
+	if _skill_lore_cache.is_empty():
+		var result := _read_json(SKILL_LORE_PATH)
+		var data: Dictionary = result.get("data", {})
+		if bool(result.get("ok",false)) and str(data.get("schema","")) == "tmb.skill_lore.v1":
+			_skill_lore_cache = data
+	return _skill_lore_cache.duplicate(true)
+
+static func skill_lore_for(skill_id: String) -> Dictionary:
+	if _skill_lore_cache.is_empty():
+		skill_lore_catalog()
+	var node: Dictionary = _skill_lore_cache.get("nodes",{}).get(skill_id,{})
+	if node.is_empty():
+		return {}
+	var family: Dictionary = _skill_lore_cache.get("families",{}).get(str(node.get("family","")),{})
+	var branch_key := str(family.get("school","")) + "/" + str(family.get("branch",""))
+	return {"node":node.duplicate(true),"family":family.duplicate(true),
+		"branch":_skill_lore_cache.get("branches",{}).get(branch_key,{}).duplicate(true),
+		"school":_skill_lore_cache.get("schools",{}).get(str(family.get("school","")),{}).duplicate(true),
+		"event":_skill_lore_cache.get("events",{}).get(str(family.get("related_event","")),{}).duplicate(true)}
 
 static func runtime_skill_definition(catalogues: Dictionary, skill_id: String) -> Dictionary:
 	return _find_runtime_skill(catalogues,skill_id)
