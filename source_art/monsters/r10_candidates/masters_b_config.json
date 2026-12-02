@@ -1,0 +1,33 @@
+{
+  "schema": "tmb_monster_master_extraction_config_v1",
+  "generator": "OpenAI ImageGen",
+  "style_reference": "Premium Guofeng ink wash; Hac Giac Yeu Vien and Huyen Lan Xa primary references",
+  "gameplay_registry_changed": false,
+  "core_alpha": 64,
+  "alpha_floor": 8,
+  "edge_dilation": 4,
+  "crop_margin": 12,
+  "min_component_pixels": 10000,
+  "species": [
+    {
+      "id": "art_candidate_061_glasswing_flying_fish",
+      "name": "Glasswing Flying Fish",
+      "silhouette": "sleek fish with oversized paired winglike pectoral fins, narrow tail and clear fish anatomy"
+    },
+    {
+      "id": "art_candidate_062_flint_ridge_echidna",
+      "name": "Flint-Ridge Echidna",
+      "silhouette": "low egg-shaped monotreme, long narrow snout, tiny feet and coarse backward-pointing quills"
+    },
+    {
+      "id": "art_candidate_063_coral_bloom_sea_urchin",
+      "name": "Coral-Bloom Sea Urchin",
+      "silhouette": "small round marine body with evenly radiating short sculpted spines and delicate tube feet"
+    },
+    {
+      "id": "art_candidate_064_spade_beak_platypus",
+      "name": "Spade-Beak Platypus",
+      "silhouette": "low streamlined mammal with broad flat ducklike bill, webbed feet, dense coat and wide beaver tail"
+    }
+  ]
+}

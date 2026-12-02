@@ -1,0 +1,115 @@
+{
+  "schema": "tmb_monster_master_extraction_v1",
+  "status": "art_candidate_unassigned",
+  "source_sheet": "source_art/monsters/r10_candidates/monster_masters_r10b.png",
+  "source_sheet_sha256": "dbcaa4a4756896ebaa92d852aab1f97e34a03bd3122781e88c04575fbf09fcd5",
+  "config_sha256": "2ceb4c6332e0afc0afbd146e33e0c12048882b6915b8e5f4303ebac46105f4e0",
+  "extractor": "tools/monster-art/extract_master_sheet.py",
+  "core_alpha": 64,
+  "edge_dilation": 4,
+  "alpha_floor": 8,
+  "reference_rights": "owner-provided references; redistribution rights not established",
+  "gameplay_registry_changed": false,
+  "species": [
+    {
+      "id": "art_candidate_061_glasswing_flying_fish",
+      "name": "Glasswing Flying Fish",
+      "silhouette": "sleek fish with oversized paired winglike pectoral fins, narrow tail and clear fish anatomy",
+      "path": "source_art/monsters/r10_candidates/masters_b/art_candidate_061_glasswing_flying_fish_master.png",
+      "sha256": "8ddaa1c56108c904a74d54a7cd66a7c456c2d47079b67b015952e869c73e0d2d",
+      "dimensions": [
+        620,
+        518
+      ],
+      "bytes": 318902,
+      "source_component_bbox": [
+        22,
+        122,
+        618,
+        616
+      ],
+      "source_component_area": 103435,
+      "source_crop_bbox": [
+        10,
+        110,
+        630,
+        628
+      ]
+    },
+    {
+      "id": "art_candidate_062_flint_ridge_echidna",
+      "name": "Flint-Ridge Echidna",
+      "silhouette": "low egg-shaped monotreme, long narrow snout, tiny feet and coarse backward-pointing quills",
+      "path": "source_art/monsters/r10_candidates/masters_b/art_candidate_062_flint_ridge_echidna_master.png",
+      "sha256": "9864b9f879a4323d518cca1099c7818c7c4d459d1dfa847a042a0b367c7954f1",
+      "dimensions": [
+        479,
+        363
+      ],
+      "bytes": 295292,
+      "source_component_bbox": [
+        604,
+        215,
+        1059,
+        554
+      ],
+      "source_component_area": 101817,
+      "source_crop_bbox": [
+        592,
+        203,
+        1071,
+        566
+      ]
+    },
+    {
+      "id": "art_candidate_063_coral_bloom_sea_urchin",
+      "name": "Coral-Bloom Sea Urchin",
+      "silhouette": "small round marine body with evenly radiating short sculpted spines and delicate tube feet",
+      "path": "source_art/monsters/r10_candidates/masters_b/art_candidate_063_coral_bloom_sea_urchin_master.png",
+      "sha256": "c839d4af032097db731e2683349a643485d171cccebd8ac05e8c675382d9a8f6",
+      "dimensions": [
+        403,
+        400
+      ],
+      "bytes": 259250,
+      "source_component_bbox": [
+        1089,
+        187,
+        1468,
+        563
+      ],
+      "source_component_area": 82300,
+      "source_crop_bbox": [
+        1077,
+        175,
+        1480,
+        575
+      ]
+    },
+    {
+      "id": "art_candidate_064_spade_beak_platypus",
+      "name": "Spade-Beak Platypus",
+      "silhouette": "low streamlined mammal with broad flat ducklike bill, webbed feet, dense coat and wide beaver tail",
+      "path": "source_art/monsters/r10_candidates/masters_b/art_candidate_064_spade_beak_platypus_master.png",
+      "sha256": "973e7a2f3ce7548416f73e5a38e260db03564c5f56ee7de31f0233aa0936ac23",
+      "dimensions": [
+        660,
+        395
+      ],
+      "bytes": 331160,
+      "source_component_bbox": [
+        1479,
+        216,
+        2115,
+        587
+      ],
+      "source_component_area": 118152,
+      "source_crop_bbox": [
+        1467,
+        204,
+        2127,
+        599
+      ]
+    }
+  ]
+}

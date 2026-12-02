@@ -1,0 +1,115 @@
+{
+  "schema": "tmb_monster_master_extraction_v1",
+  "status": "art_candidate_unassigned",
+  "source_sheet": "source_art/monsters/r10_candidates/monster_masters_r10a.png",
+  "source_sheet_sha256": "779d802e290d8004e76a49b75dc2af1405e74a8d5fb711d6b0b36ab98f806247",
+  "config_sha256": "6c81e8423cd84d0751c01f694557e1cedb5cdc2e6ad0581ae75af381f0cdf3c8",
+  "extractor": "tools/monster-art/extract_master_sheet.py",
+  "core_alpha": 64,
+  "edge_dilation": 4,
+  "alpha_floor": 8,
+  "reference_rights": "owner-provided references; redistribution rights not established",
+  "gameplay_registry_changed": false,
+  "species": [
+    {
+      "id": "art_candidate_057_vermilion_sabretooth_tiger",
+      "name": "Vermilion Sabretooth Tiger",
+      "silhouette": "powerful low feline, broad shoulders, long striped torso and two long curved upper fangs",
+      "path": "source_art/monsters/r10_candidates/masters_a/art_candidate_057_vermilion_sabretooth_tiger_master.png",
+      "sha256": "0f44cb05abbfd4c29571c2dd993d68d5843a2fde0ab3f15e79c8a070fd9e6c10",
+      "dimensions": [
+        667,
+        590
+      ],
+      "bytes": 608997,
+      "source_component_bbox": [
+        16,
+        81,
+        659,
+        647
+      ],
+      "source_component_area": 196109,
+      "source_crop_bbox": [
+        4,
+        69,
+        671,
+        659
+      ]
+    },
+    {
+      "id": "art_candidate_058_moon_tail_flying_squirrel",
+      "name": "Moon-Tail Flying Squirrel",
+      "silhouette": "small gliding mammal with broad side membranes from wrist to ankle and long rudder tail",
+      "path": "source_art/monsters/r10_candidates/masters_a/art_candidate_058_moon_tail_flying_squirrel_master.png",
+      "sha256": "4ef3d9d102a0c20f068280a467169b57183a94714915b50d98a60e194bface69",
+      "dimensions": [
+        430,
+        513
+      ],
+      "bytes": 298474,
+      "source_component_bbox": [
+        681,
+        185,
+        1087,
+        674
+      ],
+      "source_component_area": 96202,
+      "source_crop_bbox": [
+        669,
+        173,
+        1099,
+        686
+      ]
+    },
+    {
+      "id": "art_candidate_059_amber_horn_rhinoceros",
+      "name": "Amber-Horn Rhinoceros",
+      "silhouette": "heavy barrel-bodied quadruped with one strong nasal horn, thick folds, no tusks or trunk",
+      "path": "source_art/monsters/r10_candidates/masters_a/art_candidate_059_amber_horn_rhinoceros_master.png",
+      "sha256": "55329fe353b74c1822f38a48423c36afd478868599ca1a9c2d2427584a693c86",
+      "dimensions": [
+        614,
+        488
+      ],
+      "bytes": 540485,
+      "source_component_bbox": [
+        1138,
+        181,
+        1728,
+        645
+      ],
+      "source_component_area": 188372,
+      "source_crop_bbox": [
+        1126,
+        169,
+        1740,
+        657
+      ]
+    },
+    {
+      "id": "art_candidate_060_sky_crest_crowned_crane",
+      "name": "Sky-Crest Crowned Crane",
+      "silhouette": "tall slender wading bird with red crown fan, long legs and straight bill",
+      "path": "source_art/monsters/r10_candidates/masters_a/art_candidate_060_sky_crest_crowned_crane_master.png",
+      "sha256": "c2cd3b39f4d0b0187bd54b434906b10dc87bb1d03dbb50e3e493b0252b9fd350",
+      "dimensions": [
+        363,
+        638
+      ],
+      "bytes": 276856,
+      "source_component_bbox": [
+        1769,
+        34,
+        2108,
+        648
+      ],
+      "source_component_area": 77500,
+      "source_crop_bbox": [
+        1757,
+        22,
+        2120,
+        660
+      ]
+    }
+  ]
+}

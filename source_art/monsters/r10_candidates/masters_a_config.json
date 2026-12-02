@@ -1,0 +1,33 @@
+{
+  "schema": "tmb_monster_master_extraction_config_v1",
+  "generator": "OpenAI ImageGen",
+  "style_reference": "Premium Guofeng ink wash; Hac Giac Yeu Vien and Huyen Lan Xa primary references",
+  "gameplay_registry_changed": false,
+  "core_alpha": 64,
+  "alpha_floor": 8,
+  "edge_dilation": 4,
+  "crop_margin": 12,
+  "min_component_pixels": 10000,
+  "species": [
+    {
+      "id": "art_candidate_057_vermilion_sabretooth_tiger",
+      "name": "Vermilion Sabretooth Tiger",
+      "silhouette": "powerful low feline, broad shoulders, long striped torso and two long curved upper fangs"
+    },
+    {
+      "id": "art_candidate_058_moon_tail_flying_squirrel",
+      "name": "Moon-Tail Flying Squirrel",
+      "silhouette": "small gliding mammal with broad side membranes from wrist to ankle and long rudder tail"
+    },
+    {
+      "id": "art_candidate_059_amber_horn_rhinoceros",
+      "name": "Amber-Horn Rhinoceros",
+      "silhouette": "heavy barrel-bodied quadruped with one strong nasal horn, thick folds, no tusks or trunk"
+    },
+    {
+      "id": "art_candidate_060_sky_crest_crowned_crane",
+      "name": "Sky-Crest Crowned Crane",
+      "silhouette": "tall slender wading bird with red crown fan, long legs and straight bill"
+    }
+  ]
+}

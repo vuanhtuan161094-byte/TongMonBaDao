@@ -1,0 +1,252 @@
+{
+  "schema": "tmb_monster_art_candidate_library_v1",
+  "status": "art_only_candidate_unassigned",
+  "gameplay_registry_changed": false,
+  "spawnable": false,
+  "references": [
+    {
+      "path": "source_art/monsters/references/01_guofeng_character_reference.webp",
+      "sha256": "aafa63ad79f4729a543e2f78ec2bd6591ba5bbedc55c1973bae8920a16f96a41",
+      "use": "supporting_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/02_hac_giac_yeu_vien.webp",
+      "sha256": "4ca051afce7daa8191fdc81d8f9f65fb15270d806fc3fc045204c068afe2b1d0",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/03_huyen_lan_xa.webp",
+      "sha256": "a73314207d944ff79f0142b36702b99dde924325ce81fe11420d97ffca147b7d",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/04_bestiary_concept_sheet.webp",
+      "sha256": "7a0c7c5d1dd9a48b51cbc067bebdbfe7b0d589aa1af9aa14d87f6d5a957a57c4",
+      "use": "supporting_style_reference_only_not_species_copy",
+      "rights": "owner-provided; redistribution rights not established"
+    }
+  ],
+  "species": [
+    {
+      "id": "art_candidate_057_vermilion_sabretooth_tiger",
+      "name": "Vermilion Sabretooth Tiger",
+      "silhouette": "powerful low feline, broad shoulders, long striped torso and two long curved upper fangs",
+      "path": "source_art/monsters/r10_candidates/masters_a/art_candidate_057_vermilion_sabretooth_tiger_master.png",
+      "sha256": "0f44cb05abbfd4c29571c2dd993d68d5843a2fde0ab3f15e79c8a070fd9e6c10",
+      "dimensions": [
+        667,
+        590
+      ],
+      "bytes": 608997,
+      "source_component_bbox": [
+        16,
+        81,
+        659,
+        647
+      ],
+      "source_component_area": 196109,
+      "source_crop_bbox": [
+        4,
+        69,
+        671,
+        659
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_058_moon_tail_flying_squirrel",
+      "name": "Moon-Tail Flying Squirrel",
+      "silhouette": "small gliding mammal with broad side membranes from wrist to ankle and long rudder tail",
+      "path": "source_art/monsters/r10_candidates/masters_a/art_candidate_058_moon_tail_flying_squirrel_master.png",
+      "sha256": "4ef3d9d102a0c20f068280a467169b57183a94714915b50d98a60e194bface69",
+      "dimensions": [
+        430,
+        513
+      ],
+      "bytes": 298474,
+      "source_component_bbox": [
+        681,
+        185,
+        1087,
+        674
+      ],
+      "source_component_area": 96202,
+      "source_crop_bbox": [
+        669,
+        173,
+        1099,
+        686
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_059_amber_horn_rhinoceros",
+      "name": "Amber-Horn Rhinoceros",
+      "silhouette": "heavy barrel-bodied quadruped with one strong nasal horn, thick folds, no tusks or trunk",
+      "path": "source_art/monsters/r10_candidates/masters_a/art_candidate_059_amber_horn_rhinoceros_master.png",
+      "sha256": "55329fe353b74c1822f38a48423c36afd478868599ca1a9c2d2427584a693c86",
+      "dimensions": [
+        614,
+        488
+      ],
+      "bytes": 540485,
+      "source_component_bbox": [
+        1138,
+        181,
+        1728,
+        645
+      ],
+      "source_component_area": 188372,
+      "source_crop_bbox": [
+        1126,
+        169,
+        1740,
+        657
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_060_sky_crest_crowned_crane",
+      "name": "Sky-Crest Crowned Crane",
+      "silhouette": "tall slender wading bird with red crown fan, long legs and straight bill",
+      "path": "source_art/monsters/r10_candidates/masters_a/art_candidate_060_sky_crest_crowned_crane_master.png",
+      "sha256": "c2cd3b39f4d0b0187bd54b434906b10dc87bb1d03dbb50e3e493b0252b9fd350",
+      "dimensions": [
+        363,
+        638
+      ],
+      "bytes": 276856,
+      "source_component_bbox": [
+        1769,
+        34,
+        2108,
+        648
+      ],
+      "source_component_area": 77500,
+      "source_crop_bbox": [
+        1757,
+        22,
+        2120,
+        660
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_061_glasswing_flying_fish",
+      "name": "Glasswing Flying Fish",
+      "silhouette": "sleek fish with oversized paired winglike pectoral fins, narrow tail and clear fish anatomy",
+      "path": "source_art/monsters/r10_candidates/masters_b/art_candidate_061_glasswing_flying_fish_master.png",
+      "sha256": "8ddaa1c56108c904a74d54a7cd66a7c456c2d47079b67b015952e869c73e0d2d",
+      "dimensions": [
+        620,
+        518
+      ],
+      "bytes": 318902,
+      "source_component_bbox": [
+        22,
+        122,
+        618,
+        616
+      ],
+      "source_component_area": 103435,
+      "source_crop_bbox": [
+        10,
+        110,
+        630,
+        628
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_062_flint_ridge_echidna",
+      "name": "Flint-Ridge Echidna",
+      "silhouette": "low egg-shaped monotreme, long narrow snout, tiny feet and coarse backward-pointing quills",
+      "path": "source_art/monsters/r10_candidates/masters_b/art_candidate_062_flint_ridge_echidna_master.png",
+      "sha256": "9864b9f879a4323d518cca1099c7818c7c4d459d1dfa847a042a0b367c7954f1",
+      "dimensions": [
+        479,
+        363
+      ],
+      "bytes": 295292,
+      "source_component_bbox": [
+        604,
+        215,
+        1059,
+        554
+      ],
+      "source_component_area": 101817,
+      "source_crop_bbox": [
+        592,
+        203,
+        1071,
+        566
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_063_coral_bloom_sea_urchin",
+      "name": "Coral-Bloom Sea Urchin",
+      "silhouette": "small round marine body with evenly radiating short sculpted spines and delicate tube feet",
+      "path": "source_art/monsters/r10_candidates/masters_b/art_candidate_063_coral_bloom_sea_urchin_master.png",
+      "sha256": "c839d4af032097db731e2683349a643485d171cccebd8ac05e8c675382d9a8f6",
+      "dimensions": [
+        403,
+        400
+      ],
+      "bytes": 259250,
+      "source_component_bbox": [
+        1089,
+        187,
+        1468,
+        563
+      ],
+      "source_component_area": 82300,
+      "source_crop_bbox": [
+        1077,
+        175,
+        1480,
+        575
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_064_spade_beak_platypus",
+      "name": "Spade-Beak Platypus",
+      "silhouette": "low streamlined mammal with broad flat ducklike bill, webbed feet, dense coat and wide beaver tail",
+      "path": "source_art/monsters/r10_candidates/masters_b/art_candidate_064_spade_beak_platypus_master.png",
+      "sha256": "973e7a2f3ce7548416f73e5a38e260db03564c5f56ee7de31f0233aa0936ac23",
+      "dimensions": [
+        660,
+        395
+      ],
+      "bytes": 331160,
+      "source_component_bbox": [
+        1479,
+        216,
+        2115,
+        587
+      ],
+      "source_component_area": 118152,
+      "source_crop_bbox": [
+        1467,
+        204,
+        2127,
+        599
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    }
+  ],
+  "contact_sheet": "source_art/monsters/r10_candidates/master_contact.png",
+  "contact_sheet_sha256": "ff5adfa6c7e09766beed0068b3a784e644e49b60d6303a4f1af11e1e1965161c"
+}

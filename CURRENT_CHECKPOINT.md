@@ -4,12 +4,12 @@
 - Read-only Thần Thông Chí in existing Tàng Kinh Các; Studio briefs carry lore. No combat/save/codex authority change. CI and UI visual acceptance pending at commit. Next: verify exact SHA, refine lore prose and PF01 native art.
 # CURRENT CHECKPOINT — active PR #72 production session — 2026-11-30
 
-## ACTIVE CHECKPOINT — Monster Art R9 candidate batch — 2026-12-02
+## ACTIVE CHECKPOINT — Monster Art R10 candidate batch — 2026-12-02
 
-- R9 has eight distinct RGBA masters under `source_art/monsters/r9_candidates/`: Iron-Tusk Elephant, Vermilion Glasswing Butterfly, Moon-Bill Ibis, Root-Crown Treant, Ashen-Maned Hyena, Sunscale Sea Lion, Pearl-Fan Lionfish and Siltback Capybara. Manifests, configs, both accepted source sheets, contact, prompt summary and hashes are included.
-- Extraction/hash/in-canvas alpha QA **TECH_PASS** 8/8; contact reviewed. The first A sheet had an opaque cloudy background (2.87% transparent) and is retained as rejected source. Only A was rerendered; the accepted sheet has 57.70% transparent pixels. No other asset was rerendered. All R9 masters remain unassigned art candidates; no gameplay/runtime changes.
-- R1/R2 cover seven current catalogue species on the shared renderer; R3–R9 add 56 candidates (63 master designs total). R3 animation remains rejected until corrected source-grid/action separation. Real Godot viewport capture remains unavailable in this headless dummy-renderer environment.
-- Continue with further 8–12-master batches; preserve accepted source/cache, keep concepts outside gameplay until approved mapping, and do not claim runtime/video QA for unassigned art.
+- R10 adds eight RGBA masters under `source_art/monsters/r10_candidates/`: Vermilion Sabretooth Tiger, Moon-Tail Flying Squirrel, Amber-Horn Rhinoceros, Sky-Crest Crowned Crane, Glasswing Flying Fish, Flint-Ridge Echidna, Coral-Bloom Sea Urchin and Spade-Beak Platypus. Source, configs, manifests, contact sheet, prompt summary and hashes are retained.
+- Extraction/hash/alpha bounds **TECH_PASS** 8/8; contact sheet reviewed. All are art-only/unassigned/not spawnable; no gameplay/runtime changes.
+- R1/R2 cover seven current catalogue species on the shared renderer; R3–R10 add 64 candidates (71 master designs total). R3 animation remains rejected until its source grid/action separation is repaired. Native Godot viewport/video capture remains unavailable in this dummy-renderer environment.
+- Continue with 8–12 original master designs; retain approved source/cache, and keep candidates outside gameplay pending approved mappings.
 
 ## ACTIVE CHECKPOINT — Monster Art R3 candidate library — 2026-12-02
 
