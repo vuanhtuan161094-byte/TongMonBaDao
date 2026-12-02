@@ -905,29 +905,36 @@ func _pve_meadow_scenery() -> Array[Dictionary]:
                     result.append({"id":str(PVE_BAMBOO_ASSETS[(roll+1)%PVE_BAMBOO_ASSETS.size()]),"cell":companion,"height":height*0.62,"scale":1.0})
     return result
 
-# Subtle windborne leaves in world space. No gameplay clock, collisions or
-# weather modifiers; deterministic seed by world cell, capped by visible chunks.
-# Scattered weathered flagstones; ground-only art, never collision or target areas.
-# Stable world-cell placement; no frame randomization and no screen-space overlay.
+# Weathering belongs to the ground material, not to raised props or collision.
+# World-cell seeded, jittered strata: stable during camera movement and across chunks.
 func _draw_pve_stone_details() -> void:
     for chunk_id in active_chunks:
         var origin: Vector2i = chunk_id*CHUNK
-        for dy in range(1,CHUNK,4):
-            for dx in range(1,CHUNK,4):
+        for dy in range(0,CHUNK,4):
+            for dx in range(0,CHUNK,4):
                 var cell := origin+Vector2i(dx,dy)
-                if cell.x >= GRID.x or cell.y >= GRID.y:
+                var seed := posmod(cell.x*7919+cell.y*104729+cell.x*cell.y*1543,65521)
+                var roll := posmod(seed*seed+seed*3137+19,65521)
+                if roll%100 >= 64:
                     continue
-                var roll := posmod(cell.x*7919+cell.y*104729+cell.x*cell.y*31,997)
-                if roll%100 >= 43:
+                # Wide irregular offsets break the repeated diagonal rows.
+                var jitter := Vector2(0.45+float(seed%101)/100.0*3.10,0.45+float(roll%103)/102.0*3.10)
+                var sample := Vector2(cell)+jitter
+                if sample.x >= GRID.x or sample.y >= GRID.y:
                     continue
-                var jitter := Vector2(float(roll%13-6),float(int(roll/13)%9-4))*0.12
-                var at := project(Vector2(cell)+jitter)
+                var at := project(sample)
                 if not _visible_world(at):
                     continue
-                var variant := posmod(int(roll/100),3)
-                var extent := Vector2(116.0,60.0)*(0.78+float(roll%23)/60.0)
+                var variant := posmod(int(seed/101)+int(roll/103),6)
+                var scale_factor := 0.68+float(posmod(seed+roll,73))/100.0
+                var extent := Vector2(104.0,52.0)*scale_factor
+                var alpha := 0.42+float(posmod(seed,19))/100.0
+                # Fine cracks and mineral/moss traces dominate; broad patches stay subdued.
+                if variant >= 3:
+                    extent *= 0.82
+                    alpha *= 0.86
                 var region := Rect2(float(variant)*160.0,0,160,80)
-                draw_texture_rect_region(PVE_STONE_DETAILS,Rect2(at-extent*0.5,extent),region,Color(1,1,1,0.72))
+                draw_texture_rect_region(PVE_STONE_DETAILS,Rect2(at-extent*0.5,extent),region,Color(1,1,1,alpha))
 
 func _draw_pve_ground_atmosphere() -> void:
     if not is_pve_open_field() or pve_ambient_mask == null or camera == null:
