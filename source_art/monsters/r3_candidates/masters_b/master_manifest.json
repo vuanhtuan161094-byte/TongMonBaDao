@@ -1,0 +1,127 @@
+{
+  "schema": "tmb_monster_master_extraction_v1",
+  "status": "art_candidate_unassigned_with_one_silhouette_replacement",
+  "source_sheet": "source_art/monsters/r3_candidates/monster_masters_r3b.png",
+  "source_sheet_sha256": "68f5c56dd81da7145f72609fe852bd0ad9bbe81b5864657bb5ac608a204c3f97",
+  "config_sha256": "89fa6f1b4e9ca545fc97d386cd09eaa08903c9804e36bead469362fa97fa3966",
+  "extractor": "tools/monster-art/extract_master_sheet.py",
+  "core_alpha": 64,
+  "edge_dilation": 4,
+  "alpha_floor": 8,
+  "reference_rights": "owner-provided references; redistribution rights not established",
+  "gameplay_registry_changed": false,
+  "species": [
+    {
+      "id": "art_candidate_005_reed_coil_serpent",
+      "name": "Reed-Coil Serpent",
+      "silhouette": "long sinuous aquatic serpent with whiskers and dorsal frills",
+      "path": "source_art/monsters/r3_candidates/masters_b/art_candidate_005_reed_coil_serpent_master.png",
+      "sha256": "194a98e09a8b457b33cdc820420f34b71a0be797375aa415e4aa907a0203a750",
+      "dimensions": [
+        564,
+        534
+      ],
+      "bytes": 435086,
+      "source_component_bbox": [
+        23,
+        107,
+        563,
+        617
+      ],
+      "source_component_area": 141357,
+      "source_crop_bbox": [
+        11,
+        95,
+        575,
+        629
+      ]
+    },
+    {
+      "id": "art_candidate_006_bronze_bell_toad",
+      "name": "Bronze-Bell Toad",
+      "silhouette": "very squat round amphibian with short limbs and broad throat pouch",
+      "path": "source_art/monsters/r3_candidates/masters_b/art_candidate_006_bronze_bell_toad_master.png",
+      "sha256": "ebc8f3777e999114b1e55447f7803eb07dedcc7bcc2f794ccc8190dacfc013fe",
+      "dimensions": [
+        504,
+        472
+      ],
+      "bytes": 384021,
+      "source_component_bbox": [
+        597,
+        156,
+        1077,
+        604
+      ],
+      "source_component_area": 142696,
+      "source_crop_bbox": [
+        585,
+        144,
+        1089,
+        616
+      ]
+    },
+    {
+      "id": "art_candidate_007_ash_cinder_ape",
+      "name": "Ash-Cinder Ape",
+      "silhouette": "compact bipedal long-armed primate with charcoal mantle",
+      "path": "source_art/monsters/r3_candidates/rejected/art_candidate_007_ash_cinder_ape_rejected.png",
+      "sha256": "443a18e67511a00342a1291402d05a856a00d243dfb5d7ed16bcfa8ff9745973",
+      "dimensions": [
+        476,
+        518
+      ],
+      "bytes": 377781,
+      "source_component_bbox": [
+        1122,
+        120,
+        1574,
+        614
+      ],
+      "source_component_area": 133407,
+      "source_crop_bbox": [
+        1110,
+        108,
+        1586,
+        626
+      ],
+      "asset_state": "rejected_similar_body_plan_to_primary_ape_reference",
+      "rejection_reason": "silhouette too close to Hac Giac Yeu Vien; retained only as reviewed intermediate"
+    },
+    {
+      "id": "art_candidate_008_ink_bark_turtle",
+      "name": "Ink-Bark Turtle",
+      "silhouette": "low sturdy turtle with a broad bark-and-leaf shell",
+      "path": "source_art/monsters/r3_candidates/masters_b/art_candidate_008_ink_bark_turtle_master.png",
+      "sha256": "e29563d89d436cfb558f6507ff53b946178e698fb3f2e40b40247d3c06a8e62e",
+      "dimensions": [
+        570,
+        504
+      ],
+      "bytes": 439970,
+      "source_component_bbox": [
+        1604,
+        119,
+        2150,
+        599
+      ],
+      "source_component_area": 158560,
+      "source_crop_bbox": [
+        1592,
+        107,
+        2162,
+        611
+      ]
+    }
+  ],
+  "supplemental_replacement_source_sha256": "7e50971350dc52a7cba4312cd528ab1cc3910df8c3972c44565dda2c2901f0be",
+  "supplemental_replacement": {
+    "id": "art_candidate_007_cinder_leaf_mantis",
+    "name": "Cinder-Leaf Mantis",
+    "path": "source_art/monsters/r3_candidates/masters_b/art_candidate_007_cinder_leaf_mantis_master.png",
+    "sha256": "d65aee532255f3d61b1a9edde9d6bf50472b199784fd7b2914d75ac1b8591cfd",
+    "source": "source_art/monsters/r3_candidates/cinder_leaf_mantis_raw.png",
+    "replaces": "art_candidate_007_ash_cinder_ape",
+    "status": "candidate_art_only"
+  }
+}

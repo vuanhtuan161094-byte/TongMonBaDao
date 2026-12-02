@@ -1,0 +1,115 @@
+{
+  "schema": "tmb_monster_master_extraction_v1",
+  "status": "art_candidate_unassigned",
+  "source_sheet": "source_art/monsters/r3_candidates/monster_masters_r3a.png",
+  "source_sheet_sha256": "8b6a06e4f8a4efc83c1d77d31897348222c5cff3148929184dc98a2ebe09e313",
+  "config_sha256": "0ac8e85281fc736c8a04e49bcba581dd15f66579d9832f57cd1fa162032249f8",
+  "extractor": "tools/monster-art/extract_master_sheet.py",
+  "core_alpha": 64,
+  "edge_dilation": 4,
+  "alpha_floor": 8,
+  "reference_rights": "owner-provided references; redistribution rights not established",
+  "gameplay_registry_changed": false,
+  "species": [
+    {
+      "id": "art_candidate_001_jade_shell_boar",
+      "name": "Jade-Shell Boar",
+      "silhouette": "low broad tusked quadruped with layered carapace",
+      "path": "source_art/monsters/r3_candidates/masters_a/art_candidate_001_jade_shell_boar_master.png",
+      "sha256": "31b3a01842d19353c34995c1a6ef3ecad5ad92aef7a1deb81962a6244e4e54ff",
+      "dimensions": [
+        559,
+        465
+      ],
+      "bytes": 415448,
+      "source_component_bbox": [
+        13,
+        187,
+        548,
+        628
+      ],
+      "source_component_area": 143329,
+      "source_crop_bbox": [
+        1,
+        175,
+        560,
+        640
+      ]
+    },
+    {
+      "id": "art_candidate_002_iron_talon_crane",
+      "name": "Iron-Talon Crane",
+      "silhouette": "tall long-legged bird with swept crest and feathered mantle",
+      "path": "source_art/monsters/r3_candidates/masters_a/art_candidate_002_iron_talon_crane_master.png",
+      "sha256": "740b503cfcf062a1b7a95a9f667e389d3209d4996fce5553b80c57c5f1126bf5",
+      "dimensions": [
+        428,
+        679
+      ],
+      "bytes": 313874,
+      "source_component_bbox": [
+        628,
+        16,
+        1032,
+        671
+      ],
+      "source_component_area": 99230,
+      "source_crop_bbox": [
+        616,
+        4,
+        1044,
+        683
+      ]
+    },
+    {
+      "id": "art_candidate_003_ember_horn_stag",
+      "name": "Ember-Horn Stag",
+      "silhouette": "elegant four-legged deer with branching antlers and long mane",
+      "path": "source_art/monsters/r3_candidates/masters_a/art_candidate_003_ember_horn_stag_master.png",
+      "sha256": "5e10e6a8b74c53bbddc6a14ae5047a08edfdc457669104f0f2e0b5f20cfcab91",
+      "dimensions": [
+        481,
+        652
+      ],
+      "bytes": 356607,
+      "source_component_bbox": [
+        1126,
+        16,
+        1583,
+        644
+      ],
+      "source_component_area": 116441,
+      "source_crop_bbox": [
+        1114,
+        4,
+        1595,
+        656
+      ]
+    },
+    {
+      "id": "art_candidate_004_frost_veil_moth",
+      "name": "Frost-Veil Moth",
+      "silhouette": "small hovering body with wide patterned moth wings",
+      "path": "source_art/monsters/r3_candidates/masters_a/art_candidate_004_frost_veil_moth_master.png",
+      "sha256": "cf639decf521ed53819ac543d73df3c15f2d03637d62e2d00fa13defce873733",
+      "dimensions": [
+        522,
+        476
+      ],
+      "bytes": 321415,
+      "source_component_bbox": [
+        1662,
+        163,
+        2160,
+        615
+      ],
+      "source_component_area": 118031,
+      "source_crop_bbox": [
+        1650,
+        151,
+        2172,
+        627
+      ]
+    }
+  ]
+}

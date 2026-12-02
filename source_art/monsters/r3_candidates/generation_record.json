@@ -1,0 +1,202 @@
+{
+  "schema": "tmb_monster_art_generation_record_v1",
+  "project": "TongMonBaDao",
+  "pr": 72,
+  "branch": "integration/pve-p0-playable-ui-20261103",
+  "base_head": "d43e164f",
+  "recorded_date_utc": "2026-12-02",
+  "generator": {
+    "tool": "OpenAI ImageGen",
+    "model_version": "not provided",
+    "reported_cost": null,
+    "calls": 6,
+    "prompt_log": "generation_prompts.md",
+    "prompt_log_verbatim": false,
+    "note": "Prompt entries are summaries, not verbatim tool payloads."
+  },
+  "reference_inputs": [
+    {
+      "path": "source_art/monsters/references/01_guofeng_character_reference.webp",
+      "sha256": "aafa63ad79f4729a543e2f78ec2bd6591ba5bbedc55c1973bae8920a16f96a41",
+      "use": "supporting_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/02_hac_giac_yeu_vien.webp",
+      "sha256": "4ca051afce7daa8191fdc81d8f9f65fb15270d806fc3fc045204c068afe2b1d0",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/03_huyen_lan_xa.webp",
+      "sha256": "a73314207d944ff79f0142b36702b99dde924325ce81fe11420d97ffca147b7d",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/04_bestiary_concept_sheet.webp",
+      "sha256": "7a0c7c5d1dd9a48b51cbc067bebdbfe7b0d589aa1af9aa14d87f6d5a957a57c4",
+      "use": "supporting_style_reference_only_not_species_copy",
+      "rights": "owner-provided; redistribution rights not established"
+    }
+  ],
+  "generation_events": [
+    {
+      "call": 1,
+      "purpose": "four distinct art-only masters: boar, crane, stag, moth",
+      "output": "source_art/monsters/r3_candidates/monster_masters_r3a.png",
+      "sha256": "8b6a06e4f8a4efc83c1d77d31897348222c5cff3148929184dc98a2ebe09e313",
+      "status": "retained_source"
+    },
+    {
+      "call": 2,
+      "purpose": "four distinct art-only masters: serpent, toad, ape, turtle",
+      "output": "source_art/monsters/r3_candidates/monster_masters_r3b.png",
+      "sha256": "68f5c56dd81da7145f72609fe852bd0ad9bbe81b5864657bb5ac608a204c3f97",
+      "status": "retained_source; ape component rejected after silhouette review"
+    },
+    {
+      "call": 3,
+      "purpose": "replacement standalone Cinder-Leaf Mantis, replacing ape-like candidate",
+      "output": "source_art/monsters/r3_candidates/cinder_leaf_mantis_raw.png",
+      "sha256": "7e50971350dc52a7cba4312cd528ab1cc3910df8c3972c44565dda2c2901f0be",
+      "status": "retained_alpha_master_source"
+    },
+    {
+      "call": 4,
+      "purpose": "alpha-preserving edit attempt on mantis",
+      "output_sha256": "73c4907c9d1afa1ae5494b2472aae1a7bb66570cdfec324888a97e542ea00c83",
+      "status": "superseded; original output already had clean transparency"
+    },
+    {
+      "call": 5,
+      "purpose": "four-species R3a action sheet",
+      "output": "source_art/monsters/r3_candidates/animation_r3a.png",
+      "sha256": "26ac72fa9f22920ac42c222cf5516b32748eaea58b19935c525425a6a1090ddb",
+      "status": "preserved_source_visual_review_rejected"
+    },
+    {
+      "call": 6,
+      "purpose": "four-species R3b action sheet",
+      "output": "source_art/monsters/r3_candidates/animation_r3b.png",
+      "sha256": "b6f86f08dd2bc3e8ca608336cea2e3835f25dcb5c9d854d4ff5729ecbeecf1f4",
+      "status": "preserved_source_visual_review_rejected"
+    }
+  ],
+  "retained_and_derived_outputs": [
+    {
+      "path": "source_art/monsters/r3_candidates/monster_masters_r3a.png",
+      "sha256": "8b6a06e4f8a4efc83c1d77d31897348222c5cff3148929184dc98a2ebe09e313",
+      "bytes": 1718566,
+      "dimensions": [
+        2172,
+        724
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "source_art/monsters/r3_candidates/monster_masters_r3b.png",
+      "sha256": "68f5c56dd81da7145f72609fe852bd0ad9bbe81b5864657bb5ac608a204c3f97",
+      "bytes": 1952678,
+      "dimensions": [
+        2172,
+        724
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "source_art/monsters/r3_candidates/cinder_leaf_mantis_raw.png",
+      "sha256": "7e50971350dc52a7cba4312cd528ab1cc3910df8c3972c44565dda2c2901f0be",
+      "bytes": 2100753,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "source_art/monsters/r3_candidates/animation_r3a.png",
+      "sha256": "26ac72fa9f22920ac42c222cf5516b32748eaea58b19935c525425a6a1090ddb",
+      "bytes": 3068940,
+      "dimensions": [
+        1586,
+        992
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "source_art/monsters/r3_candidates/animation_r3b.png",
+      "sha256": "b6f86f08dd2bc3e8ca608336cea2e3835f25dcb5c9d854d4ff5729ecbeecf1f4",
+      "bytes": 3578812,
+      "dimensions": [
+        1586,
+        992
+      ],
+      "mode": "RGBA"
+    },
+    {
+      "path": "source_art/monsters/r3_candidates/master_contact.png",
+      "sha256": "c4f903f741173127d9ab4a30842969a5c0a5a237d30fd048e373e7c9e5187cda",
+      "bytes": 1000069,
+      "dimensions": [
+        1480,
+        830
+      ],
+      "mode": "RGB"
+    },
+    {
+      "path": "source_art/monsters/r3_candidates/animation_sheet_r3.png",
+      "sha256": "bfc5a6e5a8389bcc7799da2dcac257cea5d12930508257275d3085538df4643d",
+      "bytes": 5461794,
+      "dimensions": [
+        3172,
+        992
+      ],
+      "mode": "RGBA",
+      "status": "retained_source_sheet_not_integrated"
+    },
+    {
+      "path": "source_art/monsters/r3_candidates/animation_contact_rejected.png",
+      "sha256": "0e039f2adcaeeaa511d3bfefe2014c457fc779a7a460d33607df7cba96b47663",
+      "bytes": 2282483,
+      "dimensions": [
+        3420,
+        1336
+      ],
+      "mode": "RGB",
+      "status": "visual_qa_failure_evidence"
+    }
+  ],
+  "master_extraction": "tools/monster-art/extract_master_sheet.py; RGBA connected-component split and alpha cleanup; 8 distinct masters, master_contact.png reviewed at contact size",
+  "animation_qa": {
+    "schema": "tmb_monster_animation_source_qa_v1",
+    "status": "animation_sheet_visual_rejected_not_integrated",
+    "source_sheets": [
+      {
+        "path": "source_art/monsters/r3_candidates/animation_r3a.png",
+        "sha256": "26ac72fa9f22920ac42c222cf5516b32748eaea58b19935c525425a6a1090ddb"
+      },
+      {
+        "path": "source_art/monsters/r3_candidates/animation_r3b.png",
+        "sha256": "b6f86f08dd2bc3e8ca608336cea2e3835f25dcb5c9d854d4ff5729ecbeecf1f4"
+      }
+    ],
+    "extraction_cache_key": "5727ffb6d63cc428db7ae93ff5023b6e4f5c55e2c573b14b69a9723c153721af",
+    "structural_extraction": "240 source cels, two authored directions, five action rows, normal budget 30 each",
+    "visual_self_review": "FAIL",
+    "reason": "Contact review shows sprites crossing the 100px source-cell boundaries and several action rows do not read clearly at 1x. Raw source sheets are preserved, but extracted cels and atlas are excluded from candidate/runtime assets.",
+    "next_action": "Regenerate animation for this art-only library only after adjusting source-cell spacing/layout; current live catalogue animation remains the R1/R2 TECH_PASS atlas.",
+    "rejected_contact_sheet": {
+      "path": "source_art/monsters/r3_candidates/animation_contact_rejected.png",
+      "sha256": "0e039f2adcaeeaa511d3bfefe2014c457fc779a7a460d33607df7cba96b47663"
+    }
+  },
+  "candidate_library": "source_art/monsters/r3_candidates/candidate_master_library.json",
+  "asset_state": "art_candidate_unassigned",
+  "owner_approval": "pending",
+  "source_rights": "Generated art candidates; reference redistribution rights remain unknown.",
+  "gameplay_registry_changed": false,
+  "spawn_or_behavior_changed": false,
+  "combat_save_economy_changed": false,
+  "runtime_integration": "none for these unassigned concepts; the seven existing catalogue monsters remain on the R1/R2 shared renderer."
+}

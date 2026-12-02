@@ -1,0 +1,148 @@
+{
+  "schema": "tmb_monster_art_candidate_library_v1",
+  "status": "art_only_candidate_unassigned",
+  "gameplay_registry_changed": false,
+  "spawnable": false,
+  "references": [
+    {
+      "path": "source_art/monsters/references/01_guofeng_character_reference.webp",
+      "sha256": "aafa63ad79f4729a543e2f78ec2bd6591ba5bbedc55c1973bae8920a16f96a41",
+      "use": "supporting_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/02_hac_giac_yeu_vien.webp",
+      "sha256": "4ca051afce7daa8191fdc81d8f9f65fb15270d806fc3fc045204c068afe2b1d0",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/03_huyen_lan_xa.webp",
+      "sha256": "a73314207d944ff79f0142b36702b99dde924325ce81fe11420d97ffca147b7d",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/04_bestiary_concept_sheet.webp",
+      "sha256": "7a0c7c5d1dd9a48b51cbc067bebdbfe7b0d589aa1af9aa14d87f6d5a957a57c4",
+      "use": "supporting_style_reference_only_not_species_copy",
+      "rights": "owner-provided; redistribution rights not established"
+    }
+  ],
+  "species": [
+    {
+      "id": "art_candidate_001_jade_shell_boar",
+      "name": "Jade-Shell Boar",
+      "silhouette": "low broad tusked quadruped with layered carapace",
+      "master_path": "source_art/monsters/r3_candidates/masters_a/art_candidate_001_jade_shell_boar_master.png",
+      "master_sha256": "31b3a01842d19353c34995c1a6ef3ecad5ad92aef7a1deb81962a6244e4e54ff",
+      "bytes": 415448,
+      "dimensions": [
+        559,
+        465
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_002_iron_talon_crane",
+      "name": "Iron-Talon Crane",
+      "silhouette": "tall long-legged bird with swept crest and feathered mantle",
+      "master_path": "source_art/monsters/r3_candidates/masters_a/art_candidate_002_iron_talon_crane_master.png",
+      "master_sha256": "740b503cfcf062a1b7a95a9f667e389d3209d4996fce5553b80c57c5f1126bf5",
+      "bytes": 313874,
+      "dimensions": [
+        428,
+        679
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_003_ember_horn_stag",
+      "name": "Ember-Horn Stag",
+      "silhouette": "elegant four-legged deer with branching antlers and long mane",
+      "master_path": "source_art/monsters/r3_candidates/masters_a/art_candidate_003_ember_horn_stag_master.png",
+      "master_sha256": "5e10e6a8b74c53bbddc6a14ae5047a08edfdc457669104f0f2e0b5f20cfcab91",
+      "bytes": 356607,
+      "dimensions": [
+        481,
+        652
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_004_frost_veil_moth",
+      "name": "Frost-Veil Moth",
+      "silhouette": "small hovering body with wide patterned moth wings",
+      "master_path": "source_art/monsters/r3_candidates/masters_a/art_candidate_004_frost_veil_moth_master.png",
+      "master_sha256": "cf639decf521ed53819ac543d73df3c15f2d03637d62e2d00fa13defce873733",
+      "bytes": 321415,
+      "dimensions": [
+        522,
+        476
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_005_reed_coil_serpent",
+      "name": "Reed-Coil Serpent",
+      "silhouette": "long sinuous aquatic serpent with whiskers and dorsal frills",
+      "master_path": "source_art/monsters/r3_candidates/masters_b/art_candidate_005_reed_coil_serpent_master.png",
+      "master_sha256": "194a98e09a8b457b33cdc820420f34b71a0be797375aa415e4aa907a0203a750",
+      "bytes": 435086,
+      "dimensions": [
+        564,
+        534
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_006_bronze_bell_toad",
+      "name": "Bronze-Bell Toad",
+      "silhouette": "very squat round amphibian with short limbs and broad throat pouch",
+      "master_path": "source_art/monsters/r3_candidates/masters_b/art_candidate_006_bronze_bell_toad_master.png",
+      "master_sha256": "ebc8f3777e999114b1e55447f7803eb07dedcc7bcc2f794ccc8190dacfc013fe",
+      "bytes": 384021,
+      "dimensions": [
+        504,
+        472
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_007_cinder_leaf_mantis",
+      "name": "Cinder-Leaf Mantis",
+      "silhouette": "tall slender insect with six jointed legs, antennae, leaf wings and folded forelimbs",
+      "master_path": "source_art/monsters/r3_candidates/masters_b/art_candidate_007_cinder_leaf_mantis_master.png",
+      "master_sha256": "d65aee532255f3d61b1a9edde9d6bf50472b199784fd7b2914d75ac1b8591cfd",
+      "bytes": 1087866,
+      "dimensions": [
+        1164,
+        1014
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_008_ink_bark_turtle",
+      "name": "Ink-Bark Turtle",
+      "silhouette": "low sturdy turtle with a broad bark-and-leaf shell",
+      "master_path": "source_art/monsters/r3_candidates/masters_b/art_candidate_008_ink_bark_turtle_master.png",
+      "master_sha256": "e29563d89d436cfb558f6507ff53b946178e698fb3f2e40b40247d3c06a8e62e",
+      "bytes": 439970,
+      "dimensions": [
+        570,
+        504
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    }
+  ],
+  "contact_sheet": "source_art/monsters/r3_candidates/master_contact.png",
+  "contact_sheet_sha256": "c4f903f741173127d9ab4a30842969a5c0a5a237d30fd048e373e7c9e5187cda"
+}

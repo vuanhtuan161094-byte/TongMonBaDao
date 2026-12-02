@@ -1,0 +1,33 @@
+{
+  "schema": "tmb_monster_master_extraction_config_v1",
+  "generator": "OpenAI ImageGen",
+  "style_reference": "Premium Guofeng ink wash; Hac Giac Yeu Vien and Huyen Lan Xa are primary style refs",
+  "gameplay_registry_changed": false,
+  "core_alpha": 64,
+  "alpha_floor": 8,
+  "edge_dilation": 4,
+  "crop_margin": 12,
+  "min_component_pixels": 10000,
+  "species": [
+    {
+      "id": "art_candidate_005_reed_coil_serpent",
+      "name": "Reed-Coil Serpent",
+      "silhouette": "long sinuous aquatic serpent with whiskers and dorsal frills"
+    },
+    {
+      "id": "art_candidate_006_bronze_bell_toad",
+      "name": "Bronze-Bell Toad",
+      "silhouette": "very squat round amphibian with short limbs and broad throat pouch"
+    },
+    {
+      "id": "art_candidate_007_ash_cinder_ape",
+      "name": "Ash-Cinder Ape",
+      "silhouette": "compact bipedal long-armed primate with charcoal mantle"
+    },
+    {
+      "id": "art_candidate_008_ink_bark_turtle",
+      "name": "Ink-Bark Turtle",
+      "silhouette": "low sturdy turtle with a broad bark-and-leaf shell"
+    }
+  ]
+}

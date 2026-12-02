@@ -1,0 +1,23 @@
+{
+  "schema": "tmb_monster_animation_source_qa_v1",
+  "status": "animation_sheet_visual_rejected_not_integrated",
+  "source_sheets": [
+    {
+      "path": "source_art/monsters/r3_candidates/animation_r3a.png",
+      "sha256": "26ac72fa9f22920ac42c222cf5516b32748eaea58b19935c525425a6a1090ddb"
+    },
+    {
+      "path": "source_art/monsters/r3_candidates/animation_r3b.png",
+      "sha256": "b6f86f08dd2bc3e8ca608336cea2e3835f25dcb5c9d854d4ff5729ecbeecf1f4"
+    }
+  ],
+  "extraction_cache_key": "5727ffb6d63cc428db7ae93ff5023b6e4f5c55e2c573b14b69a9723c153721af",
+  "structural_extraction": "240 source cels, two authored directions, five action rows, normal budget 30 each",
+  "visual_self_review": "FAIL",
+  "reason": "Contact review shows sprites crossing the 100px source-cell boundaries and several action rows do not read clearly at 1x. Raw source sheets are preserved, but extracted cels and atlas are excluded from candidate/runtime assets.",
+  "next_action": "Regenerate animation for this art-only library only after adjusting source-cell spacing/layout; current live catalogue animation remains the R1/R2 TECH_PASS atlas.",
+  "rejected_contact_sheet": {
+    "path": "source_art/monsters/r3_candidates/animation_contact_rejected.png",
+    "sha256": "0e039f2adcaeeaa511d3bfefe2014c457fc779a7a460d33607df7cba96b47663"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "tmb_monster_master_extraction_config_v1",
+  "generator": "OpenAI ImageGen",
+  "style_reference": "Premium Guofeng ink wash; Hac Giac Yeu Vien and Huyen Lan Xa are primary style refs",
+  "gameplay_registry_changed": false,
+  "core_alpha": 64,
+  "alpha_floor": 8,
+  "edge_dilation": 4,
+  "crop_margin": 12,
+  "min_component_pixels": 10000,
+  "species": [
+    {"id":"art_candidate_001_jade_shell_boar","name":"Jade-Shell Boar","silhouette":"low broad tusked quadruped with layered carapace"},
+    {"id":"art_candidate_002_iron_talon_crane","name":"Iron-Talon Crane","silhouette":"tall long-legged bird with swept crest and feathered mantle"},
+    {"id":"art_candidate_003_ember_horn_stag","name":"Ember-Horn Stag","silhouette":"elegant four-legged deer with branching antlers and long mane"},
+    {"id":"art_candidate_004_frost_veil_moth","name":"Frost-Veil Moth","silhouette":"small hovering body with wide patterned moth wings"}
+  ]
+}

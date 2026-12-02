@@ -1,0 +1,315 @@
+{
+  "schema": "tmb_monster_art_batch_config_v1",
+  "generator": "OpenAI ImageGen",
+  "generator_model_version": "not_provided",
+  "generation_record": "source_art/monsters/r3_candidates/generation_record.json",
+  "source_rights": "generated appearance-only candidates; owner-provided reference redistribution rights unknown",
+  "gameplay_registry_changed": false,
+  "tier_is_art_budget_only": true,
+  "max_frames_by_tier": {
+    "normal": 30,
+    "elite": 46,
+    "boss": 58
+  },
+  "grid": {
+    "columns": 32,
+    "rows": 10,
+    "frames_per_species_row": 4,
+    "cell_size": [
+      100,
+      100
+    ],
+    "content_max_size": [
+      90,
+      90
+    ],
+    "foot_pivot": [
+      50,
+      98
+    ],
+    "alpha_floor": 8,
+    "core_alpha": 64,
+    "edge_dilation": 4
+  },
+  "species": [
+    {
+      "id": "art_candidate_001_jade_shell_boar",
+      "name": "Jade-Shell Boar",
+      "silhouette": "low broad tusked quadruped with layered carapace",
+      "tier": "normal",
+      "element": "unassigned_art_candidate",
+      "display_scale": 0.5,
+      "cast_reuse_action": "idle",
+      "integration_status": "art_only_unassigned_not_spawnable",
+      "existing_route": "none",
+      "master_path": "source_art/monsters/r3_candidates/masters_a/art_candidate_001_jade_shell_boar_master.png",
+      "asset_state": "candidate"
+    },
+    {
+      "id": "art_candidate_002_iron_talon_crane",
+      "name": "Iron-Talon Crane",
+      "silhouette": "tall long-legged bird with swept crest and feathered mantle",
+      "tier": "normal",
+      "element": "unassigned_art_candidate",
+      "display_scale": 0.5,
+      "cast_reuse_action": "idle",
+      "integration_status": "art_only_unassigned_not_spawnable",
+      "existing_route": "none",
+      "master_path": "source_art/monsters/r3_candidates/masters_a/art_candidate_002_iron_talon_crane_master.png",
+      "asset_state": "candidate"
+    },
+    {
+      "id": "art_candidate_003_ember_horn_stag",
+      "name": "Ember-Horn Stag",
+      "silhouette": "elegant four-legged deer with branching antlers and long mane",
+      "tier": "normal",
+      "element": "unassigned_art_candidate",
+      "display_scale": 0.5,
+      "cast_reuse_action": "idle",
+      "integration_status": "art_only_unassigned_not_spawnable",
+      "existing_route": "none",
+      "master_path": "source_art/monsters/r3_candidates/masters_a/art_candidate_003_ember_horn_stag_master.png",
+      "asset_state": "candidate"
+    },
+    {
+      "id": "art_candidate_004_frost_veil_moth",
+      "name": "Frost-Veil Moth",
+      "silhouette": "small hovering body with wide patterned moth wings",
+      "tier": "normal",
+      "element": "unassigned_art_candidate",
+      "display_scale": 0.5,
+      "cast_reuse_action": "idle",
+      "integration_status": "art_only_unassigned_not_spawnable",
+      "existing_route": "none",
+      "master_path": "source_art/monsters/r3_candidates/masters_a/art_candidate_004_frost_veil_moth_master.png",
+      "asset_state": "candidate"
+    },
+    {
+      "id": "art_candidate_005_reed_coil_serpent",
+      "name": "Reed-Coil Serpent",
+      "silhouette": "long sinuous aquatic serpent with whiskers and dorsal frills",
+      "tier": "normal",
+      "element": "unassigned_art_candidate",
+      "display_scale": 0.5,
+      "cast_reuse_action": "idle",
+      "integration_status": "art_only_unassigned_not_spawnable",
+      "existing_route": "none",
+      "master_path": "source_art/monsters/r3_candidates/masters_b/art_candidate_005_reed_coil_serpent_master.png",
+      "asset_state": "candidate"
+    },
+    {
+      "id": "art_candidate_006_bronze_bell_toad",
+      "name": "Bronze-Bell Toad",
+      "silhouette": "very squat round amphibian with short limbs and broad throat pouch",
+      "tier": "normal",
+      "element": "unassigned_art_candidate",
+      "display_scale": 0.5,
+      "cast_reuse_action": "idle",
+      "integration_status": "art_only_unassigned_not_spawnable",
+      "existing_route": "none",
+      "master_path": "source_art/monsters/r3_candidates/masters_b/art_candidate_006_bronze_bell_toad_master.png",
+      "asset_state": "candidate"
+    },
+    {
+      "id": "art_candidate_007_cinder_leaf_mantis",
+      "name": "Cinder-Leaf Mantis",
+      "silhouette": "tall slender insect with six jointed legs, antennae, leaf wings and folded forelimbs",
+      "tier": "normal",
+      "element": "unassigned_art_candidate",
+      "display_scale": 0.5,
+      "cast_reuse_action": "idle",
+      "integration_status": "art_only_unassigned_not_spawnable",
+      "existing_route": "none",
+      "master_path": "source_art/monsters/r3_candidates/masters_b/art_candidate_007_cinder_leaf_mantis_master.png",
+      "asset_state": "candidate"
+    },
+    {
+      "id": "art_candidate_008_ink_bark_turtle",
+      "name": "Ink-Bark Turtle",
+      "silhouette": "low sturdy turtle with a broad bark-and-leaf shell",
+      "tier": "normal",
+      "element": "unassigned_art_candidate",
+      "display_scale": 0.5,
+      "cast_reuse_action": "idle",
+      "integration_status": "art_only_unassigned_not_spawnable",
+      "existing_route": "none",
+      "master_path": "source_art/monsters/r3_candidates/masters_b/art_candidate_008_ink_bark_turtle_master.png",
+      "asset_state": "candidate"
+    }
+  ],
+  "actions": {
+    "idle": {
+      "fps": 6,
+      "loop": true
+    },
+    "run": {
+      "fps": 8,
+      "loop": true
+    },
+    "attack": {
+      "fps": 8,
+      "loop": false,
+      "contact_frame": 2
+    },
+    "hit": {
+      "fps": 8,
+      "loop": false
+    },
+    "die": {
+      "fps": 8,
+      "loop": false
+    }
+  },
+  "rows": [
+    {
+      "direction": "se",
+      "action": "idle",
+      "row": 0,
+      "frame_counts": {
+        "art_candidate_001_jade_shell_boar": 3,
+        "art_candidate_002_iron_talon_crane": 3,
+        "art_candidate_003_ember_horn_stag": 3,
+        "art_candidate_004_frost_veil_moth": 3,
+        "art_candidate_005_reed_coil_serpent": 3,
+        "art_candidate_006_bronze_bell_toad": 3,
+        "art_candidate_007_cinder_leaf_mantis": 3,
+        "art_candidate_008_ink_bark_turtle": 3
+      }
+    },
+    {
+      "direction": "se",
+      "action": "run",
+      "row": 1,
+      "frame_counts": {
+        "art_candidate_001_jade_shell_boar": 4,
+        "art_candidate_002_iron_talon_crane": 4,
+        "art_candidate_003_ember_horn_stag": 4,
+        "art_candidate_004_frost_veil_moth": 4,
+        "art_candidate_005_reed_coil_serpent": 4,
+        "art_candidate_006_bronze_bell_toad": 4,
+        "art_candidate_007_cinder_leaf_mantis": 4,
+        "art_candidate_008_ink_bark_turtle": 4
+      }
+    },
+    {
+      "direction": "se",
+      "action": "attack",
+      "row": 2,
+      "frame_counts": {
+        "art_candidate_001_jade_shell_boar": 4,
+        "art_candidate_002_iron_talon_crane": 4,
+        "art_candidate_003_ember_horn_stag": 4,
+        "art_candidate_004_frost_veil_moth": 4,
+        "art_candidate_005_reed_coil_serpent": 4,
+        "art_candidate_006_bronze_bell_toad": 4,
+        "art_candidate_007_cinder_leaf_mantis": 4,
+        "art_candidate_008_ink_bark_turtle": 4
+      }
+    },
+    {
+      "direction": "se",
+      "action": "hit",
+      "row": 3,
+      "frame_counts": {
+        "art_candidate_001_jade_shell_boar": 1,
+        "art_candidate_002_iron_talon_crane": 1,
+        "art_candidate_003_ember_horn_stag": 1,
+        "art_candidate_004_frost_veil_moth": 1,
+        "art_candidate_005_reed_coil_serpent": 1,
+        "art_candidate_006_bronze_bell_toad": 1,
+        "art_candidate_007_cinder_leaf_mantis": 1,
+        "art_candidate_008_ink_bark_turtle": 1
+      }
+    },
+    {
+      "direction": "se",
+      "action": "die",
+      "row": 4,
+      "frame_counts": {
+        "art_candidate_001_jade_shell_boar": 3,
+        "art_candidate_002_iron_talon_crane": 3,
+        "art_candidate_003_ember_horn_stag": 3,
+        "art_candidate_004_frost_veil_moth": 3,
+        "art_candidate_005_reed_coil_serpent": 3,
+        "art_candidate_006_bronze_bell_toad": 3,
+        "art_candidate_007_cinder_leaf_mantis": 3,
+        "art_candidate_008_ink_bark_turtle": 3
+      }
+    },
+    {
+      "direction": "ne",
+      "action": "idle",
+      "row": 5,
+      "frame_counts": {
+        "art_candidate_001_jade_shell_boar": 3,
+        "art_candidate_002_iron_talon_crane": 3,
+        "art_candidate_003_ember_horn_stag": 3,
+        "art_candidate_004_frost_veil_moth": 3,
+        "art_candidate_005_reed_coil_serpent": 3,
+        "art_candidate_006_bronze_bell_toad": 3,
+        "art_candidate_007_cinder_leaf_mantis": 3,
+        "art_candidate_008_ink_bark_turtle": 3
+      }
+    },
+    {
+      "direction": "ne",
+      "action": "run",
+      "row": 6,
+      "frame_counts": {
+        "art_candidate_001_jade_shell_boar": 4,
+        "art_candidate_002_iron_talon_crane": 4,
+        "art_candidate_003_ember_horn_stag": 4,
+        "art_candidate_004_frost_veil_moth": 4,
+        "art_candidate_005_reed_coil_serpent": 4,
+        "art_candidate_006_bronze_bell_toad": 4,
+        "art_candidate_007_cinder_leaf_mantis": 4,
+        "art_candidate_008_ink_bark_turtle": 4
+      }
+    },
+    {
+      "direction": "ne",
+      "action": "attack",
+      "row": 7,
+      "frame_counts": {
+        "art_candidate_001_jade_shell_boar": 4,
+        "art_candidate_002_iron_talon_crane": 4,
+        "art_candidate_003_ember_horn_stag": 4,
+        "art_candidate_004_frost_veil_moth": 4,
+        "art_candidate_005_reed_coil_serpent": 4,
+        "art_candidate_006_bronze_bell_toad": 4,
+        "art_candidate_007_cinder_leaf_mantis": 4,
+        "art_candidate_008_ink_bark_turtle": 4
+      }
+    },
+    {
+      "direction": "ne",
+      "action": "hit",
+      "row": 8,
+      "frame_counts": {
+        "art_candidate_001_jade_shell_boar": 1,
+        "art_candidate_002_iron_talon_crane": 1,
+        "art_candidate_003_ember_horn_stag": 1,
+        "art_candidate_004_frost_veil_moth": 1,
+        "art_candidate_005_reed_coil_serpent": 1,
+        "art_candidate_006_bronze_bell_toad": 1,
+        "art_candidate_007_cinder_leaf_mantis": 1,
+        "art_candidate_008_ink_bark_turtle": 1
+      }
+    },
+    {
+      "direction": "ne",
+      "action": "die",
+      "row": 9,
+      "frame_counts": {
+        "art_candidate_001_jade_shell_boar": 3,
+        "art_candidate_002_iron_talon_crane": 3,
+        "art_candidate_003_ember_horn_stag": 3,
+        "art_candidate_004_frost_veil_moth": 3,
+        "art_candidate_005_reed_coil_serpent": 3,
+        "art_candidate_006_bronze_bell_toad": 3,
+        "art_candidate_007_cinder_leaf_mantis": 3,
+        "art_candidate_008_ink_bark_turtle": 3
+      }
+    }
+  ]
+}
