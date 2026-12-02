@@ -1,0 +1,115 @@
+{
+  "schema": "tmb_monster_master_extraction_v1",
+  "status": "art_candidate_unassigned",
+  "source_sheet": "source_art/monsters/r9_candidates/monster_masters_r9a_clean.png",
+  "source_sheet_sha256": "fbbb2693af6608caead71017d581f2d8d5317cb2eb8407f928e4b586bff8ad29",
+  "config_sha256": "184a6ef40b5528f93146552bfcb91797102cfc7defec53cff448aa5cd6b581b0",
+  "extractor": "tools/monster-art/extract_master_sheet.py",
+  "core_alpha": 80,
+  "edge_dilation": 4,
+  "alpha_floor": 8,
+  "reference_rights": "owner-provided references; redistribution rights not established",
+  "gameplay_registry_changed": false,
+  "species": [
+    {
+      "id": "art_candidate_049_iron_tusk_elephant",
+      "name": "Iron-Tusk Elephant",
+      "silhouette": "massive rounded body, broad fan ears, expressive trunk, two short curved tusks and pillar legs",
+      "path": "source_art/monsters/r9_candidates/masters_a/art_candidate_049_iron_tusk_elephant_master.png",
+      "sha256": "297907fa7176ff4dd3b2464d951eb6850f9137284ce2bed39368b58e2e0171f5",
+      "dimensions": [
+        625,
+        532
+      ],
+      "bytes": 602600,
+      "source_component_bbox": [
+        25,
+        128,
+        626,
+        636
+      ],
+      "source_component_area": 218657,
+      "source_crop_bbox": [
+        13,
+        116,
+        638,
+        648
+      ]
+    },
+    {
+      "id": "art_candidate_050_vermilion_glasswing_butterfly",
+      "name": "Vermilion Glasswing Butterfly",
+      "silhouette": "slim insect body, two large upright patterned wings held open, antennae and six fine legs",
+      "path": "source_art/monsters/r9_candidates/masters_a/art_candidate_050_vermilion_glasswing_butterfly_master.png",
+      "sha256": "b309e53738c875f477089a9487048b9ce2bb638b3fb9092d7e97e85a3715ae6f",
+      "dimensions": [
+        501,
+        534
+      ],
+      "bytes": 328537,
+      "source_component_bbox": [
+        666,
+        113,
+        1143,
+        623
+      ],
+      "source_component_area": 102825,
+      "source_crop_bbox": [
+        654,
+        101,
+        1155,
+        635
+      ]
+    },
+    {
+      "id": "art_candidate_051_moon_bill_ibis",
+      "name": "Moon-Bill Ibis",
+      "silhouette": "tall slender wading bird with long down-curved bill, long legs and narrow feather crest",
+      "path": "source_art/monsters/r9_candidates/masters_a/art_candidate_051_moon_bill_ibis_master.png",
+      "sha256": "cf749e568ed557cd19998042ab73d778dbadbd3fab24d00dc23d753ea522b15a",
+      "dimensions": [
+        403,
+        628
+      ],
+      "bytes": 221607,
+      "source_component_bbox": [
+        1212,
+        48,
+        1591,
+        652
+      ],
+      "source_component_area": 66441,
+      "source_crop_bbox": [
+        1200,
+        36,
+        1603,
+        664
+      ]
+    },
+    {
+      "id": "art_candidate_052_root_crown_treant",
+      "name": "Root-Crown Treant",
+      "silhouette": "upright living tree creature with trunk torso, branch arms, root feet and leafy crown",
+      "path": "source_art/monsters/r9_candidates/masters_a/art_candidate_052_root_crown_treant_master.png",
+      "sha256": "f92e32ce4283a60f06e029254184a4c4f38391c7ce1833729d8b71f3e34e6f28",
+      "dimensions": [
+        484,
+        634
+      ],
+      "bytes": 497069,
+      "source_component_bbox": [
+        1676,
+        41,
+        2136,
+        651
+      ],
+      "source_component_area": 156993,
+      "source_crop_bbox": [
+        1664,
+        29,
+        2148,
+        663
+      ]
+    }
+  ]
+}

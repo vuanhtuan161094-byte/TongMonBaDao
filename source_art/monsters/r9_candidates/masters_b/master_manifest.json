@@ -1,0 +1,115 @@
+{
+  "schema": "tmb_monster_master_extraction_v1",
+  "status": "art_candidate_unassigned",
+  "source_sheet": "source_art/monsters/r9_candidates/monster_masters_r9b.png",
+  "source_sheet_sha256": "b78f5763f7c9c05691605845bb86ccb237a17cd7a8bd8d7240d597c0385e658a",
+  "config_sha256": "5cf2fe8b16b242b5b3ea7bb901b89a5dd04f087ba3fb8500db99a22badb2fa33",
+  "extractor": "tools/monster-art/extract_master_sheet.py",
+  "core_alpha": 64,
+  "edge_dilation": 4,
+  "alpha_floor": 8,
+  "reference_rights": "owner-provided references; redistribution rights not established",
+  "gameplay_registry_changed": false,
+  "species": [
+    {
+      "id": "art_candidate_053_ashen_maned_hyena",
+      "name": "Ashen-Maned Hyena",
+      "silhouette": "sloping-backed predator with heavy shoulder mane, rounded ears, broad muzzle and dark spots",
+      "path": "source_art/monsters/r9_candidates/masters_b/art_candidate_053_ashen_maned_hyena_master.png",
+      "sha256": "e2a082cecfa5b18cf83c1fc9f6c42491c4e93751149a05f1dfbbb3ea3dcd4b2e",
+      "dimensions": [
+        549,
+        475
+      ],
+      "bytes": 364468,
+      "source_component_bbox": [
+        28,
+        145,
+        553,
+        596
+      ],
+      "source_component_area": 129192,
+      "source_crop_bbox": [
+        16,
+        133,
+        565,
+        608
+      ]
+    },
+    {
+      "id": "art_candidate_054_sunscale_sea_lion",
+      "name": "Sunscale Sea Lion",
+      "silhouette": "sleek marine mammal with tapered body, visible fore-flippers, upright neck, ear flaps and rear flippers",
+      "path": "source_art/monsters/r9_candidates/masters_b/art_candidate_054_sunscale_sea_lion_master.png",
+      "sha256": "7361adf9acc41de6f4de2ff2935c2140a166ecc7e1479d38539ece725bfd7de6",
+      "dimensions": [
+        595,
+        473
+      ],
+      "bytes": 322722,
+      "source_component_bbox": [
+        531,
+        162,
+        1102,
+        611
+      ],
+      "source_component_area": 115489,
+      "source_crop_bbox": [
+        519,
+        150,
+        1114,
+        623
+      ]
+    },
+    {
+      "id": "art_candidate_055_pearl_fan_lionfish",
+      "name": "Pearl-Fan Lionfish",
+      "silhouette": "deep rounded fish body with broad radial fan fins and fine separated spines",
+      "path": "source_art/monsters/r9_candidates/masters_b/art_candidate_055_pearl_fan_lionfish_master.png",
+      "sha256": "df891211b2d348e21736420c7fb1e712d3c2a75625db0fe331890c83932ca9bd",
+      "dimensions": [
+        541,
+        553
+      ],
+      "bytes": 419988,
+      "source_component_bbox": [
+        1073,
+        86,
+        1590,
+        615
+      ],
+      "source_component_area": 134002,
+      "source_crop_bbox": [
+        1061,
+        74,
+        1602,
+        627
+      ]
+    },
+    {
+      "id": "art_candidate_056_siltback_capybara",
+      "name": "Siltback Capybara",
+      "silhouette": "low rotund semi-aquatic rodent with blunt square muzzle, small rounded ears, short sturdy legs and barrel body",
+      "path": "source_art/monsters/r9_candidates/masters_b/art_candidate_056_siltback_capybara_master.png",
+      "sha256": "d5b9660e41ea4a5058f9962b4f35069c8174ec05168930e2c9d7a1a95fd5577e",
+      "dimensions": [
+        531,
+        404
+      ],
+      "bytes": 346396,
+      "source_component_bbox": [
+        1643,
+        211,
+        2150,
+        591
+      ],
+      "source_component_area": 128142,
+      "source_crop_bbox": [
+        1631,
+        199,
+        2162,
+        603
+      ]
+    }
+  ]
+}

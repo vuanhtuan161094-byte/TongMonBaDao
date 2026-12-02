@@ -1,0 +1,33 @@
+{
+  "schema": "tmb_monster_master_extraction_config_v1",
+  "generator": "OpenAI ImageGen",
+  "style_reference": "Premium Guofeng ink wash; Hac Giac Yeu Vien and Huyen Lan Xa are primary style refs",
+  "gameplay_registry_changed": false,
+  "core_alpha": 80,
+  "alpha_floor": 8,
+  "edge_dilation": 4,
+  "crop_margin": 12,
+  "min_component_pixels": 10000,
+  "species": [
+    {
+      "id": "art_candidate_049_iron_tusk_elephant",
+      "name": "Iron-Tusk Elephant",
+      "silhouette": "massive rounded body, broad fan ears, expressive trunk, two short curved tusks and pillar legs"
+    },
+    {
+      "id": "art_candidate_050_vermilion_glasswing_butterfly",
+      "name": "Vermilion Glasswing Butterfly",
+      "silhouette": "slim insect body, two large upright patterned wings held open, antennae and six fine legs"
+    },
+    {
+      "id": "art_candidate_051_moon_bill_ibis",
+      "name": "Moon-Bill Ibis",
+      "silhouette": "tall slender wading bird with long down-curved bill, long legs and narrow feather crest"
+    },
+    {
+      "id": "art_candidate_052_root_crown_treant",
+      "name": "Root-Crown Treant",
+      "silhouette": "upright living tree creature with trunk torso, branch arms, root feet and leafy crown"
+    }
+  ]
+}

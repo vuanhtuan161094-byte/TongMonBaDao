@@ -1,0 +1,252 @@
+{
+  "schema": "tmb_monster_art_candidate_library_v1",
+  "status": "art_only_candidate_unassigned",
+  "gameplay_registry_changed": false,
+  "spawnable": false,
+  "references": [
+    {
+      "path": "source_art/monsters/references/01_guofeng_character_reference.webp",
+      "sha256": "aafa63ad79f4729a543e2f78ec2bd6591ba5bbedc55c1973bae8920a16f96a41",
+      "use": "supporting_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/02_hac_giac_yeu_vien.webp",
+      "sha256": "4ca051afce7daa8191fdc81d8f9f65fb15270d806fc3fc045204c068afe2b1d0",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/03_huyen_lan_xa.webp",
+      "sha256": "a73314207d944ff79f0142b36702b99dde924325ce81fe11420d97ffca147b7d",
+      "use": "primary_style_reference",
+      "rights": "owner-provided; redistribution rights not established"
+    },
+    {
+      "path": "source_art/monsters/references/04_bestiary_concept_sheet.webp",
+      "sha256": "7a0c7c5d1dd9a48b51cbc067bebdbfe7b0d589aa1af9aa14d87f6d5a957a57c4",
+      "use": "supporting_style_reference_only_not_species_copy",
+      "rights": "owner-provided; redistribution rights not established"
+    }
+  ],
+  "species": [
+    {
+      "id": "art_candidate_049_iron_tusk_elephant",
+      "name": "Iron-Tusk Elephant",
+      "silhouette": "massive rounded body, broad fan ears, expressive trunk, two short curved tusks and pillar legs",
+      "path": "source_art/monsters/r9_candidates/masters_a/art_candidate_049_iron_tusk_elephant_master.png",
+      "sha256": "297907fa7176ff4dd3b2464d951eb6850f9137284ce2bed39368b58e2e0171f5",
+      "dimensions": [
+        625,
+        532
+      ],
+      "bytes": 602600,
+      "source_component_bbox": [
+        25,
+        128,
+        626,
+        636
+      ],
+      "source_component_area": 218657,
+      "source_crop_bbox": [
+        13,
+        116,
+        638,
+        648
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_050_vermilion_glasswing_butterfly",
+      "name": "Vermilion Glasswing Butterfly",
+      "silhouette": "slim insect body, two large upright patterned wings held open, antennae and six fine legs",
+      "path": "source_art/monsters/r9_candidates/masters_a/art_candidate_050_vermilion_glasswing_butterfly_master.png",
+      "sha256": "b309e53738c875f477089a9487048b9ce2bb638b3fb9092d7e97e85a3715ae6f",
+      "dimensions": [
+        501,
+        534
+      ],
+      "bytes": 328537,
+      "source_component_bbox": [
+        666,
+        113,
+        1143,
+        623
+      ],
+      "source_component_area": 102825,
+      "source_crop_bbox": [
+        654,
+        101,
+        1155,
+        635
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_051_moon_bill_ibis",
+      "name": "Moon-Bill Ibis",
+      "silhouette": "tall slender wading bird with long down-curved bill, long legs and narrow feather crest",
+      "path": "source_art/monsters/r9_candidates/masters_a/art_candidate_051_moon_bill_ibis_master.png",
+      "sha256": "cf749e568ed557cd19998042ab73d778dbadbd3fab24d00dc23d753ea522b15a",
+      "dimensions": [
+        403,
+        628
+      ],
+      "bytes": 221607,
+      "source_component_bbox": [
+        1212,
+        48,
+        1591,
+        652
+      ],
+      "source_component_area": 66441,
+      "source_crop_bbox": [
+        1200,
+        36,
+        1603,
+        664
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_052_root_crown_treant",
+      "name": "Root-Crown Treant",
+      "silhouette": "upright living tree creature with trunk torso, branch arms, root feet and leafy crown",
+      "path": "source_art/monsters/r9_candidates/masters_a/art_candidate_052_root_crown_treant_master.png",
+      "sha256": "f92e32ce4283a60f06e029254184a4c4f38391c7ce1833729d8b71f3e34e6f28",
+      "dimensions": [
+        484,
+        634
+      ],
+      "bytes": 497069,
+      "source_component_bbox": [
+        1676,
+        41,
+        2136,
+        651
+      ],
+      "source_component_area": 156993,
+      "source_crop_bbox": [
+        1664,
+        29,
+        2148,
+        663
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_053_ashen_maned_hyena",
+      "name": "Ashen-Maned Hyena",
+      "silhouette": "sloping-backed predator with heavy shoulder mane, rounded ears, broad muzzle and dark spots",
+      "path": "source_art/monsters/r9_candidates/masters_b/art_candidate_053_ashen_maned_hyena_master.png",
+      "sha256": "e2a082cecfa5b18cf83c1fc9f6c42491c4e93751149a05f1dfbbb3ea3dcd4b2e",
+      "dimensions": [
+        549,
+        475
+      ],
+      "bytes": 364468,
+      "source_component_bbox": [
+        28,
+        145,
+        553,
+        596
+      ],
+      "source_component_area": 129192,
+      "source_crop_bbox": [
+        16,
+        133,
+        565,
+        608
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_054_sunscale_sea_lion",
+      "name": "Sunscale Sea Lion",
+      "silhouette": "sleek marine mammal with tapered body, visible fore-flippers, upright neck, ear flaps and rear flippers",
+      "path": "source_art/monsters/r9_candidates/masters_b/art_candidate_054_sunscale_sea_lion_master.png",
+      "sha256": "7361adf9acc41de6f4de2ff2935c2140a166ecc7e1479d38539ece725bfd7de6",
+      "dimensions": [
+        595,
+        473
+      ],
+      "bytes": 322722,
+      "source_component_bbox": [
+        531,
+        162,
+        1102,
+        611
+      ],
+      "source_component_area": 115489,
+      "source_crop_bbox": [
+        519,
+        150,
+        1114,
+        623
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_055_pearl_fan_lionfish",
+      "name": "Pearl-Fan Lionfish",
+      "silhouette": "deep rounded fish body with broad radial fan fins and fine separated spines",
+      "path": "source_art/monsters/r9_candidates/masters_b/art_candidate_055_pearl_fan_lionfish_master.png",
+      "sha256": "df891211b2d348e21736420c7fb1e712d3c2a75625db0fe331890c83932ca9bd",
+      "dimensions": [
+        541,
+        553
+      ],
+      "bytes": 419988,
+      "source_component_bbox": [
+        1073,
+        86,
+        1590,
+        615
+      ],
+      "source_component_area": 134002,
+      "source_crop_bbox": [
+        1061,
+        74,
+        1602,
+        627
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    },
+    {
+      "id": "art_candidate_056_siltback_capybara",
+      "name": "Siltback Capybara",
+      "silhouette": "low rotund semi-aquatic rodent with blunt square muzzle, small rounded ears, short sturdy legs and barrel body",
+      "path": "source_art/monsters/r9_candidates/masters_b/art_candidate_056_siltback_capybara_master.png",
+      "sha256": "d5b9660e41ea4a5058f9962b4f35069c8174ec05168930e2c9d7a1a95fd5577e",
+      "dimensions": [
+        531,
+        404
+      ],
+      "bytes": 346396,
+      "source_component_bbox": [
+        1643,
+        211,
+        2150,
+        591
+      ],
+      "source_component_area": 128142,
+      "source_crop_bbox": [
+        1631,
+        199,
+        2162,
+        603
+      ],
+      "assignment": "art_only_unassigned_not_spawnable",
+      "approval": "candidate_pending"
+    }
+  ],
+  "contact_sheet": "source_art/monsters/r9_candidates/master_contact.png",
+  "contact_sheet_sha256": "29db1fdeba463cd56c172ee65dbc806c1de0ffe25e2c824861524640d6ad9b39"
+}

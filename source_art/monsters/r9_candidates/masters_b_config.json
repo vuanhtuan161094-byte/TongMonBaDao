@@ -1,0 +1,33 @@
+{
+  "schema": "tmb_monster_master_extraction_config_v1",
+  "generator": "OpenAI ImageGen",
+  "style_reference": "Premium Guofeng ink wash; Hac Giac Yeu Vien and Huyen Lan Xa primary references",
+  "gameplay_registry_changed": false,
+  "core_alpha": 64,
+  "alpha_floor": 8,
+  "edge_dilation": 4,
+  "crop_margin": 12,
+  "min_component_pixels": 10000,
+  "species": [
+    {
+      "id": "art_candidate_053_ashen_maned_hyena",
+      "name": "Ashen-Maned Hyena",
+      "silhouette": "sloping-backed predator with heavy shoulder mane, rounded ears, broad muzzle and dark spots"
+    },
+    {
+      "id": "art_candidate_054_sunscale_sea_lion",
+      "name": "Sunscale Sea Lion",
+      "silhouette": "sleek marine mammal with tapered body, visible fore-flippers, upright neck, ear flaps and rear flippers"
+    },
+    {
+      "id": "art_candidate_055_pearl_fan_lionfish",
+      "name": "Pearl-Fan Lionfish",
+      "silhouette": "deep rounded fish body with broad radial fan fins and fine separated spines"
+    },
+    {
+      "id": "art_candidate_056_siltback_capybara",
+      "name": "Siltback Capybara",
+      "silhouette": "low rotund semi-aquatic rodent with blunt square muzzle, small rounded ears, short sturdy legs and barrel body"
+    }
+  ]
+}
