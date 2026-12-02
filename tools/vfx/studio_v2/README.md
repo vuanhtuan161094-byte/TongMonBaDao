@@ -12,3 +12,12 @@ Run studio.py without staging, then compose.py --out <same directory> --motion m
 
 ## Pixel Fantasy production entry (2026-12-02)
 Run `python tools/vfx/studio_v2/pixel_fantasy.py --school sword --out /tmp/pixel-sword` or `--skill <id>` for a canonical design brief. `--source <RGBA.png> --grid C R` inspects actual new source; no art approval. Read the atlas and new AGENTS owner update. R2 legacy compositor is not a new pixel-art generator. New native pixel renderer/atlas integration follows G3 review.
+
+## Owner transfer 2026-12-02 — Spirit Pixel VFX (Tu Tiên Nhàn Rỗi D-R6)
+Source-first master intake, ported from the successful TND D-R6 lab route, is now available in this directory. Use it **before** registering new source art:
+```bash
+python tools/vfx/studio_v2/pixel_fantasy.py --skill <canonical-id> --out /tmp/tmb-vfx-brief
+python tools/vfx/studio_v2/import_master.py --source /path/master.png --out /tmp/tmb-master --name hero --size 192 128 --anchor <source-x> <source-y> --origin imagegen --provenance "<generation reference>"
+# Optional --emissive /path/aligned-core.png; use actual source dimensions and reviewed anchor.
+```
+The helper imports actual source pixels, records SHA/anchor, outputs transparent normalized PNG and dark/light review. Pixel default is NEAREST. It does not generate poses, register a new material, or bake arbitrary new skills into the existing fixed pilot automatically. For authored pose atlases use pixel_fantasy.py --source --grid and existing G3 review. Existing studio.py/compose.py and pinned receipt CI remain unchanged. See [transfer contract](../../../docs/operations/TMB_VFX_SPIRIT_PIXEL_TRANSFER_20261202.md); no new pipeline or release permission.
