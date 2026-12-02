@@ -1,0 +1,33 @@
+{
+  "schema": "tmb.studio.materials.v2",
+  "policy": "Reference existing authored art; no generated geometric replacement. Material categories do not authorize reuse across unrelated skills.",
+  "materials": [
+    {
+      "id": "sword.kvhp.r1e",
+      "family": "sword",
+      "kind": "hero",
+      "blend": "MIX",
+      "source": "labs/combat_lab/sword_human_kiem_vu_hoi_phong/r1e/v2_source/R1E_V2_24_atlas_4x6_RGBA.png",
+      "manifest": "labs/combat_lab/sword_human_kiem_vu_hoi_phong/r1e/v2_source/R1E_V2_SOURCE_MANIFEST.json",
+      "grid": [
+        4,
+        6
+      ],
+      "cell": [
+        512,
+        512
+      ],
+      "status": "12 original approved poses + 12 derived transition samples; V2 art pending",
+      "allowed_skill": "tmb.skill.sword.ngu_kiem.active_02.human"
+    }
+  ],
+  "roles": [
+    "hero",
+    "hot_core",
+    "halo",
+    "trail",
+    "contact",
+    "residue"
+  ],
+  "blend_policy": "Original RGBA MIX for hero. Additive core is a future separate native layer, not an opaque replacement."
+}

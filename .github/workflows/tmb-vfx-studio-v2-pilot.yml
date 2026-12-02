@@ -1,0 +1,54 @@
+name: TMB VFX Studio V2 | source compile + isolated native pilot
+on:
+  push:
+    branches: [integration/pve-p0-playable-ui-20261103]
+    paths:
+      - 'tools/vfx/studio_v2/**'
+      - '.github/workflows/tmb-vfx-studio-v2-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile pilot from pinned existing art
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python -m pip install Pillow==11.3.0
+          python tools/vfx/studio_v2/studio.py --out "$RUNNER_TEMP/studio-proof" --stage-disposable-ci
+      - name: Install existing pinned Godot
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb ffmpeg unzip
+          curl -fL --retry 3 -o "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          echo "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  $RUNNER_TEMP/godot.zip" | sha256sum -c -
+          unzip -oq "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
+          chmod +x "$RUNNER_TEMP/Godot_v4.7.2-stable_linux.x86_64"
+      - name: Existing Factory native receipt pilot (disposable checkout)
+        run: |
+          set -euo pipefail
+          GODOT="$RUNNER_TEMP/Godot_v4.7.2-stable_linux.x86_64"
+          OUT="$RUNNER_TEMP/studio-proof"
+          "$GODOT" --headless --path godot --editor --import 2>&1 | tee "$OUT/import.log"
+          if grep -Eiq 'SCRIPT ERROR|Parse Error|Failed to load script' "$OUT/import.log"; then exit 1; fi
+          xvfb-run -a -s '-screen 0 1280x720x24' "$GODOT" --path godot --resolution 1280x720 --fixed-fps 30 --write-movie "$OUT/native.avi" --quit-after 300 res://labs/combat_lab/vfx_factory/vfx_factory_formation_batch_capture.tscn -- --tmb-vfx-school=sword "--tmb-vfx-index=$OUT/index.json" 2>&1 | tee "$OUT/native.log"
+          grep -Fq 'VFX_FACTORY_SWORD_CAPTURE_COMPLETE skills=1' "$OUT/native.log"
+          python -c 'import json,sys; j=json.load(open(sys.argv[1])); assert len(j["skills"])==1; r=j["skills"][0]; assert r["fixture"]=="REAL_MAPBATTLE_VFX_TEST_FIXTURE" and r["synthetic_events"]==0 and r["event_count"]==r["accepted_event_count"] and r["accepted_event_count"]>0 and r["receipt_feed"]=="REAL_MAPBATTLE_RECEIPT_ACCEPTED"' "$OUT/index.json"
+          ffmpeg -y -hide_banner -loglevel error -i "$OUT/native.avi" -c:v libx264 -crf 18 -pix_fmt yuv420p "$OUT/native.mp4"
+          ffmpeg -v error -i "$OUT/native.mp4" -f null -
+          rm "$OUT/native.avi"
+          printf '%s\n' "$GITHUB_SHA" > "$OUT/source-sha.txt"
+      - name: Upload candidate evidence only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tmb-vfx-studio-v2-${{ github.sha }}
+          path: ${{ runner.temp }}/studio-proof/
+          retention-days: 14
