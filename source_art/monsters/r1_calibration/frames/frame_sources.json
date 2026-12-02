@@ -1,0 +1,2523 @@
+{
+  "schema": "tmb_monster_frame_sources_v1",
+  "status": "candidate_qa_pending",
+  "source_sheet": "source_art/monsters/r1_calibration/r1_three_monster_animation_sheet.png",
+  "source_sheet_sha256": "d756b4bf0c3f4dbaf909c828cb3e27cb00a368f5a7a2663c10046708efb383bf",
+  "grid": {
+    "columns": 12,
+    "rows": 8,
+    "cel": [
+      128,
+      128
+    ],
+    "alpha_floor": 8
+  },
+  "directions": [
+    "se",
+    "ne"
+  ],
+  "mirrored_playback": "horizontal_when_facing_left",
+  "species": [
+    {
+      "id": "truc_thu",
+      "name": "Trúc Thử",
+      "block": 0,
+      "display_scale": 0.34,
+      "tier": "normal",
+      "master_path": "source_art/monsters/r1_calibration/masters/truc_thu_master.png",
+      "master_sha256": "bd0ab16c3e0c9b5b188212ebfe26764ec3932eab19248411853c64c0f76044c1",
+      "asset_state": "candidate"
+    },
+    {
+      "id": "thanh_lang",
+      "name": "Thanh Lang",
+      "block": 1,
+      "display_scale": 0.48,
+      "tier": "normal",
+      "master_path": "source_art/monsters/r1_calibration/masters/thanh_lang_master.png",
+      "master_sha256": "c779bea9e986787cfe7e78491346a185b490d7ab47ec78f7348fb578294e92b6",
+      "asset_state": "candidate"
+    },
+    {
+      "id": "hac_lang",
+      "name": "Hắc Lang",
+      "block": 2,
+      "display_scale": 0.52,
+      "tier": "normal",
+      "master_path": "source_art/monsters/r1_calibration/masters/hac_lang_master.png",
+      "master_sha256": "90494587b791f35f75e7bb482014f5d8b89cc91318faa9297d129015fce67487",
+      "asset_state": "candidate"
+    }
+  ],
+  "actions": {
+    "idle": {
+      "frames_per_direction": 3,
+      "fps": 6,
+      "loop": true
+    },
+    "run": {
+      "frames_per_direction": 4,
+      "fps": 8,
+      "loop": true
+    },
+    "attack": {
+      "frames_per_direction": 4,
+      "fps": 8,
+      "loop": false,
+      "contact_frame": 2
+    },
+    "hit": {
+      "frames_per_direction": 1,
+      "fps": 1,
+      "loop": false
+    },
+    "die": {
+      "frames_per_direction": 3,
+      "fps": 8,
+      "loop": false
+    }
+  },
+  "records": [
+    {
+      "species_id": "truc_thu",
+      "direction": "se",
+      "action": "idle",
+      "frame": 0,
+      "path": "source_art/monsters/r1_calibration/frames/truc_thu/se/idle/00.png",
+      "source_cell": [
+        0,
+        0
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        17,
+        31,
+        128,
+        128
+      ],
+      "sha256": "f029c7fdded873f44815077d0584dddfd2f922b81ca8edc1aebc19c60b8a96ef",
+      "bytes": 19411
+    },
+    {
+      "species_id": "truc_thu",
+      "direction": "se",
+      "action": "idle",
+      "frame": 1,
+      "path": "source_art/monsters/r1_calibration/frames/truc_thu/se/idle/01.png",
+      "source_cell": [
+        0,
+        1
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        17,
+        27,
+        128,
+        128
+      ],
+      "sha256": "548bdabde3f6a15b6b6f298645292482c13ca365df84b77154bc4d231f2f9e9d",
+      "bytes": 20301
+    },
+    {
+      "species_id": "truc_thu",
+      "direction": "se",
+      "action": "idle",
+      "frame": 2,
+      "path": "source_art/monsters/r1_calibration/frames/truc_thu/se/idle/02.png",
+      "source_cell": [
+        0,
+        2
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        0,
+        33,
+        125,
+        128
+      ],
+      "sha256": "ea5841511be3ef435894dc7187800bdf10327424f565c119167f4d9d209583f8",
+      "bytes": 18686
+    },
+    {
+      "species_id": "truc_thu",
+      "direction": "se",
+      "action": "run",
+      "frame": 0,
+      "path": "source_art/monsters/r1_calibration/frames/truc_thu/se/run/00.png",
+      "source_cell": [
+        1,
+        0
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        13,
+        0,
+        123,
+        126
+      ],
+      "sha256": "70d5c0f85aedfbe82cafa11c8a340fa012e4998e519f332f5100f37ba80bcee4",
+      "bytes": 16388
+    },
+    {
+      "species_id": "truc_thu",
+      "direction": "se",
+      "action": "run",
+      "frame": 1,
+      "path": "source_art/monsters/r1_calibration/frames/truc_thu/se/run/01.png",
+      "source_cell": [
+        1,
+        1
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        11,
+        0,
+        122,
+        122
+      ],
+      "sha256": "47d9c543e8d23305ca82c5e10ae3fbbdf29b40078f5b20ccafc55c90dba416f3",
+      "bytes": 16477
+    },
+    {
+      "species_id": "truc_thu",
+      "direction": "se",
+      "action": "run",
+      "frame": 2,
+      "path": "source_art/monsters/r1_calibration/frames/truc_thu/se/run/02.png",
+      "source_cell": [
+        1,
+        2
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        13,
+        0,
+        126,
+        110
+      ],
+      "sha256": "7032df05c2c70477d0db2a8ecabc5651d8e25f4f4b87f65c83f1cf2c433e3566",
+      "bytes": 15206
+    },
+    {
+      "species_id": "truc_thu",
+      "direction": "se",
+      "action": "run",
+      "frame": 3,
+      "path": "source_art/monsters/r1_calibration/frames/truc_thu/se/run/03.png",
+      "source_cell": [
+        1,
+        3
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        5,
+        39,
+        117,
+        126
+      ],
+      "sha256": "9613e5a3921123fd08b42d19d5a063ff2a31956ef5b72b4569f51d06538007f7",
+      "bytes": 17245
+    },
+    {
+      "species_id": "truc_thu",
+      "direction": "se",
+      "action": "attack",
+      "frame": 0,
+      "path": "source_art/monsters/r1_calibration/frames/truc_thu/se/attack/00.png",
+      "source_cell": [
+        2,
+        0
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        17,
+        36,
+        123,
+        125
+      ],
+      "sha256": "ebe5f46627ee7cc11e8b4a5c8a99e1373ff71078de7fa7cef60bd6b76ae52877",
+      "bytes": 17159
+    },
+    {
+      "species_id": "truc_thu",
+      "direction": "se",
+      "action": "attack",
+      "frame": 1,
+      "path": "source_art/monsters/r1_calibration/frames/truc_thu/se/attack/01.png",
+      "source_cell": [
+        2,
+        1
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        13,
+        35,
+        119,
+        115
+      ],
+      "sha256": "f2823b61d8c128da95233a60d6ed8db010739b628929589fb113ad74772ca9ac",
+      "bytes": 16191
+    },
+    {
+      "species_id": "truc_thu",
+      "direction": "se",
+      "action": "attack",
+      "frame": 2,
+      "path": "source_art/monsters/r1_calibration/frames/truc_thu/se/attack/02.png",
+      "source_cell": [
+        2,
+        2
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        9,
+        34,
+        122,
+        112
+      ],
+      "sha256": "26b5421f4b6ce6fd76aab84ac0e308c9e6ed1bf92bb0d8a2bb7dbf20de6189da",
+      "bytes": 17419
+    },
+    {
+      "species_id": "truc_thu",
+      "direction": "se",
+      "action": "attack",
+      "frame": 3,
+      "path": "source_art/monsters/r1_calibration/frames/truc_thu/se/attack/03.png",
+      "source_cell": [
+        2,
+        3
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        5,
+        33,
+        118,
+        124
+      ],
+      "sha256": "dd9c56885edb5b480bc8dec617878cae3bf3ca7e00156105c0a2630ef3599d08",
+      "bytes": 19428
+    },
+    {
+      "species_id": "truc_thu",
+      "direction": "se",
+      "action": "hit",
+      "frame": 0,
+      "path": "source_art/monsters/r1_calibration/frames/truc_thu/se/hit/00.png",
+      "source_cell": [
+        3,
+        0
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        21,
+        30,
+        121,
+        115
+      ],
+      "sha256": "b08e39a2bf58233c1b6ff5f47e3aa140d7e09d71bf260ed7d1138b6065ffaf23",
+      "bytes": 18075
+    },
+    {
+      "species_id": "truc_thu",
+      "direction": "se",
+      "action": "die",
+      "frame": 0,
+      "path": "source_art/monsters/r1_calibration/frames/truc_thu/se/die/00.png",
+      "source_cell": [
+        3,
+        1
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        7,
+        42,
+        117,
+        114
+      ],
+      "sha256": "97bb9dab1aee6560821a3e44690b4b8d67a829e5d9f8e3e51346ca61e4534654",
+      "bytes": 15604
+    },
+    {
+      "species_id": "truc_thu",
+      "direction": "se",
+      "action": "die",
+      "frame": 1,
+      "path": "source_art/monsters/r1_calibration/frames/truc_thu/se/die/01.png",
+      "source_cell": [
+        3,
+        2
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        3,
+        47,
+        115,
+        116
+      ],
+      "sha256": "cb88de5fd4e3a2d6270e9f46821a27b1d75390d78fa7648d44935aa920c17f60",
+      "bytes": 15293
+    },
+    {
+      "species_id": "truc_thu",
+      "direction": "se",
+      "action": "die",
+      "frame": 2,
+      "path": "source_art/monsters/r1_calibration/frames/truc_thu/se/die/02.png",
+      "source_cell": [
+        3,
+        3
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        1,
+        52,
+        115,
+        115
+      ],
+      "sha256": "ed35c52032c499bb0b291666d174409c2c718112704d1373db9461902cfe7bcb",
+      "bytes": 13839
+    },
+    {
+      "species_id": "truc_thu",
+      "direction": "ne",
+      "action": "idle",
+      "frame": 0,
+      "path": "source_art/monsters/r1_calibration/frames/truc_thu/ne/idle/00.png",
+      "source_cell": [
+        4,
+        0
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        14,
+        31,
+        128,
+        119
+      ],
+      "sha256": "5b1602f70963c20af33f031e7fdd975abe01f34c1cef88988d16fa4d7b262cc1",
+      "bytes": 19655
+    },
+    {
+      "species_id": "truc_thu",
+      "direction": "ne",
+      "action": "idle",
+      "frame": 1,
+      "path": "source_art/monsters/r1_calibration/frames/truc_thu/ne/idle/01.png",
+      "source_cell": [
+        4,
+        1
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        0,
+        35,
+        128,
+        120
+      ],
+      "sha256": "767a4fdc56cb3941e0ed0fc786028b22d5e18a2950483f240c90f69ea4f1f373",
+      "bytes": 18302
+    },
+    {
+      "species_id": "truc_thu",
+      "direction": "ne",
+      "action": "idle",
+      "frame": 2,
+      "path": "source_art/monsters/r1_calibration/frames/truc_thu/ne/idle/02.png",
+      "source_cell": [
+        4,
+        2
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        13,
+        47,
+        128,
+        121
+      ],
+      "sha256": "b594c177e773282577f42f97b93ea3862c6fdf714808bab4e466195905b8334f",
+      "bytes": 16796
+    },
+    {
+      "species_id": "truc_thu",
+      "direction": "ne",
+      "action": "run",
+      "frame": 0,
+      "path": "source_art/monsters/r1_calibration/frames/truc_thu/ne/run/00.png",
+      "source_cell": [
+        5,
+        0
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        14,
+        46,
+        121,
+        116
+      ],
+      "sha256": "c2a788d6298d1cd8855b082de38ff8438274928138d3aeb86b1e07eb58b14ac0",
+      "bytes": 14562
+    },
+    {
+      "species_id": "truc_thu",
+      "direction": "ne",
+      "action": "run",
+      "frame": 1,
+      "path": "source_art/monsters/r1_calibration/frames/truc_thu/ne/run/01.png",
+      "source_cell": [
+        5,
+        1
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        8,
+        33,
+        121,
+        117
+      ],
+      "sha256": "c80b8e62a1b161984a703e3bc85f32179dd7e37fb1dcd6146b0d16de7c13838a",
+      "bytes": 15435
+    },
+    {
+      "species_id": "truc_thu",
+      "direction": "ne",
+      "action": "run",
+      "frame": 2,
+      "path": "source_art/monsters/r1_calibration/frames/truc_thu/ne/run/02.png",
+      "source_cell": [
+        5,
+        2
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        5,
+        21,
+        121,
+        112
+      ],
+      "sha256": "0a77d1de16dcf3c5ceb064b4c74ca30d71a52e6436ee58116bcf25d612703e03",
+      "bytes": 15396
+    },
+    {
+      "species_id": "truc_thu",
+      "direction": "ne",
+      "action": "run",
+      "frame": 3,
+      "path": "source_art/monsters/r1_calibration/frames/truc_thu/ne/run/03.png",
+      "source_cell": [
+        5,
+        3
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        4,
+        29,
+        115,
+        116
+      ],
+      "sha256": "f218fa3c2fc29f902d66ea82abf75a5eede2c30f004bc9737eddef62843be293",
+      "bytes": 15753
+    },
+    {
+      "species_id": "truc_thu",
+      "direction": "ne",
+      "action": "attack",
+      "frame": 0,
+      "path": "source_art/monsters/r1_calibration/frames/truc_thu/ne/attack/00.png",
+      "source_cell": [
+        6,
+        0
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        11,
+        34,
+        124,
+        111
+      ],
+      "sha256": "944421577ec1bbb9304a9ebcf19242fc438de759e7f8695a1e03d31872373342",
+      "bytes": 16925
+    },
+    {
+      "species_id": "truc_thu",
+      "direction": "ne",
+      "action": "attack",
+      "frame": 1,
+      "path": "source_art/monsters/r1_calibration/frames/truc_thu/ne/attack/01.png",
+      "source_cell": [
+        6,
+        1
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        14,
+        19,
+        123,
+        104
+      ],
+      "sha256": "3db96ec9244cc13eae78d1a7a3584d7da1c95570a95fb6c5607c6951e3432ecc",
+      "bytes": 16427
+    },
+    {
+      "species_id": "truc_thu",
+      "direction": "ne",
+      "action": "attack",
+      "frame": 2,
+      "path": "source_art/monsters/r1_calibration/frames/truc_thu/ne/attack/02.png",
+      "source_cell": [
+        6,
+        2
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        18,
+        28,
+        120,
+        100
+      ],
+      "sha256": "d8a3a3d1da9b8ad3d35fb6a23983bbc85f90d4fe232d8b1cc7cbacf1b29354cc",
+      "bytes": 14784
+    },
+    {
+      "species_id": "truc_thu",
+      "direction": "ne",
+      "action": "attack",
+      "frame": 3,
+      "path": "source_art/monsters/r1_calibration/frames/truc_thu/ne/attack/03.png",
+      "source_cell": [
+        6,
+        3
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        5,
+        29,
+        122,
+        114
+      ],
+      "sha256": "3ea1d656a9804aa2024c5f082395d0208702cc4225f0df495779cda7fb8044ad",
+      "bytes": 18726
+    },
+    {
+      "species_id": "truc_thu",
+      "direction": "ne",
+      "action": "hit",
+      "frame": 0,
+      "path": "source_art/monsters/r1_calibration/frames/truc_thu/ne/hit/00.png",
+      "source_cell": [
+        7,
+        0
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        11,
+        28,
+        123,
+        114
+      ],
+      "sha256": "618f09ebb17cc2700eda1fbc53eddc8f549070846a55fb31d79c637d9e26c682",
+      "bytes": 18258
+    },
+    {
+      "species_id": "truc_thu",
+      "direction": "ne",
+      "action": "die",
+      "frame": 0,
+      "path": "source_art/monsters/r1_calibration/frames/truc_thu/ne/die/00.png",
+      "source_cell": [
+        7,
+        1
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        13,
+        46,
+        122,
+        111
+      ],
+      "sha256": "b3aa12c180495224918d1db5bf397ad3f032bf6addac62946c3b7816d5d756a1",
+      "bytes": 15900
+    },
+    {
+      "species_id": "truc_thu",
+      "direction": "ne",
+      "action": "die",
+      "frame": 1,
+      "path": "source_art/monsters/r1_calibration/frames/truc_thu/ne/die/01.png",
+      "source_cell": [
+        7,
+        2
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        4,
+        54,
+        119,
+        109
+      ],
+      "sha256": "91c0c860eeb8970059dccc0fed224386403e47deb90883f24856e58047795272",
+      "bytes": 13859
+    },
+    {
+      "species_id": "truc_thu",
+      "direction": "ne",
+      "action": "die",
+      "frame": 2,
+      "path": "source_art/monsters/r1_calibration/frames/truc_thu/ne/die/02.png",
+      "source_cell": [
+        7,
+        3
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        3,
+        58,
+        118,
+        105
+      ],
+      "sha256": "a58594535a4270df0dac9e7d452ea9d39056e86a20163f6e3f4f1403101683cb",
+      "bytes": 12090
+    },
+    {
+      "species_id": "thanh_lang",
+      "direction": "se",
+      "action": "idle",
+      "frame": 0,
+      "path": "source_art/monsters/r1_calibration/frames/thanh_lang/se/idle/00.png",
+      "source_cell": [
+        0,
+        4
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        16,
+        17,
+        125,
+        128
+      ],
+      "sha256": "40418fa6108f3a0b80da35112ddfefb81a9f6ce5993e5a8b9e50084f792dead4",
+      "bytes": 23316
+    },
+    {
+      "species_id": "thanh_lang",
+      "direction": "se",
+      "action": "idle",
+      "frame": 1,
+      "path": "source_art/monsters/r1_calibration/frames/thanh_lang/se/idle/01.png",
+      "source_cell": [
+        0,
+        5
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        20,
+        17,
+        126,
+        128
+      ],
+      "sha256": "60968efa5b62bd7677cec7800610185eefa0fba561207bb286a3b2654bf287cc",
+      "bytes": 22887
+    },
+    {
+      "species_id": "thanh_lang",
+      "direction": "se",
+      "action": "idle",
+      "frame": 2,
+      "path": "source_art/monsters/r1_calibration/frames/thanh_lang/se/idle/02.png",
+      "source_cell": [
+        0,
+        6
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        19,
+        18,
+        126,
+        128
+      ],
+      "sha256": "73ba8a5c2da1339b3f4665b278f271874ea588d85044f16ef52a9c9912f6c9b3",
+      "bytes": 22837
+    },
+    {
+      "species_id": "thanh_lang",
+      "direction": "se",
+      "action": "run",
+      "frame": 0,
+      "path": "source_art/monsters/r1_calibration/frames/thanh_lang/se/run/00.png",
+      "source_cell": [
+        1,
+        4
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        11,
+        0,
+        122,
+        125
+      ],
+      "sha256": "e2a4fe24b5e11984fe6ad9fe69ffa934819181ae1f5ca0408e851b3e42073110",
+      "bytes": 20077
+    },
+    {
+      "species_id": "thanh_lang",
+      "direction": "se",
+      "action": "run",
+      "frame": 1,
+      "path": "source_art/monsters/r1_calibration/frames/thanh_lang/se/run/01.png",
+      "source_cell": [
+        1,
+        5
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        15,
+        0,
+        125,
+        123
+      ],
+      "sha256": "4bfec25ef67c00a5c962b84826de7b0c90b697f28a328feea91d497e5e309861",
+      "bytes": 22053
+    },
+    {
+      "species_id": "thanh_lang",
+      "direction": "se",
+      "action": "run",
+      "frame": 2,
+      "path": "source_art/monsters/r1_calibration/frames/thanh_lang/se/run/02.png",
+      "source_cell": [
+        1,
+        6
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        2,
+        0,
+        128,
+        113
+      ],
+      "sha256": "a4836c9bc35fbb5a9b15619b1d3487dfe2b07c7d97f9d8d2b454bd813e52fbe9",
+      "bytes": 19888
+    },
+    {
+      "species_id": "thanh_lang",
+      "direction": "se",
+      "action": "run",
+      "frame": 3,
+      "path": "source_art/monsters/r1_calibration/frames/thanh_lang/se/run/03.png",
+      "source_cell": [
+        1,
+        7
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        13,
+        40,
+        125,
+        126
+      ],
+      "sha256": "796589de477ecf1c8d9a98a1a09e3930d654b3ba263cbb16ca07ec7eb9228993",
+      "bytes": 18587
+    },
+    {
+      "species_id": "thanh_lang",
+      "direction": "se",
+      "action": "attack",
+      "frame": 0,
+      "path": "source_art/monsters/r1_calibration/frames/thanh_lang/se/attack/00.png",
+      "source_cell": [
+        2,
+        4
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        8,
+        42,
+        121,
+        117
+      ],
+      "sha256": "b6e49be75b8f7edcb74657dc79832c405460a9953081fb2ab43ac653be28cf24",
+      "bytes": 19502
+    },
+    {
+      "species_id": "thanh_lang",
+      "direction": "se",
+      "action": "attack",
+      "frame": 1,
+      "path": "source_art/monsters/r1_calibration/frames/thanh_lang/se/attack/01.png",
+      "source_cell": [
+        2,
+        5
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        10,
+        29,
+        128,
+        123
+      ],
+      "sha256": "01e1222c562fd3b1749159601d67f92d82df628275677bae957863de57170992",
+      "bytes": 20267
+    },
+    {
+      "species_id": "thanh_lang",
+      "direction": "se",
+      "action": "attack",
+      "frame": 2,
+      "path": "source_art/monsters/r1_calibration/frames/thanh_lang/se/attack/02.png",
+      "source_cell": [
+        2,
+        6
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        0,
+        17,
+        123,
+        114
+      ],
+      "sha256": "70f080a828b6e16ff45ffc1f40399793e9dbbe42bb39d4e6b6ec511273217c68",
+      "bytes": 20516
+    },
+    {
+      "species_id": "thanh_lang",
+      "direction": "se",
+      "action": "attack",
+      "frame": 3,
+      "path": "source_art/monsters/r1_calibration/frames/thanh_lang/se/attack/03.png",
+      "source_cell": [
+        2,
+        7
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        13,
+        21,
+        117,
+        122
+      ],
+      "sha256": "6930cf061da1cdde280199618fc62a8ce3495b530b83a6cc270411da53cae58a",
+      "bytes": 20696
+    },
+    {
+      "species_id": "thanh_lang",
+      "direction": "se",
+      "action": "hit",
+      "frame": 0,
+      "path": "source_art/monsters/r1_calibration/frames/thanh_lang/se/hit/00.png",
+      "source_cell": [
+        3,
+        4
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        10,
+        14,
+        117,
+        116
+      ],
+      "sha256": "f315da368aaa354eba2626e9dddc644d6ee4099d611ddb71d3f42b87e6690989",
+      "bytes": 21301
+    },
+    {
+      "species_id": "thanh_lang",
+      "direction": "se",
+      "action": "die",
+      "frame": 0,
+      "path": "source_art/monsters/r1_calibration/frames/thanh_lang/se/die/00.png",
+      "source_cell": [
+        3,
+        5
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        3,
+        31,
+        123,
+        116
+      ],
+      "sha256": "7aafa80e1b05ec2902fc1bf9715ec932a47c5ac78383ef8bd0d1554ed0123b68",
+      "bytes": 21339
+    },
+    {
+      "species_id": "thanh_lang",
+      "direction": "se",
+      "action": "die",
+      "frame": 1,
+      "path": "source_art/monsters/r1_calibration/frames/thanh_lang/se/die/01.png",
+      "source_cell": [
+        3,
+        6
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        2,
+        48,
+        124,
+        115
+      ],
+      "sha256": "5020e8efa27964ec4e62b3ef53cd5664c2b2e57402f22a3a12fd7ed2035a74e2",
+      "bytes": 18477
+    },
+    {
+      "species_id": "thanh_lang",
+      "direction": "se",
+      "action": "die",
+      "frame": 2,
+      "path": "source_art/monsters/r1_calibration/frames/thanh_lang/se/die/02.png",
+      "source_cell": [
+        3,
+        7
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        5,
+        61,
+        125,
+        116
+      ],
+      "sha256": "63922f51939055b2229ad048b36abc3cf2f1fef3f5a2ad8e82ebf91e5e3c4b93",
+      "bytes": 14346
+    },
+    {
+      "species_id": "thanh_lang",
+      "direction": "ne",
+      "action": "idle",
+      "frame": 0,
+      "path": "source_art/monsters/r1_calibration/frames/thanh_lang/ne/idle/00.png",
+      "source_cell": [
+        4,
+        4
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        10,
+        11,
+        113,
+        121
+      ],
+      "sha256": "e2486ebf5b65e6fce076bdaeedd3d32e7bfdaa1f846cbebb0a4961ad8e27c6ea",
+      "bytes": 20918
+    },
+    {
+      "species_id": "thanh_lang",
+      "direction": "ne",
+      "action": "idle",
+      "frame": 1,
+      "path": "source_art/monsters/r1_calibration/frames/thanh_lang/ne/idle/01.png",
+      "source_cell": [
+        4,
+        5
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        11,
+        10,
+        115,
+        122
+      ],
+      "sha256": "3b3b95b1753de9c2f0b9c543d53c675dae732cf3570047480097bbe9e593a1ba",
+      "bytes": 20961
+    },
+    {
+      "species_id": "thanh_lang",
+      "direction": "ne",
+      "action": "idle",
+      "frame": 2,
+      "path": "source_art/monsters/r1_calibration/frames/thanh_lang/ne/idle/02.png",
+      "source_cell": [
+        4,
+        6
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        12,
+        10,
+        118,
+        124
+      ],
+      "sha256": "ccb4050b2c9405985b0a7f5de83299b6129de96e9a67cb74cb808089e2dd1ae4",
+      "bytes": 21320
+    },
+    {
+      "species_id": "thanh_lang",
+      "direction": "ne",
+      "action": "run",
+      "frame": 0,
+      "path": "source_art/monsters/r1_calibration/frames/thanh_lang/ne/run/00.png",
+      "source_cell": [
+        5,
+        4
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        5,
+        23,
+        119,
+        117
+      ],
+      "sha256": "b06690f66f6ffbceee5ffb7fd6daf27a50df20951fdc59e85a46edbe43de5239",
+      "bytes": 17647
+    },
+    {
+      "species_id": "thanh_lang",
+      "direction": "ne",
+      "action": "run",
+      "frame": 1,
+      "path": "source_art/monsters/r1_calibration/frames/thanh_lang/ne/run/01.png",
+      "source_cell": [
+        5,
+        5
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        4,
+        20,
+        122,
+        115
+      ],
+      "sha256": "4bba56c5011511331db7200d823b54d6ca0361d7f36fa677ce6710344cf6cd3e",
+      "bytes": 18251
+    },
+    {
+      "species_id": "thanh_lang",
+      "direction": "ne",
+      "action": "run",
+      "frame": 2,
+      "path": "source_art/monsters/r1_calibration/frames/thanh_lang/ne/run/02.png",
+      "source_cell": [
+        5,
+        6
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        4,
+        18,
+        123,
+        110
+      ],
+      "sha256": "509e70768dcc5f829c90d00d125d2a0a11660fd0600e3ccfbab821a76096deb6",
+      "bytes": 17794
+    },
+    {
+      "species_id": "thanh_lang",
+      "direction": "ne",
+      "action": "run",
+      "frame": 3,
+      "path": "source_art/monsters/r1_calibration/frames/thanh_lang/ne/run/03.png",
+      "source_cell": [
+        5,
+        7
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        10,
+        29,
+        121,
+        117
+      ],
+      "sha256": "0ead28bdd087ceb6644034b23ad40225a5d4f19834d1ff0511802f286ad58d96",
+      "bytes": 18392
+    },
+    {
+      "species_id": "thanh_lang",
+      "direction": "ne",
+      "action": "attack",
+      "frame": 0,
+      "path": "source_art/monsters/r1_calibration/frames/thanh_lang/ne/attack/00.png",
+      "source_cell": [
+        6,
+        4
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        8,
+        24,
+        116,
+        116
+      ],
+      "sha256": "f06968e9a938dee7a57356b0486823ce045ac52d6013f194c70d1448464b7803",
+      "bytes": 18188
+    },
+    {
+      "species_id": "thanh_lang",
+      "direction": "ne",
+      "action": "attack",
+      "frame": 1,
+      "path": "source_art/monsters/r1_calibration/frames/thanh_lang/ne/attack/01.png",
+      "source_cell": [
+        6,
+        5
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        7,
+        16,
+        128,
+        119
+      ],
+      "sha256": "881826c458a4743dbce85bc3ae7087951a1f9337e4a02ffd89d8ea735fc9a195",
+      "bytes": 19164
+    },
+    {
+      "species_id": "thanh_lang",
+      "direction": "ne",
+      "action": "attack",
+      "frame": 2,
+      "path": "source_art/monsters/r1_calibration/frames/thanh_lang/ne/attack/02.png",
+      "source_cell": [
+        6,
+        6
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        0,
+        10,
+        125,
+        109
+      ],
+      "sha256": "611ac53713fdc23a4f8aa9d03785c580f0b4b41569dda3b2b2204cfa2d137cc6",
+      "bytes": 20178
+    },
+    {
+      "species_id": "thanh_lang",
+      "direction": "ne",
+      "action": "attack",
+      "frame": 3,
+      "path": "source_art/monsters/r1_calibration/frames/thanh_lang/ne/attack/03.png",
+      "source_cell": [
+        6,
+        7
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        7,
+        14,
+        119,
+        116
+      ],
+      "sha256": "1d46968572200ed0ba0eba1e23532f42ffea085a55fc534f1a7df82419442da4",
+      "bytes": 19830
+    },
+    {
+      "species_id": "thanh_lang",
+      "direction": "ne",
+      "action": "hit",
+      "frame": 0,
+      "path": "source_art/monsters/r1_calibration/frames/thanh_lang/ne/hit/00.png",
+      "source_cell": [
+        7,
+        4
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        15,
+        14,
+        117,
+        120
+      ],
+      "sha256": "c4c1e9ddb1430c8c42faeee432b2905f83042c07feaae86c194384fb0904fc3b",
+      "bytes": 20960
+    },
+    {
+      "species_id": "thanh_lang",
+      "direction": "ne",
+      "action": "die",
+      "frame": 0,
+      "path": "source_art/monsters/r1_calibration/frames/thanh_lang/ne/die/00.png",
+      "source_cell": [
+        7,
+        5
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        2,
+        33,
+        128,
+        116
+      ],
+      "sha256": "04fbaeedfa76f69a74bdca5f57aee5c542a3c48edb1ca5e58a45780bd48aa028",
+      "bytes": 19985
+    },
+    {
+      "species_id": "thanh_lang",
+      "direction": "ne",
+      "action": "die",
+      "frame": 1,
+      "path": "source_art/monsters/r1_calibration/frames/thanh_lang/ne/die/01.png",
+      "source_cell": [
+        7,
+        6
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        0,
+        57,
+        119,
+        116
+      ],
+      "sha256": "a0af2fb4ba04339619eb8925c4564f66ff5895d4cf8585c6b2d0bb6c89feb9ca",
+      "bytes": 16631
+    },
+    {
+      "species_id": "thanh_lang",
+      "direction": "ne",
+      "action": "die",
+      "frame": 2,
+      "path": "source_art/monsters/r1_calibration/frames/thanh_lang/ne/die/02.png",
+      "source_cell": [
+        7,
+        7
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        0,
+        63,
+        124,
+        114
+      ],
+      "sha256": "2e7e0511e882c9ae3d07b7f7c57028d42f0b3b4c53b32a4fb2eb0a15a855dca9",
+      "bytes": 13581
+    },
+    {
+      "species_id": "hac_lang",
+      "direction": "se",
+      "action": "idle",
+      "frame": 0,
+      "path": "source_art/monsters/r1_calibration/frames/hac_lang/se/idle/00.png",
+      "source_cell": [
+        0,
+        8
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        13,
+        17,
+        128,
+        128
+      ],
+      "sha256": "d94d4d6cccddfedadbd2094643886100d71a7daf9dd897d2d80cc88c52b6a022",
+      "bytes": 25088
+    },
+    {
+      "species_id": "hac_lang",
+      "direction": "se",
+      "action": "idle",
+      "frame": 1,
+      "path": "source_art/monsters/r1_calibration/frames/hac_lang/se/idle/01.png",
+      "source_cell": [
+        0,
+        9
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        17,
+        10,
+        128,
+        128
+      ],
+      "sha256": "8efd6c5de576f4bde905facf653e6cc41a386d444d1a91a0f491cb9d65732005",
+      "bytes": 26423
+    },
+    {
+      "species_id": "hac_lang",
+      "direction": "se",
+      "action": "idle",
+      "frame": 2,
+      "path": "source_art/monsters/r1_calibration/frames/hac_lang/se/idle/02.png",
+      "source_cell": [
+        0,
+        10
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        18,
+        22,
+        128,
+        128
+      ],
+      "sha256": "080ff4c2e25d05bb3f1a72d323f96a0915acd217c950d0d51829d4dc9d348497",
+      "bytes": 23332
+    },
+    {
+      "species_id": "hac_lang",
+      "direction": "se",
+      "action": "run",
+      "frame": 0,
+      "path": "source_art/monsters/r1_calibration/frames/hac_lang/se/run/00.png",
+      "source_cell": [
+        1,
+        8
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        9,
+        0,
+        124,
+        126
+      ],
+      "sha256": "1ca86cf14e77c75caabc6942971c4efdf386e0489b43b003e3ec507a4638fa67",
+      "bytes": 21459
+    },
+    {
+      "species_id": "hac_lang",
+      "direction": "se",
+      "action": "run",
+      "frame": 1,
+      "path": "source_art/monsters/r1_calibration/frames/hac_lang/se/run/01.png",
+      "source_cell": [
+        1,
+        9
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        10,
+        0,
+        128,
+        125
+      ],
+      "sha256": "9480ad1e8e7a5f3a34182cfbf257bddec0e6dee159ea44a754e50a0765252419",
+      "bytes": 20143
+    },
+    {
+      "species_id": "hac_lang",
+      "direction": "se",
+      "action": "run",
+      "frame": 2,
+      "path": "source_art/monsters/r1_calibration/frames/hac_lang/se/run/02.png",
+      "source_cell": [
+        1,
+        10
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        2,
+        0,
+        128,
+        103
+      ],
+      "sha256": "513375d0340f7772d31eef99d8eef9f9a309f828ea77ac96fc8e50ed651e7c93",
+      "bytes": 18738
+    },
+    {
+      "species_id": "hac_lang",
+      "direction": "se",
+      "action": "run",
+      "frame": 3,
+      "path": "source_art/monsters/r1_calibration/frames/hac_lang/se/run/03.png",
+      "source_cell": [
+        1,
+        11
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        0,
+        38,
+        123,
+        126
+      ],
+      "sha256": "ee2307d7c85cff9c02612b9a2b6d2723b8f6739e00b49f0909665a8195d3b215",
+      "bytes": 19193
+    },
+    {
+      "species_id": "hac_lang",
+      "direction": "se",
+      "action": "attack",
+      "frame": 0,
+      "path": "source_art/monsters/r1_calibration/frames/hac_lang/se/attack/00.png",
+      "source_cell": [
+        2,
+        8
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        9,
+        35,
+        126,
+        122
+      ],
+      "sha256": "0ca70fe22b864172e6e9bc27fb4b0db521ec767fd23940b36ce0e925f24d717b",
+      "bytes": 20521
+    },
+    {
+      "species_id": "hac_lang",
+      "direction": "se",
+      "action": "attack",
+      "frame": 1,
+      "path": "source_art/monsters/r1_calibration/frames/hac_lang/se/attack/01.png",
+      "source_cell": [
+        2,
+        9
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        6,
+        19,
+        125,
+        122
+      ],
+      "sha256": "12d5477b3fb8186d51aff14ab592729f0dfdfbaa318baea17431095e67631e79",
+      "bytes": 20791
+    },
+    {
+      "species_id": "hac_lang",
+      "direction": "se",
+      "action": "attack",
+      "frame": 2,
+      "path": "source_art/monsters/r1_calibration/frames/hac_lang/se/attack/02.png",
+      "source_cell": [
+        2,
+        10
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        2,
+        15,
+        128,
+        105
+      ],
+      "sha256": "990d9d473006c13601919515a0467d1ff8c727ceebc4bfd727b8e91aee869f4f",
+      "bytes": 20533
+    },
+    {
+      "species_id": "hac_lang",
+      "direction": "se",
+      "action": "attack",
+      "frame": 3,
+      "path": "source_art/monsters/r1_calibration/frames/hac_lang/se/attack/03.png",
+      "source_cell": [
+        2,
+        11
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        14,
+        29,
+        123,
+        126
+      ],
+      "sha256": "4a01f99df625eb17ef4a5901646ddae3930bd4b9281e37671bdf18de230f6a6c",
+      "bytes": 21007
+    },
+    {
+      "species_id": "hac_lang",
+      "direction": "se",
+      "action": "hit",
+      "frame": 0,
+      "path": "source_art/monsters/r1_calibration/frames/hac_lang/se/hit/00.png",
+      "source_cell": [
+        3,
+        8
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        8,
+        13,
+        126,
+        117
+      ],
+      "sha256": "213b53cfd4dd9a43e23a2b2d260c8b1f1ffde3880f38e53a274159645e0c1913",
+      "bytes": 20358
+    },
+    {
+      "species_id": "hac_lang",
+      "direction": "se",
+      "action": "die",
+      "frame": 0,
+      "path": "source_art/monsters/r1_calibration/frames/hac_lang/se/die/00.png",
+      "source_cell": [
+        3,
+        9
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        7,
+        38,
+        125,
+        116
+      ],
+      "sha256": "31b8e6cd7fd7b80eb772d75ff746b670a634cb61d296b5c2cec43a8cc39cf211",
+      "bytes": 19373
+    },
+    {
+      "species_id": "hac_lang",
+      "direction": "se",
+      "action": "die",
+      "frame": 1,
+      "path": "source_art/monsters/r1_calibration/frames/hac_lang/se/die/01.png",
+      "source_cell": [
+        3,
+        10
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        5,
+        55,
+        126,
+        116
+      ],
+      "sha256": "872842fd62cf94fc66d3c1af3cb9dd3b345dbc16ef4e8f1fa89dd0702f9563a8",
+      "bytes": 15869
+    },
+    {
+      "species_id": "hac_lang",
+      "direction": "se",
+      "action": "die",
+      "frame": 2,
+      "path": "source_art/monsters/r1_calibration/frames/hac_lang/se/die/02.png",
+      "source_cell": [
+        3,
+        11
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        2,
+        66,
+        126,
+        116
+      ],
+      "sha256": "bb6d05df370efe051d0a99da782161cc86a425e7c65cc7c7756696121eb8eae2",
+      "bytes": 13111
+    },
+    {
+      "species_id": "hac_lang",
+      "direction": "ne",
+      "action": "idle",
+      "frame": 0,
+      "path": "source_art/monsters/r1_calibration/frames/hac_lang/ne/idle/00.png",
+      "source_cell": [
+        4,
+        8
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        7,
+        13,
+        119,
+        123
+      ],
+      "sha256": "9571779ccd4cc7bab29229f8169c5ea7ed2aac27db98dcdeb1104f0e330656f4",
+      "bytes": 21897
+    },
+    {
+      "species_id": "hac_lang",
+      "direction": "ne",
+      "action": "idle",
+      "frame": 1,
+      "path": "source_art/monsters/r1_calibration/frames/hac_lang/ne/idle/01.png",
+      "source_cell": [
+        4,
+        9
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        10,
+        7,
+        119,
+        120
+      ],
+      "sha256": "bc1702f70b970bfc8944cec3e24844cff3b32d0021f91dbd21e5fdd0c3c0f8ef",
+      "bytes": 21747
+    },
+    {
+      "species_id": "hac_lang",
+      "direction": "ne",
+      "action": "idle",
+      "frame": 2,
+      "path": "source_art/monsters/r1_calibration/frames/hac_lang/ne/idle/02.png",
+      "source_cell": [
+        4,
+        10
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        13,
+        13,
+        119,
+        124
+      ],
+      "sha256": "763d133a3983959939e80efaf5f5e182bcd7ce4f0aa1568b1cfc373151c608e3",
+      "bytes": 20350
+    },
+    {
+      "species_id": "hac_lang",
+      "direction": "ne",
+      "action": "run",
+      "frame": 0,
+      "path": "source_art/monsters/r1_calibration/frames/hac_lang/ne/run/00.png",
+      "source_cell": [
+        5,
+        8
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        10,
+        24,
+        126,
+        117
+      ],
+      "sha256": "cb92702aa29bf130b1211a40be5edbf1c26ca31f570fad4cac65ce99b9e12a56",
+      "bytes": 18185
+    },
+    {
+      "species_id": "hac_lang",
+      "direction": "ne",
+      "action": "run",
+      "frame": 1,
+      "path": "source_art/monsters/r1_calibration/frames/hac_lang/ne/run/01.png",
+      "source_cell": [
+        5,
+        9
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        7,
+        24,
+        126,
+        109
+      ],
+      "sha256": "55f171b6edae830beb67a8ddf360845797004a49f8b9214f068ac9359c3ef801",
+      "bytes": 17773
+    },
+    {
+      "species_id": "hac_lang",
+      "direction": "ne",
+      "action": "run",
+      "frame": 2,
+      "path": "source_art/monsters/r1_calibration/frames/hac_lang/ne/run/02.png",
+      "source_cell": [
+        5,
+        10
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        0,
+        23,
+        128,
+        101
+      ],
+      "sha256": "9ac93e5e19801143b2ea8b683ccdd899c6b1d484a830347fd29c2a19b0e01892",
+      "bytes": 15932
+    },
+    {
+      "species_id": "hac_lang",
+      "direction": "ne",
+      "action": "run",
+      "frame": 3,
+      "path": "source_art/monsters/r1_calibration/frames/hac_lang/ne/run/03.png",
+      "source_cell": [
+        5,
+        11
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        0,
+        26,
+        121,
+        119
+      ],
+      "sha256": "b01e64f7290ee4f14273f6c61a32d1b28b478786aad6e4d5a52f704cd1a8bf90",
+      "bytes": 17802
+    },
+    {
+      "species_id": "hac_lang",
+      "direction": "ne",
+      "action": "attack",
+      "frame": 0,
+      "path": "source_art/monsters/r1_calibration/frames/hac_lang/ne/attack/00.png",
+      "source_cell": [
+        6,
+        8
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        7,
+        25,
+        124,
+        118
+      ],
+      "sha256": "6f9b4fd9fe032ee8915bdfacc157ac59ced035df561e50bb815f95fd70317ed0",
+      "bytes": 19831
+    },
+    {
+      "species_id": "hac_lang",
+      "direction": "ne",
+      "action": "attack",
+      "frame": 1,
+      "path": "source_art/monsters/r1_calibration/frames/hac_lang/ne/attack/01.png",
+      "source_cell": [
+        6,
+        9
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        5,
+        15,
+        128,
+        116
+      ],
+      "sha256": "4d85ef564a529f61dea741fd73f5c385ca1542f18dfe3ace4d4390e5e7d5f05d",
+      "bytes": 19961
+    },
+    {
+      "species_id": "hac_lang",
+      "direction": "ne",
+      "action": "attack",
+      "frame": 2,
+      "path": "source_art/monsters/r1_calibration/frames/hac_lang/ne/attack/02.png",
+      "source_cell": [
+        6,
+        10
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        0,
+        10,
+        123,
+        110
+      ],
+      "sha256": "795084a1ffd356b0a816f60b2057a9dec6997a66590cf7bd574881559d44a485",
+      "bytes": 20047
+    },
+    {
+      "species_id": "hac_lang",
+      "direction": "ne",
+      "action": "attack",
+      "frame": 3,
+      "path": "source_art/monsters/r1_calibration/frames/hac_lang/ne/attack/03.png",
+      "source_cell": [
+        6,
+        11
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        2,
+        25,
+        121,
+        118
+      ],
+      "sha256": "0f8363cba406321977a60ebc8241c4d37c2fa24e2a85fb7ea7e2a891d774efdc",
+      "bytes": 19650
+    },
+    {
+      "species_id": "hac_lang",
+      "direction": "ne",
+      "action": "hit",
+      "frame": 0,
+      "path": "source_art/monsters/r1_calibration/frames/hac_lang/ne/hit/00.png",
+      "source_cell": [
+        7,
+        8
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        21,
+        12,
+        122,
+        120
+      ],
+      "sha256": "c2d058c510b22fcf00af129ffd8b7d99d2daa0ec8f081949f10a3d356431f840",
+      "bytes": 19642
+    },
+    {
+      "species_id": "hac_lang",
+      "direction": "ne",
+      "action": "die",
+      "frame": 0,
+      "path": "source_art/monsters/r1_calibration/frames/hac_lang/ne/die/00.png",
+      "source_cell": [
+        7,
+        9
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        5,
+        34,
+        123,
+        116
+      ],
+      "sha256": "17ca029d65647ee747550d393daeb8f7513f0256a4315ad0b6e20f4d765ff0b0",
+      "bytes": 18494
+    },
+    {
+      "species_id": "hac_lang",
+      "direction": "ne",
+      "action": "die",
+      "frame": 1,
+      "path": "source_art/monsters/r1_calibration/frames/hac_lang/ne/die/01.png",
+      "source_cell": [
+        7,
+        10
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        3,
+        57,
+        128,
+        115
+      ],
+      "sha256": "b73733a518e914c40508584d8767f16d4ed1121c87eb5f53eea57f6f83774e56",
+      "bytes": 15434
+    },
+    {
+      "species_id": "hac_lang",
+      "direction": "ne",
+      "action": "die",
+      "frame": 2,
+      "path": "source_art/monsters/r1_calibration/frames/hac_lang/ne/die/02.png",
+      "source_cell": [
+        7,
+        11
+      ],
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        64,
+        120
+      ],
+      "alpha_bbox_16": [
+        0,
+        71,
+        125,
+        116
+      ],
+      "sha256": "e1f19151901a6b6f99c093d1c77144f3fdd29b95825a79f37883c43990358496",
+      "bytes": 12549
+    }
+  ],
+  "owner_approval": "pending",
+  "art_self_review": "candidate_reviewed_at_native_128px",
+  "generator": "OpenAI ImageGen",
+  "generator_model_version": "not_provided",
+  "generation_record": "source_art/monsters/r1_calibration/generation_record.json",
+  "source_rights": "generated_candidate; owner-provided reference redistribution rights unknown",
+  "foot_pivot": [
+    64,
+    120
+  ],
+  "cache_key": "b39e5986406ba8b82ab2a01e93ada0e3c87723a6258e7d955ee9cbff2a2af0a5"
+}

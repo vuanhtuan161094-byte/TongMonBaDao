@@ -328,7 +328,8 @@ const PVE_SCHOOL_CONTACT := {
 var pve_clock := 0.0
 var _pve_last_visual_encounter_id := ""
 var pve_source_atlas := CombatV5SourceAAtlas.new()
-var pve_animal_atlas := CombatV4SpriteAtlas.new()
+const PVE_MONSTER_ANIMATION_ATLAS_SCRIPT := preload("res://src/presentation/p3/monster_animation_atlas_v1.gd")
+var pve_monster_animation_atlas = PVE_MONSTER_ANIMATION_ATLAS_SCRIPT.new()
 var pve_jx_sword_vfx = PVE_JX_VFX_ADAPTER_SCRIPT.new()
 var pve_a3_sword_vfx = A3_SWORD_VFX.new()
 var pve_r2_formation = R2_FORMATION.new()
@@ -1549,9 +1550,9 @@ func _apply_pve_actor_events(events: Array[Dictionary],snapshot: MapBattleV2) ->
                 var elapsed_windup := clampf(float(event.get("basic_impact_at",0.0))-float(event.get("basic_windup_at",0.0)),0.0,attack_window)
                 if event.has("basic_windup_at"):
                     pve_actor_actions[source_id] = {"action":"attack","started":pve_clock-elapsed_windup,
-                        "until":pve_clock+maxf(0.18,attack_window-elapsed_windup)}
+                        "until":pve_clock+maxf(0.18,attack_window-elapsed_windup),"windup":elapsed_windup}
                 elif str(existing.get("action","")) != "attack":
-                    pve_actor_actions[source_id] = {"action":"attack","started":pve_clock,"until":pve_clock+attack_window}
+                    pve_actor_actions[source_id] = {"action":"attack","started":pve_clock,"until":pve_clock+attack_window,"windup":0.0}
             # An actual positive hit may play a short reaction, without
             # interrupting the victim's own cast or attack animation.
             if float(event.get("damage",0.0)) > 0.0 and snapshot.actors.has(target_id):
@@ -2497,13 +2498,14 @@ func _draw_pve_actor(data: Dictionary) -> void:
         facing = Vector2.RIGHT if side == "disciple" else Vector2.LEFT
     var row: Dictionary = pve_view_rows.get(id,{})
     var age := maxf(0.0,pve_clock-float(visual.get("started",pve_clock)))
+    var species_id := str(actor.get("species_id",""))
     # Real PvE now prioritizes the saved 12-school/24-sex AS-CHAR identity.
     # This is a visual adapter only; all battle events still come from MapBattleV2.
     var crowd_scale := _pve_crowd_scale(id,foot) if alive else 1.0
     # Grounded oval shadow makes the foot position legible even on detailed grass.
     if alive:
         draw_set_transform(foot,0.0,Vector2(1.0,0.42))
-        var shadow_radius := 14.0 if side == "disciple" else 19.0
+        var shadow_radius := 14.0 if side == "disciple" else (13.0 if species_id == "truc_thu" else 19.0)
         for layer in range(3):
             draw_circle(Vector2.ZERO,shadow_radius*(1.0-float(layer)*0.17),Color(0.035,0.045,0.025,0.08))
         draw_set_transform(Vector2.ZERO)
@@ -2512,21 +2514,24 @@ func _draw_pve_actor(data: Dictionary) -> void:
         drawn = PveASCharFrameRendererV1.draw_actor(self,
             str(row.get("aschar_school","")),str(row.get("aschar_sex","male")),
             action,foot,project(facing),age,0.155*crowd_scale,maxf(0.0,float(visual.get("until",pve_clock))-float(visual.get("started",pve_clock))))
-    # Existing eight-direction Source VL wolf frames, including real hit/death.
-    # Trúc Thử uses a smaller temporary animal proxy, never a fake species ID.
-    var species := str(actor.get("species_id",""))
-    if not drawn and side == "monster" and species in ["truc_thu","thanh_lang","hac_lang"]:
-        var animal_scale := 0.68 if species == "truc_thu" else (1.02 if species == "thanh_lang" else 1.12)
-        var frame: Dictionary = pve_animal_atlas.frame_region("wolf","attack" if action == "cast" else action,project(facing),age)
-        if not frame.is_empty():
-            var source: Rect2 = frame["source"]
-            var anchor: Vector2 = frame["anchor"]
-            anchor.y = minf(anchor.y,source.size.y-3.0)
-            var scale_factor := animal_scale*crowd_scale*float(frame["scale"])*0.86
-            var tint := Color(0.88,0.80,0.66) if species == "truc_thu" else (Color(0.63,0.68,0.70) if species == "hac_lang" else Color(0.91,0.95,0.92))
+    # Source-painted frame-by-frame assets replace the shared wolf tint proxy
+    # for these three live species. Art does not create or move combat events.
+    if not drawn and side == "monster":
+        var monster_frame: Dictionary = pve_monster_animation_atlas.frame_region(
+            species_id,action,project(facing),age,visual)
+        if not monster_frame.is_empty():
+            var source: Rect2 = monster_frame["source"]
+            var anchor: Vector2 = monster_frame["anchor"]
+            var scale_factor := float(monster_frame["scale"])*crowd_scale
+            var flip_h := bool(monster_frame.get("flip_h",false))
+            var transform_scale := Vector2(-scale_factor if flip_h else scale_factor,scale_factor)
+            var tint := Color.WHITE
             if not alive:
                 tint.a = 1.0-smoothstep(0.65,PVE_CORPSE_SECONDS,age)
-            draw_texture_rect_region(frame["texture"],Rect2(foot-anchor*scale_factor,source.size*scale_factor),source,tint)
+            draw_set_transform(foot,0.0,transform_scale)
+            draw_texture_rect_region(monster_frame["texture"],
+                Rect2(Vector2(-anchor.x,-anchor.y),source.size),source,tint)
+            draw_set_transform(Vector2.ZERO)
             drawn = true
     # Source A remains available for other monsters/Bosses, never for disciples.
     if not drawn and side != "disciple":

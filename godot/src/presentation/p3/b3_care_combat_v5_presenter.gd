@@ -14,6 +14,7 @@ const HP_GOOD := Color(0.36,0.83,0.45,1.0)
 const HP_ENEMY := Color(0.91,0.39,0.35,1.0)
 const WARNING := Color(0.92,0.28,0.20,0.32)
 const GRID_SIZE := Vector2(36.0,20.0)
+const PVE_MONSTER_ANIMATION_ATLAS_SCRIPT := preload("res://src/presentation/p3/monster_animation_atlas_v1.gd")
 # Owner-supplied Võ Lâm Idle HP strip; keep raw PNG and provenance in repo.
 const JX_HP_STRIP: Texture2D = preload("res://assets/combat_v4/jx1_ui/bar_hp.png")
 # Verified and already imported Source A environment art (not borrowed JX binary).
@@ -38,6 +39,7 @@ var compact_source_a_actor_overlays: bool = false
 var source_a_selected_actor_id: String = ""
 var draw_pilot_ground: bool = false
 var _source_atlas := CombatV5SourceAAtlas.new()
+var _monster_animation_atlas = PVE_MONSTER_ANIMATION_ATLAS_SCRIPT.new()
 var _jx_private_ground: Texture2D
 var _jx_private_ground_checked := false
 var _frame_clock: float = 0.0
@@ -404,7 +406,11 @@ func _ingest_authority_events() -> void:
                 if (existing.is_empty()
                         or str(existing.get("action","")) != "attack"
                         or not is_equal_approx(float(existing.get("started",-1.0)),_frame_clock)):
-                    _action_cues[source] = {"action":"attack", "started":_frame_clock, "until":_frame_clock+0.45}
+                    # This legacy adapter receives ordinary strike cues at the
+                    # settled hit receipt, so show the authored contact pose at
+                    # that exact cue instead of pretending to know pre-windup.
+                    _action_cues[source] = {"action":"attack", "started":_frame_clock,
+                        "until":_frame_clock+0.45,"windup":0.0}
                 if battle.actors.has(target):
                     var direction := (battle.actors[target]["position"] as Vector2) - (battle.actors[source]["position"] as Vector2)
                     if direction.length_squared() > 0.001:
@@ -1340,6 +1346,33 @@ func _draw() -> void:
                 float(authored_clip.get("age",0.0)),0.22*spectator_zoom())
             if art_used:
                 hp_y = -72.0*spectator_zoom()
+        # Shared frame-by-frame monster atlas for the current live common
+        # species. The presenter reads its existing action cue; combat position,
+        # timing and damage remain owned by MapBattleV2.
+        if not art_used and side == "monster":
+            var species_id := str(actor.get("species_id",""))
+            if _monster_animation_atlas.has_species(species_id):
+                var clip := _actor_clip(str(id),alive)
+                var world_position: Vector2 = visual_position(str(id),actor["position"])
+                var logical_facing: Vector2 = _facing.get(str(id),Vector2.RIGHT)
+                var screen_facing := point_on_map(world_position+logical_facing)-at
+                var cue: Dictionary = _action_cues.get(str(id),{})
+                var frame: Dictionary = _monster_animation_atlas.frame_region(
+                    species_id,str(clip.get("name","idle")),screen_facing,
+                    float(clip.get("age",0.0)),cue)
+                if not frame.is_empty():
+                    var source: Rect2 = frame["source"]
+                    var anchor: Vector2 = frame["anchor"]
+                    var frame_scale := float(frame["scale"])*spectator_zoom()
+                    var flip_h := bool(frame.get("flip_h",false))
+                    var transform_scale := Vector2(-frame_scale if flip_h else frame_scale,frame_scale)
+                    var tint := Color.WHITE
+                    draw_set_transform(at,0.0,transform_scale)
+                    draw_texture_rect_region(frame["texture"],
+                        Rect2(Vector2(-anchor.x,-anchor.y),source.size),source,tint)
+                    draw_set_transform(Vector2.ZERO,0.0,Vector2.ONE)
+                    hp_y = -anchor.y*frame_scale-10.0
+                    art_used = true
         if not art_used and jxqy2.active and (side != "disciple" or str(actor.get("visual_weapon_path","")) == "sword"):
             var clip := _actor_clip(str(id),alive)
             var world_position: Vector2 = visual_position(str(id),actor["position"])

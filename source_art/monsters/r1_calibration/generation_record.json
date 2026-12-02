@@ -1,0 +1,138 @@
+{
+  "schema": "tmb_monster_art_generation_record_v1",
+  "project": "TongMonBaDao",
+  "pr": 72,
+  "branch": "integration/pve-p0-playable-ui-20261103",
+  "base_head": "cf086f574300c5687e3b78a16b590071558d3431",
+  "recorded_utc": "2026-12-02 03:22 UTC",
+  "generator": {
+    "tool": "OpenAI ImageGen",
+    "model_version": "not provided",
+    "reported_cost": null,
+    "total_calls": 5,
+    "retained_output_sheets": 4,
+    "note": "One initial generation completed but its data-URL persistence command exceeded the OS argument limit; the unretained sheet was regenerated once through chunked writes."
+  },
+  "reference_inputs": [
+    {
+      "file": "01_guofeng_character_reference.webp",
+      "sha256": "aafa63ad79f4729a543e2f78ec2bd6591ba5bbedc55c1973bae8920a16f96a41",
+      "status": "reference_only",
+      "rights": "owner-provided reference; redistribution rights not established"
+    },
+    {
+      "file": "02_hac_giac_yeu_vien.webp",
+      "sha256": "4ca051afce7daa8191fdc81d8f9f65fb15270d806fc3fc045204c068afe2b1d0",
+      "status": "primary_style_reference",
+      "rights": "owner-provided reference; redistribution rights not established"
+    },
+    {
+      "file": "03_huyen_lan_xa.webp",
+      "sha256": "a73314207d944ff79f0142b36702b99dde924325ce81fe11420d97ffca147b7d",
+      "status": "primary_style_reference",
+      "rights": "owner-provided reference; redistribution rights not established"
+    },
+    {
+      "file": "04_bestiary_concept_sheet.webp",
+      "sha256": "7a0c7c5d1dd9a48b51cbc067bebdbfe7b0d589aa1af9aa14d87f6d5a957a57c4",
+      "status": "candidate_not_runtime",
+      "rights": "owner-provided reference; redistribution rights not established"
+    }
+  ],
+  "retained_outputs": [
+    {
+      "path": "source_art/monsters/r1_calibration/monster_masters.png",
+      "sha256": "10171eca02475af022212923aaad53cdd8ae05ee3560387fb9dee3fd90c3179f",
+      "bytes": 1932780,
+      "dimensions": [
+        2172,
+        724
+      ],
+      "format": "PNG",
+      "alpha": true
+    },
+    {
+      "path": "source_art/monsters/r1_calibration/truc_thu_master.png",
+      "sha256": "1b508410db3cb3d57240f685d5439a776089832b8d23dc03dbcd872f5f92cb5b",
+      "bytes": 1986995,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "format": "PNG",
+      "alpha": true
+    },
+    {
+      "path": "source_art/monsters/r1_calibration/r1_three_monster_animation_sheet.png",
+      "sha256": "d756b4bf0c3f4dbaf909c828cb3e27cb00a368f5a7a2663c10046708efb383bf",
+      "bytes": 2664955,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "format": "PNG",
+      "alpha": true
+    },
+    {
+      "path": "source_art/monsters/r1_calibration/wolf_masters_sheet.png",
+      "sha256": "78b6484060ad6c18da0b709533442e8af8d0651827e50a6a1e959c33b4866dfa",
+      "bytes": 1571117,
+      "dimensions": [
+        2172,
+        724
+      ],
+      "format": "PNG",
+      "alpha": true
+    },
+    {
+      "path": "source_art/monsters/r1_calibration/masters/truc_thu_master.png",
+      "sha256": "bd0ab16c3e0c9b5b188212ebfe26764ec3932eab19248411853c64c0f76044c1",
+      "bytes": 1637971,
+      "dimensions": [
+        1349,
+        900
+      ],
+      "format": "PNG",
+      "alpha": true
+    },
+    {
+      "path": "source_art/monsters/r1_calibration/masters/thanh_lang_master.png",
+      "sha256": "c779bea9e986787cfe7e78491346a185b490d7ab47ec78f7348fb578294e92b6",
+      "bytes": 634086,
+      "dimensions": [
+        745,
+        724
+      ],
+      "format": "PNG",
+      "alpha": true
+    },
+    {
+      "path": "source_art/monsters/r1_calibration/masters/hac_lang_master.png",
+      "sha256": "90494587b791f35f75e7bb482014f5d8b89cc91318faa9297d129015fce67487",
+      "bytes": 795620,
+      "dimensions": [
+        864,
+        724
+      ],
+      "format": "PNG",
+      "alpha": true
+    },
+    {
+      "path": "source_art/monsters/r1_calibration/contact_sheet.png",
+      "sha256": "2ebf61540a3d5ec217abbbacc737df1003a9e5e1b754d2fa8a68c216cfdd8f7d",
+      "bytes": 1287934,
+      "dimensions": [
+        1756,
+        1616
+      ],
+      "format": "PNG",
+      "alpha": false
+    }
+  ],
+  "prompt_record": "generation_prompts.md",
+  "asset_state": "candidate_qa_pending",
+  "owner_approval": "pending",
+  "gameplay_authority_changed": false,
+  "combat_timing_changed": false,
+  "save_or_economy_changed": false
+}
