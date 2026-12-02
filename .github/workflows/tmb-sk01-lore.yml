@@ -1,11 +1,5 @@
 name: TMB SK01 | lore and archive
 on:
-  push:
-    branches: [integration/pve-p0-playable-ui-20261103]
-    paths:
-      - 'godot/data/presentation/tmb_skill_lore_v1.json'
-      - 'godot/src/presentation/p2_skill_lore_view.gd'
-      - '.github/workflows/tmb-sk01-lore.yml'
   workflow_dispatch:
 permissions:
   contents: read
