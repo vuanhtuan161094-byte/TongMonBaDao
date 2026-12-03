@@ -6,6 +6,8 @@ Ngày lập: 18/11/2026. Repo: \`vuanhtuan161094-byte/TongMonBaDao\`, Draft PR #
 
 **Phạm vi và mức chắc chắn:** D0 là bản chỉ huy thiết kế. “Đã duyệt” phải có nguồn quyết định gốc; “Đề xuất D1/D4” chưa phải người dùng khóa, kể cả khi đã có công thức mẫu. Không dùng chữ PASS/SHIPPED cho tài liệu. Bách khoa là một nơi tra cứu, không mở trang Wiki hay danh mục QA khác.
 
+> **Current authority 03/12/2026:** D01–D15 latest owner locks and D16 detail/closure index in section I supersede contradictory historical directions in A–H. D0 historical work-package names D1–D6 are not the newer D01–D15 decision numbering. The audit counts in A–H are historical unless reverified below. Design only.
+
 ## A. Thứ tự hoàn thiện thiết kế — không phải thứ tự lặp QA
 
 | Gói | Hệ | Thiết kế cần đóng | Đầu ra kiểm được | Nguồn | Thứ tự |
@@ -120,3 +122,73 @@ Luồng chuẩn: producer có thật → Warehouse hiện có → công thức x
 | D6 | 36 nhánh kỹ năng, buff/debuff, VFX semantics | Skill effect thật được mô tả, loại khóa được gắn trạng thái, không bịa số hoặc art PASS |
 
 **Điểm chốt:** thiết kế hoàn chỉnh trước khi giao coding. Không thêm một chiến dịch “đóng P0” mới. Tàng Kinh Các chỉ trình bày hai trục tách biệt **Thiết kế** và **Triển khai**.
+
+## I. D16 — TOTAL DESIGN & DATA CLOSURE — 2026-12-03
+
+**Current controlling index:** D01–D15 owner directions are locked; D16 detailed data/design closure is OPEN. At source HEAD `f4a8a8fc6dee1b45af344f1841042326a4cb7a2a`, fetched all 12 canonical documents and parsed the 15 owner-lock sections: 285 rows, 285 distinct decision IDs (1..285), no missing/duplicate ID. This verifies presence and option labels, not implementation or all effects. Non-C choices: 4B, 5B, 9B, 31B, 32B, 33B, 34A, 36B, 47B, 128B, 266B. All others C, including 234C. Keep the original decision tables in their source documents; this is an index, not another copy of authority.
+
+| Group | IDs | Canonical source | Locked direction | Remaining detail blocker |
+|---|---|---|---|---|
+| D01 | 1–10 | [Source](../P3_7_TIME_SPEED_COOLDOWN_SPEC.md) | Actor movement, real arrival and one job | Route graph, travel durations, physical interaction points |
+| D02 | 11–30 | [Source](../DISCIPLE_CHARACTERISTICS_STAT_FRAMEWORK_V2.md) | Life AI, needs, mood, safety and assignment | Need curves, state priorities, interruption/refund rules |
+| D03 | 31–45 | [Source](../DISCIPLE_MASTER_SCHEMA.md) | Seven foundations, manual major breakthrough/allocation, lifespan | Quality thresholds/migration, age/lifespan, rescue and rebirth, Body gates |
+| D04 | 46–65 | [Source](../P3_7_LONG_TERM_SECT_ECONOMY_HUNTING_SPEC.md) | Organization, offices, eligibility, budgets | Office permissions, capacity, promotion/compensation |
+| D05 | 66–85 | [Source](../P3_7_TIME_SPEED_COOLDOWN_SPEC.md) | Parcels, local physical stocks, routes and transit | Location ledger, capacity, road/vehicle tables, old layout migration |
+| D06 | 86–105 | [Source](../P3_7_PROFESSION_WORK_MODIFIER_SPEC.md) | Independent profession XP, specialization, mentoring | Role registry crosswalk, tool/specialization consumers |
+| D07 | 106–125 | [Source](../P3_7_RESOURCE_STORAGE_GROWTH_DATA_MODEL_SPEC.md) | Real sources, seed, reserves and conservation | Per-ID source/consumer crosswalk, quantities and regrowth |
+| D08 | 126–145 | [Source](../P3_7_BUILDING_TREE_SPEC.md) | Lv1–100, uninterrupted upgrades, orders, crop phases | Each building/slot/milestone/recipe and seed lifecycle, initial start |
+| D09 | 146–165 | [Source](../P3_7_LONG_TERM_SECT_ECONOMY_HUNTING_SPEC.md) | One currency, funded income, bounded tax, trade | Wages, demand, tax precedence, funded counterparties |
+| D10 | 166–185 | [Source](../TECHNIQUE_V2_SPEC.md) | Six grades, 1+2, archive, mastery, authored successors | 12-school/path mapping, complete source/learning/consumer records |
+| D11 | 186–205 | [Source](../P3_7_BUILDING_TREE_SPEC.md) | Q1–Q4, shared satiety, knowledge and physical production | 111 unsourced BOMs, additional special families, eligibility and quality rules |
+| D12 | 206–225 | [Source](../WEAPON_EQUIPMENT_V2_SPEC.md) | 10 ordinary +3 Phù +2 Pháp Bảo; 24 sets; no destruction on enhancement failure | Nine forge operations, numeric tables, special item content |
+| D13 | 226–245 | [Source](TMB_MONSTER_BOSS_V2_DESIGN_LOG.md) | M01–M13, real expedition, direct XP + essence | Source-specific XP budget, contribution, seven monster kits/loot, persistent boss life |
+| D14 | 246–265 | [Source](../DISCIPLE_V2_DESIGN_LEDGER.md) | Meaningful event luck, fate, choice and provenance | Event registry, faction/season consumers, outcomes/expiry |
+| D15 | 266–285 | [Source](../REALM_LADDER_V2_SPEC.md) | One-disciple start, 30x10 independent tracks, bounded offline direction | Start solvency, milestone scenario rates, ascension/Body gates, offline cap |
+
+### I.1 Conflict resolution register (latest owner choices prevail)
+- D03 31B–33B: seven permanent foundations; quality thresholds/migration OPEN; mind_nature +0.10 pp effect resistance per point cap +50 pp, +0.05% CULTIVATE efficiency per point cap +25%; D02 mood separate. Historical D1 candidate labels above are superseded for those slopes, not other unapproved traits or Tâm Cảnh. No third realm progression.
+- D03 34A: every **major** Tu Vi attempt explicit owner action, minor floors automatic. D03 36B: owner allocates permanent improvement resources. AI purchases, delegation, event choice and offline work cannot override those locks. Preserve special destiny gates and distinguish lifespan extension/rebirth from ordinary Injury recovery.
+- D05/D07/D08/D13: supersede fixed-only layouts, instant transfer and no temporary bag. One ownership authority, location-aware available/reserved/carried/worksite/consumed stocks; one unique actor and one job; no teleport by UI. D08 126C removes all-Lv100 prerequisite; 128B full pre-upgrade functions at every upgrade, new capability only at completion; 131C releases worker in passive crop growth. D07 118C seed conservation. No double work XP, growth or yield.
+- D09: internal payments are transfers, external sources/sinks require authorized receipt; maintain 0–100% tax bounds, no private gear title, no unfunded wages or credit. D06 speed modifies active duration once. D11 shared 1,000,000 daily satiety and fixed +X; D12 item enhancement non-destructive with numeric cap OPEN, no ordinary-gear/Phù/Pháp Bảo merger. Older candidate deterministic grade promotion is not D12 approval; use explicit recipe-specific outcome. No PL/Pham Luc.
+- D13 234C supersedes old no-direct-kill Tu Vi statement: separate actual direct reward budget and essence absorption budget; no duplicate payout. D13 236C preserves no generic Body EXP per kill. Natural 1000/minute and Chuyên Tu x2 remain. M08 independent Boss life and M09 one loot manifest; no fake viewed/offscreen settlement. D15 281C offline eligibility/cap still OPEN; do not grant closed-client kills by analogy to offscreen.
+- D15 266B exactly one starter disciple, existing saves not reset; existing starting assets and recruitment funding require source audit. D15 268C freezes current EXP requirements pending separate approval. Keep 30 tiers, 300 floors per track, ordinary soft map access, no extra ascension realm. 
+- Latest AGENTS correction fixed real-time action factor 1.5, no player x2/x3 or time-scale/reward multiplier. WEB ONLY, ONE GAME, no merge, no rig/Codex Cloud, preserve existing visual gates. Historical Windows/Android release commands in checkpoint are not current platform authority.
+
+### I.2 Directly re-read database/code evidence at audit HEAD
+| Source | Verified observation | Limitation |
+|---|---|---|
+| godot/src/simulation/building/building_system.gd | Eight type constants; four profession constants mining/forestry/alchemy/herbalism in this file. Explicit mine options 4, forest options 4; SX_V55 gated bulk plans 5. | Not full profession registry; no proof every building operation valid. Historical 26-type tree/2 extras crosswalk needs dedup. |
+| docs/design/PVE_BAL01_119_RECIPES_CANDIDATE_20261110.json | 119 entries; 8 CODED_SOURCE_BACKED_BOM, 111 DESIGN_ONLY_UNSOURCED. | Snapshot design evidence; r3+ disabled, not live verification. |
+| godot/src/simulation/combat/monster_catalogue_v2.gd | 7 definitions; 3 loot_ready true, 4 false; actor factory initializes behavior_ready=false. | Separate battle AI can exist; no claim all seven have complete live AI/loot. |
+| godot/data/combat/monster_species_catalogue_200_v1.json | 200 species, 32 map refs, 90 proposed materials, 90 proposed recipes, status AUTHORED_DATABASE_NOT_ACTIVATED. | Candidate, not target quota; reconcile against 60 families and 30 main maps, no blanket activation. |
+| wiki/data/trait_effect_audit.json | 101 V2 trait rows, 9 legacy rows, sourceAtAudit 2026-11-18. | Historical effect audit, not 101 live effects. |
+| godot/data/presentation/tmb_skill_lore_v1.json | 12 schools, 36 branches, 420 families, 2196 nodes. | SK01 narrative index only; not source availability, mechanics or art acceptance. |
+| docs/design/D4_FORGE_TRANSACTION_DESIGN_CANDIDATE_20261118.md | Nine-operation candidate, explicit candidate grade odds, +10 cap, salvage values. | Those numbers remain unapproved under D12; no activation. |
+
+Historical 630 material slots/11 registered in old crosswalk/270 routes, 159 manuals, and 26 building tree are prior audits, not fresh total registry measurements. Direct fetch attempts for ResourceRegistry and MedicineCatalogueV2 at guessed paths failed (404); GitHub PR filenames cap at 3000, not full recursive tree, search is default branch. Full current registry, NewGame factory, actual producer/consumer graph and every runtime file remain unaudited. Do not infer missing implementations from unavailable path. No destructive file consolidation authorized without full dependency inventory.
+
+### I.3 Shared data contracts for detailed closure (derived invariants, not new runtime schema)
+Use existing identities and canonical files. Each record must specify stable ID, exact source and eligibility, consumer, inputs/outputs, quantities, timing, costs, capacity, condition, result/roll ownership, failure/cancel behavior, delivery, provenance and design/implementation state. Missing detail = OPEN/GATED. No arbitrary new material IDs, generated balance coefficients or dummy functions. For inventory-producing actions:
+1. Plan and validate eligibility/location/stock/budget/capacity.
+2. Reserve actual inputs and assign one worker/job. Freeze transaction identity and authorized RNG ownership; no roll on UI view.
+3. Travel and receive inputs, process valid stages over elapsed time. Consume precisely at authored stage, retain remaining reservation on pause or release on cancel.
+4. Resolve one outcome, including defined failure/residue when applicable. Move physical output to cargo/worksite; only valid delivery makes it spendable.
+5. Settle once with stable job/output/receipt identity. Save/load, cancel, retry, view and offline continuation cannot duplicate output, money, XP or history.
+
+Separate kill receipt, loot delivery and essence absorption. Separate sect archive, personal knowledge and active effect. Separate item template and unique instance; one item assignment at a time. Source table cannot declare an activated record if producer, delivery or consumer is missing. Protect starting path from circular dependencies.
+
+### I.4 Quantitative progression baseline, exact arithmetic (not new balance)
+Current frozen per-realm requirements sum to 10,000,000 through realm 1, 367,400,000 through realm 10, 4,376,300,000 through realm 20, 48,130,600,000 through realm 30. At unmodified 1000/minute continuously, 6.9444 / 255.1389 / 3039.0972 / 33424.0278 simulation days respectively; with Chuyên Tu x2 and no other modifiers, 3.4722 / 127.5694 / 1519.5486 / 16712.0139 days. These are mathematical lower bounds for the stated single-source scenario excluding major gates, time off, resource/fatigue constraints, not predicted playtime. Do not alter requirements. For each progression band, derive ordinary/optimized/invested scenarios from actual allowed sources and constraints: natural rate, activity allocation, direct-kill reward budget, Tinh Nguyen consumption, pill supply and saturation, rare events, gate waiting/failure, supply/price and age. No assumption about offline accrual or target dates.
+
+### I.5 Remaining work order within D16 (no new directory/version or gameplay)
+| Work | Deliverable and closure condition |
+|---|---|
+| D16.1 one-disciple starter | Audit NewGame, initial buildings/assets, Residence/recruit cost, eligibility and ECO-01. Write timed state-by-state path with exactly one starting worker until second recruitment, one main job, actual funded transfers, balances and no dependency cycle. Preserve historical saves. If existing source insufficient, expose specific owner decision rather than invent capital. |
+| D16.2 resource/production graph | Source-to-consumer crosswalk of live registry plus candidates; close 8 existing BOMs with crop/haul/supply and extend to useful realm bands only. Each required material and recipe source must be reachable. Audit 26 tree and 2 exceptions, D08 operation schedules and D06 profession roles. |
+| D16.3 character and growth | Seven-foundation quality thresholds, all relevant existing trait/destiny/physique/root consumers or explicit defer, Body deterministic gate packages, lifespan and rescue/rebirth rules; no extra permanent free buffs. |
+| D16.4 equipment/knowledge | Close one beginner forge order and one upgrade using real inputs; complete nine operation contracts, grade/affix tables, set/Phù/Pháp Bảo consumer crosswalk and learning/transmission routes. Candidate numeric balance must be clearly labeled. |
+| D16.5 PvE/expedition/events | Seven existing species + named Boss paths first, 60-family ecology planning, actual material and transmission use, separate XP/essence budgets, contribution/support/heal eligibility, persistent life and event receipts; no automatic 200 activation. |
+| D16.6 progression/economy | Funded ordinary, optimized and invested scenarios for early/mid/end game, prices/wages/stock/production/logistics/satiety, no positive material loops; explicit offline cap and clock policy. |
+| D16.7 integration closure | Resolve source/consumer and dependencies, consolidate existing docs and data, retain stable IDs and Save migration plan; full current tree/dependency inventory needed for any deletion. Deliver canonical design matrix and list only truly unresolved approvals; gameplay integration only after explicit owner authorization. |
+
+D16.0 decision index and initial source audit COMPLETE at this audit scope. D16.1–D16.7 OPEN; do not mark full D16, M14–M16/P0-A or game as closed. No gameplay, numeric balance, assets, Save, new branch, file deletion, release activation or merge in this commit.
