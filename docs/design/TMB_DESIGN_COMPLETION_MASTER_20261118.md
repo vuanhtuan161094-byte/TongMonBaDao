@@ -472,3 +472,26 @@ R8 model: common status hit candidate clamp(1+hit-resistance,0.05,1), hard contr
 
 **R8 partial closure, D16 OPEN.** Do not claim 90/90 owned, actual income receipts or completed combat integration. Next priority: actual affordable progression horizon with capital stage increments and verified material/site/training sources; complete exact-head affected/combined conditions and earned build replay. No need to reopen prior P2/rare/EXP locks.
 
+### I.21 TOTAL DESIGN FINAL ACCEPTANCE R9 — 2026-12-03
+
+Baseline 217bd258. Owner selected A. Preserve all locked decisions, EXP, gameplay, Save and feature gates. No merge or source activation.
+
+| Delivery | Commit |
+|---|---|
+| [Three continuous 30-realm cash and capital tracks](D16_COMBAT_INTEGRATION_R9_CONTINUOUS_PROGRESSION_90_20261203.json) | c7ee310 |
+| [1300 paired team6 gear retention comparisons](D16_COMBAT_INTEGRATION_R9_GEAR_REUSE_PAIRED_RESULTS_20261203.json) | 30087b4 |
+| [90 revised nonnegative reference budgets](D16_COMBAT_INTEGRATION_R9_REUSE_CONTINUOUS_BUDGET_90_20261203.json) | 0938dcb |
+| [Shared special kernel](D16_COMBAT_INTEGRATION_R9_SPECIAL_KERNEL_20261203.mjs) / [typed affix kernel](D16_COMBAT_INTEGRATION_R9_MODIFIER_KERNEL_20261203.mjs) | 69f465f / d00381a |
+| [R9 offline model](D16_COMBAT_INTEGRATION_R9_EVENT_MODEL_20261203.mjs) / [affected execution results](D16_COMBAT_INTEGRATION_R9_AFFECTED_COMBAT_RESULTS_20261203.json) | 9194550 / cddf707 |
+| [90 exact order and source joins](D16_COMBAT_INTEGRATION_R9_ORDER_SOURCE_RECONCILIATION_90_20261203.json) | da16aab |
+
+Continuous reference: monotone facilities, actual candidate per-level quote rows, 293 construction/upgrade actions per track, retained field51 (no downgrade at realm18), cumulative capital fee 335302 LT. Exact incremental r30 capital 19600 LT; first continuous high-investment funding wait r30 44 days, not 876 standalone days. Full track ordinary/optimized/invested 1021/802/1034 days. Cash and skill predecessor validation zero reported errors; initial calculation end-of-day arithmetic could transiently go negative, superseded by revised reference.
+
+Gear comparison model 0f1fdbc, 475 same-realm cases (472 wins), 420 one-realm-old (415 wins, 2 matched losses), 405 two-realm-old (400 wins, 2 matched losses). Exact candidate grade1 item flat sums, three intentional empty weapon slots, explicit bow requirement, conditional selected skills, fixed formation/seed. Reference retention plan eleven kits at realms 1,4,7,10,13,16,19,22,25,28,30, nineteen retain stages, upgrade at r30 because paired baseline win lost. Do not claim universal safety or actual possession. Keep capital requirements conservatively, remove duplicate amortized gear fees and hold remaining material/role work reserve, no assumed resale. Revised 90 rows zero negative reference cash, zero conservation errors, cumulative gear fees 34410 LT instead of 91710, total elapsed ordinary/optimized/invested 880/660/846 days, funding wait 3/87/382; r30 wait 0/32/52. Higher-investment profile still slower due to spend; need actual capital/material/job/food/market source closure and reduced discretionary workload. These are theoretical ECO01 completions, not posted in-game receipts or real playthrough. No XP edits.
+
+R9 model imports R9 kernels, secondary special damage through same HP/shield/lethal interception settlement without duplicate damage tally, typed affix element/tag conditions fail closed, incoming elemental-resistance channels consumed, outgoing control-duration applied, resistance input cloned, dead attacker cannot heal via lifesteal, Băng uses shared status gate, Dương counts scheduled remaining ticks and changes burst element. Exact model 9194550: 287/287 affected focus commits/passive initializations, zero checked numeric errors. Ten conditional cases observed elemental mitigation, correct wrong-element rejection, special_nonproc, Minh Mệnh, Hàn Ấn/Băng Phong, Dương Bạo, Thiên Lôi, Phong Thế. Wind fixture did not observe consumption; Ice/Yang tags synthetic only, not source IDs. Dương coefficient removed from remaining DoT; dynamic mitigation/fair stacks may change final HP damage. Chain radius, cast timing, source tags, full equipment/technique and combat-condition coverage remain OPEN. Gear paired run predates R9 model, exact-head reuse/combined regression still required.
+
+Source reconciliation 90 rows, 540 person schedules, 270 material order lines, 594 incremental skill steps; no missing skill route IDs, two absent price/source profile IDs linh_tuyen_chi_tam and tam_mach_ban (existing component candidates, do not duplicate). All source/material/worker/learning receipts unverified; paid job time cannot overlap study/practice. 0/90 full ownership proven. No new gameplay system, item grant, XP change or Godot execution.
+
+**R9 partial design progress, D16 OPEN.** Next: source-backed component deliveries and workforce eligibility, reduce actual capital/duty bottlenecks, source-author explicit Băng/Dương tags, complete outstanding condition/technique/gear integration and exact-head focused regressions, then validate a fully funded earned progression path. No repetition of unchanged fixtures for count alone.
+
