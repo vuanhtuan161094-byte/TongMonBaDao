@@ -672,6 +672,8 @@ func _effective_move_speed(actor: Dictionary) -> float:
         speed *= 1.12
     if now < float(actor.get("r24_artifact_move_until",-1.0)):
         speed *= 1.0+float(actor.get("r24_artifact_move_bonus",0.0))
+    if now < float(actor.get("r24_talisman_move_until",-1.0)):
+        speed *= 1.10
     var slow: Dictionary = actor.get("status_effects",{}).get("slow",{})
     if not slow.is_empty() and now < float(slow.get("until",-1.0)):
         speed *= clampf(float(slow.get("movement_factor",1.0)),0.5,1.0)
@@ -1443,6 +1445,8 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
     var outgoing := R24EarnedGear.direct_modifiers(attacker.get("r24_context_effects",[]),attacker,target,context_kind,damage_element,false,false,now,0.0,matchup_factor)
     a_stats = a_stats.duplicate(true)
     a_stats["crit_chance"] = float(a_stats.get("crit_chance",0.05))+float(outgoing["crit_chance"])
+    if context_kind == "v63_skill" and damage_element == "lightning" and not str(cast_event_context.get("cast_id","")).is_empty():
+        a_stats["crit_chance"] = float(a_stats["crit_chance"])+clampf(float(cast_event_context.get("r24_talisman_crit",0.0)),0.0,0.05)
     var technique_direct := not resolved_skill_id.is_empty() and context_kind in ["basic","v63_skill","learned_skill"]
     if technique_direct:
         ratio *= 1.0+V63LearningSystem.combat_bonus(attacker,"direct_damage",resolved_skill_id,damage_element)
@@ -1568,6 +1572,12 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
         V63DivineSkillCombatSystem.prevent_lethal(self, target)):
         target["hp"] = 1.0
     attacker["hp"] = float(settlement["attacker_hp_after"])
+    if actual_damage > 0.0:
+        var restore := R24EarnedGear.talisman_recovery_amount(target)
+        var recovery_phu := R24EarnedGear.ready_talisman(target,"design.phu.03",now) if restore > 0.0 else {}
+        if not recovery_phu.is_empty() and R24EarnedGear.commit_talisman(target,recovery_phu,now):
+            target["hp"] = minf(float(target["max_hp"]),float(target["hp"])+restore)
+            _event("r24_talisman_used",{"actor_id":str(target["id"]),"item_id":str(recovery_phu["item_id"]),"variant":str(recovery_phu["variant"]),"healed":restore})
     var recovery_triggered := false
     if actual_damage > 0.0 and technique_direct and float(attacker["hp"]) > 0.0 and float(attacker["hp"]) <= 0.3*float(attacker["max_hp"]):
         var recovery := R24EarnedGear.ready_chanvan(attacker,"design.chanvan.03",now)

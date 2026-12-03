@@ -132,8 +132,8 @@ func _run() -> void:
         quit(1)
         return
 
-    if R24EarnedGear.talisman_catalogue().size() != 30:
-        push_error("R24 live talisman catalogue must contain only the implemented ward family")
+    if R24EarnedGear.talisman_catalogue().size() != 171:
+        push_error("R24 live talisman catalogue must contain only implemented families")
         quit(1)
         return
     var ward_row: Dictionary = R24EarnedGear.talisman_catalogue().get("design.phu.02.r01",{})
@@ -155,6 +155,25 @@ func _run() -> void:
     R24EarnedGear.commit_talisman_ward(ward_owner,ward_source)
     if not R24EarnedGear.ready_talisman_ward(ward_owner,10.0).is_empty():
         push_error("R24 ward repeated after one-use consumption")
+        quit(1)
+        return
+
+    var move_source := {"channel":"talisman","group":"design.phu.04","item_id":"test-move","variant":"design.phu.04.r02","charges":2}
+    var move_owner := {"side":"disciple","hp":100.0,"max_hp":100.0,"r24_context_effects":[move_source]}
+    if R24EarnedGear.ready_talisman(move_owner,"design.phu.04",0.0).is_empty() or not R24EarnedGear.commit_talisman(move_owner,move_source,0.0):
+        push_error("R24 charged talisman admission")
+        quit(1)
+        return
+    if not R24EarnedGear.ready_talisman(move_owner,"design.phu.04",17.99).is_empty() or R24EarnedGear.commit_talisman(move_owner,move_source,17.99) or not R24EarnedGear.commit_talisman(move_owner,move_source,18.0) or not R24EarnedGear.ready_talisman(move_owner,"design.phu.04",36.0).is_empty():
+        push_error("R24 charged talisman ICD or depletion mismatch")
+        quit(1)
+        return
+    if int(move_owner["r24_talisman_usage"]["test-move"]["count"]) != 2:
+        push_error("R24 charged receipt count mismatch")
+        quit(1)
+        return
+    if not is_equal_approx(R24EarnedGear.talisman_recovery_amount({"hp":35.0,"max_hp":100.0}),8.0) or not is_zero_approx(R24EarnedGear.talisman_recovery_amount({"hp":36.0,"max_hp":100.0})) or not is_zero_approx(R24EarnedGear.talisman_recovery_amount({"hp":0.0,"max_hp":100.0})):
+        push_error("R24 recovery threshold or dead gate mismatch")
         quit(1)
         return
     var row := R24EarnedGear.definition("design.gear.r01.weapon")

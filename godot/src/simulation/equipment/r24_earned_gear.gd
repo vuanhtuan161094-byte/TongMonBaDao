@@ -283,8 +283,10 @@ static func talisman_catalogue() -> Dictionary:
 
 static func talisman_valid(item: Dictionary) -> bool:
     var row: Dictionary = talisman_catalogue().get(str(item.get("variant","")),{})
+    var charges := int(item.get("charges",-1))
     return not row.is_empty() and not str(item.get("craft_job","")).is_empty() \
-        and not str(item.get("id","")).is_empty() and int(item.get("charges",0)) == 1 \
+        and not str(item.get("id","")).is_empty() and charges <= int(row.get("charges",0)) \
+        and charges >= (0 if str(row.get("mode","")) == "charged" else 1) \
         and int(item.get("slot",-2)) in [-1,0,1,2] \
         and (str(item.get("owner_id","")).is_empty() == (int(item.get("slot",-2)) == -1))
 
@@ -294,7 +296,7 @@ static func _talisman_owner_slot(data: Dictionary, owner: String, group: String,
         if str(id) == exclude:
             continue
         var item: Dictionary = data["talismans"][id]
-        if str(item.get("owner_id","")) != owner:
+        if str(item.get("owner_id","")) != owner or int(item.get("charges",0)) <= 0:
             continue
         if str(talisman_catalogue().get(str(item.get("variant","")),{}).get("group","")) == group:
             return -1
@@ -360,7 +362,7 @@ static func start_talisman_order(state: SimulationState, worker_id: StringName, 
             minutes = maxi(1,ceili(float(row["minutes"])/speed))
             xp = workforce.expected_profession_xp_gain(state,worker,WorkforceSystem.PROF_TALISMAN)
         "talisman_attune":
-            if not talisman_valid(item) or str(item["variant"]) != variant_id or item_reserved(state,item_id):
+            if not talisman_valid(item) or int(item.get("charges",0)) <= 0 or str(item["variant"]) != variant_id or item_reserved(state,item_id):
                 return {"ok":false,"reason":"talisman_item_unavailable"}
             var previous := StringName(str(item.get("owner_id","")))
             if previous == worker_id:
@@ -418,11 +420,11 @@ static func complete_talisman_order(state: SimulationState, data: Dictionary, jo
             var crafted_id := "r24_talisman:"+job_id
             if items.has(crafted_id):
                 return false
-            items[crafted_id] = {"id":crafted_id,"variant":id,"craft_job":job_id,"charges":1,"owner_id":"","slot":-1}
+            items[crafted_id] = {"id":crafted_id,"variant":id,"craft_job":job_id,"charges":int(row["charges"]),"owner_id":"","slot":-1}
             var xp_key := str(WorkforceSystem.PROF_TALISMAN)
             worker.profession_xp[xp_key] = WorkforceSystem.new().profession_xp(worker,WorkforceSystem.PROF_TALISMAN)+maxf(0.0,float(job.get("profession_xp_gain",0.0)))
         "talisman_attune":
-            if not talisman_valid(item) or str(item["variant"]) != id or int(job["target"]) not in [0,1,2] or int(worker.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]):
+            if not talisman_valid(item) or int(item.get("charges",0)) <= 0 or str(item["variant"]) != id or int(job["target"]) not in [0,1,2] or int(worker.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]):
                 return false
             var previous := StringName(str(item.get("owner_id","")))
             if previous != &"" and state.disciples.has(previous):
@@ -432,7 +434,14 @@ static func complete_talisman_order(state: SimulationState, data: Dictionary, jo
             for other_id in items:
                 var other: Dictionary = items[other_id]
                 if str(other_id) != item_id and str(other.get("owner_id","")) == owner and (int(other.get("slot",-1)) == int(job["target"]) or str(talisman_catalogue().get(str(other.get("variant","")),{}).get("group","")) == str(row["group"])):
-                    return false
+                    if int(other.get("charges",0)) > 0:
+                        return false
+            for other_id in items:
+                var other: Dictionary = items[other_id]
+                if str(other_id) != item_id and str(other.get("owner_id","")) == owner and int(other.get("charges",0)) == 0 and (int(other.get("slot",-1)) == int(job["target"]) or str(talisman_catalogue().get(str(other.get("variant","")),{}).get("group","")) == str(row["group"])):
+                    other["owner_id"] = ""
+                    other["slot"] = -1
+                    items[other_id] = other
             item["owner_id"] = owner
             item["slot"] = int(job["target"])
             items[item_id] = item
@@ -455,13 +464,13 @@ static func equipped_talismans(state: SimulationState, disciple: DiscipleState) 
     for slot in [0,1,2]:
         for id in items:
             var item: Dictionary = items[id]
-            if not talisman_valid(item) or str(item["id"]) != str(id) or str(item["owner_id"]) != str(disciple.id) or int(item["slot"]) != slot or item_reserved(state,str(id)):
+            if not talisman_valid(item) or int(item.get("charges",0)) <= 0 or str(item["id"]) != str(id) or str(item["owner_id"]) != str(disciple.id) or int(item["slot"]) != slot or item_reserved(state,str(id)):
                 continue
             var row: Dictionary = talisman_catalogue()[str(item["variant"])]
             if groups.has(row["group"]) or int(disciple.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]):
                 continue
             groups.append(row["group"])
-            result.append({"source_id":"r24/talisman/"+str(id),"channel":"talisman","group":row["group"],"item_id":str(id),"variant":item["variant"],"slot":slot})
+            result.append({"source_id":"r24/talisman/"+str(id),"channel":"talisman","group":row["group"],"item_id":str(id),"variant":item["variant"],"slot":slot,"charges":int(item["charges"])})
             break
     return result
 
@@ -485,6 +494,51 @@ static func commit_talisman_ward(actor: Dictionary, entry: Dictionary) -> void:
     spent[str(entry["item_id"])] = str(entry["variant"])
     actor["r24_talisman_spent"] = spent
 
+
+# Cumulative use counts per immutable crafted item in the existing battle snapshot.
+static func ready_talisman(actor: Dictionary, group: String, now: float) -> Dictionary:
+    if str(actor.get("side","")) != "disciple" or bool(actor.get("is_v63_summon",false)) or float(actor.get("hp",0.0)) <= 0.0 or now < float(actor.get("r24_talisman_ready",{}).get(group,-1.0)):
+        return {}
+    for entry in actor.get("r24_context_effects",[]):
+        if not entry is Dictionary or str(entry.get("channel","")) != "talisman" or str(entry.get("group","")) != group:
+            continue
+        var id := str(entry.get("item_id",""))
+        var row: Dictionary = talisman_catalogue().get(str(entry.get("variant","")),{})
+        if id.is_empty() or str(row.get("group","")) != group:
+            continue
+        var used: Dictionary = actor.get("r24_talisman_usage",{}).get(id,{})
+        if int(used.get("count",0)) < clampi(int(entry.get("charges",0)),0,int(row["charges"])):
+            return entry
+    return {}
+
+static func commit_talisman(actor: Dictionary, entry: Dictionary, now: float) -> bool:
+    if entry.is_empty():
+        return false
+    var group := str(entry.get("group",""))
+    var ready := ready_talisman(actor,group,now)
+    if ready.is_empty() or str(ready.get("item_id","")) != str(entry.get("item_id","")):
+        return false
+    var id := str(ready["item_id"])
+    var row: Dictionary = talisman_catalogue()[str(ready["variant"])]
+    var journal: Dictionary = actor.get("r24_talisman_usage",{})
+    var previous: Dictionary = journal.get(id,{})
+    journal[id] = {"variant":str(ready["variant"]),"count":int(previous.get("count",0))+1}
+    actor["r24_talisman_usage"] = journal
+    var cooldowns: Dictionary = actor.get("r24_talisman_ready",{})
+    cooldowns[group] = now+float(row["icd"])
+    actor["r24_talisman_ready"] = cooldowns
+    return true
+
+static func talisman_recovery_amount(actor: Dictionary) -> float:
+    var hp := float(actor.get("hp",0.0))
+    var maximum := float(actor.get("max_hp",0.0))
+    if hp <= 0.0 or maximum <= 0.0 or hp > 0.35*maximum or str(actor.get("v63_blood_mode","")) in ["blood_ma","blood_covenant"]:
+        return 0.0
+    return minf(maximum-hp,maximum*0.08)
+
+static func _talisman_applied_count(item: Dictionary, encounter: String) -> int:
+    return int(item.get("use_count",0)) if str(item.get("use_encounter","")) == encounter else 0
+
 # This is the existing encounter checkpoint's consumption ledger, not a
 # second save system. Replay of the same actor snapshot cannot consume twice.
 static func pending_talisman_uses(state: SimulationState, battle: MapBattleV2) -> bool:
@@ -499,6 +553,9 @@ static func pending_talisman_uses(state: SimulationState, battle: MapBattleV2) -
             continue
         for id in actor.get("r24_talisman_spent",{}):
             if items.has(id):
+                return true
+        for id in actor.get("r24_talisman_usage",{}):
+            if items.has(id) and int(actor["r24_talisman_usage"][id].get("count",0)) > _talisman_applied_count(items[id],battle.encounter_id):
                 return true
     return false
 
@@ -519,6 +576,25 @@ static func settle_talisman_uses(state: SimulationState, battle: MapBattleV2) ->
             if not state.disciples.has(owner) or str(state.disciples[owner].active_pve_encounter_id) != battle.encounter_id or not talisman_valid(item) or str(item["id"]) != str(id) or str(item["owner_id"]) != str(owner) or str(item["variant"]) != str(actor["r24_talisman_spent"][id]):
                 return false
             items.erase(id)
+        for id in actor.get("r24_talisman_usage",{}):
+            if not items.has(id):
+                continue
+            var item: Dictionary = items[id]
+            var usage: Dictionary = actor["r24_talisman_usage"][id]
+            var count := int(usage.get("count",0))
+            var previous := _talisman_applied_count(item,battle.encounter_id)
+            if count <= previous:
+                continue
+            if not state.disciples.has(owner) or str(state.disciples[owner].active_pve_encounter_id) != battle.encounter_id or not talisman_valid(item) or str(item["id"]) != str(id) or str(item["owner_id"]) != str(owner) or str(item["variant"]) != str(usage.get("variant","")) or count-previous > int(item["charges"]):
+                return false
+            item["charges"] = int(item["charges"])-(count-previous)
+            item["use_encounter"] = battle.encounter_id
+            item["use_count"] = count
+            var row: Dictionary = talisman_catalogue()[str(item["variant"])]
+            if int(item["charges"]) == 0 and str(row["mode"]) == "consumable":
+                items.erase(id)
+            else:
+                items[id] = item
     data["talismans"] = items
     site.production_state = data
     state.building_event_count += 1

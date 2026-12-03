@@ -6754,7 +6754,7 @@ func _build_r24_forge_controls() -> void:
 
 
 func _build_r24_talisman_controls(site: BuildingState, worker_picker: OptionButton) -> void:
-    _add_management_section_label("CHẾ PHÙ · HỘ THÂN")
+    _add_management_section_label("CHẾ PHÙ · BẢO VẬT TIÊU HAO")
     var catalogue := R24EarnedGear.talisman_catalogue()
     var recipes := OptionButton.new()
     for id in catalogue:
@@ -6764,7 +6764,7 @@ func _build_r24_talisman_controls(site: BuildingState, worker_picker: OptionButt
         recipes.add_item("R%d · %s"%[int(row["realm"]),str(row["name"])])
         recipes.set_item_metadata(recipes.item_count-1,str(id))
     building_management_container.add_child(recipes)
-    for pair in [["talisman_research","Nghiên cứu bản vẽ Phù"],["talisman_learn","Học Chế Phù"],["talisman_craft","Chế tạo Hộ Thân Phù"]]:
+    for pair in [["talisman_research","Nghiên cứu bản vẽ Phù"],["talisman_learn","Học Chế Phù"],["talisman_craft","Chế tạo Phù"]]:
         var button := Button.new()
         button.text = str(pair[1])
         button.disabled = recipes.item_count == 0 or worker_picker.item_count == 0 or not _runtime_ui_write_ready()

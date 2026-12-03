@@ -1223,6 +1223,10 @@ static func complete_earned_mobility(battle: MapBattleV2, actor: Dictionary, ski
     if (actor.get("position",origin) as Vector2).distance_to(origin) < 0.1:
         return
     actor["r24_last_mobility_at"] = battle.now
+    var mobility_phu := R24EarnedGear.ready_talisman(actor,"design.phu.04",battle.now)
+    if not mobility_phu.is_empty() and R24EarnedGear.commit_talisman(actor,mobility_phu,battle.now):
+        actor["r24_talisman_move_until"] = battle.now+5.0
+        battle._event("r24_talisman_used",{"actor_id":str(actor["id"]),"item_id":str(mobility_phu["item_id"]),"variant":str(mobility_phu["variant"])})
     var imprint := R24EarnedGear.ready_chanvan(actor,"design.chanvan.04",battle.now)
     if not imprint.is_empty():
         actor["r24_chanvan_move_until"] = battle.now+4.0
@@ -1321,6 +1325,26 @@ static func _begin_cast(battle: MapBattleV2, actor: Dictionary, target: Dictiona
     actor["v63_cast_sequence"] = int(actor.get("v63_cast_sequence", 0)) + 1
     var cast := _cast_record(actor,target,id,skill,deadline)
     cast["mastery_event_id"] = "%s/%s/%d" % [battle.encounter_id,str(actor.id),int(actor.v63_cast_sequence)]
+    if str(actor.get("side","")) == "disciple" and actor.get("v63_skill_loadout",[]).has(id):
+        var element := str(skill.get("element",""))
+        var effect := str(skill.get("effect",""))
+        if effect in ["damage","poison","mark","consume_poison","slow"] and float(skill.get("damage_ratio",0.0)) > 0.0:
+            if element in ["water","ice"]:
+                var cold := R24EarnedGear.ready_talisman(actor,"design.phu.08",battle.now)
+                if not cold.is_empty():
+                    cast["r24_action_talisman"] = cold.duplicate(true)
+                    cast["ratio"] = float(cast["ratio"])*1.08
+                    if effect in ["poison","mark"]:
+                        cast["power"] = float(cast["power"])*1.08
+            elif element == "lightning":
+                var lightning := R24EarnedGear.ready_talisman(actor,"design.phu.09",battle.now)
+                if not lightning.is_empty():
+                    cast["r24_action_talisman"] = lightning.duplicate(true)
+            elif element == "fire" and battle.now < float(actor.get("r24_talisman_fire_until",-1.0)):
+                cast["r24_fire_armed"] = true
+                cast["ratio"] = float(cast["ratio"])*1.08
+                if effect in ["poison","mark"]:
+                    cast["power"] = float(cast["power"])*1.08
     if str(actor.get("side","")) == "disciple" and str(target.get("side","")) == "monster" and actor.get("v63_skill_loadout",[]).has(id) and str(skill.get("effect","")) in ["damage","consume_poison","mark","slow","poison"] and float(skill.get("damage_ratio",0.0)) > 0.0:
         var artifact_groups: Array = []
         if str(skill.get("element","")) == "lightning":
@@ -1562,6 +1586,9 @@ static func release_cast_base(battle: MapBattleV2, cast: Dictionary, caster: Dic
                         "skill_id":id,"shape":str(cast.get("shape",definition.get("shape","single_target"))),
                         "caster_position_at_cast":cast.get("caster_position_at_cast",Vector2.ZERO),
                         "target_position_at_cast":cast.get("target_position_at_cast",Vector2.ZERO)}
+                var action_phu: Dictionary = cast.get("r24_action_talisman",{})
+                if str(action_phu.get("group","")) == "design.phu.09" and str(cast.element) == "lightning":
+                    hit_context["r24_talisman_crit"] = 0.05
                 var action_artifact: Dictionary = cast.get("r24_action_artifact",{})
                 if not action_artifact.is_empty():
                     if str(action_artifact.get("group","")) == "design.phapbao.07" and str(cast.element) == "lightning":
@@ -1713,6 +1740,18 @@ static func release_cast_base(battle: MapBattleV2, cast: Dictionary, caster: Dic
             V63ImmortalSkillCombatSystem.apply_elemental_reaction(battle,caster,target,id,str(cast.get("element", "")))
             V63DivineSkillCombatSystem.apply_elemental_reaction(battle,caster,target,id,str(cast.get("element", "")))
 
+    if (damage_practice or effect_practice) and boss_id.is_empty() and not cast_id.is_empty() and str(caster.get("side","")) == "disciple" and caster.get("v63_skill_loadout",[]).has(id):
+        var phu: Dictionary = cast.get("r24_action_talisman",{})
+        if not phu.is_empty() and R24EarnedGear.commit_talisman(caster,phu,battle.now):
+            battle._event("r24_talisman_used",{"actor_id":str(caster["id"]),"item_id":str(phu["item_id"]),"variant":str(phu["variant"]),"cast_id":cast_id})
+        if str(cast.get("element","")) == "fire":
+            if bool(cast.get("r24_fire_armed",false)):
+                caster.erase("r24_talisman_fire_until")
+            else:
+                var fire := R24EarnedGear.ready_talisman(caster,"design.phu.01",battle.now)
+                if not fire.is_empty() and R24EarnedGear.commit_talisman(caster,fire,battle.now):
+                    caster["r24_talisman_fire_until"] = battle.now+5.0
+                    battle._event("r24_talisman_used",{"actor_id":str(caster["id"]),"item_id":str(fire["item_id"]),"variant":str(fire["variant"]),"cast_id":cast_id})
     if meaningful:
         record_cast_mastery(caster, id, str(cast.get("mastery_event_id", "")),damage_practice,effect_practice)
         # The completed root cast must be owned and have authored windup.
