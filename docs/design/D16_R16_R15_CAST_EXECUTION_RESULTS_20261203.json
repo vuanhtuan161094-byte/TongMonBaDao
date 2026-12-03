@@ -562,5 +562,100 @@
         "tmb.skill.talisman.basic.human"
       ]
     }
-  ]
+  ],
+  "focusedFollowup": {
+    "heal": {
+      "id": "tmb.skill.palm.hoi_phong_chuong.active_01.human",
+      "healing": 2000,
+      "commits": 2,
+      "errors": []
+    },
+    "mobility": {
+      "id": "tmb.skill.dual_blade.anh_nhan.active_01.human",
+      "moves": 2,
+      "commits": 2,
+      "errors": []
+    },
+    "cast": {
+      "short": {
+        "limit": 0.25,
+        "skill": "tmb.skill.palm.han_ngoc_chuong.active_01.human",
+        "starts": [
+          {
+            "now": 0,
+            "kind": "cast_start",
+            "actor": "caster",
+            "skill": "tmb.skill.palm.han_ngoc_chuong.active_01.human",
+            "target": "foe",
+            "value": 0.8250000000000001
+          }
+        ],
+        "commits": [],
+        "special": [
+          {
+            "now": 0,
+            "kind": "special",
+            "actor": "caster",
+            "skill": "tmb.skill.palm.han_ngoc_chuong.active_01.human",
+            "target": "foe",
+            "value": "design.phu.08"
+          }
+        ],
+        "errors": []
+      },
+      "long": {
+        "limit": 20,
+        "skill": "tmb.skill.palm.han_ngoc_chuong.active_01.human",
+        "starts": [
+          {
+            "now": 0,
+            "kind": "cast_start",
+            "actor": "caster",
+            "skill": "tmb.skill.palm.han_ngoc_chuong.active_01.human",
+            "target": "foe",
+            "value": 0.8250000000000001
+          },
+          {
+            "now": 15.25,
+            "kind": "cast_start",
+            "actor": "caster",
+            "skill": "tmb.skill.palm.han_ngoc_chuong.active_01.human",
+            "target": "foe",
+            "value": 16.075
+          }
+        ],
+        "commits": [
+          {
+            "now": 1,
+            "kind": "commit",
+            "actor": "caster",
+            "skill": "tmb.skill.palm.han_ngoc_chuong.active_01.human",
+            "target": "foe",
+            "value": 1
+          },
+          {
+            "now": 16.25,
+            "kind": "commit",
+            "actor": "caster",
+            "skill": "tmb.skill.palm.han_ngoc_chuong.active_01.human",
+            "target": "foe",
+            "value": 1
+          }
+        ],
+        "special": [
+          {
+            "now": 0,
+            "kind": "special",
+            "actor": "caster",
+            "skill": "tmb.skill.palm.han_ngoc_chuong.active_01.human",
+            "target": "foe",
+            "value": "design.phu.08"
+          }
+        ],
+        "errors": []
+      },
+      "interrupt": null
+    },
+    "finding": "A charged Phu cast-start proc in an unfinished cast is observable before commit; R15 needs reservation vs settlement fix, preserve source no charge on invalid/unsettled event."
+  }
 }
