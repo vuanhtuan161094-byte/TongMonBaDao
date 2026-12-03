@@ -5337,6 +5337,7 @@ func _eco06_cashflow_text() -> String:
         "SỔ THU CHI · NGÀY %d MÔ PHỎNG\n"
         + "Bán nguyên liệu +%d LT · Linh Mạch +%d LT gộp\n"
         + "Săn quái +%d LT gộp · thuế về quỹ +%d LT\n"
+        + "Phí học đã chuyển về quỹ +%d LT\n"
         + "Mua nguyên liệu -%d LT · Gieo trồng -%d LT\n"
         + "Lương đã trả -%d LT\n"
         + "Chênh lệch từ các biên nhận trên: %d LT\n"
@@ -5344,7 +5345,7 @@ func _eco06_cashflow_text() -> String:
     ) % [
         int(state.tick/EconomySystem.V2_DAY_TICKS)+1,
         int(ledger.get("income",0)),int(ledger.get("origin_income",0)),
-        int(ledger.get("hunt_gross",0)),int(ledger.get("hunt_tax",0)),
+        int(ledger.get("hunt_gross",0)),int(ledger.get("hunt_tax",0)),int(ledger.get("study_income",0)),
         int(ledger.get("purchases",0)),int(ledger.get("seed_costs",0)),
         int(ledger.get("wages",0)),int(ledger.get("net_recorded",0)),
         state.sect.spirit_stones
@@ -5687,7 +5688,7 @@ func _build_economy_a_market_controls() -> void:
         var merchant_stock := int(state.sect.economy_a_market_stock.get(raw_id,0))
         var buy_price := economy.market_purchase_price(state,resource_id)
         var buyable := mini(merchant_stock,mini(int(state.sect.economy_a_policy.get("market_max_per_buy",5)),economy.market_buy_remaining(state)))
-        buyable = mini(buyable,int(state.sect.spirit_stones / maxi(buy_price,1)))
+        buyable = mini(buyable,int(economy.r24_available_cash(state) / maxi(buy_price,1)))
         var buy_row := Button.new()
         buy_row.name = "EconomyA_Buy_%s" % raw_id
         buy_row.text = "Mua %s ×%d · -%d LT · Chợ còn %d" % [ResourceRegistry.new().display_name(resource_id),buyable,buy_price*buyable,merchant_stock]
@@ -5696,7 +5697,7 @@ func _build_economy_a_market_controls() -> void:
         elif raw_id == "linh_tuyen_chi_tam_manh":
             buy_row.tooltip_text = "Mua mảnh Linh Tuyền Chi Tâm thật để ghép Chi Tâm nâng cấp Linh Điền. Đủ 100 mảnh trong Linh Kho sẽ tự chuyển thành 1 Chi Tâm. Mảnh cũng rơi hiếm từ thu hoạch thật."
         buy_row.custom_minimum_size = Vector2(384,36)
-        buy_row.disabled = buyable <= 0 or buy_price <= 0 or state.sect.spirit_stones < buy_price*buyable
+        buy_row.disabled = buyable <= 0 or buy_price <= 0 or economy.r24_available_cash(state) < buy_price*buyable
         buy_row.pressed.connect(Callable(self,"_economy_a_buy_from_ui").bind(resource_id,buyable))
         building_management_container.add_child(buy_row)
 

@@ -395,7 +395,7 @@ static func promotion_requirements(state: SimulationState) -> Dictionary:
     var system := BuildingSystem.new()
     for key in costs.keys():
         if str(key) == "spirit_stones":
-            if state.sect.spirit_stones < int(costs[key]):
+            if EconomySystem.new().r24_available_cash(state) < int(costs[key]):
                 blockers.append("spirit_stones")
         elif system._resource_available(state, StringName(key)) < int(costs[key]):
             blockers.append(str(key))

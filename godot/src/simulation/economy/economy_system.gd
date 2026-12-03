@@ -579,6 +579,7 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
     var origin_income := 0
     var hunt_gross := 0
     var hunt_tax := 0
+    var study_income := 0
     var purchases := 0
     var seed_costs := 0
     var wages := 0
@@ -603,12 +604,18 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
                 seed_costs += maxi(int(receipt.get("cost",0)),0)
             "wage", "wage_arrears_payment":
                 wages += maxi(int(receipt.get("paid",0)),0)
+    # New R24 internal study fees are transfers from reserved personal cash,
+    # recorded only by the authoritative completed study operation.
+    for raw in state.sect.v63_learning_operation_receipts.values():
+        if raw is Dictionary and str(raw.get("operation","")) == "study_completed" \
+                and int(int(raw.get("tick",-V2_DAY_TICKS))/V2_DAY_TICKS) == day:
+            study_income += maxi(0,int(raw.get("r24_internal_fee_paid",0)))
     return {
         "income":income,"origin_income":origin_income,
-        "hunt_gross":hunt_gross,"hunt_tax":hunt_tax,
+        "hunt_gross":hunt_gross,"hunt_tax":hunt_tax,"study_income":study_income,
         "purchases":purchases,"seed_costs":seed_costs,"wages":wages,
         "net_market_and_wages":income-purchases-wages,
-        "net_recorded":income+origin_income+hunt_tax-purchases-seed_costs-wages
+        "net_recorded":income+origin_income+hunt_tax+study_income-purchases-seed_costs-wages
     }
 
 # SX-05: market throughput scales only after the Sect actually has 30+

@@ -32,7 +32,7 @@ static func reserve_slot(state: SimulationState, disciple_id: StringName) -> Dic
         return {"ok":false,"reason":"training_cannot_interrupt_active_work"}
     if BuildingSystem.new().disciple_has_active_timed_recipe(state,disciple.id):
         return {"ok":false,"reason":"busy_timed_recipe"}
-    if state.sect.spirit_stones < STONE_COST_PER_MINUTE:
+    if EconomySystem.new().r24_available_cash(state) < STONE_COST_PER_MINUTE:
         return {"ok":false,"reason":"insufficient_training_spirit_stones"}
     var rule = state.sect.v2_training_rules.get("body",null)
     if not (rule is Dictionary) or str(rule.get("training_mechanic","")) != "typed_source_contract":
@@ -144,7 +144,7 @@ static func commit_minute(state: SimulationState, disciple: DiscipleState) -> Di
         return dry_run
     var source := _source(prepared,true)
     # Preview and commit share the same authoritative floor-cost/source law.
-    if state.sect.spirit_stones < STONE_COST_PER_MINUTE:
+    if EconomySystem.new().r24_available_cash(state) < STONE_COST_PER_MINUTE:
         return {"ok":false,"reason":"insufficient_training_spirit_stones"}
     state.sect.spirit_stones -= STONE_COST_PER_MINUTE
     var event_id := "dv2:ren_than:%s:%d" % [str(disciple.id),state.tick]
@@ -191,7 +191,7 @@ static func _prepare(state: SimulationState, disciple: DiscipleState) -> Diction
         return {"ok":false,"reason":"busy_spirit_plot"}
     if not building_system.can_disciple_work(state,building,disciple):
         return {"ok":false,"reason":"body_training_slot_not_reserved"}
-    if state.sect.spirit_stones < STONE_COST_PER_MINUTE:
+    if EconomySystem.new().r24_available_cash(state) < STONE_COST_PER_MINUTE:
         return {"ok":false,"reason":"insufficient_training_spirit_stones"}
     var rules = state.sect.v2_training_rules.get("body",null)
     if not (rules is Dictionary) or str(rules.get("training_mechanic","")) != "typed_source_contract":

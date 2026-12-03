@@ -271,7 +271,8 @@ func start_study(state: SimulationState, disciple: DiscipleState, technique_id: 
         "progress_ticks":0,
         "last_processed_tick":state.tick,
         "reserved_cost":{"contribution":contribution_cost,"spirit_stones":stone_cost},
-        "cost_committed":false
+        "cost_committed":false,
+        "r24_internal_study_fee":EconomySystem.new().r24_funded_jobs_enabled(state)
     }
     # Both personal balances are reserved atomically with the durable job receipt.
     disciple.contribution_points -= contribution_cost
@@ -572,6 +573,9 @@ func _complete_study(state: SimulationState, disciple: DiscipleState, job: Dicti
     var cost: Dictionary = job.get("reserved_cost", {})
     if int(job.get("progress_ticks", 0)) < int(job.get("duration_ticks", 0)) or bool(job.get("cost_committed", true)):
         return _failure("study_not_ready_or_cost_committed")
+    var internal_fee := int(cost.get("spirit_stones",0)) if bool(job.get("r24_internal_study_fee",false)) else 0
+    if internal_fee < 0 or state.sect.spirit_stones > EconomySystem.V2_MAX_STONES-internal_fee:
+        return _failure("study_fee_settlement_overflow")
     # Knowledge and the cost commit share this saved completion receipt. The reserved
     # personal balances were deducted at start and are never charged a second time.
     disciple.known_techniques[technique_id] = {
@@ -581,9 +585,10 @@ func _complete_study(state: SimulationState, disciple: DiscipleState, job: Dicti
         "source_codex_id":source_codex_id
     }
     job["cost_committed"] = true
+    state.sect.spirit_stones += internal_fee
     var receipt := {"request_id":request_id,"operation":"study_completed","disciple_id":str(disciple.id),
         "technique_id":technique_id,"job_id":job_id,"tick":state.tick,
-        "committed_cost":cost.duplicate(true)}
+        "committed_cost":cost.duplicate(true),"r24_internal_fee_paid":internal_fee}
     state.sect.v63_learning_operation_receipts[request_id] = receipt
     state.sect.v63_learning_active_jobs.erase(str(disciple.id))
     if disciple.active_job_id == StringName(job_id):
