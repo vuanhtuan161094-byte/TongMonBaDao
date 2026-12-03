@@ -1,0 +1,4382 @@
+{
+  "status": "DESIGN_ONLY_CONDITIONAL_SOURCE_TRANSACTION_REPLAY_NOT_BUILD_OWNERSHIP",
+  "baseline": "69711d762ef6acfa4681e429d541b32258b492d7",
+  "limitations": [
+    "Synthetic eligible life events and source access; not Godot combat, not actual acquired rights. Seeds deterministic. No real receipts.",
+    "Source clock uses prior 4 minutes per eligible life reference; ECO01 cooldown treated in reference minutes per economy design. No cross-unit tick conversion, no travel, wages for hunts/mining, upkeep or actual roster. Source-only cash segregated from whole-track finance; cannot be added to R10 income.",
+    "Finite mine starts at candidate full node 16 per stage; no live selector. No actual mine level or access proven. Market assumes funded stock restocks as existing source reference.",
+    "Learning phase classification only; no grants, no full combat replay."
+  ],
+  "sourceFunction": "function runSource(rows,seed,access=true){\n let clock=0,lastVein=-1440,cash=0,personal=0,gross=0,spent=0,stock={},produced={},used={},events=new Set(),results=[],counts={kills:0,batches:0,eco:0,market:0},errors=[],marketDay=-1,quota=0,board=0;\n const rng=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};\n const record=id=>{if(events.has(id))throw Error(\"duplicate \"+id);events.add(id)};\n const add=(id,n)=>{stock[id]=(stock[id]??0)+n;produced[id]=(produced[id]??0)+n};\n const take=(id,n)=>{if((stock[id]??0)<n)throw Error(\"stock \"+id);stock[id]-=n;used[id]=(used[id]??0)+n};\n const fund=n=>{while(cash<n){clock=Math.max(clock,lastVein+1440)+60;lastVein=clock;record(\"eco:\"+counts.eco++);gross+=1000;cash+=998;personal+=2}};\n const purchase=(id,n,price)=>{let rem=n;while(rem>0){fund(price*Math.min(rem,5));let day=Math.floor(clock/1440);if(day!==marketDay){marketDay=day;quota=20;board=1}let k=Math.min(rem,5,quota,id===\"tam_mach_ban\"?board:Infinity,Math.floor(cash/price));if(!k){clock=(day+1)*1440;continue}record(\"market:\"+counts.market++);cash-=k*price;spent+=k*price;quota-=k;if(id===\"tam_mach_ban\")board-=k;add(id,k);rem-=k;}};\n for(const row of rows){let start=clock,routeResults=[],huntGroups={};if(!access&&row.routes.length){results.push({realm:row.realm,status:\"BLOCKED_ACCESS\",routes:row.routes.map(x=>({id:x.id,qty:x.qty,settled:false}))});continue}\n for(const x of row.routes.filter(x=>x.route===\"ELIGIBLE_LIFE_LOOT\"))(huntGroups[x.species]??=[]).push(x);\n for(const [species,group] of Object.entries(huntGroups)){let kills=0;while(group.some(x=>(stock[x.id]??0)<x.qty)){if(kills>=100000)throw Error(\"kill limit\");clock+=4;record(\"life:\"+species+\":\"+counts.kills++);kills++;for(const x of group)if(rng()<x.chance)add(x.id,1)}for(const x of group){let before=stock[x.id];take(x.id,x.qty);routeResults.push({id:x.id,qty:x.qty,kind:x.route,source:species,groupKills:kills,stockBefore:before,stockAfter:stock[x.id],settled:true})}}\n for(const x of row.routes.filter(x=>x.route!==\"ELIGIBLE_LIFE_LOOT\")){let before=stock[x.id]??0;\n if(x.route===\"NPC_PURCHASE\"){purchase(x.id,Math.max(0,x.qty-before),x.priceLT)}\n else if(x.route===\"FRAGMENT_CONVERSION\"){let need=Math.max(0,x.qty-before)*100;purchase(\"linh_tuyen_chi_tam_manh\",Math.max(0,need-(stock.linh_tuyen_chi_tam_manh??0)),4);take(\"linh_tuyen_chi_tam_manh\",need);record(\"convert:\"+row.realm);add(x.id,need/100)}\n else if(x.route===\"EXISTING_ID_DEEP_VEIN_DESIGN\"){if(row.realm<21)throw Error(\"deep gate\");let node=16,regenAt=clock+16,nb=0;while((stock[x.id]??0)<x.qty){while(clock>=regenAt){node=Math.min(16,node+2);regenAt+=16}if(node<2){clock=regenAt;continue}node-=2;clock+=12;record(\"mine:\"+counts.batches++);nb++;add(x.id,2)}routeResults.push({id:x.id,qty:x.qty,kind:x.route,batches:nb,nodeRemaining:node,settled:true});take(x.id,x.qty);continue}else throw Error(\"unknown route\");\n let available=stock[x.id]??0;take(x.id,x.qty);routeResults.push({id:x.id,qty:x.qty,kind:x.route,stockBefore:available,stockAfter:stock[x.id],settled:true})}\n results.push({realm:row.realm,sourceClockStart:start,sourceClockEnd:clock,routes:routeResults,cash,personal,settledLines:routeResults.length,ownership:\"NOT_PROVEN\"});}\n for(const id of Object.keys(produced))if(produced[id]-(used[id]??0)!==(stock[id]??0))errors.push(\"stock \"+id);if(gross!==cash+personal+spent)errors.push(\"cash\");return {clock,cash,personal,gross,spent,counts,stock,produced,used,events:events.size,errors,results,settledLines:results.reduce((a,r)=>a+(r.settledLines??0),0)};\n}",
+  "summary": {
+    "tracks": [
+      {
+        "scenario": "ordinary",
+        "clock": 52324,
+        "cash": 754,
+        "personal": 6,
+        "gross": 3000,
+        "spent": 2240,
+        "counts": {
+          "kills": 4117,
+          "batches": 612,
+          "eco": 3,
+          "market": 84
+        },
+        "stock": {
+          "tinh_lang_bi": 0,
+          "yeu_dan": 0,
+          "linh_tuyen_chi_tam_manh": 0,
+          "linh_tuyen_chi_tam": 0,
+          "tam_mach_ban": 0,
+          "tmb.monster.material.r04.bone": 0,
+          "tmb.monster.material.r04.essence": 2,
+          "tmb.monster.material.r07.bone": 0,
+          "tmb.monster.material.r07.essence": 0,
+          "tmb.monster.material.r10.essence": 10,
+          "tmb.monster.material.r10.bone": 0,
+          "tmb.monster.material.r13.bone": 0,
+          "tmb.monster.material.r13.essence": 26,
+          "tmb.monster.material.r16.bone": 0,
+          "tmb.monster.material.r16.essence": 12,
+          "tmb.monster.material.r19.bone": 0,
+          "tmb.monster.material.r19.essence": 45,
+          "tmb.monster.material.r22.bone": 0,
+          "tmb.monster.material.r22.essence": 24,
+          "than_mach_tinh": 0,
+          "tmb.monster.material.r25.bone": 0,
+          "tmb.monster.material.r25.essence": 20,
+          "tmb.monster.material.r28.essence": 48,
+          "tmb.monster.material.r28.bone": 0,
+          "tmb.monster.material.r29.bone": 0,
+          "tmb.monster.material.r29.essence": 52
+        },
+        "produced": {
+          "tinh_lang_bi": 65,
+          "yeu_dan": 16,
+          "linh_tuyen_chi_tam_manh": 400,
+          "linh_tuyen_chi_tam": 4,
+          "tam_mach_ban": 4,
+          "tmb.monster.material.r04.bone": 63,
+          "tmb.monster.material.r04.essence": 16,
+          "tmb.monster.material.r07.bone": 63,
+          "tmb.monster.material.r07.essence": 14,
+          "tmb.monster.material.r10.essence": 24,
+          "tmb.monster.material.r10.bone": 63,
+          "tmb.monster.material.r13.bone": 126,
+          "tmb.monster.material.r13.essence": 54,
+          "tmb.monster.material.r16.bone": 126,
+          "tmb.monster.material.r16.essence": 40,
+          "tmb.monster.material.r19.bone": 126,
+          "tmb.monster.material.r19.essence": 73,
+          "tmb.monster.material.r22.bone": 189,
+          "tmb.monster.material.r22.essence": 66,
+          "than_mach_tinh": 1224,
+          "tmb.monster.material.r25.bone": 189,
+          "tmb.monster.material.r25.essence": 62,
+          "tmb.monster.material.r28.essence": 90,
+          "tmb.monster.material.r28.bone": 189,
+          "tmb.monster.material.r29.bone": 189,
+          "tmb.monster.material.r29.essence": 94
+        },
+        "used": {
+          "tinh_lang_bi": 65,
+          "yeu_dan": 16,
+          "linh_tuyen_chi_tam_manh": 400,
+          "linh_tuyen_chi_tam": 4,
+          "tam_mach_ban": 4,
+          "tmb.monster.material.r04.bone": 63,
+          "tmb.monster.material.r04.essence": 14,
+          "tmb.monster.material.r07.bone": 63,
+          "tmb.monster.material.r07.essence": 14,
+          "tmb.monster.material.r10.bone": 63,
+          "tmb.monster.material.r10.essence": 14,
+          "tmb.monster.material.r13.bone": 126,
+          "tmb.monster.material.r13.essence": 28,
+          "tmb.monster.material.r16.bone": 126,
+          "tmb.monster.material.r16.essence": 28,
+          "tmb.monster.material.r19.bone": 126,
+          "tmb.monster.material.r19.essence": 28,
+          "tmb.monster.material.r22.bone": 189,
+          "tmb.monster.material.r22.essence": 42,
+          "than_mach_tinh": 1224,
+          "tmb.monster.material.r25.bone": 189,
+          "tmb.monster.material.r25.essence": 42,
+          "tmb.monster.material.r28.bone": 189,
+          "tmb.monster.material.r28.essence": 42,
+          "tmb.monster.material.r29.bone": 189,
+          "tmb.monster.material.r29.essence": 42
+        },
+        "events": 4820,
+        "errors": [],
+        "settledLines": 32
+      },
+      {
+        "scenario": "optimized",
+        "clock": 54140,
+        "cash": 754,
+        "personal": 6,
+        "gross": 3000,
+        "spent": 2240,
+        "counts": {
+          "kills": 4354,
+          "batches": 612,
+          "eco": 3,
+          "market": 84
+        },
+        "stock": {
+          "tinh_lang_bi": 0,
+          "yeu_dan": 0,
+          "linh_tuyen_chi_tam_manh": 0,
+          "linh_tuyen_chi_tam": 0,
+          "tam_mach_ban": 0,
+          "tmb.monster.material.r04.bone": 1,
+          "tmb.monster.material.r04.essence": 0,
+          "tmb.monster.material.r07.bone": 0,
+          "tmb.monster.material.r07.essence": 0,
+          "tmb.monster.material.r10.bone": 0,
+          "tmb.monster.material.r10.essence": 12,
+          "tmb.monster.material.r13.bone": 0,
+          "tmb.monster.material.r13.essence": 10,
+          "tmb.monster.material.r16.bone": 0,
+          "tmb.monster.material.r16.essence": 26,
+          "tmb.monster.material.r19.bone": 0,
+          "tmb.monster.material.r19.essence": 13,
+          "tmb.monster.material.r22.essence": 36,
+          "tmb.monster.material.r22.bone": 0,
+          "than_mach_tinh": 0,
+          "tmb.monster.material.r25.bone": 0,
+          "tmb.monster.material.r25.essence": 31,
+          "tmb.monster.material.r28.bone": 0,
+          "tmb.monster.material.r28.essence": 28,
+          "tmb.monster.material.r29.bone": 0,
+          "tmb.monster.material.r29.essence": 49
+        },
+        "produced": {
+          "tinh_lang_bi": 65,
+          "yeu_dan": 16,
+          "linh_tuyen_chi_tam_manh": 400,
+          "linh_tuyen_chi_tam": 4,
+          "tam_mach_ban": 4,
+          "tmb.monster.material.r04.bone": 64,
+          "tmb.monster.material.r04.essence": 14,
+          "tmb.monster.material.r07.bone": 63,
+          "tmb.monster.material.r07.essence": 14,
+          "tmb.monster.material.r10.bone": 63,
+          "tmb.monster.material.r10.essence": 26,
+          "tmb.monster.material.r13.bone": 126,
+          "tmb.monster.material.r13.essence": 38,
+          "tmb.monster.material.r16.bone": 126,
+          "tmb.monster.material.r16.essence": 54,
+          "tmb.monster.material.r19.bone": 126,
+          "tmb.monster.material.r19.essence": 41,
+          "tmb.monster.material.r22.essence": 78,
+          "tmb.monster.material.r22.bone": 189,
+          "than_mach_tinh": 1224,
+          "tmb.monster.material.r25.bone": 189,
+          "tmb.monster.material.r25.essence": 73,
+          "tmb.monster.material.r28.bone": 189,
+          "tmb.monster.material.r28.essence": 70,
+          "tmb.monster.material.r29.bone": 189,
+          "tmb.monster.material.r29.essence": 91
+        },
+        "used": {
+          "tinh_lang_bi": 65,
+          "yeu_dan": 16,
+          "linh_tuyen_chi_tam_manh": 400,
+          "linh_tuyen_chi_tam": 4,
+          "tam_mach_ban": 4,
+          "tmb.monster.material.r04.bone": 63,
+          "tmb.monster.material.r04.essence": 14,
+          "tmb.monster.material.r07.bone": 63,
+          "tmb.monster.material.r07.essence": 14,
+          "tmb.monster.material.r10.bone": 63,
+          "tmb.monster.material.r10.essence": 14,
+          "tmb.monster.material.r13.bone": 126,
+          "tmb.monster.material.r13.essence": 28,
+          "tmb.monster.material.r16.bone": 126,
+          "tmb.monster.material.r16.essence": 28,
+          "tmb.monster.material.r19.bone": 126,
+          "tmb.monster.material.r19.essence": 28,
+          "tmb.monster.material.r22.bone": 189,
+          "tmb.monster.material.r22.essence": 42,
+          "than_mach_tinh": 1224,
+          "tmb.monster.material.r25.bone": 189,
+          "tmb.monster.material.r25.essence": 42,
+          "tmb.monster.material.r28.bone": 189,
+          "tmb.monster.material.r28.essence": 42,
+          "tmb.monster.material.r29.bone": 189,
+          "tmb.monster.material.r29.essence": 42
+        },
+        "events": 5057,
+        "errors": [],
+        "settledLines": 32
+      },
+      {
+        "scenario": "invested",
+        "clock": 53800,
+        "cash": 754,
+        "personal": 6,
+        "gross": 3000,
+        "spent": 2240,
+        "counts": {
+          "kills": 4196,
+          "batches": 612,
+          "eco": 3,
+          "market": 84
+        },
+        "stock": {
+          "tinh_lang_bi": 0,
+          "yeu_dan": 0,
+          "linh_tuyen_chi_tam_manh": 0,
+          "linh_tuyen_chi_tam": 0,
+          "tam_mach_ban": 0,
+          "tmb.monster.material.r04.bone": 0,
+          "tmb.monster.material.r04.essence": 2,
+          "tmb.monster.material.r07.bone": 0,
+          "tmb.monster.material.r07.essence": 0,
+          "tmb.monster.material.r10.bone": 0,
+          "tmb.monster.material.r10.essence": 5,
+          "tmb.monster.material.r13.essence": 22,
+          "tmb.monster.material.r13.bone": 0,
+          "tmb.monster.material.r16.bone": 0,
+          "tmb.monster.material.r16.essence": 16,
+          "tmb.monster.material.r19.bone": 0,
+          "tmb.monster.material.r19.essence": 15,
+          "tmb.monster.material.r22.bone": 0,
+          "tmb.monster.material.r22.essence": 24,
+          "than_mach_tinh": 0,
+          "tmb.monster.material.r25.bone": 0,
+          "tmb.monster.material.r25.essence": 30,
+          "tmb.monster.material.r28.bone": 0,
+          "tmb.monster.material.r28.essence": 51,
+          "tmb.monster.material.r29.bone": 0,
+          "tmb.monster.material.r29.essence": 41
+        },
+        "produced": {
+          "tinh_lang_bi": 65,
+          "yeu_dan": 16,
+          "linh_tuyen_chi_tam_manh": 400,
+          "linh_tuyen_chi_tam": 4,
+          "tam_mach_ban": 4,
+          "tmb.monster.material.r04.bone": 63,
+          "tmb.monster.material.r04.essence": 16,
+          "tmb.monster.material.r07.bone": 63,
+          "tmb.monster.material.r07.essence": 14,
+          "tmb.monster.material.r10.bone": 63,
+          "tmb.monster.material.r10.essence": 19,
+          "tmb.monster.material.r13.essence": 50,
+          "tmb.monster.material.r13.bone": 126,
+          "tmb.monster.material.r16.bone": 126,
+          "tmb.monster.material.r16.essence": 44,
+          "tmb.monster.material.r19.bone": 126,
+          "tmb.monster.material.r19.essence": 43,
+          "tmb.monster.material.r22.bone": 189,
+          "tmb.monster.material.r22.essence": 66,
+          "than_mach_tinh": 1224,
+          "tmb.monster.material.r25.bone": 189,
+          "tmb.monster.material.r25.essence": 72,
+          "tmb.monster.material.r28.bone": 189,
+          "tmb.monster.material.r28.essence": 93,
+          "tmb.monster.material.r29.bone": 189,
+          "tmb.monster.material.r29.essence": 83
+        },
+        "used": {
+          "tinh_lang_bi": 65,
+          "yeu_dan": 16,
+          "linh_tuyen_chi_tam_manh": 400,
+          "linh_tuyen_chi_tam": 4,
+          "tam_mach_ban": 4,
+          "tmb.monster.material.r04.bone": 63,
+          "tmb.monster.material.r04.essence": 14,
+          "tmb.monster.material.r07.bone": 63,
+          "tmb.monster.material.r07.essence": 14,
+          "tmb.monster.material.r10.bone": 63,
+          "tmb.monster.material.r10.essence": 14,
+          "tmb.monster.material.r13.bone": 126,
+          "tmb.monster.material.r13.essence": 28,
+          "tmb.monster.material.r16.bone": 126,
+          "tmb.monster.material.r16.essence": 28,
+          "tmb.monster.material.r19.bone": 126,
+          "tmb.monster.material.r19.essence": 28,
+          "tmb.monster.material.r22.bone": 189,
+          "tmb.monster.material.r22.essence": 42,
+          "than_mach_tinh": 1224,
+          "tmb.monster.material.r25.bone": 189,
+          "tmb.monster.material.r25.essence": 42,
+          "tmb.monster.material.r28.bone": 189,
+          "tmb.monster.material.r28.essence": 42,
+          "tmb.monster.material.r29.bone": 189,
+          "tmb.monster.material.r29.essence": 42
+        },
+        "events": 4899,
+        "errors": [],
+        "settledLines": 32
+      }
+    ],
+    "settledModelLines": 96,
+    "blockedNegativeControl": {
+      "settled": 0,
+      "gross": 0
+    },
+    "floorDeferred": 72,
+    "ownedProven": 0
+  },
+  "earlyLearning": [
+    {
+      "scenario": "ordinary",
+      "people": [
+        {
+          "school": "fist",
+          "steps": [
+            {
+              "id": "tmb.skill.fist.basic.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 3
+            },
+            {
+              "id": "tmb.skill.fist.kim_cang.active_01.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.fist.kim_cang.active_02.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.fist.kim_cang.active_03.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.fist.kim_cang.ultimate.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 16
+            },
+            {
+              "id": "tmb.skill.fist.kim_cang.passive_01.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.fist.kim_cang.passive_02.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.fist.kim_cang.passive_03.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.fist.kim_cang.passive_04.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.fist.kim_cang.passive_05.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.fist.kim_cang.innate.human",
+              "source": "DERIVED_EQUIPPED_BRANCH",
+              "minimumFloor": null,
+              "phase": "DERIVED_ONLY",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 0
+            }
+          ]
+        },
+        {
+          "school": "sword",
+          "steps": [
+            {
+              "id": "tmb.skill.sword.basic.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 1,
+              "phase": "AFTER_ACTUAL_SECT_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 3
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.active_01.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 1,
+              "phase": "AFTER_ACTUAL_SECT_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.active_02.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 3,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.active_03.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 5,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.ultimate.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 10,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 16
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.passive_01.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 2,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.passive_02.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 4,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.passive_03.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 6,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.passive_04.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 8,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.passive_05.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 10,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.innate.human",
+              "source": "DERIVED_EQUIPPED_BRANCH",
+              "minimumFloor": null,
+              "phase": "DERIVED_ONLY",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 0
+            }
+          ]
+        },
+        {
+          "school": "bow",
+          "steps": [
+            {
+              "id": "tmb.skill.bow.basic.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 3
+            },
+            {
+              "id": "tmb.skill.bow.liep_anh.active_01.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.bow.liep_anh.active_02.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.bow.liep_anh.active_03.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.bow.liep_anh.ultimate.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 16
+            },
+            {
+              "id": "tmb.skill.bow.liep_anh.passive_01.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.bow.liep_anh.passive_02.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.bow.liep_anh.passive_03.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.bow.liep_anh.passive_04.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.bow.liep_anh.passive_05.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.bow.liep_anh.innate.human",
+              "source": "DERIVED_EQUIPPED_BRANCH",
+              "minimumFloor": null,
+              "phase": "DERIVED_ONLY",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 0
+            }
+          ]
+        },
+        {
+          "school": "palm",
+          "steps": [
+            {
+              "id": "tmb.skill.palm.basic.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 1,
+              "phase": "AFTER_ACTUAL_SECT_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 3
+            },
+            {
+              "id": "tmb.skill.palm.hoi_phong_chuong.active_01.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 1,
+              "phase": "AFTER_ACTUAL_SECT_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.palm.hoi_phong_chuong.active_02.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 3,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.palm.hoi_phong_chuong.active_03.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 5,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.palm.hoi_phong_chuong.ultimate.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 10,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 16
+            },
+            {
+              "id": "tmb.skill.palm.hoi_phong_chuong.passive_01.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 2,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.palm.hoi_phong_chuong.passive_02.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 4,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.palm.hoi_phong_chuong.passive_03.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 6,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.palm.hoi_phong_chuong.passive_04.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 8,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.palm.hoi_phong_chuong.passive_05.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 10,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.palm.hoi_phong_chuong.innate.human",
+              "source": "DERIVED_EQUIPPED_BRANCH",
+              "minimumFloor": null,
+              "phase": "DERIVED_ONLY",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 0
+            }
+          ]
+        },
+        {
+          "school": "poison",
+          "steps": [
+            {
+              "id": "tmb.skill.poison.basic.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 3
+            },
+            {
+              "id": "tmb.skill.poison.duoc_doc.active_01.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.poison.duoc_doc.active_02.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.poison.duoc_doc.active_03.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.poison.duoc_doc.ultimate.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 16
+            },
+            {
+              "id": "tmb.skill.poison.duoc_doc.passive_01.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.poison.duoc_doc.passive_02.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.poison.duoc_doc.passive_03.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.poison.duoc_doc.passive_04.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.poison.duoc_doc.passive_05.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.poison.duoc_doc.innate.human",
+              "source": "DERIVED_EQUIPPED_BRANCH",
+              "minimumFloor": null,
+              "phase": "DERIVED_ONLY",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 0
+            }
+          ]
+        },
+        {
+          "school": "curse",
+          "steps": [
+            {
+              "id": "tmb.skill.curse.basic.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 1,
+              "phase": "AFTER_ACTUAL_SECT_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 3
+            },
+            {
+              "id": "tmb.skill.curse.tran_hon_chu.active_01.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 1,
+              "phase": "AFTER_ACTUAL_SECT_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.curse.tran_hon_chu.active_02.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 3,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.curse.tran_hon_chu.active_03.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 5,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.curse.tran_hon_chu.ultimate.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 10,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 16
+            },
+            {
+              "id": "tmb.skill.curse.tran_hon_chu.passive_01.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 2,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.curse.tran_hon_chu.passive_02.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 4,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.curse.tran_hon_chu.passive_03.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 6,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.curse.tran_hon_chu.passive_04.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 8,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.curse.tran_hon_chu.passive_05.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 10,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.curse.tran_hon_chu.innate.human",
+              "source": "DERIVED_EQUIPPED_BRANCH",
+              "minimumFloor": null,
+              "phase": "DERIVED_ONLY",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "optimized",
+      "people": [
+        {
+          "school": "fist",
+          "steps": [
+            {
+              "id": "tmb.skill.fist.basic.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 3
+            },
+            {
+              "id": "tmb.skill.fist.kim_cang.active_01.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.fist.kim_cang.active_02.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.fist.kim_cang.active_03.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.fist.kim_cang.ultimate.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 16
+            },
+            {
+              "id": "tmb.skill.fist.kim_cang.passive_01.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.fist.kim_cang.passive_02.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.fist.kim_cang.passive_03.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.fist.kim_cang.passive_04.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.fist.kim_cang.passive_05.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.fist.kim_cang.innate.human",
+              "source": "DERIVED_EQUIPPED_BRANCH",
+              "minimumFloor": null,
+              "phase": "DERIVED_ONLY",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 0
+            }
+          ]
+        },
+        {
+          "school": "sword",
+          "steps": [
+            {
+              "id": "tmb.skill.sword.basic.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 1,
+              "phase": "AFTER_ACTUAL_SECT_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 3
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.active_01.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 1,
+              "phase": "AFTER_ACTUAL_SECT_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.active_02.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 3,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.active_03.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 5,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.ultimate.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 10,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 16
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.passive_01.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 2,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.passive_02.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 4,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.passive_03.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 6,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.passive_04.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 8,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.passive_05.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 10,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.innate.human",
+              "source": "DERIVED_EQUIPPED_BRANCH",
+              "minimumFloor": null,
+              "phase": "DERIVED_ONLY",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 0
+            }
+          ]
+        },
+        {
+          "school": "bow",
+          "steps": [
+            {
+              "id": "tmb.skill.bow.basic.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 3
+            },
+            {
+              "id": "tmb.skill.bow.liep_anh.active_01.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.bow.liep_anh.active_02.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.bow.liep_anh.active_03.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.bow.liep_anh.ultimate.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 16
+            },
+            {
+              "id": "tmb.skill.bow.liep_anh.passive_01.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.bow.liep_anh.passive_02.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.bow.liep_anh.passive_03.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.bow.liep_anh.passive_04.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.bow.liep_anh.passive_05.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.bow.liep_anh.innate.human",
+              "source": "DERIVED_EQUIPPED_BRANCH",
+              "minimumFloor": null,
+              "phase": "DERIVED_ONLY",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 0
+            }
+          ]
+        },
+        {
+          "school": "palm",
+          "steps": [
+            {
+              "id": "tmb.skill.palm.basic.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 1,
+              "phase": "AFTER_ACTUAL_SECT_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 3
+            },
+            {
+              "id": "tmb.skill.palm.hoi_phong_chuong.active_01.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 1,
+              "phase": "AFTER_ACTUAL_SECT_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.palm.hoi_phong_chuong.active_02.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 3,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.palm.hoi_phong_chuong.active_03.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 5,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.palm.hoi_phong_chuong.ultimate.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 10,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 16
+            },
+            {
+              "id": "tmb.skill.palm.hoi_phong_chuong.passive_01.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 2,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.palm.hoi_phong_chuong.passive_02.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 4,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.palm.hoi_phong_chuong.passive_03.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 6,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.palm.hoi_phong_chuong.passive_04.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 8,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.palm.hoi_phong_chuong.passive_05.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 10,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.palm.hoi_phong_chuong.innate.human",
+              "source": "DERIVED_EQUIPPED_BRANCH",
+              "minimumFloor": null,
+              "phase": "DERIVED_ONLY",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 0
+            }
+          ]
+        },
+        {
+          "school": "poison",
+          "steps": [
+            {
+              "id": "tmb.skill.poison.basic.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 3
+            },
+            {
+              "id": "tmb.skill.poison.duoc_doc.active_01.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.poison.duoc_doc.active_02.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.poison.duoc_doc.active_03.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.poison.duoc_doc.ultimate.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 16
+            },
+            {
+              "id": "tmb.skill.poison.duoc_doc.passive_01.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.poison.duoc_doc.passive_02.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.poison.duoc_doc.passive_03.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.poison.duoc_doc.passive_04.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.poison.duoc_doc.passive_05.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.poison.duoc_doc.innate.human",
+              "source": "DERIVED_EQUIPPED_BRANCH",
+              "minimumFloor": null,
+              "phase": "DERIVED_ONLY",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 0
+            }
+          ]
+        },
+        {
+          "school": "curse",
+          "steps": [
+            {
+              "id": "tmb.skill.curse.basic.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 1,
+              "phase": "AFTER_ACTUAL_SECT_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 3
+            },
+            {
+              "id": "tmb.skill.curse.tran_hon_chu.active_01.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 1,
+              "phase": "AFTER_ACTUAL_SECT_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.curse.tran_hon_chu.active_02.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 3,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.curse.tran_hon_chu.active_03.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 5,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.curse.tran_hon_chu.ultimate.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 10,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 16
+            },
+            {
+              "id": "tmb.skill.curse.tran_hon_chu.passive_01.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 2,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.curse.tran_hon_chu.passive_02.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 4,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.curse.tran_hon_chu.passive_03.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 6,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.curse.tran_hon_chu.passive_04.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 8,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.curse.tran_hon_chu.passive_05.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 10,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.curse.tran_hon_chu.innate.human",
+              "source": "DERIVED_EQUIPPED_BRANCH",
+              "minimumFloor": null,
+              "phase": "DERIVED_ONLY",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "invested",
+      "people": [
+        {
+          "school": "fist",
+          "steps": [
+            {
+              "id": "tmb.skill.fist.basic.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 3
+            },
+            {
+              "id": "tmb.skill.fist.kim_cang.active_01.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.fist.kim_cang.active_02.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.fist.kim_cang.active_03.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.fist.kim_cang.ultimate.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 16
+            },
+            {
+              "id": "tmb.skill.fist.kim_cang.passive_01.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.fist.kim_cang.passive_02.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.fist.kim_cang.passive_03.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.fist.kim_cang.passive_04.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.fist.kim_cang.passive_05.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.fist.kim_cang.innate.human",
+              "source": "DERIVED_EQUIPPED_BRANCH",
+              "minimumFloor": null,
+              "phase": "DERIVED_ONLY",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 0
+            }
+          ]
+        },
+        {
+          "school": "sword",
+          "steps": [
+            {
+              "id": "tmb.skill.sword.basic.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 1,
+              "phase": "AFTER_ACTUAL_SECT_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 3
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.active_01.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 1,
+              "phase": "AFTER_ACTUAL_SECT_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.active_02.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 3,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.active_03.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 5,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.ultimate.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 10,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 16
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.passive_01.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 2,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.passive_02.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 4,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.passive_03.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 6,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.passive_04.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 8,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.passive_05.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 10,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.innate.human",
+              "source": "DERIVED_EQUIPPED_BRANCH",
+              "minimumFloor": null,
+              "phase": "DERIVED_ONLY",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 0
+            }
+          ]
+        },
+        {
+          "school": "bow",
+          "steps": [
+            {
+              "id": "tmb.skill.bow.basic.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 3
+            },
+            {
+              "id": "tmb.skill.bow.liep_anh.active_01.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.bow.liep_anh.active_02.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.bow.liep_anh.active_03.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.bow.liep_anh.ultimate.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 16
+            },
+            {
+              "id": "tmb.skill.bow.liep_anh.passive_01.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.bow.liep_anh.passive_02.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.bow.liep_anh.passive_03.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.bow.liep_anh.passive_04.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.bow.liep_anh.passive_05.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.bow.liep_anh.innate.human",
+              "source": "DERIVED_EQUIPPED_BRANCH",
+              "minimumFloor": null,
+              "phase": "DERIVED_ONLY",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 0
+            }
+          ]
+        },
+        {
+          "school": "palm",
+          "steps": [
+            {
+              "id": "tmb.skill.palm.basic.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 1,
+              "phase": "AFTER_ACTUAL_SECT_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 3
+            },
+            {
+              "id": "tmb.skill.palm.hoi_phong_chuong.active_01.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 1,
+              "phase": "AFTER_ACTUAL_SECT_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.palm.hoi_phong_chuong.active_02.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 3,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.palm.hoi_phong_chuong.active_03.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 5,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.palm.hoi_phong_chuong.ultimate.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 10,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 16
+            },
+            {
+              "id": "tmb.skill.palm.hoi_phong_chuong.passive_01.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 2,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.palm.hoi_phong_chuong.passive_02.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 4,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.palm.hoi_phong_chuong.passive_03.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 6,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.palm.hoi_phong_chuong.passive_04.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 8,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.palm.hoi_phong_chuong.passive_05.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 10,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.palm.hoi_phong_chuong.innate.human",
+              "source": "DERIVED_EQUIPPED_BRANCH",
+              "minimumFloor": null,
+              "phase": "DERIVED_ONLY",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 0
+            }
+          ]
+        },
+        {
+          "school": "poison",
+          "steps": [
+            {
+              "id": "tmb.skill.poison.basic.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 3
+            },
+            {
+              "id": "tmb.skill.poison.duoc_doc.active_01.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.poison.duoc_doc.active_02.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.poison.duoc_doc.active_03.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.poison.duoc_doc.ultimate.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 16
+            },
+            {
+              "id": "tmb.skill.poison.duoc_doc.passive_01.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.poison.duoc_doc.passive_02.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.poison.duoc_doc.passive_03.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.poison.duoc_doc.passive_04.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.poison.duoc_doc.passive_05.human",
+              "source": "ARCHIVED_CODEX_TRANSMISSION",
+              "minimumFloor": null,
+              "phase": "AFTER_ACTUAL_ARCHIVE_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.poison.duoc_doc.innate.human",
+              "source": "DERIVED_EQUIPPED_BRANCH",
+              "minimumFloor": null,
+              "phase": "DERIVED_ONLY",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 0
+            }
+          ]
+        },
+        {
+          "school": "curse",
+          "steps": [
+            {
+              "id": "tmb.skill.curse.basic.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 1,
+              "phase": "AFTER_ACTUAL_SECT_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 3
+            },
+            {
+              "id": "tmb.skill.curse.tran_hon_chu.active_01.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 1,
+              "phase": "AFTER_ACTUAL_SECT_RIGHT",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.curse.tran_hon_chu.active_02.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 3,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.curse.tran_hon_chu.active_03.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 5,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 10
+            },
+            {
+              "id": "tmb.skill.curse.tran_hon_chu.ultimate.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 10,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 16
+            },
+            {
+              "id": "tmb.skill.curse.tran_hon_chu.passive_01.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 2,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.curse.tran_hon_chu.passive_02.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 4,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.curse.tran_hon_chu.passive_03.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 6,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.curse.tran_hon_chu.passive_04.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 8,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.curse.tran_hon_chu.passive_05.human",
+              "source": "SECT_TRAINING_E3",
+              "minimumFloor": 10,
+              "phase": "AFTER_ACTUAL_FLOOR",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 8
+            },
+            {
+              "id": "tmb.skill.curse.tran_hon_chu.innate.human",
+              "source": "DERIVED_EQUIPPED_BRANCH",
+              "minimumFloor": null,
+              "phase": "DERIVED_ONLY",
+              "mandatoryForInitialPve": false,
+              "practiceBefore": 0,
+              "practiceAfter": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "starterSword": {
+    "id": "design.gear.r01.weapon",
+    "inputs": {
+      "thanh_thiet": 3,
+      "linh_moc": 1
+    },
+    "forgeLevel": 1,
+    "ordinaryFee": 6,
+    "craftMinutes": 16,
+    "gate": "real blueprint, authorized forge, materials, time, wage; not granted; no monster material in BOM",
+    "firstPve": "only legal learned basic, compatible weapon if required, actual alive and injury-free actor and eligible map; no mandatory full kit"
+  },
+  "tracks": [
+    {
+      "scenario": "ordinary",
+      "clock": 52324,
+      "cash": 754,
+      "personal": 6,
+      "gross": 3000,
+      "spent": 2240,
+      "counts": {
+        "kills": 4117,
+        "batches": 612,
+        "eco": 3,
+        "market": 84
+      },
+      "stock": {
+        "tinh_lang_bi": 0,
+        "yeu_dan": 0,
+        "linh_tuyen_chi_tam_manh": 0,
+        "linh_tuyen_chi_tam": 0,
+        "tam_mach_ban": 0,
+        "tmb.monster.material.r04.bone": 0,
+        "tmb.monster.material.r04.essence": 2,
+        "tmb.monster.material.r07.bone": 0,
+        "tmb.monster.material.r07.essence": 0,
+        "tmb.monster.material.r10.essence": 10,
+        "tmb.monster.material.r10.bone": 0,
+        "tmb.monster.material.r13.bone": 0,
+        "tmb.monster.material.r13.essence": 26,
+        "tmb.monster.material.r16.bone": 0,
+        "tmb.monster.material.r16.essence": 12,
+        "tmb.monster.material.r19.bone": 0,
+        "tmb.monster.material.r19.essence": 45,
+        "tmb.monster.material.r22.bone": 0,
+        "tmb.monster.material.r22.essence": 24,
+        "than_mach_tinh": 0,
+        "tmb.monster.material.r25.bone": 0,
+        "tmb.monster.material.r25.essence": 20,
+        "tmb.monster.material.r28.essence": 48,
+        "tmb.monster.material.r28.bone": 0,
+        "tmb.monster.material.r29.bone": 0,
+        "tmb.monster.material.r29.essence": 52
+      },
+      "produced": {
+        "tinh_lang_bi": 65,
+        "yeu_dan": 16,
+        "linh_tuyen_chi_tam_manh": 400,
+        "linh_tuyen_chi_tam": 4,
+        "tam_mach_ban": 4,
+        "tmb.monster.material.r04.bone": 63,
+        "tmb.monster.material.r04.essence": 16,
+        "tmb.monster.material.r07.bone": 63,
+        "tmb.monster.material.r07.essence": 14,
+        "tmb.monster.material.r10.essence": 24,
+        "tmb.monster.material.r10.bone": 63,
+        "tmb.monster.material.r13.bone": 126,
+        "tmb.monster.material.r13.essence": 54,
+        "tmb.monster.material.r16.bone": 126,
+        "tmb.monster.material.r16.essence": 40,
+        "tmb.monster.material.r19.bone": 126,
+        "tmb.monster.material.r19.essence": 73,
+        "tmb.monster.material.r22.bone": 189,
+        "tmb.monster.material.r22.essence": 66,
+        "than_mach_tinh": 1224,
+        "tmb.monster.material.r25.bone": 189,
+        "tmb.monster.material.r25.essence": 62,
+        "tmb.monster.material.r28.essence": 90,
+        "tmb.monster.material.r28.bone": 189,
+        "tmb.monster.material.r29.bone": 189,
+        "tmb.monster.material.r29.essence": 94
+      },
+      "used": {
+        "tinh_lang_bi": 65,
+        "yeu_dan": 16,
+        "linh_tuyen_chi_tam_manh": 400,
+        "linh_tuyen_chi_tam": 4,
+        "tam_mach_ban": 4,
+        "tmb.monster.material.r04.bone": 63,
+        "tmb.monster.material.r04.essence": 14,
+        "tmb.monster.material.r07.bone": 63,
+        "tmb.monster.material.r07.essence": 14,
+        "tmb.monster.material.r10.bone": 63,
+        "tmb.monster.material.r10.essence": 14,
+        "tmb.monster.material.r13.bone": 126,
+        "tmb.monster.material.r13.essence": 28,
+        "tmb.monster.material.r16.bone": 126,
+        "tmb.monster.material.r16.essence": 28,
+        "tmb.monster.material.r19.bone": 126,
+        "tmb.monster.material.r19.essence": 28,
+        "tmb.monster.material.r22.bone": 189,
+        "tmb.monster.material.r22.essence": 42,
+        "than_mach_tinh": 1224,
+        "tmb.monster.material.r25.bone": 189,
+        "tmb.monster.material.r25.essence": 42,
+        "tmb.monster.material.r28.bone": 189,
+        "tmb.monster.material.r28.essence": 42,
+        "tmb.monster.material.r29.bone": 189,
+        "tmb.monster.material.r29.essence": 42
+      },
+      "events": 4820,
+      "errors": [],
+      "results": [
+        {
+          "realm": 1,
+          "sourceClockStart": 0,
+          "sourceClockEnd": 1568,
+          "routes": [
+            {
+              "id": "tinh_lang_bi",
+              "qty": 65,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "thanh_lang",
+              "groupKills": 209,
+              "stockBefore": 65,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "yeu_dan",
+              "qty": 16,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "hac_lang",
+              "groupKills": 183,
+              "stockBefore": 16,
+              "stockAfter": 0,
+              "settled": true
+            }
+          ],
+          "cash": 0,
+          "personal": 0,
+          "settledLines": 2,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 2,
+          "sourceClockStart": 1568,
+          "sourceClockEnd": 8640,
+          "routes": [
+            {
+              "id": "linh_tuyen_chi_tam",
+              "qty": 1,
+              "kind": "FRAGMENT_CONVERSION",
+              "stockBefore": 1,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "tam_mach_ban",
+              "qty": 1,
+              "kind": "NPC_PURCHASE",
+              "stockBefore": 1,
+              "stockAfter": 0,
+              "settled": true
+            }
+          ],
+          "cash": 438,
+          "personal": 2,
+          "settledLines": 2,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 3,
+          "sourceClockStart": 8640,
+          "sourceClockEnd": 8640,
+          "routes": [],
+          "cash": 438,
+          "personal": 2,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 4,
+          "sourceClockStart": 8640,
+          "sourceClockEnd": 9488,
+          "routes": [
+            {
+              "id": "tmb.monster.material.r04.bone",
+              "qty": 63,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "bich_nhan_toan_nghe",
+              "groupKills": 212,
+              "stockBefore": 63,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "tmb.monster.material.r04.essence",
+              "qty": 14,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "bich_nhan_toan_nghe",
+              "groupKills": 212,
+              "stockBefore": 16,
+              "stockAfter": 2,
+              "settled": true
+            }
+          ],
+          "cash": 438,
+          "personal": 2,
+          "settledLines": 2,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 5,
+          "sourceClockStart": 9488,
+          "sourceClockEnd": 9488,
+          "routes": [],
+          "cash": 438,
+          "personal": 2,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 6,
+          "sourceClockStart": 9488,
+          "sourceClockEnd": 9488,
+          "routes": [],
+          "cash": 438,
+          "personal": 2,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 7,
+          "sourceClockStart": 9488,
+          "sourceClockEnd": 15840,
+          "routes": [
+            {
+              "id": "tmb.monster.material.r07.bone",
+              "qty": 63,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "anh_duc_ma_sat",
+              "groupKills": 154,
+              "stockBefore": 63,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "tmb.monster.material.r07.essence",
+              "qty": 14,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "vo_dau_quy_tuong",
+              "groupKills": 38,
+              "stockBefore": 14,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "linh_tuyen_chi_tam",
+              "qty": 1,
+              "kind": "FRAGMENT_CONVERSION",
+              "stockBefore": 1,
+              "stockAfter": 0,
+              "settled": true
+            }
+          ],
+          "cash": 38,
+          "personal": 2,
+          "settledLines": 3,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 8,
+          "sourceClockStart": 15840,
+          "sourceClockEnd": 15840,
+          "routes": [],
+          "cash": 38,
+          "personal": 2,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 9,
+          "sourceClockStart": 15840,
+          "sourceClockEnd": 15840,
+          "routes": [],
+          "cash": 38,
+          "personal": 2,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 10,
+          "sourceClockStart": 15840,
+          "sourceClockEnd": 16524,
+          "routes": [
+            {
+              "id": "tmb.monster.material.r10.bone",
+              "qty": 63,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "bach_cot_cuu_anh",
+              "groupKills": 171,
+              "stockBefore": 63,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "tmb.monster.material.r10.essence",
+              "qty": 14,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "bach_cot_cuu_anh",
+              "groupKills": 171,
+              "stockBefore": 24,
+              "stockAfter": 10,
+              "settled": true
+            }
+          ],
+          "cash": 38,
+          "personal": 2,
+          "settledLines": 2,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 11,
+          "sourceClockStart": 16524,
+          "sourceClockEnd": 23040,
+          "routes": [
+            {
+              "id": "linh_tuyen_chi_tam",
+              "qty": 1,
+              "kind": "FRAGMENT_CONVERSION",
+              "stockBefore": 1,
+              "stockAfter": 0,
+              "settled": true
+            }
+          ],
+          "cash": 636,
+          "personal": 4,
+          "settledLines": 1,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 12,
+          "sourceClockStart": 23040,
+          "sourceClockEnd": 23040,
+          "routes": [],
+          "cash": 636,
+          "personal": 4,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 13,
+          "sourceClockStart": 23040,
+          "sourceClockEnd": 24464,
+          "routes": [
+            {
+              "id": "tmb.monster.material.r13.bone",
+              "qty": 126,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "hac_vu_yeu_tuong",
+              "groupKills": 356,
+              "stockBefore": 126,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "tmb.monster.material.r13.essence",
+              "qty": 28,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "hac_vu_yeu_tuong",
+              "groupKills": 356,
+              "stockBefore": 54,
+              "stockAfter": 26,
+              "settled": true
+            }
+          ],
+          "cash": 636,
+          "personal": 4,
+          "settledLines": 2,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 14,
+          "sourceClockStart": 24464,
+          "sourceClockEnd": 24464,
+          "routes": [],
+          "cash": 636,
+          "personal": 4,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 15,
+          "sourceClockStart": 24464,
+          "sourceClockEnd": 30240,
+          "routes": [
+            {
+              "id": "linh_tuyen_chi_tam",
+              "qty": 1,
+              "kind": "FRAGMENT_CONVERSION",
+              "stockBefore": 1,
+              "stockAfter": 0,
+              "settled": true
+            }
+          ],
+          "cash": 236,
+          "personal": 4,
+          "settledLines": 1,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 16,
+          "sourceClockStart": 30240,
+          "sourceClockEnd": 31432,
+          "routes": [
+            {
+              "id": "tmb.monster.material.r16.bone",
+              "qty": 126,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "dia_nguc_ma_soai",
+              "groupKills": 298,
+              "stockBefore": 126,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "tmb.monster.material.r16.essence",
+              "qty": 28,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "dia_nguc_ma_soai",
+              "groupKills": 298,
+              "stockBefore": 40,
+              "stockAfter": 12,
+              "settled": true
+            }
+          ],
+          "cash": 236,
+          "personal": 4,
+          "settledLines": 2,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 17,
+          "sourceClockStart": 31432,
+          "sourceClockEnd": 31432,
+          "routes": [],
+          "cash": 236,
+          "personal": 4,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 18,
+          "sourceClockStart": 31432,
+          "sourceClockEnd": 31432,
+          "routes": [],
+          "cash": 236,
+          "personal": 4,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 19,
+          "sourceClockStart": 31432,
+          "sourceClockEnd": 32980,
+          "routes": [
+            {
+              "id": "tmb.monster.material.r19.bone",
+              "qty": 126,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "bat_tu_huyet_ma",
+              "groupKills": 387,
+              "stockBefore": 126,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "tmb.monster.material.r19.essence",
+              "qty": 28,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "bat_tu_huyet_ma",
+              "groupKills": 387,
+              "stockBefore": 73,
+              "stockAfter": 45,
+              "settled": true
+            }
+          ],
+          "cash": 236,
+          "personal": 4,
+          "settledLines": 2,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 20,
+          "sourceClockStart": 32980,
+          "sourceClockEnd": 32980,
+          "routes": [],
+          "cash": 236,
+          "personal": 4,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 21,
+          "sourceClockStart": 32980,
+          "sourceClockEnd": 34560,
+          "routes": [
+            {
+              "id": "tam_mach_ban",
+              "qty": 3,
+              "kind": "NPC_PURCHASE",
+              "stockBefore": 3,
+              "stockAfter": 0,
+              "settled": true
+            }
+          ],
+          "cash": 754,
+          "personal": 6,
+          "settledLines": 1,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 22,
+          "sourceClockStart": 34560,
+          "sourceClockEnd": 39052,
+          "routes": [
+            {
+              "id": "tmb.monster.material.r22.bone",
+              "qty": 189,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "hu_khong_thien_chu",
+              "groupKills": 540,
+              "stockBefore": 189,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "tmb.monster.material.r22.essence",
+              "qty": 42,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "hu_khong_thien_chu",
+              "groupKills": 540,
+              "stockBefore": 66,
+              "stockAfter": 24,
+              "settled": true
+            },
+            {
+              "id": "than_mach_tinh",
+              "qty": 306,
+              "kind": "EXISTING_ID_DEEP_VEIN_DESIGN",
+              "batches": 153,
+              "nodeRemaining": 0,
+              "settled": true
+            }
+          ],
+          "cash": 754,
+          "personal": 6,
+          "settledLines": 3,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 23,
+          "sourceClockStart": 39052,
+          "sourceClockEnd": 39052,
+          "routes": [],
+          "cash": 754,
+          "personal": 6,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 24,
+          "sourceClockStart": 39052,
+          "sourceClockEnd": 39052,
+          "routes": [],
+          "cash": 754,
+          "personal": 6,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 25,
+          "sourceClockStart": 39052,
+          "sourceClockEnd": 43360,
+          "routes": [
+            {
+              "id": "tmb.monster.material.r25.bone",
+              "qty": 189,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "cuu_u_yeu_ton",
+              "groupKills": 494,
+              "stockBefore": 189,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "tmb.monster.material.r25.essence",
+              "qty": 42,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "cuu_u_yeu_ton",
+              "groupKills": 494,
+              "stockBefore": 62,
+              "stockAfter": 20,
+              "settled": true
+            },
+            {
+              "id": "than_mach_tinh",
+              "qty": 306,
+              "kind": "EXISTING_ID_DEEP_VEIN_DESIGN",
+              "batches": 153,
+              "nodeRemaining": 0,
+              "settled": true
+            }
+          ],
+          "cash": 754,
+          "personal": 6,
+          "settledLines": 3,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 26,
+          "sourceClockStart": 43360,
+          "sourceClockEnd": 43360,
+          "routes": [],
+          "cash": 754,
+          "personal": 6,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 27,
+          "sourceClockStart": 43360,
+          "sourceClockEnd": 43360,
+          "routes": [],
+          "cash": 754,
+          "personal": 6,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 28,
+          "sourceClockStart": 43360,
+          "sourceClockEnd": 47872,
+          "routes": [
+            {
+              "id": "tmb.monster.material.r28.bone",
+              "qty": 189,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "hon_nguyen_lan_thu",
+              "groupKills": 545,
+              "stockBefore": 189,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "tmb.monster.material.r28.essence",
+              "qty": 42,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "hon_nguyen_lan_thu",
+              "groupKills": 545,
+              "stockBefore": 90,
+              "stockAfter": 48,
+              "settled": true
+            },
+            {
+              "id": "than_mach_tinh",
+              "qty": 306,
+              "kind": "EXISTING_ID_DEEP_VEIN_DESIGN",
+              "batches": 153,
+              "nodeRemaining": 0,
+              "settled": true
+            }
+          ],
+          "cash": 754,
+          "personal": 6,
+          "settledLines": 3,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 29,
+          "sourceClockStart": 47872,
+          "sourceClockEnd": 47872,
+          "routes": [],
+          "cash": 754,
+          "personal": 6,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 30,
+          "sourceClockStart": 47872,
+          "sourceClockEnd": 52324,
+          "routes": [
+            {
+              "id": "tmb.monster.material.r29.bone",
+              "qty": 189,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "vo_tuong_yeu_long",
+              "groupKills": 530,
+              "stockBefore": 189,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "tmb.monster.material.r29.essence",
+              "qty": 42,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "vo_tuong_yeu_long",
+              "groupKills": 530,
+              "stockBefore": 94,
+              "stockAfter": 52,
+              "settled": true
+            },
+            {
+              "id": "than_mach_tinh",
+              "qty": 306,
+              "kind": "EXISTING_ID_DEEP_VEIN_DESIGN",
+              "batches": 153,
+              "nodeRemaining": 0,
+              "settled": true
+            }
+          ],
+          "cash": 754,
+          "personal": 6,
+          "settledLines": 3,
+          "ownership": "NOT_PROVEN"
+        }
+      ],
+      "settledLines": 32
+    },
+    {
+      "scenario": "optimized",
+      "clock": 54140,
+      "cash": 754,
+      "personal": 6,
+      "gross": 3000,
+      "spent": 2240,
+      "counts": {
+        "kills": 4354,
+        "batches": 612,
+        "eco": 3,
+        "market": 84
+      },
+      "stock": {
+        "tinh_lang_bi": 0,
+        "yeu_dan": 0,
+        "linh_tuyen_chi_tam_manh": 0,
+        "linh_tuyen_chi_tam": 0,
+        "tam_mach_ban": 0,
+        "tmb.monster.material.r04.bone": 1,
+        "tmb.monster.material.r04.essence": 0,
+        "tmb.monster.material.r07.bone": 0,
+        "tmb.monster.material.r07.essence": 0,
+        "tmb.monster.material.r10.bone": 0,
+        "tmb.monster.material.r10.essence": 12,
+        "tmb.monster.material.r13.bone": 0,
+        "tmb.monster.material.r13.essence": 10,
+        "tmb.monster.material.r16.bone": 0,
+        "tmb.monster.material.r16.essence": 26,
+        "tmb.monster.material.r19.bone": 0,
+        "tmb.monster.material.r19.essence": 13,
+        "tmb.monster.material.r22.essence": 36,
+        "tmb.monster.material.r22.bone": 0,
+        "than_mach_tinh": 0,
+        "tmb.monster.material.r25.bone": 0,
+        "tmb.monster.material.r25.essence": 31,
+        "tmb.monster.material.r28.bone": 0,
+        "tmb.monster.material.r28.essence": 28,
+        "tmb.monster.material.r29.bone": 0,
+        "tmb.monster.material.r29.essence": 49
+      },
+      "produced": {
+        "tinh_lang_bi": 65,
+        "yeu_dan": 16,
+        "linh_tuyen_chi_tam_manh": 400,
+        "linh_tuyen_chi_tam": 4,
+        "tam_mach_ban": 4,
+        "tmb.monster.material.r04.bone": 64,
+        "tmb.monster.material.r04.essence": 14,
+        "tmb.monster.material.r07.bone": 63,
+        "tmb.monster.material.r07.essence": 14,
+        "tmb.monster.material.r10.bone": 63,
+        "tmb.monster.material.r10.essence": 26,
+        "tmb.monster.material.r13.bone": 126,
+        "tmb.monster.material.r13.essence": 38,
+        "tmb.monster.material.r16.bone": 126,
+        "tmb.monster.material.r16.essence": 54,
+        "tmb.monster.material.r19.bone": 126,
+        "tmb.monster.material.r19.essence": 41,
+        "tmb.monster.material.r22.essence": 78,
+        "tmb.monster.material.r22.bone": 189,
+        "than_mach_tinh": 1224,
+        "tmb.monster.material.r25.bone": 189,
+        "tmb.monster.material.r25.essence": 73,
+        "tmb.monster.material.r28.bone": 189,
+        "tmb.monster.material.r28.essence": 70,
+        "tmb.monster.material.r29.bone": 189,
+        "tmb.monster.material.r29.essence": 91
+      },
+      "used": {
+        "tinh_lang_bi": 65,
+        "yeu_dan": 16,
+        "linh_tuyen_chi_tam_manh": 400,
+        "linh_tuyen_chi_tam": 4,
+        "tam_mach_ban": 4,
+        "tmb.monster.material.r04.bone": 63,
+        "tmb.monster.material.r04.essence": 14,
+        "tmb.monster.material.r07.bone": 63,
+        "tmb.monster.material.r07.essence": 14,
+        "tmb.monster.material.r10.bone": 63,
+        "tmb.monster.material.r10.essence": 14,
+        "tmb.monster.material.r13.bone": 126,
+        "tmb.monster.material.r13.essence": 28,
+        "tmb.monster.material.r16.bone": 126,
+        "tmb.monster.material.r16.essence": 28,
+        "tmb.monster.material.r19.bone": 126,
+        "tmb.monster.material.r19.essence": 28,
+        "tmb.monster.material.r22.bone": 189,
+        "tmb.monster.material.r22.essence": 42,
+        "than_mach_tinh": 1224,
+        "tmb.monster.material.r25.bone": 189,
+        "tmb.monster.material.r25.essence": 42,
+        "tmb.monster.material.r28.bone": 189,
+        "tmb.monster.material.r28.essence": 42,
+        "tmb.monster.material.r29.bone": 189,
+        "tmb.monster.material.r29.essence": 42
+      },
+      "events": 5057,
+      "errors": [],
+      "results": [
+        {
+          "realm": 1,
+          "sourceClockStart": 0,
+          "sourceClockEnd": 1656,
+          "routes": [
+            {
+              "id": "tinh_lang_bi",
+              "qty": 65,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "thanh_lang",
+              "groupKills": 193,
+              "stockBefore": 65,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "yeu_dan",
+              "qty": 16,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "hac_lang",
+              "groupKills": 221,
+              "stockBefore": 16,
+              "stockAfter": 0,
+              "settled": true
+            }
+          ],
+          "cash": 0,
+          "personal": 0,
+          "settledLines": 2,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 2,
+          "sourceClockStart": 1656,
+          "sourceClockEnd": 8640,
+          "routes": [
+            {
+              "id": "linh_tuyen_chi_tam",
+              "qty": 1,
+              "kind": "FRAGMENT_CONVERSION",
+              "stockBefore": 1,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "tam_mach_ban",
+              "qty": 1,
+              "kind": "NPC_PURCHASE",
+              "stockBefore": 1,
+              "stockAfter": 0,
+              "settled": true
+            }
+          ],
+          "cash": 438,
+          "personal": 2,
+          "settledLines": 2,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 3,
+          "sourceClockStart": 8640,
+          "sourceClockEnd": 8640,
+          "routes": [],
+          "cash": 438,
+          "personal": 2,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 4,
+          "sourceClockStart": 8640,
+          "sourceClockEnd": 9408,
+          "routes": [
+            {
+              "id": "tmb.monster.material.r04.bone",
+              "qty": 63,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "bich_nhan_toan_nghe",
+              "groupKills": 192,
+              "stockBefore": 64,
+              "stockAfter": 1,
+              "settled": true
+            },
+            {
+              "id": "tmb.monster.material.r04.essence",
+              "qty": 14,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "bich_nhan_toan_nghe",
+              "groupKills": 192,
+              "stockBefore": 14,
+              "stockAfter": 0,
+              "settled": true
+            }
+          ],
+          "cash": 438,
+          "personal": 2,
+          "settledLines": 2,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 5,
+          "sourceClockStart": 9408,
+          "sourceClockEnd": 9408,
+          "routes": [],
+          "cash": 438,
+          "personal": 2,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 6,
+          "sourceClockStart": 9408,
+          "sourceClockEnd": 9408,
+          "routes": [],
+          "cash": 438,
+          "personal": 2,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 7,
+          "sourceClockStart": 9408,
+          "sourceClockEnd": 15840,
+          "routes": [
+            {
+              "id": "tmb.monster.material.r07.bone",
+              "qty": 63,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "anh_duc_ma_sat",
+              "groupKills": 187,
+              "stockBefore": 63,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "tmb.monster.material.r07.essence",
+              "qty": 14,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "vo_dau_quy_tuong",
+              "groupKills": 42,
+              "stockBefore": 14,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "linh_tuyen_chi_tam",
+              "qty": 1,
+              "kind": "FRAGMENT_CONVERSION",
+              "stockBefore": 1,
+              "stockAfter": 0,
+              "settled": true
+            }
+          ],
+          "cash": 38,
+          "personal": 2,
+          "settledLines": 3,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 8,
+          "sourceClockStart": 15840,
+          "sourceClockEnd": 15840,
+          "routes": [],
+          "cash": 38,
+          "personal": 2,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 9,
+          "sourceClockStart": 15840,
+          "sourceClockEnd": 15840,
+          "routes": [],
+          "cash": 38,
+          "personal": 2,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 10,
+          "sourceClockStart": 15840,
+          "sourceClockEnd": 16684,
+          "routes": [
+            {
+              "id": "tmb.monster.material.r10.bone",
+              "qty": 63,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "bach_cot_cuu_anh",
+              "groupKills": 211,
+              "stockBefore": 63,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "tmb.monster.material.r10.essence",
+              "qty": 14,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "bach_cot_cuu_anh",
+              "groupKills": 211,
+              "stockBefore": 26,
+              "stockAfter": 12,
+              "settled": true
+            }
+          ],
+          "cash": 38,
+          "personal": 2,
+          "settledLines": 2,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 11,
+          "sourceClockStart": 16684,
+          "sourceClockEnd": 23040,
+          "routes": [
+            {
+              "id": "linh_tuyen_chi_tam",
+              "qty": 1,
+              "kind": "FRAGMENT_CONVERSION",
+              "stockBefore": 1,
+              "stockAfter": 0,
+              "settled": true
+            }
+          ],
+          "cash": 636,
+          "personal": 4,
+          "settledLines": 1,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 12,
+          "sourceClockStart": 23040,
+          "sourceClockEnd": 23040,
+          "routes": [],
+          "cash": 636,
+          "personal": 4,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 13,
+          "sourceClockStart": 23040,
+          "sourceClockEnd": 24456,
+          "routes": [
+            {
+              "id": "tmb.monster.material.r13.bone",
+              "qty": 126,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "hac_vu_yeu_tuong",
+              "groupKills": 354,
+              "stockBefore": 126,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "tmb.monster.material.r13.essence",
+              "qty": 28,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "hac_vu_yeu_tuong",
+              "groupKills": 354,
+              "stockBefore": 38,
+              "stockAfter": 10,
+              "settled": true
+            }
+          ],
+          "cash": 636,
+          "personal": 4,
+          "settledLines": 2,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 14,
+          "sourceClockStart": 24456,
+          "sourceClockEnd": 24456,
+          "routes": [],
+          "cash": 636,
+          "personal": 4,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 15,
+          "sourceClockStart": 24456,
+          "sourceClockEnd": 30240,
+          "routes": [
+            {
+              "id": "linh_tuyen_chi_tam",
+              "qty": 1,
+              "kind": "FRAGMENT_CONVERSION",
+              "stockBefore": 1,
+              "stockAfter": 0,
+              "settled": true
+            }
+          ],
+          "cash": 236,
+          "personal": 4,
+          "settledLines": 1,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 16,
+          "sourceClockStart": 30240,
+          "sourceClockEnd": 31816,
+          "routes": [
+            {
+              "id": "tmb.monster.material.r16.bone",
+              "qty": 126,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "dia_nguc_ma_soai",
+              "groupKills": 394,
+              "stockBefore": 126,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "tmb.monster.material.r16.essence",
+              "qty": 28,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "dia_nguc_ma_soai",
+              "groupKills": 394,
+              "stockBefore": 54,
+              "stockAfter": 26,
+              "settled": true
+            }
+          ],
+          "cash": 236,
+          "personal": 4,
+          "settledLines": 2,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 17,
+          "sourceClockStart": 31816,
+          "sourceClockEnd": 31816,
+          "routes": [],
+          "cash": 236,
+          "personal": 4,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 18,
+          "sourceClockStart": 31816,
+          "sourceClockEnd": 31816,
+          "routes": [],
+          "cash": 236,
+          "personal": 4,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 19,
+          "sourceClockStart": 31816,
+          "sourceClockEnd": 33244,
+          "routes": [
+            {
+              "id": "tmb.monster.material.r19.bone",
+              "qty": 126,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "bat_tu_huyet_ma",
+              "groupKills": 357,
+              "stockBefore": 126,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "tmb.monster.material.r19.essence",
+              "qty": 28,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "bat_tu_huyet_ma",
+              "groupKills": 357,
+              "stockBefore": 41,
+              "stockAfter": 13,
+              "settled": true
+            }
+          ],
+          "cash": 236,
+          "personal": 4,
+          "settledLines": 2,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 20,
+          "sourceClockStart": 33244,
+          "sourceClockEnd": 33244,
+          "routes": [],
+          "cash": 236,
+          "personal": 4,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 21,
+          "sourceClockStart": 33244,
+          "sourceClockEnd": 36000,
+          "routes": [
+            {
+              "id": "tam_mach_ban",
+              "qty": 3,
+              "kind": "NPC_PURCHASE",
+              "stockBefore": 3,
+              "stockAfter": 0,
+              "settled": true
+            }
+          ],
+          "cash": 754,
+          "personal": 6,
+          "settledLines": 1,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 22,
+          "sourceClockStart": 36000,
+          "sourceClockEnd": 40528,
+          "routes": [
+            {
+              "id": "tmb.monster.material.r22.bone",
+              "qty": 189,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "hu_khong_thien_chu",
+              "groupKills": 549,
+              "stockBefore": 189,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "tmb.monster.material.r22.essence",
+              "qty": 42,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "hu_khong_thien_chu",
+              "groupKills": 549,
+              "stockBefore": 78,
+              "stockAfter": 36,
+              "settled": true
+            },
+            {
+              "id": "than_mach_tinh",
+              "qty": 306,
+              "kind": "EXISTING_ID_DEEP_VEIN_DESIGN",
+              "batches": 153,
+              "nodeRemaining": 0,
+              "settled": true
+            }
+          ],
+          "cash": 754,
+          "personal": 6,
+          "settledLines": 3,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 23,
+          "sourceClockStart": 40528,
+          "sourceClockEnd": 40528,
+          "routes": [],
+          "cash": 754,
+          "personal": 6,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 24,
+          "sourceClockStart": 40528,
+          "sourceClockEnd": 40528,
+          "routes": [],
+          "cash": 754,
+          "personal": 6,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 25,
+          "sourceClockStart": 40528,
+          "sourceClockEnd": 44996,
+          "routes": [
+            {
+              "id": "tmb.monster.material.r25.bone",
+              "qty": 189,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "cuu_u_yeu_ton",
+              "groupKills": 534,
+              "stockBefore": 189,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "tmb.monster.material.r25.essence",
+              "qty": 42,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "cuu_u_yeu_ton",
+              "groupKills": 534,
+              "stockBefore": 73,
+              "stockAfter": 31,
+              "settled": true
+            },
+            {
+              "id": "than_mach_tinh",
+              "qty": 306,
+              "kind": "EXISTING_ID_DEEP_VEIN_DESIGN",
+              "batches": 153,
+              "nodeRemaining": 0,
+              "settled": true
+            }
+          ],
+          "cash": 754,
+          "personal": 6,
+          "settledLines": 3,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 26,
+          "sourceClockStart": 44996,
+          "sourceClockEnd": 44996,
+          "routes": [],
+          "cash": 754,
+          "personal": 6,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 27,
+          "sourceClockStart": 44996,
+          "sourceClockEnd": 44996,
+          "routes": [],
+          "cash": 754,
+          "personal": 6,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 28,
+          "sourceClockStart": 44996,
+          "sourceClockEnd": 49332,
+          "routes": [
+            {
+              "id": "tmb.monster.material.r28.bone",
+              "qty": 189,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "hon_nguyen_lan_thu",
+              "groupKills": 501,
+              "stockBefore": 189,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "tmb.monster.material.r28.essence",
+              "qty": 42,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "hon_nguyen_lan_thu",
+              "groupKills": 501,
+              "stockBefore": 70,
+              "stockAfter": 28,
+              "settled": true
+            },
+            {
+              "id": "than_mach_tinh",
+              "qty": 306,
+              "kind": "EXISTING_ID_DEEP_VEIN_DESIGN",
+              "batches": 153,
+              "nodeRemaining": 0,
+              "settled": true
+            }
+          ],
+          "cash": 754,
+          "personal": 6,
+          "settledLines": 3,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 29,
+          "sourceClockStart": 49332,
+          "sourceClockEnd": 49332,
+          "routes": [],
+          "cash": 754,
+          "personal": 6,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 30,
+          "sourceClockStart": 49332,
+          "sourceClockEnd": 54140,
+          "routes": [
+            {
+              "id": "tmb.monster.material.r29.bone",
+              "qty": 189,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "vo_tuong_yeu_long",
+              "groupKills": 619,
+              "stockBefore": 189,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "tmb.monster.material.r29.essence",
+              "qty": 42,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "vo_tuong_yeu_long",
+              "groupKills": 619,
+              "stockBefore": 91,
+              "stockAfter": 49,
+              "settled": true
+            },
+            {
+              "id": "than_mach_tinh",
+              "qty": 306,
+              "kind": "EXISTING_ID_DEEP_VEIN_DESIGN",
+              "batches": 153,
+              "nodeRemaining": 0,
+              "settled": true
+            }
+          ],
+          "cash": 754,
+          "personal": 6,
+          "settledLines": 3,
+          "ownership": "NOT_PROVEN"
+        }
+      ],
+      "settledLines": 32
+    },
+    {
+      "scenario": "invested",
+      "clock": 53800,
+      "cash": 754,
+      "personal": 6,
+      "gross": 3000,
+      "spent": 2240,
+      "counts": {
+        "kills": 4196,
+        "batches": 612,
+        "eco": 3,
+        "market": 84
+      },
+      "stock": {
+        "tinh_lang_bi": 0,
+        "yeu_dan": 0,
+        "linh_tuyen_chi_tam_manh": 0,
+        "linh_tuyen_chi_tam": 0,
+        "tam_mach_ban": 0,
+        "tmb.monster.material.r04.bone": 0,
+        "tmb.monster.material.r04.essence": 2,
+        "tmb.monster.material.r07.bone": 0,
+        "tmb.monster.material.r07.essence": 0,
+        "tmb.monster.material.r10.bone": 0,
+        "tmb.monster.material.r10.essence": 5,
+        "tmb.monster.material.r13.essence": 22,
+        "tmb.monster.material.r13.bone": 0,
+        "tmb.monster.material.r16.bone": 0,
+        "tmb.monster.material.r16.essence": 16,
+        "tmb.monster.material.r19.bone": 0,
+        "tmb.monster.material.r19.essence": 15,
+        "tmb.monster.material.r22.bone": 0,
+        "tmb.monster.material.r22.essence": 24,
+        "than_mach_tinh": 0,
+        "tmb.monster.material.r25.bone": 0,
+        "tmb.monster.material.r25.essence": 30,
+        "tmb.monster.material.r28.bone": 0,
+        "tmb.monster.material.r28.essence": 51,
+        "tmb.monster.material.r29.bone": 0,
+        "tmb.monster.material.r29.essence": 41
+      },
+      "produced": {
+        "tinh_lang_bi": 65,
+        "yeu_dan": 16,
+        "linh_tuyen_chi_tam_manh": 400,
+        "linh_tuyen_chi_tam": 4,
+        "tam_mach_ban": 4,
+        "tmb.monster.material.r04.bone": 63,
+        "tmb.monster.material.r04.essence": 16,
+        "tmb.monster.material.r07.bone": 63,
+        "tmb.monster.material.r07.essence": 14,
+        "tmb.monster.material.r10.bone": 63,
+        "tmb.monster.material.r10.essence": 19,
+        "tmb.monster.material.r13.essence": 50,
+        "tmb.monster.material.r13.bone": 126,
+        "tmb.monster.material.r16.bone": 126,
+        "tmb.monster.material.r16.essence": 44,
+        "tmb.monster.material.r19.bone": 126,
+        "tmb.monster.material.r19.essence": 43,
+        "tmb.monster.material.r22.bone": 189,
+        "tmb.monster.material.r22.essence": 66,
+        "than_mach_tinh": 1224,
+        "tmb.monster.material.r25.bone": 189,
+        "tmb.monster.material.r25.essence": 72,
+        "tmb.monster.material.r28.bone": 189,
+        "tmb.monster.material.r28.essence": 93,
+        "tmb.monster.material.r29.bone": 189,
+        "tmb.monster.material.r29.essence": 83
+      },
+      "used": {
+        "tinh_lang_bi": 65,
+        "yeu_dan": 16,
+        "linh_tuyen_chi_tam_manh": 400,
+        "linh_tuyen_chi_tam": 4,
+        "tam_mach_ban": 4,
+        "tmb.monster.material.r04.bone": 63,
+        "tmb.monster.material.r04.essence": 14,
+        "tmb.monster.material.r07.bone": 63,
+        "tmb.monster.material.r07.essence": 14,
+        "tmb.monster.material.r10.bone": 63,
+        "tmb.monster.material.r10.essence": 14,
+        "tmb.monster.material.r13.bone": 126,
+        "tmb.monster.material.r13.essence": 28,
+        "tmb.monster.material.r16.bone": 126,
+        "tmb.monster.material.r16.essence": 28,
+        "tmb.monster.material.r19.bone": 126,
+        "tmb.monster.material.r19.essence": 28,
+        "tmb.monster.material.r22.bone": 189,
+        "tmb.monster.material.r22.essence": 42,
+        "than_mach_tinh": 1224,
+        "tmb.monster.material.r25.bone": 189,
+        "tmb.monster.material.r25.essence": 42,
+        "tmb.monster.material.r28.bone": 189,
+        "tmb.monster.material.r28.essence": 42,
+        "tmb.monster.material.r29.bone": 189,
+        "tmb.monster.material.r29.essence": 42
+      },
+      "events": 4899,
+      "errors": [],
+      "results": [
+        {
+          "realm": 1,
+          "sourceClockStart": 0,
+          "sourceClockEnd": 1560,
+          "routes": [
+            {
+              "id": "tinh_lang_bi",
+              "qty": 65,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "thanh_lang",
+              "groupKills": 172,
+              "stockBefore": 65,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "yeu_dan",
+              "qty": 16,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "hac_lang",
+              "groupKills": 218,
+              "stockBefore": 16,
+              "stockAfter": 0,
+              "settled": true
+            }
+          ],
+          "cash": 0,
+          "personal": 0,
+          "settledLines": 2,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 2,
+          "sourceClockStart": 1560,
+          "sourceClockEnd": 8640,
+          "routes": [
+            {
+              "id": "linh_tuyen_chi_tam",
+              "qty": 1,
+              "kind": "FRAGMENT_CONVERSION",
+              "stockBefore": 1,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "tam_mach_ban",
+              "qty": 1,
+              "kind": "NPC_PURCHASE",
+              "stockBefore": 1,
+              "stockAfter": 0,
+              "settled": true
+            }
+          ],
+          "cash": 438,
+          "personal": 2,
+          "settledLines": 2,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 3,
+          "sourceClockStart": 8640,
+          "sourceClockEnd": 8640,
+          "routes": [],
+          "cash": 438,
+          "personal": 2,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 4,
+          "sourceClockStart": 8640,
+          "sourceClockEnd": 9404,
+          "routes": [
+            {
+              "id": "tmb.monster.material.r04.bone",
+              "qty": 63,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "bich_nhan_toan_nghe",
+              "groupKills": 191,
+              "stockBefore": 63,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "tmb.monster.material.r04.essence",
+              "qty": 14,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "bich_nhan_toan_nghe",
+              "groupKills": 191,
+              "stockBefore": 16,
+              "stockAfter": 2,
+              "settled": true
+            }
+          ],
+          "cash": 438,
+          "personal": 2,
+          "settledLines": 2,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 5,
+          "sourceClockStart": 9404,
+          "sourceClockEnd": 9404,
+          "routes": [],
+          "cash": 438,
+          "personal": 2,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 6,
+          "sourceClockStart": 9404,
+          "sourceClockEnd": 9404,
+          "routes": [],
+          "cash": 438,
+          "personal": 2,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 7,
+          "sourceClockStart": 9404,
+          "sourceClockEnd": 15840,
+          "routes": [
+            {
+              "id": "tmb.monster.material.r07.bone",
+              "qty": 63,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "anh_duc_ma_sat",
+              "groupKills": 169,
+              "stockBefore": 63,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "tmb.monster.material.r07.essence",
+              "qty": 14,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "vo_dau_quy_tuong",
+              "groupKills": 29,
+              "stockBefore": 14,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "linh_tuyen_chi_tam",
+              "qty": 1,
+              "kind": "FRAGMENT_CONVERSION",
+              "stockBefore": 1,
+              "stockAfter": 0,
+              "settled": true
+            }
+          ],
+          "cash": 38,
+          "personal": 2,
+          "settledLines": 3,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 8,
+          "sourceClockStart": 15840,
+          "sourceClockEnd": 15840,
+          "routes": [],
+          "cash": 38,
+          "personal": 2,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 9,
+          "sourceClockStart": 15840,
+          "sourceClockEnd": 15840,
+          "routes": [],
+          "cash": 38,
+          "personal": 2,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 10,
+          "sourceClockStart": 15840,
+          "sourceClockEnd": 16572,
+          "routes": [
+            {
+              "id": "tmb.monster.material.r10.bone",
+              "qty": 63,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "bach_cot_cuu_anh",
+              "groupKills": 183,
+              "stockBefore": 63,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "tmb.monster.material.r10.essence",
+              "qty": 14,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "bach_cot_cuu_anh",
+              "groupKills": 183,
+              "stockBefore": 19,
+              "stockAfter": 5,
+              "settled": true
+            }
+          ],
+          "cash": 38,
+          "personal": 2,
+          "settledLines": 2,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 11,
+          "sourceClockStart": 16572,
+          "sourceClockEnd": 23040,
+          "routes": [
+            {
+              "id": "linh_tuyen_chi_tam",
+              "qty": 1,
+              "kind": "FRAGMENT_CONVERSION",
+              "stockBefore": 1,
+              "stockAfter": 0,
+              "settled": true
+            }
+          ],
+          "cash": 636,
+          "personal": 4,
+          "settledLines": 1,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 12,
+          "sourceClockStart": 23040,
+          "sourceClockEnd": 23040,
+          "routes": [],
+          "cash": 636,
+          "personal": 4,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 13,
+          "sourceClockStart": 23040,
+          "sourceClockEnd": 24520,
+          "routes": [
+            {
+              "id": "tmb.monster.material.r13.bone",
+              "qty": 126,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "hac_vu_yeu_tuong",
+              "groupKills": 370,
+              "stockBefore": 126,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "tmb.monster.material.r13.essence",
+              "qty": 28,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "hac_vu_yeu_tuong",
+              "groupKills": 370,
+              "stockBefore": 50,
+              "stockAfter": 22,
+              "settled": true
+            }
+          ],
+          "cash": 636,
+          "personal": 4,
+          "settledLines": 2,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 14,
+          "sourceClockStart": 24520,
+          "sourceClockEnd": 24520,
+          "routes": [],
+          "cash": 636,
+          "personal": 4,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 15,
+          "sourceClockStart": 24520,
+          "sourceClockEnd": 30240,
+          "routes": [
+            {
+              "id": "linh_tuyen_chi_tam",
+              "qty": 1,
+              "kind": "FRAGMENT_CONVERSION",
+              "stockBefore": 1,
+              "stockAfter": 0,
+              "settled": true
+            }
+          ],
+          "cash": 236,
+          "personal": 4,
+          "settledLines": 1,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 16,
+          "sourceClockStart": 30240,
+          "sourceClockEnd": 31792,
+          "routes": [
+            {
+              "id": "tmb.monster.material.r16.bone",
+              "qty": 126,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "dia_nguc_ma_soai",
+              "groupKills": 388,
+              "stockBefore": 126,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "tmb.monster.material.r16.essence",
+              "qty": 28,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "dia_nguc_ma_soai",
+              "groupKills": 388,
+              "stockBefore": 44,
+              "stockAfter": 16,
+              "settled": true
+            }
+          ],
+          "cash": 236,
+          "personal": 4,
+          "settledLines": 2,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 17,
+          "sourceClockStart": 31792,
+          "sourceClockEnd": 31792,
+          "routes": [],
+          "cash": 236,
+          "personal": 4,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 18,
+          "sourceClockStart": 31792,
+          "sourceClockEnd": 31792,
+          "routes": [],
+          "cash": 236,
+          "personal": 4,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 19,
+          "sourceClockStart": 31792,
+          "sourceClockEnd": 33224,
+          "routes": [
+            {
+              "id": "tmb.monster.material.r19.bone",
+              "qty": 126,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "bat_tu_huyet_ma",
+              "groupKills": 358,
+              "stockBefore": 126,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "tmb.monster.material.r19.essence",
+              "qty": 28,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "bat_tu_huyet_ma",
+              "groupKills": 358,
+              "stockBefore": 43,
+              "stockAfter": 15,
+              "settled": true
+            }
+          ],
+          "cash": 236,
+          "personal": 4,
+          "settledLines": 2,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 20,
+          "sourceClockStart": 33224,
+          "sourceClockEnd": 33224,
+          "routes": [],
+          "cash": 236,
+          "personal": 4,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 21,
+          "sourceClockStart": 33224,
+          "sourceClockEnd": 36000,
+          "routes": [
+            {
+              "id": "tam_mach_ban",
+              "qty": 3,
+              "kind": "NPC_PURCHASE",
+              "stockBefore": 3,
+              "stockAfter": 0,
+              "settled": true
+            }
+          ],
+          "cash": 754,
+          "personal": 6,
+          "settledLines": 1,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 22,
+          "sourceClockStart": 36000,
+          "sourceClockEnd": 40460,
+          "routes": [
+            {
+              "id": "tmb.monster.material.r22.bone",
+              "qty": 189,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "hu_khong_thien_chu",
+              "groupKills": 532,
+              "stockBefore": 189,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "tmb.monster.material.r22.essence",
+              "qty": 42,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "hu_khong_thien_chu",
+              "groupKills": 532,
+              "stockBefore": 66,
+              "stockAfter": 24,
+              "settled": true
+            },
+            {
+              "id": "than_mach_tinh",
+              "qty": 306,
+              "kind": "EXISTING_ID_DEEP_VEIN_DESIGN",
+              "batches": 153,
+              "nodeRemaining": 0,
+              "settled": true
+            }
+          ],
+          "cash": 754,
+          "personal": 6,
+          "settledLines": 3,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 23,
+          "sourceClockStart": 40460,
+          "sourceClockEnd": 40460,
+          "routes": [],
+          "cash": 754,
+          "personal": 6,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 24,
+          "sourceClockStart": 40460,
+          "sourceClockEnd": 40460,
+          "routes": [],
+          "cash": 754,
+          "personal": 6,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 25,
+          "sourceClockStart": 40460,
+          "sourceClockEnd": 44964,
+          "routes": [
+            {
+              "id": "tmb.monster.material.r25.bone",
+              "qty": 189,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "cuu_u_yeu_ton",
+              "groupKills": 543,
+              "stockBefore": 189,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "tmb.monster.material.r25.essence",
+              "qty": 42,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "cuu_u_yeu_ton",
+              "groupKills": 543,
+              "stockBefore": 72,
+              "stockAfter": 30,
+              "settled": true
+            },
+            {
+              "id": "than_mach_tinh",
+              "qty": 306,
+              "kind": "EXISTING_ID_DEEP_VEIN_DESIGN",
+              "batches": 153,
+              "nodeRemaining": 0,
+              "settled": true
+            }
+          ],
+          "cash": 754,
+          "personal": 6,
+          "settledLines": 3,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 26,
+          "sourceClockStart": 44964,
+          "sourceClockEnd": 44964,
+          "routes": [],
+          "cash": 754,
+          "personal": 6,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 27,
+          "sourceClockStart": 44964,
+          "sourceClockEnd": 44964,
+          "routes": [],
+          "cash": 754,
+          "personal": 6,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 28,
+          "sourceClockStart": 44964,
+          "sourceClockEnd": 49372,
+          "routes": [
+            {
+              "id": "tmb.monster.material.r28.bone",
+              "qty": 189,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "hon_nguyen_lan_thu",
+              "groupKills": 519,
+              "stockBefore": 189,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "tmb.monster.material.r28.essence",
+              "qty": 42,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "hon_nguyen_lan_thu",
+              "groupKills": 519,
+              "stockBefore": 93,
+              "stockAfter": 51,
+              "settled": true
+            },
+            {
+              "id": "than_mach_tinh",
+              "qty": 306,
+              "kind": "EXISTING_ID_DEEP_VEIN_DESIGN",
+              "batches": 153,
+              "nodeRemaining": 0,
+              "settled": true
+            }
+          ],
+          "cash": 754,
+          "personal": 6,
+          "settledLines": 3,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 29,
+          "sourceClockStart": 49372,
+          "sourceClockEnd": 49372,
+          "routes": [],
+          "cash": 754,
+          "personal": 6,
+          "settledLines": 0,
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 30,
+          "sourceClockStart": 49372,
+          "sourceClockEnd": 53800,
+          "routes": [
+            {
+              "id": "tmb.monster.material.r29.bone",
+              "qty": 189,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "vo_tuong_yeu_long",
+              "groupKills": 524,
+              "stockBefore": 189,
+              "stockAfter": 0,
+              "settled": true
+            },
+            {
+              "id": "tmb.monster.material.r29.essence",
+              "qty": 42,
+              "kind": "ELIGIBLE_LIFE_LOOT",
+              "source": "vo_tuong_yeu_long",
+              "groupKills": 524,
+              "stockBefore": 83,
+              "stockAfter": 41,
+              "settled": true
+            },
+            {
+              "id": "than_mach_tinh",
+              "qty": 306,
+              "kind": "EXISTING_ID_DEEP_VEIN_DESIGN",
+              "batches": 153,
+              "nodeRemaining": 0,
+              "settled": true
+            }
+          ],
+          "cash": 754,
+          "personal": 6,
+          "settledLines": 3,
+          "ownership": "NOT_PROVEN"
+        }
+      ],
+      "settledLines": 32
+    }
+  ]
+}
