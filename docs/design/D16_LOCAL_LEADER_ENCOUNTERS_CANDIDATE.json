@@ -1,0 +1,3385 @@
+{
+  "status": "DESIGN_CANDIDATE_NOT_RUNTIME",
+  "source_head": "67a314adf39f29cdb67614d87ae5d31126ef6ca3",
+  "notes": [
+    "M01/M03 all five difficulties have boss possibility in each map; named Boss V63 cover five primary bands. 25 optional local leader encounters reuse existing anchor species, exclusive boss tier override per life and old tier factor removed before applying boss factors. This is a proposed encounter variant, not a new family or registry species. No extra compulsory boss or boss-only ordinary material. No duplication of skills, rewards or actors. Every life has a separate composite encounter identity, one world settlement. Actual phase trait consumer and visual variant require authoring/verification. r30 retains named bosses and r29 ordinary sources."
+  ],
+  "variants": [
+    {
+      "encounter_key": "hunt_r02/c10/leader/thiet_boi_hung",
+      "map": "hunt_r02",
+      "source_species_id": "thiet_boi_hung",
+      "source_realm": 2,
+      "source_floor": 1,
+      "tier_override": "boss",
+      "subtype": "thu_linh",
+      "identity_policy": "composite encounter identity only, not new species; one life per map leader; no simultaneous normal/elite reward for this life",
+      "stats": {
+        "max_hp": 1577.296875,
+        "attack": 27.23292,
+        "defense": 68.18625,
+        "move_speed": 0.92,
+        "attack_speed": -0.07,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.045,
+        "crit_damage": 1.6,
+        "crit_resistance": 0.02,
+        "defense_penetration": 0,
+        "effect_hit": 0,
+        "effect_resistance": 0.03,
+        "damage_reduction": 0.04,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "resistances": {
+        "metal": 0.15,
+        "wood": 0,
+        "water": 0,
+        "fire": 0,
+        "earth": 0,
+        "lightning": 0,
+        "wind": 0,
+        "ice": 0,
+        "yang": 0,
+        "nether": 0
+      },
+      "phase_thresholds": [
+        0.45
+      ],
+      "skills": {
+        "basic_ref": "tmb.monster.skill.thiet_boi_hung.basic",
+        "signature_refs": [
+          "tmb.monster.skill.thiet_boi_hung.signature"
+        ],
+        "phase_modifier": {
+          "channel": "damage_reduction",
+          "value": 0.12,
+          "duration_seconds": 6,
+          "telegraph_seconds": 1.5,
+          "once_per_life": true,
+          "counterplay": "interrupt or disengage during short modifier"
+        }
+      },
+      "distinct_visual_requirement": "larger readable silhouette, distinct leadership accessory and warning; reuse species art only after acceptance; not a new family",
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 1577.296875,
+          "attack": 27.23292,
+          "defense": 68.18625
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 1766.5725000000002,
+          "attack": 28.866895200000002,
+          "defense": 71.5955625
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 1987.3940625,
+          "attack": 30.500870400000004,
+          "defense": 75.00487500000001
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 2239.7615625,
+          "attack": 32.1348456,
+          "defense": 79.09604999999999
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 2523.675,
+          "attack": 34.04115,
+          "defense": 83.187225
+        }
+      ],
+      "lifecycle": {
+        "zone": "c10",
+        "cooldown_minutes": 120,
+        "eligible_window_minutes": 30,
+        "appearance_chance": 0.25,
+        "warning_seconds": 30,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.002,
+        "one_active_life": true,
+        "phase_persist": true
+      },
+      "reward": {
+        "guaranteed": {
+          "id": "thanh_thiet",
+          "qty": 1
+        },
+        "other_material_rolls": [
+          {
+            "id": "tinh_lang_bi",
+            "chance": 0.2,
+            "qty": 1,
+            "provenance": "candidate existing material"
+          }
+        ],
+        "direct_tuvi_pool": 0,
+        "tinh_nguyen": {
+          "chance": 0,
+          "value_fixed_xp": 0,
+          "registry_gate": "same D13 pending identity"
+        },
+        "generic_body_xp": 0,
+        "gear_or_blueprint_pool_chance": 0.06,
+        "one_pool_outcome": true,
+        "currency": 0
+      },
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "encounter_key": "hunt_r03/c10/leader/xich_diem_bao",
+      "map": "hunt_r03",
+      "source_species_id": "xich_diem_bao",
+      "source_realm": 3,
+      "source_floor": 4,
+      "tier_override": "boss",
+      "subtype": "thu_linh",
+      "identity_policy": "composite encounter identity only, not new species; one life per map leader; no simultaneous normal/elite reward for this life",
+      "stats": {
+        "max_hp": 1082.548334,
+        "attack": 96.5651872,
+        "defense": 36.6275748,
+        "move_speed": 1.04,
+        "attack_speed": 0,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.06,
+        "crit_damage": 1.7,
+        "crit_resistance": 0.02,
+        "defense_penetration": 0.04,
+        "effect_hit": 0,
+        "effect_resistance": 0.03,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "resistances": {
+        "metal": 0,
+        "wood": 0,
+        "water": 0,
+        "fire": 0.15,
+        "earth": 0,
+        "lightning": 0,
+        "wind": 0,
+        "ice": 0,
+        "yang": 0,
+        "nether": 0
+      },
+      "phase_thresholds": [
+        0.45
+      ],
+      "skills": {
+        "basic_ref": "tmb.monster.skill.xich_diem_bao.basic",
+        "signature_refs": [
+          "tmb.monster.skill.xich_diem_bao.signature"
+        ],
+        "phase_modifier": {
+          "channel": "attack_speed",
+          "value": 0.12,
+          "duration_seconds": 6,
+          "telegraph_seconds": 1.5,
+          "once_per_life": true,
+          "counterplay": "interrupt or disengage during short modifier"
+        }
+      },
+      "distinct_visual_requirement": "larger readable silhouette, distinct leadership accessory and warning; reuse species art only after acceptance; not a new family",
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 1082.548334,
+          "attack": 96.5651872,
+          "defense": 36.6275748
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 1212.4541340800001,
+          "attack": 102.359098432,
+          "defense": 38.458953539999996
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 1364.0109008400002,
+          "attack": 108.15300966400001,
+          "defense": 40.29033228
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 1537.21863428,
+          "attack": 113.946920896,
+          "defense": 42.48798676799999
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 1732.0773344000002,
+          "attack": 120.70648399999999,
+          "defense": 44.685641256
+        }
+      ],
+      "lifecycle": {
+        "zone": "c10",
+        "cooldown_minutes": 120,
+        "eligible_window_minutes": 30,
+        "appearance_chance": 0.25,
+        "warning_seconds": 30,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.002,
+        "one_active_life": true,
+        "phase_persist": true
+      },
+      "reward": {
+        "guaranteed": {
+          "id": "tmb.monster.material.r03.bone",
+          "qty": 1
+        },
+        "other_material_rolls": [
+          {
+            "id": "tmb.monster.material.r03.essence",
+            "chance": 0.1,
+            "qty": 1,
+            "provenance": "D16 acquisition profile"
+          }
+        ],
+        "direct_tuvi_pool": 5220,
+        "tinh_nguyen": {
+          "chance": 0.25,
+          "value_fixed_xp": 13920,
+          "registry_gate": "same D13 pending identity"
+        },
+        "generic_body_xp": 0,
+        "gear_or_blueprint_pool_chance": 0.06,
+        "one_pool_outcome": true,
+        "currency": 0
+      },
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "encounter_key": "hunt_r04/c10/leader/han_suong_ho",
+      "map": "hunt_r04",
+      "source_species_id": "han_suong_ho",
+      "source_realm": 4,
+      "source_floor": 7,
+      "tier_override": "boss",
+      "subtype": "thu_linh",
+      "identity_policy": "composite encounter identity only, not new species; one life per map leader; no simultaneous normal/elite reward for this life",
+      "stats": {
+        "max_hp": 3388.600975925926,
+        "attack": 140.96537118181817,
+        "defense": 123.27373636363635,
+        "move_speed": 1.16,
+        "attack_speed": 0.07,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.075,
+        "crit_damage": 1.5,
+        "crit_resistance": 0.08,
+        "defense_penetration": 0,
+        "effect_hit": 0,
+        "effect_resistance": 0.12,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "resistances": {
+        "metal": 0,
+        "wood": 0,
+        "water": 0,
+        "fire": 0,
+        "earth": 0,
+        "lightning": 0,
+        "wind": 0,
+        "ice": 0.22,
+        "yang": 0,
+        "nether": 0
+      },
+      "phase_thresholds": [
+        0.45
+      ],
+      "skills": {
+        "basic_ref": "tmb.monster.skill.han_suong_ho.basic",
+        "signature_refs": [
+          "tmb.monster.skill.han_suong_ho.signature"
+        ],
+        "phase_modifier": {
+          "channel": "attack_speed",
+          "value": 0.12,
+          "duration_seconds": 6,
+          "telegraph_seconds": 1.5,
+          "once_per_life": true,
+          "counterplay": "interrupt or disengage during short modifier"
+        }
+      },
+      "distinct_visual_requirement": "larger readable silhouette, distinct leadership accessory and warning; reuse species art only after acceptance; not a new family",
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 3388.600975925926,
+          "attack": 140.96537118181817,
+          "defense": 123.27373636363635
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 3795.233093037037,
+          "attack": 149.42329345272728,
+          "defense": 129.43742318181816
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 4269.637229666667,
+          "attack": 157.88121572363636,
+          "defense": 135.60110999999998
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 4811.813385814815,
+          "attack": 166.33913799454544,
+          "defense": 142.99753418181814
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 5421.761561481482,
+          "attack": 176.20671397727273,
+          "defense": 150.39395836363633
+        }
+      ],
+      "lifecycle": {
+        "zone": "c10",
+        "cooldown_minutes": 120,
+        "eligible_window_minutes": 30,
+        "appearance_chance": 0.25,
+        "warning_seconds": 30,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.002,
+        "one_active_life": true,
+        "phase_persist": true
+      },
+      "reward": {
+        "guaranteed": {
+          "id": "tmb.monster.material.r04.bone",
+          "qty": 1
+        },
+        "other_material_rolls": [
+          {
+            "id": "tmb.monster.material.r04.essence",
+            "chance": 0.15000000000000002,
+            "qty": 1,
+            "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+          }
+        ],
+        "direct_tuvi_pool": 7048,
+        "tinh_nguyen": {
+          "chance": 0.25,
+          "value_fixed_xp": 18796,
+          "registry_gate": "same D13 pending identity"
+        },
+        "generic_body_xp": 0,
+        "gear_or_blueprint_pool_chance": 0.06,
+        "one_pool_outcome": true,
+        "currency": 0
+      },
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "encounter_key": "hunt_r05/c10/leader/ho_yeu_mi_su",
+      "map": "hunt_r05",
+      "source_species_id": "ho_yeu_mi_su",
+      "source_realm": 5,
+      "source_floor": 8,
+      "tier_override": "boss",
+      "subtype": "thu_linh",
+      "identity_policy": "composite encounter identity only, not new species; one life per map leader; no simultaneous normal/elite reward for this life",
+      "stats": {
+        "max_hp": 7153.19398111111,
+        "attack": 253.16946609090905,
+        "defense": 228.62508654545454,
+        "move_speed": 1.16,
+        "attack_speed": 0.07,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.075,
+        "crit_damage": 1.5,
+        "crit_resistance": 0.08,
+        "defense_penetration": 0,
+        "effect_hit": 0,
+        "effect_resistance": 0.12,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "resistances": {
+        "metal": 0.22,
+        "wood": 0,
+        "water": 0,
+        "fire": 0,
+        "earth": 0,
+        "lightning": 0,
+        "wind": 0,
+        "ice": 0,
+        "yang": 0,
+        "nether": 0
+      },
+      "phase_thresholds": [
+        0.45
+      ],
+      "skills": {
+        "basic_ref": "tmb.monster.skill.ho_yeu_mi_su.basic",
+        "signature_refs": [
+          "tmb.monster.skill.ho_yeu_mi_su.signature"
+        ],
+        "phase_modifier": {
+          "channel": "attack_speed",
+          "value": 0.12,
+          "duration_seconds": 6,
+          "telegraph_seconds": 1.5,
+          "once_per_life": true,
+          "counterplay": "interrupt or disengage during short modifier"
+        }
+      },
+      "distinct_visual_requirement": "larger readable silhouette, distinct leadership accessory and warning; reuse species art only after acceptance; not a new family",
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 7153.19398111111,
+          "attack": 253.16946609090905,
+          "defense": 228.62508654545454
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 8011.577258844443,
+          "attack": 268.35963405636363,
+          "defense": 240.05634087272728
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 9013.024416199998,
+          "attack": 283.54980202181815,
+          "defense": 251.48759520000002
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 10157.535453177776,
+          "attack": 298.7399699872727,
+          "defense": 265.2051003927272
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 11445.110369777776,
+          "attack": 316.4618326136363,
+          "defense": 278.9226055854545
+        }
+      ],
+      "lifecycle": {
+        "zone": "c10",
+        "cooldown_minutes": 120,
+        "eligible_window_minutes": 30,
+        "appearance_chance": 0.25,
+        "warning_seconds": 30,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.002,
+        "one_active_life": true,
+        "phase_persist": true
+      },
+      "reward": {
+        "guaranteed": {
+          "id": "tmb.monster.material.r05.bone",
+          "qty": 1
+        },
+        "other_material_rolls": [
+          {
+            "id": "tmb.monster.material.r05.essence",
+            "chance": 0.15000000000000002,
+            "qty": 1,
+            "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+          }
+        ],
+        "direct_tuvi_pool": 9620,
+        "tinh_nguyen": {
+          "chance": 0.25,
+          "value_fixed_xp": 25654,
+          "registry_gate": "same D13 pending identity"
+        },
+        "generic_body_xp": 0,
+        "gear_or_blueprint_pool_chance": 0.06,
+        "one_pool_outcome": true,
+        "currency": 0
+      },
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "encounter_key": "hunt_r06/c10/leader/phu_van_thach_linh",
+      "map": "hunt_r06",
+      "source_species_id": "phu_van_thach_linh",
+      "source_realm": 6,
+      "source_floor": 8,
+      "tier_override": "boss",
+      "subtype": "thu_linh",
+      "identity_policy": "composite encounter identity only, not new species; one life per map leader; no simultaneous normal/elite reward for this life",
+      "stats": {
+        "max_hp": 11802.770067407408,
+        "attack": 417.72961831818174,
+        "defense": 377.2313923636363,
+        "move_speed": 1.16,
+        "attack_speed": 0.07,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.075,
+        "crit_damage": 1.5,
+        "crit_resistance": 0.08,
+        "defense_penetration": 0,
+        "effect_hit": 0,
+        "effect_resistance": 0.12,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "resistances": {
+        "metal": 0,
+        "wood": 0,
+        "water": 0,
+        "fire": 0,
+        "earth": 0.22,
+        "lightning": 0,
+        "wind": 0,
+        "ice": 0,
+        "yang": 0,
+        "nether": 0
+      },
+      "phase_thresholds": [
+        0.45
+      ],
+      "skills": {
+        "basic_ref": "tmb.monster.skill.phu_van_thach_linh.basic",
+        "signature_refs": [
+          "tmb.monster.skill.phu_van_thach_linh.signature"
+        ],
+        "phase_modifier": {
+          "channel": "attack_speed",
+          "value": 0.12,
+          "duration_seconds": 6,
+          "telegraph_seconds": 1.5,
+          "once_per_life": true,
+          "counterplay": "interrupt or disengage during short modifier"
+        }
+      },
+      "distinct_visual_requirement": "larger readable silhouette, distinct leadership accessory and warning; reuse species art only after acceptance; not a new family",
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 11802.770067407408,
+          "attack": 417.72961831818174,
+          "defense": 377.2313923636363
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 13219.102475496298,
+          "attack": 442.7933954172727,
+          "defense": 396.0929619818181
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 14871.490284933334,
+          "attack": 467.85717251636356,
+          "defense": 414.95453159999994
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 16759.933495718516,
+          "attack": 492.92094961545445,
+          "defense": 437.5884151418181
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 18884.43210785185,
+          "attack": 522.1620228977272,
+          "defense": 460.22229868363627
+        }
+      ],
+      "lifecycle": {
+        "zone": "c10",
+        "cooldown_minutes": 120,
+        "eligible_window_minutes": 30,
+        "appearance_chance": 0.25,
+        "warning_seconds": 30,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.002,
+        "one_active_life": true,
+        "phase_persist": true
+      },
+      "reward": {
+        "guaranteed": {
+          "id": "tmb.monster.material.r06.bone",
+          "qty": 1
+        },
+        "other_material_rolls": [
+          {
+            "id": "tmb.monster.material.r06.essence",
+            "chance": 0.15000000000000002,
+            "qty": 1,
+            "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+          }
+        ],
+        "direct_tuvi_pool": 16620,
+        "tinh_nguyen": {
+          "chance": 0.25,
+          "value_fixed_xp": 44320,
+          "registry_gate": "same D13 pending identity"
+        },
+        "generic_body_xp": 0,
+        "gear_or_blueprint_pool_chance": 0.06,
+        "one_pool_outcome": true,
+        "currency": 0
+      },
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "encounter_key": "hunt_r07/c10/leader/anh_duc_ma_sat",
+      "map": "hunt_r07",
+      "source_species_id": "anh_duc_ma_sat",
+      "source_realm": 7,
+      "source_floor": 2,
+      "tier_override": "boss",
+      "subtype": "thu_linh",
+      "identity_policy": "composite encounter identity only, not new species; one life per map leader; no simultaneous normal/elite reward for this life",
+      "stats": {
+        "max_hp": 13628.229867,
+        "attack": 430.45556619999996,
+        "defense": 369.7274388,
+        "move_speed": 1.4,
+        "attack_speed": -0.14,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.03,
+        "crit_damage": 1.7,
+        "crit_resistance": 0.02,
+        "defense_penetration": 0,
+        "effect_hit": 0,
+        "effect_resistance": 0.03,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0.04
+      },
+      "resistances": {
+        "metal": 0,
+        "wood": 0,
+        "water": 0,
+        "fire": 0,
+        "earth": 0,
+        "lightning": 0,
+        "wind": 0.15,
+        "ice": 0,
+        "yang": 0,
+        "nether": 0
+      },
+      "phase_thresholds": [
+        0.45
+      ],
+      "skills": {
+        "basic_ref": "tmb.monster.skill.anh_duc_ma_sat.basic",
+        "signature_refs": [
+          "tmb.monster.skill.anh_duc_ma_sat.signature"
+        ],
+        "phase_modifier": {
+          "channel": "attack_speed",
+          "value": 0.12,
+          "duration_seconds": 6,
+          "telegraph_seconds": 1.5,
+          "once_per_life": true,
+          "counterplay": "interrupt or disengage during short modifier"
+        }
+      },
+      "distinct_visual_requirement": "larger readable silhouette, distinct leadership accessory and warning; reuse species art only after acceptance; not a new family",
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 13628.229867,
+          "attack": 430.45556619999996,
+          "defense": 369.7274388
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 15263.617451040001,
+          "attack": 456.282900172,
+          "defense": 388.21381074000004
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 17171.56963242,
+          "attack": 482.110234144,
+          "defense": 406.70018268000007
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 19352.08641114,
+          "attack": 507.9375681159999,
+          "defense": 428.88382900799996
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 21805.1677872,
+          "attack": 538.06945775,
+          "defense": 451.06747533600003
+        }
+      ],
+      "lifecycle": {
+        "zone": "c10",
+        "cooldown_minutes": 120,
+        "eligible_window_minutes": 30,
+        "appearance_chance": 0.25,
+        "warning_seconds": 30,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.002,
+        "one_active_life": true,
+        "phase_persist": true
+      },
+      "reward": {
+        "guaranteed": {
+          "id": "tmb.monster.material.r07.bone",
+          "qty": 1
+        },
+        "other_material_rolls": [
+          {
+            "id": "huyet_thu_tinh_huyet",
+            "chance": 0.05,
+            "qty": 1,
+            "provenance": "D16 acquisition profile"
+          }
+        ],
+        "direct_tuvi_pool": 20954,
+        "tinh_nguyen": {
+          "chance": 0.25,
+          "value_fixed_xp": 55876,
+          "registry_gate": "same D13 pending identity"
+        },
+        "generic_body_xp": 0,
+        "gear_or_blueprint_pool_chance": 0.06,
+        "one_pool_outcome": true,
+        "currency": 0
+      },
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "encounter_key": "hunt_r08/c10/leader/han_duc_yeu_nga",
+      "map": "hunt_r08",
+      "source_species_id": "han_duc_yeu_nga",
+      "source_realm": 8,
+      "source_floor": 9,
+      "tier_override": "boss",
+      "subtype": "thu_linh",
+      "identity_policy": "composite encounter identity only, not new species; one life per map leader; no simultaneous normal/elite reward for this life",
+      "stats": {
+        "max_hp": 21877.69961740741,
+        "attack": 1265.0979099545452,
+        "defense": 861.644785090909,
+        "move_speed": 1.16,
+        "attack_speed": 0.07,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.075,
+        "crit_damage": 1.5,
+        "crit_resistance": 0.08,
+        "defense_penetration": 0,
+        "effect_hit": 0,
+        "effect_resistance": 0.12,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "resistances": {
+        "metal": 0,
+        "wood": 0,
+        "water": 0,
+        "fire": 0,
+        "earth": 0,
+        "lightning": 0,
+        "wind": 0,
+        "ice": 0.22,
+        "yang": 0,
+        "nether": 0
+      },
+      "phase_thresholds": [
+        0.45
+      ],
+      "skills": {
+        "basic_ref": "tmb.monster.skill.han_duc_yeu_nga.basic",
+        "signature_refs": [
+          "tmb.monster.skill.han_duc_yeu_nga.signature"
+        ],
+        "phase_modifier": {
+          "channel": "attack_speed",
+          "value": 0.12,
+          "duration_seconds": 6,
+          "telegraph_seconds": 1.5,
+          "once_per_life": true,
+          "counterplay": "interrupt or disengage during short modifier"
+        }
+      },
+      "distinct_visual_requirement": "larger readable silhouette, distinct leadership accessory and warning; reuse species art only after acceptance; not a new family",
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 21877.69961740741,
+          "attack": 1265.0979099545452,
+          "defense": 861.644785090909
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 24503.0235714963,
+          "attack": 1341.003784551818,
+          "defense": 904.7270243454544
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 27565.901517933336,
+          "attack": 1416.9096591490909,
+          "defense": 947.8092635999999
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 31066.33345671852,
+          "attack": 1492.8155337463634,
+          "defense": 999.5079507054543
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 35004.31938785186,
+          "attack": 1581.3723874431817,
+          "defense": 1051.206637810909
+        }
+      ],
+      "lifecycle": {
+        "zone": "c10",
+        "cooldown_minutes": 120,
+        "eligible_window_minutes": 30,
+        "appearance_chance": 0.25,
+        "warning_seconds": 30,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.002,
+        "one_active_life": true,
+        "phase_persist": true
+      },
+      "reward": {
+        "guaranteed": {
+          "id": "tmb.monster.material.r08.bone",
+          "qty": 1
+        },
+        "other_material_rolls": [
+          {
+            "id": "tmb.monster.material.r08.essence",
+            "chance": 0.15000000000000002,
+            "qty": 1,
+            "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+          }
+        ],
+        "direct_tuvi_pool": 30998,
+        "tinh_nguyen": {
+          "chance": 0.25,
+          "value_fixed_xp": 82660,
+          "registry_gate": "same D13 pending identity"
+        },
+        "generic_body_xp": 0,
+        "gear_or_blueprint_pool_chance": 0.06,
+        "one_pool_outcome": true,
+        "currency": 0
+      },
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "encounter_key": "hunt_r09/c10/leader/kim_vu_ung",
+      "map": "hunt_r09",
+      "source_species_id": "kim_vu_ung",
+      "source_realm": 9,
+      "source_floor": 5,
+      "tier_override": "boss",
+      "subtype": "thu_linh",
+      "identity_policy": "composite encounter identity only, not new species; one life per map leader; no simultaneous normal/elite reward for this life",
+      "stats": {
+        "max_hp": 48520.370129,
+        "attack": 1717.2575249499998,
+        "defense": 1550.7721199999999,
+        "move_speed": 1.16,
+        "attack_speed": 0.14,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.09,
+        "crit_damage": 1.5,
+        "crit_resistance": 0.02,
+        "defense_penetration": 0,
+        "effect_hit": 0,
+        "effect_resistance": 0.03,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "resistances": {
+        "metal": 0.15,
+        "wood": 0,
+        "water": 0,
+        "fire": 0,
+        "earth": 0,
+        "lightning": 0,
+        "wind": 0,
+        "ice": 0,
+        "yang": 0,
+        "nether": 0
+      },
+      "phase_thresholds": [
+        0.45
+      ],
+      "skills": {
+        "basic_ref": "tmb.monster.skill.kim_vu_ung.basic",
+        "signature_refs": [
+          "tmb.monster.skill.kim_vu_ung.signature"
+        ],
+        "phase_modifier": {
+          "channel": "attack_speed",
+          "value": 0.12,
+          "duration_seconds": 6,
+          "telegraph_seconds": 1.5,
+          "once_per_life": true,
+          "counterplay": "interrupt or disengage during short modifier"
+        }
+      },
+      "distinct_visual_requirement": "larger readable silhouette, distinct leadership accessory and warning; reuse species art only after acceptance; not a new family",
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 48520.370129,
+          "attack": 1717.2575249499998,
+          "defense": 1550.7721199999999
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 54342.81454448001,
+          "attack": 1820.292976447,
+          "defense": 1628.310726
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 61135.66636254,
+          "attack": 1923.328427944,
+          "defense": 1705.849332
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 68898.92558318,
+          "attack": 2026.3638794409997,
+          "defense": 1798.8956591999997
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 77632.5922064,
+          "attack": 2146.5719061874997,
+          "defense": 1891.9419863999997
+        }
+      ],
+      "lifecycle": {
+        "zone": "c10",
+        "cooldown_minutes": 120,
+        "eligible_window_minutes": 30,
+        "appearance_chance": 0.25,
+        "warning_seconds": 30,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.002,
+        "one_active_life": true,
+        "phase_persist": true
+      },
+      "reward": {
+        "guaranteed": {
+          "id": "tmb.monster.material.r09.bone",
+          "qty": 1
+        },
+        "other_material_rolls": [
+          {
+            "id": "tmb.monster.material.r09.essence",
+            "chance": 0.1,
+            "qty": 1,
+            "provenance": "D16 acquisition profile"
+          }
+        ],
+        "direct_tuvi_pool": 37780,
+        "tinh_nguyen": {
+          "chance": 0.25,
+          "value_fixed_xp": 100746,
+          "registry_gate": "same D13 pending identity"
+        },
+        "generic_body_xp": 0,
+        "gear_or_blueprint_pool_chance": 0.06,
+        "one_pool_outcome": true,
+        "currency": 0
+      },
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "encounter_key": "hunt_r10/c10/leader/hac_lien_ma_nu",
+      "map": "hunt_r10",
+      "source_species_id": "hac_lien_ma_nu",
+      "source_realm": 10,
+      "source_floor": 8,
+      "tier_override": "boss",
+      "subtype": "thu_linh",
+      "identity_policy": "composite encounter identity only, not new species; one life per map leader; no simultaneous normal/elite reward for this life",
+      "stats": {
+        "max_hp": 40568.019367037035,
+        "attack": 3618.737607727272,
+        "defense": 1372.602159272727,
+        "move_speed": 0.92,
+        "attack_speed": 0,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.06,
+        "crit_damage": 1.6,
+        "crit_resistance": 0.08,
+        "defense_penetration": 0.04,
+        "effect_hit": 0,
+        "effect_resistance": 0.12,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "resistances": {
+        "metal": 0,
+        "wood": 0,
+        "water": 0,
+        "fire": 0,
+        "earth": 0,
+        "lightning": 0,
+        "wind": 0,
+        "ice": 0,
+        "yang": 0,
+        "nether": 0.22
+      },
+      "phase_thresholds": [
+        0.45
+      ],
+      "skills": {
+        "basic_ref": "tmb.monster.skill.hac_lien_ma_nu.basic",
+        "signature_refs": [
+          "tmb.monster.skill.hac_lien_ma_nu.signature"
+        ],
+        "phase_modifier": {
+          "channel": "attack_speed",
+          "value": 0.12,
+          "duration_seconds": 6,
+          "telegraph_seconds": 1.5,
+          "once_per_life": true,
+          "counterplay": "interrupt or disengage during short modifier"
+        }
+      },
+      "distinct_visual_requirement": "larger readable silhouette, distinct leadership accessory and warning; reuse species art only after acceptance; not a new family",
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 40568.019367037035,
+          "attack": 3618.737607727272,
+          "defense": 1372.602159272727
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 45436.18169108148,
+          "attack": 3835.8618641909084,
+          "defense": 1441.2322672363634
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 51115.70440246667,
+          "attack": 4052.986120654545,
+          "defense": 1509.8623751999999
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 57606.58750119259,
+          "attack": 4270.110377118181,
+          "defense": 1592.2185047563632
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 64908.83098725926,
+          "attack": 4523.42200965909,
+          "defense": 1674.5746343127269
+        }
+      ],
+      "lifecycle": {
+        "zone": "c10",
+        "cooldown_minutes": 120,
+        "eligible_window_minutes": 30,
+        "appearance_chance": 0.25,
+        "warning_seconds": 30,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.002,
+        "one_active_life": true,
+        "phase_persist": true
+      },
+      "reward": {
+        "guaranteed": {
+          "id": "tmb.monster.material.r10.bone",
+          "qty": 1
+        },
+        "other_material_rolls": [
+          {
+            "id": "tmb.monster.material.r10.essence",
+            "chance": 0.15000000000000002,
+            "qty": 1,
+            "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+          }
+        ],
+        "direct_tuvi_pool": 52420,
+        "tinh_nguyen": {
+          "chance": 0.25,
+          "value_fixed_xp": 139786,
+          "registry_gate": "same D13 pending identity"
+        },
+        "generic_body_xp": 0,
+        "gear_or_blueprint_pool_chance": 0.06,
+        "one_pool_outcome": true,
+        "currency": 0
+      },
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "encounter_key": "hunt_r12/c10/leader/bang_phach_loc",
+      "map": "hunt_r12",
+      "source_species_id": "bang_phach_loc",
+      "source_realm": 12,
+      "source_floor": 7,
+      "tier_override": "boss",
+      "subtype": "thu_linh",
+      "identity_policy": "composite encounter identity only, not new species; one life per map leader; no simultaneous normal/elite reward for this life",
+      "stats": {
+        "max_hp": 201055.39938296293,
+        "attack": 7744.332549863635,
+        "defense": 5683.972193454544,
+        "move_speed": 0.92,
+        "attack_speed": 0.07,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.075,
+        "crit_damage": 1.6,
+        "crit_resistance": 0.08,
+        "defense_penetration": 0,
+        "effect_hit": 0,
+        "effect_resistance": 0.12,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "resistances": {
+        "metal": 0,
+        "wood": 0,
+        "water": 0,
+        "fire": 0,
+        "earth": 0,
+        "lightning": 0,
+        "wind": 0,
+        "ice": 0.22,
+        "yang": 0,
+        "nether": 0
+      },
+      "phase_thresholds": [
+        0.45
+      ],
+      "skills": {
+        "basic_ref": "tmb.monster.skill.bang_phach_loc.basic",
+        "signature_refs": [
+          "tmb.monster.skill.bang_phach_loc.signature"
+        ],
+        "phase_modifier": {
+          "channel": "attack_speed",
+          "value": 0.12,
+          "duration_seconds": 6,
+          "telegraph_seconds": 1.5,
+          "once_per_life": true,
+          "counterplay": "interrupt or disengage during short modifier"
+        }
+      },
+      "distinct_visual_requirement": "larger readable silhouette, distinct leadership accessory and warning; reuse species art only after acceptance; not a new family",
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 201055.39938296293,
+          "attack": 7744.332549863635,
+          "defense": 5683.972193454544
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 225182.0473089185,
+          "attack": 8208.992502855453,
+          "defense": 5968.170803127272
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 253329.8032225333,
+          "attack": 8673.652455847272,
+          "defense": 6252.369412799999
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 285498.66712380736,
+          "attack": 9138.312408839089,
+          "defense": 6593.407744407271
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 321688.6390127407,
+          "attack": 9680.415687329543,
+          "defense": 6934.446076014544
+        }
+      ],
+      "lifecycle": {
+        "zone": "c10",
+        "cooldown_minutes": 180,
+        "eligible_window_minutes": 30,
+        "appearance_chance": 0.25,
+        "warning_seconds": 30,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.002,
+        "one_active_life": true,
+        "phase_persist": true
+      },
+      "reward": {
+        "guaranteed": {
+          "id": "tmb.monster.material.r12.bone",
+          "qty": 1
+        },
+        "other_material_rolls": [
+          {
+            "id": "tmb.monster.material.r12.essence",
+            "chance": 0.15000000000000002,
+            "qty": 1,
+            "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+          }
+        ],
+        "direct_tuvi_pool": 76086,
+        "tinh_nguyen": {
+          "chance": 0.25,
+          "value_fixed_xp": 202898,
+          "registry_gate": "same D13 pending identity"
+        },
+        "generic_body_xp": 0,
+        "gear_or_blueprint_pool_chance": 0.06,
+        "one_pool_outcome": true,
+        "currency": 0
+      },
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "encounter_key": "hunt_r13/c10/leader/hac_vu_yeu_tuong",
+      "map": "hunt_r13",
+      "source_species_id": "hac_vu_yeu_tuong",
+      "source_realm": 13,
+      "source_floor": 9,
+      "tier_override": "boss",
+      "subtype": "thu_linh",
+      "identity_policy": "composite encounter identity only, not new species; one life per map leader; no simultaneous normal/elite reward for this life",
+      "stats": {
+        "max_hp": 333421.0681165,
+        "attack": 13752.80663005,
+        "defense": 9690.9686112,
+        "move_speed": 1.28,
+        "attack_speed": -0.14,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.03,
+        "crit_damage": 1.6,
+        "crit_resistance": 0.02,
+        "defense_penetration": 0,
+        "effect_hit": 0,
+        "effect_resistance": 0.03,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "resistances": {
+        "metal": 0,
+        "wood": 0,
+        "water": 0,
+        "fire": 0,
+        "earth": 0,
+        "lightning": 0,
+        "wind": 0,
+        "ice": 0,
+        "yang": 0,
+        "nether": 0.15
+      },
+      "phase_thresholds": [
+        0.45
+      ],
+      "skills": {
+        "basic_ref": "tmb.monster.skill.hac_vu_yeu_tuong.basic",
+        "signature_refs": [
+          "tmb.monster.skill.hac_vu_yeu_tuong.signature"
+        ],
+        "phase_modifier": {
+          "channel": "attack_speed",
+          "value": 0.12,
+          "duration_seconds": 6,
+          "telegraph_seconds": 1.5,
+          "once_per_life": true,
+          "counterplay": "interrupt or disengage during short modifier"
+        }
+      },
+      "distinct_visual_requirement": "larger readable silhouette, distinct leadership accessory and warning; reuse species art only after acceptance; not a new family",
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 333421.0681165,
+          "attack": 13752.80663005,
+          "defense": 9690.9686112
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 373431.59629048,
+          "attack": 14577.975027853001,
+          "defense": 10175.51704176
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 420110.54582679,
+          "attack": 15403.143425656,
+          "defense": 10660.06547232
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 473457.91672542994,
+          "attack": 16228.311823458998,
+          "defense": 11241.523588991999
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 533473.7089864,
+          "attack": 17191.0082875625,
+          "defense": 11822.981705664
+        }
+      ],
+      "lifecycle": {
+        "zone": "c10",
+        "cooldown_minutes": 180,
+        "eligible_window_minutes": 30,
+        "appearance_chance": 0.25,
+        "warning_seconds": 30,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.002,
+        "one_active_life": true,
+        "phase_persist": true
+      },
+      "reward": {
+        "guaranteed": {
+          "id": "tmb.monster.material.r13.bone",
+          "qty": 1
+        },
+        "other_material_rolls": [
+          {
+            "id": "tmb.monster.material.r13.essence",
+            "chance": 0.15,
+            "qty": 1,
+            "provenance": "D16 acquisition profile"
+          }
+        ],
+        "direct_tuvi_pool": 91928,
+        "tinh_nguyen": {
+          "chance": 0.25,
+          "value_fixed_xp": 245140,
+          "registry_gate": "same D13 pending identity"
+        },
+        "generic_body_xp": 0,
+        "gear_or_blueprint_pool_chance": 0.06,
+        "one_pool_outcome": true,
+        "currency": 0
+      },
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "encounter_key": "hunt_r14/c10/leader/bach_cot_yeu_nhan",
+      "map": "hunt_r14",
+      "source_species_id": "bach_cot_yeu_nhan",
+      "source_realm": 14,
+      "source_floor": 2,
+      "tier_override": "boss",
+      "subtype": "thu_linh",
+      "identity_policy": "composite encounter identity only, not new species; one life per map leader; no simultaneous normal/elite reward for this life",
+      "stats": {
+        "max_hp": 251823.48710749997,
+        "attack": 22463.091309699998,
+        "defense": 8520.3435492,
+        "move_speed": 1.4,
+        "attack_speed": -0.07,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.045,
+        "crit_damage": 1.7,
+        "crit_resistance": 0.02,
+        "defense_penetration": 0.04,
+        "effect_hit": 0,
+        "effect_resistance": 0.03,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "resistances": {
+        "metal": 0,
+        "wood": 0,
+        "water": 0,
+        "fire": 0,
+        "earth": 0.15,
+        "lightning": 0,
+        "wind": 0,
+        "ice": 0,
+        "yang": 0,
+        "nether": 0
+      },
+      "phase_thresholds": [
+        0.45
+      ],
+      "skills": {
+        "basic_ref": "tmb.monster.skill.bach_cot_yeu_nhan.basic",
+        "signature_refs": [
+          "tmb.monster.skill.bach_cot_yeu_nhan.signature"
+        ],
+        "phase_modifier": {
+          "channel": "attack_speed",
+          "value": 0.12,
+          "duration_seconds": 6,
+          "telegraph_seconds": 1.5,
+          "once_per_life": true,
+          "counterplay": "interrupt or disengage during short modifier"
+        }
+      },
+      "distinct_visual_requirement": "larger readable silhouette, distinct leadership accessory and warning; reuse species art only after acceptance; not a new family",
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 251823.48710749997,
+          "attack": 22463.091309699998,
+          "defense": 8520.3435492
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 282042.3055604,
+          "attack": 23810.876788282,
+          "defense": 8946.360726660001
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 317297.59375545,
+          "attack": 25158.662266864,
+          "defense": 9372.377904120001
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 357589.35169264994,
+          "attack": 26506.447745445996,
+          "defense": 9883.598517072
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 402917.57937199995,
+          "attack": 28078.864137124998,
+          "defense": 10394.819130024001
+        }
+      ],
+      "lifecycle": {
+        "zone": "c10",
+        "cooldown_minutes": 180,
+        "eligible_window_minutes": 30,
+        "appearance_chance": 0.25,
+        "warning_seconds": 30,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.002,
+        "one_active_life": true,
+        "phase_persist": true
+      },
+      "reward": {
+        "guaranteed": {
+          "id": "tmb.monster.material.r14.bone",
+          "qty": 1
+        },
+        "other_material_rolls": [
+          {
+            "id": "tmb.monster.material.r14.essence",
+            "chance": 0.15,
+            "qty": 1,
+            "provenance": "D16 acquisition profile"
+          }
+        ],
+        "direct_tuvi_pool": 121282,
+        "tinh_nguyen": {
+          "chance": 0.25,
+          "value_fixed_xp": 323418,
+          "registry_gate": "same D13 pending identity"
+        },
+        "generic_body_xp": 0,
+        "gear_or_blueprint_pool_chance": 0.06,
+        "one_pool_outcome": true,
+        "currency": 0
+      },
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "encounter_key": "hunt_r16/c10/leader/hac_phong_cung_ky",
+      "map": "hunt_r16",
+      "source_species_id": "hac_phong_cung_ky",
+      "source_realm": 16,
+      "source_floor": 8,
+      "tier_override": "boss",
+      "subtype": "thu_linh",
+      "identity_policy": "composite encounter identity only, not new species; one life per map leader; no simultaneous normal/elite reward for this life",
+      "stats": {
+        "max_hp": 1454144.7724429627,
+        "attack": 67977.25244186363,
+        "defense": 45958.15577127272,
+        "move_speed": 0.92,
+        "attack_speed": 0,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.06,
+        "crit_damage": 1.6,
+        "crit_resistance": 0.08,
+        "defense_penetration": 0,
+        "effect_hit": 0,
+        "effect_resistance": 0.12,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "resistances": {
+        "metal": 0,
+        "wood": 0,
+        "water": 0,
+        "fire": 0,
+        "earth": 0,
+        "lightning": 0,
+        "wind": 0.22,
+        "ice": 0,
+        "yang": 0,
+        "nether": 0
+      },
+      "phase_thresholds": [
+        0.45
+      ],
+      "skills": {
+        "basic_ref": "tmb.monster.skill.hac_phong_cung_ky.basic",
+        "signature_refs": [
+          "tmb.monster.skill.hac_phong_cung_ky.signature"
+        ],
+        "phase_modifier": {
+          "channel": "attack_speed",
+          "value": 0.12,
+          "duration_seconds": 6,
+          "telegraph_seconds": 1.5,
+          "once_per_life": true,
+          "counterplay": "interrupt or disengage during short modifier"
+        }
+      },
+      "distinct_visual_requirement": "larger readable silhouette, distinct leadership accessory and warning; reuse species art only after acceptance; not a new family",
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 1454144.7724429627,
+          "attack": 67977.25244186363,
+          "defense": 45958.15577127272
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 1628642.1451361184,
+          "attack": 72055.88758837545,
+          "defense": 48256.06355983636
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 1832222.4132781331,
+          "attack": 76134.52273488727,
+          "defense": 50553.9713484
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 2064885.576869007,
+          "attack": 80213.15788139908,
+          "defense": 53311.46069467635
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 2326631.6359087406,
+          "attack": 84971.56555232954,
+          "defense": 56068.95004095272
+        }
+      ],
+      "lifecycle": {
+        "zone": "c10",
+        "cooldown_minutes": 180,
+        "eligible_window_minutes": 30,
+        "appearance_chance": 0.25,
+        "warning_seconds": 30,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.002,
+        "one_active_life": true,
+        "phase_persist": true
+      },
+      "reward": {
+        "guaranteed": {
+          "id": "tmb.monster.material.r16.bone",
+          "qty": 1
+        },
+        "other_material_rolls": [
+          {
+            "id": "tmb.monster.material.r16.essence",
+            "chance": 0.22499999999999998,
+            "qty": 1,
+            "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+          }
+        ],
+        "direct_tuvi_pool": 189734,
+        "tinh_nguyen": {
+          "chance": 0.25,
+          "value_fixed_xp": 505958,
+          "registry_gate": "same D13 pending identity"
+        },
+        "generic_body_xp": 0,
+        "gear_or_blueprint_pool_chance": 0.06,
+        "one_pool_outcome": true,
+        "currency": 0
+      },
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "encounter_key": "hunt_r17/c10/leader/bich_lan_yeu_co",
+      "map": "hunt_r17",
+      "source_species_id": "bich_lan_yeu_co",
+      "source_realm": 17,
+      "source_floor": 8,
+      "tier_override": "boss",
+      "subtype": "thu_linh",
+      "identity_policy": "composite encounter identity only, not new species; one life per map leader; no simultaneous normal/elite reward for this life",
+      "stats": {
+        "max_hp": 2912777.646037778,
+        "attack": 103090.50232527271,
+        "defense": 93096.04098763636,
+        "move_speed": 0.92,
+        "attack_speed": 0.07,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.075,
+        "crit_damage": 1.6,
+        "crit_resistance": 0.08,
+        "defense_penetration": 0,
+        "effect_hit": 0,
+        "effect_resistance": 0.12,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "resistances": {
+        "metal": 0.22,
+        "wood": 0,
+        "water": 0,
+        "fire": 0,
+        "earth": 0,
+        "lightning": 0,
+        "wind": 0,
+        "ice": 0,
+        "yang": 0,
+        "nether": 0
+      },
+      "phase_thresholds": [
+        0.45
+      ],
+      "skills": {
+        "basic_ref": "tmb.monster.skill.bich_lan_yeu_co.basic",
+        "signature_refs": [
+          "tmb.monster.skill.bich_lan_yeu_co.signature"
+        ],
+        "phase_modifier": {
+          "channel": "attack_speed",
+          "value": 0.12,
+          "duration_seconds": 6,
+          "telegraph_seconds": 1.5,
+          "once_per_life": true,
+          "counterplay": "interrupt or disengage during short modifier"
+        }
+      },
+      "distinct_visual_requirement": "larger readable silhouette, distinct leadership accessory and warning; reuse species art only after acceptance; not a new family",
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 2912777.646037778,
+          "attack": 103090.50232527271,
+          "defense": 93096.04098763636
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 3262310.9635623116,
+          "attack": 109275.93246478908,
+          "defense": 97750.84303701817
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 3670099.8340076003,
+          "attack": 115461.36260430545,
+          "defense": 102405.64508639999
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 4136144.2573736445,
+          "attack": 121646.79274382179,
+          "defense": 107991.40754565816
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 4660444.233660445,
+          "attack": 128863.12790659089,
+          "defense": 113577.17000491635
+        }
+      ],
+      "lifecycle": {
+        "zone": "c10",
+        "cooldown_minutes": 180,
+        "eligible_window_minutes": 30,
+        "appearance_chance": 0.25,
+        "warning_seconds": 30,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.002,
+        "one_active_life": true,
+        "phase_persist": true
+      },
+      "reward": {
+        "guaranteed": {
+          "id": "tmb.monster.material.r17.bone",
+          "qty": 1
+        },
+        "other_material_rolls": [
+          {
+            "id": "tmb.monster.material.r17.essence",
+            "chance": 0.22499999999999998,
+            "qty": 1,
+            "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+          }
+        ],
+        "direct_tuvi_pool": 227886,
+        "tinh_nguyen": {
+          "chance": 0.25,
+          "value_fixed_xp": 607698,
+          "registry_gate": "same D13 pending identity"
+        },
+        "generic_body_xp": 0,
+        "gear_or_blueprint_pool_chance": 0.06,
+        "one_pool_outcome": true,
+        "currency": 0
+      },
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "encounter_key": "hunt_r18/c10/leader/huyen_uyen_ma_quan",
+      "map": "hunt_r18",
+      "source_species_id": "huyen_uyen_ma_quan",
+      "source_realm": 18,
+      "source_floor": 9,
+      "tier_override": "boss",
+      "subtype": "thu_linh",
+      "identity_policy": "composite encounter identity only, not new species; one life per map leader; no simultaneous normal/elite reward for this life",
+      "stats": {
+        "max_hp": 4950265.6094395,
+        "attack": 175202.30870209998,
+        "defense": 158216.7216576,
+        "move_speed": 1.04,
+        "attack_speed": 0.14,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.09,
+        "crit_damage": 1.7,
+        "crit_resistance": 0.02,
+        "defense_penetration": 0,
+        "effect_hit": 0,
+        "effect_resistance": 0.03,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "resistances": {
+        "metal": 0,
+        "wood": 0,
+        "water": 0,
+        "fire": 0,
+        "earth": 0,
+        "lightning": 0,
+        "wind": 0,
+        "ice": 0,
+        "yang": 0,
+        "nether": 0.15
+      },
+      "phase_thresholds": [
+        0.45
+      ],
+      "skills": {
+        "basic_ref": "tmb.monster.skill.huyen_uyen_ma_quan.basic",
+        "signature_refs": [
+          "tmb.monster.skill.huyen_uyen_ma_quan.signature"
+        ],
+        "phase_modifier": {
+          "channel": "attack_speed",
+          "value": 0.12,
+          "duration_seconds": 6,
+          "telegraph_seconds": 1.5,
+          "once_per_life": true,
+          "counterplay": "interrupt or disengage during short modifier"
+        }
+      },
+      "distinct_visual_requirement": "larger readable silhouette, distinct leadership accessory and warning; reuse species art only after acceptance; not a new family",
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 4950265.6094395,
+          "attack": 175202.30870209998,
+          "defense": 158216.7216576
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 5544297.48257224,
+          "attack": 185714.447224226,
+          "defense": 166127.55774048
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 6237334.667893769,
+          "attack": 196226.585746352,
+          "defense": 174038.39382336
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 7029377.165404089,
+          "attack": 206738.72426847796,
+          "defense": 183531.39712281598
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 7920424.9751031995,
+          "attack": 219002.88587762497,
+          "defense": 193024.40042227198
+        }
+      ],
+      "lifecycle": {
+        "zone": "c10",
+        "cooldown_minutes": 180,
+        "eligible_window_minutes": 30,
+        "appearance_chance": 0.25,
+        "warning_seconds": 30,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.002,
+        "one_active_life": true,
+        "phase_persist": true
+      },
+      "reward": {
+        "guaranteed": {
+          "id": "tmb.monster.material.r18.bone",
+          "qty": 1
+        },
+        "other_material_rolls": [
+          {
+            "id": "dai_la_kim_cot",
+            "chance": 0.15,
+            "qty": 1,
+            "provenance": "D16 acquisition profile"
+          }
+        ],
+        "direct_tuvi_pool": 293860,
+        "tinh_nguyen": {
+          "chance": 0.25,
+          "value_fixed_xp": 783626,
+          "registry_gate": "same D13 pending identity"
+        },
+        "generic_body_xp": 0,
+        "gear_or_blueprint_pool_chance": 0.06,
+        "one_pool_outcome": true,
+        "currency": 0
+      },
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "encounter_key": "hunt_r19/c10/leader/bat_tu_huyet_ma",
+      "map": "hunt_r19",
+      "source_species_id": "bat_tu_huyet_ma",
+      "source_realm": 19,
+      "source_floor": 2,
+      "tier_override": "boss",
+      "subtype": "thu_linh",
+      "identity_policy": "composite encounter identity only, not new species; one life per map leader; no simultaneous normal/elite reward for this life",
+      "stats": {
+        "max_hp": 4783973.7895495,
+        "attack": 175281.32962845,
+        "defense": 179382.1324944,
+        "move_speed": 1.16,
+        "attack_speed": -0.14,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.03,
+        "crit_damage": 1.5,
+        "crit_resistance": 0.02,
+        "defense_penetration": 0,
+        "effect_hit": 0,
+        "effect_resistance": 0.03,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0.04
+      },
+      "resistances": {
+        "metal": 0,
+        "wood": 0,
+        "water": 0,
+        "fire": 0,
+        "earth": 0,
+        "lightning": 0,
+        "wind": 0,
+        "ice": 0,
+        "yang": 0,
+        "nether": 0.15
+      },
+      "phase_thresholds": [
+        0.45
+      ],
+      "skills": {
+        "basic_ref": "tmb.monster.skill.bat_tu_huyet_ma.basic",
+        "signature_refs": [
+          "tmb.monster.skill.bat_tu_huyet_ma.signature"
+        ],
+        "phase_modifier": {
+          "channel": "attack_speed",
+          "value": 0.12,
+          "duration_seconds": 6,
+          "telegraph_seconds": 1.5,
+          "once_per_life": true,
+          "counterplay": "interrupt or disengage during short modifier"
+        }
+      },
+      "distinct_visual_requirement": "larger readable silhouette, distinct leadership accessory and warning; reuse species art only after acceptance; not a new family",
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 4783973.7895495,
+          "attack": 175281.32962845,
+          "defense": 179382.1324944
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 5358050.64429544,
+          "attack": 185798.20940615702,
+          "defense": 188351.23911912
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 6027806.97483237,
+          "attack": 196315.08918386404,
+          "defense": 197320.34574384
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 6793242.781160289,
+          "attack": 206831.968961571,
+          "defense": 208083.273693504
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 7654358.0632792,
+          "attack": 219101.6620355625,
+          "defense": 218846.201643168
+        }
+      ],
+      "lifecycle": {
+        "zone": "c10",
+        "cooldown_minutes": 180,
+        "eligible_window_minutes": 30,
+        "appearance_chance": 0.25,
+        "warning_seconds": 30,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.002,
+        "one_active_life": true,
+        "phase_persist": true
+      },
+      "reward": {
+        "guaranteed": {
+          "id": "tmb.monster.material.r19.bone",
+          "qty": 1
+        },
+        "other_material_rolls": [
+          {
+            "id": "tmb.monster.material.r19.essence",
+            "chance": 0.15,
+            "qty": 1,
+            "provenance": "D16 acquisition profile"
+          }
+        ],
+        "direct_tuvi_pool": 352970,
+        "tinh_nguyen": {
+          "chance": 0.25,
+          "value_fixed_xp": 941254,
+          "registry_gate": "same D13 pending identity"
+        },
+        "generic_body_xp": 0,
+        "gear_or_blueprint_pool_chance": 0.06,
+        "one_pool_outcome": true,
+        "currency": 0
+      },
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "encounter_key": "hunt_r21/c10/leader/van_kiem_co_ve",
+      "map": "hunt_r21",
+      "source_species_id": "van_kiem_co_ve",
+      "source_realm": 21,
+      "source_floor": 8,
+      "tier_override": "boss",
+      "subtype": "thu_linh",
+      "identity_policy": "composite encounter identity only, not new species; one life per map leader; no simultaneous normal/elite reward for this life",
+      "stats": {
+        "max_hp": 21589526.117288888,
+        "attack": 764107.4475499544,
+        "defense": 690028.4376469092,
+        "move_speed": 0.92,
+        "attack_speed": 0.07,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.075,
+        "crit_damage": 1.6,
+        "crit_resistance": 0.08,
+        "defense_penetration": 0,
+        "effect_hit": 0,
+        "effect_resistance": 0.12,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "resistances": {
+        "metal": 0.22,
+        "wood": 0,
+        "water": 0,
+        "fire": 0,
+        "earth": 0,
+        "lightning": 0,
+        "wind": 0,
+        "ice": 0,
+        "yang": 0,
+        "nether": 0
+      },
+      "phase_thresholds": [
+        0.45
+      ],
+      "skills": {
+        "basic_ref": "tmb.monster.skill.van_kiem_co_ve.basic",
+        "signature_refs": [
+          "tmb.monster.skill.van_kiem_co_ve.signature"
+        ],
+        "phase_modifier": {
+          "channel": "attack_speed",
+          "value": 0.12,
+          "duration_seconds": 6,
+          "telegraph_seconds": 1.5,
+          "once_per_life": true,
+          "counterplay": "interrupt or disengage during short modifier"
+        }
+      },
+      "distinct_visual_requirement": "larger readable silhouette, distinct leadership accessory and warning; reuse species art only after acceptance; not a new family",
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 21589526.117288888,
+          "attack": 764107.4475499544,
+          "defense": 690028.4376469092
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 24180269.251363557,
+          "attack": 809953.8944029517,
+          "defense": 724529.8595292546
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 27202802.907784,
+          "attack": 855800.341255949,
+          "defense": 759031.2814116002
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 30657127.086550217,
+          "attack": 901646.7881089462,
+          "defense": 800432.9876704146
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 34543241.78766222,
+          "attack": 955134.309437443,
+          "defense": 841834.6939292292
+        }
+      ],
+      "lifecycle": {
+        "zone": "c10",
+        "cooldown_minutes": 240,
+        "eligible_window_minutes": 30,
+        "appearance_chance": 0.25,
+        "warning_seconds": 30,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.002,
+        "one_active_life": true,
+        "phase_persist": true
+      },
+      "reward": {
+        "guaranteed": {
+          "id": "tmb.monster.material.r21.essence",
+          "qty": 1
+        },
+        "other_material_rolls": [
+          {
+            "id": "than_thu_cot",
+            "chance": 0.22499999999999998,
+            "qty": 1,
+            "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+          }
+        ],
+        "direct_tuvi_pool": 513176,
+        "tinh_nguyen": {
+          "chance": 0.25,
+          "value_fixed_xp": 1368468,
+          "registry_gate": "same D13 pending identity"
+        },
+        "generic_body_xp": 0,
+        "gear_or_blueprint_pool_chance": 0.06,
+        "one_pool_outcome": true,
+        "currency": 0
+      },
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "encounter_key": "hunt_r22/c10/leader/hac_nhat_ma_vuong",
+      "map": "hunt_r22",
+      "source_species_id": "hac_nhat_ma_vuong",
+      "source_realm": 22,
+      "source_floor": 8,
+      "tier_override": "boss",
+      "subtype": "thu_linh",
+      "identity_policy": "composite encounter identity only, not new species; one life per map leader; no simultaneous normal/elite reward for this life",
+      "stats": {
+        "max_hp": 16519280.797268149,
+        "attack": 1473548.4651382272,
+        "defense": 558923.0344941817,
+        "move_speed": 1.4,
+        "attack_speed": 0,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.06,
+        "crit_damage": 1.7,
+        "crit_resistance": 0.08,
+        "defense_penetration": 0.04,
+        "effect_hit": 0,
+        "effect_resistance": 0.12,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "resistances": {
+        "metal": 0,
+        "wood": 0,
+        "water": 0,
+        "fire": 0.22,
+        "earth": 0,
+        "lightning": 0,
+        "wind": 0,
+        "ice": 0,
+        "yang": 0,
+        "nether": 0
+      },
+      "phase_thresholds": [
+        0.45
+      ],
+      "skills": {
+        "basic_ref": "tmb.monster.skill.hac_nhat_ma_vuong.basic",
+        "signature_refs": [
+          "tmb.monster.skill.hac_nhat_ma_vuong.signature"
+        ],
+        "phase_modifier": {
+          "channel": "attack_speed",
+          "value": 0.12,
+          "duration_seconds": 6,
+          "telegraph_seconds": 1.5,
+          "once_per_life": true,
+          "counterplay": "interrupt or disengage during short modifier"
+        }
+      },
+      "distinct_visual_requirement": "larger readable silhouette, distinct leadership accessory and warning; reuse species art only after acceptance; not a new family",
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 16519280.797268149,
+          "attack": 1473548.4651382272,
+          "defense": 558923.0344941817
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 18501594.49294033,
+          "attack": 1561961.3730465209,
+          "defense": 586869.1862188908
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 20814293.804557867,
+          "attack": 1650374.2809548147,
+          "defense": 614815.3379436
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 23457378.73212077,
+          "attack": 1738787.188863108,
+          "defense": 648350.7200132508
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 26430849.27562904,
+          "attack": 1841935.581422784,
+          "defense": 681886.1020829018
+        }
+      ],
+      "lifecycle": {
+        "zone": "c10",
+        "cooldown_minutes": 240,
+        "eligible_window_minutes": 30,
+        "appearance_chance": 0.25,
+        "warning_seconds": 30,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.002,
+        "one_active_life": true,
+        "phase_persist": true
+      },
+      "reward": {
+        "guaranteed": {
+          "id": "tmb.monster.material.r22.bone",
+          "qty": 1
+        },
+        "other_material_rolls": [
+          {
+            "id": "tmb.monster.material.r22.essence",
+            "chance": 0.22499999999999998,
+            "qty": 1,
+            "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+          }
+        ],
+        "direct_tuvi_pool": 656154,
+        "tinh_nguyen": {
+          "chance": 0.25,
+          "value_fixed_xp": 1749742,
+          "registry_gate": "same D13 pending identity"
+        },
+        "generic_body_xp": 0,
+        "gear_or_blueprint_pool_chance": 0.06,
+        "one_pool_outcome": true,
+        "currency": 0
+      },
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "encounter_key": "hunt_r23/c10/leader/thai_duong_kim_o",
+      "map": "hunt_r23",
+      "source_species_id": "thai_duong_kim_o",
+      "source_realm": 23,
+      "source_floor": 10,
+      "tier_override": "boss",
+      "subtype": "thu_linh",
+      "identity_policy": "composite encounter identity only, not new species; one life per map leader; no simultaneous normal/elite reward for this life",
+      "stats": {
+        "max_hp": 44516580.65565407,
+        "attack": 2251111.166421045,
+        "defense": 1623396.6734825452,
+        "move_speed": 0.92,
+        "attack_speed": 0,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.06,
+        "crit_damage": 1.6,
+        "crit_resistance": 0.08,
+        "defense_penetration": 0,
+        "effect_hit": 0,
+        "effect_resistance": 0.12,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "resistances": {
+        "metal": 0.22,
+        "wood": 0,
+        "water": 0,
+        "fire": 0,
+        "earth": 0,
+        "lightning": 0,
+        "wind": 0,
+        "ice": 0,
+        "yang": 0,
+        "nether": 0
+      },
+      "phase_thresholds": [
+        0.45
+      ],
+      "skills": {
+        "basic_ref": "tmb.monster.skill.thai_duong_kim_o.basic",
+        "signature_refs": [
+          "tmb.monster.skill.thai_duong_kim_o.signature"
+        ],
+        "phase_modifier": {
+          "channel": "attack_speed",
+          "value": 0.12,
+          "duration_seconds": 6,
+          "telegraph_seconds": 1.5,
+          "once_per_life": true,
+          "counterplay": "interrupt or disengage during short modifier"
+        }
+      },
+      "distinct_visual_requirement": "larger readable silhouette, distinct leadership accessory and warning; reuse species art only after acceptance; not a new family",
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 44516580.65565407,
+          "attack": 2251111.166421045,
+          "defense": 1623396.6734825452
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 49858570.33433256,
+          "attack": 2386177.8364063078,
+          "defense": 1704566.5071566724
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 56090891.62612413,
+          "attack": 2521244.506391571,
+          "defense": 1785736.3408308
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 63213544.53102878,
+          "attack": 2656311.176376833,
+          "defense": 1883140.1412397523
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 71226529.04904652,
+          "attack": 2813888.9580263062,
+          "defense": 1980543.9416487052
+        }
+      ],
+      "lifecycle": {
+        "zone": "c10",
+        "cooldown_minutes": 240,
+        "eligible_window_minutes": 30,
+        "appearance_chance": 0.25,
+        "warning_seconds": 30,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.002,
+        "one_active_life": true,
+        "phase_persist": true
+      },
+      "reward": {
+        "guaranteed": {
+          "id": "tmb.monster.material.r23.bone",
+          "qty": 1
+        },
+        "other_material_rolls": [
+          {
+            "id": "tmb.monster.material.r23.essence",
+            "chance": 0.22499999999999998,
+            "qty": 1,
+            "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+          }
+        ],
+        "direct_tuvi_pool": 792756,
+        "tinh_nguyen": {
+          "chance": 0.25,
+          "value_fixed_xp": 2114018,
+          "registry_gate": "same D13 pending identity"
+        },
+        "generic_body_xp": 0,
+        "gear_or_blueprint_pool_chance": 0.06,
+        "one_pool_outcome": true,
+        "currency": 0
+      },
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "encounter_key": "hunt_r24/c10/leader/hon_don_hung_thu",
+      "map": "hunt_r24",
+      "source_species_id": "hon_don_hung_thu",
+      "source_realm": 24,
+      "source_floor": 10,
+      "tier_override": "boss",
+      "subtype": "thu_linh",
+      "identity_policy": "composite encounter identity only, not new species; one life per map leader; no simultaneous normal/elite reward for this life",
+      "stats": {
+        "max_hp": 102889105.5752105,
+        "attack": 3641503.3574452,
+        "defense": 3288465.3597887997,
+        "move_speed": 1.4,
+        "attack_speed": -0.07,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.045,
+        "crit_damage": 1.7,
+        "crit_resistance": 0.02,
+        "defense_penetration": 0,
+        "effect_hit": 0,
+        "effect_resistance": 0.03,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "resistances": {
+        "metal": 0,
+        "wood": 0,
+        "water": 0,
+        "fire": 0,
+        "earth": 0,
+        "lightning": 0,
+        "wind": 0,
+        "ice": 0,
+        "yang": 0.15,
+        "nether": 0
+      },
+      "phase_thresholds": [
+        0.45
+      ],
+      "skills": {
+        "basic_ref": "tmb.monster.skill.hon_don_hung_thu.basic",
+        "signature_refs": [
+          "tmb.monster.skill.hon_don_hung_thu.signature"
+        ],
+        "phase_modifier": {
+          "channel": "attack_speed",
+          "value": 0.12,
+          "duration_seconds": 6,
+          "telegraph_seconds": 1.5,
+          "once_per_life": true,
+          "counterplay": "interrupt or disengage during short modifier"
+        }
+      },
+      "distinct_visual_requirement": "larger readable silhouette, distinct leadership accessory and warning; reuse species art only after acceptance; not a new family",
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 102889105.5752105,
+          "attack": 3641503.3574452,
+          "defense": 3288465.3597887997
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 115235798.24423577,
+          "attack": 3859993.558891912,
+          "defense": 3452888.62777824
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 129640273.02476522,
+          "attack": 4078483.7603386245,
+          "defense": 3617311.89576768
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 146102529.9167989,
+          "attack": 4296973.961785336,
+          "defense": 3814619.8173550074
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 164622568.9203368,
+          "attack": 4551879.1968065,
+          "defense": 4011927.7389423354
+        }
+      ],
+      "lifecycle": {
+        "zone": "c10",
+        "cooldown_minutes": 240,
+        "eligible_window_minutes": 30,
+        "appearance_chance": 0.25,
+        "warning_seconds": 30,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.002,
+        "one_active_life": true,
+        "phase_persist": true
+      },
+      "reward": {
+        "guaranteed": {
+          "id": "tmb.monster.material.r24.bone",
+          "qty": 1
+        },
+        "other_material_rolls": [
+          {
+            "id": "tmb.monster.material.r24.essence",
+            "chance": 0.15,
+            "qty": 1,
+            "provenance": "D16 acquisition profile"
+          }
+        ],
+        "direct_tuvi_pool": 1011198,
+        "tinh_nguyen": {
+          "chance": 0.25,
+          "value_fixed_xp": 2696530,
+          "registry_gate": "same D13 pending identity"
+        },
+        "generic_body_xp": 0,
+        "gear_or_blueprint_pool_chance": 0.06,
+        "one_pool_outcome": true,
+        "currency": 0
+      },
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "encounter_key": "hunt_r25/c10/leader/van_cot_huyet_ho",
+      "map": "hunt_r25",
+      "source_species_id": "van_cot_huyet_ho",
+      "source_realm": 25,
+      "source_floor": 9,
+      "tier_override": "boss",
+      "subtype": "thu_linh",
+      "identity_policy": "composite encounter identity only, not new species; one life per map leader; no simultaneous normal/elite reward for this life",
+      "stats": {
+        "max_hp": 76432874.4789737,
+        "attack": 6817944.8159261355,
+        "defense": 2586074.7004167275,
+        "move_speed": 1.16,
+        "attack_speed": 0,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.06,
+        "crit_damage": 1.5,
+        "crit_resistance": 0.08,
+        "defense_penetration": 0.04,
+        "effect_hit": 0,
+        "effect_resistance": 0.12,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "resistances": {
+        "metal": 0,
+        "wood": 0,
+        "water": 0,
+        "fire": 0,
+        "earth": 0.22,
+        "lightning": 0,
+        "wind": 0,
+        "ice": 0,
+        "yang": 0,
+        "nether": 0
+      },
+      "phase_thresholds": [
+        0.45
+      ],
+      "skills": {
+        "basic_ref": "tmb.monster.skill.van_cot_huyet_ho.basic",
+        "signature_refs": [
+          "tmb.monster.skill.van_cot_huyet_ho.signature"
+        ],
+        "phase_modifier": {
+          "channel": "attack_speed",
+          "value": 0.12,
+          "duration_seconds": 6,
+          "telegraph_seconds": 1.5,
+          "once_per_life": true,
+          "counterplay": "interrupt or disengage during short modifier"
+        }
+      },
+      "distinct_visual_requirement": "larger readable silhouette, distinct leadership accessory and warning; reuse species art only after acceptance; not a new family",
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 76432874.4789737,
+          "attack": 6817944.8159261355,
+          "defense": 2586074.7004167275
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 85604819.41645056,
+          "attack": 7227021.504881704,
+          "defense": 2715378.435437564
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 96305421.84350686,
+          "attack": 7636098.193837273,
+          "defense": 2844682.1704584006
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 108534681.76014265,
+          "attack": 8045174.88279284,
+          "defense": 2999846.6524834037
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 122292599.16635793,
+          "attack": 8522431.01990767,
+          "defense": 3155011.134508407
+        }
+      ],
+      "lifecycle": {
+        "zone": "c10",
+        "cooldown_minutes": 240,
+        "eligible_window_minutes": 30,
+        "appearance_chance": 0.25,
+        "warning_seconds": 30,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.002,
+        "one_active_life": true,
+        "phase_persist": true
+      },
+      "reward": {
+        "guaranteed": {
+          "id": "tmb.monster.material.r25.bone",
+          "qty": 1
+        },
+        "other_material_rolls": [
+          {
+            "id": "tmb.monster.material.r25.essence",
+            "chance": 0.22499999999999998,
+            "qty": 1,
+            "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+          }
+        ],
+        "direct_tuvi_pool": 1223420,
+        "tinh_nguyen": {
+          "chance": 0.25,
+          "value_fixed_xp": 3262454,
+          "registry_gate": "same D13 pending identity"
+        },
+        "generic_body_xp": 0,
+        "gear_or_blueprint_pool_chance": 0.06,
+        "one_pool_outcome": true,
+        "currency": 0
+      },
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "encounter_key": "hunt_r26/c10/leader/hu_khong_yeu_lien",
+      "map": "hunt_r26",
+      "source_species_id": "hu_khong_yeu_lien",
+      "source_realm": 26,
+      "source_floor": 4,
+      "tier_override": "boss",
+      "subtype": "thu_linh",
+      "identity_policy": "composite encounter identity only, not new species; one life per map leader; no simultaneous normal/elite reward for this life",
+      "stats": {
+        "max_hp": 124055640.2448055,
+        "attack": 10081987.173958998,
+        "defense": 3680771.7435275996,
+        "move_speed": 0.8,
+        "attack_speed": 0,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.06,
+        "crit_damage": 1.5,
+        "crit_resistance": 0.02,
+        "defense_penetration": 0,
+        "effect_hit": 0,
+        "effect_resistance": 0.03,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "resistances": {
+        "metal": 0,
+        "wood": 0.15,
+        "water": 0,
+        "fire": 0,
+        "earth": 0,
+        "lightning": 0,
+        "wind": 0,
+        "ice": 0,
+        "yang": 0,
+        "nether": 0
+      },
+      "phase_thresholds": [
+        0.45
+      ],
+      "skills": {
+        "basic_ref": "tmb.monster.skill.hu_khong_yeu_lien.basic",
+        "signature_refs": [
+          "tmb.monster.skill.hu_khong_yeu_lien.signature"
+        ],
+        "phase_modifier": {
+          "channel": "attack_speed",
+          "value": 0.12,
+          "duration_seconds": 6,
+          "telegraph_seconds": 1.5,
+          "once_per_life": true,
+          "counterplay": "interrupt or disengage during short modifier"
+        }
+      },
+      "distinct_visual_requirement": "larger readable silhouette, distinct leadership accessory and warning; reuse species art only after acceptance; not a new family",
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 124055640.2448055,
+          "attack": 10081987.173958998,
+          "defense": 3680771.7435275996
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 138942317.07418218,
+          "attack": 10686906.404396538,
+          "defense": 3864810.33070398
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 156310106.70845494,
+          "attack": 11291825.63483408,
+          "defense": 4048848.91788036
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 176159009.1476238,
+          "attack": 11896744.865271617,
+          "defense": 4269695.222492015
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 198489024.39168882,
+          "attack": 12602483.967448749,
+          "defense": 4490541.527103672
+        }
+      ],
+      "lifecycle": {
+        "zone": "c10",
+        "cooldown_minutes": 240,
+        "eligible_window_minutes": 30,
+        "appearance_chance": 0.25,
+        "warning_seconds": 30,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.002,
+        "one_active_life": true,
+        "phase_persist": true
+      },
+      "reward": {
+        "guaranteed": {
+          "id": "tmb.monster.material.r26.essence",
+          "qty": 1
+        },
+        "other_material_rolls": [],
+        "direct_tuvi_pool": 1558140,
+        "tinh_nguyen": {
+          "chance": 0.25,
+          "value_fixed_xp": 4155040,
+          "registry_gate": "same D13 pending identity"
+        },
+        "generic_body_xp": 0,
+        "gear_or_blueprint_pool_chance": 0.06,
+        "one_pool_outcome": true,
+        "currency": 0
+      },
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "encounter_key": "hunt_r27/c10/leader/thai_co_co_hoang",
+      "map": "hunt_r27",
+      "source_species_id": "thai_co_co_hoang",
+      "source_realm": 27,
+      "source_floor": 10,
+      "tier_override": "boss",
+      "subtype": "thu_linh",
+      "identity_policy": "composite encounter identity only, not new species; one life per map leader; no simultaneous normal/elite reward for this life",
+      "stats": {
+        "max_hp": 408921284.0769933,
+        "attack": 17797600.037287362,
+        "defense": 10098811.35060436,
+        "move_speed": 1.4,
+        "attack_speed": 0,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.06,
+        "crit_damage": 1.7,
+        "crit_resistance": 0.08,
+        "defense_penetration": 0,
+        "effect_hit": 0,
+        "effect_resistance": 0.12,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "resistances": {
+        "metal": 0,
+        "wood": 0,
+        "water": 0,
+        "fire": 0,
+        "earth": 0.22,
+        "lightning": 0,
+        "wind": 0,
+        "ice": 0,
+        "yang": 0,
+        "nether": 0
+      },
+      "phase_thresholds": [
+        0.45
+      ],
+      "skills": {
+        "basic_ref": "tmb.monster.skill.thai_co_co_hoang.basic",
+        "signature_refs": [
+          "tmb.monster.skill.thai_co_co_hoang.signature"
+        ],
+        "phase_modifier": {
+          "channel": "attack_speed",
+          "value": 0.12,
+          "duration_seconds": 6,
+          "telegraph_seconds": 1.5,
+          "once_per_life": true,
+          "counterplay": "interrupt or disengage during short modifier"
+        }
+      },
+      "distinct_visual_requirement": "larger readable silhouette, distinct leadership accessory and warning; reuse species art only after acceptance; not a new family",
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 408921284.0769933,
+          "attack": 17797600.037287362,
+          "defense": 10098811.35060436
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 457991838.1662325,
+          "attack": 18865456.039524604,
+          "defense": 10603751.91813458
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 515240817.93701154,
+          "attack": 19933312.04176185,
+          "defense": 11108692.485664798
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 580668223.3893304,
+          "attack": 21001168.043999087,
+          "defense": 11714621.166701058
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 654274054.5231893,
+          "attack": 22247000.0466092,
+          "defense": 12320549.84773732
+        }
+      ],
+      "lifecycle": {
+        "zone": "c10",
+        "cooldown_minutes": 240,
+        "eligible_window_minutes": 30,
+        "appearance_chance": 0.25,
+        "warning_seconds": 30,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.002,
+        "one_active_life": true,
+        "phase_persist": true
+      },
+      "reward": {
+        "guaranteed": {
+          "id": "tmb.monster.material.r27.bone",
+          "qty": 1
+        },
+        "other_material_rolls": [
+          {
+            "id": "tmb.monster.material.r27.essence",
+            "chance": 0.22499999999999998,
+            "qty": 1,
+            "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+          }
+        ],
+        "direct_tuvi_pool": 1888078,
+        "tinh_nguyen": {
+          "chance": 0.25,
+          "value_fixed_xp": 5034872,
+          "registry_gate": "same D13 pending identity"
+        },
+        "generic_body_xp": 0,
+        "gear_or_blueprint_pool_chance": 0.06,
+        "one_pool_outcome": true,
+        "currency": 0
+      },
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "encounter_key": "hunt_r28/c10/leader/hon_don_co_thu",
+      "map": "hunt_r28",
+      "source_species_id": "hon_don_co_thu",
+      "source_realm": 28,
+      "source_floor": 7,
+      "tier_override": "boss",
+      "subtype": "thu_linh",
+      "identity_policy": "composite encounter identity only, not new species; one life per map leader; no simultaneous normal/elite reward for this life",
+      "stats": {
+        "max_hp": 369059234.8349744,
+        "attack": 29993400.257291816,
+        "defense": 10950109.165433453,
+        "move_speed": 0.92,
+        "attack_speed": 0.07,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.075,
+        "crit_damage": 1.6,
+        "crit_resistance": 0.08,
+        "defense_penetration": 0,
+        "effect_hit": 0,
+        "effect_resistance": 0.12,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "resistances": {
+        "metal": 0,
+        "wood": 0.22,
+        "water": 0,
+        "fire": 0,
+        "earth": 0,
+        "lightning": 0,
+        "wind": 0,
+        "ice": 0,
+        "yang": 0,
+        "nether": 0
+      },
+      "phase_thresholds": [
+        0.45
+      ],
+      "skills": {
+        "basic_ref": "tmb.monster.skill.hon_don_co_thu.basic",
+        "signature_refs": [
+          "tmb.monster.skill.hon_don_co_thu.signature"
+        ],
+        "phase_modifier": {
+          "channel": "attack_speed",
+          "value": 0.12,
+          "duration_seconds": 6,
+          "telegraph_seconds": 1.5,
+          "once_per_life": true,
+          "counterplay": "interrupt or disengage during short modifier"
+        }
+      },
+      "distinct_visual_requirement": "larger readable silhouette, distinct leadership accessory and warning; reuse species art only after acceptance; not a new family",
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 369059234.8349744,
+          "attack": 29993400.257291816,
+          "defense": 10950109.165433453
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 413346343.01517135,
+          "attack": 31793004.272729326,
+          "defense": 11497614.623705126
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 465014635.89206773,
+          "attack": 33592608.288166836,
+          "defense": 12045120.0819768
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 524064113.4656636,
+          "attack": 35392212.30360434,
+          "defense": 12702126.631902805
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 590494775.735959,
+          "attack": 37491750.32161477,
+          "defense": 13359133.181828814
+        }
+      ],
+      "lifecycle": {
+        "zone": "c10",
+        "cooldown_minutes": 240,
+        "eligible_window_minutes": 30,
+        "appearance_chance": 0.25,
+        "warning_seconds": 30,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.002,
+        "one_active_life": true,
+        "phase_persist": true
+      },
+      "reward": {
+        "guaranteed": {
+          "id": "tmb.monster.material.r28.bone",
+          "qty": 1
+        },
+        "other_material_rolls": [
+          {
+            "id": "tmb.monster.material.r28.essence",
+            "chance": 0.22499999999999998,
+            "qty": 1,
+            "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+          }
+        ],
+        "direct_tuvi_pool": 2402286,
+        "tinh_nguyen": {
+          "chance": 0.25,
+          "value_fixed_xp": 6406098,
+          "registry_gate": "same D13 pending identity"
+        },
+        "generic_body_xp": 0,
+        "gear_or_blueprint_pool_chance": 0.06,
+        "one_pool_outcome": true,
+        "currency": 0
+      },
+      "status": "DESIGN_CANDIDATE"
+    },
+    {
+      "encounter_key": "hunt_r29/c10/leader/hon_don_yeu_thanh",
+      "map": "hunt_r29",
+      "source_species_id": "hon_don_yeu_thanh",
+      "source_realm": 29,
+      "source_floor": 8,
+      "tier_override": "boss",
+      "subtype": "thu_linh",
+      "identity_policy": "composite encounter identity only, not new species; one life per map leader; no simultaneous normal/elite reward for this life",
+      "stats": {
+        "max_hp": 1186081859.1833425,
+        "attack": 41978410.13657354,
+        "defense": 37908669.59133163,
+        "move_speed": 1.4,
+        "attack_speed": 0.07,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.075,
+        "crit_damage": 1.7,
+        "crit_resistance": 0.08,
+        "defense_penetration": 0,
+        "effect_hit": 0,
+        "effect_resistance": 0.12,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "resistances": {
+        "metal": 0.22,
+        "wood": 0,
+        "water": 0,
+        "fire": 0,
+        "earth": 0,
+        "lightning": 0,
+        "wind": 0,
+        "ice": 0,
+        "yang": 0,
+        "nether": 0
+      },
+      "phase_thresholds": [
+        0.45
+      ],
+      "skills": {
+        "basic_ref": "tmb.monster.skill.hon_don_yeu_thanh.basic",
+        "signature_refs": [
+          "tmb.monster.skill.hon_don_yeu_thanh.signature"
+        ],
+        "phase_modifier": {
+          "channel": "attack_speed",
+          "value": 0.12,
+          "duration_seconds": 6,
+          "telegraph_seconds": 1.5,
+          "once_per_life": true,
+          "counterplay": "interrupt or disengage during short modifier"
+        }
+      },
+      "distinct_visual_requirement": "larger readable silhouette, distinct leadership accessory and warning; reuse species art only after acceptance; not a new family",
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 1186081859.1833425,
+          "attack": 41978410.13657354,
+          "defense": 37908669.59133163
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 1328411682.2853436,
+          "attack": 44497114.74476796,
+          "defense": 39804103.07089821
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 1494463142.5710115,
+          "attack": 47015819.35296237,
+          "defense": 41699536.550464794
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 1684236240.0403461,
+          "attack": 49534523.96115677,
+          "defense": 43974056.72594469
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 1897730974.693348,
+          "attack": 52473012.67071693,
+          "defense": 46248576.90142459
+        }
+      ],
+      "lifecycle": {
+        "zone": "c10",
+        "cooldown_minutes": 240,
+        "eligible_window_minutes": 30,
+        "appearance_chance": 0.25,
+        "warning_seconds": 30,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.002,
+        "one_active_life": true,
+        "phase_persist": true
+      },
+      "reward": {
+        "guaranteed": {
+          "id": "tmb.monster.material.r29.bone",
+          "qty": 1
+        },
+        "other_material_rolls": [
+          {
+            "id": "tmb.monster.material.r29.essence",
+            "chance": 0.22499999999999998,
+            "qty": 1,
+            "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+          }
+        ],
+        "direct_tuvi_pool": 2915692,
+        "tinh_nguyen": {
+          "chance": 0.25,
+          "value_fixed_xp": 7775180,
+          "registry_gate": "same D13 pending identity"
+        },
+        "generic_body_xp": 0,
+        "gear_or_blueprint_pool_chance": 0.06,
+        "one_pool_outcome": true,
+        "currency": 0
+      },
+      "status": "DESIGN_CANDIDATE"
+    }
+  ],
+  "coverage": [
+    {
+      "map": "hunt_r01",
+      "realm": 1,
+      "named_bosses": [
+        "tmb.boss.thiet_giap_son_vien",
+        "tmb.boss.xich_viem_lang_vuong",
+        "tmb.boss.bach_doc_chu_hau"
+      ],
+      "legacy_boss": "hac_lang_vuong",
+      "local_leader_encounter": null
+    },
+    {
+      "map": "hunt_r02",
+      "realm": 2,
+      "named_bosses": [],
+      "legacy_boss": null,
+      "local_leader_encounter": "hunt_r02/c10/leader/thiet_boi_hung"
+    },
+    {
+      "map": "hunt_r03",
+      "realm": 3,
+      "named_bosses": [],
+      "legacy_boss": null,
+      "local_leader_encounter": "hunt_r03/c10/leader/xich_diem_bao"
+    },
+    {
+      "map": "hunt_r04",
+      "realm": 4,
+      "named_bosses": [],
+      "legacy_boss": null,
+      "local_leader_encounter": "hunt_r04/c10/leader/han_suong_ho"
+    },
+    {
+      "map": "hunt_r05",
+      "realm": 5,
+      "named_bosses": [],
+      "legacy_boss": null,
+      "local_leader_encounter": "hunt_r05/c10/leader/ho_yeu_mi_su"
+    },
+    {
+      "map": "hunt_r06",
+      "realm": 6,
+      "named_bosses": [],
+      "legacy_boss": null,
+      "local_leader_encounter": "hunt_r06/c10/leader/phu_van_thach_linh"
+    },
+    {
+      "map": "hunt_r07",
+      "realm": 7,
+      "named_bosses": [],
+      "legacy_boss": null,
+      "local_leader_encounter": "hunt_r07/c10/leader/anh_duc_ma_sat"
+    },
+    {
+      "map": "hunt_r08",
+      "realm": 8,
+      "named_bosses": [],
+      "legacy_boss": null,
+      "local_leader_encounter": "hunt_r08/c10/leader/han_duc_yeu_nga"
+    },
+    {
+      "map": "hunt_r09",
+      "realm": 9,
+      "named_bosses": [],
+      "legacy_boss": null,
+      "local_leader_encounter": "hunt_r09/c10/leader/kim_vu_ung"
+    },
+    {
+      "map": "hunt_r10",
+      "realm": 10,
+      "named_bosses": [],
+      "legacy_boss": null,
+      "local_leader_encounter": "hunt_r10/c10/leader/hac_lien_ma_nu"
+    },
+    {
+      "map": "hunt_r11",
+      "realm": 11,
+      "named_bosses": [
+        "tmb.boss.loi_nguc_tien_tuong"
+      ],
+      "legacy_boss": null,
+      "local_leader_encounter": null
+    },
+    {
+      "map": "hunt_r12",
+      "realm": 12,
+      "named_bosses": [],
+      "legacy_boss": null,
+      "local_leader_encounter": "hunt_r12/c10/leader/bang_phach_loc"
+    },
+    {
+      "map": "hunt_r13",
+      "realm": 13,
+      "named_bosses": [],
+      "legacy_boss": null,
+      "local_leader_encounter": "hunt_r13/c10/leader/hac_vu_yeu_tuong"
+    },
+    {
+      "map": "hunt_r14",
+      "realm": 14,
+      "named_bosses": [],
+      "legacy_boss": null,
+      "local_leader_encounter": "hunt_r14/c10/leader/bach_cot_yeu_nhan"
+    },
+    {
+      "map": "hunt_r15",
+      "realm": 15,
+      "named_bosses": [
+        "tmb.boss.han_nguyet_ao_hau"
+      ],
+      "legacy_boss": null,
+      "local_leader_encounter": null
+    },
+    {
+      "map": "hunt_r16",
+      "realm": 16,
+      "named_bosses": [],
+      "legacy_boss": null,
+      "local_leader_encounter": "hunt_r16/c10/leader/hac_phong_cung_ky"
+    },
+    {
+      "map": "hunt_r17",
+      "realm": 17,
+      "named_bosses": [],
+      "legacy_boss": null,
+      "local_leader_encounter": "hunt_r17/c10/leader/bich_lan_yeu_co"
+    },
+    {
+      "map": "hunt_r18",
+      "realm": 18,
+      "named_bosses": [],
+      "legacy_boss": null,
+      "local_leader_encounter": "hunt_r18/c10/leader/huyen_uyen_ma_quan"
+    },
+    {
+      "map": "hunt_r19",
+      "realm": 19,
+      "named_bosses": [],
+      "legacy_boss": null,
+      "local_leader_encounter": "hunt_r19/c10/leader/bat_tu_huyet_ma"
+    },
+    {
+      "map": "hunt_r20",
+      "realm": 20,
+      "named_bosses": [
+        "tmb.boss.u_minh_co_tien"
+      ],
+      "legacy_boss": null,
+      "local_leader_encounter": null
+    },
+    {
+      "map": "hunt_r21",
+      "realm": 21,
+      "named_bosses": [],
+      "legacy_boss": null,
+      "local_leader_encounter": "hunt_r21/c10/leader/van_kiem_co_ve"
+    },
+    {
+      "map": "hunt_r22",
+      "realm": 22,
+      "named_bosses": [],
+      "legacy_boss": null,
+      "local_leader_encounter": "hunt_r22/c10/leader/hac_nhat_ma_vuong"
+    },
+    {
+      "map": "hunt_r23",
+      "realm": 23,
+      "named_bosses": [],
+      "legacy_boss": null,
+      "local_leader_encounter": "hunt_r23/c10/leader/thai_duong_kim_o"
+    },
+    {
+      "map": "hunt_r24",
+      "realm": 24,
+      "named_bosses": [],
+      "legacy_boss": null,
+      "local_leader_encounter": "hunt_r24/c10/leader/hon_don_hung_thu"
+    },
+    {
+      "map": "hunt_r25",
+      "realm": 25,
+      "named_bosses": [],
+      "legacy_boss": null,
+      "local_leader_encounter": "hunt_r25/c10/leader/van_cot_huyet_ho"
+    },
+    {
+      "map": "hunt_r26",
+      "realm": 26,
+      "named_bosses": [],
+      "legacy_boss": null,
+      "local_leader_encounter": "hunt_r26/c10/leader/hu_khong_yeu_lien"
+    },
+    {
+      "map": "hunt_r27",
+      "realm": 27,
+      "named_bosses": [],
+      "legacy_boss": null,
+      "local_leader_encounter": "hunt_r27/c10/leader/thai_co_co_hoang"
+    },
+    {
+      "map": "hunt_r28",
+      "realm": 28,
+      "named_bosses": [],
+      "legacy_boss": null,
+      "local_leader_encounter": "hunt_r28/c10/leader/hon_don_co_thu"
+    },
+    {
+      "map": "hunt_r29",
+      "realm": 29,
+      "named_bosses": [],
+      "legacy_boss": null,
+      "local_leader_encounter": "hunt_r29/c10/leader/hon_don_yeu_thanh"
+    },
+    {
+      "map": "hunt_r30",
+      "realm": 30,
+      "named_bosses": [
+        "tmb.boss.cuu_tieu_kiep_long",
+        "tmb.boss.bat_diet_huyet_ma_ton",
+        "tmb.boss.thai_so_phap_tac_de"
+      ],
+      "legacy_boss": null,
+      "local_leader_encounter": null
+    }
+  ],
+  "validation": {
+    "maps": 30,
+    "covered": 30,
+    "local_leaders": 25,
+    "all_origin_existing": true,
+    "new_species_ids": 0
+  }
+}
