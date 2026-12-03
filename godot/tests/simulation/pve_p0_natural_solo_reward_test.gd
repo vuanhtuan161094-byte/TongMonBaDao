@@ -151,6 +151,13 @@ func _run() -> void:
         "combat_seconds":session.battle.now,"remaining_hp":opening_hunter.get("hp",0.0),
         "monster_attackers":opening_attackers.size(),"camp_monsters":session.battle._count_alive("monster")
     }))
+    var r24_economy := EconomySystem.new()
+    if not _ok(bool(r24_economy.enable_v1(state).get("ok",false))
+            and bool(r24_economy.configure_v1(state,"r24_hunt_tax_pct",50).get("ok",false)),
+            "R24 actual hunting economy and tax policy unavailable"):
+        return
+    var r24_personal_before := disciple.spirit_stones
+    var r24_sect_before := state.sect.spirit_stones
     var before_xp: Dictionary = DiscipleRealmProgressV2.current(disciple)
     var before_warehouse: Dictionary = state.sect.warehouse_resources.duplicate(true)
     var monster_ids: Array[String] = []
@@ -191,12 +198,25 @@ func _run() -> void:
             and float(after_xp["body"]["xp"]) > initial_body,
             "ten unique real HP0 kills must produce exactly ten receipts and canonical XP"):
         return
+    var r24_day: Dictionary = state.sect.economy_a_receipts.get("r24-hunt-day:%d" % int(state.tick/EconomySystem.V2_DAY_TICKS),{})
+    var r24_gross := int(r24_day.get("gross",0))
+    var r24_tax := int(r24_day.get("tax",0))
+    if not _ok(r24_gross >= 40 and r24_gross <= 80
+            and r24_tax*2 == r24_gross
+            and disciple.spirit_stones-r24_personal_before == r24_gross-r24_tax
+            and state.sect.spirit_stones-r24_sect_before == r24_tax,
+            "R24 real ten-kill monetary receipt, tax or conservation failed"):
+        return
+    var r24_personal_after := disciple.spirit_stones
+    var r24_sect_after := state.sect.spirit_stones
     var after_warehouse: Dictionary = state.sect.warehouse_resources.duplicate(true)
     var replay := PvePerKillRewardV1.commit(state,session.battle,
         session.camp_population,first_event,SEED)
     var replay_xp := DiscipleRealmProgressV2.current(disciple)
     if not _ok(bool(replay.get("ok",false)) and bool(replay.get("duplicate",false))
             and state.sect.warehouse_resources == after_warehouse
+            and disciple.spirit_stones == r24_personal_after
+            and state.sect.spirit_stones == r24_sect_after
             and replay_xp["cultivation"] == after_xp["cultivation"]
             and replay_xp["body"] == after_xp["body"]
             and first_receipt == session.camp_population["p0_kill_rewards"][str(first_event["spawn_slot_id"])],

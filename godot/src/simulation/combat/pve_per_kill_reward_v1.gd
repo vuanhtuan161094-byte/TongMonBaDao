@@ -11,6 +11,11 @@ const TU_VI_XP_PER_NORMAL_KILL := 75.0
 const BODY_XP_PER_NORMAL_KILL := 25.0
 const TEAM_SHARE_RATIO := 0.40
 const TEAM_SHARE_RANGE := 12.0
+# R24 initial live hunting income: one shared daily cap, not per hunter.
+# Only the existing authored realm-one world/species are eligible; legacy
+# pilot rewards remain separate and never stack with this contract.
+const R24_HUNT_DAILY_CAP := 120
+const R24_HUNT_STONES := {"truc_thu":4,"thanh_lang":6,"hac_lang":8}
 
 const DROP_TABLES := {
     "truc_thu":[
@@ -157,6 +162,25 @@ static func commit(state: SimulationState,battle: MapBattleV2,
     var earned_stones := int(plan.get("stones",0))
     var personal_actor: DiscipleState = state.disciples.get(
         StringName(str(plan.get("killer_actor_id",""))),null)
+    var r24_gross := 0
+    var r24_tax := 0
+    var r24_day := int(state.tick/EconomySystem.V2_DAY_TICKS)
+    var r24_key := "r24-hunt-day:%d" % r24_day
+    var r24_prior: Dictionary = state.sect.economy_a_receipts.get(r24_key,{})
+    if state.sect.economy_a_enabled and not PveR12BalanceV1.active(state) \
+            and str(population.get("zone","")) == PveMultiCampPopulationV1.ZONE \
+            and R24_HUNT_STONES.has(str(plan.get("species",""))) and personal_actor != null:
+        var available := maxi(0,R24_HUNT_DAILY_CAP-int(r24_prior.get("gross",0)))
+        r24_gross = mini(available,int(R24_HUNT_STONES[str(plan["species"])]))
+        var tax_pct := clampi(int(state.sect.economy_a_policy.get("r24_hunt_tax_pct",0)),0,100)
+        r24_tax = int(r24_gross*tax_pct/100)
+        # Currency capacity must not obstruct a genuine kill/material receipt.
+        # If either wallet cannot accept the award, pay no optional bounty.
+        if state.sect.spirit_stones > EconomySystem.V2_MAX_STONES-r24_tax \
+                or personal_actor.spirit_stones > EconomySystem.V2_MAX_STONES-(r24_gross-r24_tax):
+            r24_gross = 0
+            r24_tax = 0
+        earned_stones = r24_gross-r24_tax
     if earned_stones < 0 or (earned_stones > 0 and (
             personal_actor == null or personal_actor.spirit_stones >
             EconomySystem.V2_MAX_STONES-earned_stones)):
@@ -235,6 +259,21 @@ static func commit(state: SimulationState,battle: MapBattleV2,
     }
     if earned_stones > 0:
         receipt["stones"] = earned_stones
+    # This runs only after the authoritative HP0 journal, stock and EXP
+    # commit succeeded. Existing slot-generation receipt prevents repeat pay.
+    if r24_gross > 0:
+        state.sect.spirit_stones += r24_tax
+        var daily := {
+            "kind":"r24_hunt_day","day":r24_day,"tick":state.tick,
+            "gross":int(r24_prior.get("gross",0))+r24_gross,
+            "tax":int(r24_prior.get("tax",0))+r24_tax,
+            "personal":int(r24_prior.get("personal",0))+earned_stones,
+            "kills":int(r24_prior.get("kills",0))+1
+        }
+        state.sect.economy_a_receipts[r24_key] = daily
+        state.sect.economy_a_event_count += 1
+        receipt["r24_gross"] = r24_gross
+        receipt["r24_tax"] = r24_tax
     ledger[slot_id] = receipt
     population["p0_kill_rewards"] = ledger
     var settled := {"ok":true,"duplicate":false,"receipt":receipt,

@@ -241,6 +241,9 @@ func configure_v1(state: SimulationState, key: String, value: Variant) -> Dictio
             return {"ok":false,"reason":"policy_type"}
         var minimum := 0 if key in ["sect_pay_reserve","wage_per_batch","auto_hp_daily_stone_limit","market_daily_units"] else 1
         var maximum := 100000 if key != "resource_duration_ticks" else 1440
+        if key == "r24_hunt_tax_pct":
+            minimum = 0
+            maximum = 100
         if int(value) < minimum or int(value) > maximum:
             return {"ok":false,"reason":"policy_out_of_bounds"}
         policy[key] = int(value)
@@ -438,7 +441,7 @@ static func body_gate_source_available(state: SimulationState, source_realm: int
         V57_BODY_GATE_BASE_PRICES.has(seal_id) and registry.has(StringName(seal_id))
     )
 
-const V2_MARKET_SELLABLE := ["linh_moc", "thanh_thiet", "thanh_linh_thao", "linh_coc", "huyen_thiet"]
+const V2_MARKET_SELLABLE := ["linh_moc", "thanh_thiet", "thanh_linh_thao", "linh_coc", "huyen_thiet", "tinh_lang_bi"]
 const V2_MARKET_CATALOG := ["linh_moc","thanh_thiet","thanh_linh_thao","linh_coc","huyen_thiet","tam_mach_ban","linh_tuyen_chi_tam_manh","tinh_lang_bi","tu_van_thao","linh_tuy","huyet_linh_sam","huyet_thu_tinh_huyet","kim_cot_thao","linh_thu_cot_ngoc","tien_tuy_lien","tien_thu_chan_cot","bat_hoai_tuy_dich","dai_la_kim_cot","than_mach_tinh","than_thu_cot","hon_don_tuy_hoa","bat_diet_than_cot","an_nhan_gioi","an_tien_gioi","an_than_gioi"]
 # A second earned source for the 100-fragment Field heart beyond rare actual
 # harvest drops. Each fragment is paid, is never resellable to this NPC, and
@@ -501,6 +504,8 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
     var day := int(state.tick/V2_DAY_TICKS)
     var income := 0
     var origin_income := 0
+    var hunt_gross := 0
+    var hunt_tax := 0
     var purchases := 0
     var seed_costs := 0
     var wages := 0
@@ -516,6 +521,9 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
                 income += maxi(int(receipt.get("earned",0)),0)
             "eco01_origin_vein":
                 origin_income += maxi(int(receipt.get("gross",0)),0)
+            "r24_hunt_day":
+                hunt_gross += maxi(int(receipt.get("gross",0)),0)
+                hunt_tax += maxi(int(receipt.get("tax",0)),0)
             "market_buy":
                 purchases += maxi(int(receipt.get("cost",0)),0)
             "field_seed":
@@ -524,9 +532,10 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
                 wages += maxi(int(receipt.get("paid",0)),0)
     return {
         "income":income,"origin_income":origin_income,
+        "hunt_gross":hunt_gross,"hunt_tax":hunt_tax,
         "purchases":purchases,"seed_costs":seed_costs,"wages":wages,
         "net_market_and_wages":income-purchases-wages,
-        "net_recorded":income+origin_income-purchases-seed_costs-wages
+        "net_recorded":income+origin_income+hunt_tax-purchases-seed_costs-wages
     }
 
 # SX-05: market throughput scales only after the Sect actually has 30+

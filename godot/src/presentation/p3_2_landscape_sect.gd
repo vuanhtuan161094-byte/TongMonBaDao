@@ -5336,6 +5336,7 @@ func _eco06_cashflow_text() -> String:
     return (
         "SỔ THU CHI · NGÀY %d MÔ PHỎNG\n"
         + "Bán nguyên liệu +%d LT · Linh Mạch +%d LT gộp\n"
+        + "Săn quái +%d LT gộp · thuế về quỹ +%d LT\n"
         + "Mua nguyên liệu -%d LT · Gieo trồng -%d LT\n"
         + "Lương đã trả -%d LT\n"
         + "Chênh lệch từ các biên nhận trên: %d LT\n"
@@ -5343,6 +5344,7 @@ func _eco06_cashflow_text() -> String:
     ) % [
         int(state.tick/EconomySystem.V2_DAY_TICKS)+1,
         int(ledger.get("income",0)),int(ledger.get("origin_income",0)),
+        int(ledger.get("hunt_gross",0)),int(ledger.get("hunt_tax",0)),
         int(ledger.get("purchases",0)),int(ledger.get("seed_costs",0)),
         int(ledger.get("wages",0)),int(ledger.get("net_recorded",0)),
         state.sect.spirit_stones
@@ -5392,6 +5394,13 @@ func _build_economy_a_hall_controls() -> void:
     sources.add_theme_font_size_override("font_size",12)
     sources.add_theme_color_override("font_color",JADE_DARK)
     building_management_container.add_child(sources)
+    var hunt_tax_button := Button.new()
+    hunt_tax_button.name = "R24HuntTax"
+    hunt_tax_button.text = "Thuế thưởng săn quái: %d%% · Đổi +10%%" % int(policy.get("r24_hunt_tax_pct",0))
+    hunt_tax_button.custom_minimum_size = Vector2(384,36)
+    hunt_tax_button.tooltip_text = "Chỉ áp dụng tiền thưởng săn quái mới tại Thanh Trúc Lâm; không đánh thuế lương hay vật phẩm tông môn. Trần thưởng chung 120 LT/ngày."
+    hunt_tax_button.pressed.connect(_r24_cycle_hunt_tax_from_ui)
+    building_management_container.add_child(hunt_tax_button)
     # ECO-01: genuine Hall-owned rescue job, not a daily free-login claim.
     var vein := Eco01OriginVein.new()
     var vein_state := vein.snapshot(state)
@@ -5540,6 +5549,16 @@ func _economy_a_pay_arrears_from_ui() -> void:
         _refresh_all()
     else:
         building_management_feedback = "Chưa thể trả nợ lương: " + str(result.get("reason","không đủ quỹ"))
+    _refresh_building_operation_content()
+
+func _r24_cycle_hunt_tax_from_ui() -> void:
+    if not _runtime_ui_write_ready():
+        return
+    var current := clampi(int(state.sect.economy_a_policy.get("r24_hunt_tax_pct",0)),0,100)
+    var result := EconomySystem.new().configure_v1(state,"r24_hunt_tax_pct",(current+10)%110)
+    if bool(result.get("ok",false)):
+        building_management_feedback = "Đã đổi thuế thưởng săn quái mới."
+        building_management_feedback += await _persist_ui_action_feedback()
     _refresh_building_operation_content()
 
 func _economy_a_toggle_heal_from_ui() -> void:
