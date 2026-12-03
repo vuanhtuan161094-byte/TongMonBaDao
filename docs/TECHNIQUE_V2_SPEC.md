@@ -390,3 +390,38 @@ When migration is authorized:
 12. Conflict/unique-passive rules are explicit.
 13. Switching Chủ Đạo preserves knowledge/mastery/history.
 14. Technique-skill relation is independent/synergy/prerequisite.
+
+## D10 — CULTIVATION TECHNIQUES & INHERITANCE — OWNER LOCKED 2026-12-03
+
+TOTAL GAMEPLAY DEPTH DESIGN / G05–G07 / PR72 / ONE GAME / WEB ONLY. Design only.
+
+| ID | Owner decision |
+|---|---|
+| 166C | Kết hợp công pháp tu luyện, chiến đấu, thân pháp, sinh tồn, nghề nghiệp và công pháp đặc thù. |
+| 167C | Phàm – Huyền – Địa – Thiên – Tiên – Thần; phẩm cấp thể hiện độ sâu và độ hiếm, điều kiện học quy định riêng. |
+| 168C | Vẫn hữu ích nhờ chi phí, hiệu ứng riêng, phối hợp hoặc khả năng Diễn Hóa. |
+| 169C | Có cộng hưởng theo hệ phù hợp; chỉ công pháp đặc thù mới có điều kiện linh căn bắt buộc. |
+| 170C | Cho phép học khác phái theo điều kiện; hiệu quả phụ thuộc khả năng tương thích và hướng phát triển. |
+| 171C | Tông chủ đặt định hướng và giới hạn; AI đề xuất bộ công pháp, ưu tiên quyền khóa và chỉ định trực tiếp. |
+| 172C | Chỉ đổi ngoài giao chiến, có thời gian thích nghi hoặc điều kiện riêng nếu công pháp yêu cầu. |
+| 173C | Sử dụng thời gian học, cống hiến, linh thạch và tài nguyên đặc thù theo từng truyền thừa. |
+| 174C | Tàng Kinh Các, công trình đào tạo, sư phụ hoặc địa điểm truyền thừa hợp lệ. |
+| 175C | Qua thực hành phù hợp, tu luyện, nghiên cứu, truyền dạy và đóng góp thực tế. |
+| 176C | Mỗi công pháp có mốc hiệu ứng riêng, có thể mở cơ chế, giảm nhược điểm hoặc tăng hiệu suất. |
+| 177C | Có mảnh bí tịch, tàn thiên và điều kiện phục nguyên cụ thể; chưa hoàn chỉnh không cấp toàn bộ hiệu ứng. |
+| 178C | Nghiên cứu nhằm phục nguyên, cải tiến, hỗ trợ truyền dạy và mở công pháp kế thừa đã thiết kế. |
+| 179C | Có các nhánh kế thừa được thiết kế riêng, yêu cầu độ thuần thục, tài nguyên và điều kiện phù hợp. |
+| 180C | Ban đầu thuộc tri thức cá nhân; có thể Khắc Lục để trở thành truyền thừa Tông Môn. |
+| 181C | Xung đột theo hiệu ứng, nhóm duy nhất và quy tắc tương thích cụ thể. |
+| 182C | Một số công pháp có đánh đổi đặc trưng, hiển thị rõ lợi ích, rủi ro và điều kiện sử dụng. |
+| 183C | Kết hợp Tàng Kinh Các, thương mại, PvE, bí cảnh, nghiên cứu, sư đồ và cơ duyên. |
+| 184C | Theo thân phận, quyền cấp phép, điều kiện học và chính sách bồi dưỡng; Tông chủ có quyền cấp ngoại lệ hợp lệ. |
+| 185C | Hiện hiệu ứng, yêu cầu, độ thuần thục, nguồn truyền thừa, khả năng phối hợp và so sánh bộ công pháp. |
+
+Cross-system reconciliation:
+- Retain Công Pháp V2 identity, 1 Chủ Tu + 2 Phụ Tu, learned library, five personal mastery milestones, separate Sect research and deterministic learning. 167C explicitly locks previously candidate six-grade ladder; grade is not realm or universal scalar. No additional active slots or automatic skill kit. Preserve Combat V2 and existing school/branch/family/node IDs and all V6.3 archive data. Legacy three-path versus current twelve-school mapping requires explicit source audit; no removal or remapping authorized. A cross-school learned technique does not itself change active path or bypass authored skill eligibility.
+- Learning, research, mentoring and Khắc Lục use actual authorized locations, available capacity, elapsed time and one main job (D01–D06). Sect archive ownership, individual knowledge/mastery and active effects are separate. Personal discovery is not automatically a Sect transmission; mentoring cannot bypass transmission rights or authored requirements. First complete archival unlock remains permanent and does not consume one full manual per learner. Incomplete transmissions cannot grant full effects; exact partial functionality, restoration requirements, cost and duplicate handling are content-owned and OPEN.
+- Retain existing same-channel modifier composition, explicit matching-root rules and Thong Tue learning effects; active eligible sources only. No universal profession multiplier, mana bar, breakthrough chance, or extra natural Tu Vi payout. D03 manual major Tu Vi breakthrough and permanent foundation allocation remain; ordinary minor-floor advancement is automatic per existing progression authority. Explicit content-specific breakthrough effect must use existing breakthrough consumer, not automatically trigger an attempt.
+- Owner lock/allocation and eligibility govern AI suggestions; no switching during combat; exact adaptation times and costs only where authored. Successor replaces predecessor effect, never stacks duplicate unique passives; learned history persists. Research/discovery/evolution use authored identities and exact-once events, no random generated power ladder.
+- M09/D07/D09 sources, tradeability, protected stock, contribution, physical delivery and costs remain authoritative. Archive audit on prior HEAD found 159 codex records, 154 warehouse item records and zero drop_profiles; these are not counts of implemented Công Pháp or proof of available sources. No activation of candidate fragments, market prices, boss drop tables or skill effects. Build explicit identity-to-source-to-consumer graph and reconcile existing catalogues before expanding. Exact catalogue, grade distribution, mastery thresholds, research and teaching rates, learning requirements, cross-school compatibility and migration remain OPEN.
+- No gameplay, Save, economy or asset changes authorized. Next D11 ALCHEMY SYSTEM; preserve shared satiety, fixed pill effects, manual major breakthrough and existing medicine catalogue.
