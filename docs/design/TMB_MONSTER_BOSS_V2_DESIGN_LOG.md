@@ -143,3 +143,40 @@ No new direct cultivation XP authority is implied. Resolve legacy XP versus abso
 |54C|Một chiến lợi phẩm chung, EXP theo đóng góp và luật hợp lệ|
 
 One authoritative reward receipt per kill; idempotent delivery; temporary loot is not spendable stock; no duplicate reward for multi-team kills. Engineering invariants require runtime verification; exact thresholds, contribution eligibility, EXP authority, item IDs and drop rates remain unresolved. This section preserves the original Vietnamese wording; the M09–M13 owner lock above is authoritative.
+
+## D13 — PvE, BOSS & EXPEDITION — OWNER LOCKED 2026-12-03
+
+TOTAL GAMEPLAY DEPTH DESIGN / G05–G07 / PR72 / ONE GAME / WEB ONLY. Design only. D13 extends M01–M13 without changing their approved topology, identities or combat rules.
+
+| ID | Owner decision |
+|---|---|
+| 226C | Có mục tiêu săn, khu vực, thời lượng và chính sách quay về do Tông chủ thiết lập. |
+| 227C | Di chuyển thực tế giữa các bãi hợp lệ, cân nhắc khoảng cách, mật độ quái và hiệu suất. |
+| 228C | Điều phối mềm theo sức chứa, mục tiêu, thực lực và tình trạng quá tải. |
+| 229C | Mang vật tư theo nhiệm vụ, rủi ro, thời lượng, tải trọng và chính sách tiếp tế. |
+| 230C | Theo thời gian viễn chinh, độ nguy hiểm, Luyện Thể và các thành phần tiêu hao được thiết kế hợp lệ. |
+| 231C | AI dự trù hành trình trở về, chủ động rút lui trước khi không còn khả năng tiếp tục an toàn. |
+| 232C | Túi chiến lợi phẩm tạm theo tải trọng và lô vật phẩm; giao nhận về Kho, có thể dùng hậu cần hỗ trợ. |
+| 233C | Trở về hoặc chuyển giao vật lý cho hậu cần; không tạo kho từ xa. |
+| 234C | Kết hợp Tinh Nguyên và một phần Tu Vi trực tiếp, với hai nguồn được cân bằng riêng và không tính trùng. |
+| 235C | Theo đóng góp, tư cách tham gia và cơ chế thưởng hợp lệ; hỗ trợ và hồi phục cũng được ghi nhận. |
+| 236C | Nhận từ thử thách, hoạt động và vật phẩm đã được định nghĩa; không cấp EXP vô điều kiện cho mọi kill. |
+| 237C | Dùng kỹ năng, đan mang theo và điểm nghỉ hợp lệ; không mặc định hồi đầy sau mỗi trận. |
+| 238C | Giữ cơ chế Bị Hạ và Injury hiện hành, kết thúc chuyến săn hoặc cứu viện theo luật; không tự tiếp tục PvE khi Injury=1. |
+| 239C | Giữ M08: lịch xuất hiện, HP, pha, hồi phục, cooldown và định danh từng vòng đời độc lập. |
+| 240C | AI đánh theo mục tiêu, vai trò và chính sách; có chuẩn bị, điều phối đội và phản ứng với cơ chế Boss. |
+| 241C | Giữ trạng thái và hồi phục dần ngoài giao chiến theo luật riêng từng Boss. |
+| 242C | Một lần quyết toán chiến lợi phẩm mỗi vòng đời Boss; phân bổ lợi ích cá nhân theo đóng góp hợp lệ. |
+| 243C | Có điều kiện mở, mục tiêu, giới hạn và phần thưởng riêng; không bắt buộc toàn bộ bí cảnh cho tiến trình cơ bản. |
+| 244C | Duy trì mô phỏng hợp lệ, cùng luật chiến đấu và quyết toán với khu vực đang xem; không cấp thưởng giả. |
+| 245C | Hiển thị chuyến đi, mục tiêu, chiến đấu, vật tư tiêu hao, thu hoạch, lợi nhuận, thương tích và ETA trở về. |
+
+Cross-system reconciliation:
+- 234C resolves the explicitly deferred M09–M13 EXP conflict: natural Tu Vi (1000/base simulation minute, Chuyen Tu x2) remains one independent elapsed-time source; eligible actual kills may award a separately authored direct Tu Vi component; Tinh Nguyen is a separately authored material reward that grants its own fixed Tu Vi only on valid absorption. Direct award and essence potential must be separately budgeted, not the same reward credited twice. Default authored +X is fixed, not multiplied by ordinary cultivation-rate modifiers. Exact direct/essence shares, rates, rank-gap and contribution formulas, essence IDs/absorption eligibility remain OPEN. Do not infer a 50/50 split or adopt pilot rates automatically. D13 does not authorize a generic Body XP per kill; preserve Body V2 authored sources. M03/M11 weak-prey cultivation reduction applies through explicit approved reward rules, ordinary material utility retained.
+- One authoritative life/kill settlement, one eligible contribution allocation and one physical loot manifest; contribution records account for meaningful damage/support/healing without duplicate party rewards or trivial healing farming. Distinguish kill receipt (personal authorized direct rewards and owned cargo) from delivery receipt (available stock), and essence-consumption receipt (fixed XP). No reward for escapes, summons tagged no_reward, fake offscreen wins or reloads. Source identities, item availability and gated pilot rates are not activated by design.
+- D01–D12 real travel, one job, valid routes/entry, physical loadout/medicine/rest/haul/delivery, budget and ownership govern expedition. Preserve max six per party/30 active hunters per world, 30 maps/300 zones/600 camps as design target, five difficulty levels and ordinary soft access. Existing actor/monster/summon caps and fixed action pace remain; no player acceleration control or economy multiplier. Explicit handoff is a physical transfer, not remote spendable stock; no long-lived private loot inventory. Full bag triggers return or valid handoff, not auto-delete. Exact capacity, transport and return reserve open.
+- Preserve Body V2 expedition-only budget 100/day, approximate 18h matched body endurance, 22h body-only and 24h ordinary supported cap. No ordinary work drain, no death from stamina alone; exact return-at-zero recovery, cost allocation and rescue rules remain open. Preserve Injury=1 PvE exclusion and existing defeat/recovery authority; no invented paid HP service, automatic post-fight full heal or new revival rules. D03 owner-only major Tu Vi breakthrough remains.
+- Preserve M08 independent persistent named boss life, schedule/HP/phase/cooldown, gradual out-of-combat recovery, authored escape, one settlement, shared combat engine and counterplay. Named Boss world lifecycle is not complete merely from V6.3 actor/cast support; persistent registration, offscreen state, loot, schedules and numeric recovery remain OPEN. Secret realms use explicit eligibility, duration, objective, failure and reward; not universally mandatory.
+- Viewed and background resolution must obey the same valid combat and reward rules, with stable actors, RNG/event identity and elapsed time. D13 244C is not permission to invent offline catch-up kill rewards when the closed-client policy is not designed; distinguish offscreen from offline. No gameplay, Save, balance, asset or release activation authorized.
+
+Next D14 OPPORTUNITIES & WORLD EVENTS. Reuse Cơ Duyên luck contract, Trait V2, Destiny V2, ecology events, secret-realm and D01–D13 economic and time authorities.
