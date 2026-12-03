@@ -1,6 +1,7 @@
 # D1 — TÂM TÍNH V2: TU LUYỆN VÀ KHÁNG HIỆU ỨNG
 
 Cập nhật: 18/11/2026. **Thay thế bản D1 cũ nói +8 điểm phần trăm đã chốt và mô tả “Chuyên Tu” như thể có một chế độ riêng.**
+**Hiệu lực 03/12/2026 — D03 32B/33B OWNER LOCKED:** Chủ dự án đã phê duyệt +0,10 điểm phần trăm Kháng Hiệu Ứng/điểm (trần +50 điểm phần trăm) và +0,05% hiệu quả Tu Luyện/điểm (trần +25%). Các nhãn ứng viên/chưa duyệt trong lịch sử bên dưới không còn hiệu lực đối với đúng hai hệ số này. Công thức và ví dụ R2 được chốt thiết kế, chưa code gameplay. Tâm Trạng sinh hoạt D02 được phép tồn tại độc lập, không phải cơ chế Tâm Tính. Tham chiếu [D03 trong Master Schema](../DISCIPLE_MASTER_SCHEMA.md).
 
 ## 1. Điều người dùng thực sự yêu cầu
 
