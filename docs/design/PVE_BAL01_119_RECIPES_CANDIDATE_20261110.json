@@ -15672,7 +15672,9 @@
     "assumptions": [
       "Reference demand for one developing disciple: one batch per available core family per simulated day (including break only for a pending gate); one baseline ten-slot kit and one exact next Body gate per seven days for sensitivity, not actual progression promise. Reserve the complete gate before spending shared materials, not just daily equivalent.",
       "Reference duty 480 eligible activity minutes per day per worker/hunter for sizing only; no new duty limit or speed buff. Roundtrip 4 minutes for physical source sensitivity, real path determines actual duration. One actor one main job; parallel plots consume actual worker action time and separate plot capacity.",
-      "Q1 and Q4 are alternate demand cases, not simultaneous orders; no guarantee of premium output. Original BOM and locked Body gate manifest remain unchanged. No changes to legacy live yields, seed fees, skill or XP values."
+      "Q1 and Q4 are alternate demand cases, not simultaneous orders; no guarantee of premium output. Original BOM and locked Body gate manifest remain unchanged. No changes to legacy live yields, seed fees, skill or XP values.",
+      "Monster reference uses 60 directed kills per material/day (up to 120 combined kills across two species, four minutes per kill including travel/rest sensitivity); if same species supplies both, use maximum expected kills instead of adding. No actual guaranteed kills, no combat speed controls. Rate candidates are demand-derived, not live odds.",
+      "Body-only auxiliary and seals outside 65 include existing paid routes, candidate nonboss routes and exact reserve; seals' trial mechanics are still open. Gear kit wood corrected to exact six base units from slot matrix."
     ],
     "production_profiles": {
       "thanh_linh_thao": {
@@ -15946,6 +15948,1316 @@
         "reference_480min_sustainable_units": 26,
         "note": "candidate chaos essence spring at realm26 ecological zone6",
         "capacity": "shared per actual node, no per-worker reset; reserve batch before extraction, actual receipt; no reloading for stock"
+      },
+      "tmb.monster.material.r03.essence": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 3,
+        "primary_species_id": "xich_diem_bao",
+        "source_map_design_id": "hunt_r03",
+        "source_floor": 4,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.05,
+        "probability_candidate": 0.1,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 6,
+        "peak_daily_equivalent_q1": 4.285714285714286,
+        "peak_daily_equivalent_q4": 10.285714285714286,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "moc_co_ve"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r03.bone": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 3,
+        "primary_species_id": "xich_diem_bao",
+        "source_map_design_id": "hunt_r03",
+        "source_floor": 4,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.35,
+        "probability_candidate": 0.35,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 21,
+        "peak_daily_equivalent_q1": 3.2857142857142856,
+        "peak_daily_equivalent_q4": 5.285714285714286,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r04.essence": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 4,
+        "primary_species_id": "bich_nhan_toan_nghe",
+        "source_map_design_id": "hunt_r04",
+        "source_floor": 10,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.05,
+        "probability_candidate": 0.1,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 6,
+        "peak_daily_equivalent_q1": 4.285714285714286,
+        "peak_daily_equivalent_q4": 10.285714285714286,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "phong_nha_sai",
+          "nguu_yeu_trong_ve",
+          "huyet_trao_ma",
+          "hac_y_thi_quy",
+          "dong_giap_khoi",
+          "huyet_hoa_yeu",
+          "huyet_to_yeu_chu"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r04.bone": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 4,
+        "primary_species_id": "bich_nhan_toan_nghe",
+        "source_map_design_id": "hunt_r04",
+        "source_floor": 10,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.35,
+        "probability_candidate": 0.35,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 21,
+        "peak_daily_equivalent_q1": 3.2857142857142856,
+        "peak_daily_equivalent_q4": 5.285714285714286,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "phong_nha_sai",
+          "nguu_yeu_trong_ve",
+          "huyet_trao_ma",
+          "huyet_to_yeu_chu"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r05.essence": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 5,
+        "primary_species_id": "bach_ho_tran_vuc",
+        "source_map_design_id": "hunt_r05",
+        "source_floor": 2,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.05,
+        "probability_candidate": 0.1,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 6,
+        "peak_daily_equivalent_q1": 4.285714285714286,
+        "peak_daily_equivalent_q4": 10.285714285714286,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "loi_giac_te",
+          "han_dam_ngac"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r05.bone": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 5,
+        "primary_species_id": "bach_ho_tran_vuc",
+        "source_map_design_id": "hunt_r05",
+        "source_floor": 2,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.35,
+        "probability_candidate": 0.35,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 21,
+        "peak_daily_equivalent_q1": 3.2857142857142856,
+        "peak_daily_equivalent_q4": 5.285714285714286,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "loi_giac_te",
+          "han_dam_ngac"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r06.essence": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 6,
+        "primary_species_id": "cot_giap_ma_tuong",
+        "source_map_design_id": "hunt_r06",
+        "source_floor": 9,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.05,
+        "probability_candidate": 0.1,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 6,
+        "peak_daily_equivalent_q1": 4.285714285714286,
+        "peak_daily_equivalent_q4": 10.285714285714286,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "doc_vi_hat_mieu",
+          "xa_yeu_thuong_khach",
+          "huyet_thi",
+          "co_thu_yeu",
+          "xich_vi_doc_hat",
+          "huyen_giap_ba_ha"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r06.bone": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 6,
+        "primary_species_id": "cot_giap_ma_tuong",
+        "source_map_design_id": "hunt_r06",
+        "source_floor": 9,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.35,
+        "probability_candidate": 0.35,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 21,
+        "peak_daily_equivalent_q1": 3.2857142857142856,
+        "peak_daily_equivalent_q4": 5.285714285714286,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "doc_vi_hat_mieu",
+          "xa_yeu_thuong_khach",
+          "xich_vi_doc_hat",
+          "huyen_giap_ba_ha"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r07.essence": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 7,
+        "primary_species_id": "vo_dau_quy_tuong",
+        "source_map_design_id": "hunt_r07",
+        "source_floor": 3,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.35,
+        "probability_candidate": 0.35,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 21,
+        "peak_daily_equivalent_q1": 4.285714285714286,
+        "peak_daily_equivalent_q4": 10.285714285714286,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r07.bone": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 7,
+        "primary_species_id": "anh_duc_ma_sat",
+        "source_map_design_id": "hunt_r07",
+        "source_floor": 2,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.35,
+        "probability_candidate": 0.35,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 21,
+        "peak_daily_equivalent_q1": 3.2857142857142856,
+        "peak_daily_equivalent_q4": 5.285714285714286,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "vien_yeu_quyen_su"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r08.essence": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 8,
+        "primary_species_id": "hac_lan_ngu_yeu",
+        "source_map_design_id": "hunt_r08",
+        "source_floor": 5,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.05,
+        "probability_candidate": 0.1,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 6,
+        "peak_daily_equivalent_q1": 4.285714285714286,
+        "peak_daily_equivalent_q4": 10.285714285714286,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "ung_yeu_tien_thu",
+          "thuc_tam_ma",
+          "xich_viem_chu_tuoc"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r08.bone": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 8,
+        "primary_species_id": "hac_lan_ngu_yeu",
+        "source_map_design_id": "hunt_r08",
+        "source_floor": 5,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.35,
+        "probability_candidate": 0.35,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 21,
+        "peak_daily_equivalent_q1": 3.2857142857142856,
+        "peak_daily_equivalent_q4": 5.285714285714286,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "ung_yeu_tien_thu",
+          "thuc_tam_ma",
+          "xich_viem_chu_tuoc"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r09.essence": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 9,
+        "primary_species_id": "kim_vu_ung",
+        "source_map_design_id": "hunt_r09",
+        "source_floor": 5,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.05,
+        "probability_candidate": 0.1,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 6,
+        "peak_daily_equivalent_q1": 4.285714285714286,
+        "peak_daily_equivalent_q4": 10.285714285714286,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "mo_dia_thi_ve",
+          "thiet_duc_co_ung"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r09.bone": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 9,
+        "primary_species_id": "kim_vu_ung",
+        "source_map_design_id": "hunt_r09",
+        "source_floor": 5,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.35,
+        "probability_candidate": 0.35,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 21,
+        "peak_daily_equivalent_q1": 3.2857142857142856,
+        "peak_daily_equivalent_q4": 5.285714285714286,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r10.essence": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 10,
+        "primary_species_id": "bach_cot_cuu_anh",
+        "source_map_design_id": "hunt_r10",
+        "source_floor": 9,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.05,
+        "probability_candidate": 0.1,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 6,
+        "peak_daily_equivalent_q1": 4.285714285714286,
+        "peak_daily_equivalent_q4": 10.285714285714286,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "thach_bi_ngac",
+          "han_ngoc_thach_ve",
+          "hac_can_thu_quai",
+          "loi_cham_yeu_phong"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r10.bone": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 10,
+        "primary_species_id": "bach_cot_cuu_anh",
+        "source_map_design_id": "hunt_r10",
+        "source_floor": 9,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.35,
+        "probability_candidate": 0.35,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 21,
+        "peak_daily_equivalent_q1": 3.2857142857142856,
+        "peak_daily_equivalent_q4": 5.285714285714286,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "thach_bi_ngac",
+          "loi_cham_yeu_phong"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "linh_thu_cot_ngoc": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 11,
+        "primary_species_id": "u_minh_mieu",
+        "source_map_design_id": "hunt_r11",
+        "source_floor": 1,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.05,
+        "probability_candidate": 0.15,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 9,
+        "peak_daily_equivalent_q1": 5,
+        "peak_daily_equivalent_q4": 11,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r11.bone": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 11,
+        "primary_species_id": "u_minh_mieu",
+        "source_map_design_id": "hunt_r11",
+        "source_floor": 1,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.35,
+        "probability_candidate": 0.35,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 21,
+        "peak_daily_equivalent_q1": 4.571428571428571,
+        "peak_daily_equivalent_q4": 6.571428571428571,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r12.essence": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 12,
+        "primary_species_id": "liet_hoa_su",
+        "source_map_design_id": "hunt_r12",
+        "source_floor": 4,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.05,
+        "probability_candidate": 0.1,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 6,
+        "peak_daily_equivalent_q1": 4.571428571428571,
+        "peak_daily_equivalent_q4": 10.571428571428571,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "loc_yeu_linh_su",
+          "phe_linh_ma_su",
+          "han_am_quy_nu",
+          "hoa_diep_yeu",
+          "thien_tuc_ngo_cong",
+          "thanh_lan_ung_long"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r12.bone": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 12,
+        "primary_species_id": "liet_hoa_su",
+        "source_map_design_id": "hunt_r12",
+        "source_floor": 4,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.35,
+        "probability_candidate": 0.35,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 21,
+        "peak_daily_equivalent_q1": 4.571428571428571,
+        "peak_daily_equivalent_q4": 6.571428571428571,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "loc_yeu_linh_su",
+          "phe_linh_ma_su",
+          "thien_tuc_ngo_cong",
+          "thanh_lan_ung_long"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r13.essence": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 13,
+        "primary_species_id": "hac_vu_yeu_tuong",
+        "source_map_design_id": "hunt_r13",
+        "source_floor": 9,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.05,
+        "probability_candidate": 0.15,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 9,
+        "peak_daily_equivalent_q1": 5.571428571428571,
+        "peak_daily_equivalent_q4": 11.571428571428571,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "tu_loi_dieu",
+          "huyet_ha_ma_ve"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r13.bone": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 13,
+        "primary_species_id": "hac_vu_yeu_tuong",
+        "source_map_design_id": "hunt_r13",
+        "source_floor": 9,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.35,
+        "probability_candidate": 0.35,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 21,
+        "peak_daily_equivalent_q1": 4.571428571428571,
+        "peak_daily_equivalent_q4": 6.571428571428571,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "tu_loi_dieu",
+          "huyet_ha_ma_ve"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r14.essence": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 14,
+        "primary_species_id": "bach_cot_yeu_nhan",
+        "source_map_design_id": "hunt_r14",
+        "source_floor": 2,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.05,
+        "probability_candidate": 0.15,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 9,
+        "peak_daily_equivalent_q1": 5.571428571428571,
+        "peak_daily_equivalent_q4": 11.571428571428571,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "dia_hanh_long",
+          "vo_dien_ma_khach",
+          "thiet_cot_thi_vuong",
+          "bang_lien_hoa_yeu",
+          "hac_kim_trung_ve",
+          "huyen_uyen_bach_tuoc_yeu",
+          "huyet_giac_dao_ngot",
+          "thanh_long_ho_gioi"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r14.bone": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 14,
+        "primary_species_id": "bach_cot_yeu_nhan",
+        "source_map_design_id": "hunt_r14",
+        "source_floor": 2,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.35,
+        "probability_candidate": 0.35,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 21,
+        "peak_daily_equivalent_q1": 4.571428571428571,
+        "peak_daily_equivalent_q4": 6.571428571428571,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "dia_hanh_long",
+          "vo_dien_ma_khach",
+          "hac_kim_trung_ve",
+          "huyen_uyen_bach_tuoc_yeu",
+          "huyet_giac_dao_ngot",
+          "thanh_long_ho_gioi"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r15.essence": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 15,
+        "primary_species_id": "quy_hoa_phap_su",
+        "source_map_design_id": "hunt_r15",
+        "source_floor": 1,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.35,
+        "probability_candidate": 0.35,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 21,
+        "peak_daily_equivalent_q1": 5.571428571428571,
+        "peak_daily_equivalent_q4": 11.571428571428571,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r15.bone": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 15,
+        "primary_species_id": "hac_giac_yeu_vien",
+        "source_map_design_id": "hunt_r15",
+        "source_floor": 6,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.35,
+        "probability_candidate": 0.35,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 21,
+        "peak_daily_equivalent_q1": 4.571428571428571,
+        "peak_daily_equivalent_q4": 6.571428571428571,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r16.essence": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 16,
+        "primary_species_id": "dia_nguc_ma_soai",
+        "source_map_design_id": "hunt_r16",
+        "source_floor": 3,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.05,
+        "probability_candidate": 0.15,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 9,
+        "peak_daily_equivalent_q1": 5.571428571428571,
+        "peak_daily_equivalent_q4": 11.571428571428571,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "hoa_nha_yeu_soai",
+          "van_oan_quy_soai",
+          "cuu_cung_co_quan"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r16.bone": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 16,
+        "primary_species_id": "dia_nguc_ma_soai",
+        "source_map_design_id": "hunt_r16",
+        "source_floor": 3,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.35,
+        "probability_candidate": 0.35,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 21,
+        "peak_daily_equivalent_q1": 4.571428571428571,
+        "peak_daily_equivalent_q4": 6.571428571428571,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "hoa_nha_yeu_soai"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r17.essence": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 17,
+        "primary_species_id": "bang_phach_giao",
+        "source_map_design_id": "hunt_r17",
+        "source_floor": 4,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.05,
+        "probability_candidate": 0.15,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 9,
+        "peak_daily_equivalent_q1": 5.571428571428571,
+        "peak_daily_equivalent_q4": 11.571428571428571,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "thanh_quang_ky_lan"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r17.bone": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 17,
+        "primary_species_id": "bang_phach_giao",
+        "source_map_design_id": "hunt_r17",
+        "source_floor": 4,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.35,
+        "probability_candidate": 0.35,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 21,
+        "peak_daily_equivalent_q1": 4.571428571428571,
+        "peak_daily_equivalent_q4": 6.571428571428571,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "thanh_quang_ky_lan"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "dai_la_kim_cot": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 18,
+        "primary_species_id": "huyen_uyen_ma_quan",
+        "source_map_design_id": "hunt_r18",
+        "source_floor": 9,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.05,
+        "probability_candidate": 0.15,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 9,
+        "peak_daily_equivalent_q1": 6.142857142857142,
+        "peak_daily_equivalent_q4": 12.142857142857142,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "kim_cuong_ma_vien",
+          "kim_giac_yeu_ve",
+          "huyen_ngoc_phap_khoi"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r18.bone": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 18,
+        "primary_species_id": "huyen_uyen_ma_quan",
+        "source_map_design_id": "hunt_r18",
+        "source_floor": 9,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.35,
+        "probability_candidate": 0.35,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 21,
+        "peak_daily_equivalent_q1": 4.571428571428571,
+        "peak_daily_equivalent_q4": 6.571428571428571,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "kim_cuong_ma_vien",
+          "kim_giac_yeu_ve"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r19.essence": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 19,
+        "primary_species_id": "bat_tu_huyet_ma",
+        "source_map_design_id": "hunt_r19",
+        "source_floor": 2,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.05,
+        "probability_candidate": 0.15,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 9,
+        "peak_daily_equivalent_q1": 5.571428571428571,
+        "peak_daily_equivalent_q4": 11.571428571428571,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "thien_duc_bach_ho",
+          "bich_hai_giao",
+          "loi_duc_yeu_tuong",
+          "bach_cot_ho_phap",
+          "thien_cong_chien_khoi"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r19.bone": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 19,
+        "primary_species_id": "bat_tu_huyet_ma",
+        "source_map_design_id": "hunt_r19",
+        "source_floor": 2,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.35,
+        "probability_candidate": 0.35,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 21,
+        "peak_daily_equivalent_q1": 4.571428571428571,
+        "peak_daily_equivalent_q4": 6.571428571428571,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "thien_duc_bach_ho",
+          "bich_hai_giao",
+          "loi_duc_yeu_tuong"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r20.essence": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 20,
+        "primary_species_id": "cuu_thien_phuong_hoang",
+        "source_map_design_id": "hunt_r20",
+        "source_floor": 7,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.05,
+        "probability_candidate": 0.15,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 9,
+        "peak_daily_equivalent_q1": 5.571428571428571,
+        "peak_daily_equivalent_q4": 11.571428571428571,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "phe_hon_yeu_lang",
+          "han_nguyet_ho_quan",
+          "cuu_u_ma_tuong",
+          "hoang_tuyen_dan_hon_su",
+          "van_nien_thu_vuong",
+          "van_doc_trung_mau",
+          "xich_hai_long_kinh",
+          "van_giap_huyen_vu"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r20.bone": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 20,
+        "primary_species_id": "cuu_thien_phuong_hoang",
+        "source_map_design_id": "hunt_r20",
+        "source_floor": 7,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.35,
+        "probability_candidate": 0.35,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 21,
+        "peak_daily_equivalent_q1": 4.571428571428571,
+        "peak_daily_equivalent_q4": 6.571428571428571,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "phe_hon_yeu_lang",
+          "han_nguyet_ho_quan",
+          "cuu_u_ma_tuong",
+          "van_doc_trung_mau",
+          "xich_hai_long_kinh",
+          "van_giap_huyen_vu"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r21.essence": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 21,
+        "primary_species_id": "huyet_nguyet_quy_vuong",
+        "source_map_design_id": "hunt_r21",
+        "source_floor": 6,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.35,
+        "probability_candidate": 0.35,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 21,
+        "peak_daily_equivalent_q1": 5.857142857142857,
+        "peak_daily_equivalent_q4": 11.857142857142858,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "than_thu_cot": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 21,
+        "primary_species_id": "huyet_nguyet_quy_vuong",
+        "source_map_design_id": "hunt_r21",
+        "source_floor": 6,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.05,
+        "probability_candidate": 0.15,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 9,
+        "peak_daily_equivalent_q1": 6.2857142857142865,
+        "peak_daily_equivalent_q4": 8.285714285714286,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r22.essence": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 22,
+        "primary_species_id": "hu_khong_thien_chu",
+        "source_map_design_id": "hunt_r22",
+        "source_floor": 10,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.05,
+        "probability_candidate": 0.15,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 9,
+        "peak_daily_equivalent_q1": 5.857142857142857,
+        "peak_daily_equivalent_q4": 11.857142857142858,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "tu_dien_ky_lan_thu",
+          "tinh_thach_cu_linh",
+          "thien_tam_moc_linh",
+          "kim_giac_ty_huu"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r22.bone": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 22,
+        "primary_species_id": "hu_khong_thien_chu",
+        "source_map_design_id": "hunt_r22",
+        "source_floor": 10,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.35,
+        "probability_candidate": 0.35,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 21,
+        "peak_daily_equivalent_q1": 5.857142857142858,
+        "peak_daily_equivalent_q4": 7.857142857142858,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "tu_dien_ky_lan_thu",
+          "kim_giac_ty_huu"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r23.essence": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 23,
+        "primary_species_id": "hu_khong_linh_mieu",
+        "source_map_design_id": "hunt_r23",
+        "source_floor": 3,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.05,
+        "probability_candidate": 0.15,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 9,
+        "peak_daily_equivalent_q1": 6.857142857142857,
+        "peak_daily_equivalent_q4": 12.857142857142858,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r23.bone": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 23,
+        "primary_species_id": "hu_khong_linh_mieu",
+        "source_map_design_id": "hunt_r23",
+        "source_floor": 3,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.35,
+        "probability_candidate": 0.35,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 21,
+        "peak_daily_equivalent_q1": 5.857142857142858,
+        "peak_daily_equivalent_q4": 7.857142857142858,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r24.essence": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 24,
+        "primary_species_id": "hon_don_hung_thu",
+        "source_map_design_id": "hunt_r24",
+        "source_floor": 10,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.05,
+        "probability_candidate": 0.15,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 9,
+        "peak_daily_equivalent_q1": 6.857142857142857,
+        "peak_daily_equivalent_q4": 12.857142857142858,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "huyen_bang_long_mang",
+          "van_yeu_tran_su",
+          "pha_gioi_ma_ton",
+          "hu_khong_co_binh",
+          "tinh_ha_linh_dang",
+          "tinh_hoa_trung_vuong"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r24.bone": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 24,
+        "primary_species_id": "hon_don_hung_thu",
+        "source_map_design_id": "hunt_r24",
+        "source_floor": 10,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.35,
+        "probability_candidate": 0.35,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 21,
+        "peak_daily_equivalent_q1": 5.857142857142858,
+        "peak_daily_equivalent_q4": 7.857142857142858,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "huyen_bang_long_mang",
+          "van_yeu_tran_su",
+          "pha_gioi_ma_ton",
+          "tinh_hoa_trung_vuong"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r25.essence": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 25,
+        "primary_species_id": "cuu_u_yeu_ton",
+        "source_map_design_id": "hunt_r25",
+        "source_floor": 9,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.05,
+        "probability_candidate": 0.15,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 9,
+        "peak_daily_equivalent_q1": 6.857142857142857,
+        "peak_daily_equivalent_q4": 12.857142857142858,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "van_ma_ho_phap",
+          "vong_xuyen_quy_su",
+          "bat_hoai_than_khoi"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r25.bone": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 25,
+        "primary_species_id": "cuu_u_yeu_ton",
+        "source_map_design_id": "hunt_r25",
+        "source_floor": 9,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.35,
+        "probability_candidate": 0.35,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 21,
+        "peak_daily_equivalent_q1": 5.857142857142858,
+        "peak_daily_equivalent_q4": 7.857142857142858,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "van_ma_ho_phap"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r26.essence": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 26,
+        "primary_species_id": "hu_khong_yeu_lien",
+        "source_map_design_id": "hunt_r26",
+        "source_floor": 4,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.35,
+        "probability_candidate": 0.35,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 21,
+        "peak_daily_equivalent_q1": 6.857142857142857,
+        "peak_daily_equivalent_q4": 12.857142857142858,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "vo_sinh_quy_ton"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r26.bone": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 26,
+        "primary_species_id": "cuu_u_huyet_hat",
+        "source_map_design_id": "hunt_r26",
+        "source_floor": 6,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.35,
+        "probability_candidate": 0.35,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 21,
+        "peak_daily_equivalent_q1": 5.857142857142858,
+        "peak_daily_equivalent_q4": 7.857142857142858,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "tinh_hoa_yeu_hoang",
+          "tinh_diet_ma_hoang",
+          "tinh_ha_chuc_long"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r27.essence": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 27,
+        "primary_species_id": "diet_gioi_ma_su",
+        "source_map_design_id": "hunt_r27",
+        "source_floor": 8,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.05,
+        "probability_candidate": 0.15,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 9,
+        "peak_daily_equivalent_q1": 6.857142857142857,
+        "peak_daily_equivalent_q4": 12.857142857142858,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "thon_nhat_cu_vien",
+          "that_phach_quy_de"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r27.bone": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 27,
+        "primary_species_id": "diet_gioi_ma_su",
+        "source_map_design_id": "hunt_r27",
+        "source_floor": 8,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.35,
+        "probability_candidate": 0.35,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 21,
+        "peak_daily_equivalent_q1": 5.857142857142858,
+        "peak_daily_equivalent_q4": 7.857142857142858,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "thon_nhat_cu_vien"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r28.essence": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 28,
+        "primary_species_id": "hon_nguyen_lan_thu",
+        "source_map_design_id": "hunt_r28",
+        "source_floor": 1,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.05,
+        "probability_candidate": 0.15,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 9,
+        "peak_daily_equivalent_q1": 6.857142857142857,
+        "peak_daily_equivalent_q4": 12.857142857142858,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "hu_khong_yeu_su",
+          "hu_vo_ma_de"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r28.bone": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 28,
+        "primary_species_id": "hon_nguyen_lan_thu",
+        "source_map_design_id": "hunt_r28",
+        "source_floor": 1,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.35,
+        "probability_candidate": 0.35,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 21,
+        "peak_daily_equivalent_q1": 5.857142857142858,
+        "peak_daily_equivalent_q4": 7.857142857142858,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "hu_khong_yeu_su",
+          "hu_vo_ma_de"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r29.essence": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 29,
+        "primary_species_id": "vo_tuong_yeu_long",
+        "source_map_design_id": "hunt_r29",
+        "source_floor": 4,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.05,
+        "probability_candidate": 0.15,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 9,
+        "peak_daily_equivalent_q1": 6.857142857142857,
+        "peak_daily_equivalent_q4": 12.857142857142858,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [
+          "tich_diet_thi_than"
+        ],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+      },
+      "tmb.monster.material.r29.bone": {
+        "kind": "normal_monster",
+        "status": "PROPOSED_RATE_NOT_RUNTIME",
+        "source_realm": 29,
+        "primary_species_id": "vo_tuong_yeu_long",
+        "source_map_design_id": "hunt_r29",
+        "source_floor": 4,
+        "camp_specialty": "existing ecology zone role c04 or c05; exact camp geometry pending",
+        "historical_candidate_probability": 0.35,
+        "probability_candidate": 0.35,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "respawn_policy": "after HP0 settlement acknowledged, same slot after cooldown, never on view or reload; cap by actual camp availability",
+        "reference_60_kills_expected_units": 21,
+        "peak_daily_equivalent_q1": 5.857142857142858,
+        "peak_daily_equivalent_q4": 7.857142857142858,
+        "alternate_existing_candidate_species": [],
+        "other_candidate_sources_deferred": [],
+        "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
       }
     },
     "realm_demand": [
@@ -15953,7 +17265,7 @@
         "realm": 3,
         "gear_one_full_kit_candidate": {
           "huyen_thiet": 15,
-          "linh_moc": 7,
+          "linh_moc": 6,
           "tmb.monster.material.r03.bone": 9,
           "tmb.monster.material.r03.essence": 2
         },
@@ -15979,7 +17291,7 @@
               "tmb.monster.material.r03.essence": 4.285714285714286,
               "linh_coc": 2,
               "huyen_thiet": 6.142857142857142,
-              "linh_moc": 4,
+              "linh_moc": 3.857142857142857,
               "tmb.monster.material.r03.bone": 3.2857142857142856,
               "tinh_lang_bi": 0.8571428571428571
             }
@@ -16001,7 +17313,7 @@
               "tmb.monster.material.r03.essence": 10.285714285714286,
               "linh_coc": 2,
               "huyen_thiet": 6.142857142857142,
-              "linh_moc": 4,
+              "linh_moc": 3.857142857142857,
               "tmb.monster.material.r03.bone": 5.285714285714286,
               "tinh_lang_bi": 0.8571428571428571
             }
@@ -16012,7 +17324,7 @@
         "realm": 4,
         "gear_one_full_kit_candidate": {
           "huyen_thiet": 15,
-          "linh_moc": 7,
+          "linh_moc": 6,
           "tmb.monster.material.r04.bone": 9,
           "tmb.monster.material.r04.essence": 2
         },
@@ -16038,7 +17350,7 @@
               "tmb.monster.material.r04.essence": 4.285714285714286,
               "linh_coc": 2,
               "huyen_thiet": 6.142857142857142,
-              "linh_moc": 4,
+              "linh_moc": 3.857142857142857,
               "tmb.monster.material.r04.bone": 3.2857142857142856,
               "linh_tuy": 0.14285714285714285
             }
@@ -16060,7 +17372,7 @@
               "tmb.monster.material.r04.essence": 10.285714285714286,
               "linh_coc": 2,
               "huyen_thiet": 6.142857142857142,
-              "linh_moc": 4,
+              "linh_moc": 3.857142857142857,
               "tmb.monster.material.r04.bone": 5.285714285714286,
               "linh_tuy": 0.14285714285714285
             }
@@ -16071,7 +17383,7 @@
         "realm": 5,
         "gear_one_full_kit_candidate": {
           "huyen_thiet": 15,
-          "linh_moc": 7,
+          "linh_moc": 6,
           "tmb.monster.material.r05.bone": 9,
           "tmb.monster.material.r05.essence": 2
         },
@@ -16097,7 +17409,7 @@
               "tmb.monster.material.r05.essence": 4.285714285714286,
               "linh_coc": 2,
               "huyen_thiet": 6.142857142857142,
-              "linh_moc": 4,
+              "linh_moc": 3.857142857142857,
               "tmb.monster.material.r05.bone": 3.2857142857142856,
               "linh_tuy": 0.2857142857142857
             }
@@ -16119,7 +17431,7 @@
               "tmb.monster.material.r05.essence": 10.285714285714286,
               "linh_coc": 2,
               "huyen_thiet": 6.142857142857142,
-              "linh_moc": 4,
+              "linh_moc": 3.857142857142857,
               "tmb.monster.material.r05.bone": 5.285714285714286,
               "linh_tuy": 0.2857142857142857
             }
@@ -16130,7 +17442,7 @@
         "realm": 6,
         "gear_one_full_kit_candidate": {
           "huyen_thiet": 15,
-          "linh_moc": 7,
+          "linh_moc": 6,
           "tmb.monster.material.r06.bone": 9,
           "tmb.monster.material.r06.essence": 2
         },
@@ -16156,7 +17468,7 @@
               "tmb.monster.material.r06.essence": 4.285714285714286,
               "linh_coc": 2,
               "huyen_thiet": 6.142857142857142,
-              "linh_moc": 4,
+              "linh_moc": 3.857142857142857,
               "tmb.monster.material.r06.bone": 3.2857142857142856,
               "linh_tuy": 0.42857142857142855
             }
@@ -16178,7 +17490,7 @@
               "tmb.monster.material.r06.essence": 10.285714285714286,
               "linh_coc": 2,
               "huyen_thiet": 6.142857142857142,
-              "linh_moc": 4,
+              "linh_moc": 3.857142857142857,
               "tmb.monster.material.r06.bone": 5.285714285714286,
               "linh_tuy": 0.42857142857142855
             }
@@ -16189,7 +17501,7 @@
         "realm": 7,
         "gear_one_full_kit_candidate": {
           "huyen_thiet": 15,
-          "linh_moc": 7,
+          "linh_moc": 6,
           "tmb.monster.material.r07.bone": 9,
           "tmb.monster.material.r07.essence": 2
         },
@@ -16217,7 +17529,7 @@
               "tu_van_thao": 7,
               "linh_coc": 2,
               "huyen_thiet": 6.142857142857142,
-              "linh_moc": 4,
+              "linh_moc": 3.857142857142857,
               "tmb.monster.material.r07.bone": 3.2857142857142856,
               "huyet_thu_tinh_huyet": 0.42857142857142855
             }
@@ -16241,7 +17553,7 @@
               "tu_van_thao": 7,
               "linh_coc": 2,
               "huyen_thiet": 6.142857142857142,
-              "linh_moc": 4,
+              "linh_moc": 3.857142857142857,
               "tmb.monster.material.r07.bone": 5.285714285714286,
               "huyet_thu_tinh_huyet": 0.42857142857142855
             }
@@ -16252,7 +17564,7 @@
         "realm": 8,
         "gear_one_full_kit_candidate": {
           "huyen_thiet": 15,
-          "linh_moc": 7,
+          "linh_moc": 6,
           "tmb.monster.material.r08.bone": 9,
           "tmb.monster.material.r08.essence": 2
         },
@@ -16280,7 +17592,7 @@
               "tu_van_thao": 9,
               "linh_coc": 3,
               "huyen_thiet": 7.142857142857142,
-              "linh_moc": 4,
+              "linh_moc": 3.857142857142857,
               "tmb.monster.material.r08.bone": 3.2857142857142856,
               "huyet_thu_tinh_huyet": 0.5714285714285714
             }
@@ -16304,7 +17616,7 @@
               "tu_van_thao": 9,
               "linh_coc": 3,
               "huyen_thiet": 7.142857142857142,
-              "linh_moc": 4,
+              "linh_moc": 3.857142857142857,
               "tmb.monster.material.r08.bone": 5.285714285714286,
               "huyet_thu_tinh_huyet": 0.5714285714285714
             }
@@ -16315,7 +17627,7 @@
         "realm": 9,
         "gear_one_full_kit_candidate": {
           "huyen_thiet": 15,
-          "linh_moc": 7,
+          "linh_moc": 6,
           "tmb.monster.material.r09.bone": 9,
           "tmb.monster.material.r09.essence": 2
         },
@@ -16343,7 +17655,7 @@
               "tu_van_thao": 9,
               "linh_coc": 3,
               "huyen_thiet": 7.142857142857142,
-              "linh_moc": 4,
+              "linh_moc": 3.857142857142857,
               "tmb.monster.material.r09.bone": 3.2857142857142856,
               "huyet_thu_tinh_huyet": 0.8571428571428571
             }
@@ -16367,7 +17679,7 @@
               "tu_van_thao": 9,
               "linh_coc": 3,
               "huyen_thiet": 7.142857142857142,
-              "linh_moc": 4,
+              "linh_moc": 3.857142857142857,
               "tmb.monster.material.r09.bone": 5.285714285714286,
               "huyet_thu_tinh_huyet": 0.8571428571428571
             }
@@ -16378,7 +17690,7 @@
         "realm": 10,
         "gear_one_full_kit_candidate": {
           "huyen_thiet": 15,
-          "linh_moc": 7,
+          "linh_moc": 6,
           "tmb.monster.material.r10.bone": 9,
           "tmb.monster.material.r10.essence": 2
         },
@@ -16407,7 +17719,7 @@
               "tu_van_thao": 9,
               "linh_coc": 3,
               "huyen_thiet": 7.142857142857142,
-              "linh_moc": 4,
+              "linh_moc": 3.857142857142857,
               "tmb.monster.material.r10.bone": 3.2857142857142856,
               "huyet_thu_tinh_huyet": 1.1428571428571428,
               "an_nhan_gioi": 0.14285714285714285
@@ -16432,7 +17744,7 @@
               "tu_van_thao": 9,
               "linh_coc": 3,
               "huyen_thiet": 7.142857142857142,
-              "linh_moc": 4,
+              "linh_moc": 3.857142857142857,
               "tmb.monster.material.r10.bone": 5.285714285714286,
               "huyet_thu_tinh_huyet": 1.1428571428571428,
               "an_nhan_gioi": 0.14285714285714285
@@ -16444,7 +17756,7 @@
         "realm": 11,
         "gear_one_full_kit_candidate": {
           "huyen_thiet": 30,
-          "linh_moc": 14,
+          "linh_moc": 12,
           "tmb.monster.material.r11.bone": 18,
           "linh_thu_cot_ngoc": 4
         },
@@ -16472,7 +17784,7 @@
               "tu_van_thao": 9,
               "linh_coc": 3,
               "huyen_thiet": 9.285714285714285,
-              "linh_moc": 5,
+              "linh_moc": 4.714285714285714,
               "tmb.monster.material.r11.bone": 4.571428571428571
             }
           },
@@ -16495,7 +17807,7 @@
               "tu_van_thao": 9,
               "linh_coc": 3,
               "huyen_thiet": 9.285714285714285,
-              "linh_moc": 5,
+              "linh_moc": 4.714285714285714,
               "tmb.monster.material.r11.bone": 6.571428571428571
             }
           }
@@ -16505,7 +17817,7 @@
         "realm": 12,
         "gear_one_full_kit_candidate": {
           "huyen_thiet": 30,
-          "linh_moc": 14,
+          "linh_moc": 12,
           "tmb.monster.material.r12.bone": 18,
           "tmb.monster.material.r12.essence": 4
         },
@@ -16533,7 +17845,7 @@
               "tu_van_thao": 9,
               "linh_coc": 3,
               "huyen_thiet": 9.285714285714285,
-              "linh_moc": 5,
+              "linh_moc": 4.714285714285714,
               "tmb.monster.material.r12.bone": 4.571428571428571,
               "linh_thu_cot_ngoc": 0.5714285714285714
             }
@@ -16557,7 +17869,7 @@
               "tu_van_thao": 9,
               "linh_coc": 3,
               "huyen_thiet": 9.285714285714285,
-              "linh_moc": 5,
+              "linh_moc": 4.714285714285714,
               "tmb.monster.material.r12.bone": 6.571428571428571,
               "linh_thu_cot_ngoc": 0.5714285714285714
             }
@@ -16568,7 +17880,7 @@
         "realm": 13,
         "gear_one_full_kit_candidate": {
           "huyen_thiet": 30,
-          "linh_moc": 14,
+          "linh_moc": 12,
           "tmb.monster.material.r13.bone": 18,
           "tmb.monster.material.r13.essence": 4
         },
@@ -16596,7 +17908,7 @@
               "tu_van_thao": 11,
               "linh_coc": 4,
               "huyen_thiet": 10.285714285714285,
-              "linh_moc": 5,
+              "linh_moc": 4.714285714285714,
               "tmb.monster.material.r13.bone": 4.571428571428571,
               "linh_thu_cot_ngoc": 0.7142857142857143
             }
@@ -16620,7 +17932,7 @@
               "tu_van_thao": 11,
               "linh_coc": 4,
               "huyen_thiet": 10.285714285714285,
-              "linh_moc": 5,
+              "linh_moc": 4.714285714285714,
               "tmb.monster.material.r13.bone": 6.571428571428571,
               "linh_thu_cot_ngoc": 0.7142857142857143
             }
@@ -16631,7 +17943,7 @@
         "realm": 14,
         "gear_one_full_kit_candidate": {
           "huyen_thiet": 30,
-          "linh_moc": 14,
+          "linh_moc": 12,
           "tmb.monster.material.r14.bone": 18,
           "tmb.monster.material.r14.essence": 4
         },
@@ -16659,7 +17971,7 @@
               "tu_van_thao": 11,
               "linh_coc": 4,
               "huyen_thiet": 10.285714285714285,
-              "linh_moc": 5,
+              "linh_moc": 4.714285714285714,
               "tmb.monster.material.r14.bone": 4.571428571428571,
               "linh_thu_cot_ngoc": 0.8571428571428571
             }
@@ -16683,7 +17995,7 @@
               "tu_van_thao": 11,
               "linh_coc": 4,
               "huyen_thiet": 10.285714285714285,
-              "linh_moc": 5,
+              "linh_moc": 4.714285714285714,
               "tmb.monster.material.r14.bone": 6.571428571428571,
               "linh_thu_cot_ngoc": 0.8571428571428571
             }
@@ -16694,7 +18006,7 @@
         "realm": 15,
         "gear_one_full_kit_candidate": {
           "huyen_thiet": 30,
-          "linh_moc": 14,
+          "linh_moc": 12,
           "tmb.monster.material.r15.bone": 18,
           "tmb.monster.material.r15.essence": 4
         },
@@ -16722,7 +18034,7 @@
               "tu_van_thao": 11,
               "linh_coc": 4,
               "huyen_thiet": 10.285714285714285,
-              "linh_moc": 5,
+              "linh_moc": 4.714285714285714,
               "tmb.monster.material.r15.bone": 4.571428571428571,
               "tien_thu_chan_cot": 0.42857142857142855
             }
@@ -16746,7 +18058,7 @@
               "tu_van_thao": 11,
               "linh_coc": 4,
               "huyen_thiet": 10.285714285714285,
-              "linh_moc": 5,
+              "linh_moc": 4.714285714285714,
               "tmb.monster.material.r15.bone": 6.571428571428571,
               "tien_thu_chan_cot": 0.42857142857142855
             }
@@ -16757,7 +18069,7 @@
         "realm": 16,
         "gear_one_full_kit_candidate": {
           "huyen_thiet": 30,
-          "linh_moc": 14,
+          "linh_moc": 12,
           "tmb.monster.material.r16.bone": 18,
           "tmb.monster.material.r16.essence": 4
         },
@@ -16785,7 +18097,7 @@
               "tu_van_thao": 11,
               "linh_coc": 4,
               "huyen_thiet": 10.285714285714285,
-              "linh_moc": 5,
+              "linh_moc": 4.714285714285714,
               "tmb.monster.material.r16.bone": 4.571428571428571,
               "tien_thu_chan_cot": 0.5714285714285714
             }
@@ -16809,7 +18121,7 @@
               "tu_van_thao": 11,
               "linh_coc": 4,
               "huyen_thiet": 10.285714285714285,
-              "linh_moc": 5,
+              "linh_moc": 4.714285714285714,
               "tmb.monster.material.r16.bone": 6.571428571428571,
               "tien_thu_chan_cot": 0.5714285714285714
             }
@@ -16820,7 +18132,7 @@
         "realm": 17,
         "gear_one_full_kit_candidate": {
           "huyen_thiet": 30,
-          "linh_moc": 14,
+          "linh_moc": 12,
           "tmb.monster.material.r17.bone": 18,
           "tmb.monster.material.r17.essence": 4
         },
@@ -16848,7 +18160,7 @@
               "tu_van_thao": 11,
               "linh_coc": 4,
               "huyen_thiet": 10.285714285714285,
-              "linh_moc": 5,
+              "linh_moc": 4.714285714285714,
               "tmb.monster.material.r17.bone": 4.571428571428571,
               "tien_thu_chan_cot": 0.8571428571428571
             }
@@ -16872,7 +18184,7 @@
               "tu_van_thao": 11,
               "linh_coc": 4,
               "huyen_thiet": 10.285714285714285,
-              "linh_moc": 5,
+              "linh_moc": 4.714285714285714,
               "tmb.monster.material.r17.bone": 6.571428571428571,
               "tien_thu_chan_cot": 0.8571428571428571
             }
@@ -16883,7 +18195,7 @@
         "realm": 18,
         "gear_one_full_kit_candidate": {
           "huyen_thiet": 30,
-          "linh_moc": 14,
+          "linh_moc": 12,
           "tmb.monster.material.r18.bone": 18,
           "dai_la_kim_cot": 4
         },
@@ -16911,7 +18223,7 @@
               "tu_van_thao": 13,
               "linh_coc": 5,
               "huyen_thiet": 11.285714285714285,
-              "linh_moc": 5,
+              "linh_moc": 4.714285714285714,
               "tmb.monster.material.r18.bone": 4.571428571428571
             }
           },
@@ -16934,7 +18246,7 @@
               "tu_van_thao": 13,
               "linh_coc": 5,
               "huyen_thiet": 11.285714285714285,
-              "linh_moc": 5,
+              "linh_moc": 4.714285714285714,
               "tmb.monster.material.r18.bone": 6.571428571428571
             }
           }
@@ -16944,7 +18256,7 @@
         "realm": 19,
         "gear_one_full_kit_candidate": {
           "huyen_thiet": 30,
-          "linh_moc": 14,
+          "linh_moc": 12,
           "tmb.monster.material.r19.bone": 18,
           "tmb.monster.material.r19.essence": 4
         },
@@ -16972,7 +18284,7 @@
               "tu_van_thao": 13,
               "linh_coc": 5,
               "huyen_thiet": 11.285714285714285,
-              "linh_moc": 5,
+              "linh_moc": 4.714285714285714,
               "tmb.monster.material.r19.bone": 4.571428571428571,
               "dai_la_kim_cot": 0.8571428571428571
             }
@@ -16996,7 +18308,7 @@
               "tu_van_thao": 13,
               "linh_coc": 5,
               "huyen_thiet": 11.285714285714285,
-              "linh_moc": 5,
+              "linh_moc": 4.714285714285714,
               "tmb.monster.material.r19.bone": 6.571428571428571,
               "dai_la_kim_cot": 0.8571428571428571
             }
@@ -17007,7 +18319,7 @@
         "realm": 20,
         "gear_one_full_kit_candidate": {
           "huyen_thiet": 30,
-          "linh_moc": 14,
+          "linh_moc": 12,
           "tmb.monster.material.r20.bone": 18,
           "tmb.monster.material.r20.essence": 4
         },
@@ -17036,7 +18348,7 @@
               "tu_van_thao": 13,
               "linh_coc": 5,
               "huyen_thiet": 11.285714285714285,
-              "linh_moc": 5,
+              "linh_moc": 4.714285714285714,
               "tmb.monster.material.r20.bone": 4.571428571428571,
               "dai_la_kim_cot": 1.2857142857142858,
               "an_tien_gioi": 0.14285714285714285
@@ -17061,7 +18373,7 @@
               "tu_van_thao": 13,
               "linh_coc": 5,
               "huyen_thiet": 11.285714285714285,
-              "linh_moc": 5,
+              "linh_moc": 4.714285714285714,
               "tmb.monster.material.r20.bone": 6.571428571428571,
               "dai_la_kim_cot": 1.2857142857142858,
               "an_tien_gioi": 0.14285714285714285
@@ -17073,7 +18385,7 @@
         "realm": 21,
         "gear_one_full_kit_candidate": {
           "than_mach_tinh": 45,
-          "linh_moc": 21,
+          "linh_moc": 18,
           "than_thu_cot": 27,
           "tmb.monster.material.r21.essence": 6
         },
@@ -17099,7 +18411,7 @@
               "tmb.monster.material.r21.essence": 5.857142857142857,
               "tu_van_thao": 13,
               "linh_coc": 5,
-              "linh_moc": 6,
+              "linh_moc": 5.571428571428571,
               "than_thu_cot": 6.2857142857142865
             }
           },
@@ -17120,7 +18432,7 @@
               "tmb.monster.material.r21.essence": 11.857142857142858,
               "tu_van_thao": 13,
               "linh_coc": 5,
-              "linh_moc": 6,
+              "linh_moc": 5.571428571428571,
               "than_thu_cot": 8.285714285714286
             }
           }
@@ -17130,7 +18442,7 @@
         "realm": 22,
         "gear_one_full_kit_candidate": {
           "than_mach_tinh": 45,
-          "linh_moc": 21,
+          "linh_moc": 18,
           "tmb.monster.material.r22.bone": 27,
           "tmb.monster.material.r22.essence": 6
         },
@@ -17156,7 +18468,7 @@
               "tmb.monster.material.r22.essence": 5.857142857142857,
               "tu_van_thao": 13,
               "linh_coc": 5,
-              "linh_moc": 6,
+              "linh_moc": 5.571428571428571,
               "tmb.monster.material.r22.bone": 5.857142857142858,
               "than_thu_cot": 0.5714285714285714
             }
@@ -17178,7 +18490,7 @@
               "tmb.monster.material.r22.essence": 11.857142857142858,
               "tu_van_thao": 13,
               "linh_coc": 5,
-              "linh_moc": 6,
+              "linh_moc": 5.571428571428571,
               "tmb.monster.material.r22.bone": 7.857142857142858,
               "than_thu_cot": 0.5714285714285714
             }
@@ -17189,7 +18501,7 @@
         "realm": 23,
         "gear_one_full_kit_candidate": {
           "than_mach_tinh": 45,
-          "linh_moc": 21,
+          "linh_moc": 18,
           "tmb.monster.material.r23.bone": 27,
           "tmb.monster.material.r23.essence": 6
         },
@@ -17215,7 +18527,7 @@
               "tmb.monster.material.r23.essence": 6.857142857142857,
               "tu_van_thao": 15,
               "linh_coc": 6,
-              "linh_moc": 6,
+              "linh_moc": 5.571428571428571,
               "tmb.monster.material.r23.bone": 5.857142857142858,
               "than_thu_cot": 0.7142857142857143
             }
@@ -17237,7 +18549,7 @@
               "tmb.monster.material.r23.essence": 12.857142857142858,
               "tu_van_thao": 15,
               "linh_coc": 6,
-              "linh_moc": 6,
+              "linh_moc": 5.571428571428571,
               "tmb.monster.material.r23.bone": 7.857142857142858,
               "than_thu_cot": 0.7142857142857143
             }
@@ -17248,7 +18560,7 @@
         "realm": 24,
         "gear_one_full_kit_candidate": {
           "than_mach_tinh": 45,
-          "linh_moc": 21,
+          "linh_moc": 18,
           "tmb.monster.material.r24.bone": 27,
           "tmb.monster.material.r24.essence": 6
         },
@@ -17274,7 +18586,7 @@
               "tmb.monster.material.r24.essence": 6.857142857142857,
               "tu_van_thao": 15,
               "linh_coc": 6,
-              "linh_moc": 6,
+              "linh_moc": 5.571428571428571,
               "tmb.monster.material.r24.bone": 5.857142857142858,
               "than_thu_cot": 0.8571428571428571
             }
@@ -17296,7 +18608,7 @@
               "tmb.monster.material.r24.essence": 12.857142857142858,
               "tu_van_thao": 15,
               "linh_coc": 6,
-              "linh_moc": 6,
+              "linh_moc": 5.571428571428571,
               "tmb.monster.material.r24.bone": 7.857142857142858,
               "than_thu_cot": 0.8571428571428571
             }
@@ -17307,7 +18619,7 @@
         "realm": 25,
         "gear_one_full_kit_candidate": {
           "than_mach_tinh": 45,
-          "linh_moc": 21,
+          "linh_moc": 18,
           "tmb.monster.material.r25.bone": 27,
           "tmb.monster.material.r25.essence": 6
         },
@@ -17333,7 +18645,7 @@
               "tmb.monster.material.r25.essence": 6.857142857142857,
               "tu_van_thao": 15,
               "linh_coc": 6,
-              "linh_moc": 6,
+              "linh_moc": 5.571428571428571,
               "tmb.monster.material.r25.bone": 5.857142857142858,
               "than_thu_cot": 1.1428571428571428
             }
@@ -17355,7 +18667,7 @@
               "tmb.monster.material.r25.essence": 12.857142857142858,
               "tu_van_thao": 15,
               "linh_coc": 6,
-              "linh_moc": 6,
+              "linh_moc": 5.571428571428571,
               "tmb.monster.material.r25.bone": 7.857142857142858,
               "than_thu_cot": 1.1428571428571428
             }
@@ -17366,7 +18678,7 @@
         "realm": 26,
         "gear_one_full_kit_candidate": {
           "than_mach_tinh": 45,
-          "linh_moc": 21,
+          "linh_moc": 18,
           "tmb.monster.material.r26.bone": 27,
           "tmb.monster.material.r26.essence": 6
         },
@@ -17394,7 +18706,7 @@
               "tu_van_thao": 15,
               "linh_coc": 6,
               "than_mach_tinh": 14.428571428571429,
-              "linh_moc": 6,
+              "linh_moc": 5.571428571428571,
               "tmb.monster.material.r26.bone": 5.857142857142858,
               "bat_diet_than_cot": 0.42857142857142855
             }
@@ -17418,7 +18730,7 @@
               "tu_van_thao": 15,
               "linh_coc": 6,
               "than_mach_tinh": 14.428571428571429,
-              "linh_moc": 6,
+              "linh_moc": 5.571428571428571,
               "tmb.monster.material.r26.bone": 7.857142857142858,
               "bat_diet_than_cot": 0.42857142857142855
             }
@@ -17429,7 +18741,7 @@
         "realm": 27,
         "gear_one_full_kit_candidate": {
           "than_mach_tinh": 45,
-          "linh_moc": 21,
+          "linh_moc": 18,
           "tmb.monster.material.r27.bone": 27,
           "tmb.monster.material.r27.essence": 6
         },
@@ -17457,7 +18769,7 @@
               "tu_van_thao": 15,
               "linh_coc": 6,
               "than_mach_tinh": 14.428571428571429,
-              "linh_moc": 6,
+              "linh_moc": 5.571428571428571,
               "tmb.monster.material.r27.bone": 5.857142857142858,
               "bat_diet_than_cot": 0.7142857142857143
             }
@@ -17481,7 +18793,7 @@
               "tu_van_thao": 15,
               "linh_coc": 6,
               "than_mach_tinh": 14.428571428571429,
-              "linh_moc": 6,
+              "linh_moc": 5.571428571428571,
               "tmb.monster.material.r27.bone": 7.857142857142858,
               "bat_diet_than_cot": 0.7142857142857143
             }
@@ -17492,7 +18804,7 @@
         "realm": 28,
         "gear_one_full_kit_candidate": {
           "than_mach_tinh": 45,
-          "linh_moc": 21,
+          "linh_moc": 18,
           "tmb.monster.material.r28.bone": 27,
           "tmb.monster.material.r28.essence": 6
         },
@@ -17520,7 +18832,7 @@
               "tu_van_thao": 17,
               "linh_coc": 7,
               "than_mach_tinh": 15.428571428571429,
-              "linh_moc": 6,
+              "linh_moc": 5.571428571428571,
               "tmb.monster.material.r28.bone": 5.857142857142858,
               "bat_diet_than_cot": 1
             }
@@ -17544,7 +18856,7 @@
               "tu_van_thao": 17,
               "linh_coc": 7,
               "than_mach_tinh": 15.428571428571429,
-              "linh_moc": 6,
+              "linh_moc": 5.571428571428571,
               "tmb.monster.material.r28.bone": 7.857142857142858,
               "bat_diet_than_cot": 1
             }
@@ -17555,7 +18867,7 @@
         "realm": 29,
         "gear_one_full_kit_candidate": {
           "than_mach_tinh": 45,
-          "linh_moc": 21,
+          "linh_moc": 18,
           "tmb.monster.material.r29.bone": 27,
           "tmb.monster.material.r29.essence": 6
         },
@@ -17584,7 +18896,7 @@
               "tu_van_thao": 17,
               "linh_coc": 7,
               "than_mach_tinh": 15.428571428571429,
-              "linh_moc": 6,
+              "linh_moc": 5.571428571428571,
               "tmb.monster.material.r29.bone": 5.857142857142858,
               "bat_diet_than_cot": 1.4285714285714286,
               "an_than_gioi": 0.14285714285714285
@@ -17609,7 +18921,7 @@
               "tu_van_thao": 17,
               "linh_coc": 7,
               "than_mach_tinh": 15.428571428571429,
-              "linh_moc": 6,
+              "linh_moc": 5.571428571428571,
               "tmb.monster.material.r29.bone": 7.857142857142858,
               "bat_diet_than_cot": 1.4285714285714286,
               "an_than_gioi": 0.14285714285714285
@@ -17621,7 +18933,7 @@
         "realm": 30,
         "gear_one_full_kit_candidate": {
           "than_mach_tinh": 45,
-          "linh_moc": 21,
+          "linh_moc": 18,
           "tmb.monster.material.r29.bone": 27,
           "tmb.monster.material.r29.essence": 6
         },
@@ -17646,7 +18958,7 @@
               "tu_van_thao": 8,
               "linh_coc": 7,
               "than_mach_tinh": 15.428571428571429,
-              "linh_moc": 4,
+              "linh_moc": 3.5714285714285716,
               "tmb.monster.material.r29.bone": 5.857142857142858
             }
           },
@@ -17669,7 +18981,7 @@
               "tu_van_thao": 8,
               "linh_coc": 7,
               "than_mach_tinh": 15.428571428571429,
-              "linh_moc": 4,
+              "linh_moc": 3.5714285714285716,
               "tmb.monster.material.r29.bone": 7.857142857142858
             }
           }
@@ -17910,6 +19222,104 @@
         "seal_id": "an_than_gioi"
       }
     ],
-    "source_profile_count": 11
+    "source_profile_count": 65,
+    "supplemental_profiles": {
+      "tinh_lang_bi": {
+        "kind": "existing_normal_drop",
+        "status": "CODE_REFERENCE_UNCHANGED",
+        "primary_species_id": "thanh_lang",
+        "probability_candidate": 0.35,
+        "quantity_candidate": 1,
+        "alternate": "hac_lang 0.30 or authored instanced reward",
+        "source_realm": 1
+      },
+      "linh_tuy": {
+        "kind": "existing_instance_or_market",
+        "status": "CODE_REFERENCE_UNCHANGED",
+        "source_realm": 1,
+        "route": "Thanh Truc Lam rare valid encounter reward; historical guarantee after 4 eligible wins; paid NPC base 14 LT, bounded stock/quota"
+      },
+      "huyet_thu_tinh_huyet": {
+        "kind": "normal_monster",
+        "source_realm": 7,
+        "primary_species_id": "anh_duc_ma_sat",
+        "status": "CANDIDATE_RATE_OR_NEW_ROUTE",
+        "historical_candidate_probability": 0.05,
+        "probability_candidate": 0.05,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "route_status": "existing candidate drop"
+      },
+      "tien_thu_chan_cot": {
+        "kind": "normal_monster",
+        "source_realm": 15,
+        "primary_species_id": "hac_giac_yeu_vien",
+        "status": "CANDIDATE_RATE_OR_NEW_ROUTE",
+        "historical_candidate_probability": 0.05,
+        "probability_candidate": 0.05,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "route_status": "existing candidate drop"
+      },
+      "bat_diet_than_cot": {
+        "kind": "normal_monster",
+        "source_realm": 26,
+        "primary_species_id": "cuu_u_huyet_hat",
+        "status": "CANDIDATE_RATE_OR_NEW_ROUTE",
+        "historical_candidate_probability": 0.05,
+        "probability_candidate": 0.05,
+        "quantity_candidate": 1,
+        "respawn_seconds_candidate": 15,
+        "route_status": "existing candidate drop"
+      },
+      "an_nhan_gioi": {
+        "kind": "body_gate_trial",
+        "source_realm": 10,
+        "route": "proposed nonboss Body eligibility trial; one owned seal per eligible disciple and gate, no repeat free payout; existing paid market fallback",
+        "status": "TRIAL_OUTCOME_CANDIDATE",
+        "reward_units": 1,
+        "repeat_policy": "one per eligible unresolved gate; allocate to protected gate reserve; no repeat while seal available/reserved/consumed"
+      },
+      "an_tien_gioi": {
+        "kind": "body_gate_trial",
+        "source_realm": 20,
+        "route": "proposed nonboss Body eligibility trial; one owned seal per eligible disciple and gate, no repeat free payout; existing paid market fallback",
+        "status": "TRIAL_OUTCOME_CANDIDATE",
+        "reward_units": 1,
+        "repeat_policy": "one per eligible unresolved gate; allocate to protected gate reserve; no repeat while seal available/reserved/consumed"
+      },
+      "an_than_gioi": {
+        "kind": "body_gate_trial",
+        "source_realm": 29,
+        "route": "proposed nonboss Body eligibility trial; one owned seal per eligible disciple and gate, no repeat free payout; existing paid market fallback",
+        "status": "TRIAL_OUTCOME_CANDIDATE",
+        "reward_units": 1,
+        "repeat_policy": "one per eligible unresolved gate; allocate to protected gate reserve; no repeat while seal available/reserved/consumed"
+      },
+      "thanh_thiet": {
+        "kind": "mine",
+        "status": "CODE_REFERENCE_WITH_FINITE_NODE_CANDIDATE",
+        "building_level": 1,
+        "source_realm_theme": 1,
+        "batch_units_candidate": 2,
+        "active_minutes_candidate": 4,
+        "reference_roundtrip_minutes": 4,
+        "node_capacity_units_candidate": 24,
+        "regrow_units_candidate": 2,
+        "regrow_interval_minutes_candidate": 8,
+        "reference_480min_sustainable_units": 120
+      },
+      "yeu_dan": {
+        "kind": "existing_normal_drop",
+        "status": "CODE_REFERENCE_UNCHANGED",
+        "primary_species_id": "hac_lang",
+        "source_realm": 1,
+        "probability_candidate": 0.08,
+        "quantity_candidate": 1,
+        "alternate": "thanh_lang 0.03; authored instance route"
+      }
+    },
+    "supplemental_profile_count": 10,
+    "loot_rate_increases_vs_old_candidate": 24
   }
 }
