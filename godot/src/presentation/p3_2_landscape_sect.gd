@@ -6611,6 +6611,9 @@ func _building_upgrade_reason(result: Dictionary) -> String:
             return reason
 
 func _build_forge_craft_controls() -> void:
+    if R24EarnedGear.enabled(state):
+        _build_r24_forge_controls()
+        return
     _add_management_section_label("LUYỆN CHẾ TRANG BỊ")
     var recipe_ids: Array = EquipmentSystem.RECIPES.keys()
     recipe_ids.sort()
@@ -6659,6 +6662,96 @@ func _build_forge_craft_controls() -> void:
         materials.add_theme_font_size_override("font_size", 10)
         materials.add_theme_color_override("font_color", Color(0.24, 0.22, 0.18, 0.76))
         row.add_child(materials)
+
+func _build_r24_forge_controls() -> void:
+    _add_management_section_label("LUYỆN KHÍ ĐIỆN · RÈN TRANG BỊ")
+    var site := BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    var worker_picker := OptionButton.new()
+    var ids: Array = state.disciples.keys()
+    ids.sort()
+    for raw_id in ids:
+        var worker: DiscipleState = state.disciples[raw_id]
+        if not DiscipleRealmProgressV2.progression_ready(worker) or worker.region_id != &"sect" or worker.injury_level != 0:
+            continue
+        if site != null and worker.work_group_id != &"forge_hall":
+            continue
+        worker_picker.add_item(worker.display_name)
+        worker_picker.set_item_metadata(worker_picker.item_count-1,str(raw_id))
+    building_management_container.add_child(worker_picker)
+    if worker_picker.item_count > 0:
+        worker_picker.select(0)
+    var notice := Label.new()
+    notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    notice.text = "Chọn đệ tử. Xây điện: 8 Linh Mộc, 10 Thanh Thiết, 30 LT, 38 phút." if site == null else "Luyện Khí Điện Lv%d · %s · %d công việc."%[site.level,str(site.status),Array(site.production_state.get("jobs",[])).size()]
+    building_management_container.add_child(notice)
+    if site == null:
+        var construct := Button.new()
+        construct.text = "Xây Luyện Khí Điện"
+        construct.disabled = worker_picker.item_count == 0 or not _runtime_ui_write_ready()
+        construct.pressed.connect(Callable(self,"_r24_forge_action").bind("build",worker_picker,null,null))
+        building_management_container.add_child(construct)
+        return
+    if site.status != BuildingSystem.STATUS_ACTIVE:
+        return
+    for pending in site.production_state.get("jobs",[]):
+        var progress := Label.new()
+        progress.text = "%s · còn %d phút"%[str(pending.get("kind","")),maxi(0,int(pending.get("finish_tick",state.tick))-state.tick)]
+        building_management_container.add_child(progress)
+    var recipe_picker := OptionButton.new()
+    var gear: Dictionary = R24EarnedGear.catalogue().get("gear",{})
+    var gear_ids: Array = gear.keys()
+    gear_ids.sort()
+    for raw_id in gear_ids:
+        var row: Dictionary = gear[raw_id]
+        if int(row["level"]) > site.level:
+            continue
+        recipe_picker.add_item("R%d · %s"%[int(row["realm"]),str(row["name"])])
+        recipe_picker.set_item_metadata(recipe_picker.item_count-1,str(raw_id))
+    building_management_container.add_child(recipe_picker)
+    if recipe_picker.item_count > 0:
+        recipe_picker.select(0)
+    var item_picker := OptionButton.new()
+    for raw_id in state.sect.equipment_items:
+        var item: Dictionary = state.sect.equipment_items[raw_id]
+        if not bool(item.get("r24_earned",false)) or str(item.get("location","")) != "storage":
+            continue
+        item_picker.add_item("%s +%d"%[str(item["name"]),int(item.get("r24_enhancement",0))])
+        item_picker.set_item_metadata(item_picker.item_count-1,str(raw_id))
+    for pair in [["research","Nghiên cứu bản vẽ"],["learn","Học bản vẽ"],["craft","Rèn phẩm 1–3"],["specialized","Rèn phẩm 4–7"],["upgrade","Nâng cấp Luyện Khí Điện"]]:
+        var action := Button.new()
+        action.text = str(pair[1])
+        action.disabled = worker_picker.item_count == 0 or not _runtime_ui_write_ready() or (str(pair[0]) != "upgrade" and recipe_picker.item_count == 0) or (str(pair[0]) == "specialized" and site.level < 20)
+        action.pressed.connect(Callable(self,"_r24_forge_action").bind(str(pair[0]),worker_picker,recipe_picker,null))
+        building_management_container.add_child(action)
+    if item_picker.item_count > 0:
+        building_management_container.add_child(item_picker)
+        item_picker.select(0)
+        var enhance := Button.new()
+        enhance.text = "Cường hóa trang bị trong kho"
+        enhance.disabled = worker_picker.item_count == 0 or not _runtime_ui_write_ready()
+        enhance.pressed.connect(Callable(self,"_r24_forge_action").bind("enhance",worker_picker,recipe_picker,item_picker))
+        building_management_container.add_child(enhance)
+
+func _r24_forge_action(kind: String, worker_picker: OptionButton, recipe_picker: OptionButton, item_picker: OptionButton) -> void:
+    if not _runtime_ui_write_ready() or worker_picker.selected < 0:
+        return
+    var worker_id := StringName(str(worker_picker.get_item_metadata(worker_picker.selected)))
+    var result: Dictionary = {}
+    if kind == "build":
+        result = R24EarnedGear.start_build(state,worker_id)
+    elif kind == "upgrade":
+        result = R24EarnedGear.start_upgrade(state,worker_id)
+    elif kind == "enhance" and item_picker != null and item_picker.selected >= 0:
+        var item_id := str(item_picker.get_item_metadata(item_picker.selected))
+        var item: Dictionary = state.sect.equipment_items.get(item_id,{})
+        result = R24EarnedGear.start_order(state,worker_id,str(item.get("recipe_id","")),kind,item_id)
+    elif recipe_picker != null and recipe_picker.selected >= 0:
+        var template_id := str(recipe_picker.get_item_metadata(recipe_picker.selected))
+        result = R24EarnedGear.start_order(state,worker_id,template_id,"craft" if kind == "specialized" else kind,"","specialized" if kind == "specialized" else "basic")
+    building_management_feedback = "Đã nhận công việc · hoàn thành dự kiến phút %d."%int(result.get("finish_tick",0)) if bool(result.get("ok",false)) else "Không thể thực hiện: "+str(result.get("reason","missing_selection"))
+    if bool(result.get("ok",false)):
+        building_management_feedback += await _persist_ui_action_feedback()
+    _refresh_building_operation_content()
 
 func _recipe_material_status(recipe_id: StringName) -> String:
     var data := equipment_system.recipe(recipe_id)
@@ -12740,7 +12833,12 @@ func _build_disciple_equipment_manager(parent: ScrollContainer, disciple: Discip
 
     var item_ids: Array = state.sect.equipment_items.keys()
     item_ids.sort()
-    for raw_slot in EquipmentSystem.VALID_SLOTS:
+    var visible_slots: Array = EquipmentSystem.VALID_SLOTS.duplicate()
+    if R24EarnedGear.enabled(state):
+        for r24_slot in EquipmentSystem.R24_SLOTS:
+            if not visible_slots.has(r24_slot):
+                visible_slots.append(r24_slot)
+    for raw_slot in visible_slots:
         var slot := StringName(raw_slot)
         var slot_key := str(slot)
         var equipped := equipment_system.equipped_item(state,disciple,slot)
@@ -12945,6 +13043,11 @@ func _unequip_disciple_item_to_storage(disciple_id: StringName, slot: StringName
 func _disciple_equipment_effect_text(item: Dictionary) -> String:
     var stats: Dictionary = item.get("stats",{})
     var lines: Array[String] = []
+    if bool(item.get("r24_earned",false)):
+        for channel in ["max_hp","attack","defense"]:
+            if stats.has(channel):
+                lines.append("%s +%.2f"%[{"max_hp":"HP","attack":"ATK","defense":"DEF"}[channel],float(stats[channel])])
+        lines.append("Cường hóa +%d"%int(item.get("r24_enhancement",0)))
     var defense := float(stats.get("defense_reduction",0.0))
     if not is_zero_approx(defense):
         lines.append("Giảm sát thương %.1f%%" % (defense*100.0))
@@ -13117,4 +13220,12 @@ func _equipment_slot_name(slot: StringName) -> String:
         EquipmentSystem.SLOT_WEAPON: return "Vũ khí"
         EquipmentSystem.SLOT_ARMOR: return "Giáp"
         EquipmentSystem.SLOT_TALISMAN: return "Phụ kiện"
+        &"head": return "Mũ"
+        &"cloak": return "Phi phong"
+        &"bracers": return "Hộ uyển"
+        &"gloves": return "Thủ sáo"
+        &"belt": return "Đai lưng"
+        &"boots": return "Giày"
+        &"pendant": return "Ngọc bội"
+        &"ring": return "Nhẫn"
         _: return str(slot)

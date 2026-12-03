@@ -1,0 +1,27 @@
+extends SceneTree
+
+func _init() -> void:
+    call_deferred("_run")
+
+func _run() -> void:
+    var data := R24EarnedGear.catalogue()
+    if Dictionary(data.get("gear",{})).size() != 510 or Array(data.get("grades",[])).size() != 12 \
+            or Dictionary(data.get("enhancements",{})).size() != 3000 or Dictionary(data.get("forge_upgrades",{})).size() != 99:
+        push_error("R24 catalogue coverage mismatch")
+        quit(1)
+        return
+    var row := R24EarnedGear.definition("design.gear.r01.weapon")
+    var base := R24EarnedGear.flat_stats(row,1)
+    var improved := R24EarnedGear.flat_stats(row,12,10)
+    if not is_equal_approx(float(base["attack"]),4.6) or not is_equal_approx(float(improved["attack"]),4.6*1.495*1.2):
+        push_error("R24 grade/enhancement stats mismatch")
+        quit(1)
+        return
+    var state := P37Factory.create_state(3031101)
+    var before := state.sect.spirit_stones
+    if bool(R24EarnedGear.start_build(state,&"no_worker").get("ok",false)) or state.sect.spirit_stones != before:
+        push_error("R24 unapproved station creation")
+        quit(1)
+        return
+    print("R24 catalogue, flat scaling, closed admission PASS")
+    quit(0)

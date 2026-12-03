@@ -98,6 +98,7 @@ static func start_build(state: SimulationState, worker_id: StringName) -> Dictio
         "started_tick":state.tick,"finish_tick":state.tick+38,"r24_wage_cents":-1,"inputs":inputs}],
         "blueprints":{},"learned":{},"sequence":0}
     state.buildings[str(site.id)] = site
+    worker.current_action = &"HOLD"
     state.building_event_count += 1
     return {"ok":true,"building_id":str(site.id),"finish_tick":state.tick+38}
 
@@ -112,12 +113,20 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
             or not _available(state,worker) or worker.work_group_id != &"forge_hall" \
             or not buildings.active_worker_ids(state,site).has(worker_id):
         return {"ok":false,"reason":"no_eligible_forge_worker_or_template"}
-    if site.level < int(row["level"]):
-        return {"ok":false,"reason":"forge_level_required"}
+    var minimum_level := int(row["level"])
+    if int(row["realm"]) >= 3:
+        for material in row["bom"]:
+            if str(material).begins_with("tmb.monster.material."):
+                minimum_level = maxi(30,minimum_level)
+    if site.level < minimum_level:
+        return {"ok":false,"reason":"forge_level_required","required_level":minimum_level}
     var data := site.production_state.duplicate(true)
     var jobs: Array = data.get("jobs",[])
     if jobs.size() >= buildings.worker_slots(site):
         return {"ok":false,"reason":"forge_station_full"}
+    for pending in jobs:
+        if str(pending.get("kind","")) == "upgrade":
+            return {"ok":false,"reason":"forge_upgrade_pending"}
     var books: Dictionary = data.get("blueprints",{})
     var learned: Dictionary = data.get("learned",{})
     var personal: Dictionary = learned.get(str(worker_id),{})
@@ -186,8 +195,43 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
     data["jobs"] = jobs
     data["sequence"] = sequence
     site.production_state = data
+    worker.current_action = &"HOLD"
     state.building_event_count += 1
     return {"ok":true,"job_id":job_id,"finish_tick":jobs.back()["finish_tick"]}
+
+static func start_upgrade(state: SimulationState, worker_id: StringName) -> Dictionary:
+    if not enabled(state) or not state.disciples.has(worker_id):
+        return {"ok":false,"reason":"forge_not_enabled"}
+    var worker: DiscipleState = state.disciples[worker_id]
+    var buildings := BuildingSystem.new()
+    var site := buildings.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    var hall := buildings.primary_building(state,BuildingSystem.TYPE_MAIN_HALL)
+    if site == null or hall == null or site.status != BuildingSystem.STATUS_ACTIVE \
+            or not _available(state,worker) or worker.work_group_id != &"forge_hall" \
+            or not buildings.active_worker_ids(state,site).has(worker_id):
+        return {"ok":false,"reason":"forge_upgrade_worker_missing"}
+    var data := site.production_state.duplicate(true)
+    if not Array(data.get("jobs",[])).is_empty():
+        return {"ok":false,"reason":"forge_busy"}
+    var plan: Dictionary = catalogue().get("forge_upgrades",{}).get(str(site.level),{})
+    if plan.is_empty() or hall.level < int(plan["hall_min"]):
+        return {"ok":false,"reason":"forge_or_hall_level_gate"}
+    var fee := int(plan["fee"])
+    var inputs: Dictionary = plan["bom"].duplicate(true)
+    if EconomySystem.new().r24_available_cash(state) < fee or not WarehouseSystem.new().consume_requirements(state,inputs):
+        return {"ok":false,"reason":"forge_upgrade_unfunded"}
+    state.sect.spirit_stones -= fee
+    var sequence := int(data.get("sequence",0))+1
+    var job_id := "r24-forge:%s:%d"%[str(site.id),sequence]
+    var duration := maxi(1,int(plan["minutes"]))
+    data["jobs"] = [{"job_id":job_id,"kind":"upgrade","worker_id":str(worker_id),
+        "target":site.level+1,"started_tick":state.tick,"finish_tick":state.tick+duration,
+        "r24_wage_cents":-1,"inputs":inputs,"fee":fee}]
+    data["sequence"] = sequence
+    site.production_state = data
+    worker.current_action = &"HOLD"
+    state.building_event_count += 1
+    return {"ok":true,"job_id":job_id,"finish_tick":state.tick+duration}
 
 static func item_reserved(state: SimulationState, item_id: String) -> bool:
     for value in state.buildings.values():
@@ -207,7 +251,11 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
         var worker_id := StringName(job.get("worker_id",""))
         var worker: DiscipleState = state.disciples.get(worker_id)
         if worker == null or worker.hp <= 0.0 or worker.injury_level != 0 or worker.region_id != &"sect" \
-                or not worker.active_pve_encounter_id.is_empty() or state.tick < int(job["finish_tick"]):
+                or not worker.active_pve_encounter_id.is_empty():
+            job["finish_tick"] = int(job["finish_tick"])+1
+            remaining.append(job)
+            continue
+        if state.tick < int(job["finish_tick"]):
             remaining.append(job)
             continue
         var kind := str(job["kind"])
@@ -216,6 +264,14 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
         var job_id := str(job["job_id"])
         if kind == "build":
             site.status = BuildingSystem.STATUS_ACTIVE
+        elif kind == "upgrade":
+            if int(job.get("target",0)) != site.level+1 or site.level >= 100:
+                remaining.append(job)
+                continue
+            site.level += 1
+            if BuildingSystem.MILESTONE_LEVELS.has(site.level) and not site.unlocked_milestones.has(site.level):
+                site.unlocked_milestones.append(site.level)
+            site.metrics["upgrade_completions"] = int(site.metrics.get("upgrade_completions",0))+1
         elif row.is_empty():
             remaining.append(job)
             continue
@@ -264,6 +320,7 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
             continue
         if int(job.get("r24_wage_cents",-1)) >= 0:
             EconomySystem.new().settle_work_wage(state,worker,job_id,int(job["r24_wage_cents"]))
+        worker.current_action = &"EVALUATE"
         state.building_event_count += 1
     data["jobs"] = remaining
     site.production_state = data

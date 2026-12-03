@@ -1278,7 +1278,7 @@ func active_alchemy_job_for_worker(state: SimulationState, disciple_id: StringNa
     return {}
 
 func disciple_has_active_timed_recipe(state: SimulationState, disciple_id: StringName) -> bool:
-    return not active_alchemy_job_for_worker(state, disciple_id).is_empty() or not active_resource_timer_for_worker(state, disciple_id).is_empty()
+    return not active_alchemy_job_for_worker(state, disciple_id).is_empty() or not active_resource_timer_for_worker(state, disciple_id).is_empty() or R24EarnedGear.worker_busy(state,disciple_id)
 
 # Selection affects future jobs only; running jobs retain their frozen recipe.
 func set_alchemy_recipe(state: SimulationState, hall_id: StringName, recipe_id: StringName) -> bool:

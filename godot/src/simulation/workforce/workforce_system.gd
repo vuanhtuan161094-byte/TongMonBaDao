@@ -106,6 +106,8 @@ func set_work_policy(state: SimulationState, policy: StringName) -> bool:
     return true
 
 func assign_group(state: SimulationState, disciple_id: StringName, group_id: StringName) -> bool:
+    if R24EarnedGear.worker_busy(state,disciple_id):
+        return false
     if not state.sect.workforce_enabled or not state.disciples.has(disciple_id):
         return false
     if group_id != &"" and not state.sect.work_groups.has(str(group_id)):
@@ -159,6 +161,8 @@ func assign_group(state: SimulationState, disciple_id: StringName, group_id: Str
     return true
 
 func assign_worksite(state: SimulationState, disciple_id: StringName, building_id: StringName) -> bool:
+    if R24EarnedGear.worker_busy(state,disciple_id):
+        return false
     if state.disciples.has(disciple_id) and not (state.disciples[disciple_id] as DiscipleState).active_pve_encounter_id.is_empty():
         return false
     if not state.sect.workforce_enabled or not state.disciples.has(disciple_id):

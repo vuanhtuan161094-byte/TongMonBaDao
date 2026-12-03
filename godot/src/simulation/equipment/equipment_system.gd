@@ -86,6 +86,11 @@ func recipe(recipe_id: StringName) -> Dictionary:
     return RECIPES.get(str(recipe_id), {})
 
 func quality_name(quality_id: StringName) -> String:
+    if str(quality_id).begins_with("r24_grade_"):
+        var grade := int(str(quality_id).trim_prefix("r24_grade_"))
+        var grades: Array = R24EarnedGear.catalogue().get("grades",[])
+        if grade >= 1 and grade <= grades.size():
+            return str(grades[grade-1]["name"])
     return str(QUALITY_DEFINITIONS.get(str(quality_id), QUALITY_DEFINITIONS["pham"]).get("name", quality_id))
 
 func set_policy(state: SimulationState, policy: StringName) -> bool:
