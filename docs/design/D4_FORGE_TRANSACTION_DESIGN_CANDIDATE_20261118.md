@@ -111,3 +111,26 @@
 **Cấm kết luận đã làm xong:** Chỉ có hợp đồng quy trình và một số tỷ lệ ứng viên; không có game code, không có thử nghiệm Godot, chưa duyệt các con số mới.
 
 Nguồn đã duyệt: \`docs/WEAPON_EQUIPMENT_V2_SPEC.md\`, \`docs/EQUIPMENT_SETS_V2_SPEC.md\`, \`docs/EQUIPMENT_FORGING_UPGRADE_V2_ROADMAP.md\`.
+
+## 12. D16.4 — Current forge/knowledge source crosswalk (2026-12-03)
+
+Read-only source audit HEAD 529afd65b447b05267b6769c5f76613db7c2b8c4, EquipmentSystem and V63 archive. D12 206–225 and D01–D11 supersede conflicting candidate wording above. No new game code or data activation.
+
+### Preserve five existing legacy recipe identities
+| Existing recipe ID | Existing BOM | Current slot | D16 treatment |
+|---|---|---|---|
+| thanh_thiet_kiem | thanh_thiet x3 + linh_moc x1 | weapon | First V2 forge sample; Mine Lv1 and Forest Lv1, no Boss prerequisite |
+| huyen_thiet_quyen_sao | thanh_thiet x3 + tinh_lang_bi x1 | weapon | Name/BOM mismatch (Huyen Thiet name, Thanh Thiet input); retain legacy identity and audit V2 semantic mapping; no silent price/input swap |
+| linh_moc_phap_truong | linh_moc x3 + yeu_dan x1 | weapon | Forest and real wolf drops; optional source eligibility |
+| tinh_lang_giap | tinh_lang_bi x3 + thanh_thiet x1 | armor | Wolf drops and mine; no fake automatic reward |
+| hoa_van_ngoc | yeu_dan x2 + linh_moc x1 | talisman | Separate Phù candidate; not a new ordinary ring/pendant by filename |
+
+Current EquipmentSystem valid slots are weapon/armor/talisman, current stats include legacy combat_power/basic_ratio and existing shop/list-for-sale behavior. Not evidence of implemented ten ordinary positions, twelve-grade affixes, modern ownership or timed V2 forge. Do not use legacy combat_power for V2 item utility, or re-map Hỏa Vân Ngọc without content decision. Preserve all old saved instances and original recipe IDs; actual stable V2 template/recipe/legacy mapping is OPEN.
+
+### D12-aligned first transaction (contract, numeric output table OPEN)
+For Thanh Thiết Kiếm baseline sample reuse registered 3 Thanh Thiết +1 Linh Mộc as SOURCE-BACKED LEGACY BOM reference. Both resources have real worksite source; no rare material or paid market required. Do not activate as new V2 recipe until output template, base stats, grade range, learned blueprint, facility and real duration are authored. Show item identity/slot/tier, authorized quality range and BOM; no invented success chance. Reserve actual inputs and one qualified worker/workstation; travel/receive; stage consumption at authored step; resolve once after real processing; create one unique Sect-owned item at output location; deliver to Warehouse and assign according to locks. Cancellation releases only unconsumed reservations, preserves authorized work/residue, no repeated free roll. Persist receipt/seed independent of viewing/assignment. Ordinary stable forge floor may be designed by template; D12 does not lock all premium grades as deterministic. No permanent buff through grade label alone.
+
+Nine-operation closure: craft, enhance (no target destruction), line-value refine/identity reroll (keep lock legality, no free reset), grade promotion (may fail per D12), realm promotion (explicit tier material, unchanged grade unless separately authored), partial transfer/salvage (remove corresponding source investment, no duplication), Chân Văn (one empty capacity at Chí Tôn, separate real acquisition and proc consumer), source/market (protected stock and no boss-only basic progression), holistic allocation (set 2/3/4, one real assignment). Preserve prior detailed roadmap; +10/+2%, odds, salvage50% and deterministic promotion in candidate sections remain not approved. No automatic grade-up or new gear-related general combat stats. Special Phù/Pháp Bảo own eligibility, charges, expiry and actual trigger semantics.
+
+### D10 archive
+V63 archive JSON has 159 codices, 154 warehouse item records and 0 drop_profiles on audited HEAD. ResourceRegistry imports qualifying codex manual/fragment records at market_value=0; registration is not an acquisition route. Keep archive identity, learned knowledge, personal mastery, active 1+2 technique effects and skill prerequisites separate. No synthetic drop table, automatic activation, or trade price. First craft blueprint must have actual approved unlock; learning consumes only authorized time/cost, not one copy per output. D10 six grades and cross-school permissions remain distinct from 12 gear grades and V6.3 skill generation. Crosswalk all source identities and actual consumer before release. D16.4 legacy source and transaction reconciliation recorded, numerical gear base/affix/odds/enhance costs and individual knowledge sources remain OPEN.
