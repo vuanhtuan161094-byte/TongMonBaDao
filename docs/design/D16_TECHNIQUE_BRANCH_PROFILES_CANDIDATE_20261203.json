@@ -1,0 +1,1272 @@
+{
+  "status": "DESIGN_CANDIDATE_NOT_RUNTIME",
+  "source_head": "2fafb6441df63638190080b4519f818144b47ae6",
+  "legacy_source": "godot/src/simulation/technique/technique_system.gd",
+  "notes": [
+    "Six actual legacy techniques only in inspected TechniqueSystem source. 36 profiles are proposed branch-linked designs, NOT 36 existing Công Pháp or a complete six-grade catalogue. No fake source identifiers. Mastery progression uses existing learning authority; no grant on selecting a profile. Numerical profile values are candidate ceiling; cannot combine legacy and new profile for same source. No universal multiplier from mastery or grade; profile curves explicitly authored for this candidate group and can be differentiated after evidence. Use 1 main + 2 auxiliary; active only, strongest unique group. Candidate max combined per ordinary channel is not to replace Combat V2 caps. Root scaling only explicitly allowed skill fields, not all technique stats. Existing XP source budget fixed; no additional natural EXP or breakthrough chance. No change to EXP requirements, fixed pills or source rates. Cross-school learning does not bypass class or weapon restrictions."
+  ],
+  "legacy": [
+    {
+      "id": "duong_khi_quyet",
+      "name": "Dưỡng Khí Quyết",
+      "source": {
+        "rarity": "common",
+        "path": "spell",
+        "element": "wood",
+        "role": "growth",
+        "contribution": 40,
+        "stones": 15,
+        "cultivation_per_level": 0.05,
+        "combat_per_level": 0,
+        "defense_per_level": 0,
+        "breakthrough_per_level": 0.008,
+        "failure_reduction_per_level": 0.02
+      },
+      "migration": "preserve learned identity; do not add legacy per-level bonus to candidate active modifiers; verify legacy units and breakthrough/failure consumers before V2 mapping"
+    },
+    {
+      "id": "huyen_giap_cong",
+      "name": "Huyền Giáp Công",
+      "source": {
+        "rarity": "mysterious",
+        "path": "body",
+        "element": "earth",
+        "role": "defense",
+        "contribution": 75,
+        "stones": 30,
+        "cultivation_per_level": 0.01,
+        "combat_per_level": 0.6,
+        "defense_per_level": 0.035,
+        "breakthrough_per_level": 0.004,
+        "failure_reduction_per_level": 0.02
+      },
+      "migration": "preserve learned identity; do not add legacy per-level bonus to candidate active modifiers; verify legacy units and breakthrough/failure consumers before V2 mapping"
+    },
+    {
+      "id": "liet_chien_quyet",
+      "name": "Liệt Chiến Quyết",
+      "source": {
+        "rarity": "mysterious",
+        "path": "body",
+        "element": "fire",
+        "role": "offense",
+        "contribution": 80,
+        "stones": 32,
+        "cultivation_per_level": 0,
+        "combat_per_level": 2,
+        "defense_per_level": 0,
+        "breakthrough_per_level": 0,
+        "failure_reduction_per_level": 0
+      },
+      "migration": "preserve learned identity; do not add legacy per-level bonus to candidate active modifiers; verify legacy units and breakthrough/failure consumers before V2 mapping"
+    },
+    {
+      "id": "thanh_phong_kiem_quyet",
+      "name": "Thanh Phong Kiếm Quyết",
+      "source": {
+        "rarity": "earth",
+        "path": "sword",
+        "element": "metal",
+        "role": "offense",
+        "contribution": 145,
+        "stones": 55,
+        "cultivation_per_level": 0.015,
+        "combat_per_level": 3,
+        "defense_per_level": 0,
+        "breakthrough_per_level": 0.004,
+        "failure_reduction_per_level": 0
+      },
+      "migration": "preserve learned identity; do not add legacy per-level bonus to candidate active modifiers; verify legacy units and breakthrough/failure consumers before V2 mapping"
+    },
+    {
+      "id": "xich_viem_chan_quyet",
+      "name": "Xích Viêm Chân Quyết",
+      "source": {
+        "rarity": "earth",
+        "path": "spell",
+        "element": "fire",
+        "role": "offense",
+        "contribution": 150,
+        "stones": 58,
+        "cultivation_per_level": 0.02,
+        "combat_per_level": 2.6,
+        "defense_per_level": 0,
+        "breakthrough_per_level": 0.006,
+        "failure_reduction_per_level": 0
+      },
+      "migration": "preserve learned identity; do not add legacy per-level bonus to candidate active modifiers; verify legacy units and breakthrough/failure consumers before V2 mapping"
+    },
+    {
+      "id": "han_nguyet_tam_phap",
+      "name": "Hàn Nguyệt Tâm Pháp",
+      "source": {
+        "rarity": "heaven",
+        "path": "spell",
+        "element": "water",
+        "role": "stability",
+        "contribution": 280,
+        "stones": 95,
+        "cultivation_per_level": 0.025,
+        "combat_per_level": 1,
+        "defense_per_level": 0.015,
+        "breakthrough_per_level": 0.018,
+        "failure_reduction_per_level": 0.06
+      },
+      "migration": "preserve learned identity; do not add legacy per-level bonus to candidate active modifiers; verify legacy units and breakthrough/failure consumers before V2 mapping"
+    }
+  ],
+  "profiles": [
+    {
+      "path_ref": "tmb.path.bow.liep_anh",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "direct_damage",
+      "mastery_values": [
+        0.015,
+        0.027,
+        0.039,
+        0.051,
+        0.06
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "single-target ranged skill hit",
+      "main_value_at_max": 0.06,
+      "aux_value_at_max": 0.03,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.bow.linh_tien",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "heal_factor",
+      "mastery_values": [
+        0.02,
+        0.036,
+        0.052,
+        0.068,
+        0.08
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "effective skill healing",
+      "main_value_at_max": 0.08,
+      "aux_value_at_max": 0.04,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.bow.thien_vu",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "direct_damage",
+      "mastery_values": [
+        0.01,
+        0.018,
+        0.026,
+        0.034,
+        0.04
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "eligible multi-target ranged skill",
+      "main_value_at_max": 0.04,
+      "aux_value_at_max": 0.02,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.fist.ba_quyen",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "defense_penetration",
+      "mastery_values": [
+        0.0125,
+        0.0225,
+        0.0325,
+        0.0425,
+        0.05
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "owned melee direct damage",
+      "main_value_at_max": 0.05,
+      "aux_value_at_max": 0.025,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.fist.kim_cang",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "damage_reduction",
+      "mastery_values": [
+        0.00875,
+        0.01575,
+        0.02275,
+        0.02975,
+        0.035
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "valid incoming damage while active",
+      "main_value_at_max": 0.035,
+      "aux_value_at_max": 0.0175,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.fist.huyet_quyen",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "lifesteal",
+      "mastery_values": [
+        0.00625,
+        0.01125,
+        0.01625,
+        0.02125,
+        0.025
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "eligible direct HP damage only",
+      "main_value_at_max": 0.025,
+      "aux_value_at_max": 0.0125,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.poison.doc_cham",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "poison_factor",
+      "mastery_values": [
+        0.015,
+        0.027,
+        0.039,
+        0.051,
+        0.06
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "owned poison tick, shared cap preserved",
+      "main_value_at_max": 0.06,
+      "aux_value_at_max": 0.03,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.poison.co_doc",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "effect_hit",
+      "mastery_values": [
+        0.01,
+        0.018,
+        0.026,
+        0.034,
+        0.04
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "authored resistible mark application",
+      "main_value_at_max": 0.04,
+      "aux_value_at_max": 0.02,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.poison.duoc_doc",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "heal_factor",
+      "mastery_values": [
+        0.0175,
+        0.0315,
+        0.0455,
+        0.0595,
+        0.07
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "effective healing, PVB1 budget retained",
+      "main_value_at_max": 0.07,
+      "aux_value_at_max": 0.035,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.sword.ngu_kiem",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "direct_damage",
+      "mastery_values": [
+        0.0125,
+        0.0225,
+        0.0325,
+        0.0425,
+        0.05
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "owned ranged sword packet",
+      "main_value_at_max": 0.05,
+      "aux_value_at_max": 0.025,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.sword.sat_kiem",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "crit_chance",
+      "mastery_values": [
+        0.00875,
+        0.01575,
+        0.02275,
+        0.02975,
+        0.035
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "eligible owned direct sword attack",
+      "main_value_at_max": 0.035,
+      "aux_value_at_max": 0.0175,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.sword.ho_kiem",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "damage_reduction",
+      "mastery_values": [
+        0.00875,
+        0.01575,
+        0.02275,
+        0.02975,
+        0.035
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "active guard, only valid incoming damage",
+      "main_value_at_max": 0.035,
+      "aux_value_at_max": 0.0175,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.blade.cuong_dao",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "direct_damage",
+      "mastery_values": [
+        0.015,
+        0.027,
+        0.039,
+        0.051,
+        0.06
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "owned heavy strike",
+      "main_value_at_max": 0.06,
+      "aux_value_at_max": 0.03,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.blade.tram_phach_dao",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "crit_chance",
+      "mastery_values": [
+        0.00875,
+        0.01575,
+        0.02275,
+        0.02975,
+        0.035
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "eligible direct strike",
+      "main_value_at_max": 0.035,
+      "aux_value_at_max": 0.0175,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.blade.tran_dao",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "damage_reduction",
+      "mastery_values": [
+        0.00875,
+        0.01575,
+        0.02275,
+        0.02975,
+        0.035
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "valid incoming damage during guard",
+      "main_value_at_max": 0.035,
+      "aux_value_at_max": 0.0175,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.dual_blade.anh_nhan",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "move_speed",
+      "mastery_values": [
+        0.015,
+        0.027,
+        0.039,
+        0.051,
+        0.06
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "combat movement only, not attack speed",
+      "main_value_at_max": 0.06,
+      "aux_value_at_max": 0.03,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.dual_blade.lien_hoan",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "attack_speed",
+      "mastery_values": [
+        0.0125,
+        0.0225,
+        0.0325,
+        0.0425,
+        0.05
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "ordinary attack frequency only",
+      "main_value_at_max": 0.05,
+      "aux_value_at_max": 0.025,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.dual_blade.huyet_nguyet",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "lifesteal",
+      "mastery_values": [
+        0.00625,
+        0.01125,
+        0.01625,
+        0.02125,
+        0.025
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "valid direct HP damage, not health cost",
+      "main_value_at_max": 0.025,
+      "aux_value_at_max": 0.0125,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.spear.pha_tran_thuong",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "defense_penetration",
+      "mastery_values": [
+        0.0125,
+        0.0225,
+        0.0325,
+        0.0425,
+        0.05
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "owned line direct skill",
+      "main_value_at_max": 0.05,
+      "aux_value_at_max": 0.025,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.spear.long_thuong",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "direct_damage",
+      "mastery_values": [
+        0.0125,
+        0.0225,
+        0.0325,
+        0.0425,
+        0.05
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "owned spear direct packet",
+      "main_value_at_max": 0.05,
+      "aux_value_at_max": 0.025,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.spear.ho_quan_thuong",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "damage_reduction",
+      "mastery_values": [
+        0.00875,
+        0.01575,
+        0.02275,
+        0.02975,
+        0.035
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "valid personal incoming damage, not party-wide",
+      "main_value_at_max": 0.035,
+      "aux_value_at_max": 0.0175,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.palm.liet_duong_chuong",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "direct_damage",
+      "mastery_values": [
+        0.0125,
+        0.0225,
+        0.0325,
+        0.0425,
+        0.05
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "eligible fire palm damage",
+      "main_value_at_max": 0.05,
+      "aux_value_at_max": 0.025,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.palm.han_ngoc_chuong",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "effect_hit",
+      "mastery_values": [
+        0.01,
+        0.018,
+        0.026,
+        0.034,
+        0.04
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "authored status resistance check only",
+      "main_value_at_max": 0.04,
+      "aux_value_at_max": 0.02,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.palm.hoi_phong_chuong",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "heal_factor",
+      "mastery_values": [
+        0.02,
+        0.036,
+        0.052,
+        0.068,
+        0.08
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "effective healing only",
+      "main_value_at_max": 0.08,
+      "aux_value_at_max": 0.04,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.formation.tu_linh_tran",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "cooldown_recovery",
+      "mastery_values": [
+        0.01,
+        0.018,
+        0.026,
+        0.034,
+        0.04
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "ordinary owned formation cooldown; no zone reset",
+      "main_value_at_max": 0.04,
+      "aux_value_at_max": 0.02,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.formation.phong_toa_tran",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "effect_hit",
+      "mastery_values": [
+        0.01,
+        0.018,
+        0.026,
+        0.034,
+        0.04
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "authored resistible zone effect only",
+      "main_value_at_max": 0.04,
+      "aux_value_at_max": 0.02,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.formation.sat_phat_tran",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "direct_damage",
+      "mastery_values": [
+        0.01,
+        0.018,
+        0.026,
+        0.034,
+        0.04
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "eligible direct formation packet, not free extra tick",
+      "main_value_at_max": 0.04,
+      "aux_value_at_max": 0.02,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.summon.kiem_linh",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "summon_damage_factor",
+      "mastery_values": [
+        0.0125,
+        0.0225,
+        0.0325,
+        0.0425,
+        0.05
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "owned summon snapshot, owner skill only",
+      "main_value_at_max": 0.05,
+      "aux_value_at_max": 0.025,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.summon.linh_thu",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "summon_hp_factor",
+      "mastery_values": [
+        0.015,
+        0.027,
+        0.039,
+        0.051,
+        0.06
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "owned summon HP snapshot; no extra actors",
+      "main_value_at_max": 0.06,
+      "aux_value_at_max": 0.03,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.summon.khoi_loi_ho_phap",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "summon_damage_reduction",
+      "mastery_values": [
+        0.0075,
+        0.0135,
+        0.0195,
+        0.0255,
+        0.03
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "owned summon incoming damage only",
+      "main_value_at_max": 0.03,
+      "aux_value_at_max": 0.015,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.curse.tran_hon_chu",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "effect_hit",
+      "mastery_values": [
+        0.01,
+        0.018,
+        0.026,
+        0.034,
+        0.04
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "authored resistible curse check",
+      "main_value_at_max": 0.04,
+      "aux_value_at_max": 0.02,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.curse.phe_linh_chu",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "direct_damage",
+      "mastery_values": [
+        0.0125,
+        0.0225,
+        0.0325,
+        0.0425,
+        0.05
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "owned curse damage; no mana drain invention",
+      "main_value_at_max": 0.05,
+      "aux_value_at_max": 0.025,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.curse.ho_menh_chu",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "heal_factor",
+      "mastery_values": [
+        0.0175,
+        0.0315,
+        0.0455,
+        0.0595,
+        0.07
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "effective healing",
+      "main_value_at_max": 0.07,
+      "aux_value_at_max": 0.035,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.talisman.loi_phu",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "direct_damage",
+      "mastery_values": [
+        0.0125,
+        0.0225,
+        0.0325,
+        0.0425,
+        0.05
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "owned lightning skill, not consumable item",
+      "main_value_at_max": 0.05,
+      "aux_value_at_max": 0.025,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.talisman.hoa_phu",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "direct_damage",
+      "mastery_values": [
+        0.0125,
+        0.0225,
+        0.0325,
+        0.0425,
+        0.05
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "owned fire skill, not consumable item",
+      "main_value_at_max": 0.05,
+      "aux_value_at_max": 0.025,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    },
+    {
+      "path_ref": "tmb.path.talisman.phong_an_phu",
+      "profile_type": "PROPOSED_TECHNIQUE_PROFILE_NOT_REGISTERED_ID",
+      "channel": "effect_hit",
+      "mastery_values": [
+        0.01,
+        0.018,
+        0.026,
+        0.034,
+        0.04
+      ],
+      "milestones": [
+        "Sơ Học",
+        "Nhập Môn",
+        "Tiểu Thành",
+        "Đại Thành",
+        "Viên Mãn"
+      ],
+      "condition": "authored resistible sealing effect only",
+      "main_value_at_max": 0.04,
+      "aux_value_at_max": 0.02,
+      "auxiliary_rule": "candidate half authored magnitude; same path and same effect group strongest only; no auto skill grants",
+      "source_candidate": "authorized school-specific mentor and real Diễn Võ contribution; no mandatory Boss or invented manual ID",
+      "learning_candidate": {
+        "contribution": 80,
+        "spirit_stones": 32,
+        "active_minutes": 48
+      },
+      "grade": "Huyền profile reference only; grade is not universal scaler",
+      "progression_effect": 0,
+      "successor": "not an authored technique identity yet; no new ID or automatic generation"
+    }
+  ]
+}
