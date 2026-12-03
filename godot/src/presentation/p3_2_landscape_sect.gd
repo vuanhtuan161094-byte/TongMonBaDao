@@ -6750,6 +6750,67 @@ func _build_r24_forge_controls() -> void:
             building_management_container.add_child(inscribe)
 
     _build_r24_artifact_controls(site,worker_picker)
+    _build_r24_talisman_controls(site,worker_picker)
+
+
+func _build_r24_talisman_controls(site: BuildingState, worker_picker: OptionButton) -> void:
+    _add_management_section_label("CHẾ PHÙ · HỘ THÂN")
+    var catalogue := R24EarnedGear.talisman_catalogue()
+    var recipes := OptionButton.new()
+    for id in catalogue:
+        var row: Dictionary = catalogue[id]
+        if site.level < int(row["facility"]):
+            continue
+        recipes.add_item("R%d · %s"%[int(row["realm"]),str(row["name"])])
+        recipes.set_item_metadata(recipes.item_count-1,str(id))
+    building_management_container.add_child(recipes)
+    for pair in [["talisman_research","Nghiên cứu bản vẽ Phù"],["talisman_learn","Học Chế Phù"],["talisman_craft","Chế tạo Hộ Thân Phù"]]:
+        var button := Button.new()
+        button.text = str(pair[1])
+        button.disabled = recipes.item_count == 0 or worker_picker.item_count == 0 or not _runtime_ui_write_ready()
+        button.pressed.connect(Callable(self,"_r24_talisman_action").bind(str(pair[0]),worker_picker,recipes,false))
+        building_management_container.add_child(button)
+    var items := OptionButton.new()
+    var stored: Dictionary = site.production_state.get("talismans",{})
+    for id in stored:
+        var item: Dictionary = stored[id]
+        if not R24EarnedGear.talisman_valid(item):
+            continue
+        var row: Dictionary = catalogue[str(item["variant"])]
+        var owner := str(item["owner_id"])
+        items.add_item("R%d · %s · %d lượt · %s"%[int(row["realm"]),str(row["name"]),int(item["charges"]),"Kho" if owner.is_empty() else owner])
+        items.set_item_metadata(items.item_count-1,str(id))
+    if items.item_count == 0:
+        return
+    building_management_container.add_child(items)
+    var owners := OptionButton.new()
+    for id in state.disciples:
+        var disciple: DiscipleState = state.disciples[id]
+        if DiscipleRealmProgressV2.progression_ready(disciple) and disciple.region_id == &"sect" and disciple.injury_level == 0:
+            owners.add_item(disciple.display_name)
+            owners.set_item_metadata(owners.item_count-1,str(id))
+    building_management_container.add_child(owners)
+    var attune := Button.new()
+    attune.text = "Nhận / chuyển chủ Phù"
+    attune.disabled = owners.item_count == 0 or not _runtime_ui_write_ready()
+    attune.pressed.connect(Callable(self,"_r24_talisman_action").bind("talisman_attune",owners,items,true))
+    building_management_container.add_child(attune)
+
+func _r24_talisman_action(kind: String, worker_picker: OptionButton, picker: OptionButton, item_mode: bool) -> void:
+    if not _runtime_ui_write_ready() or worker_picker.selected < 0 or picker.selected < 0:
+        return
+    var worker_id := StringName(str(worker_picker.get_item_metadata(worker_picker.selected)))
+    var selected := str(picker.get_item_metadata(picker.selected))
+    var site := BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    if site == null:
+        return
+    var item_id := selected if item_mode else ""
+    var variant_id := str(site.production_state.get("talismans",{}).get(selected,{}).get("variant","")) if item_mode else selected
+    var result := R24EarnedGear.start_talisman_order(state,worker_id,kind,variant_id,item_id)
+    building_management_feedback = "Đã nhận công việc · hoàn thành dự kiến phút %d."%int(result.get("finish_tick",0)) if bool(result.get("ok",false)) else "Không thể thực hiện: "+str(result.get("reason",""))
+    if bool(result.get("ok",false)):
+        building_management_feedback += await _persist_ui_action_feedback()
+    _refresh_building_operation_content()
 
 func _build_r24_artifact_controls(site: BuildingState, worker_picker: OptionButton) -> void:
     _add_management_section_label("PHÁP BẢO · NGHIÊN CỨU VÀ NHẬN CHỦ")

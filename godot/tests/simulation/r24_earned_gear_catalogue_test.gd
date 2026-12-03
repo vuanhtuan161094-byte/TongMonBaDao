@@ -131,6 +131,32 @@ func _run() -> void:
         push_error("R24 artifact refinement magnitude mismatch")
         quit(1)
         return
+
+    if R24EarnedGear.talisman_catalogue().size() != 30:
+        push_error("R24 live talisman catalogue must contain only the implemented ward family")
+        quit(1)
+        return
+    var ward_row: Dictionary = R24EarnedGear.talisman_catalogue().get("design.phu.02.r01",{})
+    if int(ward_row.get("charges",0)) != 1 or int(ward_row.get("fee_lt",0)) != 3:
+        push_error("R24 ward authored charge or cost mismatch")
+        quit(1)
+        return
+    var ward_source := {"channel":"talisman","group":"design.phu.02","item_id":"test-ward","variant":"design.phu.02.r01"}
+    var ward_owner := {"side":"disciple","hp":41.0,"max_hp":100.0,"r24_context_effects":[ward_source]}
+    if not R24EarnedGear.ready_talisman_ward(ward_owner,10.0).is_empty():
+        push_error("R24 ward triggered above HP gate")
+        quit(1)
+        return
+    ward_owner["hp"] = 40.0
+    if not R24EarnedGear.ready_talisman_ward(ward_owner,0.0).is_empty() or R24EarnedGear.ready_talisman_ward(ward_owner,10.0).is_empty():
+        push_error("R24 ward trigger boundary or zero damage mismatch")
+        quit(1)
+        return
+    R24EarnedGear.commit_talisman_ward(ward_owner,ward_source)
+    if not R24EarnedGear.ready_talisman_ward(ward_owner,10.0).is_empty():
+        push_error("R24 ward repeated after one-use consumption")
+        quit(1)
+        return
     var row := R24EarnedGear.definition("design.gear.r01.weapon")
     var base := R24EarnedGear.flat_stats(row,1)
     var improved := R24EarnedGear.flat_stats(row,12,10)

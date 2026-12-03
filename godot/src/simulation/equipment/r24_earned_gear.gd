@@ -267,6 +267,263 @@ static func complete_artifact_order(state: SimulationState, data: Dictionary, jo
     data["artifacts"] = items
     return true
 
+
+# R3.10: paid talisman profession on the existing forge scheduler. Only
+# families with an authoritative event consumer may enter the live catalogue.
+static var _talisman_catalog: Dictionary = {}
+
+static func talisman_catalogue() -> Dictionary:
+    if _talisman_catalog.is_empty():
+        var parsed = JSON.parse_string(FileAccess.get_file_as_string("res://data/equipment/r24_talismans.json"))
+        if parsed is Dictionary:
+            for id in parsed:
+                if bool(parsed[id].get("enabled",false)):
+                    _talisman_catalog[id] = parsed[id]
+    return _talisman_catalog
+
+static func talisman_valid(item: Dictionary) -> bool:
+    var row: Dictionary = talisman_catalogue().get(str(item.get("variant","")),{})
+    return not row.is_empty() and not str(item.get("craft_job","")).is_empty() \
+        and not str(item.get("id","")).is_empty() and int(item.get("charges",0)) == 1 \
+        and int(item.get("slot",-2)) in [-1,0,1,2] \
+        and (str(item.get("owner_id","")).is_empty() == (int(item.get("slot",-2)) == -1))
+
+static func _talisman_owner_slot(data: Dictionary, owner: String, group: String, exclude: String) -> int:
+    var occupied: Array = []
+    for id in data.get("talismans",{}):
+        if str(id) == exclude:
+            continue
+        var item: Dictionary = data["talismans"][id]
+        if str(item.get("owner_id","")) != owner:
+            continue
+        if str(talisman_catalogue().get(str(item.get("variant","")),{}).get("group","")) == group:
+            return -1
+        occupied.append(int(item.get("slot",-1)))
+    for job in data.get("jobs",[]):
+        if str(job.get("kind","")) != "talisman_attune" or str(job.get("worker_id","")) != owner:
+            continue
+        if str(talisman_catalogue().get(str(job.get("template_id","")),{}).get("group","")) == group:
+            return -1
+        occupied.append(int(job.get("target",-1)))
+    for slot in [0,1,2]:
+        if not occupied.has(slot):
+            return slot
+    return -1
+
+static func start_talisman_order(state: SimulationState, worker_id: StringName, kind: String, variant_id: String, item_id: String = "") -> Dictionary:
+    if not enabled(state) or not state.disciples.has(worker_id):
+        return {"ok":false,"reason":"talisman_disabled"}
+    var worker: DiscipleState = state.disciples[worker_id]
+    var buildings := BuildingSystem.new()
+    var site := buildings.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    var row: Dictionary = talisman_catalogue().get(variant_id,{})
+    if site == null or site.status != BuildingSystem.STATUS_ACTIVE or row.is_empty() or site.level < int(row["facility"]) or not _available(state,worker):
+        return {"ok":false,"reason":"talisman_workshop_or_worker_gate"}
+    if kind != "talisman_attune" and (worker.work_group_id != &"forge_hall" or not buildings.active_worker_ids(state,site).has(worker_id)):
+        return {"ok":false,"reason":"talisman_workshop_worker_required"}
+    if int(worker.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]):
+        return {"ok":false,"reason":"talisman_cultivation_gate"}
+    var data := site.production_state.duplicate(true)
+    var jobs: Array = data.get("jobs",[])
+    if jobs.size() >= buildings.worker_slots(site):
+        return {"ok":false,"reason":"forge_station_full"}
+    for job in jobs:
+        if str(job.get("kind","")) == "upgrade" or (kind == "talisman_research" and str(job.get("kind","")) == kind and str(job.get("template_id","")) == variant_id):
+            return {"ok":false,"reason":"talisman_order_conflict"}
+    var books: Dictionary = data.get("talisman_blueprints",{})
+    var personal: Dictionary = data.get("talisman_learned",{}).get(str(worker_id),{})
+    var item: Dictionary = data.get("talismans",{}).get(item_id,{})
+    var inputs: Dictionary = {}
+    var fee := 0
+    var minutes := 0
+    var target := -1
+    var xp := 0.0
+    match kind:
+        "talisman_research":
+            if books.has(variant_id):
+                return {"ok":false,"reason":"talisman_blueprint_known"}
+            inputs = row["research_inputs"].duplicate(true)
+            fee = int(row["research_fee"])
+            minutes = int(row["research_minutes"])
+        "talisman_learn":
+            if not books.has(variant_id) or personal.has(variant_id):
+                return {"ok":false,"reason":"talisman_learning_gate"}
+            minutes = int(row["learn_minutes"])
+        "talisman_craft":
+            if not books.has(variant_id) or not personal.has(variant_id):
+                return {"ok":false,"reason":"talisman_recipe_not_learned"}
+            inputs = row["inputs"].duplicate(true)
+            fee = int(row["fee_lt"])
+            var workforce := WorkforceSystem.new()
+            var level := workforce.profession_level_for_state(state,worker,WorkforceSystem.PROF_TALISMAN)
+            var speed := ProfessionModifierSystem.new().total_work_speed_factor(state,worker,level)
+            minutes = maxi(1,ceili(float(row["minutes"])/speed))
+            xp = workforce.expected_profession_xp_gain(state,worker,WorkforceSystem.PROF_TALISMAN)
+        "talisman_attune":
+            if not talisman_valid(item) or str(item["variant"]) != variant_id or item_reserved(state,item_id):
+                return {"ok":false,"reason":"talisman_item_unavailable"}
+            var previous := StringName(str(item.get("owner_id","")))
+            if previous == worker_id:
+                return {"ok":false,"reason":"talisman_already_owned"}
+            if previous != &"" and state.disciples.has(previous):
+                var previous_owner: DiscipleState = state.disciples[previous]
+                if previous_owner.region_id != &"sect" or not previous_owner.active_pve_encounter_id.is_empty():
+                    return {"ok":false,"reason":"talisman_owner_in_field"}
+            target = _talisman_owner_slot(data,str(worker_id),str(row["group"]),item_id)
+            if target < 0:
+                return {"ok":false,"reason":"talisman_slots_full_or_duplicate"}
+            minutes = int(row["attune_minutes"])
+        _:
+            return {"ok":false,"reason":"unknown_talisman_order"}
+    if minutes <= 0 or EconomySystem.new().r24_available_cash(state) < fee or not WarehouseSystem.new().consume_requirements(state,inputs):
+        return {"ok":false,"reason":"talisman_unfunded"}
+    state.sect.spirit_stones -= fee
+    var sequence := int(data.get("sequence",0))+1
+    var job_id := "r24-forge:%s:%d"%[str(site.id),sequence]
+    jobs.append({"job_id":job_id,"worker_id":str(worker_id),"kind":kind,"template_id":variant_id,"item_id":item_id,"target":target,"inputs":inputs,"fee":fee,"started_tick":state.tick,"finish_tick":state.tick+minutes,"r24_wage_cents":-1,"profession_xp_gain":xp})
+    data["jobs"] = jobs
+    data["sequence"] = sequence
+    site.production_state = data
+    worker.current_action = &"HOLD"
+    state.building_event_count += 1
+    return {"ok":true,"job_id":job_id,"finish_tick":state.tick+minutes}
+
+static func complete_talisman_order(state: SimulationState, data: Dictionary, job: Dictionary, worker: DiscipleState) -> bool:
+    var id := str(job.get("template_id",""))
+    var row: Dictionary = talisman_catalogue().get(id,{})
+    if row.is_empty():
+        return false
+    var kind := str(job["kind"])
+    var job_id := str(job["job_id"])
+    var owner := str(worker.id)
+    var books: Dictionary = data.get("talisman_blueprints",{})
+    var learned: Dictionary = data.get("talisman_learned",{})
+    var personal: Dictionary = learned.get(owner,{})
+    var items: Dictionary = data.get("talismans",{})
+    var item_id := str(job.get("item_id",""))
+    var item: Dictionary = items.get(item_id,{})
+    match kind:
+        "talisman_research":
+            if books.has(id):
+                return false
+            books[id] = job_id
+        "talisman_learn":
+            if not books.has(id) or personal.has(id):
+                return false
+            personal[id] = job_id
+            learned[owner] = personal
+        "talisman_craft":
+            if not books.has(id) or not personal.has(id):
+                return false
+            var crafted_id := "r24_talisman:"+job_id
+            if items.has(crafted_id):
+                return false
+            items[crafted_id] = {"id":crafted_id,"variant":id,"craft_job":job_id,"charges":1,"owner_id":"","slot":-1}
+            var xp_key := str(WorkforceSystem.PROF_TALISMAN)
+            worker.profession_xp[xp_key] = WorkforceSystem.new().profession_xp(worker,WorkforceSystem.PROF_TALISMAN)+maxf(0.0,float(job.get("profession_xp_gain",0.0)))
+        "talisman_attune":
+            if not talisman_valid(item) or str(item["variant"]) != id or int(job["target"]) not in [0,1,2] or int(worker.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]):
+                return false
+            var previous := StringName(str(item.get("owner_id","")))
+            if previous != &"" and state.disciples.has(previous):
+                var previous_owner: DiscipleState = state.disciples[previous]
+                if previous_owner.region_id != &"sect" or not previous_owner.active_pve_encounter_id.is_empty():
+                    return false
+            for other_id in items:
+                var other: Dictionary = items[other_id]
+                if str(other_id) != item_id and str(other.get("owner_id","")) == owner and (int(other.get("slot",-1)) == int(job["target"]) or str(talisman_catalogue().get(str(other.get("variant","")),{}).get("group","")) == str(row["group"])):
+                    return false
+            item["owner_id"] = owner
+            item["slot"] = int(job["target"])
+            items[item_id] = item
+        _:
+            return false
+    data["talisman_blueprints"] = books
+    data["talisman_learned"] = learned
+    data["talismans"] = items
+    return true
+
+static func equipped_talismans(state: SimulationState, disciple: DiscipleState) -> Array:
+    var result: Array = []
+    if not enabled(state) or disciple == null or not DiscipleRealmProgressV2.progression_ready(disciple):
+        return result
+    var site := BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    if site == null:
+        return result
+    var items: Dictionary = site.production_state.get("talismans",{})
+    var groups: Array = []
+    for slot in [0,1,2]:
+        for id in items:
+            var item: Dictionary = items[id]
+            if not talisman_valid(item) or str(item["id"]) != str(id) or str(item["owner_id"]) != str(disciple.id) or int(item["slot"]) != slot or item_reserved(state,str(id)):
+                continue
+            var row: Dictionary = talisman_catalogue()[str(item["variant"])]
+            if groups.has(row["group"]) or int(disciple.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]):
+                continue
+            groups.append(row["group"])
+            result.append({"source_id":"r24/talisman/"+str(id),"channel":"talisman","group":row["group"],"item_id":str(id),"variant":item["variant"],"slot":slot})
+            break
+    return result
+
+# Hộ Thân: only real incoming direct HP loss at <=40% HP; one use.
+static func ready_talisman_ward(actor: Dictionary, damage: float) -> Dictionary:
+    if str(actor.get("side","")) != "disciple" or bool(actor.get("is_v63_summon",false)) or damage <= 0.0 or float(actor.get("hp",0.0)) <= 0.0 or float(actor.get("max_hp",0.0)) <= 0.0 or float(actor["hp"]) > 0.4*float(actor["max_hp"]):
+        return {}
+    for entry in actor.get("r24_context_effects",[]):
+        if not entry is Dictionary or str(entry.get("channel","")) != "talisman" or str(entry.get("group","")) != "design.phu.02":
+            continue
+        var item_id := str(entry.get("item_id",""))
+        var row: Dictionary = talisman_catalogue().get(str(entry.get("variant","")),{})
+        if not item_id.is_empty() and str(row.get("group","")) == "design.phu.02" and not actor.get("r24_talisman_spent",{}).has(item_id):
+            return entry
+    return {}
+
+static func commit_talisman_ward(actor: Dictionary, entry: Dictionary) -> void:
+    if entry.is_empty():
+        return
+    var spent: Dictionary = actor.get("r24_talisman_spent",{})
+    spent[str(entry["item_id"])] = str(entry["variant"])
+    actor["r24_talisman_spent"] = spent
+
+# This is the existing encounter checkpoint's consumption ledger, not a
+# second save system. Replay of the same actor snapshot cannot consume twice.
+static func pending_talisman_uses(state: SimulationState, battle: MapBattleV2) -> bool:
+    if not enabled(state) or battle == null:
+        return false
+    var site := BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    if site == null:
+        return false
+    var items: Dictionary = site.production_state.get("talismans",{})
+    for actor in battle.actors.values():
+        if str(actor.get("side","")) != "disciple":
+            continue
+        for id in actor.get("r24_talisman_spent",{}):
+            if items.has(id):
+                return true
+    return false
+
+static func settle_talisman_uses(state: SimulationState, battle: MapBattleV2) -> bool:
+    if not pending_talisman_uses(state,battle):
+        return true
+    var site := BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    var data := site.production_state.duplicate(true)
+    var items: Dictionary = data.get("talismans",{})
+    for actor in battle.actors.values():
+        if str(actor.get("side","")) != "disciple":
+            continue
+        var owner := StringName(str(actor.get("id","")))
+        for id in actor.get("r24_talisman_spent",{}):
+            if not items.has(id):
+                continue
+            var item: Dictionary = items[id]
+            if not state.disciples.has(owner) or str(state.disciples[owner].active_pve_encounter_id) != battle.encounter_id or not talisman_valid(item) or str(item["id"]) != str(id) or str(item["owner_id"]) != str(owner) or str(item["variant"]) != str(actor["r24_talisman_spent"][id]):
+                return false
+            items.erase(id)
+    data["talismans"] = items
+    site.production_state = data
+    state.building_event_count += 1
+    return true
+
 static func rare_routes() -> Dictionary:
     if _rare_routes.is_empty():
         var parsed = JSON.parse_string(FileAccess.get_file_as_string("res://data/equipment/r24_rare_routes.json"))
@@ -621,6 +878,7 @@ static func equipped_context_effects(state: SimulationState, disciple: DiscipleS
             if _context_affix(line) or _support_affix(line) or _forge_affix(line):
                 result.append({"source_id":"r24/affix/"+str(item["id"])+"/"+str(entry["id"]),"channel":line["channel"],"condition":line["condition"],"value":float(entry["value"])})
     result.append_array(equipped_artifacts(state,disciple))
+    result.append_array(equipped_talismans(state,disciple))
     return result
 
 # No new combat action, no proc RNG: effects are evaluated only at a real
@@ -1062,6 +1320,10 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
             if BuildingSystem.MILESTONE_LEVELS.has(site.level) and not site.unlocked_milestones.has(site.level):
                 site.unlocked_milestones.append(site.level)
             site.metrics["upgrade_completions"] = int(site.metrics.get("upgrade_completions",0))+1
+        elif kind.begins_with("talisman_"):
+            if not complete_talisman_order(state,data,job,worker):
+                remaining.append(job)
+                continue
         elif kind.begins_with("artifact_"):
             if not complete_artifact_order(state,data,job,worker):
                 remaining.append(job)

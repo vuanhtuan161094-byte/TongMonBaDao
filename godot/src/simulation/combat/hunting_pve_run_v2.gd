@@ -510,7 +510,7 @@ func _advance_open_world(viewed_map: bool) -> Dictionary:
     # transition, or terminal result. Regular movement/damage frames are
     # included by the next explicit/15-second save without rebuilding a full
     # 192x192 world snapshot every 0.25 seconds.
-    var durable_barrier := recorded_kills > 0 or respawned > 0 or zone_changed or not battle.active or int(pill_use.get("used",0)) > 0
+    var durable_barrier := recorded_kills > 0 or respawned > 0 or zone_changed or not battle.active or int(pill_use.get("used",0)) > 0 or R24EarnedGear.pending_talisman_uses(owner_state,battle)
     if durable_barrier:
         var stored := _persist_live_state()
         if not bool(stored.get("ok",false)):
@@ -852,6 +852,8 @@ func _persist_live_state() -> Dictionary:
         # save_state() already created a detached immutable-enough snapshot of
         # combat actors, kill journal, and population. A second recursive copy
         # here duplicated the largest PVE payload on every 0.25s step.
+        if not R24EarnedGear.settle_talisman_uses(owner_state,battle):
+            return {"ok":false,"reason":"pve_talisman_settlement_failed"}
         owner_state.sect.v2_pve_active_runs[battle.encounter_id] = saved
     if profile:
         var elapsed_usec := Time.get_ticks_usec()-started_usec

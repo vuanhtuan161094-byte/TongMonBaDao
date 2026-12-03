@@ -1521,6 +1521,11 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
             var reduction := 0.15 if str(artifact["group"]) == "design.phapbao.12" else 0.12
             hit["damage"] = float(hit["damage"])*(1.0-reduction*float(artifact["magnitude"]))
             R24EarnedGear.commit_artifact(target,artifact,now)
+    var talisman_ward: Dictionary = {}
+    if context_kind in ["basic","v63_skill","learned_skill","area_burst","area_slam"] and str(attacker.get("side","")) == "monster":
+        talisman_ward = R24EarnedGear.ready_talisman_ward(target,float(hit.get("damage",0.0)))
+        if not talisman_ward.is_empty():
+            hit["damage"] = float(hit["damage"])*0.8
     var settlement := CombatStatsV2.settle_damage_and_lifesteal(
         hit,a_stats,t_stats,float(attacker["hp"]),float(attacker["max_hp"]),
         float(target["hp"]),eligible_lifesteal
@@ -1529,6 +1534,9 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
         return 0.0
     var actual_damage := float(settlement["actual_damage"])
     target["hp"] = float(settlement["target_hp_after"])
+    if actual_damage > 0.0 and not talisman_ward.is_empty():
+        R24EarnedGear.commit_talisman_ward(target,talisman_ward)
+        _event("r24_talisman_used",{"actor_id":str(target["id"]),"item_id":str(talisman_ward["item_id"]),"variant":str(talisman_ward["variant"])})
     if actual_damage > 0.0 and kind == "basic" and bool(attacker.get("r24_earned_practice",false)) and not bool(attacker.get("r24_basic_practice_recorded",false)) and str(attacker.get("side","")) == "disciple" and str(target.get("side","")) == "monster" and not resolved_skill_id.is_empty():
         attacker["v63_cast_sequence"] = int(attacker.get("v63_cast_sequence",0))+1
         var practice_id := "%s/%s/%d"%[encounter_id,str(attacker["id"]),int(attacker["v63_cast_sequence"])]
