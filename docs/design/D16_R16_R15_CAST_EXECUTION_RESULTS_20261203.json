@@ -1,0 +1,566 @@
+{
+  "status": "R16_EXECUTED_R15_FOCUSED_BRANCH_CAST_REFERENCE",
+  "modelCommit": "8a2f5e384ccca4cf6f87b23181384ea3051ce6d6",
+  "source": "exact R15 module and imported dependencies loaded directly from GitHub; R2 effective coefficients, no later mutation/lineage overlays",
+  "fixture": "one active source node per branch; basic where present, synthetic actor/target stats, no earned inventory or Godot. Explicit weapon rejection test. Not full combat balance.",
+  "summary": {
+    "branches": 36,
+    "castTimingPass": 34,
+    "missing": 0,
+    "errors": [],
+    "weapon": [
+      {
+        "allow": true,
+        "starts": 1,
+        "commits": 1,
+        "errors": []
+      },
+      {
+        "allow": false,
+        "starts": 0,
+        "commits": 0,
+        "errors": []
+      }
+    ]
+  },
+  "results": [
+    {
+      "k": "bow:liep_anh",
+      "id": "tmb.skill.bow.liep_anh.active_01.human",
+      "effect": "damage",
+      "starts": 2,
+      "commits": 2,
+      "firstStart": 0,
+      "firstRelease": 0.75,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.bow.liep_anh.active_01.human",
+        "tmb.skill.bow.basic.human"
+      ]
+    },
+    {
+      "k": "bow:linh_tien",
+      "id": "tmb.skill.bow.linh_tien.active_01.human",
+      "effect": "damage",
+      "starts": 2,
+      "commits": 2,
+      "firstStart": 0,
+      "firstRelease": 0.75,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.bow.linh_tien.active_01.human",
+        "tmb.skill.bow.basic.human"
+      ]
+    },
+    {
+      "k": "bow:thien_vu",
+      "id": "tmb.skill.bow.thien_vu.active_01.human",
+      "effect": "damage",
+      "starts": 2,
+      "commits": 2,
+      "firstStart": 0,
+      "firstRelease": 0.75,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.bow.thien_vu.active_01.human",
+        "tmb.skill.bow.basic.human"
+      ]
+    },
+    {
+      "k": "fist:ba_quyen",
+      "id": "tmb.skill.fist.ba_quyen.active_01.human",
+      "effect": "damage",
+      "starts": 2,
+      "commits": 2,
+      "firstStart": 0,
+      "firstRelease": 0.75,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.fist.ba_quyen.active_01.human",
+        "tmb.skill.fist.basic.human"
+      ]
+    },
+    {
+      "k": "fist:kim_cang",
+      "id": "tmb.skill.fist.kim_cang.active_01.human",
+      "effect": "damage",
+      "starts": 2,
+      "commits": 2,
+      "firstStart": 0,
+      "firstRelease": 0.75,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.fist.kim_cang.active_01.human",
+        "tmb.skill.fist.basic.human"
+      ]
+    },
+    {
+      "k": "fist:huyet_quyen",
+      "id": "tmb.skill.fist.huyet_quyen.active_01.human",
+      "effect": "damage",
+      "starts": 2,
+      "commits": 2,
+      "firstStart": 0,
+      "firstRelease": 0.75,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.fist.huyet_quyen.active_01.human",
+        "tmb.skill.fist.basic.human"
+      ]
+    },
+    {
+      "k": "poison:doc_cham",
+      "id": "tmb.skill.poison.doc_cham.active_01.human",
+      "effect": "damage",
+      "starts": 2,
+      "commits": 2,
+      "firstStart": 0,
+      "firstRelease": 0.75,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.poison.doc_cham.active_01.human",
+        "tmb.skill.poison.basic.human"
+      ]
+    },
+    {
+      "k": "poison:co_doc",
+      "id": "tmb.skill.poison.co_doc.active_01.human",
+      "effect": "mark",
+      "starts": 2,
+      "commits": 2,
+      "firstStart": 0,
+      "firstRelease": 0.75,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.poison.co_doc.active_01.human",
+        "tmb.skill.poison.basic.human"
+      ]
+    },
+    {
+      "k": "poison:duoc_doc",
+      "id": "tmb.skill.poison.duoc_doc.active_01.human",
+      "effect": "damage",
+      "starts": 2,
+      "commits": 2,
+      "firstStart": 0,
+      "firstRelease": 0.75,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.poison.duoc_doc.active_01.human",
+        "tmb.skill.poison.basic.human"
+      ]
+    },
+    {
+      "k": "sword:ngu_kiem",
+      "id": "tmb.skill.sword.ngu_kiem.active_01.human",
+      "effect": "damage",
+      "starts": 2,
+      "commits": 2,
+      "firstStart": 0,
+      "firstRelease": 0.5,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.sword.ngu_kiem.active_01.human",
+        "tmb.skill.sword.basic.human"
+      ]
+    },
+    {
+      "k": "sword:sat_kiem",
+      "id": "tmb.skill.sword.sat_kiem.active_01.human",
+      "effect": "damage",
+      "starts": 2,
+      "commits": 2,
+      "firstStart": 0,
+      "firstRelease": 0.5,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.sword.sat_kiem.active_01.human",
+        "tmb.skill.sword.basic.human"
+      ]
+    },
+    {
+      "k": "sword:ho_kiem",
+      "id": "tmb.skill.sword.ho_kiem.active_01.human",
+      "effect": "guard",
+      "starts": 2,
+      "commits": 2,
+      "firstStart": 0,
+      "firstRelease": 0.25,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.sword.ho_kiem.active_01.human",
+        "tmb.skill.sword.basic.human"
+      ]
+    },
+    {
+      "k": "blade:cuong_dao",
+      "id": "tmb.skill.blade.cuong_dao.active_01.human",
+      "effect": "damage",
+      "starts": 2,
+      "commits": 2,
+      "firstStart": 0,
+      "firstRelease": 0.5,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.blade.cuong_dao.active_01.human",
+        "tmb.skill.blade.basic.human"
+      ]
+    },
+    {
+      "k": "blade:tram_phach_dao",
+      "id": "tmb.skill.blade.tram_phach_dao.active_01.human",
+      "effect": "damage",
+      "starts": 2,
+      "commits": 2,
+      "firstStart": 0,
+      "firstRelease": 0.5,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.blade.tram_phach_dao.active_01.human",
+        "tmb.skill.blade.basic.human"
+      ]
+    },
+    {
+      "k": "blade:tran_dao",
+      "id": "tmb.skill.blade.tran_dao.active_01.human",
+      "effect": "guard",
+      "starts": 2,
+      "commits": 2,
+      "firstStart": 0,
+      "firstRelease": 0.25,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.blade.tran_dao.active_01.human",
+        "tmb.skill.blade.basic.human"
+      ]
+    },
+    {
+      "k": "dual_blade:anh_nhan",
+      "id": "tmb.skill.dual_blade.anh_nhan.active_01.human",
+      "effect": "mobility",
+      "starts": 0,
+      "commits": 0,
+      "firstStart": null,
+      "firstRelease": null,
+      "errors": [],
+      "validTiming": false,
+      "used": [
+        "tmb.skill.dual_blade.basic.human"
+      ]
+    },
+    {
+      "k": "dual_blade:lien_hoan",
+      "id": "tmb.skill.dual_blade.lien_hoan.active_01.human",
+      "effect": "damage",
+      "starts": 2,
+      "commits": 2,
+      "firstStart": 0,
+      "firstRelease": 0.75,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.dual_blade.lien_hoan.active_01.human",
+        "tmb.skill.dual_blade.basic.human"
+      ]
+    },
+    {
+      "k": "dual_blade:huyet_nguyet",
+      "id": "tmb.skill.dual_blade.huyet_nguyet.active_01.human",
+      "effect": "damage",
+      "starts": 2,
+      "commits": 2,
+      "firstStart": 0,
+      "firstRelease": 0.75,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.dual_blade.huyet_nguyet.active_01.human",
+        "tmb.skill.dual_blade.basic.human"
+      ]
+    },
+    {
+      "k": "spear:pha_tran_thuong",
+      "id": "tmb.skill.spear.pha_tran_thuong.active_01.human",
+      "effect": "damage",
+      "starts": 2,
+      "commits": 2,
+      "firstStart": 0,
+      "firstRelease": 0.75,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.spear.pha_tran_thuong.active_01.human",
+        "tmb.skill.spear.basic.human"
+      ]
+    },
+    {
+      "k": "spear:long_thuong",
+      "id": "tmb.skill.spear.long_thuong.active_01.human",
+      "effect": "damage",
+      "starts": 2,
+      "commits": 2,
+      "firstStart": 0,
+      "firstRelease": 0.75,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.spear.long_thuong.active_01.human",
+        "tmb.skill.spear.basic.human"
+      ]
+    },
+    {
+      "k": "spear:ho_quan_thuong",
+      "id": "tmb.skill.spear.ho_quan_thuong.active_01.human",
+      "effect": "guard",
+      "starts": 1,
+      "commits": 1,
+      "firstStart": 0,
+      "firstRelease": 0.75,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.spear.ho_quan_thuong.active_01.human",
+        "tmb.skill.spear.basic.human"
+      ]
+    },
+    {
+      "k": "palm:liet_duong_chuong",
+      "id": "tmb.skill.palm.liet_duong_chuong.active_01.human",
+      "effect": "damage",
+      "starts": 2,
+      "commits": 2,
+      "firstStart": 0,
+      "firstRelease": 1,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.palm.liet_duong_chuong.active_01.human",
+        "tmb.skill.palm.basic.human"
+      ]
+    },
+    {
+      "k": "palm:han_ngoc_chuong",
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_01.human",
+      "effect": "damage",
+      "starts": 2,
+      "commits": 2,
+      "firstStart": 0,
+      "firstRelease": 1,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.palm.han_ngoc_chuong.active_01.human",
+        "tmb.skill.palm.basic.human"
+      ]
+    },
+    {
+      "k": "palm:hoi_phong_chuong",
+      "id": "tmb.skill.palm.hoi_phong_chuong.active_01.human",
+      "effect": "heal",
+      "starts": 0,
+      "commits": 0,
+      "firstStart": null,
+      "firstRelease": null,
+      "errors": [],
+      "validTiming": false,
+      "used": [
+        "tmb.skill.palm.basic.human"
+      ]
+    },
+    {
+      "k": "formation:tu_linh_tran",
+      "id": "tmb.skill.formation.tu_linh_tran.active_01.human",
+      "effect": "guard",
+      "starts": 1,
+      "commits": 1,
+      "firstStart": 0,
+      "firstRelease": 0.75,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.formation.tu_linh_tran.active_01.human",
+        "tmb.skill.formation.basic.human"
+      ]
+    },
+    {
+      "k": "formation:phong_toa_tran",
+      "id": "tmb.skill.formation.phong_toa_tran.active_01.human",
+      "effect": "slow",
+      "starts": 2,
+      "commits": 2,
+      "firstStart": 0,
+      "firstRelease": 0.75,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.formation.phong_toa_tran.active_01.human",
+        "tmb.skill.formation.basic.human"
+      ]
+    },
+    {
+      "k": "formation:sat_phat_tran",
+      "id": "tmb.skill.formation.sat_phat_tran.active_01.human",
+      "effect": "formation_zone",
+      "starts": 1,
+      "commits": 1,
+      "firstStart": 0,
+      "firstRelease": 1,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.formation.sat_phat_tran.active_01.human",
+        "tmb.skill.formation.basic.human"
+      ]
+    },
+    {
+      "k": "summon:kiem_linh",
+      "id": "tmb.skill.summon.kiem_linh.active_01.human",
+      "effect": "summon",
+      "starts": 1,
+      "commits": 1,
+      "firstStart": 0,
+      "firstRelease": 1,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.summon.kiem_linh.active_01.human",
+        "tmb.skill.summon.basic.human"
+      ]
+    },
+    {
+      "k": "summon:linh_thu",
+      "id": "tmb.skill.summon.linh_thu.active_01.human",
+      "effect": "summon",
+      "starts": 1,
+      "commits": 1,
+      "firstStart": 0,
+      "firstRelease": 1,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.summon.linh_thu.active_01.human",
+        "tmb.skill.summon.basic.human"
+      ]
+    },
+    {
+      "k": "summon:khoi_loi_ho_phap",
+      "id": "tmb.skill.summon.khoi_loi_ho_phap.active_01.human",
+      "effect": "summon",
+      "starts": 1,
+      "commits": 1,
+      "firstStart": 0,
+      "firstRelease": 1,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.summon.khoi_loi_ho_phap.active_01.human",
+        "tmb.skill.summon.basic.human"
+      ]
+    },
+    {
+      "k": "curse:tran_hon_chu",
+      "id": "tmb.skill.curse.tran_hon_chu.active_01.human",
+      "effect": "slow",
+      "starts": 2,
+      "commits": 2,
+      "firstStart": 0,
+      "firstRelease": 1,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.curse.tran_hon_chu.active_01.human",
+        "tmb.skill.curse.basic.human"
+      ]
+    },
+    {
+      "k": "curse:phe_linh_chu",
+      "id": "tmb.skill.curse.phe_linh_chu.active_01.human",
+      "effect": "mark",
+      "starts": 2,
+      "commits": 2,
+      "firstStart": 0,
+      "firstRelease": 0.75,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.curse.phe_linh_chu.active_01.human",
+        "tmb.skill.curse.basic.human"
+      ]
+    },
+    {
+      "k": "curse:ho_menh_chu",
+      "id": "tmb.skill.curse.ho_menh_chu.active_01.human",
+      "effect": "guard",
+      "starts": 1,
+      "commits": 1,
+      "firstStart": 0,
+      "firstRelease": 1,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.curse.ho_menh_chu.active_01.human",
+        "tmb.skill.curse.basic.human"
+      ]
+    },
+    {
+      "k": "talisman:loi_phu",
+      "id": "tmb.skill.talisman.loi_phu.active_01.human",
+      "effect": "damage",
+      "starts": 2,
+      "commits": 2,
+      "firstStart": 0,
+      "firstRelease": 0.75,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.talisman.loi_phu.active_01.human",
+        "tmb.skill.talisman.basic.human"
+      ]
+    },
+    {
+      "k": "talisman:hoa_phu",
+      "id": "tmb.skill.talisman.hoa_phu.active_01.human",
+      "effect": "damage",
+      "starts": 2,
+      "commits": 2,
+      "firstStart": 0,
+      "firstRelease": 0.75,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.talisman.hoa_phu.active_01.human",
+        "tmb.skill.talisman.basic.human"
+      ]
+    },
+    {
+      "k": "talisman:phong_an_phu",
+      "id": "tmb.skill.talisman.phong_an_phu.active_01.human",
+      "effect": "mark",
+      "starts": 2,
+      "commits": 2,
+      "firstStart": 0,
+      "firstRelease": 0.75,
+      "errors": [],
+      "validTiming": true,
+      "used": [
+        "tmb.skill.talisman.phong_an_phu.active_01.human",
+        "tmb.skill.talisman.basic.human"
+      ]
+    }
+  ]
+}
