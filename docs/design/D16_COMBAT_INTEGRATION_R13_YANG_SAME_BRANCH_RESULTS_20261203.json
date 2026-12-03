@@ -1,0 +1,230 @@
+{
+  "status": "R13_SAME_BRANCH_CONDITIONAL_OFFLINE_TEST",
+  "baseline": "80140594df903088fc5c0a94178ccdd91bcb9e04",
+  "bindings_commit": "463de1b716720daa437a01fefa250821f0425bda",
+  "model": "R12 unchanged",
+  "cases": 24,
+  "pass": 24,
+  "rows": [
+    {
+      "id": "tmb.skill.fist.huyet_quyen.active_02.immortal.b",
+      "dot": "tmb.skill.fist.huyet_quyen.active_01.immortal.b",
+      "mode": "same_branch_attuned",
+      "applied": 3,
+      "bursts": 3,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.fist.huyet_quyen.active_02.immortal.b",
+      "dot": "tmb.skill.fist.huyet_quyen.active_01.immortal.b",
+      "mode": "same_branch_ordinary",
+      "applied": 3,
+      "bursts": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.fist.huyet_quyen.active_02.immortal.b",
+      "dot": "tmb.skill.fist.huyet_quyen.active_01.immortal.b",
+      "mode": "other_owner_attuned",
+      "applied": 3,
+      "bursts": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.fist.huyet_quyen.active_03.immortal.b",
+      "dot": "tmb.skill.fist.huyet_quyen.active_01.immortal.b",
+      "mode": "same_branch_attuned",
+      "applied": 3,
+      "bursts": 3,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.fist.huyet_quyen.active_03.immortal.b",
+      "dot": "tmb.skill.fist.huyet_quyen.active_01.immortal.b",
+      "mode": "same_branch_ordinary",
+      "applied": 3,
+      "bursts": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.fist.huyet_quyen.active_03.immortal.b",
+      "dot": "tmb.skill.fist.huyet_quyen.active_01.immortal.b",
+      "mode": "other_owner_attuned",
+      "applied": 3,
+      "bursts": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.fist.huyet_quyen.active_04.immortal.b",
+      "dot": "tmb.skill.fist.huyet_quyen.active_01.immortal.b",
+      "mode": "same_branch_attuned",
+      "applied": 3,
+      "bursts": 3,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.fist.huyet_quyen.active_04.immortal.b",
+      "dot": "tmb.skill.fist.huyet_quyen.active_01.immortal.b",
+      "mode": "same_branch_ordinary",
+      "applied": 3,
+      "bursts": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.fist.huyet_quyen.active_04.immortal.b",
+      "dot": "tmb.skill.fist.huyet_quyen.active_01.immortal.b",
+      "mode": "other_owner_attuned",
+      "applied": 3,
+      "bursts": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.fist.huyet_quyen.ultimate.immortal.b",
+      "dot": "tmb.skill.fist.huyet_quyen.active_01.immortal.b",
+      "mode": "same_branch_attuned",
+      "applied": 3,
+      "bursts": 1,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.fist.huyet_quyen.ultimate.immortal.b",
+      "dot": "tmb.skill.fist.huyet_quyen.active_01.immortal.b",
+      "mode": "same_branch_ordinary",
+      "applied": 3,
+      "bursts": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.fist.huyet_quyen.ultimate.immortal.b",
+      "dot": "tmb.skill.fist.huyet_quyen.active_01.immortal.b",
+      "mode": "other_owner_attuned",
+      "applied": 3,
+      "bursts": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.fist.huyet_quyen.active_02.divine.b",
+      "dot": "tmb.skill.fist.huyet_quyen.active_01.divine.b",
+      "mode": "same_branch_attuned",
+      "applied": 3,
+      "bursts": 3,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.fist.huyet_quyen.active_02.divine.b",
+      "dot": "tmb.skill.fist.huyet_quyen.active_01.divine.b",
+      "mode": "same_branch_ordinary",
+      "applied": 3,
+      "bursts": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.fist.huyet_quyen.active_02.divine.b",
+      "dot": "tmb.skill.fist.huyet_quyen.active_01.divine.b",
+      "mode": "other_owner_attuned",
+      "applied": 3,
+      "bursts": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.fist.huyet_quyen.active_03.divine.b",
+      "dot": "tmb.skill.fist.huyet_quyen.active_01.divine.b",
+      "mode": "same_branch_attuned",
+      "applied": 3,
+      "bursts": 3,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.fist.huyet_quyen.active_03.divine.b",
+      "dot": "tmb.skill.fist.huyet_quyen.active_01.divine.b",
+      "mode": "same_branch_ordinary",
+      "applied": 3,
+      "bursts": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.fist.huyet_quyen.active_03.divine.b",
+      "dot": "tmb.skill.fist.huyet_quyen.active_01.divine.b",
+      "mode": "other_owner_attuned",
+      "applied": 3,
+      "bursts": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.fist.huyet_quyen.active_04.divine.b",
+      "dot": "tmb.skill.fist.huyet_quyen.active_01.divine.b",
+      "mode": "same_branch_attuned",
+      "applied": 3,
+      "bursts": 3,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.fist.huyet_quyen.active_04.divine.b",
+      "dot": "tmb.skill.fist.huyet_quyen.active_01.divine.b",
+      "mode": "same_branch_ordinary",
+      "applied": 3,
+      "bursts": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.fist.huyet_quyen.active_04.divine.b",
+      "dot": "tmb.skill.fist.huyet_quyen.active_01.divine.b",
+      "mode": "other_owner_attuned",
+      "applied": 3,
+      "bursts": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.fist.huyet_quyen.ultimate.divine.b",
+      "dot": "tmb.skill.fist.huyet_quyen.active_01.divine.b",
+      "mode": "same_branch_attuned",
+      "applied": 3,
+      "bursts": 1,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.fist.huyet_quyen.ultimate.divine.b",
+      "dot": "tmb.skill.fist.huyet_quyen.active_01.divine.b",
+      "mode": "same_branch_ordinary",
+      "applied": 3,
+      "bursts": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.fist.huyet_quyen.ultimate.divine.b",
+      "dot": "tmb.skill.fist.huyet_quyen.active_01.divine.b",
+      "mode": "other_owner_attuned",
+      "applied": 3,
+      "bursts": 0,
+      "pass": true,
+      "errors": []
+    }
+  ],
+  "limits": [
+    "Only legal same-school/branch/tier/lineage composition checked. No actual archive, mutation, mastery or earned receipt. No assertion of actual owned build. Boss health override is test fixture, not balance.",
+    "No new ID or source coefficient. Test isolates unchanged R12 model and R13 catalogue."
+  ]
+}
