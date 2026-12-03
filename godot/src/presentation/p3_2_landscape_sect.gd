@@ -5695,7 +5695,11 @@ func _build_economy_a_market_controls() -> void:
     market_summary.add_theme_color_override("font_color",JADE_DARK)
     building_management_container.add_child(market_summary)
     var pending_sale: Dictionary = get_meta("eco02_pending_sale",{})
-    for raw_id in EconomySystem.V2_MARKET_CATALOG:
+    var trade_ids: Array = EconomySystem.V2_MARKET_CATALOG.duplicate()
+    for item in EconomySystem.R24_SALE_PRICES.keys():
+        if WarehouseSystem.new().quantity(state,StringName(item)) > 0:
+            trade_ids.append(item)
+    for raw_id in trade_ids:
         var resource_id := StringName(raw_id)
         var price := economy.market_sell_price(resource_id)
         if price > 0:
@@ -5736,6 +5740,8 @@ func _build_economy_a_market_controls() -> void:
                 cancel_sale.custom_minimum_size = Vector2(384,28)
                 cancel_sale.pressed.connect(_eco02_cancel_sell_from_ui)
                 building_management_container.add_child(cancel_sale)
+        if not EconomySystem.V2_MARKET_CATALOG.has(raw_id):
+            continue
         var merchant_stock := int(state.sect.economy_a_market_stock.get(raw_id,0))
         var buy_price := economy.market_purchase_price(state,resource_id)
         var buyable := mini(merchant_stock,mini(int(state.sect.economy_a_policy.get("market_max_per_buy",5)),economy.market_buy_remaining(state)))
@@ -7589,8 +7595,18 @@ func _build_alchemy_management() -> void:
         button.pressed.connect(Callable(self, "_sx01_select_recipe_from_ui").bind(hall.id, pill_id))
         building_management_container.add_child(button)
     _add_management_section_label("ĐAN THEO CẢNH GIỚI · PHẨM THEO ĐAN SƯ")
+    var advanced_picker := OptionButton.new()
+    advanced_picker.name = "R24AdvancedRecipePicker"
+    advanced_picker.custom_minimum_size = Vector2(360,32)
+    advanced_picker.add_item("Chọn đan phương cảnh giới 3–30")
+    advanced_picker.set_item_metadata(0,"")
     for new_recipe in MedicineCatalogueV2.authored_recipes():
         var recipe := AlchemyRecipeRegistry.new().definition(new_recipe)
+        if int(MedicineCatalogueV2.parse_recipe(new_recipe).get("realm",0)) >= 3:
+            advanced_picker.add_item("%s · Điện Lv%d / Nghề Lv%d" % [str(recipe.get("name",new_recipe)),int(recipe.get("required_hall_level",1)),int(recipe.get("required_profession_level",0))])
+            advanced_picker.set_item_metadata(advanced_picker.item_count-1,str(new_recipe))
+            advanced_picker.set_item_disabled(advanced_picker.item_count-1,hall.level < int(recipe.get("required_hall_level",1)))
+            continue
         var button := Button.new()
         button.name = "SX02Recipe_%s" % str(new_recipe)
         button.text = "%s · Điện Lv%d / Nghề Lv%d" % [
@@ -7604,6 +7620,11 @@ func _build_alchemy_management() -> void:
             + "\nPhẩm được xác định bởi Đan Sư và cấp Điện khi bắt đầu mẻ; không cấp tài nguyên miễn phí."
         button.pressed.connect(Callable(self, "_sx01_select_recipe_from_ui").bind(hall.id, new_recipe))
         building_management_container.add_child(button)
+    advanced_picker.item_selected.connect(func(index: int):
+        var id := StringName(advanced_picker.get_item_metadata(index))
+        if id != &"":
+            _sx01_select_recipe_from_ui(hall.id,id))
+    building_management_container.add_child(advanced_picker)
     # Mobile landscape has no hover. Show the selected recipe's actual
     # Field/instanced-map source in the management panel, not tooltip only.
     var selected_recipe := StringName(hall.production_state.get("recipe_id", "hoi_xuan_dan"))

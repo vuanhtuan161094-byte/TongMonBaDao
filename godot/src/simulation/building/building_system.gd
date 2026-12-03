@@ -1310,6 +1310,20 @@ func _v57_alchemy_plan(state: SimulationState, hall: BuildingState,
         recipe_id: StringName, profession_level: int) -> Dictionary:
     var requirements := alchemy_registry.inputs(recipe_id)
     var requested := int(hall.production_state.get("v57_selected_quality",0))
+    var high_recipe := MedicineCatalogueV2.parse_recipe(recipe_id)
+    if int(high_recipe.get("realm",0)) >= 3:
+        # No legacy two-LT salary or SX bulk multiplier for these new plans.
+        if not EconomySystem.new().r24_funded_jobs_enabled(state) or sx_v55_bulk_enabled(state):
+            return {"ok":false,"reason":"r24_requires_funded_normal_production"}
+        var quality := maxi(1,requested)
+        if quality > 4 or hall.level < int(V57_QUALITY_HALL_LEVEL[quality-1]) or profession_level < int(V57_QUALITY_PROF_LEVEL[quality-1]):
+            return {"ok":false,"reason":"quality_not_unlocked"}
+        var high := MedicineCatalogueV2.r24_plan(recipe_id,quality)
+        if high.is_empty():
+            return {"ok":false,"reason":"r24_missing_grade_bom"}
+        return {"ok":true,"requirements":high["inputs"],"output_resource_id":str(
+            MedicineCatalogueV2.item_id(str(high_recipe["family"]),int(high_recipe["realm"]),quality)),
+            "output_quantity":int(high["output_quantity"]),"cycle_ticks":int(high["cycle_ticks"]),"selected_quality":quality}
     if requested == 0:
         var output := alchemy_registry.output_resource_id(recipe_id)
         var parsed_legacy_mode := MedicineCatalogueV2.parse_recipe(recipe_id)
@@ -1436,6 +1450,8 @@ func alchemy_can_start(state: SimulationState, disciple: DiscipleState) -> Dicti
     var economy := EconomySystem.new()
     if quality > 0 and DiscipleRealmProgressV2.owns_v2_progression(disciple):
         wage_cents = economy.r24_quote_cents(state,disciple,PROF_ALCHEMY,str(recipe_id),quality)
+    if int(MedicineCatalogueV2.parse_recipe(recipe_id).get("realm",0)) >= 3 and wage_cents < 0:
+        return {"ok":false,"reason":"r24_requires_eligible_paid_alchemist"}
     if not economy.r24_can_admit(state,wage_cents):
         return {"ok":false,"reason":"insufficient_funded_wage"}
     return {"ok": true, "hall_id": str(hall.id), "recipe_id": str(recipe_id),
