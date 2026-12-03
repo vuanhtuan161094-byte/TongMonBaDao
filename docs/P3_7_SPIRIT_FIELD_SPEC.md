@@ -398,3 +398,7 @@ A2R closes only when runtime evidence covers:
 23. locked earlier gates remain green.
 
 Detailed walking/pathfinding/hauling is explicitly outside Linh Điền backend authority.
+
+## D08 — Current lifecycle authority (2026-12-03)
+
+D07 118C and D08 131C/132C/137C/138C in [Resource spec](P3_7_RESOURCE_STORAGE_GROWTH_DATA_MODEL_SPEC.md) and [Building tree](P3_7_BUILDING_TREE_SPEC.md) supersede the historical single countdown, one continuously reserved worker, no-seed and direct-deposit rules above. Future lifecycle: reserve real seed/input -> travel/plant -> autonomous growth (release worker) -> crop-specific tending if required -> mature/harvest job -> carry/deliver -> exact-once warehouse receipt. A growing plot is occupied by the crop, not a worker. One worker may serve multiple plots sequentially but never execute multiple jobs concurrently. Passive growth grants no work XP; separate biological time from active work time, preserve natural Tu Vi authority. Legacy crop saves retain elapsed progress, inputs already paid and stable yield roll identity; migration and exact seed, stage, cost, yield, affinity and milestone effects remain OPEN. Old numerical crop timing and automatic harvest rules are not approved for blind reuse. No gameplay or Save change in this design commit.
