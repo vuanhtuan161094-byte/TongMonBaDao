@@ -1798,3 +1798,42 @@ Cross-system reconciliation:
 - Exact special pill families, recipe BOMs, personal learning costs, mastery thresholds, flame/furnace IDs, success curves, batch sizes, prices, per-pill satiety, spoilage and resource rates remain OPEN where not already approved. Existing 8 source-backed entries and r3+ candidates require current runtime/source audit before release. Preserve one Warehouse, one economy, one Save and all existing release gates. No gameplay, Save or asset change authorized.
 
 Next D12 ARTIFACT REFINING & EQUIPMENT. Use WEAPON_EQUIPMENT_V2_SPEC.md and EQUIPMENT_SETS_V2_SPEC.md as gear authorities; preserve 30 realm tiers, 12 qualities, ordinary/equipped special-slot distinction, Sect ownership and authored effect channels.
+
+## D16 content — 28 infrastructure/functional records and candidate unlock crosswalk
+
+2026-12-03. The 26 original numbered entries include Chí Bảo as a functional collection; adding existing Dẫn Tiên Đài and Rèn Thân Đường gives 28 records, not 28 verified building types. No new runtime IDs. Hall level in table is an authoring candidate for newly designed facility availability, NOT a change to existing starter assets or live prerequisites. Preserve existing starter configurations and actual source quotes; D08 126C/128B/131C supersede historical all-Lv100, upgrade shutdown and passive worker reservation.
+
+| Facility / function | Hall minimum candidate | Profession / owner | State | Actual input → consumer | Key gate |
+|---|---:|---|---|---|---|
+| Đại Điện | 1 | Quản Sự | existing | policy, roster/land limits | Hall upgrade existing quote |
+| Kho Tông Môn | 1 | Kho Vận | existing logical owner | delivered stock → reserve/issue | one inventory; physical depots |
+| Đệ Tử Xá | 1 | Phục Vụ | existing | bed/rest slots | existing real housing quote |
+| Linh Điền | 1 | Linh Thực | existing | seed/cost → crops, seed reserve | Lv10 tu_van_thao; 25 huyet_linh_sam; 38 kim_cot_thao; 51 tien_tuy_lien (new crop routes candidate) |
+| Mỏ Linh Khoáng | 1 | Khai Khoáng | existing | real extraction → ore | Lv10 huyen_thiet; Lv70 than_mach_tinh candidate |
+| Linh Lâm | 1 | Lâm Nghiệp | existing | tree growth/harvest → wood | linh_moc; preserve source selector |
+| Tu Luyện Đài | 1 | Giảng Đạo | candidate | valid seat + active time → natural Tu Vi modifier | no extra source |
+| Mật Thất | 10 | Quản Sự | candidate | funded personal payment + slot → cultivation service | one natural channel |
+| Y Quán | 1 | Y Thuật | existing injury authority, facility candidate | medicine + actual rest → injury recovery | no paid HP exploit |
+| Luyện Đan Điện | 1 | Luyện Đan | existing | 119 BOM catalogue; 8 code-authorable | Lv1 r1; Lv10 r2; r3+ gated candidate |
+| Luyện Khí Điện | 1 | Luyện Khí | candidate | ore/wood/monster mat → 30x10 BOM templates | no fake output |
+| Săn Yêu Điện | 1 | Săn Yêu | candidate hub | mission readiness → expedition assignments | 6/party; 30/world |
+| Hậu Cần Điện | 10 | Hậu Cần | candidate | stock + cargo + worker → delivery | no remote supply |
+| Cổng Tông Môn | 1 | Hộ Pháp | candidate | route access + actual travel → departure/return | no teleport default |
+| Phường Thị | 1 | Thương Mậu | existing trade authority | funded stock/trade → currency/goods | actual quota, price and receipt |
+| Phù Lục Điện | 20 | Phù Lục | candidate | authorized recipe → charge-limited talisman | 3 distinct slots |
+| Trận Pháp Điện | 20 | Trận Pháp | candidate | actual component/time → valid effect module | no unsupported global buff |
+| Ngự Thú Viện | 30 | Thuần Thú/Nuôi Dưỡng | candidate | food + eligible beast → rearing/transport | beast catalogue open |
+| Diễn Võ Trường | 10 | Huấn Luyện | candidate | active practice → skill mastery | no expedition drain or loot |
+| Tàng Kinh Các | 1 | Giảng Đạo/Nghiên Cứu | archive authority | owned manual/fragment → authorized knowledge | separate personal learning |
+| Tửu Phường | 20 | Nấu Rượu | candidate | linh_coc + authored recipe → beverage | item identity/consumer open |
+| Linh Trù Phòng | 1 | Nấu Ăn | candidate | linh_coc + recipe → real meal | D02 needs; recipe pending |
+| Hoa Phường | 20 | Thủ Công | candidate | flower source + work → gifts/incense | item identities open |
+| Hồng Trần Phường | 30 | Phục Vụ | optional candidate | paid service + time/seat → mood | nonmandatory |
+| Đấu Giá Các | 50 | Định Giá/Thương Mậu | candidate | consigned unique item + actual bid → trade receipt | no fabricated bidder funds |
+| Chí Bảo Tông Môn | 50 | Tông chủ | functional collection, not compulsory physical building | owned treasure effect → authorized channel | no separate active-slot cap |
+| Dẫn Tiên Đài | 1 | Dẫn Tiên | existing | ordinary arrivals/token → candidate | 5 base/day Lv1; no guide required |
+| Rèn Thân Đường | 1 | Rèn Thân | existing | 1 LT/verified minute → 1500 base Body XP | 2 slots at Lv1; later scale open |
+
+Milestone and cost data: use existing §7 curve only as candidate for unimplemented upgrades; preserve code-backed real quotes and existing Lv1–100 max. For proposed new worksite types choose provisional base wood/ore/stone 4/6/20 (existing mine/forest reference), service sites 25/20/500 (existing Hall reference) only for sensitivity comparison, not final costs or automatic pricing. Existing physical residence uses actual quote; no overwriting. Extraction slots candidate 2+floor(L/5) (22 at Lv100), craft 2+floor(L/10) (12 at Lv100); capacity/seat/service types cannot inherit worker slot formula automatically. Use real queued orders, reserve, arrive, work, deliver and settle. Existing 1/10/20/30/50/75/100 milestones retained where meaningful, plus explicit recipe crop gates from d16_content_bom; all new source levels provisional. No generic PL, duplicate stock or passive-growth worker lock. 
+
+Dependency safety: recruitment requires Hall/Residence and valid candidate, not extra worker; r1 ordinary work and origin vein available before new facilities, medicine baseline not Boss-gated, repair/basic cooking not require advanced production, higher content only unlocks when sources are accessible. All higher bands must have real routes before activation. No fabricated seed inventory, unknown IDs or free output. Remaining per-building specialties, exact seed reproduction/depletion, construction parcels, detailed service and numerical costs remain OPEN.
