@@ -830,6 +830,125 @@
   ],
   "wage": [
     {
+      "qualification_band": 1,
+      "active_60minute_wage_lt": 15,
+      "source": "R8/R15 design reference; task qualification, not automatic realm salary",
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      }
+    },
+    {
+      "qualification_band": 2,
+      "active_60minute_wage_lt": 20,
+      "source": "R8/R15 design reference; task qualification, not automatic realm salary",
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      }
+    },
+    {
+      "qualification_band": 3,
+      "active_60minute_wage_lt": 25,
+      "source": "R8/R15 design reference; task qualification, not automatic realm salary",
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      }
+    },
+    {
+      "qualification_band": 4,
+      "active_60minute_wage_lt": 30,
+      "source": "R8/R15 design reference; task qualification, not automatic realm salary",
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      }
+    },
+    {
+      "qualification_band": 5,
+      "active_60minute_wage_lt": 35,
+      "source": "R8/R15 design reference; task qualification, not automatic realm salary",
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      }
+    }
+  ],
+  "accounting": {
+    "currency": "Linh Thạch only",
+    "existing_default_wage_per_batch": 2,
+    "existing_eco01": {
+      "gross": 1000,
+      "active_minutes": 60,
+      "post_completion_cooldown_minutes": 1440,
+      "net_treasury_if_default_wage_paid": 998,
+      "scope": "one sect not per disciple"
+    },
+    "tax": {
+      "range": [
+        0,
+        100
+      ],
+      "default_candidate": 0,
+      "precedence": "owner exception > task/activity group > department > global; pin at earned event; only external personal gross taxable, not wage/service/internal transfer or already taxed income",
+      "rounding": "floor(gross*rate/100), one receipt",
+      "ownership": "material loot sect, no personal gear purchase"
+    },
+    "market": {
+      "existing_sellable": [
+        "linh_moc",
+        "thanh_thiet",
+        "thanh_linh_thao",
+        "linh_coc",
+        "huyen_thiet"
+      ],
+      "existing_default_roster_under30_quota": 20,
+      "existing_large_roster_cap": 4000,
+      "existing_per_buy": 5,
+      "existing_markup": 2,
+      "zero_quota": "closed, no implicit demand",
+      "candidate_price_formula": "bounded 0.75..1.25*base for funded approved new contracts only; buy>=sell; no price update on view",
+      "candidate_external_contract": "actual delivered surplus after reserves; buyer daily escrow=min(approved funded opening balance, contract ceiling); no fabricated replenishment; finite event budget allocated by future region design; if funds unavailable income=0",
+      "credit": "disabled until funded lender design; no forecast treated as receipt"
+    },
+    "wages": "reserve cash on assignment for proposed wages; pay actual earned entitlement once, existing earned arrears preserved; missed payment records liability, not negative balance; block discretionary jobs until reserve sufficient",
+    "service": "personal->sect transfers; 1 LT/verified Body minute existing; proposed free minimum rest and meal subsidy paid by sect resource, no new universal need penalty; optional service cash cannot be counted as outside income",
+    "reserve": "max(200 LT reference, next 3 days earned payroll + committed external expenses); exact existing protected policy prevails; prioritize food, medicine, pending whole Body gate and payroll before discretionary sales",
+    "contribution": "noncurrency; one eligible earned receipt, no sale or cash conversion",
+    "audit": "opening sect+personal+counterparty ledger, plus authorized external source minus authorized sink; all transfers zero aggregate change",
+    "r15_wage_authority": {
+      "status": "DESIGN_REFERENCE_NOT_RUNTIME",
+      "supersedes": "30-row exponential realm proxy (historical evidence only)",
+      "task_band_selection": "actual approved job qualification and complexity, independent of cultivation realm; no invented automatic pay tier",
+      "active_minute_rate": "band LT / 60; carry fractional entitlement per worker across jobs; settle integer LT without rounding each short batch upward",
+      "exclusive_basis": "one compensation basis per job: existing batch receipt OR active time contract, never both; preserve prior earned entitlement and arrears",
+      "personal_funding": "reserve actual wages before paid work, transfer sect to actual worker, study/body payment is internal transfer only if sect service; archive purchase external only when paid to outside seller",
+      "no_automatic_realm_salary": true
+    },
+    "r15_unit_authority": {
+      "status": "TARGET_DESIGN_NOT_MIGRATION",
+      "normal": "one physical unit per canonical ID; default reference",
+      "bulk": "historical optional SX-V55, isolate old saves and in-flight receipts; only 3 common resource quantities scaled x1000; do not use its raw numbers in default BOM",
+      "prices": "one reference LT unit; no blanket currency multiplier, historical source flags and prices stay separate; candidate shadow prices are not actual quotes",
+      "batch": "quantity/time selected by actual stock, labor, demand and capacity; no fixed total; no future yield before completed upgrade"
+    }
+  },
+  "validation": {
+    "profile_count": 75,
+    "source_price_count": 24,
+    "candidate_shadow_prices": 51,
+    "unpriced_reference": 0,
+    "r15_wage_bands": 5,
+    "r15_legacy_realm_rows": 30
+  },
+  "legacy_realm_wage_reference": [
+    {
       "realm": 1,
       "proposed_active_60minute_wage_lt": 15,
       "rank_stipend_lt_day": {
@@ -1129,54 +1248,5 @@
       },
       "source": "candidate; paid only actual authorized active time, not passive growth/waiting; no overlap with existing batch wage for same job"
     }
-  ],
-  "accounting": {
-    "currency": "Linh Thạch only",
-    "existing_default_wage_per_batch": 2,
-    "existing_eco01": {
-      "gross": 1000,
-      "active_minutes": 60,
-      "post_completion_cooldown_minutes": 1440,
-      "net_treasury_if_default_wage_paid": 998,
-      "scope": "one sect not per disciple"
-    },
-    "tax": {
-      "range": [
-        0,
-        100
-      ],
-      "default_candidate": 0,
-      "precedence": "owner exception > task/activity group > department > global; pin at earned event; only external personal gross taxable, not wage/service/internal transfer or already taxed income",
-      "rounding": "floor(gross*rate/100), one receipt",
-      "ownership": "material loot sect, no personal gear purchase"
-    },
-    "market": {
-      "existing_sellable": [
-        "linh_moc",
-        "thanh_thiet",
-        "thanh_linh_thao",
-        "linh_coc",
-        "huyen_thiet"
-      ],
-      "existing_default_roster_under30_quota": 20,
-      "existing_large_roster_cap": 4000,
-      "existing_per_buy": 5,
-      "existing_markup": 2,
-      "zero_quota": "closed, no implicit demand",
-      "candidate_price_formula": "bounded 0.75..1.25*base for funded approved new contracts only; buy>=sell; no price update on view",
-      "candidate_external_contract": "actual delivered surplus after reserves; buyer daily escrow=min(approved funded opening balance, contract ceiling); no fabricated replenishment; finite event budget allocated by future region design; if funds unavailable income=0",
-      "credit": "disabled until funded lender design; no forecast treated as receipt"
-    },
-    "wages": "reserve cash on assignment for proposed wages; pay actual earned entitlement once, existing earned arrears preserved; missed payment records liability, not negative balance; block discretionary jobs until reserve sufficient",
-    "service": "personal->sect transfers; 1 LT/verified Body minute existing; proposed free minimum rest and meal subsidy paid by sect resource, no new universal need penalty; optional service cash cannot be counted as outside income",
-    "reserve": "max(200 LT reference, next 3 days earned payroll + committed external expenses); exact existing protected policy prevails; prioritize food, medicine, pending whole Body gate and payroll before discretionary sales",
-    "contribution": "noncurrency; one eligible earned receipt, no sale or cash conversion",
-    "audit": "opening sect+personal+counterparty ledger, plus authorized external source minus authorized sink; all transfers zero aggregate change"
-  },
-  "validation": {
-    "profile_count": 75,
-    "source_price_count": 24,
-    "candidate_shadow_prices": 51,
-    "unpriced_reference": 0
-  }
+  ]
 }
