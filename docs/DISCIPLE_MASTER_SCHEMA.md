@@ -436,3 +436,35 @@ Disciple quality, root quality tier, combat power, many UI ratings/suitability s
 15. Trước khi triển khai thêm subsystem nhân vật, cập nhật master schema nếu design thay đổi.
 
 ---
+
+## D03 — DISCIPLE GROWTH — OWNER LOCKED 2026-12-03
+
+TOTAL GAMEPLAY DEPTH DESIGN / G05–G07 / PR72 / ONE GAME / WEB ONLY. Owner decisions supersede conflicting earlier design wording; no gameplay code authorized in this turn.
+
+| ID | Owner decision |
+|---|---|
+| 31B | Tính lại theo cả bảy thuộc tính nền. |
+| 32B | Tăng 0,10 điểm phần trăm mỗi điểm Tâm Tính, tối đa 50 điểm phần trăm. |
+| 33B | Tăng 0,05% mỗi điểm, tối đa 25%. |
+| 34A | Tông chủ thao tác từng lần đột phá Tu Vi. |
+| 35C | Có điều kiện, tài nguyên và cơ chế thử thách riêng của Luyện Thể. |
+| 36B | Tông chủ trực tiếp cấp phát toàn bộ tài nguyên cải tạo thuộc tính. |
+| 37C | Cho phép định hướng chiến đấu, sản xuất, tu luyện, quản lý và phát triển đa năng. |
+| 38C | Được thay đổi, giữ năng lực đã học nhưng cần thời gian và tài nguyên cho hướng mới. |
+| 39C | Kết hợp tự học, công trình đào tạo và truyền dạy từ đệ tử đủ năng lực. |
+| 40C | Đánh giá riêng tiềm năng chiến đấu, nghề nghiệp, tu luyện và khả năng phát triển; có giải thích nguồn. |
+| 41C | Cho phép đặt mục tiêu, thứ tự ưu tiên và ngân sách theo từng đệ tử hoặc nhóm. |
+| 42C | Thọ nguyên có ý nghĩa, tăng theo cảnh giới và có nhiều đường gia tăng; không ép mất đệ tử đã đầu tư khi còn phương án cứu. |
+| 43C | Cảnh báo sớm, có cơ hội kéo dài thọ nguyên, chuyển sinh hoặc bảo toàn một phần truyền thừa theo điều kiện. |
+| 44C | Lưu thành tựu, đột phá, sư đồ, cải tạo, cơ duyên và biến cố quan trọng; có provenance chống nhận thưởng trùng. |
+| 45C | Giá trị đến từ kinh nghiệm, kỹ năng, nghề, quan hệ và thành tựu thực tế; không buff tuổi đời vô điều kiện. |
+
+Reconciliation:
+- Seven permanent foundation values including mind_nature are the inputs for derived Disciple Quality; earlier six-only statements are superseded. Preserve immutable birth snapshots, IDs, no-reroll identity, open-point growth and rare-birth value. Revised quality thresholds/distribution and migration of old saves remain OPEN; do not silently apply six-axis thresholds to seven-axis totals.
+- D03 32B/33B explicitly approve D1 R2 numerical slopes, not implementation. See docs/design/D1_MIND_NATURE_V2_EFFECT_CONTRACT_20261118.md. Mood under D02 is separate from mind_nature.
+- D02 autonomous preparation and purchases remain valid, but no autonomous Tu Vi breakthrough or expenditure/allocation of permanent foundation-transformation resources. Each Tu Vi attempt requires explicit owner action; readiness notifications/AI preparation do not count as authorization. Existing failure, pill and eligibility rules remain unless separately changed.
+- Luyen The remains separate 30x10 track. Exact major-realm gate recipes, trials, risk, timing and authority require design; do not copy Tu Vi probability or add expedition stamina costs to ordinary work.
+- Training preferences and mentoring use one main job and actual arrival/time (D01); they are not new power stats, extra free learning XP or automatic skill grants. Preserve existing learning and profession authority; mentor eligibility, slots and costs remain open for D06/D10.
+- Lifetime/age design direction is locked by 42C/43C; exact lifespan curves, warning windows, rescue and reincarnation/inheritance rules remain open. No forced loss, free resurrection, invented inheritance or new rebirth runtime authorized here. Major life-history receipts must be stable and non-repeatable.
+- Preserve existing V2 Root/Bloodline/Physique/Trait/Destiny contracts, natural XP, item ownership, one clock, one Warehouse, ONE GAME and save compatibility. Next D04 Sect & Organization, then D05 Map/Logistics.
+
