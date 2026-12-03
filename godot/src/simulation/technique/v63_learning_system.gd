@@ -5,6 +5,82 @@ const CATALOGUE_PATH := "res://data/combat/v63_learning_catalog.json"
 const MAX_OPERATION_ID_LENGTH := 160
 const MAX_MASTERY_DELTA := 1000000.0
 const VALID_SLOTS := ["main", "aux_1", "aux_2"]
+const R24_TECHNIQUE_PATH := "res://data/combat/r24_earned_techniques.json"
+static var _r24_definitions: Dictionary = {}
+static var _r24_loaded := false
+
+static func r24_definitions() -> Dictionary:
+    if not _r24_loaded:
+        _r24_loaded = true
+        var parsed = JSON.parse_string(FileAccess.get_file_as_string(R24_TECHNIQUE_PATH))
+        if not parsed is Dictionary or not parsed.get("techniques",[]) is Array:
+            return _r24_definitions
+        var candidate: Dictionary = {}
+        for raw in parsed["techniques"]:
+            if not raw is Dictionary:
+                return _r24_definitions
+            var key := str(raw.get("id",""))
+            if not _valid_content_id(key) or candidate.has(key) or not bool(raw.get("r24_skill_source",false)) or str(raw.get("source_skill_id","")).is_empty():
+                return _r24_definitions
+            candidate[key] = raw
+        if candidate.size() != 252:
+            return _r24_definitions
+        for row in candidate.values():
+            for predecessor in row.get("prerequisite_technique_ids",[]):
+                if not candidate.has(str(predecessor)) or str(predecessor) == str(row["id"]):
+                    return _r24_definitions
+        _r24_definitions = candidate
+    return _r24_definitions
+
+# Meaningful casts are committed by V63PveMasteryReceipts. Count unique
+# encounters, not repeated casts in one battle; no new EXP or reward source.
+static func distinct_practice_count(record: Dictionary, disciple_id: String) -> int:
+    var encounters: Dictionary = {}
+    var delimiter := "/"+disciple_id+"/"
+    for event_id in record.get("mastery_cast_receipts",{}):
+        if not bool(record["mastery_cast_receipts"][event_id]):
+            continue
+        var key := str(event_id)
+        var index := key.rfind(delimiter)
+        if index <= 0:
+            continue
+        var suffix := key.substr(index+delimiter.length())
+        if suffix.is_valid_int() and int(suffix) > 0:
+            encounters[key.substr(0,index)] = true
+    return encounters.size()
+
+static func r24_source_reason(disciple: DiscipleState, info: Dictionary) -> String:
+    var skill_id := str(info.get("source_skill_id",""))
+    var definition := V63HumanSkillCombatSystem.skill_definition(skill_id)
+    var owned: Dictionary = disciple.v63_learned_skill_nodes.get(skill_id,{})
+    if definition.is_empty() or owned.is_empty() or str(definition.get("school","")) != str(info.get("school","")):
+        return "r24_source_skill_not_learned"
+    if distinct_practice_count(owned,str(disciple.id)) < int(info.get("practice_receipts",0)):
+        return "r24_distinct_practice_required"
+    return ""
+
+static func r24_study_reason(state: SimulationState, disciple: DiscipleState, info: Dictionary, overrides: Dictionary) -> String:
+    if not EconomySystem.new().r24_funded_jobs_enabled(state) or not state.sect.v63_learning_opt_in or not V63FeatureGates.is_enabled("sect_school_training",overrides):
+        return "r24_earned_learning_opt_in_required"
+    var branch: Dictionary = V63HumanSkillCombatSystem.branch_definitions().get(str(disciple.v63_combat_branch_id),{})
+    if str(branch.get("school","")) != str(info.get("school","")) or (str(info.get("branch","")) != "common" and str(info.get("branch","")) != str(disciple.v63_combat_branch_id)):
+        return "r24_technique_school_or_branch_required"
+    if not DiscipleRealmProgressV2.progression_ready(disciple) or R24EarnedGear.realm(disciple) < int(info.get("required_realm",1)):
+        return "r24_technique_realm_required"
+    var source_reason := r24_source_reason(disciple,info)
+    if not source_reason.is_empty():
+        return source_reason
+    if str(info.get("generation","human")) != "human":
+        var main := definition(disciple.active_technique_main)
+        var mastery: Dictionary = disciple.known_techniques.get(str(disciple.active_technique_main),{})
+        if str(main.get("school","")) != str(info.get("school","")) or int(mastery.get("mastery_stage",0)) < 3:
+            return "r24_main_mastery_3_required"
+        for predecessor in info.get("prerequisite_technique_ids",[]):
+            if int(disciple.known_techniques.get(str(predecessor),{}).get("mastery_stage",0)) < 3:
+                return "r24_predecessor_mastery_3_required"
+        if str(info.get("generation","")) == "divine" and not V63FeatureGates.is_enabled("divine_skill_combat",overrides):
+            return "divine_skill_combat_disabled"
+    return ""
 
 static func load_catalogue(path: String = CATALOGUE_PATH) -> Dictionary:
     var file := FileAccess.open(path, FileAccess.READ)
@@ -93,6 +169,9 @@ static func techniques() -> Array[Dictionary]:
     return result
 
 static func definition(technique_id: StringName) -> Dictionary:
+    var extension: Dictionary = r24_definitions().get(str(technique_id),{})
+    if not extension.is_empty():
+        return extension.duplicate(true)
     var loaded := load_catalogue()
     if not bool(loaded.get("ok", false)):
         return {}
@@ -135,16 +214,21 @@ func can_start_study(state: SimulationState, disciple: DiscipleState, technique_
     if has_active_job(disciple):
         return _failure("another_active_job")
     var source_codex := str(info.get("source_codex_id", ""))
-    if not V63SectArchiveSystem.transmission_available_for_disciple(state, disciple.id, source_codex, preview_overrides):
+    var extension := bool(info.get("r24_skill_source",false))
+    if extension:
+        var reason := r24_study_reason(state,disciple,info,preview_overrides)
+        if not reason.is_empty():
+            return _failure(reason)
+    elif not V63SectArchiveSystem.transmission_available_for_disciple(state, disciple.id, source_codex, preview_overrides):
         return _failure("required_manual_not_archived")
     for prerequisite in info.get("prerequisite_technique_ids", []):
         if not disciple.known_techniques.has(str(prerequisite)):
             return _failure("technique_prerequisite_missing:" + str(prerequisite))
-    if str(info.get("generation", "human")) == "immortal":
+    if not extension and str(info.get("generation", "human")) == "immortal":
         var prerequisite_reason := _immortal_prerequisite_reason(disciple, info)
         if not prerequisite_reason.is_empty():
             return _failure(prerequisite_reason)
-    if str(info.get("generation", "human")) == "divine":
+    if not extension and str(info.get("generation", "human")) == "divine":
         if not V63FeatureGates.is_enabled("divine_skill_combat", preview_overrides):
             return _failure("divine_skill_combat_disabled")
         var reason := _divine_prerequisite_reason(disciple, info)
@@ -272,7 +356,8 @@ func start_study(state: SimulationState, disciple: DiscipleState, technique_id: 
         "last_processed_tick":state.tick,
         "reserved_cost":{"contribution":contribution_cost,"spirit_stones":stone_cost},
         "cost_committed":false,
-        "r24_internal_study_fee":EconomySystem.new().r24_funded_jobs_enabled(state)
+        "r24_internal_study_fee":EconomySystem.new().r24_funded_jobs_enabled(state),
+        "r24_source_skill_id":str(check.definition.get("source_skill_id",""))
     }
     # Both personal balances are reserved atomically with the durable job receipt.
     disciple.contribution_points -= contribution_cost
@@ -355,7 +440,7 @@ func process_tick(state: SimulationState, preview_overrides: Dictionary = {}) ->
         if state.tick <= previous_tick:
             continue
         var elapsed := clampi(int(job.get("progress_ticks", 0)), 0, duration)
-        if learning_enabled:
+        if learning_enabled and (str(job.get("r24_source_skill_id","")).is_empty() or (disciple.hp > 0.0 and disciple.injury_level == 0 and disciple.region_id == &"sect" and disciple.active_pve_encounter_id.is_empty())):
             elapsed = mini(elapsed + state.tick - previous_tick, duration)
         job["progress_ticks"] = elapsed
         job["last_processed_tick"] = state.tick
@@ -446,6 +531,7 @@ static func validate_state(state: SimulationState) -> Array[String]:
     var definitions: Dictionary = {}
     for raw in loaded.data.techniques:
         definitions[str(raw.get("id", ""))] = raw
+    definitions.merge(r24_definitions())
     var mapped_jobs: Dictionary = {}
     var seen_job_ids: Dictionary = {}
     for raw_id in state.sect.v63_learning_active_jobs.keys():
@@ -488,7 +574,10 @@ static func validate_state(state: SimulationState) -> Array[String]:
             if not is_finite(xp) or xp < 0.0 or stage != mastery_stage_for_xp(xp):
                 errors.append("Invalid personal mastery for %s on %s." % [disciple.id, technique_id])
             var source_codex_id := str(row.get("source_codex_id", ""))
-            if source_codex_id != str(definitions[technique_id].get("source_codex_id", "")) \
+            if bool(definitions[technique_id].get("r24_skill_source",false)):
+                if not source_codex_id.is_empty() or str(row.get("r24_source_skill_id","")) != str(definitions[technique_id]["source_skill_id"]) or not disciple.v63_learned_skill_nodes.has(str(row.get("r24_source_skill_id",""))):
+                    errors.append("Known R24 technique lost personal source for %s." % technique_id)
+            elif source_codex_id != str(definitions[technique_id].get("source_codex_id", "")) \
                 or not bool(state.sect.v63_archived_codices.get(source_codex_id, false)):
                 errors.append("Known technique lost its archived manual source for %s." % technique_id)
         if not disciple.v63_study_job.is_empty():
@@ -516,6 +605,8 @@ static func validate_state(state: SimulationState) -> Array[String]:
                     errors.append("Invalid active study job timing/cost for %s." % disciple.id)
                 if str(job.get("source_codex_id", "")) != str(definitions[technique_id].get("source_codex_id", "")):
                     errors.append("Active study job source mismatch for %s." % disciple.id)
+                if bool(definitions[technique_id].get("r24_skill_source",false)) and (str(job.get("r24_source_skill_id","")) != str(definitions[technique_id]["source_skill_id"]) or not disciple.v63_learned_skill_nodes.has(str(job.get("r24_source_skill_id","")))):
+                    errors.append("Active R24 study lost personal source for %s." % disciple.id)
                 var start_receipt = state.sect.v63_learning_operation_receipts.get(start_request_id, {})
                 if not (start_receipt is Dictionary) or str(start_receipt.get("operation", "")) != "study_started" \
                     or str(start_receipt.get("job_id", "")) != job_id:
@@ -568,7 +659,11 @@ func _complete_study(state: SimulationState, disciple: DiscipleState, job: Dicti
     if definition(StringName(technique_id)).is_empty() or disciple.known_techniques.has(technique_id):
         return _failure("study_completion_conflict")
     var source_codex_id := str(job.get("source_codex_id", ""))
-    if not bool(state.sect.v63_archived_codices.get(source_codex_id, false)):
+    var info := definition(StringName(technique_id))
+    if bool(info.get("r24_skill_source",false)):
+        if str(job.get("r24_source_skill_id","")) != str(info["source_skill_id"]) or not r24_source_reason(disciple,info).is_empty():
+            return _failure("r24_personal_source_missing")
+    elif not bool(state.sect.v63_archived_codices.get(source_codex_id, false)):
         return _failure("required_manual_transmission_missing")
     var cost: Dictionary = job.get("reserved_cost", {})
     if int(job.get("progress_ticks", 0)) < int(job.get("duration_ticks", 0)) or bool(job.get("cost_committed", true)):
@@ -582,7 +677,8 @@ func _complete_study(state: SimulationState, disciple: DiscipleState, job: Dicti
         "mastery_xp":0.0,
         "mastery_stage":0,
         "learned_tick":state.tick,
-        "source_codex_id":source_codex_id
+        "source_codex_id":source_codex_id,
+        "r24_source_skill_id":str(job.get("r24_source_skill_id",""))
     }
     job["cost_committed"] = true
     state.sect.spirit_stones += internal_fee

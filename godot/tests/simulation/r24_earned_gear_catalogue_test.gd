@@ -43,6 +43,20 @@ func _run() -> void:
         push_error("R24 support predicate mismatch")
         quit(1)
         return
+    if V63LearningSystem.r24_definitions().size() != 252:
+        push_error("R24 technique extension coverage mismatch")
+        quit(1)
+        return
+    var extension := V63LearningSystem.definition(&"tmb.technique.sword.ngu_kiem.human.base.0")
+    if str(extension.get("source_skill_id","")) != "tmb.skill.sword.ngu_kiem.active_01.human" or int(extension.get("cost",{}).get("spirit_stones",0)) != 15:
+        push_error("R24 technique source or cost mismatch")
+        quit(1)
+        return
+    var practice := {"mastery_cast_receipts":{"run-a/d/1":true,"run-a/d/2":true,"run-b/d/1":true,"invalid":true}}
+    if V63LearningSystem.distinct_practice_count(practice,"d") != 2:
+        push_error("R24 practice distinct encounter mismatch")
+        quit(1)
+        return
     var row := R24EarnedGear.definition("design.gear.r01.weapon")
     var base := R24EarnedGear.flat_stats(row,1)
     var improved := R24EarnedGear.flat_stats(row,12,10)

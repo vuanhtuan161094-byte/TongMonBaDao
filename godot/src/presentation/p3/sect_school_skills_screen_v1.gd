@@ -438,7 +438,12 @@ func _append_techniques(stack: VBoxContainer,d: DiscipleState) -> int:
             var job: Dictionary = d.v63_study_job
             var row := _method_row(stack,"ĐANG HỌC · "+str(job.get("technique_id",""))+"\n%d/%d nhịp" % [int(job.get("progress_ticks",0)),int(job.get("duration_ticks",0))])
             _method_action(row,"HỦY HỌC",str(job.get("job_id","")),"cancel_method",live and ready)
-        for definition in V63LearningSystem.techniques():
+        var methods: Array = V63LearningSystem.techniques()
+        if EconomySystem.new().r24_funded_jobs_enabled(_state):
+            for extension in V63LearningSystem.r24_definitions().values():
+                if str(extension.get("school","")) == _school and str(extension.get("generation","")) == _skill_tier:
+                    methods.append(extension)
+        for definition in methods:
             var id := str(definition.get("id",""))
             var cost: Dictionary = definition.get("cost",{})
             var known := d.known_techniques.has(id)
