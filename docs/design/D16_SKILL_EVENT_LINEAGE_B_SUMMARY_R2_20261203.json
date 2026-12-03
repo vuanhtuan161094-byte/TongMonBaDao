@@ -1,0 +1,227 @@
+{
+  "status": "DESIGN_MODEL_ONLY",
+  "model_ref": "9f52f11d01282132375323f95c768981eccb9c72",
+  "team3": [
+    [
+      "spear",
+      "ho_quan_thuong",
+      "tank"
+    ],
+    [
+      "formation",
+      "sat_phat_tran",
+      "damage"
+    ],
+    [
+      "summon",
+      "kiem_linh",
+      "damage"
+    ],
+    [
+      "talisman",
+      "phong_an_phu",
+      "support"
+    ],
+    [
+      "palm",
+      "hoi_phong_chuong",
+      "heal"
+    ],
+    [
+      "poison",
+      "co_doc",
+      "damage"
+    ]
+  ],
+  "solo_cases": 4104,
+  "team_cases": 532,
+  "invalid": 0,
+  "selected_skill_ids_in_additional_cases": 938,
+  "team_stats": {
+    "anchor|1|specialist|a": {
+      "n": 60,
+      "w": 60,
+      "d": 0,
+      "meanTTK": 1.95,
+      "meanSurvivors": 6
+    },
+    "anchor|5|specialist|a": {
+      "n": 60,
+      "w": 60,
+      "d": 0,
+      "meanTTK": 3.32,
+      "meanSurvivors": 6
+    },
+    "anchor|1|specialist|b": {
+      "n": 35,
+      "w": 35,
+      "d": 0,
+      "meanTTK": 1.75,
+      "meanSurvivors": 6
+    },
+    "anchor|1|balanced|b": {
+      "n": 35,
+      "w": 35,
+      "d": 0,
+      "meanTTK": 1.28,
+      "meanSurvivors": 6
+    },
+    "anchor|1|offense|b": {
+      "n": 35,
+      "w": 35,
+      "d": 0,
+      "meanTTK": 0.89,
+      "meanSurvivors": 6
+    },
+    "anchor|5|specialist|b": {
+      "n": 35,
+      "w": 35,
+      "d": 0,
+      "meanTTK": 2.66,
+      "meanSurvivors": 6
+    },
+    "anchor|5|balanced|b": {
+      "n": 35,
+      "w": 35,
+      "d": 0,
+      "meanTTK": 2.05,
+      "meanSurvivors": 6
+    },
+    "anchor|5|offense|b": {
+      "n": 35,
+      "w": 35,
+      "d": 0,
+      "meanTTK": 1.44,
+      "meanSurvivors": 6
+    },
+    "named|1|specialist|a": {
+      "n": 9,
+      "w": 9,
+      "d": 0,
+      "meanTTK": 18.36,
+      "meanSurvivors": 6
+    },
+    "named|5|specialist|a": {
+      "n": 9,
+      "w": 9,
+      "d": 0,
+      "meanTTK": 32.69,
+      "meanSurvivors": 6
+    },
+    "named|1|specialist|b": {
+      "n": 6,
+      "w": 6,
+      "d": 0,
+      "meanTTK": 18,
+      "meanSurvivors": 6
+    },
+    "named|1|balanced|b": {
+      "n": 6,
+      "w": 6,
+      "d": 0,
+      "meanTTK": 16.29,
+      "meanSurvivors": 6
+    },
+    "named|1|offense|b": {
+      "n": 6,
+      "w": 6,
+      "d": 0,
+      "meanTTK": 11.88,
+      "meanSurvivors": 5.17
+    },
+    "named|5|specialist|b": {
+      "n": 6,
+      "w": 6,
+      "d": 0,
+      "meanTTK": 32.38,
+      "meanSurvivors": 6
+    },
+    "named|5|balanced|b": {
+      "n": 6,
+      "w": 6,
+      "d": 0,
+      "meanTTK": 30.88,
+      "meanSurvivors": 5.33
+    },
+    "named|5|offense|b": {
+      "n": 6,
+      "w": 4,
+      "d": 2,
+      "meanTTK": 17.13,
+      "meanSurvivors": 3.33
+    },
+    "leader|1|specialist|a": {
+      "n": 25,
+      "w": 25,
+      "d": 0,
+      "meanTTK": 6.77,
+      "meanSurvivors": 6
+    },
+    "leader|5|specialist|a": {
+      "n": 25,
+      "w": 25,
+      "d": 0,
+      "meanTTK": 12.91,
+      "meanSurvivors": 6
+    },
+    "leader|1|specialist|b": {
+      "n": 16,
+      "w": 16,
+      "d": 0,
+      "meanTTK": 5.22,
+      "meanSurvivors": 6
+    },
+    "leader|1|balanced|b": {
+      "n": 16,
+      "w": 16,
+      "d": 0,
+      "meanTTK": 4.39,
+      "meanSurvivors": 6
+    },
+    "leader|1|offense|b": {
+      "n": 16,
+      "w": 16,
+      "d": 0,
+      "meanTTK": 2.59,
+      "meanSurvivors": 6
+    },
+    "leader|5|specialist|b": {
+      "n": 16,
+      "w": 16,
+      "d": 0,
+      "meanTTK": 10.08,
+      "meanSurvivors": 6
+    },
+    "leader|5|balanced|b": {
+      "n": 16,
+      "w": 16,
+      "d": 0,
+      "meanTTK": 8.81,
+      "meanSurvivors": 6
+    },
+    "leader|5|offense|b": {
+      "n": 16,
+      "w": 16,
+      "d": 0,
+      "meanTTK": 5.48,
+      "meanSurvivors": 6
+    },
+    "legacy|1|specialist|a": {
+      "n": 1,
+      "w": 1,
+      "d": 0,
+      "meanTTK": 5.5,
+      "meanSurvivors": 6
+    },
+    "legacy|5|specialist|a": {
+      "n": 1,
+      "w": 1,
+      "d": 0,
+      "meanTTK": 12,
+      "meanSurvivors": 6
+    }
+  },
+  "notes": [
+    "B only for realm>=11, no duplicate human A/B. Specialist adds summon and formation. No rare, no full gear effects, no true geometry; same limitations as R2 model. Counts selected skill IDs, not necessarily cast or all catalog IDs."
+  ]
+}
