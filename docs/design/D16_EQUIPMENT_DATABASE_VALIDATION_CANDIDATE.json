@@ -1,0 +1,1457 @@
+{
+  "status": "STATIC_REFERENCE_VALIDATION_NOT_GAMEPLAY_PASS",
+  "source_head": "f9b64271929d45acefea7e8406bb47f365ef8b7d",
+  "summary": {
+    "ordinary_templates": 300,
+    "extra_weapon_templates": 180,
+    "set_templates": 2800,
+    "ordinary_variant_total": 3280,
+    "normalized_quality_combinations": 39360,
+    "unique_design_ids": 4399,
+    "duplicate_ids": 0,
+    "distinct_material_ids": 60,
+    "unknown_material_profile_ids": [],
+    "bad_qty": 0,
+    "affix": 123,
+    "enhancement_rows": 3000,
+    "special_families": 36,
+    "special_variants": 936,
+    "scenarios": 90,
+    "kit_bom_mismatch": [],
+    "over_480_combined": 23,
+    "max_combined": {
+      "realm": 29,
+      "scenario": "invested",
+      "kit_matches_original": true,
+      "kit_minutes": 832,
+      "kit_fee": 676,
+      "added_daily_forge_minutes": 118.86,
+      "added_daily_service_lt": 96.57,
+      "existing_known_support_worker_minutes": 611.94,
+      "combined_known_support_minutes": 730.8,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r29.essence",
+        "tmb.monster.material.r29.bone"
+      ]
+    },
+    "r1": [
+      {
+        "realm": 1,
+        "scenario": "ordinary",
+        "kit_matches_original": true,
+        "kit_minutes": 144,
+        "kit_fee": 52,
+        "added_daily_forge_minutes": 20.57,
+        "added_daily_service_lt": 7.43,
+        "existing_known_support_worker_minutes": 95.08,
+        "combined_known_support_minutes": 115.65,
+        "original_unknown_price_ids": []
+      },
+      {
+        "realm": 1,
+        "scenario": "optimized",
+        "kit_matches_original": true,
+        "kit_minutes": 144,
+        "kit_fee": 52,
+        "added_daily_forge_minutes": 20.57,
+        "added_daily_service_lt": 7.43,
+        "existing_known_support_worker_minutes": 97.61,
+        "combined_known_support_minutes": 118.18,
+        "original_unknown_price_ids": []
+      },
+      {
+        "realm": 1,
+        "scenario": "invested",
+        "kit_matches_original": true,
+        "kit_minutes": 144,
+        "kit_fee": 52,
+        "added_daily_forge_minutes": 20.57,
+        "added_daily_service_lt": 7.43,
+        "existing_known_support_worker_minutes": 100.03,
+        "combined_known_support_minutes": 120.6,
+        "original_unknown_price_ids": []
+      }
+    ],
+    "r30": [
+      {
+        "realm": 30,
+        "scenario": "ordinary",
+        "kit_matches_original": true,
+        "kit_minutes": 852,
+        "kit_fee": 696,
+        "added_daily_forge_minutes": 121.71,
+        "added_daily_service_lt": 99.43,
+        "existing_known_support_worker_minutes": 294.45,
+        "combined_known_support_minutes": 416.16,
+        "original_unknown_price_ids": [
+          "tmb.monster.material.r29.essence",
+          "tmb.monster.material.r29.bone"
+        ]
+      },
+      {
+        "realm": 30,
+        "scenario": "optimized",
+        "kit_matches_original": true,
+        "kit_minutes": 852,
+        "kit_fee": 696,
+        "added_daily_forge_minutes": 121.71,
+        "added_daily_service_lt": 99.43,
+        "existing_known_support_worker_minutes": 324.45,
+        "combined_known_support_minutes": 446.16,
+        "original_unknown_price_ids": [
+          "tmb.monster.material.r29.essence",
+          "tmb.monster.material.r29.bone"
+        ]
+      },
+      {
+        "realm": 30,
+        "scenario": "invested",
+        "kit_matches_original": true,
+        "kit_minutes": 852,
+        "kit_fee": 696,
+        "added_daily_forge_minutes": 121.71,
+        "added_daily_service_lt": 99.43,
+        "existing_known_support_worker_minutes": 491.11,
+        "combined_known_support_minutes": 612.82,
+        "original_unknown_price_ids": [
+          "tmb.monster.material.r29.essence",
+          "tmb.monster.material.r29.bone"
+        ]
+      }
+    ],
+    "roll_sum": [
+      100,
+      100,
+      100
+    ],
+    "base_links": true
+  },
+  "scenarios": [
+    {
+      "realm": 1,
+      "scenario": "ordinary",
+      "kit_matches_original": true,
+      "kit_minutes": 144,
+      "kit_fee": 52,
+      "added_daily_forge_minutes": 20.57,
+      "added_daily_service_lt": 7.43,
+      "existing_known_support_worker_minutes": 95.08,
+      "combined_known_support_minutes": 115.65,
+      "original_unknown_price_ids": []
+    },
+    {
+      "realm": 1,
+      "scenario": "optimized",
+      "kit_matches_original": true,
+      "kit_minutes": 144,
+      "kit_fee": 52,
+      "added_daily_forge_minutes": 20.57,
+      "added_daily_service_lt": 7.43,
+      "existing_known_support_worker_minutes": 97.61,
+      "combined_known_support_minutes": 118.18,
+      "original_unknown_price_ids": []
+    },
+    {
+      "realm": 1,
+      "scenario": "invested",
+      "kit_matches_original": true,
+      "kit_minutes": 144,
+      "kit_fee": 52,
+      "added_daily_forge_minutes": 20.57,
+      "added_daily_service_lt": 7.43,
+      "existing_known_support_worker_minutes": 100.03,
+      "combined_known_support_minutes": 120.6,
+      "original_unknown_price_ids": []
+    },
+    {
+      "realm": 2,
+      "scenario": "ordinary",
+      "kit_matches_original": true,
+      "kit_minutes": 164,
+      "kit_fee": 72,
+      "added_daily_forge_minutes": 23.43,
+      "added_daily_service_lt": 10.29,
+      "existing_known_support_worker_minutes": 115.39,
+      "combined_known_support_minutes": 138.82,
+      "original_unknown_price_ids": []
+    },
+    {
+      "realm": 2,
+      "scenario": "optimized",
+      "kit_matches_original": true,
+      "kit_minutes": 164,
+      "kit_fee": 72,
+      "added_daily_forge_minutes": 23.43,
+      "added_daily_service_lt": 10.29,
+      "existing_known_support_worker_minutes": 118.05,
+      "combined_known_support_minutes": 141.48,
+      "original_unknown_price_ids": []
+    },
+    {
+      "realm": 2,
+      "scenario": "invested",
+      "kit_matches_original": true,
+      "kit_minutes": 164,
+      "kit_fee": 72,
+      "added_daily_forge_minutes": 23.43,
+      "added_daily_service_lt": 10.29,
+      "existing_known_support_worker_minutes": 120.6,
+      "combined_known_support_minutes": 144.03,
+      "original_unknown_price_ids": []
+    },
+    {
+      "realm": 3,
+      "scenario": "ordinary",
+      "kit_matches_original": true,
+      "kit_minutes": 184,
+      "kit_fee": 92,
+      "added_daily_forge_minutes": 26.29,
+      "added_daily_service_lt": 13.14,
+      "existing_known_support_worker_minutes": 197.97,
+      "combined_known_support_minutes": 224.26,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r03.essence",
+        "tmb.monster.material.r03.bone"
+      ]
+    },
+    {
+      "realm": 3,
+      "scenario": "optimized",
+      "kit_matches_original": true,
+      "kit_minutes": 184,
+      "kit_fee": 92,
+      "added_daily_forge_minutes": 26.29,
+      "added_daily_service_lt": 13.14,
+      "existing_known_support_worker_minutes": 247.25,
+      "combined_known_support_minutes": 273.54,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r03.essence",
+        "tmb.monster.material.r03.bone"
+      ]
+    },
+    {
+      "realm": 3,
+      "scenario": "invested",
+      "kit_matches_original": true,
+      "kit_minutes": 184,
+      "kit_fee": 92,
+      "added_daily_forge_minutes": 26.29,
+      "added_daily_service_lt": 13.14,
+      "existing_known_support_worker_minutes": 479.77,
+      "combined_known_support_minutes": 506.06,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r03.essence",
+        "tmb.monster.material.r03.bone"
+      ]
+    },
+    {
+      "realm": 4,
+      "scenario": "ordinary",
+      "kit_matches_original": true,
+      "kit_minutes": 204,
+      "kit_fee": 112,
+      "added_daily_forge_minutes": 29.14,
+      "added_daily_service_lt": 16,
+      "existing_known_support_worker_minutes": 186.07,
+      "combined_known_support_minutes": 215.21,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r04.essence",
+        "tmb.monster.material.r04.bone"
+      ]
+    },
+    {
+      "realm": 4,
+      "scenario": "optimized",
+      "kit_matches_original": true,
+      "kit_minutes": 204,
+      "kit_fee": 112,
+      "added_daily_forge_minutes": 29.14,
+      "added_daily_service_lt": 16,
+      "existing_known_support_worker_minutes": 218.33,
+      "combined_known_support_minutes": 247.47,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r04.essence",
+        "tmb.monster.material.r04.bone"
+      ]
+    },
+    {
+      "realm": 4,
+      "scenario": "invested",
+      "kit_matches_original": true,
+      "kit_minutes": 204,
+      "kit_fee": 112,
+      "added_daily_forge_minutes": 29.14,
+      "added_daily_service_lt": 16,
+      "existing_known_support_worker_minutes": 431.67,
+      "combined_known_support_minutes": 460.81,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r04.essence",
+        "tmb.monster.material.r04.bone"
+      ]
+    },
+    {
+      "realm": 5,
+      "scenario": "ordinary",
+      "kit_matches_original": true,
+      "kit_minutes": 224,
+      "kit_fee": 132,
+      "added_daily_forge_minutes": 32,
+      "added_daily_service_lt": 18.86,
+      "existing_known_support_worker_minutes": 186.6,
+      "combined_known_support_minutes": 218.6,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r05.essence",
+        "tmb.monster.material.r05.bone"
+      ]
+    },
+    {
+      "realm": 5,
+      "scenario": "optimized",
+      "kit_matches_original": true,
+      "kit_minutes": 224,
+      "kit_fee": 132,
+      "added_daily_forge_minutes": 32,
+      "added_daily_service_lt": 18.86,
+      "existing_known_support_worker_minutes": 217.06,
+      "combined_known_support_minutes": 249.06,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r05.essence",
+        "tmb.monster.material.r05.bone"
+      ]
+    },
+    {
+      "realm": 5,
+      "scenario": "invested",
+      "kit_matches_original": true,
+      "kit_minutes": 224,
+      "kit_fee": 132,
+      "added_daily_forge_minutes": 32,
+      "added_daily_service_lt": 18.86,
+      "existing_known_support_worker_minutes": 427.01,
+      "combined_known_support_minutes": 459.01,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r05.essence",
+        "tmb.monster.material.r05.bone"
+      ]
+    },
+    {
+      "realm": 6,
+      "scenario": "ordinary",
+      "kit_matches_original": true,
+      "kit_minutes": 244,
+      "kit_fee": 152,
+      "added_daily_forge_minutes": 34.86,
+      "added_daily_service_lt": 21.71,
+      "existing_known_support_worker_minutes": 188.2,
+      "combined_known_support_minutes": 223.06,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r06.essence",
+        "tmb.monster.material.r06.bone"
+      ]
+    },
+    {
+      "realm": 6,
+      "scenario": "optimized",
+      "kit_matches_original": true,
+      "kit_minutes": 244,
+      "kit_fee": 152,
+      "added_daily_forge_minutes": 34.86,
+      "added_daily_service_lt": 21.71,
+      "existing_known_support_worker_minutes": 220.33,
+      "combined_known_support_minutes": 255.19,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r06.essence",
+        "tmb.monster.material.r06.bone"
+      ]
+    },
+    {
+      "realm": 6,
+      "scenario": "invested",
+      "kit_matches_original": true,
+      "kit_minutes": 244,
+      "kit_fee": 152,
+      "added_daily_forge_minutes": 34.86,
+      "added_daily_service_lt": 21.71,
+      "existing_known_support_worker_minutes": 431.69,
+      "combined_known_support_minutes": 466.55,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r06.essence",
+        "tmb.monster.material.r06.bone"
+      ]
+    },
+    {
+      "realm": 7,
+      "scenario": "ordinary",
+      "kit_matches_original": true,
+      "kit_minutes": 264,
+      "kit_fee": 172,
+      "added_daily_forge_minutes": 37.71,
+      "added_daily_service_lt": 24.57,
+      "existing_known_support_worker_minutes": 157.64,
+      "combined_known_support_minutes": 195.35,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r07.essence",
+        "tmb.monster.material.r07.bone"
+      ]
+    },
+    {
+      "realm": 7,
+      "scenario": "optimized",
+      "kit_matches_original": true,
+      "kit_minutes": 264,
+      "kit_fee": 172,
+      "added_daily_forge_minutes": 37.71,
+      "added_daily_service_lt": 24.57,
+      "existing_known_support_worker_minutes": 179.58,
+      "combined_known_support_minutes": 217.29,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r07.essence",
+        "tmb.monster.material.r07.bone"
+      ]
+    },
+    {
+      "realm": 7,
+      "scenario": "invested",
+      "kit_matches_original": true,
+      "kit_minutes": 264,
+      "kit_fee": 172,
+      "added_daily_forge_minutes": 37.71,
+      "added_daily_service_lt": 24.57,
+      "existing_known_support_worker_minutes": 277.98,
+      "combined_known_support_minutes": 315.69,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r07.essence",
+        "tmb.monster.material.r07.bone"
+      ]
+    },
+    {
+      "realm": 8,
+      "scenario": "ordinary",
+      "kit_matches_original": true,
+      "kit_minutes": 284,
+      "kit_fee": 192,
+      "added_daily_forge_minutes": 40.57,
+      "added_daily_service_lt": 27.43,
+      "existing_known_support_worker_minutes": 227.93,
+      "combined_known_support_minutes": 268.5,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r08.essence",
+        "tmb.monster.material.r08.bone"
+      ]
+    },
+    {
+      "realm": 8,
+      "scenario": "optimized",
+      "kit_matches_original": true,
+      "kit_minutes": 284,
+      "kit_fee": 192,
+      "added_daily_forge_minutes": 40.57,
+      "added_daily_service_lt": 27.43,
+      "existing_known_support_worker_minutes": 282.68,
+      "combined_known_support_minutes": 323.25,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r08.essence",
+        "tmb.monster.material.r08.bone"
+      ]
+    },
+    {
+      "realm": 8,
+      "scenario": "invested",
+      "kit_matches_original": true,
+      "kit_minutes": 284,
+      "kit_fee": 192,
+      "added_daily_forge_minutes": 40.57,
+      "added_daily_service_lt": 27.43,
+      "existing_known_support_worker_minutes": 517.44,
+      "combined_known_support_minutes": 558.01,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r08.essence",
+        "tmb.monster.material.r08.bone"
+      ]
+    },
+    {
+      "realm": 9,
+      "scenario": "ordinary",
+      "kit_matches_original": true,
+      "kit_minutes": 304,
+      "kit_fee": 212,
+      "added_daily_forge_minutes": 43.43,
+      "added_daily_service_lt": 30.29,
+      "existing_known_support_worker_minutes": 238.91,
+      "combined_known_support_minutes": 282.34,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r09.essence",
+        "tmb.monster.material.r09.bone"
+      ]
+    },
+    {
+      "realm": 9,
+      "scenario": "optimized",
+      "kit_matches_original": true,
+      "kit_minutes": 304,
+      "kit_fee": 212,
+      "added_daily_forge_minutes": 43.43,
+      "added_daily_service_lt": 30.29,
+      "existing_known_support_worker_minutes": 302.58,
+      "combined_known_support_minutes": 346.01,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r09.essence",
+        "tmb.monster.material.r09.bone"
+      ]
+    },
+    {
+      "realm": 9,
+      "scenario": "invested",
+      "kit_matches_original": true,
+      "kit_minutes": 304,
+      "kit_fee": 212,
+      "added_daily_forge_minutes": 43.43,
+      "added_daily_service_lt": 30.29,
+      "existing_known_support_worker_minutes": 546.66,
+      "combined_known_support_minutes": 590.09,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r09.essence",
+        "tmb.monster.material.r09.bone"
+      ]
+    },
+    {
+      "realm": 10,
+      "scenario": "ordinary",
+      "kit_matches_original": true,
+      "kit_minutes": 324,
+      "kit_fee": 232,
+      "added_daily_forge_minutes": 46.29,
+      "added_daily_service_lt": 33.14,
+      "existing_known_support_worker_minutes": 252.75,
+      "combined_known_support_minutes": 299.04,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r10.essence",
+        "tmb.monster.material.r10.bone"
+      ]
+    },
+    {
+      "realm": 10,
+      "scenario": "optimized",
+      "kit_matches_original": true,
+      "kit_minutes": 324,
+      "kit_fee": 232,
+      "added_daily_forge_minutes": 46.29,
+      "added_daily_service_lt": 33.14,
+      "existing_known_support_worker_minutes": 328.78,
+      "combined_known_support_minutes": 375.07,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r10.essence",
+        "tmb.monster.material.r10.bone"
+      ]
+    },
+    {
+      "realm": 10,
+      "scenario": "invested",
+      "kit_matches_original": true,
+      "kit_minutes": 324,
+      "kit_fee": 232,
+      "added_daily_forge_minutes": 46.29,
+      "added_daily_service_lt": 33.14,
+      "existing_known_support_worker_minutes": 587.06,
+      "combined_known_support_minutes": 633.35,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r10.essence",
+        "tmb.monster.material.r10.bone"
+      ]
+    },
+    {
+      "realm": 11,
+      "scenario": "ordinary",
+      "kit_matches_original": true,
+      "kit_minutes": 408,
+      "kit_fee": 284,
+      "added_daily_forge_minutes": 58.29,
+      "added_daily_service_lt": 40.57,
+      "existing_known_support_worker_minutes": 200.53,
+      "combined_known_support_minutes": 258.82,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r11.bone"
+      ]
+    },
+    {
+      "realm": 11,
+      "scenario": "optimized",
+      "kit_matches_original": true,
+      "kit_minutes": 408,
+      "kit_fee": 284,
+      "added_daily_forge_minutes": 58.29,
+      "added_daily_service_lt": 40.57,
+      "existing_known_support_worker_minutes": 223.59,
+      "combined_known_support_minutes": 281.88,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r11.bone"
+      ]
+    },
+    {
+      "realm": 11,
+      "scenario": "invested",
+      "kit_matches_original": true,
+      "kit_minutes": 408,
+      "kit_fee": 284,
+      "added_daily_forge_minutes": 58.29,
+      "added_daily_service_lt": 40.57,
+      "existing_known_support_worker_minutes": 365.1,
+      "combined_known_support_minutes": 423.39,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r11.bone"
+      ]
+    },
+    {
+      "realm": 12,
+      "scenario": "ordinary",
+      "kit_matches_original": true,
+      "kit_minutes": 428,
+      "kit_fee": 304,
+      "added_daily_forge_minutes": 61.14,
+      "added_daily_service_lt": 43.43,
+      "existing_known_support_worker_minutes": 237.02,
+      "combined_known_support_minutes": 298.16,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r12.essence",
+        "tmb.monster.material.r12.bone"
+      ]
+    },
+    {
+      "realm": 12,
+      "scenario": "optimized",
+      "kit_matches_original": true,
+      "kit_minutes": 428,
+      "kit_fee": 304,
+      "added_daily_forge_minutes": 61.14,
+      "added_daily_service_lt": 43.43,
+      "existing_known_support_worker_minutes": 265.06,
+      "combined_known_support_minutes": 326.2,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r12.essence",
+        "tmb.monster.material.r12.bone"
+      ]
+    },
+    {
+      "realm": 12,
+      "scenario": "invested",
+      "kit_matches_original": true,
+      "kit_minutes": 428,
+      "kit_fee": 304,
+      "added_daily_forge_minutes": 61.14,
+      "added_daily_service_lt": 43.43,
+      "existing_known_support_worker_minutes": 467.19,
+      "combined_known_support_minutes": 528.33,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r12.essence",
+        "tmb.monster.material.r12.bone"
+      ]
+    },
+    {
+      "realm": 13,
+      "scenario": "ordinary",
+      "kit_matches_original": true,
+      "kit_minutes": 448,
+      "kit_fee": 324,
+      "added_daily_forge_minutes": 64,
+      "added_daily_service_lt": 46.29,
+      "existing_known_support_worker_minutes": 218.44,
+      "combined_known_support_minutes": 282.44,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r13.essence",
+        "tmb.monster.material.r13.bone"
+      ]
+    },
+    {
+      "realm": 13,
+      "scenario": "optimized",
+      "kit_matches_original": true,
+      "kit_minutes": 448,
+      "kit_fee": 324,
+      "added_daily_forge_minutes": 64,
+      "added_daily_service_lt": 46.29,
+      "existing_known_support_worker_minutes": 246.42,
+      "combined_known_support_minutes": 310.42,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r13.essence",
+        "tmb.monster.material.r13.bone"
+      ]
+    },
+    {
+      "realm": 13,
+      "scenario": "invested",
+      "kit_matches_original": true,
+      "kit_minutes": 448,
+      "kit_fee": 324,
+      "added_daily_forge_minutes": 64,
+      "added_daily_service_lt": 46.29,
+      "existing_known_support_worker_minutes": 391.1,
+      "combined_known_support_minutes": 455.1,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r13.essence",
+        "tmb.monster.material.r13.bone"
+      ]
+    },
+    {
+      "realm": 14,
+      "scenario": "ordinary",
+      "kit_matches_original": true,
+      "kit_minutes": 468,
+      "kit_fee": 344,
+      "added_daily_forge_minutes": 66.86,
+      "added_daily_service_lt": 49.14,
+      "existing_known_support_worker_minutes": 220.38,
+      "combined_known_support_minutes": 287.24,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r14.essence",
+        "tmb.monster.material.r14.bone"
+      ]
+    },
+    {
+      "realm": 14,
+      "scenario": "optimized",
+      "kit_matches_original": true,
+      "kit_minutes": 468,
+      "kit_fee": 344,
+      "added_daily_forge_minutes": 66.86,
+      "added_daily_service_lt": 49.14,
+      "existing_known_support_worker_minutes": 250.05,
+      "combined_known_support_minutes": 316.91,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r14.essence",
+        "tmb.monster.material.r14.bone"
+      ]
+    },
+    {
+      "realm": 14,
+      "scenario": "invested",
+      "kit_matches_original": true,
+      "kit_minutes": 468,
+      "kit_fee": 344,
+      "added_daily_forge_minutes": 66.86,
+      "added_daily_service_lt": 49.14,
+      "existing_known_support_worker_minutes": 396.71,
+      "combined_known_support_minutes": 463.57,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r14.essence",
+        "tmb.monster.material.r14.bone"
+      ]
+    },
+    {
+      "realm": 15,
+      "scenario": "ordinary",
+      "kit_matches_original": true,
+      "kit_minutes": 488,
+      "kit_fee": 364,
+      "added_daily_forge_minutes": 69.71,
+      "added_daily_service_lt": 52,
+      "existing_known_support_worker_minutes": 220.8,
+      "combined_known_support_minutes": 290.51,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r15.essence",
+        "tmb.monster.material.r15.bone"
+      ]
+    },
+    {
+      "realm": 15,
+      "scenario": "optimized",
+      "kit_matches_original": true,
+      "kit_minutes": 488,
+      "kit_fee": 364,
+      "added_daily_forge_minutes": 69.71,
+      "added_daily_service_lt": 52,
+      "existing_known_support_worker_minutes": 234.05,
+      "combined_known_support_minutes": 303.76,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r15.essence",
+        "tmb.monster.material.r15.bone"
+      ]
+    },
+    {
+      "realm": 15,
+      "scenario": "invested",
+      "kit_matches_original": true,
+      "kit_minutes": 488,
+      "kit_fee": 364,
+      "added_daily_forge_minutes": 69.71,
+      "added_daily_service_lt": 52,
+      "existing_known_support_worker_minutes": 322.26,
+      "combined_known_support_minutes": 391.97,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r15.essence",
+        "tmb.monster.material.r15.bone"
+      ]
+    },
+    {
+      "realm": 16,
+      "scenario": "ordinary",
+      "kit_matches_original": true,
+      "kit_minutes": 508,
+      "kit_fee": 384,
+      "added_daily_forge_minutes": 72.57,
+      "added_daily_service_lt": 54.86,
+      "existing_known_support_worker_minutes": 225.81,
+      "combined_known_support_minutes": 298.38,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r16.essence",
+        "tmb.monster.material.r16.bone"
+      ]
+    },
+    {
+      "realm": 16,
+      "scenario": "optimized",
+      "kit_matches_original": true,
+      "kit_minutes": 508,
+      "kit_fee": 384,
+      "added_daily_forge_minutes": 72.57,
+      "added_daily_service_lt": 54.86,
+      "existing_known_support_worker_minutes": 259.75,
+      "combined_known_support_minutes": 332.32,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r16.essence",
+        "tmb.monster.material.r16.bone"
+      ]
+    },
+    {
+      "realm": 16,
+      "scenario": "invested",
+      "kit_matches_original": true,
+      "kit_minutes": 508,
+      "kit_fee": 384,
+      "added_daily_forge_minutes": 72.57,
+      "added_daily_service_lt": 54.86,
+      "existing_known_support_worker_minutes": 410.28,
+      "combined_known_support_minutes": 482.85,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r16.essence",
+        "tmb.monster.material.r16.bone"
+      ]
+    },
+    {
+      "realm": 17,
+      "scenario": "ordinary",
+      "kit_matches_original": true,
+      "kit_minutes": 528,
+      "kit_fee": 404,
+      "added_daily_forge_minutes": 75.43,
+      "added_daily_service_lt": 57.71,
+      "existing_known_support_worker_minutes": 233.65,
+      "combined_known_support_minutes": 309.08,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r17.essence",
+        "tmb.monster.material.r17.bone"
+      ]
+    },
+    {
+      "realm": 17,
+      "scenario": "optimized",
+      "kit_matches_original": true,
+      "kit_minutes": 528,
+      "kit_fee": 404,
+      "added_daily_forge_minutes": 75.43,
+      "added_daily_service_lt": 57.71,
+      "existing_known_support_worker_minutes": 274,
+      "combined_known_support_minutes": 349.43,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r17.essence",
+        "tmb.monster.material.r17.bone"
+      ]
+    },
+    {
+      "realm": 17,
+      "scenario": "invested",
+      "kit_matches_original": true,
+      "kit_minutes": 528,
+      "kit_fee": 404,
+      "added_daily_forge_minutes": 75.43,
+      "added_daily_service_lt": 57.71,
+      "existing_known_support_worker_minutes": 432.08,
+      "combined_known_support_minutes": 507.51,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r17.essence",
+        "tmb.monster.material.r17.bone"
+      ]
+    },
+    {
+      "realm": 18,
+      "scenario": "ordinary",
+      "kit_matches_original": true,
+      "kit_minutes": 548,
+      "kit_fee": 424,
+      "added_daily_forge_minutes": 78.29,
+      "added_daily_service_lt": 60.57,
+      "existing_known_support_worker_minutes": 268.75,
+      "combined_known_support_minutes": 347.04,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r18.bone"
+      ]
+    },
+    {
+      "realm": 18,
+      "scenario": "optimized",
+      "kit_matches_original": true,
+      "kit_minutes": 548,
+      "kit_fee": 424,
+      "added_daily_forge_minutes": 78.29,
+      "added_daily_service_lt": 60.57,
+      "existing_known_support_worker_minutes": 318.26,
+      "combined_known_support_minutes": 396.55,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r18.bone"
+      ]
+    },
+    {
+      "realm": 18,
+      "scenario": "invested",
+      "kit_matches_original": true,
+      "kit_minutes": 548,
+      "kit_fee": 424,
+      "added_daily_forge_minutes": 78.29,
+      "added_daily_service_lt": 60.57,
+      "existing_known_support_worker_minutes": 507.37,
+      "combined_known_support_minutes": 585.66,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r18.bone"
+      ]
+    },
+    {
+      "realm": 19,
+      "scenario": "ordinary",
+      "kit_matches_original": true,
+      "kit_minutes": 568,
+      "kit_fee": 444,
+      "added_daily_forge_minutes": 81.14,
+      "added_daily_service_lt": 63.43,
+      "existing_known_support_worker_minutes": 272.71,
+      "combined_known_support_minutes": 353.85,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r19.essence",
+        "tmb.monster.material.r19.bone"
+      ]
+    },
+    {
+      "realm": 19,
+      "scenario": "optimized",
+      "kit_matches_original": true,
+      "kit_minutes": 568,
+      "kit_fee": 444,
+      "added_daily_forge_minutes": 81.14,
+      "added_daily_service_lt": 63.43,
+      "existing_known_support_worker_minutes": 325.14,
+      "combined_known_support_minutes": 406.28,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r19.essence",
+        "tmb.monster.material.r19.bone"
+      ]
+    },
+    {
+      "realm": 19,
+      "scenario": "invested",
+      "kit_matches_original": true,
+      "kit_minutes": 568,
+      "kit_fee": 444,
+      "added_daily_forge_minutes": 81.14,
+      "added_daily_service_lt": 63.43,
+      "existing_known_support_worker_minutes": 517.6,
+      "combined_known_support_minutes": 598.74,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r19.essence",
+        "tmb.monster.material.r19.bone"
+      ]
+    },
+    {
+      "realm": 20,
+      "scenario": "ordinary",
+      "kit_matches_original": true,
+      "kit_minutes": 588,
+      "kit_fee": 464,
+      "added_daily_forge_minutes": 84,
+      "added_daily_service_lt": 66.29,
+      "existing_known_support_worker_minutes": 279.71,
+      "combined_known_support_minutes": 363.71,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r20.essence",
+        "tmb.monster.material.r20.bone"
+      ]
+    },
+    {
+      "realm": 20,
+      "scenario": "optimized",
+      "kit_matches_original": true,
+      "kit_minutes": 588,
+      "kit_fee": 464,
+      "added_daily_forge_minutes": 84,
+      "added_daily_service_lt": 66.29,
+      "existing_known_support_worker_minutes": 338.3,
+      "combined_known_support_minutes": 422.3,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r20.essence",
+        "tmb.monster.material.r20.bone"
+      ]
+    },
+    {
+      "realm": 20,
+      "scenario": "invested",
+      "kit_matches_original": true,
+      "kit_minutes": 588,
+      "kit_fee": 464,
+      "added_daily_forge_minutes": 84,
+      "added_daily_service_lt": 66.29,
+      "existing_known_support_worker_minutes": 538,
+      "combined_known_support_minutes": 622,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r20.essence",
+        "tmb.monster.material.r20.bone"
+      ]
+    },
+    {
+      "realm": 21,
+      "scenario": "ordinary",
+      "kit_matches_original": true,
+      "kit_minutes": 672,
+      "kit_fee": 516,
+      "added_daily_forge_minutes": 96,
+      "added_daily_service_lt": 73.71,
+      "existing_known_support_worker_minutes": 346.66,
+      "combined_known_support_minutes": 442.66,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r21.essence"
+      ]
+    },
+    {
+      "realm": 21,
+      "scenario": "optimized",
+      "kit_matches_original": true,
+      "kit_minutes": 672,
+      "kit_fee": 516,
+      "added_daily_forge_minutes": 96,
+      "added_daily_service_lt": 73.71,
+      "existing_known_support_worker_minutes": 385.29,
+      "combined_known_support_minutes": 481.29,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r21.essence"
+      ]
+    },
+    {
+      "realm": 21,
+      "scenario": "invested",
+      "kit_matches_original": true,
+      "kit_minutes": 672,
+      "kit_fee": 516,
+      "added_daily_forge_minutes": 96,
+      "added_daily_service_lt": 73.71,
+      "existing_known_support_worker_minutes": 508.18,
+      "combined_known_support_minutes": 604.18,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r21.essence"
+      ]
+    },
+    {
+      "realm": 22,
+      "scenario": "ordinary",
+      "kit_matches_original": true,
+      "kit_minutes": 692,
+      "kit_fee": 536,
+      "added_daily_forge_minutes": 98.86,
+      "added_daily_service_lt": 76.57,
+      "existing_known_support_worker_minutes": 268.86,
+      "combined_known_support_minutes": 367.72,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r22.essence",
+        "tmb.monster.material.r22.bone"
+      ]
+    },
+    {
+      "realm": 22,
+      "scenario": "optimized",
+      "kit_matches_original": true,
+      "kit_minutes": 692,
+      "kit_fee": 536,
+      "added_daily_forge_minutes": 98.86,
+      "added_daily_service_lt": 76.57,
+      "existing_known_support_worker_minutes": 315.44,
+      "combined_known_support_minutes": 414.3,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r22.essence",
+        "tmb.monster.material.r22.bone"
+      ]
+    },
+    {
+      "realm": 22,
+      "scenario": "invested",
+      "kit_matches_original": true,
+      "kit_minutes": 692,
+      "kit_fee": 536,
+      "added_daily_forge_minutes": 98.86,
+      "added_daily_service_lt": 76.57,
+      "existing_known_support_worker_minutes": 501.21,
+      "combined_known_support_minutes": 600.07,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r22.essence",
+        "tmb.monster.material.r22.bone"
+      ]
+    },
+    {
+      "realm": 23,
+      "scenario": "ordinary",
+      "kit_matches_original": true,
+      "kit_minutes": 712,
+      "kit_fee": 556,
+      "added_daily_forge_minutes": 101.71,
+      "added_daily_service_lt": 79.43,
+      "existing_known_support_worker_minutes": 287.8,
+      "combined_known_support_minutes": 389.51,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r23.essence",
+        "tmb.monster.material.r23.bone"
+      ]
+    },
+    {
+      "realm": 23,
+      "scenario": "optimized",
+      "kit_matches_original": true,
+      "kit_minutes": 712,
+      "kit_fee": 556,
+      "added_daily_forge_minutes": 101.71,
+      "added_daily_service_lt": 79.43,
+      "existing_known_support_worker_minutes": 337.54,
+      "combined_known_support_minutes": 439.25,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r23.essence",
+        "tmb.monster.material.r23.bone"
+      ]
+    },
+    {
+      "realm": 23,
+      "scenario": "invested",
+      "kit_matches_original": true,
+      "kit_minutes": 712,
+      "kit_fee": 556,
+      "added_daily_forge_minutes": 101.71,
+      "added_daily_service_lt": 79.43,
+      "existing_known_support_worker_minutes": 525.24,
+      "combined_known_support_minutes": 626.95,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r23.essence",
+        "tmb.monster.material.r23.bone"
+      ]
+    },
+    {
+      "realm": 24,
+      "scenario": "ordinary",
+      "kit_matches_original": true,
+      "kit_minutes": 732,
+      "kit_fee": 576,
+      "added_daily_forge_minutes": 104.57,
+      "added_daily_service_lt": 82.29,
+      "existing_known_support_worker_minutes": 289.91,
+      "combined_known_support_minutes": 394.48,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r24.essence",
+        "tmb.monster.material.r24.bone"
+      ]
+    },
+    {
+      "realm": 24,
+      "scenario": "optimized",
+      "kit_matches_original": true,
+      "kit_minutes": 732,
+      "kit_fee": 576,
+      "added_daily_forge_minutes": 104.57,
+      "added_daily_service_lt": 82.29,
+      "existing_known_support_worker_minutes": 341.49,
+      "combined_known_support_minutes": 446.06,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r24.essence",
+        "tmb.monster.material.r24.bone"
+      ]
+    },
+    {
+      "realm": 24,
+      "scenario": "invested",
+      "kit_matches_original": true,
+      "kit_minutes": 732,
+      "kit_fee": 576,
+      "added_daily_forge_minutes": 104.57,
+      "added_daily_service_lt": 82.29,
+      "existing_known_support_worker_minutes": 531.35,
+      "combined_known_support_minutes": 635.92,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r24.essence",
+        "tmb.monster.material.r24.bone"
+      ]
+    },
+    {
+      "realm": 25,
+      "scenario": "ordinary",
+      "kit_matches_original": true,
+      "kit_minutes": 752,
+      "kit_fee": 596,
+      "added_daily_forge_minutes": 107.43,
+      "added_daily_service_lt": 85.14,
+      "existing_known_support_worker_minutes": 292.98,
+      "combined_known_support_minutes": 400.41,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r25.essence",
+        "tmb.monster.material.r25.bone"
+      ]
+    },
+    {
+      "realm": 25,
+      "scenario": "optimized",
+      "kit_matches_original": true,
+      "kit_minutes": 752,
+      "kit_fee": 596,
+      "added_daily_forge_minutes": 107.43,
+      "added_daily_service_lt": 85.14,
+      "existing_known_support_worker_minutes": 346.79,
+      "combined_known_support_minutes": 454.22,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r25.essence",
+        "tmb.monster.material.r25.bone"
+      ]
+    },
+    {
+      "realm": 25,
+      "scenario": "invested",
+      "kit_matches_original": true,
+      "kit_minutes": 752,
+      "kit_fee": 596,
+      "added_daily_forge_minutes": 107.43,
+      "added_daily_service_lt": 85.14,
+      "existing_known_support_worker_minutes": 539.35,
+      "combined_known_support_minutes": 646.78,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r25.essence",
+        "tmb.monster.material.r25.bone"
+      ]
+    },
+    {
+      "realm": 26,
+      "scenario": "ordinary",
+      "kit_matches_original": true,
+      "kit_minutes": 772,
+      "kit_fee": 616,
+      "added_daily_forge_minutes": 110.29,
+      "added_daily_service_lt": 88,
+      "existing_known_support_worker_minutes": 303.53,
+      "combined_known_support_minutes": 413.82,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r26.essence",
+        "tmb.monster.material.r26.bone"
+      ]
+    },
+    {
+      "realm": 26,
+      "scenario": "optimized",
+      "kit_matches_original": true,
+      "kit_minutes": 772,
+      "kit_fee": 616,
+      "added_daily_forge_minutes": 110.29,
+      "added_daily_service_lt": 88,
+      "existing_known_support_worker_minutes": 341.81,
+      "combined_known_support_minutes": 452.1,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r26.essence",
+        "tmb.monster.material.r26.bone"
+      ]
+    },
+    {
+      "realm": 26,
+      "scenario": "invested",
+      "kit_matches_original": true,
+      "kit_minutes": 772,
+      "kit_fee": 616,
+      "added_daily_forge_minutes": 110.29,
+      "added_daily_service_lt": 88,
+      "existing_known_support_worker_minutes": 478.86,
+      "combined_known_support_minutes": 589.15,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r26.essence",
+        "tmb.monster.material.r26.bone"
+      ]
+    },
+    {
+      "realm": 27,
+      "scenario": "ordinary",
+      "kit_matches_original": true,
+      "kit_minutes": 792,
+      "kit_fee": 636,
+      "added_daily_forge_minutes": 113.14,
+      "added_daily_service_lt": 90.86,
+      "existing_known_support_worker_minutes": 296.06,
+      "combined_known_support_minutes": 409.2,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r27.essence",
+        "tmb.monster.material.r27.bone"
+      ]
+    },
+    {
+      "realm": 27,
+      "scenario": "optimized",
+      "kit_matches_original": true,
+      "kit_minutes": 792,
+      "kit_fee": 636,
+      "added_daily_forge_minutes": 113.14,
+      "added_daily_service_lt": 90.86,
+      "existing_known_support_worker_minutes": 351.87,
+      "combined_known_support_minutes": 465.01,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r27.essence",
+        "tmb.monster.material.r27.bone"
+      ]
+    },
+    {
+      "realm": 27,
+      "scenario": "invested",
+      "kit_matches_original": true,
+      "kit_minutes": 792,
+      "kit_fee": 636,
+      "added_daily_forge_minutes": 113.14,
+      "added_daily_service_lt": 90.86,
+      "existing_known_support_worker_minutes": 547.05,
+      "combined_known_support_minutes": 660.19,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r27.essence",
+        "tmb.monster.material.r27.bone"
+      ]
+    },
+    {
+      "realm": 28,
+      "scenario": "ordinary",
+      "kit_matches_original": true,
+      "kit_minutes": 812,
+      "kit_fee": 656,
+      "added_daily_forge_minutes": 116,
+      "added_daily_service_lt": 93.71,
+      "existing_known_support_worker_minutes": 320.52,
+      "combined_known_support_minutes": 436.52,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r28.essence",
+        "tmb.monster.material.r28.bone"
+      ]
+    },
+    {
+      "realm": 28,
+      "scenario": "optimized",
+      "kit_matches_original": true,
+      "kit_minutes": 812,
+      "kit_fee": 656,
+      "added_daily_forge_minutes": 116,
+      "added_daily_service_lt": 93.71,
+      "existing_known_support_worker_minutes": 382.79,
+      "combined_known_support_minutes": 498.79,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r28.essence",
+        "tmb.monster.material.r28.bone"
+      ]
+    },
+    {
+      "realm": 28,
+      "scenario": "invested",
+      "kit_matches_original": true,
+      "kit_minutes": 812,
+      "kit_fee": 656,
+      "added_daily_forge_minutes": 116,
+      "added_daily_service_lt": 93.71,
+      "existing_known_support_worker_minutes": 585.5,
+      "combined_known_support_minutes": 701.5,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r28.essence",
+        "tmb.monster.material.r28.bone"
+      ]
+    },
+    {
+      "realm": 29,
+      "scenario": "ordinary",
+      "kit_matches_original": true,
+      "kit_minutes": 832,
+      "kit_fee": 676,
+      "added_daily_forge_minutes": 118.86,
+      "added_daily_service_lt": 96.57,
+      "existing_known_support_worker_minutes": 329.88,
+      "combined_known_support_minutes": 448.74,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r29.essence",
+        "tmb.monster.material.r29.bone"
+      ]
+    },
+    {
+      "realm": 29,
+      "scenario": "optimized",
+      "kit_matches_original": true,
+      "kit_minutes": 832,
+      "kit_fee": 676,
+      "added_daily_forge_minutes": 118.86,
+      "added_daily_service_lt": 96.57,
+      "existing_known_support_worker_minutes": 399.96,
+      "combined_known_support_minutes": 518.82,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r29.essence",
+        "tmb.monster.material.r29.bone"
+      ]
+    },
+    {
+      "realm": 29,
+      "scenario": "invested",
+      "kit_matches_original": true,
+      "kit_minutes": 832,
+      "kit_fee": 676,
+      "added_daily_forge_minutes": 118.86,
+      "added_daily_service_lt": 96.57,
+      "existing_known_support_worker_minutes": 611.94,
+      "combined_known_support_minutes": 730.8,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r29.essence",
+        "tmb.monster.material.r29.bone"
+      ]
+    },
+    {
+      "realm": 30,
+      "scenario": "ordinary",
+      "kit_matches_original": true,
+      "kit_minutes": 852,
+      "kit_fee": 696,
+      "added_daily_forge_minutes": 121.71,
+      "added_daily_service_lt": 99.43,
+      "existing_known_support_worker_minutes": 294.45,
+      "combined_known_support_minutes": 416.16,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r29.essence",
+        "tmb.monster.material.r29.bone"
+      ]
+    },
+    {
+      "realm": 30,
+      "scenario": "optimized",
+      "kit_matches_original": true,
+      "kit_minutes": 852,
+      "kit_fee": 696,
+      "added_daily_forge_minutes": 121.71,
+      "added_daily_service_lt": 99.43,
+      "existing_known_support_worker_minutes": 324.45,
+      "combined_known_support_minutes": 446.16,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r29.essence",
+        "tmb.monster.material.r29.bone"
+      ]
+    },
+    {
+      "realm": 30,
+      "scenario": "invested",
+      "kit_matches_original": true,
+      "kit_minutes": 852,
+      "kit_fee": 696,
+      "added_daily_forge_minutes": 121.71,
+      "added_daily_service_lt": 99.43,
+      "existing_known_support_worker_minutes": 491.11,
+      "combined_known_support_minutes": 612.82,
+      "original_unknown_price_ids": [
+        "tmb.monster.material.r29.essence",
+        "tmb.monster.material.r29.bone"
+      ]
+    }
+  ],
+  "notes": [
+    "7-day reference gear kit already included in material demand, do not add BOM a second time. Only added active forge minutes and proposed LT fees. No wages, needs, travel, repairs, high-grade rerolls or scarce special costs; Q1/Q4 rates and candidate XP potency unchanged. Support workload does not imply enough actual workers or reachable building. Base operation costs normalized by slot/realm; set/weapon variants inherit level mechanics but fees for their distinct BOM, original provenance and special recipe costs need detailed costing. All grade outcomes subject to recipe gates, not 39,360 guaranteed obtainable items. Exact rare acquisition and blueprint events not established."
+  ]
+}
