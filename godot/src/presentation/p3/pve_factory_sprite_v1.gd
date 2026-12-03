@@ -231,6 +231,14 @@ func _texture(path: String) -> Texture2D:
         _texture_order.append(path)
     return texture
 
+# Non-looping sword cels span the authoritative visual phase rather than
+# freezing on the final cel during long windups. Looping source art retains
+# its authored cadence; no combat time or receipt is changed.
+static func sword_phase_frame(age: float,duration: float,count: int) -> int:
+    if count <= 1:
+        return 0
+    return clampi(floori(clampf(age/maxf(duration,0.001),0.0,1.0)*count),0,count-1)
+
 func draw_on(canvas: CanvasItem,positions: Dictionary,projection: Callable) -> void:
     for raw in _cues.values():
         var cue: Dictionary = raw
@@ -241,28 +249,36 @@ func draw_on(canvas: CanvasItem,positions: Dictionary,projection: Callable) -> v
         var duration := maxf(0.05,float(cue["end"])-float(cue["begin"]))
         var progress := clampf(age/duration,0.0,1.0)
         var opacity := 0.93
+        var sword_source := str(entry.get("school","")) == "sword" and not bool(entry.get("external_auxiliary",false))
+        var phase_duration := duration
         if _clock > float(cue["end"]):
             var tail := "end" if bool(cue.get("persistent",false)) else "fade"
             if not phases.has(tail):
                 continue
             phase = tail
             age = _clock-float(cue["end"])
+            phase_duration = 0.20
             opacity *= clampf(1.0-age/0.20,0.0,1.0)
         elif bool(cue.get("persistent",false)) and age > 0.20:
             phase = "sustain"
             age -= 0.20
+            phase_duration = maxf(0.05,duration-0.20)
         elif phase == "charge" and float(cue.get("travel",0.0)) > 0.0:
             var travel := float(cue["travel"])
+            phase_duration = maxf(0.05,duration-travel)
             if age >= duration-travel:
                 phase = "flight"
                 age = maxf(0.0,age-(duration-travel))
                 progress = clampf(age/travel,0.0,1.0)
+                phase_duration = travel
         var source: Dictionary = phases.get(phase,{})
         var frames: Array = source.get("frames",[])
         if frames.is_empty():
             continue
         var frame_index := int(age*float(source.get("fps",12)))
         frame_index = posmod(frame_index,frames.size()) if bool(source.get("loop",false)) else mini(frame_index,frames.size()-1)
+        if sword_source and not bool(source.get("loop",false)) and phase in ["charge","flight","contact","release","fade","end"]:
+            frame_index = sword_phase_frame(age,phase_duration,frames.size())
         var frame: Dictionary = frames[frame_index]
         var texture := _texture(str(frame["path"]))
         if texture == null:
@@ -305,7 +321,9 @@ func draw_on(canvas: CanvasItem,positions: Dictionary,projection: Callable) -> v
         var width := float(source.get("width",110))
         # Enhance only source-backed contact cels. Keep original projectile,
         # AoE footprint, and persistent status scale intact.
-        var accent_contact := phase == "contact" and str(entry.get("mechanic","")) in ["projectile","melee","line"]
+        # Preserve authored sword alpha and footprint: a second enlarged copy
+        # of the same cel obscures the actor and turns fine energy into a blob.
+        var accent_contact := not sword_source and phase == "contact" and str(entry.get("mechanic","")) in ["projectile","melee","line"]
         if accent_contact:
             width *= 1.12
         var dims := Vector2(width,width*region.size.y/region.size.x)

@@ -254,5 +254,5 @@ func draw_on(canvas: CanvasItem, positions: Dictionary, projection: Callable, sc
         if not bool(profile["rotate"]):
             heading = 0.0
         canvas.draw_set_transform(at,heading)
-        canvas.draw_texture_rect_region(texture,Rect2(-extent*0.5,extent),region,Color(1.08,1.08,1.08,1.0))
+        canvas.draw_texture_rect_region(texture,Rect2(-extent*0.5,extent),region,Color(1.0,1.0,1.0,1.0))
         canvas.draw_set_transform(Vector2.ZERO)

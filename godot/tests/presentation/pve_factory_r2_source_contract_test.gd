@@ -17,6 +17,9 @@ func _run() -> void:
     if renderer.resolve_receipt_phase({"flight":{},"contact":{}},"release") != "flight" or renderer.resolve_receipt_phase({"contact":{}},"release") != "" or renderer.resolve_receipt_phase({"release":{},"flight":{}},"release") != "release":
         _fail("release phase routing")
         return
+    if renderer.sword_phase_frame(0.0,2.0,8) != 0 or renderer.sword_phase_frame(1.0,2.0,8) != 4 or renderer.sword_phase_frame(2.0,2.0,8) != 7 or renderer.sword_phase_frame(3.0,2.0,8) != 7 or renderer.sword_phase_frame(-0.1,2.0,8) != 0 or renderer.sword_phase_frame(0.2,0.0,1) != 0:
+        _fail("sword source phase timing")
+        return
     var checked: Dictionary = {}
     for id in entries:
         var entry: Dictionary = entries[id]
