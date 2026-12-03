@@ -1,0 +1,301 @@
+{
+  "status": "LOCKED_CORE_FORMULA_OFFLINE_TEST",
+  "baseline": "918db4ab256c809242b63cb1d93a8b75d6d8eda2",
+  "source": "docs/DV2_REALM_BODY_COMBAT_CURVES_V1_PROPOSAL.md",
+  "cases": 90000,
+  "same": 300,
+  "anchors": [
+    {
+      "tuvi": [
+        1,
+        1
+      ],
+      "body": [
+        1,
+        1
+      ],
+      "potential": 0,
+      "expected": [
+        190,
+        23,
+        19
+      ],
+      "actual": [
+        190,
+        23,
+        19
+      ],
+      "ok": true
+    },
+    {
+      "tuvi": [
+        1,
+        10
+      ],
+      "body": [
+        1,
+        10
+      ],
+      "potential": 0,
+      "expected": [
+        247.91,
+        30.01,
+        24.79
+      ],
+      "actual": [
+        247.91,
+        30.01,
+        24.79
+      ],
+      "ok": true
+    },
+    {
+      "tuvi": [
+        2,
+        1
+      ],
+      "body": [
+        1,
+        1
+      ],
+      "potential": 0,
+      "expected": [
+        255,
+        36,
+        26.8
+      ],
+      "actual": [
+        255,
+        36,
+        26.8
+      ],
+      "ok": true
+    },
+    {
+      "tuvi": [
+        5,
+        1
+      ],
+      "body": [
+        5,
+        1
+      ],
+      "potential": 0,
+      "expected": [
+        1408.28,
+        170.48,
+        140.83
+      ],
+      "actual": [
+        1408.28,
+        170.48,
+        140.83
+      ],
+      "ok": true
+    },
+    {
+      "tuvi": [
+        5,
+        10
+      ],
+      "body": [
+        5,
+        10
+      ],
+      "potential": 0,
+      "expected": [
+        1837.49,
+        222.43,
+        183.75
+      ],
+      "actual": [
+        1837.49,
+        222.43,
+        183.75
+      ],
+      "ok": true
+    },
+    {
+      "tuvi": [
+        10,
+        10
+      ],
+      "body": [
+        10,
+        10
+      ],
+      "potential": 0,
+      "expected": [
+        22472.12,
+        2720.31,
+        2247.21
+      ],
+      "actual": [
+        22472.12,
+        2720.31,
+        2247.21
+      ],
+      "ok": true
+    },
+    {
+      "tuvi": [
+        11,
+        1
+      ],
+      "body": [
+        11,
+        1
+      ],
+      "potential": 0,
+      "expected": [
+        28417.97,
+        3440.07,
+        2841.8
+      ],
+      "actual": [
+        28417.97,
+        3440.07,
+        2841.8
+      ],
+      "ok": true
+    },
+    {
+      "tuvi": [
+        20,
+        10
+      ],
+      "body": [
+        20,
+        10
+      ],
+      "potential": 0,
+      "expected": [
+        3361116.48,
+        406872,
+        336111.65
+      ],
+      "actual": [
+        3361116.48,
+        406872,
+        336111.65
+      ],
+      "ok": true
+    },
+    {
+      "tuvi": [
+        21,
+        1
+      ],
+      "body": [
+        21,
+        1
+      ],
+      "potential": 0,
+      "expected": [
+        4250426.25,
+        514525.28,
+        425042.63
+      ],
+      "actual": [
+        4250426.25,
+        514525.28,
+        425042.63
+      ],
+      "ok": true
+    },
+    {
+      "tuvi": [
+        30,
+        10
+      ],
+      "body": [
+        30,
+        10
+      ],
+      "potential": 0,
+      "expected": [
+        502716344.62,
+        60855136.45,
+        50271634.46
+      ],
+      "actual": [
+        502716344.62,
+        60855136.45,
+        50271634.46
+      ],
+      "ok": true
+    },
+    {
+      "tuvi": [
+        5,
+        1
+      ],
+      "body": [
+        1,
+        1
+      ],
+      "potential": 0,
+      "expected": [
+        831.2,
+        151.24,
+        95.94
+      ],
+      "actual": [
+        831.2,
+        151.24,
+        95.94
+      ],
+      "ok": true
+    },
+    {
+      "tuvi": [
+        1,
+        1
+      ],
+      "body": [
+        5,
+        1
+      ],
+      "potential": 0,
+      "expected": [
+        767.08,
+        42.24,
+        63.88
+      ],
+      "actual": [
+        767.08,
+        42.24,
+        63.88
+      ],
+      "ok": true
+    },
+    {
+      "tuvi": [
+        5,
+        1
+      ],
+      "body": [
+        5,
+        1
+      ],
+      "potential": 1000,
+      "expected": [
+        2112.42,
+        255.71,
+        211.24
+      ],
+      "actual": [
+        2112.42,
+        255.71,
+        211.24
+      ],
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "limits": [
+    "Offline design makeActor only; equal-realm results preserve previous formulas to floating-point tolerance.",
+    "No new root stats, no EXP table changes. Tu Vi remains realm for source gates, independent Body ability prerequisites need future integration.",
+    "Other five Lục Duy channels belong to progression, learning, recruitment and events; no universal combat bonus."
+  ]
+}
