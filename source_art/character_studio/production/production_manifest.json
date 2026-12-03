@@ -318,7 +318,7 @@
     "double_pupil": "Two dark mask pixels per visible iris; visually subtle, not art approved",
     "body": "Unchanged",
     "static_poses": 4,
-    "animated_frames_imported": 0
+    "animated_frames_imported": 40
   },
   "pipeline": {
     "status": "BATCH_COMPOSITED_OFFLINE; editable project compatible with R4; browser and Godot not run",
@@ -355,6 +355,18 @@
     "missing_frames_if_mirror_accepted": 120,
     "approved_new_frames": 0,
     "review": "CANDIDATE; side ears and tails need art review; no Godot runtime test",
-    "source_preservation": "original body and three eye masks bit-identical; original ZIP and batch ZIP git blob hashes verified against local files"
+    "source_preservation": "original body and three eye masks bit-identical; original ZIP and batch ZIP git blob hashes verified against local files",
+    "atlas_git_blob": "d2b035499c3d7fe199f209d0ae9416fd27884814",
+    "demo_playback": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "idle_ms": 150,
+      "walk_ms": 100,
+      "display_scale": 1.5,
+      "playback_speed": 1,
+      "scope": "isolated candidate only; no new art or PvE approval"
+    }
   }
 }

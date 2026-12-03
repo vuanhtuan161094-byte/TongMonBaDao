@@ -1,0 +1,66 @@
+name: TMB C3 | recovered Kiếm Tu native motion evidence
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - integration/pve-p0-playable-ui-20261103
+    paths:
+      - 'source_art/character_studio/production/godot_demo/**'
+      - '.github/workflows/tmb-c3-character-native.yml'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify existing source and exact SHA
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import json, pathlib, zipfile
+          p = pathlib.Path("source_art/character_studio/production")
+          j = json.loads((p / "project.studio.json").read_text())
+          with zipfile.ZipFile(p / "recovered/KiemTu_R5R3_batch.zip") as z:
+              assert z.read("accessory_atlas_48.png") == (p / "godot_demo/accessory_atlas_48.png").read_bytes()
+          assert len(j["clips"]) == 6
+          assert all(len(v) == 8 for v in j["clips"].values())
+          t = (p / "godot_demo/motion_candidate.tres").read_text()
+          for k, v in j["clips"].items():
+              assert all(f["ms"] == v[0]["ms"] for f in v)
+              assert f'"name": &"{k}",\n"speed": {1000/v[0]["ms"]:.9f}' in t
+          print("48 archived source cels; timing verified; NOT 168; NOT PvE")
+          PY
+      - name: Native Godot 4.7.2
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb xauth ffmpeg unzip
+          curl -fL --retry 3 -o /tmp/godot.zip https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          echo 'cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  /tmp/godot.zip' | sha256sum -c -
+          unzip -oq /tmp/godot.zip -d /tmp
+          chmod +x /tmp/Godot_v4.7.2-stable_linux.x86_64
+          G=/tmp/Godot_v4.7.2-stable_linux.x86_64
+          P=source_art/character_studio/production/godot_demo
+          O="$RUNNER_TEMP/c3-character"
+          mkdir -p "$O"
+          "$G" --headless --path "$P" --editor --import 2>&1 | tee "$O/import.log"
+          if grep -Eiq 'SCRIPT ERROR|Parse Error|Failed to load script|ERROR:' "$O/import.log"; then exit 1; fi
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s '-screen 0 1280x720x24' "$G" --path "$P" --resolution 1280x720 --audio-driver Dummy --fixed-fps 30 --write-movie "$O/motion.avi" --quit-after 180 2>&1 | tee "$O/native.log"
+          if grep -Eiq 'SCRIPT ERROR|Parse Error|Failed to load script|ERROR:' "$O/native.log"; then exit 1; fi
+          ffmpeg -y -v error -i "$O/motion.avi" -c:v libx264 -pix_fmt yuv420p -movflags +faststart "$O/motion.mp4"
+          ffmpeg -v error -i "$O/motion.mp4" -f null -
+          ffmpeg -y -v error -ss 1.25 -i "$O/motion.mp4" -frames:v 1 "$O/motion.png"
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "$O/motion.mp4")" = "1280,720"
+          printf 'SHA=%s\n48 candidate cels only\nPlayback x1\nIsolated demo, not live PvE\n' "$GITHUB_SHA" > "$O/scope.txt"
+          rm "$O/motion.avi"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c3-kiem-tu-motion-${{ github.sha }}
+          path: ${{ runner.temp }}/c3-character/
+          retention-days: 7
