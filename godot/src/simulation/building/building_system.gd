@@ -34,8 +34,15 @@ const MINE_ORE_OPTIONS := {
     "thanh_thiet": {"required_level": 1, "batch_percent": 100},
     "ore_r01_c2": {"required_level": 1, "batch_percent": 100},
     "huyen_thiet": {"required_level": 10, "batch_percent": 50},
-    "ore_r02_c2": {"required_level": 10, "batch_percent": 50}
+    "ore_r02_c2": {"required_level": 10, "batch_percent": 50},
+    "than_mach_tinh": {"required_level": 70, "batch_percent": 100}
 }
+
+# R23 deep-vein contract: single physical primary Mine, two units per job.
+const R24_DEEP_ORE := &"than_mach_tinh"
+const R24_DEEP_CAPACITY := 16
+const R24_DEEP_BATCH := 2
+const R24_DEEP_REGROW_TICKS := 16
 # Existing real forestry timer/carry-cycle output is controlled per BUILDING,
 # not a new production authority. Legacy Forest defaults to Linh Moc.
 const FOREST_MATERIAL_OPTIONS := {
@@ -568,6 +575,8 @@ func mine_selected_ore(mine: BuildingState) -> StringName:
     return StringName(requested)
 
 func mine_ore_batch_units(mine: BuildingState, ore_id: StringName) -> int:
+    if ore_id == R24_DEEP_ORE:
+        return R24_DEEP_BATCH
     var normal := _resource_job_batch_units(mine)
     if mine == null or mine.building_type != TYPE_MINE:
         return normal
@@ -587,6 +596,8 @@ func select_mine_ore(state: SimulationState, mine_id: StringName, ore_id: String
         return {"ok": false, "reason": "ore_not_supported"}
     if mine.level < int(choice.get("required_level", 1)):
         return {"ok": false, "reason": "mine_level_required", "required_level": int(choice.get("required_level", 1))}
+    if ore_id == R24_DEEP_ORE and not _r24_deep_mine_enabled(state,mine):
+        return {"ok":false,"reason":"deep_vein_requires_funded_primary_mine"}
     if mine_selected_ore(mine) == ore_id:
         return {"ok": true, "changed": false}
     var data := mine.production_state.duplicate(true)
@@ -595,6 +606,22 @@ func select_mine_ore(state: SimulationState, mine_id: StringName, ore_id: String
     state.building_event_count += 1
     # Existing timed jobs and in-flight carry cycles keep their original ore.
     return {"ok": true, "changed": true}
+
+# Read-only preview; the persisted balance changes only upon admission/cancel.
+func _r24_deep_mine_enabled(state: SimulationState, mine: BuildingState) -> bool:
+    return mine != null and mine == primary_building(state,TYPE_MINE) \
+        and mine.level >= 70 and EconomySystem.new().r24_funded_jobs_enabled(state) \
+        and state.sect.p3_7_resources_enabled and not sx_v55_bulk_enabled(state)
+
+func r24_deep_node_snapshot(mine: BuildingState, tick: int) -> Dictionary:
+    var raw: Dictionary = mine.production_state.get("r24_deep_node",{})
+    if raw.is_empty():
+        return {"stock":R24_DEEP_CAPACITY,"last_regrow_tick":tick}
+    var last := clampi(int(raw.get("last_regrow_tick",tick)),0,tick)
+    var stock := clampi(int(raw.get("stock",0)),0,R24_DEEP_CAPACITY)
+    var intervals := int((tick-last)/R24_DEEP_REGROW_TICKS)
+    return {"stock":mini(R24_DEEP_CAPACITY,stock+intervals*R24_DEEP_BATCH),
+        "last_regrow_tick":last+intervals*R24_DEEP_REGROW_TICKS}
 
 # SX-07B: worksite-level output selection; already running timers/carry-cycles
 # keep their saved resource_id and output_quantity regardless of changes.
@@ -1566,6 +1593,8 @@ func perform_resource_job_step(state: SimulationState, disciple: DiscipleState, 
     # resetting carried_units. Only *new* V2 jobs use the opt-in timer.
     if state.sect.economy_a_enabled and DiscipleRealmProgressV2.owns_v2_progression(disciple) and disciple.work_cycle_state.is_empty():
         return _start_resource_timer(state,producer,disciple,work_speed,profession_id,profession_xp_gain)
+    if producer.building_type == TYPE_MINE and mine_selected_ore(producer) == R24_DEEP_ORE and disciple.work_cycle_state.is_empty():
+        return {"ok":false,"completed":false,"reason":"deep_vein_requires_funded_v2_timer"}
     var definition := definition_for(producer)
     if str(definition.get("job_model", "")) != "carry_cycle":
         return {"ok": false, "completed": false, "reason": "unsupported_job_model"}
@@ -1796,6 +1825,16 @@ func _start_resource_timer(state: SimulationState, producer: BuildingState, acto
     var policy := state.sect.economy_a_policy
     var base_duration := clampi(int(policy.get("resource_duration_ticks",10)),1,1440)
     var selected_resource := mine_selected_ore(producer) if producer.building_type == TYPE_MINE else forest_selected_material(producer)
+    var deep := selected_resource == R24_DEEP_ORE
+    if deep and (not _r24_deep_mine_enabled(state,producer) or not DiscipleRealmProgressV2.owns_v2_progression(actor)):
+        return {"ok":false,"reason":"deep_vein_requires_funded_v2_timer"}
+    var node: Dictionary = {}
+    if deep:
+        node = r24_deep_node_snapshot(producer,state.tick)
+        if int(node["stock"]) < R24_DEEP_BATCH:
+            return {"ok":false,"reason":"deep_vein_depleted"}
+        # R23 active extraction: 120 seconds. Existing timer is one minute/tick.
+        base_duration = 2
     var bulk_plan := sx_v55_plan(state,producer,selected_resource)
     if not bulk_plan.is_empty():
         base_duration = int(bulk_plan.get("cycle_ticks",base_duration))
@@ -1817,9 +1856,12 @@ func _start_resource_timer(state: SimulationState, producer: BuildingState, acto
         xp_snapshot *= 4.9
     var economy := EconomySystem.new()
     var wage_cents := economy.r24_quote_cents(state,actor,profession_id,str(selected_resource))
-    if not economy.r24_can_admit(state,wage_cents):
+    if (deep and wage_cents < 0) or not economy.r24_can_admit(state,wage_cents):
         return {"ok":false,"reason":"insufficient_funded_wage"}
     var data := producer.production_state.duplicate(true)
+    if deep:
+        node["stock"] = int(node["stock"])-R24_DEEP_BATCH
+        data["r24_deep_node"] = node
     var jobs := resource_timer_jobs(producer)
     var sequence := maxi(int(data.get("economy_a_sequence",0)),0)+1
     var job := {
@@ -1856,8 +1898,13 @@ func cancel_resource_timer(state: SimulationState, disciple_id: StringName) -> b
         var jobs := resource_timer_jobs(building)
         for index in range(jobs.size()):
             if jobs[index] is Dictionary and str(jobs[index].get("worker_id","")) == str(disciple_id):
+                var cancelled: Dictionary = jobs[index]
                 jobs.remove_at(index)
                 var data := building.production_state.duplicate(true)
+                if StringName(cancelled.get("resource_id","")) == R24_DEEP_ORE and data.has("r24_deep_node"):
+                    var node := r24_deep_node_snapshot(building,state.tick)
+                    node["stock"] = mini(R24_DEEP_CAPACITY,int(node["stock"])+R24_DEEP_BATCH)
+                    data["r24_deep_node"] = node
                 data["economy_a_jobs"] = jobs
                 building.production_state = data
                 state.building_event_count += 1
@@ -1891,6 +1938,11 @@ func _process_resource_timers(state: SimulationState, building: BuildingState) -
         var resource_id := StringName(job.get("resource_id",""))
         var units := int(job.get("output_quantity",0))
         var job_id := str(job.get("job_id",""))
+        if resource_id == R24_DEEP_ORE and (building.building_type != TYPE_MINE \
+                or building.level < 70 or not building.production_state.has("r24_deep_node") \
+                or units != R24_DEEP_BATCH or int(job.get("r24_wage_cents",-1)) < 0):
+            remaining.append(job)
+            continue
         var cash_snapshot: Dictionary = job.get("sx_v55_r12_work",{})
         if not cash_snapshot.is_empty():
             # A coherent forged amount/time must not bypass the real producer.
