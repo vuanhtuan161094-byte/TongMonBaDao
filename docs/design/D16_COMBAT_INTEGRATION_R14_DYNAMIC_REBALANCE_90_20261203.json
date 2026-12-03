@@ -19763,5 +19763,6489 @@
       "ownership": "NOT_PROVEN",
       "scenario": "invested"
     }
-  ]
+  ],
+  "qualificationCorrection": {
+    "reason": "previous model correctly stopped at unspecified milestone capability gate; productive upgrade must instead require owned site, prior settled level, Hall, paid real materials, time, qualified worker. Special features retain independent specific gate; candidate amendment, no live activation.",
+    "scenarios": [
+      {
+        "scenario": "ordinary",
+        "baseline": {
+          "scenario": "ordinary",
+          "cap": 1,
+          "start": 1,
+          "base": 2,
+          "finalLevel": 1,
+          "batches": 37563,
+          "ticks": 367785,
+          "fee": 0,
+          "buildMinutes": 0,
+          "buildWood": 0,
+          "buildOre": 0,
+          "wageBatch": 75126,
+          "wageTime": 73557,
+          "totalBatchCash": 75126,
+          "totalTimeCash": 73557,
+          "closingStock": {
+            "linh_moc": 1,
+            "thanh_thiet": 8,
+            "huyen_thiet": 0
+          }
+        },
+        "minCash": {
+          "scenario": "ordinary",
+          "cap": 30,
+          "start": 2,
+          "base": 2,
+          "finalLevel": 30,
+          "batches": 23964,
+          "ticks": 222452,
+          "fee": 4095,
+          "buildMinutes": 1268,
+          "buildWood": 830,
+          "buildOre": 1238,
+          "wageBatch": 47928,
+          "wageTime": 44490.399999999994,
+          "totalBatchCash": 52023,
+          "totalTimeCash": 48585.4,
+          "closingStock": {
+            "linh_moc": 0,
+            "thanh_thiet": 8,
+            "huyen_thiet": 0
+          }
+        },
+        "minTicksWithinBaselineCash": {
+          "scenario": "ordinary",
+          "cap": 50,
+          "start": 2,
+          "base": 2,
+          "finalLevel": 50,
+          "batches": 23021,
+          "ticks": 209419,
+          "fee": 13894,
+          "buildMinutes": 3129,
+          "buildWood": 2795,
+          "buildOre": 4183,
+          "wageBatch": 46042,
+          "wageTime": 41883.79999999998,
+          "totalBatchCash": 59936,
+          "totalTimeCash": 55777.8,
+          "closingStock": {
+            "linh_moc": 2,
+            "thanh_thiet": 0,
+            "huyen_thiet": 0
+          }
+        },
+        "higherBaseSensitivity": [
+          {
+            "scenario": "ordinary",
+            "cap": 30,
+            "start": 2,
+            "base": 3,
+            "finalLevel": 30,
+            "batches": 18880,
+            "ticks": 173959,
+            "fee": 4095,
+            "buildMinutes": 1268,
+            "buildWood": 830,
+            "buildOre": 1238,
+            "wageBatch": 37760,
+            "wageTime": 34791.799999999996,
+            "totalBatchCash": 41855,
+            "totalTimeCash": 38886.8,
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 2,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "scenario": "ordinary",
+            "cap": 20,
+            "start": 2,
+            "base": 4,
+            "finalLevel": 20,
+            "batches": 16754,
+            "ticks": 161123,
+            "fee": 1664,
+            "buildMinutes": 627,
+            "buildWood": 340,
+            "buildOre": 505,
+            "wageBatch": 33508,
+            "wageTime": 32224.6,
+            "totalBatchCash": 35172,
+            "totalTimeCash": 33888.6,
+            "closingStock": {
+              "linh_moc": 5,
+              "thanh_thiet": 2,
+              "huyen_thiet": 0
+            }
+          }
+        ],
+        "rows": [
+          {
+            "realm": 1,
+            "hallPrior": 1,
+            "minePrior": 1,
+            "forestLevel": 1,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 57,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 29,
+                "opening": 0,
+                "output": 58,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 110,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 55,
+                "opening": 0,
+                "output": 110,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 2,
+            "hallPrior": 1,
+            "minePrior": 1,
+            "forestLevel": 10,
+            "actions": [
+              {
+                "from": 1,
+                "to": 2,
+                "inputs": {
+                  "linh_moc": 5,
+                  "thanh_thiet": 7
+                },
+                "fee": 24,
+                "minutes": 12,
+                "minHall": 1,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 2,
+                "to": 3,
+                "inputs": {
+                  "linh_moc": 6,
+                  "thanh_thiet": 9
+                },
+                "fee": 27,
+                "minutes": 14,
+                "minHall": 1,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 3,
+                "to": 4,
+                "inputs": {
+                  "linh_moc": 7,
+                  "thanh_thiet": 10
+                },
+                "fee": 31,
+                "minutes": 16,
+                "minHall": 1,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 4,
+                "to": 5,
+                "inputs": {
+                  "linh_moc": 8,
+                  "thanh_thiet": 11
+                },
+                "fee": 36,
+                "minutes": 18,
+                "minHall": 1,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 5,
+                "to": 6,
+                "inputs": {
+                  "linh_moc": 8,
+                  "thanh_thiet": 12
+                },
+                "fee": 40,
+                "minutes": 20,
+                "minHall": 1,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 6,
+                "to": 7,
+                "inputs": {
+                  "linh_moc": 10,
+                  "thanh_thiet": 14
+                },
+                "fee": 46,
+                "minutes": 22,
+                "minHall": 1,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 7,
+                "to": 8,
+                "inputs": {
+                  "linh_moc": 11,
+                  "thanh_thiet": 16
+                },
+                "fee": 51,
+                "minutes": 24,
+                "minHall": 1,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 8,
+                "to": 9,
+                "inputs": {
+                  "linh_moc": 12,
+                  "thanh_thiet": 18
+                },
+                "fee": 57,
+                "minutes": 26,
+                "minHall": 1,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 9,
+                "to": 10,
+                "inputs": {
+                  "linh_moc": 26,
+                  "thanh_thiet": 38
+                },
+                "fee": 127,
+                "minutes": 49,
+                "minHall": 1,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              }
+            ],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 5,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 2,
+                "opening": 1,
+                "output": 4,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 7,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 4,
+                "opening": 0,
+                "output": 8,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 6,
+                "level": 2,
+                "q": 2,
+                "t": 10,
+                "n": 3,
+                "opening": 0,
+                "output": 6,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 9,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 4,
+                "opening": 1,
+                "output": 8,
+                "closing": 0
+              },
+              {
+                "id": "linh_moc",
+                "demand": 7,
+                "level": 3,
+                "q": 2,
+                "t": 10,
+                "n": 4,
+                "opening": 0,
+                "output": 8,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 10,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 5,
+                "opening": 0,
+                "output": 10,
+                "closing": 0
+              },
+              {
+                "id": "linh_moc",
+                "demand": 8,
+                "level": 4,
+                "q": 2,
+                "t": 10,
+                "n": 4,
+                "opening": 1,
+                "output": 8,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 11,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 6,
+                "opening": 0,
+                "output": 12,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 8,
+                "level": 5,
+                "q": 2,
+                "t": 10,
+                "n": 4,
+                "opening": 1,
+                "output": 8,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 12,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 6,
+                "opening": 1,
+                "output": 12,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 10,
+                "level": 6,
+                "q": 2,
+                "t": 10,
+                "n": 5,
+                "opening": 1,
+                "output": 10,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 14,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 7,
+                "opening": 1,
+                "output": 14,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 11,
+                "level": 7,
+                "q": 2,
+                "t": 10,
+                "n": 5,
+                "opening": 1,
+                "output": 10,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 16,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 8,
+                "opening": 1,
+                "output": 16,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 12,
+                "level": 8,
+                "q": 2,
+                "t": 10,
+                "n": 6,
+                "opening": 0,
+                "output": 12,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 18,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 9,
+                "opening": 1,
+                "output": 18,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 26,
+                "level": 9,
+                "q": 2,
+                "t": 10,
+                "n": 13,
+                "opening": 0,
+                "output": 26,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 38,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 19,
+                "opening": 1,
+                "output": 38,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 397,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 133,
+                "opening": 0,
+                "output": 399,
+                "closing": 2
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 339,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 169,
+                "opening": 1,
+                "output": 338,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 2,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 3,
+            "hallPrior": 1,
+            "minePrior": 10,
+            "forestLevel": 10,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 2257,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 752,
+                "opening": 2,
+                "output": 2256,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 2530,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 844,
+                "opening": 0,
+                "output": 2532,
+                "closing": 2
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 2,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 4,
+            "hallPrior": 11,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [
+              {
+                "from": 10,
+                "to": 11,
+                "inputs": {
+                  "linh_moc": 14,
+                  "thanh_thiet": 21
+                },
+                "fee": 70,
+                "minutes": 30,
+                "minHall": 2,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 11,
+                "to": 12,
+                "inputs": {
+                  "linh_moc": 16,
+                  "thanh_thiet": 24
+                },
+                "fee": 78,
+                "minutes": 32,
+                "minHall": 2,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 12,
+                "to": 13,
+                "inputs": {
+                  "linh_moc": 17,
+                  "thanh_thiet": 26
+                },
+                "fee": 85,
+                "minutes": 34,
+                "minHall": 3,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 13,
+                "to": 14,
+                "inputs": {
+                  "linh_moc": 19,
+                  "thanh_thiet": 28
+                },
+                "fee": 93,
+                "minutes": 36,
+                "minHall": 3,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 14,
+                "to": 15,
+                "inputs": {
+                  "linh_moc": 21,
+                  "thanh_thiet": 31
+                },
+                "fee": 102,
+                "minutes": 38,
+                "minHall": 4,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 15,
+                "to": 16,
+                "inputs": {
+                  "linh_moc": 22,
+                  "thanh_thiet": 33
+                },
+                "fee": 110,
+                "minutes": 40,
+                "minHall": 4,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 16,
+                "to": 17,
+                "inputs": {
+                  "linh_moc": 24,
+                  "thanh_thiet": 36
+                },
+                "fee": 120,
+                "minutes": 42,
+                "minHall": 5,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 17,
+                "to": 18,
+                "inputs": {
+                  "linh_moc": 26,
+                  "thanh_thiet": 39
+                },
+                "fee": 129,
+                "minutes": 44,
+                "minHall": 5,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 18,
+                "to": 19,
+                "inputs": {
+                  "linh_moc": 28,
+                  "thanh_thiet": 42
+                },
+                "fee": 139,
+                "minutes": 46,
+                "minHall": 6,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 19,
+                "to": 20,
+                "inputs": {
+                  "linh_moc": 60,
+                  "thanh_thiet": 90
+                },
+                "fee": 299,
+                "minutes": 84,
+                "minHall": 6,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 20,
+                "to": 21,
+                "inputs": {
+                  "linh_moc": 32,
+                  "thanh_thiet": 48
+                },
+                "fee": 160,
+                "minutes": 50,
+                "minHall": 7,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 21,
+                "to": 22,
+                "inputs": {
+                  "linh_moc": 35,
+                  "thanh_thiet": 52
+                },
+                "fee": 172,
+                "minutes": 52,
+                "minHall": 7,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 22,
+                "to": 23,
+                "inputs": {
+                  "linh_moc": 37,
+                  "thanh_thiet": 55
+                },
+                "fee": 183,
+                "minutes": 54,
+                "minHall": 8,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 23,
+                "to": 24,
+                "inputs": {
+                  "linh_moc": 39,
+                  "thanh_thiet": 59
+                },
+                "fee": 195,
+                "minutes": 56,
+                "minHall": 8,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 24,
+                "to": 25,
+                "inputs": {
+                  "linh_moc": 42,
+                  "thanh_thiet": 63
+                },
+                "fee": 208,
+                "minutes": 58,
+                "minHall": 9,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 25,
+                "to": 26,
+                "inputs": {
+                  "linh_moc": 44,
+                  "thanh_thiet": 66
+                },
+                "fee": 220,
+                "minutes": 60,
+                "minHall": 9,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 26,
+                "to": 27,
+                "inputs": {
+                  "linh_moc": 47,
+                  "thanh_thiet": 70
+                },
+                "fee": 234,
+                "minutes": 62,
+                "minHall": 10,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 27,
+                "to": 28,
+                "inputs": {
+                  "linh_moc": 50,
+                  "thanh_thiet": 75
+                },
+                "fee": 247,
+                "minutes": 64,
+                "minHall": 10,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 28,
+                "to": 29,
+                "inputs": {
+                  "linh_moc": 53,
+                  "thanh_thiet": 79
+                },
+                "fee": 261,
+                "minutes": 66,
+                "minHall": 11,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 29,
+                "to": 30,
+                "inputs": {
+                  "linh_moc": 111,
+                  "thanh_thiet": 166
+                },
+                "fee": 551,
+                "minutes": 119,
+                "minHall": 11,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              }
+            ],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 14,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 5,
+                "opening": 1,
+                "output": 15,
+                "closing": 2
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 21,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 7,
+                "opening": 2,
+                "output": 21,
+                "closing": 2
+              },
+              {
+                "id": "linh_moc",
+                "demand": 16,
+                "level": 11,
+                "q": 3,
+                "t": 10,
+                "n": 5,
+                "opening": 2,
+                "output": 15,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 24,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 8,
+                "opening": 2,
+                "output": 24,
+                "closing": 2
+              },
+              {
+                "id": "linh_moc",
+                "demand": 17,
+                "level": 12,
+                "q": 3,
+                "t": 10,
+                "n": 6,
+                "opening": 1,
+                "output": 18,
+                "closing": 2
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 26,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 8,
+                "opening": 2,
+                "output": 24,
+                "closing": 0
+              },
+              {
+                "id": "linh_moc",
+                "demand": 19,
+                "level": 13,
+                "q": 3,
+                "t": 10,
+                "n": 6,
+                "opening": 2,
+                "output": 18,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 28,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 10,
+                "opening": 0,
+                "output": 30,
+                "closing": 2
+              },
+              {
+                "id": "linh_moc",
+                "demand": 21,
+                "level": 14,
+                "q": 3,
+                "t": 10,
+                "n": 7,
+                "opening": 1,
+                "output": 21,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 31,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 10,
+                "opening": 2,
+                "output": 30,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 22,
+                "level": 15,
+                "q": 3,
+                "t": 10,
+                "n": 7,
+                "opening": 1,
+                "output": 21,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 33,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 11,
+                "opening": 1,
+                "output": 33,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 24,
+                "level": 16,
+                "q": 3,
+                "t": 10,
+                "n": 8,
+                "opening": 0,
+                "output": 24,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 36,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 12,
+                "opening": 1,
+                "output": 36,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 26,
+                "level": 17,
+                "q": 3,
+                "t": 10,
+                "n": 9,
+                "opening": 0,
+                "output": 27,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 39,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 13,
+                "opening": 1,
+                "output": 39,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 28,
+                "level": 18,
+                "q": 3,
+                "t": 10,
+                "n": 9,
+                "opening": 1,
+                "output": 27,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 42,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 14,
+                "opening": 1,
+                "output": 42,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 60,
+                "level": 19,
+                "q": 3,
+                "t": 10,
+                "n": 20,
+                "opening": 0,
+                "output": 60,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 90,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 30,
+                "opening": 1,
+                "output": 90,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 32,
+                "level": 20,
+                "q": 4,
+                "t": 10,
+                "n": 8,
+                "opening": 0,
+                "output": 32,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 48,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 16,
+                "opening": 1,
+                "output": 48,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 35,
+                "level": 21,
+                "q": 4,
+                "t": 9,
+                "n": 9,
+                "opening": 0,
+                "output": 36,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 52,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 17,
+                "opening": 1,
+                "output": 51,
+                "closing": 0
+              },
+              {
+                "id": "linh_moc",
+                "demand": 37,
+                "level": 22,
+                "q": 4,
+                "t": 9,
+                "n": 9,
+                "opening": 1,
+                "output": 36,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 55,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 19,
+                "opening": 0,
+                "output": 57,
+                "closing": 2
+              },
+              {
+                "id": "linh_moc",
+                "demand": 39,
+                "level": 23,
+                "q": 4,
+                "t": 9,
+                "n": 10,
+                "opening": 0,
+                "output": 40,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 59,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 19,
+                "opening": 2,
+                "output": 57,
+                "closing": 0
+              },
+              {
+                "id": "linh_moc",
+                "demand": 42,
+                "level": 24,
+                "q": 4,
+                "t": 9,
+                "n": 11,
+                "opening": 1,
+                "output": 44,
+                "closing": 3
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 63,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 21,
+                "opening": 0,
+                "output": 63,
+                "closing": 0
+              },
+              {
+                "id": "linh_moc",
+                "demand": 44,
+                "level": 25,
+                "q": 4,
+                "t": 9,
+                "n": 11,
+                "opening": 3,
+                "output": 44,
+                "closing": 3
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 66,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 22,
+                "opening": 0,
+                "output": 66,
+                "closing": 0
+              },
+              {
+                "id": "linh_moc",
+                "demand": 47,
+                "level": 26,
+                "q": 4,
+                "t": 9,
+                "n": 11,
+                "opening": 3,
+                "output": 44,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 70,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 24,
+                "opening": 0,
+                "output": 72,
+                "closing": 2
+              },
+              {
+                "id": "linh_moc",
+                "demand": 50,
+                "level": 27,
+                "q": 4,
+                "t": 9,
+                "n": 13,
+                "opening": 0,
+                "output": 52,
+                "closing": 2
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 75,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 25,
+                "opening": 2,
+                "output": 75,
+                "closing": 2
+              },
+              {
+                "id": "linh_moc",
+                "demand": 53,
+                "level": 28,
+                "q": 4,
+                "t": 9,
+                "n": 13,
+                "opening": 2,
+                "output": 52,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 79,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 26,
+                "opening": 2,
+                "output": 78,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 111,
+                "level": 29,
+                "q": 4,
+                "t": 9,
+                "n": 28,
+                "opening": 1,
+                "output": 112,
+                "closing": 2
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 166,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 55,
+                "opening": 1,
+                "output": 165,
+                "closing": 0
+              },
+              {
+                "id": "huyen_thiet",
+                "demand": 102,
+                "level": 10,
+                "q": 1,
+                "t": 10,
+                "n": 102,
+                "opening": 0,
+                "output": 102,
+                "closing": 0
+              },
+              {
+                "id": "linh_moc",
+                "demand": 41,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 8,
+                "opening": 2,
+                "output": 40,
+                "closing": 1
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 5,
+            "hallPrior": 11,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [],
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 6,
+            "hallPrior": 11,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [],
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 7,
+            "hallPrior": 11,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 688,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 138,
+                "opening": 1,
+                "output": 690,
+                "closing": 3
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 327,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 109,
+                "opening": 0,
+                "output": 327,
+                "closing": 0
+              },
+              {
+                "id": "huyen_thiet",
+                "demand": 102,
+                "level": 10,
+                "q": 1,
+                "t": 10,
+                "n": 102,
+                "opening": 0,
+                "output": 102,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 3,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 8,
+            "hallPrior": 11,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [],
+            "closingStock": {
+              "linh_moc": 3,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 9,
+            "hallPrior": 11,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 45,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 9,
+                "opening": 3,
+                "output": 45,
+                "closing": 3
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 30,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 10,
+                "opening": 0,
+                "output": 30,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 3,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 10,
+            "hallPrior": 11,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 67,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 13,
+                "opening": 3,
+                "output": 65,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 17,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 6,
+                "opening": 0,
+                "output": 18,
+                "closing": 1
+              },
+              {
+                "id": "huyen_thiet",
+                "demand": 102,
+                "level": 10,
+                "q": 1,
+                "t": 10,
+                "n": 102,
+                "opening": 0,
+                "output": 102,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 1,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 11,
+            "hallPrior": 11,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 1912,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 383,
+                "opening": 1,
+                "output": 1915,
+                "closing": 4
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 1191,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 397,
+                "opening": 1,
+                "output": 1191,
+                "closing": 1
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 4,
+              "thanh_thiet": 1,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 12,
+            "hallPrior": 15,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 456,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 91,
+                "opening": 4,
+                "output": 455,
+                "closing": 3
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 529,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 176,
+                "opening": 1,
+                "output": 528,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 3,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 13,
+            "hallPrior": 15,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 566,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 113,
+                "opening": 3,
+                "output": 565,
+                "closing": 2
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 582,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 194,
+                "opening": 0,
+                "output": 582,
+                "closing": 0
+              },
+              {
+                "id": "huyen_thiet",
+                "demand": 204,
+                "level": 10,
+                "q": 1,
+                "t": 10,
+                "n": 204,
+                "opening": 0,
+                "output": 204,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 2,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 14,
+            "hallPrior": 15,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 779,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 156,
+                "opening": 2,
+                "output": 780,
+                "closing": 3
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 834,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 278,
+                "opening": 0,
+                "output": 834,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 3,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 15,
+            "hallPrior": 16,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 4207,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 841,
+                "opening": 3,
+                "output": 4205,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 2930,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 977,
+                "opening": 0,
+                "output": 2931,
+                "closing": 1
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 1,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 16,
+            "hallPrior": 22,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 837,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 168,
+                "opening": 1,
+                "output": 840,
+                "closing": 4
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 882,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 294,
+                "opening": 1,
+                "output": 882,
+                "closing": 1
+              },
+              {
+                "id": "huyen_thiet",
+                "demand": 204,
+                "level": 10,
+                "q": 1,
+                "t": 10,
+                "n": 204,
+                "opening": 0,
+                "output": 204,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 4,
+              "thanh_thiet": 1,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 17,
+            "hallPrior": 22,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 847,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 169,
+                "opening": 4,
+                "output": 845,
+                "closing": 2
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 987,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 329,
+                "opening": 1,
+                "output": 987,
+                "closing": 1
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 2,
+              "thanh_thiet": 1,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 18,
+            "hallPrior": 22,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 1130,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 226,
+                "opening": 2,
+                "output": 1130,
+                "closing": 2
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 1374,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 458,
+                "opening": 1,
+                "output": 1374,
+                "closing": 1
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 2,
+              "thanh_thiet": 1,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 19,
+            "hallPrior": 22,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 1591,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 318,
+                "opening": 2,
+                "output": 1590,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 1588,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 529,
+                "opening": 1,
+                "output": 1587,
+                "closing": 0
+              },
+              {
+                "id": "huyen_thiet",
+                "demand": 204,
+                "level": 10,
+                "q": 1,
+                "t": 10,
+                "n": 204,
+                "opening": 0,
+                "output": 204,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 20,
+            "hallPrior": 24,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 1318,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 264,
+                "opening": 1,
+                "output": 1320,
+                "closing": 3
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 1485,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 495,
+                "opening": 0,
+                "output": 1485,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 3,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 21,
+            "hallPrior": 25,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 9942,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 1988,
+                "opening": 3,
+                "output": 9940,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 12848,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 4283,
+                "opening": 0,
+                "output": 12849,
+                "closing": 1
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 1,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 22,
+            "hallPrior": 31,
+            "minePrior": 70,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 1483,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 297,
+                "opening": 1,
+                "output": 1485,
+                "closing": 3
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 1591,
+                "level": 70,
+                "q": 9,
+                "t": 7,
+                "n": 177,
+                "opening": 1,
+                "output": 1593,
+                "closing": 3
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 3,
+              "thanh_thiet": 3,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 23,
+            "hallPrior": 31,
+            "minePrior": 70,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 1375,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 275,
+                "opening": 3,
+                "output": 1375,
+                "closing": 3
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 1659,
+                "level": 70,
+                "q": 9,
+                "t": 7,
+                "n": 184,
+                "opening": 3,
+                "output": 1656,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 3,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 24,
+            "hallPrior": 31,
+            "minePrior": 70,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 1597,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 319,
+                "opening": 3,
+                "output": 1595,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 1870,
+                "level": 70,
+                "q": 9,
+                "t": 7,
+                "n": 208,
+                "opening": 0,
+                "output": 1872,
+                "closing": 2
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 2,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 25,
+            "hallPrior": 31,
+            "minePrior": 70,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 2515,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 503,
+                "opening": 1,
+                "output": 2515,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 2569,
+                "level": 70,
+                "q": 9,
+                "t": 7,
+                "n": 286,
+                "opening": 2,
+                "output": 2574,
+                "closing": 7
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 7,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 26,
+            "hallPrior": 33,
+            "minePrior": 70,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 2810,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 562,
+                "opening": 1,
+                "output": 2810,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 3179,
+                "level": 70,
+                "q": 9,
+                "t": 7,
+                "n": 353,
+                "opening": 7,
+                "output": 3177,
+                "closing": 5
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 5,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 27,
+            "hallPrior": 34,
+            "minePrior": 70,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 2902,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 581,
+                "opening": 1,
+                "output": 2905,
+                "closing": 4
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 3062,
+                "level": 70,
+                "q": 9,
+                "t": 7,
+                "n": 340,
+                "opening": 5,
+                "output": 3060,
+                "closing": 3
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 4,
+              "thanh_thiet": 3,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 28,
+            "hallPrior": 36,
+            "minePrior": 70,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 2601,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 520,
+                "opening": 4,
+                "output": 2600,
+                "closing": 3
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 2795,
+                "level": 70,
+                "q": 9,
+                "t": 7,
+                "n": 311,
+                "opening": 3,
+                "output": 2799,
+                "closing": 7
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 3,
+              "thanh_thiet": 7,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 29,
+            "hallPrior": 37,
+            "minePrior": 70,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 3319,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 664,
+                "opening": 3,
+                "output": 3320,
+                "closing": 4
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 3504,
+                "level": 70,
+                "q": 9,
+                "t": 7,
+                "n": 389,
+                "opening": 7,
+                "output": 3501,
+                "closing": 4
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 4,
+              "thanh_thiet": 4,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 30,
+            "hallPrior": 39,
+            "minePrior": 70,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 3114,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 622,
+                "opening": 4,
+                "output": 3110,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 3299,
+                "level": 70,
+                "q": 9,
+                "t": 7,
+                "n": 367,
+                "opening": 4,
+                "output": 3303,
+                "closing": 8
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 0,
+              "thanh_thiet": 8,
+              "huyen_thiet": 0
+            }
+          }
+        ]
+      },
+      {
+        "scenario": "optimized",
+        "baseline": {
+          "scenario": "optimized",
+          "cap": 1,
+          "start": 1,
+          "base": 2,
+          "finalLevel": 1,
+          "batches": 37563,
+          "ticks": 367785,
+          "fee": 0,
+          "buildMinutes": 0,
+          "buildWood": 0,
+          "buildOre": 0,
+          "wageBatch": 75126,
+          "wageTime": 73557,
+          "totalBatchCash": 75126,
+          "totalTimeCash": 73557,
+          "closingStock": {
+            "linh_moc": 1,
+            "thanh_thiet": 8,
+            "huyen_thiet": 0
+          }
+        },
+        "minCash": {
+          "scenario": "optimized",
+          "cap": 30,
+          "start": 2,
+          "base": 2,
+          "finalLevel": 30,
+          "batches": 23964,
+          "ticks": 222452,
+          "fee": 4095,
+          "buildMinutes": 1268,
+          "buildWood": 830,
+          "buildOre": 1238,
+          "wageBatch": 47928,
+          "wageTime": 44490.399999999994,
+          "totalBatchCash": 52023,
+          "totalTimeCash": 48585.4,
+          "closingStock": {
+            "linh_moc": 0,
+            "thanh_thiet": 8,
+            "huyen_thiet": 0
+          }
+        },
+        "minTicksWithinBaselineCash": {
+          "scenario": "optimized",
+          "cap": 50,
+          "start": 2,
+          "base": 2,
+          "finalLevel": 50,
+          "batches": 23021,
+          "ticks": 209419,
+          "fee": 13894,
+          "buildMinutes": 3129,
+          "buildWood": 2795,
+          "buildOre": 4183,
+          "wageBatch": 46042,
+          "wageTime": 41883.79999999998,
+          "totalBatchCash": 59936,
+          "totalTimeCash": 55777.8,
+          "closingStock": {
+            "linh_moc": 2,
+            "thanh_thiet": 0,
+            "huyen_thiet": 0
+          }
+        },
+        "higherBaseSensitivity": [
+          {
+            "scenario": "optimized",
+            "cap": 30,
+            "start": 2,
+            "base": 3,
+            "finalLevel": 30,
+            "batches": 18880,
+            "ticks": 173959,
+            "fee": 4095,
+            "buildMinutes": 1268,
+            "buildWood": 830,
+            "buildOre": 1238,
+            "wageBatch": 37760,
+            "wageTime": 34791.799999999996,
+            "totalBatchCash": 41855,
+            "totalTimeCash": 38886.8,
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 2,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "scenario": "optimized",
+            "cap": 20,
+            "start": 2,
+            "base": 4,
+            "finalLevel": 20,
+            "batches": 16754,
+            "ticks": 161123,
+            "fee": 1664,
+            "buildMinutes": 627,
+            "buildWood": 340,
+            "buildOre": 505,
+            "wageBatch": 33508,
+            "wageTime": 32224.6,
+            "totalBatchCash": 35172,
+            "totalTimeCash": 33888.6,
+            "closingStock": {
+              "linh_moc": 5,
+              "thanh_thiet": 2,
+              "huyen_thiet": 0
+            }
+          }
+        ],
+        "rows": [
+          {
+            "realm": 1,
+            "hallPrior": 1,
+            "minePrior": 1,
+            "forestLevel": 1,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 57,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 29,
+                "opening": 0,
+                "output": 58,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 110,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 55,
+                "opening": 0,
+                "output": 110,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 2,
+            "hallPrior": 1,
+            "minePrior": 1,
+            "forestLevel": 10,
+            "actions": [
+              {
+                "from": 1,
+                "to": 2,
+                "inputs": {
+                  "linh_moc": 5,
+                  "thanh_thiet": 7
+                },
+                "fee": 24,
+                "minutes": 12,
+                "minHall": 1,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 2,
+                "to": 3,
+                "inputs": {
+                  "linh_moc": 6,
+                  "thanh_thiet": 9
+                },
+                "fee": 27,
+                "minutes": 14,
+                "minHall": 1,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 3,
+                "to": 4,
+                "inputs": {
+                  "linh_moc": 7,
+                  "thanh_thiet": 10
+                },
+                "fee": 31,
+                "minutes": 16,
+                "minHall": 1,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 4,
+                "to": 5,
+                "inputs": {
+                  "linh_moc": 8,
+                  "thanh_thiet": 11
+                },
+                "fee": 36,
+                "minutes": 18,
+                "minHall": 1,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 5,
+                "to": 6,
+                "inputs": {
+                  "linh_moc": 8,
+                  "thanh_thiet": 12
+                },
+                "fee": 40,
+                "minutes": 20,
+                "minHall": 1,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 6,
+                "to": 7,
+                "inputs": {
+                  "linh_moc": 10,
+                  "thanh_thiet": 14
+                },
+                "fee": 46,
+                "minutes": 22,
+                "minHall": 1,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 7,
+                "to": 8,
+                "inputs": {
+                  "linh_moc": 11,
+                  "thanh_thiet": 16
+                },
+                "fee": 51,
+                "minutes": 24,
+                "minHall": 1,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 8,
+                "to": 9,
+                "inputs": {
+                  "linh_moc": 12,
+                  "thanh_thiet": 18
+                },
+                "fee": 57,
+                "minutes": 26,
+                "minHall": 1,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 9,
+                "to": 10,
+                "inputs": {
+                  "linh_moc": 26,
+                  "thanh_thiet": 38
+                },
+                "fee": 127,
+                "minutes": 49,
+                "minHall": 1,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              }
+            ],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 5,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 2,
+                "opening": 1,
+                "output": 4,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 7,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 4,
+                "opening": 0,
+                "output": 8,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 6,
+                "level": 2,
+                "q": 2,
+                "t": 10,
+                "n": 3,
+                "opening": 0,
+                "output": 6,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 9,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 4,
+                "opening": 1,
+                "output": 8,
+                "closing": 0
+              },
+              {
+                "id": "linh_moc",
+                "demand": 7,
+                "level": 3,
+                "q": 2,
+                "t": 10,
+                "n": 4,
+                "opening": 0,
+                "output": 8,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 10,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 5,
+                "opening": 0,
+                "output": 10,
+                "closing": 0
+              },
+              {
+                "id": "linh_moc",
+                "demand": 8,
+                "level": 4,
+                "q": 2,
+                "t": 10,
+                "n": 4,
+                "opening": 1,
+                "output": 8,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 11,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 6,
+                "opening": 0,
+                "output": 12,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 8,
+                "level": 5,
+                "q": 2,
+                "t": 10,
+                "n": 4,
+                "opening": 1,
+                "output": 8,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 12,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 6,
+                "opening": 1,
+                "output": 12,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 10,
+                "level": 6,
+                "q": 2,
+                "t": 10,
+                "n": 5,
+                "opening": 1,
+                "output": 10,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 14,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 7,
+                "opening": 1,
+                "output": 14,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 11,
+                "level": 7,
+                "q": 2,
+                "t": 10,
+                "n": 5,
+                "opening": 1,
+                "output": 10,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 16,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 8,
+                "opening": 1,
+                "output": 16,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 12,
+                "level": 8,
+                "q": 2,
+                "t": 10,
+                "n": 6,
+                "opening": 0,
+                "output": 12,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 18,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 9,
+                "opening": 1,
+                "output": 18,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 26,
+                "level": 9,
+                "q": 2,
+                "t": 10,
+                "n": 13,
+                "opening": 0,
+                "output": 26,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 38,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 19,
+                "opening": 1,
+                "output": 38,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 397,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 133,
+                "opening": 0,
+                "output": 399,
+                "closing": 2
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 339,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 169,
+                "opening": 1,
+                "output": 338,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 2,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 3,
+            "hallPrior": 1,
+            "minePrior": 10,
+            "forestLevel": 10,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 2257,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 752,
+                "opening": 2,
+                "output": 2256,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 2530,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 844,
+                "opening": 0,
+                "output": 2532,
+                "closing": 2
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 2,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 4,
+            "hallPrior": 11,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [
+              {
+                "from": 10,
+                "to": 11,
+                "inputs": {
+                  "linh_moc": 14,
+                  "thanh_thiet": 21
+                },
+                "fee": 70,
+                "minutes": 30,
+                "minHall": 2,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 11,
+                "to": 12,
+                "inputs": {
+                  "linh_moc": 16,
+                  "thanh_thiet": 24
+                },
+                "fee": 78,
+                "minutes": 32,
+                "minHall": 2,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 12,
+                "to": 13,
+                "inputs": {
+                  "linh_moc": 17,
+                  "thanh_thiet": 26
+                },
+                "fee": 85,
+                "minutes": 34,
+                "minHall": 3,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 13,
+                "to": 14,
+                "inputs": {
+                  "linh_moc": 19,
+                  "thanh_thiet": 28
+                },
+                "fee": 93,
+                "minutes": 36,
+                "minHall": 3,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 14,
+                "to": 15,
+                "inputs": {
+                  "linh_moc": 21,
+                  "thanh_thiet": 31
+                },
+                "fee": 102,
+                "minutes": 38,
+                "minHall": 4,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 15,
+                "to": 16,
+                "inputs": {
+                  "linh_moc": 22,
+                  "thanh_thiet": 33
+                },
+                "fee": 110,
+                "minutes": 40,
+                "minHall": 4,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 16,
+                "to": 17,
+                "inputs": {
+                  "linh_moc": 24,
+                  "thanh_thiet": 36
+                },
+                "fee": 120,
+                "minutes": 42,
+                "minHall": 5,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 17,
+                "to": 18,
+                "inputs": {
+                  "linh_moc": 26,
+                  "thanh_thiet": 39
+                },
+                "fee": 129,
+                "minutes": 44,
+                "minHall": 5,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 18,
+                "to": 19,
+                "inputs": {
+                  "linh_moc": 28,
+                  "thanh_thiet": 42
+                },
+                "fee": 139,
+                "minutes": 46,
+                "minHall": 6,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 19,
+                "to": 20,
+                "inputs": {
+                  "linh_moc": 60,
+                  "thanh_thiet": 90
+                },
+                "fee": 299,
+                "minutes": 84,
+                "minHall": 6,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 20,
+                "to": 21,
+                "inputs": {
+                  "linh_moc": 32,
+                  "thanh_thiet": 48
+                },
+                "fee": 160,
+                "minutes": 50,
+                "minHall": 7,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 21,
+                "to": 22,
+                "inputs": {
+                  "linh_moc": 35,
+                  "thanh_thiet": 52
+                },
+                "fee": 172,
+                "minutes": 52,
+                "minHall": 7,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 22,
+                "to": 23,
+                "inputs": {
+                  "linh_moc": 37,
+                  "thanh_thiet": 55
+                },
+                "fee": 183,
+                "minutes": 54,
+                "minHall": 8,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 23,
+                "to": 24,
+                "inputs": {
+                  "linh_moc": 39,
+                  "thanh_thiet": 59
+                },
+                "fee": 195,
+                "minutes": 56,
+                "minHall": 8,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 24,
+                "to": 25,
+                "inputs": {
+                  "linh_moc": 42,
+                  "thanh_thiet": 63
+                },
+                "fee": 208,
+                "minutes": 58,
+                "minHall": 9,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 25,
+                "to": 26,
+                "inputs": {
+                  "linh_moc": 44,
+                  "thanh_thiet": 66
+                },
+                "fee": 220,
+                "minutes": 60,
+                "minHall": 9,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 26,
+                "to": 27,
+                "inputs": {
+                  "linh_moc": 47,
+                  "thanh_thiet": 70
+                },
+                "fee": 234,
+                "minutes": 62,
+                "minHall": 10,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 27,
+                "to": 28,
+                "inputs": {
+                  "linh_moc": 50,
+                  "thanh_thiet": 75
+                },
+                "fee": 247,
+                "minutes": 64,
+                "minHall": 10,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 28,
+                "to": 29,
+                "inputs": {
+                  "linh_moc": 53,
+                  "thanh_thiet": 79
+                },
+                "fee": 261,
+                "minutes": 66,
+                "minHall": 11,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 29,
+                "to": 30,
+                "inputs": {
+                  "linh_moc": 111,
+                  "thanh_thiet": 166
+                },
+                "fee": 551,
+                "minutes": 119,
+                "minHall": 11,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              }
+            ],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 14,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 5,
+                "opening": 1,
+                "output": 15,
+                "closing": 2
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 21,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 7,
+                "opening": 2,
+                "output": 21,
+                "closing": 2
+              },
+              {
+                "id": "linh_moc",
+                "demand": 16,
+                "level": 11,
+                "q": 3,
+                "t": 10,
+                "n": 5,
+                "opening": 2,
+                "output": 15,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 24,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 8,
+                "opening": 2,
+                "output": 24,
+                "closing": 2
+              },
+              {
+                "id": "linh_moc",
+                "demand": 17,
+                "level": 12,
+                "q": 3,
+                "t": 10,
+                "n": 6,
+                "opening": 1,
+                "output": 18,
+                "closing": 2
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 26,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 8,
+                "opening": 2,
+                "output": 24,
+                "closing": 0
+              },
+              {
+                "id": "linh_moc",
+                "demand": 19,
+                "level": 13,
+                "q": 3,
+                "t": 10,
+                "n": 6,
+                "opening": 2,
+                "output": 18,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 28,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 10,
+                "opening": 0,
+                "output": 30,
+                "closing": 2
+              },
+              {
+                "id": "linh_moc",
+                "demand": 21,
+                "level": 14,
+                "q": 3,
+                "t": 10,
+                "n": 7,
+                "opening": 1,
+                "output": 21,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 31,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 10,
+                "opening": 2,
+                "output": 30,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 22,
+                "level": 15,
+                "q": 3,
+                "t": 10,
+                "n": 7,
+                "opening": 1,
+                "output": 21,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 33,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 11,
+                "opening": 1,
+                "output": 33,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 24,
+                "level": 16,
+                "q": 3,
+                "t": 10,
+                "n": 8,
+                "opening": 0,
+                "output": 24,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 36,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 12,
+                "opening": 1,
+                "output": 36,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 26,
+                "level": 17,
+                "q": 3,
+                "t": 10,
+                "n": 9,
+                "opening": 0,
+                "output": 27,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 39,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 13,
+                "opening": 1,
+                "output": 39,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 28,
+                "level": 18,
+                "q": 3,
+                "t": 10,
+                "n": 9,
+                "opening": 1,
+                "output": 27,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 42,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 14,
+                "opening": 1,
+                "output": 42,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 60,
+                "level": 19,
+                "q": 3,
+                "t": 10,
+                "n": 20,
+                "opening": 0,
+                "output": 60,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 90,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 30,
+                "opening": 1,
+                "output": 90,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 32,
+                "level": 20,
+                "q": 4,
+                "t": 10,
+                "n": 8,
+                "opening": 0,
+                "output": 32,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 48,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 16,
+                "opening": 1,
+                "output": 48,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 35,
+                "level": 21,
+                "q": 4,
+                "t": 9,
+                "n": 9,
+                "opening": 0,
+                "output": 36,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 52,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 17,
+                "opening": 1,
+                "output": 51,
+                "closing": 0
+              },
+              {
+                "id": "linh_moc",
+                "demand": 37,
+                "level": 22,
+                "q": 4,
+                "t": 9,
+                "n": 9,
+                "opening": 1,
+                "output": 36,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 55,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 19,
+                "opening": 0,
+                "output": 57,
+                "closing": 2
+              },
+              {
+                "id": "linh_moc",
+                "demand": 39,
+                "level": 23,
+                "q": 4,
+                "t": 9,
+                "n": 10,
+                "opening": 0,
+                "output": 40,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 59,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 19,
+                "opening": 2,
+                "output": 57,
+                "closing": 0
+              },
+              {
+                "id": "linh_moc",
+                "demand": 42,
+                "level": 24,
+                "q": 4,
+                "t": 9,
+                "n": 11,
+                "opening": 1,
+                "output": 44,
+                "closing": 3
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 63,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 21,
+                "opening": 0,
+                "output": 63,
+                "closing": 0
+              },
+              {
+                "id": "linh_moc",
+                "demand": 44,
+                "level": 25,
+                "q": 4,
+                "t": 9,
+                "n": 11,
+                "opening": 3,
+                "output": 44,
+                "closing": 3
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 66,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 22,
+                "opening": 0,
+                "output": 66,
+                "closing": 0
+              },
+              {
+                "id": "linh_moc",
+                "demand": 47,
+                "level": 26,
+                "q": 4,
+                "t": 9,
+                "n": 11,
+                "opening": 3,
+                "output": 44,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 70,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 24,
+                "opening": 0,
+                "output": 72,
+                "closing": 2
+              },
+              {
+                "id": "linh_moc",
+                "demand": 50,
+                "level": 27,
+                "q": 4,
+                "t": 9,
+                "n": 13,
+                "opening": 0,
+                "output": 52,
+                "closing": 2
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 75,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 25,
+                "opening": 2,
+                "output": 75,
+                "closing": 2
+              },
+              {
+                "id": "linh_moc",
+                "demand": 53,
+                "level": 28,
+                "q": 4,
+                "t": 9,
+                "n": 13,
+                "opening": 2,
+                "output": 52,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 79,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 26,
+                "opening": 2,
+                "output": 78,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 111,
+                "level": 29,
+                "q": 4,
+                "t": 9,
+                "n": 28,
+                "opening": 1,
+                "output": 112,
+                "closing": 2
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 166,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 55,
+                "opening": 1,
+                "output": 165,
+                "closing": 0
+              },
+              {
+                "id": "huyen_thiet",
+                "demand": 102,
+                "level": 10,
+                "q": 1,
+                "t": 10,
+                "n": 102,
+                "opening": 0,
+                "output": 102,
+                "closing": 0
+              },
+              {
+                "id": "linh_moc",
+                "demand": 41,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 8,
+                "opening": 2,
+                "output": 40,
+                "closing": 1
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 5,
+            "hallPrior": 11,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [],
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 6,
+            "hallPrior": 11,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [],
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 7,
+            "hallPrior": 11,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 688,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 138,
+                "opening": 1,
+                "output": 690,
+                "closing": 3
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 327,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 109,
+                "opening": 0,
+                "output": 327,
+                "closing": 0
+              },
+              {
+                "id": "huyen_thiet",
+                "demand": 102,
+                "level": 10,
+                "q": 1,
+                "t": 10,
+                "n": 102,
+                "opening": 0,
+                "output": 102,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 3,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 8,
+            "hallPrior": 11,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [],
+            "closingStock": {
+              "linh_moc": 3,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 9,
+            "hallPrior": 11,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 45,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 9,
+                "opening": 3,
+                "output": 45,
+                "closing": 3
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 30,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 10,
+                "opening": 0,
+                "output": 30,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 3,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 10,
+            "hallPrior": 11,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 67,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 13,
+                "opening": 3,
+                "output": 65,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 17,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 6,
+                "opening": 0,
+                "output": 18,
+                "closing": 1
+              },
+              {
+                "id": "huyen_thiet",
+                "demand": 102,
+                "level": 10,
+                "q": 1,
+                "t": 10,
+                "n": 102,
+                "opening": 0,
+                "output": 102,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 1,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 11,
+            "hallPrior": 11,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 1912,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 383,
+                "opening": 1,
+                "output": 1915,
+                "closing": 4
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 1191,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 397,
+                "opening": 1,
+                "output": 1191,
+                "closing": 1
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 4,
+              "thanh_thiet": 1,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 12,
+            "hallPrior": 15,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 456,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 91,
+                "opening": 4,
+                "output": 455,
+                "closing": 3
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 529,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 176,
+                "opening": 1,
+                "output": 528,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 3,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 13,
+            "hallPrior": 15,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 566,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 113,
+                "opening": 3,
+                "output": 565,
+                "closing": 2
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 582,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 194,
+                "opening": 0,
+                "output": 582,
+                "closing": 0
+              },
+              {
+                "id": "huyen_thiet",
+                "demand": 204,
+                "level": 10,
+                "q": 1,
+                "t": 10,
+                "n": 204,
+                "opening": 0,
+                "output": 204,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 2,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 14,
+            "hallPrior": 15,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 779,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 156,
+                "opening": 2,
+                "output": 780,
+                "closing": 3
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 834,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 278,
+                "opening": 0,
+                "output": 834,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 3,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 15,
+            "hallPrior": 16,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 4207,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 841,
+                "opening": 3,
+                "output": 4205,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 2930,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 977,
+                "opening": 0,
+                "output": 2931,
+                "closing": 1
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 1,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 16,
+            "hallPrior": 22,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 837,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 168,
+                "opening": 1,
+                "output": 840,
+                "closing": 4
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 882,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 294,
+                "opening": 1,
+                "output": 882,
+                "closing": 1
+              },
+              {
+                "id": "huyen_thiet",
+                "demand": 204,
+                "level": 10,
+                "q": 1,
+                "t": 10,
+                "n": 204,
+                "opening": 0,
+                "output": 204,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 4,
+              "thanh_thiet": 1,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 17,
+            "hallPrior": 22,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 847,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 169,
+                "opening": 4,
+                "output": 845,
+                "closing": 2
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 987,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 329,
+                "opening": 1,
+                "output": 987,
+                "closing": 1
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 2,
+              "thanh_thiet": 1,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 18,
+            "hallPrior": 22,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 1130,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 226,
+                "opening": 2,
+                "output": 1130,
+                "closing": 2
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 1374,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 458,
+                "opening": 1,
+                "output": 1374,
+                "closing": 1
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 2,
+              "thanh_thiet": 1,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 19,
+            "hallPrior": 22,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 1591,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 318,
+                "opening": 2,
+                "output": 1590,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 1588,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 529,
+                "opening": 1,
+                "output": 1587,
+                "closing": 0
+              },
+              {
+                "id": "huyen_thiet",
+                "demand": 204,
+                "level": 10,
+                "q": 1,
+                "t": 10,
+                "n": 204,
+                "opening": 0,
+                "output": 204,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 20,
+            "hallPrior": 24,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 1318,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 264,
+                "opening": 1,
+                "output": 1320,
+                "closing": 3
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 1485,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 495,
+                "opening": 0,
+                "output": 1485,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 3,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 21,
+            "hallPrior": 25,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 9942,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 1988,
+                "opening": 3,
+                "output": 9940,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 12848,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 4283,
+                "opening": 0,
+                "output": 12849,
+                "closing": 1
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 1,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 22,
+            "hallPrior": 31,
+            "minePrior": 70,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 1483,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 297,
+                "opening": 1,
+                "output": 1485,
+                "closing": 3
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 1591,
+                "level": 70,
+                "q": 9,
+                "t": 7,
+                "n": 177,
+                "opening": 1,
+                "output": 1593,
+                "closing": 3
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 3,
+              "thanh_thiet": 3,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 23,
+            "hallPrior": 31,
+            "minePrior": 70,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 1375,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 275,
+                "opening": 3,
+                "output": 1375,
+                "closing": 3
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 1659,
+                "level": 70,
+                "q": 9,
+                "t": 7,
+                "n": 184,
+                "opening": 3,
+                "output": 1656,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 3,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 24,
+            "hallPrior": 31,
+            "minePrior": 70,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 1597,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 319,
+                "opening": 3,
+                "output": 1595,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 1870,
+                "level": 70,
+                "q": 9,
+                "t": 7,
+                "n": 208,
+                "opening": 0,
+                "output": 1872,
+                "closing": 2
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 2,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 25,
+            "hallPrior": 31,
+            "minePrior": 70,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 2515,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 503,
+                "opening": 1,
+                "output": 2515,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 2569,
+                "level": 70,
+                "q": 9,
+                "t": 7,
+                "n": 286,
+                "opening": 2,
+                "output": 2574,
+                "closing": 7
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 7,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 26,
+            "hallPrior": 33,
+            "minePrior": 70,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 2810,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 562,
+                "opening": 1,
+                "output": 2810,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 3179,
+                "level": 70,
+                "q": 9,
+                "t": 7,
+                "n": 353,
+                "opening": 7,
+                "output": 3177,
+                "closing": 5
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 5,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 27,
+            "hallPrior": 34,
+            "minePrior": 70,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 2902,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 581,
+                "opening": 1,
+                "output": 2905,
+                "closing": 4
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 3062,
+                "level": 70,
+                "q": 9,
+                "t": 7,
+                "n": 340,
+                "opening": 5,
+                "output": 3060,
+                "closing": 3
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 4,
+              "thanh_thiet": 3,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 28,
+            "hallPrior": 36,
+            "minePrior": 70,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 2601,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 520,
+                "opening": 4,
+                "output": 2600,
+                "closing": 3
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 2795,
+                "level": 70,
+                "q": 9,
+                "t": 7,
+                "n": 311,
+                "opening": 3,
+                "output": 2799,
+                "closing": 7
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 3,
+              "thanh_thiet": 7,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 29,
+            "hallPrior": 37,
+            "minePrior": 70,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 3319,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 664,
+                "opening": 3,
+                "output": 3320,
+                "closing": 4
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 3504,
+                "level": 70,
+                "q": 9,
+                "t": 7,
+                "n": 389,
+                "opening": 7,
+                "output": 3501,
+                "closing": 4
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 4,
+              "thanh_thiet": 4,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 30,
+            "hallPrior": 39,
+            "minePrior": 70,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 3114,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 622,
+                "opening": 4,
+                "output": 3110,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 3299,
+                "level": 70,
+                "q": 9,
+                "t": 7,
+                "n": 367,
+                "opening": 4,
+                "output": 3303,
+                "closing": 8
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 0,
+              "thanh_thiet": 8,
+              "huyen_thiet": 0
+            }
+          }
+        ]
+      },
+      {
+        "scenario": "invested",
+        "baseline": {
+          "scenario": "invested",
+          "cap": 1,
+          "start": 1,
+          "base": 2,
+          "finalLevel": 1,
+          "batches": 37563,
+          "ticks": 367785,
+          "fee": 0,
+          "buildMinutes": 0,
+          "buildWood": 0,
+          "buildOre": 0,
+          "wageBatch": 75126,
+          "wageTime": 73557,
+          "totalBatchCash": 75126,
+          "totalTimeCash": 73557,
+          "closingStock": {
+            "linh_moc": 1,
+            "thanh_thiet": 8,
+            "huyen_thiet": 0
+          }
+        },
+        "minCash": {
+          "scenario": "invested",
+          "cap": 30,
+          "start": 2,
+          "base": 2,
+          "finalLevel": 30,
+          "batches": 24014,
+          "ticks": 223026,
+          "fee": 4095,
+          "buildMinutes": 1268,
+          "buildWood": 830,
+          "buildOre": 1238,
+          "wageBatch": 48028,
+          "wageTime": 44605.200000000004,
+          "totalBatchCash": 52123,
+          "totalTimeCash": 48700.2,
+          "closingStock": {
+            "linh_moc": 3,
+            "thanh_thiet": 8,
+            "huyen_thiet": 0
+          }
+        },
+        "minTicksWithinBaselineCash": {
+          "scenario": "invested",
+          "cap": 50,
+          "start": 2,
+          "base": 2,
+          "finalLevel": 50,
+          "batches": 23070,
+          "ticks": 209984,
+          "fee": 13894,
+          "buildMinutes": 3129,
+          "buildWood": 2795,
+          "buildOre": 4183,
+          "wageBatch": 46140,
+          "wageTime": 41996.799999999996,
+          "totalBatchCash": 60034,
+          "totalTimeCash": 55890.8,
+          "closingStock": {
+            "linh_moc": 0,
+            "thanh_thiet": 0,
+            "huyen_thiet": 0
+          }
+        },
+        "higherBaseSensitivity": [
+          {
+            "scenario": "invested",
+            "cap": 30,
+            "start": 2,
+            "base": 3,
+            "finalLevel": 30,
+            "batches": 18911,
+            "ticks": 174331,
+            "fee": 4095,
+            "buildMinutes": 1268,
+            "buildWood": 830,
+            "buildOre": 1238,
+            "wageBatch": 37822,
+            "wageTime": 34866.200000000004,
+            "totalBatchCash": 41917,
+            "totalTimeCash": 38961.2,
+            "closingStock": {
+              "linh_moc": 3,
+              "thanh_thiet": 2,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "scenario": "invested",
+            "cap": 20,
+            "start": 2,
+            "base": 4,
+            "finalLevel": 20,
+            "batches": 16766,
+            "ticks": 161243,
+            "fee": 1664,
+            "buildMinutes": 627,
+            "buildWood": 340,
+            "buildOre": 505,
+            "wageBatch": 33532,
+            "wageTime": 32248.6,
+            "totalBatchCash": 35196,
+            "totalTimeCash": 33912.6,
+            "closingStock": {
+              "linh_moc": 3,
+              "thanh_thiet": 2,
+              "huyen_thiet": 0
+            }
+          }
+        ],
+        "rows": [
+          {
+            "realm": 1,
+            "hallPrior": 1,
+            "minePrior": 1,
+            "forestLevel": 1,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 57,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 29,
+                "opening": 0,
+                "output": 58,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 110,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 55,
+                "opening": 0,
+                "output": 110,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 2,
+            "hallPrior": 1,
+            "minePrior": 1,
+            "forestLevel": 10,
+            "actions": [
+              {
+                "from": 1,
+                "to": 2,
+                "inputs": {
+                  "linh_moc": 5,
+                  "thanh_thiet": 7
+                },
+                "fee": 24,
+                "minutes": 12,
+                "minHall": 1,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 2,
+                "to": 3,
+                "inputs": {
+                  "linh_moc": 6,
+                  "thanh_thiet": 9
+                },
+                "fee": 27,
+                "minutes": 14,
+                "minHall": 1,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 3,
+                "to": 4,
+                "inputs": {
+                  "linh_moc": 7,
+                  "thanh_thiet": 10
+                },
+                "fee": 31,
+                "minutes": 16,
+                "minHall": 1,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 4,
+                "to": 5,
+                "inputs": {
+                  "linh_moc": 8,
+                  "thanh_thiet": 11
+                },
+                "fee": 36,
+                "minutes": 18,
+                "minHall": 1,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 5,
+                "to": 6,
+                "inputs": {
+                  "linh_moc": 8,
+                  "thanh_thiet": 12
+                },
+                "fee": 40,
+                "minutes": 20,
+                "minHall": 1,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 6,
+                "to": 7,
+                "inputs": {
+                  "linh_moc": 10,
+                  "thanh_thiet": 14
+                },
+                "fee": 46,
+                "minutes": 22,
+                "minHall": 1,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 7,
+                "to": 8,
+                "inputs": {
+                  "linh_moc": 11,
+                  "thanh_thiet": 16
+                },
+                "fee": 51,
+                "minutes": 24,
+                "minHall": 1,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 8,
+                "to": 9,
+                "inputs": {
+                  "linh_moc": 12,
+                  "thanh_thiet": 18
+                },
+                "fee": 57,
+                "minutes": 26,
+                "minHall": 1,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 9,
+                "to": 10,
+                "inputs": {
+                  "linh_moc": 26,
+                  "thanh_thiet": 38
+                },
+                "fee": 127,
+                "minutes": 49,
+                "minHall": 1,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              }
+            ],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 5,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 2,
+                "opening": 1,
+                "output": 4,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 7,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 4,
+                "opening": 0,
+                "output": 8,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 6,
+                "level": 2,
+                "q": 2,
+                "t": 10,
+                "n": 3,
+                "opening": 0,
+                "output": 6,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 9,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 4,
+                "opening": 1,
+                "output": 8,
+                "closing": 0
+              },
+              {
+                "id": "linh_moc",
+                "demand": 7,
+                "level": 3,
+                "q": 2,
+                "t": 10,
+                "n": 4,
+                "opening": 0,
+                "output": 8,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 10,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 5,
+                "opening": 0,
+                "output": 10,
+                "closing": 0
+              },
+              {
+                "id": "linh_moc",
+                "demand": 8,
+                "level": 4,
+                "q": 2,
+                "t": 10,
+                "n": 4,
+                "opening": 1,
+                "output": 8,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 11,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 6,
+                "opening": 0,
+                "output": 12,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 8,
+                "level": 5,
+                "q": 2,
+                "t": 10,
+                "n": 4,
+                "opening": 1,
+                "output": 8,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 12,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 6,
+                "opening": 1,
+                "output": 12,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 10,
+                "level": 6,
+                "q": 2,
+                "t": 10,
+                "n": 5,
+                "opening": 1,
+                "output": 10,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 14,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 7,
+                "opening": 1,
+                "output": 14,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 11,
+                "level": 7,
+                "q": 2,
+                "t": 10,
+                "n": 5,
+                "opening": 1,
+                "output": 10,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 16,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 8,
+                "opening": 1,
+                "output": 16,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 12,
+                "level": 8,
+                "q": 2,
+                "t": 10,
+                "n": 6,
+                "opening": 0,
+                "output": 12,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 18,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 9,
+                "opening": 1,
+                "output": 18,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 26,
+                "level": 9,
+                "q": 2,
+                "t": 10,
+                "n": 13,
+                "opening": 0,
+                "output": 26,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 38,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 19,
+                "opening": 1,
+                "output": 38,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 397,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 133,
+                "opening": 0,
+                "output": 399,
+                "closing": 2
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 339,
+                "level": 1,
+                "q": 2,
+                "t": 10,
+                "n": 169,
+                "opening": 1,
+                "output": 338,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 2,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 3,
+            "hallPrior": 1,
+            "minePrior": 10,
+            "forestLevel": 10,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 2627,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 875,
+                "opening": 2,
+                "output": 2625,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 2777,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 926,
+                "opening": 0,
+                "output": 2778,
+                "closing": 1
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 0,
+              "thanh_thiet": 1,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 4,
+            "hallPrior": 11,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [
+              {
+                "from": 10,
+                "to": 11,
+                "inputs": {
+                  "linh_moc": 14,
+                  "thanh_thiet": 21
+                },
+                "fee": 70,
+                "minutes": 30,
+                "minHall": 2,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 11,
+                "to": 12,
+                "inputs": {
+                  "linh_moc": 16,
+                  "thanh_thiet": 24
+                },
+                "fee": 78,
+                "minutes": 32,
+                "minHall": 2,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 12,
+                "to": 13,
+                "inputs": {
+                  "linh_moc": 17,
+                  "thanh_thiet": 26
+                },
+                "fee": 85,
+                "minutes": 34,
+                "minHall": 3,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 13,
+                "to": 14,
+                "inputs": {
+                  "linh_moc": 19,
+                  "thanh_thiet": 28
+                },
+                "fee": 93,
+                "minutes": 36,
+                "minHall": 3,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 14,
+                "to": 15,
+                "inputs": {
+                  "linh_moc": 21,
+                  "thanh_thiet": 31
+                },
+                "fee": 102,
+                "minutes": 38,
+                "minHall": 4,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 15,
+                "to": 16,
+                "inputs": {
+                  "linh_moc": 22,
+                  "thanh_thiet": 33
+                },
+                "fee": 110,
+                "minutes": 40,
+                "minHall": 4,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 16,
+                "to": 17,
+                "inputs": {
+                  "linh_moc": 24,
+                  "thanh_thiet": 36
+                },
+                "fee": 120,
+                "minutes": 42,
+                "minHall": 5,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 17,
+                "to": 18,
+                "inputs": {
+                  "linh_moc": 26,
+                  "thanh_thiet": 39
+                },
+                "fee": 129,
+                "minutes": 44,
+                "minHall": 5,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 18,
+                "to": 19,
+                "inputs": {
+                  "linh_moc": 28,
+                  "thanh_thiet": 42
+                },
+                "fee": 139,
+                "minutes": 46,
+                "minHall": 6,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 19,
+                "to": 20,
+                "inputs": {
+                  "linh_moc": 60,
+                  "thanh_thiet": 90
+                },
+                "fee": 299,
+                "minutes": 84,
+                "minHall": 6,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 20,
+                "to": 21,
+                "inputs": {
+                  "linh_moc": 32,
+                  "thanh_thiet": 48
+                },
+                "fee": 160,
+                "minutes": 50,
+                "minHall": 7,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 21,
+                "to": 22,
+                "inputs": {
+                  "linh_moc": 35,
+                  "thanh_thiet": 52
+                },
+                "fee": 172,
+                "minutes": 52,
+                "minHall": 7,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 22,
+                "to": 23,
+                "inputs": {
+                  "linh_moc": 37,
+                  "thanh_thiet": 55
+                },
+                "fee": 183,
+                "minutes": 54,
+                "minHall": 8,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 23,
+                "to": 24,
+                "inputs": {
+                  "linh_moc": 39,
+                  "thanh_thiet": 59
+                },
+                "fee": 195,
+                "minutes": 56,
+                "minHall": 8,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 24,
+                "to": 25,
+                "inputs": {
+                  "linh_moc": 42,
+                  "thanh_thiet": 63
+                },
+                "fee": 208,
+                "minutes": 58,
+                "minHall": 9,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 25,
+                "to": 26,
+                "inputs": {
+                  "linh_moc": 44,
+                  "thanh_thiet": 66
+                },
+                "fee": 220,
+                "minutes": 60,
+                "minHall": 9,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 26,
+                "to": 27,
+                "inputs": {
+                  "linh_moc": 47,
+                  "thanh_thiet": 70
+                },
+                "fee": 234,
+                "minutes": 62,
+                "minHall": 10,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 27,
+                "to": 28,
+                "inputs": {
+                  "linh_moc": 50,
+                  "thanh_thiet": 75
+                },
+                "fee": 247,
+                "minutes": 64,
+                "minHall": 10,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 28,
+                "to": 29,
+                "inputs": {
+                  "linh_moc": 53,
+                  "thanh_thiet": 79
+                },
+                "fee": 261,
+                "minutes": 66,
+                "minHall": 11,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              },
+              {
+                "from": 29,
+                "to": 30,
+                "inputs": {
+                  "linh_moc": 111,
+                  "thanh_thiet": 166
+                },
+                "fee": 551,
+                "minutes": 119,
+                "minHall": 11,
+                "qualification": "existing productive site + settled previous level; separate gate for special feature, not productivity"
+              }
+            ],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 14,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 5,
+                "opening": 0,
+                "output": 15,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 21,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 7,
+                "opening": 1,
+                "output": 21,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 16,
+                "level": 11,
+                "q": 3,
+                "t": 10,
+                "n": 5,
+                "opening": 1,
+                "output": 15,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 24,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 8,
+                "opening": 1,
+                "output": 24,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 17,
+                "level": 12,
+                "q": 3,
+                "t": 10,
+                "n": 6,
+                "opening": 0,
+                "output": 18,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 26,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 9,
+                "opening": 1,
+                "output": 27,
+                "closing": 2
+              },
+              {
+                "id": "linh_moc",
+                "demand": 19,
+                "level": 13,
+                "q": 3,
+                "t": 10,
+                "n": 6,
+                "opening": 1,
+                "output": 18,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 28,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 9,
+                "opening": 2,
+                "output": 27,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 21,
+                "level": 14,
+                "q": 3,
+                "t": 10,
+                "n": 7,
+                "opening": 0,
+                "output": 21,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 31,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 10,
+                "opening": 1,
+                "output": 30,
+                "closing": 0
+              },
+              {
+                "id": "linh_moc",
+                "demand": 22,
+                "level": 15,
+                "q": 3,
+                "t": 10,
+                "n": 8,
+                "opening": 0,
+                "output": 24,
+                "closing": 2
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 33,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 11,
+                "opening": 0,
+                "output": 33,
+                "closing": 0
+              },
+              {
+                "id": "linh_moc",
+                "demand": 24,
+                "level": 16,
+                "q": 3,
+                "t": 10,
+                "n": 8,
+                "opening": 2,
+                "output": 24,
+                "closing": 2
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 36,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 12,
+                "opening": 0,
+                "output": 36,
+                "closing": 0
+              },
+              {
+                "id": "linh_moc",
+                "demand": 26,
+                "level": 17,
+                "q": 3,
+                "t": 10,
+                "n": 8,
+                "opening": 2,
+                "output": 24,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 39,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 13,
+                "opening": 0,
+                "output": 39,
+                "closing": 0
+              },
+              {
+                "id": "linh_moc",
+                "demand": 28,
+                "level": 18,
+                "q": 3,
+                "t": 10,
+                "n": 10,
+                "opening": 0,
+                "output": 30,
+                "closing": 2
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 42,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 14,
+                "opening": 0,
+                "output": 42,
+                "closing": 0
+              },
+              {
+                "id": "linh_moc",
+                "demand": 60,
+                "level": 19,
+                "q": 3,
+                "t": 10,
+                "n": 20,
+                "opening": 2,
+                "output": 60,
+                "closing": 2
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 90,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 30,
+                "opening": 0,
+                "output": 90,
+                "closing": 0
+              },
+              {
+                "id": "linh_moc",
+                "demand": 32,
+                "level": 20,
+                "q": 4,
+                "t": 10,
+                "n": 8,
+                "opening": 2,
+                "output": 32,
+                "closing": 2
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 48,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 16,
+                "opening": 0,
+                "output": 48,
+                "closing": 0
+              },
+              {
+                "id": "linh_moc",
+                "demand": 35,
+                "level": 21,
+                "q": 4,
+                "t": 9,
+                "n": 9,
+                "opening": 2,
+                "output": 36,
+                "closing": 3
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 52,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 18,
+                "opening": 0,
+                "output": 54,
+                "closing": 2
+              },
+              {
+                "id": "linh_moc",
+                "demand": 37,
+                "level": 22,
+                "q": 4,
+                "t": 9,
+                "n": 9,
+                "opening": 3,
+                "output": 36,
+                "closing": 2
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 55,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 18,
+                "opening": 2,
+                "output": 54,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 39,
+                "level": 23,
+                "q": 4,
+                "t": 9,
+                "n": 10,
+                "opening": 2,
+                "output": 40,
+                "closing": 3
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 59,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 20,
+                "opening": 1,
+                "output": 60,
+                "closing": 2
+              },
+              {
+                "id": "linh_moc",
+                "demand": 42,
+                "level": 24,
+                "q": 4,
+                "t": 9,
+                "n": 10,
+                "opening": 3,
+                "output": 40,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 63,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 21,
+                "opening": 2,
+                "output": 63,
+                "closing": 2
+              },
+              {
+                "id": "linh_moc",
+                "demand": 44,
+                "level": 25,
+                "q": 4,
+                "t": 9,
+                "n": 11,
+                "opening": 1,
+                "output": 44,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 66,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 22,
+                "opening": 2,
+                "output": 66,
+                "closing": 2
+              },
+              {
+                "id": "linh_moc",
+                "demand": 47,
+                "level": 26,
+                "q": 4,
+                "t": 9,
+                "n": 12,
+                "opening": 1,
+                "output": 48,
+                "closing": 2
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 70,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 23,
+                "opening": 2,
+                "output": 69,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 50,
+                "level": 27,
+                "q": 4,
+                "t": 9,
+                "n": 12,
+                "opening": 2,
+                "output": 48,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 75,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 25,
+                "opening": 1,
+                "output": 75,
+                "closing": 1
+              },
+              {
+                "id": "linh_moc",
+                "demand": 53,
+                "level": 28,
+                "q": 4,
+                "t": 9,
+                "n": 14,
+                "opening": 0,
+                "output": 56,
+                "closing": 3
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 79,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 26,
+                "opening": 1,
+                "output": 78,
+                "closing": 0
+              },
+              {
+                "id": "linh_moc",
+                "demand": 111,
+                "level": 29,
+                "q": 4,
+                "t": 9,
+                "n": 27,
+                "opening": 3,
+                "output": 108,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 166,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 56,
+                "opening": 0,
+                "output": 168,
+                "closing": 2
+              },
+              {
+                "id": "huyen_thiet",
+                "demand": 102,
+                "level": 10,
+                "q": 1,
+                "t": 10,
+                "n": 102,
+                "opening": 0,
+                "output": 102,
+                "closing": 0
+              },
+              {
+                "id": "linh_moc",
+                "demand": 41,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 9,
+                "opening": 0,
+                "output": 45,
+                "closing": 4
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 4,
+              "thanh_thiet": 2,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 5,
+            "hallPrior": 11,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [],
+            "closingStock": {
+              "linh_moc": 4,
+              "thanh_thiet": 2,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 6,
+            "hallPrior": 11,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [],
+            "closingStock": {
+              "linh_moc": 4,
+              "thanh_thiet": 2,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 7,
+            "hallPrior": 11,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 688,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 137,
+                "opening": 4,
+                "output": 685,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 327,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 109,
+                "opening": 2,
+                "output": 327,
+                "closing": 2
+              },
+              {
+                "id": "huyen_thiet",
+                "demand": 102,
+                "level": 10,
+                "q": 1,
+                "t": 10,
+                "n": 102,
+                "opening": 0,
+                "output": 102,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 2,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 8,
+            "hallPrior": 11,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [],
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 2,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 9,
+            "hallPrior": 11,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [],
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 2,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 10,
+            "hallPrior": 11,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "huyen_thiet",
+                "demand": 102,
+                "level": 10,
+                "q": 1,
+                "t": 10,
+                "n": 102,
+                "opening": 0,
+                "output": 102,
+                "closing": 0
+              },
+              {
+                "id": "linh_moc",
+                "demand": 41,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 8,
+                "opening": 1,
+                "output": 40,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 0,
+              "thanh_thiet": 2,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 11,
+            "hallPrior": 11,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 1853,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 371,
+                "opening": 0,
+                "output": 1855,
+                "closing": 2
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 1151,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 383,
+                "opening": 2,
+                "output": 1149,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 2,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 12,
+            "hallPrior": 15,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 387,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 77,
+                "opening": 2,
+                "output": 385,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 483,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 161,
+                "opening": 0,
+                "output": 483,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 0,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 13,
+            "hallPrior": 15,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 527,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 106,
+                "opening": 0,
+                "output": 530,
+                "closing": 3
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 556,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 186,
+                "opening": 0,
+                "output": 558,
+                "closing": 2
+              },
+              {
+                "id": "huyen_thiet",
+                "demand": 204,
+                "level": 10,
+                "q": 1,
+                "t": 10,
+                "n": 204,
+                "opening": 0,
+                "output": 204,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 3,
+              "thanh_thiet": 2,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 14,
+            "hallPrior": 15,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 647,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 129,
+                "opening": 3,
+                "output": 645,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 746,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 248,
+                "opening": 2,
+                "output": 744,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 15,
+            "hallPrior": 16,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 4207,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 842,
+                "opening": 1,
+                "output": 4210,
+                "closing": 4
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 2930,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 977,
+                "opening": 0,
+                "output": 2931,
+                "closing": 1
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 4,
+              "thanh_thiet": 1,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 16,
+            "hallPrior": 22,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 837,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 167,
+                "opening": 4,
+                "output": 835,
+                "closing": 2
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 882,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 294,
+                "opening": 1,
+                "output": 882,
+                "closing": 1
+              },
+              {
+                "id": "huyen_thiet",
+                "demand": 204,
+                "level": 10,
+                "q": 1,
+                "t": 10,
+                "n": 204,
+                "opening": 0,
+                "output": 204,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 2,
+              "thanh_thiet": 1,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 17,
+            "hallPrior": 22,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 847,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 169,
+                "opening": 2,
+                "output": 845,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 987,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 329,
+                "opening": 1,
+                "output": 987,
+                "closing": 1
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 0,
+              "thanh_thiet": 1,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 18,
+            "hallPrior": 22,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 1130,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 226,
+                "opening": 0,
+                "output": 1130,
+                "closing": 0
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 1374,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 458,
+                "opening": 1,
+                "output": 1374,
+                "closing": 1
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 0,
+              "thanh_thiet": 1,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 19,
+            "hallPrior": 22,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 1591,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 319,
+                "opening": 0,
+                "output": 1595,
+                "closing": 4
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 1588,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 529,
+                "opening": 1,
+                "output": 1587,
+                "closing": 0
+              },
+              {
+                "id": "huyen_thiet",
+                "demand": 204,
+                "level": 10,
+                "q": 1,
+                "t": 10,
+                "n": 204,
+                "opening": 0,
+                "output": 204,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 4,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 20,
+            "hallPrior": 24,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 1318,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 263,
+                "opening": 4,
+                "output": 1315,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 1485,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 495,
+                "opening": 0,
+                "output": 1485,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 21,
+            "hallPrior": 25,
+            "minePrior": 10,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 9942,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 1989,
+                "opening": 1,
+                "output": 9945,
+                "closing": 4
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 12848,
+                "level": 10,
+                "q": 3,
+                "t": 10,
+                "n": 4283,
+                "opening": 0,
+                "output": 12849,
+                "closing": 1
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 4,
+              "thanh_thiet": 1,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 22,
+            "hallPrior": 31,
+            "minePrior": 70,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 1483,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 296,
+                "opening": 4,
+                "output": 1480,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 1591,
+                "level": 70,
+                "q": 9,
+                "t": 7,
+                "n": 177,
+                "opening": 1,
+                "output": 1593,
+                "closing": 3
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 3,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 23,
+            "hallPrior": 31,
+            "minePrior": 70,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 1375,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 275,
+                "opening": 1,
+                "output": 1375,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 1659,
+                "level": 70,
+                "q": 9,
+                "t": 7,
+                "n": 184,
+                "opening": 3,
+                "output": 1656,
+                "closing": 0
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 0,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 24,
+            "hallPrior": 31,
+            "minePrior": 70,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 1597,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 320,
+                "opening": 1,
+                "output": 1600,
+                "closing": 4
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 1870,
+                "level": 70,
+                "q": 9,
+                "t": 7,
+                "n": 208,
+                "opening": 0,
+                "output": 1872,
+                "closing": 2
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 4,
+              "thanh_thiet": 2,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 25,
+            "hallPrior": 31,
+            "minePrior": 70,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 2515,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 503,
+                "opening": 4,
+                "output": 2515,
+                "closing": 4
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 2569,
+                "level": 70,
+                "q": 9,
+                "t": 7,
+                "n": 286,
+                "opening": 2,
+                "output": 2574,
+                "closing": 7
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 4,
+              "thanh_thiet": 7,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 26,
+            "hallPrior": 33,
+            "minePrior": 70,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 2810,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 562,
+                "opening": 4,
+                "output": 2810,
+                "closing": 4
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 3179,
+                "level": 70,
+                "q": 9,
+                "t": 7,
+                "n": 353,
+                "opening": 7,
+                "output": 3177,
+                "closing": 5
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 4,
+              "thanh_thiet": 5,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 27,
+            "hallPrior": 34,
+            "minePrior": 70,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 2902,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 580,
+                "opening": 4,
+                "output": 2900,
+                "closing": 2
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 3062,
+                "level": 70,
+                "q": 9,
+                "t": 7,
+                "n": 340,
+                "opening": 5,
+                "output": 3060,
+                "closing": 3
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 2,
+              "thanh_thiet": 3,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 28,
+            "hallPrior": 36,
+            "minePrior": 70,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 2601,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 520,
+                "opening": 2,
+                "output": 2600,
+                "closing": 1
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 2795,
+                "level": 70,
+                "q": 9,
+                "t": 7,
+                "n": 311,
+                "opening": 3,
+                "output": 2799,
+                "closing": 7
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 1,
+              "thanh_thiet": 7,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 29,
+            "hallPrior": 37,
+            "minePrior": 70,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 3319,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 664,
+                "opening": 1,
+                "output": 3320,
+                "closing": 2
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 3504,
+                "level": 70,
+                "q": 9,
+                "t": 7,
+                "n": 389,
+                "opening": 7,
+                "output": 3501,
+                "closing": 4
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 2,
+              "thanh_thiet": 4,
+              "huyen_thiet": 0
+            }
+          },
+          {
+            "realm": 30,
+            "hallPrior": 39,
+            "minePrior": 70,
+            "forestLevel": 30,
+            "actions": [],
+            "ops": [
+              {
+                "id": "linh_moc",
+                "demand": 3114,
+                "level": 30,
+                "q": 5,
+                "t": 9,
+                "n": 623,
+                "opening": 2,
+                "output": 3115,
+                "closing": 3
+              },
+              {
+                "id": "thanh_thiet",
+                "demand": 3299,
+                "level": 70,
+                "q": 9,
+                "t": 7,
+                "n": 367,
+                "opening": 4,
+                "output": 3303,
+                "closing": 8
+              }
+            ],
+            "closingStock": {
+              "linh_moc": 3,
+              "thanh_thiet": 8,
+              "huyen_thiet": 0
+            }
+          }
+        ]
+      }
+    ]
+  }
 }
