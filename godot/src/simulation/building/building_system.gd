@@ -6,6 +6,7 @@ const TYPE_RESIDENCE := &"residence"
 const TYPE_MINE := &"mine"
 const TYPE_LINH_FOREST := &"linh_forest"
 const TYPE_ALCHEMY_HALL := &"alchemy_hall"
+const TYPE_R24_FORGE := &"r24_forge"
 const TYPE_SPIRIT_FIELD := &"spirit_field"
 const TYPE_GUIDANCE_PLATFORM := &"dan_tien_dai"
 const TYPE_BODY_TRAINING := &"ren_than_duong"
@@ -197,6 +198,9 @@ const MILESTONE_COMPONENTS := {
 }
 
 const DEFINITIONS := {
+    "r24_forge": {"name":"Luyện Khí Điện","max_level":100,"worker_group_id":"forge_hall",
+        "base_worker_slots":2,"worker_slot_every":10,"upgrade_enabled":false,
+        "requires_milestone_component":false,"base_wood_cost":8,"base_ore_cost":10,"base_stone_cost":30},
     "main_hall": {
         "name": "Tông Môn Đại Điện",
         "max_level": 100,
@@ -1145,6 +1149,8 @@ func process_tick(state: SimulationState) -> void:
         var building = state.buildings[raw_id]
         if not (building is BuildingState):
             continue
+        if building.building_type == TYPE_R24_FORGE:
+            R24EarnedGear.process_site(state,building)
         if building.status == STATUS_CONSTRUCTING and building.building_type == TYPE_RESIDENCE:
             SectResidenceSystemV1.complete_due_construction(state, building)
         if building.is_upgrading():
@@ -2050,7 +2056,7 @@ func validate_invariants(state: SimulationState) -> Array[String]:
             errors.append("Building %s has invalid level." % building.id)
         if not VALID_STATUSES.has(building.status):
             errors.append("Building %s has invalid status." % building.id)
-        if building.status == STATUS_CONSTRUCTING and building.building_type != TYPE_RESIDENCE:
+        if building.status == STATUS_CONSTRUCTING and building.building_type not in [TYPE_RESIDENCE,TYPE_R24_FORGE]:
             errors.append("Building %s has unsupported construction status." % building.id)
         if building.is_upgrading():
             if building.upgrade_target_level != building.level + 1:

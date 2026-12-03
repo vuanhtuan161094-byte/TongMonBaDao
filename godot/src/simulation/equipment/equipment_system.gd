@@ -5,6 +5,10 @@ const SLOT_WEAPON := &"weapon"
 const SLOT_ARMOR := &"armor"
 const SLOT_TALISMAN := &"talisman"
 const VALID_SLOTS := [SLOT_WEAPON, SLOT_ARMOR, SLOT_TALISMAN]
+const R24_SLOTS := [&"weapon",&"head",&"armor",&"cloak",&"bracers",&"gloves",&"belt",&"boots",&"pendant",&"ring"]
+
+static func valid_owned_slot(slot: StringName) -> bool:
+    return VALID_SLOTS.has(slot) or R24_SLOTS.has(slot)
 
 const POLICY_BALANCED := &"balanced"
 const POLICY_COMBAT := &"combat"
@@ -273,7 +277,7 @@ func purchase_and_equip(state: SimulationState, disciple: DiscipleState, item_id
     if not state.sect.equipment_enabled or not state.sect.equipment_items.has(str(item_id)):
         return false
     var item: Dictionary = state.sect.equipment_items[str(item_id)]
-    if StringName(item.get("location", "")) != LOCATION_SHOP:
+    if StringName(item.get("location", "")) != LOCATION_SHOP or bool(item.get("r24_earned",false)):
         return false
     var price := int(item.get("price", 0))
     if price <= 0 or disciple.wallet < price:
@@ -308,7 +312,7 @@ func manual_equip(state: SimulationState, disciple_id: StringName, item_id: Stri
     return true
 
 func set_slot_lock(state: SimulationState, disciple_id: StringName, slot: StringName, locked: bool) -> bool:
-    if not state.sect.equipment_enabled or not state.disciples.has(disciple_id) or not VALID_SLOTS.has(slot):
+    if not state.sect.equipment_enabled or not state.disciples.has(disciple_id) or not valid_owned_slot(slot):
         return false
     var disciple: DiscipleState = state.disciples[disciple_id]
     if locked:
@@ -322,7 +326,7 @@ func return_slot_to_auto(state: SimulationState, disciple_id: StringName, slot: 
     return set_slot_lock(state, disciple_id, slot, false)
 
 func unequip_to_storage(state: SimulationState, disciple_id: StringName, slot: StringName) -> bool:
-    if not state.sect.equipment_enabled or not state.disciples.has(disciple_id) or not VALID_SLOTS.has(slot):
+    if not state.sect.equipment_enabled or not state.disciples.has(disciple_id) or not valid_owned_slot(slot):
         return false
     var disciple: DiscipleState = state.disciples[disciple_id]
     var item_id := str(disciple.equipped_items.get(str(slot), ""))
@@ -443,13 +447,16 @@ func validate_invariants(state: SimulationState) -> Array[String]:
             errors.append("Equipment %s has invalid storage." % item_id)
             continue
         var item_dict: Dictionary = item
-        if str(item_dict.get("id", "")) != item_id or recipe(StringName(item_dict.get("recipe_id", ""))).is_empty():
+        if str(item_dict.get("id", "")) != item_id or (not bool(item_dict.get("r24_earned",false)) and recipe(StringName(item_dict.get("recipe_id", ""))).is_empty()):
             errors.append("Equipment %s has invalid identity/recipe." % item_id)
         var slot := StringName(item_dict.get("slot", ""))
         var location := StringName(item_dict.get("location", ""))
-        if not VALID_SLOTS.has(slot) or not VALID_LOCATIONS.has(location):
+        if not valid_owned_slot(slot) or not VALID_LOCATIONS.has(location):
             errors.append("Equipment %s has invalid slot/location." % item_id)
-        if not QUALITY_DEFINITIONS.has(str(item_dict.get("quality", ""))):
+        if bool(item_dict.get("r24_earned",false)):
+            if not R24EarnedGear.valid_item(item_dict):
+                errors.append("Invalid R24 earned item %s." % item_id)
+        elif not QUALITY_DEFINITIONS.has(str(item_dict.get("quality", ""))):
             errors.append("Equipment %s has invalid quality." % item_id)
         if not (item_dict.get("stats", {}) is Dictionary):
             errors.append("Equipment %s has invalid stats storage." % item_id)
@@ -474,14 +481,14 @@ func validate_invariants(state: SimulationState) -> Array[String]:
         for raw_slot in disciple.equipped_items.keys():
             var slot := StringName(raw_slot)
             var item_id := str(disciple.equipped_items[raw_slot])
-            if not VALID_SLOTS.has(slot) or not state.sect.equipment_items.has(item_id):
+            if not valid_owned_slot(slot) or not state.sect.equipment_items.has(item_id):
                 errors.append("%s has invalid equipment slot/item." % disciple.display_name)
                 continue
             var item: Dictionary = state.sect.equipment_items[item_id]
             if str(item.get("slot", "")) != str(slot) or str(item.get("owner_id", "")) != str(disciple.id) or StringName(item.get("location", "")) != LOCATION_EQUIPPED:
                 errors.append("%s equipment mapping is inconsistent for %s." % [disciple.display_name, slot])
         for raw_slot in disciple.locked_equipment_slots.keys():
-            if not VALID_SLOTS.has(StringName(raw_slot)) or not bool(disciple.locked_equipment_slots[raw_slot]):
+            if not valid_owned_slot(StringName(raw_slot)) or not bool(disciple.locked_equipment_slots[raw_slot]):
                 errors.append("%s has invalid locked equipment slot %s." % [disciple.display_name, raw_slot])
     return errors
 
@@ -504,7 +511,10 @@ func _equip_item(state: SimulationState, disciple: DiscipleState, item_id: Strin
         return false
     var item: Dictionary = state.sect.equipment_items[key]
     var slot := StringName(item.get("slot", ""))
-    if not VALID_SLOTS.has(slot):
+    if bool(item.get("r24_earned",false)):
+        if disciple.region_id != &"sect" or R24EarnedGear.item_reserved(state,key) or not R24EarnedGear.can_equip(disciple,item):
+            return false
+    elif not VALID_SLOTS.has(slot):
         return false
     var old_id := str(disciple.equipped_items.get(str(slot), ""))
     if old_id != "" and old_id != key and state.sect.equipment_items.has(old_id):
@@ -522,7 +532,7 @@ func _move_unowned_item(state: SimulationState, item_id: StringName, location: S
     if not state.sect.equipment_enabled or not state.sect.equipment_items.has(str(item_id)) or location not in [LOCATION_SHOP, LOCATION_STORAGE]:
         return false
     var item: Dictionary = state.sect.equipment_items[str(item_id)]
-    if StringName(item.get("location", "")) == LOCATION_EQUIPPED:
+    if StringName(item.get("location", "")) == LOCATION_EQUIPPED or (bool(item.get("r24_earned",false)) and (location == LOCATION_SHOP or R24EarnedGear.item_reserved(state,item_id))):
         return false
     item["location"] = str(location)
     item["owner_id"] = ""

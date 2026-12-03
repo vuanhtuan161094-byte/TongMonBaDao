@@ -58,6 +58,18 @@ static func build(
             range_bonus += float(stat.get("basic_range",0.0))
             basic_ratio_bonus += float(stat.get("basic_ratio",0.0))
             # "combat_power" and skill_effect are NOT global ATK channels.
+        # Only delivered and actually assigned R24 instances contribute flat core stats.
+        for slot in EquipmentSystem.R24_SLOTS:
+            var item := gear.equipped_item(state,disciple,slot)
+            if not bool(item.get("r24_earned",false)) or not R24EarnedGear.can_equip(disciple,item):
+                continue
+            var item_id := str(item["id"])
+            if not item_ids.has(item_id):
+                item_ids.append(item_id)
+            for channel in CombatStatsV2.CORE_CHANNELS:
+                var amount := float(item.get("stats",{}).get(channel,0.0))
+                if amount != 0.0:
+                    sources.append({"source_id":"r24/equipped/"+item_id,"channel":channel,"mode":"flat","value":amount})
     var calculated := CombatStatsV2.derive(
         realm,floor_index,body_realm,body_floor,disciple.potential,sources,
         disciple.foundation_model_version >= FoundationSystem.MODEL_D7

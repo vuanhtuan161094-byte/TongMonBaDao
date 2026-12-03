@@ -172,7 +172,7 @@ func _step_disciple(disciple: DiscipleState) -> void:
         return
     # Study occupies the same disciple job slot as production and hunting.
     # Its time is advanced once by process_tick above; no second action may run.
-    if not disciple.v63_study_job.is_empty():
+    if not disciple.v63_study_job.is_empty() or R24EarnedGear.worker_busy(state,disciple.id):
         return
     if state.sect.economy_a_enabled and disciple.current_action == &"EVALUATE":
         economy_system.auto_personal_service_tick(state,disciple)

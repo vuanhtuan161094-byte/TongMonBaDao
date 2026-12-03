@@ -1,0 +1,269 @@
+class_name R24EarnedGear
+extends RefCounted
+
+const DATA := "res://data/equipment/r24_earned_gear.json"
+static var _catalog: Dictionary = {}
+
+static func catalogue() -> Dictionary:
+    if _catalog.is_empty():
+        var parsed = JSON.parse_string(FileAccess.get_file_as_string(DATA))
+        if parsed is Dictionary:
+            _catalog = parsed
+    return _catalog
+
+static func definition(id: String) -> Dictionary:
+    return catalogue().get("gear",{}).get(id,{})
+
+static func enabled(state: SimulationState) -> bool:
+    return state != null and state.sect.equipment_enabled and state.p3_7_buildings_enabled \
+        and state.sect.p3_7_resources_enabled and EconomySystem.new().r24_funded_jobs_enabled(state) \
+        and not BuildingSystem.new().sx_v55_bulk_enabled(state)
+
+static func realm(worker: DiscipleState) -> int:
+    return maxi(int(worker.v2_realm_progress.get("cultivation",{}).get("realm",0)),int(worker.v2_realm_progress.get("body",{}).get("realm",0)))
+
+static func flat_stats(row: Dictionary, grade: int, enhancement: int = 0) -> Dictionary:
+    var grades: Array = catalogue().get("grades",[])
+    if grade < 1 or grade > grades.size() or enhancement < 0 or enhancement > 10:
+        return {}
+    var result: Dictionary = {}
+    var multiplier := float(grades[grade-1]["factor"])*(1.0+0.02*enhancement)
+    for channel in row.get("stats",{}):
+        result[channel] = float(row["stats"][channel])*multiplier
+    return result
+
+static func valid_item(item: Dictionary) -> bool:
+    var row := definition(str(item.get("recipe_id","")))
+    var grade := int(item.get("r24_grade",0))
+    var level := int(item.get("r24_enhancement",0))
+    if row.is_empty() or grade < 1 or grade > 12 or level < 0 or level > 10:
+        return false
+    if str(item.get("slot","")) != str(row["slot"]) or str(item.get("quality","")) != "r24_grade_%d"%grade:
+        return false
+    var expected := flat_stats(row,grade,level)
+    var actual: Dictionary = item.get("stats",{})
+    if actual.size() != expected.size():
+        return false
+    for channel in expected:
+        if not actual.has(channel) or not is_equal_approx(float(expected[channel]),float(actual[channel])):
+            return false
+    return true
+
+static func can_equip(worker: DiscipleState, item: Dictionary) -> bool:
+    return worker != null and DiscipleRealmProgressV2.progression_ready(worker) \
+        and valid_item(item) and realm(worker) >= int(definition(str(item["recipe_id"]))["realm"])
+
+static func worker_busy(state: SimulationState, worker_id: StringName) -> bool:
+    if state == null or not state.p3_7_buildings_enabled:
+        return false
+    for value in state.buildings.values():
+        if value is BuildingState and value.building_type == BuildingSystem.TYPE_R24_FORGE:
+            for job in value.production_state.get("jobs",[]):
+                if str(job.get("worker_id","")) == str(worker_id):
+                    return true
+    return false
+
+static func _available(state: SimulationState, worker: DiscipleState) -> bool:
+    if worker == null or not DiscipleRealmProgressV2.progression_ready(worker) or worker.hp <= 0.0 \
+            or worker.injury_level != 0 or worker.region_id != &"sect" or not worker.active_pve_encounter_id.is_empty() \
+            or worker.active_job_id != &"" or not worker.v63_study_job.is_empty() or not worker.work_cycle_state.is_empty() \
+            or Eco01OriginVein.owns_worker(worker) or PveInjuryTreatmentV1.treatment_in_progress(state,worker) \
+            or worker_busy(state,worker.id):
+        return false
+    var buildings := BuildingSystem.new()
+    return not buildings.disciple_has_active_timed_recipe(state,worker.id) \
+        and not buildings.disciple_has_active_spirit_plot(state,worker.id) \
+        and buildings.active_resource_timer_for_worker(state,worker.id).is_empty() \
+        and not DiscipleBodyTrainingFacilityV2.has_reserved_slot(state,worker)
+
+# Explicit paid first station, not a starter grant. Construction uses the
+# canonical tick clock and occupies a real worker. Map parcel placement is
+# not part of this first runtime slice.
+static func start_build(state: SimulationState, worker_id: StringName) -> Dictionary:
+    if not enabled(state) or not state.disciples.has(worker_id):
+        return {"ok":false,"reason":"forge_not_enabled"}
+    var worker: DiscipleState = state.disciples[worker_id]
+    var buildings := BuildingSystem.new()
+    if buildings.primary_building(state,BuildingSystem.TYPE_R24_FORGE) != null \
+            or buildings.primary_building(state,BuildingSystem.TYPE_MAIN_HALL) == null \
+            or not _available(state,worker):
+        return {"ok":false,"reason":"forge_site_or_worker_unavailable"}
+    var inputs := {"linh_moc":8,"thanh_thiet":10}
+    if EconomySystem.new().r24_available_cash(state) < 30 or not WarehouseSystem.new().consume_requirements(state,inputs):
+        return {"ok":false,"reason":"forge_construction_unfunded"}
+    state.sect.spirit_stones -= 30
+    var site := buildings.create_building(BuildingSystem.TYPE_R24_FORGE)
+    site.status = BuildingSystem.STATUS_CONSTRUCTING
+    site.production_state = {"jobs":[{"job_id":"r24-forge-build:"+str(site.id),"kind":"build", "worker_id":str(worker_id),
+        "started_tick":state.tick,"finish_tick":state.tick+38,"r24_wage_cents":-1,"inputs":inputs}],
+        "blueprints":{},"learned":{},"sequence":0}
+    state.buildings[str(site.id)] = site
+    state.building_event_count += 1
+    return {"ok":true,"building_id":str(site.id),"finish_tick":state.tick+38}
+
+static func start_order(state: SimulationState, worker_id: StringName, template_id: String, kind: String, item_id: String = "", distribution: String = "basic") -> Dictionary:
+    if not enabled(state) or not state.disciples.has(worker_id):
+        return {"ok":false,"reason":"forge_not_enabled"}
+    var worker: DiscipleState = state.disciples[worker_id]
+    var buildings := BuildingSystem.new()
+    var site := buildings.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    var row := definition(template_id)
+    if site == null or site.status != BuildingSystem.STATUS_ACTIVE or row.is_empty() \
+            or not _available(state,worker) or worker.work_group_id != &"forge_hall" \
+            or not buildings.active_worker_ids(state,site).has(worker_id):
+        return {"ok":false,"reason":"no_eligible_forge_worker_or_template"}
+    if site.level < int(row["level"]):
+        return {"ok":false,"reason":"forge_level_required"}
+    var data := site.production_state.duplicate(true)
+    var jobs: Array = data.get("jobs",[])
+    if jobs.size() >= buildings.worker_slots(site):
+        return {"ok":false,"reason":"forge_station_full"}
+    var books: Dictionary = data.get("blueprints",{})
+    var learned: Dictionary = data.get("learned",{})
+    var personal: Dictionary = learned.get(str(worker_id),{})
+    var inputs: Dictionary = {}
+    var seconds := 0
+    var wage := -1
+    var fee := 0
+    var level := WorkforceSystem.new().profession_level_for_state(state,worker,WorkforceSystem.PROF_FORGING)
+    var band := 4 if level >= 500 else (3 if level >= 250 else (2 if level >= 100 else (1 if level >= 25 else 0)))
+    var target := 0
+    match kind:
+        "research":
+            if books.has(template_id):
+                return {"ok":false,"reason":"blueprint_already_researched"}
+            for pending in jobs:
+                if str(pending.get("template_id","")) == template_id and str(pending.get("kind","")) == "research":
+                    return {"ok":false,"reason":"research_pending"}
+            for key in row["bom"]:
+                inputs[key] = int(row["bom"][key])*int(row["research_multiplier"])
+            fee = int(row["research_fee"])
+            seconds = int(row["research_minutes"])*60
+        "learn":
+            if not books.has(template_id) or personal.has(template_id):
+                return {"ok":false,"reason":"blueprint_learning_gate"}
+            seconds = int(row["learn_minutes"])*60
+        "craft":
+            if not books.has(template_id) or not personal.has(template_id):
+                return {"ok":false,"reason":"blueprint_not_learned"}
+            if distribution != "basic" and distribution != "specialized":
+                return {"ok":false,"reason":"rare_chase_source_pending"}
+            if distribution == "specialized" and site.level < 20:
+                return {"ok":false,"reason":"specialized_forge_level_required"}
+            var multiplier := 2 if distribution == "specialized" else 1
+            for key in row["bom"]:
+                inputs[key] = int(row["bom"][key])*multiplier
+            seconds = int(row["seconds"])
+            wage = int(row["wage_cents"][band])
+        "enhance":
+            var item: Dictionary = state.sect.equipment_items.get(item_id,{})
+            if not bool(item.get("r24_earned",false)) or not valid_item(item) \
+                    or str(item.get("recipe_id","")) != template_id or str(item.get("location","")) != "storage":
+                return {"ok":false,"reason":"enhancement_requires_owned_storage_item"}
+            for pending in jobs:
+                if str(pending.get("item_id","")) == item_id:
+                    return {"ok":false,"reason":"item_reserved"}
+            target = int(item.get("r24_enhancement",0))+1
+            var plan: Dictionary = catalogue().get("enhancements",{}).get(str(row["base_template"])+":"+str(target),{})
+            if plan.is_empty():
+                return {"ok":false,"reason":"enhancement_plan_missing"}
+            inputs = plan["bom"].duplicate(true)
+            seconds = int(plan["seconds"])+int(plan["passive_seconds"])
+            wage = int(plan["wage_cents"][band])
+        _:
+            return {"ok":false,"reason":"unknown_order"}
+    if seconds <= 0 or not EconomySystem.new().r24_can_admit(state,wage,fee) \
+            or EconomySystem.new().r24_available_cash(state) < fee \
+            or not WarehouseSystem.new().consume_requirements(state,inputs):
+        return {"ok":false,"reason":"forge_order_unfunded_or_materials_missing"}
+    state.sect.spirit_stones -= fee
+    var sequence := int(data.get("sequence",0))+1
+    var job_id := "r24-forge:%s:%d"%[str(site.id),sequence]
+    jobs.append({"job_id":job_id,"worker_id":str(worker_id),"kind":kind,"template_id":template_id,
+        "item_id":item_id,"target":target,"distribution":distribution,"inputs":inputs,
+        "started_tick":state.tick,"finish_tick":state.tick+maxi(1,ceili(float(seconds)/60.0)),
+        "r24_wage_cents":wage,"fee":fee})
+    data["jobs"] = jobs
+    data["sequence"] = sequence
+    site.production_state = data
+    state.building_event_count += 1
+    return {"ok":true,"job_id":job_id,"finish_tick":jobs.back()["finish_tick"]}
+
+static func item_reserved(state: SimulationState, item_id: String) -> bool:
+    for value in state.buildings.values():
+        if value is BuildingState and value.building_type == BuildingSystem.TYPE_R24_FORGE:
+            for job in value.production_state.get("jobs",[]):
+                if str(job.get("item_id","")) == item_id:
+                    return true
+    return false
+
+static func process_site(state: SimulationState, site: BuildingState) -> void:
+    var data := site.production_state.duplicate(true)
+    var jobs: Array = data.get("jobs",[])
+    if jobs.is_empty():
+        return
+    var remaining: Array = []
+    for job in jobs:
+        var worker_id := StringName(job.get("worker_id",""))
+        var worker: DiscipleState = state.disciples.get(worker_id)
+        if worker == null or worker.hp <= 0.0 or worker.injury_level != 0 or worker.region_id != &"sect" \
+                or not worker.active_pve_encounter_id.is_empty() or state.tick < int(job["finish_tick"]):
+            remaining.append(job)
+            continue
+        var kind := str(job["kind"])
+        var template_id := str(job.get("template_id",""))
+        var row := definition(template_id)
+        var job_id := str(job["job_id"])
+        if kind == "build":
+            site.status = BuildingSystem.STATUS_ACTIVE
+        elif row.is_empty():
+            remaining.append(job)
+            continue
+        elif kind == "research":
+            var books: Dictionary = data.get("blueprints",{})
+            books[template_id] = job_id
+            data["blueprints"] = books
+        elif kind == "learn":
+            var learned: Dictionary = data.get("learned",{})
+            var personal: Dictionary = learned.get(str(worker_id),{})
+            personal[template_id] = job_id
+            learned[str(worker_id)] = personal
+            data["learned"] = learned
+        elif kind == "craft":
+            # Roll once from the immutable paid order identity; save/load cannot reroll.
+            var roll := float(posmod((str(state.seed)+":"+job_id).hash(),10000))/100.0
+            var grade := 1 if roll < 70.0 else (2 if roll < 95.0 else 3)
+            if str(job["distribution"]) == "specialized":
+                grade = 4 if roll < 55.0 else (5 if roll < 85.0 else (6 if roll < 97.0 else 7))
+            var id := "r24_item:"+job_id
+            if not state.sect.equipment_items.has(id):
+                state.sect.equipment_items[id] = {"id":id,"recipe_id":template_id,"name":row["name"],"slot":row["slot"],
+                    "quality":"r24_grade_%d"%grade,"path":"","element":"","stats":flat_stats(row,grade),
+                    "price":int(row["value"]),"location":"storage","owner_id":"","r24_earned":true,
+                    "r24_grade":grade,"r24_enhancement":0,"r24_craft_job":job_id,"weapon_family":row["weapon_family"]}
+                state.sect.equipment_event_count += 1
+        elif kind == "enhance":
+            var id := str(job["item_id"])
+            var item: Dictionary = state.sect.equipment_items.get(id,{})
+            var target := int(job["target"])
+            if not valid_item(item) or str(item.get("location","")) != "storage" or int(item["r24_enhancement"])+1 != target:
+                remaining.append(job)
+                continue
+            var plan: Dictionary = catalogue().get("enhancements",{}).get(str(row["base_template"])+":"+str(target),{})
+            if plan.is_empty():
+                remaining.append(job)
+                continue
+            var roll := float(posmod((str(state.seed)+":"+job_id).hash(),1000000))/1000000.0
+            if roll < float(plan["probability"]):
+                item["r24_enhancement"] = target
+                item["stats"] = flat_stats(row,int(item["r24_grade"]),target)
+                state.sect.equipment_items[id] = item
+            state.sect.equipment_event_count += 1
+        else:
+            remaining.append(job)
+            continue
+        if int(job.get("r24_wage_cents",-1)) >= 0:
+            EconomySystem.new().settle_work_wage(state,worker,job_id,int(job["r24_wage_cents"]))
+        state.building_event_count += 1
+    data["jobs"] = remaining
+    site.production_state = data

@@ -490,6 +490,8 @@ func choose_work_profession(state: SimulationState, disciple: DiscipleState) -> 
     return best
 
 func perform_work(state: SimulationState, disciple: DiscipleState, profession_id: StringName) -> Dictionary:
+    if R24EarnedGear.worker_busy(state,disciple.id):
+        return {"ok":false,"reason":"r24_forge_worker_reserved"}
     if Eco01OriginVein.owns_worker(disciple):
         return {"ok":false,"reason":"eco01_origin_vein_worker_reserved"}
     if PveInjuryTreatmentV1.treatment_in_progress(state,disciple):
