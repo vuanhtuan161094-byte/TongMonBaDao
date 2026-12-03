@@ -223,3 +223,39 @@ P3.7 uses:
 - generic modifier channels.
 
 Do not create another parallel profession formula.
+
+## D06 — PROFESSION SYSTEM — OWNER LOCKED 2026-12-03
+
+TOTAL GAMEPLAY DEPTH DESIGN / G05–G07 / PR72 / ONE GAME / WEB ONLY. Design only.
+
+| ID | Owner decision |
+|---|---|
+| 86C | Phát triển theo nhóm nghề có công dụng thực tế, mở khóa dần theo tiến trình. |
+| 87C | Không giới hạn số nghề đã học; chỉ thực hiện một công việc chính tại một thời điểm. |
+| 88C | Giữ nguyên kinh nghiệm các nghề đã học, nghề mới phát triển độc lập. |
+| 89C | Giữ công thức tăng trưởng dài hạn, không hard cap cấp nghề chung. |
+| 90C | Các mốc chuyên môn có lợi ích và năng lực riêng phù hợp từng nghề. |
+| 91C | Có hướng chuyên môn riêng, mở bằng kinh nghiệm, đào tạo và điều kiện phù hợp. |
+| 92C | Có thể cải thiện bằng cơ duyên, đào tạo đặc biệt hoặc vật phẩm hợp lệ; không tăng tự động chỉ vì làm nghề lâu. |
+| 93C | Không khóa cấp nghề theo cảnh giới; công việc đặc biệt có thể yêu cầu năng lực, công trình hoặc điều kiện an toàn riêng. |
+| 94C | Nhận từ công việc thực tế và hoạt động đào tạo hợp lệ, không cộng EXP chỉ vì di chuyển hoặc đứng chờ. |
+| 95C | Kết hợp thực hành, tài liệu, sư phụ và công trình đào tạo. |
+| 96C | Sư phụ cải thiện hiệu quả học, cần thời gian truyền dạy và thực hành. |
+| 97C | Có công cụ theo nghề, hỗ trợ những kênh như tốc độ, chất lượng, an toàn hoặc vận chuyển. |
+| 98C | Theo công thức, nguyên liệu, chuyên môn, công trình và điều kiện sản xuất hợp lệ. |
+| 99C | Sản xuất phổ thông ổn định; công thức phức tạp hoặc phẩm chất cao có rủi ro riêng. |
+| 100C | Chỉ có khi chuyên môn, công cụ hoặc công thức cho phép; không tạo nguyên liệu miễn phí. |
+| 101C | Có lợi ích nhỏ, hữu hạn từ thành tựu nghề nghiệp thực tế; không thay thế Tu Vi và Luyện Thể. |
+| 102C | Kết hợp nghiên cứu, truyền thừa, thực hành và cơ duyên có điều kiện. |
+| 103C | Cân nhắc chuyên môn, thiên phú, vị trí, mệt mỏi, công suất và ưu tiên đào tạo. |
+| 104C | Mốc thành tựu có ý nghĩa, ghi nhận một lần và mở năng lực hoặc cơ hội hợp lệ. |
+| 105C | Hiển thị cấp, EXP, chuyên môn, sản lượng thực tế, thời gian làm việc, logistics và nguyên nhân giảm hiệu suất. |
+
+Cross-system reconciliation:
+- Preserve Level=floor(sqrt(XP/24)), profession speed=1+0.01*Level, talent Grades 1–5 with +5/10/15/20/25% profession XP, Thong Tue +0.15% per point to eligible learning XP, and existing explicit matching-element affinity. No new global cap or duplicate formula; legacy bounded profession factories remain compatibility only. Talent is not Trait V2 and does not automatically multiply yield. Speed modifies active work duration once, not route duration, crop passive growth or output quantity again. Any content-specific exception requires its owning spec.
+- One main job and real arrival/work duration under D01–D05. Mentor and learner each occupy their own legitimate task time; no copying levels, free XP or reward for waiting/travel. No duplicate Tu Vi for V2 work; existing natural progression owner remains. Existing body XP sources follow their independent approved contract. Work fatigue under D02 is distinct from expedition stamina; historical mining stamina discounts must not spend or restore expedition stamina during ordinary work.
+- Profession experience persists across reassignment. Specialization, milestones, training costs, tool effects, recipe-specific quality/failure/refund rules and finite Bach Nghe benefits require explicit source-to-consumer data. Preserve D03 manual permanent foundation-improvement allocations and manual Tu Vi breakthrough. No blanket disciple-realm lock, but respect explicit safety/facility/content requirements.
+- Professional discovery grants only authorized known recipes/knowledge, with stable achievement IDs and exact-once settlement. Work inputs/outputs, reserved stock and physical cargo remain governed by the single Warehouse and D05 logistics. No free materials or generic yield multiplier. Sect-owned equipment remains Sect-owned.
+- The proposed profession families are a crosswalk to existing registries, not approval of arbitrary new job IDs. Audit exact existing roles, missing consumer links, and legacy definitions before extending. Exact specialization counts, levels, formulas, skill/tool catalogue, mentor capacity, fatigue curves, resource costs, minimum durations and balancing remain OPEN. No new gameplay code, Save schema, branch or activation authorized.
+
+Next: D07 RESOURCE SYSTEM, using P3_7_RESOURCE_STORAGE_GROWTH_DATA_MODEL_SPEC.md, existing ResourceRegistry, M09–M13 and D05–D06. Keep distinct resource IDs and no continuous Pham Luc pool; reconcile all old rank labels with canonical 30-realm ladder before activation.
