@@ -1227,6 +1227,11 @@ static func complete_earned_mobility(battle: MapBattleV2, actor: Dictionary, ski
     if not imprint.is_empty():
         actor["r24_chanvan_move_until"] = battle.now+4.0
         R24EarnedGear.commit_chanvan(actor,imprint,battle.now)
+    var artifact := R24EarnedGear.ready_artifact(actor,["design.phapbao.05"],battle.now)
+    if not artifact.is_empty():
+        actor["r24_artifact_move_until"] = battle.now+5.0
+        actor["r24_artifact_move_bonus"] = 0.12*float(artifact["magnitude"])
+        R24EarnedGear.commit_artifact(actor,artifact,battle.now)
     if bool(actor.get("r24_earned_practice",false)):
         actor["v63_cast_sequence"] = int(actor.get("v63_cast_sequence",0))+1
         var event_id := "%s/%s/%d"%[battle.encounter_id,str(actor["id"]),int(actor["v63_cast_sequence"])]
@@ -1833,6 +1838,19 @@ static func _heal_target(battle: MapBattleV2, caster: Dictionary, target: Dictio
             if extra > 0.0:
                 amount += extra
                 R24EarnedGear.commit_chanvan(caster,imprint,battle.now)
+    if owned_heal and amount > 0.0 and str(caster.get("id","")) != str(target.get("id","")) and str(skill_definition(skill_id).get("school","")) != "poison":
+        var root_id := str(cast.get("mastery_event_id",""))
+        var artifact := R24EarnedGear.ready_artifact(caster,["design.phapbao.03"],battle.now,root_id)
+        if not artifact.is_empty():
+            var extra := 0.05*float(caster.get("max_hp",0.0))*float(artifact["magnitude"])
+            if str(target.get("v63_combat_generation","")) == "immortal":
+                extra = V63ImmortalSkillCombatSystem.healing_amount(caster,target,extra)
+            else:
+                extra = V63DivineSkillCombatSystem.healing_amount(caster,target,extra)
+            extra = minf(extra,maxf(0.0,float(target.max_hp)-before-amount))
+            if extra > 0.0:
+                amount += extra
+                R24EarnedGear.commit_artifact(caster,artifact,battle.now,root_id)
     target["hp"] = before+amount
     battle._sync_linked_hp(target)
     _emit_cast_event(battle,cast,"heal",{"caster":str(caster.id),"target":str(target.id),"skill_id":skill_id,"amount":amount,"hp_after":float(target.hp)})

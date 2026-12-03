@@ -6749,6 +6749,72 @@ func _build_r24_forge_controls() -> void:
             inscribe.pressed.connect(Callable(self,"_r24_forge_action").bind("inscribe",worker_picker,imprint_picker,item_picker))
             building_management_container.add_child(inscribe)
 
+    _build_r24_artifact_controls(site,worker_picker)
+
+func _build_r24_artifact_controls(site: BuildingState, worker_picker: OptionButton) -> void:
+    _add_management_section_label("PHÁP BẢO · NGHIÊN CỨU VÀ NHẬN CHỦ")
+    var catalog := R24EarnedGear.artifact_catalogue()
+    var variants := OptionButton.new()
+    for id in catalog:
+        var row: Dictionary = catalog[id]
+        if site.level < int(row["facility"]):
+            continue
+        variants.add_item("R%d · %s"%[int(row["realm"]),str(row["name"])])
+        variants.set_item_metadata(variants.item_count-1,str(id))
+    building_management_container.add_child(variants)
+    for pair in [["artifact_research","Nghiên cứu Pháp Bảo"],["artifact_learn","Học bản vẽ Pháp Bảo"],["artifact_craft","Chế tạo Pháp Bảo"]]:
+        var button := Button.new()
+        button.text = str(pair[1])
+        button.disabled = variants.item_count == 0 or worker_picker.item_count == 0 or not _runtime_ui_write_ready()
+        button.pressed.connect(Callable(self,"_r24_artifact_action").bind(str(pair[0]),worker_picker,variants,false))
+        building_management_container.add_child(button)
+    var items := OptionButton.new()
+    var stored: Dictionary = site.production_state.get("artifacts",{})
+    for id in stored:
+        var item: Dictionary = stored[id]
+        var row: Dictionary = catalog.get(str(item.get("variant","")),{})
+        if row.is_empty():
+            continue
+        var owner := str(item.get("owner_id",""))
+        items.add_item("%s · R%d +%d · %s"%[str(row["name"]),int(row["realm"]),int(item["level"]),"Kho" if owner.is_empty() else owner])
+        items.set_item_metadata(items.item_count-1,str(id))
+    if items.item_count == 0:
+        return
+    building_management_container.add_child(items)
+    var refine := Button.new()
+    refine.text = "Tinh luyện Pháp Bảo"
+    refine.disabled = worker_picker.item_count == 0 or not _runtime_ui_write_ready()
+    refine.pressed.connect(Callable(self,"_r24_artifact_action").bind("artifact_refine",worker_picker,items,true))
+    building_management_container.add_child(refine)
+    var owners := OptionButton.new()
+    for id in state.disciples:
+        var disciple: DiscipleState = state.disciples[id]
+        if DiscipleRealmProgressV2.progression_ready(disciple) and disciple.region_id == &"sect" and disciple.injury_level == 0:
+            owners.add_item(disciple.display_name)
+            owners.set_item_metadata(owners.item_count-1,str(id))
+    building_management_container.add_child(owners)
+    var attune := Button.new()
+    attune.text = "Nhận chủ / chuyển chủ Pháp Bảo"
+    attune.disabled = owners.item_count == 0 or not _runtime_ui_write_ready()
+    attune.pressed.connect(Callable(self,"_r24_artifact_action").bind("artifact_attune",owners,items,true))
+    building_management_container.add_child(attune)
+
+func _r24_artifact_action(kind: String, worker_picker: OptionButton, picker: OptionButton, item_mode: bool) -> void:
+    if not _runtime_ui_write_ready() or worker_picker.selected < 0 or picker.selected < 0:
+        return
+    var worker_id := StringName(str(worker_picker.get_item_metadata(worker_picker.selected)))
+    var selected := str(picker.get_item_metadata(picker.selected))
+    var site := BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    if site == null:
+        return
+    var item_id := selected if item_mode else ""
+    var variant_id := str(site.production_state.get("artifacts",{}).get(selected,{}).get("variant","")) if item_mode else selected
+    var result := R24EarnedGear.start_artifact_order(state,worker_id,kind,variant_id,item_id)
+    building_management_feedback = "Đã nhận công việc · hoàn thành dự kiến phút %d."%int(result.get("finish_tick",0)) if bool(result.get("ok",false)) else "Không thể thực hiện: "+str(result.get("reason",""))
+    if bool(result.get("ok",false)):
+        building_management_feedback += await _persist_ui_action_feedback()
+    _refresh_building_operation_content()
+
 func _r24_forge_action(kind: String, worker_picker: OptionButton, recipe_picker: OptionButton, item_picker: OptionButton) -> void:
     if not _runtime_ui_write_ready() or worker_picker.selected < 0:
         return

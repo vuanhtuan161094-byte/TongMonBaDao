@@ -116,6 +116,15 @@ func _run() -> void:
         push_error("R24 paid profession effect scope mismatch")
         quit(1)
         return
+    if R24EarnedGear.artifact_catalogue().size() != 122:
+        push_error("R24 artifact catalogue count mismatch")
+        quit(1)
+        return
+    var artifact_item := {"variant":"design.phapbao.02.r02","craft_job":"test-only","level":5,"slot":0}
+    if not is_equal_approx(R24EarnedGear.artifact_magnitude(artifact_item),1.16):
+        push_error("R24 artifact refinement magnitude mismatch")
+        quit(1)
+        return
     var row := R24EarnedGear.definition("design.gear.r01.weapon")
     var base := R24EarnedGear.flat_stats(row,1)
     var improved := R24EarnedGear.flat_stats(row,12,10)

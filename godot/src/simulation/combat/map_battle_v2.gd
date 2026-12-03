@@ -670,6 +670,8 @@ func _effective_move_speed(actor: Dictionary) -> float:
     var speed := maxf(0.0,float(actor.get("move_speed",2.0)))*(1.0+V63LearningSystem.combat_bonus(actor,"move_speed"))
     if now < float(actor.get("r24_chanvan_move_until",-1.0)):
         speed *= 1.12
+    if now < float(actor.get("r24_artifact_move_until",-1.0)):
+        speed *= 1.0+float(actor.get("r24_artifact_move_bonus",0.0))
     var slow: Dictionary = actor.get("status_effects",{}).get("slow",{})
     if not slow.is_empty() and now < float(slow.get("until",-1.0)):
         speed *= clampf(float(slow.get("movement_factor",1.0)),0.5,1.0)
@@ -1510,6 +1512,15 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
         if not ward.is_empty():
             hit["damage"] = float(hit["damage"])*(1.0-reduction)
             R24EarnedGear.commit_chanvan(target,ward,now)
+    if context_kind in ["basic","v63_skill","learned_skill","area_burst","area_slam"] and float(hit.get("damage",0.0)) > 0.0 and str(attacker.get("side","")) == "monster":
+        var groups := ["design.phapbao.02"]
+        if CombatStatsV2.ELEMENTS.has(damage_element):
+            groups.append("design.phapbao.12")
+        var artifact := R24EarnedGear.ready_artifact(target,groups,now)
+        if not artifact.is_empty():
+            var reduction := 0.15 if str(artifact["group"]) == "design.phapbao.12" else 0.12
+            hit["damage"] = float(hit["damage"])*(1.0-reduction*float(artifact["magnitude"]))
+            R24EarnedGear.commit_artifact(target,artifact,now)
     var settlement := CombatStatsV2.settle_damage_and_lifesteal(
         hit,a_stats,t_stats,float(attacker["hp"]),float(attacker["max_hp"]),
         float(target["hp"]),eligible_lifesteal
@@ -1564,6 +1575,18 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
                 R24EarnedGear.commit_chanvan(attacker,recovery,now)
                 _event("r24_chanvan_heal",{"actor_id":str(attacker["id"]),"amount":amount})
                 recovery_triggered = true
+    if actual_damage > 0.0 and technique_direct and str(target.get("side","")) == "monster" and float(attacker["hp"]) > 0.0 and float(attacker["hp"]) <= 0.35*float(attacker["max_hp"]) and str(attacker.get("v63_blood_mode","")) not in ["blood_ma","blood_covenant"]:
+        var artifact := R24EarnedGear.ready_artifact(attacker,["design.phapbao.09"],now,str(cast_event_context.get("cast_id","")))
+        if not artifact.is_empty():
+            var heal := (float(attacker["max_hp"])-float(attacker["hp"]))*0.05*float(artifact["magnitude"])
+            if str(attacker.get("v63_combat_generation","")) == "immortal":
+                heal = V63ImmortalSkillCombatSystem.healing_amount(attacker,attacker,heal)
+            else:
+                heal = V63DivineSkillCombatSystem.healing_amount(attacker,attacker,heal)
+            heal = minf(heal,float(attacker["max_hp"])-float(attacker["hp"]))
+            if heal > 0.0:
+                attacker["hp"] = float(attacker["hp"])+heal
+                R24EarnedGear.commit_artifact(attacker,artifact,now,str(cast_event_context.get("cast_id","")))
     # A shield-absorbed packet also spends the armed bonus; it cannot be
     # repeatedly amplified until the target finally loses HP.
     if basic_imprint_armed and (actual_damage > 0.0 or shield_absorbed > 0.0):

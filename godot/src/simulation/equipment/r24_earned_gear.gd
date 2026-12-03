@@ -10,6 +10,7 @@ static var _affix_catalog: Dictionary = {}
 static var _affix_loaded := false
 static var _rare_routes: Dictionary = {}
 static var _chanvan_catalog: Dictionary = {}
+static var _artifact_catalog: Dictionary = {}
 
 static func chanvan_catalogue() -> Dictionary:
     if _chanvan_catalog.is_empty():
@@ -42,6 +43,229 @@ static func commit_chanvan(actor: Dictionary, entry: Dictionary, now: float) -> 
     var ready: Dictionary = actor.get("r24_chanvan_ready",{})
     ready[str(entry["source_id"])] = now+float(entry["icd"])
     actor["r24_chanvan_ready"] = ready
+
+static func artifact_catalogue() -> Dictionary:
+    if _artifact_catalog.is_empty():
+        var parsed = JSON.parse_string(FileAccess.get_file_as_string("res://data/equipment/r24_artifacts.json"))
+        if parsed is Dictionary:
+            _artifact_catalog = parsed
+    return _artifact_catalog
+
+static func artifact_valid(item: Dictionary) -> bool:
+    var row: Dictionary = artifact_catalogue().get(str(item.get("variant","")),{})
+    return not row.is_empty() and not str(item.get("craft_job","")).is_empty() and int(item.get("level",0)) in [0,1,2,3,4,5] and int(item.get("slot",-1)) in [-1,0,1]
+
+static func artifact_magnitude(item: Dictionary) -> float:
+    if not artifact_valid(item):
+        return 0.0
+    var level := int(item.get("level",0))
+    var row: Dictionary = artifact_catalogue()[str(item["variant"])]
+    return 1.0 if level == 0 else float(row["refinement_levels"][level-1]["magnitude_factor"])
+
+static func equipped_artifacts(state: SimulationState, disciple: DiscipleState) -> Array:
+    var result: Array = []
+    if not enabled(state) or disciple == null or not DiscipleRealmProgressV2.progression_ready(disciple):
+        return result
+    var site := BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    if site == null:
+        return result
+    var items: Dictionary = site.production_state.get("artifacts",{})
+    var used_groups: Array = []
+    for slot in [0,1]:
+        for id in items:
+            var item: Dictionary = items[id]
+            if not artifact_valid(item) or str(item.get("owner_id","")) != str(disciple.id) or int(item.get("slot",-1)) != slot or item_reserved(state,str(id)):
+                continue
+            var row: Dictionary = artifact_catalogue()[str(item["variant"])]
+            if used_groups.has(row["group"]) or int(disciple.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]):
+                continue
+            used_groups.append(row["group"])
+            result.append({"source_id":"r24/artifact/"+str(id),"channel":"artifact","group":row["group"],"icd":float(row["icd"]),"magnitude":artifact_magnitude(item),"slot":slot})
+            break
+    return result
+
+# A stable slot order selects a single eligible artifact for each event.
+static func ready_artifact(actor: Dictionary, groups: Array, now: float, root_id: String = "") -> Dictionary:
+    if str(actor.get("side","")) != "disciple" or (not root_id.is_empty() and str(actor.get("r24_artifact_last_root","")) == root_id):
+        return {}
+    for entry in actor.get("r24_context_effects",[]):
+        if entry is Dictionary and str(entry.get("channel","")) == "artifact" and groups.has(str(entry.get("group",""))) and now >= float(actor.get("r24_artifact_ready",{}).get(str(entry["source_id"]),-1.0)):
+            return entry
+    return {}
+
+static func commit_artifact(actor: Dictionary, entry: Dictionary, now: float, root_id: String = "") -> void:
+    if entry.is_empty():
+        return
+    var ready: Dictionary = actor.get("r24_artifact_ready",{})
+    ready[str(entry["source_id"])] = now+float(entry["icd"])
+    actor["r24_artifact_ready"] = ready
+    if not root_id.is_empty():
+        actor["r24_artifact_last_root"] = root_id
+
+static func artifact_slots(state: SimulationState, site: BuildingState, owner_id: String, group: String, excluded_id: String) -> int:
+    var occupied: Array = []
+    var items: Dictionary = site.production_state.get("artifacts",{})
+    for id in items:
+        if str(id) == excluded_id:
+            continue
+        var item: Dictionary = items[id]
+        if str(item.get("owner_id","")) != owner_id:
+            continue
+        if str(artifact_catalogue().get(str(item.get("variant","")),{}).get("group","")) == group:
+            return -1
+        occupied.append(int(item.get("slot",-1)))
+    for job in site.production_state.get("jobs",[]):
+        if str(job.get("kind","")) != "artifact_attune" or str(job.get("worker_id","")) != owner_id:
+            continue
+        if str(artifact_catalogue().get(str(job.get("template_id","")),{}).get("group","")) == group:
+            return -1
+        occupied.append(int(job.get("target",-1)))
+    for slot in [0,1]:
+        if not occupied.has(slot):
+            return slot
+    return -1
+
+static func start_artifact_order(state: SimulationState, worker_id: StringName, kind: String, variant_id: String, item_id: String = "") -> Dictionary:
+    if not enabled(state) or not state.disciples.has(worker_id):
+        return {"ok":false,"reason":"artifact_disabled"}
+    var worker: DiscipleState = state.disciples[worker_id]
+    var buildings := BuildingSystem.new()
+    var site := buildings.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    var row: Dictionary = artifact_catalogue().get(variant_id,{})
+    if site == null or site.status != BuildingSystem.STATUS_ACTIVE or row.is_empty() or site.level < int(row["facility"]) or not _available(state,worker):
+        return {"ok":false,"reason":"artifact_workshop_or_worker_gate"}
+    if kind != "artifact_attune" and (worker.work_group_id != &"forge_hall" or not buildings.active_worker_ids(state,site).has(worker_id)):
+        return {"ok":false,"reason":"artifact_forge_worker_required"}
+    var data := site.production_state.duplicate(true)
+    var jobs: Array = data.get("jobs",[])
+    if jobs.size() >= buildings.worker_slots(site):
+        return {"ok":false,"reason":"forge_station_full"}
+    for pending in jobs:
+        if str(pending.get("kind","")) == "upgrade" or (kind == "artifact_research" and str(pending.get("kind","")) == kind and str(pending.get("template_id","")) == variant_id):
+            return {"ok":false,"reason":"artifact_order_conflict"}
+    var books: Dictionary = data.get("artifact_blueprints",{})
+    var personal: Dictionary = data.get("artifact_learned",{}).get(str(worker_id),{})
+    var items: Dictionary = data.get("artifacts",{})
+    var item: Dictionary = items.get(item_id,{})
+    var inputs: Dictionary = {}
+    var fee := 0
+    var minutes := 0
+    var target := 0
+    match kind:
+        "artifact_research":
+            if books.has(variant_id):
+                return {"ok":false,"reason":"artifact_blueprint_already_known"}
+            inputs = row["research_inputs"].duplicate(true)
+            fee = int(row["research_fee"])
+            minutes = int(row["research_minutes"])
+        "artifact_learn":
+            if not books.has(variant_id) or personal.has(variant_id):
+                return {"ok":false,"reason":"artifact_learning_gate"}
+            minutes = int(row["learn_minutes"])
+        "artifact_craft":
+            if not books.has(variant_id) or not personal.has(variant_id):
+                return {"ok":false,"reason":"artifact_recipe_not_learned"}
+            inputs = row["inputs"].duplicate(true)
+            fee = int(row["fee_lt"])
+            minutes = int(row["minutes"])
+        "artifact_refine", "artifact_attune":
+            if not artifact_valid(item) or str(item["variant"]) != variant_id or item_reserved(state,item_id):
+                return {"ok":false,"reason":"artifact_item_unavailable"}
+            var previous_owner := StringName(str(item.get("owner_id","")))
+            if previous_owner != &"" and state.disciples.has(previous_owner):
+                var previous: DiscipleState = state.disciples[previous_owner]
+                if not previous.active_pve_encounter_id.is_empty() or previous.region_id != &"sect":
+                    return {"ok":false,"reason":"artifact_owner_in_field"}
+            if kind == "artifact_refine":
+                if not personal.has(variant_id) or int(item["level"]) >= 5:
+                    return {"ok":false,"reason":"artifact_refinement_gate"}
+                target = int(item["level"])+1
+                var plan: Dictionary = row["refinement_levels"][target-1]
+                inputs = plan["inputs"].duplicate(true)
+                fee = int(plan["fee_lt"])
+                minutes = int(plan["minutes"])
+            else:
+                if int(worker.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]) or previous_owner == worker_id:
+                    return {"ok":false,"reason":"artifact_attunement_realm_or_owner_gate"}
+                target = artifact_slots(state,site,str(worker_id),str(row["group"]),item_id)
+                if target < 0:
+                    return {"ok":false,"reason":"artifact_slots_full_or_duplicate"}
+                minutes = int(row["attune_minutes"])
+        _:
+            return {"ok":false,"reason":"unknown_artifact_order"}
+    if minutes <= 0 or EconomySystem.new().r24_available_cash(state) < fee or not WarehouseSystem.new().consume_requirements(state,inputs):
+        return {"ok":false,"reason":"artifact_unfunded"}
+    state.sect.spirit_stones -= fee
+    var sequence := int(data.get("sequence",0))+1
+    var job_id := "r24-forge:%s:%d"%[str(site.id),sequence]
+    jobs.append({"job_id":job_id,"worker_id":str(worker_id),"kind":kind,"template_id":variant_id,"item_id":item_id,"target":target,"inputs":inputs,"fee":fee,"started_tick":state.tick,"finish_tick":state.tick+minutes,"r24_wage_cents":-1})
+    data["jobs"] = jobs
+    data["sequence"] = sequence
+    site.production_state = data
+    worker.current_action = &"HOLD"
+    state.building_event_count += 1
+    return {"ok":true,"job_id":job_id,"finish_tick":state.tick+minutes}
+
+static func complete_artifact_order(state: SimulationState, data: Dictionary, job: Dictionary, worker: DiscipleState) -> bool:
+    var id := str(job.get("template_id",""))
+    var row: Dictionary = artifact_catalogue().get(id,{})
+    if row.is_empty():
+        return false
+    var kind := str(job["kind"])
+    var job_id := str(job["job_id"])
+    var owner := str(worker.id)
+    var books: Dictionary = data.get("artifact_blueprints",{})
+    var learned: Dictionary = data.get("artifact_learned",{})
+    var personal: Dictionary = learned.get(owner,{})
+    var items: Dictionary = data.get("artifacts",{})
+    var item_id := str(job.get("item_id",""))
+    var item: Dictionary = items.get(item_id,{})
+    match kind:
+        "artifact_research":
+            if books.has(id):
+                return false
+            books[id] = job_id
+        "artifact_learn":
+            if not books.has(id) or personal.has(id):
+                return false
+            personal[id] = job_id
+            learned[owner] = personal
+        "artifact_craft":
+            if not books.has(id) or not personal.has(id):
+                return false
+            var crafted_id := "r24_artifact:"+job_id
+            if items.has(crafted_id):
+                return false
+            items[crafted_id] = {"id":crafted_id,"variant":id,"craft_job":job_id,"level":0,"owner_id":"","slot":-1}
+        "artifact_refine":
+            if not artifact_valid(item) or str(item["variant"]) != id or not personal.has(id) or int(job["target"]) != int(item["level"])+1 or int(job["target"]) > 5:
+                return false
+            var plan: Dictionary = row["refinement_levels"][int(job["target"])-1]
+            var roll := float(posmod((str(state.seed)+":"+job_id).hash(),1000000))/1000000.0
+            if roll < float(plan["success"]):
+                item["level"] = int(job["target"])
+            items[item_id] = item
+        "artifact_attune":
+            if not artifact_valid(item) or str(item["variant"]) != id or int(worker.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]) or int(job["target"]) not in [0,1]:
+                return false
+            var previous_owner := StringName(str(item.get("owner_id","")))
+            if previous_owner != &"" and state.disciples.has(previous_owner):
+                var previous: DiscipleState = state.disciples[previous_owner]
+                if not previous.active_pve_encounter_id.is_empty() or previous.region_id != &"sect":
+                    return false
+            for other_id in items:
+                var other: Dictionary = items[other_id]
+                if str(other_id) != item_id and str(other.get("owner_id","")) == owner and (int(other.get("slot",-1)) == int(job["target"]) or str(artifact_catalogue().get(str(other.get("variant","")),{}).get("group","")) == str(row["group"])):
+                    return false
+            item["owner_id"] = owner
+            item["slot"] = int(job["target"])
+            items[item_id] = item
+        _:
+            return false
+    data["artifact_blueprints"] = books
+    data["artifact_learned"] = learned
+    data["artifacts"] = items
+    return true
 
 static func rare_routes() -> Dictionary:
     if _rare_routes.is_empty():
@@ -396,6 +620,7 @@ static func equipped_context_effects(state: SimulationState, disciple: DiscipleS
             var line: Dictionary = defs.get(str(entry["id"]),{})
             if _context_affix(line) or _support_affix(line) or _forge_affix(line):
                 result.append({"source_id":"r24/affix/"+str(item["id"])+"/"+str(entry["id"]),"channel":line["channel"],"condition":line["condition"],"value":float(entry["value"])})
+    result.append_array(equipped_artifacts(state,disciple))
     return result
 
 # No new combat action, no proc RNG: effects are evaluated only at a real
@@ -837,6 +1062,10 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
             if BuildingSystem.MILESTONE_LEVELS.has(site.level) and not site.unlocked_milestones.has(site.level):
                 site.unlocked_milestones.append(site.level)
             site.metrics["upgrade_completions"] = int(site.metrics.get("upgrade_completions",0))+1
+        elif kind.begins_with("artifact_"):
+            if not complete_artifact_order(state,data,job,worker):
+                remaining.append(job)
+                continue
         elif row.is_empty():
             remaining.append(job)
             continue
