@@ -1723,3 +1723,40 @@ Use:
 
 Implementation order and runtime status do not belong in this file.
 Read `CURRENT_CHECKPOINT.md` for what is actually implemented and which single phase is active.
+
+## D08 — BUILDING & PRODUCTION SYSTEM — OWNER LOCKED 2026-12-03
+
+TOTAL GAMEPLAY DEPTH DESIGN / G05–G07 / PR72 / ONE GAME / WEB ONLY. Design only. Building Lv1–100 retained.
+
+| ID | Owner decision |
+|---|---|
+| 126C | Theo nhu cầu, cấp Đại Điện, đất, nhân lực và điều kiện mở rộng cụ thể; không bắt buộc mọi công trình đạt cấp 100. |
+| 127C | Kết hợp công suất, hiệu suất, năng lực xử lý và mốc mở khóa riêng. |
+| 128B | Vẫn vận hành đầy đủ trong mọi trường hợp. |
+| 129C | Có thời gian thi công cơ sở; đệ tử nghề Kiến Trúc hỗ trợ tăng tốc và mở năng lực chuyên sâu. |
+| 130C | Theo vị trí làm việc, công suất thiết bị, cấp công trình và nhu cầu thực tế. |
+| 131C | Tách gieo trồng, sinh trưởng tự nhiên, chăm sóc khi cần, thu hoạch và vận chuyển; giải phóng đệ tử trong thời gian cây tự sinh trưởng. |
+| 132C | Có giữ giống, nhân giống, chọn giống và dị biến theo đặc tính từng cây. |
+| 133C | Có mạch khoáng, trữ lượng, tốc độ tái tạo và khả năng mở thêm tầng khai thác. |
+| 134C | Có chu kỳ sinh trưởng, khai thác, tái sinh và cây quý cần điều kiện riêng. |
+| 135C | Chỉ có công đoạn sơ chế, tinh luyện hoặc chế biến khi tạo ra giá trị gameplay thực tế. |
+| 136C | Có hàng đợi, độ ưu tiên, sản xuất theo số lượng mục tiêu hoặc theo nhu cầu Kho. |
+| 137C | Đặt trước nguyên liệu khi lập lệnh; giao nhận và tiêu hao tại công đoạn hợp lệ. |
+| 138C | Bảo toàn vật liệu chưa tiêu hao, tiến độ hợp lệ và xử lý bán thành phẩm theo từng quy trình. |
+| 139C | Sản xuất theo nhu cầu, định mức dự trữ, đơn hàng, ngân sách và ưu tiên Tông chủ. |
+| 140C | Báo thiếu, yêu cầu tiếp tế, tìm nguồn hợp lệ hoặc chuyển nhiệm vụ. |
+| 141C | Chỉ công trình hoặc công đoạn có nhu cầu linh năng rõ ràng mới tiêu hao theo thiết kế riêng. |
+| 142C | Đan lô, khí lô, trận pháp, công cụ và thiết bị chuyên dụng có tác dụng riêng. |
+| 143C | Chỉ thiết bị và công trình phù hợp mới có hao mòn, bảo dưỡng hoặc sửa chữa; tránh vi quản lý. |
+| 144C | Có thể định hướng chuyên môn theo nhóm sản phẩm, đổi hướng với điều kiện phù hợp. |
+| 145C | Hiển thị nhân lực, nguyên liệu, công suất, tiến độ, hàng đợi, sản lượng và nguyên nhân đình trệ. |
+
+Cross-system reconciliation:
+- 126C supersedes the old all-instances-Lv100 expansion prerequisite; exact type-specific counts, parcel requirements and costs remain open. Keep unique main hubs and legitimate subordinate sites under D04–D05. Lv1–100 and existing milestone direction remain. No free construction or instant upgrades.
+- 128B explicitly supersedes previous ordinary-versus-major-upgrade shutdown or partial-output exceptions: existing building functions remain fully operational at their pre-upgrade capability for every upgrade, including milestones, until valid completion. No upgrade-induced interruption or output penalty. No early new-level benefits, duplicated building capacity or free materials. This concerns upgrades, not independent supply shortages, worker absence, existing service requirements, relocation or actual repair rules. Those remain governed by their own contracts; exact construction staging and slot accounting open.
+- 131C and 132C supersede the old one-worker-per-growing-plot, timer-auto-deposit and no-seed assumptions. Planting and harvest are actual jobs after arrival; autonomous growth does not occupy a disciple. Tending only when crop requires it. Mature crops wait for authorized harvest; output remains physical cargo until receipt. Separate crop biological clock from active work speed. Existing crop balance factors must be reconciled rather than silently reused on both phases; preserve elapsed progress, paid costs, snapshotted random outcome identity and prevent duplicate harvest on migration. Exact seed model, growth/tending/harvest times, yield and failure rules remain open.
+- Reserve material and budget at order creation without counting it as consumed; move actual inputs through D05/D07 location authority, consume only at a defined stage, record output once after actual process. On interruption release unconsumed reservations or return cargo; retain only valid progress and explicit semi-finished goods, no refund of consumed inputs by default. No second inventory, phantom stock or positive conversion loop. Local buffer capacities do not introduce global Warehouse cap.
+- Preserve one actor, one main job, one scheduler, natural Tu Vi only once, D06 work-time/XP channels, D03 owner-controlled breakthrough and permanent improvements, Injury and expedition-only stamina. Old Pham Luc or ordinary-work stamina language in building tree is historical where conflicting. No automatic new quality, cost, tool or repair modifiers.
+- Existing production families and milestones remain source candidates until registry/producer/consumer audit; no quota-driven activation. Preserve Rèn Thân Đường existing owner-locked baseline and keep later unapproved modifiers closed. Exact costs, capacities, times, equipment rules, reserve/queue limits, source rates and UI details open. No gameplay, Save or asset changes authorized.
+
+Next D09 — ECONOMY SYSTEM. Consult existing economy policies, GP-ECO-R12/GP2-C funding evidence and M09–M13 before decisions. Preserve explicit source/sink/transfer accounting and 0–100% owner tax policy direction; no unfunded income.
