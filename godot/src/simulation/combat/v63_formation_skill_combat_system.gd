@@ -242,6 +242,7 @@ static func _create_zone(battle: MapBattleV2, cast: Dictionary, caster: Dictiona
     var zone := {
         "zone_id":"%s/%s/%s/%d" % [battle.encounter_id, str(caster.get("id", "")), str(skill.get("id", "")), sequence],
         "owner_id":str(caster.get("id", "")),
+        "origin_cast_id":str(cast.get("mastery_event_id","")),
         "skill_id":str(skill.get("id", "")),
         "generation":str(skill.get("generation", "human")),
         "lineage":str(skill.get("lineage", "")),
@@ -332,6 +333,9 @@ static func process_zones(battle: MapBattleV2) -> void:
                 if damage > 0.0:
                     total_damage += damage
                     hit_ids.append(str(target.get("id", "")))
+                    if bool(owner.get("r24_earned_practice",false)) and str(target.get("side","")) == "monster" and not bool(zone.get("r24_practice_committed",false)):
+                        if V63HumanSkillCombatSystem.record_cast_mastery(owner,str(zone.get("skill_id","")),str(zone.get("origin_cast_id","")),false,true):
+                            zone["r24_practice_committed"] = true
             zone["next_tick"] = battle.now + maxf(MapBattleV2.STEP_SECONDS, float(zone.get("tick_interval", 1.0)))
             kept.append(zone)
             battle._event("v63_formation_zone_tick", {

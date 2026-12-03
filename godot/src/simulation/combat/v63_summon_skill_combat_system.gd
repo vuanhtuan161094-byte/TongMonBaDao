@@ -411,6 +411,9 @@ static func process_summons(battle: MapBattleV2) -> void:
                     "origin_cast_id":str(summon.get("summon_origin_cast_id","")),
                     "source_position":summon.get("position",Vector2.ZERO),"target_position":live_target.get("position",Vector2.ZERO)})
             if actual > 0.0:
+                if bool(owner.get("r24_earned_practice",false)) and str(live_target.get("side","")) == "monster" and not bool(summon.get("r24_practice_committed",false)):
+                    if V63HumanSkillCombatSystem.record_cast_mastery(owner,skill_id,str(summon.get("summon_origin_cast_id","")),false,true):
+                        summon["r24_practice_committed"] = true
                 battle._event("v63_summon_attack",{"owner_id":owner_id,"summon_id":summon_id,
                     "skill_id":skill_id,"target_id":target_id,"form":str(summon.get("summon_form","")),
                     "damage":actual,"event_id":attack_event_id,"hit_event_id":hit_event_id,
