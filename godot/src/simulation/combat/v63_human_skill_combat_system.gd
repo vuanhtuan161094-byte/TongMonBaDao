@@ -1336,12 +1336,15 @@ static func _try_boss_cast(battle: MapBattleV2, actor: Dictionary, target: Dicti
         var cast_target: Dictionary = actor if str(skill.effect) == "guard" else target
         if (actor["position"] as Vector2).distance_to(cast_target["position"]) > float(skill.range):
             continue
-        var deadline := battle.now+maxf(MapBattleV2.STEP_SECONDS,float(skill.cast_time))
+        var timing := MapBattleV2.world_skill_timing(skill,actor.get("stats",{})) if battle.world_mode else {}
+        var windup := float(timing["windup"]) if battle.world_mode else maxf(MapBattleV2.STEP_SECONDS,float(skill.cast_time))
+        var cooldown := float(timing["cooldown"]) if battle.world_mode else maxf(MapBattleV2.STEP_SECONDS,float(skill.cooldown))
+        var deadline := battle.now+windup
         var cast := _cast_record(actor,cast_target,id,skill,deadline,boss_id)
         if str(skill.shape) == "circle":
             cast["center"] = cast_target["position"]
         actor["v63_pending_cast"] = cast
-        ready[id] = battle.now+maxf(MapBattleV2.STEP_SECONDS,float(skill.cooldown))
+        ready[id] = battle.now+cooldown
         actor["v63_skill_ready"] = ready
         actor["next_skill"] = battle.now+MapBattleV2.STEP_SECONDS
         battle._event("telegraph",{"caster":str(actor.id),"boss_id":boss_id,"skill":id,"skill_id":id,"center":cast_target["position"],"radius":float(skill.radius),"release_at":deadline,"phase":phase})
@@ -2025,6 +2028,13 @@ static func install_boss_spawn(spawn_data: Dictionary, boss_id: String, scale_to
     var monsters = spawn_data.get("monsters",null)
     if boss.is_empty() or not bool(spawn_data.get("ok",false)) or not (monsters is Array) or monsters.is_empty():
         return _failure("unknown_boss_or_spawn")
+    # A named challenge is installed exactly once. Restore reconstructs from
+    # a fresh seeded spawn, not from an already installed challenge.
+    if not str(spawn_data.get("v63_boss_id","")).is_empty():
+        return _failure("boss_challenge_already_installed")
+    for entry in monsters:
+        if not (entry is Dictionary) or bool(entry.get("v63_custom_boss_ai",false)) or not str(entry.get("v63_boss_id","")).is_empty():
+            return _failure("boss_challenge_duplicate_or_invalid_actor")
     var region_id := str(spawn_data.get("region_id",""))
     var level := int(spawn_data.get("level",0))
     if not HuntingMapV2.valid_choice(region_id,level):
@@ -2106,8 +2116,11 @@ static func validate_battle(battle: MapBattleV2, expected_boss_id: String = "") 
                 errors.append("unknown_or_duplicate_v63_boss:"+boss_id)
             else:
                 var species: Dictionary = MonsterCatalogueV2.SPECIES.get(str(boss.origin_species_id),{})
-                if str(actor.get("race_id","")) != str(species.get("race_id","")) or str(actor.get("tier","")) != "boss":
+                if str(actor.get("side","")) != "monster" or str(actor.get("species_id","")) != str(boss.origin_species_id) or str(actor.get("race_id","")) != str(species.get("race_id","")) or str(actor.get("tier","")) != "boss":
                     errors.append("v63_boss_identity_mismatch:"+boss_id)
+                var phase = actor.get("v63_boss_phase",1)
+                if not (phase is int or phase is float) or not is_finite(float(phase)) or float(phase) != floor(float(phase)) or float(phase) < 1.0 or float(phase) > 3.0:
+                    errors.append("invalid_v63_boss_phase:"+boss_id)
                 for action_id in boss.skill_ids:
                     valid_actions[str(action_id)] = true
             observed_boss = boss_id
