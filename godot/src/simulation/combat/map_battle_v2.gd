@@ -1697,6 +1697,13 @@ func _release_casts() -> void:
     for raw_id in actor_ids:
         var actor: Dictionary = actors[raw_id]
         var v63_cast = actor.get("v63_pending_cast",{})
+        # A defeated boss must not release a delayed cast or leave a
+        # counter window referring to a cast that no longer exists.
+        if bool(actor.get("v63_custom_boss_ai",false)) and float(actor.get("hp",0.0)) <= 0.0:
+            actor.erase("v63_pending_cast")
+            actor.erase("v63_boss_counter_window")
+            actor["v63_boss_break_gauge"] = 0
+            continue
         if v63_cast is Dictionary and not v63_cast.is_empty() and now+0.000001 >= float(v63_cast.get("ready",INF)):
             actor.erase("v63_pending_cast")
             var v63_skill_id := str(v63_cast.get("v63_skill_id", ""))
