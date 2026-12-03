@@ -319,3 +319,40 @@ Lower-tier pills may remain usable at higher realm but become economically ineff
 8. Unique gear/artifacts remain individual.
 9. All living disciples have passive cultivation growth.
 10. Shared work/foundation formulas come from the profession modifier authority.
+
+## D07 — RESOURCE SYSTEM — OWNER LOCKED 2026-12-03
+
+TOTAL GAMEPLAY DEPTH DESIGN / G05–G07 / PR72 / ONE GAME / WEB ONLY. Design only.
+
+| ID | Owner decision |
+|---|---|
+| 106C | Kết hợp nguyên liệu phổ thông, nguyên liệu đặc trưng và tài nguyên quý hiếm theo công dụng. |
+| 107C | Phân theo cảnh giới, họ tài nguyên và công dụng; chỉ tạo biến thể khi có nhu cầu thực tế. |
+| 108C | Nguyên liệu phổ thông dùng ID và số lượng; nguyên liệu đặc biệt có phẩm chất riêng khi cần, không khôi phục Phẩm Lực. |
+| 109C | Phân nguồn rõ giữa khai thác, trồng trọt, chăn nuôi, PvE, chế tạo, giao dịch và cơ duyên. |
+| 110C | Giữ công dụng trong công thức, công trình, tân đệ tử, tinh luyện và giao dịch. |
+| 111C | Một số nguồn đặc thù có tài nguyên riêng; tiến trình cơ bản vẫn có nguồn thay thế hợp lệ. |
+| 112C | Có trữ lượng, chu kỳ tái tạo và đặc tính riêng theo loại tài nguyên. |
+| 113C | Theo thăm dò, chuyên môn, môi trường và kiểm tra Cơ Duyên có ý nghĩa. |
+| 114C | Có công thức tinh luyện cụ thể, tiêu hao nguyên liệu, thời gian và công suất. |
+| 115C | Chỉ thay thế trong nhóm tương thích mà công thức cho phép, có thể ảnh hưởng kết quả. |
+| 116C | Tái chế theo loại vật phẩm, thu hồi một phần vật liệu và thành phần phù hợp. |
+| 117C | Mỗi vùng có nguồn phổ thông và đặc sản sinh thái, có thể trùng lặp hợp lý. |
+| 118C | Có nguồn giống, giữ giống, nhân giống và cải tạo giống theo cơ chế từng loại cây. |
+| 119C | Một số nguồn thay đổi theo môi trường, chu kỳ và sự kiện có thể dự báo. |
+| 120C | Theo dõi trong cùng hệ thống sở hữu nhưng chưa được sử dụng cho đến khi giao nhận hợp lệ. |
+| 121C | Chỉ áp dụng hao hụt hoặc hạn bảo quản cho nhóm có đặc tính phù hợp, có biện pháp bảo quản. |
+| 122C | Nguồn đặc thù theo hệ thống cải tạo; bảo vệ và cấp phát trực tiếp bởi Tông chủ. |
+| 123C | Hiển thị kiến thức đã biết, nguồn có thể tìm kiếm và điều kiện khám phá. |
+| 124C | Phải có ID hợp lệ, nguồn cung, công dụng, điều kiện mở khóa và liên kết gameplay được xác định. |
+| 125C | Theo nhu cầu tiêu thụ, thời gian sản xuất, nhân lực, logistics, độ hiếm và vai trò tiến trình. |
+
+Cross-system reconciliation:
+- Preserve ResourceRegistry, stable resource IDs, quantity-based recipes, one canonical Warehouse, unique-item identity, and no continuous Pham Luc. Realm labels/ranks must be mapped explicitly to the locked 30-realm ladder; legacy rank numbers are not automatic new realm indices. The 630 historical design slots and 200-monster candidate catalogue are not activation quotas. Reuse existing IDs where identity matches; do not rename or activate unsupported candidates.
+- D07 118C supersedes the no-seed-item direction in Spirit Field spec for future production design. Real seed sources, reserves, reproduction and crop-specific improvement are required; exact costs, counts, whether seeds are separate stack IDs or explicitly tracked seed stocks, lifecycle and migration are OPEN for D08. Existing crop timers/saves remain unchanged until a compatible migration is authorized.
+- D05/D07 120C: material in transit is tracked within one ownership authority and is not spendable before valid receipt. Distinguish available, reserved, worksite, carried and consumed states without double counting. Physical local buffers are not a global Warehouse capacity ceiling. Keep M09 temporary loot bag, one kill settlement, D03 manual allocation of permanent-improvement materials, and Sect-owned equipment. Earlier autonomous equipment purchases and separate work Tu Vi multipliers in this file are historical conflicts, not new V2 permissions.
+- Renewable resource nodes require persistent depletion/regrowth clocks, bounded harvest and shared state across visible/background simulation. No per-frame rare-roll farming, free replenishment from reload or view switching. Cơ Duyên uses meaningful authorized outcome checks; exact trữ lượng, regeneration, season, weather, discovery and source conditions remain OPEN.
+- Refinement/substitution/salvage/spoilage require explicit per-content inputs, outputs, time, quality eligibility, loss/residue rules, conservation and valid consumers. Prevent positive material loops and duplication. Do not apply global spoilage, universal quality or universal upward conversion. Preserve existing matching special-root source rules and baseline nonboss alternatives; exact tradeability and market prices deferred to D09.
+- Activation requires a valid registered identity, approved accessible producer, concrete consumer, unlock, delivery and settlement path; distinguish DESIGN/CANDIDATE/CODED/VERIFIED. Counts and economic rates remain OPEN until content crosswalk and actual production/consumption validation. D07 does not authorize gameplay, Save, prices, source activation or automatic migrations.
+
+Next D08 — BUILDING & PRODUCTION SYSTEM, reconcile P3_7_BUILDING_TREE_SPEC.md and P3_7_SPIRIT_FIELD_SPEC.md with D01–D07. Preserve building Lv1–100 and existing mechanisms unless explicitly revised by owner. 
