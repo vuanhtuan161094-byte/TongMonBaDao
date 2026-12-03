@@ -149,6 +149,7 @@ func setup(id: String, party: Array, monsters: Array, keep_encounter_open: bool 
             "skill_cast_sequence":0,
             "context_sources":row.get("context_sources",[]).duplicate(true),
             "r24_context_effects":row.get("r24_context_effects",[]).duplicate(true),
+            "r24_technique_effects":row.get("r24_technique_effects",[]).duplicate(true),
             "next_basic":0.0,"next_skill":0.0,"guard_until":-1.0,
             "learned_guard_until":-1.0,"learned_guard_factor":1.0,"status_effects":{},
             "linked_disciple":row.get("disciple",null),
@@ -663,7 +664,7 @@ func _move_world_actor(actor: Dictionary, destination: Vector2, speed: float, st
     return false
 
 func _effective_move_speed(actor: Dictionary) -> float:
-    var speed := maxf(0.0,float(actor.get("move_speed",2.0)))
+    var speed := maxf(0.0,float(actor.get("move_speed",2.0)))*(1.0+V63LearningSystem.combat_bonus(actor,"move_speed"))
     var slow: Dictionary = actor.get("status_effects",{}).get("slow",{})
     if not slow.is_empty() and now < float(slow.get("until",-1.0)):
         speed *= clampf(float(slow.get("movement_factor",1.0)),0.5,1.0)
@@ -1048,6 +1049,7 @@ func add_world_disciple(row: Dictionary) -> Dictionary:
         "skill_ready":{},
         "context_sources":row.get("context_sources",[]).duplicate(true),
             "r24_context_effects":row.get("r24_context_effects",[]).duplicate(true),
+            "r24_technique_effects":row.get("r24_technique_effects",[]).duplicate(true),
         "next_basic":now,"next_skill":now,
         "guard_until":-1.0,"learned_guard_until":-1.0,
         "learned_guard_factor":1.0,"status_effects":{},
@@ -1429,6 +1431,20 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
     var outgoing := R24EarnedGear.direct_modifiers(attacker.get("r24_context_effects",[]),attacker,target,context_kind,damage_element,false,false,now)
     a_stats = a_stats.duplicate(true)
     a_stats["crit_chance"] = float(a_stats.get("crit_chance",0.05))+float(outgoing["crit_chance"])
+    var technique_direct := not resolved_skill_id.is_empty() and context_kind in ["basic","v63_skill","learned_skill"]
+    if technique_direct:
+        ratio *= 1.0+V63LearningSystem.combat_bonus(attacker,"direct_damage",resolved_skill_id,damage_element)
+        a_stats["crit_chance"] = float(a_stats["crit_chance"])+V63LearningSystem.combat_bonus(attacker,"crit_chance",resolved_skill_id,damage_element)
+        a_stats["defense_penetration"] = float(a_stats.get("defense_penetration",0.0))+V63LearningSystem.combat_bonus(attacker,"defense_penetration",resolved_skill_id,damage_element)
+        if eligible_lifesteal and str(attacker.get("v63_blood_mode","")) not in ["blood_ma","blood_covenant"]:
+            a_stats["lifesteal"] = minf(0.5,float(a_stats.get("lifesteal",0.0))+V63LearningSystem.combat_bonus(attacker,"lifesteal",resolved_skill_id,damage_element))
+    if context_kind in ["basic","v63_skill","learned_skill","area_burst","area_slam"]:
+        var technique_remaining := 1.0-clampf(V63LearningSystem.combat_bonus(target,"damage_reduction","",damage_element,guard_factor < 1.0),0.0,0.95)
+        if technique_remaining < 1.0:
+            t_stats = t_stats.duplicate(true)
+            t_stats["damage_reduction"] = 1.0-(1.0-clampf(float(t_stats.get("damage_reduction",0.0)),0.0,1.0))*technique_remaining
+            var unguarded_remaining := 1.0-clampf(V63LearningSystem.combat_bonus(target,"damage_reduction","",damage_element,false),0.0,0.95)
+            unguarded_t_stats["damage_reduction"] = 1.0-(1.0-clampf(float(unguarded_t_stats.get("damage_reduction",0.0)),0.0,1.0))*unguarded_remaining
     var crit := false
     if can_crit and kind != "basic_followup":
         crit = rng.chance(CombatStatsV2.effective_crit_chance(a_stats,t_stats))

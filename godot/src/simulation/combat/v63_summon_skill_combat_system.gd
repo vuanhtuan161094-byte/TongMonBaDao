@@ -477,7 +477,7 @@ static func _living_summons_for_owner(battle: MapBattleV2, owner_id: String) -> 
     return count
 
 static func _owner_modifier(owner: Dictionary, modifier_key: String) -> float:
-    var result := 0.0
+    var result := V63LearningSystem.combat_bonus(owner,modifier_key) if modifier_key in ["summon_hp_factor","summon_damage_factor","summon_damage_reduction"] else 0.0
     var seen: Dictionary = {}
     var ids: Array = owner.get("v63_passive_ids",[]).duplicate()
     var innate_id := str(owner.get("v63_innate_skill_id",""))

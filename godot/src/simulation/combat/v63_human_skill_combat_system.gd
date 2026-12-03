@@ -496,6 +496,7 @@ static func attach_disciple_loadout(state: SimulationState, actor: Dictionary, p
     actor["v63_combat_lineage"] = divine_lineage if not divine_lineage.is_empty() else immortal_lineage
     actor["v63_skill_ready"] = {}
     actor["v63_combat_enabled"] = true
+    actor["r24_technique_effects"] = V63LearningSystem.combat_effects(state,disciple)
     if V63FeatureGates.is_enabled("spiritual_root_v2", preview_overrides):
         if not bool(actor.get("v63_spiritual_root_enabled", false)):
             return _failure("spiritual_root_v2_not_applied_to_combat_loadout")
@@ -594,7 +595,7 @@ static func effective_attack_stats(actor: Dictionary, input_stats: Dictionary) -
         factor *= 1.2
     stats["attack"] = float(stats.get("attack",0.0))*factor
     stats["crit_chance"] = clampf(float(stats.get("crit_chance",0.0))+crit,0.0,0.95)
-    stats["attack_speed"] = clampf(float(stats.get("attack_speed",0.0))+attack_speed,-0.9,2.0)
+    stats["attack_speed"] = clampf(float(stats.get("attack_speed",0.0))+attack_speed+V63LearningSystem.combat_bonus(actor,"attack_speed"),-0.9,2.0)
     stats["cast_speed"] = clampf(float(stats.get("cast_speed",0.0))+cast_speed,-0.9,2.0)
     stats["cooldown_recovery"] = clampf(float(stats.get("cooldown_recovery",0.0))+cooldown_recovery,-0.9,2.0)
     stats["lifesteal"] = 0.0 if str(actor.get("v63_blood_mode", "")) in ["blood_ma", "blood_covenant"] else clampf(float(stats.get("lifesteal",0.0))+lifesteal,0.0,0.5)
@@ -1274,6 +1275,7 @@ static func _try_world_mobility(battle: MapBattleV2, actor: Dictionary, target: 
 static func _begin_cast(battle: MapBattleV2, actor: Dictionary, target: Dictionary, id: String, skill: Dictionary, ready: Dictionary) -> void:
     var stats := effective_attack_stats(actor,actor.get("stats",{}))
     var cast_rate := maxf(0.1,1.0+float(stats.get("cast_speed",0.0)))
+    stats["cooldown_recovery"] = float(stats.get("cooldown_recovery",0.0))+V63LearningSystem.combat_bonus(actor,"cooldown_recovery",id)
     var cooldown_rate := maxf(0.1,1.0+float(stats.get("cooldown_recovery",0.0)))
     var distance := (actor["position"] as Vector2).distance_to(target["position"])
     var speed := float(skill.get("projectile_speed",0.0))
@@ -1749,7 +1751,7 @@ static func _cast_targets(battle: MapBattleV2, caster: Dictionary, cast: Diction
 
 static func _heal_target(battle: MapBattleV2, caster: Dictionary, target: Dictionary, skill_id: String, power: float, cast: Dictionary = {}) -> void:
     var owned_heal := not cast.is_empty() and str(skill_definition(skill_id).get("effect","")) == "heal"
-    var factor := effective_heal_factor(caster)*R24EarnedGear.support_factor(caster,target,"healing_done",owned_heal,int(cast.get("maximum",1)) > 1)*R24EarnedGear.support_factor(target,caster,"healing_received",owned_heal)
+    var factor := effective_heal_factor(caster)*(1.0+V63LearningSystem.combat_bonus(caster,"heal_factor",skill_id))*R24EarnedGear.support_factor(caster,target,"healing_done",owned_heal,int(cast.get("maximum",1)) > 1)*R24EarnedGear.support_factor(target,caster,"healing_received",owned_heal)
     var before := float(target.hp)
     var amount := minf(maxf(0.0,float(target.max_hp)*clampf(power,0.0,0.5)*factor),maxf(0.0,float(target.max_hp)-before))
     var adjusted_amount := amount
@@ -1874,7 +1876,7 @@ static func _apply_poison(battle: MapBattleV2, caster: Dictionary, target: Dicti
     var add_count := mini(maxi(0,owner_cap-owner_count),maxi(0,POISON_BOSS_TARGET_CAP-stacks.size()))
     add_count = mini(add_count,maxi(1,requested))
     var snapshot := effective_attack_stats(caster,caster.get("stats",{}))
-    var poison_factor := effective_poison_factor(caster)
+    var poison_factor := effective_poison_factor(caster)*(1.0+V63LearningSystem.combat_bonus(caster,"poison_factor",skill_id))
     var ordinals: Dictionary = target.get("v63_poison_ordinals", {})
     var previous_ordinal := int(ordinals.get(owner, 0))
     ordinals[owner] = previous_ordinal + add_count

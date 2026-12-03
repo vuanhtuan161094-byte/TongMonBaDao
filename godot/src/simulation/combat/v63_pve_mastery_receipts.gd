@@ -32,6 +32,8 @@ static func settle(state: SimulationState, battle: MapBattleV2) -> Dictionary:
     if state == null or battle == null or battle.encounter_id.is_empty():
         return {"ok": false, "reason": "missing_mastery_settlement_context"}
     var prepared: Dictionary = {}
+    var prepared_techniques: Dictionary = {}
+    var funded := EconomySystem.new().r24_funded_jobs_enabled(state)
     var actor_ids: Array = battle.actors.keys()
     actor_ids.sort()
     var awarded := 0
@@ -52,6 +54,7 @@ static func settle(state: SimulationState, battle: MapBattleV2) -> Dictionary:
         if disciple.active_pve_encounter_id != battle.encounter_id:
             return {"ok": false, "reason": "pending_mastery_reservation_mismatch"}
         var known: Dictionary = disciple.v63_learned_skill_nodes.duplicate(true)
+        var techniques: Dictionary = disciple.known_techniques.duplicate(true) if funded else {}
         var event_ids: Array = pending.keys()
         event_ids.sort()
         var prefix := "%s/%s/" % [battle.encounter_id, actor_id]
@@ -100,15 +103,21 @@ static func settle(state: SimulationState, battle: MapBattleV2) -> Dictionary:
             var maximum := 12 if generation == "human" else 3
             record["level"] = mini(maximum, 1 + int(float(record["mastery_xp"]) / 100.0))
             known[skill_id] = record
+            if funded and state.sect.v63_learning_opt_in:
+                V63LearningSystem.apply_cast_practice(disciple,techniques,skill_id,event_id,xp_delta)
             awarded += 1
             acknowledged += 1
         prepared[actor_id] = known
+        if funded:
+            prepared_techniques[actor_id] = techniques
     # Commit only after all participants/skills pass preflight; clear the actor
     # journals alongside the owner record in this same SimulationState barrier.
     for raw_actor_id in prepared.keys():
         var actor_id := str(raw_actor_id)
         var disciple: DiscipleState = state.disciples[StringName(actor_id)]
         disciple.v63_learned_skill_nodes = prepared[actor_id]
+        if prepared_techniques.has(actor_id):
+            disciple.known_techniques = prepared_techniques[actor_id]
         var settled_actor: Dictionary = battle.actors[actor_id]
         settled_actor.erase("v63_pending_mastery")
     return {"ok": true, "awarded": awarded, "acknowledged": acknowledged}

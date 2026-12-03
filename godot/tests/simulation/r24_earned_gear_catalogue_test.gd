@@ -61,6 +61,15 @@ func _run() -> void:
         push_error("R24 chase grade or route mismatch")
         quit(1)
         return
+    if V63LearningSystem.r24_legacy_effects().size() != 84:
+        push_error("R24 legacy technique effect coverage mismatch")
+        quit(1)
+        return
+    var guarded_actor := {"r24_technique_effects":[{"channel":"damage_reduction","condition":"active guard, only valid incoming damage","value":0.035}]}
+    if not is_equal_approx(V63LearningSystem.combat_bonus(guarded_actor,"damage_reduction","","",true),0.035) or not is_zero_approx(V63LearningSystem.combat_bonus(guarded_actor,"damage_reduction")):
+        push_error("R24 technique guard predicate mismatch")
+        quit(1)
+        return
     var row := R24EarnedGear.definition("design.gear.r01.weapon")
     var base := R24EarnedGear.flat_stats(row,1)
     var improved := R24EarnedGear.flat_stats(row,12,10)

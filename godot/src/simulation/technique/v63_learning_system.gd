@@ -8,6 +8,93 @@ const VALID_SLOTS := ["main", "aux_1", "aux_2"]
 const R24_TECHNIQUE_PATH := "res://data/combat/r24_earned_techniques.json"
 static var _r24_definitions: Dictionary = {}
 static var _r24_loaded := false
+static var _r24_legacy_effects: Dictionary = {}
+
+static func r24_legacy_effects() -> Dictionary:
+    if _r24_legacy_effects.is_empty():
+        var parsed = JSON.parse_string(FileAccess.get_file_as_string("res://data/combat/r24_technique_legacy_effects.json"))
+        if parsed is Dictionary:
+            _r24_legacy_effects = parsed
+    return _r24_legacy_effects
+
+# One strongest eligible effect per authored branch. Main/aux never stack
+# another generation or lineage of the same branch effect.
+static func combat_effects(state: SimulationState, disciple: DiscipleState) -> Array:
+    var result: Dictionary = {}
+    if not EconomySystem.new().r24_funded_jobs_enabled(state) or not state.sect.v63_learning_opt_in:
+        return []
+    var selected := str(disciple.v63_combat_branch_id)
+    var branch: Dictionary = V63HumanSkillCombatSystem.branch_definitions().get(selected,{})
+    var slots: Array = [str(disciple.active_technique_main)]
+    slots.append_array(disciple.active_technique_aux)
+    for index in range(slots.size()):
+        var key := str(slots[index])
+        if key.is_empty() or not disciple.known_techniques.has(key):
+            continue
+        var info := definition(StringName(key))
+        if str(info.get("school","")) != str(branch.get("school","")) or str(info.get("branch","")) != selected:
+            continue
+        var profile: Dictionary = info.get("effect",r24_legacy_effects().get(key,{}))
+        var values: Array = profile.get("mastery_values",[])
+        var record: Dictionary = disciple.known_techniques[key]
+        var xp := float(record.get("mastery_xp",0.0))
+        if not is_finite(xp) or xp < 0.0 or values.size() != 5:
+            continue
+        var amount := float(values[mastery_stage_for_xp(xp)])*(1.0 if index == 0 else float(profile.get("aux_factor",0.5)))
+        var group := str(profile.get("unique_group",selected))
+        var previous: Dictionary = result.get(group,{})
+        if amount > float(previous.get("value",0.0)):
+            result[group] = {"id":key,"channel":str(profile.get("channel","")),"condition":str(profile.get("condition","")),"school":str(info["school"]),"branch":selected,"value":amount}
+    return result.values()
+
+static func combat_bonus(actor: Dictionary, channel: String, skill_id: String = "", element: String = "", guarding: bool = false) -> float:
+    var amount := 0.0
+    var skill: Dictionary = V63HumanSkillCombatSystem.skill_definition(skill_id) if not skill_id.is_empty() else {}
+    for effect in actor.get("r24_technique_effects",[]):
+        if not effect is Dictionary or str(effect.get("channel","")) != channel:
+            continue
+        if not skill_id.is_empty() and (str(skill.get("school","")) != str(effect.get("school","")) or (not str(skill.get("branch","")).is_empty() and str(skill.get("branch","")) != str(effect.get("branch","")))):
+            continue
+        var condition := str(effect.get("condition",""))
+        if condition in ["active guard, only valid incoming damage","valid incoming damage during guard"] and not guarding:
+            continue
+        if condition in ["eligible fire palm damage","owned fire skill, not consumable item"] and element != "fire":
+            continue
+        if condition == "owned lightning skill, not consumable item" and element != "lightning":
+            continue
+        if condition == "owned line direct skill" and str(skill.get("shape","")) != "line":
+            continue
+        if condition == "owned ranged sword packet" and (skill_id.is_empty() or float(skill.get("range",0.0)) <= 2.0):
+            continue
+        if is_finite(float(effect.get("value",0.0))):
+            amount += float(effect["value"])
+    return amount
+
+# Award only to the personally equipped main technique from a genuine owned
+# matching-school cast receipt. Uses the existing mastery scale, not Tu Vi.
+static func apply_cast_practice(disciple: DiscipleState, known: Dictionary, skill_id: String, event_id: String, xp_delta: float) -> bool:
+    var key := str(disciple.active_technique_main)
+    if not known.has(key):
+        return false
+    var info := definition(StringName(key))
+    var skill := V63HumanSkillCombatSystem.skill_definition(skill_id)
+    if info.is_empty() or skill.is_empty() or str(info.get("school","")) != str(skill.get("school","")):
+        return false
+    if str(info.get("branch","")) != "common" and str(info.get("branch","")) != str(disciple.v63_combat_branch_id):
+        return false
+    var record: Dictionary = known[key].duplicate(true)
+    var receipts: Dictionary = record.get("r24_practice_receipts",{})
+    if receipts.has(event_id) or receipts.size() >= 4096:
+        return false
+    var xp := float(record.get("mastery_xp",0.0))
+    if not is_finite(xp) or xp < 0.0:
+        return false
+    receipts[event_id] = true
+    record["r24_practice_receipts"] = receipts
+    record["mastery_xp"] = minf(1000000.0,xp+xp_delta)
+    record["mastery_stage"] = mastery_stage_for_xp(float(record["mastery_xp"]))
+    known[key] = record
+    return true
 
 static func r24_definitions() -> Dictionary:
     if not _r24_loaded:
