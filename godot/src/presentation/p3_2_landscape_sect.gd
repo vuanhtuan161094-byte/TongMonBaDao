@@ -6754,7 +6754,7 @@ func _build_r24_forge_controls() -> void:
 
 
 func _build_r24_talisman_controls(site: BuildingState, worker_picker: OptionButton) -> void:
-    _add_management_section_label("CHẾ PHÙ · BẢO VẬT TIÊU HAO")
+    _add_management_section_label("CHẾ PHÙ · TIÊU HAO / DUY TRÌ")
     var catalogue := R24EarnedGear.talisman_catalogue()
     var recipes := OptionButton.new()
     for id in catalogue:
@@ -6778,7 +6778,8 @@ func _build_r24_talisman_controls(site: BuildingState, worker_picker: OptionButt
             continue
         var row: Dictionary = catalogue[str(item["variant"])]
         var owner := str(item["owner_id"])
-        items.add_item("R%d · %s · %d lượt · %s"%[int(row["realm"]),str(row["name"]),int(item["charges"]),"Kho" if owner.is_empty() else owner])
+        var use_label := "%d phút duy trì"%int(item.get("upkeep_minutes",0)) if str(row["mode"]) == "sustained" else "%d lượt"%int(item["charges"])
+        items.add_item("R%d · %s · %s · %s"%[int(row["realm"]),str(row["name"]),use_label,"Kho" if owner.is_empty() else owner])
         items.set_item_metadata(items.item_count-1,str(id))
     if items.item_count == 0:
         return

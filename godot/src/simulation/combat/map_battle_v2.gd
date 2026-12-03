@@ -1407,11 +1407,13 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
     var target_hp_before := float(target["hp"])
     var a_stats: Dictionary = V63HumanSkillCombatSystem.effective_attack_stats(attacker,attacker["stats"])
     var t_stats: Dictionary = V63HumanSkillCombatSystem.effective_defense_stats(target,target["stats"])
+    t_stats["defense"] = float(t_stats.get("defense",0.0))*R24EarnedGear.sustained_talisman_factor(target,"design.phu.06")
     var unguarded_t_stats: Dictionary = t_stats.duplicate(true)
+    var special_packet := kind == "r24_special_packet"
     var original_ratio := ratio
     var context: Dictionary = {"ok":true,"outgoing_damage_factor":1.0,
         "basic_followup_chance":0.0,"basic_followup_ratio":0.0}
-    if str(attacker["side"]) == "disciple" and str(target["side"]) == "monster":
+    if not special_packet and str(attacker["side"]) == "disciple" and str(target["side"]) == "monster":
         context = CombatContextEffectsV2.resolve_context(
             attacker.get("context_sources",[]),target,
             "basic" if kind == "basic" else "skill"
@@ -1422,7 +1424,8 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
     var resolved_skill_id := source_skill_id
     if resolved_skill_id.is_empty() and kind == "basic":
         resolved_skill_id = str(attacker.get("v63_basic_skill_id",""))
-    ratio *= V63HumanSkillCombatSystem.marked_damage_factor(attacker,target,now,resolved_skill_id)
+    if not special_packet:
+        ratio *= V63HumanSkillCombatSystem.marked_damage_factor(attacker,target,now,resolved_skill_id)
     var guard_factor := 1.0
     if now < float(target.get("guard_until",-1.0)):
         guard_factor = 0.65
@@ -1435,13 +1438,20 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
     var weaken: Dictionary = attacker.get("status_effects",{}).get("weaken",{})
     if not weaken.is_empty() and now < float(weaken.get("until",-1.0)):
         ratio *= float(weaken.get("factor",1.0))
-    if bool(attacker.get("v63_spiritual_root_enabled",false)):
+    if not special_packet and bool(attacker.get("v63_spiritual_root_enabled",false)):
         ratio *= 1.0 + clampf(float(attacker.get("v63_root_global_all_damage_bonus",0.0)),0.0,0.2)
     var matchup_factor := 1.0
     if bool(attacker.get("v63_spiritual_root_enabled",false)):
         matchup_factor = V63SpiritualRootEvaluator.elemental_matchup_factor(
             damage_element,str(target.get("primary_element","neutral")))
     var context_kind := "proc" if kind == "v63_skill" and source_skill_id.is_empty() else kind
+    var root_id := str(cast_event_context.get("cast_id",""))
+    var owned_root := context_kind == "v63_skill" and not root_id.is_empty() and attacker.get("v63_skill_loadout",[]).has(resolved_skill_id) and str(attacker.get("side","")) == "disciple" and not bool(attacker.get("is_v63_summon",false)) and str(target.get("side","")) == "monster"
+    var dot_bonus := R24EarnedGear.dot_artifact_bonus(attacker,target,now,root_id) if owned_root else 0.0
+    if context_kind in ["basic","v63_skill","learned_skill"]:
+        ratio *= R24EarnedGear.sustained_talisman_factor(attacker,"design.phu.12",target)
+    if dot_bonus > 0.0:
+        ratio *= 1.0+dot_bonus
     var outgoing := R24EarnedGear.direct_modifiers(attacker.get("r24_context_effects",[]),attacker,target,context_kind,damage_element,false,false,now,0.0,matchup_factor)
     a_stats = a_stats.duplicate(true)
     a_stats["crit_chance"] = float(a_stats.get("crit_chance",0.05))+float(outgoing["crit_chance"])
@@ -1495,7 +1505,7 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
     var blade_reflect_ratio := float(blade_reflect_profile.get("ratio",0.0))
     var sword_absorbed_damage := 0.0
     var blade_absorbed_damage := 0.0
-    if (sword_reflect_ratio > 0.0 or blade_reflect_ratio > 0.0) and kind not in ["dot","v63_poison","basic_followup","v63_sword_absorbed_reflect","v63_blade_absorbed_reflect"]:
+    if (sword_reflect_ratio > 0.0 or blade_reflect_ratio > 0.0) and kind not in ["dot","v63_poison","basic_followup","v63_sword_absorbed_reflect","v63_blade_absorbed_reflect","r24_special_packet"]:
         var unguarded_hit := CombatStatsV2.resolve_direct_hit(
             a_stats,unguarded_t_stats,target["resistances"],ratio,crit,damage_element,matchup_factor,can_crit
         )
@@ -1538,6 +1548,8 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
         return 0.0
     var actual_damage := float(settlement["actual_damage"])
     target["hp"] = float(settlement["target_hp_after"])
+    if actual_damage > 0.0 and dot_bonus > 0.0:
+        R24EarnedGear.commit_dot_artifact(attacker,root_id)
     if actual_damage > 0.0 and not talisman_ward.is_empty():
         R24EarnedGear.commit_talisman_ward(target,talisman_ward)
         _event("r24_talisman_used",{"actor_id":str(target["id"]),"item_id":str(talisman_ward["item_id"]),"variant":str(talisman_ward["variant"])})
@@ -1572,7 +1584,7 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
         V63DivineSkillCombatSystem.prevent_lethal(self, target)):
         target["hp"] = 1.0
     attacker["hp"] = float(settlement["attacker_hp_after"])
-    if actual_damage > 0.0:
+    if actual_damage > 0.0 and not special_packet:
         var restore := R24EarnedGear.talisman_recovery_amount(target)
         var recovery_phu := R24EarnedGear.ready_talisman(target,"design.phu.03",now) if restore > 0.0 else {}
         if not recovery_phu.is_empty() and R24EarnedGear.commit_talisman(target,recovery_phu,now):
@@ -1632,7 +1644,7 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
         var owned_mark: Dictionary = target_marks.get(str(attacker.get("id","")),{})
         if str(owned_mark.get("school","")) == "blade":
             V63HumanSkillCombatSystem._consume_mark(self,attacker,target,resolved_skill_id)
-    if bool(target.get("v63_combat_enabled", false)):
+    if not special_packet and bool(target.get("v63_combat_enabled", false)):
         V63DivineSkillCombatSystem.reflect_committed(self, target, attacker, actual_damage, kind)
     if sword_absorbed_damage > 0.0:
         V63SwordSkillCombatSystem.reflect_absorbed(self,target,attacker,sword_absorbed_damage,damage_element)
@@ -1647,6 +1659,12 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
         _event("downed",downed_row)
         if str(target["side"]) == "disciple" and not bool(target.get("is_v63_summon",false)):
             downed_disciples += 1
+    if owned_root and actual_damage > 0.0 and float(attacker["hp"]) > 0.0 and float(target["hp"]) > 0.0:
+        var packet := R24EarnedGear.ready_special_packet(attacker,resolved_skill_id,damage_element,crit,now,root_id)
+        if not packet.is_empty():
+            R24EarnedGear.commit_special_packet(attacker,packet,now,root_id)
+            var bonus_damage := _deal_direct(attacker,target,float(packet["ratio"]),"r24_special_packet",false,str(packet["element"]),false)
+            _event("r24_special_packet",{"actor_id":str(attacker["id"]),"target_id":str(target["id"]),"cast_id":root_id,"group":str(packet["source"]["group"]),"damage":bonus_damage})
     # Only one nonrecursive bonus hit from a true ordinary basic attack.
     # It cannot lifesteal, crit by default, or proc any further followup.
     if (kind == "basic" and float(target["hp"]) > 0.0 and

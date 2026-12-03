@@ -284,11 +284,19 @@ static func talisman_catalogue() -> Dictionary:
 static func talisman_valid(item: Dictionary) -> bool:
     var row: Dictionary = talisman_catalogue().get(str(item.get("variant","")),{})
     var charges := int(item.get("charges",-1))
+    var mode := str(row.get("mode",""))
     return not row.is_empty() and not str(item.get("craft_job","")).is_empty() \
         and not str(item.get("id","")).is_empty() and charges <= int(row.get("charges",0)) \
-        and charges >= (0 if str(row.get("mode","")) == "charged" else 1) \
+        and charges >= (0 if mode in ["charged","sustained"] else 1) \
         and int(item.get("slot",-2)) in [-1,0,1,2] \
         and (str(item.get("owner_id","")).is_empty() == (int(item.get("slot",-2)) == -1))
+
+
+static func talisman_occupies_slot(item: Dictionary) -> bool:
+    if not talisman_valid(item):
+        return false
+    var row: Dictionary = talisman_catalogue()[str(item["variant"])]
+    return str(row["mode"]) == "sustained" or int(item.get("charges",0)) > 0
 
 static func _talisman_owner_slot(data: Dictionary, owner: String, group: String, exclude: String) -> int:
     var occupied: Array = []
@@ -296,7 +304,7 @@ static func _talisman_owner_slot(data: Dictionary, owner: String, group: String,
         if str(id) == exclude:
             continue
         var item: Dictionary = data["talismans"][id]
-        if str(item.get("owner_id","")) != owner or int(item.get("charges",0)) <= 0:
+        if str(item.get("owner_id","")) != owner or not talisman_occupies_slot(item):
             continue
         if str(talisman_catalogue().get(str(item.get("variant","")),{}).get("group","")) == group:
             return -1
@@ -362,7 +370,7 @@ static func start_talisman_order(state: SimulationState, worker_id: StringName, 
             minutes = maxi(1,ceili(float(row["minutes"])/speed))
             xp = workforce.expected_profession_xp_gain(state,worker,WorkforceSystem.PROF_TALISMAN)
         "talisman_attune":
-            if not talisman_valid(item) or int(item.get("charges",0)) <= 0 or str(item["variant"]) != variant_id or item_reserved(state,item_id):
+            if not talisman_occupies_slot(item) or str(item["variant"]) != variant_id or item_reserved(state,item_id):
                 return {"ok":false,"reason":"talisman_item_unavailable"}
             var previous := StringName(str(item.get("owner_id","")))
             if previous == worker_id:
@@ -424,7 +432,7 @@ static func complete_talisman_order(state: SimulationState, data: Dictionary, jo
             var xp_key := str(WorkforceSystem.PROF_TALISMAN)
             worker.profession_xp[xp_key] = WorkforceSystem.new().profession_xp(worker,WorkforceSystem.PROF_TALISMAN)+maxf(0.0,float(job.get("profession_xp_gain",0.0)))
         "talisman_attune":
-            if not talisman_valid(item) or int(item.get("charges",0)) <= 0 or str(item["variant"]) != id or int(job["target"]) not in [0,1,2] or int(worker.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]):
+            if not talisman_occupies_slot(item) or str(item["variant"]) != id or int(job["target"]) not in [0,1,2] or int(worker.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]):
                 return false
             var previous := StringName(str(item.get("owner_id","")))
             if previous != &"" and state.disciples.has(previous):
@@ -434,11 +442,11 @@ static func complete_talisman_order(state: SimulationState, data: Dictionary, jo
             for other_id in items:
                 var other: Dictionary = items[other_id]
                 if str(other_id) != item_id and str(other.get("owner_id","")) == owner and (int(other.get("slot",-1)) == int(job["target"]) or str(talisman_catalogue().get(str(other.get("variant","")),{}).get("group","")) == str(row["group"])):
-                    if int(other.get("charges",0)) > 0:
+                    if talisman_occupies_slot(other):
                         return false
             for other_id in items:
                 var other: Dictionary = items[other_id]
-                if str(other_id) != item_id and str(other.get("owner_id","")) == owner and int(other.get("charges",0)) == 0 and (int(other.get("slot",-1)) == int(job["target"]) or str(talisman_catalogue().get(str(other.get("variant","")),{}).get("group","")) == str(row["group"])):
+                if str(other_id) != item_id and str(other.get("owner_id","")) == owner and not talisman_occupies_slot(other) and (int(other.get("slot",-1)) == int(job["target"]) or str(talisman_catalogue().get(str(other.get("variant","")),{}).get("group","")) == str(row["group"])):
                     other["owner_id"] = ""
                     other["slot"] = -1
                     items[other_id] = other
@@ -464,7 +472,7 @@ static func equipped_talismans(state: SimulationState, disciple: DiscipleState) 
     for slot in [0,1,2]:
         for id in items:
             var item: Dictionary = items[id]
-            if not talisman_valid(item) or int(item.get("charges",0)) <= 0 or str(item["id"]) != str(id) or str(item["owner_id"]) != str(disciple.id) or int(item["slot"]) != slot or item_reserved(state,str(id)):
+            if not talisman_occupies_slot(item) or str(item["id"]) != str(id) or str(item["owner_id"]) != str(disciple.id) or int(item["slot"]) != slot or item_reserved(state,str(id)):
                 continue
             var row: Dictionary = talisman_catalogue()[str(item["variant"])]
             if groups.has(row["group"]) or int(disciple.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]):
@@ -473,6 +481,121 @@ static func equipped_talismans(state: SimulationState, disciple: DiscipleState) 
             result.append({"source_id":"r24/talisman/"+str(id),"channel":"talisman","group":row["group"],"item_id":str(id),"variant":item["variant"],"slot":slot,"charges":int(item["charges"])})
             break
     return result
+
+
+# Sustained talismans buy exactly one base BOM for seven eligible simulation
+# days. The existing item holds prepaid minutes and the last admitted tick.
+# Idle/sect time does not debit credit. No second scheduler or free upkeep.
+static func refresh_sustained_talismans(state: SimulationState, battle: MapBattleV2) -> bool:
+    if state == null or battle == null or not battle.active:
+        return false
+    var site := BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_R24_FORGE) if enabled(state) else null
+    var items: Dictionary = site.production_state.get("talismans",{}) if site != null else {}
+    var changed := false
+    for actor in battle.actors.values():
+        if str(actor.get("side","")) != "disciple" or bool(actor.get("is_v63_summon",false)):
+            continue
+        var active_groups: Array = []
+        if site != null and float(actor.get("hp",0.0)) > 0.0:
+            var owner := StringName(str(actor.get("id","")))
+            var disciple: DiscipleState = state.disciples.get(owner)
+            if disciple != null and disciple.active_pve_encounter_id == battle.encounter_id:
+                for entry in actor.get("r24_context_effects",[]):
+                    if not entry is Dictionary or str(entry.get("channel","")) != "talisman":
+                        continue
+                    var group := str(entry.get("group",""))
+                    if group not in ["design.phu.06","design.phu.12"] or active_groups.has(group):
+                        continue
+                    var id := str(entry.get("item_id",""))
+                    var item: Dictionary = items.get(id,{})
+                    if not talisman_occupies_slot(item) or str(item.get("owner_id","")) != str(owner) or str(item.get("variant","")) != str(entry.get("variant","")) or item_reserved(state,id):
+                        continue
+                    var row: Dictionary = talisman_catalogue()[str(item["variant"])]
+                    if str(row["group"]) != group or int(disciple.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]):
+                        continue
+                    # A previously committed tick remains active at zero remaining
+                    # credit until the next distinct simulation minute.
+                    if int(item.get("upkeep_tick",-1)) == state.tick:
+                        active_groups.append(group)
+                        continue
+                    var credit := clampi(int(item.get("upkeep_minutes",0)),0,7*EconomySystem.V2_DAY_TICKS)
+                    if credit == 0:
+                        if not WarehouseSystem.new().consume_requirements(state,row["inputs"]):
+                            continue
+                        credit = 7*EconomySystem.V2_DAY_TICKS
+                    item["upkeep_minutes"] = credit-1
+                    item["upkeep_tick"] = state.tick
+                    items[id] = item
+                    changed = true
+                    active_groups.append(group)
+        actor["r24_sustained_groups"] = active_groups
+    if changed:
+        site.production_state["talismans"] = items
+        state.building_event_count += 1
+    return changed
+
+static func sustained_talisman_factor(actor: Dictionary, group: String, target: Dictionary = {}) -> float:
+    if str(actor.get("side","")) != "disciple" or bool(actor.get("is_v63_summon",false)) or not actor.get("r24_sustained_groups",[]).has(group):
+        return 1.0
+    if group == "design.phu.06":
+        return 1.06
+    if group == "design.phu.12" and str(target.get("side","")) == "monster" and str(target.get("tier","")) in ["elite","boss"]:
+        return 1.06
+    return 1.0
+
+# One extra packet per eligible root. Stable Chân Văn priority, then the
+# existing artifact slot selector; no new skill action and no proc recursion.
+static func ready_special_packet(actor: Dictionary, skill_id: String, element: String, critical: bool, now: float, root_id: String) -> Dictionary:
+    if root_id.is_empty() or str(actor.get("r24_special_packet_root","")) == root_id or str(actor.get("side","")) != "disciple" or bool(actor.get("is_v63_summon",false)) or not actor.get("v63_skill_loadout",[]).has(skill_id):
+        return {}
+    if skill_id.begins_with("tmb.skill.sword."):
+        var sword := ready_chanvan(actor,"design.chanvan.01",now)
+        if not sword.is_empty():
+            return {"source":sword,"ratio":0.12,"element":""}
+    if element == "lightning" and critical:
+        var lightning := ready_chanvan(actor,"design.chanvan.06",now)
+        if not lightning.is_empty():
+            return {"source":lightning,"ratio":0.10,"element":"lightning"}
+    if skill_id.begins_with("tmb.skill.sword."):
+        var artifact := ready_artifact(actor,["design.phapbao.01"],now,root_id)
+        if not artifact.is_empty():
+            return {"source":artifact,"ratio":0.16*float(artifact["magnitude"]),"element":""}
+    return {}
+
+static func commit_special_packet(actor: Dictionary, packet: Dictionary, now: float, root_id: String) -> void:
+    var source: Dictionary = packet.get("source",{})
+    if source.is_empty():
+        return
+    actor["r24_special_packet_root"] = root_id
+    if str(source.get("channel","")) == "artifact":
+        commit_artifact(actor,source,now,root_id)
+    else:
+        commit_chanvan(actor,source,now)
+
+# Owned poison tick is called with the live owner, never the attack snapshot proxy.
+static func arm_dot_artifact(actor: Dictionary, target: Dictionary, now: float) -> void:
+    if str(actor.get("side","")) != "disciple" or str(target.get("side","")) != "monster" or bool(actor.get("is_v63_summon",false)) or float(actor.get("hp",0.0)) <= 0.0 or float(target.get("hp",0.0)) <= 0.0:
+        return
+    var artifact := ready_artifact(actor,["design.phapbao.10"],now)
+    if artifact.is_empty():
+        return
+    actor["r24_dot_artifact"] = {"target":str(target["id"]),"until":now+5.0,"bonus":0.10*float(artifact["magnitude"]),"root":""}
+    commit_artifact(actor,artifact,now)
+
+static func dot_artifact_bonus(actor: Dictionary, target: Dictionary, now: float, root_id: String) -> float:
+    var row: Dictionary = actor.get("r24_dot_artifact",{})
+    if row.is_empty() or root_id.is_empty() or str(row.get("target","")) != str(target.get("id","")):
+        return 0.0
+    var used_root := str(row.get("root",""))
+    if (used_root.is_empty() and now < float(row.get("until",-1.0))) or used_root == root_id:
+        return clampf(float(row.get("bonus",0.0)),0.0,0.116)
+    return 0.0
+
+static func commit_dot_artifact(actor: Dictionary, root_id: String) -> void:
+    var row: Dictionary = actor.get("r24_dot_artifact",{})
+    if not row.is_empty() and str(row.get("root","")).is_empty() and not root_id.is_empty():
+        row["root"] = root_id
+        actor["r24_dot_artifact"] = row
 
 # Hộ Thân: only real incoming direct HP loss at <=40% HP; one use.
 static func ready_talisman_ward(actor: Dictionary, damage: float) -> Dictionary:

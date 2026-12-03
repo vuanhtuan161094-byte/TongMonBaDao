@@ -86,7 +86,7 @@ func _run() -> void:
         push_error("R24 owned debuff expiry/owner mismatch")
         quit(1)
         return
-    if R24EarnedGear.chanvan_catalogue().size() != 224:
+    if R24EarnedGear.chanvan_catalogue().size() != 277:
         push_error("R24 supported Chan Van variant coverage mismatch")
         quit(1)
         return
@@ -122,7 +122,7 @@ func _run() -> void:
         push_error("R24 paid profession effect scope mismatch")
         quit(1)
         return
-    if R24EarnedGear.artifact_catalogue().size() != 196:
+    if R24EarnedGear.artifact_catalogue().size() != 249:
         push_error("R24 artifact catalogue count mismatch")
         quit(1)
         return
@@ -132,7 +132,7 @@ func _run() -> void:
         quit(1)
         return
 
-    if R24EarnedGear.talisman_catalogue().size() != 171:
+    if R24EarnedGear.talisman_catalogue().size() != 222:
         push_error("R24 live talisman catalogue must contain only implemented families")
         quit(1)
         return
@@ -174,6 +174,39 @@ func _run() -> void:
         return
     if not is_equal_approx(R24EarnedGear.talisman_recovery_amount({"hp":35.0,"max_hp":100.0}),8.0) or not is_zero_approx(R24EarnedGear.talisman_recovery_amount({"hp":36.0,"max_hp":100.0})) or not is_zero_approx(R24EarnedGear.talisman_recovery_amount({"hp":0.0,"max_hp":100.0})):
         push_error("R24 recovery threshold or dead gate mismatch")
+        quit(1)
+        return
+
+    var sustained_item := {"id":"test-sustained","variant":"design.phu.06.r03","craft_job":"test-only","charges":0,"owner_id":"test","slot":0}
+    if not R24EarnedGear.talisman_valid(sustained_item) or not R24EarnedGear.talisman_occupies_slot(sustained_item):
+        push_error("R24 sustained zero-charge slot contract")
+        quit(1)
+        return
+    var sustained_actor := {"side":"disciple","r24_sustained_groups":["design.phu.06","design.phu.12"]}
+    if not is_equal_approx(R24EarnedGear.sustained_talisman_factor(sustained_actor,"design.phu.06"),1.06) or not is_equal_approx(R24EarnedGear.sustained_talisman_factor(sustained_actor,"design.phu.12",{"side":"monster","tier":"elite"}),1.06) or not is_equal_approx(R24EarnedGear.sustained_talisman_factor(sustained_actor,"design.phu.12",{"side":"monster","tier":"normal"}),1.0):
+        push_error("R24 sustained effect scope")
+        quit(1)
+        return
+    var sword_id := "tmb.skill.sword.ngu_kiem.active_01.human"
+    var sword_actor := {"side":"disciple","v63_skill_loadout":[sword_id],"r24_context_effects":[{"channel":"chanvan","source_id":"cv-test","group":"design.chanvan.01","icd":15.0}]}
+    var packet := R24EarnedGear.ready_special_packet(sword_actor,sword_id,"metal",false,0.0,"root-a")
+    if packet.is_empty() or not is_equal_approx(float(packet["ratio"]),0.12):
+        push_error("R24 sword packet eligibility")
+        quit(1)
+        return
+    R24EarnedGear.commit_special_packet(sword_actor,packet,0.0,"root-a")
+    if not R24EarnedGear.ready_special_packet(sword_actor,sword_id,"metal",false,15.0,"root-a").is_empty() or not R24EarnedGear.ready_special_packet(sword_actor,sword_id,"metal",false,14.99,"root-b").is_empty() or R24EarnedGear.ready_special_packet(sword_actor,sword_id,"metal",false,15.0,"root-b").is_empty():
+        push_error("R24 special packet root/ICD mismatch")
+        quit(1)
+        return
+    var dot_actor := {"r24_dot_artifact":{"target":"enemy","until":5.0,"bonus":0.10,"root":""}}
+    if not is_equal_approx(R24EarnedGear.dot_artifact_bonus(dot_actor,{"id":"enemy"},4.99,"root-x"),0.1) or not is_zero_approx(R24EarnedGear.dot_artifact_bonus(dot_actor,{"id":"other"},1.0,"root-x")):
+        push_error("R24 DoT target scope")
+        quit(1)
+        return
+    R24EarnedGear.commit_dot_artifact(dot_actor,"root-x")
+    if not is_zero_approx(R24EarnedGear.dot_artifact_bonus(dot_actor,{"id":"enemy"},2.0,"root-y")):
+        push_error("R24 DoT bonus reused on another root")
         quit(1)
         return
     var row := R24EarnedGear.definition("design.gear.r01.weapon")

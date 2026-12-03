@@ -398,6 +398,7 @@ func advance(viewed_map: bool = false) -> Dictionary:
         return _advance_multicamp(viewed_map)
     if owner_state.sect.v2_pve_settlement_receipts.has(battle.encounter_id):
         return {"ok":false,"reason":"encounter_already_settled"}
+    R24EarnedGear.refresh_sustained_talismans(owner_state,battle)
     var result := battle.step(viewed_map)
     if not bool(result.get("ok",false)):
         return result
@@ -416,6 +417,7 @@ func _advance_multicamp(viewed_map: bool) -> Dictionary:
     var did_step := false
     var pills_used := 0
     if battle.active:
+        R24EarnedGear.refresh_sustained_talismans(owner_state,battle)
         var stepped := battle.step(viewed_map)
         if not bool(stepped.get("ok",false)):
             return stepped
@@ -463,6 +465,7 @@ func _advance_open_world(viewed_map: bool) -> Dictionary:
         pre_lod = PveDistributedWorldV1.synchronize(self)
         if not bool(pre_lod.get("ok",false)):
             return pre_lod
+    var upkeep_changed := R24EarnedGear.refresh_sustained_talismans(owner_state,battle)
     var stepped := battle.step(viewed_map)
     if not bool(stepped.get("ok",false)):
         return stepped
@@ -510,7 +513,7 @@ func _advance_open_world(viewed_map: bool) -> Dictionary:
     # transition, or terminal result. Regular movement/damage frames are
     # included by the next explicit/15-second save without rebuilding a full
     # 192x192 world snapshot every 0.25 seconds.
-    var durable_barrier := recorded_kills > 0 or respawned > 0 or zone_changed or not battle.active or int(pill_use.get("used",0)) > 0 or R24EarnedGear.pending_talisman_uses(owner_state,battle)
+    var durable_barrier := upkeep_changed or recorded_kills > 0 or respawned > 0 or zone_changed or not battle.active or int(pill_use.get("used",0)) > 0 or R24EarnedGear.pending_talisman_uses(owner_state,battle)
     if durable_barrier:
         var stored := _persist_live_state()
         if not bool(stored.get("ok",false)):

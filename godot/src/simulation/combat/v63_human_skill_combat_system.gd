@@ -2122,6 +2122,8 @@ static func process_status_effects(battle: MapBattleV2) -> void:
                     var hp_before := float(target.get("hp", 0.0))
                     var damage := battle._deal_direct(proxy,target,float(stack.get("ratio",0.0))*factor,"v63_poison",false,str(stack.get("element","nether")),false)
                     _attribute_poison_tick(battle,target,owner,stack,event_start,kill_start)
+                    if damage > 0.0 and owner.get("v63_skill_loadout",[]).has(str(stack.get("source_skill_id",""))):
+                        R24EarnedGear.arm_dot_artifact(owner,target,battle.now)
                     battle._event("status_tick",{"caster":str(owner.id),"target":str(target.id),"status":"poison","damage":damage,
                         "source_skill_id":str(stack.get("source_skill_id","")),"source_skill_generation_id":str(stack.get("source_skill_generation_id", "")),
                         "owner_id":str(owner.id),"stack_ordinal":int(stack.get("stack_ordinal", ordinal+1)),"diminishing_factor":factor,
