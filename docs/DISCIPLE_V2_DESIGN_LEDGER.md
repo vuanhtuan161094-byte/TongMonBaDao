@@ -732,3 +732,40 @@ Implementation note: current DV2-03 action-based training/work bridge does **not
 ## D13 — Current cultivation reward authority (2026-12-03)
 
 Owner decision D13 234C in [canonical PvE design log](design/TMB_MONSTER_BOSS_V2_DESIGN_LOG.md) supersedes the earlier blanket prohibition on direct kill Tu Vi: eligible actual monster defeat may grant a separately authored direct fixed Tu Vi award AND separately authored Tinh Nguyen cargo whose fixed reward is granted only when legitimately absorbed. These are two independently budgeted sources, not two credits of the same reward. Exact direct/essence share, value, contribution allocation and rank-gap adjustment remain OPEN; no automatic adoption of old pilot coefficients. Natural Tu Vi remains 1,000 per simulation minute baseline with Chuyen Tu x2; ordinary work/combat does not duplicate the natural source. Fixed injections retain exact authored value unless explicitly scalable. D13 236C preserves no generic Body EXP for every kill. D03 34A requires explicit Sect Master action for each major Tu Vi breakthrough; the old auto-breakthrough option is historical, minor-floor automatic advancement unchanged. D13/M09 temporary loot bag and physical handoff/delivery supersede older immediate Warehouse deposit/no-bag descriptions where conflicting. All gear/physical loot remains Sect property. Preserve current Injury and expedition stamina authority. No runtime, Save or release change authorized by this design update.
+
+## D14 — OPPORTUNITIES & WORLD EVENTS — OWNER LOCKED 2026-12-03
+
+TOTAL GAMEPLAY DEPTH DESIGN / G05–G07 / PR72 / ONE GAME / WEB ONLY. Design only.
+
+| ID | Owner decision |
+|---|---|
+| 246C | Phát sinh từ hoạt động thực tế, khám phá, nhân vật, môi trường và sự kiện thế giới. |
+| 247C | Sử dụng công thức Luck Score hiện hành tại các sự kiện và kiểm tra hợp lệ. |
+| 248C | Theo loại sự kiện, điều kiện, cooldown và mức độ hiếm riêng. |
+| 249C | Có sự kiện cá nhân, đội, khu vực và toàn Tông Môn. |
+| 250C | AI xử lý việc thông thường; sự kiện quan trọng hoặc có hậu quả lớn yêu cầu Tông chủ quyết định. |
+| 251C | Có lợi ích, rủi ro và nhiều kết quả dựa trên lựa chọn, điều kiện, năng lực và Cơ Duyên. |
+| 252C | Có cơ duyên lâu dài và cơ hội giới hạn thời gian, được thông báo rõ. |
+| 253C | Có tài nguyên, truyền thừa, nhân vật, đặc chất, Mệnh Cách hoặc cơ hội mới theo nội dung hợp lệ. |
+| 254C | Có sự kiện đặc trưng cho nghề, chuyên môn và hoạt động đang thực hiện. |
+| 255C | Theo điều kiện huyết mạch, thể chất, linh căn, cơ duyên và quy tắc hệ thống tương ứng. |
+| 256C | Giữ Destiny V2: thành tựu, điều kiện riêng, Mệnh Nguyên và các sự kiện hợp lệ. |
+| 257C | Giữ Trait V2: hình thành hoặc khắc phục qua hoạt động, đào tạo và biến cố có ý nghĩa. |
+| 258C | Kết hợp chiến đấu, khám phá, thu thập, truyền thừa và thử thách chuyên môn. |
+| 259C | Có bí cảnh thường trực, theo chu kỳ và cơ duyên độc nhất. |
+| 260C | Có NPC, thương nhân, tông môn và thế lực với trạng thái, lịch trình và sự kiện phù hợp quy mô game. |
+| 261C | Có giao hảo, thương mại, hợp tác, cạnh tranh và xung đột theo điều kiện. |
+| 262C | Biến cố có cảnh báo, đối sách, thiệt hại phù hợp và khả năng khắc phục. |
+| 263C | Tác động có chọn lọc lên tài nguyên, quái, hành trình và sự kiện theo luật riêng. |
+| 264C | Lưu sự kiện quan trọng, lựa chọn, kết quả và định danh chống nhận thưởng trùng. |
+| 265C | Có bản đồ sự kiện, nhật ký, mức ưu tiên và cửa sổ lựa chọn cho sự kiện quan trọng. |
+
+Cross-system reconciliation:
+- Preserve canonical Luck Score = RNG(0..9999) + Cơ Duyên - Difficulty, explicit meaningful checks and subsystem-owned outcome thresholds. Not a universal modifier to every drop, recruitment, quality or breakthrough check. Maintain existing Mị Lực social-channel ownership and all authored trait/destiny check modifiers; no double application or per-frame RNG. Exact eligibility, thresholds, event rates, cooldowns, outcome weights and budget remain OPEN.
+- Preserve Trait V2, Destiny V2, Mệnh Cục, congenital/latent identity and reveal contracts, root/mutation/bloodline/physique acquisition gates and history-based retroactive effects. No reroll of birth identity or automatic unconditional permanent rewards. D03 manual allocation of permanent foundation improvement materials and explicit major Tu Vi breakthrough remain nondelegable; ordinary event autonomy does not override these restrictions.
+- Existing Destiny V2 Mệnh Nguyên authority remains: eligible designated secret realm first clear 2; tagged major world boss first clear 1; first successful unique major_calamity resolution 1; explicitly authorized highest-tier luck event may award 1; eligible repeat destiny-grade clears contribute 5% to existing Sect resonance, at 100% award 1 and reset. Preserve other separately authored destiny events, prerequisites, costs and exclusions; not every event, boss or secret realm qualifies. Never duplicate Mệnh Nguyên or first-clear rewards using resource duplication. No new Mệnh Nguyên authority or rates.
+- Event definition, occurrence, assignment, choice, resolution, expiry and settlement are distinct. Stable occurrence/event IDs, participants, location, RNG ownership, significant-history receipts, pending decisions and expiry are persistent requirements; no rewards from viewing, rerolling, changing maps or reloading. D01 one main job, elapsed time, travel, and D02 safety and interruption rules apply to participation. Important decisions must await owner authorization within explicit event policy; exact expiry/default rules remain OPEN and must not silently approve harmful choices.
+- Preserve M01–M13 ecology, D13 independent Boss lifecycle, secret realm eligibility, Combat V2, expedition limits, Injury and one authoritative reward receipt. Event material awards remain subject to physical delivery, protected stock, valid ResourceRegistry IDs, D09 currency conservation and D10/D11/D12 knowledge/production gates. No automatic unlock of candidate effects or recipes. D13 234C independent direct Tu Vi and Tinh Nguyen absorption budgets remain; no duplicate natural XP or generic Body EXP per kill.
+- NPC/faction state and trade/diplomacy are bounded abstractions in the same world/Save, not a second game or economy. Selective weather/season effects require real resource, route, ecology or event consumers; no global unsupported multiplier. Major calamities need understandable warnings, meaningful counterplay and recovery. No new war mechanics, blanket forced death, numerical losses, mandatory invasions, offline event payout or unrestricted destructive outcome approved. Detailed faction catalogue, relationship model, event templates and consequences remain OPEN.
+- No gameplay, Save, asset, runtime activation or numeric balance changes authorized. D15 TOTAL GAME PROGRESSION next: preserve shared 30x10 realm ladder, existing progression tables, manual major Tu Vi gate, independent body track, and D01–D14. Distinguish design approval from complete content/implementation.
+
