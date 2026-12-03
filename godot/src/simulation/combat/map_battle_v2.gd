@@ -148,6 +148,7 @@ func setup(id: String, party: Array, monsters: Array, keep_encounter_open: bool 
             "skill_ready":{},
             "skill_cast_sequence":0,
             "context_sources":row.get("context_sources",[]).duplicate(true),
+            "r24_context_effects":row.get("r24_context_effects",[]).duplicate(true),
             "next_basic":0.0,"next_skill":0.0,"guard_until":-1.0,
             "learned_guard_until":-1.0,"learned_guard_factor":1.0,"status_effects":{},
             "linked_disciple":row.get("disciple",null),
@@ -1046,6 +1047,7 @@ func add_world_disciple(row: Dictionary) -> Dictionary:
         "skill_factors":row.get("skill_factors",{}).duplicate(true),
         "skill_ready":{},
         "context_sources":row.get("context_sources",[]).duplicate(true),
+            "r24_context_effects":row.get("r24_context_effects",[]).duplicate(true),
         "next_basic":now,"next_skill":now,
         "guard_until":-1.0,"learned_guard_until":-1.0,
         "learned_guard_factor":1.0,"status_effects":{},
@@ -1419,13 +1421,25 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
         ratio *= float(weaken.get("factor",1.0))
     if bool(attacker.get("v63_spiritual_root_enabled",false)):
         ratio *= 1.0 + clampf(float(attacker.get("v63_root_global_all_damage_bonus",0.0)),0.0,0.2)
-    var crit := false
-    if can_crit and kind != "basic_followup":
-        crit = rng.chance(CombatStatsV2.effective_crit_chance(a_stats,t_stats))
     var matchup_factor := 1.0
     if bool(attacker.get("v63_spiritual_root_enabled",false)):
         matchup_factor = V63SpiritualRootEvaluator.elemental_matchup_factor(
             damage_element,str(target.get("primary_element","neutral")))
+    var outgoing := R24EarnedGear.direct_modifiers(attacker.get("r24_context_effects",[]),attacker,target,kind,damage_element,false,false,now)
+    a_stats = a_stats.duplicate(true)
+    a_stats["crit_chance"] = clampf(float(a_stats.get("crit_chance",0.05))+float(outgoing["crit_chance"]),0.0,1.0)
+    var crit := false
+    if can_crit and kind != "basic_followup":
+        crit = rng.chance(CombatStatsV2.effective_crit_chance(a_stats,t_stats))
+    outgoing = R24EarnedGear.direct_modifiers(attacker.get("r24_context_effects",[]),attacker,target,kind,damage_element,false,crit,now)
+    ratio *= maxf(0.0,1.0+float(outgoing["ratio_bonus"]))
+    a_stats["crit_damage"] = maxf(1.0,float(a_stats.get("crit_damage",1.5))+float(outgoing["crit_damage"]))
+    var premitigation := float(a_stats.get("attack",0.0))*ratio*(float(a_stats["crit_damage"]) if crit else 1.0)
+    var incoming := R24EarnedGear.direct_modifiers(target.get("r24_context_effects",[]),target,attacker,kind,damage_element,true,crit,now,premitigation,matchup_factor)
+    if float(incoming["remaining"]) < 1.0:
+        t_stats = t_stats.duplicate(true)
+        t_stats["damage_reduction"] = 1.0-(1.0-clampf(float(t_stats.get("damage_reduction",0.0)),0.0,1.0))*float(incoming["remaining"])
+        unguarded_t_stats["damage_reduction"] = 1.0-(1.0-clampf(float(unguarded_t_stats.get("damage_reduction",0.0)),0.0,1.0))*float(incoming["remaining"])
     var hit := CombatStatsV2.resolve_direct_hit(
         a_stats,t_stats,target["resistances"],ratio,crit,damage_element,matchup_factor,can_crit
     )

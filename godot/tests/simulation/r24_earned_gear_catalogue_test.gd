@@ -28,6 +28,15 @@ func _run() -> void:
         push_error("R24 deterministic general affix grade capacity mismatch")
         quit(1)
         return
+    var source := [{"channel":"direct_damage","condition":"eligible direct skill critical hit","value":0.12},{"channel":"damage_reduction","condition":"direct hit","value":0.1}]
+    var actor := {"hp":100.0,"max_hp":100.0}
+    var normal := R24EarnedGear.direct_modifiers(source,actor,actor,"basic","",false,true,0.0)
+    var critical := R24EarnedGear.direct_modifiers(source,actor,actor,"v63_skill","fire",false,true,0.0)
+    var incoming := R24EarnedGear.direct_modifiers(source,actor,actor,"v63_skill","fire",true,true,0.0)
+    if not is_zero_approx(float(normal["ratio_bonus"])) or not is_equal_approx(float(critical["ratio_bonus"]),0.12) or not is_equal_approx(float(incoming["remaining"]),0.9):
+        push_error("R24 direct context predicate mismatch")
+        quit(1)
+        return
     var row := R24EarnedGear.definition("design.gear.r01.weapon")
     var base := R24EarnedGear.flat_stats(row,1)
     var improved := R24EarnedGear.flat_stats(row,12,10)

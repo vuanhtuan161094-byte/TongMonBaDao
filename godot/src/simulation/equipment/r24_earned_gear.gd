@@ -30,12 +30,31 @@ static func _affix_source(line: Dictionary, magnitude: float, source_id: String)
         mode = "multiplier_add"
     elif mode == "remaining_damage_fraction":
         mode = "remaining_reduction"
-    return {"source_id":source_id,"channel":str(line.get("channel","")),"mode":mode,"value":magnitude}
+    var channel := str(line.get("channel",""))
+    if channel == "elemental_resistance" and CombatStatsV2.ELEMENTS.has(str(line.get("condition",""))):
+        channel += "/"+str(line["condition"])
+    return {"source_id":source_id,"channel":channel,"mode":mode,"value":magnitude}
 
-# Partial activation: only authored general A lines with an unconditional V2
-# channel. Do not grant inert conditional, profession or rare lines.
+# Global sources are only unconditional or element-specific resistance keys.
+static func _global_affix(line: Dictionary) -> bool:
+    var condition := str(line.get("condition",""))
+    return (condition == "always" or (str(line.get("channel","")) == "elemental_resistance" and CombatStatsV2.ELEMENTS.has(condition))) and CombatStatsV2.valid_source(_affix_source(line,float(line.get("min_magnitude",0.0)),"check"))
+
+static func _context_affix(line: Dictionary) -> bool:
+    var channel := str(line.get("channel",""))
+    var condition := str(line.get("condition",""))
+    if channel == "direct_damage":
+        return condition in ["direct skill","target HP<=35%"]
+    if channel == "basic_attack_damage":
+        return condition == "basic"
+    if channel == "crit_damage" or channel == "damage_reduction":
+        return condition == "direct hit"
+    if channel == "skill_effect":
+        return condition in ["metal","wood","water","fire","earth","wind skill"]
+    return false
+
 static func _affix_supported(line: Dictionary) -> bool:
-    return str(line.get("pool","")) == "A" and str(line.get("condition","")) == "always" and CombatStatsV2.valid_source(_affix_source(line,float(line.get("min_magnitude",0.0)),"check"))
+    return str(line.get("pool","")) in ["A","B"] and (_global_affix(line) or _context_affix(line))
 
 static func _affix_grade(grade: int) -> Dictionary:
     var grades: Array = affix_catalogue().get("grades",[])
@@ -45,7 +64,7 @@ static func _affix_grade(grade: int) -> Dictionary:
 
 static func roll_global_affixes(slot: String, grade: int, identity: String) -> Array:
     var profile := _affix_grade(grade)
-    var capacity := mini(2,int(profile.get("normal",0)))
+    var capacity := int(profile.get("normal",0))
     var defs: Dictionary = affix_catalogue().get("lines",{})
     var pool: Array = []
     for id in defs:
@@ -71,6 +90,14 @@ static func roll_global_affixes(slot: String, grade: int, identity: String) -> A
         var line: Dictionary = defs[id]
         var value := rng.randf_range(float(line["min_magnitude"]),float(line["max_magnitude"]))*float(profile["affix_value_factor"])*float(line["sign"])
         result.append({"id":id,"value":value})
+        var general_count := 0
+        for entry in result:
+            if str(defs[entry["id"]]["pool"]) == "A":
+                general_count += 1
+        if general_count >= 2:
+            for candidate in pool.duplicate():
+                if str(defs[candidate]["pool"]) == "A":
+                    pool.erase(candidate)
     return result
 
 static func valid_affixes(item: Dictionary, row: Dictionary, grade: int) -> bool:
@@ -78,9 +105,10 @@ static func valid_affixes(item: Dictionary, row: Dictionary, grade: int) -> bool
     if not raw is Array:
         return false
     var profile := _affix_grade(grade)
-    if raw.size() > mini(2,int(profile.get("normal",0))):
+    if raw.size() > int(profile.get("normal",0)):
         return false
     var seen: Dictionary = {}
+    var general_count := 0
     var defs: Dictionary = affix_catalogue().get("lines",{})
     for entry in raw:
         if not entry is Dictionary or not entry.has("value"):
@@ -93,8 +121,12 @@ static func valid_affixes(item: Dictionary, row: Dictionary, grade: int) -> bool
         var factor := float(profile["affix_value_factor"])*float(line["sign"])
         var low := float(line["min_magnitude"])*factor
         var high := float(line["max_magnitude"])*factor
-        if not CombatStatsV2.valid_source(_affix_source(line,value,id)) or value < minf(low,high)-0.000001 or value > maxf(low,high)+0.000001:
+        if not is_finite(value) or value < minf(low,high)-0.000001 or value > maxf(low,high)+0.000001:
             return false
+        if str(line["pool"]) == "A":
+            general_count += 1
+            if general_count > 2:
+                return false
         seen[id] = true
     return true
 
@@ -105,7 +137,8 @@ static func item_affix_sources(item: Dictionary) -> Array:
     var defs: Dictionary = affix_catalogue().get("lines",{})
     for entry in item.get("r24_affixes",[]):
         var id := str(entry["id"])
-        result.append(_affix_source(defs[id],float(entry["value"]),"r24/affix/"+str(item["id"])+"/"+id))
+        if _global_affix(defs[id]):
+            result.append(_affix_source(defs[id],float(entry["value"]),"r24/affix/"+str(item["id"])+"/"+id))
     return result
 
 static func set_catalogue() -> Dictionary:
@@ -148,7 +181,7 @@ static func definition(id: String) -> Dictionary:
     
 # The equipped item recipe is the canonical lineage, not mutable item metadata.
 # Only unconditional, registered global combat channels are activated in this lot.
-static func set_combat_sources(state: SimulationState, disciple: DiscipleState) -> Array:
+static func equipped_set_effects(state: SimulationState, disciple: DiscipleState) -> Array:
     var groups: Dictionary = {}
     var gear := EquipmentSystem.new()
     for slot in EquipmentSystem.R24_SLOTS:
@@ -180,18 +213,93 @@ static func set_combat_sources(state: SimulationState, disciple: DiscipleState) 
             var effects: Array = rule.get("thresholds",{}).get(str(threshold),[])
             for i in range(effects.size()):
                 var effect: Dictionary = effects[i]
-                if str(effect.get("condition","")) != "always":
-                    continue
-                var channel := str(effect["channel"])
-                var mode := str(effect["unit"])
-                if channel == "crit_damage":
-                    mode = "multiplier_add"
-                elif mode == "remaining_damage_fraction":
-                    mode = "remaining_reduction"
-                var source := {"source_id":"r24/set/%s/%d/%d"%[str(key),threshold,i],"channel":channel,"mode":mode,"value":float(effect["value"])*scale}
-                if CombatStatsV2.valid_source(source):
-                    result.append(source)
+                var scaled := effect.duplicate(true)
+                scaled["source_id"] = "r24/set/%s/%d/%d"%[str(key),threshold,i]
+                scaled["value"] = float(effect["value"])*scale
+                result.append(scaled)
     return result
+
+static func set_combat_sources(state: SimulationState, disciple: DiscipleState) -> Array:
+    var result: Array = []
+    for effect in equipped_set_effects(state,disciple):
+        if str(effect.get("channel","")) == "elemental_resistance" and str(effect.get("condition","")) == "matching element, each of ten keys":
+            for element in CombatStatsV2.ELEMENTS:
+                result.append({"source_id":str(effect["source_id"]),"channel":"elemental_resistance/"+element,"mode":"remaining_reduction","value":float(effect["value"])})
+        elif str(effect.get("condition","")) == "always":
+            var source := _affix_source(effect,float(effect["value"]),str(effect["source_id"]))
+            if CombatStatsV2.valid_source(source):
+                result.append(source)
+    return result
+
+static func equipped_context_effects(state: SimulationState, disciple: DiscipleState) -> Array:
+    var result := equipped_set_effects(state,disciple)
+    var gear := EquipmentSystem.new()
+    var defs: Dictionary = affix_catalogue().get("lines",{})
+    for slot in EquipmentSystem.R24_SLOTS:
+        var item := gear.equipped_item(state,disciple,slot)
+        if not bool(item.get("r24_earned",false)) or not can_equip(disciple,item):
+            continue
+        for entry in item.get("r24_affixes",[]):
+            var line: Dictionary = defs.get(str(entry["id"]),{})
+            if _context_affix(line):
+                result.append({"source_id":"r24/affix/"+str(item["id"])+"/"+str(entry["id"]),"channel":line["channel"],"condition":line["condition"],"value":float(entry["value"])})
+    return result
+
+# No new combat action, no proc RNG: effects are evaluated only at a real
+# direct hit. Conditions that need an unimplemented event remain inert.
+static func direct_modifiers(effects: Array, self_actor: Dictionary, other: Dictionary, kind: String, element: String, incoming: bool, critical: bool, now: float, premitigation: float = 0.0, matchup: float = 1.0) -> Dictionary:
+    var out := {"ratio_bonus":0.0,"crit_chance":0.0,"crit_damage":0.0,"remaining":1.0}
+    var basic := kind == "basic"
+    var skill := kind in ["v63_skill","learned_skill"]
+    var direct := basic or skill or kind in ["area_burst","area_slam"]
+    if not direct:
+        return out
+    var self_low := float(self_actor.get("hp",0.0)) <= 0.35*float(self_actor.get("max_hp",1.0))
+    var other_low := float(other.get("hp",0.0)) <= 0.35*float(other.get("max_hp",1.0))
+    var elite := str(other.get("tier","")) in ["elite","boss"]
+    var elemental := CombatStatsV2.ELEMENTS.has(element) and skill
+    for effect in effects:
+        if not effect is Dictionary:
+            continue
+        var channel := str(effect.get("channel",""))
+        var condition := str(effect.get("condition",""))
+        var applies := false
+        match condition:
+            "always": applies = channel in ["direct_damage","basic_attack_damage"]
+            "basic","basic hit": applies = basic
+            "direct hit": applies = true
+            "direct skill": applies = skill
+            "eligible direct skill critical hit": applies = skill and critical
+            "self HP <= 35%": applies = self_low
+            "target HP<=35%","target HP <=35%": applies = other_low
+            "elite or boss": applies = elite
+            "direct skill vs elite or boss": applies = skill and elite
+            "target DEF >= attacker ATK or shield active":
+                applies = float(other.get("stats",{}).get("defense",0.0)) >= float(self_actor.get("stats",{}).get("attack",0.0)) or (float(other.get("v63_capacity_shield_remaining",0.0)) > 0.0 and now < float(other.get("v63_capacity_shield_until",-1.0)))
+            "direct premitigation packet >= 20% target max_hp": applies = premitigation >= 0.2*float(self_actor.get("max_hp",1.0))
+            "five-element skill": applies = skill and element in ["metal","wood","water","fire","earth"]
+            "water/ice": applies = skill and element in ["water","ice"]
+            "lightning skill","direct lightning skill": applies = skill and element == "lightning"
+            "wind skill": applies = skill and element == "wind"
+            "metal","wood","water","fire","earth": applies = skill and element == condition
+            "elemental skill": applies = elemental
+            "elemental skill with actual unfavorable matchup": applies = elemental and matchup < 1.0
+        if not applies:
+            continue
+        var value := float(effect.get("value",0.0))
+        if not is_finite(value):
+            continue
+        if incoming:
+            if channel == "damage_reduction":
+                out["remaining"] *= 1.0-clampf(value,0.0,0.99)
+        else:
+            if channel in ["direct_damage","all_damage"] or (channel == "basic_attack_damage" and basic) or (channel == "skill_effect" and skill):
+                out["ratio_bonus"] += value
+            elif channel == "crit_chance":
+                out["crit_chance"] += value
+            elif channel == "crit_damage":
+                out["crit_damage"] += value
+    return out
 
 static func enabled(state: SimulationState) -> bool:
     return state != null and state.sect.equipment_enabled and state.p3_7_buildings_enabled \

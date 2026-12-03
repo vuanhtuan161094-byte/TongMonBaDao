@@ -72,6 +72,7 @@ static func build(
                     sources.append({"source_id":"r24/equipped/"+item_id,"channel":channel,"mode":"flat","value":amount})
             sources.append_array(R24EarnedGear.item_affix_sources(item))
         sources.append_array(R24EarnedGear.set_combat_sources(state,disciple))
+    var r24_context: Array = R24EarnedGear.equipped_context_effects(state,disciple) if state.sect.equipment_enabled else []
     var calculated := CombatStatsV2.derive(
         realm,floor_index,body_realm,body_floor,disciple.potential,sources,
         disciple.foundation_model_version >= FoundationSystem.MODEL_D7
@@ -125,7 +126,7 @@ static func build(
         "v63_root_values":root_values,
         "v63_root_global_all_damage_bonus":root_all_damage_bonus,
         "v63_root_summary":root_summary,
-        "equipped_item_ids":item_ids,
+        "equipped_item_ids":item_ids,"r24_context_effects":r24_context,
         "basic_range":basic_range,"basic_ratio":basic_ratio,
         "move_speed":move_speed,"basic_interval":base_interval,
         "skill_loadout":learned_damage_skills,
