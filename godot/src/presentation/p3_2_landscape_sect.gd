@@ -13048,6 +13048,10 @@ func _disciple_equipment_effect_text(item: Dictionary) -> String:
             if stats.has(channel):
                 lines.append("%s +%.2f"%[{"max_hp":"HP","attack":"ATK","defense":"DEF"}[channel],float(stats[channel])])
         lines.append("Cường hóa +%d"%int(item.get("r24_enhancement",0)))
+        var affix_defs: Dictionary = R24EarnedGear.affix_catalogue().get("lines",{})
+        for affix in item.get("r24_affixes",[]):
+            var affix_def: Dictionary = affix_defs.get(str(affix.get("id","")),{})
+            lines.append("%s +%.2f%%"%[str(affix_def.get("channel","")),float(affix.get("value",0.0))*100.0])
     var defense := float(stats.get("defense_reduction",0.0))
     if not is_zero_approx(defense):
         lines.append("Giảm sát thương %.1f%%" % (defense*100.0))

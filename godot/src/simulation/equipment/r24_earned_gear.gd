@@ -6,6 +6,8 @@ static var _catalog: Dictionary = {}
 static var _sets_loaded: bool = false
 static var _set_catalog: Dictionary = {}
 static var _set_templates: Dictionary = {}
+static var _affix_catalog: Dictionary = {}
+static var _affix_loaded := false
 
 static func catalogue() -> Dictionary:
     if _catalog.is_empty():
@@ -13,6 +15,98 @@ static func catalogue() -> Dictionary:
         if parsed is Dictionary:
             _catalog = parsed
     return _catalog
+
+static func affix_catalogue() -> Dictionary:
+    if not _affix_loaded:
+        _affix_loaded = true
+        var parsed = JSON.parse_string(FileAccess.get_file_as_string("res://data/equipment/r24_earned_affixes.json"))
+        if parsed is Dictionary:
+            _affix_catalog = parsed
+    return _affix_catalog
+
+static func _affix_source(line: Dictionary, magnitude: float, source_id: String) -> Dictionary:
+    var mode := str(line.get("unit",""))
+    if str(line.get("channel","")) == "crit_damage":
+        mode = "multiplier_add"
+    elif mode == "remaining_damage_fraction":
+        mode = "remaining_reduction"
+    return {"source_id":source_id,"channel":str(line.get("channel","")),"mode":mode,"value":magnitude}
+
+# Partial activation: only authored general A lines with an unconditional V2
+# channel. Do not grant inert conditional, profession or rare lines.
+static func _affix_supported(line: Dictionary) -> bool:
+    return str(line.get("pool","")) == "A" and str(line.get("condition","")) == "always" and CombatStatsV2.valid_source(_affix_source(line,float(line.get("min_magnitude",0.0)),"check"))
+
+static func _affix_grade(grade: int) -> Dictionary:
+    var grades: Array = affix_catalogue().get("grades",[])
+    if grade < 1 or grade > grades.size():
+        return {}
+    return grades[grade-1]
+
+static func roll_global_affixes(slot: String, grade: int, identity: String) -> Array:
+    var profile := _affix_grade(grade)
+    var capacity := mini(2,int(profile.get("normal",0)))
+    var defs: Dictionary = affix_catalogue().get("lines",{})
+    var pool: Array = []
+    for id in defs:
+        var line: Dictionary = defs[id]
+        if str(line.get("slot","")) == slot and grade >= int(line.get("minimum_grade",99)) and _affix_supported(line) and int(line.get("weight",0)) > 0:
+            pool.append(str(id))
+    pool.sort()
+    var result: Array = []
+    var rng := RandomNumberGenerator.new()
+    rng.seed = (identity+":affix").hash()
+    while result.size() < capacity and not pool.is_empty():
+        var total := 0
+        for id in pool:
+            total += int(defs[id]["weight"])
+        var roll := rng.randi_range(1,total)
+        var selected := 0
+        for i in range(pool.size()):
+            roll -= int(defs[pool[i]]["weight"])
+            if roll <= 0:
+                selected = i
+                break
+        var id := str(pool.pop_at(selected))
+        var line: Dictionary = defs[id]
+        var value := rng.randf_range(float(line["min_magnitude"]),float(line["max_magnitude"]))*float(profile["affix_value_factor"])*float(line["sign"])
+        result.append({"id":id,"value":value})
+    return result
+
+static func valid_affixes(item: Dictionary, row: Dictionary, grade: int) -> bool:
+    var raw = item.get("r24_affixes",[])
+    if not raw is Array:
+        return false
+    var profile := _affix_grade(grade)
+    if raw.size() > mini(2,int(profile.get("normal",0))):
+        return false
+    var seen: Dictionary = {}
+    var defs: Dictionary = affix_catalogue().get("lines",{})
+    for entry in raw:
+        if not entry is Dictionary or not entry.has("value"):
+            return false
+        var id := str(entry.get("id",""))
+        var line: Dictionary = defs.get(id,{})
+        if seen.has(id) or not _affix_supported(line) or str(line.get("slot","")) != str(row["slot"]) or grade < int(line.get("minimum_grade",99)):
+            return false
+        var value := float(entry["value"])
+        var factor := float(profile["affix_value_factor"])*float(line["sign"])
+        var low := float(line["min_magnitude"])*factor
+        var high := float(line["max_magnitude"])*factor
+        if not CombatStatsV2.valid_source(_affix_source(line,value,id)) or value < minf(low,high)-0.000001 or value > maxf(low,high)+0.000001:
+            return false
+        seen[id] = true
+    return true
+
+static func item_affix_sources(item: Dictionary) -> Array:
+    var result: Array = []
+    if not valid_item(item):
+        return result
+    var defs: Dictionary = affix_catalogue().get("lines",{})
+    for entry in item.get("r24_affixes",[]):
+        var id := str(entry["id"])
+        result.append(_affix_source(defs[id],float(entry["value"]),"r24/affix/"+str(item["id"])+"/"+id))
+    return result
 
 static func set_catalogue() -> Dictionary:
     if not _sets_loaded:
@@ -132,7 +226,7 @@ static func valid_item(item: Dictionary) -> bool:
     for channel in expected:
         if not actual.has(channel) or not is_equal_approx(float(expected[channel]),float(actual[channel])):
             return false
-    return true
+    return valid_affixes(item,row,grade)
 
 static func can_equip(worker: DiscipleState, item: Dictionary) -> bool:
     return worker != null and DiscipleRealmProgressV2.progression_ready(worker) \
@@ -381,7 +475,8 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
                 state.sect.equipment_items[id] = {"id":id,"recipe_id":template_id,"name":row["name"],"slot":row["slot"],
                     "quality":"r24_grade_%d"%grade,"path":"","element":"","stats":flat_stats(row,grade),
                     "price":int(row["value"]),"location":"storage","owner_id":"","r24_earned":true,
-                    "r24_grade":grade,"r24_enhancement":0,"r24_craft_job":job_id,"weapon_family":row["weapon_family"]}
+                    "r24_grade":grade,"r24_enhancement":0,"r24_craft_job":job_id,"weapon_family":row["weapon_family"],
+                    "r24_affixes":roll_global_affixes(str(row["slot"]),grade,str(state.seed)+":"+job_id)}
                 state.sect.equipment_event_count += 1
         elif kind == "enhance":
             var id := str(job["item_id"])

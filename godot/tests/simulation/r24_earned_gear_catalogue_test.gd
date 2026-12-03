@@ -19,6 +19,15 @@ func _run() -> void:
         push_error("R23 corrected set contract mismatch")
         quit(1)
         return
+    if Dictionary(R24EarnedGear.affix_catalogue().get("lines",{})).size() != 123:
+        push_error("R24 affix catalogue coverage mismatch")
+        quit(1)
+        return
+    var affix_roll := R24EarnedGear.roll_global_affixes("weapon",3,"test:order")
+    if affix_roll.size() != 2 or affix_roll != R24EarnedGear.roll_global_affixes("weapon",3,"test:order") or not R24EarnedGear.roll_global_affixes("weapon",1,"test:order").is_empty():
+        push_error("R24 deterministic general affix grade capacity mismatch")
+        quit(1)
+        return
     var row := R24EarnedGear.definition("design.gear.r01.weapon")
     var base := R24EarnedGear.flat_stats(row,1)
     var improved := R24EarnedGear.flat_stats(row,12,10)

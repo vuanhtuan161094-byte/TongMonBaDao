@@ -1,0 +1,3 @@
+# R24 R3.3 — unconditional general affix slice
+
+123 authored affix definitions indexed; 28 unconditional general A lines have registered global CombatStatsV2 sources. Paid completed craft rolls at most two distinct eligible general A lines, without replacement, with authored weights, grade capacities and magnitude factors; deterministic by job identity, persisted on item, validated before equip. Existing items without affixes remain valid; no retroactive free roll. Enhancement preserves rolls. Partial A-only distribution, not the complete A/B/C/rare distribution; no conditional/unsupported lines granted. Full profession, contextual combat, rare source and slot capacity remain pending. Existing Core/EXP unchanged. New focused test is authored, not local runtime evidence.
