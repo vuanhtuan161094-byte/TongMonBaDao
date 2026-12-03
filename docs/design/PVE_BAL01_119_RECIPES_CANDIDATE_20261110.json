@@ -19320,6 +19320,3317 @@
       }
     },
     "supplemental_profile_count": 10,
-    "loot_rate_increases_vs_old_candidate": 24
+    "loot_rate_increases_vs_old_candidate": 24,
+    "reference_capacity_analysis": {
+      "status": "EXPECTED_VALUE_SENSITIVITY_NOT_SIMULATION",
+      "reference_roundtrip_crop_minutes_per_cycle": 4,
+      "reference_kill_minutes": 4,
+      "metrics": [
+        {
+          "realm": 3,
+          "quality": 1,
+          "noncombat_worker_minutes_reference": 117.83,
+          "plot_minutes_reference": 129.71,
+          "expected_directed_kills": 45.31,
+          "expected_hunt_minutes_at_4min_per_kill": 181.22,
+          "total_known_worker_minutes_reference": 299.05,
+          "expected_kills_by_species": {
+            "xich_diem_bao": 42.857142857142854,
+            "thanh_lang": 2.4489795918367347
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 7.428571428571429,
+              "plot_minutes": 29.714285714285715,
+              "worker_minutes": 14.857142857142858
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 12,
+              "plot_minutes": 96,
+              "worker_minutes": 24
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 2,
+              "plot_minutes": 4,
+              "worker_minutes": 2.4000000000000004
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 6.142857142857142,
+              "worker_minutes": 49.14285714285714,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 3.857142857142857,
+              "worker_minutes": 15.428571428571429,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 48024,
+          "one_tuvi_batch_percent_realm_xp": 0.29644444444444445,
+          "theoretical_daily_tuvi_xp_saturation_only": 26680000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 3,
+          "quality": 4,
+          "noncombat_worker_minutes_reference": 149.83,
+          "plot_minutes_reference": 257.71,
+          "expected_directed_kills": 105.31,
+          "expected_hunt_minutes_at_4min_per_kill": 421.22,
+          "total_known_worker_minutes_reference": 571.05,
+          "expected_kills_by_species": {
+            "xich_diem_bao": 102.85714285714286,
+            "thanh_lang": 2.4489795918367347
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 7.428571428571429,
+              "plot_minutes": 29.714285714285715,
+              "worker_minutes": 14.857142857142858
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 28,
+              "plot_minutes": 224,
+              "worker_minutes": 56
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 2,
+              "plot_minutes": 4,
+              "worker_minutes": 2.4000000000000004
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 6.142857142857142,
+              "worker_minutes": 49.14285714285714,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 3.857142857142857,
+              "worker_minutes": 15.428571428571429,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 96048,
+          "one_tuvi_batch_percent_realm_xp": 0.5928888888888889,
+          "theoretical_daily_tuvi_xp_saturation_only": 53360000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 4,
+          "quality": 1,
+          "noncombat_worker_minutes_reference": 114.4,
+          "plot_minutes_reference": 129.71,
+          "expected_directed_kills": 42.86,
+          "expected_hunt_minutes_at_4min_per_kill": 171.43,
+          "total_known_worker_minutes_reference": 285.83,
+          "expected_kills_by_species": {
+            "bich_nhan_toan_nghe": 42.857142857142854
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 4,
+              "plot_minutes": 16,
+              "worker_minutes": 8
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 13.714285714285714,
+              "plot_minutes": 109.71428571428571,
+              "worker_minutes": 27.428571428571427
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 2,
+              "plot_minutes": 4,
+              "worker_minutes": 2.4000000000000004
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 6.142857142857142,
+              "worker_minutes": 49.14285714285714,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 3.857142857142857,
+              "worker_minutes": 15.428571428571429,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [
+            "linh_tuy"
+          ],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 51660,
+          "one_tuvi_batch_percent_realm_xp": 0.252,
+          "theoretical_daily_tuvi_xp_saturation_only": 28700000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 4,
+          "quality": 4,
+          "noncombat_worker_minutes_reference": 146.4,
+          "plot_minutes_reference": 257.71,
+          "expected_directed_kills": 102.86,
+          "expected_hunt_minutes_at_4min_per_kill": 411.43,
+          "total_known_worker_minutes_reference": 557.83,
+          "expected_kills_by_species": {
+            "bich_nhan_toan_nghe": 102.85714285714286
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 4,
+              "plot_minutes": 16,
+              "worker_minutes": 8
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 29.714285714285715,
+              "plot_minutes": 237.71428571428572,
+              "worker_minutes": 59.42857142857143
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 2,
+              "plot_minutes": 4,
+              "worker_minutes": 2.4000000000000004
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 6.142857142857142,
+              "worker_minutes": 49.14285714285714,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 3.857142857142857,
+              "worker_minutes": 15.428571428571429,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [
+            "linh_tuy"
+          ],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 103320,
+          "one_tuvi_batch_percent_realm_xp": 0.504,
+          "theoretical_daily_tuvi_xp_saturation_only": 57400000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 5,
+          "quality": 1,
+          "noncombat_worker_minutes_reference": 115.54,
+          "plot_minutes_reference": 134.29,
+          "expected_directed_kills": 42.86,
+          "expected_hunt_minutes_at_4min_per_kill": 171.43,
+          "total_known_worker_minutes_reference": 286.97,
+          "expected_kills_by_species": {
+            "bach_ho_tran_vuc": 42.857142857142854
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 4,
+              "plot_minutes": 16,
+              "worker_minutes": 8
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 14.285714285714285,
+              "plot_minutes": 114.28571428571428,
+              "worker_minutes": 28.57142857142857
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 2,
+              "plot_minutes": 4,
+              "worker_minutes": 2.4000000000000004
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 6.142857142857142,
+              "worker_minutes": 49.14285714285714,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 3.857142857142857,
+              "worker_minutes": 15.428571428571429,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [
+            "linh_tuy"
+          ],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 54576,
+          "one_tuvi_batch_percent_realm_xp": 0.20990769230769232,
+          "theoretical_daily_tuvi_xp_saturation_only": 30320000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 5,
+          "quality": 4,
+          "noncombat_worker_minutes_reference": 147.54,
+          "plot_minutes_reference": 262.29,
+          "expected_directed_kills": 102.86,
+          "expected_hunt_minutes_at_4min_per_kill": 411.43,
+          "total_known_worker_minutes_reference": 558.97,
+          "expected_kills_by_species": {
+            "bach_ho_tran_vuc": 102.85714285714286
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 4,
+              "plot_minutes": 16,
+              "worker_minutes": 8
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 30.285714285714285,
+              "plot_minutes": 242.28571428571428,
+              "worker_minutes": 60.57142857142857
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 2,
+              "plot_minutes": 4,
+              "worker_minutes": 2.4000000000000004
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 6.142857142857142,
+              "worker_minutes": 49.14285714285714,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 3.857142857142857,
+              "worker_minutes": 15.428571428571429,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [
+            "linh_tuy"
+          ],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 109152,
+          "one_tuvi_batch_percent_realm_xp": 0.41981538461538465,
+          "theoretical_daily_tuvi_xp_saturation_only": 60640000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 6,
+          "quality": 1,
+          "noncombat_worker_minutes_reference": 117.83,
+          "plot_minutes_reference": 143.43,
+          "expected_directed_kills": 42.86,
+          "expected_hunt_minutes_at_4min_per_kill": 171.43,
+          "total_known_worker_minutes_reference": 289.26,
+          "expected_kills_by_species": {
+            "cot_giap_ma_tuong": 42.857142857142854
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 4,
+              "plot_minutes": 16,
+              "worker_minutes": 8
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 15.428571428571429,
+              "plot_minutes": 123.42857142857144,
+              "worker_minutes": 30.85714285714286
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 2,
+              "plot_minutes": 4,
+              "worker_minutes": 2.4000000000000004
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 6.142857142857142,
+              "worker_minutes": 49.14285714285714,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 3.857142857142857,
+              "worker_minutes": 15.428571428571429,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [
+            "linh_tuy"
+          ],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 57348,
+          "one_tuvi_batch_percent_realm_xp": 0.17378181818181818,
+          "theoretical_daily_tuvi_xp_saturation_only": 31860000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 6,
+          "quality": 4,
+          "noncombat_worker_minutes_reference": 149.83,
+          "plot_minutes_reference": 271.43,
+          "expected_directed_kills": 102.86,
+          "expected_hunt_minutes_at_4min_per_kill": 411.43,
+          "total_known_worker_minutes_reference": 561.26,
+          "expected_kills_by_species": {
+            "cot_giap_ma_tuong": 102.85714285714286
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 4,
+              "plot_minutes": 16,
+              "worker_minutes": 8
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 31.428571428571427,
+              "plot_minutes": 251.42857142857144,
+              "worker_minutes": 62.85714285714286
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 2,
+              "plot_minutes": 4,
+              "worker_minutes": 2.4000000000000004
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 6.142857142857142,
+              "worker_minutes": 49.14285714285714,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 3.857142857142857,
+              "worker_minutes": 15.428571428571429,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [
+            "linh_tuy"
+          ],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 114696,
+          "one_tuvi_batch_percent_realm_xp": 0.34756363636363635,
+          "theoretical_daily_tuvi_xp_saturation_only": 63720000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 7,
+          "quality": 1,
+          "noncombat_worker_minutes_reference": 114.4,
+          "plot_minutes_reference": 143.14,
+          "expected_directed_kills": 21.63,
+          "expected_hunt_minutes_at_4min_per_kill": 86.53,
+          "total_known_worker_minutes_reference": 200.93,
+          "expected_kills_by_species": {
+            "vo_dau_quy_tuong": 12.244897959183675,
+            "anh_duc_ma_sat": 9.387755102040817
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 4,
+              "plot_minutes": 16,
+              "worker_minutes": 8
+            },
+            {
+              "id": "huyet_linh_sam",
+              "daily_units": 6.714285714285714,
+              "plot_minutes": 67.14285714285714,
+              "worker_minutes": 13.428571428571429
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 7,
+              "plot_minutes": 56,
+              "worker_minutes": 14
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 2,
+              "plot_minutes": 4,
+              "worker_minutes": 2.4000000000000004
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 6.142857142857142,
+              "worker_minutes": 49.14285714285714,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 3.857142857142857,
+              "worker_minutes": 15.428571428571429,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 62244,
+          "one_tuvi_batch_percent_realm_xp": 0.1482,
+          "theoretical_daily_tuvi_xp_saturation_only": 34580000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 7,
+          "quality": 4,
+          "noncombat_worker_minutes_reference": 146.4,
+          "plot_minutes_reference": 303.14,
+          "expected_directed_kills": 44.49,
+          "expected_hunt_minutes_at_4min_per_kill": 177.96,
+          "total_known_worker_minutes_reference": 324.36,
+          "expected_kills_by_species": {
+            "vo_dau_quy_tuong": 29.38775510204082,
+            "anh_duc_ma_sat": 15.10204081632653
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 4,
+              "plot_minutes": 16,
+              "worker_minutes": 8
+            },
+            {
+              "id": "huyet_linh_sam",
+              "daily_units": 22.714285714285715,
+              "plot_minutes": 227.14285714285717,
+              "worker_minutes": 45.42857142857143
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 7,
+              "plot_minutes": 56,
+              "worker_minutes": 14
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 2,
+              "plot_minutes": 4,
+              "worker_minutes": 2.4000000000000004
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 6.142857142857142,
+              "worker_minutes": 49.14285714285714,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 3.857142857142857,
+              "worker_minutes": 15.428571428571429,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 124488,
+          "one_tuvi_batch_percent_realm_xp": 0.2964,
+          "theoretical_daily_tuvi_xp_saturation_only": 69160000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 8,
+          "quality": 1,
+          "noncombat_worker_minutes_reference": 132.74,
+          "plot_minutes_reference": 180.86,
+          "expected_directed_kills": 54.29,
+          "expected_hunt_minutes_at_4min_per_kill": 217.14,
+          "total_known_worker_minutes_reference": 349.89,
+          "expected_kills_by_species": {
+            "hac_lan_ngu_yeu": 42.857142857142854,
+            "anh_duc_ma_sat": 11.428571428571427
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 5,
+              "plot_minutes": 20,
+              "worker_minutes": 10
+            },
+            {
+              "id": "huyet_linh_sam",
+              "daily_units": 8.285714285714285,
+              "plot_minutes": 82.85714285714285,
+              "worker_minutes": 16.57142857142857
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 9,
+              "plot_minutes": 72,
+              "worker_minutes": 18
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 3,
+              "plot_minutes": 6,
+              "worker_minutes": 3.5999999999999996
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 7.142857142857142,
+              "worker_minutes": 57.14285714285714,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 3.857142857142857,
+              "worker_minutes": 15.428571428571429,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 67140,
+          "one_tuvi_batch_percent_realm_xp": 0.12596622889305817,
+          "theoretical_daily_tuvi_xp_saturation_only": 37300000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 8,
+          "quality": 4,
+          "noncombat_worker_minutes_reference": 164.74,
+          "plot_minutes_reference": 340.86,
+          "expected_directed_kills": 114.29,
+          "expected_hunt_minutes_at_4min_per_kill": 457.14,
+          "total_known_worker_minutes_reference": 621.89,
+          "expected_kills_by_species": {
+            "hac_lan_ngu_yeu": 102.85714285714286,
+            "anh_duc_ma_sat": 11.428571428571427
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 5,
+              "plot_minutes": 20,
+              "worker_minutes": 10
+            },
+            {
+              "id": "huyet_linh_sam",
+              "daily_units": 24.285714285714285,
+              "plot_minutes": 242.85714285714283,
+              "worker_minutes": 48.57142857142857
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 9,
+              "plot_minutes": 72,
+              "worker_minutes": 18
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 3,
+              "plot_minutes": 6,
+              "worker_minutes": 3.5999999999999996
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 7.142857142857142,
+              "worker_minutes": 57.14285714285714,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 3.857142857142857,
+              "worker_minutes": 15.428571428571429,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 134280,
+          "one_tuvi_batch_percent_realm_xp": 0.25193245778611634,
+          "theoretical_daily_tuvi_xp_saturation_only": 74600000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 9,
+          "quality": 1,
+          "noncombat_worker_minutes_reference": 134.46,
+          "plot_minutes_reference": 189.43,
+          "expected_directed_kills": 60,
+          "expected_hunt_minutes_at_4min_per_kill": 240,
+          "total_known_worker_minutes_reference": 374.46,
+          "expected_kills_by_species": {
+            "kim_vu_ung": 42.857142857142854,
+            "anh_duc_ma_sat": 17.142857142857142
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 5,
+              "plot_minutes": 20,
+              "worker_minutes": 10
+            },
+            {
+              "id": "huyet_linh_sam",
+              "daily_units": 9.142857142857142,
+              "plot_minutes": 91.42857142857142,
+              "worker_minutes": 18.285714285714285
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 9,
+              "plot_minutes": 72,
+              "worker_minutes": 18
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 3,
+              "plot_minutes": 6,
+              "worker_minutes": 3.5999999999999996
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 7.142857142857142,
+              "worker_minutes": 57.14285714285714,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 3.857142857142857,
+              "worker_minutes": 15.428571428571429,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 71064,
+          "one_tuvi_batch_percent_realm_xp": 0.10496898079763663,
+          "theoretical_daily_tuvi_xp_saturation_only": 39480000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 9,
+          "quality": 4,
+          "noncombat_worker_minutes_reference": 166.46,
+          "plot_minutes_reference": 349.43,
+          "expected_directed_kills": 120,
+          "expected_hunt_minutes_at_4min_per_kill": 480,
+          "total_known_worker_minutes_reference": 646.46,
+          "expected_kills_by_species": {
+            "kim_vu_ung": 102.85714285714286,
+            "anh_duc_ma_sat": 17.142857142857142
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 5,
+              "plot_minutes": 20,
+              "worker_minutes": 10
+            },
+            {
+              "id": "huyet_linh_sam",
+              "daily_units": 25.142857142857142,
+              "plot_minutes": 251.42857142857142,
+              "worker_minutes": 50.285714285714285
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 9,
+              "plot_minutes": 72,
+              "worker_minutes": 18
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 3,
+              "plot_minutes": 6,
+              "worker_minutes": 3.5999999999999996
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 7.142857142857142,
+              "worker_minutes": 57.14285714285714,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 3.857142857142857,
+              "worker_minutes": 15.428571428571429,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 142128,
+          "one_tuvi_batch_percent_realm_xp": 0.20993796159527325,
+          "theoretical_daily_tuvi_xp_saturation_only": 78960000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 10,
+          "quality": 1,
+          "noncombat_worker_minutes_reference": 137.31,
+          "plot_minutes_reference": 203.71,
+          "expected_directed_kills": 65.71,
+          "expected_hunt_minutes_at_4min_per_kill": 262.86,
+          "total_known_worker_minutes_reference": 400.17,
+          "expected_kills_by_species": {
+            "bach_cot_cuu_anh": 42.857142857142854,
+            "anh_duc_ma_sat": 22.857142857142854
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 5,
+              "plot_minutes": 20,
+              "worker_minutes": 10
+            },
+            {
+              "id": "huyet_linh_sam",
+              "daily_units": 10.571428571428571,
+              "plot_minutes": 105.71428571428571,
+              "worker_minutes": 21.142857142857142
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 9,
+              "plot_minutes": 72,
+              "worker_minutes": 18
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 3,
+              "plot_minutes": 6,
+              "worker_minutes": 3.5999999999999996
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 7.142857142857142,
+              "worker_minutes": 57.14285714285714,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 3.857142857142857,
+              "worker_minutes": 15.428571428571429,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [
+            "an_nhan_gioi"
+          ],
+          "one_tuvi_batch_xp": 74700,
+          "one_tuvi_batch_percent_realm_xp": 0.08686046511627907,
+          "theoretical_daily_tuvi_xp_saturation_only": 41500000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 10,
+          "quality": 4,
+          "noncombat_worker_minutes_reference": 169.31,
+          "plot_minutes_reference": 363.71,
+          "expected_directed_kills": 125.71,
+          "expected_hunt_minutes_at_4min_per_kill": 502.86,
+          "total_known_worker_minutes_reference": 672.17,
+          "expected_kills_by_species": {
+            "bach_cot_cuu_anh": 102.85714285714286,
+            "anh_duc_ma_sat": 22.857142857142854
+          },
+          "over_reference_120_kills": true,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 5,
+              "plot_minutes": 20,
+              "worker_minutes": 10
+            },
+            {
+              "id": "huyet_linh_sam",
+              "daily_units": 26.57142857142857,
+              "plot_minutes": 265.71428571428567,
+              "worker_minutes": 53.14285714285714
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 9,
+              "plot_minutes": 72,
+              "worker_minutes": 18
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 3,
+              "plot_minutes": 6,
+              "worker_minutes": 3.5999999999999996
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 7.142857142857142,
+              "worker_minutes": 57.14285714285714,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 3.857142857142857,
+              "worker_minutes": 15.428571428571429,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [
+            "an_nhan_gioi"
+          ],
+          "one_tuvi_batch_xp": 149400,
+          "one_tuvi_batch_percent_realm_xp": 0.17372093023255814,
+          "theoretical_daily_tuvi_xp_saturation_only": 83000000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 11,
+          "quality": 1,
+          "noncombat_worker_minutes_reference": 149.09,
+          "plot_minutes_reference": 178.23,
+          "expected_directed_kills": 33.33,
+          "expected_hunt_minutes_at_4min_per_kill": 133.33,
+          "total_known_worker_minutes_reference": 282.42,
+          "expected_kills_by_species": {
+            "u_minh_mieu": 33.333333333333336
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 5,
+              "plot_minutes": 20,
+              "worker_minutes": 10
+            },
+            {
+              "id": "kim_cot_thao",
+              "daily_units": 7.714285714285714,
+              "plot_minutes": 80.22857142857143,
+              "worker_minutes": 12.342857142857143
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 9,
+              "plot_minutes": 72,
+              "worker_minutes": 18
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 3,
+              "plot_minutes": 6,
+              "worker_minutes": 3.5999999999999996
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 9.285714285714285,
+              "worker_minutes": 74.28571428571428,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 4.714285714285714,
+              "worker_minutes": 18.857142857142858,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 78624,
+          "one_tuvi_batch_percent_realm_xp": 0.07200000000000001,
+          "theoretical_daily_tuvi_xp_saturation_only": 43680000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 11,
+          "quality": 4,
+          "noncombat_worker_minutes_reference": 174.69,
+          "plot_minutes_reference": 344.63,
+          "expected_directed_kills": 73.33,
+          "expected_hunt_minutes_at_4min_per_kill": 293.33,
+          "total_known_worker_minutes_reference": 468.02,
+          "expected_kills_by_species": {
+            "u_minh_mieu": 73.33333333333334
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 5,
+              "plot_minutes": 20,
+              "worker_minutes": 10
+            },
+            {
+              "id": "kim_cot_thao",
+              "daily_units": 23.714285714285715,
+              "plot_minutes": 246.62857142857143,
+              "worker_minutes": 37.94285714285714
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 9,
+              "plot_minutes": 72,
+              "worker_minutes": 18
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 3,
+              "plot_minutes": 6,
+              "worker_minutes": 3.5999999999999996
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 9.285714285714285,
+              "worker_minutes": 74.28571428571428,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 4.714285714285714,
+              "worker_minutes": 18.857142857142858,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 157248,
+          "one_tuvi_batch_percent_realm_xp": 0.14400000000000002,
+          "theoretical_daily_tuvi_xp_saturation_only": 87360000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 12,
+          "quality": 1,
+          "noncombat_worker_minutes_reference": 150,
+          "plot_minutes_reference": 184.17,
+          "expected_directed_kills": 49.52,
+          "expected_hunt_minutes_at_4min_per_kill": 198.1,
+          "total_known_worker_minutes_reference": 348.1,
+          "expected_kills_by_species": {
+            "liet_hoa_su": 45.71428571428571,
+            "u_minh_mieu": 3.8095238095238093
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 5,
+              "plot_minutes": 20,
+              "worker_minutes": 10
+            },
+            {
+              "id": "kim_cot_thao",
+              "daily_units": 8.285714285714285,
+              "plot_minutes": 86.17142857142856,
+              "worker_minutes": 13.257142857142856
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 9,
+              "plot_minutes": 72,
+              "worker_minutes": 18
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 3,
+              "plot_minutes": 6,
+              "worker_minutes": 3.5999999999999996
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 9.285714285714285,
+              "worker_minutes": 74.28571428571428,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 4.714285714285714,
+              "worker_minutes": 18.857142857142858,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 83196,
+          "one_tuvi_batch_percent_realm_xp": 0.05998269646719539,
+          "theoretical_daily_tuvi_xp_saturation_only": 46220000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 12,
+          "quality": 4,
+          "noncombat_worker_minutes_reference": 175.6,
+          "plot_minutes_reference": 350.57,
+          "expected_directed_kills": 109.52,
+          "expected_hunt_minutes_at_4min_per_kill": 438.1,
+          "total_known_worker_minutes_reference": 613.7,
+          "expected_kills_by_species": {
+            "liet_hoa_su": 105.71428571428571,
+            "u_minh_mieu": 3.8095238095238093
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 5,
+              "plot_minutes": 20,
+              "worker_minutes": 10
+            },
+            {
+              "id": "kim_cot_thao",
+              "daily_units": 24.285714285714285,
+              "plot_minutes": 252.57142857142856,
+              "worker_minutes": 38.857142857142854
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 9,
+              "plot_minutes": 72,
+              "worker_minutes": 18
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 3,
+              "plot_minutes": 6,
+              "worker_minutes": 3.5999999999999996
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 9.285714285714285,
+              "worker_minutes": 74.28571428571428,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 4.714285714285714,
+              "worker_minutes": 18.857142857142858,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 166392,
+          "one_tuvi_batch_percent_realm_xp": 0.11996539293439078,
+          "theoretical_daily_tuvi_xp_saturation_only": 92440000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 13,
+          "quality": 1,
+          "noncombat_worker_minutes_reference": 167.71,
+          "plot_minutes_reference": 222.51,
+          "expected_directed_kills": 41.9,
+          "expected_hunt_minutes_at_4min_per_kill": 167.62,
+          "total_known_worker_minutes_reference": 335.33,
+          "expected_kills_by_species": {
+            "hac_vu_yeu_tuong": 37.142857142857146,
+            "u_minh_mieu": 4.761904761904762
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 6,
+              "plot_minutes": 24,
+              "worker_minutes": 12
+            },
+            {
+              "id": "kim_cot_thao",
+              "daily_units": 9.857142857142858,
+              "plot_minutes": 102.51428571428572,
+              "worker_minutes": 15.771428571428572
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 11,
+              "plot_minutes": 88,
+              "worker_minutes": 22
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 4,
+              "plot_minutes": 8,
+              "worker_minutes": 4.800000000000001
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 10.285714285714285,
+              "worker_minutes": 82.28571428571428,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 4.714285714285714,
+              "worker_minutes": 18.857142857142858,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 88704,
+          "one_tuvi_batch_percent_realm_xp": 0.0504,
+          "theoretical_daily_tuvi_xp_saturation_only": 49280000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 13,
+          "quality": 4,
+          "noncombat_worker_minutes_reference": 193.31,
+          "plot_minutes_reference": 388.91,
+          "expected_directed_kills": 81.9,
+          "expected_hunt_minutes_at_4min_per_kill": 327.62,
+          "total_known_worker_minutes_reference": 520.93,
+          "expected_kills_by_species": {
+            "hac_vu_yeu_tuong": 77.14285714285714,
+            "u_minh_mieu": 4.761904761904762
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 6,
+              "plot_minutes": 24,
+              "worker_minutes": 12
+            },
+            {
+              "id": "kim_cot_thao",
+              "daily_units": 25.857142857142858,
+              "plot_minutes": 268.9142857142857,
+              "worker_minutes": 41.371428571428574
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 11,
+              "plot_minutes": 88,
+              "worker_minutes": 22
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 4,
+              "plot_minutes": 8,
+              "worker_minutes": 4.800000000000001
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 10.285714285714285,
+              "worker_minutes": 82.28571428571428,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 4.714285714285714,
+              "worker_minutes": 18.857142857142858,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 177408,
+          "one_tuvi_batch_percent_realm_xp": 0.1008,
+          "theoretical_daily_tuvi_xp_saturation_only": 98560000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 14,
+          "quality": 1,
+          "noncombat_worker_minutes_reference": 168.63,
+          "plot_minutes_reference": 228.46,
+          "expected_directed_kills": 42.86,
+          "expected_hunt_minutes_at_4min_per_kill": 171.43,
+          "total_known_worker_minutes_reference": 340.06,
+          "expected_kills_by_species": {
+            "bach_cot_yeu_nhan": 37.142857142857146,
+            "u_minh_mieu": 5.714285714285714
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 6,
+              "plot_minutes": 24,
+              "worker_minutes": 12
+            },
+            {
+              "id": "kim_cot_thao",
+              "daily_units": 10.428571428571429,
+              "plot_minutes": 108.45714285714287,
+              "worker_minutes": 16.685714285714287
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 11,
+              "plot_minutes": 88,
+              "worker_minutes": 22
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 4,
+              "plot_minutes": 8,
+              "worker_minutes": 4.800000000000001
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 10.285714285714285,
+              "worker_minutes": 82.28571428571428,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 4.714285714285714,
+              "worker_minutes": 18.857142857142858,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 93924,
+          "one_tuvi_batch_percent_realm_xp": 0.0419865891819401,
+          "theoretical_daily_tuvi_xp_saturation_only": 52180000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 14,
+          "quality": 4,
+          "noncombat_worker_minutes_reference": 194.23,
+          "plot_minutes_reference": 394.86,
+          "expected_directed_kills": 82.86,
+          "expected_hunt_minutes_at_4min_per_kill": 331.43,
+          "total_known_worker_minutes_reference": 525.66,
+          "expected_kills_by_species": {
+            "bach_cot_yeu_nhan": 77.14285714285714,
+            "u_minh_mieu": 5.714285714285714
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 6,
+              "plot_minutes": 24,
+              "worker_minutes": 12
+            },
+            {
+              "id": "kim_cot_thao",
+              "daily_units": 26.428571428571427,
+              "plot_minutes": 274.85714285714283,
+              "worker_minutes": 42.285714285714285
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 11,
+              "plot_minutes": 88,
+              "worker_minutes": 22
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 4,
+              "plot_minutes": 8,
+              "worker_minutes": 4.800000000000001
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 10.285714285714285,
+              "worker_minutes": 82.28571428571428,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 4.714285714285714,
+              "worker_minutes": 18.857142857142858,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 187848,
+          "one_tuvi_batch_percent_realm_xp": 0.0839731783638802,
+          "theoretical_daily_tuvi_xp_saturation_only": 104360000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 15,
+          "quality": 1,
+          "noncombat_worker_minutes_reference": 163.56,
+          "plot_minutes_reference": 212.95,
+          "expected_directed_kills": 28.98,
+          "expected_hunt_minutes_at_4min_per_kill": 115.92,
+          "total_known_worker_minutes_reference": 279.48,
+          "expected_kills_by_species": {
+            "quy_hoa_phap_su": 15.918367346938776,
+            "hac_giac_yeu_vien": 13.061224489795919
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 6,
+              "plot_minutes": 24,
+              "worker_minutes": 12
+            },
+            {
+              "id": "tien_tuy_lien",
+              "daily_units": 8.714285714285714,
+              "plot_minutes": 92.95238095238095,
+              "worker_minutes": 11.619047619047619
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 11,
+              "plot_minutes": 88,
+              "worker_minutes": 22
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 4,
+              "plot_minutes": 8,
+              "worker_minutes": 4.800000000000001
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 10.285714285714285,
+              "worker_minutes": 82.28571428571428,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 4.714285714285714,
+              "worker_minutes": 18.857142857142858,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 99396,
+          "one_tuvi_batch_percent_realm_xp": 0.03499859154929577,
+          "theoretical_daily_tuvi_xp_saturation_only": 55220000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 15,
+          "quality": 4,
+          "noncombat_worker_minutes_reference": 184.9,
+          "plot_minutes_reference": 383.62,
+          "expected_directed_kills": 51.84,
+          "expected_hunt_minutes_at_4min_per_kill": 207.35,
+          "total_known_worker_minutes_reference": 392.24,
+          "expected_kills_by_species": {
+            "quy_hoa_phap_su": 33.06122448979592,
+            "hac_giac_yeu_vien": 18.775510204081634
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 6,
+              "plot_minutes": 24,
+              "worker_minutes": 12
+            },
+            {
+              "id": "tien_tuy_lien",
+              "daily_units": 24.714285714285715,
+              "plot_minutes": 263.61904761904765,
+              "worker_minutes": 32.952380952380956
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 11,
+              "plot_minutes": 88,
+              "worker_minutes": 22
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 4,
+              "plot_minutes": 8,
+              "worker_minutes": 4.800000000000001
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 10.285714285714285,
+              "worker_minutes": 82.28571428571428,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 4.714285714285714,
+              "worker_minutes": 18.857142857142858,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 198792,
+          "one_tuvi_batch_percent_realm_xp": 0.06999718309859154,
+          "theoretical_daily_tuvi_xp_saturation_only": 110440000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 16,
+          "quality": 1,
+          "noncombat_worker_minutes_reference": 164.32,
+          "plot_minutes_reference": 219.05,
+          "expected_directed_kills": 48.57,
+          "expected_hunt_minutes_at_4min_per_kill": 194.29,
+          "total_known_worker_minutes_reference": 358.61,
+          "expected_kills_by_species": {
+            "dia_nguc_ma_soai": 37.142857142857146,
+            "hac_giac_yeu_vien": 11.428571428571427
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 6,
+              "plot_minutes": 24,
+              "worker_minutes": 12
+            },
+            {
+              "id": "tien_tuy_lien",
+              "daily_units": 9.285714285714285,
+              "plot_minutes": 99.04761904761904,
+              "worker_minutes": 12.38095238095238
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 11,
+              "plot_minutes": 88,
+              "worker_minutes": 22
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 4,
+              "plot_minutes": 8,
+              "worker_minutes": 4.800000000000001
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 10.285714285714285,
+              "worker_minutes": 82.28571428571428,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 4.714285714285714,
+              "worker_minutes": 18.857142857142858,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 105660,
+          "one_tuvi_batch_percent_realm_xp": 0.029293041308566675,
+          "theoretical_daily_tuvi_xp_saturation_only": 58700000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 16,
+          "quality": 4,
+          "noncombat_worker_minutes_reference": 185.66,
+          "plot_minutes_reference": 389.71,
+          "expected_directed_kills": 88.57,
+          "expected_hunt_minutes_at_4min_per_kill": 354.29,
+          "total_known_worker_minutes_reference": 539.94,
+          "expected_kills_by_species": {
+            "dia_nguc_ma_soai": 77.14285714285714,
+            "hac_giac_yeu_vien": 11.428571428571427
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 6,
+              "plot_minutes": 24,
+              "worker_minutes": 12
+            },
+            {
+              "id": "tien_tuy_lien",
+              "daily_units": 25.285714285714285,
+              "plot_minutes": 269.7142857142857,
+              "worker_minutes": 33.714285714285715
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 11,
+              "plot_minutes": 88,
+              "worker_minutes": 22
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 4,
+              "plot_minutes": 8,
+              "worker_minutes": 4.800000000000001
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 10.285714285714285,
+              "worker_minutes": 82.28571428571428,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 4.714285714285714,
+              "worker_minutes": 18.857142857142858,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 211320,
+          "one_tuvi_batch_percent_realm_xp": 0.05858608261713335,
+          "theoretical_daily_tuvi_xp_saturation_only": 117400000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 17,
+          "quality": 1,
+          "noncombat_worker_minutes_reference": 165.47,
+          "plot_minutes_reference": 228.19,
+          "expected_directed_kills": 54.29,
+          "expected_hunt_minutes_at_4min_per_kill": 217.14,
+          "total_known_worker_minutes_reference": 382.61,
+          "expected_kills_by_species": {
+            "bang_phach_giao": 37.142857142857146,
+            "hac_giac_yeu_vien": 17.142857142857142
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 6,
+              "plot_minutes": 24,
+              "worker_minutes": 12
+            },
+            {
+              "id": "tien_tuy_lien",
+              "daily_units": 10.142857142857142,
+              "plot_minutes": 108.19047619047619,
+              "worker_minutes": 13.523809523809524
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 11,
+              "plot_minutes": 88,
+              "worker_minutes": 22
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 4,
+              "plot_minutes": 8,
+              "worker_minutes": 4.800000000000001
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 10.285714285714285,
+              "worker_minutes": 82.28571428571428,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 4.714285714285714,
+              "worker_minutes": 18.857142857142858,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 112032,
+          "one_tuvi_batch_percent_realm_xp": 0.024461135371179037,
+          "theoretical_daily_tuvi_xp_saturation_only": 62240000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 17,
+          "quality": 4,
+          "noncombat_worker_minutes_reference": 186.8,
+          "plot_minutes_reference": 398.86,
+          "expected_directed_kills": 94.29,
+          "expected_hunt_minutes_at_4min_per_kill": 377.14,
+          "total_known_worker_minutes_reference": 563.94,
+          "expected_kills_by_species": {
+            "bang_phach_giao": 77.14285714285714,
+            "hac_giac_yeu_vien": 17.142857142857142
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 6,
+              "plot_minutes": 24,
+              "worker_minutes": 12
+            },
+            {
+              "id": "tien_tuy_lien",
+              "daily_units": 26.142857142857142,
+              "plot_minutes": 278.85714285714283,
+              "worker_minutes": 34.857142857142854
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 11,
+              "plot_minutes": 88,
+              "worker_minutes": 22
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 4,
+              "plot_minutes": 8,
+              "worker_minutes": 4.800000000000001
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 10.285714285714285,
+              "worker_minutes": 82.28571428571428,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 4.714285714285714,
+              "worker_minutes": 18.857142857142858,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 224064,
+          "one_tuvi_batch_percent_realm_xp": 0.048922270742358075,
+          "theoretical_daily_tuvi_xp_saturation_only": 124480000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 18,
+          "quality": 1,
+          "noncombat_worker_minutes_reference": 227.14,
+          "plot_minutes_reference": 142,
+          "expected_directed_kills": 40.95,
+          "expected_hunt_minutes_at_4min_per_kill": 163.81,
+          "total_known_worker_minutes_reference": 390.95,
+          "expected_kills_by_species": {
+            "huyen_uyen_ma_quan": 40.95238095238095
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 7,
+              "plot_minutes": 28,
+              "worker_minutes": 14
+            },
+            {
+              "id": "bat_hoai_tuy_dich",
+              "daily_units": 10,
+              "worker_minutes": 60,
+              "node_units_per_480min": 40,
+              "one_node_coverage": true
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 13,
+              "plot_minutes": 104,
+              "worker_minutes": 26
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 5,
+              "plot_minutes": 10,
+              "worker_minutes": 6
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 11.285714285714285,
+              "worker_minutes": 90.28571428571428,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 4.714285714285714,
+              "worker_minutes": 18.857142857142858,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 118188,
+          "one_tuvi_batch_percent_realm_xp": 0.02031768953068592,
+          "theoretical_daily_tuvi_xp_saturation_only": 65660000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 18,
+          "quality": 4,
+          "noncombat_worker_minutes_reference": 323.14,
+          "plot_minutes_reference": 142,
+          "expected_directed_kills": 80.95,
+          "expected_hunt_minutes_at_4min_per_kill": 323.81,
+          "total_known_worker_minutes_reference": 646.95,
+          "expected_kills_by_species": {
+            "huyen_uyen_ma_quan": 80.95238095238095
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 7,
+              "plot_minutes": 28,
+              "worker_minutes": 14
+            },
+            {
+              "id": "bat_hoai_tuy_dich",
+              "daily_units": 26,
+              "worker_minutes": 156,
+              "node_units_per_480min": 40,
+              "one_node_coverage": true
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 13,
+              "plot_minutes": 104,
+              "worker_minutes": 26
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 5,
+              "plot_minutes": 10,
+              "worker_minutes": 6
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 11.285714285714285,
+              "worker_minutes": 90.28571428571428,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 4.714285714285714,
+              "worker_minutes": 18.857142857142858,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 236376,
+          "one_tuvi_batch_percent_realm_xp": 0.04063537906137184,
+          "theoretical_daily_tuvi_xp_saturation_only": 131320000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 19,
+          "quality": 1,
+          "noncombat_worker_minutes_reference": 232.29,
+          "plot_minutes_reference": 142,
+          "expected_directed_kills": 42.86,
+          "expected_hunt_minutes_at_4min_per_kill": 171.43,
+          "total_known_worker_minutes_reference": 403.71,
+          "expected_kills_by_species": {
+            "bat_tu_huyet_ma": 37.142857142857146,
+            "huyen_uyen_ma_quan": 5.714285714285714
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 7,
+              "plot_minutes": 28,
+              "worker_minutes": 14
+            },
+            {
+              "id": "bat_hoai_tuy_dich",
+              "daily_units": 10.857142857142858,
+              "worker_minutes": 65.14285714285714,
+              "node_units_per_480min": 40,
+              "one_node_coverage": true
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 13,
+              "plot_minutes": 104,
+              "worker_minutes": 26
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 5,
+              "plot_minutes": 10,
+              "worker_minutes": 6
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 11.285714285714285,
+              "worker_minutes": 90.28571428571428,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 4.714285714285714,
+              "worker_minutes": 18.857142857142858,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 124920,
+          "one_tuvi_batch_percent_realm_xp": 0.016910789224312984,
+          "theoretical_daily_tuvi_xp_saturation_only": 69400000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 19,
+          "quality": 4,
+          "noncombat_worker_minutes_reference": 328.29,
+          "plot_minutes_reference": 142,
+          "expected_directed_kills": 82.86,
+          "expected_hunt_minutes_at_4min_per_kill": 331.43,
+          "total_known_worker_minutes_reference": 659.71,
+          "expected_kills_by_species": {
+            "bat_tu_huyet_ma": 77.14285714285714,
+            "huyen_uyen_ma_quan": 5.714285714285714
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 7,
+              "plot_minutes": 28,
+              "worker_minutes": 14
+            },
+            {
+              "id": "bat_hoai_tuy_dich",
+              "daily_units": 26.857142857142858,
+              "worker_minutes": 161.14285714285714,
+              "node_units_per_480min": 40,
+              "one_node_coverage": true
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 13,
+              "plot_minutes": 104,
+              "worker_minutes": 26
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 5,
+              "plot_minutes": 10,
+              "worker_minutes": 6
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 11.285714285714285,
+              "worker_minutes": 90.28571428571428,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 4.714285714285714,
+              "worker_minutes": 18.857142857142858,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 249840,
+          "one_tuvi_batch_percent_realm_xp": 0.03382157844862597,
+          "theoretical_daily_tuvi_xp_saturation_only": 138800000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 20,
+          "quality": 1,
+          "noncombat_worker_minutes_reference": 240.86,
+          "plot_minutes_reference": 142,
+          "expected_directed_kills": 45.71,
+          "expected_hunt_minutes_at_4min_per_kill": 182.86,
+          "total_known_worker_minutes_reference": 423.71,
+          "expected_kills_by_species": {
+            "cuu_thien_phuong_hoang": 37.142857142857146,
+            "huyen_uyen_ma_quan": 8.571428571428573
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 7,
+              "plot_minutes": 28,
+              "worker_minutes": 14
+            },
+            {
+              "id": "bat_hoai_tuy_dich",
+              "daily_units": 12.285714285714285,
+              "worker_minutes": 73.71428571428571,
+              "node_units_per_480min": 40,
+              "one_node_coverage": true
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 13,
+              "plot_minutes": 104,
+              "worker_minutes": 26
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 5,
+              "plot_minutes": 10,
+              "worker_minutes": 6
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 11.285714285714285,
+              "worker_minutes": 90.28571428571428,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 4.714285714285714,
+              "worker_minutes": 18.857142857142858,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [
+            "an_tien_gioi"
+          ],
+          "one_tuvi_batch_xp": 132048,
+          "one_tuvi_batch_percent_realm_xp": 0.014074610957151993,
+          "theoretical_daily_tuvi_xp_saturation_only": 73360000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 20,
+          "quality": 4,
+          "noncombat_worker_minutes_reference": 336.86,
+          "plot_minutes_reference": 142,
+          "expected_directed_kills": 85.71,
+          "expected_hunt_minutes_at_4min_per_kill": 342.86,
+          "total_known_worker_minutes_reference": 679.71,
+          "expected_kills_by_species": {
+            "cuu_thien_phuong_hoang": 77.14285714285714,
+            "huyen_uyen_ma_quan": 8.571428571428573
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 7,
+              "plot_minutes": 28,
+              "worker_minutes": 14
+            },
+            {
+              "id": "bat_hoai_tuy_dich",
+              "daily_units": 28.285714285714285,
+              "worker_minutes": 169.71428571428572,
+              "node_units_per_480min": 40,
+              "one_node_coverage": true
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 13,
+              "plot_minutes": 104,
+              "worker_minutes": 26
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 5,
+              "plot_minutes": 10,
+              "worker_minutes": 6
+            },
+            {
+              "id": "huyen_thiet",
+              "daily_units": 11.285714285714285,
+              "worker_minutes": 90.28571428571428,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 4.714285714285714,
+              "worker_minutes": 18.857142857142858,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [
+            "an_tien_gioi"
+          ],
+          "one_tuvi_batch_xp": 264096,
+          "one_tuvi_batch_percent_realm_xp": 0.028149221914303985,
+          "theoretical_daily_tuvi_xp_saturation_only": 146720000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 21,
+          "quality": 1,
+          "noncombat_worker_minutes_reference": 219.14,
+          "plot_minutes_reference": 142,
+          "expected_directed_kills": 41.9,
+          "expected_hunt_minutes_at_4min_per_kill": 167.62,
+          "total_known_worker_minutes_reference": 386.76,
+          "expected_kills_by_species": {
+            "huyet_nguyet_quy_vuong": 41.90476190476191
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 7,
+              "plot_minutes": 28,
+              "worker_minutes": 14
+            },
+            {
+              "id": "than_mach_tinh",
+              "daily_units": 23.142857142857146,
+              "worker_minutes": 138.8571428571429,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 13,
+              "plot_minutes": 104,
+              "worker_minutes": 26
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 5,
+              "plot_minutes": 10,
+              "worker_minutes": 6
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 5.571428571428571,
+              "worker_minutes": 22.285714285714285,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 139644,
+          "one_tuvi_batch_percent_realm_xp": 0.011720016785564414,
+          "theoretical_daily_tuvi_xp_saturation_only": 77580000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 21,
+          "quality": 4,
+          "noncombat_worker_minutes_reference": 315.14,
+          "plot_minutes_reference": 142,
+          "expected_directed_kills": 55.24,
+          "expected_hunt_minutes_at_4min_per_kill": 220.95,
+          "total_known_worker_minutes_reference": 536.1,
+          "expected_kills_by_species": {
+            "huyet_nguyet_quy_vuong": 55.23809523809525
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 7,
+              "plot_minutes": 28,
+              "worker_minutes": 14
+            },
+            {
+              "id": "than_mach_tinh",
+              "daily_units": 39.142857142857146,
+              "worker_minutes": 234.8571428571429,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 13,
+              "plot_minutes": 104,
+              "worker_minutes": 26
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 5,
+              "plot_minutes": 10,
+              "worker_minutes": 6
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 5.571428571428571,
+              "worker_minutes": 22.285714285714285,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 279288,
+          "one_tuvi_batch_percent_realm_xp": 0.023440033571128827,
+          "theoretical_daily_tuvi_xp_saturation_only": 155160000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 22,
+          "quality": 1,
+          "noncombat_worker_minutes_reference": 222.57,
+          "plot_minutes_reference": 142,
+          "expected_directed_kills": 42.86,
+          "expected_hunt_minutes_at_4min_per_kill": 171.43,
+          "total_known_worker_minutes_reference": 394,
+          "expected_kills_by_species": {
+            "hu_khong_thien_chu": 39.047619047619044,
+            "huyet_nguyet_quy_vuong": 3.8095238095238093
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 7,
+              "plot_minutes": 28,
+              "worker_minutes": 14
+            },
+            {
+              "id": "than_mach_tinh",
+              "daily_units": 23.714285714285715,
+              "worker_minutes": 142.28571428571428,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 13,
+              "plot_minutes": 104,
+              "worker_minutes": 26
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 5,
+              "plot_minutes": 10,
+              "worker_minutes": 6
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 5.571428571428571,
+              "worker_minutes": 22.285714285714285,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 147780,
+          "one_tuvi_batch_percent_realm_xp": 0.009766058683584456,
+          "theoretical_daily_tuvi_xp_saturation_only": 82100000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 22,
+          "quality": 4,
+          "noncombat_worker_minutes_reference": 318.57,
+          "plot_minutes_reference": 142,
+          "expected_directed_kills": 82.86,
+          "expected_hunt_minutes_at_4min_per_kill": 331.43,
+          "total_known_worker_minutes_reference": 650,
+          "expected_kills_by_species": {
+            "hu_khong_thien_chu": 79.04761904761905,
+            "huyet_nguyet_quy_vuong": 3.8095238095238093
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 7,
+              "plot_minutes": 28,
+              "worker_minutes": 14
+            },
+            {
+              "id": "than_mach_tinh",
+              "daily_units": 39.714285714285715,
+              "worker_minutes": 238.28571428571428,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 13,
+              "plot_minutes": 104,
+              "worker_minutes": 26
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 5,
+              "plot_minutes": 10,
+              "worker_minutes": 6
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 5.571428571428571,
+              "worker_minutes": 22.285714285714285,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 295560,
+          "one_tuvi_batch_percent_realm_xp": 0.01953211736716891,
+          "theoretical_daily_tuvi_xp_saturation_only": 164200000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 23,
+          "quality": 1,
+          "noncombat_worker_minutes_reference": 245.2,
+          "plot_minutes_reference": 164,
+          "expected_directed_kills": 50.48,
+          "expected_hunt_minutes_at_4min_per_kill": 201.9,
+          "total_known_worker_minutes_reference": 447.1,
+          "expected_kills_by_species": {
+            "hu_khong_linh_mieu": 45.714285714285715,
+            "huyet_nguyet_quy_vuong": 4.761904761904762
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 8,
+              "plot_minutes": 32,
+              "worker_minutes": 16
+            },
+            {
+              "id": "than_mach_tinh",
+              "daily_units": 26.28571428571429,
+              "worker_minutes": 157.71428571428572,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 15,
+              "plot_minutes": 120,
+              "worker_minutes": 30
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 6,
+              "plot_minutes": 12,
+              "worker_minutes": 7.199999999999999
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 5.571428571428571,
+              "worker_minutes": 22.285714285714285,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 156204,
+          "one_tuvi_batch_percent_realm_xp": 0.008128427954415362,
+          "theoretical_daily_tuvi_xp_saturation_only": 86780000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 23,
+          "quality": 4,
+          "noncombat_worker_minutes_reference": 341.2,
+          "plot_minutes_reference": 164,
+          "expected_directed_kills": 90.48,
+          "expected_hunt_minutes_at_4min_per_kill": 361.9,
+          "total_known_worker_minutes_reference": 703.1,
+          "expected_kills_by_species": {
+            "hu_khong_linh_mieu": 85.71428571428572,
+            "huyet_nguyet_quy_vuong": 4.761904761904762
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 8,
+              "plot_minutes": 32,
+              "worker_minutes": 16
+            },
+            {
+              "id": "than_mach_tinh",
+              "daily_units": 42.285714285714285,
+              "worker_minutes": 253.71428571428572,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 15,
+              "plot_minutes": 120,
+              "worker_minutes": 30
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 6,
+              "plot_minutes": 12,
+              "worker_minutes": 7.199999999999999
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 5.571428571428571,
+              "worker_minutes": 22.285714285714285,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 312408,
+          "one_tuvi_batch_percent_realm_xp": 0.016256855908830723,
+          "theoretical_daily_tuvi_xp_saturation_only": 173560000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 24,
+          "quality": 1,
+          "noncombat_worker_minutes_reference": 248.63,
+          "plot_minutes_reference": 164,
+          "expected_directed_kills": 51.43,
+          "expected_hunt_minutes_at_4min_per_kill": 205.71,
+          "total_known_worker_minutes_reference": 454.34,
+          "expected_kills_by_species": {
+            "hon_don_hung_thu": 45.714285714285715,
+            "huyet_nguyet_quy_vuong": 5.714285714285714
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 8,
+              "plot_minutes": 32,
+              "worker_minutes": 16
+            },
+            {
+              "id": "than_mach_tinh",
+              "daily_units": 26.857142857142858,
+              "worker_minutes": 161.14285714285714,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 15,
+              "plot_minutes": 120,
+              "worker_minutes": 30
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 6,
+              "plot_minutes": 12,
+              "worker_minutes": 7.199999999999999
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 5.571428571428571,
+              "worker_minutes": 22.285714285714285,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 165312,
+          "one_tuvi_batch_percent_realm_xp": 0.006773693915181315,
+          "theoretical_daily_tuvi_xp_saturation_only": 91840000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 24,
+          "quality": 4,
+          "noncombat_worker_minutes_reference": 344.63,
+          "plot_minutes_reference": 164,
+          "expected_directed_kills": 91.43,
+          "expected_hunt_minutes_at_4min_per_kill": 365.71,
+          "total_known_worker_minutes_reference": 710.34,
+          "expected_kills_by_species": {
+            "hon_don_hung_thu": 85.71428571428572,
+            "huyet_nguyet_quy_vuong": 5.714285714285714
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 8,
+              "plot_minutes": 32,
+              "worker_minutes": 16
+            },
+            {
+              "id": "than_mach_tinh",
+              "daily_units": 42.85714285714286,
+              "worker_minutes": 257.14285714285717,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 15,
+              "plot_minutes": 120,
+              "worker_minutes": 30
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 6,
+              "plot_minutes": 12,
+              "worker_minutes": 7.199999999999999
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 5.571428571428571,
+              "worker_minutes": 22.285714285714285,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 330624,
+          "one_tuvi_batch_percent_realm_xp": 0.01354738783036263,
+          "theoretical_daily_tuvi_xp_saturation_only": 183680000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 25,
+          "quality": 1,
+          "noncombat_worker_minutes_reference": 253.77,
+          "plot_minutes_reference": 164,
+          "expected_directed_kills": 53.33,
+          "expected_hunt_minutes_at_4min_per_kill": 213.33,
+          "total_known_worker_minutes_reference": 467.1,
+          "expected_kills_by_species": {
+            "cuu_u_yeu_ton": 45.714285714285715,
+            "huyet_nguyet_quy_vuong": 7.619047619047619
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 8,
+              "plot_minutes": 32,
+              "worker_minutes": 16
+            },
+            {
+              "id": "than_mach_tinh",
+              "daily_units": 27.714285714285715,
+              "worker_minutes": 166.28571428571428,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 15,
+              "plot_minutes": 120,
+              "worker_minutes": 30
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 6,
+              "plot_minutes": 12,
+              "worker_minutes": 7.199999999999999
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 5.571428571428571,
+              "worker_minutes": 22.285714285714285,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 175104,
+          "one_tuvi_batch_percent_realm_xp": 0.005649427326988224,
+          "theoretical_daily_tuvi_xp_saturation_only": 97280000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 25,
+          "quality": 4,
+          "noncombat_worker_minutes_reference": 349.77,
+          "plot_minutes_reference": 164,
+          "expected_directed_kills": 93.33,
+          "expected_hunt_minutes_at_4min_per_kill": 373.33,
+          "total_known_worker_minutes_reference": 723.1,
+          "expected_kills_by_species": {
+            "cuu_u_yeu_ton": 85.71428571428572,
+            "huyet_nguyet_quy_vuong": 7.619047619047619
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 8,
+              "plot_minutes": 32,
+              "worker_minutes": 16
+            },
+            {
+              "id": "than_mach_tinh",
+              "daily_units": 43.714285714285715,
+              "worker_minutes": 262.2857142857143,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 15,
+              "plot_minutes": 120,
+              "worker_minutes": 30
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 6,
+              "plot_minutes": 12,
+              "worker_minutes": 7.199999999999999
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 5.571428571428571,
+              "worker_minutes": 22.285714285714285,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 350208,
+          "one_tuvi_batch_percent_realm_xp": 0.011298854653976448,
+          "theoretical_daily_tuvi_xp_saturation_only": 194560000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 26,
+          "quality": 1,
+          "noncombat_worker_minutes_reference": 238.34,
+          "plot_minutes_reference": 164,
+          "expected_directed_kills": 36.33,
+          "expected_hunt_minutes_at_4min_per_kill": 145.31,
+          "total_known_worker_minutes_reference": 383.65,
+          "expected_kills_by_species": {
+            "hu_khong_yeu_lien": 19.591836734693878,
+            "cuu_u_huyet_hat": 16.734693877551024
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 8,
+              "plot_minutes": 32,
+              "worker_minutes": 16
+            },
+            {
+              "id": "hon_don_tuy_hoa",
+              "daily_units": 10.714285714285714,
+              "worker_minutes": 64.28571428571428,
+              "node_units_per_480min": 26,
+              "one_node_coverage": true
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 15,
+              "plot_minutes": 120,
+              "worker_minutes": 30
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 6,
+              "plot_minutes": 12,
+              "worker_minutes": 7.199999999999999
+            },
+            {
+              "id": "than_mach_tinh",
+              "daily_units": 14.428571428571429,
+              "worker_minutes": 86.57142857142857,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 5.571428571428571,
+              "worker_minutes": 22.285714285714285,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 185400,
+          "one_tuvi_batch_percent_realm_xp": 0.0047100068592332905,
+          "theoretical_daily_tuvi_xp_saturation_only": 103000000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 26,
+          "quality": 4,
+          "noncombat_worker_minutes_reference": 334.34,
+          "plot_minutes_reference": 164,
+          "expected_directed_kills": 59.18,
+          "expected_hunt_minutes_at_4min_per_kill": 236.73,
+          "total_known_worker_minutes_reference": 571.08,
+          "expected_kills_by_species": {
+            "hu_khong_yeu_lien": 36.734693877551024,
+            "cuu_u_huyet_hat": 22.44897959183674
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 8,
+              "plot_minutes": 32,
+              "worker_minutes": 16
+            },
+            {
+              "id": "hon_don_tuy_hoa",
+              "daily_units": 26.714285714285715,
+              "worker_minutes": 160.28571428571428,
+              "node_units_per_480min": 26,
+              "one_node_coverage": false
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 15,
+              "plot_minutes": 120,
+              "worker_minutes": 30
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 6,
+              "plot_minutes": 12,
+              "worker_minutes": 7.199999999999999
+            },
+            {
+              "id": "than_mach_tinh",
+              "daily_units": 14.428571428571429,
+              "worker_minutes": 86.57142857142857,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 5.571428571428571,
+              "worker_minutes": 22.285714285714285,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 370800,
+          "one_tuvi_batch_percent_realm_xp": 0.009420013718466581,
+          "theoretical_daily_tuvi_xp_saturation_only": 206000000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 27,
+          "quality": 1,
+          "noncombat_worker_minutes_reference": 243.49,
+          "plot_minutes_reference": 164,
+          "expected_directed_kills": 60,
+          "expected_hunt_minutes_at_4min_per_kill": 240,
+          "total_known_worker_minutes_reference": 483.49,
+          "expected_kills_by_species": {
+            "diet_gioi_ma_su": 45.714285714285715,
+            "cuu_u_huyet_hat": 14.285714285714285
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 8,
+              "plot_minutes": 32,
+              "worker_minutes": 16
+            },
+            {
+              "id": "hon_don_tuy_hoa",
+              "daily_units": 11.571428571428571,
+              "worker_minutes": 69.42857142857143,
+              "node_units_per_480min": 26,
+              "one_node_coverage": true
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 15,
+              "plot_minutes": 120,
+              "worker_minutes": 30
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 6,
+              "plot_minutes": 12,
+              "worker_minutes": 7.199999999999999
+            },
+            {
+              "id": "than_mach_tinh",
+              "daily_units": 14.428571428571429,
+              "worker_minutes": 86.57142857142857,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 5.571428571428571,
+              "worker_minutes": 22.285714285714285,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 196200,
+          "one_tuvi_batch_percent_realm_xp": 0.003924627940470475,
+          "theoretical_daily_tuvi_xp_saturation_only": 109000000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 27,
+          "quality": 4,
+          "noncombat_worker_minutes_reference": 339.49,
+          "plot_minutes_reference": 164,
+          "expected_directed_kills": 100,
+          "expected_hunt_minutes_at_4min_per_kill": 400,
+          "total_known_worker_minutes_reference": 739.49,
+          "expected_kills_by_species": {
+            "diet_gioi_ma_su": 85.71428571428572,
+            "cuu_u_huyet_hat": 14.285714285714285
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 8,
+              "plot_minutes": 32,
+              "worker_minutes": 16
+            },
+            {
+              "id": "hon_don_tuy_hoa",
+              "daily_units": 27.571428571428573,
+              "worker_minutes": 165.42857142857144,
+              "node_units_per_480min": 26,
+              "one_node_coverage": false
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 15,
+              "plot_minutes": 120,
+              "worker_minutes": 30
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 6,
+              "plot_minutes": 12,
+              "worker_minutes": 7.199999999999999
+            },
+            {
+              "id": "than_mach_tinh",
+              "daily_units": 14.428571428571429,
+              "worker_minutes": 86.57142857142857,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 5.571428571428571,
+              "worker_minutes": 22.285714285714285,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 392400,
+          "one_tuvi_batch_percent_realm_xp": 0.00784925588094095,
+          "theoretical_daily_tuvi_xp_saturation_only": 218000000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 28,
+          "quality": 1,
+          "noncombat_worker_minutes_reference": 267.83,
+          "plot_minutes_reference": 186,
+          "expected_directed_kills": 65.71,
+          "expected_hunt_minutes_at_4min_per_kill": 262.86,
+          "total_known_worker_minutes_reference": 530.69,
+          "expected_kills_by_species": {
+            "hon_nguyen_lan_thu": 45.714285714285715,
+            "cuu_u_huyet_hat": 20
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 9,
+              "plot_minutes": 36,
+              "worker_minutes": 18
+            },
+            {
+              "id": "hon_don_tuy_hoa",
+              "daily_units": 13.428571428571429,
+              "worker_minutes": 80.57142857142857,
+              "node_units_per_480min": 26,
+              "one_node_coverage": true
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 17,
+              "plot_minutes": 136,
+              "worker_minutes": 34
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 7,
+              "plot_minutes": 14,
+              "worker_minutes": 8.399999999999999
+            },
+            {
+              "id": "than_mach_tinh",
+              "daily_units": 15.428571428571429,
+              "worker_minutes": 92.57142857142857,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 5.571428571428571,
+              "worker_minutes": 22.285714285714285,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 207756,
+          "one_tuvi_batch_percent_realm_xp": 0.003272263348558828,
+          "theoretical_daily_tuvi_xp_saturation_only": 115420000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 28,
+          "quality": 4,
+          "noncombat_worker_minutes_reference": 363.83,
+          "plot_minutes_reference": 186,
+          "expected_directed_kills": 105.71,
+          "expected_hunt_minutes_at_4min_per_kill": 422.86,
+          "total_known_worker_minutes_reference": 786.69,
+          "expected_kills_by_species": {
+            "hon_nguyen_lan_thu": 85.71428571428572,
+            "cuu_u_huyet_hat": 20
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 9,
+              "plot_minutes": 36,
+              "worker_minutes": 18
+            },
+            {
+              "id": "hon_don_tuy_hoa",
+              "daily_units": 29.428571428571427,
+              "worker_minutes": 176.57142857142856,
+              "node_units_per_480min": 26,
+              "one_node_coverage": false
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 17,
+              "plot_minutes": 136,
+              "worker_minutes": 34
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 7,
+              "plot_minutes": 14,
+              "worker_minutes": 8.399999999999999
+            },
+            {
+              "id": "than_mach_tinh",
+              "daily_units": 15.428571428571429,
+              "worker_minutes": 92.57142857142857,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 5.571428571428571,
+              "worker_minutes": 22.285714285714285,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 415512,
+          "one_tuvi_batch_percent_realm_xp": 0.006544526697117656,
+          "theoretical_daily_tuvi_xp_saturation_only": 230840000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 29,
+          "quality": 1,
+          "noncombat_worker_minutes_reference": 274.69,
+          "plot_minutes_reference": 186,
+          "expected_directed_kills": 74.29,
+          "expected_hunt_minutes_at_4min_per_kill": 297.14,
+          "total_known_worker_minutes_reference": 571.83,
+          "expected_kills_by_species": {
+            "vo_tuong_yeu_long": 45.714285714285715,
+            "cuu_u_huyet_hat": 28.57142857142857
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 9,
+              "plot_minutes": 36,
+              "worker_minutes": 18
+            },
+            {
+              "id": "hon_don_tuy_hoa",
+              "daily_units": 14.571428571428571,
+              "worker_minutes": 87.42857142857143,
+              "node_units_per_480min": 26,
+              "one_node_coverage": true
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 17,
+              "plot_minutes": 136,
+              "worker_minutes": 34
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 7,
+              "plot_minutes": 14,
+              "worker_minutes": 8.399999999999999
+            },
+            {
+              "id": "than_mach_tinh",
+              "daily_units": 15.428571428571429,
+              "worker_minutes": 92.57142857142857,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 5.571428571428571,
+              "worker_minutes": 22.285714285714285,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [
+            "an_than_gioi"
+          ],
+          "one_tuvi_batch_xp": 219888,
+          "one_tuvi_batch_percent_realm_xp": 0.002727056255580911,
+          "theoretical_daily_tuvi_xp_saturation_only": 122160000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 29,
+          "quality": 4,
+          "noncombat_worker_minutes_reference": 370.69,
+          "plot_minutes_reference": 186,
+          "expected_directed_kills": 114.29,
+          "expected_hunt_minutes_at_4min_per_kill": 457.14,
+          "total_known_worker_minutes_reference": 827.83,
+          "expected_kills_by_species": {
+            "vo_tuong_yeu_long": 85.71428571428572,
+            "cuu_u_huyet_hat": 28.57142857142857
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 9,
+              "plot_minutes": 36,
+              "worker_minutes": 18
+            },
+            {
+              "id": "hon_don_tuy_hoa",
+              "daily_units": 30.57142857142857,
+              "worker_minutes": 183.42857142857142,
+              "node_units_per_480min": 26,
+              "one_node_coverage": false
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 17,
+              "plot_minutes": 136,
+              "worker_minutes": 34
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 7,
+              "plot_minutes": 14,
+              "worker_minutes": 8.399999999999999
+            },
+            {
+              "id": "than_mach_tinh",
+              "daily_units": 15.428571428571429,
+              "worker_minutes": 92.57142857142857,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 5.571428571428571,
+              "worker_minutes": 22.285714285714285,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [
+            "an_than_gioi"
+          ],
+          "one_tuvi_batch_xp": 439776,
+          "one_tuvi_batch_percent_realm_xp": 0.005454112511161822,
+          "theoretical_daily_tuvi_xp_saturation_only": 244320000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 30,
+          "quality": 1,
+          "noncombat_worker_minutes_reference": 212.26,
+          "plot_minutes_reference": 114,
+          "expected_directed_kills": 19.05,
+          "expected_hunt_minutes_at_4min_per_kill": 76.19,
+          "total_known_worker_minutes_reference": 288.45,
+          "expected_kills_by_species": {
+            "vo_tuong_yeu_long": 19.047619047619047
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 9,
+              "plot_minutes": 36,
+              "worker_minutes": 18
+            },
+            {
+              "id": "hon_don_tuy_hoa",
+              "daily_units": 9,
+              "worker_minutes": 54,
+              "node_units_per_480min": 26,
+              "one_node_coverage": true
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 8,
+              "plot_minutes": 64,
+              "worker_minutes": 16
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 7,
+              "plot_minutes": 14,
+              "worker_minutes": 8.399999999999999
+            },
+            {
+              "id": "than_mach_tinh",
+              "daily_units": 15.428571428571429,
+              "worker_minutes": 92.57142857142857,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 3.5714285714285716,
+              "worker_minutes": 14.285714285714286,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 232668,
+          "one_tuvi_batch_percent_realm_xp": 0.002272104060467569,
+          "theoretical_daily_tuvi_xp_saturation_only": 129260000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        },
+        {
+          "realm": 30,
+          "quality": 4,
+          "noncombat_worker_minutes_reference": 284.26,
+          "plot_minutes_reference": 114,
+          "expected_directed_kills": 45.71,
+          "expected_hunt_minutes_at_4min_per_kill": 182.86,
+          "total_known_worker_minutes_reference": 467.11,
+          "expected_kills_by_species": {
+            "vo_tuong_yeu_long": 45.714285714285715
+          },
+          "over_reference_120_kills": false,
+          "physical_demand": [
+            {
+              "id": "thanh_linh_thao",
+              "daily_units": 9,
+              "plot_minutes": 36,
+              "worker_minutes": 18
+            },
+            {
+              "id": "hon_don_tuy_hoa",
+              "daily_units": 21,
+              "worker_minutes": 126,
+              "node_units_per_480min": 26,
+              "one_node_coverage": true
+            },
+            {
+              "id": "tu_van_thao",
+              "daily_units": 8,
+              "plot_minutes": 64,
+              "worker_minutes": 16
+            },
+            {
+              "id": "linh_coc",
+              "daily_units": 7,
+              "plot_minutes": 14,
+              "worker_minutes": 8.399999999999999
+            },
+            {
+              "id": "than_mach_tinh",
+              "daily_units": 15.428571428571429,
+              "worker_minutes": 92.57142857142857,
+              "node_units_per_480min": 60,
+              "one_node_coverage": true
+            },
+            {
+              "id": "linh_moc",
+              "daily_units": 3.5714285714285716,
+              "worker_minutes": 14.285714285714286,
+              "node_units_per_480min": 120,
+              "one_node_coverage": true
+            }
+          ],
+          "unpriced_or_unmodeled_sources": [],
+          "body_trial_seals": [],
+          "one_tuvi_batch_xp": 465336,
+          "one_tuvi_batch_percent_realm_xp": 0.004544208120935138,
+          "theoretical_daily_tuvi_xp_saturation_only": 258520000,
+          "satiety_limit_not_supply_or_joint_body_allowance": true
+        }
+      ],
+      "note": "Fractional daily-equivalent demands for weekly gear and gates; actual inventory orders integer, reserve whole gate, no fractional craft. For same species take max of expected kills per ingredient (shared kill may drop both); sum across different species, map travel and probability tail may exceed this estimate. No stock/route/worker guarantee. Alchemy assumes old candidate 3-minute cycle; does not include learning/repair, food, wages, queue, seeds, trial time, actual forge work, supply travel beyond reference, retries, or offline. Plot time not worker time. 20,000 pills/day theoretical maximum shared with Body at cost50, not a target."
+    },
+    "reservation_contract": {
+      "priority": [
+        "active job inputs already reserved",
+        "next exact Body gate materials and seal, if owner has authorized preparation",
+        "essential food/heal/return supplies",
+        "owner approved orders",
+        "optional upgrades and Q2–Q4",
+        "sale only above protected reserves"
+      ],
+      "note": "Priority order is implementation proposal; owner policy can explicitly reprioritize within D03 protected improvement allocation. Reserve complete actual gate by identity, do not consume twice or count future harvest. All current 19 Body IDs retained; no change to quantities."
+    },
+    "validation": {
+      "primary_profiles": 65,
+      "missing65": [],
+      "unregistered_candidate_profiles": 51,
+      "body_gate_rows": 29,
+      "body_gate_ids": 19,
+      "missingDemandProfiles": [],
+      "q1_over_120": [],
+      "q4_over_120": [
+        10
+      ],
+      "invalid_rates": [],
+      "runtime_enabled": 8
+    }
   }
 }
