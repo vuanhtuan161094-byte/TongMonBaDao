@@ -932,3 +932,41 @@ This framework is closed, but the following are intentionally separate future de
 Those systems must conform to this framework unless the user explicitly revises the authority.
 
 No gameplay runtime code was implemented by this design lock.
+
+## D02 — DISCIPLE LIFE AI — OWNER LOCKED 2026-12-03
+
+Scope: TOTAL GAMEPLAY DEPTH DESIGN, existing G05–G07, ONE GAME / PR72 / Web only. Read D01 in [P3_7_TIME_SPEED_COOLDOWN_SPEC.md](P3_7_TIME_SPEED_COOLDOWN_SPEC.md). Design decisions, NOT gameplay implementation or runtime acceptance.
+
+| ID | Owner decision (verbatim) |
+|---|---|
+| 11C | Tông chủ đặt nhiệm vụ và chính sách; đệ tử tự quyết định trong phạm vi cho phép. |
+| 12C | HP, Injury, nhu cầu nghỉ ngơi và ăn uống tinh gọn; không mô phỏng quá nhiều nhu cầu phụ. |
+| 13C | Mệt mỏi tích lũy theo thời gian và cường độ công việc, tự nghỉ khi cần; không dùng Thể Lực Viễn Chinh. |
+| 14C | Nhu cầu ăn thay đổi theo cảnh giới; linh thực và đan dược có vai trò phù hợp. |
+| 15C | Giảm hiệu suất và ưu tiên tìm thức ăn; không chết đói trong gameplay thông thường. |
+| 16C | Nghỉ tại động phủ, công trình hoặc điểm nghỉ hợp lệ tùy hoạt động. |
+| 17C | Một trạng thái tâm trạng tổng hợp, chịu tác động từ sự kiện, sinh hoạt và quan hệ. |
+| 18C | Thay đổi theo đãi ngộ, quan hệ và biến cố; cảnh báo trước hậu quả nghiêm trọng. |
+| 19C | Ảnh hưởng ưu tiên, mức chấp nhận rủi ro, chi tiêu và cách lựa chọn hành động. |
+| 20C | Mục tiêu ngắn hạn và dài hạn có thể thay đổi theo trải nghiệm. |
+| 21C | Ưu tiên nhiệm vụ Tông chủ, kết hợp thiên phú, năng lực và sở thích trong phạm vi được phép. |
+| 22C | Nguy hiểm, thương tích, nhu cầu khẩn cấp hoặc lệnh ưu tiên được phép gián đoạn; bảo toàn tiến độ hợp lệ. |
+| 23C | Lịch linh hoạt theo nhóm công việc, trạng thái và chính sách Tông Môn. |
+| 24C | Quan hệ phát sinh từ cùng làm việc, học tập, chiến đấu và sự kiện có ý nghĩa. |
+| 25C | Đệ tử tự mua vật phẩm phù hợp trong ngân sách và chính sách đã thiết lập. |
+| 26C | Tự kiểm tra HP, thuốc, trang bị, sức mạnh, túi đồ và điều kiện xuất hành. |
+| 27C | Theo HP, thuốc, nguy hiểm, tính cách, đồng đội và chính sách an toàn. |
+| 28C | Tự tu luyện, học tập, nghỉ ngơi hoặc tìm công việc hợp lệ theo chính sách. |
+| 29C | Cho phép lệnh ưu tiên, triệu hồi, điều động, cấm hoạt động và khóa nhiệm vụ. |
+| 30C | Hiển thị hoạt động, mục tiêu, nguyên nhân, điểm đến, ETA và trở ngại hiện tại. |
+
+Reconciliation with prior authorities:
+- D02 explicitly authorizes compact food/rest needs and work fatigue as living state, never a new permanent foundation, never the expedition stamina meter. The older prohibition against unapproved work fatigue is satisfied by this owner decision; no numerical fatigue tax, food rate, recovery coefficient or productivity curve is authorized yet. Preserve outside-map-only Thể Lực Viễn Chinh and Injury=1 PvE exclusion.
+- Tâm Trạng here is the separate aggregate living/behavioral state already contemplated in this framework. It is NOT Tâm Tính D7, Tâm Cảnh, an eighth foundation, another cultivation track, or a new source of Tâm Tính effects. The older D1 Mind Nature contract's ban on adding mood as a Mind Nature mechanic remains; its broader wording against any mood system is superseded solely by D02 decision 17C.
+- One authoritative job and actor identity remain. Safety and eligibility gates take precedence over a task lock. A job can contain travel, service/queue, work, carry and deposit; no action reward before arrival and actual completion, no reward for mere animation. Recall is a travel/order transition, not teleportation by default.
+- Interruption must reconcile elapsed work, reserved inputs, carried output, destination and job reservations before reassignment. Exact per-job pause/refund/resume rules remain open for D08/D11/D12. Natural Tu Vi uses the existing scheduler once, not a second job.
+- Personal purchases must be actual authorized stock/currency transfers under one economy authority. D02 does not transfer Sect-owned equipment ownership or create a second Warehouse, nor does it authorize shop prices, credit or free food. M09 temporary loot bag remains non-spendable until delivery.
+- PvE readiness/retreat uses Combat V2 stats, encounter mechanics and actual supplies, not legacy combat_power as a damage authority. No activation of candidate monsters, boss loot or unapproved item sources. A shortage must have an actionable reason, not an infinite retry loop.
+- Detailed and background simulation must share timing, resource settlement, safety and deterministic save/reload outcomes; exact AI decision cadence/utility weights, need thresholds, job scheduling, relationship persistence limits, loyalty consequences and offline policy remain open. No gameplay code authorized.
+
+Next: D03 DISCIPLE GROWTH, then D04–D05. Reuse existing source contracts and stable IDs; no new branch/runtime/save/duplicate design authority.
