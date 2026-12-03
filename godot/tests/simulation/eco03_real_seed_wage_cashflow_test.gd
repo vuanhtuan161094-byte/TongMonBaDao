@@ -30,7 +30,7 @@ func _run() -> void:
         and bool(economy.enable_v1(state).get("ok",false))
         and not economy.sx_v55_r12_enabled(state),
         "Source must be six original disciples, 500 LT and public LT2/T2/W2 HOLD"): return
-    if not _check(crops.all_crop_ids().size() == 3
+    if not _check(crops.all_crop_ids().size() == 6
         and crops.cost(&"linh_coc") == 3
         and crops.cost(&"thanh_linh_thao") == 4
         and crops.cost(&"tu_van_thao") == 14

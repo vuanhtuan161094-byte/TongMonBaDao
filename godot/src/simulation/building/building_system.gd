@@ -1385,9 +1385,12 @@ func alchemy_batch_cost_reference(state: SimulationState, hall_id: StringName,
     var resources := ResourceRegistry.new()
     var material_value := 0
     var unpriced: Array[String] = []
+    var r24_references: Dictionary = {"thanh_linh_thao":6,"linh_coc":4,"tu_van_thao":8,"huyet_linh_sam":23,"kim_cot_thao":56,"tien_tuy_lien":273,"linh_moc":2,"huyen_thiet":10,"than_mach_tinh":1388,"bat_hoai_tuy_dich":711,"hon_don_tuy_hoa":4236,"tmb.monster.material.r03.essence":52,"tmb.monster.material.r03.bone":18,"tmb.monster.material.r04.essence":65,"tmb.monster.material.r04.bone":22,"tmb.monster.material.r05.essence":82,"tmb.monster.material.r05.bone":28,"tmb.monster.material.r06.essence":102,"tmb.monster.material.r06.bone":34,"tmb.monster.material.r07.essence":50,"tmb.monster.material.r07.bone":17,"tmb.monster.material.r08.essence":159,"tmb.monster.material.r08.bone":53,"tmb.monster.material.r09.essence":199,"tmb.monster.material.r09.bone":67,"tmb.monster.material.r10.essence":248,"tmb.monster.material.r10.bone":83,"linh_thu_cot_ngoc":252,"tmb.monster.material.r11.bone":84,"tmb.monster.material.r12.essence":387,"tmb.monster.material.r12.bone":129,"tmb.monster.material.r13.essence":393,"tmb.monster.material.r13.bone":131,"tmb.monster.material.r14.essence":492,"tmb.monster.material.r14.bone":164,"tmb.monster.material.r15.essence":298,"tmb.monster.material.r15.bone":100,"tmb.monster.material.r16.essence":768,"tmb.monster.material.r16.bone":256,"tmb.monster.material.r17.essence":960,"tmb.monster.material.r17.bone":320,"dai_la_kim_cot":1200,"tmb.monster.material.r18.bone":400,"tmb.monster.material.r19.essence":1499,"tmb.monster.material.r19.bone":500,"tmb.monster.material.r20.essence":1874,"tmb.monster.material.r20.bone":625,"tmb.monster.material.r21.essence":1249,"than_thu_cot":1249,"tmb.monster.material.r22.essence":2928,"tmb.monster.material.r22.bone":976,"tmb.monster.material.r23.essence":3660,"tmb.monster.material.r23.bone":1220,"tmb.monster.material.r24.essence":4574,"tmb.monster.material.r24.bone":1525,"tmb.monster.material.r25.essence":5718,"tmb.monster.material.r25.bone":1906,"tmb.monster.material.r26.essence":3466,"tmb.monster.material.r26.bone":1156,"tmb.monster.material.r27.essence":8934,"tmb.monster.material.r27.bone":2978,"tmb.monster.material.r28.essence":11167,"tmb.monster.material.r28.bone":3723,"tmb.monster.material.r29.essence":13959,"tmb.monster.material.r29.bone":4653,"tinh_lang_bi":10,"linh_tuy":14,"huyet_thu_tinh_huyet":84,"tien_thu_chan_cot":497,"bat_diet_than_cot":5776,"an_nhan_gioi":9000,"an_tien_gioi":380000,"an_than_gioi":9500000,"thanh_thiet":8,"yeu_dan":18}
     for id in plan["requirements"].keys():
         var amount := int(plan["requirements"][id])
         var reference := int(resources.definition(StringName(id)).get("market_value",0))
+        if reference <= 0:
+            reference = int(r24_references.get(str(id),0))
         if amount <= 0:
             return {"ok":false,"reason":"invalid_bom_quantity"}
         if reference <= 0:
@@ -1660,6 +1663,8 @@ func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, 
         return {"ok": false, "completed": false, "reason": "no_affordable_or_needed_crop"}
     var plot_index := int(planned.get("index",-1))
     var crop_id := StringName(planned.get("crop_id",""))
+    if SpiritCropRegistry.R24_ADVANCED_CROPS.has(str(crop_id)) and (not EconomySystem.new().r24_funded_jobs_enabled(state) or sx_v55_bulk_enabled(state) or not DiscipleRealmProgressV2.owns_v2_progression(disciple)):
+        return {"ok":false,"completed":false,"reason":"r24_advanced_crop_requires_funded_normal_worker"}
 
     # ECO-03: use the exact authored crop cost. A failed preflight cannot
     # debit cash, reserve a plot or leave an orphan seed receipt.
@@ -2389,6 +2394,8 @@ func _first_startable_spirit_plot(state: SimulationState,field: BuildingState,da
 func _select_crop(state: SimulationState, field: BuildingState, data: Dictionary, plot_id: String = "") -> StringName:
     var eligible: Array[StringName] = []
     for crop_id in crop_registry.eligible_crop_ids(field.level):
+        if SpiritCropRegistry.R24_ADVANCED_CROPS.has(str(crop_id)) and (not EconomySystem.new().r24_funded_jobs_enabled(state) or sx_v55_bulk_enabled(state)):
+            continue
         if state.sect.spirit_stones >= crop_registry.cost(crop_id):
             eligible.append(crop_id)
     if eligible.is_empty():

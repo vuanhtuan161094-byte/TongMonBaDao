@@ -164,11 +164,19 @@ func process_logistics_tick(state: SimulationState) -> void:
     # role. Use the semantic accessor instead of treating role storage as a
     # profession system; P2.7+ workforce logistics remains a separate concept.
     var organization := OrganizationSystem.new()
+    var funded := EconomySystem.new().r24_funded_jobs_enabled(state)
+    if funded and int(state.sect.needs_stats.get("r24_last_logistics_tick",0)) == state.tick:
+        return
     var logistics_count := 0
     var disciple_ids: Array = state.disciples.keys()
     disciple_ids.sort()
     for raw_id in disciple_ids:
         if organization.combat_role_for_disciple(state, StringName(raw_id)) == OrganizationSystem.ROLE_LOGISTICS:
+            var worker: DiscipleState = state.disciples[raw_id]
+            if funded and (worker.region_id != &"sect" or worker.hp <= 0.0 or worker.injury_level != 0 or not worker.active_job_id.is_empty() or not worker.active_pve_encounter_id.is_empty() or not worker.work_cycle_state.is_empty() or not [&"EVALUATE",&"IDLE",&"REST"].has(worker.current_action)):
+                continue
+            if funded and (BuildingSystem.new().disciple_has_active_spirit_plot(state,worker.id) or BuildingSystem.new().disciple_has_active_timed_recipe(state,worker.id) or not BuildingSystem.new().active_resource_timer_for_worker(state,worker.id).is_empty()):
+                continue
             logistics_count += 1
     if logistics_count <= 0:
         return
@@ -188,8 +196,21 @@ func process_logistics_tick(state: SimulationState) -> void:
 
     var old_medicine := state.sect.medicine_stock
     var old_supplies := state.sect.supply_stock
-    state.sect.medicine_stock = mini(MEDICINE_CAP, old_medicine + medicine_per_worker * logistics_count)
-    state.sect.supply_stock = mini(SUPPLY_CAP, old_supplies + supplies_per_worker * logistics_count)
+    if funded:
+        # No free output in R24: existing logistics interval converts real,
+        # unreserved inventory 1:1 into the existing needs stock.
+        var medicine_units := mini(MEDICINE_CAP-old_medicine,medicine_per_worker*logistics_count)
+        medicine_units = mini(medicine_units,warehouse.available_quantity(state,HEALING_PILL_ID))
+        var supply_units := mini(SUPPLY_CAP-old_supplies,supplies_per_worker*logistics_count)
+        supply_units = mini(supply_units,warehouse.available_quantity(state,&"linh_coc"))
+        if medicine_units > 0 and warehouse.consume(state,HEALING_PILL_ID,medicine_units):
+            state.sect.medicine_stock += medicine_units
+        if supply_units > 0 and warehouse.consume(state,&"linh_coc",supply_units):
+            state.sect.supply_stock += supply_units
+        state.sect.needs_stats["r24_last_logistics_tick"] = state.tick
+    else:
+        state.sect.medicine_stock = mini(MEDICINE_CAP, old_medicine + medicine_per_worker * logistics_count)
+        state.sect.supply_stock = mini(SUPPLY_CAP, old_supplies + supplies_per_worker * logistics_count)
 
     var medicine_gain := state.sect.medicine_stock - old_medicine
     var supplies_gain := state.sect.supply_stock - old_supplies

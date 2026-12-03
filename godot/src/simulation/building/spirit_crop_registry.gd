@@ -52,15 +52,83 @@ const DEFINITIONS := {
     }
 }
 
+# R24: paid plot crops, using the existing seed-fee and harvest transaction.
+const R24_ADVANCED_CROPS := {
+    "huyet_linh_sam": {
+        "name": "Huyết Linh Sâm",
+        "output_resource_id": "huyet_linh_sam",
+        "realm_grade": "nhan",
+        "realm_rank": 7,
+        "required_field_level": 25,
+        "plant_cost_spirit_stones": 12,
+        "base_cycle_ticks": 40,
+        "base_yield": 4,
+        "base_work_xp": 16,
+        "stock_target": 8,
+        "affinity_elements": [
+            "wood"
+        ],
+        "tags": [
+            "herb",
+            "alchemy",
+            "advanced_crop"
+        ],
+        "r24_only": true
+    },
+    "kim_cot_thao": {
+        "name": "Kim Cốt Thảo",
+        "output_resource_id": "kim_cot_thao",
+        "realm_grade": "nhan",
+        "realm_rank": 11,
+        "required_field_level": 38,
+        "plant_cost_spirit_stones": 20,
+        "base_cycle_ticks": 52,
+        "base_yield": 5,
+        "base_work_xp": 16,
+        "stock_target": 10,
+        "affinity_elements": [
+            "wood"
+        ],
+        "tags": [
+            "herb",
+            "alchemy",
+            "advanced_crop"
+        ],
+        "r24_only": true
+    },
+    "tien_tuy_lien": {
+        "name": "Tiên Tủy Liên",
+        "output_resource_id": "tien_tuy_lien",
+        "realm_grade": "tien",
+        "realm_rank": 15,
+        "required_field_level": 51,
+        "plant_cost_spirit_stones": 32,
+        "base_cycle_ticks": 64,
+        "base_yield": 6,
+        "base_work_xp": 16,
+        "stock_target": 12,
+        "affinity_elements": [
+            "wood"
+        ],
+        "tags": [
+            "herb",
+            "alchemy",
+            "advanced_crop"
+        ],
+        "r24_only": true
+    }
+}
+
 func has(crop_id: StringName) -> bool:
-    return DEFINITIONS.has(str(crop_id))
+    return DEFINITIONS.has(str(crop_id)) or R24_ADVANCED_CROPS.has(str(crop_id))
 
 func definition(crop_id: StringName) -> Dictionary:
-    return DEFINITIONS.get(str(crop_id), {})
+    return DEFINITIONS.get(str(crop_id), R24_ADVANCED_CROPS.get(str(crop_id), {}))
 
 func all_crop_ids() -> Array[StringName]:
     var result: Array[StringName] = []
     var ids: Array = DEFINITIONS.keys()
+    ids.append_array(R24_ADVANCED_CROPS.keys())
     ids.sort()
     for raw_id in ids:
         result.append(StringName(raw_id))
