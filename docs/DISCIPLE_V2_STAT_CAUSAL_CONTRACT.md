@@ -231,3 +231,7 @@ Full source-by-source matrix: `docs/DISCIPLE_V2_EFFECT_SOURCE_MATRIX.md`.
 **Required before full V2 production/trait consumer:** per-work-family canonical quantity/consumption/quality contract and no-stamina working implementation.
 
 This document authorizes no gameplay edits by itself. User-approved V2 conflict resolution is a design gate, not proof that legacy runtime has been migrated.
+
+## D03 — Current authority reconciliation (2026-12-03)
+
+The owner-locked D03 in [DISCIPLE_MASTER_SCHEMA.md](DISCIPLE_MASTER_SCHEMA.md) supersedes historical six-foundation-only quality wording: derived Disciple Quality now uses all seven permanent foundations including mind_nature; thresholds/distribution and migration are still open. D03 32B/33B explicitly approve +0.10 percentage points effect resistance per mind_nature point (cap +50 pp from this source) and +0.05% CULTIVATE efficiency per point (cap +25%). See [D1 Mind Nature contract](design/D1_MIND_NATURE_V2_EFFECT_CONTRACT_20261118.md). Earlier candidate/unapproved labels for these two coefficients are historical. D02 mood is a separate living state. Each Tu Vi breakthrough requires an explicit Sect Master action; permanent foundation-improvement resource allocation remains manual. No runtime or Save change is asserted. Preserve other V2 authorities.
