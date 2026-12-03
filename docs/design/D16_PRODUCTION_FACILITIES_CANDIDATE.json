@@ -2,7 +2,8 @@
   "status": "DESIGN_CANDIDATE_NOT_RUNTIME",
   "source_head": "4ec87db8418553f1c933e36ed50c4c6468adc432",
   "notes": [
-    "28 functional records = 27 physical/hypothetical facility families plus Chí Bảo collection; only 8 existing BuildingSystem type constants. New IDs design namespace only. Existing quote, starter configuration, milestone quantity, paid annex logic take precedence over generic candidates; no override of Hall/Residence specialized quotes, SX pilot, or Body training disabled upgrade. Hall cap max(10,2*Hall+8) retained as reference. Costs use existing material IDs, no fictional component keys. Non-mine/non-field milestones require actual capability qualification rather than unauthored material; rare features remain gated. Capacity numbers for non-runtime services provisional, no universal warehouse cap. D08 pre-upgrade capability fully available, passive crop releases worker. Residence bed baseline derived historical 8 total not verified per-instance formula. Actual layout, personal job eligibility and exact route needed."
+    "28 functional records = 27 physical/hypothetical facility families plus Chí Bảo collection; only 8 existing BuildingSystem type constants. New IDs design namespace only. Existing quote, starter configuration, milestone quantity, paid annex logic take precedence over generic candidates; no override of Hall/Residence specialized quotes, SX pilot, or Body training disabled upgrade. Hall cap max(10,2*Hall+8) retained as reference. Costs use existing material IDs, no fictional component keys. Non-mine/non-field milestones require actual capability qualification rather than unauthored material; rare features remain gated. Capacity numbers for non-runtime services provisional, no universal warehouse cap. D08 pre-upgrade capability fully available, passive crop releases worker. Residence bed baseline derived historical 8 total not verified per-instance formula. Actual layout, personal job eligibility and exact route needed.",
+    "R14 candidate amendment: remove 150 vague additional qualification predicates from ordinary numerical upgrade rows; exact prior level, Hall, authorized site, funding/materials, worker and elapsed construction still required. Special feature capability remains separately gated; existing specialized runtime gates (including Mine/Field component rules, Hall/Residence and disabled Body upgrade) are not overridden. No runtime activation."
   ],
   "facilities": [
     {
@@ -1928,9 +1929,22 @@
       "construction_active_minutes": 49,
       "min_hall_level": null,
       "capacity_after_candidate": 0,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "reference_generic_curve_actual_quote_precedence",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 9,
+        "minimum_hall_level": null,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "lương và thân phận",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.01",
@@ -2088,9 +2102,22 @@
       "construction_active_minutes": 84,
       "min_hall_level": null,
       "capacity_after_candidate": 0,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "reference_generic_curve_actual_quote_precedence",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 19,
+        "minimum_hall_level": null,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "cấp phát",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.01",
@@ -2248,9 +2275,22 @@
       "construction_active_minutes": 119,
       "min_hall_level": null,
       "capacity_after_candidate": 0,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "reference_generic_curve_actual_quote_precedence",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 29,
+        "minimum_hall_level": null,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "đường viện",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.01",
@@ -2568,9 +2608,22 @@
       "construction_active_minutes": 189,
       "min_hall_level": null,
       "capacity_after_candidate": 0,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "reference_generic_curve_actual_quote_precedence",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 49,
+        "minimum_hall_level": null,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "chân truyền",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.01",
@@ -2968,9 +3021,22 @@
       "construction_active_minutes": 277,
       "min_hall_level": null,
       "capacity_after_candidate": 0,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "reference_generic_curve_actual_quote_precedence",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 74,
+        "minimum_hall_level": null,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "lãnh địa",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.01",
@@ -3368,9 +3434,22 @@
       "construction_active_minutes": 364,
       "min_hall_level": null,
       "capacity_after_candidate": 0,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "reference_generic_curve_actual_quote_precedence",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 99,
+        "minimum_hall_level": null,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "quản trị hoàn thiện",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.02",
@@ -3512,9 +3591,22 @@
       "construction_active_minutes": 49,
       "min_hall_level": 1,
       "capacity_after_candidate": 3,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 9,
+        "minimum_hall_level": 1,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "phân loại",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.02",
@@ -3672,9 +3764,22 @@
       "construction_active_minutes": 84,
       "min_hall_level": 6,
       "capacity_after_candidate": 4,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 19,
+        "minimum_hall_level": 6,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "reserve",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.02",
@@ -3832,9 +3937,22 @@
       "construction_active_minutes": 119,
       "min_hall_level": 11,
       "capacity_after_candidate": 5,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 29,
+        "minimum_hall_level": 11,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "khóa quý",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.02",
@@ -4152,9 +4270,22 @@
       "construction_active_minutes": 189,
       "min_hall_level": 21,
       "capacity_after_candidate": 7,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 49,
+        "minimum_hall_level": 21,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "cấp phát",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.02",
@@ -4552,9 +4683,22 @@
       "construction_active_minutes": 277,
       "min_hall_level": 34,
       "capacity_after_candidate": 9,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 74,
+        "minimum_hall_level": 34,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "bán dư",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.02",
@@ -4952,9 +5096,22 @@
       "construction_active_minutes": 364,
       "min_hall_level": 46,
       "capacity_after_candidate": 12,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 99,
+        "minimum_hall_level": 46,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "mạng kho",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.03",
@@ -5096,9 +5253,22 @@
       "construction_active_minutes": 49,
       "min_hall_level": 1,
       "capacity_after_candidate": 10,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "reference_generic_curve_actual_quote_precedence",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 9,
+        "minimum_hall_level": 1,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "tự xếp giường",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.03",
@@ -5256,9 +5426,22 @@
       "construction_active_minutes": 84,
       "min_hall_level": 6,
       "capacity_after_candidate": 12,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "reference_generic_curve_actual_quote_precedence",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 19,
+        "minimum_hall_level": 6,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "comfort",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.03",
@@ -5416,9 +5599,22 @@
       "construction_active_minutes": 119,
       "min_hall_level": 11,
       "capacity_after_candidate": 14,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "reference_generic_curve_actual_quote_precedence",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 29,
+        "minimum_hall_level": 11,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "tĩnh dưỡng",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.03",
@@ -5736,9 +5932,22 @@
       "construction_active_minutes": 189,
       "min_hall_level": 21,
       "capacity_after_candidate": 18,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "reference_generic_curve_actual_quote_precedence",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 49,
+        "minimum_hall_level": 21,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "phòng ưu tiên",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.03",
@@ -6136,9 +6345,22 @@
       "construction_active_minutes": 277,
       "min_hall_level": 34,
       "capacity_after_candidate": 23,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "reference_generic_curve_actual_quote_precedence",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 74,
+        "minimum_hall_level": 34,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "phục hồi",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.03",
@@ -6536,9 +6758,22 @@
       "construction_active_minutes": 364,
       "min_hall_level": 46,
       "capacity_after_candidate": 28,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "reference_generic_curve_actual_quote_precedence",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 99,
+        "minimum_hall_level": 46,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "quản lý cư trú",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.04",
@@ -9860,9 +10095,22 @@
       "construction_active_minutes": 49,
       "min_hall_level": 1,
       "capacity_after_candidate": 4,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "reference_generic_curve_actual_quote_precedence",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 9,
+        "minimum_hall_level": 1,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "tái trồng",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.06",
@@ -10020,9 +10268,22 @@
       "construction_active_minutes": 84,
       "min_hall_level": 6,
       "capacity_after_candidate": 6,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "reference_generic_curve_actual_quote_precedence",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 19,
+        "minimum_hall_level": 6,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "phân khu",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.06",
@@ -10180,9 +10441,22 @@
       "construction_active_minutes": 119,
       "min_hall_level": 11,
       "capacity_after_candidate": 8,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "reference_generic_curve_actual_quote_precedence",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 29,
+        "minimum_hall_level": 11,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "cổ mộc",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.06",
@@ -10500,9 +10774,22 @@
       "construction_active_minutes": 189,
       "min_hall_level": 21,
       "capacity_after_candidate": 12,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "reference_generic_curve_actual_quote_precedence",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 49,
+        "minimum_hall_level": 21,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "habitat",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.06",
@@ -10900,9 +11187,22 @@
       "construction_active_minutes": 277,
       "min_hall_level": 34,
       "capacity_after_candidate": 17,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "reference_generic_curve_actual_quote_precedence",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 74,
+        "minimum_hall_level": 34,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "cây quý",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.06",
@@ -11300,9 +11600,22 @@
       "construction_active_minutes": 364,
       "min_hall_level": 46,
       "capacity_after_candidate": 22,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "reference_generic_curve_actual_quote_precedence",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 99,
+        "minimum_hall_level": 46,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "EXP nghề",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.07",
@@ -11444,9 +11757,22 @@
       "construction_active_minutes": 49,
       "min_hall_level": 1,
       "capacity_after_candidate": 6,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 9,
+        "minimum_hall_level": 1,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "xếp chỗ",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.07",
@@ -11604,9 +11930,22 @@
       "construction_active_minutes": 84,
       "min_hall_level": 6,
       "capacity_after_candidate": 8,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 19,
+        "minimum_hall_level": 6,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "giảng đạo",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.07",
@@ -11764,9 +12103,22 @@
       "construction_active_minutes": 119,
       "min_hall_level": 11,
       "capacity_after_candidate": 10,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 29,
+        "minimum_hall_level": 11,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "nhóm",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.07",
@@ -12084,9 +12436,22 @@
       "construction_active_minutes": 189,
       "min_hall_level": 21,
       "capacity_after_candidate": 14,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 49,
+        "minimum_hall_level": 21,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "tụ linh",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.07",
@@ -12484,9 +12849,22 @@
       "construction_active_minutes": 277,
       "min_hall_level": 34,
       "capacity_after_candidate": 19,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 74,
+        "minimum_hall_level": 34,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "cảm ngộ",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.07",
@@ -12884,9 +13262,22 @@
       "construction_active_minutes": 364,
       "min_hall_level": 46,
       "capacity_after_candidate": 24,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 99,
+        "minimum_hall_level": 46,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "hiệu suất",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.08",
@@ -13028,9 +13419,22 @@
       "construction_active_minutes": 49,
       "min_hall_level": 10,
       "capacity_after_candidate": 3,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 9,
+        "minimum_hall_level": 10,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "giá",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.08",
@@ -13188,9 +13592,22 @@
       "construction_active_minutes": 84,
       "min_hall_level": 10,
       "capacity_after_candidate": 4,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 19,
+        "minimum_hall_level": 10,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "hạng phòng",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.08",
@@ -13348,9 +13765,22 @@
       "construction_active_minutes": 119,
       "min_hall_level": 11,
       "capacity_after_candidate": 5,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 29,
+        "minimum_hall_level": 11,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "chuyên pháp",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.08",
@@ -13668,9 +14098,22 @@
       "construction_active_minutes": 189,
       "min_hall_level": 21,
       "capacity_after_candidate": 7,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 49,
+        "minimum_hall_level": 21,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "tụ linh",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.08",
@@ -14068,9 +14511,22 @@
       "construction_active_minutes": 277,
       "min_hall_level": 34,
       "capacity_after_candidate": 9,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 74,
+        "minimum_hall_level": 34,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "ngộ đạo",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.08",
@@ -14468,9 +14924,22 @@
       "construction_active_minutes": 364,
       "min_hall_level": 46,
       "capacity_after_candidate": 12,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 99,
+        "minimum_hall_level": 46,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "động phủ",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.09",
@@ -14612,9 +15081,22 @@
       "construction_active_minutes": 49,
       "min_hall_level": 1,
       "capacity_after_candidate": 4,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 9,
+        "minimum_hall_level": 1,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "triage",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.09",
@@ -14772,9 +15254,22 @@
       "construction_active_minutes": 84,
       "min_hall_level": 6,
       "capacity_after_candidate": 6,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 19,
+        "minimum_hall_level": 6,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "policy thuốc",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.09",
@@ -14932,9 +15427,22 @@
       "construction_active_minutes": 119,
       "min_hall_level": 11,
       "capacity_after_candidate": 8,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 29,
+        "minimum_hall_level": 11,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "trọng thương",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.09",
@@ -15252,9 +15760,22 @@
       "construction_active_minutes": 189,
       "min_hall_level": 21,
       "capacity_after_candidate": 12,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 49,
+        "minimum_hall_level": 21,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "debuff",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.09",
@@ -15652,9 +16173,22 @@
       "construction_active_minutes": 277,
       "min_hall_level": 34,
       "capacity_after_candidate": 17,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 74,
+        "minimum_hall_level": 34,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "cấp cứu",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.09",
@@ -16052,9 +16586,22 @@
       "construction_active_minutes": 364,
       "min_hall_level": 46,
       "capacity_after_candidate": 22,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 99,
+        "minimum_hall_level": 46,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "điều phối",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.10",
@@ -16196,9 +16743,22 @@
       "construction_active_minutes": 49,
       "min_hall_level": 1,
       "capacity_after_candidate": 3,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "reference_generic_curve_actual_quote_precedence",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 9,
+        "minimum_hall_level": 1,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "queue",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.10",
@@ -16356,9 +16916,22 @@
       "construction_active_minutes": 84,
       "min_hall_level": 6,
       "capacity_after_candidate": 4,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "reference_generic_curve_actual_quote_precedence",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 19,
+        "minimum_hall_level": 6,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "đa liệu",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.10",
@@ -16516,9 +17089,22 @@
       "construction_active_minutes": 119,
       "min_hall_level": 11,
       "capacity_after_candidate": 5,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "reference_generic_curve_actual_quote_precedence",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 29,
+        "minimum_hall_level": 11,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "yêu đan",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.10",
@@ -16836,9 +17422,22 @@
       "construction_active_minutes": 189,
       "min_hall_level": 21,
       "capacity_after_candidate": 7,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "reference_generic_curve_actual_quote_precedence",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 49,
+        "minimum_hall_level": 21,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "phẩm chất",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.10",
@@ -17236,9 +17835,22 @@
       "construction_active_minutes": 277,
       "min_hall_level": 34,
       "capacity_after_candidate": 9,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "reference_generic_curve_actual_quote_precedence",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 74,
+        "minimum_hall_level": 34,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "đan hiếm",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.10",
@@ -17636,9 +18248,22 @@
       "construction_active_minutes": 364,
       "min_hall_level": 46,
       "capacity_after_candidate": 12,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "reference_generic_curve_actual_quote_precedence",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 99,
+        "minimum_hall_level": 46,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "EXP nghề",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.11",
@@ -17780,9 +18405,22 @@
       "construction_active_minutes": 49,
       "min_hall_level": 1,
       "capacity_after_candidate": 3,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 9,
+        "minimum_hall_level": 1,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "auto repair",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.11",
@@ -17940,9 +18578,22 @@
       "construction_active_minutes": 84,
       "min_hall_level": 6,
       "capacity_after_candidate": 4,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 19,
+        "minimum_hall_level": 6,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "tinh luyện",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.11",
@@ -18100,9 +18751,22 @@
       "construction_active_minutes": 119,
       "min_hall_level": 11,
       "capacity_after_candidate": 5,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 29,
+        "minimum_hall_level": 11,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "vật liệu quái",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.11",
@@ -18420,9 +19084,22 @@
       "construction_active_minutes": 189,
       "min_hall_level": 21,
       "capacity_after_candidate": 7,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 49,
+        "minimum_hall_level": 21,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "tẩy luyện",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.11",
@@ -18820,9 +19497,22 @@
       "construction_active_minutes": 277,
       "min_hall_level": 34,
       "capacity_after_candidate": 9,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 74,
+        "minimum_hall_level": 34,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "đồ bộ cao",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.11",
@@ -19220,9 +19910,22 @@
       "construction_active_minutes": 364,
       "min_hall_level": 46,
       "capacity_after_candidate": 12,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 99,
+        "minimum_hall_level": 46,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "rare line",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.12",
@@ -19364,9 +20067,22 @@
       "construction_active_minutes": 49,
       "min_hall_level": 1,
       "capacity_after_candidate": 3,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 9,
+        "minimum_hall_level": 1,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "tái xuất",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.12",
@@ -19524,9 +20240,22 @@
       "construction_active_minutes": 84,
       "min_hall_level": 6,
       "capacity_after_candidate": 5,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 19,
+        "minimum_hall_level": 6,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "target",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.12",
@@ -19684,9 +20413,22 @@
       "construction_active_minutes": 119,
       "min_hall_level": 11,
       "capacity_after_candidate": 7,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 29,
+        "minimum_hall_level": 11,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "trinh sát",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.12",
@@ -20004,9 +20746,22 @@
       "construction_active_minutes": 189,
       "min_hall_level": 21,
       "capacity_after_candidate": 11,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 49,
+        "minimum_hall_level": 21,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "elite",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.12",
@@ -20404,9 +21159,22 @@
       "construction_active_minutes": 277,
       "min_hall_level": 34,
       "capacity_after_candidate": 16,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 74,
+        "minimum_hall_level": 34,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "boss",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.12",
@@ -20804,9 +21572,22 @@
       "construction_active_minutes": 364,
       "min_hall_level": 46,
       "capacity_after_candidate": 21,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 99,
+        "minimum_hall_level": 46,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "điều phối",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.13",
@@ -20948,9 +21729,22 @@
       "construction_active_minutes": 49,
       "min_hall_level": 10,
       "capacity_after_candidate": 4,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 9,
+        "minimum_hall_level": 10,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "auto loadout",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.13",
@@ -21108,9 +21902,22 @@
       "construction_active_minutes": 84,
       "min_hall_level": 10,
       "capacity_after_candidate": 6,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 19,
+        "minimum_hall_level": 10,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "dự trữ",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.13",
@@ -21268,9 +22075,22 @@
       "construction_active_minutes": 119,
       "min_hall_level": 11,
       "capacity_after_candidate": 8,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 29,
+        "minimum_hall_level": 11,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "tải trọng",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.13",
@@ -21588,9 +22408,22 @@
       "construction_active_minutes": 189,
       "min_hall_level": 21,
       "capacity_after_candidate": 12,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 49,
+        "minimum_hall_level": 21,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "tuyến",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.13",
@@ -21988,9 +22821,22 @@
       "construction_active_minutes": 277,
       "min_hall_level": 34,
       "capacity_after_candidate": 17,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 74,
+        "minimum_hall_level": 34,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "cache",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.13",
@@ -22388,9 +23234,22 @@
       "construction_active_minutes": 364,
       "min_hall_level": 46,
       "capacity_after_candidate": 22,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 99,
+        "minimum_hall_level": 46,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "mạng lưới",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.14",
@@ -22532,9 +23391,22 @@
       "construction_active_minutes": 49,
       "min_hall_level": 1,
       "capacity_after_candidate": 3,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 9,
+        "minimum_hall_level": 1,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "queue",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.14",
@@ -22692,9 +23564,22 @@
       "construction_active_minutes": 84,
       "min_hall_level": 6,
       "capacity_after_candidate": 4,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 19,
+        "minimum_hall_level": 6,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "kiểm supply",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.14",
@@ -22852,9 +23737,22 @@
       "construction_active_minutes": 119,
       "min_hall_level": 11,
       "capacity_after_candidate": 5,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 29,
+        "minimum_hall_level": 11,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "hộ tống",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.14",
@@ -23172,9 +24070,22 @@
       "construction_active_minutes": 189,
       "min_hall_level": 21,
       "capacity_after_candidate": 7,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 49,
+        "minimum_hall_level": 21,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "trận có điều kiện",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.14",
@@ -23572,9 +24483,22 @@
       "construction_active_minutes": 277,
       "min_hall_level": 34,
       "capacity_after_candidate": 9,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 74,
+        "minimum_hall_level": 34,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "mạng",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.14",
@@ -23972,9 +24896,22 @@
       "construction_active_minutes": 364,
       "min_hall_level": 46,
       "capacity_after_candidate": 12,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 99,
+        "minimum_hall_level": 46,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "giảm overhead",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.15",
@@ -24116,9 +25053,22 @@
       "construction_active_minutes": 49,
       "min_hall_level": 1,
       "capacity_after_candidate": 2,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 9,
+        "minimum_hall_level": 1,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "auto sell",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.15",
@@ -24276,9 +25226,22 @@
       "construction_active_minutes": 84,
       "min_hall_level": 6,
       "capacity_after_candidate": 3,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 19,
+        "minimum_hall_level": 6,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "đơn mua",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.15",
@@ -24436,9 +25399,22 @@
       "construction_active_minutes": 119,
       "min_hall_level": 11,
       "capacity_after_candidate": 4,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 29,
+        "minimum_hall_level": 11,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "thương nhân",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.15",
@@ -24756,9 +25732,22 @@
       "construction_active_minutes": 189,
       "min_hall_level": 21,
       "capacity_after_candidate": 6,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 49,
+        "minimum_hall_level": 21,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "hợp đồng",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.15",
@@ -25156,9 +26145,22 @@
       "construction_active_minutes": 277,
       "min_hall_level": 34,
       "capacity_after_candidate": 8,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 74,
+        "minimum_hall_level": 34,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "thương nhân hiếm",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.15",
@@ -25556,9 +26558,22 @@
       "construction_active_minutes": 364,
       "min_hall_level": 46,
       "capacity_after_candidate": 11,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 99,
+        "minimum_hall_level": 46,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "đấu giá",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.16",
@@ -25700,9 +26715,22 @@
       "construction_active_minutes": 49,
       "min_hall_level": 20,
       "capacity_after_candidate": 3,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 9,
+        "minimum_hall_level": 20,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "reserve",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.16",
@@ -25860,9 +26888,22 @@
       "construction_active_minutes": 84,
       "min_hall_level": 20,
       "capacity_after_candidate": 4,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 19,
+        "minimum_hall_level": 20,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "loadout",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.16",
@@ -26020,9 +27061,22 @@
       "construction_active_minutes": 119,
       "min_hall_level": 20,
       "capacity_after_candidate": 5,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 29,
+        "minimum_hall_level": 20,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "đa hiệu ứng",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.16",
@@ -26340,9 +27394,22 @@
       "construction_active_minutes": 189,
       "min_hall_level": 21,
       "capacity_after_candidate": 7,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 49,
+        "minimum_hall_level": 21,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "phù cao",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.16",
@@ -26740,9 +27807,22 @@
       "construction_active_minutes": 277,
       "min_hall_level": 34,
       "capacity_after_candidate": 9,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 74,
+        "minimum_hall_level": 34,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "khắc hiếm",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.16",
@@ -27140,9 +28220,22 @@
       "construction_active_minutes": 364,
       "min_hall_level": 46,
       "capacity_after_candidate": 12,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 99,
+        "minimum_hall_level": 46,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "EXP",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.17",
@@ -27284,9 +28377,22 @@
       "construction_active_minutes": 49,
       "min_hall_level": 20,
       "capacity_after_candidate": 3,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 9,
+        "minimum_hall_level": 20,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "module",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.17",
@@ -27444,9 +28550,22 @@
       "construction_active_minutes": 84,
       "min_hall_level": 20,
       "capacity_after_candidate": 4,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 19,
+        "minimum_hall_level": 20,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "sản xuất",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.17",
@@ -27604,9 +28723,22 @@
       "construction_active_minutes": 119,
       "min_hall_level": 20,
       "capacity_after_candidate": 5,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 29,
+        "minimum_hall_level": 20,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "đội săn",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.17",
@@ -27924,9 +29056,22 @@
       "construction_active_minutes": 189,
       "min_hall_level": 21,
       "capacity_after_candidate": 7,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 49,
+        "minimum_hall_level": 21,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "đại trận",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.17",
@@ -28324,9 +29469,22 @@
       "construction_active_minutes": 277,
       "min_hall_level": 34,
       "capacity_after_candidate": 9,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 74,
+        "minimum_hall_level": 34,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "cộng hưởng",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.17",
@@ -28724,9 +29882,22 @@
       "construction_active_minutes": 364,
       "min_hall_level": 46,
       "capacity_after_candidate": 12,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 99,
+        "minimum_hall_level": 46,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "giảm phí",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.18",
@@ -28868,9 +30039,22 @@
       "construction_active_minutes": 49,
       "min_hall_level": 30,
       "capacity_after_candidate": 4,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 9,
+        "minimum_hall_level": 30,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "cho ăn",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.18",
@@ -29028,9 +30212,22 @@
       "construction_active_minutes": 84,
       "min_hall_level": 30,
       "capacity_after_candidate": 6,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 19,
+        "minimum_hall_level": 30,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "vận tải",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.18",
@@ -29188,9 +30385,22 @@
       "construction_active_minutes": 119,
       "min_hall_level": 30,
       "capacity_after_candidate": 8,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 29,
+        "minimum_hall_level": 30,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "thú chiến",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.18",
@@ -29508,9 +30718,22 @@
       "construction_active_minutes": 189,
       "min_hall_level": 30,
       "capacity_after_candidate": 12,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 49,
+        "minimum_hall_level": 30,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "sinh sản",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.18",
@@ -29908,9 +31131,22 @@
       "construction_active_minutes": 277,
       "min_hall_level": 34,
       "capacity_after_candidate": 17,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 74,
+        "minimum_hall_level": 34,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "tiến hóa",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.18",
@@ -30308,9 +31544,22 @@
       "construction_active_minutes": 364,
       "min_hall_level": 46,
       "capacity_after_candidate": 22,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 99,
+        "minimum_hall_level": 46,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "điều phối",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.19",
@@ -30452,9 +31701,22 @@
       "construction_active_minutes": 49,
       "min_hall_level": 10,
       "capacity_after_candidate": 6,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 9,
+        "minimum_hall_level": 10,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "auto",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.19",
@@ -30612,9 +31874,22 @@
       "construction_active_minutes": 84,
       "min_hall_level": 10,
       "capacity_after_candidate": 8,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 19,
+        "minimum_hall_level": 10,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "đội",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.19",
@@ -30772,9 +32047,22 @@
       "construction_active_minutes": 119,
       "min_hall_level": 11,
       "capacity_after_candidate": 10,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 29,
+        "minimum_hall_level": 11,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "đối sách",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.19",
@@ -31092,9 +32380,22 @@
       "construction_active_minutes": 189,
       "min_hall_level": 21,
       "capacity_after_candidate": 14,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 49,
+        "minimum_hall_level": 21,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "elite giả lập",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.19",
@@ -31492,9 +32793,22 @@
       "construction_active_minutes": 277,
       "min_hall_level": 34,
       "capacity_after_candidate": 19,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 74,
+        "minimum_hall_level": 34,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "trận nhóm",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.19",
@@ -31892,9 +33206,22 @@
       "construction_active_minutes": 364,
       "min_hall_level": 46,
       "capacity_after_candidate": 24,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 99,
+        "minimum_hall_level": 46,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "mastery",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.20",
@@ -32036,9 +33363,22 @@
       "construction_active_minutes": 49,
       "min_hall_level": 1,
       "capacity_after_candidate": 4,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 9,
+        "minimum_hall_level": 1,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "đề xuất",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.20",
@@ -32196,9 +33536,22 @@
       "construction_active_minutes": 84,
       "min_hall_level": 6,
       "capacity_after_candidate": 6,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 19,
+        "minimum_hall_level": 6,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "policy học",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.20",
@@ -32356,9 +33709,22 @@
       "construction_active_minutes": 119,
       "min_hall_level": 11,
       "capacity_after_candidate": 8,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 29,
+        "minimum_hall_level": 11,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "sư phụ",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.20",
@@ -32676,9 +34042,22 @@
       "construction_active_minutes": 189,
       "min_hall_level": 21,
       "capacity_after_candidate": 12,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 49,
+        "minimum_hall_level": 21,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "phục hồi",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.20",
@@ -33076,9 +34455,22 @@
       "construction_active_minutes": 277,
       "min_hall_level": 34,
       "capacity_after_candidate": 17,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 74,
+        "minimum_hall_level": 34,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "nghiên cứu",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.20",
@@ -33476,9 +34868,22 @@
       "construction_active_minutes": 364,
       "min_hall_level": 46,
       "capacity_after_candidate": 22,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 99,
+        "minimum_hall_level": 46,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "giảng dạy",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.21",
@@ -33620,9 +35025,22 @@
       "construction_active_minutes": 49,
       "min_hall_level": 20,
       "capacity_after_candidate": 3,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 9,
+        "minimum_hall_level": 20,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "stock",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.21",
@@ -33780,9 +35198,22 @@
       "construction_active_minutes": 84,
       "min_hall_level": 20,
       "capacity_after_candidate": 4,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 19,
+        "minimum_hall_level": 20,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "linh tửu",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.21",
@@ -33940,9 +35371,22 @@
       "construction_active_minutes": 119,
       "min_hall_level": 20,
       "capacity_after_candidate": 5,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 29,
+        "minimum_hall_level": 20,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "ủ lâu",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.21",
@@ -34260,9 +35704,22 @@
       "construction_active_minutes": 189,
       "min_hall_level": 21,
       "capacity_after_candidate": 7,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 49,
+        "minimum_hall_level": 21,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "hiệu ứng",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.21",
@@ -34660,9 +36117,22 @@
       "construction_active_minutes": 277,
       "min_hall_level": 34,
       "capacity_after_candidate": 9,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 74,
+        "minimum_hall_level": 34,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "rượu hiếm",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.21",
@@ -35060,9 +36530,22 @@
       "construction_active_minutes": 364,
       "min_hall_level": 46,
       "capacity_after_candidate": 12,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 99,
+        "minimum_hall_level": 46,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "EXP",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.22",
@@ -35204,9 +36687,22 @@
       "construction_active_minutes": 49,
       "min_hall_level": 1,
       "capacity_after_candidate": 3,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 9,
+        "minimum_hall_level": 1,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "auto meal",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.22",
@@ -35364,9 +36860,22 @@
       "construction_active_minutes": 84,
       "min_hall_level": 6,
       "capacity_after_candidate": 4,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 19,
+        "minimum_hall_level": 6,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "ration",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.22",
@@ -35524,9 +37033,22 @@
       "construction_active_minutes": 119,
       "min_hall_level": 11,
       "capacity_after_candidate": 5,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 29,
+        "minimum_hall_level": 11,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "tiệc",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.22",
@@ -35844,9 +37366,22 @@
       "construction_active_minutes": 189,
       "min_hall_level": 21,
       "capacity_after_candidate": 7,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 49,
+        "minimum_hall_level": 21,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "dược thiện",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.22",
@@ -36244,9 +37779,22 @@
       "construction_active_minutes": 277,
       "min_hall_level": 34,
       "capacity_after_candidate": 9,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 74,
+        "minimum_hall_level": 34,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "món hiếm",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.22",
@@ -36644,9 +38192,22 @@
       "construction_active_minutes": 364,
       "min_hall_level": 46,
       "capacity_after_candidate": 12,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 99,
+        "minimum_hall_level": 46,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "hiệu suất",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.23",
@@ -36788,9 +38349,22 @@
       "construction_active_minutes": 49,
       "min_hall_level": 20,
       "capacity_after_candidate": 3,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 9,
+        "minimum_hall_level": 20,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "stock",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.23",
@@ -36948,9 +38522,22 @@
       "construction_active_minutes": 84,
       "min_hall_level": 20,
       "capacity_after_candidate": 4,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 19,
+        "minimum_hall_level": 20,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "quà",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.23",
@@ -37108,9 +38695,22 @@
       "construction_active_minutes": 119,
       "min_hall_level": 20,
       "capacity_after_candidate": 5,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 29,
+        "minimum_hall_level": 20,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "sở thích",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.23",
@@ -37428,9 +39028,22 @@
       "construction_active_minutes": 189,
       "min_hall_level": 21,
       "capacity_after_candidate": 7,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 49,
+        "minimum_hall_level": 21,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "hương",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.23",
@@ -37828,9 +39441,22 @@
       "construction_active_minutes": 277,
       "min_hall_level": 34,
       "capacity_after_candidate": 9,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 74,
+        "minimum_hall_level": 34,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "hiếm",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.23",
@@ -38228,9 +39854,22 @@
       "construction_active_minutes": 364,
       "min_hall_level": 46,
       "capacity_after_candidate": 12,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 99,
+        "minimum_hall_level": 46,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "dịch vụ",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.24",
@@ -38372,9 +40011,22 @@
       "construction_active_minutes": 49,
       "min_hall_level": 30,
       "capacity_after_candidate": 4,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 9,
+        "minimum_hall_level": 30,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "queue",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.24",
@@ -38532,9 +40184,22 @@
       "construction_active_minutes": 84,
       "min_hall_level": 30,
       "capacity_after_candidate": 6,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 19,
+        "minimum_hall_level": 30,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "dịch vụ",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.24",
@@ -38692,9 +40357,22 @@
       "construction_active_minutes": 119,
       "min_hall_level": 30,
       "capacity_after_candidate": 8,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 29,
+        "minimum_hall_level": 30,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "chất lượng",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.24",
@@ -39012,9 +40690,22 @@
       "construction_active_minutes": 189,
       "min_hall_level": 30,
       "capacity_after_candidate": 12,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 49,
+        "minimum_hall_level": 30,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "cao cấp",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.24",
@@ -39412,9 +41103,22 @@
       "construction_active_minutes": 277,
       "min_hall_level": 34,
       "capacity_after_candidate": 17,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 74,
+        "minimum_hall_level": 34,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "sự kiện",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.24",
@@ -39812,9 +41516,22 @@
       "construction_active_minutes": 364,
       "min_hall_level": 46,
       "capacity_after_candidate": 22,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 99,
+        "minimum_hall_level": 46,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "điều phối",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.25",
@@ -39956,9 +41673,22 @@
       "construction_active_minutes": 49,
       "min_hall_level": 50,
       "capacity_after_candidate": 2,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 9,
+        "minimum_hall_level": 50,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "người mua",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.25",
@@ -40116,9 +41846,22 @@
       "construction_active_minutes": 84,
       "min_hall_level": 50,
       "capacity_after_candidate": 3,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 19,
+        "minimum_hall_level": 50,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "xa",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.25",
@@ -40276,9 +42019,22 @@
       "construction_active_minutes": 119,
       "min_hall_level": 50,
       "capacity_after_candidate": 4,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 29,
+        "minimum_hall_level": 50,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "hiếm",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.25",
@@ -40596,9 +42352,22 @@
       "construction_active_minutes": 189,
       "min_hall_level": 50,
       "capacity_after_candidate": 6,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 49,
+        "minimum_hall_level": 50,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "vùng",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.25",
@@ -40996,9 +42765,22 @@
       "construction_active_minutes": 277,
       "min_hall_level": 50,
       "capacity_after_candidate": 8,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 74,
+        "minimum_hall_level": 50,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "liên vùng",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.25",
@@ -41396,9 +43178,22 @@
       "construction_active_minutes": 364,
       "min_hall_level": 50,
       "capacity_after_candidate": 11,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "candidate_curve",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 99,
+        "minimum_hall_level": 50,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "mạng",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.27",
@@ -41540,9 +43335,22 @@
       "construction_active_minutes": 49,
       "min_hall_level": 1,
       "capacity_after_candidate": 1,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "reference_generic_curve_actual_quote_precedence",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 9,
+        "minimum_hall_level": 1,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "8 đến/ngày",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.27",
@@ -41700,9 +43508,22 @@
       "construction_active_minutes": 84,
       "min_hall_level": 6,
       "capacity_after_candidate": 2,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "reference_generic_curve_actual_quote_precedence",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 19,
+        "minimum_hall_level": 6,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "11 đến/ngày",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.27",
@@ -41860,9 +43681,22 @@
       "construction_active_minutes": 119,
       "min_hall_level": 11,
       "capacity_after_candidate": 2,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "live_gate_pending_candidate_only",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 29,
+        "minimum_hall_level": 11,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "14 đến/ngày",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.27",
@@ -42180,9 +44014,22 @@
       "construction_active_minutes": 189,
       "min_hall_level": 21,
       "capacity_after_candidate": 3,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "live_gate_pending_candidate_only",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 49,
+        "minimum_hall_level": 21,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "20 đến/ngày",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.27",
@@ -42580,9 +44427,22 @@
       "construction_active_minutes": 277,
       "min_hall_level": 34,
       "capacity_after_candidate": 4,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "live_gate_pending_candidate_only",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 74,
+        "minimum_hall_level": 34,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "26 đến/ngày",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.27",
@@ -42980,9 +44840,22 @@
       "construction_active_minutes": 364,
       "min_hall_level": 46,
       "capacity_after_candidate": 6,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "live_gate_pending_candidate_only",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 99,
+        "minimum_hall_level": 46,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "35 đến/ngày",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.28",
@@ -43124,9 +44997,22 @@
       "construction_active_minutes": 49,
       "min_hall_level": 1,
       "capacity_after_candidate": 2,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "upgrade_disabled_live_candidate_only",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 9,
+        "minimum_hall_level": 1,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "queue",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.28",
@@ -43284,9 +45170,22 @@
       "construction_active_minutes": 84,
       "min_hall_level": 6,
       "capacity_after_candidate": 2,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "upgrade_disabled_live_candidate_only",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 19,
+        "minimum_hall_level": 6,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "slot",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.28",
@@ -43444,9 +45343,22 @@
       "construction_active_minutes": 119,
       "min_hall_level": 11,
       "capacity_after_candidate": 2,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "upgrade_disabled_live_candidate_only",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 29,
+        "minimum_hall_level": 11,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "chuyên môn",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.28",
@@ -43764,9 +45676,22 @@
       "construction_active_minutes": 189,
       "min_hall_level": 21,
       "capacity_after_candidate": 2,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "upgrade_disabled_live_candidate_only",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 49,
+        "minimum_hall_level": 21,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "luyện thể",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.28",
@@ -44164,9 +46089,22 @@
       "construction_active_minutes": 277,
       "min_hall_level": 34,
       "capacity_after_candidate": 2,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "upgrade_disabled_live_candidate_only",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 74,
+        "minimum_hall_level": 34,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "trial",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     },
     {
       "facility": "design.facility.28",
@@ -44564,9 +46502,22 @@
       "construction_active_minutes": 364,
       "min_hall_level": 46,
       "capacity_after_candidate": 2,
-      "additional_gate": "complete prior actual capability/qualification; no invented component ID",
+      "additional_gate": null,
       "status": "upgrade_disabled_live_candidate_only",
-      "old_capacity_remains_until_settlement": true
+      "old_capacity_remains_until_settlement": true,
+      "r14_productivity_gate": {
+        "prior_settled_level": 99,
+        "minimum_hall_level": 46,
+        "requires_owned_authorized_site": true,
+        "requires_reserved_inputs_and_funded_fee": true,
+        "requires_qualified_worker_and_elapsed_construction": true,
+        "existing_specialized_runtime_gate_precedence": true
+      },
+      "r14_feature_gate": {
+        "feature": "điều phối",
+        "status": "SEPARATE_FEATURE_GATED_NOT_GRANTED_BY_LEVEL",
+        "requires_explicit_feature_authority": true
+      }
     }
   ],
   "validation": {
@@ -44575,6 +46526,7 @@
     "known_runtime_types": 8,
     "upgrade_rows": 2673,
     "unique_facility_ids": 28,
-    "levels_per_physical": 99
+    "levels_per_physical": 99,
+    "r14_vague_gate_replacements": 150
   }
 }
