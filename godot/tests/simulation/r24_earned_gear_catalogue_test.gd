@@ -156,7 +156,7 @@ func _run() -> void:
         quit(1)
         return
 
-    if R24EarnedGear.talisman_catalogue().size() != 246:
+    if R24EarnedGear.talisman_catalogue().size() != 274:
         push_error("R24 live talisman catalogue must contain only implemented families")
         quit(1)
         return
@@ -234,6 +234,14 @@ func _run() -> void:
         quit(1)
         return
 
+    var calm_phu := {"channel":"talisman","group":"design.phu.05","item_id":"test-calm","variant":"design.phu.05.r03","effect_tier":"human","charges":5}
+    var calm_target := {"side":"disciple","hp":100.0,"r24_earned_practice":true,"stats":{"effect_resistance":0.2},"r24_context_effects":[calm_phu]}
+    var calm_caster := {"side":"monster","stats":{"effect_hit":0.0}}
+    var calm_plan := R24LocalLeaderCombat.control_chance(calm_caster,calm_target,"human",0.0)
+    if not is_equal_approx(float(calm_plan["chance"]),0.7) or not R24EarnedGear.commit_talisman(calm_target,calm_plan["phu"],0.0) or not is_equal_approx(float(R24LocalLeaderCombat.control_chance(calm_caster,calm_target,"human",1.0)["chance"]),0.8) or not is_equal_approx(float(R24LocalLeaderCombat.control_chance(calm_caster,calm_target,"immortal",25.0)["chance"]),0.8):
+        push_error("R24 calm resistance, charge, cooldown or tier mismatch")
+        quit(1)
+        return
     var status_phu := {"channel":"talisman","group":"design.phu.11","item_id":"status-phu","variant":"design.phu.11.r07","effect_tier":"human","charges":5}
     var status_owner := {"side":"disciple","hp":100.0,"r24_earned_practice":true,"v63_skill_loadout":["test-status"],"stats":{"effect_hit":0.0},"r24_context_effects":[status_phu]}
     var status_enemy := {"side":"monster","hp":100.0,"stats":{"effect_resistance":0.25}}

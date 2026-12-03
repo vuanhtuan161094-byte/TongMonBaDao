@@ -201,6 +201,8 @@ func setup(id: String, party: Array, monsters: Array, keep_encounter_open: bool 
         for field in ["v63_boss_id","v63_custom_boss_ai","v63_combat_enabled","v63_boss_phase","v63_skill_ready","v63_boss_counter_window","v63_boss_break_gauge","v63_boss_stagger_until","v63_combat_lineage"]:
             if row.has(field):
                 v63_monster_actor[field] = row[field].duplicate(true) if row[field] is Array or row[field] is Dictionary else row[field]
+        if not keep_encounter_open and row.has("r24_local_leader_id"):
+            v63_monster_actor["r24_local_leader_id"] = str(row["r24_local_leader_id"])
         if keep_encounter_open:
             entries[entries.size() - 1]["spawn_slot_id"] = str(row.get("spawn_slot_id", ""))
             entries[entries.size() - 1]["slot_generation"] = int(row.get("slot_generation", 0))
@@ -677,6 +679,8 @@ func _effective_move_speed(actor: Dictionary) -> float:
     var slow: Dictionary = actor.get("status_effects",{}).get("slow",{})
     if not slow.is_empty() and now < float(slow.get("until",-1.0)):
         speed *= clampf(float(slow.get("movement_factor",1.0)),0.5,1.0)
+    if not world_mode and now < float(actor.get("r24_leader_slow_until",-1.0)):
+        speed *= 0.75
     return speed
 
 # The equipped basic skill's declared cooldown is the canonical school cycle.
@@ -798,6 +802,8 @@ func step(viewed_map: bool = false) -> Dictionary:
         # Pending cast commits an action and blocks another action by that actor.
         if _actor_casting(id):
             continue
+        if not world_mode and now < float(actor.get("r24_leader_action_lock_until",-1.0)):
+            continue
         if world_mode and str(actor["side"]) == "disciple" and bool(actor.get("move_order_active",false)):
             var ordered_position: Vector2 = actor.get("move_order_position",actor["position"])
             if (actor["position"] as Vector2).distance_to(ordered_position) <= 0.45:
@@ -824,6 +830,8 @@ func step(viewed_map: bool = false) -> Dictionary:
         if target.is_empty():
             if world_mode and str(actor["side"]) == "monster":
                 _patrol_world_actor(actor)
+            continue
+        if not world_mode and R24LocalLeaderCombat.try_begin(self,actor,target):
             continue
         if _try_skittish_withdraw(actor,target):
             continue
@@ -890,7 +898,7 @@ func step(viewed_map: bool = false) -> Dictionary:
             var action_stats: Dictionary = V63HumanSkillCombatSystem.effective_attack_stats(actor,actor.get("stats",{}))
             var interval := CombatStatsV2.effective_interval(
                 1.65 if str(actor["side"]) == "monster" else float(actor.get("basic_interval",1.6)),
-                float(action_stats.get("attack_speed",0.0))
+                float(action_stats.get("attack_speed",0.0))+R24LocalLeaderCombat.phase_bonus(actor,"attack_speed",now)
             )
             if interval <= 0.0:
                 # A -100% or worse attack-speed modifier disables basic hits;
@@ -1408,6 +1416,9 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
     var a_stats: Dictionary = V63HumanSkillCombatSystem.effective_attack_stats(attacker,attacker["stats"])
     var t_stats: Dictionary = V63HumanSkillCombatSystem.effective_defense_stats(target,target["stats"])
     t_stats["defense"] = float(t_stats.get("defense",0.0))*R24EarnedGear.sustained_talisman_factor(target,"design.phu.06")
+    var leader_reduction := R24LocalLeaderCombat.phase_bonus(target,"damage_reduction",now)
+    if leader_reduction > 0.0:
+        t_stats["damage_reduction"] = minf(0.95,float(t_stats.get("damage_reduction",0.0))+leader_reduction)
     var unguarded_t_stats: Dictionary = t_stats.duplicate(true)
     var special_packet := kind == "r24_special_packet"
     var original_ratio := ratio
@@ -1886,6 +1897,9 @@ func _release_casts() -> void:
             continue
         if world_mode:
             caster["world_recover_until"] = now+WORLD_SKILL_RECOVERY
+        if cast.has("r24_leader_action"):
+            R24LocalLeaderCombat.release(self,cast,caster)
+            continue
         if cast.has("v63_skill_id"):
             V63HumanSkillCombatSystem.release_cast(self,cast,caster)
             continue

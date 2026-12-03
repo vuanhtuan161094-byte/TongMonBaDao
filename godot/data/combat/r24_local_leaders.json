@@ -69,7 +69,16 @@
         "defense": 83.187225
       }
     ],
-    "blueprint_probability": 0.06
+    "blueprint_probability": 0.06,
+    "phase_threshold": 0.45,
+    "phase_modifier": {
+      "channel": "damage_reduction",
+      "value": 0.12,
+      "duration_seconds": 6,
+      "telegraph_seconds": 1.5,
+      "once_per_life": true,
+      "counterplay": "interrupt or disengage during short modifier"
+    }
   },
   "hunt_r03": {
     "id": "hunt_r03/c10/leader/xich_diem_bao",
@@ -141,7 +150,16 @@
         "defense": 44.685641256
       }
     ],
-    "blueprint_probability": 0.06
+    "blueprint_probability": 0.06,
+    "phase_threshold": 0.45,
+    "phase_modifier": {
+      "channel": "attack_speed",
+      "value": 0.12,
+      "duration_seconds": 6,
+      "telegraph_seconds": 1.5,
+      "once_per_life": true,
+      "counterplay": "interrupt or disengage during short modifier"
+    }
   },
   "hunt_r04": {
     "id": "hunt_r04/c10/leader/han_suong_ho",
@@ -213,7 +231,16 @@
         "defense": 150.39395836363633
       }
     ],
-    "blueprint_probability": 0.06
+    "blueprint_probability": 0.06,
+    "phase_threshold": 0.45,
+    "phase_modifier": {
+      "channel": "attack_speed",
+      "value": 0.12,
+      "duration_seconds": 6,
+      "telegraph_seconds": 1.5,
+      "once_per_life": true,
+      "counterplay": "interrupt or disengage during short modifier"
+    }
   },
   "hunt_r05": {
     "id": "hunt_r05/c10/leader/ho_yeu_mi_su",
@@ -285,7 +312,40 @@
         "defense": 278.9226055854545
       }
     ],
-    "blueprint_probability": 0.06
+    "blueprint_probability": 0.06,
+    "phase_threshold": 0.45,
+    "phase_modifier": {
+      "channel": "attack_speed",
+      "value": 0.12,
+      "duration_seconds": 6,
+      "telegraph_seconds": 1.5,
+      "once_per_life": true,
+      "counterplay": "interrupt or disengage during short modifier"
+    },
+    "control_signature": {
+      "id": "tmb.monster.skill.ho_yeu_mi_su.signature",
+      "name": "Hồ Yêu Mị Sư · Kim Hoành Tảo",
+      "mechanic": "sweep",
+      "shape": "cone",
+      "damage_ratio": 1.652,
+      "range": 3.5,
+      "target_limit": 5,
+      "cast_seconds": 0.9,
+      "cooldown_seconds": 8,
+      "element": "metal",
+      "effect": {
+        "id": "knockback",
+        "duration_seconds": 0.5,
+        "magnitude": 0.8
+      },
+      "target_policy": "nearest",
+      "telegraph_seconds": 0.9,
+      "interruptible": true,
+      "counterplay": "Tản ra sau lưng hoặc ra khỏi hình quạt.",
+      "animation_id": "tmb.monster.anim.ho_yeu_mi_su.cast",
+      "vfx_id": "tmb.monster.vfx.ho_yeu_mi_su.signature",
+      "status": "authored_not_runtime"
+    }
   },
   "hunt_r06": {
     "id": "hunt_r06/c10/leader/phu_van_thach_linh",
@@ -357,7 +417,40 @@
         "defense": 460.22229868363627
       }
     ],
-    "blueprint_probability": 0.06
+    "blueprint_probability": 0.06,
+    "phase_threshold": 0.45,
+    "phase_modifier": {
+      "channel": "attack_speed",
+      "value": 0.12,
+      "duration_seconds": 6,
+      "telegraph_seconds": 1.5,
+      "once_per_life": true,
+      "counterplay": "interrupt or disengage during short modifier"
+    },
+    "control_signature": {
+      "id": "tmb.monster.skill.phu_van_thach_linh.signature",
+      "name": "Phù Văn Thạch Linh · Thổ Hoành Tảo",
+      "mechanic": "sweep",
+      "shape": "cone",
+      "damage_ratio": 1.652,
+      "range": 3.5,
+      "target_limit": 5,
+      "cast_seconds": 0.9,
+      "cooldown_seconds": 8,
+      "element": "earth",
+      "effect": {
+        "id": "knockback",
+        "duration_seconds": 0.5,
+        "magnitude": 0.8
+      },
+      "target_policy": "nearest",
+      "telegraph_seconds": 0.9,
+      "interruptible": true,
+      "counterplay": "Tản ra sau lưng hoặc ra khỏi hình quạt.",
+      "animation_id": "tmb.monster.anim.phu_van_thach_linh.cast",
+      "vfx_id": "tmb.monster.vfx.phu_van_thach_linh.signature",
+      "status": "authored_not_runtime"
+    }
   },
   "hunt_r07": {
     "id": "hunt_r07/c10/leader/anh_duc_ma_sat",
@@ -429,7 +522,16 @@
         "defense": 451.06747533600003
       }
     ],
-    "blueprint_probability": 0.06
+    "blueprint_probability": 0.06,
+    "phase_threshold": 0.45,
+    "phase_modifier": {
+      "channel": "attack_speed",
+      "value": 0.12,
+      "duration_seconds": 6,
+      "telegraph_seconds": 1.5,
+      "once_per_life": true,
+      "counterplay": "interrupt or disengage during short modifier"
+    }
   },
   "hunt_r08": {
     "id": "hunt_r08/c10/leader/han_duc_yeu_nga",
@@ -501,7 +603,16 @@
         "defense": 1051.206637810909
       }
     ],
-    "blueprint_probability": 0.06
+    "blueprint_probability": 0.06,
+    "phase_threshold": 0.45,
+    "phase_modifier": {
+      "channel": "attack_speed",
+      "value": 0.12,
+      "duration_seconds": 6,
+      "telegraph_seconds": 1.5,
+      "once_per_life": true,
+      "counterplay": "interrupt or disengage during short modifier"
+    }
   },
   "hunt_r09": {
     "id": "hunt_r09/c10/leader/kim_vu_ung",
@@ -573,7 +684,40 @@
         "defense": 1891.9419863999997
       }
     ],
-    "blueprint_probability": 0.06
+    "blueprint_probability": 0.06,
+    "phase_threshold": 0.45,
+    "phase_modifier": {
+      "channel": "attack_speed",
+      "value": 0.12,
+      "duration_seconds": 6,
+      "telegraph_seconds": 1.5,
+      "once_per_life": true,
+      "counterplay": "interrupt or disengage during short modifier"
+    },
+    "control_signature": {
+      "id": "tmb.monster.skill.kim_vu_ung.signature",
+      "name": "Kim Vũ Ưng · Kim Hoành Tảo",
+      "mechanic": "sweep",
+      "shape": "cone",
+      "damage_ratio": 1.484,
+      "range": 3.5,
+      "target_limit": 5,
+      "cast_seconds": 0.9,
+      "cooldown_seconds": 8,
+      "element": "metal",
+      "effect": {
+        "id": "knockback",
+        "duration_seconds": 0.5,
+        "magnitude": 0.8
+      },
+      "target_policy": "nearest",
+      "telegraph_seconds": 0.9,
+      "interruptible": true,
+      "counterplay": "Tản ra sau lưng hoặc ra khỏi hình quạt.",
+      "animation_id": "tmb.monster.anim.kim_vu_ung.cast",
+      "vfx_id": "tmb.monster.vfx.kim_vu_ung.signature",
+      "status": "authored_not_runtime"
+    }
   },
   "hunt_r10": {
     "id": "hunt_r10/c10/leader/hac_lien_ma_nu",
@@ -645,7 +789,16 @@
         "defense": 1674.5746343127269
       }
     ],
-    "blueprint_probability": 0.06
+    "blueprint_probability": 0.06,
+    "phase_threshold": 0.45,
+    "phase_modifier": {
+      "channel": "attack_speed",
+      "value": 0.12,
+      "duration_seconds": 6,
+      "telegraph_seconds": 1.5,
+      "once_per_life": true,
+      "counterplay": "interrupt or disengage during short modifier"
+    }
   },
   "hunt_r12": {
     "id": "hunt_r12/c10/leader/bang_phach_loc",
@@ -717,7 +870,16 @@
         "defense": 6934.446076014544
       }
     ],
-    "blueprint_probability": 0.06
+    "blueprint_probability": 0.06,
+    "phase_threshold": 0.45,
+    "phase_modifier": {
+      "channel": "attack_speed",
+      "value": 0.12,
+      "duration_seconds": 6,
+      "telegraph_seconds": 1.5,
+      "once_per_life": true,
+      "counterplay": "interrupt or disengage during short modifier"
+    }
   },
   "hunt_r13": {
     "id": "hunt_r13/c10/leader/hac_vu_yeu_tuong",
@@ -789,7 +951,40 @@
         "defense": 11822.981705664
       }
     ],
-    "blueprint_probability": 0.06
+    "blueprint_probability": 0.06,
+    "phase_threshold": 0.45,
+    "phase_modifier": {
+      "channel": "attack_speed",
+      "value": 0.12,
+      "duration_seconds": 6,
+      "telegraph_seconds": 1.5,
+      "once_per_life": true,
+      "counterplay": "interrupt or disengage during short modifier"
+    },
+    "control_signature": {
+      "id": "tmb.monster.skill.hac_vu_yeu_tuong.signature",
+      "name": "Hắc Vũ Yêu Tướng · Âm Xung Kích",
+      "mechanic": "charge",
+      "shape": "charge_line",
+      "damage_ratio": 1.736,
+      "range": 5,
+      "target_limit": 1,
+      "cast_seconds": 0.8,
+      "cooldown_seconds": 8,
+      "element": "nether",
+      "effect": {
+        "id": "stagger",
+        "duration_seconds": 0.6,
+        "magnitude": 0.15
+      },
+      "target_policy": "nearest",
+      "telegraph_seconds": 0.8,
+      "interruptible": true,
+      "counterplay": "Đọc hướng lao, tránh khỏi đường xung kích.",
+      "animation_id": "tmb.monster.anim.hac_vu_yeu_tuong.cast",
+      "vfx_id": "tmb.monster.vfx.hac_vu_yeu_tuong.signature",
+      "status": "authored_not_runtime"
+    }
   },
   "hunt_r14": {
     "id": "hunt_r14/c10/leader/bach_cot_yeu_nhan",
@@ -861,7 +1056,16 @@
         "defense": 10394.819130024001
       }
     ],
-    "blueprint_probability": 0.06
+    "blueprint_probability": 0.06,
+    "phase_threshold": 0.45,
+    "phase_modifier": {
+      "channel": "attack_speed",
+      "value": 0.12,
+      "duration_seconds": 6,
+      "telegraph_seconds": 1.5,
+      "once_per_life": true,
+      "counterplay": "interrupt or disengage during short modifier"
+    }
   },
   "hunt_r16": {
     "id": "hunt_r16/c10/leader/hac_phong_cung_ky",
@@ -933,7 +1137,40 @@
         "defense": 56068.95004095272
       }
     ],
-    "blueprint_probability": 0.06
+    "blueprint_probability": 0.06,
+    "phase_threshold": 0.45,
+    "phase_modifier": {
+      "channel": "attack_speed",
+      "value": 0.12,
+      "duration_seconds": 6,
+      "telegraph_seconds": 1.5,
+      "once_per_life": true,
+      "counterplay": "interrupt or disengage during short modifier"
+    },
+    "control_signature": {
+      "id": "tmb.monster.skill.hac_phong_cung_ky.signature",
+      "name": "Hắc Phong Cùng Kỳ · Phong Xung Kích",
+      "mechanic": "charge",
+      "shape": "charge_line",
+      "damage_ratio": 1.829,
+      "range": 5,
+      "target_limit": 1,
+      "cast_seconds": 0.8,
+      "cooldown_seconds": 8,
+      "element": "wind",
+      "effect": {
+        "id": "stagger",
+        "duration_seconds": 0.6,
+        "magnitude": 0.15
+      },
+      "target_policy": "nearest",
+      "telegraph_seconds": 0.8,
+      "interruptible": true,
+      "counterplay": "Đọc hướng lao, tránh khỏi đường xung kích.",
+      "animation_id": "tmb.monster.anim.hac_phong_cung_ky.cast",
+      "vfx_id": "tmb.monster.vfx.hac_phong_cung_ky.signature",
+      "status": "authored_not_runtime"
+    }
   },
   "hunt_r17": {
     "id": "hunt_r17/c10/leader/bich_lan_yeu_co",
@@ -1005,7 +1242,40 @@
         "defense": 113577.17000491635
       }
     ],
-    "blueprint_probability": 0.06
+    "blueprint_probability": 0.06,
+    "phase_threshold": 0.45,
+    "phase_modifier": {
+      "channel": "attack_speed",
+      "value": 0.12,
+      "duration_seconds": 6,
+      "telegraph_seconds": 1.5,
+      "once_per_life": true,
+      "counterplay": "interrupt or disengage during short modifier"
+    },
+    "control_signature": {
+      "id": "tmb.monster.skill.bich_lan_yeu_co.signature",
+      "name": "Bích Lân Yêu Cơ · Kim Hoành Tảo",
+      "mechanic": "sweep",
+      "shape": "cone",
+      "damage_ratio": 1.484,
+      "range": 3.5,
+      "target_limit": 5,
+      "cast_seconds": 0.9,
+      "cooldown_seconds": 9,
+      "element": "metal",
+      "effect": {
+        "id": "knockback",
+        "duration_seconds": 0.5,
+        "magnitude": 0.8
+      },
+      "target_policy": "nearest",
+      "telegraph_seconds": 0.9,
+      "interruptible": true,
+      "counterplay": "Tản ra sau lưng hoặc ra khỏi hình quạt.",
+      "animation_id": "tmb.monster.anim.bich_lan_yeu_co.cast",
+      "vfx_id": "tmb.monster.vfx.bich_lan_yeu_co.signature",
+      "status": "authored_not_runtime"
+    }
   },
   "hunt_r18": {
     "id": "hunt_r18/c10/leader/huyen_uyen_ma_quan",
@@ -1077,7 +1347,40 @@
         "defense": 193024.40042227198
       }
     ],
-    "blueprint_probability": 0.06
+    "blueprint_probability": 0.06,
+    "phase_threshold": 0.45,
+    "phase_modifier": {
+      "channel": "attack_speed",
+      "value": 0.12,
+      "duration_seconds": 6,
+      "telegraph_seconds": 1.5,
+      "once_per_life": true,
+      "counterplay": "interrupt or disengage during short modifier"
+    },
+    "control_signature": {
+      "id": "tmb.monster.skill.huyen_uyen_ma_quan.signature",
+      "name": "Huyền Uyên Ma Quân · Âm Hoành Tảo",
+      "mechanic": "sweep",
+      "shape": "cone",
+      "damage_ratio": 1.568,
+      "range": 3.5,
+      "target_limit": 5,
+      "cast_seconds": 0.9,
+      "cooldown_seconds": 10,
+      "element": "nether",
+      "effect": {
+        "id": "knockback",
+        "duration_seconds": 0.5,
+        "magnitude": 0.8
+      },
+      "target_policy": "nearest",
+      "telegraph_seconds": 0.9,
+      "interruptible": true,
+      "counterplay": "Tản ra sau lưng hoặc ra khỏi hình quạt.",
+      "animation_id": "tmb.monster.anim.huyen_uyen_ma_quan.cast",
+      "vfx_id": "tmb.monster.vfx.huyen_uyen_ma_quan.signature",
+      "status": "authored_not_runtime"
+    }
   },
   "hunt_r19": {
     "id": "hunt_r19/c10/leader/bat_tu_huyet_ma",
@@ -1149,7 +1452,16 @@
         "defense": 218846.201643168
       }
     ],
-    "blueprint_probability": 0.06
+    "blueprint_probability": 0.06,
+    "phase_threshold": 0.45,
+    "phase_modifier": {
+      "channel": "attack_speed",
+      "value": 0.12,
+      "duration_seconds": 6,
+      "telegraph_seconds": 1.5,
+      "once_per_life": true,
+      "counterplay": "interrupt or disengage during short modifier"
+    }
   },
   "hunt_r21": {
     "id": "hunt_r21/c10/leader/van_kiem_co_ve",
@@ -1221,7 +1533,40 @@
         "defense": 841834.6939292292
       }
     ],
-    "blueprint_probability": 0.06
+    "blueprint_probability": 0.06,
+    "phase_threshold": 0.45,
+    "phase_modifier": {
+      "channel": "attack_speed",
+      "value": 0.12,
+      "duration_seconds": 6,
+      "telegraph_seconds": 1.5,
+      "once_per_life": true,
+      "counterplay": "interrupt or disengage during short modifier"
+    },
+    "control_signature": {
+      "id": "tmb.monster.skill.van_kiem_co_ve.signature",
+      "name": "Vạn Kiếm Cơ Vệ · Kim Hoành Tảo",
+      "mechanic": "sweep",
+      "shape": "cone",
+      "damage_ratio": 1.484,
+      "range": 3.5,
+      "target_limit": 5,
+      "cast_seconds": 0.9,
+      "cooldown_seconds": 9,
+      "element": "metal",
+      "effect": {
+        "id": "knockback",
+        "duration_seconds": 0.5,
+        "magnitude": 0.8
+      },
+      "target_policy": "nearest",
+      "telegraph_seconds": 0.9,
+      "interruptible": true,
+      "counterplay": "Tản ra sau lưng hoặc ra khỏi hình quạt.",
+      "animation_id": "tmb.monster.anim.van_kiem_co_ve.cast",
+      "vfx_id": "tmb.monster.vfx.van_kiem_co_ve.signature",
+      "status": "authored_not_runtime"
+    }
   },
   "hunt_r22": {
     "id": "hunt_r22/c10/leader/hac_nhat_ma_vuong",
@@ -1293,7 +1638,16 @@
         "defense": 681886.1020829018
       }
     ],
-    "blueprint_probability": 0.06
+    "blueprint_probability": 0.06,
+    "phase_threshold": 0.45,
+    "phase_modifier": {
+      "channel": "attack_speed",
+      "value": 0.12,
+      "duration_seconds": 6,
+      "telegraph_seconds": 1.5,
+      "once_per_life": true,
+      "counterplay": "interrupt or disengage during short modifier"
+    }
   },
   "hunt_r23": {
     "id": "hunt_r23/c10/leader/thai_duong_kim_o",
@@ -1365,7 +1719,16 @@
         "defense": 1980543.9416487052
       }
     ],
-    "blueprint_probability": 0.06
+    "blueprint_probability": 0.06,
+    "phase_threshold": 0.45,
+    "phase_modifier": {
+      "channel": "attack_speed",
+      "value": 0.12,
+      "duration_seconds": 6,
+      "telegraph_seconds": 1.5,
+      "once_per_life": true,
+      "counterplay": "interrupt or disengage during short modifier"
+    }
   },
   "hunt_r24": {
     "id": "hunt_r24/c10/leader/hon_don_hung_thu",
@@ -1437,7 +1800,40 @@
         "defense": 4011927.7389423354
       }
     ],
-    "blueprint_probability": 0.06
+    "blueprint_probability": 0.06,
+    "phase_threshold": 0.45,
+    "phase_modifier": {
+      "channel": "attack_speed",
+      "value": 0.12,
+      "duration_seconds": 6,
+      "telegraph_seconds": 1.5,
+      "once_per_life": true,
+      "counterplay": "interrupt or disengage during short modifier"
+    },
+    "control_signature": {
+      "id": "tmb.monster.skill.hon_don_hung_thu.signature",
+      "name": "Hỗn Độn Hung Thú · Dương Hoành Tảo",
+      "mechanic": "sweep",
+      "shape": "cone",
+      "damage_ratio": 1.652,
+      "range": 3.5,
+      "target_limit": 5,
+      "cast_seconds": 0.9,
+      "cooldown_seconds": 10,
+      "element": "yang",
+      "effect": {
+        "id": "knockback",
+        "duration_seconds": 0.5,
+        "magnitude": 0.8
+      },
+      "target_policy": "nearest",
+      "telegraph_seconds": 0.9,
+      "interruptible": true,
+      "counterplay": "Tản ra sau lưng hoặc ra khỏi hình quạt.",
+      "animation_id": "tmb.monster.anim.hon_don_hung_thu.cast",
+      "vfx_id": "tmb.monster.vfx.hon_don_hung_thu.signature",
+      "status": "authored_not_runtime"
+    }
   },
   "hunt_r25": {
     "id": "hunt_r25/c10/leader/van_cot_huyet_ho",
@@ -1509,7 +1905,16 @@
         "defense": 3155011.134508407
       }
     ],
-    "blueprint_probability": 0.06
+    "blueprint_probability": 0.06,
+    "phase_threshold": 0.45,
+    "phase_modifier": {
+      "channel": "attack_speed",
+      "value": 0.12,
+      "duration_seconds": 6,
+      "telegraph_seconds": 1.5,
+      "once_per_life": true,
+      "counterplay": "interrupt or disengage during short modifier"
+    }
   },
   "hunt_r26": {
     "id": "hunt_r26/c10/leader/hu_khong_yeu_lien",
@@ -1581,7 +1986,40 @@
         "defense": 4490541.527103672
       }
     ],
-    "blueprint_probability": 0.06
+    "blueprint_probability": 0.06,
+    "phase_threshold": 0.45,
+    "phase_modifier": {
+      "channel": "attack_speed",
+      "value": 0.12,
+      "duration_seconds": 6,
+      "telegraph_seconds": 1.5,
+      "once_per_life": true,
+      "counterplay": "interrupt or disengage during short modifier"
+    },
+    "control_signature": {
+      "id": "tmb.monster.skill.hu_khong_yeu_lien.signature",
+      "name": "Hư Không Yêu Liên · Mộc Linh Bạo",
+      "mechanic": "caster",
+      "shape": "circle",
+      "damage_ratio": 1.35,
+      "range": 6,
+      "target_limit": 4,
+      "cast_seconds": 1.2,
+      "cooldown_seconds": 9,
+      "element": "wood",
+      "effect": {
+        "id": "slow",
+        "duration_seconds": 2,
+        "magnitude": 0.25
+      },
+      "target_policy": "cluster",
+      "telegraph_seconds": 1.2,
+      "interruptible": true,
+      "counterplay": "Tản đội hình khỏi vòng báo trước.",
+      "animation_id": "tmb.monster.anim.hu_khong_yeu_lien.cast",
+      "vfx_id": "tmb.monster.vfx.hu_khong_yeu_lien.signature",
+      "status": "authored_not_runtime"
+    }
   },
   "hunt_r27": {
     "id": "hunt_r27/c10/leader/thai_co_co_hoang",
@@ -1653,7 +2091,40 @@
         "defense": 12320549.84773732
       }
     ],
-    "blueprint_probability": 0.06
+    "blueprint_probability": 0.06,
+    "phase_threshold": 0.45,
+    "phase_modifier": {
+      "channel": "attack_speed",
+      "value": 0.12,
+      "duration_seconds": 6,
+      "telegraph_seconds": 1.5,
+      "once_per_life": true,
+      "counterplay": "interrupt or disengage during short modifier"
+    },
+    "control_signature": {
+      "id": "tmb.monster.skill.thai_co_co_hoang.signature",
+      "name": "Thái Cổ Cơ Hoàng · Thổ Xung Kích",
+      "mechanic": "charge",
+      "shape": "charge_line",
+      "damage_ratio": 1.643,
+      "range": 5,
+      "target_limit": 1,
+      "cast_seconds": 0.8,
+      "cooldown_seconds": 9,
+      "element": "earth",
+      "effect": {
+        "id": "stagger",
+        "duration_seconds": 0.6,
+        "magnitude": 0.15
+      },
+      "target_policy": "nearest",
+      "telegraph_seconds": 0.8,
+      "interruptible": true,
+      "counterplay": "Đọc hướng lao, tránh khỏi đường xung kích.",
+      "animation_id": "tmb.monster.anim.thai_co_co_hoang.cast",
+      "vfx_id": "tmb.monster.vfx.thai_co_co_hoang.signature",
+      "status": "authored_not_runtime"
+    }
   },
   "hunt_r28": {
     "id": "hunt_r28/c10/leader/hon_don_co_thu",
@@ -1725,7 +2196,16 @@
         "defense": 13359133.181828814
       }
     ],
-    "blueprint_probability": 0.06
+    "blueprint_probability": 0.06,
+    "phase_threshold": 0.45,
+    "phase_modifier": {
+      "channel": "attack_speed",
+      "value": 0.12,
+      "duration_seconds": 6,
+      "telegraph_seconds": 1.5,
+      "once_per_life": true,
+      "counterplay": "interrupt or disengage during short modifier"
+    }
   },
   "hunt_r29": {
     "id": "hunt_r29/c10/leader/hon_don_yeu_thanh",
@@ -1797,6 +2277,39 @@
         "defense": 46248576.90142459
       }
     ],
-    "blueprint_probability": 0.06
+    "blueprint_probability": 0.06,
+    "phase_threshold": 0.45,
+    "phase_modifier": {
+      "channel": "attack_speed",
+      "value": 0.12,
+      "duration_seconds": 6,
+      "telegraph_seconds": 1.5,
+      "once_per_life": true,
+      "counterplay": "interrupt or disengage during short modifier"
+    },
+    "control_signature": {
+      "id": "tmb.monster.skill.hon_don_yeu_thanh.signature",
+      "name": "Hỗn Độn Yêu Thánh · Kim Hoành Tảo",
+      "mechanic": "sweep",
+      "shape": "cone",
+      "damage_ratio": 1.652,
+      "range": 3.5,
+      "target_limit": 5,
+      "cast_seconds": 0.9,
+      "cooldown_seconds": 10,
+      "element": "metal",
+      "effect": {
+        "id": "knockback",
+        "duration_seconds": 0.5,
+        "magnitude": 0.8
+      },
+      "target_policy": "nearest",
+      "telegraph_seconds": 0.9,
+      "interruptible": true,
+      "counterplay": "Tản ra sau lưng hoặc ra khỏi hình quạt.",
+      "animation_id": "tmb.monster.anim.hon_don_yeu_thanh.cast",
+      "vfx_id": "tmb.monster.vfx.hon_don_yeu_thanh.signature",
+      "status": "authored_not_runtime"
+    }
   }
 }

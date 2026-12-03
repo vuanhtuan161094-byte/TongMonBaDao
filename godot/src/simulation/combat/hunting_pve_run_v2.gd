@@ -1223,6 +1223,8 @@ static func restore_state(state: SimulationState, saved: Dictionary, preview_ove
                     return {"ok":false,"reason":"monster_provenance_mismatch"}
                 if not is_equal_approx(float(row["max_hp"]),float(original["stats"]["max_hp"])):
                     return {"ok":false,"reason":"monster_stat_content_incompatible"}
+                if row.has("r24_local_leader_id") and str(row["r24_local_leader_id"]) != str(original.get("r24_local_leader_id","")):
+                    return {"ok":false,"reason":"local_leader_provenance_mismatch"}
         elif str(row["side"]) == "disciple":
             seen_disciples += 1
             if not state.disciples.has(StringName(str(row["id"]))):

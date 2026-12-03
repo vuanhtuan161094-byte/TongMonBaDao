@@ -181,6 +181,7 @@ static func _spawn_r24(region_id: String, level: int, encounter_id: String, seed
             return boss
         for field in ["id","position","region_id","difficulty_level"]:
             boss[field] = original[field]
+        boss["r24_local_leader_id"] = str(leader["id"])
         monsters[0] = boss
         result["r24_local_leader_id"] = str(leader["id"])
     return result
