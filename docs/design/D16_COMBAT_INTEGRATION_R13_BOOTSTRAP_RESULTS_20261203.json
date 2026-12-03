@@ -1,0 +1,38 @@
+{
+  "status": "CONDITIONAL_FIXTURES_NOT_GAME_RECEIPTS",
+  "baseline": "31313acf89741619d359a7c258c7a2509489145b",
+  "model_commit": "bd2c4ccf31ecf37adc69eb338c92c56a5fc1e26e",
+  "source": [
+    "godot/src/simulation/recruitment/recruitment_system.gd",
+    "godot/src/simulation/building/building_system.gd",
+    "godot/src/simulation/economy/eco01_origin_vein.gd",
+    "godot/src/simulation/economy/economy_system.gd"
+  ],
+  "checks": 70,
+  "passed": 70,
+  "failed": [],
+  "tracks": [
+    {
+      "initial_reference_cash": 0,
+      "model_roster": 6,
+      "model_sect_cash": 998,
+      "model_personal_cash": 2,
+      "model_external_gross": 1000,
+      "conserved": true,
+      "actual_receipts": 0
+    },
+    {
+      "initial_reference_cash": 500,
+      "model_roster": 6,
+      "model_sect_cash": 1498,
+      "model_personal_cash": 2,
+      "model_external_gross": 1000,
+      "conserved": true,
+      "actual_receipts": 0
+    }
+  ],
+  "limits": [
+    "Eight beds and 500 LT are historical reference; zero LT also tested. Five valid source candidate inputs are synthetic test fixtures, not generated game candidates or game grants. Actual one-founder factory, birth profiles, flags, site arrival, needs and source receipts remain unverified.",
+    "No actual ownership proof. No gameplay or EXP change."
+  ]
+}
