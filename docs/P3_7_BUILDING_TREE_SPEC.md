@@ -1760,3 +1760,41 @@ Cross-system reconciliation:
 - Existing production families and milestones remain source candidates until registry/producer/consumer audit; no quota-driven activation. Preserve Rèn Thân Đường existing owner-locked baseline and keep later unapproved modifiers closed. Exact costs, capacities, times, equipment rules, reserve/queue limits, source rates and UI details open. No gameplay, Save or asset changes authorized.
 
 Next D09 — ECONOMY SYSTEM. Consult existing economy policies, GP-ECO-R12/GP2-C funding evidence and M09–M13 before decisions. Preserve explicit source/sink/transfer accounting and 0–100% owner tax policy direction; no unfunded income.
+
+## D11 — ALCHEMY SYSTEM — OWNER LOCKED 2026-12-03
+
+TOTAL GAMEPLAY DEPTH DESIGN / G05–G07 / PR72 / ONE GAME / WEB ONLY. Design only. This section extends the Alchemy Hall authority, not a second medicine catalogue.
+
+| ID | Owner decision |
+|---|---|
+| 186C | Giữ bốn họ đan nền tảng, bổ sung họ đan chức năng và đan đặc thù theo nhu cầu thực tế. |
+| 187C | Giữ bốn phẩm chất Q1–Q4 hiện có. |
+| 188C | Chọn phẩm chất mục tiêu; phụ thuộc đan phương, xúc tác, năng lực và điều kiện luyện đan. |
+| 189C | Học hoặc truyền thừa đan phương một lần, lưu tri thức và đáp ứng điều kiện mỗi lần sản xuất. |
+| 190C | Tàng Kinh Các lưu tri thức; luyện đan sư phải học và đủ điều kiện thực hiện. |
+| 191C | Có độ thuần thục theo họ đan hoặc công thức phù hợp, hỗ trợ chuyên môn hóa mà không tạo cấp nghề thứ hai. |
+| 192C | AI thực hiện chuẩn bị, xử lý nguyên liệu, luyện chế, xuất đan và giao nhận theo thời gian thực tế. |
+| 193C | Có công suất, năng lực xử lý, chất lượng và hiệu ứng riêng phù hợp công thức. |
+| 194C | Lửa thông thường đủ cho đan cơ bản; linh hỏa hỗ trợ hoặc mở điều kiện luyện đan đặc biệt. |
+| 195C | Đan phổ thông ổn định; đan phẩm chất cao hoặc công thức khó có rủi ro riêng, hiển thị trước. |
+| 196C | Theo công đoạn thất bại và đặc tính công thức, có thể sinh phế đan hoặc thu hồi một phần vật liệu hợp lệ. |
+| 197C | Theo đan phương, công suất đan lô và năng lực thực tế; không nhân trùng hệ số tốc độ nghề. |
+| 198C | Giữ một hệ bão hòa chung và mức 1.000.000 điểm/ngày hiện hành, chi phí cụ thể theo từng viên. |
+| 199C | Cho phép nếu công thức không cấm; hiệu quả giữ theo giá trị hoặc quy tắc đã định của đan. |
+| 200C | Áp dụng nhóm hiệu ứng, thời hạn, cooldown và quy tắc cộng dồn rõ ràng theo Combat V2. |
+| 201C | Tông chủ trực tiếp cấp phát, bảo vệ nguyên liệu quý và ghi nhận hiệu ứng cải tạo một lần theo quyền hợp lệ. |
+| 202C | AI sử dụng đan phổ thông theo nhu cầu, bão hòa, vật tư mang theo và chính sách; giữ ngoại lệ D03. |
+| 203C | Nghiên cứu và truyền thừa mở các đan phương đã thiết kế, cần nguyên liệu, tri thức, thời gian và điều kiện. |
+| 204C | Luyện đan là nguồn chủ lực; giao dịch, truyền thừa, cơ duyên và Boss bổ sung nguồn đặc biệt. |
+| 205C | Hiển thị đan phương, phẩm chất, nguyên liệu, luyện đan sư, công suất, ETA, chi phí và kết quả dự kiến. |
+
+Cross-system reconciliation:
+- Preserve MedicineCatalogueV2 identities and existing pill-effect authority, four qualities Q1–Q4, 119 core realm/family recipe identities (30 heal, 30 Tu Vi, 30 body, 29 breakthrough), and 476 corresponding quality IDs in historical design inventory. Prior verified candidate JSON has eight source-backed BOM entries and 111 unsourced design entries; this is not a live availability or completion claim. No blanket activation, automatic recipe generation or new IDs approved. New functional/special pills must have actual source, consumer, unlock, effect, satiety cost and conservation path.
+- One shared daily satiety pool, 1,000,000 points/day as explicitly retained by 198C; preserve existing per-pill cost and canonical simulation-day reset rules, no hidden separate pool. Fixed +X Tu Vi and body rewards retain authored magnitude; do not multiply fixed effects by ordinary growth modifiers. Preserve existing realm-specific pill values, any authored eligibility and matching-gate conditions. Ordinary lower-tier use allowed only where content permits; it must not silently inherit higher-tier values.
+- Breakthrough remains a direct Sect Master action for each major Tu Vi gate (D03 overrides old auto-breakthrough design); automatic minor-floor advancement unchanged. Retain max three eligible breakthrough consumables per attempt, Q1/Q2/Q3/Q4 +5/+6/+7/+8 percentage points where authorized, existing gate base/pity/failure rules and deterministic attempt receipts. No auto-consumption of breakthrough preparations that bypass owner choice. Permanent foundation improvements require direct owner allocation; one valid effect per actual consumption, not a blanket once-per-lifetime restriction.
+- D01–D08 apply: physical arrival, one main job, real elapsed processing and capacity, reserve inputs then consume at valid stages, deliver output once, protect unconsumed inputs on interruption. Sect archive knowledge, personal learned recipe, mastery and eligibility are distinct; one transmission need not be destroyed per batch. No extra profession level or duplicate XP/speed/yield factor. Target quality is a selected authored process with requirements, not guaranteed success by mere selection; exact failure probabilities, fallback quality, phế đan/residue and salvage costs remain open. Normal stable recipes must not silently inherit risk from higher grades.
+- Furnace and flame modifiers use defined eligible channels, cannot double-count profession speed or bypass recipe/material requirements. Preserve existing facility milestones where compatible; explicit per-recipe/quality gates must reconcile with historic Hall-level/milestone wording rather than impose a new universal level lock. Ordinary fire supports baseline production; special flame paths remain content-gated.
+- D05/D09 physical supply, budget and reserve policies apply to pill consumption and trade. AI may use ordinary legal supplies already carried or delivered; no remote Warehouse auto-consumption. Hồi Nguyên HP healing is distinct from Injury treatment, ordinary pills do not revive defeated actors or remove Injury unless an explicitly authorized effect says so. Combat buffs use actual shared effect families, real timers and stacking limits. No generic work/expedition stamina crossover.
+- Exact special pill families, recipe BOMs, personal learning costs, mastery thresholds, flame/furnace IDs, success curves, batch sizes, prices, per-pill satiety, spoilage and resource rates remain OPEN where not already approved. Existing 8 source-backed entries and r3+ candidates require current runtime/source audit before release. Preserve one Warehouse, one economy, one Save and all existing release gates. No gameplay, Save or asset change authorized.
+
+Next D12 ARTIFACT REFINING & EQUIPMENT. Use WEAPON_EQUIPMENT_V2_SPEC.md and EQUIPMENT_SETS_V2_SPEC.md as gear authorities; preserve 30 realm tiers, 12 qualities, ordinary/equipped special-slot distinction, Sect ownership and authored effect channels.
