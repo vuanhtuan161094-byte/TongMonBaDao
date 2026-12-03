@@ -164,7 +164,7 @@ static func _support_affix(line: Dictionary) -> bool:
     return (channel == "healing_received" and condition in ["always","actual healing","self HP<=35%","self HP<=20%"]) or (channel == "healing_done" and condition in ["owned healing","ally HP<=35%"]) or (channel == "shield_effect" and condition in ["owned guard shield","owned shield skill","owned shield","ally HP<=35%"])
 
 static func _forge_affix(line: Dictionary) -> bool:
-    return str(line.get("pool","")) == "C" and str(line.get("condition","")) == "one eligible forging job" and str(line.get("channel","")) in ["profession_work_speed","profession_xp"]
+    return str(line.get("pool","")) == "C" and str(line.get("condition","")) in ["one eligible forging job","one eligible alchemy job","one eligible herbalism job","one eligible mining job"] and str(line.get("channel","")) in ["profession_work_speed","profession_xp"]
 
 static func _affix_supported(line: Dictionary) -> bool:
     return (str(line.get("pool","")) in ["A","B","rare"] and (_global_affix(line) or _context_affix(line) or _support_affix(line))) or _forge_affix(line)
@@ -421,6 +421,27 @@ static func support_factor(actor: Dictionary, target: Dictionary, channel: Strin
         if applies and is_finite(float(effect.get("value",0.0))):
             bonus += float(effect["value"])
     return maxf(0.0,1.0+bonus)
+
+# Only the actual paid profession job admission calls this consumer. Do not
+# apply to the generic learning multiplier or to an unrelated job.
+static func profession_effect_factor(effects: Array, profession: String, channel: String) -> float:
+    if not profession in ["alchemy","herbalism","mining"] or not channel in ["profession_work_speed","profession_xp"]:
+        return 1.0
+    var bonus := 0.0
+    for entry in effects:
+        if not entry is Dictionary or str(entry.get("channel","")) != channel:
+            continue
+        if str(entry.get("condition","")) not in [profession,"one eligible "+profession+" job"]:
+            continue
+        var value := float(entry.get("value",0.0))
+        if is_finite(value):
+            bonus += value
+    return maxf(0.25,1.0+bonus)
+
+static func paid_profession_factor(state: SimulationState, worker: DiscipleState, profession: String, channel: String, wage_cents: int) -> float:
+    if wage_cents < 0 or not state.sect.equipment_enabled or not enabled(state):
+        return 1.0
+    return profession_effect_factor(equipped_context_effects(state,worker),profession,channel)
 
 # Forge effects are frozen at paid admission; passive wait never benefits.
 static func forge_gear_factor(state: SimulationState, worker: DiscipleState, channel: String) -> float:

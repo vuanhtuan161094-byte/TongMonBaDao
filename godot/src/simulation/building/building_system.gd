@@ -1512,7 +1512,10 @@ func perform_alchemy_step(state: SimulationState, disciple: DiscipleState, profe
     var sequence := int(data.get("job_sequence", 0)) + 1
     var alchemy_factor := 1.0 - SectHallSystemV1.role_effect(state, SectHallSystemV1.OFFICE_ALCHEMIST)
     var plan: Dictionary = check.get("plan",{})
-    var duration := maxi(1,int(ceil(float(plan.get("cycle_ticks",alchemy_registry.base_cycle_ticks(recipe_id))) * alchemy_factor / maxf(work_speed,0.25))))
+    var paid_wage := int(check.get("r24_wage_cents",-1))
+    var gear_speed := R24EarnedGear.paid_profession_factor(state,disciple,"alchemy","profession_work_speed",paid_wage)
+    var gear_xp := R24EarnedGear.paid_profession_factor(state,disciple,"alchemy","profession_xp",paid_wage)
+    var duration := maxi(1,int(ceil(float(plan.get("cycle_ticks",alchemy_registry.base_cycle_ticks(recipe_id))) * alchemy_factor / maxf(work_speed*gear_speed,0.25))))
     var output_id := StringName(plan.get("output_resource_id",""))
     if output_id == &"":
         output_id = alchemy_registry.output_resource_id(recipe_id)
@@ -1525,7 +1528,7 @@ func perform_alchemy_step(state: SimulationState, disciple: DiscipleState, profe
         "inputs": requirements.duplicate(true),
         "output_resource_id": str(output_id),
         "output_quantity": int(plan.get("output_quantity",alchemy_registry.output_quantity(recipe_id))),
-        "profession_xp_gain": maxf(profession_xp_gain, 0.0),
+        "profession_xp_gain": maxf(profession_xp_gain, 0.0)*gear_xp,
         "economy_a_wage_eligible": state.sect.economy_a_enabled and DiscipleRealmProgressV2.owns_v2_progression(disciple),
         "r24_wage_cents": int(check.get("r24_wage_cents",-1))
     }
@@ -1723,7 +1726,9 @@ func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, 
 
     state.sect.spirit_stones -= plant_cost
     var affinity := _crop_affinity_factor(disciple, crop_id)
-    var total_speed := maxf(work_speed, 0.25) * spirit_field_speed_factor(field) * affinity
+    var gear_speed := R24EarnedGear.paid_profession_factor(state,disciple,"herbalism","profession_work_speed",wage_cents)
+    var gear_xp := R24EarnedGear.paid_profession_factor(state,disciple,"herbalism","profession_xp",wage_cents)
+    var total_speed := maxf(work_speed*gear_speed, 0.25) * spirit_field_speed_factor(field) * affinity
     var base_crop_cycle := int(bulk_crop_plan.get("cycle_ticks",crop_registry.base_cycle_ticks(crop_id)))
     var base_crop_yield := int(bulk_crop_plan.get("yield",crop_registry.base_yield(crop_id)))
     var duration := maxi(1, int(ceil(float(base_crop_cycle) * spirit_field_cycle_time_factor(field) / total_speed)))
@@ -1751,7 +1756,7 @@ func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, 
         # New plots lock exact EXP at sowing, but credit it only after real
         # output reaches Warehouse. Legacy in-flight plots lack this key and
         # have already credited EXP at sowing; do not reward them twice.
-        "profession_xp_gain": base_crop_xp * maxf(learning_factor,0.0) * spirit_field_xp_factor(field)
+        "profession_xp_gain": base_crop_xp * maxf(learning_factor,0.0) * spirit_field_xp_factor(field)*gear_xp
     }
     if not bulk_crop_plan.is_empty():
         var cash_snapshot := EconomySystem.new().sx_v55_r12_work_snapshot(
@@ -1850,20 +1855,22 @@ func _start_resource_timer(state: SimulationState, producer: BuildingState, acto
     # upgrades never retroactively shorten an already paid/started timer.
     var raw_work_duration := maxf(float(definition.get("base_work_duration", 4.0)), 0.1)
     var building_time_factor := _resource_job_duration(producer) / raw_work_duration
-    var duration := maxi(1,int(ceil(float(base_duration) * building_time_factor * steward_factor / maxf(speed,0.25))))
+    var economy := EconomySystem.new()
+    var wage_cents := economy.r24_quote_cents(state,actor,profession_id,str(selected_resource))
+    if (deep and wage_cents < 0) or not economy.r24_can_admit(state,wage_cents):
+        return {"ok":false,"reason":"insufficient_funded_wage"}
+    var gear_speed := R24EarnedGear.paid_profession_factor(state,actor,str(profession_id),"profession_work_speed",wage_cents)
+    var gear_xp := R24EarnedGear.paid_profession_factor(state,actor,str(profession_id),"profession_xp",wage_cents)
+    var duration := maxi(1,int(ceil(float(base_duration) * building_time_factor * steward_factor / maxf(speed*gear_speed,0.25))))
     var output_units := mine_ore_batch_units(producer,selected_resource) if producer.building_type == TYPE_MINE else forest_material_batch_units(producer,selected_resource)
     if not bulk_plan.is_empty():
         # Same normal +0.5% per facility level; old jobs retain their snapshots.
         output_units = maxi(1,int(round(float(bulk_plan.get("yield",0)) * (
             1.0 + 0.005 * float(maxi(producer.level-1,0))))))
-    var xp_snapshot := maxf(xp_gain,0.0)
+    var xp_snapshot := maxf(xp_gain,0.0)*gear_xp
     if not bulk_plan.is_empty():
         # V5.5-D early-phase target ~49 profession EXP/active hour at Lv1.
         xp_snapshot *= 4.9
-    var economy := EconomySystem.new()
-    var wage_cents := economy.r24_quote_cents(state,actor,profession_id,str(selected_resource))
-    if (deep and wage_cents < 0) or not economy.r24_can_admit(state,wage_cents):
-        return {"ok":false,"reason":"insufficient_funded_wage"}
     var data := producer.production_state.duplicate(true)
     if deep:
         node["stock"] = int(node["stock"])-R24_DEEP_BATCH

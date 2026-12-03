@@ -111,6 +111,11 @@ func _run() -> void:
         push_error("R24 support source practice contract mismatch")
         quit(1)
         return
+    var profession_effects := [{"channel":"profession_work_speed","condition":"alchemy","value":0.08},{"channel":"profession_work_speed","condition":"one eligible alchemy job","value":0.05},{"channel":"profession_xp","condition":"alchemy","value":0.1}]
+    if not is_equal_approx(R24EarnedGear.profession_effect_factor(profession_effects,"alchemy","profession_work_speed"),1.13) or not is_equal_approx(R24EarnedGear.profession_effect_factor(profession_effects,"alchemy","profession_xp"),1.1) or not is_equal_approx(R24EarnedGear.profession_effect_factor(profession_effects,"mining","profession_work_speed"),1.0):
+        push_error("R24 paid profession effect scope mismatch")
+        quit(1)
+        return
     var row := R24EarnedGear.definition("design.gear.r01.weapon")
     var base := R24EarnedGear.flat_stats(row,1)
     var improved := R24EarnedGear.flat_stats(row,12,10)
