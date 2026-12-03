@@ -975,6 +975,58 @@
   "limitations": [
     "Module sources loaded into JS isolate with import bindings injected, no Godot or gameplay run.",
     "Same-owner DoT fixture deliberately combines two school IDs to exercise the conditional kernel; not proof of allowed actual cross-school build.",
-    "No full retest of all equipment, technique, status, boss and geometry channels. Technique effect_hit routing added but not separately exercised here."
+    "Technique effect_hit tested for one source technique's main/aux/ownership/branch gates; full technique catalogue not retested."
+  ],
+  "technique_effect_hit": [
+    {
+      "mode": "owned_main",
+      "applied": true,
+      "chance": [
+        0.040000000000000036
+      ],
+      "expected_chance": 0.04,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "mode": "owned_aux",
+      "applied": true,
+      "chance": [
+        0.020000000000000018
+      ],
+      "expected_chance": 0.02,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "mode": "unowned",
+      "applied": false,
+      "chance": [
+        0
+      ],
+      "expected_chance": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "mode": "inactive",
+      "applied": false,
+      "chance": [
+        0
+      ],
+      "expected_chance": 0,
+      "pass": true,
+      "errors": []
+    },
+    {
+      "mode": "wrong_branch",
+      "applied": false,
+      "chance": [
+        0
+      ],
+      "expected_chance": 0,
+      "pass": true,
+      "errors": []
+    }
   ]
 }
