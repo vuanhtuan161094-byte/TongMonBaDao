@@ -657,5 +657,124 @@
       "interrupt": null
     },
     "finding": "A charged Phu cast-start proc in an unfinished cast is observable before commit; R15 needs reservation vs settlement fix, preserve source no charge on invalid/unsettled event."
+  },
+  "r16ReservationRegression": {
+    "modelCommit": "2107e2b02daf9db2964d2dc68d9389920a6af840",
+    "tests": [
+      {
+        "id": "unfinished_no_charge",
+        "pass": true
+      },
+      {
+        "id": "completed_charge_once",
+        "pass": true
+      },
+      {
+        "id": "basic_no_cast_charge",
+        "pass": true
+      },
+      {
+        "id": "interrupt_no_charge",
+        "pass": false
+      }
+    ],
+    "short": {
+      "name": "unfinished",
+      "starts": [
+        {
+          "now": 0,
+          "kind": "cast_start",
+          "actor": "caster",
+          "skill": "tmb.skill.palm.han_ngoc_chuong.active_01.human",
+          "target": "foe",
+          "value": 0.8250000000000001
+        }
+      ],
+      "commits": [],
+      "special": [],
+      "charges": 6,
+      "interrupts": 0,
+      "errors": []
+    },
+    "long": {
+      "name": "completed",
+      "starts": [
+        {
+          "now": 0,
+          "kind": "cast_start",
+          "actor": "caster",
+          "skill": "tmb.skill.palm.han_ngoc_chuong.active_01.human",
+          "target": "foe",
+          "value": 0.8250000000000001
+        },
+        {
+          "now": 15.25,
+          "kind": "cast_start",
+          "actor": "caster",
+          "skill": "tmb.skill.palm.han_ngoc_chuong.active_01.human",
+          "target": "foe",
+          "value": 16.075
+        }
+      ],
+      "commits": [
+        {
+          "now": 1,
+          "kind": "commit",
+          "actor": "caster",
+          "skill": "tmb.skill.palm.han_ngoc_chuong.active_01.human",
+          "target": "foe",
+          "value": 1
+        },
+        {
+          "now": 16.25,
+          "kind": "commit",
+          "actor": "caster",
+          "skill": "tmb.skill.palm.han_ngoc_chuong.active_01.human",
+          "target": "foe",
+          "value": 1
+        }
+      ],
+      "special": [
+        {
+          "now": 1,
+          "kind": "special",
+          "actor": "caster",
+          "skill": "tmb.skill.palm.han_ngoc_chuong.active_01.human",
+          "target": null,
+          "value": "design.phu.08"
+        }
+      ],
+      "charges": 5,
+      "interrupts": 0,
+      "errors": []
+    },
+    "basic": {
+      "name": "basic_not_cast",
+      "starts": [],
+      "commits": [
+        {
+          "now": 0,
+          "kind": "commit",
+          "actor": "caster",
+          "skill": "tmb.skill.palm.han_ngoc_chuong.active_01.human",
+          "target": "foe",
+          "value": 1
+        },
+        {
+          "now": 2.75,
+          "kind": "commit",
+          "actor": "caster",
+          "skill": "tmb.skill.palm.han_ngoc_chuong.active_01.human",
+          "target": "foe",
+          "value": 1
+        }
+      ],
+      "special": [],
+      "charges": 6,
+      "interrupts": 0,
+      "errors": []
+    },
+    "interrupted": null,
+    "limitations": "Source water node; basic and interrupt timing negative controls use explicit modified fixture fields, not source coefficient changes. No all-node R16 rerun."
   }
 }
