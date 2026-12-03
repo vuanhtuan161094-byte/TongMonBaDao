@@ -1,0 +1,1182 @@
+{
+  "status": "DESIGN_CANDIDATE_NOT_RUNTIME",
+  "source_head": "9b1a321ca3cd8f6c4560da9843c23479115f861a",
+  "prices": [
+    {
+      "id": "thanh_linh_thao",
+      "source_kind": "crop",
+      "source_realm": 1,
+      "base_reference_lt": 6,
+      "provenance": "source_code_reference",
+      "live_buy_catalogue": true,
+      "live_sell_catalogue": true,
+      "trade_gate": "actual allowed catalogue, quota, price and funding",
+      "purchase_reference_lt": 12
+    },
+    {
+      "id": "linh_coc",
+      "source_kind": "crop",
+      "source_realm": 1,
+      "base_reference_lt": 4,
+      "provenance": "source_code_reference",
+      "live_buy_catalogue": true,
+      "live_sell_catalogue": true,
+      "trade_gate": "actual allowed catalogue, quota, price and funding",
+      "purchase_reference_lt": 8
+    },
+    {
+      "id": "tu_van_thao",
+      "source_kind": "crop",
+      "source_realm": 2,
+      "base_reference_lt": 16,
+      "provenance": "source_code_reference",
+      "live_buy_catalogue": true,
+      "live_sell_catalogue": false,
+      "trade_gate": "actual allowed catalogue, quota, price and funding",
+      "purchase_reference_lt": 32
+    },
+    {
+      "id": "huyet_linh_sam",
+      "source_kind": "crop",
+      "source_realm": 7,
+      "base_reference_lt": 120,
+      "provenance": "source_code_reference",
+      "live_buy_catalogue": true,
+      "live_sell_catalogue": false,
+      "trade_gate": "actual allowed catalogue, quota, price and funding",
+      "purchase_reference_lt": 240
+    },
+    {
+      "id": "kim_cot_thao",
+      "source_kind": "crop",
+      "source_realm": 11,
+      "base_reference_lt": 350,
+      "provenance": "source_code_reference",
+      "live_buy_catalogue": true,
+      "live_sell_catalogue": false,
+      "trade_gate": "actual allowed catalogue, quota, price and funding",
+      "purchase_reference_lt": 700
+    },
+    {
+      "id": "tien_tuy_lien",
+      "source_kind": "crop",
+      "source_realm": 15,
+      "base_reference_lt": 1500,
+      "provenance": "source_code_reference",
+      "live_buy_catalogue": true,
+      "live_sell_catalogue": false,
+      "trade_gate": "actual allowed catalogue, quota, price and funding",
+      "purchase_reference_lt": 3000
+    },
+    {
+      "id": "linh_moc",
+      "source_kind": "forest",
+      "source_realm": 1,
+      "base_reference_lt": 2,
+      "provenance": "source_code_reference",
+      "live_buy_catalogue": true,
+      "live_sell_catalogue": true,
+      "trade_gate": "actual allowed catalogue, quota, price and funding",
+      "purchase_reference_lt": 4
+    },
+    {
+      "id": "huyen_thiet",
+      "source_kind": "mine",
+      "source_realm": 2,
+      "base_reference_lt": 34,
+      "provenance": "source_code_reference",
+      "live_buy_catalogue": true,
+      "live_sell_catalogue": true,
+      "trade_gate": "actual allowed catalogue, quota, price and funding",
+      "purchase_reference_lt": 68
+    },
+    {
+      "id": "than_mach_tinh",
+      "source_kind": "mine",
+      "source_realm": 21,
+      "base_reference_lt": 23000,
+      "provenance": "source_code_reference",
+      "live_buy_catalogue": true,
+      "live_sell_catalogue": false,
+      "trade_gate": "actual allowed catalogue, quota, price and funding",
+      "purchase_reference_lt": 46000
+    },
+    {
+      "id": "bat_hoai_tuy_dich",
+      "source_kind": "gather",
+      "source_realm": 18,
+      "base_reference_lt": 6500,
+      "provenance": "source_code_reference",
+      "live_buy_catalogue": true,
+      "live_sell_catalogue": false,
+      "trade_gate": "actual allowed catalogue, quota, price and funding",
+      "purchase_reference_lt": 13000
+    },
+    {
+      "id": "hon_don_tuy_hoa",
+      "source_kind": "gather",
+      "source_realm": 26,
+      "base_reference_lt": 125000,
+      "provenance": "source_code_reference",
+      "live_buy_catalogue": true,
+      "live_sell_catalogue": false,
+      "trade_gate": "actual allowed catalogue, quota, price and funding",
+      "purchase_reference_lt": 250000
+    },
+    {
+      "id": "tmb.monster.material.r03.essence",
+      "source_kind": "normal_monster",
+      "source_realm": 3,
+      "base_reference_lt": 253,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r03.bone",
+      "source_kind": "normal_monster",
+      "source_realm": 3,
+      "base_reference_lt": 37,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r04.essence",
+      "source_kind": "normal_monster",
+      "source_realm": 4,
+      "base_reference_lt": 366,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r04.bone",
+      "source_kind": "normal_monster",
+      "source_realm": 4,
+      "base_reference_lt": 53,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r05.essence",
+      "source_kind": "normal_monster",
+      "source_realm": 5,
+      "base_reference_lt": 531,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r05.bone",
+      "source_kind": "normal_monster",
+      "source_realm": 5,
+      "base_reference_lt": 76,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r06.essence",
+      "source_kind": "normal_monster",
+      "source_realm": 6,
+      "base_reference_lt": 770,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r06.bone",
+      "source_kind": "normal_monster",
+      "source_realm": 6,
+      "base_reference_lt": 110,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r07.essence",
+      "source_kind": "normal_monster",
+      "source_realm": 7,
+      "base_reference_lt": 319,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r07.bone",
+      "source_kind": "normal_monster",
+      "source_realm": 7,
+      "base_reference_lt": 160,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r08.essence",
+      "source_kind": "normal_monster",
+      "source_realm": 8,
+      "base_reference_lt": 1618,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r08.bone",
+      "source_kind": "normal_monster",
+      "source_realm": 8,
+      "base_reference_lt": 232,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r09.essence",
+      "source_kind": "normal_monster",
+      "source_realm": 9,
+      "base_reference_lt": 2345,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r09.bone",
+      "source_kind": "normal_monster",
+      "source_realm": 9,
+      "base_reference_lt": 335,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r10.essence",
+      "source_kind": "normal_monster",
+      "source_realm": 10,
+      "base_reference_lt": 3401,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r10.bone",
+      "source_kind": "normal_monster",
+      "source_realm": 10,
+      "base_reference_lt": 486,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "linh_thu_cot_ngoc",
+      "source_kind": "normal_monster",
+      "source_realm": 11,
+      "base_reference_lt": 600,
+      "provenance": "source_code_reference",
+      "live_buy_catalogue": true,
+      "live_sell_catalogue": false,
+      "trade_gate": "actual allowed catalogue, quota, price and funding",
+      "purchase_reference_lt": 1200
+    },
+    {
+      "id": "tmb.monster.material.r11.bone",
+      "source_kind": "normal_monster",
+      "source_realm": 11,
+      "base_reference_lt": 705,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r12.essence",
+      "source_kind": "normal_monster",
+      "source_realm": 12,
+      "base_reference_lt": 7149,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r12.bone",
+      "source_kind": "normal_monster",
+      "source_realm": 12,
+      "base_reference_lt": 1022,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r13.essence",
+      "source_kind": "normal_monster",
+      "source_realm": 13,
+      "base_reference_lt": 6911,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r13.bone",
+      "source_kind": "normal_monster",
+      "source_realm": 13,
+      "base_reference_lt": 1481,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r14.essence",
+      "source_kind": "normal_monster",
+      "source_realm": 14,
+      "base_reference_lt": 10021,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r14.bone",
+      "source_kind": "normal_monster",
+      "source_realm": 14,
+      "base_reference_lt": 2148,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r15.essence",
+      "source_kind": "normal_monster",
+      "source_realm": 15,
+      "base_reference_lt": 6227,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r15.bone",
+      "source_kind": "normal_monster",
+      "source_realm": 15,
+      "base_reference_lt": 3114,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r16.essence",
+      "source_kind": "normal_monster",
+      "source_realm": 16,
+      "base_reference_lt": 21068,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r16.bone",
+      "source_kind": "normal_monster",
+      "source_realm": 16,
+      "base_reference_lt": 4515,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r17.essence",
+      "source_kind": "normal_monster",
+      "source_realm": 17,
+      "base_reference_lt": 30548,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r17.bone",
+      "source_kind": "normal_monster",
+      "source_realm": 17,
+      "base_reference_lt": 6546,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "dai_la_kim_cot",
+      "source_kind": "normal_monster",
+      "source_realm": 18,
+      "base_reference_lt": 9500,
+      "provenance": "source_code_reference",
+      "live_buy_catalogue": true,
+      "live_sell_catalogue": false,
+      "trade_gate": "actual allowed catalogue, quota, price and funding",
+      "purchase_reference_lt": 19000
+    },
+    {
+      "id": "tmb.monster.material.r18.bone",
+      "source_kind": "normal_monster",
+      "source_realm": 18,
+      "base_reference_lt": 9492,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r19.essence",
+      "source_kind": "normal_monster",
+      "source_realm": 19,
+      "base_reference_lt": 64227,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r19.bone",
+      "source_kind": "normal_monster",
+      "source_realm": 19,
+      "base_reference_lt": 13763,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r20.essence",
+      "source_kind": "normal_monster",
+      "source_realm": 20,
+      "base_reference_lt": 93129,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r20.bone",
+      "source_kind": "normal_monster",
+      "source_realm": 20,
+      "base_reference_lt": 19957,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r21.essence",
+      "source_kind": "normal_monster",
+      "source_realm": 21,
+      "base_reference_lt": 57873,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "than_thu_cot",
+      "source_kind": "normal_monster",
+      "source_realm": 21,
+      "base_reference_lt": 38000,
+      "provenance": "source_code_reference",
+      "live_buy_catalogue": true,
+      "live_sell_catalogue": false,
+      "trade_gate": "actual allowed catalogue, quota, price and funding",
+      "purchase_reference_lt": 76000
+    },
+    {
+      "id": "tmb.monster.material.r22.essence",
+      "source_kind": "normal_monster",
+      "source_realm": 22,
+      "base_reference_lt": 195803,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r22.bone",
+      "source_kind": "normal_monster",
+      "source_realm": 22,
+      "base_reference_lt": 41958,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r23.essence",
+      "source_kind": "normal_monster",
+      "source_realm": 23,
+      "base_reference_lt": 283914,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r23.bone",
+      "source_kind": "normal_monster",
+      "source_realm": 23,
+      "base_reference_lt": 60839,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r24.essence",
+      "source_kind": "normal_monster",
+      "source_realm": 24,
+      "base_reference_lt": 411675,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r24.bone",
+      "source_kind": "normal_monster",
+      "source_realm": 24,
+      "base_reference_lt": 88216,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r25.essence",
+      "source_kind": "normal_monster",
+      "source_realm": 25,
+      "base_reference_lt": 596929,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r25.bone",
+      "source_kind": "normal_monster",
+      "source_realm": 25,
+      "base_reference_lt": 127914,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r26.essence",
+      "source_kind": "normal_monster",
+      "source_realm": 26,
+      "base_reference_lt": 370949,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r26.bone",
+      "source_kind": "normal_monster",
+      "source_realm": 26,
+      "base_reference_lt": 185475,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r27.essence",
+      "source_kind": "normal_monster",
+      "source_realm": 27,
+      "base_reference_lt": 1255042,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r27.bone",
+      "source_kind": "normal_monster",
+      "source_realm": 27,
+      "base_reference_lt": 268938,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r28.essence",
+      "source_kind": "normal_monster",
+      "source_realm": 28,
+      "base_reference_lt": 1819811,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r28.bone",
+      "source_kind": "normal_monster",
+      "source_realm": 28,
+      "base_reference_lt": 389960,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r29.essence",
+      "source_kind": "normal_monster",
+      "source_realm": 29,
+      "base_reference_lt": 2638725,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tmb.monster.material.r29.bone",
+      "source_kind": "normal_monster",
+      "source_realm": 29,
+      "base_reference_lt": 565441,
+      "provenance": "candidate_shadow_price_not_quote",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "no trade until separate approved registry and funded counterparty",
+      "purchase_reference_lt": null
+    },
+    {
+      "id": "tinh_lang_bi",
+      "source_kind": "existing_normal_drop",
+      "source_realm": 1,
+      "base_reference_lt": 10,
+      "provenance": "source_code_reference",
+      "live_buy_catalogue": true,
+      "live_sell_catalogue": false,
+      "trade_gate": "actual allowed catalogue, quota, price and funding",
+      "purchase_reference_lt": 20
+    },
+    {
+      "id": "linh_tuy",
+      "source_kind": "existing_instance_or_market",
+      "source_realm": 1,
+      "base_reference_lt": 14,
+      "provenance": "source_code_reference",
+      "live_buy_catalogue": true,
+      "live_sell_catalogue": false,
+      "trade_gate": "actual allowed catalogue, quota, price and funding",
+      "purchase_reference_lt": 28
+    },
+    {
+      "id": "huyet_thu_tinh_huyet",
+      "source_kind": "normal_monster",
+      "source_realm": 7,
+      "base_reference_lt": 180,
+      "provenance": "source_code_reference",
+      "live_buy_catalogue": true,
+      "live_sell_catalogue": false,
+      "trade_gate": "actual allowed catalogue, quota, price and funding",
+      "purchase_reference_lt": 360
+    },
+    {
+      "id": "tien_thu_chan_cot",
+      "source_kind": "normal_monster",
+      "source_realm": 15,
+      "base_reference_lt": 2500,
+      "provenance": "source_code_reference",
+      "live_buy_catalogue": true,
+      "live_sell_catalogue": false,
+      "trade_gate": "actual allowed catalogue, quota, price and funding",
+      "purchase_reference_lt": 5000
+    },
+    {
+      "id": "bat_diet_than_cot",
+      "source_kind": "normal_monster",
+      "source_realm": 26,
+      "base_reference_lt": 195000,
+      "provenance": "source_code_reference",
+      "live_buy_catalogue": true,
+      "live_sell_catalogue": false,
+      "trade_gate": "actual allowed catalogue, quota, price and funding",
+      "purchase_reference_lt": 390000
+    },
+    {
+      "id": "an_nhan_gioi",
+      "source_kind": "body_gate_trial",
+      "source_realm": 10,
+      "base_reference_lt": 9000,
+      "provenance": "source_code_reference",
+      "live_buy_catalogue": true,
+      "live_sell_catalogue": false,
+      "trade_gate": "actual allowed catalogue, quota, price and funding",
+      "purchase_reference_lt": 18000
+    },
+    {
+      "id": "an_tien_gioi",
+      "source_kind": "body_gate_trial",
+      "source_realm": 20,
+      "base_reference_lt": 380000,
+      "provenance": "source_code_reference",
+      "live_buy_catalogue": true,
+      "live_sell_catalogue": false,
+      "trade_gate": "actual allowed catalogue, quota, price and funding",
+      "purchase_reference_lt": 760000
+    },
+    {
+      "id": "an_than_gioi",
+      "source_kind": "body_gate_trial",
+      "source_realm": 29,
+      "base_reference_lt": 9500000,
+      "provenance": "source_code_reference",
+      "live_buy_catalogue": true,
+      "live_sell_catalogue": false,
+      "trade_gate": "actual allowed catalogue, quota, price and funding",
+      "purchase_reference_lt": 19000000
+    },
+    {
+      "id": "thanh_thiet",
+      "source_kind": "mine",
+      "source_realm": 1,
+      "base_reference_lt": 8,
+      "provenance": "source_code_reference",
+      "live_buy_catalogue": true,
+      "live_sell_catalogue": true,
+      "trade_gate": "actual allowed catalogue, quota, price and funding",
+      "purchase_reference_lt": 16
+    },
+    {
+      "id": "yeu_dan",
+      "source_kind": "existing_normal_drop",
+      "source_realm": 1,
+      "base_reference_lt": 18,
+      "provenance": "source_code_reference",
+      "live_buy_catalogue": false,
+      "live_sell_catalogue": false,
+      "trade_gate": "actual allowed catalogue, quota, price and funding",
+      "purchase_reference_lt": 36
+    }
+  ],
+  "wage": [
+    {
+      "realm": 1,
+      "proposed_active_60minute_wage_lt": 15,
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      },
+      "source": "candidate; paid only actual authorized active time, not passive growth/waiting; no overlap with existing batch wage for same job"
+    },
+    {
+      "realm": 2,
+      "proposed_active_60minute_wage_lt": 18,
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      },
+      "source": "candidate; paid only actual authorized active time, not passive growth/waiting; no overlap with existing batch wage for same job"
+    },
+    {
+      "realm": 3,
+      "proposed_active_60minute_wage_lt": 20,
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      },
+      "source": "candidate; paid only actual authorized active time, not passive growth/waiting; no overlap with existing batch wage for same job"
+    },
+    {
+      "realm": 4,
+      "proposed_active_60minute_wage_lt": 23,
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      },
+      "source": "candidate; paid only actual authorized active time, not passive growth/waiting; no overlap with existing batch wage for same job"
+    },
+    {
+      "realm": 5,
+      "proposed_active_60minute_wage_lt": 27,
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      },
+      "source": "candidate; paid only actual authorized active time, not passive growth/waiting; no overlap with existing batch wage for same job"
+    },
+    {
+      "realm": 6,
+      "proposed_active_60minute_wage_lt": 31,
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      },
+      "source": "candidate; paid only actual authorized active time, not passive growth/waiting; no overlap with existing batch wage for same job"
+    },
+    {
+      "realm": 7,
+      "proposed_active_60minute_wage_lt": 35,
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      },
+      "source": "candidate; paid only actual authorized active time, not passive growth/waiting; no overlap with existing batch wage for same job"
+    },
+    {
+      "realm": 8,
+      "proposed_active_60minute_wage_lt": 40,
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      },
+      "source": "candidate; paid only actual authorized active time, not passive growth/waiting; no overlap with existing batch wage for same job"
+    },
+    {
+      "realm": 9,
+      "proposed_active_60minute_wage_lt": 46,
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      },
+      "source": "candidate; paid only actual authorized active time, not passive growth/waiting; no overlap with existing batch wage for same job"
+    },
+    {
+      "realm": 10,
+      "proposed_active_60minute_wage_lt": 53,
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      },
+      "source": "candidate; paid only actual authorized active time, not passive growth/waiting; no overlap with existing batch wage for same job"
+    },
+    {
+      "realm": 11,
+      "proposed_active_60minute_wage_lt": 61,
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      },
+      "source": "candidate; paid only actual authorized active time, not passive growth/waiting; no overlap with existing batch wage for same job"
+    },
+    {
+      "realm": 12,
+      "proposed_active_60minute_wage_lt": 70,
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      },
+      "source": "candidate; paid only actual authorized active time, not passive growth/waiting; no overlap with existing batch wage for same job"
+    },
+    {
+      "realm": 13,
+      "proposed_active_60minute_wage_lt": 81,
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      },
+      "source": "candidate; paid only actual authorized active time, not passive growth/waiting; no overlap with existing batch wage for same job"
+    },
+    {
+      "realm": 14,
+      "proposed_active_60minute_wage_lt": 93,
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      },
+      "source": "candidate; paid only actual authorized active time, not passive growth/waiting; no overlap with existing batch wage for same job"
+    },
+    {
+      "realm": 15,
+      "proposed_active_60minute_wage_lt": 107,
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      },
+      "source": "candidate; paid only actual authorized active time, not passive growth/waiting; no overlap with existing batch wage for same job"
+    },
+    {
+      "realm": 16,
+      "proposed_active_60minute_wage_lt": 123,
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      },
+      "source": "candidate; paid only actual authorized active time, not passive growth/waiting; no overlap with existing batch wage for same job"
+    },
+    {
+      "realm": 17,
+      "proposed_active_60minute_wage_lt": 141,
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      },
+      "source": "candidate; paid only actual authorized active time, not passive growth/waiting; no overlap with existing batch wage for same job"
+    },
+    {
+      "realm": 18,
+      "proposed_active_60minute_wage_lt": 162,
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      },
+      "source": "candidate; paid only actual authorized active time, not passive growth/waiting; no overlap with existing batch wage for same job"
+    },
+    {
+      "realm": 19,
+      "proposed_active_60minute_wage_lt": 186,
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      },
+      "source": "candidate; paid only actual authorized active time, not passive growth/waiting; no overlap with existing batch wage for same job"
+    },
+    {
+      "realm": 20,
+      "proposed_active_60minute_wage_lt": 214,
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      },
+      "source": "candidate; paid only actual authorized active time, not passive growth/waiting; no overlap with existing batch wage for same job"
+    },
+    {
+      "realm": 21,
+      "proposed_active_60minute_wage_lt": 246,
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      },
+      "source": "candidate; paid only actual authorized active time, not passive growth/waiting; no overlap with existing batch wage for same job"
+    },
+    {
+      "realm": 22,
+      "proposed_active_60minute_wage_lt": 283,
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      },
+      "source": "candidate; paid only actual authorized active time, not passive growth/waiting; no overlap with existing batch wage for same job"
+    },
+    {
+      "realm": 23,
+      "proposed_active_60minute_wage_lt": 325,
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      },
+      "source": "candidate; paid only actual authorized active time, not passive growth/waiting; no overlap with existing batch wage for same job"
+    },
+    {
+      "realm": 24,
+      "proposed_active_60minute_wage_lt": 374,
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      },
+      "source": "candidate; paid only actual authorized active time, not passive growth/waiting; no overlap with existing batch wage for same job"
+    },
+    {
+      "realm": 25,
+      "proposed_active_60minute_wage_lt": 430,
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      },
+      "source": "candidate; paid only actual authorized active time, not passive growth/waiting; no overlap with existing batch wage for same job"
+    },
+    {
+      "realm": 26,
+      "proposed_active_60minute_wage_lt": 494,
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      },
+      "source": "candidate; paid only actual authorized active time, not passive growth/waiting; no overlap with existing batch wage for same job"
+    },
+    {
+      "realm": 27,
+      "proposed_active_60minute_wage_lt": 568,
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      },
+      "source": "candidate; paid only actual authorized active time, not passive growth/waiting; no overlap with existing batch wage for same job"
+    },
+    {
+      "realm": 28,
+      "proposed_active_60minute_wage_lt": 654,
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      },
+      "source": "candidate; paid only actual authorized active time, not passive growth/waiting; no overlap with existing batch wage for same job"
+    },
+    {
+      "realm": 29,
+      "proposed_active_60minute_wage_lt": 751,
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      },
+      "source": "candidate; paid only actual authorized active time, not passive growth/waiting; no overlap with existing batch wage for same job"
+    },
+    {
+      "realm": 30,
+      "proposed_active_60minute_wage_lt": 864,
+      "rank_stipend_lt_day": {
+        "outer": 2,
+        "inner": 4,
+        "true_disciple": 8
+      },
+      "source": "candidate; paid only actual authorized active time, not passive growth/waiting; no overlap with existing batch wage for same job"
+    }
+  ],
+  "accounting": {
+    "currency": "Linh Thạch only",
+    "existing_default_wage_per_batch": 2,
+    "existing_eco01": {
+      "gross": 1000,
+      "active_minutes": 60,
+      "post_completion_cooldown_minutes": 1440,
+      "net_treasury_if_default_wage_paid": 998,
+      "scope": "one sect not per disciple"
+    },
+    "tax": {
+      "range": [
+        0,
+        100
+      ],
+      "default_candidate": 0,
+      "precedence": "owner exception > task/activity group > department > global; pin at earned event; only external personal gross taxable, not wage/service/internal transfer or already taxed income",
+      "rounding": "floor(gross*rate/100), one receipt",
+      "ownership": "material loot sect, no personal gear purchase"
+    },
+    "market": {
+      "existing_sellable": [
+        "linh_moc",
+        "thanh_thiet",
+        "thanh_linh_thao",
+        "linh_coc",
+        "huyen_thiet"
+      ],
+      "existing_default_roster_under30_quota": 20,
+      "existing_large_roster_cap": 4000,
+      "existing_per_buy": 5,
+      "existing_markup": 2,
+      "zero_quota": "closed, no implicit demand",
+      "candidate_price_formula": "bounded 0.75..1.25*base for funded approved new contracts only; buy>=sell; no price update on view",
+      "candidate_external_contract": "actual delivered surplus after reserves; buyer daily escrow=min(approved funded opening balance, contract ceiling); no fabricated replenishment; finite event budget allocated by future region design; if funds unavailable income=0",
+      "credit": "disabled until funded lender design; no forecast treated as receipt"
+    },
+    "wages": "reserve cash on assignment for proposed wages; pay actual earned entitlement once, existing earned arrears preserved; missed payment records liability, not negative balance; block discretionary jobs until reserve sufficient",
+    "service": "personal->sect transfers; 1 LT/verified Body minute existing; proposed free minimum rest and meal subsidy paid by sect resource, no new universal need penalty; optional service cash cannot be counted as outside income",
+    "reserve": "max(200 LT reference, next 3 days earned payroll + committed external expenses); exact existing protected policy prevails; prioritize food, medicine, pending whole Body gate and payroll before discretionary sales",
+    "contribution": "noncurrency; one eligible earned receipt, no sale or cash conversion",
+    "audit": "opening sect+personal+counterparty ledger, plus authorized external source minus authorized sink; all transfers zero aggregate change"
+  },
+  "validation": {
+    "profile_count": 75,
+    "source_price_count": 24,
+    "candidate_shadow_prices": 51,
+    "unpriced_reference": 0
+  }
+}
