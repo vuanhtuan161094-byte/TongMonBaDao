@@ -775,6 +775,352 @@
       "errors": []
     },
     "interrupted": null,
-    "limitations": "Source water node; basic and interrupt timing negative controls use explicit modified fixture fields, not source coefficient changes. No all-node R16 rerun."
+    "limitations": "Source water node; basic and interrupt timing negative controls use explicit modified fixture fields, not source coefficient changes. No all-node R16 rerun.",
+    "interruptSynthetic": {
+      "interrupts": 1,
+      "charges": 6,
+      "commits": [],
+      "special": [],
+      "records": [
+        {
+          "now": 0,
+          "kind": "cast_start",
+          "actor": "caster",
+          "skill": "tmb.skill.palm.han_ngoc_chuong.active_01.human",
+          "target": "foe",
+          "value": 7.5
+        },
+        {
+          "now": 0,
+          "kind": "cast_start",
+          "actor": "foe",
+          "skill": "fixture:interrupt",
+          "target": "caster",
+          "value": 0.25
+        },
+        {
+          "now": 0.25,
+          "kind": "interrupt",
+          "actor": "foe",
+          "skill": "fixture:interrupt",
+          "target": "caster",
+          "value": "tmb.skill.palm.han_ngoc_chuong.active_01.human"
+        },
+        {
+          "now": 0.25,
+          "kind": "commit",
+          "actor": "foe",
+          "skill": "fixture:interrupt",
+          "target": "caster",
+          "value": 1
+        },
+        {
+          "now": 2.25,
+          "kind": "cast_start",
+          "actor": "caster",
+          "skill": "tmb.skill.palm.han_ngoc_chuong.active_01.human",
+          "target": "foe",
+          "value": 9.75
+        }
+      ],
+      "errors": [],
+      "pass": true,
+      "fixture": "Explicit synthetic stagger to isolate interruption mechanics; not a source skill alteration."
+    }
+  },
+  "r16BranchRegression": {
+    "modelCommit": "2107e2b02daf9db2964d2dc68d9389920a6af840",
+    "rows": [
+      {
+        "branch": "bow:liep_anh",
+        "id": "tmb.skill.bow.liep_anh.active_01.human",
+        "effect": "damage",
+        "commits": 2,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "bow:linh_tien",
+        "id": "tmb.skill.bow.linh_tien.active_01.human",
+        "effect": "damage",
+        "commits": 2,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "bow:thien_vu",
+        "id": "tmb.skill.bow.thien_vu.active_01.human",
+        "effect": "damage",
+        "commits": 2,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "fist:ba_quyen",
+        "id": "tmb.skill.fist.ba_quyen.active_01.human",
+        "effect": "damage",
+        "commits": 2,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "fist:kim_cang",
+        "id": "tmb.skill.fist.kim_cang.active_01.human",
+        "effect": "damage",
+        "commits": 2,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "fist:huyet_quyen",
+        "id": "tmb.skill.fist.huyet_quyen.active_01.human",
+        "effect": "damage",
+        "commits": 2,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "poison:doc_cham",
+        "id": "tmb.skill.poison.doc_cham.active_01.human",
+        "effect": "damage",
+        "commits": 2,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "poison:co_doc",
+        "id": "tmb.skill.poison.co_doc.active_01.human",
+        "effect": "mark",
+        "commits": 2,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "poison:duoc_doc",
+        "id": "tmb.skill.poison.duoc_doc.active_01.human",
+        "effect": "damage",
+        "commits": 2,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "sword:ngu_kiem",
+        "id": "tmb.skill.sword.ngu_kiem.active_01.human",
+        "effect": "damage",
+        "commits": 2,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "sword:sat_kiem",
+        "id": "tmb.skill.sword.sat_kiem.active_01.human",
+        "effect": "damage",
+        "commits": 2,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "sword:ho_kiem",
+        "id": "tmb.skill.sword.ho_kiem.active_01.human",
+        "effect": "guard",
+        "commits": 2,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "blade:cuong_dao",
+        "id": "tmb.skill.blade.cuong_dao.active_01.human",
+        "effect": "damage",
+        "commits": 2,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "blade:tram_phach_dao",
+        "id": "tmb.skill.blade.tram_phach_dao.active_01.human",
+        "effect": "damage",
+        "commits": 2,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "blade:tran_dao",
+        "id": "tmb.skill.blade.tran_dao.active_01.human",
+        "effect": "guard",
+        "commits": 2,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "dual_blade:anh_nhan",
+        "id": "tmb.skill.dual_blade.anh_nhan.active_01.human",
+        "effect": "mobility",
+        "commits": 2,
+        "moves": 2,
+        "errors": []
+      },
+      {
+        "branch": "dual_blade:lien_hoan",
+        "id": "tmb.skill.dual_blade.lien_hoan.active_01.human",
+        "effect": "damage",
+        "commits": 2,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "dual_blade:huyet_nguyet",
+        "id": "tmb.skill.dual_blade.huyet_nguyet.active_01.human",
+        "effect": "damage",
+        "commits": 2,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "spear:pha_tran_thuong",
+        "id": "tmb.skill.spear.pha_tran_thuong.active_01.human",
+        "effect": "damage",
+        "commits": 2,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "spear:long_thuong",
+        "id": "tmb.skill.spear.long_thuong.active_01.human",
+        "effect": "damage",
+        "commits": 2,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "spear:ho_quan_thuong",
+        "id": "tmb.skill.spear.ho_quan_thuong.active_01.human",
+        "effect": "guard",
+        "commits": 1,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "palm:liet_duong_chuong",
+        "id": "tmb.skill.palm.liet_duong_chuong.active_01.human",
+        "effect": "damage",
+        "commits": 2,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "palm:han_ngoc_chuong",
+        "id": "tmb.skill.palm.han_ngoc_chuong.active_01.human",
+        "effect": "damage",
+        "commits": 2,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "palm:hoi_phong_chuong",
+        "id": "tmb.skill.palm.hoi_phong_chuong.active_01.human",
+        "effect": "heal",
+        "commits": 2,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "formation:tu_linh_tran",
+        "id": "tmb.skill.formation.tu_linh_tran.active_01.human",
+        "effect": "guard",
+        "commits": 1,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "formation:phong_toa_tran",
+        "id": "tmb.skill.formation.phong_toa_tran.active_01.human",
+        "effect": "slow",
+        "commits": 2,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "formation:sat_phat_tran",
+        "id": "tmb.skill.formation.sat_phat_tran.active_01.human",
+        "effect": "formation_zone",
+        "commits": 1,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "summon:kiem_linh",
+        "id": "tmb.skill.summon.kiem_linh.active_01.human",
+        "effect": "summon",
+        "commits": 1,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "summon:linh_thu",
+        "id": "tmb.skill.summon.linh_thu.active_01.human",
+        "effect": "summon",
+        "commits": 1,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "summon:khoi_loi_ho_phap",
+        "id": "tmb.skill.summon.khoi_loi_ho_phap.active_01.human",
+        "effect": "summon",
+        "commits": 1,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "curse:tran_hon_chu",
+        "id": "tmb.skill.curse.tran_hon_chu.active_01.human",
+        "effect": "slow",
+        "commits": 2,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "curse:phe_linh_chu",
+        "id": "tmb.skill.curse.phe_linh_chu.active_01.human",
+        "effect": "mark",
+        "commits": 2,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "curse:ho_menh_chu",
+        "id": "tmb.skill.curse.ho_menh_chu.active_01.human",
+        "effect": "guard",
+        "commits": 1,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "talisman:loi_phu",
+        "id": "tmb.skill.talisman.loi_phu.active_01.human",
+        "effect": "damage",
+        "commits": 2,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "talisman:hoa_phu",
+        "id": "tmb.skill.talisman.hoa_phu.active_01.human",
+        "effect": "damage",
+        "commits": 2,
+        "moves": 0,
+        "errors": []
+      },
+      {
+        "branch": "talisman:phong_an_phu",
+        "id": "tmb.skill.talisman.phong_an_phu.active_01.human",
+        "effect": "mark",
+        "commits": 2,
+        "moves": 0,
+        "errors": []
+      }
+    ],
+    "passed": 36,
+    "total": 36
   }
 }
