@@ -8,7 +8,7 @@ const MAX_PENDING_PER_ACTOR := 256
 const MAX_HISTORICAL_PER_SKILL := 4096
 const MAX_MASTERY_XP := 1000000.0
 
-static func queue_cast(actor: Dictionary, skill_id: String, event_id: String, damage_practice: bool = false) -> bool:
+static func queue_cast(actor: Dictionary, skill_id: String, event_id: String, damage_practice: bool = false, effect_practice: bool = false) -> bool:
     var owner_id := str(actor.get("id", ""))
     var loadout = actor.get("v63_skill_loadout", [])
     if not bool(actor.get("v63_combat_enabled", false)) or owner_id.is_empty() \
@@ -25,6 +25,8 @@ static func queue_cast(actor: Dictionary, skill_id: String, event_id: String, da
     pending[event_id] = {"skill_id": skill_id, "xp_delta": xp_delta}
     if damage_practice and bool(actor.get("r24_earned_practice",false)):
         pending[event_id]["r24_damage_practice"] = true
+    if effect_practice and bool(actor.get("r24_earned_practice",false)) and str(V63HumanSkillCombatSystem.skill_definition(skill_id).get("effect","")) in ["guard","heal","cleanse","mark","slow"]:
+        pending[event_id]["r24_effect_practice"] = true
     actor["v63_pending_mastery"] = pending
     return true
 
@@ -113,6 +115,15 @@ static func settle(state: SimulationState, battle: MapBattleV2, region_id: Strin
                         encounters[battle.encounter_id] = true
                     practice[map_id] = encounters
                     record["r24_damage_practice"] = practice
+            if funded and state.sect.v63_learning_opt_in and bool(payload.get("r24_effect_practice",false)) and str(definition.get("effect","")) in ["guard","heal","cleanse","mark","slow"]:
+                var effect_map := "hunt_r01" if HuntingMapV2.REGION_CONTENT.has(region_id) else region_id
+                if effect_map == "hunt_r01" or HuntingMapV2.R24_REGIONS.has(effect_map):
+                    var effect_history: Dictionary = record.get("r24_effect_practice",{})
+                    var effect_encounters: Dictionary = effect_history.get(effect_map,{})
+                    if effect_encounters.size() < 64:
+                        effect_encounters[battle.encounter_id] = true
+                    effect_history[effect_map] = effect_encounters
+                    record["r24_effect_practice"] = effect_history
             known[skill_id] = record
             if funded and state.sect.v63_learning_opt_in:
                 V63LearningSystem.apply_cast_practice(disciple,techniques,skill_id,event_id,xp_delta)

@@ -97,13 +97,18 @@ func _run() -> void:
         push_error("R24 Chan Van cooldown mismatch")
         quit(1)
         return
-    if V63LearningSystem.r24_skill_routes().size() != 365:
+    if V63LearningSystem.r24_skill_routes().size() != 610:
         push_error("R24 direct skill study route count mismatch")
         quit(1)
         return
     var direct_route := V63LearningSystem.study_definition(&"tmb.skill.sword.ngu_kiem.active_01.human")
     if str(direct_route.get("source_skill_id","")) != "tmb.skill.sword.basic.human" or int(direct_route.get("study_ticks",0)) != 24 or int(direct_route.get("practice_receipts",0)) != 10:
         push_error("R24 direct skill study source mismatch")
+        quit(1)
+        return
+    var support_route := V63LearningSystem.study_definition(&"tmb.skill.sword.ho_kiem.active_01.immortal.a")
+    if str(support_route.get("practice_kind","")) != "effect" or str(support_route.get("source_skill_id","")) != "tmb.skill.sword.ho_kiem.active_01.human":
+        push_error("R24 support source practice contract mismatch")
         quit(1)
         return
     var row := R24EarnedGear.definition("design.gear.r01.weapon")

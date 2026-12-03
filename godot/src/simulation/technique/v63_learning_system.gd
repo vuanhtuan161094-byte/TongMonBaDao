@@ -34,9 +34,11 @@ static func direct_skill_source_reason(disciple: DiscipleState, route: Dictionar
     var known: Dictionary = disciple.v63_learned_skill_nodes.get(source_id,{})
     if known.is_empty():
         return "r24_skill_source_not_learned"
-    var encounters: Dictionary = known.get("r24_damage_practice",{}).get(str(route["required_map"]),{})
+    var practice_kind := str(route.get("practice_kind","damage"))
+    var practice_key := "r24_effect_practice" if practice_kind == "effect" else "r24_damage_practice"
+    var encounters: Dictionary = known.get(practice_key,{}).get(str(route["required_map"]),{})
     if encounters.size() < int(route["practice_receipts"]):
-        return "r24_skill_distinct_damage_practice_required:%d/%d"%[encounters.size(),int(route["practice_receipts"])]
+        return "r24_skill_distinct_%s_practice_required:%d/%d"%[practice_kind,encounters.size(),int(route["practice_receipts"])]
     if float(known.get("mastery_xp",0.0)) < float(route["previous_mastery"]):
         return "r24_skill_predecessor_mastery_required"
     if int(route["required_realm"]) >= 11:

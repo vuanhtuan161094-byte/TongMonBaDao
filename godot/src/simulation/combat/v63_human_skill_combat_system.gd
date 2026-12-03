@@ -1467,6 +1467,7 @@ static func release_cast_base(battle: MapBattleV2, cast: Dictionary, caster: Dic
     var lineage := str(definition.get("lineage",""))
     var meaningful := false
     var damage_practice := false
+    var effect_practice := false
     for target in _cast_targets(battle,caster,cast,effect):
         var caster_position: Vector2 = caster.get("position",Vector2.ZERO)
         var target_position: Vector2 = target.get("position",Vector2.ZERO)
@@ -1477,6 +1478,7 @@ static func release_cast_base(battle: MapBattleV2, cast: Dictionary, caster: Dic
             _emit_cast_event(battle,cast,"skill_miss",{"caster":str(caster.get("id","")),"target":str(target.get("id","")),"skill_id":id,"generation":generation,"lineage":lineage,"reason":"target_out_of_range_at_release"})
             continue
         var before := float(target.hp)
+        var practice_applied := false
         var caster_before := float(caster.hp)
         var curse_marks_before: Dictionary = target.get("v63_marks", {}).duplicate(true)
         var curse_guard_factor_before := float(target.get("learned_guard_factor", 1.0))
@@ -1586,6 +1588,7 @@ static func release_cast_base(battle: MapBattleV2, cast: Dictionary, caster: Dic
             _heal_target(battle,caster,target,id,float(cast.power),cast)
         elif effect == "cleanse":
             var cleared := _cleanse_target(battle,caster,target,id,int(round(float(cast.power))),cast)
+            practice_applied = cleared > 0
             if str(definition.get("school", "")) == "curse" and cleared > 0:
                 battle._event("v63_curse_cleanse_applied",{"caster":str(caster.id),"target":str(target.id),"skill_id":id,"removed_debuff_count":cleared})
             if str(definition.get("school", "")) == "poison":
@@ -1602,12 +1605,27 @@ static func release_cast_base(battle: MapBattleV2, cast: Dictionary, caster: Dic
             if damage > 0.0 or str(definition.get("school", "")) != "poison":
                 _consume_poison(battle,caster,target,id)
         elif effect == "slow" and damage > 0.0 and float(target.get("hp",0.0)) > 0.0:
-            _apply_finite_slow(battle,caster,target,id,cast,definition)
+            practice_applied = _apply_finite_slow(battle,caster,target,id,cast,definition)
         if damage > 0.0 and effect in ["damage", "consume_poison"] and str(definition.get("combat_trait", "")) == "co_doc_b":
             _consume_mark(battle,caster,target,id)
         if damage > 0.0 and str(definition.get("school", "")) == "spear" and str(definition.get("shape", "")) == "line":
             battle._event("v63_spear_line_hit",{"caster":str(caster.id),"target":str(target.id),"skill_id":id,"damage":damage,"target_limit":int(definition.get("target_limit",1))})
-        damage_practice = damage_practice or (damage > 0.0 and str(target.get("side","")) == "monster")
+        var allied := str(target.get("side","")) == "disciple"
+        var hostile := str(target.get("side","")) == "monster"
+        if effect == "guard" and allied:
+            # A real protection increase, never an empty cast.
+            practice_applied = float(target.get("learned_guard_factor",1.0)) < curse_guard_factor_before or float(target.get("v63_capacity_shield_remaining",0.0)) > curse_shield_before
+            practice_applied = practice_applied or (curse_guard_until_before <= battle.now and float(target.get("learned_guard_until",-1.0)) > battle.now and float(target.get("learned_guard_factor",1.0)) < 1.0)
+            practice_applied = practice_applied or (curse_shield_until_before <= battle.now and float(target.get("v63_capacity_shield_until",-1.0)) > battle.now and float(target.get("v63_capacity_shield_remaining",0.0)) > 0.0)
+        elif effect == "heal":
+            practice_applied = allied and float(target.hp) > before
+        elif effect == "mark" and hostile:
+            var owner_id := str(caster.get("id",""))
+            var applied_mark: Dictionary = target.get("v63_marks",{}).get(owner_id,{})
+            practice_applied = str(applied_mark.get("skill_id","")) == id and float(applied_mark.get("until",-1.0)) > battle.now and applied_mark != curse_marks_before.get(owner_id,{})
+        var valid_effect := (allied and effect in ["guard","heal","cleanse"]) or (hostile and effect in ["mark","slow"])
+        effect_practice = effect_practice or (valid_effect and practice_applied)
+        damage_practice = damage_practice or (damage > 0.0 and hostile)
         var poison_school := str(definition.get("school", "")) == "poison"
         meaningful = meaningful or damage > 0.0 or effect in ["guard", "cleanse"] \
             or (not poison_school and str(definition.get("school","")) != "blade" and effect in ["mark", "poison"]) or float(target.hp) > before
@@ -1642,9 +1660,9 @@ static func release_cast_base(battle: MapBattleV2, cast: Dictionary, caster: Dic
             V63DivineSkillCombatSystem.apply_elemental_reaction(battle,caster,target,id,str(cast.get("element", "")))
 
     if meaningful:
-        record_cast_mastery(caster, id, str(cast.get("mastery_event_id", "")),damage_practice)
+        record_cast_mastery(caster, id, str(cast.get("mastery_event_id", "")),damage_practice,effect_practice)
 
-static func record_cast_mastery(caster: Dictionary, skill_id: String, event_id: String, damage_practice: bool = false) -> bool:
+static func record_cast_mastery(caster: Dictionary, skill_id: String, event_id: String, damage_practice: bool = false, effect_practice: bool = false) -> bool:
     var disciple = caster.get("linked_disciple", null)
     if event_id.is_empty() or event_id.length() > 512:
         return false
@@ -1652,7 +1670,7 @@ static func record_cast_mastery(caster: Dictionary, skill_id: String, event_id: 
     # Queue the authored cast receipt in the durable battle snapshot rather
     # than silently dropping mastery or mutating the character during combat.
     if not (disciple is DiscipleState):
-        return V63PveMasteryReceipts.queue_cast(caster, skill_id, event_id,damage_practice)
+        return V63PveMasteryReceipts.queue_cast(caster, skill_id, event_id,damage_practice,effect_practice)
     if not disciple.v63_learned_skill_nodes.has(skill_id):
         return false
     var record: Dictionary = disciple.v63_learned_skill_nodes[skill_id].duplicate(true)
