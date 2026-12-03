@@ -254,6 +254,11 @@ static func synchronize(session: HuntingPveRunV2) -> Dictionary:
         if already_active:
             continue
         var loaded: Dictionary = _decode_dormant(dormant.get(slot_id,""))
+        # Existing life state must never silently fall through to a fresh
+        # spawn when its persisted payload is corrupt. In particular, future
+        # boss lives must not regain HP or reroll identity via zone reload.
+        if dormant.has(slot_id) and loaded.is_empty():
+            return {"ok":false,"reason":"p0_corrupt_dormant_actor"}
         if not loaded.is_empty():
             if not _validate_dormant_actor(session,slot_id,loaded):
                 return {"ok":false,"reason":"p0_corrupt_dormant_actor"}
