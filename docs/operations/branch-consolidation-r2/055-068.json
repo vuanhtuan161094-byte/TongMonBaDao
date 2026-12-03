@@ -1,0 +1,230 @@
+{
+  "base": "e29fc6e558a4b35bb6e3e56fe849e7462c1794e4",
+  "counts": {
+    "DOCS_ADDED_REVIEW": 14
+  },
+  "rows": [
+    {
+      "head": "docs/combat-v3-pr27-measured-fixture-rebalance-20261024",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/design/TMB_COMBAT_V3_PR27_MEASURED_TRACE_FIXTURE_CORRECTIONS_2026-10-24.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/combat-v3-s1-pr29-godot-qa-repair-packet-20261024",
+      "status": "diverged",
+      "ahead": 2,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/handoffs/TMB_CODEX_PR29_COMBAT_V3_S1_OFFICIAL_GODOT_QA_REPAIR_PROMPT_2026-10-24.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/combat-v3-s2-dash-firecombo-autoai-contract-20261024",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/design/TMB_COMBAT_V3_S2_DASH_FIRE_COMBO_AUTO_SKILL_POLICY_CONTRACT_2026-10-24.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/combat-v3-skill-system-canonical-runtime-gap-20261024",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/audits/TMB_SKILLS_ROOTS_FOUNDATION_REALM_TECHNIQUE_V2_VS_P2_RUNTIME_AUDIT_2026-10-24.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/combat-v3-v2-systems-integration-masterplan-20261024",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/architecture/TMB_COMBAT_V3_D7_ROOT_TECHNIQUE_SKILLS_3WAVE_INTEGRATION_MASTERPLAN_2026-10-24.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/combat-v3-vertical-slice-first-plan-20261024",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/design/TMB_COMBAT_V3_REALTIME_SKILLS_PROGRESSION_VERTICAL_SLICES_2026-10-24.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/combat-v4-hybrid-school-design-c-20261018",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 3740,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/COMBAT_V4_HYBRID_JX1_SCHOOL_DESIGN_C_2026-10-18.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/combat-v4-integrated-jx1-sourcea-realm-party-plan-20261018",
+      "status": "diverged",
+      "ahead": 3,
+      "behind": 3740,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/COMBAT_V4_JX1_SOURCE_260_SKILLS_INDEX_2026-10-18.md",
+          "added"
+        ],
+        [
+          "docs/COMBAT_V4_JX1_SOURCE_A_REALM_PARTY_INTEGRATED_MASTER_PLAN_2026-10-18.md",
+          "added"
+        ],
+        [
+          "docs/COMBAT_V4_JX_SCHOOL_30_REALM_SKILL_AND_COMBAT_STAT_DESIGN_2026-10-18.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/combat-v4-jx1-drive-skill-audit-20261018",
+      "status": "diverged",
+      "ahead": 2,
+      "behind": 3740,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/COMBAT_V4_JX1_DRIVE_ASSET_SKILL_AUDIT_2026-10-18.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/combat-v4-jx-factions-realm-skill-ladder-20261018",
+      "status": "diverged",
+      "ahead": 2,
+      "behind": 3740,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/COMBAT_V4_JX1_SOURCE_260_SKILLS_INDEX_2026-10-18.md",
+          "added"
+        ],
+        [
+          "docs/COMBAT_V4_JX_SCHOOL_30_REALM_SKILL_AND_COMBAT_STAT_DESIGN_2026-10-18.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/combat-v4-jx-gameplay-deep-audit-v2-20261019",
+      "status": "diverged",
+      "ahead": 7,
+      "behind": 3740,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/COMBAT_V4_JX1_10_SCHOOLS_ACTIVE_PASSIVE_SUPPORT_DEEP_DESIGN_2026-10-19.md",
+          "added"
+        ],
+        [
+          "docs/COMBAT_V4_JX1_DEEP_REVIEW_GAMEPLAY_SKILL_BLUEPRINT_V2_2026-10-19.md",
+          "added"
+        ],
+        [
+          "docs/COMBAT_V4_JX1_SOURCE_260_SKILLS_INDEX_2026-10-18.md",
+          "added"
+        ],
+        [
+          "docs/COMBAT_V4_JX1_SOURCE_A_REALM_PARTY_INTEGRATED_MASTER_PLAN_2026-10-18.md",
+          "added"
+        ],
+        [
+          "docs/COMBAT_V4_JX_SCHOOL_30_REALM_SKILL_AND_COMBAT_STAT_DESIGN_2026-10-18.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/combat-v4-jx-two-source-deep-design-20261019",
+      "status": "diverged",
+      "ahead": 5,
+      "behind": 3740,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/COMBAT_V4_JX1_10_SCHOOLS_ACTIVE_PASSIVE_SUPPORT_DEEP_DESIGN_2026-10-19.md",
+          "added"
+        ],
+        [
+          "docs/COMBAT_V4_JX1_SOURCE_260_SKILLS_INDEX_2026-10-18.md",
+          "added"
+        ],
+        [
+          "docs/COMBAT_V4_JX1_SOURCE_A_REALM_PARTY_INTEGRATED_MASTER_PLAN_2026-10-18.md",
+          "added"
+        ],
+        [
+          "docs/COMBAT_V4_JX_SCHOOL_30_REALM_SKILL_AND_COMBAT_STAT_DESIGN_2026-10-18.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/combat-v4-legendary-exclusive-skill-design-a-20261018",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 3740,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/COMBAT_V4_LEGENDARY_DISCIPLES_EXCLUSIVE_SKILLS_A_2026-10-18.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/combat-v4-source-vl-research-20261018",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 3740,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/COMBAT_V4_SOURCE_VL_RESEARCH_AND_IMPLEMENTATION_PROPOSAL_2026-10-18.md",
+          "added"
+        ]
+      ]
+    }
+  ]
+}
