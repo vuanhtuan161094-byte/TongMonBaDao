@@ -532,3 +532,24 @@ Backend authority:
 
 **2026-10-10 integration update:** P3.1/P3.2 now use `LiveGameRuntimeV2` -> `SimulationRuntimeOwnerV2` as the live state/time owner. The old 0.55s `scheduler.step()` presentation timer has been removed. The scene polls wall time every 1s for presentation responsiveness and autosaves every 15s; neither cadence is a gameplay balance law. Only each completed 60 wall seconds commits one simulation minute.
 
+
+## D01 — WORLD ACTOR — OWNER LOCKED 2026-12-03
+
+Scope: TOTAL GAMEPLAY DEPTH DESIGN within existing G05–G07 / ONE GAME, PR72, Web only. Owner decisions supersede incompatible older abstract/instant travel descriptions; this is design only, not runtime acceptance.
+
+| ID | Owner decision (verbatim) |
+|---|---|
+| 01C | Mô phỏng thật trong khu vực hiển thị, tính thời gian tương đương ngoài khu vực |
+| 02C | Bản đồ Tông Môn và các bản đồ PvE liên kết qua cổng, có thời gian hành trình |
+| 03C | Tự động theo chính sách, Tông chủ có quyền ra lệnh |
+| 04B | Một công việc chính tại một thời điểm |
+| 05B | Phải đến đúng công trình hoặc địa điểm |
+| 06C | Vận chuyển theo lô, điểm giao nhận vật lý, có thể chuyên môn hóa hậu cần |
+| 07C | Tránh nhau mềm, không xuyên công trình, không gây tắc đường kéo dài |
+| 08C | Tiếp tục mô phỏng theo thời gian, giảm mức chi tiết ngoài màn hình |
+| 09B | Lưu vị trí, hành trình, công việc và tiến độ |
+| 10C | Đi bộ, thân pháp, ngự kiếm và phương tiện theo điều kiện cụ thể |
+
+Integration constraints: one authoritative clock and actor identity; preserve the 60 wall seconds = one scheduler minute rule and current real-time PvE pacing. Arrival precedes active work; switching views cannot complete a journey, duplicate an actor, or mint production. One main job may include travel, waiting, work, haul and deposit phases. Batch cargo must not be spendable as warehouse stock before its authorized receiving event. Preserve the M09 owner-locked temporary hunting loot bag/return policy in docs/design/TMB_MONSTER_BOSS_V2_DESIGN_LOG.md; section 16 immediate item transfer/no bag is historical where conflicting. Existing natural Tu Vi accrual is not a second job. Existing crop countdown/reserved worker rule is retained pending D08 decision on physical planting/harvest/haul; D01 does not authorize a new crop yield or active-work XP during passive growth. Thể Lực Viễn Chinh remains outside-map only per DISCIPLE_V2_STAT_CAUSAL_CONTRACT; new needs/fatigue, exact route lengths/speeds, mode unlocks, collision implementation, interruption rules, logistics ownership and offline limits require later reconciliation. No gameplay code or balance change authorized by this design entry.
+
+Next: D02 DISCIPLE LIFE AI; then D03–D05 before bulk content expansion. Continue within existing design documents; no separate runtime, save, branch or studio.
