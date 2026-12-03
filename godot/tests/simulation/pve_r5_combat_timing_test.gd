@@ -139,5 +139,29 @@ func _run() -> void:
     var cast: Dictionary = tactics.pending_casts.back()
     if not _check(cast["center"] == vulnerable["position"] and is_equal_approx(float(cast["ready"])-tactics.now,MapBattleV2.WORLD_COMBAT_TIME_FACTOR) and is_equal_approx(float(wolf["next_skill"])-tactics.now,7.5*MapBattleV2.WORLD_COMBAT_TIME_FACTOR),"boss targets clustered enemies with canonical world tempo"):
         return
+    # M08 named boss identity and lifecycle safeguards.
+    var boss_seed := HuntingMapV2.spawn("thanh_truc_lam",1,"m08_boss_regression",20261203)
+    var boss_id := "tmb.boss.xich_viem_lang_vuong"
+    var installed := V63HumanSkillCombatSystem.install_boss_spawn(boss_seed,boss_id)
+    if not _check(bool(installed.get("ok",false)),"M08 named boss installation"):
+        return
+    var duplicate := V63HumanSkillCombatSystem.install_boss_spawn(installed["spawn_data"],boss_id)
+    if not _check(not bool(duplicate.get("ok",false)),"M08 duplicate named boss rejected"):
+        return
+    var boss_actor: Dictionary = installed["boss_actor"].duplicate(true)
+    boss_actor["id"] = "m08_boss"
+    boss_actor["side"] = "monster"
+    boss_actor["hp"] = 0.0
+    boss_actor["v63_pending_cast"] = {"ready":tactics.now}
+    boss_actor["v63_boss_counter_window"] = {"until":tactics.now+1.0}
+    boss_actor["v63_boss_break_gauge"] = 1
+    tactics.actors = {"m08_boss":boss_actor}
+    tactics.pending_casts.clear()
+    tactics._release_casts()
+    if not _check(not boss_actor.has("v63_pending_cast") and not boss_actor.has("v63_boss_counter_window") and int(boss_actor["v63_boss_break_gauge"]) == 0,"M08 defeated boss cannot release delayed cast"):
+        return
+    boss_actor["v63_boss_phase"] = 4
+    if not _check(not V63HumanSkillCombatSystem.validate_battle(tactics,boss_id).is_empty(),"M08 invalid saved boss phase rejected"):
+        return
     print("PVE R5 TIMING PASS checks=%d" % checks)
     quit(0)
