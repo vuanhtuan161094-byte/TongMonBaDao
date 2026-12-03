@@ -1,0 +1,3608 @@
+{
+  "status": "DESIGN_CANDIDATE_NOT_RUNTIME",
+  "source_head": "f7baecfaf32fd6f08951b649aa0300c0777cf05f",
+  "notes": [
+    "D13 direct and essence budgets exactly inherit ordinary per-life progression candidates, r1/r2 zero by design, r30 ordinary r29 source. Elite 1.5x/boss3x proposed optional; named Boss not included in baseline. Direct gap factors same/higher source1, recipient one realm above .5, two .25, >=3 zero; apply to each unadjusted allocated share, never redistribute forfeited share. Essence uses exact source fixed value after delivered and consumed by eligible owner; recipient <=source+1 candidate, no rank multiplier, older source stock usable only within eligibility. No new Tinh Nguyen material ID invented; award remains gated until actual schema/registry authored. Do not conflate physical recipe essence with XP essence. Legacy 75/25 untouched as historical runtime. Guaranteed essential gate reserve via genuine repeatable crafting/trial; no fabricated pity. Ban Nguyen thematic elite/boss/secret realm retained as gated role link, exact five IDs/consumer not verified. Nonbaseline gear/special drop chance is a single pool per life, not per member or ID. No automatic archive grant, unsupported special consumer gated. Currency zero on kills in this candidate, legitimate funded merchant revenue after delivery; no new money faucet. All normal primary material rates preserve 59 profile mappings. Additional elite materials and r1 four incomplete loot definitions are candidate."
+  ],
+  "species": [
+    {
+      "species_id": "truc_thu",
+      "source_realm": 1,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "linh_moc",
+          "chance": 0.25,
+          "qty": 1,
+          "provenance": "preserve live P0 rate"
+        },
+        {
+          "id": "thanh_linh_thao",
+          "chance": 0.05,
+          "qty": 1,
+          "provenance": "preserve live P0 rate"
+        }
+      ],
+      "direct_tuvi_pool": 0,
+      "tinh_nguyen": {
+        "chance": 0,
+        "value_fixed_xp": 0,
+        "qty": 0,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 1,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "thanh_lang",
+      "source_realm": 1,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "tinh_lang_bi",
+          "chance": 0.35,
+          "qty": 1,
+          "provenance": "preserve live P0 rate"
+        },
+        {
+          "id": "yeu_dan",
+          "chance": 0.03,
+          "qty": 1,
+          "provenance": "preserve live P0 rate"
+        }
+      ],
+      "direct_tuvi_pool": 0,
+      "tinh_nguyen": {
+        "chance": 0,
+        "value_fixed_xp": 0,
+        "qty": 0,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 1,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "hac_lang",
+      "source_realm": 1,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "tinh_lang_bi",
+          "chance": 0.3,
+          "qty": 1,
+          "provenance": "preserve live P0 rate"
+        },
+        {
+          "id": "yeu_dan",
+          "chance": 0.08,
+          "qty": 1,
+          "provenance": "preserve live P0 rate"
+        }
+      ],
+      "direct_tuvi_pool": 0,
+      "tinh_nguyen": {
+        "chance": 0,
+        "value_fixed_xp": 0,
+        "qty": 0,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 1,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "nham_giap_thu",
+      "source_realm": 1,
+      "tier": "elite",
+      "material_rolls": [
+        {
+          "id": "thanh_thiet",
+          "chance": 0.6,
+          "qty": 1,
+          "provenance": "candidate existing material"
+        },
+        {
+          "id": "tinh_lang_bi",
+          "chance": 0.25,
+          "qty": 1,
+          "provenance": "candidate existing material"
+        }
+      ],
+      "direct_tuvi_pool": 0,
+      "tinh_nguyen": {
+        "chance": 0,
+        "value_fixed_xp": 0,
+        "qty": 0,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.06,
+        "eligible_template_realm": 1,
+        "eligible_category": "ordinary_or_set",
+        "quality_weights": [
+          50,
+          30,
+          15,
+          5
+        ],
+        "grade_range": [
+          1,
+          4
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.04,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": {
+        "chance": 0.015,
+        "eligible": "matching same-realm Phù or Pháp Bảo identity if actual source/consumer authorized",
+        "select_one": true
+      },
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "u_hon",
+      "source_realm": 1,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "linh_tuy",
+          "chance": 0.1,
+          "qty": 1,
+          "provenance": "candidate existing material"
+        }
+      ],
+      "direct_tuvi_pool": 0,
+      "tinh_nguyen": {
+        "chance": 0,
+        "value_fixed_xp": 0,
+        "qty": 0,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 1,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "huyet_lang_dau_dan",
+      "source_realm": 1,
+      "tier": "elite",
+      "material_rolls": [
+        {
+          "id": "tinh_lang_bi",
+          "chance": 0.65,
+          "qty": 1,
+          "provenance": "candidate existing material"
+        },
+        {
+          "id": "yeu_dan",
+          "chance": 0.2,
+          "qty": 1,
+          "provenance": "candidate existing material"
+        }
+      ],
+      "direct_tuvi_pool": 0,
+      "tinh_nguyen": {
+        "chance": 0,
+        "value_fixed_xp": 0,
+        "qty": 0,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.06,
+        "eligible_template_realm": 1,
+        "eligible_category": "ordinary_or_set",
+        "quality_weights": [
+          50,
+          30,
+          15,
+          5
+        ],
+        "grade_range": [
+          1,
+          4
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.04,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": {
+        "chance": 0.015,
+        "eligible": "matching same-realm Phù or Pháp Bảo identity if actual source/consumer authorized",
+        "select_one": true
+      },
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "hac_lang_vuong",
+      "source_realm": 1,
+      "tier": "boss",
+      "material_rolls": [
+        {
+          "id": "yeu_dan",
+          "chance": 1,
+          "qty": 1,
+          "provenance": "candidate existing material"
+        },
+        {
+          "id": "tinh_lang_bi",
+          "chance": 0.35,
+          "qty": 1,
+          "provenance": "candidate existing material"
+        }
+      ],
+      "direct_tuvi_pool": 0,
+      "tinh_nguyen": {
+        "chance": 0,
+        "value_fixed_xp": 0,
+        "qty": 0,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.1,
+        "eligible_template_realm": 1,
+        "eligible_category": "ordinary_or_set",
+        "quality_weights": [
+          50,
+          30,
+          15,
+          5
+        ],
+        "grade_range": [
+          1,
+          4
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.1,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "thiet_boi_hung",
+      "source_realm": 2,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "thanh_thiet",
+          "chance": 0.3,
+          "qty": 1,
+          "provenance": "candidate existing material"
+        },
+        {
+          "id": "tinh_lang_bi",
+          "chance": 0.2,
+          "qty": 1,
+          "provenance": "candidate existing material"
+        }
+      ],
+      "direct_tuvi_pool": 0,
+      "tinh_nguyen": {
+        "chance": 0,
+        "value_fixed_xp": 0,
+        "qty": 0,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 2,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "bich_thuy_xa",
+      "source_realm": 2,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "tinh_lang_bi",
+          "chance": 0.25,
+          "qty": 1,
+          "provenance": "candidate existing material"
+        },
+        {
+          "id": "yeu_dan",
+          "chance": 0.08,
+          "qty": 1,
+          "provenance": "candidate existing material"
+        }
+      ],
+      "direct_tuvi_pool": 0,
+      "tinh_nguyen": {
+        "chance": 0,
+        "value_fixed_xp": 0,
+        "qty": 0,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 2,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "xich_diem_bao",
+      "source_realm": 3,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r03.essence",
+          "chance": 0.1,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        },
+        {
+          "id": "tmb.monster.material.r03.bone",
+          "chance": 0.35,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        }
+      ],
+      "direct_tuvi_pool": 2610,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 6960,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 3,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "han_suong_ho",
+      "source_realm": 4,
+      "tier": "elite",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r04.essence",
+          "chance": 0.15000000000000002,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        },
+        {
+          "id": "tmb.monster.material.r04.bone",
+          "chance": 0.5249999999999999,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        }
+      ],
+      "direct_tuvi_pool": 5286,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 14097,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.06,
+        "eligible_template_realm": 4,
+        "eligible_category": "ordinary_or_set",
+        "quality_weights": [
+          50,
+          30,
+          15,
+          5
+        ],
+        "grade_range": [
+          1,
+          4
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.04,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": {
+        "chance": 0.015,
+        "eligible": "matching same-realm Phù or Pháp Bảo identity if actual source/consumer authorized",
+        "select_one": true
+      },
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "bich_nhan_toan_nghe",
+      "source_realm": 4,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r04.essence",
+          "chance": 0.1,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        },
+        {
+          "id": "tmb.monster.material.r04.bone",
+          "chance": 0.35,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        }
+      ],
+      "direct_tuvi_pool": 3524,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 9398,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 4,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "ho_yeu_mi_su",
+      "source_realm": 5,
+      "tier": "elite",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r05.essence",
+          "chance": 0.15000000000000002,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        },
+        {
+          "id": "tmb.monster.material.r05.bone",
+          "chance": 0.5249999999999999,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        }
+      ],
+      "direct_tuvi_pool": 7215,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 19240,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.06,
+        "eligible_template_realm": 5,
+        "eligible_category": "ordinary_or_set",
+        "quality_weights": [
+          50,
+          30,
+          15,
+          5
+        ],
+        "grade_range": [
+          1,
+          4
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.04,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": {
+        "chance": 0.015,
+        "eligible": "matching same-realm Phù or Pháp Bảo identity if actual source/consumer authorized",
+        "select_one": true
+      },
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "dang_hon_quy",
+      "source_realm": 5,
+      "tier": "elite",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r05.essence",
+          "chance": 0.15000000000000002,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        },
+        {
+          "id": "tmb.monster.material.r05.bone",
+          "chance": 0.5249999999999999,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        }
+      ],
+      "direct_tuvi_pool": 7215,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 19240,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.06,
+        "eligible_template_realm": 5,
+        "eligible_category": "ordinary_or_set",
+        "quality_weights": [
+          50,
+          30,
+          15,
+          5
+        ],
+        "grade_range": [
+          1,
+          4
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.04,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": {
+        "chance": 0.015,
+        "eligible": "matching same-realm Phù or Pháp Bảo identity if actual source/consumer authorized",
+        "select_one": true
+      },
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "bach_ho_tran_vuc",
+      "source_realm": 5,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r05.essence",
+          "chance": 0.1,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        },
+        {
+          "id": "tmb.monster.material.r05.bone",
+          "chance": 0.35,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        }
+      ],
+      "direct_tuvi_pool": 4810,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 12827,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 5,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "cot_giap_ma_tuong",
+      "source_realm": 6,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r06.essence",
+          "chance": 0.1,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        },
+        {
+          "id": "tmb.monster.material.r06.bone",
+          "chance": 0.35,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        }
+      ],
+      "direct_tuvi_pool": 8310,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 22160,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 6,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "phu_van_thach_linh",
+      "source_realm": 6,
+      "tier": "elite",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r06.essence",
+          "chance": 0.15000000000000002,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        },
+        {
+          "id": "tmb.monster.material.r06.bone",
+          "chance": 0.5249999999999999,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        }
+      ],
+      "direct_tuvi_pool": 12465,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 33240,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.06,
+        "eligible_template_realm": 6,
+        "eligible_category": "ordinary_or_set",
+        "quality_weights": [
+          50,
+          30,
+          15,
+          5
+        ],
+        "grade_range": [
+          1,
+          4
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.04,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": {
+        "chance": 0.015,
+        "eligible": "matching same-realm Phù or Pháp Bảo identity if actual source/consumer authorized",
+        "select_one": true
+      },
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "anh_duc_ma_sat",
+      "source_realm": 7,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r07.bone",
+          "chance": 0.35,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        },
+        {
+          "id": "huyet_thu_tinh_huyet",
+          "chance": 0.05,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        }
+      ],
+      "direct_tuvi_pool": 10477,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 27938,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 7,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "vo_dau_quy_tuong",
+      "source_realm": 7,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r07.essence",
+          "chance": 0.35,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        }
+      ],
+      "direct_tuvi_pool": 10477,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 27938,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 7,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "han_duc_yeu_nga",
+      "source_realm": 8,
+      "tier": "elite",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r08.essence",
+          "chance": 0.15000000000000002,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        },
+        {
+          "id": "tmb.monster.material.r08.bone",
+          "chance": 0.5249999999999999,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        }
+      ],
+      "direct_tuvi_pool": 23248,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 61995,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.06,
+        "eligible_template_realm": 8,
+        "eligible_category": "ordinary_or_set",
+        "quality_weights": [
+          50,
+          30,
+          15,
+          5
+        ],
+        "grade_range": [
+          1,
+          4
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.04,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": {
+        "chance": 0.015,
+        "eligible": "matching same-realm Phù or Pháp Bảo identity if actual source/consumer authorized",
+        "select_one": true
+      },
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "hac_lan_ngu_yeu",
+      "source_realm": 8,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r08.essence",
+          "chance": 0.1,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        },
+        {
+          "id": "tmb.monster.material.r08.bone",
+          "chance": 0.35,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        }
+      ],
+      "direct_tuvi_pool": 15499,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 41330,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 8,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "kim_vu_ung",
+      "source_realm": 9,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r09.essence",
+          "chance": 0.1,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        },
+        {
+          "id": "tmb.monster.material.r09.bone",
+          "chance": 0.35,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        }
+      ],
+      "direct_tuvi_pool": 18890,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 50373,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 9,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "hac_lien_ma_nu",
+      "source_realm": 10,
+      "tier": "elite",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r10.essence",
+          "chance": 0.15000000000000002,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        },
+        {
+          "id": "tmb.monster.material.r10.bone",
+          "chance": 0.5249999999999999,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        }
+      ],
+      "direct_tuvi_pool": 39315,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 104839,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.06,
+        "eligible_template_realm": 10,
+        "eligible_category": "ordinary_or_set",
+        "quality_weights": [
+          50,
+          30,
+          15,
+          5
+        ],
+        "grade_range": [
+          1,
+          4
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.04,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": {
+        "chance": 0.015,
+        "eligible": "matching same-realm Phù or Pháp Bảo identity if actual source/consumer authorized",
+        "select_one": true
+      },
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "da_du_quy",
+      "source_realm": 10,
+      "tier": "elite",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r10.essence",
+          "chance": 0.15000000000000002,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        },
+        {
+          "id": "tmb.monster.material.r10.bone",
+          "chance": 0.5249999999999999,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        }
+      ],
+      "direct_tuvi_pool": 39315,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 104839,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.06,
+        "eligible_template_realm": 10,
+        "eligible_category": "ordinary_or_set",
+        "quality_weights": [
+          50,
+          30,
+          15,
+          5
+        ],
+        "grade_range": [
+          1,
+          4
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.04,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": {
+        "chance": 0.015,
+        "eligible": "matching same-realm Phù or Pháp Bảo identity if actual source/consumer authorized",
+        "select_one": true
+      },
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "bach_cot_cuu_anh",
+      "source_realm": 10,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r10.essence",
+          "chance": 0.1,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        },
+        {
+          "id": "tmb.monster.material.r10.bone",
+          "chance": 0.35,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        }
+      ],
+      "direct_tuvi_pool": 26210,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 69893,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 10,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "u_minh_mieu",
+      "source_realm": 11,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "linh_thu_cot_ngoc",
+          "chance": 0.15,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        },
+        {
+          "id": "tmb.monster.material.r11.bone",
+          "chance": 0.35,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        }
+      ],
+      "direct_tuvi_pool": 28210,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 75227,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 11,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "huyen_vu_tran_hai",
+      "source_realm": 11,
+      "tier": "elite",
+      "material_rolls": [
+        {
+          "id": "linh_thu_cot_ngoc",
+          "chance": 0.22499999999999998,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        },
+        {
+          "id": "tmb.monster.material.r11.bone",
+          "chance": 0.5249999999999999,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        }
+      ],
+      "direct_tuvi_pool": 42315,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 112840,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.06,
+        "eligible_template_realm": 11,
+        "eligible_category": "ordinary_or_set",
+        "quality_weights": [
+          50,
+          30,
+          15,
+          5
+        ],
+        "grade_range": [
+          1,
+          4
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.04,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": {
+        "chance": 0.015,
+        "eligible": "matching same-realm Phù or Pháp Bảo identity if actual source/consumer authorized",
+        "select_one": true
+      },
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "liet_hoa_su",
+      "source_realm": 12,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r12.essence",
+          "chance": 0.1,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        },
+        {
+          "id": "tmb.monster.material.r12.bone",
+          "chance": 0.35,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        }
+      ],
+      "direct_tuvi_pool": 38043,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 101449,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 12,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "bang_phach_loc",
+      "source_realm": 12,
+      "tier": "elite",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r12.essence",
+          "chance": 0.15000000000000002,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        },
+        {
+          "id": "tmb.monster.material.r12.bone",
+          "chance": 0.5249999999999999,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        }
+      ],
+      "direct_tuvi_pool": 57064,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 152173,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.06,
+        "eligible_template_realm": 12,
+        "eligible_category": "ordinary_or_set",
+        "quality_weights": [
+          50,
+          30,
+          15,
+          5
+        ],
+        "grade_range": [
+          1,
+          4
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.04,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": {
+        "chance": 0.015,
+        "eligible": "matching same-realm Phù or Pháp Bảo identity if actual source/consumer authorized",
+        "select_one": true
+      },
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "hac_vu_yeu_tuong",
+      "source_realm": 13,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r13.essence",
+          "chance": 0.15,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        },
+        {
+          "id": "tmb.monster.material.r13.bone",
+          "chance": 0.35,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        }
+      ],
+      "direct_tuvi_pool": 45964,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 122570,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 13,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "bach_cot_yeu_nhan",
+      "source_realm": 14,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r14.essence",
+          "chance": 0.15,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        },
+        {
+          "id": "tmb.monster.material.r14.bone",
+          "chance": 0.35,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        }
+      ],
+      "direct_tuvi_pool": 60641,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 161709,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 14,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "hac_giac_yeu_vien",
+      "source_realm": 15,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r15.bone",
+          "chance": 0.35,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        },
+        {
+          "id": "tien_thu_chan_cot",
+          "chance": 0.05,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        }
+      ],
+      "direct_tuvi_pool": 72953,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 194541,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 15,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "quy_hoa_phap_su",
+      "source_realm": 15,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r15.essence",
+          "chance": 0.35,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        }
+      ],
+      "direct_tuvi_pool": 72953,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 194541,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 15,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "dia_nguc_ma_soai",
+      "source_realm": 16,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r16.essence",
+          "chance": 0.15,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        },
+        {
+          "id": "tmb.monster.material.r16.bone",
+          "chance": 0.35,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        }
+      ],
+      "direct_tuvi_pool": 94867,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 252979,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 16,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "hac_phong_cung_ky",
+      "source_realm": 16,
+      "tier": "elite",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r16.essence",
+          "chance": 0.22499999999999998,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        },
+        {
+          "id": "tmb.monster.material.r16.bone",
+          "chance": 0.5249999999999999,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        }
+      ],
+      "direct_tuvi_pool": 142300,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 379468,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.06,
+        "eligible_template_realm": 16,
+        "eligible_category": "ordinary_or_set",
+        "quality_weights": [
+          50,
+          30,
+          15,
+          5
+        ],
+        "grade_range": [
+          1,
+          4
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.04,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": {
+        "chance": 0.015,
+        "eligible": "matching same-realm Phù or Pháp Bảo identity if actual source/consumer authorized",
+        "select_one": true
+      },
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "bich_lan_yeu_co",
+      "source_realm": 17,
+      "tier": "elite",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r17.essence",
+          "chance": 0.22499999999999998,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        },
+        {
+          "id": "tmb.monster.material.r17.bone",
+          "chance": 0.5249999999999999,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        }
+      ],
+      "direct_tuvi_pool": 170914,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 455773,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.06,
+        "eligible_template_realm": 17,
+        "eligible_category": "ordinary_or_set",
+        "quality_weights": [
+          50,
+          30,
+          15,
+          5
+        ],
+        "grade_range": [
+          1,
+          4
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.04,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": {
+        "chance": 0.015,
+        "eligible": "matching same-realm Phù or Pháp Bảo identity if actual source/consumer authorized",
+        "select_one": true
+      },
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "am_ha_quy_tuong",
+      "source_realm": 17,
+      "tier": "elite",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r17.essence",
+          "chance": 0.22499999999999998,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        },
+        {
+          "id": "tmb.monster.material.r17.bone",
+          "chance": 0.5249999999999999,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        }
+      ],
+      "direct_tuvi_pool": 170914,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 455773,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.06,
+        "eligible_template_realm": 17,
+        "eligible_category": "ordinary_or_set",
+        "quality_weights": [
+          50,
+          30,
+          15,
+          5
+        ],
+        "grade_range": [
+          1,
+          4
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.04,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": {
+        "chance": 0.015,
+        "eligible": "matching same-realm Phù or Pháp Bảo identity if actual source/consumer authorized",
+        "select_one": true
+      },
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "bang_phach_giao",
+      "source_realm": 17,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r17.essence",
+          "chance": 0.15,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        },
+        {
+          "id": "tmb.monster.material.r17.bone",
+          "chance": 0.35,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        }
+      ],
+      "direct_tuvi_pool": 113943,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 303849,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 17,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "huyen_uyen_ma_quan",
+      "source_realm": 18,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "dai_la_kim_cot",
+          "chance": 0.15,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        },
+        {
+          "id": "tmb.monster.material.r18.bone",
+          "chance": 0.35,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        }
+      ],
+      "direct_tuvi_pool": 146930,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 391813,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 18,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "bat_tu_huyet_ma",
+      "source_realm": 19,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r19.essence",
+          "chance": 0.15,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        },
+        {
+          "id": "tmb.monster.material.r19.bone",
+          "chance": 0.35,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        }
+      ],
+      "direct_tuvi_pool": 176485,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 470627,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 19,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "cuu_thien_phuong_hoang",
+      "source_realm": 20,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r20.essence",
+          "chance": 0.15,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        },
+        {
+          "id": "tmb.monster.material.r20.bone",
+          "chance": 0.35,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        }
+      ],
+      "direct_tuvi_pool": 226360,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 603627,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 20,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "huyet_nguyet_quy_vuong",
+      "source_realm": 21,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r21.essence",
+          "chance": 0.35,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        },
+        {
+          "id": "than_thu_cot",
+          "chance": 0.15,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        }
+      ],
+      "direct_tuvi_pool": 256588,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 684234,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 21,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "van_kiem_co_ve",
+      "source_realm": 21,
+      "tier": "elite",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r21.essence",
+          "chance": 0.5249999999999999,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        },
+        {
+          "id": "than_thu_cot",
+          "chance": 0.22499999999999998,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        }
+      ],
+      "direct_tuvi_pool": 384882,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 1026351,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.06,
+        "eligible_template_realm": 21,
+        "eligible_category": "ordinary_or_set",
+        "quality_weights": [
+          50,
+          30,
+          15,
+          5
+        ],
+        "grade_range": [
+          1,
+          4
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.04,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": {
+        "chance": 0.015,
+        "eligible": "matching same-realm Phù or Pháp Bảo identity if actual source/consumer authorized",
+        "select_one": true
+      },
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "hac_nhat_ma_vuong",
+      "source_realm": 22,
+      "tier": "elite",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r22.essence",
+          "chance": 0.22499999999999998,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        },
+        {
+          "id": "tmb.monster.material.r22.bone",
+          "chance": 0.5249999999999999,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        }
+      ],
+      "direct_tuvi_pool": 492115,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 1312306,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.06,
+        "eligible_template_realm": 22,
+        "eligible_category": "ordinary_or_set",
+        "quality_weights": [
+          50,
+          30,
+          15,
+          5
+        ],
+        "grade_range": [
+          1,
+          4
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.04,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": {
+        "chance": 0.015,
+        "eligible": "matching same-realm Phù or Pháp Bảo identity if actual source/consumer authorized",
+        "select_one": true
+      },
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "cuu_u_thi_hoang",
+      "source_realm": 22,
+      "tier": "elite",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r22.essence",
+          "chance": 0.22499999999999998,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        },
+        {
+          "id": "tmb.monster.material.r22.bone",
+          "chance": 0.5249999999999999,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        }
+      ],
+      "direct_tuvi_pool": 492115,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 1312306,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.06,
+        "eligible_template_realm": 22,
+        "eligible_category": "ordinary_or_set",
+        "quality_weights": [
+          50,
+          30,
+          15,
+          5
+        ],
+        "grade_range": [
+          1,
+          4
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.04,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": {
+        "chance": 0.015,
+        "eligible": "matching same-realm Phù or Pháp Bảo identity if actual source/consumer authorized",
+        "select_one": true
+      },
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "hu_khong_thien_chu",
+      "source_realm": 22,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r22.essence",
+          "chance": 0.15,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        },
+        {
+          "id": "tmb.monster.material.r22.bone",
+          "chance": 0.35,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        }
+      ],
+      "direct_tuvi_pool": 328077,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 874871,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 22,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "hu_khong_linh_mieu",
+      "source_realm": 23,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r23.essence",
+          "chance": 0.15,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        },
+        {
+          "id": "tmb.monster.material.r23.bone",
+          "chance": 0.35,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        }
+      ],
+      "direct_tuvi_pool": 396378,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 1057009,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 23,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "thai_duong_kim_o",
+      "source_realm": 23,
+      "tier": "elite",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r23.essence",
+          "chance": 0.22499999999999998,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        },
+        {
+          "id": "tmb.monster.material.r23.bone",
+          "chance": 0.5249999999999999,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        }
+      ],
+      "direct_tuvi_pool": 594567,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 1585513,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.06,
+        "eligible_template_realm": 23,
+        "eligible_category": "ordinary_or_set",
+        "quality_weights": [
+          50,
+          30,
+          15,
+          5
+        ],
+        "grade_range": [
+          1,
+          4
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.04,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": {
+        "chance": 0.015,
+        "eligible": "matching same-realm Phù or Pháp Bảo identity if actual source/consumer authorized",
+        "select_one": true
+      },
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "hon_don_hung_thu",
+      "source_realm": 24,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r24.essence",
+          "chance": 0.15,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        },
+        {
+          "id": "tmb.monster.material.r24.bone",
+          "chance": 0.35,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        }
+      ],
+      "direct_tuvi_pool": 505599,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 1348265,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 24,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "van_cot_huyet_ho",
+      "source_realm": 25,
+      "tier": "elite",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r25.essence",
+          "chance": 0.22499999999999998,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        },
+        {
+          "id": "tmb.monster.material.r25.bone",
+          "chance": 0.5249999999999999,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        }
+      ],
+      "direct_tuvi_pool": 917565,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 2446840,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.06,
+        "eligible_template_realm": 25,
+        "eligible_category": "ordinary_or_set",
+        "quality_weights": [
+          50,
+          30,
+          15,
+          5
+        ],
+        "grade_range": [
+          1,
+          4
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.04,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": {
+        "chance": 0.015,
+        "eligible": "matching same-realm Phù or Pháp Bảo identity if actual source/consumer authorized",
+        "select_one": true
+      },
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "cuu_u_yeu_ton",
+      "source_realm": 25,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r25.essence",
+          "chance": 0.15,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        },
+        {
+          "id": "tmb.monster.material.r25.bone",
+          "chance": 0.35,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        }
+      ],
+      "direct_tuvi_pool": 611710,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 1631227,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 25,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "hu_khong_yeu_lien",
+      "source_realm": 26,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r26.essence",
+          "chance": 0.35,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        }
+      ],
+      "direct_tuvi_pool": 779070,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 2077520,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 26,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "cuu_u_huyet_hat",
+      "source_realm": 26,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r26.bone",
+          "chance": 0.35,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        },
+        {
+          "id": "bat_diet_than_cot",
+          "chance": 0.05,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        }
+      ],
+      "direct_tuvi_pool": 779070,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 2077520,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 26,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "diet_gioi_ma_su",
+      "source_realm": 27,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r27.essence",
+          "chance": 0.15,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        },
+        {
+          "id": "tmb.monster.material.r27.bone",
+          "chance": 0.35,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        }
+      ],
+      "direct_tuvi_pool": 944039,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 2517436,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 27,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "thai_co_co_hoang",
+      "source_realm": 27,
+      "tier": "elite",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r27.essence",
+          "chance": 0.22499999999999998,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        },
+        {
+          "id": "tmb.monster.material.r27.bone",
+          "chance": 0.5249999999999999,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        }
+      ],
+      "direct_tuvi_pool": 1416058,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 3776154,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.06,
+        "eligible_template_realm": 27,
+        "eligible_category": "ordinary_or_set",
+        "quality_weights": [
+          50,
+          30,
+          15,
+          5
+        ],
+        "grade_range": [
+          1,
+          4
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.04,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": {
+        "chance": 0.015,
+        "eligible": "matching same-realm Phù or Pháp Bảo identity if actual source/consumer authorized",
+        "select_one": true
+      },
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "hon_nguyen_lan_thu",
+      "source_realm": 28,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r28.essence",
+          "chance": 0.15,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        },
+        {
+          "id": "tmb.monster.material.r28.bone",
+          "chance": 0.35,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        }
+      ],
+      "direct_tuvi_pool": 1201143,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 3203049,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 28,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "hon_don_co_thu",
+      "source_realm": 28,
+      "tier": "elite",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r28.essence",
+          "chance": 0.22499999999999998,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        },
+        {
+          "id": "tmb.monster.material.r28.bone",
+          "chance": 0.5249999999999999,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        }
+      ],
+      "direct_tuvi_pool": 1801714,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 4804573,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.06,
+        "eligible_template_realm": 28,
+        "eligible_category": "ordinary_or_set",
+        "quality_weights": [
+          50,
+          30,
+          15,
+          5
+        ],
+        "grade_range": [
+          1,
+          4
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.04,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": {
+        "chance": 0.015,
+        "eligible": "matching same-realm Phù or Pháp Bảo identity if actual source/consumer authorized",
+        "select_one": true
+      },
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "vo_tuong_yeu_long",
+      "source_realm": 29,
+      "tier": "normal",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r29.essence",
+          "chance": 0.15,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        },
+        {
+          "id": "tmb.monster.material.r29.bone",
+          "chance": 0.35,
+          "qty": 1,
+          "provenance": "D16 acquisition profile"
+        }
+      ],
+      "direct_tuvi_pool": 1457846,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 3887590,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.015,
+        "eligible_template_realm": 29,
+        "eligible_category": "ordinary",
+        "quality_weights": [
+          80,
+          18,
+          2
+        ],
+        "grade_range": [
+          1,
+          3
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.025,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": null,
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "hon_don_yeu_thanh",
+      "source_realm": 29,
+      "tier": "elite",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r29.essence",
+          "chance": 0.22499999999999998,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        },
+        {
+          "id": "tmb.monster.material.r29.bone",
+          "chance": 0.5249999999999999,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        }
+      ],
+      "direct_tuvi_pool": 2186769,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 5831385,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.06,
+        "eligible_template_realm": 29,
+        "eligible_category": "ordinary_or_set",
+        "quality_weights": [
+          50,
+          30,
+          15,
+          5
+        ],
+        "grade_range": [
+          1,
+          4
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.04,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": {
+        "chance": 0.015,
+        "eligible": "matching same-realm Phù or Pháp Bảo identity if actual source/consumer authorized",
+        "select_one": true
+      },
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    },
+    {
+      "species_id": "hon_nguyen_ma_than",
+      "source_realm": 29,
+      "tier": "elite",
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r29.essence",
+          "chance": 0.22499999999999998,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        },
+        {
+          "id": "tmb.monster.material.r29.bone",
+          "chance": 0.5249999999999999,
+          "qty": 1,
+          "provenance": "supplementary same-realm material, not counted as baseline primary supply"
+        }
+      ],
+      "direct_tuvi_pool": 2186769,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 5831385,
+        "qty": 1,
+        "identity": "D13 planned Tinh Nguyen payload keyed by authored source realm; actual item ID/registry gate pending; no reuse of Linh Tuy or recipe material",
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "gear_pool": {
+        "chance": 0.06,
+        "eligible_template_realm": 29,
+        "eligible_category": "ordinary_or_set",
+        "quality_weights": [
+          50,
+          30,
+          15,
+          5
+        ],
+        "grade_range": [
+          1,
+          4
+        ],
+        "selection": "one eligible template, one grade, one unique instance; no per-template roll"
+      },
+      "blueprint_pool": {
+        "chance": 0.04,
+        "select_one": true,
+        "source": "existing normalized blueprint routes exact source and eligibility; no duplicate learned identity"
+      },
+      "special_pool": {
+        "chance": 0.015,
+        "eligible": "matching same-realm Phù or Pháp Bảo identity if actual source/consumer authorized",
+        "select_one": true
+      },
+      "currency_direct": 0,
+      "trade": "delivered surplus only to actual allowed/funded buyers",
+      "status": "CANDIDATE"
+    }
+  ],
+  "bosses": [
+    {
+      "boss_id": "tmb.boss.thiet_giap_son_vien",
+      "source_realm": 1,
+      "direct_tuvi_pool": 0,
+      "tinh_nguyen": {
+        "chance": 0,
+        "value_fixed_xp": 0,
+        "qty": 0,
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "material_rolls": [
+        {
+          "id": "thanh_thiet",
+          "qty": 1,
+          "chance": 1
+        },
+        {
+          "id": "tinh_lang_bi",
+          "qty": 1,
+          "chance": 0.25
+        }
+      ],
+      "rare_pool": {
+        "chance": 0.1,
+        "select_one": true,
+        "eligible": "exact-tier approved gear/blueprint/Chân Văn/Phù/Pháp Bảo or real archive inheritance identity; one shared outcome",
+        "existing_route_reference": [
+          "tmb.boss.thiet_giap_son_vien",
+          "tmb.boss.xich_viem_lang_vuong",
+          "tmb.boss.bach_doc_chu_hau"
+        ]
+      },
+      "currency_direct": 0
+    },
+    {
+      "boss_id": "tmb.boss.xich_viem_lang_vuong",
+      "source_realm": 1,
+      "direct_tuvi_pool": 0,
+      "tinh_nguyen": {
+        "chance": 0,
+        "value_fixed_xp": 0,
+        "qty": 0,
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "material_rolls": [
+        {
+          "id": "tinh_lang_bi",
+          "qty": 2,
+          "chance": 1
+        },
+        {
+          "id": "yeu_dan",
+          "qty": 1,
+          "chance": 0.35
+        }
+      ],
+      "rare_pool": {
+        "chance": 0.1,
+        "select_one": true,
+        "eligible": "exact-tier approved gear/blueprint/Chân Văn/Phù/Pháp Bảo or real archive inheritance identity; one shared outcome",
+        "existing_route_reference": [
+          "tmb.boss.thiet_giap_son_vien",
+          "tmb.boss.xich_viem_lang_vuong",
+          "tmb.boss.bach_doc_chu_hau"
+        ]
+      },
+      "currency_direct": 0
+    },
+    {
+      "boss_id": "tmb.boss.bach_doc_chu_hau",
+      "source_realm": 1,
+      "direct_tuvi_pool": 0,
+      "tinh_nguyen": {
+        "chance": 0,
+        "value_fixed_xp": 0,
+        "qty": 0,
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "material_rolls": [
+        {
+          "id": "yeu_dan",
+          "qty": 3,
+          "chance": 1
+        },
+        {
+          "id": "linh_tuy",
+          "qty": 1,
+          "chance": 0.45
+        }
+      ],
+      "rare_pool": {
+        "chance": 0.1,
+        "select_one": true,
+        "eligible": "exact-tier approved gear/blueprint/Chân Văn/Phù/Pháp Bảo or real archive inheritance identity; one shared outcome",
+        "existing_route_reference": [
+          "tmb.boss.thiet_giap_son_vien",
+          "tmb.boss.xich_viem_lang_vuong",
+          "tmb.boss.bach_doc_chu_hau"
+        ]
+      },
+      "currency_direct": 0
+    },
+    {
+      "boss_id": "tmb.boss.loi_nguc_tien_tuong",
+      "source_realm": 11,
+      "direct_tuvi_pool": 84630,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 225681,
+        "qty": 1,
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "material_rolls": [
+        {
+          "id": "linh_thu_cot_ngoc",
+          "qty": 1,
+          "chance": 1
+        },
+        {
+          "id": "tmb.monster.material.r11.bone",
+          "qty": 1,
+          "chance": 0.25
+        }
+      ],
+      "rare_pool": {
+        "chance": 0.1,
+        "select_one": true,
+        "eligible": "exact-tier approved gear/blueprint/Chân Văn/Phù/Pháp Bảo or real archive inheritance identity; one shared outcome",
+        "existing_route_reference": [
+          "tmb.boss.loi_nguc_tien_tuong"
+        ]
+      },
+      "currency_direct": 0
+    },
+    {
+      "boss_id": "tmb.boss.han_nguyet_ao_hau",
+      "source_realm": 15,
+      "direct_tuvi_pool": 218859,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 583623,
+        "qty": 1,
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "material_rolls": [
+        {
+          "id": "tien_thu_chan_cot",
+          "qty": 2,
+          "chance": 1
+        },
+        {
+          "id": "tmb.monster.material.r15.bone",
+          "qty": 1,
+          "chance": 0.35
+        }
+      ],
+      "rare_pool": {
+        "chance": 0.1,
+        "select_one": true,
+        "eligible": "exact-tier approved gear/blueprint/Chân Văn/Phù/Pháp Bảo or real archive inheritance identity; one shared outcome",
+        "existing_route_reference": [
+          "tmb.boss.han_nguyet_ao_hau"
+        ]
+      },
+      "currency_direct": 0
+    },
+    {
+      "boss_id": "tmb.boss.u_minh_co_tien",
+      "source_realm": 20,
+      "direct_tuvi_pool": 679080,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 1810881,
+        "qty": 1,
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "material_rolls": [
+        {
+          "id": "dai_la_kim_cot",
+          "qty": 3,
+          "chance": 1
+        },
+        {
+          "id": "tmb.monster.material.r20.essence",
+          "qty": 1,
+          "chance": 0.45
+        }
+      ],
+      "rare_pool": {
+        "chance": 0.1,
+        "select_one": true,
+        "eligible": "exact-tier approved gear/blueprint/Chân Văn/Phù/Pháp Bảo or real archive inheritance identity; one shared outcome",
+        "existing_route_reference": [
+          "tmb.boss.u_minh_co_tien"
+        ]
+      },
+      "currency_direct": 0
+    },
+    {
+      "boss_id": "tmb.boss.cuu_tieu_kiep_long",
+      "source_realm": 30,
+      "direct_tuvi_pool": 4373538,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 11662770,
+        "qty": 1,
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "material_rolls": [
+        {
+          "id": "tmb.monster.material.r29.bone",
+          "qty": 1,
+          "chance": 1
+        },
+        {
+          "id": "tmb.monster.material.r29.essence",
+          "qty": 1,
+          "chance": 0.25
+        }
+      ],
+      "rare_pool": {
+        "chance": 0.1,
+        "select_one": true,
+        "eligible": "exact-tier approved gear/blueprint/Chân Văn/Phù/Pháp Bảo or real archive inheritance identity; one shared outcome",
+        "existing_route_reference": [
+          "tmb.boss.cuu_tieu_kiep_long",
+          "tmb.boss.bat_diet_huyet_ma_ton",
+          "tmb.boss.thai_so_phap_tac_de"
+        ]
+      },
+      "currency_direct": 0
+    },
+    {
+      "boss_id": "tmb.boss.bat_diet_huyet_ma_ton",
+      "source_realm": 30,
+      "direct_tuvi_pool": 4373538,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 11662770,
+        "qty": 1,
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "material_rolls": [
+        {
+          "id": "bat_diet_than_cot",
+          "qty": 2,
+          "chance": 1
+        },
+        {
+          "id": "tmb.monster.material.r29.bone",
+          "qty": 1,
+          "chance": 0.35
+        }
+      ],
+      "rare_pool": {
+        "chance": 0.1,
+        "select_one": true,
+        "eligible": "exact-tier approved gear/blueprint/Chân Văn/Phù/Pháp Bảo or real archive inheritance identity; one shared outcome",
+        "existing_route_reference": [
+          "tmb.boss.cuu_tieu_kiep_long",
+          "tmb.boss.bat_diet_huyet_ma_ton",
+          "tmb.boss.thai_so_phap_tac_de"
+        ]
+      },
+      "currency_direct": 0
+    },
+    {
+      "boss_id": "tmb.boss.thai_so_phap_tac_de",
+      "source_realm": 30,
+      "direct_tuvi_pool": 4373538,
+      "tinh_nguyen": {
+        "chance": 0.25,
+        "value_fixed_xp": 11662770,
+        "qty": 1,
+        "status": "GATED"
+      },
+      "generic_body_xp": 0,
+      "material_rolls": [
+        {
+          "id": "hon_don_tuy_hoa",
+          "qty": 3,
+          "chance": 1
+        },
+        {
+          "id": "tmb.monster.material.r29.essence",
+          "qty": 1,
+          "chance": 0.45
+        }
+      ],
+      "rare_pool": {
+        "chance": 0.1,
+        "select_one": true,
+        "eligible": "exact-tier approved gear/blueprint/Chân Văn/Phù/Pháp Bảo or real archive inheritance identity; one shared outcome",
+        "existing_route_reference": [
+          "tmb.boss.cuu_tieu_kiep_long",
+          "tmb.boss.bat_diet_huyet_ma_ton",
+          "tmb.boss.thai_so_phap_tac_de"
+        ]
+      },
+      "currency_direct": 0
+    }
+  ],
+  "reward_settlement": {
+    "life_key": "actual authoritative world+camp+slot+generation; persistent boss identity+generation",
+    "contribution": {
+      "effective_damage": "actual hostile HP lost, no overkill",
+      "effective_heal": "0.5*actual HP restored against real encounter damage, no overheal",
+      "prevented_damage": "0.5*actual valid prevention",
+      "control": "equivalent 0.01*target max HP per second of effective interrupt/control, capped at .1*target max HP per contributor; no immune/duplicate control",
+      "support_cap": "combined non-damage weight capped at 0.5*maxHP per actor",
+      "eligibility": "alive or valid participant at defeat with meaningful recorded activity within last 30s; no idle proximity, no self-created farming, no summoned reward",
+      "allocation": "normalize nonnegative weights, floor integer shares then largest remainder before rank-gap factor; sum never exceeds authored D",
+      "cargo": "one sect-owned manifest, temporary bag 12 unit reference per carrier, full bag stop/pickup by authorized physical transfer, cannot discard or duplicate",
+      "receipt": "settle direct once; roll materials and separate essence once; deliver once; consume essence once; no offline fake kills"
+    },
+    "ban_nguyen_source_gate": [
+      {
+        "element": "lightning",
+        "matching_species": [],
+        "matching_bosses": [
+          "tmb.boss.loi_nguc_tien_tuong",
+          "tmb.boss.cuu_tieu_kiep_long"
+        ],
+        "status": "no payout before exact registered resource and authorized consumer"
+      },
+      {
+        "element": "wind",
+        "matching_species": [
+          "hac_phong_cung_ky"
+        ],
+        "matching_bosses": [],
+        "status": "no payout before exact registered resource and authorized consumer"
+      },
+      {
+        "element": "ice",
+        "matching_species": [
+          "han_suong_ho",
+          "han_duc_yeu_nga",
+          "bang_phach_loc"
+        ],
+        "matching_bosses": [
+          "tmb.boss.han_nguyet_ao_hau"
+        ],
+        "status": "no payout before exact registered resource and authorized consumer"
+      },
+      {
+        "element": "yang",
+        "matching_species": [],
+        "matching_bosses": [],
+        "status": "no payout before exact registered resource and authorized consumer"
+      },
+      {
+        "element": "nether",
+        "matching_species": [
+          "hac_lang_vuong",
+          "dang_hon_quy",
+          "hac_lien_ma_nu",
+          "da_du_quy",
+          "cuu_u_thi_hoang",
+          "hon_nguyen_ma_than"
+        ],
+        "matching_bosses": [
+          "tmb.boss.bach_doc_chu_hau",
+          "tmb.boss.u_minh_co_tien",
+          "tmb.boss.thai_so_phap_tac_de"
+        ],
+        "status": "no payout before exact registered resource and authorized consumer"
+      }
+    ]
+  },
+  "validation": {
+    "species": 60,
+    "named_bosses": 9,
+    "primary_profile_mappings": 59,
+    "rate_mismatches": [],
+    "unknown_material_ids": [],
+    "all_probabilities_valid": true
+  }
+}
