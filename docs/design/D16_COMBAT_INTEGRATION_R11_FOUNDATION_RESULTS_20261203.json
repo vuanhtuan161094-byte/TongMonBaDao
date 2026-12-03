@@ -1,0 +1,468 @@
+{
+  "status": "R11_LOCKED_FOUNDATION_REFERENCE_AND_INNATE_QUOTE_RECONCILIATION",
+  "baseline": "741c252cb5d73ce1821b5c9ad73fa15284753a16",
+  "source": [
+    "docs/design/D1_MIND_NATURE_V2_EFFECT_CONTRACT_20261118.md",
+    "docs/P3_7C1_FOUNDATION_DAN_TIEN_SPEC.md",
+    "docs/COMBAT_STATS_V2_SPEC.md",
+    "godot/src/simulation/combat/v63_human_skill_combat_system.gd"
+  ],
+  "summary": {
+    "checks": 74,
+    "failed": 0,
+    "derived_innate_rows": 54,
+    "unquoted_rows": 0,
+    "owned_proven": 0
+  },
+  "checks": [
+    {
+      "name": "mind_resistance:0",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "cultivate:0",
+      "actual": 2500,
+      "expected": 2500,
+      "pass": true
+    },
+    {
+      "name": "IDLE:0",
+      "actual": 1250,
+      "expected": 1250,
+      "pass": true
+    },
+    {
+      "name": "HUNT:0",
+      "actual": 1250,
+      "expected": 1250,
+      "pass": true
+    },
+    {
+      "name": "TRAIN_BODY:0",
+      "actual": 1250,
+      "expected": 1250,
+      "pass": true
+    },
+    {
+      "name": "PRODUCTION:0",
+      "actual": 1250,
+      "expected": 1250,
+      "pass": true
+    },
+    {
+      "name": "mind_resistance:100",
+      "actual": 0.1,
+      "expected": 0.1,
+      "pass": true
+    },
+    {
+      "name": "cultivate:100",
+      "actual": 2625,
+      "expected": 2625,
+      "pass": true
+    },
+    {
+      "name": "IDLE:100",
+      "actual": 1250,
+      "expected": 1250,
+      "pass": true
+    },
+    {
+      "name": "HUNT:100",
+      "actual": 1250,
+      "expected": 1250,
+      "pass": true
+    },
+    {
+      "name": "TRAIN_BODY:100",
+      "actual": 1250,
+      "expected": 1250,
+      "pass": true
+    },
+    {
+      "name": "PRODUCTION:100",
+      "actual": 1250,
+      "expected": 1250,
+      "pass": true
+    },
+    {
+      "name": "mind_resistance:200",
+      "actual": 0.2,
+      "expected": 0.2,
+      "pass": true
+    },
+    {
+      "name": "cultivate:200",
+      "actual": 2750,
+      "expected": 2750,
+      "pass": true
+    },
+    {
+      "name": "IDLE:200",
+      "actual": 1250,
+      "expected": 1250,
+      "pass": true
+    },
+    {
+      "name": "HUNT:200",
+      "actual": 1250,
+      "expected": 1250,
+      "pass": true
+    },
+    {
+      "name": "TRAIN_BODY:200",
+      "actual": 1250,
+      "expected": 1250,
+      "pass": true
+    },
+    {
+      "name": "PRODUCTION:200",
+      "actual": 1250,
+      "expected": 1250,
+      "pass": true
+    },
+    {
+      "name": "mind_resistance:300",
+      "actual": 0.3,
+      "expected": 0.3,
+      "pass": true
+    },
+    {
+      "name": "cultivate:300",
+      "actual": 2875,
+      "expected": 2875,
+      "pass": true
+    },
+    {
+      "name": "IDLE:300",
+      "actual": 1250,
+      "expected": 1250,
+      "pass": true
+    },
+    {
+      "name": "HUNT:300",
+      "actual": 1250,
+      "expected": 1250,
+      "pass": true
+    },
+    {
+      "name": "TRAIN_BODY:300",
+      "actual": 1250,
+      "expected": 1250,
+      "pass": true
+    },
+    {
+      "name": "PRODUCTION:300",
+      "actual": 1250,
+      "expected": 1250,
+      "pass": true
+    },
+    {
+      "name": "mind_resistance:500",
+      "actual": 0.5,
+      "expected": 0.5,
+      "pass": true
+    },
+    {
+      "name": "cultivate:500",
+      "actual": 3125,
+      "expected": 3125,
+      "pass": true
+    },
+    {
+      "name": "IDLE:500",
+      "actual": 1250,
+      "expected": 1250,
+      "pass": true
+    },
+    {
+      "name": "HUNT:500",
+      "actual": 1250,
+      "expected": 1250,
+      "pass": true
+    },
+    {
+      "name": "TRAIN_BODY:500",
+      "actual": 1250,
+      "expected": 1250,
+      "pass": true
+    },
+    {
+      "name": "PRODUCTION:500",
+      "actual": 1250,
+      "expected": 1250,
+      "pass": true
+    },
+    {
+      "name": "mind_resistance:800",
+      "actual": 0.5,
+      "expected": 0.5,
+      "pass": true
+    },
+    {
+      "name": "cultivate:800",
+      "actual": 3125,
+      "expected": 3125,
+      "pass": true
+    },
+    {
+      "name": "IDLE:800",
+      "actual": 1250,
+      "expected": 1250,
+      "pass": true
+    },
+    {
+      "name": "HUNT:800",
+      "actual": 1250,
+      "expected": 1250,
+      "pass": true
+    },
+    {
+      "name": "TRAIN_BODY:800",
+      "actual": 1250,
+      "expected": 1250,
+      "pass": true
+    },
+    {
+      "name": "PRODUCTION:800",
+      "actual": 1250,
+      "expected": 1250,
+      "pass": true
+    },
+    {
+      "name": "mind_resistance:1000",
+      "actual": 0.5,
+      "expected": 0.5,
+      "pass": true
+    },
+    {
+      "name": "cultivate:1000",
+      "actual": 3125,
+      "expected": 3125,
+      "pass": true
+    },
+    {
+      "name": "IDLE:1000",
+      "actual": 1250,
+      "expected": 1250,
+      "pass": true
+    },
+    {
+      "name": "HUNT:1000",
+      "actual": 1250,
+      "expected": 1250,
+      "pass": true
+    },
+    {
+      "name": "TRAIN_BODY:1000",
+      "actual": 1250,
+      "expected": 1250,
+      "pass": true
+    },
+    {
+      "name": "PRODUCTION:1000",
+      "actual": 1250,
+      "expected": 1250,
+      "pass": true
+    },
+    {
+      "name": "status:0.6,0.25,0.15,false",
+      "actual": 0.7,
+      "expected": 0.7,
+      "pass": true
+    },
+    {
+      "name": "status:0.6,0.2,0.3,false",
+      "actual": 0.5,
+      "expected": 0.5,
+      "pass": true
+    },
+    {
+      "name": "status:0.6,0.2,0.5,false",
+      "actual": 0.30000000000000004,
+      "expected": 0.3,
+      "pass": true
+    },
+    {
+      "name": "status:0.2,0,0.5,false",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "status:0.2,0,0.5,true",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "name": "status:0.9,0.5,0,false",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "name": "natural_body:0",
+      "actual": 1500,
+      "expected": 1500,
+      "pass": true
+    },
+    {
+      "name": "body_ineligible:0",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "mastery:0",
+      "actual": 100,
+      "expected": 100,
+      "pass": true
+    },
+    {
+      "name": "mastery_ineligible:0",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "core:0",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "name": "natural_body:100",
+      "actual": 1800,
+      "expected": 1800,
+      "pass": true
+    },
+    {
+      "name": "body_ineligible:100",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "mastery:100",
+      "actual": 114.99999999999999,
+      "expected": 114.99999999999999,
+      "pass": true
+    },
+    {
+      "name": "mastery_ineligible:100",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "core:100",
+      "actual": 1.05,
+      "expected": 1.05,
+      "pass": true
+    },
+    {
+      "name": "natural_body:500",
+      "actual": 3000,
+      "expected": 3000,
+      "pass": true
+    },
+    {
+      "name": "body_ineligible:500",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "mastery:500",
+      "actual": 175,
+      "expected": 175,
+      "pass": true
+    },
+    {
+      "name": "mastery_ineligible:500",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "core:500",
+      "actual": 1.25,
+      "expected": 1.25,
+      "pass": true
+    },
+    {
+      "name": "natural_body:2500",
+      "actual": 9000,
+      "expected": 9000,
+      "pass": true
+    },
+    {
+      "name": "body_ineligible:2500",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "mastery:2500",
+      "actual": 475,
+      "expected": 475,
+      "pass": true
+    },
+    {
+      "name": "mastery_ineligible:2500",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "core:2500",
+      "actual": 2.25,
+      "expected": 2.25,
+      "pass": true
+    },
+    {
+      "name": "luck:5999",
+      "actual": "ordinary",
+      "expected": "ordinary",
+      "pass": true
+    },
+    {
+      "name": "luck:6000",
+      "actual": "good",
+      "expected": "good",
+      "pass": true
+    },
+    {
+      "name": "luck:8500",
+      "actual": "rare",
+      "expected": "rare",
+      "pass": true
+    },
+    {
+      "name": "luck:9500",
+      "actual": "very_rare",
+      "expected": "very_rare",
+      "pass": true
+    },
+    {
+      "name": "luck:9900",
+      "actual": "grand",
+      "expected": "grand",
+      "pass": true
+    },
+    {
+      "name": "social",
+      "actual": 5100,
+      "expected": 5100,
+      "pass": true
+    }
+  ],
+  "notes": [
+    "Seven foundation roles kept separate; no Luyện Tâm or new progression. Only Tâm Tính resistance integrated into battle actor model; other channels are reference functions, not earned progression settlement.",
+    "Status chance removes erroneous 5% minimum, uses authored chance if present; absent data retains R10 100% assumption, not approved chance. Guaranteed skips ordinary roll, still subject to existing tier gate; explicit immunity and full status routing remain open.",
+    "No change to XP table, no fake skill learned. No actual archive or source authorization."
+  ]
+}
