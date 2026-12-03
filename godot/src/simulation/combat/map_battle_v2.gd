@@ -960,6 +960,17 @@ func add_continuous_monster(row: Dictionary) -> Dictionary:
         return {"ok":false,"reason":"invalid_continuous_monster_stats"}
     if not CombatContextEffectsV2.TIERS.has(tier) or not CombatContextEffectsV2.RACES.has(race_id):
         return {"ok":false,"reason":"invalid_continuous_monster_catalogue_identity"}
+    var named_boss_id := str(row.get("v63_boss_id",""))
+    if not named_boss_id.is_empty() or bool(row.get("v63_custom_boss_ai",false)):
+        var boss := V63HumanSkillCombatSystem.boss_definition(named_boss_id)
+        if boss.is_empty() or tier != "boss" or not bool(row.get("v63_custom_boss_ai",false)) or not bool(row.get("v63_combat_enabled",false)):
+            return {"ok":false,"reason":"invalid_continuous_named_boss"}
+        var origin: Dictionary = MonsterCatalogueV2.SPECIES.get(str(boss.get("origin_species_id","")),{})
+        if origin.is_empty() or str(row.get("species_id","")) != str(boss.get("origin_species_id","")) or race_id != str(origin.get("race_id","")):
+            return {"ok":false,"reason":"continuous_named_boss_origin_mismatch"}
+        for existing in actors.values():
+            if str(existing.get("v63_boss_id","")) == named_boss_id:
+                return {"ok":false,"reason":"duplicate_continuous_named_boss"}
     var actor := {
         "id":actor_id,"side":"monster","party_id":"","role":"monster","tier":tier,
         "species_id":str(row.get("species_id", "")),"race_id":race_id,
