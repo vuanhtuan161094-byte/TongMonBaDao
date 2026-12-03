@@ -86,7 +86,7 @@ func _run() -> void:
         push_error("R24 owned debuff expiry/owner mismatch")
         quit(1)
         return
-    if R24EarnedGear.chanvan_catalogue().size() != 146:
+    if R24EarnedGear.chanvan_catalogue().size() != 170:
         push_error("R24 supported Chan Van variant coverage mismatch")
         quit(1)
         return

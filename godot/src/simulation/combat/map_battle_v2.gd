@@ -1556,14 +1556,15 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
                 R24EarnedGear.commit_chanvan(attacker,recovery,now)
                 _event("r24_chanvan_heal",{"actor_id":str(attacker["id"]),"amount":amount})
                 recovery_triggered = true
-    if actual_damage > 0.0 and context_kind == "basic" and float(attacker["hp"]) > 0.0 and str(attacker.get("side","")) == "disciple" and str(target.get("side","")) == "monster":
-        if basic_imprint_armed:
-            attacker.erase("r24_chanvan_basic_until")
-        elif not recovery_triggered:
-            var link := R24EarnedGear.ready_chanvan(attacker,"design.chanvan.09",now)
-            if not link.is_empty():
-                attacker["r24_chanvan_basic_until"] = now+4.0
-                R24EarnedGear.commit_chanvan(attacker,link,now)
+    # A shield-absorbed packet also spends the armed bonus; it cannot be
+    # repeatedly amplified until the target finally loses HP.
+    if basic_imprint_armed and (actual_damage > 0.0 or shield_absorbed > 0.0):
+        attacker.erase("r24_chanvan_basic_until")
+    if actual_damage > 0.0 and context_kind == "basic" and not basic_imprint_armed and not recovery_triggered and float(attacker["hp"]) > 0.0 and str(attacker.get("side","")) == "disciple" and str(target.get("side","")) == "monster":
+        var link := R24EarnedGear.ready_chanvan(attacker,"design.chanvan.09",now)
+        if not link.is_empty():
+            attacker["r24_chanvan_basic_until"] = now+4.0
+            R24EarnedGear.commit_chanvan(attacker,link,now)
     V63HumanSkillCombatSystem.observe_boss_damage(self,target,target_hp_before,attacker,damage_element,kind)
     _sync_linked_hp(attacker)
     _sync_linked_hp(target)

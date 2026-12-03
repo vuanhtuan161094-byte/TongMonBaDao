@@ -1553,7 +1553,7 @@ static func release_cast_base(battle: MapBattleV2, cast: Dictionary, caster: Dic
                         "skill_id":id,"bonus_ratio":counter_bonus,"actual_damage":proc_counter,"icd":12.0})
         if effect == "poison":
             if damage > 0.0 or str(definition.get("school", "")) != "poison":
-                _apply_poison(battle,caster,target,id,float(cast.power),float(cast.duration),int(cast.poison_stacks),str(cast.element))
+                _apply_poison(battle,caster,target,id,float(cast.power),float(cast.duration),int(cast.poison_stacks),str(cast.element),true)
                 if damage > 0.0 and str(definition.get("school", "")) == "poison":
                     V63PoisonEvolutionV1.spread_one(battle,caster,target,id,float(cast.power),
                         float(cast.duration),str(cast.element))
@@ -1888,7 +1888,7 @@ static func _consume_mark(battle: MapBattleV2, caster: Dictionary, target: Dicti
     battle._event("mark_consumed",{"caster":owner_id,"target":str(target.id),"skill_id":skill_id,"source_skill_id":str(mark.get("skill_id", "")),"stacks":1})
     return 1
 
-static func _apply_poison(battle: MapBattleV2, caster: Dictionary, target: Dictionary, skill_id: String, ratio: float, duration: float, requested: int, element: String) -> void:
+static func _apply_poison(battle: MapBattleV2, caster: Dictionary, target: Dictionary, skill_id: String, ratio: float, duration: float, requested: int, element: String, root_cast: bool = false) -> void:
     var statuses: Dictionary = target.get("status_effects",{})
     var stacks: Array = statuses.get("v63_poison",[])
     var owner := str(caster.id)
@@ -1905,6 +1905,15 @@ static func _apply_poison(battle: MapBattleV2, caster: Dictionary, target: Dicti
     if not boss_source and str(caster.get("side","")) == "disciple":
         poison_factor *= R24EarnedGear.owned_poison_factor(caster,"dot_potency")
         duration *= R24EarnedGear.owned_poison_factor(caster,"control_duration")
+    var applied_duration := clampf(duration,1.0,10.0)
+    # Only a new stack from an actual owned root cast may spend the imprint.
+    # Spread, refresh and capped durations cannot consume it or create ticks.
+    if root_cast and add_count > 0 and not boss_source and str(caster.get("side","")) == "disciple" and str(target.get("side","")) == "monster" and float(target.get("hp",0.0)) > 0.0 and caster.get("v63_skill_loadout",[]).has(skill_id):
+        var imprint := R24EarnedGear.ready_chanvan(caster,"design.chanvan.11",battle.now)
+        var extended := clampf(duration*1.10,1.0,10.0)
+        if not imprint.is_empty() and extended > applied_duration:
+            applied_duration = extended
+            R24EarnedGear.commit_chanvan(caster,imprint,battle.now)
     var ordinals: Dictionary = target.get("v63_poison_ordinals", {})
     var previous_ordinal := int(ordinals.get(owner, 0))
     ordinals[owner] = previous_ordinal + add_count
@@ -1912,7 +1921,7 @@ static func _apply_poison(battle: MapBattleV2, caster: Dictionary, target: Dicti
     for _i in range(add_count):
         stacks.append({"owner_id":owner,"source_skill_id":skill_id,"source_skill_generation_id":skill_id,"stack_ordinal":previous_ordinal+_i+1,"attack_snapshot":snapshot.duplicate(true),
             "ratio":clampf(ratio*poison_factor,0.0,0.2),"element":element,"applied_at":battle.now,
-            "next_tick":battle.now+POISON_TICK_INTERVAL_SECONDS,"expires_at":battle.now+clampf(duration,1.0,10.0)})
+            "next_tick":battle.now+POISON_TICK_INTERVAL_SECONDS,"expires_at":battle.now+applied_duration})
     statuses["v63_poison"] = stacks
     target["status_effects"] = statuses
     if add_count == 0 and owner_count >= owner_cap and \
