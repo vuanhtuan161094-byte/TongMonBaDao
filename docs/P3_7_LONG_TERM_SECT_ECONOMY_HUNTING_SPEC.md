@@ -897,3 +897,40 @@ Read `CURRENT_CHECKPOINT.md` for current runtime status.
 **Explicitly deferred until later economic balancing:** numeric budget limits, starting capital and repeatable personal/Sect Spirit Stone supply, pricing, drop rates, investment ROI, profession yields, long-term inflation/scale, individual behavioral bias weights and three-mode percentages. **Not deferrable for the first runnable slice:** inability to run a core production action, negative stock, double spending, ambiguous ownership, zero affordable starting actions or a UI that shows a different amount than canonical storage. If a needed starting resource is absent, first verify existing true sources/initial state, then present a small consistent starter-economy remedy for separate approval; never silently mint free resources.
 
 **Delivery order:** The single controlling first-playable integration plan is `docs/OPENING_SLICE_EXECUTION_AND_ACCEPTANCE_PLAN.md`; operational policy integration follows only after real producer/recruitment/UI/warehouse flows are visible. No new gameplay phase opened here; DV2-03 remains ACTIVE, EXP and 29 Body-gate recipes unaffected.
+
+## D04 — SECT & ORGANIZATION — OWNER LOCKED 2026-12-03
+
+TOTAL GAMEPLAY DEPTH DESIGN / existing G05–G07 / ONE GAME / WEB ONLY / PR72. Owner decisions, design only.
+
+| ID | Owner decision |
+|---|---|
+| 46C | Ngoại Môn, Nội Môn, Chân Truyền và các thân phận đặc biệt theo điều kiện. |
+| 47B | Tách chức vụ khỏi thân phận, bổ nhiệm theo năng lực. |
+| 48C | Kết hợp cảnh giới, cống hiến, thành tựu và năng lực chuyên môn. |
+| 49C | AI đề xuất danh sách, Tông chủ duyệt từng người hoặc theo lô. |
+| 50C | Có các loại tổ chức chuẩn, mở khóa theo quy mô và cho phép tùy chỉnh trong giới hạn. |
+| 51C | Dựa trên năng lực phù hợp chức vụ, kinh nghiệm và điều kiện bổ nhiệm. |
+| 52C | Chức vụ chịu trách nhiệm quản lý nhân lực, nhiệm vụ, ngân sách và hiệu suất của bộ phận. |
+| 53C | Có nhiệm vụ quản lý thực tế; thời gian còn lại được thực hiện công việc khác theo luật một công việc chính. |
+| 54C | Phụ thuộc năng lực quản trị, nơi ở, lãnh địa và khả năng duy trì Tông Môn. |
+| 55C | Tông chủ đặt nhu cầu nhân lực và danh sách ưu tiên; AI đề xuất hoặc tự phân công theo quyền được cấp. |
+| 56C | Tông chủ điều chỉnh theo chiến lược, nhu cầu và tình trạng Tông Môn. |
+| 57C | Nhận từ hoàn thành nhiệm vụ, sản xuất, chiến đấu và đóng góp thực tế có xác nhận. |
+| 58C | Khác biệt về bổng lộc, quyền tiếp cận tài nguyên, công pháp và dịch vụ. |
+| 59C | Chuyển sang nghề hoặc nhiệm vụ phù hợp, có đường bồi dưỡng dài hạn. |
+| 60C | Cho phép đội cố định, đội linh hoạt và săn đơn; tuân thủ giới hạn Combat V2. |
+| 61C | Có hạn mức và ưu tiên sử dụng nhưng vẫn dùng một Kho và hệ kinh tế thống nhất. |
+| 62C | Dựa trên thành tích, vi phạm thực tế, chính sách và có cảnh báo trước hậu quả lớn. |
+| 63C | Kết hợp Chiêu Hiền, tuyển thường, danh tiếng và cơ duyên theo cơ chế đã có. |
+| 64C | Mở phân tông hoặc khu quản lý khi đủ điều kiện, vẫn thuộc cùng Tông Môn và Save. |
+| 65C | Có tổng quan nhân lực, sơ đồ tổ chức, bộ lọc và thao tác hàng loạt; chọn từng đệ tử khi cần. |
+
+Cross-system reconciliation:
+- Identity/status, appointed office, profession, current job and party membership are distinct. Promotion approval is not automatic appointment; exact eligibility and office powers remain open. Preserve existing Great Hall milestone direction (building tree); no additional office tiers or direct global combat buffs implied.
+- The historical 70/30 labor ratio is illustrative only; owner policy governs allocation. Capacity depends on administration, accommodation, territory and sustainability; no new numeric cap approved. Preserve long-term scalable roster target and existing active PvE cap (30 hunters/world, up to six per party per M01); historical five-person standard is not a new cap. Branch sects are organizational subdivisions, not separate saves or duplicate actors.
+- Managers perform actual administrative tasks under D01 one-main-job, arrival and elapsed-time rules. An office is not permission to execute parallel work actions or generate free efficiency. D02 safety, authorized autonomy and interruption rules remain. D03 explicit Sect Master authorization for each Tu Vi breakthrough and manual allocation of foundation-improvement resources cannot be delegated through an office or bulk workforce policy.
+- Budgets, reserves and departmental allocation are claims/limits within the existing economy, not independent currency/warehouse authorities. Preserve Sect-owned equipment. Contribution requires actual completed eligible events and non-duplicating attribution; no points for walking or merely receiving orders. Exact points, wage tiers, promotion conditions, approval scopes, punishment/consequence thresholds, organizational capacity and delegation rules remain open for D06–D09/D16.
+- Earlier immediate item deposit/no loot bag descriptions in sections 6–7 are historical where conflicting with M09 53C and D01; temporary cargo is unavailable for spending until authorized delivery. Existing Injury=1 exclusion and expedition-only stamina supersede obsolete draft injury/stamina descriptions. D03 lifespan direction supersedes blanket no permanent death wording only for future lifespan design; no new death mechanic authorized.
+- Preserve stable identities, one clock, one Warehouse, one Save, existing combat and art gates. No gameplay code, numeric balance, Save migration or new release activation in this design update.
+
+Next D05 — MAP & LOGISTICS; consult P3_7_TIME_SPEED_COOLDOWN_SPEC.md D01, building tree, and M01–M13 canonical PvE design log before proposing spatial rules.
