@@ -1,0 +1,279 @@
+{
+  "base": "e29fc6e558a4b35bb6e3e56fe849e7462c1794e4",
+  "counts": {
+    "DOCS_ADDED_REVIEW": 13,
+    "SELECTIVE_REVIEW": 1
+  },
+  "rows": [
+    {
+      "head": "docs/combat-v4-thanh-truc-lam-packet-20261018",
+      "status": "diverged",
+      "ahead": 2,
+      "behind": 3740,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/COMBAT_V4_THANH_TRUC_LAM_IMPLEMENTATION_PACKET_2026-10-18.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/cpv2-c4-01-three-paths-source-to-archive-20261023",
+      "status": "diverged",
+      "ahead": 2,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/design/CPV2_C4_01_ACQUISITION_PROBABILITY_ECONOMY_AND_OWNER_OPTIONS_2026-10-23.md",
+          "added"
+        ],
+        [
+          "docs/design/CPV2_C4_01_SOURCE_TO_TEACHING_THREE_TECHNIQUES_2026-10-23.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/cpv2-c4-boss-vs-research-economy-20261023",
+      "status": "diverged",
+      "ahead": 2,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/design/CPV2_C4_BOSS_VS_RESEARCH_SOURCE_ECONOMY_COMPARISON_2026-10-23.md",
+          "added"
+        ],
+        [
+          "docs/design/CPV2_C4_PROBABILITY_MODEL_AND_OWNER_OPTIONS_2026-10-23.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/cpv2-c4-foundation-drop-sources-20261023",
+      "status": "diverged",
+      "ahead": 3,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/decisions/CPV2_C4_OWNER_CHOICES_AND_FIRST_PILOT_GATE_2026-10-23.md",
+          "added"
+        ],
+        [
+          "docs/design/CPV2_C4_DROP_SOURCES_PROBABILITY_AND_ARCHIVE_ECONOMY_2026-10-23.md",
+          "added"
+        ],
+        [
+          "docs/design/CPV2_C4_FAMILY_TAXONOMY_AUTHORING_CONTRACT_2026-10-23.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/d7-dual-pool-lifecycle-balance-review-20261024",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/audits/TMB_D7_DUAL_POOL_LIFECYCLE_BALANCE_AUDIT_2026-10-24.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/dev-reset-skill-system-player-guide-20261024",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/design/TMB_DEV_SAVE_RESET_OWNER_RULE_AND_SKILL_V2_PLAYER_GUIDE_2026-10-24.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/dual-codex-sourcea-uiux-audit-20261101",
+      "status": "diverged",
+      "ahead": 14,
+      "behind": 3482,
+      "decision": "SELECTIVE_REVIEW",
+      "files": [
+        [
+          "CURRENT_CHECKPOINT.md",
+          "modified"
+        ],
+        [
+          "NEXT_CHAT_HANDOFF.md",
+          "modified"
+        ],
+        [
+          "docs/handoffs/2026-11-01/CODEX_B_SOURCEA_UIUX_READONLY_PACKET.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/2026-11-01/CODEX_TRI_FACILITY_INTEGRATION_PROMPT.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/2026-11-01/TMB_DUAL_CODEX_SOURCEA_UIUX_AUDIT.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/2026-11-01/TMB_TRI_FACILITY_FROZEN_ARCHITECTURE_CODEX_HANDOFF.md",
+          "added"
+        ],
+        [
+          "docs/uiux/B0_BUILDING_ASSET_PROVENANCE_MATRIX_20261101.md",
+          "added"
+        ],
+        [
+          "docs/uiux/B0_GAME_UI_SURFACE_AUDIT_20261101.md",
+          "added"
+        ],
+        [
+          "docs/uiux/B0_INTEGRATION_BOUNDARY_20261101.md",
+          "added"
+        ],
+        [
+          "docs/uiux/B0_TRI_FACILITY_NATIVE_SCREEN_BLUEPRINT_20261101.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/equipment-r1-r30-ascension-chanvan-combatv2-review-20261024",
+      "status": "diverged",
+      "ahead": 2,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/design/TMB_EQUIPMENT_V2_R1_R30_THREE_GENERATIONS_SOURCE_BLUEPRINT_PROGRESSION_2026-10-24.md",
+          "added"
+        ],
+        [
+          "docs/research/TMB_EQUIPMENT_R1_R30_CHANVAN_COMBATV2_INHERITANCE_BALANCE_AND_OWNER_GATES_2026-10-24.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/equipment-v2-forge-transaction-rng-inheritance-20261024",
+      "status": "diverged",
+      "ahead": 3,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/audits/TMB_FORGING_V2_EXACTLY_ONCE_QA_FIXTURES_AUTHORITY_CONFLICT_GATES_2026-10-24.md",
+          "added"
+        ],
+        [
+          "docs/design/TMB_FORGING_V2_END_TO_END_TRANSACTION_BLUEPRINT_FACILITY_2026-10-24.md",
+          "added"
+        ],
+        [
+          "docs/research/TMB_FORGING_V2_GRADE_1_12_COST_TIME_SALVAGE_INHERITANCE_BALANCE_2026-10-24.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/forge-lv30-75-r20-predivine-source-cost-softlock-20261024",
+      "status": "diverged",
+      "ahead": 3,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/design/TMB_FORGE_LV30_TO_LV75_STRICT_R21_GATE_REAL_SOURCE_CONTRACT_2026-10-24.md",
+          "added"
+        ],
+        [
+          "docs/research/TMB_FORGE_LV30_75_COST_PROOF_ECONOMY_TIME_PROFESSION_2026-10-24.md",
+          "added"
+        ],
+        [
+          "docs/research/TMB_FORGE_LV75_STRICT_R21_SOFTLOCK_MIGRATION_FAILURE_GATE_2026-10-24.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/forge-lv30-75-three-budget-profiles-r20-20261025",
+      "status": "diverged",
+      "ahead": 2,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/design/TMB_FORGE_LV30_LV75_THREE_ECONOMY_PROFILES_R20_OWNER_REVIEW_2026-10-25.md",
+          "added"
+        ],
+        [
+          "docs/research/TMB_FORGE_LV30_75_1000_3000_ECONOMY_STRESS_SCENARIOS_QA_2026-10-25.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/forge-r11-r30-source-blueprint-economy-anti-softlock-20261024",
+      "status": "diverged",
+      "ahead": 2,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/design/TMB_R11_R30_20_TIER_MONSTER_MINERAL_BLUEPRINT_SOURCE_CATALOG_2026-10-24.md",
+          "added"
+        ],
+        [
+          "docs/research/TMB_R11_R30_FORGE_RECIPE_SUPPLY_SOFTLOCK_ECONOMY_OWNER_REVIEW_2026-10-24.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/forge-v2-enhance-refine-grade-realm-inherit-economy-review-20261024",
+      "status": "diverged",
+      "ahead": 2,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/design/TMB_FORGE_V2_FIVE_UPGRADE_OPERATIONS_INVESTMENT_CONTRACT_2026-10-24.md",
+          "added"
+        ],
+        [
+          "docs/research/TMB_FORGE_V2_UPGRADE_ECONOMY_30_3000_MONTE_CARLO_ARBITRAGE_QA_2026-10-24.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/forge-v2-transaction-blueprint-grade-salvage-inheritance-20261024",
+      "status": "diverged",
+      "ahead": 2,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/design/TMB_FORGE_V2_END_TO_END_ORDER_STATE_BLUEPRINT_GRADE_TRANSACTION_CONTRACT_2026-10-24.md",
+          "added"
+        ],
+        [
+          "docs/research/TMB_FORGE_V2_BALANCE_BLUEPRINT_SOURCES_30_3000_QA_OWNER_REVIEW_2026-10-24.md",
+          "added"
+        ]
+      ]
+    }
+  ]
+}
