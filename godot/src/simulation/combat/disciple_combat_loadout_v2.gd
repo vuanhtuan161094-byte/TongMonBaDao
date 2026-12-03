@@ -70,6 +70,7 @@ static func build(
                 var amount := float(item.get("stats",{}).get(channel,0.0))
                 if amount != 0.0:
                     sources.append({"source_id":"r24/equipped/"+item_id,"channel":channel,"mode":"flat","value":amount})
+        sources.append_array(R24EarnedGear.set_combat_sources(state,disciple))
     var calculated := CombatStatsV2.derive(
         realm,floor_index,body_realm,body_floor,disciple.potential,sources,
         disciple.foundation_model_version >= FoundationSystem.MODEL_D7

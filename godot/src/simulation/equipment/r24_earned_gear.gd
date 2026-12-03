@@ -3,6 +3,9 @@ extends RefCounted
 
 const DATA := "res://data/equipment/r24_earned_gear.json"
 static var _catalog: Dictionary = {}
+static var _sets_loaded: bool = false
+static var _set_catalog: Dictionary = {}
+static var _set_templates: Dictionary = {}
 
 static func catalogue() -> Dictionary:
     if _catalog.is_empty():
@@ -11,8 +14,90 @@ static func catalogue() -> Dictionary:
             _catalog = parsed
     return _catalog
 
+static func set_catalogue() -> Dictionary:
+    if not _sets_loaded:
+        _sets_loaded = true
+        var parsed = JSON.parse_string(FileAccess.get_file_as_string("res://data/equipment/r24_earned_sets.json"))
+        if parsed is Dictionary:
+            _set_catalog = parsed
+    return _set_catalog
+
+static func set_templates() -> Dictionary:
+    if _set_templates.is_empty():
+        var ordinary: Dictionary = catalogue().get("gear",{})
+        var pieces: Dictionary = set_catalogue().get("pieces",{})
+        for id in pieces:
+            var p: Array = pieces[id]
+            var base: Dictionary = ordinary.get(str(p[0]),{})
+            if base.is_empty():
+                continue
+            var row := base.duplicate(true)
+            row["name"] = p[1]
+            row["set_lineage"] = p[2]
+            row["set_generation"] = p[3]
+            row["bom"] = p[4].duplicate(true)
+            row["seconds"] = int(p[5])
+            row["wage_cents"] = p[6].duplicate(true)
+            row["value"] = maxi(int(base["value"]),int(p[7]))
+            _set_templates[id] = row
+    return _set_templates
+
+static func templates() -> Dictionary:
+    var all: Dictionary = catalogue().get("gear",{}).duplicate()
+    all.merge(set_templates())
+    return all
+
 static func definition(id: String) -> Dictionary:
+    if id.begins_with("design.set."):
+        return set_templates().get(id,{})
     return catalogue().get("gear",{}).get(id,{})
+    
+# The equipped item recipe is the canonical lineage, not mutable item metadata.
+# Only unconditional, registered global combat channels are activated in this lot.
+static func set_combat_sources(state: SimulationState, disciple: DiscipleState) -> Array:
+    var groups: Dictionary = {}
+    var gear := EquipmentSystem.new()
+    for slot in EquipmentSystem.R24_SLOTS:
+        var item := gear.equipped_item(state,disciple,slot)
+        if not bool(item.get("r24_earned",false)) or not can_equip(disciple,item):
+            continue
+        var row := definition(str(item["recipe_id"]))
+        var lineage := str(row.get("set_lineage",""))
+        if lineage.is_empty():
+            continue
+        var generation := str(row["set_generation"])
+        var key := lineage+":"+generation
+        var group: Dictionary = groups.get(key,{"lineage":lineage,"generation":generation,"tiers":[]})
+        group["tiers"].append(int(row["realm"]))
+        groups[key] = group
+    var result: Array = []
+    for key in groups:
+        var group: Dictionary = groups[key]
+        var tiers: Array = group["tiers"]
+        if tiers.size() < 2:
+            continue
+        tiers.sort()
+        var weakest := int(tiers[0])
+        var rule: Dictionary = set_catalogue().get("sets",{}).get(group["lineage"],{})
+        var scale := float(rule.get("generation_scale",{}).get(group["generation"],0.0))*(1.0+0.01*float((weakest-1)%10))
+        for threshold in [2,3,4]:
+            if tiers.size() < threshold:
+                continue
+            var effects: Array = rule.get("thresholds",{}).get(str(threshold),[])
+            for i in range(effects.size()):
+                var effect: Dictionary = effects[i]
+                if str(effect.get("condition","")) != "always":
+                    continue
+                var channel := str(effect["channel"])
+                var mode := str(effect["unit"])
+                if channel == "crit_damage":
+                    mode = "multiplier_add"
+                elif mode == "remaining_damage_fraction":
+                    mode = "remaining_reduction"
+                var source := {"source_id":"r24/set/%s/%d/%d"%[str(key),threshold,i],"channel":channel,"mode":mode,"value":float(effect["value"])*scale}
+                if CombatStatsV2.valid_source(source):
+                    result.append(source)
+    return result
 
 static func enabled(state: SimulationState) -> bool:
     return state != null and state.sect.equipment_enabled and state.p3_7_buildings_enabled \

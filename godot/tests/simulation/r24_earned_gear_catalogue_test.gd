@@ -10,6 +10,15 @@ func _run() -> void:
         push_error("R24 catalogue coverage mismatch")
         quit(1)
         return
+    if R24EarnedGear.set_templates().size() != 2800 or Dictionary(R24EarnedGear.set_catalogue().get("sets",{})).size() != 24:
+        push_error("R24 set catalogue coverage mismatch")
+        quit(1)
+        return
+    var corrected := R24EarnedGear.definition("design.set.08.r01.head")
+    if int(corrected.get("seconds",0)) != 849 or int(corrected.get("bom",{}).get("thanh_thiet",0)) != 1 or int(corrected.get("wage_cents",[])[0]) != 16980:
+        push_error("R23 corrected set contract mismatch")
+        quit(1)
+        return
     var row := R24EarnedGear.definition("design.gear.r01.weapon")
     var base := R24EarnedGear.flat_stats(row,1)
     var improved := R24EarnedGear.flat_stats(row,12,10)

@@ -6698,7 +6698,7 @@ func _build_r24_forge_controls() -> void:
         progress.text = "%s · còn %d phút"%[str(pending.get("kind","")),maxi(0,int(pending.get("finish_tick",state.tick))-state.tick)]
         building_management_container.add_child(progress)
     var recipe_picker := OptionButton.new()
-    var gear: Dictionary = R24EarnedGear.catalogue().get("gear",{})
+    var gear: Dictionary = R24EarnedGear.templates()
     var gear_ids: Array = gear.keys()
     gear_ids.sort()
     for raw_id in gear_ids:
