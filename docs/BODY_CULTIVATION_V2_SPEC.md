@@ -527,3 +527,26 @@ These require their own design/balance pass.
 - **Chưa thiết kế/triển khai đầy đủ**: hoạt động Luyện Thể cụ thể, nguồn natural Body EXP, đơn vị/thời lượng, công trình/vật liệu, 300 yêu cầu EXP, major-gate content, lịch persistent/offline, màn hình V2, và tiêu hao **Thể Lực Viễn Chinh** ngoài map. Các số test như 50 EXP/action và 100 EXP/tầng chỉ là fixture, không phải balance.
 - **FOCUSED Godot 4.7.2 Linux PASS** [#37895517181](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/37895517181) tại `e96df183`. Full P3.7 PASS được xác minh [#37895357334](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/37895357334) tại mã cũ `5296f610`. Không phải Windows PASS hay lệnh V2 UI PASS.
 - Tiến độ kỹ thuật và kiểm thử: [`DV2_03_TWO_TRACK_PROGRESS_EXECUTION.md`](DV2_03_TWO_TRACK_PROGRESS_EXECUTION.md). Các định nghĩa Thể Lực Viễn Chinh bên trên **vẫn là thiết kế**, không hiểu nhầm thành code.
+
+## D16.3 — Body gate and growth source closure audit (2026-12-03)
+
+Source HEAD 529afd65b447b05267b6769c5f76613db7c2b8c4. Design only. Directly inspected existing `godot/src/simulation/cultivation/disciple_body_gate_content_v2.gd`, `disciple_body_gate_transaction_v2.gd`, ResourceRegistry and EconomySystem. Preserve existing manifest and D03/D13/D15, not a new body system.
+
+- 29 exact deterministic gate rows already authored; 8 groups, 19 registered ingredient IDs (16 main/aux +3 seals). Totals 562 main /143 auxiliary /3 seals. Gate 10,20,29 consume matching seal. Do not generate replacement materials or recipes. Body gate success remains 100% after actual requirements verified, no copied Tu Vi RNG. 
+- Correct historical "C–H unavailable" wording: latest transaction's `_content_ready` returns early-body source readiness OR (source_realm>=7 AND EconomySystem.body_gate_source_available). EconomySystem has 19 base prices and market catalogue entries, checks registry+economy enabled; market restock target 40 per body material, shared purchase quota and funded actual debit still apply. This is an existing paid route, not proof of field/monster production or affordable sustained full progression. D07/D09/D15 still require meaningful source/consumer and alternate baseline routes; keep market compatibility and audit actual eligibility/stock/funds/physical delivery. Do not reintroduce an unconditional C–H block or claim 29 natural earned gates.
+- Existing reference costs if every gate input is bought at its BASE price (not live quote, no tax/travel/discount/stock or other expense):
+| Group | Main qty | Aux qty | Seal base LT | Total base LT |
+|---|---:|---:|---:|---:|
+| A | 54 | 15 | 0 | 474 |
+| B | 52 | 6 | 0 | 916 |
+| C | 82 | 21 | 9000 | 22620 |
+| D | 72 | 18 | 0 | 36000 |
+| E | 50 | 13 | 0 | 107500 |
+| F | 64 | 19 | 380000 | 976500 |
+| G | 102 | 26 | 0 | 3334000 |
+| H | 86 | 25 | 9500000 | 25125000 |
+| Total | 562 | 143 | 9889000 | 29603010 |
+These are calculated from existing immutable manifest and EconomySystem.V57_BODY_GATE_BASE_PRICES, not a newly approved price list. Exact market affordability, quota and non-NPC earned routes remain open; do not assume all 562/143 units available instantly.
+- Keep natural sources distinct: active eligible production reference 250/minute, active expedition 750/minute, paid Rèn Thân 1500/minute (Lv1 two slots, 1 LT per verified minute). Căn Cốt +0.2%/point on eligible natural source once, no multiplier on fixed body pills. No Body XP for ordinary idle/growth/travel/kill merely because a timer runs. Current PvePerKillRewardV1 25 base Body/kill and 40% nearby party share are legacy pilot conflicts to migrate, not final D13 design. Do not delete legacy data until compatible integration.
+- D03 seven-foundation quality: old six-stat thresholds 360/600/1000/1800 are historical working thresholds. A scale-preserving comparison candidate is mean of all seven current permanent values against the former mean thresholds (60/100/166.6667/300), equivalent total thresholds 420/700/ceil(7000/6)=1167/2100 for integer stats. This is a candidate only; actual birth-point budgets, mind_nature distribution and Dẫn Tiên target-tier generator must be compared before approval. Do not apply labels or odds blindly. Birth snapshot unchanged, no label buff, seven foundations not six. Age/lifespan, cure/restore, trait/destiny effect consumer tables still OPEN.
+- Stage D16.3 body manifest/source audit closed at source level; numerical quality migration, lifespan and individual effects not closed. No runtime or save change.
