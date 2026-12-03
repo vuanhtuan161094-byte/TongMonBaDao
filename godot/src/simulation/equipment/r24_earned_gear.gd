@@ -80,7 +80,7 @@ static func equipped_artifacts(state: SimulationState, disciple: DiscipleState) 
             if used_groups.has(row["group"]) or int(disciple.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]):
                 continue
             used_groups.append(row["group"])
-            result.append({"source_id":"r24/artifact/"+str(id),"channel":"artifact","group":row["group"],"icd":float(row["icd"]),"magnitude":artifact_magnitude(item),"slot":slot})
+            result.append({"source_id":"r24/artifact/"+str(id),"channel":"artifact","group":row["group"],"icd":float(row["icd"]),"magnitude":artifact_magnitude(item),"slot":slot,"effect_tier":str(row.get("effect_tier",""))})
             break
     return result
 
@@ -478,7 +478,7 @@ static func equipped_talismans(state: SimulationState, disciple: DiscipleState) 
             if groups.has(row["group"]) or int(disciple.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]):
                 continue
             groups.append(row["group"])
-            result.append({"source_id":"r24/talisman/"+str(id),"channel":"talisman","group":row["group"],"item_id":str(id),"variant":item["variant"],"slot":slot,"charges":int(item["charges"])})
+            result.append({"source_id":"r24/talisman/"+str(id),"channel":"talisman","group":row["group"],"item_id":str(id),"variant":item["variant"],"slot":slot,"charges":int(item["charges"]),"effect_tier":str(row.get("effect_tier",""))})
             break
     return result
 
@@ -651,6 +651,64 @@ static func commit_talisman(actor: Dictionary, entry: Dictionary, now: float) ->
     cooldowns[group] = now+float(row["icd"])
     actor["r24_talisman_ready"] = cooldowns
     return true
+
+
+# R24 only: explicit finite hostile root-status check. The existing chance
+# evaluator owns the probability formula; guaranteed/immune effects never
+# consume special gear. No new status family, no tier promotion.
+static func status_check_plan(caster: Dictionary, target: Dictionary, effect: String, tier: String, element: String, skill_id: String, root_id: String, now: float) -> Dictionary:
+    if effect not in ["slow","mark","poison"] or tier not in ["human","immortal","divine"] or float(target.get("hp",0.0)) <= 0.0 or str(caster.get("side","")) == str(target.get("side","")):
+        return {"check":false}
+    if bool(caster.get("is_v63_summon",false)) or bool(target.get("is_v63_summon",false)):
+        return {"check":false}
+    var owned := str(caster.get("side","")) == "disciple" and bool(caster.get("r24_earned_practice",false)) and not root_id.is_empty() and caster.get("v63_skill_loadout",[]).has(skill_id)
+    var incoming := str(caster.get("side","")) == "monster" and str(target.get("side","")) == "disciple" and bool(target.get("r24_earned_practice",false)) and not str(caster.get("v63_boss_id","")).is_empty()
+    if not owned and not incoming:
+        return {"check":false}
+    var attack: Dictionary = caster.get("stats",{}).duplicate(true)
+    var defense: Dictionary = target.get("stats",{}).duplicate(true)
+    var hit_phu: Dictionary = {}
+    var resist_cv: Dictionary = {}
+    var hit_artifact: Dictionary = {}
+    # The prior ordinary root status was unconditional; use 1.0 as its
+    # authored base probability under R24 only. Existing resistance and
+    # hit stats now participate. Guaranteed mechanics stay outside this hook.
+    var before := CombatStatsV2.ordinary_status_chance(1.0,attack,defense)
+    if owned:
+        var phu := ready_talisman(caster,"design.phu.11",now)
+        if not phu.is_empty() and str(phu.get("effect_tier","")) == tier:
+            attack["effect_hit"] = float(attack.get("effect_hit",0.0))+0.08
+            hit_phu = phu
+        if element in ["water","ice"]:
+            var artifact := ready_artifact(caster,["design.phapbao.06"],now,root_id)
+            if not artifact.is_empty() and str(artifact.get("effect_tier","")) == tier:
+                attack["effect_hit"] = float(attack.get("effect_hit",0.0))+0.10*float(artifact["magnitude"])
+                hit_artifact = artifact
+    if incoming:
+        var imprint := ready_chanvan(target,"design.chanvan.05",now)
+        if not imprint.is_empty() and str(imprint.get("effect_tier","")) == tier:
+            defense["effect_resistance"] = float(defense.get("effect_resistance",0.0))+0.12
+            resist_cv = imprint
+    var after := CombatStatsV2.ordinary_status_chance(1.0,attack,defense)
+    # Don't spend a finite charge/cooldown when probability is already capped.
+    if is_equal_approx(before,after):
+        hit_phu = {}
+        hit_artifact = {}
+        resist_cv = {}
+    return {"check":true,"chance":after,"base_chance":before,"phu":hit_phu,"artifact":hit_artifact,"chanvan":resist_cv}
+
+static func commit_status_check(caster: Dictionary, target: Dictionary, plan: Dictionary, now: float, root_id: String) -> void:
+    if not bool(plan.get("check",false)):
+        return
+    var phu: Dictionary = plan.get("phu",{})
+    if not phu.is_empty():
+        commit_talisman(caster,phu,now)
+    var artifact: Dictionary = plan.get("artifact",{})
+    if not artifact.is_empty():
+        commit_artifact(caster,artifact,now,root_id)
+    var imprint: Dictionary = plan.get("chanvan",{})
+    if not imprint.is_empty():
+        commit_chanvan(target,imprint,now)
 
 static func talisman_recovery_amount(actor: Dictionary) -> float:
     var hp := float(actor.get("hp",0.0))
@@ -1071,7 +1129,7 @@ static func equipped_context_effects(state: SimulationState, disciple: DiscipleS
         if not imprint.is_empty():
             var variant: Dictionary = chanvan_catalogue().get(imprint,{})
             if not variant.is_empty():
-                result.append({"source_id":"r24/chanvan/"+str(item["id"]),"channel":"chanvan","group":variant["group"],"icd":float(variant["icd"])})
+                result.append({"source_id":"r24/chanvan/"+str(item["id"]),"channel":"chanvan","group":variant["group"],"icd":float(variant["icd"]),"effect_tier":str(variant.get("effect_tier",""))})
         for entry in item.get("r24_affixes",[]):
             var line: Dictionary = defs.get(str(entry["id"]),{})
             if _context_affix(line) or _support_affix(line) or _forge_affix(line):

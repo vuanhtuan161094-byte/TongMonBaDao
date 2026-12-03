@@ -1516,6 +1516,29 @@ static func release_cast(battle: MapBattleV2, cast: Dictionary, caster: Dictiona
         return
     release_cast_base(battle, cast, caster)
 
+
+# Only the existing hostile finite-status application path is checked. Old
+# saves/ungated actors and guaranteed/immune specialist mechanics are unchanged.
+static func _r24_status_allowed(battle: MapBattleV2, caster: Dictionary, target: Dictionary, definition: Dictionary, cast: Dictionary) -> bool:
+    if bool(definition.get("guaranteed_status",false)) or bool(definition.get("status_immune",false)):
+        return true
+    var effect := str(cast.get("effect",definition.get("effect","")))
+    var tier := str(definition.get("generation",definition.get("tier","")))
+    if tier not in ["human","immortal","divine"]:
+        var boss_id := str(cast.get("v63_boss_id",""))
+        if not boss_id.is_empty():
+            tier = str(boss_definition(boss_id).get("tier_band",""))
+    var root := str(cast.get("mastery_event_id",""))
+    var skill_id := str(cast.get("v63_skill_id",""))
+    var plan := R24EarnedGear.status_check_plan(caster,target,effect,tier,str(cast.get("element","")),skill_id,root,battle.now)
+    if not bool(plan.get("check",false)):
+        return true
+    R24EarnedGear.commit_status_check(caster,target,plan,battle.now,root)
+    var chance := float(plan["chance"])
+    var passed := chance >= 1.0 or (chance > 0.0 and battle.rng.chance(chance))
+    _emit_cast_event(battle,cast,"r24_status_check",{"caster":str(caster["id"]),"target":str(target["id"]),"skill_id":skill_id,"status":effect,"chance":chance,"base_chance":float(plan["base_chance"]),"passed":passed})
+    return passed
+
 static func release_cast_base(battle: MapBattleV2, cast: Dictionary, caster: Dictionary) -> void:
     var id := str(cast.get("v63_skill_id",""))
     var cast_id := str(cast.get("mastery_event_id",""))
@@ -1627,8 +1650,11 @@ static func release_cast_base(battle: MapBattleV2, cast: Dictionary, caster: Dic
                         "v63_skill",false,str(cast.element),false)
                     battle._event("poison_cleanse_counter", {"caster":str(caster.id),"target":str(target.id),
                         "skill_id":id,"bonus_ratio":counter_bonus,"actual_damage":proc_counter,"icd":12.0})
+        var root_status_allowed := true
         if effect == "poison":
             if damage > 0.0 or str(definition.get("school", "")) != "poison":
+                root_status_allowed = _r24_status_allowed(battle,caster,target,definition,cast)
+            if root_status_allowed and (damage > 0.0 or str(definition.get("school", "")) != "poison"):
                 _apply_poison(battle,caster,target,id,float(cast.power),float(cast.duration),int(cast.poison_stacks),str(cast.element),true)
                 if damage > 0.0 and str(definition.get("school", "")) == "poison":
                     V63PoisonEvolutionV1.spread_one(battle,caster,target,id,float(cast.power),
@@ -1678,9 +1704,9 @@ static func release_cast_base(battle: MapBattleV2, cast: Dictionary, caster: Dic
                     _heal_target(battle,caster,target,id,0.03)
         elif effect == "mark":
             var mark_school := str(definition.get("school",""))
-            if damage > 0.0 and mark_school in ["blade","poison"]:
-                _apply_mark(battle,caster,target,id,float(cast.power),float(cast.duration),cast)
-            elif mark_school != "blade" and mark_school != "poison":
+            var eligible_mark := (damage > 0.0 and mark_school in ["blade","poison"]) or mark_school not in ["blade","poison"]
+            root_status_allowed = eligible_mark and _r24_status_allowed(battle,caster,target,definition,cast)
+            if root_status_allowed:
                 _apply_mark(battle,caster,target,id,float(cast.power),float(cast.duration),cast)
         elif effect == "consume_poison":
             if damage > 0.0 or str(definition.get("school", "")) != "poison":
@@ -1734,7 +1760,7 @@ static func release_cast_base(battle: MapBattleV2, cast: Dictionary, caster: Dic
                 _emit_cast_event(battle,cast,"v63_talisman_mark_applied",{"caster":str(caster.id),"target":str(target.id),"owner_id":str(caster.id),"skill_id":id,"damage_factor":float(owner_mark.get("damage_factor",1.0)),"until":float(owner_mark.get("until",battle.now)),"shape":str(definition.get("shape","")),"target_limit":int(definition.get("target_limit",1))})
             elif damage > 0.0:
                 _emit_cast_event(battle,cast,"v63_talisman_hit",{"caster":str(caster.id),"target":str(target.id),"skill_id":id,"damage":damage,"element":str(cast.get("element","")),"shape":str(definition.get("shape","")),"target_limit":int(definition.get("target_limit",1))})
-        if effect == "mark" and str(definition.get("branch", "")) == "huyet_quyen" and float(target.hp) > 0.0:
+        if effect == "mark" and root_status_allowed and str(definition.get("branch", "")) == "huyet_quyen" and float(target.hp) > 0.0:
             record_blood_mark(battle, caster, target, id)
         if damage > 0.0:
             V63ImmortalSkillCombatSystem.apply_elemental_reaction(battle,caster,target,id,str(cast.get("element", "")))
@@ -1939,7 +1965,7 @@ static func _apply_finite_slow(battle: MapBattleV2, caster: Dictionary, target: 
     var existing_expired := not existing.is_empty() and battle.now >= float(existing.get("until",-1.0))
     var replace := existing.is_empty() or existing_expired or factor < existing_factor-0.000001 \
         or (is_equal_approx(factor,existing_factor) and float(row["until"]) > float(existing.get("until",-1.0)))
-    if not replace:
+    if not replace or not _r24_status_allowed(battle,caster,target,definition,cast):
         return false
     statuses["slow"] = row
     target["status_effects"] = statuses

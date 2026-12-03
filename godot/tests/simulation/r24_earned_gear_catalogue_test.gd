@@ -86,7 +86,7 @@ func _run() -> void:
         push_error("R24 owned debuff expiry/owner mismatch")
         quit(1)
         return
-    if R24EarnedGear.chanvan_catalogue().size() != 277:
+    if R24EarnedGear.chanvan_catalogue().size() != 303:
         push_error("R24 supported Chan Van variant coverage mismatch")
         quit(1)
         return
@@ -122,7 +122,7 @@ func _run() -> void:
         push_error("R24 paid profession effect scope mismatch")
         quit(1)
         return
-    if R24EarnedGear.artifact_catalogue().size() != 249:
+    if R24EarnedGear.artifact_catalogue().size() != 275:
         push_error("R24 artifact catalogue count mismatch")
         quit(1)
         return
@@ -132,7 +132,7 @@ func _run() -> void:
         quit(1)
         return
 
-    if R24EarnedGear.talisman_catalogue().size() != 222:
+    if R24EarnedGear.talisman_catalogue().size() != 246:
         push_error("R24 live talisman catalogue must contain only implemented families")
         quit(1)
         return
@@ -207,6 +207,28 @@ func _run() -> void:
     R24EarnedGear.commit_dot_artifact(dot_actor,"root-x")
     if not is_zero_approx(R24EarnedGear.dot_artifact_bonus(dot_actor,{"id":"enemy"},2.0,"root-y")):
         push_error("R24 DoT bonus reused on another root")
+        quit(1)
+        return
+
+    var status_phu := {"channel":"talisman","group":"design.phu.11","item_id":"status-phu","variant":"design.phu.11.r07","effect_tier":"human","charges":5}
+    var status_owner := {"side":"disciple","hp":100.0,"r24_earned_practice":true,"v63_skill_loadout":["test-status"],"stats":{"effect_hit":0.0},"r24_context_effects":[status_phu]}
+    var status_enemy := {"side":"monster","hp":100.0,"stats":{"effect_resistance":0.25}}
+    var status_plan := R24EarnedGear.status_check_plan(status_owner,status_enemy,"slow","human","water","test-status","status-root",0.0)
+    if not bool(status_plan.get("check",false)) or not is_equal_approx(float(status_plan["chance"]),0.83):
+        push_error("R24 status hit calculation")
+        quit(1)
+        return
+    R24EarnedGear.commit_status_check(status_owner,status_enemy,status_plan,0.0,"status-root")
+    var later := R24EarnedGear.status_check_plan(status_owner,status_enemy,"slow","human","water","test-status","next-root",1.0)
+    if not is_equal_approx(float(later["chance"]),0.75) or not is_equal_approx(float(R24EarnedGear.status_check_plan(status_owner,status_enemy,"slow","immortal","water","test-status","other-root",25.0)["chance"]),0.75):
+        push_error("R24 status ICD and matching tier")
+        quit(1)
+        return
+    var status_boss := {"side":"monster","v63_boss_id":"test-boss","stats":{"effect_hit":0.0}}
+    var status_defender := {"side":"disciple","hp":100.0,"r24_earned_practice":true,"stats":{"effect_resistance":0.10},"r24_context_effects":[{"channel":"chanvan","group":"design.chanvan.05","source_id":"test-cv","effect_tier":"human","icd":20.0}]}
+    var resist_plan := R24EarnedGear.status_check_plan(status_boss,status_defender,"mark","human","fire","test-mark","",0.0)
+    if not bool(resist_plan.get("check",false)) or not is_equal_approx(float(resist_plan["chance"]),0.78):
+        push_error("R24 incoming mark resistance calculation")
         quit(1)
         return
     var row := R24EarnedGear.definition("design.gear.r01.weapon")

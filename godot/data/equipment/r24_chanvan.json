@@ -4484,5 +4484,447 @@
     "name": "Lôi Ấn",
     "slot": "ring",
     "icd": 18
+  },
+  "design.chanvan.05.r05": {
+    "realm": 5,
+    "id": "design.chanvan.05.r05",
+    "inscription_inputs": {
+      "huyen_thiet": 2,
+      "linh_moc": 2,
+      "tmb.monster.material.r05.bone": 2
+    },
+    "fee_lt": 150,
+    "minutes": 25,
+    "required_forge_level": 100,
+    "effect_tier": "human",
+    "group": "design.chanvan.05",
+    "name": "Tịnh Niệm",
+    "slot": "head",
+    "icd": 20
+  },
+  "design.chanvan.05.r06": {
+    "realm": 6,
+    "id": "design.chanvan.05.r06",
+    "inscription_inputs": {
+      "huyen_thiet": 2,
+      "linh_moc": 2,
+      "tmb.monster.material.r06.bone": 2
+    },
+    "fee_lt": 180,
+    "minutes": 26,
+    "required_forge_level": 100,
+    "effect_tier": "human",
+    "group": "design.chanvan.05",
+    "name": "Tịnh Niệm",
+    "slot": "head",
+    "icd": 20
+  },
+  "design.chanvan.05.r07": {
+    "realm": 7,
+    "id": "design.chanvan.05.r07",
+    "inscription_inputs": {
+      "huyen_thiet": 2,
+      "linh_moc": 2,
+      "tmb.monster.material.r07.bone": 2
+    },
+    "fee_lt": 210,
+    "minutes": 27,
+    "required_forge_level": 100,
+    "effect_tier": "human",
+    "group": "design.chanvan.05",
+    "name": "Tịnh Niệm",
+    "slot": "head",
+    "icd": 20
+  },
+  "design.chanvan.05.r08": {
+    "realm": 8,
+    "id": "design.chanvan.05.r08",
+    "inscription_inputs": {
+      "huyen_thiet": 2,
+      "linh_moc": 2,
+      "tmb.monster.material.r08.bone": 2
+    },
+    "fee_lt": 240,
+    "minutes": 28,
+    "required_forge_level": 100,
+    "effect_tier": "human",
+    "group": "design.chanvan.05",
+    "name": "Tịnh Niệm",
+    "slot": "head",
+    "icd": 20
+  },
+  "design.chanvan.05.r09": {
+    "realm": 9,
+    "id": "design.chanvan.05.r09",
+    "inscription_inputs": {
+      "huyen_thiet": 2,
+      "linh_moc": 2,
+      "tmb.monster.material.r09.bone": 2
+    },
+    "fee_lt": 270,
+    "minutes": 29,
+    "required_forge_level": 100,
+    "effect_tier": "human",
+    "group": "design.chanvan.05",
+    "name": "Tịnh Niệm",
+    "slot": "head",
+    "icd": 20
+  },
+  "design.chanvan.05.r10": {
+    "realm": 10,
+    "id": "design.chanvan.05.r10",
+    "inscription_inputs": {
+      "huyen_thiet": 2,
+      "linh_moc": 2,
+      "tmb.monster.material.r10.bone": 2
+    },
+    "fee_lt": 300,
+    "minutes": 30,
+    "required_forge_level": 100,
+    "effect_tier": "human",
+    "group": "design.chanvan.05",
+    "name": "Tịnh Niệm",
+    "slot": "head",
+    "icd": 20
+  },
+  "design.chanvan.05.r11": {
+    "realm": 11,
+    "id": "design.chanvan.05.r11",
+    "inscription_inputs": {
+      "huyen_thiet": 4,
+      "linh_moc": 4,
+      "tmb.monster.material.r11.bone": 4
+    },
+    "fee_lt": 330,
+    "minutes": 31,
+    "required_forge_level": 100,
+    "effect_tier": "immortal",
+    "group": "design.chanvan.05",
+    "name": "Tịnh Niệm",
+    "slot": "head",
+    "icd": 20
+  },
+  "design.chanvan.05.r12": {
+    "realm": 12,
+    "id": "design.chanvan.05.r12",
+    "inscription_inputs": {
+      "huyen_thiet": 4,
+      "linh_moc": 4,
+      "tmb.monster.material.r12.bone": 4
+    },
+    "fee_lt": 360,
+    "minutes": 32,
+    "required_forge_level": 100,
+    "effect_tier": "immortal",
+    "group": "design.chanvan.05",
+    "name": "Tịnh Niệm",
+    "slot": "head",
+    "icd": 20
+  },
+  "design.chanvan.05.r13": {
+    "realm": 13,
+    "id": "design.chanvan.05.r13",
+    "inscription_inputs": {
+      "huyen_thiet": 4,
+      "linh_moc": 4,
+      "tmb.monster.material.r13.bone": 4
+    },
+    "fee_lt": 390,
+    "minutes": 33,
+    "required_forge_level": 100,
+    "effect_tier": "immortal",
+    "group": "design.chanvan.05",
+    "name": "Tịnh Niệm",
+    "slot": "head",
+    "icd": 20
+  },
+  "design.chanvan.05.r14": {
+    "realm": 14,
+    "id": "design.chanvan.05.r14",
+    "inscription_inputs": {
+      "huyen_thiet": 4,
+      "linh_moc": 4,
+      "tmb.monster.material.r14.bone": 4
+    },
+    "fee_lt": 420,
+    "minutes": 34,
+    "required_forge_level": 100,
+    "effect_tier": "immortal",
+    "group": "design.chanvan.05",
+    "name": "Tịnh Niệm",
+    "slot": "head",
+    "icd": 20
+  },
+  "design.chanvan.05.r15": {
+    "realm": 15,
+    "id": "design.chanvan.05.r15",
+    "inscription_inputs": {
+      "huyen_thiet": 4,
+      "linh_moc": 4,
+      "tmb.monster.material.r15.bone": 4
+    },
+    "fee_lt": 450,
+    "minutes": 35,
+    "required_forge_level": 100,
+    "effect_tier": "immortal",
+    "group": "design.chanvan.05",
+    "name": "Tịnh Niệm",
+    "slot": "head",
+    "icd": 20
+  },
+  "design.chanvan.05.r16": {
+    "realm": 16,
+    "id": "design.chanvan.05.r16",
+    "inscription_inputs": {
+      "huyen_thiet": 4,
+      "linh_moc": 4,
+      "tmb.monster.material.r16.bone": 4
+    },
+    "fee_lt": 480,
+    "minutes": 36,
+    "required_forge_level": 100,
+    "effect_tier": "immortal",
+    "group": "design.chanvan.05",
+    "name": "Tịnh Niệm",
+    "slot": "head",
+    "icd": 20
+  },
+  "design.chanvan.05.r17": {
+    "realm": 17,
+    "id": "design.chanvan.05.r17",
+    "inscription_inputs": {
+      "huyen_thiet": 4,
+      "linh_moc": 4,
+      "tmb.monster.material.r17.bone": 4
+    },
+    "fee_lt": 510,
+    "minutes": 37,
+    "required_forge_level": 100,
+    "effect_tier": "immortal",
+    "group": "design.chanvan.05",
+    "name": "Tịnh Niệm",
+    "slot": "head",
+    "icd": 20
+  },
+  "design.chanvan.05.r18": {
+    "realm": 18,
+    "id": "design.chanvan.05.r18",
+    "inscription_inputs": {
+      "huyen_thiet": 4,
+      "linh_moc": 4,
+      "tmb.monster.material.r18.bone": 4
+    },
+    "fee_lt": 540,
+    "minutes": 38,
+    "required_forge_level": 100,
+    "effect_tier": "immortal",
+    "group": "design.chanvan.05",
+    "name": "Tịnh Niệm",
+    "slot": "head",
+    "icd": 20
+  },
+  "design.chanvan.05.r19": {
+    "realm": 19,
+    "id": "design.chanvan.05.r19",
+    "inscription_inputs": {
+      "huyen_thiet": 4,
+      "linh_moc": 4,
+      "tmb.monster.material.r19.bone": 4
+    },
+    "fee_lt": 570,
+    "minutes": 39,
+    "required_forge_level": 100,
+    "effect_tier": "immortal",
+    "group": "design.chanvan.05",
+    "name": "Tịnh Niệm",
+    "slot": "head",
+    "icd": 20
+  },
+  "design.chanvan.05.r20": {
+    "realm": 20,
+    "id": "design.chanvan.05.r20",
+    "inscription_inputs": {
+      "huyen_thiet": 4,
+      "linh_moc": 4,
+      "tmb.monster.material.r20.bone": 4
+    },
+    "fee_lt": 600,
+    "minutes": 40,
+    "required_forge_level": 100,
+    "effect_tier": "immortal",
+    "group": "design.chanvan.05",
+    "name": "Tịnh Niệm",
+    "slot": "head",
+    "icd": 20
+  },
+  "design.chanvan.05.r21": {
+    "realm": 21,
+    "id": "design.chanvan.05.r21",
+    "inscription_inputs": {
+      "than_mach_tinh": 6,
+      "linh_moc": 6,
+      "than_thu_cot": 6
+    },
+    "fee_lt": 630,
+    "minutes": 41,
+    "required_forge_level": 100,
+    "effect_tier": "divine",
+    "group": "design.chanvan.05",
+    "name": "Tịnh Niệm",
+    "slot": "head",
+    "icd": 20
+  },
+  "design.chanvan.05.r22": {
+    "realm": 22,
+    "id": "design.chanvan.05.r22",
+    "inscription_inputs": {
+      "than_mach_tinh": 6,
+      "linh_moc": 6,
+      "tmb.monster.material.r22.bone": 6
+    },
+    "fee_lt": 660,
+    "minutes": 42,
+    "required_forge_level": 100,
+    "effect_tier": "divine",
+    "group": "design.chanvan.05",
+    "name": "Tịnh Niệm",
+    "slot": "head",
+    "icd": 20
+  },
+  "design.chanvan.05.r23": {
+    "realm": 23,
+    "id": "design.chanvan.05.r23",
+    "inscription_inputs": {
+      "than_mach_tinh": 6,
+      "linh_moc": 6,
+      "tmb.monster.material.r23.bone": 6
+    },
+    "fee_lt": 690,
+    "minutes": 43,
+    "required_forge_level": 100,
+    "effect_tier": "divine",
+    "group": "design.chanvan.05",
+    "name": "Tịnh Niệm",
+    "slot": "head",
+    "icd": 20
+  },
+  "design.chanvan.05.r24": {
+    "realm": 24,
+    "id": "design.chanvan.05.r24",
+    "inscription_inputs": {
+      "than_mach_tinh": 6,
+      "linh_moc": 6,
+      "tmb.monster.material.r24.bone": 6
+    },
+    "fee_lt": 720,
+    "minutes": 44,
+    "required_forge_level": 100,
+    "effect_tier": "divine",
+    "group": "design.chanvan.05",
+    "name": "Tịnh Niệm",
+    "slot": "head",
+    "icd": 20
+  },
+  "design.chanvan.05.r25": {
+    "realm": 25,
+    "id": "design.chanvan.05.r25",
+    "inscription_inputs": {
+      "than_mach_tinh": 6,
+      "linh_moc": 6,
+      "tmb.monster.material.r25.bone": 6
+    },
+    "fee_lt": 750,
+    "minutes": 45,
+    "required_forge_level": 100,
+    "effect_tier": "divine",
+    "group": "design.chanvan.05",
+    "name": "Tịnh Niệm",
+    "slot": "head",
+    "icd": 20
+  },
+  "design.chanvan.05.r26": {
+    "realm": 26,
+    "id": "design.chanvan.05.r26",
+    "inscription_inputs": {
+      "than_mach_tinh": 6,
+      "linh_moc": 6,
+      "tmb.monster.material.r26.bone": 6
+    },
+    "fee_lt": 780,
+    "minutes": 46,
+    "required_forge_level": 100,
+    "effect_tier": "divine",
+    "group": "design.chanvan.05",
+    "name": "Tịnh Niệm",
+    "slot": "head",
+    "icd": 20
+  },
+  "design.chanvan.05.r27": {
+    "realm": 27,
+    "id": "design.chanvan.05.r27",
+    "inscription_inputs": {
+      "than_mach_tinh": 6,
+      "linh_moc": 6,
+      "tmb.monster.material.r27.bone": 6
+    },
+    "fee_lt": 810,
+    "minutes": 47,
+    "required_forge_level": 100,
+    "effect_tier": "divine",
+    "group": "design.chanvan.05",
+    "name": "Tịnh Niệm",
+    "slot": "head",
+    "icd": 20
+  },
+  "design.chanvan.05.r28": {
+    "realm": 28,
+    "id": "design.chanvan.05.r28",
+    "inscription_inputs": {
+      "than_mach_tinh": 6,
+      "linh_moc": 6,
+      "tmb.monster.material.r28.bone": 6
+    },
+    "fee_lt": 840,
+    "minutes": 48,
+    "required_forge_level": 100,
+    "effect_tier": "divine",
+    "group": "design.chanvan.05",
+    "name": "Tịnh Niệm",
+    "slot": "head",
+    "icd": 20
+  },
+  "design.chanvan.05.r29": {
+    "realm": 29,
+    "id": "design.chanvan.05.r29",
+    "inscription_inputs": {
+      "than_mach_tinh": 6,
+      "linh_moc": 6,
+      "tmb.monster.material.r29.bone": 6
+    },
+    "fee_lt": 870,
+    "minutes": 49,
+    "required_forge_level": 100,
+    "effect_tier": "divine",
+    "group": "design.chanvan.05",
+    "name": "Tịnh Niệm",
+    "slot": "head",
+    "icd": 20
+  },
+  "design.chanvan.05.r30": {
+    "realm": 30,
+    "id": "design.chanvan.05.r30",
+    "inscription_inputs": {
+      "than_mach_tinh": 6,
+      "linh_moc": 6,
+      "tmb.monster.material.r29.bone": 6
+    },
+    "fee_lt": 900,
+    "minutes": 50,
+    "required_forge_level": 100,
+    "effect_tier": "divine",
+    "group": "design.chanvan.05",
+    "name": "Tịnh Niệm",
+    "slot": "head",
+    "icd": 20
   }
 }
