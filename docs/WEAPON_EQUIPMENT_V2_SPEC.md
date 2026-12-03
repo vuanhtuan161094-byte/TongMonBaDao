@@ -101,3 +101,40 @@ Default equipment legality is Tu Vi OR Luyện Thể tier for ordinary physical 
 **FOLLOW-UP 2026-10-09:** The user approved the **sequence** of the unfinished Luyện Khí/upgrade design work in `docs/EQUIPMENT_FORGING_UPGRADE_V2_ROADMAP.md`. First design ONE complete forge-to-warehouse order; exact quality chances, enhancement caps and upgrade recipes are still OPEN. Pháp Bảo and Phù V2 are deferred; do not fold them into this ordinary-gear design.
 
 **NO CODE IMPLEMENTED OR GODOT PASS CLAIMED.** Existing P2.6 `equipment_system.gd` has only weapon/armor/talisman and old qualities; it remains legacy compatibility until an explicit tested V2 migration (save/load + deterministic seed + old-item identity).
+
+## D12 — ARTIFACT REFINING & EQUIPMENT — OWNER LOCKED 2026-12-03
+
+TOTAL GAMEPLAY DEPTH DESIGN / G05–G07 / PR72 / ONE GAME / WEB ONLY. Design only.
+
+| ID | Owner decision |
+|---|---|
+| 206C | Kết hợp chế tạo, rớt trực tiếp, giao dịch và truyền thừa; trang bị cơ bản không bắt buộc săn Boss. |
+| 207C | Lưu bản vẽ tại Tông Môn; luyện khí sư học và đáp ứng điều kiện để chế tạo. |
+| 208C | Có phẩm chất mục tiêu hoặc khoảng phẩm chất dự kiến theo bản vẽ, nguyên liệu, chuyên môn và khí lô. |
+| 209C | Thuộc tính được chọn trong tập hợp hợp lệ theo vị trí, công dụng, phẩm chất và nguồn. |
+| 210C | Giới hạn và hiệu quả cường hóa theo hệ thống trang bị, có mốc tiến trình; chốt số cụ thể khi cân bằng. |
+| 211C | Bảo toàn trang bị; công đoạn cao cấp có thể thất bại, tiêu hao tài nguyên hoặc yêu cầu vật phẩm bảo hộ. |
+| 212C | Cho phép luyện lại thuộc tính hợp lệ, khóa dòng cần giữ với chi phí và giới hạn riêng. |
+| 213C | Có chuyển giao một phần tiến trình cường hóa theo điều kiện tương thích, tiêu hao và giới hạn rõ ràng. |
+| 214C | Có công thức nâng phẩm đặc thù, yêu cầu vật liệu, chuyên môn và điều kiện; không mặc định thành công. |
+| 215C | Chỉ trang bị đủ điều kiện được khắc Chân Văn đã sở hữu; giữ tối đa một ô và hiệu ứng có giới hạn. |
+| 216C | Hao mòn theo hoạt động hoặc sự kiện phù hợp; sửa chữa bằng tài nguyên và công suất Luyện Khí Điện. |
+| 217C | Giữ sáu bộ nghề hiện có; công cụ và trang bị hỗ trợ đúng công đoạn, tốc độ, EXP hoặc hiệu ứng hợp lệ. |
+| 218C | Đánh giá toàn bộ bộ trang bị theo vai trò, công pháp, kỹ năng, hiệu ứng bộ và quyền khóa của Tông chủ. |
+| 219C | Chuyển về Kho, tái phân bổ, bán hoặc phân giải theo chính sách bảo vệ vật phẩm. |
+| 220C | Giữ hai ô riêng; mỗi Pháp Bảo có đặc tính, điều kiện vận hành và hiệu ứng được thiết kế riêng. |
+| 221C | Có luyện hóa và đường phát triển riêng theo danh tính Pháp Bảo, tài nguyên và điều kiện hợp lệ. |
+| 222C | Giữ ba ô riêng; thiết kế rõ Phù tiêu hao, Phù có lượt dùng hoặc Phù duy trì theo từng loại. |
+| 223C | Toàn bộ thuộc Tông Môn; điều chuyển theo luật, bảo toàn định danh và lịch sử vật phẩm. |
+| 224C | Có trang bị, Chân Văn, bản vẽ và nguyên liệu đặc trưng; giữ các đường chế tạo và phát triển khác. |
+| 225C | Hiển thị bản vẽ, vật liệu, thuộc tính, phẩm chất, tỷ lệ, ETA, lịch sử và so sánh hiệu quả sử dụng. |
+
+Cross-system reconciliation:
+- Preserve ten ordinary slots, 30 item realm tiers, twelve quality grades, existing per-grade capacities (maximum six normal + two rare special-stat lines + one Chí Tôn individual Chân Văn slot), two general A lines maximum per item, unique affixes and authored eligible pools. Quality and realm tier are independent. Preserve Tu Vi OR Luyện Thể eligibility for ordinary physical gear, explicit spiritual/body exceptions, weapon_requirement versus style_tag. No universal new combat stat or skill grant from ordinary affixes. 
+- Preserve 24 set lineages (18 combat + six profession), four authored pieces each across the six eligible positions, cumulative 2/3/4 thresholds, 3+3 both active. Mixed tiers within one generation use weakest participating tier; generations cannot be mixed to count toward a threshold. No free skill, set Chân Văn or new automatic proc from set completion. D08 separated crop growth/active work supersedes old whole-cycle worker equipment snapshot assumptions; no duplicate harvest or simultaneous use of one assigned item.
+- D12 210C deliberately leaves numeric enhancement caps OPEN; old +15 is not a lock. Enhancement acts on explicitly authorized item channels, never multiplies disciple core or unrelated buffs. 211C prohibits destruction of the target gear through enhancement failure; exact cost, rollback, protection and success rules open. Distinguish line-value refinement, identity reroll, grade promotion and realm-tier promotion; lock/reroll legality and Chân Văn operations separate. No automatic grade increase, guaranteed ideal rolls, or free Chân Văn. Transfer consumes/reconciles source investment so the same enhancement cannot survive twice; item identity/history and locks persist. Realm-tier promotion detailed rules remain OPEN.
+- D01–D11 physical workflow applies: archive blueprint once, personal learned capability, authorized order and chosen template/quality, reserve real resources, arrival and actual work, staged consumption, deterministic result once, register unique Sect-owned item and valid delivery. Preserve one main job, one clock, one Warehouse, valid cargo and anti-replay. M09 temporary reward bag supersedes direct Warehouse/no-bag wording above; no usable stock until delivery. No private gear purchase or compensation; holistic assignment and protected stock. Ordinary wear is tied to authorized activities, not idle time; exact repair costs/thresholds and damaged-item usability remain open.
+- Two Pháp Bảo and three Phù slots remain separate from ten ordinary gear and four consumable slots. 220C–222C authorize design direction, not a complete special-item system or shared ordinary-grade/affix ladder. Each named effect requires actual event/target/cost/charge/expiry/ICD/effect-tier/stack rules and bounded recursion; no free autonomous action or extra slots. Detailed Pháp Bảo/Phù catalogue and progression still require dedicated design and consumers. 
+- D07/D09/M09 source/consumer and market eligibility rules: baseline nonboss routes, targeted rare sources, no activation merely because an ID exists. Exact blueprint/material routes, line pools/probabilities, base stat scaling, enhancement/refinement/transfer/promotion/repair costs, set coefficients and special effects remain OPEN. Existing nine-part forge roadmap remains the detail sequence; D12 locks principles only. No gameplay, Save, asset or candidate activation authorized.
+
+Next D13 PvE, BOSS & EXPEDITION. Retain M01–M13 canonical PvE decisions and Body V2 expedition budget; reconcile older direct kill XP versus Tinh Nguyen absorption, supply/loot transport, Injury recovery and persistent boss lifecycle without inventing numerical balance.
