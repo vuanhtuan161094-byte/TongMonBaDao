@@ -86,7 +86,7 @@ func _run() -> void:
         push_error("R24 owned debuff expiry/owner mismatch")
         quit(1)
         return
-    if R24EarnedGear.chanvan_catalogue().size() != 170:
+    if R24EarnedGear.chanvan_catalogue().size() != 224:
         push_error("R24 supported Chan Van variant coverage mismatch")
         quit(1)
         return
@@ -97,7 +97,7 @@ func _run() -> void:
         push_error("R24 Chan Van cooldown mismatch")
         quit(1)
         return
-    if V63LearningSystem.r24_skill_routes().size() != 610:
+    if V63LearningSystem.r24_skill_routes().size() != 625:
         push_error("R24 direct skill study route count mismatch")
         quit(1)
         return

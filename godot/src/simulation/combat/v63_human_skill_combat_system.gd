@@ -1215,6 +1215,23 @@ static func _status_count(actor: Dictionary) -> int:
     var statuses: Dictionary = actor.get("status_effects",{})
     return int(statuses.get("v63_poison",[]).size())+int(statuses.has("burn"))+int(statuses.has("weaken"))+int(statuses.has("slow"))
 
+# A movement receipt is emitted only after actual displacement, never on a
+# queued world move or on a manual move order.
+static func complete_earned_mobility(battle: MapBattleV2, actor: Dictionary, skill_id: String, origin: Vector2) -> void:
+    if str(actor.get("side","")) != "disciple" or float(actor.get("hp",0.0)) <= 0.0 or not actor.get("v63_skill_loadout",[]).has(skill_id):
+        return
+    if (actor.get("position",origin) as Vector2).distance_to(origin) < 0.1:
+        return
+    actor["r24_last_mobility_at"] = battle.now
+    var imprint := R24EarnedGear.ready_chanvan(actor,"design.chanvan.04",battle.now)
+    if not imprint.is_empty():
+        actor["r24_chanvan_move_until"] = battle.now+4.0
+        R24EarnedGear.commit_chanvan(actor,imprint,battle.now)
+    if bool(actor.get("r24_earned_practice",false)):
+        actor["v63_cast_sequence"] = int(actor.get("v63_cast_sequence",0))+1
+        var event_id := "%s/%s/%d"%[battle.encounter_id,str(actor["id"]),int(actor["v63_cast_sequence"])]
+        record_cast_mastery(actor,skill_id,event_id,false,true)
+
 static func _try_mobility(battle: MapBattleV2, actor: Dictionary, target: Dictionary, id: String, skill: Dictionary, ready: Dictionary) -> bool:
     if str(actor.get("side", "")) != "disciple":
         return false
@@ -1228,7 +1245,9 @@ static func _try_mobility(battle: MapBattleV2, actor: Dictionary, target: Dictio
     var destination := battle._keep_inside((target["position"] as Vector2)-direction*(attack_range-0.15))
     if not battle._position_allowed(destination):
         return false
+    var origin: Vector2 = actor["position"]
     actor["position"] = destination
+    complete_earned_mobility(battle,actor,id,origin)
     actor["v63_evasion_until"] = battle.now+maxf(MapBattleV2.STEP_SECONDS,float(skill.get("duration",1.0)))
     ready[id] = battle.now+maxf(MapBattleV2.STEP_SECONDS,float(skill.cooldown))
     actor["v63_skill_ready"] = ready
@@ -1265,6 +1284,7 @@ static func _try_world_mobility(battle: MapBattleV2, actor: Dictionary, target: 
         return false
     actor["move_order_position"] = destination
     actor["move_order_active"] = true
+    actor["r24_pending_mobility"] = {"skill_id":id,"origin":origin,"destination":destination}
     actor["v63_evasion_until"] = battle.now+maxf(MapBattleV2.STEP_SECONDS,float(skill.get("duration",1.0)))
     var timing := MapBattleV2.world_skill_timing(skill,effective_attack_stats(actor,actor.get("stats",{})))
     ready[id] = battle.now+float(timing["cooldown"])
@@ -1278,6 +1298,8 @@ static func _try_world_mobility(battle: MapBattleV2, actor: Dictionary, target: 
 
 static func _begin_cast(battle: MapBattleV2, actor: Dictionary, target: Dictionary, id: String, skill: Dictionary, ready: Dictionary) -> void:
     var stats := effective_attack_stats(actor,actor.get("stats",{}))
+    if battle.now < float(actor.get("r24_chanvan_cast_until",-1.0)):
+        stats["cast_speed"] = float(stats.get("cast_speed",0.0))+0.10
     var cast_rate := maxf(0.1,1.0+float(stats.get("cast_speed",0.0)))
     stats["cooldown_recovery"] = float(stats.get("cooldown_recovery",0.0))+V63LearningSystem.combat_bonus(actor,"cooldown_recovery",id)
     var cooldown_rate := maxf(0.1,1.0+float(stats.get("cooldown_recovery",0.0)))
@@ -1661,6 +1683,12 @@ static func release_cast_base(battle: MapBattleV2, cast: Dictionary, caster: Dic
 
     if meaningful:
         record_cast_mastery(caster, id, str(cast.get("mastery_event_id", "")),damage_practice,effect_practice)
+        # The completed root cast must be owned and have authored windup.
+        if (damage_practice or effect_practice) and boss_id.is_empty() and not cast_id.is_empty() and str(caster.get("side","")) == "disciple" and caster.get("v63_skill_loadout",[]).has(id) and float(definition.get("cast_time",0.0)) > 0.0:
+            var cast_imprint := R24EarnedGear.ready_chanvan(caster,"design.chanvan.10",battle.now)
+            if not cast_imprint.is_empty():
+                caster["r24_chanvan_cast_until"] = battle.now+4.0
+                R24EarnedGear.commit_chanvan(caster,cast_imprint,battle.now)
 
 static func record_cast_mastery(caster: Dictionary, skill_id: String, event_id: String, damage_practice: bool = false, effect_practice: bool = false) -> bool:
     var disciple = caster.get("linked_disciple", null)

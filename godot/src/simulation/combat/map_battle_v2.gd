@@ -325,6 +325,7 @@ func order_group_move(actor_ids: Array, destination: Vector2,
     for index in range(ordered.size()):
         var actor: Dictionary = actors[ordered[index]]
         _cancel_world_basic(actor,"move_order")
+        actor.erase("r24_pending_mobility")
         actor["move_order_position"] = destinations[index]
         actor["move_order_active"] = true
         # "keep" preserves each actor's own policy in mixed solo/team orders.
@@ -352,6 +353,7 @@ func set_disciple_hunt_policy(actor_ids: Array, policy: String) -> Dictionary:
         var actor: Dictionary = actors[id]
         actor["hunt_policy"] = policy
         actor["hunt_after_move"] = policy
+        actor.erase("r24_pending_mobility")
         actor["move_order_active"] = false
         actor["home_position"] = actor["position"]
         _event("individual_hunt_policy",{"actor_id":id,"policy":policy})
@@ -666,6 +668,8 @@ func _move_world_actor(actor: Dictionary, destination: Vector2, speed: float, st
 
 func _effective_move_speed(actor: Dictionary) -> float:
     var speed := maxf(0.0,float(actor.get("move_speed",2.0)))*(1.0+V63LearningSystem.combat_bonus(actor,"move_speed"))
+    if now < float(actor.get("r24_chanvan_move_until",-1.0)):
+        speed *= 1.12
     var slow: Dictionary = actor.get("status_effects",{}).get("slow",{})
     if not slow.is_empty() and now < float(slow.get("until",-1.0)):
         speed *= clampf(float(slow.get("movement_factor",1.0)),0.5,1.0)
@@ -794,6 +798,10 @@ func step(viewed_map: bool = false) -> Dictionary:
             var ordered_position: Vector2 = actor.get("move_order_position",actor["position"])
             if (actor["position"] as Vector2).distance_to(ordered_position) <= 0.45:
                 actor["move_order_active"] = false
+                var mobility: Dictionary = actor.get("r24_pending_mobility",{})
+                actor.erase("r24_pending_mobility")
+                if not mobility.is_empty() and mobility.get("destination",Vector2.INF) == ordered_position:
+                    V63HumanSkillCombatSystem.complete_earned_mobility(self,actor,str(mobility.get("skill_id","")),mobility.get("origin",actor["position"]))
                 actor["home_position"] = actor["position"]
                 actor["hunt_policy"] = str(actor.get("hunt_after_move","auto"))
             else:

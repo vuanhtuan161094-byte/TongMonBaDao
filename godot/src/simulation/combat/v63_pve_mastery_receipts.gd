@@ -25,7 +25,7 @@ static func queue_cast(actor: Dictionary, skill_id: String, event_id: String, da
     pending[event_id] = {"skill_id": skill_id, "xp_delta": xp_delta}
     if damage_practice and bool(actor.get("r24_earned_practice",false)):
         pending[event_id]["r24_damage_practice"] = true
-    if effect_practice and bool(actor.get("r24_earned_practice",false)) and str(V63HumanSkillCombatSystem.skill_definition(skill_id).get("effect","")) in ["guard","heal","cleanse","mark","slow"]:
+    if effect_practice and bool(actor.get("r24_earned_practice",false)) and str(V63HumanSkillCombatSystem.skill_definition(skill_id).get("effect","")) in ["guard","heal","cleanse","mark","slow","mobility"]:
         pending[event_id]["r24_effect_practice"] = true
     actor["v63_pending_mastery"] = pending
     return true
@@ -115,7 +115,7 @@ static func settle(state: SimulationState, battle: MapBattleV2, region_id: Strin
                         encounters[battle.encounter_id] = true
                     practice[map_id] = encounters
                     record["r24_damage_practice"] = practice
-            if funded and state.sect.v63_learning_opt_in and bool(payload.get("r24_effect_practice",false)) and str(definition.get("effect","")) in ["guard","heal","cleanse","mark","slow"]:
+            if funded and state.sect.v63_learning_opt_in and bool(payload.get("r24_effect_practice",false)) and str(definition.get("effect","")) in ["guard","heal","cleanse","mark","slow","mobility"]:
                 var effect_map := "hunt_r01" if HuntingMapV2.REGION_CONTENT.has(region_id) else region_id
                 if effect_map == "hunt_r01" or HuntingMapV2.R24_REGIONS.has(effect_map):
                     var effect_history: Dictionary = record.get("r24_effect_practice",{})
