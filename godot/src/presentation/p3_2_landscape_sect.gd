@@ -6732,6 +6732,22 @@ func _build_r24_forge_controls() -> void:
         enhance.disabled = worker_picker.item_count == 0 or not _runtime_ui_write_ready()
         enhance.pressed.connect(Callable(self,"_r24_forge_action").bind("enhance",worker_picker,recipe_picker,item_picker))
         building_management_container.add_child(enhance)
+        var imprint_picker := OptionButton.new()
+        var variants := R24EarnedGear.chanvan_catalogue()
+        for variant_id in variants:
+            if not site.production_state.get("rare_blueprints",{}).has(str(variant_id)):
+                continue
+            var variant: Dictionary = variants[variant_id]
+            imprint_picker.add_item("R%d · %s"%[int(variant["realm"]),str(variant["name"])])
+            imprint_picker.set_item_metadata(imprint_picker.item_count-1,str(variant_id))
+        if imprint_picker.item_count > 0:
+            building_management_container.add_child(imprint_picker)
+            imprint_picker.select(0)
+            var inscribe := Button.new()
+            inscribe.text = "Khắc Chân Văn vào trang bị phẩm 12"
+            inscribe.disabled = site.level < 100 or worker_picker.item_count == 0 or not _runtime_ui_write_ready()
+            inscribe.pressed.connect(Callable(self,"_r24_forge_action").bind("inscribe",worker_picker,imprint_picker,item_picker))
+            building_management_container.add_child(inscribe)
 
 func _r24_forge_action(kind: String, worker_picker: OptionButton, recipe_picker: OptionButton, item_picker: OptionButton) -> void:
     if not _runtime_ui_write_ready() or worker_picker.selected < 0:
@@ -6742,6 +6758,10 @@ func _r24_forge_action(kind: String, worker_picker: OptionButton, recipe_picker:
         result = R24EarnedGear.start_build(state,worker_id)
     elif kind == "upgrade":
         result = R24EarnedGear.start_upgrade(state,worker_id)
+    elif kind == "inscribe" and item_picker != null and item_picker.selected >= 0 and recipe_picker != null and recipe_picker.selected >= 0:
+        var item_id := str(item_picker.get_item_metadata(item_picker.selected))
+        var item: Dictionary = state.sect.equipment_items.get(item_id,{})
+        result = R24EarnedGear.start_order(state,worker_id,str(item.get("recipe_id","")),kind,item_id,str(recipe_picker.get_item_metadata(recipe_picker.selected)))
     elif kind == "enhance" and item_picker != null and item_picker.selected >= 0:
         var item_id := str(item_picker.get_item_metadata(item_picker.selected))
         var item: Dictionary = state.sect.equipment_items.get(item_id,{})

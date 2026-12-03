@@ -70,6 +70,17 @@ func _run() -> void:
         push_error("R24 technique guard predicate mismatch")
         quit(1)
         return
+    if R24EarnedGear.chanvan_catalogue().size() != 118:
+        push_error("R24 supported Chan Van variant coverage mismatch")
+        quit(1)
+        return
+    var bearer := {"r24_context_effects":[{"source_id":"test","channel":"chanvan","group":"design.chanvan.02","icd":18.0}]}
+    var imprint := R24EarnedGear.ready_chanvan(bearer,"design.chanvan.02",0.0)
+    R24EarnedGear.commit_chanvan(bearer,imprint,0.0)
+    if imprint.is_empty() or not R24EarnedGear.ready_chanvan(bearer,"design.chanvan.02",17.0).is_empty() or R24EarnedGear.ready_chanvan(bearer,"design.chanvan.02",18.0).is_empty():
+        push_error("R24 Chan Van cooldown mismatch")
+        quit(1)
+        return
     var row := R24EarnedGear.definition("design.gear.r01.weapon")
     var base := R24EarnedGear.flat_stats(row,1)
     var improved := R24EarnedGear.flat_stats(row,12,10)

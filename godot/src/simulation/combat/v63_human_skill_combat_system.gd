@@ -1557,6 +1557,11 @@ static func release_cast_base(battle: MapBattleV2, cast: Dictionary, caster: Dic
             if str(cast.get("guard_mode",definition.get("guard_mode","mitigation"))) == "capacity_shield":
                 var capacity := maxf(0.0,float(target.get("max_hp",0.0))*clampf(float(cast.get("guard_capacity_ratio",definition.get("guard_capacity_ratio",0.0))),0.0,0.8))
                 capacity *= R24EarnedGear.support_factor(caster,target,"shield_effect",true,int(cast.get("maximum",1)) > 1)
+                if str(definition.get("school","")) == "sword" and capacity > 0.0:
+                    var imprint := R24EarnedGear.ready_chanvan(caster,"design.chanvan.08",battle.now)
+                    if not imprint.is_empty() and capacity*1.10 > float(target.get("v63_capacity_shield_remaining",0.0)):
+                        capacity *= 1.10
+                        R24EarnedGear.commit_chanvan(caster,imprint,battle.now)
                 if capacity > 0.0:
                     target["v63_capacity_shield_remaining"] = maxf(float(target.get("v63_capacity_shield_remaining",0.0)),capacity)
                     target["v63_capacity_shield_until"] = maxf(float(target.get("v63_capacity_shield_until",-1.0)),guard_until)
@@ -1762,6 +1767,20 @@ static func _heal_target(battle: MapBattleV2, caster: Dictionary, target: Dictio
     amount = minf(adjusted_amount, maxf(0.0, float(target.max_hp) - before))
     if str(skill_definition(skill_id).get("school", "")) == "poison":
         amount = V63PoisonEvolutionV1.heal_allowed(target, amount, battle.now)
+    if owned_heal and amount > 0.0 and str(caster.get("id","")) != str(target.get("id","")):
+        var imprint := R24EarnedGear.ready_chanvan(caster,"design.chanvan.07",battle.now)
+        if not imprint.is_empty():
+            var extra := 0.04*float(caster.get("max_hp",0.0))
+            if str(target.get("v63_combat_generation","")) == "immortal":
+                extra = V63ImmortalSkillCombatSystem.healing_amount(caster,target,extra)
+            else:
+                extra = V63DivineSkillCombatSystem.healing_amount(caster,target,extra)
+            extra = minf(extra,maxf(0.0,float(target.max_hp)-before-amount))
+            if str(skill_definition(skill_id).get("school","")) == "poison":
+                extra = 0.0 # preserve existing poison recovery budget
+            if extra > 0.0:
+                amount += extra
+                R24EarnedGear.commit_chanvan(caster,imprint,battle.now)
     target["hp"] = before+amount
     battle._sync_linked_hp(target)
     _emit_cast_event(battle,cast,"heal",{"caster":str(caster.id),"target":str(target.id),"skill_id":skill_id,"amount":amount,"hp_after":float(target.hp)})

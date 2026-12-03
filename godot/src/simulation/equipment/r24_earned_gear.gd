@@ -9,6 +9,39 @@ static var _set_templates: Dictionary = {}
 static var _affix_catalog: Dictionary = {}
 static var _affix_loaded := false
 static var _rare_routes: Dictionary = {}
+static var _chanvan_catalog: Dictionary = {}
+
+static func chanvan_catalogue() -> Dictionary:
+    if _chanvan_catalog.is_empty():
+        var parsed = JSON.parse_string(FileAccess.get_file_as_string("res://data/equipment/r24_chanvan.json"))
+        if parsed is Dictionary:
+            _chanvan_catalog = parsed
+    return _chanvan_catalog
+
+static func valid_chanvan(item: Dictionary, row: Dictionary, grade: int) -> bool:
+    var imprint := str(item.get("r24_chanvan",""))
+    if imprint.is_empty():
+        return true
+    var variant: Dictionary = chanvan_catalogue().get(imprint,{})
+    return grade == 12 and not variant.is_empty() and str(variant.get("slot","")) == str(row["slot"]) and int(variant.get("realm",0)) == int(row["realm"]) and not str(item.get("r24_chanvan_job","")).is_empty()
+
+# The combat actor owns ICD state, persisted by existing battle snapshots.
+# Read without consuming; consume only when the eligible event commits.
+static func ready_chanvan(actor: Dictionary, group: String, now: float) -> Dictionary:
+    for entry in actor.get("r24_context_effects",[]):
+        if not entry is Dictionary or str(entry.get("channel","")) != "chanvan" or str(entry.get("group","")) != group:
+            continue
+        var id := str(entry.get("source_id",""))
+        if not id.is_empty() and now >= float(actor.get("r24_chanvan_ready",{}).get(id,-1.0)):
+            return entry
+    return {}
+
+static func commit_chanvan(actor: Dictionary, entry: Dictionary, now: float) -> void:
+    if entry.is_empty():
+        return
+    var ready: Dictionary = actor.get("r24_chanvan_ready",{})
+    ready[str(entry["source_id"])] = now+float(entry["icd"])
+    actor["r24_chanvan_ready"] = ready
 
 static func rare_routes() -> Dictionary:
     if _rare_routes.is_empty():
@@ -60,6 +93,9 @@ static func record_boss_blueprint(state: SimulationState, spawn_data: Dictionary
     for template_id in all:
         if int(all[template_id]["realm"]) == matching_realm and not books.has(str(template_id)):
             options.append(str(template_id))
+    for variant_id in chanvan_catalogue():
+        if int(chanvan_catalogue()[variant_id]["realm"]) == matching_realm and not books.has(str(variant_id)):
+            options.append(str(variant_id))
     options.sort()
     var rng := RandomNumberGenerator.new()
     rng.seed = (str(state.seed)+":"+battle.encounter_id+":rare_blueprint").hash()
@@ -312,6 +348,11 @@ static func equipped_context_effects(state: SimulationState, disciple: DiscipleS
         var item := gear.equipped_item(state,disciple,slot)
         if not bool(item.get("r24_earned",false)) or not can_equip(disciple,item):
             continue
+        var imprint := str(item.get("r24_chanvan",""))
+        if not imprint.is_empty():
+            var variant: Dictionary = chanvan_catalogue().get(imprint,{})
+            if not variant.is_empty():
+                result.append({"source_id":"r24/chanvan/"+str(item["id"]),"channel":"chanvan","group":variant["group"],"icd":float(variant["icd"])})
         for entry in item.get("r24_affixes",[]):
             var line: Dictionary = defs.get(str(entry["id"]),{})
             if _context_affix(line) or _support_affix(line) or _forge_affix(line):
@@ -439,7 +480,7 @@ static func valid_item(item: Dictionary) -> bool:
     for channel in expected:
         if not actual.has(channel) or not is_equal_approx(float(expected[channel]),float(actual[channel])):
             return false
-    return valid_affixes(item,row,grade)
+    return valid_affixes(item,row,grade) and valid_chanvan(item,row,grade)
 
 static func can_equip(worker: DiscipleState, item: Dictionary) -> bool:
     return worker != null and DiscipleRealmProgressV2.progression_ready(worker) \
@@ -573,6 +614,19 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
                 fee = 20*int(row["realm"])
             seconds = int(row["seconds"])
             wage = int(row["wage_cents"][band])
+        "inscribe":
+            var item: Dictionary = state.sect.equipment_items.get(item_id,{})
+            var variant: Dictionary = chanvan_catalogue().get(distribution,{})
+            if site.level < 100 or level < 100 or not personal.has(template_id) or not data.get("rare_blueprints",{}).has(distribution) or variant.is_empty():
+                return {"ok":false,"reason":"chanvan_blueprint_or_specialty_required"}
+            if not bool(item.get("r24_earned",false)) or not valid_item(item) or int(item.get("r24_grade",0)) != 12 or str(item.get("location","")) != "storage" or str(item.get("recipe_id","")) != template_id or not str(item.get("r24_chanvan","")).is_empty() or str(variant["slot"]) != str(row["slot"]) or int(variant["realm"]) != int(row["realm"]):
+                return {"ok":false,"reason":"chanvan_requires_matching_empty_grade12_item"}
+            for pending in jobs:
+                if str(pending.get("item_id","")) == item_id:
+                    return {"ok":false,"reason":"item_reserved"}
+            inputs = variant["inscription_inputs"].duplicate(true)
+            fee = int(variant["fee_lt"])
+            seconds = int(variant["minutes"])*60
         "enhance":
             var item: Dictionary = state.sect.equipment_items.get(item_id,{})
             if not bool(item.get("r24_earned",false)) or not valid_item(item) \
@@ -724,6 +778,21 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
                     "r24_grade":grade,"r24_enhancement":0,"r24_craft_job":job_id,"weapon_family":row["weapon_family"],
                     "r24_affixes":roll_global_affixes(str(row["slot"]),grade,str(state.seed)+":"+job_id)}
                 state.sect.equipment_event_count += 1
+        elif kind == "inscribe":
+            var id := str(job["item_id"])
+            var item: Dictionary = state.sect.equipment_items.get(id,{})
+            var variant_id := str(job["distribution"])
+            var variant: Dictionary = chanvan_catalogue().get(variant_id,{})
+            if not valid_item(item) or str(item.get("location","")) != "storage" or not str(item.get("r24_chanvan","")).is_empty() or not data.get("rare_blueprints",{}).has(variant_id) or variant.is_empty():
+                remaining.append(job)
+                continue
+            item["r24_chanvan"] = variant_id
+            item["r24_chanvan_job"] = job_id
+            if not valid_item(item):
+                remaining.append(job)
+                continue
+            state.sect.equipment_items[id] = item
+            state.sect.equipment_event_count += 1
         elif kind == "enhance":
             var id := str(job["item_id"])
             var item: Dictionary = state.sect.equipment_items.get(id,{})

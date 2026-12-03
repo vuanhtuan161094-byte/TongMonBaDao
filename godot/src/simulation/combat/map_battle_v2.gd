@@ -1490,6 +1490,15 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
                 sword_absorbed_damage = absorbed_damage
             if blade_reflect_ratio > 0.0:
                 blade_absorbed_damage = absorbed_damage
+    if context_kind in ["basic","v63_skill","learned_skill","area_burst","area_slam"] and float(hit.get("damage",0.0)) > 0.0:
+        var ward := R24EarnedGear.ready_chanvan(target,"design.chanvan.12",now) if CombatStatsV2.ELEMENTS.has(damage_element) else {}
+        var reduction := 0.18
+        if ward.is_empty():
+            ward = R24EarnedGear.ready_chanvan(target,"design.chanvan.02",now)
+            reduction = 0.15
+        if not ward.is_empty():
+            hit["damage"] = float(hit["damage"])*(1.0-reduction)
+            R24EarnedGear.commit_chanvan(target,ward,now)
     var settlement := CombatStatsV2.settle_damage_and_lifesteal(
         hit,a_stats,t_stats,float(attacker["hp"]),float(attacker["max_hp"]),
         float(target["hp"]),eligible_lifesteal
@@ -1524,6 +1533,19 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
         V63DivineSkillCombatSystem.prevent_lethal(self, target)):
         target["hp"] = 1.0
     attacker["hp"] = float(settlement["attacker_hp_after"])
+    if actual_damage > 0.0 and technique_direct and float(attacker["hp"]) > 0.0 and float(attacker["hp"]) <= 0.3*float(attacker["max_hp"]):
+        var recovery := R24EarnedGear.ready_chanvan(attacker,"design.chanvan.03",now)
+        if not recovery.is_empty():
+            var amount := 0.04*float(attacker["max_hp"])
+            if str(attacker.get("v63_combat_generation","")) == "immortal":
+                amount = V63ImmortalSkillCombatSystem.healing_amount(attacker,attacker,amount)
+            else:
+                amount = V63DivineSkillCombatSystem.healing_amount(attacker,attacker,amount)
+            amount = minf(amount,float(attacker["max_hp"])-float(attacker["hp"]))
+            if amount > 0.0:
+                attacker["hp"] = float(attacker["hp"])+amount
+                R24EarnedGear.commit_chanvan(attacker,recovery,now)
+                _event("r24_chanvan_heal",{"actor_id":str(attacker["id"]),"amount":amount})
     V63HumanSkillCombatSystem.observe_boss_damage(self,target,target_hp_before,attacker,damage_element,kind)
     _sync_linked_hp(attacker)
     _sync_linked_hp(target)
