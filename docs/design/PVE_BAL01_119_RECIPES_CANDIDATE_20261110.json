@@ -36206,6 +36206,1992 @@
         "Lifespan canon remains ghost not deletion, restore only if lifespan_max > age. Time conversion simulation day to age-year, race base and realm bonuses still OPEN. Do not infer that the candidate timeline fits actual lifespan. Offline excluded.",
         "Conditional progression event ceiling 2% of source realm per unique authored event is candidate only. Expected gate refill assumes default chance and full valid requirement, not guaranteed success date. Gate trial cost, exact mentor/technique eligibility, essence identity and recipient eligibility, special Mệnh and actual life/worker models remain open."
       ]
+    },
+    "eligibility_sensitivity": {
+      "status": "CONDITIONAL_SCENARIO_NOT_RUNTIME",
+      "note": "Each change is a separate sensitivity holding others fixed; no compound claim. Eight logged hours assumes all eligible minutes and physical production/rewards scale to one third at same activity proportions; no offline rewards assumed and no prediction of daily routine. R30 uses R29 hunt and cannot claim R30 Body multiplier on R29 source without approved qualifying context; r29 cap case explicit. Production-only-base case prevents high tier growth from ordinary low-tier job.",
+      "rows": [
+        {
+          "realm": 1,
+          "scenario": "ordinary",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 4.83,
+            "body_days": 32.36
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 4.79,
+            "body_days": 30.31
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 4.79,
+            "body_days": 30.31
+          },
+          "body_production_only_base_rate_days": 30.31,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 14.370000000000001,
+            "body": 90.92999999999999
+          }
+        },
+        {
+          "realm": 1,
+          "scenario": "optimized",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 3.78,
+            "body_days": 14.88
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 3.75,
+            "body_days": 14.43
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 3.75,
+            "body_days": 14.43
+          },
+          "body_production_only_base_rate_days": 14.43,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 11.25,
+            "body": 43.29
+          }
+        },
+        {
+          "realm": 1,
+          "scenario": "invested",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 2.63,
+            "body_days": 9.8
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 2.62,
+            "body_days": 9.61
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 2.62,
+            "body_days": 9.61
+          },
+          "body_production_only_base_rate_days": 9.61,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 7.86,
+            "body": 28.83
+          }
+        },
+        {
+          "realm": 2,
+          "scenario": "ordinary",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 6.14,
+            "body_days": 40.94
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 6.08,
+            "body_days": 38.2
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 6.08,
+            "body_days": 38.2
+          },
+          "body_production_only_base_rate_days": 38.2,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 18.240000000000002,
+            "body": 114.60000000000001
+          }
+        },
+        {
+          "realm": 2,
+          "scenario": "optimized",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 4.8,
+            "body_days": 18.86
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 4.76,
+            "body_days": 18.26
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 4.76,
+            "body_days": 18.26
+          },
+          "body_production_only_base_rate_days": 18.26,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 14.28,
+            "body": 54.78
+          }
+        },
+        {
+          "realm": 2,
+          "scenario": "invested",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 3.34,
+            "body_days": 12.44
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 3.32,
+            "body_days": 12.17
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 3.32,
+            "body_days": 12.17
+          },
+          "body_production_only_base_rate_days": 12.17,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 9.959999999999999,
+            "body": 36.51
+          }
+        },
+        {
+          "realm": 3,
+          "scenario": "ordinary",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 6.23,
+            "body_days": 8.41
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 6.43,
+            "body_days": 8
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 6.65,
+            "body_days": 33.49
+          },
+          "body_production_only_base_rate_days": 8.4,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 18.03,
+            "body": 24
+          }
+        },
+        {
+          "realm": 3,
+          "scenario": "optimized",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 4.78,
+            "body_days": 3.81
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 4.94,
+            "body_days": 3.7
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 5.17,
+            "body_days": 18.09
+          },
+          "body_production_only_base_rate_days": 3.8,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 13.830000000000002,
+            "body": 11.100000000000001
+          }
+        },
+        {
+          "realm": 3,
+          "scenario": "invested",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 3.41,
+            "body_days": 2.48
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 3.44,
+            "body_days": 2.4
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 3.65,
+            "body_days": 11.65
+          },
+          "body_production_only_base_rate_days": 2.46,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 9.81,
+            "body": 7.199999999999999
+          }
+        },
+        {
+          "realm": 4,
+          "scenario": "ordinary",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 7.35,
+            "body_days": 9.55
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 7.64,
+            "body_days": 9
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 7.98,
+            "body_days": 37.12
+          },
+          "body_production_only_base_rate_days": 9.45,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 21.06,
+            "body": 27
+          }
+        },
+        {
+          "realm": 4,
+          "scenario": "optimized",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 5.6,
+            "body_days": 4.35
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 5.84,
+            "body_days": 4.2
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 6.19,
+            "body_days": 20.89
+          },
+          "body_production_only_base_rate_days": 4.31,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 16.080000000000002,
+            "body": 12.600000000000001
+          }
+        },
+        {
+          "realm": 4,
+          "scenario": "invested",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 4.02,
+            "body_days": 2.83
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 4.06,
+            "body_days": 2.73
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 4.4,
+            "body_days": 13.42
+          },
+          "body_production_only_base_rate_days": 2.79,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 11.459999999999999,
+            "body": 8.19
+          }
+        },
+        {
+          "realm": 5,
+          "scenario": "ordinary",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 8.5,
+            "body_days": 10.75
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 8.92,
+            "body_days": 10
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 9.42,
+            "body_days": 40.08
+          },
+          "body_production_only_base_rate_days": 10.49,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 24.089999999999996,
+            "body": 30
+          }
+        },
+        {
+          "realm": 5,
+          "scenario": "optimized",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 6.44,
+            "body_days": 4.92
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 6.79,
+            "body_days": 4.72
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 7.31,
+            "body_days": 23.59
+          },
+          "body_production_only_base_rate_days": 4.84,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 18.299999999999997,
+            "body": 14.16
+          }
+        },
+        {
+          "realm": 5,
+          "scenario": "invested",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 4.66,
+            "body_days": 3.2
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 4.72,
+            "body_days": 3.06
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 5.22,
+            "body_days": 15.11
+          },
+          "body_production_only_base_rate_days": 3.13,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 13.14,
+            "body": 9.18
+          }
+        },
+        {
+          "realm": 6,
+          "scenario": "ordinary",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 8.69,
+            "body_days": 11.04
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 9.3,
+            "body_days": 10
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 10.06,
+            "body_days": 36.21
+          },
+          "body_production_only_base_rate_days": 10.47,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 24.089999999999996,
+            "body": 30
+          }
+        },
+        {
+          "realm": 6,
+          "scenario": "optimized",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 6.53,
+            "body_days": 5.12
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 7.02,
+            "body_days": 4.83
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 7.79,
+            "body_days": 23.08
+          },
+          "body_production_only_base_rate_days": 4.96,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 18.18,
+            "body": 14.49
+          }
+        },
+        {
+          "realm": 6,
+          "scenario": "invested",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 4.8,
+            "body_days": 3.33
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 4.88,
+            "body_days": 3.13
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 5.63,
+            "body_days": 14.7
+          },
+          "body_production_only_base_rate_days": 3.2,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 13.200000000000001,
+            "body": 9.39
+          }
+        },
+        {
+          "realm": 7,
+          "scenario": "ordinary",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 9.88,
+            "body_days": 13.52
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 10.67,
+            "body_days": 12
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 11.67,
+            "body_days": 39.12
+          },
+          "body_production_only_base_rate_days": 12.54,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 27.150000000000002,
+            "body": 36
+          }
+        },
+        {
+          "realm": 7,
+          "scenario": "optimized",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 7.39,
+            "body_days": 6.34
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 8.02,
+            "body_days": 5.9
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 9.03,
+            "body_days": 25.72
+          },
+          "body_production_only_base_rate_days": 6.05,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 20.4,
+            "body": 17.700000000000003
+          }
+        },
+        {
+          "realm": 7,
+          "scenario": "invested",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 5.46,
+            "body_days": 4.12
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 5.58,
+            "body_days": 3.82
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 6.57,
+            "body_days": 16.34
+          },
+          "body_production_only_base_rate_days": 3.9,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 14.879999999999999,
+            "body": 11.459999999999999
+          }
+        },
+        {
+          "realm": 8,
+          "scenario": "ordinary",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 10.05,
+            "body_days": 13.81
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 11.01,
+            "body_days": 12
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 12.27,
+            "body_days": 36.75
+          },
+          "body_production_only_base_rate_days": 12.53,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 27.18,
+            "body": 36
+          }
+        },
+        {
+          "realm": 8,
+          "scenario": "optimized",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 7.46,
+            "body_days": 6.55
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 8.22,
+            "body_days": 6.01
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 9.49,
+            "body_days": 25.33
+          },
+          "body_production_only_base_rate_days": 6.16,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 20.31,
+            "body": 18.03
+          }
+        },
+        {
+          "realm": 8,
+          "scenario": "invested",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 5.58,
+            "body_days": 4.25
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 5.72,
+            "body_days": 3.89
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 6.97,
+            "body_days": 16.04
+          },
+          "body_production_only_base_rate_days": 3.97,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 14.940000000000001,
+            "body": 11.67
+          }
+        },
+        {
+          "realm": 9,
+          "scenario": "ordinary",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 11.26,
+            "body_days": 15.05
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 12.42,
+            "body_days": 13
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 13.99,
+            "body_days": 39.71
+          },
+          "body_production_only_base_rate_days": 13.57,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 30.240000000000002,
+            "body": 39
+          }
+        },
+        {
+          "realm": 9,
+          "scenario": "optimized",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 8.33,
+            "body_days": 7.16
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 9.25,
+            "body_days": 6.55
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 10.81,
+            "body_days": 27.95
+          },
+          "body_production_only_base_rate_days": 6.71,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 22.53,
+            "body": 19.65
+          }
+        },
+        {
+          "realm": 9,
+          "scenario": "invested",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 6.26,
+            "body_days": 4.65
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 6.43,
+            "body_days": 4.24
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 7.98,
+            "body_days": 17.66
+          },
+          "body_production_only_base_rate_days": 4.32,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 16.62,
+            "body": 12.72
+          }
+        },
+        {
+          "realm": 10,
+          "scenario": "ordinary",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 11.43,
+            "body_days": 15.27
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 12.74,
+            "body_days": 13
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 14.56,
+            "body_days": 38.16
+          },
+          "body_production_only_base_rate_days": 13.56,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 30.36,
+            "body": 39
+          }
+        },
+        {
+          "realm": 10,
+          "scenario": "optimized",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 8.4,
+            "body_days": 7.33
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 9.43,
+            "body_days": 6.63
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 11.23,
+            "body_days": 27.67
+          },
+          "body_production_only_base_rate_days": 6.8,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 22.5,
+            "body": 19.89
+          }
+        },
+        {
+          "realm": 10,
+          "scenario": "invested",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 6.37,
+            "body_days": 4.75
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 6.56,
+            "body_days": 4.29
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 8.36,
+            "body_days": 17.44
+          },
+          "body_production_only_base_rate_days": 4.38,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 16.68,
+            "body": 12.870000000000001
+          }
+        },
+        {
+          "realm": 11,
+          "scenario": "ordinary",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 13.6,
+            "body_days": 17.55
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 15.2,
+            "body_days": 15
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 17.42,
+            "body_days": 45.43
+          },
+          "body_production_only_base_rate_days": 15.66,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 36.06,
+            "body": 45
+          }
+        },
+        {
+          "realm": 11,
+          "scenario": "optimized",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 10.03,
+            "body_days": 8.4
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 11.29,
+            "body_days": 7.63
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 13.49,
+            "body_days": 33.13
+          },
+          "body_production_only_base_rate_days": 7.82,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 26.82,
+            "body": 22.89
+          }
+        },
+        {
+          "realm": 11,
+          "scenario": "invested",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 7.63,
+            "body_days": 5.45
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 7.86,
+            "body_days": 4.93
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 10.08,
+            "body_days": 20.88
+          },
+          "body_production_only_base_rate_days": 5.04,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 19.950000000000003,
+            "body": 14.79
+          }
+        },
+        {
+          "realm": 12,
+          "scenario": "ordinary",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 13.72,
+            "body_days": 17.74
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 15.46,
+            "body_days": 15
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 17.93,
+            "body_days": 44.15
+          },
+          "body_production_only_base_rate_days": 15.65,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 36.089999999999996,
+            "body": 45
+          }
+        },
+        {
+          "realm": 12,
+          "scenario": "optimized",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 10.07,
+            "body_days": 8.54
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 11.43,
+            "body_days": 7.7
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 13.87,
+            "body_days": 32.89
+          },
+          "body_production_only_base_rate_days": 7.89,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 26.759999999999998,
+            "body": 23.1
+          }
+        },
+        {
+          "realm": 12,
+          "scenario": "invested",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 7.71,
+            "body_days": 5.54
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 7.96,
+            "body_days": 4.97
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 10.44,
+            "body_days": 20.68
+          },
+          "body_production_only_base_rate_days": 5.08,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 19.98,
+            "body": 14.91
+          }
+        },
+        {
+          "realm": 13,
+          "scenario": "ordinary",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 14.95,
+            "body_days": 20.4
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 16.92,
+            "body_days": 17
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 19.75,
+            "body_days": 47.12
+          },
+          "body_production_only_base_rate_days": 17.71,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 39.12,
+            "body": 51
+          }
+        },
+        {
+          "realm": 13,
+          "scenario": "optimized",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 10.94,
+            "body_days": 9.91
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 12.48,
+            "body_days": 8.84
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 15.26,
+            "body_days": 35.48
+          },
+          "body_production_only_base_rate_days": 9.06,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 28.950000000000003,
+            "body": 26.52
+          }
+        },
+        {
+          "realm": 13,
+          "scenario": "invested",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 8.4,
+            "body_days": 6.42
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 8.69,
+            "body_days": 5.71
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 11.53,
+            "body_days": 22.3
+          },
+          "body_production_only_base_rate_days": 5.82,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 21.66,
+            "body": 17.13
+          }
+        },
+        {
+          "realm": 14,
+          "scenario": "ordinary",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 15.04,
+            "body_days": 20.55
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 17.13,
+            "body_days": 17
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 20.16,
+            "body_days": 46.26
+          },
+          "body_production_only_base_rate_days": 17.7,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 39.18,
+            "body": 51
+          }
+        },
+        {
+          "realm": 14,
+          "scenario": "optimized",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 10.98,
+            "body_days": 10.03
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 12.6,
+            "body_days": 8.89
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 15.57,
+            "body_days": 35.31
+          },
+          "body_production_only_base_rate_days": 9.11,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 28.92,
+            "body": 26.67
+          }
+        },
+        {
+          "realm": 14,
+          "scenario": "invested",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 8.47,
+            "body_days": 6.5
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 8.77,
+            "body_days": 5.74
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 11.81,
+            "body_days": 22.16
+          },
+          "body_production_only_base_rate_days": 5.86,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 21.66,
+            "body": 17.22
+          }
+        },
+        {
+          "realm": 15,
+          "scenario": "ordinary",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 16.27,
+            "body_days": 21.78
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 18.59,
+            "body_days": 18
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 21.98,
+            "body_days": 49.31
+          },
+          "body_production_only_base_rate_days": 18.74,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 42.24,
+            "body": 54
+          }
+        },
+        {
+          "realm": 15,
+          "scenario": "optimized",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 11.86,
+            "body_days": 10.63
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 13.65,
+            "body_days": 9.42
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 16.97,
+            "body_days": 37.92
+          },
+          "body_production_only_base_rate_days": 9.66,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 31.14,
+            "body": 28.259999999999998
+          }
+        },
+        {
+          "realm": 15,
+          "scenario": "invested",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 9.16,
+            "body_days": 6.89
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 9.5,
+            "body_days": 6.08
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 12.91,
+            "body_days": 23.78
+          },
+          "body_production_only_base_rate_days": 6.21,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 23.37,
+            "body": 18.240000000000002
+          }
+        },
+        {
+          "realm": 16,
+          "scenario": "ordinary",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 16.35,
+            "body_days": 21.89
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 18.76,
+            "body_days": 18
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 22.31,
+            "body_days": 48.72
+          },
+          "body_production_only_base_rate_days": 18.74,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 42.3,
+            "body": 54
+          }
+        },
+        {
+          "realm": 16,
+          "scenario": "optimized",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 11.89,
+            "body_days": 10.72
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 13.74,
+            "body_days": 9.47
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 17.22,
+            "body_days": 37.79
+          },
+          "body_production_only_base_rate_days": 9.7,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 31.11,
+            "body": 28.410000000000004
+          }
+        },
+        {
+          "realm": 16,
+          "scenario": "invested",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 9.22,
+            "body_days": 6.94
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 9.56,
+            "body_days": 6.11
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 13.14,
+            "body_days": 23.68
+          },
+          "body_production_only_base_rate_days": 6.23,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 23.4,
+            "body": 18.330000000000002
+          }
+        },
+        {
+          "realm": 17,
+          "scenario": "ordinary",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 17.59,
+            "body_days": 23.09
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 20.22,
+            "body_days": 19
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 24.13,
+            "body_days": 51.85
+          },
+          "body_production_only_base_rate_days": 19.78,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 45.36,
+            "body": 57
+          }
+        },
+        {
+          "realm": 17,
+          "scenario": "optimized",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 12.77,
+            "body_days": 11.31
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 14.79,
+            "body_days": 9.99
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 18.61,
+            "body_days": 40.41
+          },
+          "body_production_only_base_rate_days": 10.24,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 33.36,
+            "body": 29.97
+          }
+        },
+        {
+          "realm": 17,
+          "scenario": "invested",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 9.91,
+            "body_days": 7.33
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 10.29,
+            "body_days": 6.44
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 14.23,
+            "body_days": 25.32
+          },
+          "body_production_only_base_rate_days": 6.58,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 25.11,
+            "body": 19.32
+          }
+        },
+        {
+          "realm": 18,
+          "scenario": "ordinary",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 17.66,
+            "body_days": 23.17
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 20.36,
+            "body_days": 19
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 24.39,
+            "body_days": 51.44
+          },
+          "body_production_only_base_rate_days": 19.78,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 45.45,
+            "body": 57
+          }
+        },
+        {
+          "realm": 18,
+          "scenario": "optimized",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 12.8,
+            "body_days": 11.37
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 14.86,
+            "body_days": 10.02
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 18.8,
+            "body_days": 40.32
+          },
+          "body_production_only_base_rate_days": 10.27,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 33.36,
+            "body": 30.06
+          }
+        },
+        {
+          "realm": 18,
+          "scenario": "invested",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 9.95,
+            "body_days": 7.36
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 10.34,
+            "body_days": 6.46
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 14.41,
+            "body_days": 25.25
+          },
+          "body_production_only_base_rate_days": 6.6,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 25.14,
+            "body": 19.38
+          }
+        },
+        {
+          "realm": 19,
+          "scenario": "ordinary",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 18.9,
+            "body_days": 24.37
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 21.82,
+            "body_days": 20
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 26.21,
+            "body_days": 54.62
+          },
+          "body_production_only_base_rate_days": 20.82,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 48.57000000000001,
+            "body": 60
+          }
+        },
+        {
+          "realm": 19,
+          "scenario": "optimized",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 13.68,
+            "body_days": 11.95
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 15.91,
+            "body_days": 10.54
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 20.18,
+            "body_days": 42.96
+          },
+          "body_production_only_base_rate_days": 10.8,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 35.61,
+            "body": 31.619999999999997
+          }
+        },
+        {
+          "realm": 19,
+          "scenario": "invested",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 10.65,
+            "body_days": 7.74
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 11.07,
+            "body_days": 6.8
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 15.49,
+            "body_days": 26.89
+          },
+          "body_production_only_base_rate_days": 6.94,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 26.849999999999998,
+            "body": 20.4
+          }
+        },
+        {
+          "realm": 20,
+          "scenario": "ordinary",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 19.09,
+            "body_days": 24.42
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 22.07,
+            "body_days": 20
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 26.58,
+            "body_days": 54.34
+          },
+          "body_production_only_base_rate_days": 20.82,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 48.96,
+            "body": 60
+          }
+        },
+        {
+          "realm": 20,
+          "scenario": "optimized",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 13.76,
+            "body_days": 11.99
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 16.03,
+            "body_days": 10.56
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 20.4,
+            "body_days": 42.89
+          },
+          "body_production_only_base_rate_days": 10.82,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 35.76,
+            "body": 31.68
+          }
+        },
+        {
+          "realm": 20,
+          "scenario": "invested",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 10.72,
+            "body_days": 7.77
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 11.14,
+            "body_days": 6.81
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 15.68,
+            "body_days": 26.84
+          },
+          "body_production_only_base_rate_days": 6.95,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 26.97,
+            "body": 20.43
+          }
+        },
+        {
+          "realm": 21,
+          "scenario": "ordinary",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 21.13,
+            "body_days": 28.25
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 24.46,
+            "body_days": 23
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 29.49,
+            "body_days": 61
+          },
+          "body_production_only_base_rate_days": 23.93,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 54.17999999999999,
+            "body": 69
+          }
+        },
+        {
+          "realm": 21,
+          "scenario": "optimized",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 15.32,
+            "body_days": 13.91
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 17.86,
+            "body_days": 12.2
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 22.77,
+            "body_days": 48.23
+          },
+          "body_production_only_base_rate_days": 12.5,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 39.81,
+            "body": 36.599999999999994
+          }
+        },
+        {
+          "realm": 21,
+          "scenario": "invested",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 11.96,
+            "body_days": 9.01
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 12.44,
+            "body_days": 7.87
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 17.54,
+            "body_days": 30.17
+          },
+          "body_production_only_base_rate_days": 8.03,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 30.089999999999996,
+            "body": 23.61
+          }
+        },
+        {
+          "realm": 22,
+          "scenario": "ordinary",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 21.18,
+            "body_days": 28.29
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 24.54,
+            "body_days": 23
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 29.65,
+            "body_days": 60.79
+          },
+          "body_production_only_base_rate_days": 23.93,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 54.239999999999995,
+            "body": 69
+          }
+        },
+        {
+          "realm": 22,
+          "scenario": "optimized",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 15.34,
+            "body_days": 13.95
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 17.91,
+            "body_days": 12.22
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 22.88,
+            "body_days": 48.18
+          },
+          "body_production_only_base_rate_days": 12.52,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 39.839999999999996,
+            "body": 36.660000000000004
+          }
+        },
+        {
+          "realm": 22,
+          "scenario": "invested",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 11.98,
+            "body_days": 9.04
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 12.47,
+            "body_days": 7.88
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 17.64,
+            "body_days": 30.14
+          },
+          "body_production_only_base_rate_days": 8.04,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 30.089999999999996,
+            "body": 23.64
+          }
+        },
+        {
+          "realm": 23,
+          "scenario": "ordinary",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 22.4,
+            "body_days": 29.47
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 25.98,
+            "body_days": 24
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 31.42,
+            "body_days": 64.02
+          },
+          "body_production_only_base_rate_days": 24.98,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 57.300000000000004,
+            "body": 72
+          }
+        },
+        {
+          "realm": 23,
+          "scenario": "optimized",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 16.21,
+            "body_days": 14.52
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 18.94,
+            "body_days": 12.73
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 24.24,
+            "body_days": 50.82
+          },
+          "body_production_only_base_rate_days": 13.05,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 42.06,
+            "body": 38.19
+          }
+        },
+        {
+          "realm": 23,
+          "scenario": "invested",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 12.67,
+            "body_days": 9.4
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 13.19,
+            "body_days": 8.21
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 18.7,
+            "body_days": 31.79
+          },
+          "body_production_only_base_rate_days": 8.38,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 31.799999999999997,
+            "body": 24.630000000000003
+          }
+        },
+        {
+          "realm": 24,
+          "scenario": "ordinary",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 22.44,
+            "body_days": 29.5
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 26.05,
+            "body_days": 24
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 31.55,
+            "body_days": 63.87
+          },
+          "body_production_only_base_rate_days": 24.97,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 57.39,
+            "body": 72
+          }
+        },
+        {
+          "realm": 24,
+          "scenario": "optimized",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 16.24,
+            "body_days": 14.54
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 18.98,
+            "body_days": 12.74
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 24.33,
+            "body_days": 50.79
+          },
+          "body_production_only_base_rate_days": 13.06,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 42.089999999999996,
+            "body": 38.22
+          }
+        },
+        {
+          "realm": 24,
+          "scenario": "invested",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 12.69,
+            "body_days": 9.42
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 13.21,
+            "body_days": 8.22
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 18.78,
+            "body_days": 31.76
+          },
+          "body_production_only_base_rate_days": 8.38,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 31.83,
+            "body": 24.660000000000004
+          }
+        },
+        {
+          "realm": 25,
+          "scenario": "ordinary",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 23.67,
+            "body_days": 30.68
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 27.49,
+            "body_days": 25
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 33.32,
+            "body_days": 67.14
+          },
+          "body_production_only_base_rate_days": 26.02,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 60.510000000000005,
+            "body": 75
+          }
+        },
+        {
+          "realm": 25,
+          "scenario": "optimized",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 17.11,
+            "body_days": 15.1
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 20.02,
+            "body_days": 13.25
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 25.68,
+            "body_days": 53.44
+          },
+          "body_production_only_base_rate_days": 13.58,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 44.339999999999996,
+            "body": 39.75
+          }
+        },
+        {
+          "realm": 25,
+          "scenario": "invested",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 13.38,
+            "body_days": 9.78
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 13.93,
+            "body_days": 8.55
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 19.83,
+            "body_days": 33.42
+          },
+          "body_production_only_base_rate_days": 8.72,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 33.51,
+            "body": 25.650000000000002
+          }
+        },
+        {
+          "realm": 26,
+          "scenario": "ordinary",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 23.72,
+            "body_days": 30.7
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 27.57,
+            "body_days": 25
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 33.44,
+            "body_days": 67.04
+          },
+          "body_production_only_base_rate_days": 26.02,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 60.599999999999994,
+            "body": 75
+          }
+        },
+        {
+          "realm": 26,
+          "scenario": "optimized",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 17.13,
+            "body_days": 15.12
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 20.05,
+            "body_days": 13.26
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 25.75,
+            "body_days": 53.42
+          },
+          "body_production_only_base_rate_days": 13.59,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 44.37,
+            "body": 39.78
+          }
+        },
+        {
+          "realm": 26,
+          "scenario": "invested",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 13.4,
+            "body_days": 9.79
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 13.96,
+            "body_days": 8.55
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 19.89,
+            "body_days": 33.4
+          },
+          "body_production_only_base_rate_days": 8.73,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 33.57,
+            "body": 25.650000000000002
+          }
+        },
+        {
+          "realm": 27,
+          "scenario": "ordinary",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 24.97,
+            "body_days": 33.38
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 29.02,
+            "body_days": 27
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 35.22,
+            "body_days": 70.32
+          },
+          "body_production_only_base_rate_days": 28.08,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 63.75,
+            "body": 81
+          }
+        },
+        {
+          "realm": 27,
+          "scenario": "optimized",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 18.02,
+            "body_days": 16.51
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 21.09,
+            "body_days": 14.41
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 27.11,
+            "body_days": 56.07
+          },
+          "body_production_only_base_rate_days": 14.76,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 46.650000000000006,
+            "body": 43.230000000000004
+          }
+        },
+        {
+          "realm": 27,
+          "scenario": "invested",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 14.09,
+            "body_days": 10.69
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 14.68,
+            "body_days": 9.29
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 20.94,
+            "body_days": 35.06
+          },
+          "body_production_only_base_rate_days": 9.48,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 35.28,
+            "body": 27.869999999999997
+          }
+        },
+        {
+          "realm": 28,
+          "scenario": "ordinary",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 25.03,
+            "body_days": 33.4
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 29.11,
+            "body_days": 27
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 35.34,
+            "body_days": 70.25
+          },
+          "body_production_only_base_rate_days": 28.08,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 63.900000000000006,
+            "body": 81
+          }
+        },
+        {
+          "realm": 28,
+          "scenario": "optimized",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 18.04,
+            "body_days": 16.53
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 21.13,
+            "body_days": 14.41
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 27.18,
+            "body_days": 56.06
+          },
+          "body_production_only_base_rate_days": 14.77,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 46.71,
+            "body": 43.230000000000004
+          }
+        },
+        {
+          "realm": 28,
+          "scenario": "invested",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 14.12,
+            "body_days": 10.7
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 14.7,
+            "body_days": 9.29
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 21,
+            "body_days": 35.04
+          },
+          "body_production_only_base_rate_days": 9.48,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 35.31,
+            "body": 27.869999999999997
+          }
+        },
+        {
+          "realm": 29,
+          "scenario": "ordinary",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 26.38,
+            "body_days": 34.56
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 30.68,
+            "body_days": 28
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 37.27,
+            "body_days": 73.55
+          },
+          "body_production_only_base_rate_days": 29.13,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 67.32000000000001,
+            "body": 84
+          }
+        },
+        {
+          "realm": 29,
+          "scenario": "optimized",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 18.97,
+            "body_days": 17.08
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 22.22,
+            "body_days": 14.92
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 28.59,
+            "body_days": 58.72
+          },
+          "body_production_only_base_rate_days": 15.29,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 49.11,
+            "body": 44.76
+          }
+        },
+        {
+          "realm": 29,
+          "scenario": "invested",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 14.84,
+            "body_days": 11.06
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 15.45,
+            "body_days": 9.62
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 22.09,
+            "body_days": 36.7
+          },
+          "body_production_only_base_rate_days": 9.81,
+          "body_r30_expedition_capped_to_r29_days": null,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 37.11,
+            "body": 28.86
+          }
+        },
+        {
+          "realm": 30,
+          "scenario": "ordinary",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 28.21,
+            "body_days": 36.88
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 28.8,
+            "body_days": 30
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 49.72,
+            "body_days": 80.2
+          },
+          "body_production_only_base_rate_days": 31.22,
+          "body_r30_expedition_capped_to_r29_days": 31.85,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 72,
+            "body": 90
+          }
+        },
+        {
+          "realm": 30,
+          "scenario": "optimized",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 20.21,
+            "body_days": 18.18
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 20.84,
+            "body_days": 15.93
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 38.8,
+            "body_days": 64.05
+          },
+          "body_production_only_base_rate_days": 16.32,
+          "body_r30_expedition_capped_to_r29_days": 16.73,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 52.41,
+            "body": 47.79
+          }
+        },
+        {
+          "realm": 30,
+          "scenario": "invested",
+          "half_delivered_growth_pills": {
+            "tuvi_days": 15.26,
+            "body_days": 11.78
+          },
+          "equal_six_member_direct_share_without_essence_allocation": {
+            "tuvi_days": 14.55,
+            "body_days": 10.27
+          },
+          "no_eligible_high_tier_technique_or_body_site": {
+            "tuvi_days": 28.4,
+            "body_days": 40.04
+          },
+          "body_production_only_base_rate_days": 10.48,
+          "body_r30_expedition_capped_to_r29_days": 10.7,
+          "logged_8h_same_activity_proportions_calendar_sensitivity_days": {
+            "tuvi": 38.46,
+            "body": 30.81
+          }
+        }
+      ]
     }
   }
 }
