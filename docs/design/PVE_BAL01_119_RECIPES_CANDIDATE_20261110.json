@@ -4376,7 +4376,8 @@
       "godot/src/simulation/building/medicine_resource_source_v1.gd",
       "godot/src/simulation/resource/resource_registry.gd",
       "godot/src/simulation/combat/pve_per_kill_reward_v1.gd",
-      "godot/src/simulation/combat/hunting_map_v2.gd"
+      "godot/src/simulation/combat/hunting_map_v2.gd",
+      "godot/src/simulation/economy/economy_system.gd"
     ],
     "registered_ingredient_sources": {
       "linh_moc": {
@@ -4428,7 +4429,13 @@
         "producer": "instanced_hunting_map",
         "region": "thanh_truc_lam",
         "rare": true,
-        "limitation": "Not in continuous P0 DROP_TABLES; verify existing instanced access or actual funded market before claiming Q3 reachable."
+        "limitation": "No continuous P0 loot route; instanced hunt and funded NPC routes exist in source. Player access and sustainable financing remain unverified.",
+        "npc_market": {
+          "base_price_lt": 14,
+          "daily_restock_target": 40,
+          "shared_purchase_quota": true,
+          "requires_real_funds_and_available_stock": true
+        }
       }
     },
     "actual_recipe_mode_crosswalk": [
@@ -4475,7 +4482,7 @@
             "min_profession_level": 5,
             "output_quantity_at_profession_zero": 36,
             "base_cycle_ticks": 3,
-            "conditional_source_blocker": "linh_tuy continuous-world source not verified"
+            "conditional_source_blocker": "Linh Tuy requires accessible instanced hunt or funded NPC stock; no continuous P0 drop."
           },
           {
             "quality": 4,
@@ -4548,7 +4555,7 @@
             "min_profession_level": 5,
             "output_quantity_at_profession_zero": 36,
             "base_cycle_ticks": 3,
-            "conditional_source_blocker": "linh_tuy continuous-world source not verified"
+            "conditional_source_blocker": "Linh Tuy requires accessible instanced hunt or funded NPC stock; no continuous P0 drop."
           },
           {
             "quality": 4,
@@ -4621,7 +4628,7 @@
             "min_profession_level": 5,
             "output_quantity_at_profession_zero": 36,
             "base_cycle_ticks": 3,
-            "conditional_source_blocker": "linh_tuy continuous-world source not verified"
+            "conditional_source_blocker": "Linh Tuy requires accessible instanced hunt or funded NPC stock; no continuous P0 drop."
           },
           {
             "quality": 4,
@@ -4693,7 +4700,7 @@
             "min_profession_level": 5,
             "output_quantity_at_profession_zero": 6,
             "base_cycle_ticks": 3,
-            "conditional_source_blocker": "linh_tuy continuous-world source not verified"
+            "conditional_source_blocker": "Linh Tuy requires accessible instanced hunt or funded NPC stock; no continuous P0 drop."
           },
           {
             "quality": 4,
@@ -4762,7 +4769,7 @@
             "min_profession_level": 5,
             "output_quantity_at_profession_zero": 36,
             "base_cycle_ticks": 3,
-            "conditional_source_blocker": "linh_tuy continuous-world source not verified"
+            "conditional_source_blocker": "Linh Tuy requires accessible instanced hunt or funded NPC stock; no continuous P0 drop."
           },
           {
             "quality": 4,
@@ -4834,7 +4841,7 @@
             "min_profession_level": 5,
             "output_quantity_at_profession_zero": 36,
             "base_cycle_ticks": 3,
-            "conditional_source_blocker": "linh_tuy continuous-world source not verified"
+            "conditional_source_blocker": "Linh Tuy requires accessible instanced hunt or funded NPC stock; no continuous P0 drop."
           },
           {
             "quality": 4,
@@ -4904,7 +4911,7 @@
             "min_profession_level": 5,
             "output_quantity_at_profession_zero": 36,
             "base_cycle_ticks": 3,
-            "conditional_source_blocker": "linh_tuy continuous-world source not verified"
+            "conditional_source_blocker": "Linh Tuy requires accessible instanced hunt or funded NPC stock; no continuous P0 drop."
           },
           {
             "quality": 4,
@@ -4973,7 +4980,7 @@
             "min_profession_level": 5,
             "output_quantity_at_profession_zero": 6,
             "base_cycle_ticks": 3,
-            "conditional_source_blocker": "linh_tuy continuous-world source not verified"
+            "conditional_source_blocker": "Linh Tuy requires accessible instanced hunt or funded NPC stock; no continuous P0 drop."
           },
           {
             "quality": 4,
@@ -5003,6 +5010,7 @@
       "seed_lifecycle": "Current crop fee is not a conserved seed item stock; explicit D07/D08 migration required",
       "balance": "Current explicit grade output bonuses are distinct authored existing quantity rule; D06 forbids speed/yield double counting, not all explicit quantity effects. Reconcile D11 capacity/risk before activation",
       "bulk": "Optional SX_V55 common-input scaling must be applied only when policy enabled; never combine normal inputs with bulk yields as guaranteed same mode"
-    }
+    },
+    "supplemental_source_head": "529afd65b447b05267b6769c5f76613db7c2b8c4"
   }
 }
