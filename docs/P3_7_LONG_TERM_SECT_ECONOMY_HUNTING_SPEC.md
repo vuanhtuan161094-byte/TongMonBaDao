@@ -934,3 +934,41 @@ Cross-system reconciliation:
 - Preserve stable identities, one clock, one Warehouse, one Save, existing combat and art gates. No gameplay code, numeric balance, Save migration or new release activation in this design update.
 
 Next D05 — MAP & LOGISTICS; consult P3_7_TIME_SPEED_COOLDOWN_SPEC.md D01, building tree, and M01–M13 canonical PvE design log before proposing spatial rules.
+
+## D09 — ECONOMY SYSTEM — OWNER LOCKED 2026-12-03
+
+TOTAL GAMEPLAY DEPTH DESIGN / G05–G07 / PR72 / ONE GAME / WEB ONLY. Design only.
+
+| ID | Owner decision |
+|---|---|
+| 146C | Một hệ Linh Thạch thống nhất, vật phẩm quý và điểm cống hiến có công dụng riêng. |
+| 147C | Tách tiền cá nhân và ngân khố; trang bị, chiến lợi phẩm vật chất thuộc Tông Môn theo luật hiện hành. |
+| 148C | Thuế suất theo nhóm hoạt động, bộ phận và chính sách chung; cho phép ngoại lệ. |
+| 149C | Chỉ đánh thuế khoản thu nhập thuộc diện chịu thuế, không đánh trùng khi chuyển tiền nội bộ. |
+| 150C | Kết hợp tiền công theo nhiệm vụ hoặc thời gian làm việc thực tế với bổng lộc và thưởng thành tích. |
+| 151C | Ghi nhận nợ lương hợp lệ, cảnh báo, điều chỉnh công việc và thanh toán khi có ngân sách. |
+| 152C | Theo thân phận, chức vụ, công việc và chính sách Tông Môn. |
+| 153C | Đệ tử tự sử dụng tiền cho đan dược, dịch vụ và nhu cầu hợp lệ theo ngân sách, mục tiêu và chính sách. |
+| 154C | Trang bị thuộc Tông Môn, cấp phát và điều chuyển không thu tiền sở hữu từ đệ tử. |
+| 155C | Tông chủ quy định giá, trợ cấp, chiết khấu hoặc miễn phí theo dịch vụ và đối tượng. |
+| 156C | Có giá tham chiếu, biến động giới hạn theo cung cầu, vùng và sự kiện. |
+| 157C | Có ngân sách, nhu cầu, tồn kho và chu kỳ giao dịch thực tế. |
+| 158C | Tự động giao dịch theo tồn kho mục tiêu, giá giới hạn, danh sách bảo vệ và ngân sách. |
+| 159C | Có thương nhân, đơn hàng và tuyến giao dịch với thời gian, chi phí vận chuyển thực tế. |
+| 160C | Dành cho bảo vật, vật phẩm hiếm và nội dung phù hợp; có điều kiện giao dịch và thanh toán. |
+| 161C | Ưu tiên hàng thiết yếu, đặt mua trong ngân sách hoặc điều chỉnh sản xuất; bảo toàn nguồn dự trữ. |
+| 162C | Giữ Linh Mạch Khởi Nguyên và các công việc có nguồn thu thực, miễn vốn khởi động; giới hạn thu nhập rõ ràng. |
+| 163C | Chỉ mở tín dụng ở giai đoạn phù hợp, có nguồn vốn đối ứng, nghĩa vụ trả và giới hạn rủi ro. |
+| 164C | Dùng cho quyền tiếp cận, thăng cấp thân phận, đổi thưởng hoặc dịch vụ được cấp phép; không trở thành nguồn tiền vô hạn. |
+| 165C | Có tổng quan thu chi, dự báo thiếu hụt, dòng tiền, công nợ và phân tích theo bộ phận; xem chi tiết khi cần. |
+
+Cross-system reconciliation:
+- Preserve EconomySystem and one Linh Thach denomination, one canonical Warehouse, one Save. Separate Sect treasury, personal balances, physical stock, earmarked budgets, Contribution and liabilities. Internal transfers (wages, taxes, service payments, subsidies) conserve aggregate currency; external source/sink requires an actual authorized event and exactly-once receipt. No negative available balance, phantom revenue, repeated payment or conversion of Contribution into unlimited currency.
+- Preserve owner tax range 0–100%. D09 defines grouped policies and exceptions but does not approve default rates or precedence/rounding, taxable-income eligibility, or public activation of QA-only LT2/W2/T2. Pin applicable tax rule to eligible earned income and avoid duplicate taxation of transfers; arrears and delayed settlement retain receipt/provenance. Existing W2 floor shortfall must not be added again as separate wage for the same entitlement. Exact compensation schedule, salary overlaps, tax bases and policy precedence remain open.
+- D02 autonomous purchases remain within budget/permission, actual stock and service capacity; D03 owner-only permanent foundation allocation and explicit Tu Vi breakthrough remain nondelegable. All equipment stays Sect-owned; no personal purchase/title transfer or allocation fee. M09 physical loot remains Sect property in temporary cargo until valid delivery. Preserve protected materials and reserve locks; no unauthorized trade of candidate/zero-price archive items.
+- D05–D08 physical logistics, order reserves, stage consumption, actual receipt and time-based production apply to purchases and sales. NPC offers must have real counterparty budget/stock/demand and limits; no fake sales or guaranteed buyers. Bounded reference-price changes, auction eligibility/fees, contract delivery and cancellation rules require content-specific design. Existing permitted market prices/caps are unchanged until balanced and approved.
+- Preserve existing ECO-01 Linh Mach Khoi Nguyen source-backed rescue route (historical 60 scheduler ticks, 1000 LT gross, one paying completion per Sect/1440 ticks, wage paid from proceeds), not a login gift, per-worker multiplier, or full long-term financing guarantee. D01 arrival and actual work apply to future integration; no duplicate offline claim. Additional zero-capital work must be independently sourced and bounded, not unfunded money. GP-ECO-R12 previous QA is historical, not current HEAD acceptance; public LT2/W2/T2 and unauthored content remain gated.
+- Credit requires actual funded lender, distinct debt liability, limits, eligibility, maturity and repayment/default policy; not an unconditional currency faucet. No credit activation approved. Cống hiến rewards require real authorized events and available goods/service capacity; no points merely for travel/waiting or repeat claim.
+- Exact wages/prices, market demand curves, cashflow stress, taxable categories, lending limits, contribution exchange terms and 30-realm economy balance remain OPEN. Reports must distinguish partial from full ledger and forecasts from posted receipts. No gameplay, Save, balance or asset changes authorized.
+
+Next D10 CULTIVATION TECHNIQUES & INHERITANCE. Preserve existing TECHNIQUE_V2_SPEC.md, Combat V2, school/branch/skill IDs, archive and personal mastery authorities; no duplicate system.
