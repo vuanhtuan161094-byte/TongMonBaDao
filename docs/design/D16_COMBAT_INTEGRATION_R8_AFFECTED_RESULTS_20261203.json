@@ -1,0 +1,3127 @@
+{
+  "status": "R8_AFFECTED_FOCUS_REFERENCE_NOT_TOTAL_COMBAT_PASS",
+  "baseline": "fc3fafd",
+  "affected": 287,
+  "applied": 287,
+  "unapplied": [],
+  "numeric_errors": 0,
+  "reflection_events": [
+    {
+      "now": 0,
+      "kind": "reflection_nonproc",
+      "actor": "a",
+      "skill": "tmb.skill.sword.basic.human",
+      "target": "b",
+      "value": 9.813333333333334
+    },
+    {
+      "now": 2.75,
+      "kind": "reflection_nonproc",
+      "actor": "a",
+      "skill": "tmb.skill.sword.basic.human",
+      "target": "b",
+      "value": 9.813333333333334
+    }
+  ],
+  "notes": "Status formula base 100% + hit - resistance, clamped 5–100%; hard control same/higher tier, 2s post-control refractory, candidate not locked. Protected cleanse filters by source tier. Boss normal hard control still blocked. Reflection HP settlement nonrecursive, no crit/proc. Summon move at attack interval only, source speed ratio; no topology. No full effect/gear coverage or runtime.",
+  "model_commit": "719d0731c42e35a63fc8cc8f87b48febef530173",
+  "focus": [
+    {
+      "id": "tmb.skill.fist.huyet_quyen.active_02.human",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.fist.huyet_quyen.active_03.human",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.fist.huyet_quyen.active_04.human",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.doc_cham.active_02.human",
+      "slot": "active",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.doc_cham.active_03.human",
+      "slot": "active",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.doc_cham.active_04.human",
+      "slot": "active",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.doc_cham.ultimate.human",
+      "slot": "ultimate",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.co_doc.active_01.human",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.co_doc.active_02.human",
+      "slot": "active",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.co_doc.active_03.human",
+      "slot": "active",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.co_doc.active_04.human",
+      "slot": "active",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.co_doc.ultimate.human",
+      "slot": "ultimate",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.duoc_doc.active_03.human",
+      "slot": "active",
+      "effect": "cleanse",
+      "applied": true,
+      "observed": [
+        "cleanse"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.duoc_doc.active_04.human",
+      "slot": "active",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.bow.liep_anh.active_01.immortal.a",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.bow.liep_anh.active_03.immortal.b",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.bow.linh_tien.active_01.immortal.b",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.bow.linh_tien.active_02.immortal.a",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.bow.thien_vu.active_01.immortal.b",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.fist.ba_quyen.active_01.immortal.b",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.fist.huyet_quyen.active_01.immortal.a",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.fist.huyet_quyen.active_01.immortal.b",
+      "slot": "active",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.doc_cham.active_02.immortal.a",
+      "slot": "active",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.doc_cham.active_02.immortal.b",
+      "slot": "active",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.doc_cham.active_03.immortal.a",
+      "slot": "active",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.doc_cham.active_04.immortal.a",
+      "slot": "active",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.doc_cham.ultimate.immortal.a",
+      "slot": "ultimate",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.co_doc.active_01.immortal.a",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.co_doc.active_01.immortal.b",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.co_doc.active_02.immortal.a",
+      "slot": "active",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.co_doc.active_02.immortal.b",
+      "slot": "active",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.co_doc.active_03.immortal.a",
+      "slot": "active",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.co_doc.active_03.immortal.b",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.co_doc.active_04.immortal.a",
+      "slot": "active",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.co_doc.ultimate.immortal.a",
+      "slot": "ultimate",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.duoc_doc.active_01.immortal.b",
+      "slot": "active",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.duoc_doc.active_03.immortal.a",
+      "slot": "active",
+      "effect": "cleanse",
+      "applied": true,
+      "observed": [
+        "cleanse"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.duoc_doc.active_03.immortal.b",
+      "slot": "active",
+      "effect": "cleanse",
+      "applied": true,
+      "observed": [
+        "cleanse"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.duoc_doc.active_04.immortal.a",
+      "slot": "active",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.duoc_doc.active_04.immortal.b",
+      "slot": "active",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.bow.liep_anh.active_01.divine.a",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.bow.liep_anh.active_03.divine.b",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.bow.linh_tien.active_01.divine.b",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.bow.linh_tien.active_02.divine.a",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.bow.thien_vu.active_01.divine.b",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.fist.ba_quyen.active_01.divine.b",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.fist.huyet_quyen.active_01.divine.a",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.fist.huyet_quyen.active_01.divine.b",
+      "slot": "active",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.doc_cham.active_02.divine.a",
+      "slot": "active",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.doc_cham.active_02.divine.b",
+      "slot": "active",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.doc_cham.active_03.divine.a",
+      "slot": "active",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.doc_cham.active_04.divine.a",
+      "slot": "active",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.doc_cham.ultimate.divine.a",
+      "slot": "ultimate",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.co_doc.active_01.divine.a",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.co_doc.active_01.divine.b",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.co_doc.active_02.divine.a",
+      "slot": "active",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.co_doc.active_02.divine.b",
+      "slot": "active",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.co_doc.active_03.divine.a",
+      "slot": "active",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.co_doc.active_03.divine.b",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.co_doc.active_04.divine.a",
+      "slot": "active",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.co_doc.ultimate.divine.a",
+      "slot": "ultimate",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.duoc_doc.active_01.divine.b",
+      "slot": "active",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.duoc_doc.active_03.divine.a",
+      "slot": "active",
+      "effect": "cleanse",
+      "applied": true,
+      "observed": [
+        "cleanse"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.duoc_doc.active_03.divine.b",
+      "slot": "active",
+      "effect": "cleanse",
+      "applied": true,
+      "observed": [
+        "cleanse"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.duoc_doc.active_04.divine.a",
+      "slot": "active",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.duoc_doc.active_04.divine.b",
+      "slot": "active",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.fist.kim_cang.passive_05.rare_passive.b",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.doc_cham.ultimate.rare.a",
+      "slot": "ultimate",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.poison.co_doc.ultimate.rare.a",
+      "slot": "ultimate",
+      "effect": "poison",
+      "applied": true,
+      "observed": [
+        "direct",
+        "dot_apply",
+        "dot"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.sword.ho_kiem.passive_04.human",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.sword.ho_kiem.passive_04.immortal.a",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.sword.ho_kiem.passive_04.immortal.b",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.sword.ho_kiem.passive_04.divine.a",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.sword.ho_kiem.passive_04.divine.b",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.sword.ho_kiem.passive_05.human",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.sword.ho_kiem.passive_05.immortal.a",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.sword.ho_kiem.passive_05.immortal.b",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.sword.ho_kiem.passive_05.divine.a",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.sword.ho_kiem.passive_05.divine.b",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.sword.ho_kiem.passive_05.rare_passive.a",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.sword.ho_kiem.passive_05.rare_passive.b",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.blade.tram_phach_dao.active_03.human",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.blade.tram_phach_dao.active_03.immortal.a",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.blade.tram_phach_dao.active_03.immortal.b",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.blade.tram_phach_dao.active_03.divine.a",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.blade.tram_phach_dao.active_03.divine.b",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.blade.tram_phach_dao.ultimate.human",
+      "slot": "ultimate",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.blade.tram_phach_dao.ultimate.immortal.a",
+      "slot": "ultimate",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.blade.tram_phach_dao.ultimate.immortal.b",
+      "slot": "ultimate",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.blade.tram_phach_dao.ultimate.divine.a",
+      "slot": "ultimate",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.blade.tram_phach_dao.ultimate.divine.b",
+      "slot": "ultimate",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.blade.tran_dao.passive_04.human",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.blade.tran_dao.passive_04.immortal.a",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.blade.tran_dao.passive_04.immortal.b",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.blade.tran_dao.passive_04.divine.a",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.blade.tran_dao.passive_04.divine.b",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.blade.tran_dao.passive_05.immortal.b",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.blade.tran_dao.passive_05.divine.b",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.blade.tran_dao.passive_05.rare_passive.a",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.blade.tran_dao.passive_05.rare_passive.b",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_02.human",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_02.immortal.a",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_02.immortal.b",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_02.divine.a",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_02.divine.b",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_03.human",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_03.immortal.a",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_03.immortal.b",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_03.divine.a",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_03.divine.b",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_04.human",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_04.immortal.a",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_04.immortal.b",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_04.divine.a",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_04.divine.b",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.ultimate.human",
+      "slot": "ultimate",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.ultimate.immortal.a",
+      "slot": "ultimate",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.ultimate.immortal.b",
+      "slot": "ultimate",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.ultimate.divine.a",
+      "slot": "ultimate",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.ultimate.divine.b",
+      "slot": "ultimate",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.ultimate.rare.a",
+      "slot": "ultimate",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.ultimate.rare.b",
+      "slot": "ultimate",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.palm.hoi_phong_chuong.active_03.human",
+      "slot": "active",
+      "effect": "cleanse",
+      "applied": true,
+      "observed": [
+        "cleanse"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.palm.hoi_phong_chuong.active_03.immortal.a",
+      "slot": "active",
+      "effect": "cleanse",
+      "applied": true,
+      "observed": [
+        "cleanse"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.palm.hoi_phong_chuong.active_03.immortal.b",
+      "slot": "active",
+      "effect": "cleanse",
+      "applied": true,
+      "observed": [
+        "cleanse"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.palm.hoi_phong_chuong.active_03.divine.a",
+      "slot": "active",
+      "effect": "cleanse",
+      "applied": true,
+      "observed": [
+        "cleanse"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.palm.hoi_phong_chuong.active_03.divine.b",
+      "slot": "active",
+      "effect": "cleanse",
+      "applied": true,
+      "observed": [
+        "cleanse"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.formation.phong_toa_tran.active_01.human",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.formation.phong_toa_tran.active_01.immortal.a",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.formation.phong_toa_tran.active_01.immortal.b",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.formation.phong_toa_tran.active_01.divine.a",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.formation.phong_toa_tran.active_01.divine.b",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.formation.phong_toa_tran.active_02.human",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.formation.phong_toa_tran.active_02.immortal.a",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.formation.phong_toa_tran.active_02.immortal.b",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.formation.phong_toa_tran.active_02.divine.a",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.formation.phong_toa_tran.active_02.divine.b",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.formation.phong_toa_tran.active_03.human",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.formation.phong_toa_tran.active_03.immortal.a",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.formation.phong_toa_tran.active_03.immortal.b",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.formation.phong_toa_tran.active_03.divine.a",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.formation.phong_toa_tran.active_03.divine.b",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.formation.phong_toa_tran.active_04.human",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.formation.phong_toa_tran.active_04.immortal.a",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.formation.phong_toa_tran.active_04.immortal.b",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.formation.phong_toa_tran.active_04.divine.a",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.formation.phong_toa_tran.active_04.divine.b",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.formation.phong_toa_tran.ultimate.human",
+      "slot": "ultimate",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.formation.phong_toa_tran.ultimate.immortal.a",
+      "slot": "ultimate",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.formation.phong_toa_tran.ultimate.immortal.b",
+      "slot": "ultimate",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.formation.phong_toa_tran.ultimate.divine.a",
+      "slot": "ultimate",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.formation.phong_toa_tran.ultimate.divine.b",
+      "slot": "ultimate",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.formation.phong_toa_tran.ultimate.rare.a",
+      "slot": "ultimate",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.formation.phong_toa_tran.ultimate.rare.b",
+      "slot": "ultimate",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.kiem_linh.active_01.human",
+      "slot": "active",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.kiem_linh.active_01.immortal.a",
+      "slot": "active",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.kiem_linh.active_01.immortal.b",
+      "slot": "active",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.kiem_linh.active_01.divine.a",
+      "slot": "active",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.kiem_linh.active_01.divine.b",
+      "slot": "active",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.kiem_linh.ultimate.human",
+      "slot": "ultimate",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.kiem_linh.ultimate.immortal.a",
+      "slot": "ultimate",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.kiem_linh.ultimate.immortal.b",
+      "slot": "ultimate",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.kiem_linh.ultimate.divine.a",
+      "slot": "ultimate",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.kiem_linh.ultimate.divine.b",
+      "slot": "ultimate",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.kiem_linh.ultimate.rare.a",
+      "slot": "ultimate",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.kiem_linh.ultimate.rare.b",
+      "slot": "ultimate",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.kiem_linh.passive_05.human",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.kiem_linh.passive_05.immortal.a",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.kiem_linh.passive_05.immortal.b",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.kiem_linh.passive_05.divine.a",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.kiem_linh.passive_05.divine.b",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.kiem_linh.passive_05.rare.a",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.kiem_linh.passive_05.rare.b",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.linh_thu.active_01.human",
+      "slot": "active",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.linh_thu.active_01.immortal.a",
+      "slot": "active",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.linh_thu.active_01.immortal.b",
+      "slot": "active",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.linh_thu.active_01.divine.a",
+      "slot": "active",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.linh_thu.active_01.divine.b",
+      "slot": "active",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.linh_thu.ultimate.human",
+      "slot": "ultimate",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.linh_thu.ultimate.immortal.a",
+      "slot": "ultimate",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.linh_thu.ultimate.immortal.b",
+      "slot": "ultimate",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.linh_thu.ultimate.divine.a",
+      "slot": "ultimate",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.linh_thu.ultimate.divine.b",
+      "slot": "ultimate",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.linh_thu.ultimate.rare.a",
+      "slot": "ultimate",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.linh_thu.ultimate.rare.b",
+      "slot": "ultimate",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.linh_thu.passive_05.human",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.linh_thu.passive_05.immortal.a",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.linh_thu.passive_05.immortal.b",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.linh_thu.passive_05.divine.a",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.linh_thu.passive_05.divine.b",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.linh_thu.passive_05.rare.a",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.linh_thu.passive_05.rare.b",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.khoi_loi_ho_phap.active_01.human",
+      "slot": "active",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.khoi_loi_ho_phap.active_01.immortal.a",
+      "slot": "active",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.khoi_loi_ho_phap.active_01.immortal.b",
+      "slot": "active",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.khoi_loi_ho_phap.active_01.divine.a",
+      "slot": "active",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.khoi_loi_ho_phap.active_01.divine.b",
+      "slot": "active",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.khoi_loi_ho_phap.ultimate.human",
+      "slot": "ultimate",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.khoi_loi_ho_phap.ultimate.immortal.a",
+      "slot": "ultimate",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.khoi_loi_ho_phap.ultimate.immortal.b",
+      "slot": "ultimate",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.khoi_loi_ho_phap.ultimate.divine.a",
+      "slot": "ultimate",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.khoi_loi_ho_phap.ultimate.divine.b",
+      "slot": "ultimate",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.khoi_loi_ho_phap.ultimate.rare.a",
+      "slot": "ultimate",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.khoi_loi_ho_phap.ultimate.rare.b",
+      "slot": "ultimate",
+      "effect": "summon",
+      "applied": true,
+      "observed": [
+        "summon"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.khoi_loi_ho_phap.passive_05.human",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.khoi_loi_ho_phap.passive_05.immortal.a",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.khoi_loi_ho_phap.passive_05.immortal.b",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.khoi_loi_ho_phap.passive_05.divine.a",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.khoi_loi_ho_phap.passive_05.divine.b",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.khoi_loi_ho_phap.passive_05.rare.a",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.summon.khoi_loi_ho_phap.passive_05.rare.b",
+      "slot": "passive",
+      "effect": "passive",
+      "applied": true,
+      "observed": [
+        "passive"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.tran_hon_chu.active_01.human",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.tran_hon_chu.active_01.immortal.a",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.tran_hon_chu.active_01.immortal.b",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.tran_hon_chu.active_01.divine.a",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.tran_hon_chu.active_01.divine.b",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.tran_hon_chu.active_02.human",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.tran_hon_chu.active_02.immortal.a",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.tran_hon_chu.active_02.immortal.b",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.tran_hon_chu.active_02.divine.a",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.tran_hon_chu.active_02.divine.b",
+      "slot": "active",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.tran_hon_chu.active_03.human",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.tran_hon_chu.active_03.immortal.a",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.tran_hon_chu.active_03.immortal.b",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.tran_hon_chu.active_03.divine.a",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.tran_hon_chu.active_03.divine.b",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.tran_hon_chu.ultimate.human",
+      "slot": "ultimate",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.tran_hon_chu.ultimate.immortal.a",
+      "slot": "ultimate",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.tran_hon_chu.ultimate.immortal.b",
+      "slot": "ultimate",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.tran_hon_chu.ultimate.divine.a",
+      "slot": "ultimate",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.tran_hon_chu.ultimate.divine.b",
+      "slot": "ultimate",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.tran_hon_chu.ultimate.rare.a",
+      "slot": "ultimate",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.tran_hon_chu.ultimate.rare.b",
+      "slot": "ultimate",
+      "effect": "slow",
+      "applied": true,
+      "observed": [
+        "direct",
+        "slow"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.phe_linh_chu.active_01.human",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.phe_linh_chu.active_01.immortal.a",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.phe_linh_chu.active_01.immortal.b",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.phe_linh_chu.active_01.divine.a",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.phe_linh_chu.active_01.divine.b",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.phe_linh_chu.active_02.human",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.phe_linh_chu.active_02.immortal.a",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.phe_linh_chu.active_02.immortal.b",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.phe_linh_chu.active_02.divine.a",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.phe_linh_chu.active_02.divine.b",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.phe_linh_chu.active_04.human",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.phe_linh_chu.active_04.immortal.a",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.phe_linh_chu.active_04.immortal.b",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.phe_linh_chu.active_04.divine.a",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.phe_linh_chu.active_04.divine.b",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.phe_linh_chu.ultimate.human",
+      "slot": "ultimate",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.phe_linh_chu.ultimate.immortal.a",
+      "slot": "ultimate",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.phe_linh_chu.ultimate.immortal.b",
+      "slot": "ultimate",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.phe_linh_chu.ultimate.divine.a",
+      "slot": "ultimate",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.phe_linh_chu.ultimate.divine.b",
+      "slot": "ultimate",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.phe_linh_chu.ultimate.rare.a",
+      "slot": "ultimate",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.phe_linh_chu.ultimate.rare.b",
+      "slot": "ultimate",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.ho_menh_chu.active_03.human",
+      "slot": "active",
+      "effect": "cleanse",
+      "applied": true,
+      "observed": [
+        "cleanse"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.ho_menh_chu.active_03.immortal.a",
+      "slot": "active",
+      "effect": "cleanse",
+      "applied": true,
+      "observed": [
+        "cleanse"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.ho_menh_chu.active_03.immortal.b",
+      "slot": "active",
+      "effect": "cleanse",
+      "applied": true,
+      "observed": [
+        "cleanse"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.ho_menh_chu.active_03.divine.a",
+      "slot": "active",
+      "effect": "cleanse",
+      "applied": true,
+      "observed": [
+        "cleanse"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.curse.ho_menh_chu.active_03.divine.b",
+      "slot": "active",
+      "effect": "cleanse",
+      "applied": true,
+      "observed": [
+        "cleanse"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.talisman.loi_phu.active_03.human",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.talisman.loi_phu.active_03.immortal.a",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.talisman.loi_phu.active_03.immortal.b",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.talisman.loi_phu.active_03.divine.a",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.talisman.loi_phu.active_03.divine.b",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.talisman.phong_an_phu.active_01.human",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.talisman.phong_an_phu.active_01.immortal.a",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.talisman.phong_an_phu.active_01.immortal.b",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.talisman.phong_an_phu.active_01.divine.a",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.talisman.phong_an_phu.active_01.divine.b",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.talisman.phong_an_phu.active_02.human",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.talisman.phong_an_phu.active_02.immortal.a",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.talisman.phong_an_phu.active_02.immortal.b",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.talisman.phong_an_phu.active_02.divine.a",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.talisman.phong_an_phu.active_02.divine.b",
+      "slot": "active",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.talisman.phong_an_phu.active_03.human",
+      "slot": "active",
+      "effect": "cleanse",
+      "applied": true,
+      "observed": [
+        "cleanse"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.talisman.phong_an_phu.active_03.immortal.a",
+      "slot": "active",
+      "effect": "cleanse",
+      "applied": true,
+      "observed": [
+        "cleanse"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.talisman.phong_an_phu.active_03.immortal.b",
+      "slot": "active",
+      "effect": "cleanse",
+      "applied": true,
+      "observed": [
+        "cleanse"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.talisman.phong_an_phu.active_03.divine.a",
+      "slot": "active",
+      "effect": "cleanse",
+      "applied": true,
+      "observed": [
+        "cleanse"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.talisman.phong_an_phu.active_03.divine.b",
+      "slot": "active",
+      "effect": "cleanse",
+      "applied": true,
+      "observed": [
+        "cleanse"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.talisman.phong_an_phu.ultimate.human",
+      "slot": "ultimate",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.talisman.phong_an_phu.ultimate.immortal.a",
+      "slot": "ultimate",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.talisman.phong_an_phu.ultimate.immortal.b",
+      "slot": "ultimate",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.talisman.phong_an_phu.ultimate.divine.a",
+      "slot": "ultimate",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.talisman.phong_an_phu.ultimate.divine.b",
+      "slot": "ultimate",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.talisman.phong_an_phu.ultimate.rare.a",
+      "slot": "ultimate",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    },
+    {
+      "id": "tmb.skill.talisman.phong_an_phu.ultimate.rare.b",
+      "slot": "ultimate",
+      "effect": "mark",
+      "applied": true,
+      "observed": [
+        "direct",
+        "mark"
+      ],
+      "numericErrors": 0
+    }
+  ]
+}
