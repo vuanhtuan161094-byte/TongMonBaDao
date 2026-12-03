@@ -192,3 +192,40 @@ Still separate/future:
 - map-by-map recommended floor values.
 
 Those systems must consume this 30×10 ladder rather than create another realm ordering.
+
+## D15 — TOTAL GAME PROGRESSION — OWNER LOCKED 2026-12-03
+
+TOTAL GAMEPLAY DEPTH DESIGN / G05–G07 / PR72 / ONE GAME / WEB ONLY. Design only.
+
+| ID | Owner decision |
+|---|---|
+| 266B | Bắt đầu với một đệ tử duy nhất. |
+| 267C | Mở theo cấp công trình, thành tựu, nhân lực và điều kiện riêng của hệ thống. |
+| 268C | Giữ bảng EXP đã khóa; cân bằng lại các nguồn thu EXP, chỉ sửa bảng khi có đánh giá và phê duyệt riêng. |
+| 269C | Tăng năng lực tích lũy thông qua công pháp, sản xuất, đan dược, PvE và cơ duyên hợp lệ. |
+| 270C | Xây dựng các kịch bản phát triển phổ thông, tối ưu và đầu tư nhân tài; đánh giá thời gian theo từng mốc. |
+| 271C | Giữ bảng xác suất, bù thất bại, Đột Phá Đan và quyền thao tác trực tiếp của Tông chủ. |
+| 272C | Giữ tiến trình độc lập, có điều kiện vật liệu và thử thách riêng, không sao chép RNG Tu Vi. |
+| 273C | Có Độ Kiếp hoặc sự kiện phi thăng riêng cho đệ tử đủ điều kiện; không thêm đại cảnh thứ 31. |
+| 274C | Có Thần Kiếp, điều kiện và thử thách đặc trưng; bảo toàn đầu tư và lịch sử hợp lệ. |
+| 275C | Mở tuyến và nội dung mới theo điều kiện; vẫn giữ bản đồ cũ và giá trị hệ sinh thái. |
+| 276C | Đánh giá năng lực tổ chức, kinh tế, nhân tài, truyền thừa, cơ sở vật chất và lãnh địa. |
+| 277C | Giữ luật tuyển dụng V2, cho phép bồi dưỡng bằng cơ sở sản xuất, truyền thừa và tài nguyên đã tích lũy. |
+| 278C | Cho phép khác biệt rất lớn về tốc độ, chuyên môn và hướng phát triển; giữ khả năng cải tạo dài hạn. |
+| 279C | Có mốc tu luyện, luyện thể, nghề nghiệp, công trình, truyền thừa và thành tựu Tông Môn. |
+| 280C | Có nhiều đường hợp lệ cho tiến trình cơ bản; bảo lưu thử thách và nguồn riêng cho nội dung hiếm. |
+| 281C | Tiếp tục các hoạt động đủ điều kiện theo thời gian thực và giới hạn offline được thiết kế; không cấp chiến thắng PvE giả. |
+| 282C | Liên kết thọ nguyên với tốc độ trưởng thành, cảnh báo, kéo dài tuổi thọ và cơ chế truyền thừa D03. |
+| 283C | Tiếp tục tối ưu nhân tài, công pháp, nghề nghiệp, bảo vật, lãnh địa và thử thách cao cấp trong thang cảnh giới hiện hành. |
+| 284C | Có mục tiêu phát triển Tông Môn, nhân vật, bộ sưu tập truyền thừa, sản xuất và chinh phục nội dung. |
+| 285C | Đánh giá chu trình thực tế, thời gian, nguồn cung, tiêu thụ, nhân lực và các nút thắt ở từng giai đoạn. |
+
+Cross-system reconciliation:
+- NewGame starts with exactly one disciple (266B supersedes conflicting multi-disciple initial templates). Existing saves and dev/test fixtures are not reset. Initial identity/generation follows production V2 Phàm Nhân tầng 1 and zero Tu Vi; initial resources, building availability, recruitment funding, tutorial and rescue sequence require a closed one-disciple start scenario. Do not assume free starter buildings or new starting capital; audit existing NewGame first.
+- Preserve both independent 30x10 ladders, exact DiscipleProgressionBalanceV2 integer tables, minor-floor auto advancement, 29 Tu Vi gate chances, same-gate pity, failure and max-three eligible pills, D03 direct owner major Tu Vi action. Body gates retain distinct deterministic eligibility/commit authority unless explicitly revised; no copied Tu Vi RNG. D13 234C direct kill and Tinh Nguyen budgets independent of natural gain; preserve 1000 base/minute and Chuyen Tu x2. No unauthorized numerical change. Exact source rates and milestone pacing remain open; 268C requires separate approval for altering requirements.
+- Ascension and Thần Kiếp at transitions 10->11 and 20->21 are explicit content conditions, not new realms, roster-wide forced moves, lost skills or reset identity. Existing base gate chance and deterministic receipt remain authoritative; exact relationship/order between trials and chance, costs, failure and retries need content design. Ordinary map access remains soft; route and specific-event requirements remain valid. No invented mandatory Boss kill for basic progression.
+- D01–D14 apply to unlocks, economy, infrastructure, training, physical logistics, unique rewards and independent professions. Sect size/level is not global combat bonus. Preserve V2 recruitment, no permanent birth-quality ceiling, old regions/materials remain useful. NewGame viability must include one-main-job constraint and a funded route to recruit second disciple; no circular dependence on a second worker to unlock first income.
+- 281C authorizes design direction for bounded eligible offline progression, not unrestricted elapsed-time rewards. Define eligible activity, cap, clock/rollback handling, pending owner decisions, actual consumption and exact-once continuation before implementation. Offscreen and closed-client offline are distinct; no automatic fake PvE wins or boss rewards. D03 lifespan and rebirth remain content-gated; no forced loss or free resurrection.
+- Endgame remains 30 realms in both tracks. No prestige reset, extra realm or generic unlimited currency/XP. Benchmark ordinary, optimized and invested-specialist progression with explicit measured or assumed rates and source/sink/capacity constraints. Time-to-milestone forecasts must distinguish simulated and wall-clock time, and include gate waiting, supply, rest and interruptions.
+- No gameplay, Save migration, balance, asset or release change authorized. D16 TOTAL DESIGN & DATA CLOSURE uses existing docs/design/TMB_DESIGN_COMPLETION_MASTER_20261118.md as sole consolidated index; record all D01–D15 locks, remaining detail/data blockers, cross-system dependency and exact evidence scope. Do not claim full design closure merely from 285 approved direction decisions.
+
