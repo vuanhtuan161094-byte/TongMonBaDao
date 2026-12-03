@@ -134,3 +134,59 @@ Nine-operation closure: craft, enhance (no target destruction), line-value refin
 
 ### D10 archive
 V63 archive JSON has 159 codices, 154 warehouse item records and 0 drop_profiles on audited HEAD. ResourceRegistry imports qualifying codex manual/fragment records at market_value=0; registration is not an acquisition route. Keep archive identity, learned knowledge, personal mastery, active 1+2 technique effects and skill prerequisites separate. No synthetic drop table, automatic activation, or trade price. First craft blueprint must have actual approved unlock; learning consumes only authorized time/cost, not one copy per output. D10 six grades and cross-school permissions remain distinct from 12 gear grades and V6.3 skill generation. Crosswalk all source identities and actual consumer before release. D16.4 legacy source and transaction reconciliation recorded, numerical gear base/affix/odds/enhance costs and individual knowledge sources remain OPEN.
+
+## 13. D16 content — 30-tier ordinary equipment BOM matrix
+
+2026-12-03. Candidate design data, not runtime templates. Reuse D12 ten canonical slot IDs and current recipe/source crosswalk. This normalized 30 x 10 matrix defines 300 baseline realm-slot BOM combinations without allocating 300 new anonymous IDs. Specific weapon family, artwork, set lineage, blueprint/instance identity and numerical effects are separate authoring. One base reference per slot, not a claim every item/set is authored. Preserve old 5 legacy recipes and 24 set lineages.
+
+| Slot ID | Ore units | Wood units | Structural material units | Essence units | Intended existing stat channels |
+|---|---:|---:|---:|---:|---|
+| weapon | 3 | 1 | 0 | 0 | Attack; exact weapon requirement |
+| head | 1 | 1 | 1 | 0 | HP / resistance |
+| armor | 4 | 0 | 2 | 0 | HP / Defense |
+| cloak | 0 | 1 | 2 | 0 | Move / cast |
+| bracers | 2 | 0 | 1 | 0 | Defense / counter |
+| gloves | 1 | 0 | 1 | 0 | Basic / cast speed |
+| belt | 1 | 1 | 1 | 0 | HP / sustain |
+| boots | 1 | 1 | 1 | 0 | Movement / defense |
+| pendant | 0 | 1 | 0 | 1 | Element / cultivation |
+| ring | 2 | 0 | 0 | 1 | Cooldown / effect hit |
+
+Per realm use the following source IDs. Wood always linh_moc (carrier/handle/frame); structural material represents distinct material forms (bone plates or hide lining), not automatic ingredient substitution. Existing ordinary monster routes from D16.5; grade-specific extra materials and affix probabilities are OPEN. Quantities are conservative candidate units anchored to legacy thanh_thiet_kiem 3 ore +1 wood, not owner-approved costs. Use integer quantity = table cell * (1+floor((realm-1)/10)) as a candidate macro-tier cost multiplier (1/2/3); actual expense must be checked against mining/loot throughput. No actual new item IDs or stat grants.
+
+| Tier | Ore | Wood | Structural | Essence | Source realm |
+|---:|---|---|---|---|---:|
+| 1 | thanh_thiet | linh_moc | tinh_lang_bi | yeu_dan | 1 |
+| 2 | huyen_thiet | linh_moc | tinh_lang_bi | yeu_dan | 1 |
+| 3 | huyen_thiet | linh_moc | tmb.monster.material.r03.bone | tmb.monster.material.r03.essence | 3 |
+| 4 | huyen_thiet | linh_moc | tmb.monster.material.r04.bone | tmb.monster.material.r04.essence | 4 |
+| 5 | huyen_thiet | linh_moc | tmb.monster.material.r05.bone | tmb.monster.material.r05.essence | 5 |
+| 6 | huyen_thiet | linh_moc | tmb.monster.material.r06.bone | tmb.monster.material.r06.essence | 6 |
+| 7 | huyen_thiet | linh_moc | tmb.monster.material.r07.bone | tmb.monster.material.r07.essence | 7 |
+| 8 | huyen_thiet | linh_moc | tmb.monster.material.r08.bone | tmb.monster.material.r08.essence | 8 |
+| 9 | huyen_thiet | linh_moc | tmb.monster.material.r09.bone | tmb.monster.material.r09.essence | 9 |
+| 10 | huyen_thiet | linh_moc | tmb.monster.material.r10.bone | tmb.monster.material.r10.essence | 10 |
+| 11 | huyen_thiet | linh_moc | tmb.monster.material.r11.bone | linh_thu_cot_ngoc | 11 |
+| 12 | huyen_thiet | linh_moc | tmb.monster.material.r12.bone | tmb.monster.material.r12.essence | 12 |
+| 13 | huyen_thiet | linh_moc | tmb.monster.material.r13.bone | tmb.monster.material.r13.essence | 13 |
+| 14 | huyen_thiet | linh_moc | tmb.monster.material.r14.bone | tmb.monster.material.r14.essence | 14 |
+| 15 | huyen_thiet | linh_moc | tmb.monster.material.r15.bone | tmb.monster.material.r15.essence | 15 |
+| 16 | huyen_thiet | linh_moc | tmb.monster.material.r16.bone | tmb.monster.material.r16.essence | 16 |
+| 17 | huyen_thiet | linh_moc | tmb.monster.material.r17.bone | tmb.monster.material.r17.essence | 17 |
+| 18 | huyen_thiet | linh_moc | tmb.monster.material.r18.bone | dai_la_kim_cot | 18 |
+| 19 | huyen_thiet | linh_moc | tmb.monster.material.r19.bone | tmb.monster.material.r19.essence | 19 |
+| 20 | huyen_thiet | linh_moc | tmb.monster.material.r20.bone | tmb.monster.material.r20.essence | 20 |
+| 21 | than_mach_tinh | linh_moc | than_thu_cot | tmb.monster.material.r21.essence | 21 |
+| 22 | than_mach_tinh | linh_moc | tmb.monster.material.r22.bone | tmb.monster.material.r22.essence | 22 |
+| 23 | than_mach_tinh | linh_moc | tmb.monster.material.r23.bone | tmb.monster.material.r23.essence | 23 |
+| 24 | than_mach_tinh | linh_moc | tmb.monster.material.r24.bone | tmb.monster.material.r24.essence | 24 |
+| 25 | than_mach_tinh | linh_moc | tmb.monster.material.r25.bone | tmb.monster.material.r25.essence | 25 |
+| 26 | than_mach_tinh | linh_moc | tmb.monster.material.r26.bone | tmb.monster.material.r26.essence | 26 |
+| 27 | than_mach_tinh | linh_moc | tmb.monster.material.r27.bone | tmb.monster.material.r27.essence | 27 |
+| 28 | than_mach_tinh | linh_moc | tmb.monster.material.r28.bone | tmb.monster.material.r28.essence | 28 |
+| 29 | than_mach_tinh | linh_moc | tmb.monster.material.r29.bone | tmb.monster.material.r29.essence | 29 |
+| 30 | than_mach_tinh | linh_moc | tmb.monster.material.r29.bone | tmb.monster.material.r29.essence | 29 |
+
+Candidate baseline equipment grade Phàm has zero affixes (existing D12); higher grades retain locked 12-grade line capacity and require separate authored quality/material/odds. Ordinary gear need not hunt Boss; r30 uses r29 ordinary routes, special boss components optional for chase items only. For r1 noncombat starter sword use proven ordinary mine/forest BOM and no monster input. Wood/ore families intentionally retain lower tier utility; tier-specific properties derive from explicitly authorized material/template and future approved base stat table, not a Phẩm Lực sum. Avoid one generic numeric grade multiplier across combat and profession stats. R1/r2 tier2 ore currently Mine Lv10, not a guaranteed beginner unlock. No forced 30 independent material tiers; no legacy save overwrite.
+
+D12 enhancement cost/limits, quality odds and detailed set pieces still OPEN. No unapproved +10 cap or numeric stats applied. Phù and Pháp Bảo separate, not 10-slot templates. Future material shard use must have actual consumer; do not activate orphan r01/r02/r11/r23/r26 shards with no ordinary source. 
