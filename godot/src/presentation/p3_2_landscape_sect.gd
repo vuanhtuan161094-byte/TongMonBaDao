@@ -5401,6 +5401,15 @@ func _build_economy_a_hall_controls() -> void:
     hunt_tax_button.tooltip_text = "Chỉ áp dụng tiền thưởng săn quái mới tại Thanh Trúc Lâm; không đánh thuế lương hay vật phẩm tông môn. Trần thưởng chung 120 LT/ngày."
     hunt_tax_button.pressed.connect(_r24_cycle_hunt_tax_from_ui)
     building_management_container.add_child(hunt_tax_button)
+    var funded_button := Button.new()
+    funded_button.name = "R24FundedJobs"
+    funded_button.text = "Công việc có quỹ: %s · Quỹ khả dụng %d LT" % [
+        "BẬT" if bool(policy.get("r24_funded_jobs",false)) else "TẮT",
+        EconomySystem.new().r24_available_cash(state)]
+    funded_button.custom_minimum_size = Vector2(384,36)
+    funded_button.tooltip_text = "Báo giá tiền công theo nghề cho mẻ mới có nguồn R23, giữ tiền lương và công nợ trước mua hoặc nâng cấp. Mẻ cũ giữ nguyên."
+    funded_button.pressed.connect(_r24_toggle_funded_jobs_from_ui)
+    building_management_container.add_child(funded_button)
     # ECO-01: genuine Hall-owned rescue job, not a daily free-login claim.
     var vein := Eco01OriginVein.new()
     var vein_state := vein.snapshot(state)
@@ -5549,6 +5558,16 @@ func _economy_a_pay_arrears_from_ui() -> void:
         _refresh_all()
     else:
         building_management_feedback = "Chưa thể trả nợ lương: " + str(result.get("reason","không đủ quỹ"))
+    _refresh_building_operation_content()
+
+func _r24_toggle_funded_jobs_from_ui() -> void:
+    if not _runtime_ui_write_ready():
+        return
+    var old := bool(state.sect.economy_a_policy.get("r24_funded_jobs",false))
+    var result := EconomySystem.new().configure_v1(state,"r24_funded_jobs",not old)
+    if bool(result.get("ok",false)):
+        building_management_feedback = "Đã đổi chính sách quỹ công việc mới."
+        building_management_feedback += await _persist_ui_action_feedback()
     _refresh_building_operation_content()
 
 func _r24_cycle_hunt_tax_from_ui() -> void:

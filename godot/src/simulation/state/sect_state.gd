@@ -46,7 +46,7 @@ var spirit_stones: int = 0
 
 # ECONOMY-A opt-in; old P2 treasury/wallet and default carry-cycle saves stay unchanged.
 var economy_a_enabled: bool = false
-var economy_a_policy: Dictionary = {"wage_per_batch": 2, "resource_duration_ticks": 10, "market_daily_units": 20, "market_max_per_sale": 5, "market_max_per_buy": 5, "market_stock_target": 20, "market_buy_markup": 2, "auto_hp_service": false, "auto_hp_daily_stone_limit": 6, "personal_heal_cost": 3, "sect_pay_reserve": 0, "sx_v55_bulk_production": false, "sx_v55_r12_economy": false, "pve_r12_reward_pilot": false, "r24_hunt_tax_pct": 0}
+var economy_a_policy: Dictionary = {"wage_per_batch": 2, "resource_duration_ticks": 10, "market_daily_units": 20, "market_max_per_sale": 5, "market_max_per_buy": 5, "market_stock_target": 20, "market_buy_markup": 2, "auto_hp_service": false, "auto_hp_daily_stone_limit": 6, "personal_heal_cost": 3, "sect_pay_reserve": 0, "sx_v55_bulk_production": false, "sx_v55_r12_economy": false, "pve_r12_reward_pilot": false, "r24_hunt_tax_pct": 0, "r24_funded_jobs": false}
 var economy_a_receipts: Dictionary = {}
 var economy_a_market_day: int = -1
 var economy_a_market_units_sold: int = 0
@@ -393,7 +393,7 @@ static func from_dict(data: Dictionary) -> SectState:
         # This makes a newly produced receipt and a cold-loaded one identical.
         for receipt_id in state.economy_a_receipts:
             var receipt: Variant = state.economy_a_receipts[receipt_id]
-            if not receipt is Dictionary or not str(receipt.get("kind","")) in ["field_seed","r24_hunt_day"]:
+            if not receipt is Dictionary or not ["field_seed","r24_hunt_day"].has(str(receipt.get("kind",""))):
                 continue
             for field in ["cost","wage_due_estimate","day","tick","gross","tax","personal","kills"]:
                 if receipt.has(field) and receipt[field] is float and is_finite(receipt[field]) and receipt[field] == float(int(receipt[field])):

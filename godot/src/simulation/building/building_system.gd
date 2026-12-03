@@ -489,7 +489,7 @@ func preview_production_annex(state: SimulationState, building_type: StringName)
     materials.erase("spirit_stones")
     if not warehouse.can_consume_requirements(state,materials):
         return {"ok":false,"reason":"producer_materials_missing","cost":cost}
-    if state.sect.spirit_stones < int(cost.get("spirit_stones",0)):
+    if EconomySystem.new().r24_available_cash(state) < int(cost.get("spirit_stones",0)):
         return {"ok":false,"reason":"producer_stones_missing","cost":cost}
     return {"ok":true,"building_type":str(building_type),"ordinal":ordinal,"cost":cost}
 
@@ -517,7 +517,7 @@ func build_paid_production_annex(state: SimulationState, building_type: StringNa
     if built == null or state.buildings.has(str(built.id)):
         return {"ok":false,"reason":"producer_id_conflict"}
     var price := int(cost["spirit_stones"])
-    if state.sect.spirit_stones < price or not warehouse.consume_requirements(state,materials):
+    if EconomySystem.new().r24_available_cash(state) < price or not warehouse.consume_requirements(state,materials):
         return {"ok":false,"reason":"producer_payment_failed"}
     state.sect.spirit_stones -= price
     if building_type == TYPE_ALCHEMY_HALL:
@@ -1043,8 +1043,9 @@ func can_start_upgrade(state: SimulationState, building_id: StringName) -> Dicti
         if have < need:
             return {"ok": false, "reason": "missing_material", "material_id": str(material_id), "need": need, "have": have}
     var stone_need := int(cost.get("spirit_stones", 0))
-    if state.sect.spirit_stones < stone_need:
-        return {"ok": false, "reason": "missing_spirit_stones", "need": stone_need, "have": state.sect.spirit_stones}
+    var cash_available := EconomySystem.new().r24_available_cash(state)
+    if cash_available < stone_need:
+        return {"ok": false, "reason": "missing_spirit_stones", "need": stone_need, "have": cash_available}
     return {"ok": true, "cost": cost}
 
 func start_upgrade(state: SimulationState, building_id: StringName, request_id: String = "") -> Dictionary:
@@ -1172,7 +1173,8 @@ func _ensure_alchemy_state(hall: BuildingState) -> Dictionary:
                 "output_resource_id": str(raw_job.get("output_resource_id", alchemy_registry.output_resource_id(current_recipe))),
                 "output_quantity": maxi(int(raw_job.get("output_quantity", alchemy_registry.output_quantity(current_recipe))), 1),
                 "profession_xp_gain": maxf(float(raw_job.get("profession_xp_gain", 0.0)), 0.0),
-                "economy_a_wage_eligible": bool(raw_job.get("economy_a_wage_eligible", false))
+                "economy_a_wage_eligible": bool(raw_job.get("economy_a_wage_eligible", false)),
+                "r24_wage_cents": int(raw_job.get("r24_wage_cents",-1))
             })
             seen_workers[worker_id] = true
     data["jobs"] = jobs
@@ -1428,8 +1430,16 @@ func alchemy_can_start(state: SimulationState, disciple: DiscipleState) -> Dicti
                 "ingredient_id":str(proof.get("ingredient_id",""))}
     if not warehouse.can_consume_requirements(state,requirements):
         return {"ok": false, "reason": "insufficient_or_reserved_inputs"}
+    var output_id := StringName(plan.get("output_resource_id",""))
+    var quality := int(MedicineCatalogueV2.parse_item(output_id).get("quality",0))
+    var wage_cents := -1
+    var economy := EconomySystem.new()
+    if quality > 0 and DiscipleRealmProgressV2.owns_v2_progression(disciple):
+        wage_cents = economy.r24_quote_cents(state,disciple,PROF_ALCHEMY,str(recipe_id),quality)
+    if not economy.r24_can_admit(state,wage_cents):
+        return {"ok":false,"reason":"insufficient_funded_wage"}
     return {"ok": true, "hall_id": str(hall.id), "recipe_id": str(recipe_id),
-        "requirements": requirements,"plan":plan}
+        "requirements": requirements,"plan":plan,"r24_wage_cents":wage_cents}
 
 func perform_alchemy_step(state: SimulationState, disciple: DiscipleState, profession_level: int, work_speed: float, profession_xp_gain: float) -> Dictionary:
     var check := alchemy_can_start(state, disciple)
@@ -1464,7 +1474,8 @@ func perform_alchemy_step(state: SimulationState, disciple: DiscipleState, profe
         "output_resource_id": str(output_id),
         "output_quantity": int(plan.get("output_quantity",alchemy_registry.output_quantity(recipe_id))),
         "profession_xp_gain": maxf(profession_xp_gain, 0.0),
-        "economy_a_wage_eligible": state.sect.economy_a_enabled and DiscipleRealmProgressV2.owns_v2_progression(disciple)
+        "economy_a_wage_eligible": state.sect.economy_a_enabled and DiscipleRealmProgressV2.owns_v2_progression(disciple),
+        "r24_wage_cents": int(check.get("r24_wage_cents",-1))
     }
     var jobs: Array = data.get("jobs", [])
     jobs.append(job)
@@ -1507,7 +1518,7 @@ func _process_alchemy_jobs(state: SimulationState, hall: BuildingState) -> void:
             worker.metrics["alchemy_completions"] = int(worker.metrics.get("alchemy_completions", 0)) + 1
             state.sect.workforce_event_count += 1
             if state.sect.economy_a_enabled and bool(job.get("economy_a_wage_eligible", false)):
-                EconomySystem.new().settle_work_wage(state, worker, str(job.get("job_id", "")))
+                EconomySystem.new().settle_work_wage(state, worker, str(job.get("job_id", "")),int(job.get("r24_wage_cents",-1)))
         changed = true
     if changed:
         data["jobs"] = remaining
@@ -1646,6 +1657,13 @@ func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, 
     if state.sect.economy_a_enabled and state.sect.economy_a_receipts.has(seed_receipt_id):
         return {"ok":false,"completed":false,"reason":"duplicate_field_seed_sequence"}
     var bulk_crop_plan := sx_v55_plan(state,field,crop_id)
+    var economy := EconomySystem.new()
+    var wage_cents := -1
+    if DiscipleRealmProgressV2.owns_v2_progression(disciple):
+        wage_cents = economy.r24_quote_cents(state,disciple,PROF_HERBALISM,str(crop_registry.output_resource_id(crop_id)))
+    if not economy.r24_can_admit(state,wage_cents,plant_cost) \
+            or economy.r24_available_cash(state) < plant_cost:
+        return {"ok":false,"completed":false,"reason":"insufficient_funded_wage_or_seed"}
 
     state.sect.spirit_stones -= plant_cost
     var affinity := _crop_affinity_factor(disciple, crop_id)
@@ -1670,6 +1688,7 @@ func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, 
         "assigned_worker_id": str(disciple.id),
         "paid_spirit_stones": plant_cost,
         "routine_yield": routine_yield,
+        "r24_wage_cents": wage_cents,
         "production_plan_id": str(bulk_crop_plan.get("plan_id","")),
         "rare_factor": rare_factor,
         "economy_a_wage_job_id": "%s_plot_%06d" % [str(field.id), plant_sequence] if state.sect.economy_a_enabled and DiscipleRealmProgressV2.owns_v2_progression(disciple) else "",
@@ -1775,6 +1794,10 @@ func _start_resource_timer(state: SimulationState, producer: BuildingState, acto
     if not bulk_plan.is_empty():
         # V5.5-D early-phase target ~49 profession EXP/active hour at Lv1.
         xp_snapshot *= 4.9
+    var economy := EconomySystem.new()
+    var wage_cents := economy.r24_quote_cents(state,actor,profession_id,str(selected_resource))
+    if not economy.r24_can_admit(state,wage_cents):
+        return {"ok":false,"reason":"insufficient_funded_wage"}
     var data := producer.production_state.duplicate(true)
     var jobs := resource_timer_jobs(producer)
     var sequence := maxi(int(data.get("economy_a_sequence",0)),0)+1
@@ -1783,6 +1806,7 @@ func _start_resource_timer(state: SimulationState, producer: BuildingState, acto
         "worker_id":str(actor.id),"profession_id":str(profession_id),
         "resource_id":str(selected_resource),
         "output_quantity":output_units,
+        "r24_wage_cents":wage_cents,
         "production_plan_id":str(bulk_plan.get("plan_id","")),
         "profession_xp_gain":xp_snapshot,
         "started_tick":state.tick,"finish_tick":state.tick+duration
@@ -1870,7 +1894,7 @@ func _process_resource_timers(state: SimulationState, building: BuildingState) -
         worker.metrics["%s_completions" % profession] = int(worker.metrics.get("%s_completions" % profession,0))+1
         state.sect.workforce_event_count += 1
         if cash_snapshot.is_empty():
-            EconomySystem.new().settle_work_wage(state,worker,job_id)
+            EconomySystem.new().settle_work_wage(state,worker,job_id,int(job.get("r24_wage_cents",-1)))
         else:
             EconomySystem.new().sx_v55_r12_settle(state,worker,job_id,cash_snapshot)
         changed = true
@@ -2182,7 +2206,7 @@ func _resolve_spirit_plot(state: SimulationState, field: BuildingState, plot: Di
         state.sect.workforce_event_count += 1
     if state.sect.economy_a_enabled and wage_job_id != "" and state.disciples.has(worker_id):
         if cash_snapshot.is_empty():
-            EconomySystem.new().settle_work_wage(state, state.disciples[worker_id], wage_job_id)
+            EconomySystem.new().settle_work_wage(state, state.disciples[worker_id], wage_job_id,int(plot.get("r24_wage_cents",-1)))
         else:
             EconomySystem.new().sx_v55_r12_settle(
                 state,state.disciples[worker_id],wage_job_id,cash_snapshot)
@@ -2300,7 +2324,8 @@ func _normalize_plot(value: Variant, index: int) -> Dictionary:
         "routine_yield": maxi(int(value.get("routine_yield", crop_registry.base_yield(crop_id))), 1),
         "production_plan_id": str(value.get("production_plan_id","")),
         "rare_factor": maxf(float(value.get("rare_factor", 1.0)), 0.0),
-        "economy_a_wage_job_id": str(value.get("economy_a_wage_job_id", ""))
+        "economy_a_wage_job_id": str(value.get("economy_a_wage_job_id", "")),
+        "r24_wage_cents": int(value.get("r24_wage_cents",-1))
     }
     if value.has("profession_xp_gain"):
         normalized["profession_xp_gain"] = maxf(float(value.get("profession_xp_gain",0.0)),0.0)

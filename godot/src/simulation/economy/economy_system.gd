@@ -232,7 +232,7 @@ func configure_v1(state: SimulationState, key: String, value: Variant) -> Dictio
         return {"ok":false,"reason":"design_hold_r12_no_player_activation"}
     if key == PveR12BalanceV1.POLICY_KEY:
         return {"ok":false,"reason":"design_hold_pve_r12_no_player_activation"}
-    if key == "auto_hp_service":
+    if key in ["auto_hp_service","r24_funded_jobs"]:
         if not (value is bool):
             return {"ok":false,"reason":"policy_type"}
         policy[key] = value
@@ -252,7 +252,74 @@ func configure_v1(state: SimulationState, key: String, value: Variant) -> Dictio
 
 # Only a completed, genuinely delivered work receipt may pay wages. A missing
 # budget creates a durable unpaid receipt (zero money minted), not a phantom wage.
-func settle_work_wage(state: SimulationState, worker: DiscipleState, job_id: String) -> Dictionary:
+# R23 exact source and authored r1/r2 recipe wage ceilings, in hundredths of LT.
+# Higher recipe tiers are not yet authored runtime content. The catalogue never
+# grants recipes, output, EXP or a job by itself.
+const R24_SOURCE_WAGE_CENTS := {"thanh_linh_thao":300,"linh_coc":300,"tu_van_thao":438,"huyet_linh_sam":2289,"kim_cot_thao":6985,"tien_tuy_lien":40927,"linh_moc":100,"huyen_thiet":250,"than_mach_tinh":69389,"bat_hoai_tuy_dich":35527,"hon_don_tuy_hoa":211758,"thanh_thiet":200}
+const R24_RECIPE_WAGE_CENTS := {"sx02_recipe_heal_r01:q1":4500,"sx02_recipe_heal_r01:q2":4500,"sx02_recipe_heal_r01:q3":4500,"sx02_recipe_heal_r01:q4":4500,"sx02_recipe_tuvi_r01:q1":4500,"sx02_recipe_tuvi_r01:q2":4500,"sx02_recipe_tuvi_r01:q3":4500,"sx02_recipe_tuvi_r01:q4":4500,"sx02_recipe_body_r01:q1":4500,"sx02_recipe_body_r01:q2":4500,"sx02_recipe_body_r01:q3":4500,"sx02_recipe_body_r01:q4":4500,"sx02_recipe_break_r01:q1":4500,"sx02_recipe_break_r01:q2":4500,"sx02_recipe_break_r01:q3":4500,"sx02_recipe_break_r01:q4":4500,"sx02_recipe_heal_r02:q1":5175,"sx02_recipe_heal_r02:q2":5363,"sx02_recipe_heal_r02:q3":5625,"sx02_recipe_heal_r02:q4":5625,"sx02_recipe_tuvi_r02:q1":5075,"sx02_recipe_tuvi_r02:q2":5263,"sx02_recipe_tuvi_r02:q3":5625,"sx02_recipe_tuvi_r02:q4":5625,"sx02_recipe_body_r02:q1":5425,"sx02_recipe_body_r02:q2":5613,"sx02_recipe_body_r02:q3":5625,"sx02_recipe_body_r02:q4":5625,"sx02_recipe_break_r02:q1":5613,"sx02_recipe_break_r02:q2":5625,"sx02_recipe_break_r02:q3":5625,"sx02_recipe_break_r02:q4":5625}
+
+func r24_funded_jobs_enabled(state: SimulationState) -> bool:
+    return state != null and state.sect.economy_a_enabled \
+        and bool(state.sect.economy_a_policy.get("r24_funded_jobs",false))
+
+func r24_quote_cents(state: SimulationState, worker: DiscipleState,
+        profession: StringName, content_id: String, quality: int = 0) -> int:
+    if not r24_funded_jobs_enabled(state) or worker == null \
+            or bool(state.sect.economy_a_policy.get("sx_v55_bulk_production",false)):
+        return -1
+    var cap := int(R24_RECIPE_WAGE_CENTS.get("%s:q%d" % [content_id,quality],-1)) if quality > 0 \
+        else int(R24_SOURCE_WAGE_CENTS.get(content_id,-1))
+    if cap < 0:
+        return -1
+    var level := WorkforceSystem.new().profession_level_for_state(state,worker,profession)
+    var share := 100 if level >= 500 else (95 if level >= 250 else (90 if level >= 100 else (85 if level >= 25 else 80)))
+    var legacy := maxi(0,int(state.sect.economy_a_policy.get("wage_per_batch",2)))*100
+    return maxi(legacy,int(cap*share/100))
+
+# Reserved wage remains in treasury, but cannot finance a second task or a
+# purchase. Scan the canonical pending jobs/plots, never a shadow ledger.
+# Exclude only the job currently being settled. Old jobs have no reservation.
+func r24_reserved_wages(state: SimulationState, exclude_job_id: String = "") -> int:
+    if state == null or not state.sect.economy_a_enabled:
+        return 0
+    var total := 0
+    for value in state.buildings.values():
+        if not value is BuildingState:
+            continue
+        var data: Dictionary = (value as BuildingState).production_state
+        for key in ["jobs","economy_a_jobs","plots"]:
+            var rows = data.get(key,[])
+            if not rows is Array:
+                continue
+            for raw in rows:
+                if not raw is Dictionary:
+                    continue
+                var id := str(raw.get("job_id",raw.get("economy_a_wage_job_id","")))
+                var cents := int(raw.get("r24_wage_cents",-1))
+                if id.is_empty() or id == exclude_job_id or cents < 0 \
+                        or state.sect.economy_a_receipts.has("wage:"+id):
+                    continue
+                total += int((cents+99)/100)
+    return total
+
+func r24_available_cash(state: SimulationState, exclude_job_id: String = "",
+        include_arrears: bool = true) -> int:
+    if state == null:
+        return 0
+    var reserved := r24_reserved_wages(state,exclude_job_id)
+    if not r24_funded_jobs_enabled(state) and reserved == 0:
+        return state.sect.spirit_stones
+    var floor_cash := maxi(0,int(state.sect.economy_a_policy.get("sect_pay_reserve",0)))
+    var debt := int(unpaid_work_wages(state).get("total",0)) if include_arrears else 0
+    return maxi(0,state.sect.spirit_stones-reserved-floor_cash-debt)
+
+func r24_can_admit(state: SimulationState, wage_cents: int, extra_cost: int = 0) -> bool:
+    if wage_cents < 0:
+        return true
+    return r24_available_cash(state) >= maxi(extra_cost,0)+int((wage_cents+99)/100)
+
+func settle_work_wage(state: SimulationState, worker: DiscipleState, job_id: String,
+        frozen_cents: int = -1) -> Dictionary:
     if state == null or not state.sect.economy_a_enabled or worker == null or job_id.is_empty():
         return {"ok":false,"reason":"invalid_wage_context"}
     var receipt_id := "wage:%s" % job_id
@@ -260,7 +327,13 @@ func settle_work_wage(state: SimulationState, worker: DiscipleState, job_id: Str
         return {"ok":true,"already_settled":true,"receipt":state.sect.economy_a_receipts[receipt_id]}
     var wage := maxi(int(state.sect.economy_a_policy.get("wage_per_batch",2)),0)
     var reserve := maxi(int(state.sect.economy_a_policy.get("sect_pay_reserve",0)),0)
-    var paid := wage if state.sect.spirit_stones >= wage + reserve and worker.spirit_stones <= V2_MAX_STONES - wage else 0
+    var available := mini(maxi(0,state.sect.spirit_stones-reserve),r24_available_cash(state,job_id,false))
+    if frozen_cents >= 0:
+        var carry := clampi(int(worker.metrics.get("r24_wage_fraction_cents",0)),0,99)
+        var total_cents := frozen_cents+carry
+        wage = int(total_cents/100)
+        worker.metrics["r24_wage_fraction_cents"] = total_cents%100
+    var paid := wage if available >= wage and worker.spirit_stones <= V2_MAX_STONES - wage else 0
     if paid > 0:
         state.sect.spirit_stones -= paid
         worker.spirit_stones += paid
@@ -322,7 +395,7 @@ func pay_work_wage_arrears(state: SimulationState, request_id: String) -> Dictio
             return {"ok":false,"reason":"conflicting_arrears_replay"}
         return {"ok":true,"already_settled":true,"receipt":existing.duplicate(true)}
     var reserve := maxi(0,int(state.sect.economy_a_policy.get("sect_pay_reserve",0)))
-    var available := maxi(0,state.sect.spirit_stones-reserve)
+    var available := mini(maxi(0,state.sect.spirit_stones-reserve),r24_available_cash(state,"",false))
     var entries: Array = unpaid_work_wages(state).get("entries",[])
     # ECO-04: preflight ALL r1/r2 W2 rows before changing ANY wallet.
     # Old Economy-A wage arrears have no W2 evidence and retain full payment.
@@ -607,7 +680,7 @@ func buy_from_npc_v1(state: SimulationState, resource_id: StringName, quantity: 
     if available < quantity:
         return {"ok":false,"reason":"merchant_stock_missing"}
     var cost := unit_price*quantity
-    if state.sect.spirit_stones < cost:
+    if r24_available_cash(state) < cost:
         return {"ok":false,"reason":"insufficient_spirit_stones"}
     var warehouse := WarehouseSystem.new()
     if not warehouse.add(state,resource_id,quantity):
@@ -646,7 +719,7 @@ func buy_missing_body_gate_materials(state: SimulationState,
         return {"ok":false,"reason":str(preview.get("reason","body_gate_content_missing"))}
     sync_market_day(state)
     var remaining := market_buy_remaining(state)
-    var stones := int(state.sect.spirit_stones)
+    var stones := r24_available_cash(state)
     var lines: Array[Dictionary] = []
     var total_cost := 0
     var total_qty := 0
