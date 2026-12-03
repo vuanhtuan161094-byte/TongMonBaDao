@@ -579,6 +579,7 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
     var origin_income := 0
     var hunt_gross := 0
     var hunt_tax := 0
+    var region_income := 0
     var study_income := 0
     var purchases := 0
     var seed_costs := 0
@@ -598,6 +599,8 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
             "r24_hunt_day":
                 hunt_gross += maxi(int(receipt.get("gross",0)),0)
                 hunt_tax += maxi(int(receipt.get("tax",0)),0)
+            "r24_region_day":
+                region_income += maxi(int(receipt.get("gross",0)),0)
             "market_buy":
                 purchases += maxi(int(receipt.get("cost",0)),0)
             "field_seed":
@@ -612,10 +615,10 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
             study_income += maxi(0,int(raw.get("r24_internal_fee_paid",0)))
     return {
         "income":income,"origin_income":origin_income,
-        "hunt_gross":hunt_gross,"hunt_tax":hunt_tax,"study_income":study_income,
+        "hunt_gross":hunt_gross,"hunt_tax":hunt_tax,"study_income":study_income,"region_income":region_income,
         "purchases":purchases,"seed_costs":seed_costs,"wages":wages,
         "net_market_and_wages":income-purchases-wages,
-        "net_recorded":income+origin_income+hunt_tax+study_income-purchases-seed_costs-wages
+        "net_recorded":income+origin_income+hunt_tax+study_income+region_income-purchases-seed_costs-wages
     }
 
 # SX-05: market throughput scales only after the Sect actually has 30+

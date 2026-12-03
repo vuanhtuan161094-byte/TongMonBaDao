@@ -39,6 +39,8 @@ func begin(
     var level := HuntingMapV2.selected_level(state,region)
     if not HuntingMapV2.valid_choice(region,level):
         return {"ok":false,"reason":"invalid_map_level"}
+    if HuntingMapV2.R24_REGIONS.has(region) and party_members.size() > 6:
+        return {"ok":false,"reason":"regional_party_max_six"}
     var seen: Dictionary = {}
     var actors: Array = []
     for member in party_members:
@@ -811,6 +813,8 @@ func claim() -> Dictionary:
             receipt["items"] = result.get("items",{}).duplicate(true)
             receipt["reward_claimed"] = true
             receipt["reward_claim_tick"] = owner_state.tick
+            if HuntingMapV2.R24_REGIONS.has(region_id):
+                receipt["regional_commission_lt"] = int(result.get("regional_commission_lt",0))
             if mode == "multicamp":
                 receipt["mode"] = mode
                 receipt["camp_id"] = PveMultiCampPopulationV1.camp_id(camp_index)
@@ -942,6 +946,8 @@ func _settle_terminal() -> Dictionary:
     var terminal_receipt := {
         "outcome":battle.outcome,"settled_tick":when,"members":members.duplicate(true)
     }
+    if HuntingMapV2.R24_REGIONS.has(region_id):
+        terminal_receipt["region_id"] = region_id
     var boss_id := str(spawn_data.get("v63_boss_id",""))
     if not boss_id.is_empty():
         terminal_receipt["v63_boss_id"] = boss_id
@@ -1116,7 +1122,7 @@ static func restore_state(state: SimulationState, saved: Dictionary, preview_ove
     var region := str(saved.get("region_id",""))
     var level := int(saved.get("difficulty",0))
     var id := str(saved.get("encounter_id",""))
-    if id.is_empty() or not HuntingMapV2.valid_choice(region,level) or not state.regions.has(StringName(region)):
+    if id.is_empty() or not HuntingMapV2.valid_choice(region,level) or (not state.regions.has(StringName(region)) and not HuntingMapV2.R24_REGIONS.has(region)):
         return {"ok":false,"reason":"unknown_saved_map"}
     var battle_data = saved.get("battle",{})
     if not (battle_data is Dictionary):

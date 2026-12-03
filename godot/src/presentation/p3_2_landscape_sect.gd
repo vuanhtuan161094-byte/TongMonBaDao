@@ -1824,10 +1824,22 @@ func _build_pve_party_picker() -> void:
     var title := Label.new()
     title.text = "CHỌN ĐỘI SĂN · THANH TRÚC LÂM"
     title.position = Vector2(24,16)
-    title.size = Vector2(890,34)
+    title.size = Vector2(490,34)
     title.add_theme_font_size_override("font_size",23)
     title.add_theme_color_override("font_color",JADE_DARK)
     pve_party_picker_panel.add_child(title)
+    var region_picker := OptionButton.new()
+    region_picker.name = "R24RegionPicker"
+    region_picker.position = Vector2(520,18)
+    region_picker.size = Vector2(396,34)
+    region_picker.add_item("Thanh Trúc Lâm · săn tự do")
+    region_picker.set_item_metadata(0,"")
+    for region in HuntingMapV2.R24_REGIONS.keys():
+        var content: Dictionary = HuntingMapV2.R24_REGIONS[region]
+        region_picker.add_item("%02d · %s" % [int(content["realm"]),str(content["name"])])
+        region_picker.set_item_metadata(region_picker.item_count-1,region)
+    pve_party_picker_panel.add_child(region_picker)
+    region_picker.item_selected.connect(func(_index: int): _update_pve_party_picker_controls(pve_party_picker_list.get_child_count()))
 
     var instructions := Label.new()
     instructions.text = "Đi săn tự do: chọn 1–30 đệ tử V2 khỏe, rảnh; mặc định mỗi người săn riêng. Boss vẫn yêu cầu đúng đội 6 người."
@@ -2480,7 +2492,7 @@ func _refresh_v63_boss_panel() -> void:
         b3_hunt_facts.size = Vector2(736,420)
         b3_hunt_facts.add_theme_font_size_override("font_size",22)
     else:
-        b3_hunt_title.text = "V6.5 BOSS · COMBAT V2"
+        b3_hunt_title.text = "SĂN THEO VÙNG · COMBAT V2" if multicamp_encounter_id.begins_with("pve:r24_region:") else "V6.5 BOSS · COMBAT V2"
         b3_hunt_arena.visible = true
         b3_hunt_facts_panel.position = Vector2(746,82)
         b3_hunt_facts_panel.size = Vector2(382,484)
@@ -2519,7 +2531,7 @@ func _latest_v63_boss_receipt_id() -> String:
     var best_sequence := -1
     for raw_id in state.sect.v2_pve_settlement_receipts.keys():
         var encounter_id := str(raw_id)
-        if not encounter_id.begins_with("pve:v63_boss:"):
+        if not encounter_id.begins_with("pve:v63_boss:") and not encounter_id.begins_with("pve:r24_region:"):
             continue
         var raw_receipt = state.sect.v2_pve_settlement_receipts[raw_id]
         if not (raw_receipt is Dictionary):
@@ -2576,6 +2588,10 @@ func _latest_pve_result_id() -> String:
 
 func _v63_boss_display_name(boss_id: String, encounter_id: String = "") -> String:
     var resolved_id := boss_id
+    if encounter_id.begins_with("pve:r24_region:"):
+        var parts := encounter_id.split(":")
+        if parts.size() >= 3:
+            return str(HuntingMapV2.R24_REGIONS.get(parts[2],{}).get("name","Săn theo vùng"))
     if resolved_id.is_empty() and encounter_id.begins_with("pve:v63_boss:"):
         var parts := encounter_id.split(":",false)
         if parts.size() >= 5:
@@ -2638,7 +2654,7 @@ func _open_latest_pve_result() -> void:
 func _open_saved_pve_result(encounter_id: String) -> void:
     if state == null or encounter_id.is_empty():
         return
-    if encounter_id.begins_with("pve:v63_boss:"):
+    if encounter_id.begins_with("pve:v63_boss:") or encounter_id.begins_with("pve:r24_region:"):
         _open_saved_v63_boss_result(encounter_id)
         return
     var receipt: Dictionary = state.sect.v2_pve_settlement_receipts.get(encounter_id,{})
@@ -3084,8 +3100,9 @@ func _update_pve_party_picker_controls(eligible_count: int) -> void:
     var boss_preview_enabled := V63FeatureGates.is_enabled("boss_encounters",_current_v63_preview_overrides())
     var can_start := selected_count > 0 and selected_count <= limit         and not active_elsewhere and (join_ready if pve_party_picker_join_mode else new_world_ready)
     if pve_party_picker_start != null:
-        pve_party_picker_start.disabled = not can_start
-        pve_party_picker_start.text = "Thêm vào bãi săn" if pve_party_picker_join_mode else "Vào bãi săn"
+        var regional := not _r24_selected_region().is_empty()
+        pve_party_picker_start.disabled = not can_start or (regional and (selected_count > 6 or pve_party_picker_join_mode))
+        pve_party_picker_start.text = "Săn theo vùng" if regional else ("Thêm vào bãi săn" if pve_party_picker_join_mode else "Vào bãi săn")
     if pve_party_picker_boss_start != null:
         pve_party_picker_boss_start.disabled = not boss_preview_enabled or pve_party_picker_join_mode             or selected_count != 6 or not new_world_ready or active_elsewhere             or pve_party_picker_boss_selector == null             or pve_party_picker_boss_selector.item_count == 0
         pve_party_picker_boss_start.text = "Thách Boss" if boss_preview_enabled else "Boss chưa mở"
@@ -3120,7 +3137,41 @@ func _update_pve_party_picker_controls(eligible_count: int) -> void:
             pve_party_picker_history_button.disabled = latest_result_id.is_empty()
     _refresh_v63_boss_selection_details()
 
+func _r24_selected_region() -> String:
+    if pve_party_picker_panel == null:
+        return ""
+    var picker := pve_party_picker_panel.get_node_or_null("R24RegionPicker") as OptionButton
+    return str(picker.get_selected_metadata()) if picker != null and picker.selected >= 0 else ""
+
+func _r24_start_region(region: String) -> void:
+    if not _runtime_ui_write_ready() or pve_party_picker_join_mode or not state.sect.v2_pve_active_runs.is_empty() or not state.sect.b3_hunt.is_empty():
+        return
+    var party := _multicamp_party_for_ids(pve_party_selected_ids)
+    if party.is_empty() or party.size() > 6:
+        pve_party_picker_feedback.text = "Chọn từ 1 đến 6 đệ tử khỏe, rảnh."
+        return
+    var level := HuntingMapV2.selected_level(state,region)
+    var choice := HuntingMapV2.choose_level(state,region,level)
+    if not bool(choice.get("ok",false)):
+        pve_party_picker_feedback.text = str(choice.get("reason","Bản đồ chưa sẵn sàng"))
+        return
+    var id := "pve:r24_region:%s:%d:%d" % [region,state.seed,state.sect.v2_pve_settlement_receipts.size()]
+    var session := HuntingPveRunV2.new()
+    var result := session.begin(state,region,id,state.seed ^ state.tick ^ region.hash(),party,"",_current_v63_preview_overrides())
+    if not bool(result.get("ok",false)):
+        pve_party_picker_feedback.text = str(result.get("reason","Không thể vào trận"))
+        return
+    _close_pve_party_picker()
+    _open_v63_boss_panel(StringName(str(party[0]["disciple_id"])),id)
+    await _save_runtime_async_barrier()
+    _refresh_b3_hunt_panel()
+    _refresh_all()
+
 func _start_multicamp_hunt_for_picked_party() -> void:
+    var region := _r24_selected_region()
+    if not region.is_empty():
+        await _r24_start_region(region)
+        return
     if runtime_session == null or runtime_session.owner == null or state == null:
         return
     var selected: Array = []
@@ -5337,7 +5388,7 @@ func _eco06_cashflow_text() -> String:
         "SỔ THU CHI · NGÀY %d MÔ PHỎNG\n"
         + "Bán nguyên liệu +%d LT · Linh Mạch +%d LT gộp\n"
         + "Săn quái +%d LT gộp · thuế về quỹ +%d LT\n"
-        + "Phí học đã chuyển về quỹ +%d LT\n"
+        + "Phí học +%d LT · Thưởng vùng +%d LT\n"
         + "Mua nguyên liệu -%d LT · Gieo trồng -%d LT\n"
         + "Lương đã trả -%d LT\n"
         + "Chênh lệch từ các biên nhận trên: %d LT\n"
@@ -5345,7 +5396,7 @@ func _eco06_cashflow_text() -> String:
     ) % [
         int(state.tick/EconomySystem.V2_DAY_TICKS)+1,
         int(ledger.get("income",0)),int(ledger.get("origin_income",0)),
-        int(ledger.get("hunt_gross",0)),int(ledger.get("hunt_tax",0)),int(ledger.get("study_income",0)),
+        int(ledger.get("hunt_gross",0)),int(ledger.get("hunt_tax",0)),int(ledger.get("study_income",0)),int(ledger.get("region_income",0)),
         int(ledger.get("purchases",0)),int(ledger.get("seed_costs",0)),
         int(ledger.get("wages",0)),int(ledger.get("net_recorded",0)),
         state.sect.spirit_stones

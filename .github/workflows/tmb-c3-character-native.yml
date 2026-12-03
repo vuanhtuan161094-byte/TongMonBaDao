@@ -1,12 +1,6 @@
 name: TMB C3 | recovered Kiếm Tu native motion evidence
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - integration/pve-p0-playable-ui-20261103
-    paths:
-      - 'source_art/character_studio/production/godot_demo/**'
-      - '.github/workflows/tmb-c3-character-native.yml'
 permissions:
   contents: read
 jobs:

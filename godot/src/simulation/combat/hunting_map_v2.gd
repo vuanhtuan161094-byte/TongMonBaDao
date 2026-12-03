@@ -39,11 +39,15 @@ const REGION_CONTENT := {
     }
 }
 
+# The new D16 regions use the existing instanced combat owner, not the
+# legacy autonomous region AI or the continuous Thanh Truc Lam topology.
+const R24_REGIONS := {"hunt_r02":{"name":"Linh Vụ Sơn","realm":2,"normal":["thiet_boi_hung","bich_thuy_xa"],"commissionLT":520,"drops":[]},"hunt_r03":{"name":"Bích Thủy Đàm","realm":3,"normal":["xich_diem_bao"],"commissionLT":950,"drops":[{"species":"xich_diem_bao","id":"tmb.monster.material.r03.essence","chance":0.1,"qty":1},{"species":"xich_diem_bao","id":"tmb.monster.material.r03.bone","chance":0.35,"qty":1}]},"hunt_r04":{"name":"Hắc Thạch Cổ Động","realm":4,"normal":["bich_nhan_toan_nghe"],"commissionLT":1040,"drops":[{"species":"bich_nhan_toan_nghe","id":"tmb.monster.material.r04.essence","chance":0.1,"qty":1},{"species":"bich_nhan_toan_nghe","id":"tmb.monster.material.r04.bone","chance":0.35,"qty":1}]},"hunt_r05":{"name":"Xích Diễm Cốc","realm":5,"normal":["bach_ho_tran_vuc"],"commissionLT":1150,"drops":[{"species":"bach_ho_tran_vuc","id":"tmb.monster.material.r05.essence","chance":0.1,"qty":1},{"species":"bach_ho_tran_vuc","id":"tmb.monster.material.r05.bone","chance":0.35,"qty":1}]},"hunt_r06":{"name":"U Minh Hoang Nguyên","realm":6,"normal":["cot_giap_ma_tuong"],"commissionLT":1270,"drops":[{"species":"cot_giap_ma_tuong","id":"tmb.monster.material.r06.essence","chance":0.1,"qty":1},{"species":"cot_giap_ma_tuong","id":"tmb.monster.material.r06.bone","chance":0.35,"qty":1}]},"hunt_r07":{"name":"Huyết Linh Uyên","realm":7,"normal":["anh_duc_ma_sat","vo_dau_quy_tuong"],"commissionLT":1300,"drops":[{"species":"vo_dau_quy_tuong","id":"tmb.monster.material.r07.essence","chance":0.35,"qty":1},{"species":"anh_duc_ma_sat","id":"tmb.monster.material.r07.bone","chance":0.35,"qty":1}]},"hunt_r08":{"name":"Hư Phong Vực","realm":8,"normal":["hac_lan_ngu_yeu"],"commissionLT":1790,"drops":[{"species":"hac_lan_ngu_yeu","id":"tmb.monster.material.r08.essence","chance":0.1,"qty":1},{"species":"hac_lan_ngu_yeu","id":"tmb.monster.material.r08.bone","chance":0.35,"qty":1}]},"hunt_r09":{"name":"Vạn Yêu Thành","realm":9,"normal":["kim_vu_ung"],"commissionLT":1970,"drops":[{"species":"kim_vu_ung","id":"tmb.monster.material.r09.essence","chance":0.1,"qty":1},{"species":"kim_vu_ung","id":"tmb.monster.material.r09.bone","chance":0.35,"qty":1}]},"hunt_r10":{"name":"Thiên Kiếp Hoang Địa","realm":10,"normal":["bach_cot_cuu_anh"],"commissionLT":2720,"drops":[{"species":"bach_cot_cuu_anh","id":"tmb.monster.material.r10.essence","chance":0.1,"qty":1},{"species":"bach_cot_cuu_anh","id":"tmb.monster.material.r10.bone","chance":0.35,"qty":1}]},"hunt_r11":{"name":"Tiên Linh Sơn","realm":11,"normal":["u_minh_mieu"],"commissionLT":2930,"drops":[{"species":"u_minh_mieu","id":"linh_thu_cot_ngoc","chance":0.15,"qty":1},{"species":"u_minh_mieu","id":"tmb.monster.material.r11.bone","chance":0.35,"qty":1}]},"hunt_r12":{"name":"Địa Tiên Cổ Điện","realm":12,"normal":["liet_hoa_su"],"commissionLT":3850,"drops":[{"species":"liet_hoa_su","id":"tmb.monster.material.r12.essence","chance":0.1,"qty":1},{"species":"liet_hoa_su","id":"tmb.monster.material.r12.bone","chance":0.35,"qty":1}]},"hunt_r13":{"name":"Thiên Vũ Đài","realm":13,"normal":["hac_vu_yeu_tuong"],"commissionLT":5230,"drops":[{"species":"hac_vu_yeu_tuong","id":"tmb.monster.material.r13.essence","chance":0.15,"qty":1},{"species":"hac_vu_yeu_tuong","id":"tmb.monster.material.r13.bone","chance":0.35,"qty":1}]},"hunt_r14":{"name":"Huyền Băng Thiên Hồ","realm":14,"normal":["bach_cot_yeu_nhan"],"commissionLT":7010,"drops":[{"species":"bach_cot_yeu_nhan","id":"tmb.monster.material.r14.essence","chance":0.15,"qty":1},{"species":"bach_cot_yeu_nhan","id":"tmb.monster.material.r14.bone","chance":0.35,"qty":1}]},"hunt_r15":{"name":"Tiên Tủy Hải","realm":15,"normal":["hac_giac_yeu_vien","quy_hoa_phap_su"],"commissionLT":9250,"drops":[{"species":"quy_hoa_phap_su","id":"tmb.monster.material.r15.essence","chance":0.35,"qty":1},{"species":"hac_giac_yeu_vien","id":"tmb.monster.material.r15.bone","chance":0.35,"qty":1}]},"hunt_r16":{"name":"Kim Tiên Cấm Địa","realm":16,"normal":["dia_nguc_ma_soai"],"commissionLT":12230,"drops":[{"species":"dia_nguc_ma_soai","id":"tmb.monster.material.r16.essence","chance":0.15,"qty":1},{"species":"dia_nguc_ma_soai","id":"tmb.monster.material.r16.bone","chance":0.35,"qty":1}]},"hunt_r17":{"name":"Thái Ất Lôi Trì","realm":17,"normal":["bang_phach_giao"],"commissionLT":15990,"drops":[{"species":"bang_phach_giao","id":"tmb.monster.material.r17.essence","chance":0.15,"qty":1},{"species":"bang_phach_giao","id":"tmb.monster.material.r17.bone","chance":0.35,"qty":1}]},"hunt_r18":{"name":"Đại La Cốt Hải","realm":18,"normal":["huyen_uyen_ma_quan"],"commissionLT":20800,"drops":[{"species":"huyen_uyen_ma_quan","id":"dai_la_kim_cot","chance":0.15,"qty":1},{"species":"huyen_uyen_ma_quan","id":"tmb.monster.material.r18.bone","chance":0.35,"qty":1}]},"hunt_r19":{"name":"Vạn Tiên Chiến Trường","realm":19,"normal":["bat_tu_huyet_ma"],"commissionLT":26960,"drops":[{"species":"bat_tu_huyet_ma","id":"tmb.monster.material.r19.essence","chance":0.15,"qty":1},{"species":"bat_tu_huyet_ma","id":"tmb.monster.material.r19.bone","chance":0.35,"qty":1}]},"hunt_r20":{"name":"Tiên Đế Di Cung","realm":20,"normal":["cuu_thien_phuong_hoang"],"commissionLT":34830,"drops":[{"species":"cuu_thien_phuong_hoang","id":"tmb.monster.material.r20.essence","chance":0.15,"qty":1},{"species":"cuu_thien_phuong_hoang","id":"tmb.monster.material.r20.bone","chance":0.35,"qty":1}]},"hunt_r21":{"name":"Thần Mạch Sơn","realm":21,"normal":["huyet_nguyet_quy_vuong"],"commissionLT":47420,"drops":[{"species":"huyet_nguyet_quy_vuong","id":"tmb.monster.material.r21.essence","chance":0.35,"qty":1},{"species":"huyet_nguyet_quy_vuong","id":"than_thu_cot","chance":0.15,"qty":1}]},"hunt_r22":{"name":"Chân Thần Cổ Thành","realm":22,"normal":["hu_khong_thien_chu"],"commissionLT":60480,"drops":[{"species":"hu_khong_thien_chu","id":"tmb.monster.material.r22.essence","chance":0.15,"qty":1},{"species":"hu_khong_thien_chu","id":"tmb.monster.material.r22.bone","chance":0.35,"qty":1}]},"hunt_r23":{"name":"Tinh Hà Thần Vực","realm":23,"normal":["hu_khong_linh_mieu"],"commissionLT":77140,"drops":[{"species":"hu_khong_linh_mieu","id":"tmb.monster.material.r23.essence","chance":0.15,"qty":1},{"species":"hu_khong_linh_mieu","id":"tmb.monster.material.r23.bone","chance":0.35,"qty":1}]},"hunt_r24":{"name":"Thiên Quân Cấm Uyên","realm":24,"normal":["hon_don_hung_thu"],"commissionLT":98370,"drops":[{"species":"hon_don_hung_thu","id":"tmb.monster.material.r24.essence","chance":0.15,"qty":1},{"species":"hon_don_hung_thu","id":"tmb.monster.material.r24.bone","chance":0.35,"qty":1}]},"hunt_r25":{"name":"Thần Vương Chiến Địa","realm":25,"normal":["cuu_u_yeu_ton"],"commissionLT":125420,"drops":[{"species":"cuu_u_yeu_ton","id":"tmb.monster.material.r25.essence","chance":0.15,"qty":1},{"species":"cuu_u_yeu_ton","id":"tmb.monster.material.r25.bone","chance":0.35,"qty":1}]},"hunt_r26":{"name":"Hỗn Nguyên Thần Hải","realm":26,"normal":["hu_khong_yeu_lien","cuu_u_huyet_hat"],"commissionLT":159840,"drops":[{"species":"hu_khong_yeu_lien","id":"tmb.monster.material.r26.essence","chance":0.35,"qty":1},{"species":"cuu_u_huyet_hat","id":"tmb.monster.material.r26.bone","chance":0.35,"qty":1}]},"hunt_r27":{"name":"Thần Đế Cổ Mộ","realm":27,"normal":["diet_gioi_ma_su"],"commissionLT":203690,"drops":[{"species":"diet_gioi_ma_su","id":"tmb.monster.material.r27.essence","chance":0.15,"qty":1},{"species":"diet_gioi_ma_su","id":"tmb.monster.material.r27.bone","chance":0.35,"qty":1}]},"hunt_r28":{"name":"Vô Tướng Thần Vực","realm":28,"normal":["hon_nguyen_lan_thu"],"commissionLT":259500,"drops":[{"species":"hon_nguyen_lan_thu","id":"tmb.monster.material.r28.essence","chance":0.15,"qty":1},{"species":"hon_nguyen_lan_thu","id":"tmb.monster.material.r28.bone","chance":0.35,"qty":1}]},"hunt_r29":{"name":"Hỗn Độn Biên Hoang","realm":29,"normal":["vo_tuong_yeu_long"],"commissionLT":370520,"drops":[{"species":"vo_tuong_yeu_long","id":"tmb.monster.material.r29.essence","chance":0.15,"qty":1},{"species":"vo_tuong_yeu_long","id":"tmb.monster.material.r29.bone","chance":0.35,"qty":1}]},"hunt_r30":{"name":"Sáng Thế Thiên Khuyết","realm":30,"normal":["vo_tuong_yeu_long"],"commissionLT":420790,"drops":[{"species":"vo_tuong_yeu_long","id":"tmb.monster.material.r29.essence","chance":0.15,"qty":1},{"species":"vo_tuong_yeu_long","id":"tmb.monster.material.r29.bone","chance":0.35,"qty":1}]}}
+
 static func valid_choice(region_id: String, level: int) -> bool:
-    return REGION_CONTENT.has(region_id) and LEVELS.has(level)
+    return (REGION_CONTENT.has(region_id) or R24_REGIONS.has(region_id)) and LEVELS.has(level)
 
 static func choose_level(state: SimulationState, region_id: String, level: int) -> Dictionary:
-    if not state.sect.p3_7_resources_enabled or not valid_choice(region_id,level) or not state.regions.has(StringName(region_id)):
+    if not state.sect.p3_7_resources_enabled or not valid_choice(region_id,level) or (not state.regions.has(StringName(region_id)) and not R24_REGIONS.has(region_id)):
         return {"ok":false,"reason":"region_or_level_not_available"}
     state.sect.v2_pve_selected_levels[region_id] = level
     state.sect.v2_pve_enabled = true
@@ -76,6 +80,8 @@ static func overview(region_id: String) -> Dictionary:
 static func spawn(region_id: String, level: int, encounter_id: String, seed: int) -> Dictionary:
     if not valid_choice(region_id,level) or encounter_id.is_empty():
         return {"ok":false,"reason":"unknown_region_level_or_encounter"}
+    if R24_REGIONS.has(region_id):
+        return _spawn_r24(region_id,level,encounter_id,seed)
     var content: Dictionary = REGION_CONTENT[region_id]
     var spec: Dictionary = LEVELS[level]
     var rng := GameRng.new(seed)
@@ -118,6 +124,62 @@ static func spawn(region_id: String, level: int, encounter_id: String, seed: int
         "rare_chance":float(spec["rare"]),
         "has_boss":include_boss,"elite_count":elite_count}
 
+static func _spawn_r24(region_id: String, level: int, encounter_id: String, seed: int) -> Dictionary:
+    var row: Dictionary = R24_REGIONS[region_id]
+    var rng := GameRng.new(seed)
+    var monsters: Array = []
+    var normals: Array = row["normal"]
+    for i in range(int(LEVELS[level]["count"])):
+        # Cycle the authored source species first, then choose deterministically.
+        var species := str(normals[i] if i < normals.size() else normals[rng.randi_range(0,normals.size()-1)])
+        var actor := MonsterCatalogueV2.create_r24_actor(species,level,"%s/mob_%02d" % [encounter_id,i])
+        if not bool(actor.get("ok",false)):
+            return actor
+        actor["id"] = "mob_%02d" % i
+        actor["position"] = Vector2(23.0+float(i%3)*0.8,8.0+float(i/3)*0.9)
+        actor["region_id"] = region_id
+        actor["difficulty_level"] = level
+        monsters.append(actor)
+    return {"ok":true,"encounter_id":encounter_id,"region_id":region_id,"level":level,
+        "monsters":monsters,"reward_seed":seed,"resource_factor":1.0,"rare_chance":0.0,
+        "has_boss":false,"elite_count":0}
+
+static func _r24_preview_drops(spawn_data: Dictionary) -> Dictionary:
+    var row: Dictionary = R24_REGIONS.get(str(spawn_data.get("region_id","")),{})
+    var result: Dictionary = {}
+    var rng := GameRng.new(int(spawn_data.get("reward_seed",0))+7331)
+    for actor in spawn_data.get("monsters",[]):
+        for drop in row.get("drops",[]):
+            if str(actor.get("species_id","")) == str(drop["species"]) and rng.chance(float(drop["chance"])):
+                var id := str(drop["id"])
+                result[id] = int(result.get(id,0))+int(drop["qty"])
+    return result
+
+# One sect-wide regional daily ledger; first eligible won tier pins the day.
+# No advance payment, no roster multiplier, no award for a failed encounter.
+static func _r24_settle_commission(state: SimulationState, region: String) -> int:
+    if not state.sect.economy_a_enabled or not R24_REGIONS.has(region):
+        return 0
+    var day := int(state.tick/EconomySystem.V2_DAY_TICKS)
+    var key := "r24-region-day:%d" % day
+    var prior: Dictionary = state.sect.economy_a_receipts.get(key,{})
+    var row: Dictionary = R24_REGIONS[region]
+    var tier := int(row["realm"])
+    if int(prior.get("realm",tier)) != tier:
+        return 0
+    var count := clampi(int(prior.get("wins",0)),0,3)
+    if count >= 3:
+        return 0
+    var cap := int(row["commissionLT"])
+    var amount := int((count+1)*cap/3)-int(count*cap/3)
+    if amount <= 0 or state.sect.spirit_stones > EconomySystem.V2_MAX_STONES-amount:
+        return 0
+    state.sect.spirit_stones += amount
+    state.sect.economy_a_receipts[key] = {"kind":"r24_region_day","day":day,
+        "tick":state.tick,"realm":tier,"wins":count+1,"gross":int(prior.get("gross",0))+amount}
+    state.sect.economy_a_event_count += 1
+    return amount
+
 # Preview is completely pure: showing the drop panel does NOT grant items.
 # The reward contract uses only registered P3.7 materials and resolves once
 # for a victorious, genuinely finished MapBattleV2 encounter.
@@ -128,6 +190,8 @@ static func preview_reward(spawn_data: Dictionary) -> Dictionary:
     var level := int(spawn_data.get("level",0))
     if not valid_choice(id,level):
         return {}
+    if R24_REGIONS.has(id):
+        return _r24_preview_drops(spawn_data)
     var content: Dictionary = REGION_CONTENT[id]
     var factor := float(LEVELS[level]["yield"])
     var result: Dictionary = {}
@@ -188,6 +252,19 @@ static func claim_reward(state: SimulationState, spawn_data: Dictionary, battle:
         return {"ok":false,"reason":"wrong_encounter"}
     if state.sect.v2_pve_reward_claims.has(encounter_id):
         return {"ok":false,"reason":"duplicate_claim"}
+    var region := str(spawn_data.get("region_id",""))
+    if R24_REGIONS.has(region):
+        # Rebuild the exact spawned roster from the saved seed. Confirm every
+        # authored actor really reached HP0, including ID and species.
+        var canonical := spawn(region,int(spawn_data.get("level",0)),encounter_id,int(spawn_data.get("reward_seed",0)))
+        if not bool(canonical.get("ok",false)):
+            return canonical
+        var expected: Array = canonical["monsters"]
+        for mob in expected:
+            var actual: Dictionary = battle.actors.get(str(mob["id"]),{})
+            if str(actual.get("side","")) != "monster" or str(actual.get("species_id","")) != str(mob["species_id"]) or float(actual.get("hp",1.0)) > 0.0:
+                return {"ok":false,"reason":"r24_victory_roster_mismatch"}
+        spawn_data = canonical
     var items := preview_reward(spawn_data)
     var guaranteed := preview_body_guarantee(state,spawn_data)
     for item_id in guaranteed.keys():
@@ -227,5 +304,6 @@ static func claim_reward(state: SimulationState, spawn_data: Dictionary, battle:
             (progress+1) % LINH_TUY_GUARANTEE_WINS
         )
     state.sect.v2_pve_reward_claims[encounter_id] = true
+    var commission := _r24_settle_commission(state,region)
     return {"ok":true,"encounter_id":encounter_id,"region_id":spawn_data["region_id"],
-        "level":spawn_data["level"],"items":items}
+        "level":spawn_data["level"],"items":items,"regional_commission_lt":commission}

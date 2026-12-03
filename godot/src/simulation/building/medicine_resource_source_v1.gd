@@ -64,6 +64,14 @@ static func routes_for_ingredient(resource_id: StringName) -> Dictionary:
             "name":str(map_data.get("name", raw_id)),
             "rare":is_rare
         })
+    # R24 authored normal-source instance drop route, not a guaranteed item.
+    for region in HuntingMapV2.R24_REGIONS.keys():
+        var row: Dictionary = HuntingMapV2.R24_REGIONS[region]
+        for drop in row["drops"]:
+            if str(drop["id"]) == str(resource_id):
+                instance_map_sources.append({"kind":"instanced_hunting_map","region_id":region,
+                    "name":row["name"],"rare":true,"species_id":drop["species"],
+                    "chance":drop["chance"],"quantity":drop["qty"]})
     # The canonical P0 world is a separate continuous route: only an
     # authoritative kill reward with a real, loot-ready species can provide
     # the resource. Discover existing drop tables; never synthesize loot.
