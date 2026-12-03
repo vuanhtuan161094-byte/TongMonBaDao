@@ -1463,7 +1463,7 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
     outgoing = R24EarnedGear.direct_modifiers(attacker.get("r24_context_effects",[]),attacker,target,context_kind,damage_element,false,crit,now,0.0,matchup_factor)
     var basic_imprint_armed := context_kind == "basic" and now < float(attacker.get("r24_chanvan_basic_until",-1.0))
     ratio *= maxf(0.0,1.0+float(outgoing["ratio_bonus"])+(0.10 if basic_imprint_armed else 0.0))
-    a_stats["crit_damage"] = maxf(1.0,float(a_stats.get("crit_damage",1.5))+float(outgoing["crit_damage"]))
+    a_stats["crit_damage"] = maxf(1.0,float(a_stats.get("crit_damage",1.5))+float(outgoing["crit_damage"])+clampf(float(cast_event_context.get("r24_artifact_crit_damage",0.0)),0.0,0.15))
     var premitigation := float(a_stats.get("attack",0.0))*ratio*(float(a_stats["crit_damage"]) if crit else 1.0)
     var incoming := R24EarnedGear.direct_modifiers(target.get("r24_context_effects",[]),target,attacker,context_kind,damage_element,true,crit,now,premitigation,matchup_factor)
     if float(incoming["remaining"]) < 1.0:

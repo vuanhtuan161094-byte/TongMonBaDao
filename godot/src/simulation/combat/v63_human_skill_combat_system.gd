@@ -1321,6 +1321,16 @@ static func _begin_cast(battle: MapBattleV2, actor: Dictionary, target: Dictiona
     actor["v63_cast_sequence"] = int(actor.get("v63_cast_sequence", 0)) + 1
     var cast := _cast_record(actor,target,id,skill,deadline)
     cast["mastery_event_id"] = "%s/%s/%d" % [battle.encounter_id,str(actor.id),int(actor.v63_cast_sequence)]
+    if str(actor.get("side","")) == "disciple" and str(target.get("side","")) == "monster" and actor.get("v63_skill_loadout",[]).has(id) and str(skill.get("effect","")) in ["damage","consume_poison","mark","slow","poison"] and float(skill.get("damage_ratio",0.0)) > 0.0:
+        var artifact_groups: Array = []
+        if str(skill.get("element","")) == "lightning":
+            artifact_groups.append("design.phapbao.07")
+        if str(target.get("tier","")) == "boss":
+            artifact_groups.append("design.phapbao.11")
+        var artifact := R24EarnedGear.ready_artifact(actor,artifact_groups,battle.now,str(cast["mastery_event_id"]))
+        if not artifact.is_empty():
+            cast["r24_action_artifact"] = artifact.duplicate(true)
+            R24EarnedGear.commit_artifact(actor,artifact,battle.now,str(cast["mastery_event_id"]))
     if str(skill.get("shape","")) == "circle":
         cast["center"] = target["position"]
     elif str(skill.get("shape", "")) == "line":
@@ -1495,6 +1505,10 @@ static func release_cast_base(battle: MapBattleV2, cast: Dictionary, caster: Dic
     var meaningful := false
     var damage_practice := false
     var effect_practice := false
+    var group_artifact: Dictionary = {}
+    var group_artifact_committed := false
+    if effect == "guard" and int(cast.get("maximum",1)) > 1 and not cast_id.is_empty() and caster.get("v63_skill_loadout",[]).has(id):
+        group_artifact = R24EarnedGear.ready_artifact(caster,["design.phapbao.08"],battle.now,cast_id)
     for target in _cast_targets(battle,caster,cast,effect):
         var caster_position: Vector2 = caster.get("position",Vector2.ZERO)
         var target_position: Vector2 = target.get("position",Vector2.ZERO)
@@ -1548,6 +1562,12 @@ static func release_cast_base(battle: MapBattleV2, cast: Dictionary, caster: Dic
                         "skill_id":id,"shape":str(cast.get("shape",definition.get("shape","single_target"))),
                         "caster_position_at_cast":cast.get("caster_position_at_cast",Vector2.ZERO),
                         "target_position_at_cast":cast.get("target_position_at_cast",Vector2.ZERO)}
+                var action_artifact: Dictionary = cast.get("r24_action_artifact",{})
+                if not action_artifact.is_empty():
+                    if str(action_artifact.get("group","")) == "design.phapbao.07" and str(cast.element) == "lightning":
+                        hit_context["r24_artifact_crit_damage"] = 0.12*float(action_artifact["magnitude"])
+                    elif str(action_artifact.get("group","")) == "design.phapbao.11" and str(target.get("side","")) == "monster" and str(target.get("tier","")) == "boss":
+                        strike_ratio *= 1.0+0.12*float(action_artifact["magnitude"])
                 var strike_damage := battle._deal_direct(caster,target,strike_ratio,"v63_skill",true,str(cast.element),true,id,hit_context)
                 damage += strike_damage
                 if str(definition.get("school","")) == "blade" and repeated_hit_count > 1 and strike_damage > 0.0:
@@ -1596,6 +1616,13 @@ static func release_cast_base(battle: MapBattleV2, cast: Dictionary, caster: Dic
                     if not imprint.is_empty() and capacity*1.10 > float(target.get("v63_capacity_shield_remaining",0.0)):
                         capacity *= 1.10
                         R24EarnedGear.commit_chanvan(caster,imprint,battle.now)
+                if not group_artifact.is_empty() and capacity > 0.0:
+                    var enhanced_capacity := capacity*(1.0+0.12*float(group_artifact["magnitude"]))
+                    if enhanced_capacity > float(target.get("v63_capacity_shield_remaining",0.0)):
+                        capacity = enhanced_capacity
+                        if not group_artifact_committed:
+                            R24EarnedGear.commit_artifact(caster,group_artifact,battle.now,cast_id)
+                            group_artifact_committed = true
                 if capacity > 0.0:
                     target["v63_capacity_shield_remaining"] = maxf(float(target.get("v63_capacity_shield_remaining",0.0)),capacity)
                     target["v63_capacity_shield_until"] = maxf(float(target.get("v63_capacity_shield_until",-1.0)),guard_until)

@@ -122,7 +122,7 @@ func _run() -> void:
         push_error("R24 paid profession effect scope mismatch")
         quit(1)
         return
-    if R24EarnedGear.artifact_catalogue().size() != 122:
+    if R24EarnedGear.artifact_catalogue().size() != 196:
         push_error("R24 artifact catalogue count mismatch")
         quit(1)
         return
