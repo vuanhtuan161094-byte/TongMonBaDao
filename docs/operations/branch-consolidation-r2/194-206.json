@@ -1,0 +1,304 @@
+{
+  "base": "e29fc6e558a4b35bb6e3e56fe849e7462c1794e4",
+  "counts": {
+    "ANCESTOR_ONLY": 6,
+    "SELECTIVE_REVIEW": 7
+  },
+  "rows": [
+    {
+      "head": "qa/o8-async-save-lifecycle-20261101",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 3513,
+      "decision": "ANCESTOR_ONLY",
+      "files": []
+    },
+    {
+      "head": "qa/o8-thread-lifecycle-fix-20261101",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 3511,
+      "decision": "ANCESTOR_ONLY",
+      "files": []
+    },
+    {
+      "head": "qa/pve-aux01-save-return-20261027",
+      "status": "diverged",
+      "ahead": 4,
+      "behind": 3602,
+      "decision": "SELECTIVE_REVIEW",
+      "files": [
+        [
+          "docs/qa/AUX01_ISSUE_41_EVIDENCE_2026-10-27.md",
+          "added"
+        ],
+        [
+          "godot/outputs/qa_aux01_issue41_20261027/logs/combat-hp0-receipt.log",
+          "added"
+        ],
+        [
+          "godot/outputs/qa_aux01_issue41_20261027/logs/identity-fail-closed.log",
+          "added"
+        ],
+        [
+          "godot/outputs/qa_aux01_issue41_20261027/logs/injury120-settlement.log",
+          "added"
+        ],
+        [
+          "godot/outputs/qa_aux01_issue41_20261027/logs/p32-live-integration.log",
+          "added"
+        ],
+        [
+          "godot/outputs/qa_aux01_issue41_20261027/logs/population-idempotency.log",
+          "added"
+        ],
+        [
+          "godot/outputs/qa_aux01_issue41_20261027/logs/runtime-clock-owner-diagnostic.log",
+          "added"
+        ],
+        [
+          "godot/outputs/qa_aux01_issue41_20261027/logs/runtime-clock-owner-fail.log",
+          "added"
+        ],
+        [
+          "godot/outputs/qa_aux01_issue41_20261027/logs/runtime-live-run-1.log",
+          "added"
+        ],
+        [
+          "godot/outputs/qa_aux01_issue41_20261027/logs/runtime-live-run-2.log",
+          "added"
+        ],
+        [
+          "godot/outputs/qa_aux01_issue41_20261027/logs/save-return-reload.log",
+          "added"
+        ],
+        [
+          "godot/tests/simulation/dv2_03_live_runtime_integration_test.gd",
+          "modified"
+        ],
+        [
+          "godot/tests/simulation/pve_save_return_reload_exactly_once_test.gd",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "qa/pve-aux02-world-input-contract-20261027",
+      "status": "diverged",
+      "ahead": 2,
+      "behind": 3605,
+      "decision": "SELECTIVE_REVIEW",
+      "files": [
+        [
+          "godot/qa/pve_aux02_world_input_contract_20261027.md",
+          "added"
+        ],
+        [
+          "godot/qa/pve_aux02_world_input_contract_20261027/logs/godot_import.log",
+          "added"
+        ],
+        [
+          "godot/qa/pve_aux02_world_input_contract_20261027/logs/pve_multicamp_p3_2_live_console.log",
+          "added"
+        ],
+        [
+          "godot/qa/pve_aux02_world_input_contract_20261027/logs/pve_multicamp_p3_2_live_engine.log",
+          "added"
+        ],
+        [
+          "godot/qa/pve_aux02_world_input_contract_20261027/logs/pve_multicamp_p3_2_movement_console.log",
+          "added"
+        ],
+        [
+          "godot/qa/pve_aux02_world_input_contract_20261027/logs/pve_multicamp_p3_2_movement_engine.log",
+          "added"
+        ],
+        [
+          "godot/qa/pve_aux02_world_input_contract_20261027/logs/save_identity_console.log",
+          "added"
+        ],
+        [
+          "godot/qa/pve_aux02_world_input_contract_20261027/logs/save_identity_engine.log",
+          "added"
+        ],
+        [
+          "godot/qa/pve_aux02_world_input_contract_20261027/logs/world_input_contract_console.log",
+          "added"
+        ],
+        [
+          "godot/qa/pve_aux02_world_input_contract_20261027/logs/world_input_contract_engine.log",
+          "added"
+        ],
+        [
+          "godot/tests/presentation/pve_aux02_world_input_contract_test.gd",
+          "added"
+        ],
+        [
+          "godot/tests/presentation/pve_multicamp_p3_2_live_integration_test.gd",
+          "modified"
+        ]
+      ]
+    },
+    {
+      "head": "qa/pve-aux03-vfx-provenance-20261027",
+      "status": "diverged",
+      "ahead": 3,
+      "behind": 3605,
+      "decision": "SELECTIVE_REVIEW",
+      "files": [
+        [
+          "docs/handoffs/2026-10-27/TMB_PVE_AUX03_VFX_PROVENANCE_AND_EVENT_QA_2026-10-27.md",
+          "added"
+        ],
+        [
+          "godot/data/presentation/pve_aux03_vfx_asset_manifest_v1.json",
+          "added"
+        ],
+        [
+          "godot/tests/presentation/pve_jx_sword_vfx_adapter_test.gd",
+          "modified"
+        ]
+      ]
+    },
+    {
+      "head": "qa/pve-play01-independent-evidence-audit-20261026",
+      "status": "diverged",
+      "ahead": 6,
+      "behind": 3606,
+      "decision": "SELECTIVE_REVIEW",
+      "files": [
+        [
+          "docs/operations/TMB_PVE_PLAY01_INDEPENDENT_EVIDENCE_GATE_2026-10-26.md",
+          "added"
+        ],
+        [
+          "docs/operations/TMB_PVE_PLAY01_STATIC_STUTTER_HOTSPOTS_B91D60A_2026-10-26.md",
+          "added"
+        ],
+        [
+          "tools/qa/pve_play01_evidence_audit.py",
+          "added"
+        ],
+        [
+          "tools/qa/test_pve_play01_evidence_audit.py",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "qa/pve-playable-fps-diagnostics-20261026",
+      "status": "diverged",
+      "ahead": 7,
+      "behind": 3609,
+      "decision": "SELECTIVE_REVIEW",
+      "files": [
+        [
+          ".gitignore",
+          "modified"
+        ],
+        [
+          "Run-PVE-FPS-QA.cmd",
+          "added"
+        ],
+        [
+          "docs/operations/TMB_PVE_PERF02_NORMAL_GUI_BENCHMARK_2026-10-26.md",
+          "added"
+        ],
+        [
+          "godot/.gitignore",
+          "modified"
+        ],
+        [
+          "godot/tests/presentation/pve_perf_probe_contract_test.gd",
+          "added"
+        ],
+        [
+          "godot/tools/qa/pve_playable_perf_launcher.gd",
+          "added"
+        ],
+        [
+          "godot/tools/qa/pve_playable_perf_probe.gd",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "qa/pve-save-forensics-20261027",
+      "status": "diverged",
+      "ahead": 15,
+      "behind": 3601,
+      "decision": "SELECTIVE_REVIEW",
+      "files": [
+        [
+          "Run-PVE-Save-Forensics.cmd",
+          "added"
+        ],
+        [
+          "docs/operations/TMB_PVE_AUX01_SAVE_FORENSICS_2026-10-27.md",
+          "added"
+        ],
+        [
+          "godot/tests/simulation/pve_aux01_save_stage_differential_test.gd",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "qa/sx02-manual-pill-window-20261101",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 3517,
+      "decision": "ANCESTOR_ONLY",
+      "files": []
+    },
+    {
+      "head": "qa/sx02-sx01-json-integration-20261101",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 3515,
+      "decision": "ANCESTOR_ONLY",
+      "files": []
+    },
+    {
+      "head": "rc/one-game-playable-20261101",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 3482,
+      "decision": "ANCESTOR_ONLY",
+      "files": []
+    },
+    {
+      "head": "recovery/pve-core-a1-20261027",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 3600,
+      "decision": "ANCESTOR_ONLY",
+      "files": []
+    },
+    {
+      "head": "recovery/pve-playable-visual-a1-20261027",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 3601,
+      "decision": "SELECTIVE_REVIEW",
+      "files": [
+        [
+          "Run-PVE-FPS-QA.cmd",
+          "modified"
+        ],
+        [
+          "docs/handoffs/2026-10-27/TMB_PVE_AUX03_VFX_PROVENANCE_AND_EVENT_QA_2026-10-27.md",
+          "added"
+        ],
+        [
+          "godot/data/presentation/pve_aux03_vfx_asset_manifest_v1.json",
+          "added"
+        ],
+        [
+          "godot/tests/presentation/pve_jx_sword_vfx_adapter_test.gd",
+          "modified"
+        ]
+      ]
+    }
+  ]
+}
