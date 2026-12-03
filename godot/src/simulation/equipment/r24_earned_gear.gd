@@ -53,8 +53,16 @@ static func _context_affix(line: Dictionary) -> bool:
         return condition in ["metal","wood","water","fire","earth","wind skill"]
     return false
 
+static func _support_affix(line: Dictionary) -> bool:
+    var channel := str(line.get("channel",""))
+    var condition := str(line.get("condition",""))
+    return (channel == "healing_received" and condition in ["always","actual healing","self HP<=35%"]) or (channel == "healing_done" and condition == "owned healing") or (channel == "shield_effect" and condition in ["owned guard shield","owned shield skill","owned shield"])
+
+static func _forge_affix(line: Dictionary) -> bool:
+    return str(line.get("pool","")) == "C" and str(line.get("condition","")) == "one eligible forging job" and str(line.get("channel","")) in ["profession_work_speed","profession_xp"]
+
 static func _affix_supported(line: Dictionary) -> bool:
-    return str(line.get("pool","")) in ["A","B"] and (_global_affix(line) or _context_affix(line))
+    return (str(line.get("pool","")) in ["A","B"] and (_global_affix(line) or _context_affix(line) or _support_affix(line))) or _forge_affix(line)
 
 static func _affix_grade(grade: int) -> Dictionary:
     var grades: Array = affix_catalogue().get("grades",[])
@@ -241,12 +249,44 @@ static func equipped_context_effects(state: SimulationState, disciple: DiscipleS
             continue
         for entry in item.get("r24_affixes",[]):
             var line: Dictionary = defs.get(str(entry["id"]),{})
-            if _context_affix(line):
+            if _context_affix(line) or _support_affix(line) or _forge_affix(line):
                 result.append({"source_id":"r24/affix/"+str(item["id"])+"/"+str(entry["id"]),"channel":line["channel"],"condition":line["condition"],"value":float(entry["value"])})
     return result
 
 # No new combat action, no proc RNG: effects are evaluated only at a real
 # direct hit. Conditions that need an unimplemented event remain inert.
+static func support_factor(actor: Dictionary, target: Dictionary, channel: String, owned: bool, group_skill: bool = false) -> float:
+    var bonus := 0.0
+    var self_low := float(actor.get("hp",0.0)) <= 0.35*float(actor.get("max_hp",1.0))
+    var ally := str(actor.get("id","")) != str(target.get("id",""))
+    var ally_low := ally and float(target.get("hp",0.0)) <= 0.35*float(target.get("max_hp",1.0))
+    for effect in actor.get("r24_context_effects",[]):
+        if not effect is Dictionary or str(effect.get("channel","")) != channel:
+            continue
+        var condition := str(effect.get("condition",""))
+        var applies := false
+        match condition:
+            "always","actual healing","owned eligible recovery except lifesteal": applies = true
+            "self HP<=35%": applies = self_low
+            "owned healing","owned guard shield","owned shield skill","owned shield": applies = owned
+            "owned shield targets ally": applies = owned and ally
+            "owned group shield skill","owned group support skill": applies = owned and group_skill
+            "ally HP <=35%": applies = ally_low
+        if applies and is_finite(float(effect.get("value",0.0))):
+            bonus += float(effect["value"])
+    return maxf(0.0,1.0+bonus)
+
+# Forge effects are frozen at paid admission; passive wait never benefits.
+static func forge_gear_factor(state: SimulationState, worker: DiscipleState, channel: String) -> float:
+    if not state.sect.equipment_enabled:
+        return 1.0
+    var bonus := 0.0
+    for effect in equipped_context_effects(state,worker):
+        if str(effect.get("channel","")) != channel or not str(effect.get("condition","")) in ["forging","one eligible forging job"]:
+            continue
+        bonus += float(effect.get("value",0.0))
+    return maxf(0.25,1.0+bonus)
+
 static func direct_modifiers(effects: Array, self_actor: Dictionary, other: Dictionary, kind: String, element: String, incoming: bool, critical: bool, now: float, premitigation: float = 0.0, matchup: float = 1.0) -> Dictionary:
     var out := {"ratio_bonus":0.0,"crit_chance":0.0,"crit_damage":0.0,"remaining":1.0}
     var basic := kind == "basic"
@@ -419,6 +459,8 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
     var personal: Dictionary = learned.get(str(worker_id),{})
     var inputs: Dictionary = {}
     var seconds := 0
+    var passive_seconds := 0
+    var forge_xp := 0.0
     var wage := -1
     var fee := 0
     var level := WorkforceSystem.new().profession_level_for_state(state,worker,WorkforceSystem.PROF_FORGING)
@@ -464,10 +506,15 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
             if plan.is_empty():
                 return {"ok":false,"reason":"enhancement_plan_missing"}
             inputs = plan["bom"].duplicate(true)
-            seconds = int(plan["seconds"])+int(plan["passive_seconds"])
+            seconds = int(plan["seconds"])
+            passive_seconds = int(plan["passive_seconds"])
             wage = int(plan["wage_cents"][band])
         _:
             return {"ok":false,"reason":"unknown_order"}
+    if kind in ["craft","enhance"] and seconds > 0:
+        var speed := ProfessionModifierSystem.new().total_work_speed_factor(state,worker,level)*forge_gear_factor(state,worker,"profession_work_speed")
+        seconds = maxi(1,ceili(float(seconds)/speed))
+        forge_xp = WorkforceSystem.new().expected_profession_xp_gain(state,worker,WorkforceSystem.PROF_FORGING)*forge_gear_factor(state,worker,"profession_xp")
     if seconds <= 0 or not EconomySystem.new().r24_can_admit(state,wage,fee) \
             or EconomySystem.new().r24_available_cash(state) < fee \
             or not WarehouseSystem.new().consume_requirements(state,inputs):
@@ -477,8 +524,8 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
     var job_id := "r24-forge:%s:%d"%[str(site.id),sequence]
     jobs.append({"job_id":job_id,"worker_id":str(worker_id),"kind":kind,"template_id":template_id,
         "item_id":item_id,"target":target,"distribution":distribution,"inputs":inputs,
-        "started_tick":state.tick,"finish_tick":state.tick+maxi(1,ceili(float(seconds)/60.0)),
-        "r24_wage_cents":wage,"fee":fee})
+        "started_tick":state.tick,"finish_tick":state.tick+maxi(1,ceili(float(seconds+passive_seconds)/60.0)),
+        "r24_wage_cents":wage,"fee":fee,"forge_xp":forge_xp})
     data["jobs"] = jobs
     data["sequence"] = sequence
     site.production_state = data
@@ -608,6 +655,9 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
             continue
         if int(job.get("r24_wage_cents",-1)) >= 0:
             EconomySystem.new().settle_work_wage(state,worker,job_id,int(job["r24_wage_cents"]))
+        if kind in ["craft","enhance"] and float(job.get("forge_xp",0.0)) > 0.0:
+            var profession_key := str(WorkforceSystem.PROF_FORGING)
+            worker.profession_xp[profession_key] = WorkforceSystem.new().profession_xp(worker,WorkforceSystem.PROF_FORGING)+float(job["forge_xp"])
         worker.current_action = &"EVALUATE"
         state.building_event_count += 1
     data["jobs"] = remaining

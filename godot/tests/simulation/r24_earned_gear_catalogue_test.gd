@@ -37,6 +37,12 @@ func _run() -> void:
         push_error("R24 direct context predicate mismatch")
         quit(1)
         return
+    var healer := {"id":"healer","hp":100.0,"max_hp":100.0,"r24_context_effects":[{"channel":"healing_done","condition":"owned healing","value":0.1}]}
+    var patient := {"id":"patient","hp":25.0,"max_hp":100.0,"r24_context_effects":[{"channel":"healing_received","condition":"self HP<=35%","value":0.1}]}
+    if not is_equal_approx(R24EarnedGear.support_factor(healer,patient,"healing_done",true),1.1) or not is_equal_approx(R24EarnedGear.support_factor(healer,patient,"healing_done",false),1.0) or not is_equal_approx(R24EarnedGear.support_factor(patient,healer,"healing_received",true),1.1):
+        push_error("R24 support predicate mismatch")
+        quit(1)
+        return
     var row := R24EarnedGear.definition("design.gear.r01.weapon")
     var base := R24EarnedGear.flat_stats(row,1)
     var improved := R24EarnedGear.flat_stats(row,12,10)

@@ -1363,7 +1363,7 @@ func _heal_ally(actor: Dictionary) -> bool:
         return str(a["id"]) < str(b["id"]) if absf(ar-br)<0.000001 else ar<br
     )
     var target: Dictionary = candidates[0]
-    var healed := minf(float(target["max_hp"])-float(target["hp"]),float(actor["stats"]["attack"])*1.80)
+    var healed := minf(float(target["max_hp"])-float(target["hp"]),float(actor["stats"]["attack"])*1.80*R24EarnedGear.support_factor(actor,target,"healing_done",false)*R24EarnedGear.support_factor(target,actor,"healing_received",false))
     target["hp"] = minf(float(target["max_hp"]),float(target["hp"])+healed)
     _sync_linked_hp(target)
     actor["next_skill"] = now+5.0
@@ -1425,17 +1425,18 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
     if bool(attacker.get("v63_spiritual_root_enabled",false)):
         matchup_factor = V63SpiritualRootEvaluator.elemental_matchup_factor(
             damage_element,str(target.get("primary_element","neutral")))
-    var outgoing := R24EarnedGear.direct_modifiers(attacker.get("r24_context_effects",[]),attacker,target,kind,damage_element,false,false,now)
+    var context_kind := "proc" if kind == "v63_skill" and source_skill_id.is_empty() else kind
+    var outgoing := R24EarnedGear.direct_modifiers(attacker.get("r24_context_effects",[]),attacker,target,context_kind,damage_element,false,false,now)
     a_stats = a_stats.duplicate(true)
-    a_stats["crit_chance"] = clampf(float(a_stats.get("crit_chance",0.05))+float(outgoing["crit_chance"]),0.0,1.0)
+    a_stats["crit_chance"] = float(a_stats.get("crit_chance",0.05))+float(outgoing["crit_chance"])
     var crit := false
     if can_crit and kind != "basic_followup":
         crit = rng.chance(CombatStatsV2.effective_crit_chance(a_stats,t_stats))
-    outgoing = R24EarnedGear.direct_modifiers(attacker.get("r24_context_effects",[]),attacker,target,kind,damage_element,false,crit,now)
+    outgoing = R24EarnedGear.direct_modifiers(attacker.get("r24_context_effects",[]),attacker,target,context_kind,damage_element,false,crit,now)
     ratio *= maxf(0.0,1.0+float(outgoing["ratio_bonus"]))
     a_stats["crit_damage"] = maxf(1.0,float(a_stats.get("crit_damage",1.5))+float(outgoing["crit_damage"]))
     var premitigation := float(a_stats.get("attack",0.0))*ratio*(float(a_stats["crit_damage"]) if crit else 1.0)
-    var incoming := R24EarnedGear.direct_modifiers(target.get("r24_context_effects",[]),target,attacker,kind,damage_element,true,crit,now,premitigation,matchup_factor)
+    var incoming := R24EarnedGear.direct_modifiers(target.get("r24_context_effects",[]),target,attacker,context_kind,damage_element,true,crit,now,premitigation,matchup_factor)
     if float(incoming["remaining"]) < 1.0:
         t_stats = t_stats.duplicate(true)
         t_stats["damage_reduction"] = 1.0-(1.0-clampf(float(t_stats.get("damage_reduction",0.0)),0.0,1.0))*float(incoming["remaining"])

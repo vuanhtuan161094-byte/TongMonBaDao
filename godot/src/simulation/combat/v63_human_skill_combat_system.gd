@@ -1554,6 +1554,7 @@ static func release_cast_base(battle: MapBattleV2, cast: Dictionary, caster: Dic
             var guard_until := battle.now+clampf(float(cast.duration),0.5,12.0)
             if str(cast.get("guard_mode",definition.get("guard_mode","mitigation"))) == "capacity_shield":
                 var capacity := maxf(0.0,float(target.get("max_hp",0.0))*clampf(float(cast.get("guard_capacity_ratio",definition.get("guard_capacity_ratio",0.0))),0.0,0.8))
+                capacity *= R24EarnedGear.support_factor(caster,target,"shield_effect",true,int(cast.get("maximum",1)) > 1)
                 if capacity > 0.0:
                     target["v63_capacity_shield_remaining"] = maxf(float(target.get("v63_capacity_shield_remaining",0.0)),capacity)
                     target["v63_capacity_shield_until"] = maxf(float(target.get("v63_capacity_shield_until",-1.0)),guard_until)
@@ -1747,7 +1748,8 @@ static func _cast_targets(battle: MapBattleV2, caster: Dictionary, cast: Diction
     return result
 
 static func _heal_target(battle: MapBattleV2, caster: Dictionary, target: Dictionary, skill_id: String, power: float, cast: Dictionary = {}) -> void:
-    var factor := effective_heal_factor(caster)
+    var owned_heal := not cast.is_empty() and str(skill_definition(skill_id).get("effect","")) == "heal"
+    var factor := effective_heal_factor(caster)*R24EarnedGear.support_factor(caster,target,"healing_done",owned_heal,int(cast.get("maximum",1)) > 1)*R24EarnedGear.support_factor(target,caster,"healing_received",owned_heal)
     var before := float(target.hp)
     var amount := minf(maxf(0.0,float(target.max_hp)*clampf(power,0.0,0.5)*factor),maxf(0.0,float(target.max_hp)-before))
     var adjusted_amount := amount
