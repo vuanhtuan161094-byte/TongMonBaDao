@@ -553,3 +553,40 @@ Scope: TOTAL GAMEPLAY DEPTH DESIGN within existing G05–G07 / ONE GAME, PR72, W
 Integration constraints: one authoritative clock and actor identity; preserve the 60 wall seconds = one scheduler minute rule and current real-time PvE pacing. Arrival precedes active work; switching views cannot complete a journey, duplicate an actor, or mint production. One main job may include travel, waiting, work, haul and deposit phases. Batch cargo must not be spendable as warehouse stock before its authorized receiving event. Preserve the M09 owner-locked temporary hunting loot bag/return policy in docs/design/TMB_MONSTER_BOSS_V2_DESIGN_LOG.md; section 16 immediate item transfer/no bag is historical where conflicting. Existing natural Tu Vi accrual is not a second job. Existing crop countdown/reserved worker rule is retained pending D08 decision on physical planting/harvest/haul; D01 does not authorize a new crop yield or active-work XP during passive growth. Thể Lực Viễn Chinh remains outside-map only per DISCIPLE_V2_STAT_CAUSAL_CONTRACT; new needs/fatigue, exact route lengths/speeds, mode unlocks, collision implementation, interruption rules, logistics ownership and offline limits require later reconciliation. No gameplay code or balance change authorized by this design entry.
 
 Next: D02 DISCIPLE LIFE AI; then D03–D05 before bulk content expansion. Continue within existing design documents; no separate runtime, save, branch or studio.
+
+## D05 — MAP & LOGISTICS — OWNER LOCKED 2026-12-03
+
+TOTAL GAMEPLAY DEPTH DESIGN / G05–G07 / PR72 / ONE GAME / WEB ONLY. Design only; no gameplay implementation.
+
+| ID | Owner decision |
+|---|---|
+| 66C | Quy hoạch theo phân khu, cho phép bố trí công trình trên các lô đất hợp lệ. |
+| 67C | Mở rộng từng khu đất theo cấp Tông Môn và điều kiện lãnh địa. |
+| 68C | Cho phép di dời có thời gian và chi phí phù hợp, bảo toàn tài sản và tiến độ hợp lệ. |
+| 69C | Đường giúp di chuyển hiệu quả; vẫn có thể đi qua địa hình hợp lệ ngoài đường. |
+| 70C | Cải thiện hiệu quả di chuyển và vận chuyển, không tạo buff chiến đấu trực tiếp. |
+| 71C | Có điểm vào, điểm làm việc, điểm nhận và giao hàng phù hợp từng công trình. |
+| 72C | Đặt chỗ theo công suất; AI có thể chờ, đổi điểm phục vụ hoặc thực hiện nhiệm vụ hợp lệ khác. |
+| 73C | Nhiều điểm kho vật lý liên kết với một Kho Tông Môn thống nhất, vận chuyển vẫn có thời gian. |
+| 74C | Người sản xuất tự vận chuyển khi cần; đệ tử hậu cần có thể đảm nhiệm khi được phân công. |
+| 75C | Có mức dự trữ mục tiêu, giới hạn vật tư tại điểm sản xuất và ưu tiên tiếp tế. |
+| 76C | Theo lô hàng, phương tiện và năng lực vận chuyển hợp lệ. |
+| 77C | Mở khóa linh thú vận tải, pháp khí và phương tiện chuyên dụng theo tiến trình. |
+| 78C | Di chuyển đến cổng, thực hiện hành trình có thời gian, xuất hiện tại điểm đến hợp lệ. |
+| 79C | Mang theo vật tư, được tiếp tế qua điểm giao nhận hoặc đoàn hậu cần hợp lệ. |
+| 80C | Có điểm nghỉ, doanh trại hoặc khu vực an toàn với năng lực phục vụ riêng. |
+| 81C | Trở về theo tuyến và phương thức di chuyển hợp lệ; pháp thuật dịch chuyển phải có điều kiện riêng. |
+| 82C | Bảo toàn quyền sở hữu và trạng thái hàng hóa; tiếp tục, hoàn trả hoặc chuyển giao hợp lệ. |
+| 83C | Tìm tuyến thay thế, báo trở ngại, hoàn trả nhiệm vụ hoặc điều động khi cần. |
+| 84C | Duy trì trạng thái và thời gian thực tế, chỉ giảm mức chi tiết hình ảnh và mô phỏng. |
+| 85C | Hiển thị tuyến vận chuyển, hàng đang đi, ETA, công suất, điểm nghẽn và nhu cầu tiếp tế. |
+
+Reconciliation with D01–D04 and M01–M13:
+- D05 supersedes the historical fixed-only presentation layout constraint in GAME_SYSTEM_ARCHITECTURE section 9 / ADR-0003 where conflicting. Valid parcels, unlocks, building placement and relocation are persistent gameplay state in the future implementation, not presentation-only coordinates. Preserve stable building instance IDs, asset registry, service queues, authorized progress and inventory; exact placement geometry and migration of existing fixed layouts remain open. No map/art rebuild authorized here.
+- Keep 30 primary PvE maps, ten ecological zones and twenty camps per map, five difficulty levels, ordinary soft access, maximum six per party and 30 hunters per active world. Travel gates/route availability are not blanket realm locks. Existing active monster and summon caps remain. D05 does not authorize river/bridge barriers on the approved PvE art or mass map activation.
+- One actor identity, one main job, one authoritative clock, D01 arrival before work. Road bonuses are logistics/movement effects in valid contexts, never global combat multipliers. Queue reservations must release or reconcile on cancellation, injury, rerouting or relocation. No duplicated actor or journey completion through view changes.
+- Multiple physical receiving/storage points remain part of one logical Warehouse/ownership authority. Track location, available/reserved/on-route/worksite/consumed quantities without double counting. Local buffers and service throughput constraints do not impose a new global commodity storage cap. Transfers conserve items, cannot be spent from two places, and only authorized receipt/delivery changes usable stock. Exact location-ledger schema, reservation timing and cancellation/refund settlement remain open for D07–D09/D16.
+- PvE supply loadouts and temporary M09 loot bags remain distinct. Remote use of Sect stock cannot bypass carrying, delivery and receipt; existing direct warehouse auto-pill use and immediate loot deposit are migration conflicts, not approved final behavior. No automatic new death/loss rules; maintain existing Injury and expedition stamina contracts. D03 manual breakthroughs and permanent improvement allocations remain owner-controlled.
+- Background/detail simulation must conserve elapsed time, cargo, job progress, and save/reload identity. Exact parcel count, road factors, route lengths, local buffer sizes, transport capacities/unlocks, camp service costs, transfer/teleport conditions, offline limits and balancing require later reconciliation. No numeric assumptions, gameplay changes, Save migration or candidate activation authorized.
+
+Next D06 — PROFESSION SYSTEM; retain existing profession authority in P3_7_PROFESSION_WORK_MODIFIER_SPEC.md and D04 organization.
