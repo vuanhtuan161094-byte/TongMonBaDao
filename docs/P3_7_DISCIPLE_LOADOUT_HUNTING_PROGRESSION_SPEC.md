@@ -674,3 +674,7 @@ For passive cultivation, six-foundation integration, at-home pill/Mật Thất s
 
 
 ---
+
+## D13 — Current cultivation reward authority (2026-12-03)
+
+Owner decision D13 234C in [canonical PvE design log](design/TMB_MONSTER_BOSS_V2_DESIGN_LOG.md) supersedes the earlier blanket prohibition on direct kill Tu Vi: eligible actual monster defeat may grant a separately authored direct fixed Tu Vi award AND separately authored Tinh Nguyen cargo whose fixed reward is granted only when legitimately absorbed. These are two independently budgeted sources, not two credits of the same reward. Exact direct/essence share, value, contribution allocation and rank-gap adjustment remain OPEN; no automatic adoption of old pilot coefficients. Natural Tu Vi remains 1,000 per simulation minute baseline with Chuyen Tu x2; ordinary work/combat does not duplicate the natural source. Fixed injections retain exact authored value unless explicitly scalable. D13 236C preserves no generic Body EXP for every kill. D03 34A requires explicit Sect Master action for each major Tu Vi breakthrough; the old auto-breakthrough option is historical, minor-floor automatic advancement unchanged. D13/M09 temporary loot bag and physical handoff/delivery supersede older immediate Warehouse deposit/no-bag descriptions where conflicting. All gear/physical loot remains Sect property. Preserve current Injury and expedition stamina authority. No runtime, Save or release change authorized by this design update.
