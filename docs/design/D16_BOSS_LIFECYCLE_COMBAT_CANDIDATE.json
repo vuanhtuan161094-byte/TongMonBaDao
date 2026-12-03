@@ -1,0 +1,2227 @@
+{
+  "status": "DESIGN_CANDIDATE_NOT_RUNTIME",
+  "source_head": "6a7ed783fa2748d17ce4e364e240c16d5956d37e",
+  "notes": [
+    "Nine V6.3 named boss identities retained, exact existing phase thresholds and skills; no new skills or Boss IDs. Human/immortal realm/floor assignments candidate, divine fixed 30.10. Hac Lang Vuong remains independent legacy identity, only one reward per life. For r30 replace unsupplied r30 bone/essence with existing r29 material inputs; no new materials. Human bosses existing separate legacy territory aliases. No forced Boss source for baseline; no blanket elemental immunity. Boss stats apply proposed magnitude once; do not additionally apply generic tier factor. Recovery never resets phase latches or life seed; no reward on retreat. AI must use canonical target geometry and existing V63 counter/break mechanic only where actually supported. All nine skills source references not gameplay acceptance."
+  ],
+  "bosses": [
+    {
+      "id": "tmb.boss.thiet_giap_son_vien",
+      "name": "Thiết Giáp Sơn Viên",
+      "origin_species_id": "nham_giap_thu",
+      "origin_rule": "technical mapping only, do not instantiate second species reward",
+      "realm": 1,
+      "floor": 5,
+      "subtype": "thu_linh",
+      "territory": "thanh_truc_lam",
+      "zone": "c10",
+      "territory_slot": 1,
+      "stats": {
+        "max_hp": 855.3866956,
+        "attack": 29.7697080245,
+        "defense": 26.730834237500005,
+        "move_speed": 0.9,
+        "attack_speed": 0,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.05,
+        "crit_damage": 1.5,
+        "crit_resistance": 0.12,
+        "effect_hit": 0.05,
+        "effect_resistance": 0.18,
+        "defense_penetration": 0,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "resistances": {
+        "metal": 0,
+        "wood": 0,
+        "water": 0,
+        "fire": 0,
+        "earth": 0.2,
+        "lightning": 0,
+        "wind": 0,
+        "ice": 0,
+        "yang": 0,
+        "nether": 0
+      },
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 855.3866956,
+          "attack": 29.7697080245,
+          "defense": 26.730834237500005
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 958.0330990720001,
+          "attack": 31.55589050597,
+          "defense": 28.067375949375005
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 1077.787236456,
+          "attack": 33.342072987440005,
+          "defense": 29.40391766125001
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 1214.649107752,
+          "attack": 35.12825546891,
+          "defense": 31.007767715500005
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 1368.6187129600003,
+          "attack": 37.212135030625,
+          "defense": 32.611617769750005
+        }
+      ],
+      "phases": [
+        0.7,
+        0.35
+      ],
+      "skills": [
+        {
+          "id": "tmb.bossskill.thiet_giap_son_vien.rock_slam",
+          "name": "Nham Chấn",
+          "effect": "damage",
+          "shape": "circle",
+          "damage_ratio": 1.25,
+          "range": 4.8,
+          "cast_time": 0.8,
+          "cooldown": 7,
+          "radius": 2.6,
+          "target_limit": 3,
+          "element": "earth",
+          "minimum_phase": 1,
+          "power": 0,
+          "duration": 6,
+          "poison_stacks": 0,
+          "animation_key": "tmb_bossskill_thiet_giap_son_vien_rock_slam",
+          "vfx_key": "v63_original_tmb_bossskill_thiet_giap_son_vien_rock_slam"
+        },
+        {
+          "id": "tmb.bossskill.thiet_giap_son_vien.stone_breaker",
+          "name": "Phá Sơn Kích",
+          "effect": "damage",
+          "shape": "single_target",
+          "damage_ratio": 1.8,
+          "range": 3.6,
+          "cast_time": 1.1,
+          "cooldown": 12,
+          "radius": 0,
+          "target_limit": 3,
+          "element": "earth",
+          "minimum_phase": 2,
+          "power": 0,
+          "duration": 6,
+          "poison_stacks": 0,
+          "animation_key": "tmb_bossskill_thiet_giap_son_vien_stone_breaker",
+          "vfx_key": "v63_original_tmb_bossskill_thiet_giap_son_vien_stone_breaker"
+        },
+        {
+          "id": "tmb.bossskill.thiet_giap_son_vien.active_01",
+          "name": "Hoành Sơn Chưởng",
+          "effect": "damage",
+          "shape": "single_target",
+          "damage_ratio": 1.85,
+          "range": 4.8,
+          "cast_time": 1.8,
+          "cooldown": 11,
+          "radius": 0,
+          "target_limit": 3,
+          "element": "earth",
+          "minimum_phase": 1,
+          "power": 0,
+          "duration": 6,
+          "poison_stacks": 0,
+          "animation_key": "tmb_bossskill_thiet_giap_son_vien_active_01",
+          "vfx_key": "v63_original_tmb_bossskill_thiet_giap_son_vien_active_01"
+        },
+        {
+          "id": "tmb.bossskill.thiet_giap_son_vien.active_02",
+          "name": "Liệt Địa Chấn",
+          "effect": "guard",
+          "shape": "circle",
+          "damage_ratio": 0.05,
+          "range": 4.8,
+          "cast_time": 2,
+          "cooldown": 16,
+          "radius": 3,
+          "target_limit": 3,
+          "element": "earth",
+          "minimum_phase": 2,
+          "power": 0.35,
+          "duration": 4,
+          "poison_stacks": 0,
+          "animation_key": "tmb_bossskill_thiet_giap_son_vien_active_02",
+          "vfx_key": "v63_original_tmb_bossskill_thiet_giap_son_vien_active_02"
+        },
+        {
+          "id": "tmb.bossskill.thiet_giap_son_vien.active_03",
+          "name": "Phi Thạch Truy Sát",
+          "effect": "mark",
+          "shape": "single_target",
+          "damage_ratio": 1.45,
+          "range": 8,
+          "cast_time": 1.7,
+          "cooldown": 13,
+          "radius": 0,
+          "target_limit": 3,
+          "element": "earth",
+          "minimum_phase": 1,
+          "power": 1.15,
+          "duration": 6,
+          "poison_stacks": 0,
+          "animation_key": "tmb_bossskill_thiet_giap_son_vien_active_03",
+          "vfx_key": "v63_original_tmb_bossskill_thiet_giap_son_vien_active_03"
+        },
+        {
+          "id": "tmb.bossskill.thiet_giap_son_vien.ultimate",
+          "name": "Sơn Băng Liệt Địa",
+          "effect": "damage",
+          "shape": "circle",
+          "damage_ratio": 1.25,
+          "range": 5,
+          "cast_time": 3,
+          "cooldown": 38,
+          "radius": 3.2,
+          "target_limit": 3,
+          "element": "earth",
+          "minimum_phase": 3,
+          "power": 0,
+          "duration": 6,
+          "poison_stacks": 0,
+          "animation_key": "tmb_bossskill_thiet_giap_son_vien_ultimate",
+          "vfx_key": "v63_original_tmb_bossskill_thiet_giap_son_vien_ultimate"
+        }
+      ],
+      "source_mechanics": {
+        "theme": null,
+        "counter_element": null,
+        "counter_window": null,
+        "break_gauge_required": null,
+        "stages": null,
+        "laws": null
+      },
+      "lifecycle": {
+        "trigger": "territory_patrol",
+        "cooldown_minutes": 120,
+        "ready_check_minutes": 30,
+        "spawn_probability_per_eligible_window": 1,
+        "warning_seconds": 30,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.002,
+        "escape": null,
+        "phase_latches_never_reset_with_heal": true,
+        "despawn_on_view": false,
+        "scheduled_life_seed": "boss identity + life generation",
+        "max_active_same_identity": 1,
+        "max_summons": 0,
+        "state": [
+          "cooldown",
+          "eligible",
+          "warning",
+          "active",
+          "recovering",
+          "retreated",
+          "settled"
+        ],
+        "difficulty_lock": "spawn difficulty remains through same life"
+      },
+      "party": {
+        "recommended": 1,
+        "maximum_hunters": 30,
+        "maximum_party": 6,
+        "no_headcount_gate": true
+      },
+      "loot": {
+        "guaranteed": {
+          "id": "thanh_thiet",
+          "qty": 1
+        },
+        "rare": {
+          "id": "tinh_lang_bi",
+          "qty": 1,
+          "chance": 0.25
+        },
+        "gear_or_special_pool": {
+          "chance": 0.1,
+          "select_one": true,
+          "eligible_exact_tier_only": true,
+          "source": "D16_ECONOMY_BLUEPRINT_TREASURE_ROUTES_CANDIDATE.json"
+        },
+        "currency": 0
+      },
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "id": "tmb.boss.xich_viem_lang_vuong",
+      "name": "Xích Viêm Lang Vương",
+      "origin_species_id": "hac_lang_vuong",
+      "origin_rule": "technical mapping only, do not instantiate second species reward",
+      "realm": 1,
+      "floor": 7,
+      "subtype": "dai_yeu",
+      "territory": "bach_thach_khe",
+      "zone": "c10",
+      "territory_slot": 2,
+      "stats": {
+        "max_hp": 1588.0895543835702,
+        "attack": 33.505107440603744,
+        "defense": 24.955692997456104,
+        "move_speed": 0.9,
+        "attack_speed": 0,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.05,
+        "crit_damage": 1.5,
+        "crit_resistance": 0.12,
+        "effect_hit": 0.05,
+        "effect_resistance": 0.18,
+        "defense_penetration": 0,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "resistances": {
+        "metal": 0,
+        "wood": 0,
+        "water": 0,
+        "fire": 0.2,
+        "earth": 0,
+        "lightning": 0,
+        "wind": 0,
+        "ice": 0,
+        "yang": 0,
+        "nether": 0
+      },
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 1588.0895543835702,
+          "attack": 33.505107440603744,
+          "defense": 24.955692997456104
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 1778.6603009095988,
+          "attack": 35.51541388703997,
+          "defense": 26.20347764732891
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 2000.9928385232984,
+          "attack": 37.525720333476194,
+          "defense": 27.451262297201716
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 2255.0871672246694,
+          "attack": 39.53602677991242,
+          "defense": 28.94860387704908
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 2540.9432870137125,
+          "attack": 41.88138430075468,
+          "defense": 30.445945456896446
+        }
+      ],
+      "phases": [
+        0.7,
+        0.35
+      ],
+      "skills": [
+        {
+          "id": "tmb.bossskill.xich_viem_lang_vuong.active_01",
+          "name": "Hỏa Lang Đột",
+          "effect": "damage",
+          "shape": "single_target",
+          "damage_ratio": 1.75,
+          "range": 9,
+          "cast_time": 1.9,
+          "cooldown": 12,
+          "radius": 0,
+          "target_limit": 3,
+          "element": "fire",
+          "minimum_phase": 1,
+          "power": 0,
+          "duration": 6,
+          "poison_stacks": 0,
+          "animation_key": "tmb_bossskill_xich_viem_lang_vuong_active_01",
+          "vfx_key": "v63_original_tmb_bossskill_xich_viem_lang_vuong_active_01"
+        },
+        {
+          "id": "tmb.bossskill.xich_viem_lang_vuong.active_02",
+          "name": "Lang Nha Xé",
+          "effect": "mark",
+          "shape": "single_target",
+          "damage_ratio": 0.85,
+          "range": 3.8,
+          "cast_time": 1,
+          "cooldown": 11,
+          "radius": 0,
+          "target_limit": 3,
+          "element": "fire",
+          "minimum_phase": 1,
+          "power": 1.15,
+          "duration": 6,
+          "poison_stacks": 0,
+          "animation_key": "tmb_bossskill_xich_viem_lang_vuong_active_02",
+          "vfx_key": "v63_original_tmb_bossskill_xich_viem_lang_vuong_active_02"
+        },
+        {
+          "id": "tmb.bossskill.xich_viem_lang_vuong.active_03",
+          "name": "Lang Vương Khiếu",
+          "effect": "guard",
+          "shape": "circle",
+          "damage_ratio": 0.05,
+          "range": 4,
+          "cast_time": 1.5,
+          "cooldown": 20,
+          "radius": 3,
+          "target_limit": 3,
+          "element": "fire",
+          "minimum_phase": 2,
+          "power": 0.35,
+          "duration": 4,
+          "poison_stacks": 0,
+          "animation_key": "tmb_bossskill_xich_viem_lang_vuong_active_03",
+          "vfx_key": "v63_original_tmb_bossskill_xich_viem_lang_vuong_active_03"
+        },
+        {
+          "id": "tmb.bossskill.xich_viem_lang_vuong.ultimate",
+          "name": "Liệt Hỏa Lang Nguyên",
+          "effect": "damage",
+          "shape": "circle",
+          "damage_ratio": 0.7,
+          "range": 7,
+          "cast_time": 2.7,
+          "cooldown": 36,
+          "radius": 3.4,
+          "target_limit": 3,
+          "element": "fire",
+          "minimum_phase": 3,
+          "power": 0,
+          "duration": 6,
+          "poison_stacks": 0,
+          "animation_key": "tmb_bossskill_xich_viem_lang_vuong_ultimate",
+          "vfx_key": "v63_original_tmb_bossskill_xich_viem_lang_vuong_ultimate"
+        }
+      ],
+      "source_mechanics": {
+        "theme": null,
+        "counter_element": null,
+        "counter_window": null,
+        "break_gauge_required": null,
+        "stages": null,
+        "laws": null
+      },
+      "lifecycle": {
+        "trigger": "convergence_event",
+        "cooldown_minutes": 240,
+        "ready_check_minutes": 30,
+        "spawn_probability_per_eligible_window": 0.25,
+        "warning_seconds": 60,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.0015,
+        "escape": {
+          "hp_threshold": 0.15,
+          "warning_seconds": 8,
+          "condition": "no eligible hunter in territory after warning; retreat no reward, preserve life until next valid window"
+        },
+        "phase_latches_never_reset_with_heal": true,
+        "despawn_on_view": false,
+        "scheduled_life_seed": "boss identity + life generation",
+        "max_active_same_identity": 1,
+        "max_summons": 0,
+        "state": [
+          "cooldown",
+          "eligible",
+          "warning",
+          "active",
+          "recovering",
+          "retreated",
+          "settled"
+        ],
+        "difficulty_lock": "spawn difficulty remains through same life"
+      },
+      "party": {
+        "recommended": 6,
+        "maximum_hunters": 30,
+        "maximum_party": 6,
+        "no_headcount_gate": true
+      },
+      "loot": {
+        "guaranteed": {
+          "id": "tinh_lang_bi",
+          "qty": 2
+        },
+        "rare": {
+          "id": "yeu_dan",
+          "qty": 1,
+          "chance": 0.35
+        },
+        "gear_or_special_pool": {
+          "chance": 0.1,
+          "select_one": true,
+          "eligible_exact_tier_only": true,
+          "source": "D16_ECONOMY_BLUEPRINT_TREASURE_ROUTES_CANDIDATE.json"
+        },
+        "currency": 0
+      },
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "id": "tmb.boss.bach_doc_chu_hau",
+      "name": "Bách Độc Chu Hậu",
+      "origin_species_id": "u_hon",
+      "origin_rule": "technical mapping only, do not instantiate second species reward",
+      "realm": 1,
+      "floor": 9,
+      "subtype": "yeu_vuong",
+      "territory": "hac_phong_coc",
+      "zone": "c10",
+      "territory_slot": 3,
+      "stats": {
+        "max_hp": 2406.863154636471,
+        "attack": 37.293711196051426,
+        "defense": 28.88235785563765,
+        "move_speed": 0.9,
+        "attack_speed": 0,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.05,
+        "crit_damage": 1.5,
+        "crit_resistance": 0.12,
+        "effect_hit": 0.05,
+        "effect_resistance": 0.18,
+        "defense_penetration": 0,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "resistances": {
+        "metal": 0,
+        "wood": 0,
+        "water": 0,
+        "fire": 0,
+        "earth": 0,
+        "lightning": 0,
+        "wind": 0,
+        "ice": 0,
+        "yang": 0,
+        "nether": 0.2
+      },
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 2406.863154636471,
+          "attack": 37.293711196051426,
+          "defense": 28.88235785563765
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 2695.6867331928474,
+          "attack": 39.53133386781451,
+          "defense": 30.326475748419533
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 3032.6475748419534,
+          "attack": 41.7689565395776,
+          "defense": 31.77059364120142
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 3417.7456795837884,
+          "attack": 44.00657921134068,
+          "defense": 33.50353511253967
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 3850.9810474183537,
+          "attack": 46.61713899506428,
+          "defense": 35.23647658387793
+        }
+      ],
+      "phases": [
+        0.7,
+        0.35
+      ],
+      "skills": [
+        {
+          "id": "tmb.bossskill.bach_doc_chu_hau.active_01",
+          "name": "Độc Châm Phún",
+          "effect": "poison",
+          "shape": "circle",
+          "damage_ratio": 1.1,
+          "range": 7.5,
+          "cast_time": 0.9,
+          "cooldown": 9,
+          "radius": 2.8,
+          "target_limit": 3,
+          "element": "nether",
+          "minimum_phase": 1,
+          "power": 0.06,
+          "duration": 10,
+          "poison_stacks": 3,
+          "animation_key": "tmb_bossskill_bach_doc_chu_hau_active_01",
+          "vfx_key": "v63_original_tmb_bossskill_bach_doc_chu_hau_active_01"
+        },
+        {
+          "id": "tmb.bossskill.bach_doc_chu_hau.active_02",
+          "name": "Thiên Võng Phược Thân",
+          "effect": "mark",
+          "shape": "single_target",
+          "damage_ratio": 0.05,
+          "range": 6,
+          "cast_time": 1.8,
+          "cooldown": 16,
+          "radius": 0,
+          "target_limit": 3,
+          "element": "nether",
+          "minimum_phase": 1,
+          "power": 1.15,
+          "duration": 6,
+          "poison_stacks": 0,
+          "animation_key": "tmb_bossskill_bach_doc_chu_hau_active_02",
+          "vfx_key": "v63_original_tmb_bossskill_bach_doc_chu_hau_active_02"
+        },
+        {
+          "id": "tmb.bossskill.bach_doc_chu_hau.active_03",
+          "name": "Độc Vụ Tràn Hang",
+          "effect": "poison",
+          "shape": "circle",
+          "damage_ratio": 0.55,
+          "range": 7.5,
+          "cast_time": 2,
+          "cooldown": 20,
+          "radius": 3.2,
+          "target_limit": 3,
+          "element": "nether",
+          "minimum_phase": 2,
+          "power": 0.06,
+          "duration": 10,
+          "poison_stacks": 3,
+          "animation_key": "tmb_bossskill_bach_doc_chu_hau_active_03",
+          "vfx_key": "v63_original_tmb_bossskill_bach_doc_chu_hau_active_03"
+        },
+        {
+          "id": "tmb.bossskill.bach_doc_chu_hau.ultimate",
+          "name": "Vạn Độc Phun Triều",
+          "effect": "poison",
+          "shape": "circle",
+          "damage_ratio": 2.05,
+          "range": 8,
+          "cast_time": 2.8,
+          "cooldown": 39,
+          "radius": 4,
+          "target_limit": 3,
+          "element": "nether",
+          "minimum_phase": 3,
+          "power": 0.06,
+          "duration": 10,
+          "poison_stacks": 3,
+          "animation_key": "tmb_bossskill_bach_doc_chu_hau_ultimate",
+          "vfx_key": "v63_original_tmb_bossskill_bach_doc_chu_hau_ultimate"
+        }
+      ],
+      "source_mechanics": {
+        "theme": null,
+        "counter_element": null,
+        "counter_window": null,
+        "break_gauge_required": null,
+        "stages": null,
+        "laws": null
+      },
+      "lifecycle": {
+        "trigger": "secret_realm_objective",
+        "cooldown_minutes": 480,
+        "ready_check_minutes": 30,
+        "spawn_probability_per_eligible_window": 1,
+        "warning_seconds": 90,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.001,
+        "escape": null,
+        "phase_latches_never_reset_with_heal": true,
+        "despawn_on_view": false,
+        "scheduled_life_seed": "boss identity + life generation",
+        "max_active_same_identity": 1,
+        "max_summons": 0,
+        "state": [
+          "cooldown",
+          "eligible",
+          "warning",
+          "active",
+          "recovering",
+          "retreated",
+          "settled"
+        ],
+        "difficulty_lock": "spawn difficulty remains through same life"
+      },
+      "party": {
+        "recommended": 12,
+        "maximum_hunters": 30,
+        "maximum_party": 6,
+        "no_headcount_gate": true
+      },
+      "loot": {
+        "guaranteed": {
+          "id": "yeu_dan",
+          "qty": 3
+        },
+        "rare": {
+          "id": "linh_tuy",
+          "qty": 1,
+          "chance": 0.45
+        },
+        "gear_or_special_pool": {
+          "chance": 0.1,
+          "select_one": true,
+          "eligible_exact_tier_only": true,
+          "source": "D16_ECONOMY_BLUEPRINT_TREASURE_ROUTES_CANDIDATE.json"
+        },
+        "currency": 0
+      },
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "id": "tmb.boss.loi_nguc_tien_tuong",
+      "name": "Lôi Ngục Tiên Tướng",
+      "origin_species_id": "huyet_lang_dau_dan",
+      "origin_rule": "technical mapping only, do not instantiate second species reward",
+      "realm": 11,
+      "floor": 6,
+      "subtype": "thu_linh",
+      "territory": "hunt_r11",
+      "zone": "c10",
+      "territory_slot": 1,
+      "stats": {
+        "max_hp": 131776.86092513966,
+        "attack": 4586.181541407821,
+        "defense": 4118.026903910614,
+        "move_speed": 0.9,
+        "attack_speed": 0,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.05,
+        "crit_damage": 1.5,
+        "crit_resistance": 0.12,
+        "effect_hit": 0.05,
+        "effect_resistance": 0.18,
+        "defense_penetration": 0,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "resistances": {
+        "metal": 0,
+        "wood": 0,
+        "water": 0,
+        "fire": 0,
+        "earth": 0,
+        "lightning": 0.2,
+        "wind": 0,
+        "ice": 0,
+        "yang": 0,
+        "nether": 0
+      },
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 131776.86092513966,
+          "attack": 4586.181541407821,
+          "defense": 4118.026903910614
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 147590.08423615643,
+          "attack": 4861.352433892291,
+          "defense": 4323.928249106145
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 166038.84476567598,
+          "attack": 5136.5233263767595,
+          "defense": 4529.8295943016765
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 187123.1425136983,
+          "attack": 5411.694218861228,
+          "defense": 4776.911208536312
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 210842.97748022346,
+          "attack": 5732.726926759777,
+          "defense": 5023.992822770949
+        }
+      ],
+      "phases": [
+        0.72,
+        0.36
+      ],
+      "skills": [
+        {
+          "id": "tmb.bossskill.loi_nguc_tien_tuong.immortal_1",
+          "name": "Thiên Lôi Khai Ngục",
+          "effect": "damage",
+          "shape": "line",
+          "damage_ratio": 1.35,
+          "range": 9,
+          "cast_time": 1.4,
+          "cooldown": 9,
+          "radius": 6.5,
+          "target_limit": 3,
+          "element": "lightning",
+          "minimum_phase": 1,
+          "power": 0,
+          "duration": 0,
+          "poison_stacks": 0,
+          "counter_element": "water",
+          "counter_hits": 1,
+          "animation_key": "v63_immortal_boss_storm_lane_1",
+          "vfx_key": "v63_immortal_original_boss_storm_lane_1",
+          "candidate_only": true
+        },
+        {
+          "id": "tmb.bossskill.loi_nguc_tien_tuong.immortal_2",
+          "name": "Trấn Hồn Áp Mạch",
+          "effect": "mark",
+          "shape": "circle",
+          "damage_ratio": 0.42,
+          "range": 7,
+          "cast_time": 1.9,
+          "cooldown": 15,
+          "radius": 3.2,
+          "target_limit": 3,
+          "element": "lightning",
+          "minimum_phase": 2,
+          "power": 1.12,
+          "duration": 2.5,
+          "poison_stacks": 0,
+          "counter_element": "water",
+          "counter_hits": 1,
+          "animation_key": "v63_immortal_boss_storm_lane_2",
+          "vfx_key": "v63_immortal_original_boss_storm_lane_2",
+          "candidate_only": true
+        },
+        {
+          "id": "tmb.bossskill.loi_nguc_tien_tuong.immortal_3",
+          "name": "Tiên Đạo Tuyệt Thức",
+          "effect": "damage",
+          "shape": "circle",
+          "damage_ratio": 1.75,
+          "range": 8,
+          "cast_time": 2.5,
+          "cooldown": 28,
+          "radius": 4,
+          "target_limit": 3,
+          "element": "lightning",
+          "minimum_phase": 3,
+          "power": 0,
+          "duration": 0,
+          "poison_stacks": 0,
+          "counter_element": "water",
+          "counter_hits": 3,
+          "animation_key": "v63_immortal_boss_storm_lane_3",
+          "vfx_key": "v63_immortal_original_boss_storm_lane_3",
+          "candidate_only": true
+        }
+      ],
+      "source_mechanics": {
+        "theme": "storm_lane",
+        "counter_element": "water",
+        "counter_window": 1.55,
+        "break_gauge_required": 3,
+        "stages": [
+          {
+            "phase": 1,
+            "skill_ids": [
+              "tmb.bossskill.loi_nguc_tien_tuong.immortal_1"
+            ]
+          },
+          {
+            "phase": 2,
+            "skill_ids": [
+              "tmb.bossskill.loi_nguc_tien_tuong.immortal_2"
+            ]
+          },
+          {
+            "phase": 3,
+            "skill_ids": [
+              "tmb.bossskill.loi_nguc_tien_tuong.immortal_3"
+            ]
+          }
+        ],
+        "laws": null
+      },
+      "lifecycle": {
+        "trigger": "territory_patrol",
+        "cooldown_minutes": 240,
+        "ready_check_minutes": 30,
+        "spawn_probability_per_eligible_window": 1,
+        "warning_seconds": 30,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.002,
+        "escape": null,
+        "phase_latches_never_reset_with_heal": true,
+        "despawn_on_view": false,
+        "scheduled_life_seed": "boss identity + life generation",
+        "max_active_same_identity": 1,
+        "max_summons": 0,
+        "state": [
+          "cooldown",
+          "eligible",
+          "warning",
+          "active",
+          "recovering",
+          "retreated",
+          "settled"
+        ],
+        "difficulty_lock": "spawn difficulty remains through same life"
+      },
+      "party": {
+        "recommended": 1,
+        "maximum_hunters": 30,
+        "maximum_party": 6,
+        "no_headcount_gate": true
+      },
+      "loot": {
+        "guaranteed": {
+          "id": "linh_thu_cot_ngoc",
+          "qty": 1
+        },
+        "rare": {
+          "id": "tmb.monster.material.r11.bone",
+          "qty": 1,
+          "chance": 0.25
+        },
+        "gear_or_special_pool": {
+          "chance": 0.1,
+          "select_one": true,
+          "eligible_exact_tier_only": true,
+          "source": "D16_ECONOMY_BLUEPRINT_TREASURE_ROUTES_CANDIDATE.json"
+        },
+        "currency": 0
+      },
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "id": "tmb.boss.han_nguyet_ao_hau",
+      "name": "Hàn Nguyệt Ảo Hậu",
+      "origin_species_id": "u_hon",
+      "origin_rule": "technical mapping only, do not instantiate second species reward",
+      "realm": 15,
+      "floor": 7,
+      "subtype": "dai_yeu",
+      "territory": "hunt_r15",
+      "zone": "c10",
+      "territory_slot": 2,
+      "stats": {
+        "max_hp": 1901402.0757005238,
+        "attack": 38629.54325669936,
+        "defense": 27665.903217864765,
+        "move_speed": 0.9,
+        "attack_speed": 0,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.05,
+        "crit_damage": 1.5,
+        "crit_resistance": 0.12,
+        "effect_hit": 0.05,
+        "effect_resistance": 0.18,
+        "defense_penetration": 0,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "resistances": {
+        "metal": 0,
+        "wood": 0,
+        "water": 0,
+        "fire": 0,
+        "earth": 0,
+        "lightning": 0,
+        "wind": 0,
+        "ice": 0.2,
+        "yang": 0,
+        "nether": 0
+      },
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 1901402.0757005238,
+          "attack": 38629.54325669936,
+          "defense": 27665.903217864765
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 2129570.3247845867,
+          "attack": 40947.315852101325,
+          "defense": 29049.198378758003
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 2395766.61538266,
+          "attack": 43265.08844750329,
+          "defense": 30432.493539651245
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 2699990.947494744,
+          "attack": 45582.86104290524,
+          "defense": 32092.447732723125
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 3042243.321120838,
+          "attack": 48286.929070874205,
+          "defense": 33752.40192579501
+        }
+      ],
+      "phases": [
+        0.72,
+        0.36
+      ],
+      "skills": [
+        {
+          "id": "tmb.bossskill.han_nguyet_ao_hau.immortal_1",
+          "name": "Thiên Lôi Khai Ngục",
+          "effect": "damage",
+          "shape": "line",
+          "damage_ratio": 1.35,
+          "range": 9,
+          "cast_time": 1.4,
+          "cooldown": 9,
+          "radius": 6.5,
+          "target_limit": 3,
+          "element": "ice",
+          "minimum_phase": 1,
+          "power": 0,
+          "duration": 0,
+          "poison_stacks": 0,
+          "counter_element": "fire",
+          "counter_hits": 1,
+          "animation_key": "v63_immortal_boss_mirage_moon_1",
+          "vfx_key": "v63_immortal_original_boss_mirage_moon_1",
+          "candidate_only": true
+        },
+        {
+          "id": "tmb.bossskill.han_nguyet_ao_hau.immortal_2",
+          "name": "Hàn Nguyệt Kính Ảnh",
+          "effect": "mark",
+          "shape": "single_target",
+          "damage_ratio": 0.55,
+          "range": 8,
+          "cast_time": 1.9,
+          "cooldown": 15,
+          "radius": 0,
+          "target_limit": 3,
+          "element": "ice",
+          "minimum_phase": 2,
+          "power": 1.2,
+          "duration": 2.5,
+          "poison_stacks": 0,
+          "counter_element": "fire",
+          "counter_hits": 1,
+          "animation_key": "v63_immortal_boss_mirage_moon_2",
+          "vfx_key": "v63_immortal_original_boss_mirage_moon_2",
+          "candidate_only": true
+        },
+        {
+          "id": "tmb.bossskill.han_nguyet_ao_hau.immortal_3",
+          "name": "Tiên Đạo Tuyệt Thức",
+          "effect": "damage",
+          "shape": "circle",
+          "damage_ratio": 1.75,
+          "range": 8,
+          "cast_time": 2.5,
+          "cooldown": 28,
+          "radius": 4,
+          "target_limit": 3,
+          "element": "ice",
+          "minimum_phase": 3,
+          "power": 0,
+          "duration": 0,
+          "poison_stacks": 0,
+          "counter_element": "fire",
+          "counter_hits": 3,
+          "animation_key": "v63_immortal_boss_mirage_moon_3",
+          "vfx_key": "v63_immortal_original_boss_mirage_moon_3",
+          "candidate_only": true
+        }
+      ],
+      "source_mechanics": {
+        "theme": "mirage_moon",
+        "counter_element": "fire",
+        "counter_window": 1.55,
+        "break_gauge_required": 3,
+        "stages": [
+          {
+            "phase": 1,
+            "skill_ids": [
+              "tmb.bossskill.han_nguyet_ao_hau.immortal_1"
+            ]
+          },
+          {
+            "phase": 2,
+            "skill_ids": [
+              "tmb.bossskill.han_nguyet_ao_hau.immortal_2"
+            ]
+          },
+          {
+            "phase": 3,
+            "skill_ids": [
+              "tmb.bossskill.han_nguyet_ao_hau.immortal_3"
+            ]
+          }
+        ],
+        "laws": null
+      },
+      "lifecycle": {
+        "trigger": "convergence_event",
+        "cooldown_minutes": 480,
+        "ready_check_minutes": 30,
+        "spawn_probability_per_eligible_window": 0.25,
+        "warning_seconds": 60,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.0015,
+        "escape": {
+          "hp_threshold": 0.15,
+          "warning_seconds": 8,
+          "condition": "no eligible hunter in territory after warning; retreat no reward, preserve life until next valid window"
+        },
+        "phase_latches_never_reset_with_heal": true,
+        "despawn_on_view": false,
+        "scheduled_life_seed": "boss identity + life generation",
+        "max_active_same_identity": 1,
+        "max_summons": 0,
+        "state": [
+          "cooldown",
+          "eligible",
+          "warning",
+          "active",
+          "recovering",
+          "retreated",
+          "settled"
+        ],
+        "difficulty_lock": "spawn difficulty remains through same life"
+      },
+      "party": {
+        "recommended": 6,
+        "maximum_hunters": 30,
+        "maximum_party": 6,
+        "no_headcount_gate": true
+      },
+      "loot": {
+        "guaranteed": {
+          "id": "tien_thu_chan_cot",
+          "qty": 2
+        },
+        "rare": {
+          "id": "tmb.monster.material.r15.bone",
+          "qty": 1,
+          "chance": 0.35
+        },
+        "gear_or_special_pool": {
+          "chance": 0.1,
+          "select_one": true,
+          "eligible_exact_tier_only": true,
+          "source": "D16_ECONOMY_BLUEPRINT_TREASURE_ROUTES_CANDIDATE.json"
+        },
+        "currency": 0
+      },
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "id": "tmb.boss.u_minh_co_tien",
+      "name": "U Minh Cổ Tiên",
+      "origin_species_id": "hac_lang_vuong",
+      "origin_rule": "technical mapping only, do not instantiate second species reward",
+      "realm": 20,
+      "floor": 10,
+      "subtype": "yeu_vuong",
+      "territory": "hunt_r20",
+      "zone": "c10",
+      "territory_slot": 3,
+      "stats": {
+        "max_hp": 38988951.17629214,
+        "attack": 562459.8459348656,
+        "defense": 403333.9776857808,
+        "move_speed": 0.9,
+        "attack_speed": 0,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.05,
+        "crit_damage": 1.5,
+        "crit_resistance": 0.12,
+        "effect_hit": 0.05,
+        "effect_resistance": 0.18,
+        "defense_penetration": 0,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "resistances": {
+        "metal": 0,
+        "wood": 0,
+        "water": 0,
+        "fire": 0,
+        "earth": 0,
+        "lightning": 0,
+        "wind": 0,
+        "ice": 0,
+        "yang": 0,
+        "nether": 0.2
+      },
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 38988951.17629214,
+          "attack": 562459.8459348656,
+          "defense": 403333.9776857808
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 43667625.3174472,
+          "attack": 596207.4366909576,
+          "defense": 423500.67657006986
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 49126078.48212809,
+          "attack": 629955.0274470496,
+          "defense": 443667.37545435893
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 55364310.67033483,
+          "attack": 663702.6182031414,
+          "defense": 467867.4141155057
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 62382321.88206742,
+          "attack": 703074.807418582,
+          "defense": 492067.4527766525
+        }
+      ],
+      "phases": [
+        0.72,
+        0.36
+      ],
+      "skills": [
+        {
+          "id": "tmb.bossskill.u_minh_co_tien.immortal_1",
+          "name": "Thiên Lôi Khai Ngục",
+          "effect": "damage",
+          "shape": "line",
+          "damage_ratio": 1.35,
+          "range": 9,
+          "cast_time": 1.4,
+          "cooldown": 9,
+          "radius": 6.5,
+          "target_limit": 3,
+          "element": "nether",
+          "minimum_phase": 1,
+          "power": 0,
+          "duration": 0,
+          "poison_stacks": 0,
+          "counter_element": "lightning",
+          "counter_hits": 1,
+          "animation_key": "v63_immortal_boss_soul_link_poison_1",
+          "vfx_key": "v63_immortal_original_boss_soul_link_poison_1",
+          "candidate_only": true
+        },
+        {
+          "id": "tmb.bossskill.u_minh_co_tien.immortal_2",
+          "name": "Cổ Tiên Thực Mạch",
+          "effect": "poison",
+          "shape": "circle",
+          "damage_ratio": 0.7,
+          "range": 7,
+          "cast_time": 1.9,
+          "cooldown": 15,
+          "radius": 3.2,
+          "target_limit": 3,
+          "element": "nether",
+          "minimum_phase": 2,
+          "power": 0.025,
+          "duration": 5,
+          "poison_stacks": 3,
+          "counter_element": "lightning",
+          "counter_hits": 1,
+          "animation_key": "v63_immortal_boss_soul_link_poison_2",
+          "vfx_key": "v63_immortal_original_boss_soul_link_poison_2",
+          "candidate_only": true
+        },
+        {
+          "id": "tmb.bossskill.u_minh_co_tien.immortal_3",
+          "name": "Tiên Đạo Tuyệt Thức",
+          "effect": "damage",
+          "shape": "circle",
+          "damage_ratio": 1.75,
+          "range": 8,
+          "cast_time": 2.5,
+          "cooldown": 28,
+          "radius": 4,
+          "target_limit": 3,
+          "element": "nether",
+          "minimum_phase": 3,
+          "power": 0,
+          "duration": 0,
+          "poison_stacks": 0,
+          "counter_element": "lightning",
+          "counter_hits": 4,
+          "animation_key": "v63_immortal_boss_soul_link_poison_3",
+          "vfx_key": "v63_immortal_original_boss_soul_link_poison_3",
+          "candidate_only": true
+        }
+      ],
+      "source_mechanics": {
+        "theme": "soul_link_poison",
+        "counter_element": "lightning",
+        "counter_window": 1.55,
+        "break_gauge_required": 4,
+        "stages": [
+          {
+            "phase": 1,
+            "skill_ids": [
+              "tmb.bossskill.u_minh_co_tien.immortal_1"
+            ]
+          },
+          {
+            "phase": 2,
+            "skill_ids": [
+              "tmb.bossskill.u_minh_co_tien.immortal_2"
+            ]
+          },
+          {
+            "phase": 3,
+            "skill_ids": [
+              "tmb.bossskill.u_minh_co_tien.immortal_3"
+            ]
+          }
+        ],
+        "laws": null
+      },
+      "lifecycle": {
+        "trigger": "secret_realm_objective",
+        "cooldown_minutes": 960,
+        "ready_check_minutes": 30,
+        "spawn_probability_per_eligible_window": 1,
+        "warning_seconds": 90,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.001,
+        "escape": null,
+        "phase_latches_never_reset_with_heal": true,
+        "despawn_on_view": false,
+        "scheduled_life_seed": "boss identity + life generation",
+        "max_active_same_identity": 1,
+        "max_summons": 0,
+        "state": [
+          "cooldown",
+          "eligible",
+          "warning",
+          "active",
+          "recovering",
+          "retreated",
+          "settled"
+        ],
+        "difficulty_lock": "spawn difficulty remains through same life"
+      },
+      "party": {
+        "recommended": 12,
+        "maximum_hunters": 30,
+        "maximum_party": 6,
+        "no_headcount_gate": true
+      },
+      "loot": {
+        "guaranteed": {
+          "id": "dai_la_kim_cot",
+          "qty": 3
+        },
+        "rare": {
+          "id": "tmb.monster.material.r20.essence",
+          "qty": 1,
+          "chance": 0.45
+        },
+        "gear_or_special_pool": {
+          "chance": 0.1,
+          "select_one": true,
+          "eligible_exact_tier_only": true,
+          "source": "D16_ECONOMY_BLUEPRINT_TREASURE_ROUTES_CANDIDATE.json"
+        },
+        "currency": 0
+      },
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "id": "tmb.boss.cuu_tieu_kiep_long",
+      "name": "Cửu Tiêu Kiếp Long",
+      "origin_species_id": "huyet_lang_dau_dan",
+      "origin_rule": "technical mapping only, do not instantiate second species reward",
+      "realm": 30,
+      "floor": 10,
+      "subtype": "thu_linh",
+      "territory": "hunt_r30",
+      "zone": "c10",
+      "territory_slot": 1,
+      "stats": {
+        "max_hp": 2413038454.1666474,
+        "attack": 80480917.96010305,
+        "defense": 69123497.3849821,
+        "move_speed": 0.9,
+        "attack_speed": 0,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.05,
+        "crit_damage": 1.5,
+        "crit_resistance": 0.12,
+        "effect_hit": 0.05,
+        "effect_resistance": 0.18,
+        "defense_penetration": 0,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "resistances": {
+        "metal": 0,
+        "wood": 0,
+        "water": 0,
+        "fire": 0,
+        "earth": 0,
+        "lightning": 0.2,
+        "wind": 0,
+        "ice": 0,
+        "yang": 0,
+        "nether": 0
+      },
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 2413038454.1666474,
+          "attack": 80480917.96010305,
+          "defense": 69123497.3849821
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 2702603068.6666455,
+          "attack": 85309773.03770924,
+          "defense": 72579672.2542312
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 3040428452.2499757,
+          "attack": 90138628.11531542,
+          "defense": 76035847.1234803
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 3426514604.9166393,
+          "attack": 94967483.1929216,
+          "defense": 80183256.96657923
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 3860861526.666636,
+          "attack": 100601147.45012881,
+          "defense": 84330666.80967815
+        }
+      ],
+      "phases": [
+        0.7,
+        0.35
+      ],
+      "skills": [
+        {
+          "id": "tmb.bossskill.cuu_tieu_kiep_long.divine_1",
+          "name": "Thiên Tôn Trảo Kích",
+          "effect": "damage",
+          "shape": "single_target",
+          "damage_ratio": 1.9,
+          "range": 2.2,
+          "cast_time": 0.3,
+          "cooldown": 2.4,
+          "radius": 0,
+          "target_limit": 1,
+          "element": "lightning",
+          "minimum_phase": 1,
+          "power": 0,
+          "duration": 0,
+          "poison_stacks": 0,
+          "counter_element": "water",
+          "counter_hits": 1,
+          "interruptible": false,
+          "action_slot": "basic",
+          "candidate_only": true,
+          "divine_rule": "storm_law"
+        },
+        {
+          "id": "tmb.bossskill.cuu_tieu_kiep_long.divine_2",
+          "name": "Thần Lôi Phân Dã",
+          "effect": "damage",
+          "shape": "line",
+          "damage_ratio": 1.5,
+          "range": 9.5,
+          "cast_time": 1.7,
+          "cooldown": 10,
+          "radius": 6.8,
+          "target_limit": 3,
+          "element": "lightning",
+          "minimum_phase": 1,
+          "power": 0,
+          "duration": 0,
+          "poison_stacks": 0,
+          "counter_element": "water",
+          "counter_hits": 2,
+          "interruptible": true,
+          "action_slot": "skill_01",
+          "candidate_only": true,
+          "divine_rule": "storm_law"
+        },
+        {
+          "id": "tmb.bossskill.cuu_tieu_kiep_long.divine_3",
+          "name": "Thiên Địa Áp Cảnh",
+          "effect": "mark",
+          "shape": "circle",
+          "damage_ratio": 0.75,
+          "range": 8,
+          "cast_time": 2,
+          "cooldown": 17,
+          "radius": 4,
+          "target_limit": 3,
+          "element": "lightning",
+          "minimum_phase": 2,
+          "power": 1.15,
+          "duration": 3,
+          "poison_stacks": 0,
+          "counter_element": "water",
+          "counter_hits": 2,
+          "interruptible": true,
+          "action_slot": "skill_02",
+          "candidate_only": true,
+          "divine_rule": "storm_law"
+        },
+        {
+          "id": "tmb.bossskill.cuu_tieu_kiep_long.divine_4",
+          "name": "Pháp Tắc Đoạn Mạch",
+          "effect": "poison",
+          "shape": "circle",
+          "damage_ratio": 0.65,
+          "range": 8,
+          "cast_time": 2.2,
+          "cooldown": 22,
+          "radius": 4.5,
+          "target_limit": 3,
+          "element": "lightning",
+          "minimum_phase": 2,
+          "power": 0.2,
+          "duration": 6,
+          "poison_stacks": 2,
+          "counter_element": "water",
+          "counter_hits": 2,
+          "interruptible": true,
+          "action_slot": "skill_03",
+          "candidate_only": true,
+          "divine_rule": "storm_law"
+        },
+        {
+          "id": "tmb.bossskill.cuu_tieu_kiep_long.divine_5",
+          "name": "Cửu Tiêu Diệt Thế",
+          "effect": "damage",
+          "shape": "circle",
+          "damage_ratio": 3.3,
+          "range": 10,
+          "cast_time": 3.5,
+          "cooldown": 42,
+          "radius": 6,
+          "target_limit": 3,
+          "element": "lightning",
+          "minimum_phase": 3,
+          "power": 0,
+          "duration": 0,
+          "poison_stacks": 0,
+          "counter_element": "water",
+          "counter_hits": 4,
+          "interruptible": true,
+          "action_slot": "ultimate",
+          "candidate_only": true,
+          "divine_rule": "storm_law"
+        }
+      ],
+      "source_mechanics": {
+        "theme": "storm_law",
+        "counter_element": "water",
+        "counter_window": 1.8,
+        "break_gauge_required": 4,
+        "stages": [
+          {
+            "phase": 1,
+            "skill_ids": [
+              "tmb.bossskill.cuu_tieu_kiep_long.divine_1",
+              "tmb.bossskill.cuu_tieu_kiep_long.divine_2"
+            ]
+          },
+          {
+            "phase": 2,
+            "skill_ids": [
+              "tmb.bossskill.cuu_tieu_kiep_long.divine_3",
+              "tmb.bossskill.cuu_tieu_kiep_long.divine_4"
+            ]
+          },
+          {
+            "phase": 3,
+            "skill_ids": [
+              "tmb.bossskill.cuu_tieu_kiep_long.divine_5"
+            ]
+          }
+        ],
+        "laws": []
+      },
+      "lifecycle": {
+        "trigger": "territory_patrol",
+        "cooldown_minutes": 360,
+        "ready_check_minutes": 30,
+        "spawn_probability_per_eligible_window": 1,
+        "warning_seconds": 30,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.002,
+        "escape": null,
+        "phase_latches_never_reset_with_heal": true,
+        "despawn_on_view": false,
+        "scheduled_life_seed": "boss identity + life generation",
+        "max_active_same_identity": 1,
+        "max_summons": 4,
+        "state": [
+          "cooldown",
+          "eligible",
+          "warning",
+          "active",
+          "recovering",
+          "retreated",
+          "settled"
+        ],
+        "difficulty_lock": "spawn difficulty remains through same life"
+      },
+      "party": {
+        "recommended": 1,
+        "maximum_hunters": 30,
+        "maximum_party": 6,
+        "no_headcount_gate": true
+      },
+      "loot": {
+        "guaranteed": {
+          "id": "tmb.monster.material.r29.bone",
+          "qty": 1
+        },
+        "rare": {
+          "id": "tmb.monster.material.r29.essence",
+          "qty": 1,
+          "chance": 0.25
+        },
+        "gear_or_special_pool": {
+          "chance": 0.1,
+          "select_one": true,
+          "eligible_exact_tier_only": true,
+          "source": "D16_ECONOMY_BLUEPRINT_TREASURE_ROUTES_CANDIDATE.json"
+        },
+        "currency": 0
+      },
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "id": "tmb.boss.bat_diet_huyet_ma_ton",
+      "name": "Bất Diệt Huyết Ma Tôn",
+      "origin_species_id": "hac_lang_vuong",
+      "origin_rule": "technical mapping only, do not instantiate second species reward",
+      "realm": 30,
+      "floor": 10,
+      "subtype": "dai_yeu",
+      "territory": "hunt_r30",
+      "zone": "c10",
+      "territory_slot": 2,
+      "stats": {
+        "max_hp": 4574718736.024269,
+        "attack": 89091919.76831068,
+        "defense": 63593617.59418352,
+        "move_speed": 0.9,
+        "attack_speed": 0,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.05,
+        "crit_damage": 1.5,
+        "crit_resistance": 0.12,
+        "effect_hit": 0.05,
+        "effect_resistance": 0.18,
+        "defense_penetration": 0,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "resistances": {
+        "metal": 0,
+        "wood": 0,
+        "water": 0,
+        "fire": 0.2,
+        "earth": 0,
+        "lightning": 0,
+        "wind": 0,
+        "ice": 0,
+        "yang": 0,
+        "nether": 0
+      },
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 4574718736.024269,
+          "attack": 89091919.76831068,
+          "defense": 63593617.59418352
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 5123684984.347182,
+          "attack": 94437434.95440933,
+          "defense": 66773298.473892696
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 5764145607.390579,
+          "attack": 99782950.14050797,
+          "defense": 69952979.35360187
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 6496100605.154462,
+          "attack": 105128465.3266066,
+          "defense": 73768596.40925288
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 7319549977.638831,
+          "attack": 111364899.71038835,
+          "defense": 77584213.46490389
+        }
+      ],
+      "phases": [
+        0.7,
+        0.35
+      ],
+      "skills": [
+        {
+          "id": "tmb.bossskill.bat_diet_huyet_ma_ton.divine_1",
+          "name": "Thiên Tôn Trảo Kích",
+          "effect": "damage",
+          "shape": "single_target",
+          "damage_ratio": 1.9,
+          "range": 2.2,
+          "cast_time": 0.3,
+          "cooldown": 2.4,
+          "radius": 0,
+          "target_limit": 1,
+          "element": "fire",
+          "minimum_phase": 1,
+          "power": 0,
+          "duration": 0,
+          "poison_stacks": 0,
+          "counter_element": "water",
+          "counter_hits": 1,
+          "interruptible": false,
+          "action_slot": "basic",
+          "candidate_only": true,
+          "divine_rule": "blood_seal"
+        },
+        {
+          "id": "tmb.bossskill.bat_diet_huyet_ma_ton.divine_2",
+          "name": "Thần Lôi Phân Dã",
+          "effect": "damage",
+          "shape": "line",
+          "damage_ratio": 1.5,
+          "range": 9.5,
+          "cast_time": 1.7,
+          "cooldown": 10,
+          "radius": 6.8,
+          "target_limit": 3,
+          "element": "fire",
+          "minimum_phase": 1,
+          "power": 0,
+          "duration": 0,
+          "poison_stacks": 0,
+          "counter_element": "water",
+          "counter_hits": 2,
+          "interruptible": true,
+          "action_slot": "skill_01",
+          "candidate_only": true,
+          "divine_rule": "blood_seal"
+        },
+        {
+          "id": "tmb.bossskill.bat_diet_huyet_ma_ton.divine_3",
+          "name": "Thiên Địa Áp Cảnh",
+          "effect": "mark",
+          "shape": "circle",
+          "damage_ratio": 0.75,
+          "range": 8,
+          "cast_time": 2,
+          "cooldown": 17,
+          "radius": 4,
+          "target_limit": 3,
+          "element": "fire",
+          "minimum_phase": 2,
+          "power": 1.15,
+          "duration": 3,
+          "poison_stacks": 0,
+          "counter_element": "water",
+          "counter_hits": 2,
+          "interruptible": true,
+          "action_slot": "skill_02",
+          "candidate_only": true,
+          "divine_rule": "blood_seal"
+        },
+        {
+          "id": "tmb.bossskill.bat_diet_huyet_ma_ton.divine_4",
+          "name": "Pháp Tắc Đoạn Mạch",
+          "effect": "heal",
+          "shape": "circle",
+          "damage_ratio": 0.65,
+          "range": 8,
+          "cast_time": 2.2,
+          "cooldown": 22,
+          "radius": 4.5,
+          "target_limit": 3,
+          "element": "fire",
+          "minimum_phase": 2,
+          "power": 0.18,
+          "duration": 0,
+          "poison_stacks": 0,
+          "counter_element": "water",
+          "counter_hits": 2,
+          "interruptible": true,
+          "action_slot": "skill_03",
+          "candidate_only": true,
+          "divine_rule": "blood_seal"
+        },
+        {
+          "id": "tmb.bossskill.bat_diet_huyet_ma_ton.divine_5",
+          "name": "Cửu Tiêu Diệt Thế",
+          "effect": "damage",
+          "shape": "circle",
+          "damage_ratio": 3,
+          "range": 10,
+          "cast_time": 3.5,
+          "cooldown": 42,
+          "radius": 6,
+          "target_limit": 3,
+          "element": "fire",
+          "minimum_phase": 3,
+          "power": 0,
+          "duration": 0,
+          "poison_stacks": 0,
+          "counter_element": "water",
+          "counter_hits": 4,
+          "interruptible": true,
+          "action_slot": "ultimate",
+          "candidate_only": true,
+          "divine_rule": "blood_seal"
+        }
+      ],
+      "source_mechanics": {
+        "theme": "blood_seal",
+        "counter_element": "water",
+        "counter_window": 1.8,
+        "break_gauge_required": 4,
+        "stages": [
+          {
+            "phase": 1,
+            "skill_ids": [
+              "tmb.bossskill.bat_diet_huyet_ma_ton.divine_1",
+              "tmb.bossskill.bat_diet_huyet_ma_ton.divine_2"
+            ]
+          },
+          {
+            "phase": 2,
+            "skill_ids": [
+              "tmb.bossskill.bat_diet_huyet_ma_ton.divine_3",
+              "tmb.bossskill.bat_diet_huyet_ma_ton.divine_4"
+            ]
+          },
+          {
+            "phase": 3,
+            "skill_ids": [
+              "tmb.bossskill.bat_diet_huyet_ma_ton.divine_5"
+            ]
+          }
+        ],
+        "laws": []
+      },
+      "lifecycle": {
+        "trigger": "convergence_event",
+        "cooldown_minutes": 720,
+        "ready_check_minutes": 30,
+        "spawn_probability_per_eligible_window": 0.25,
+        "warning_seconds": 60,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.0015,
+        "escape": {
+          "hp_threshold": 0.15,
+          "warning_seconds": 8,
+          "condition": "no eligible hunter in territory after warning; retreat no reward, preserve life until next valid window"
+        },
+        "phase_latches_never_reset_with_heal": true,
+        "despawn_on_view": false,
+        "scheduled_life_seed": "boss identity + life generation",
+        "max_active_same_identity": 1,
+        "max_summons": 4,
+        "state": [
+          "cooldown",
+          "eligible",
+          "warning",
+          "active",
+          "recovering",
+          "retreated",
+          "settled"
+        ],
+        "difficulty_lock": "spawn difficulty remains through same life"
+      },
+      "party": {
+        "recommended": 6,
+        "maximum_hunters": 30,
+        "maximum_party": 6,
+        "no_headcount_gate": true
+      },
+      "loot": {
+        "guaranteed": {
+          "id": "bat_diet_than_cot",
+          "qty": 2
+        },
+        "rare": {
+          "id": "tmb.monster.material.r29.bone",
+          "qty": 1,
+          "chance": 0.35
+        },
+        "gear_or_special_pool": {
+          "chance": 0.1,
+          "select_one": true,
+          "eligible_exact_tier_only": true,
+          "source": "D16_ECONOMY_BLUEPRINT_TREASURE_ROUTES_CANDIDATE.json"
+        },
+        "currency": 0
+      },
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "id": "tmb.boss.thai_so_phap_tac_de",
+      "name": "Thái Sơ Pháp Tắc Đế",
+      "origin_species_id": "u_hon",
+      "origin_rule": "technical mapping only, do not instantiate second species reward",
+      "realm": 30,
+      "floor": 10,
+      "subtype": "yeu_vuong",
+      "territory": "hunt_r30",
+      "zone": "c10",
+      "territory_slot": 3,
+      "stats": {
+        "max_hp": 7038028824.652721,
+        "attack": 93473489.5929817,
+        "defense": 72391153.62499942,
+        "move_speed": 0.9,
+        "attack_speed": 0,
+        "cast_speed": 0,
+        "cooldown_recovery": 0,
+        "crit_chance": 0.05,
+        "crit_damage": 1.5,
+        "crit_resistance": 0.12,
+        "effect_hit": 0.05,
+        "effect_resistance": 0.18,
+        "defense_penetration": 0,
+        "damage_reduction": 0,
+        "lifesteal": 0,
+        "lifesteal_reduction": 0
+      },
+      "resistances": {
+        "metal": 0.2,
+        "wood": 0,
+        "water": 0,
+        "fire": 0,
+        "earth": 0,
+        "lightning": 0,
+        "wind": 0,
+        "ice": 0,
+        "yang": 0,
+        "nether": 0
+      },
+      "difficulty_stats": [
+        {
+          "difficulty": 1,
+          "max_hp": 7038028824.652721,
+          "attack": 93473489.5929817,
+          "defense": 72391153.62499942
+        },
+        {
+          "difficulty": 2,
+          "max_hp": 7882592283.611049,
+          "attack": 99081898.9685606,
+          "defense": 76010711.3062494
+        },
+        {
+          "difficulty": 3,
+          "max_hp": 8867916319.06243,
+          "attack": 104690308.34413952,
+          "defense": 79630268.98749937
+        },
+        {
+          "difficulty": 4,
+          "max_hp": 9994000931.006865,
+          "attack": 110298717.7197184,
+          "defense": 83973738.20499931
+        },
+        {
+          "difficulty": 5,
+          "max_hp": 11260846119.444355,
+          "attack": 116841861.99122712,
+          "defense": 88317207.42249928
+        }
+      ],
+      "phases": [
+        0.7,
+        0.35
+      ],
+      "skills": [
+        {
+          "id": "tmb.bossskill.thai_so_phap_tac_de.divine_1",
+          "name": "Thiên Tôn Trảo Kích",
+          "effect": "damage",
+          "shape": "single_target",
+          "damage_ratio": 1.9,
+          "range": 2.2,
+          "cast_time": 0.3,
+          "cooldown": 2.4,
+          "radius": 0,
+          "target_limit": 1,
+          "element": "metal",
+          "minimum_phase": 1,
+          "power": 0,
+          "duration": 0,
+          "poison_stacks": 0,
+          "counter_element": "metal",
+          "counter_hits": 1,
+          "interruptible": false,
+          "action_slot": "basic",
+          "candidate_only": true,
+          "divine_rule": "phap_tac"
+        },
+        {
+          "id": "tmb.bossskill.thai_so_phap_tac_de.divine_2",
+          "name": "Thần Lôi Phân Dã",
+          "effect": "damage",
+          "shape": "line",
+          "damage_ratio": 1.5,
+          "range": 9.5,
+          "cast_time": 1.7,
+          "cooldown": 10,
+          "radius": 6.8,
+          "target_limit": 3,
+          "element": "water",
+          "minimum_phase": 1,
+          "power": 0,
+          "duration": 0,
+          "poison_stacks": 0,
+          "counter_element": "metal",
+          "counter_hits": 2,
+          "interruptible": true,
+          "action_slot": "skill_01",
+          "candidate_only": true,
+          "divine_rule": "phap_tac"
+        },
+        {
+          "id": "tmb.bossskill.thai_so_phap_tac_de.divine_3",
+          "name": "Thiên Địa Áp Cảnh",
+          "effect": "mark",
+          "shape": "circle",
+          "damage_ratio": 0.75,
+          "range": 8,
+          "cast_time": 2,
+          "cooldown": 17,
+          "radius": 4,
+          "target_limit": 3,
+          "element": "nether",
+          "minimum_phase": 2,
+          "power": 1.15,
+          "duration": 3,
+          "poison_stacks": 0,
+          "counter_element": "metal",
+          "counter_hits": 2,
+          "interruptible": true,
+          "action_slot": "skill_02",
+          "candidate_only": true,
+          "divine_rule": "phap_tac"
+        },
+        {
+          "id": "tmb.bossskill.thai_so_phap_tac_de.divine_4",
+          "name": "Pháp Tắc Đoạn Mạch",
+          "effect": "cleanse",
+          "shape": "circle",
+          "damage_ratio": 0.65,
+          "range": 8,
+          "cast_time": 2.2,
+          "cooldown": 22,
+          "radius": 4.5,
+          "target_limit": 3,
+          "element": "metal",
+          "minimum_phase": 2,
+          "power": 0.2,
+          "duration": 6,
+          "poison_stacks": 2,
+          "counter_element": "metal",
+          "counter_hits": 2,
+          "interruptible": true,
+          "action_slot": "skill_03",
+          "candidate_only": true,
+          "divine_rule": "phap_tac"
+        },
+        {
+          "id": "tmb.bossskill.thai_so_phap_tac_de.divine_5",
+          "name": "Thái Sơ Luật Lệnh",
+          "effect": "damage",
+          "shape": "circle",
+          "damage_ratio": 3.3,
+          "range": 10,
+          "cast_time": 3.5,
+          "cooldown": 42,
+          "radius": 6,
+          "target_limit": 3,
+          "element": "water",
+          "minimum_phase": 3,
+          "power": 0,
+          "duration": 0,
+          "poison_stacks": 0,
+          "counter_element": "metal",
+          "counter_hits": 4,
+          "interruptible": true,
+          "action_slot": "ultimate",
+          "candidate_only": true,
+          "divine_rule": "phap_tac"
+        }
+      ],
+      "source_mechanics": {
+        "theme": "phap_tac",
+        "counter_element": "metal",
+        "counter_window": 1.8,
+        "break_gauge_required": 4,
+        "stages": [
+          {
+            "phase": 1,
+            "skill_ids": [
+              "tmb.bossskill.thai_so_phap_tac_de.divine_1",
+              "tmb.bossskill.thai_so_phap_tac_de.divine_2"
+            ]
+          },
+          {
+            "phase": 2,
+            "skill_ids": [
+              "tmb.bossskill.thai_so_phap_tac_de.divine_3",
+              "tmb.bossskill.thai_so_phap_tac_de.divine_4"
+            ]
+          },
+          {
+            "phase": 3,
+            "skill_ids": [
+              "tmb.bossskill.thai_so_phap_tac_de.divine_5"
+            ]
+          }
+        ],
+        "laws": [
+          "metal",
+          "water",
+          "nether"
+        ]
+      },
+      "lifecycle": {
+        "trigger": "secret_realm_objective",
+        "cooldown_minutes": 1440,
+        "ready_check_minutes": 30,
+        "spawn_probability_per_eligible_window": 1,
+        "warning_seconds": 90,
+        "out_of_combat_after_seconds": 20,
+        "recovery_fraction_per_second": 0.001,
+        "escape": null,
+        "phase_latches_never_reset_with_heal": true,
+        "despawn_on_view": false,
+        "scheduled_life_seed": "boss identity + life generation",
+        "max_active_same_identity": 1,
+        "max_summons": 4,
+        "state": [
+          "cooldown",
+          "eligible",
+          "warning",
+          "active",
+          "recovering",
+          "retreated",
+          "settled"
+        ],
+        "difficulty_lock": "spawn difficulty remains through same life"
+      },
+      "party": {
+        "recommended": 12,
+        "maximum_hunters": 30,
+        "maximum_party": 6,
+        "no_headcount_gate": true
+      },
+      "loot": {
+        "guaranteed": {
+          "id": "hon_don_tuy_hoa",
+          "qty": 3
+        },
+        "rare": {
+          "id": "tmb.monster.material.r29.essence",
+          "qty": 1,
+          "chance": 0.45
+        },
+        "gear_or_special_pool": {
+          "chance": 0.1,
+          "select_one": true,
+          "eligible_exact_tier_only": true,
+          "source": "D16_ECONOMY_BLUEPRINT_TREASURE_ROUTES_CANDIDATE.json"
+        },
+        "currency": 0
+      },
+      "status": "DESIGN_ONLY"
+    }
+  ],
+  "legacy_boss": {
+    "species_id": "hac_lang_vuong",
+    "realm": 1,
+    "floor": 6,
+    "territory": "hac_phong_coc",
+    "subtype": "thu_linh",
+    "spawn": "independent named legacy life, no double reward",
+    "cooldown_minutes": 120,
+    "warning_seconds": 30,
+    "phases": [
+      0.5
+    ],
+    "recovery_fraction_per_second": 0.002,
+    "out_of_combat_after_seconds": 20,
+    "guaranteed": {
+      "id": "yeu_dan",
+      "qty": 1
+    },
+    "rare": {
+      "id": "tinh_lang_bi",
+      "qty": 1,
+      "chance": 0.35
+    },
+    "status": "CANDIDATE"
+  },
+  "validation": {
+    "named": 9,
+    "unique": 9,
+    "source_skill_refs": 38,
+    "difficulty_rows": 45
+  }
+}
