@@ -8,6 +8,71 @@ static var _set_catalog: Dictionary = {}
 static var _set_templates: Dictionary = {}
 static var _affix_catalog: Dictionary = {}
 static var _affix_loaded := false
+static var _rare_routes: Dictionary = {}
+
+static func rare_routes() -> Dictionary:
+    if _rare_routes.is_empty():
+        var parsed = JSON.parse_string(FileAccess.get_file_as_string("res://data/equipment/r24_rare_routes.json"))
+        if parsed is Dictionary:
+            _rare_routes = parsed
+    return _rare_routes
+
+static func chase_grade(roll: float) -> int:
+    return 8 if roll < 60.0 else (9 if roll < 88.0 else (10 if roll < 98.0 else (11 if roll < 99.8 else 12)))
+
+# Called only after the canonical victorious claim commits. One shared
+# deterministic pool, one new template right, no material or currency payout.
+static func record_boss_blueprint(state: SimulationState, spawn_data: Dictionary, battle: MapBattleV2) -> String:
+    if not enabled(state) or battle == null or battle.active or battle.outcome != "win" or battle.world_mode:
+        return ""
+    if not state.sect.v2_pve_reward_claims.has(battle.encounter_id) or str(spawn_data.get("encounter_id","")) != battle.encounter_id or int(spawn_data.get("v63_boss_scale_version",0)) != 1:
+        return ""
+    var boss_id := str(spawn_data.get("v63_boss_id",""))
+    if boss_id.is_empty() or V63HumanSkillCombatSystem.boss_definition(boss_id).is_empty():
+        return ""
+    var defeated := false
+    for actor in battle.actors.values():
+        if str(actor.get("side","")) == "monster" and str(actor.get("v63_boss_id","")) == boss_id and float(actor.get("hp",1.0)) <= 0.0:
+            defeated = true
+            break
+    if not defeated:
+        return ""
+    var site := BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    if site == null or site.status != BuildingSystem.STATUS_ACTIVE:
+        return ""
+    var snapshot := site.production_state.duplicate(true)
+    var claims: Dictionary = snapshot.get("rare_boss_claims",{})
+    if claims.has(battle.encounter_id):
+        return ""
+    var matching_realm := 0
+    var probability := 0.0
+    for tier in rare_routes():
+        var route: Dictionary = rare_routes()[tier]
+        if route.get("bosses",[]).has(boss_id):
+            matching_realm = int(tier)
+            probability = float(route.get("probability",0.0))
+            break
+    if matching_realm <= 0:
+        return ""
+    var books: Dictionary = snapshot.get("rare_blueprints",{})
+    var options: Array = []
+    var all := templates()
+    for template_id in all:
+        if int(all[template_id]["realm"]) == matching_realm and not books.has(str(template_id)):
+            options.append(str(template_id))
+    options.sort()
+    var rng := RandomNumberGenerator.new()
+    rng.seed = (str(state.seed)+":"+battle.encounter_id+":rare_blueprint").hash()
+    var selected := ""
+    if rng.randf() < probability and not options.is_empty():
+        selected = str(options[rng.randi_range(0,options.size()-1)])
+        books[selected] = {"encounter_id":battle.encounter_id,"boss_id":boss_id}
+    claims[battle.encounter_id] = selected
+    snapshot["rare_blueprints"] = books
+    snapshot["rare_boss_claims"] = claims
+    site.production_state = snapshot
+    state.building_event_count += 1
+    return selected
 
 static func catalogue() -> Dictionary:
     if _catalog.is_empty():
@@ -481,16 +546,31 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
             if not books.has(template_id) or personal.has(template_id):
                 return {"ok":false,"reason":"blueprint_learning_gate"}
             seconds = int(row["learn_minutes"])*60
+        "rare_learn":
+            var rare_books: Dictionary = data.get("rare_blueprints",{})
+            var rare_personal: Dictionary = data.get("rare_learned",{}).get(str(worker_id),{})
+            if site.level < 75 or level < 100 or not personal.has(template_id) or not rare_books.has(template_id) or rare_personal.has(template_id):
+                return {"ok":false,"reason":"rare_blueprint_learning_gate"}
+            seconds = int(row["learn_minutes"])*60
         "craft":
             if not books.has(template_id) or not personal.has(template_id):
                 return {"ok":false,"reason":"blueprint_not_learned"}
-            if distribution != "basic" and distribution != "specialized":
-                return {"ok":false,"reason":"rare_chase_source_pending"}
+            if distribution not in ["basic","specialized","chase"]:
+                return {"ok":false,"reason":"unknown_grade_distribution"}
             if distribution == "specialized" and site.level < 20:
                 return {"ok":false,"reason":"specialized_forge_level_required"}
-            var multiplier := 2 if distribution == "specialized" else 1
+            var multiplier := 4 if distribution == "chase" else (2 if distribution == "specialized" else 1)
             for key in row["bom"]:
                 inputs[key] = int(row["bom"][key])*multiplier
+            if distribution == "chase":
+                var rare_books: Dictionary = data.get("rare_blueprints",{})
+                var rare_personal: Dictionary = data.get("rare_learned",{}).get(str(worker_id),{})
+                var route: Dictionary = rare_routes().get(str(int(row["realm"])),{})
+                var material := str(route.get("material",""))
+                if site.level < 75 or level < 100 or not rare_books.has(template_id) or not rare_personal.has(template_id) or material.is_empty():
+                    return {"ok":false,"reason":"rare_chase_source_or_specialty_required"}
+                inputs[material] = int(inputs.get(material,0))+ceili(float(row["realm"])/5.0)
+                fee = 20*int(row["realm"])
             seconds = int(row["seconds"])
             wage = int(row["wage_cents"][band])
         "enhance":
@@ -619,12 +699,23 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
             personal[template_id] = job_id
             learned[str(worker_id)] = personal
             data["learned"] = learned
+        elif kind == "rare_learn":
+            if not data.get("rare_blueprints",{}).has(template_id):
+                remaining.append(job)
+                continue
+            var learned: Dictionary = data.get("rare_learned",{})
+            var personal: Dictionary = learned.get(str(worker_id),{})
+            personal[template_id] = job_id
+            learned[str(worker_id)] = personal
+            data["rare_learned"] = learned
         elif kind == "craft":
             # Roll once from the immutable paid order identity; save/load cannot reroll.
             var roll := float(posmod((str(state.seed)+":"+job_id).hash(),10000))/100.0
             var grade := 1 if roll < 70.0 else (2 if roll < 95.0 else 3)
             if str(job["distribution"]) == "specialized":
                 grade = 4 if roll < 55.0 else (5 if roll < 85.0 else (6 if roll < 97.0 else 7))
+            elif str(job["distribution"]) == "chase":
+                grade = chase_grade(roll)
             var id := "r24_item:"+job_id
             if not state.sect.equipment_items.has(id):
                 state.sect.equipment_items[id] = {"id":id,"recipe_id":template_id,"name":row["name"],"slot":row["slot"],

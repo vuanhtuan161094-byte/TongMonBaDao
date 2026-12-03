@@ -57,6 +57,10 @@ func _run() -> void:
         push_error("R24 practice distinct encounter mismatch")
         quit(1)
         return
+    if R24EarnedGear.rare_routes().size() != 30 or R24EarnedGear.chase_grade(0.0) != 8 or R24EarnedGear.chase_grade(60.0) != 9 or R24EarnedGear.chase_grade(88.0) != 10 or R24EarnedGear.chase_grade(98.0) != 11 or R24EarnedGear.chase_grade(99.8) != 12:
+        push_error("R24 chase grade or route mismatch")
+        quit(1)
+        return
     var row := R24EarnedGear.definition("design.gear.r01.weapon")
     var base := R24EarnedGear.flat_stats(row,1)
     var improved := R24EarnedGear.flat_stats(row,12,10)

@@ -6705,7 +6705,8 @@ func _build_r24_forge_controls() -> void:
         var row: Dictionary = gear[raw_id]
         if int(row["level"]) > site.level:
             continue
-        recipe_picker.add_item("R%d · %s"%[int(row["realm"]),str(row["name"])])
+        var rare_mark := " · Bản vẽ hiếm" if site.production_state.get("rare_blueprints",{}).has(str(raw_id)) else ""
+        recipe_picker.add_item("R%d · %s%s"%[int(row["realm"]),str(row["name"]),rare_mark])
         recipe_picker.set_item_metadata(recipe_picker.item_count-1,str(raw_id))
     building_management_container.add_child(recipe_picker)
     if recipe_picker.item_count > 0:
@@ -6717,10 +6718,10 @@ func _build_r24_forge_controls() -> void:
             continue
         item_picker.add_item("%s +%d"%[str(item["name"]),int(item.get("r24_enhancement",0))])
         item_picker.set_item_metadata(item_picker.item_count-1,str(raw_id))
-    for pair in [["research","Nghiên cứu bản vẽ"],["learn","Học bản vẽ"],["craft","Rèn phẩm 1–3"],["specialized","Rèn phẩm 4–7"],["upgrade","Nâng cấp Luyện Khí Điện"]]:
+    for pair in [["research","Nghiên cứu bản vẽ"],["learn","Học bản vẽ"],["craft","Rèn phẩm 1–3"],["specialized","Rèn phẩm 4–7"],["rare_learn","Học bản vẽ hiếm"],["chase","Rèn phẩm 8–12"],["upgrade","Nâng cấp Luyện Khí Điện"]]:
         var action := Button.new()
         action.text = str(pair[1])
-        action.disabled = worker_picker.item_count == 0 or not _runtime_ui_write_ready() or (str(pair[0]) != "upgrade" and recipe_picker.item_count == 0) or (str(pair[0]) == "specialized" and site.level < 20)
+        action.disabled = worker_picker.item_count == 0 or not _runtime_ui_write_ready() or (str(pair[0]) != "upgrade" and recipe_picker.item_count == 0) or (str(pair[0]) == "specialized" and site.level < 20) or (str(pair[0]) in ["rare_learn","chase"] and site.level < 75)
         action.pressed.connect(Callable(self,"_r24_forge_action").bind(str(pair[0]),worker_picker,recipe_picker,null))
         building_management_container.add_child(action)
     if item_picker.item_count > 0:
@@ -6747,7 +6748,7 @@ func _r24_forge_action(kind: String, worker_picker: OptionButton, recipe_picker:
         result = R24EarnedGear.start_order(state,worker_id,str(item.get("recipe_id","")),kind,item_id)
     elif recipe_picker != null and recipe_picker.selected >= 0:
         var template_id := str(recipe_picker.get_item_metadata(recipe_picker.selected))
-        result = R24EarnedGear.start_order(state,worker_id,template_id,"craft" if kind == "specialized" else kind,"","specialized" if kind == "specialized" else "basic")
+        result = R24EarnedGear.start_order(state,worker_id,template_id,"craft" if kind in ["specialized","chase"] else kind,"",kind if kind in ["specialized","chase"] else "basic")
     building_management_feedback = "Đã nhận công việc · hoàn thành dự kiến phút %d."%int(result.get("finish_tick",0)) if bool(result.get("ok",false)) else "Không thể thực hiện: "+str(result.get("reason","missing_selection"))
     if bool(result.get("ok",false)):
         building_management_feedback += await _persist_ui_action_feedback()

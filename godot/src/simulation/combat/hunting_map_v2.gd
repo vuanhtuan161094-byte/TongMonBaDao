@@ -305,5 +305,6 @@ static func claim_reward(state: SimulationState, spawn_data: Dictionary, battle:
         )
     state.sect.v2_pve_reward_claims[encounter_id] = true
     var commission := _r24_settle_commission(state,region)
+    var rare_blueprint := R24EarnedGear.record_boss_blueprint(state,spawn_data,battle)
     return {"ok":true,"encounter_id":encounter_id,"region_id":spawn_data["region_id"],
-        "level":spawn_data["level"],"items":items,"regional_commission_lt":commission}
+        "level":spawn_data["level"],"items":items,"regional_commission_lt":commission,"r24_rare_blueprint":rare_blueprint}
