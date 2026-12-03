@@ -1,0 +1,431 @@
+{
+  "base": "e29fc6e558a4b35bb6e3e56fe849e7462c1794e4",
+  "counts": {
+    "SELECTIVE_REVIEW": 4,
+    "DOCS_ADDED_REVIEW": 10
+  },
+  "rows": [
+    {
+      "head": "docs/b3-xp01-direct-kill-canonical-20261023",
+      "status": "diverged",
+      "ahead": 6,
+      "behind": 3738,
+      "decision": "SELECTIVE_REVIEW",
+      "files": [
+        [
+          "docs/CULTIVATION_BREAKTHROUGH_V2_SPEC.md",
+          "modified"
+        ],
+        [
+          "docs/P3_7_DISCIPLE_LOADOUT_HUNTING_PROGRESSION_SPEC.md",
+          "modified"
+        ],
+        [
+          "docs/P3_7_LONG_TERM_SECT_ECONOMY_HUNTING_SPEC.md",
+          "modified"
+        ],
+        [
+          "docs/design/B3_XP01_300_FLOOR_CANONICAL_COST_AUDIT_2026-10-23.csv",
+          "added"
+        ],
+        [
+          "docs/handoffs/B3_XP01_DIRECT_HUNT_TUVI_IMPLEMENTATION_PACKET_2026-10-23.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/bd01-equipment-deep-design-20261023",
+      "status": "diverged",
+      "ahead": 6,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/design/BD01A_FORGE_V2_TIER_QUALITY_PROBABILITY_TRANSACTION_OPTIONS_2026-10-23.md",
+          "added"
+        ],
+        [
+          "docs/design/BD01_COMBAT_BASE_GEAR_POWER_FORGE_OPTIONS_2026-10-23.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/PLAYABLE_UI_LEGACY_MIX_ROOT_CAUSE_AND_VISUAL_GATE_2026-10-23.md",
+          "added"
+        ],
+        [
+          "docs/roadmaps/TMB_BACKEND_DESIGN_GAP_QUEUE_2026-10-23.md",
+          "added"
+        ],
+        [
+          "docs/roadmaps/TMB_MASTER_ROADMAP_PLAYABLE_TO_V1_2026-10-23.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/c4-jx1-four-school-pilot-element-contract-20261019",
+      "status": "diverged",
+      "ahead": 10,
+      "behind": 3740,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/COMBAT_V4_FOUR_SCHOOLS_PILOT_LOCK_AND_MULTI_ROOT_CONTRACT_2026-10-19.md",
+          "added"
+        ],
+        [
+          "docs/COMBAT_V4_JX1_10_SCHOOLS_ACTIVE_PASSIVE_SUPPORT_DEEP_DESIGN_2026-10-19.md",
+          "added"
+        ],
+        [
+          "docs/COMBAT_V4_JX1_DEEP_REVIEW_GAMEPLAY_SKILL_BLUEPRINT_V2_2026-10-19.md",
+          "added"
+        ],
+        [
+          "docs/COMBAT_V4_JX1_SOURCE_260_SKILLS_INDEX_2026-10-18.md",
+          "added"
+        ],
+        [
+          "docs/COMBAT_V4_JX1_SOURCE_A_REALM_PARTY_INTEGRATED_MASTER_PLAN_2026-10-18.md",
+          "added"
+        ],
+        [
+          "docs/COMBAT_V4_JX_SCHOOL_30_REALM_SKILL_AND_COMBAT_STAT_DESIGN_2026-10-18.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/c4-jx1-presentation-parity-20261019",
+      "status": "diverged",
+      "ahead": 71,
+      "behind": 3740,
+      "decision": "SELECTIVE_REVIEW",
+      "files": [
+        [
+          "docs/C4_JX1_EFFECT_CONSUMERS_IMPL_PACKET_2026-10-19.md",
+          "added"
+        ],
+        [
+          "docs/C4_JX1_PRESENTATION_PARITY_SOURCE_A_INTEGRATION_BLUEPRINT_2026-10-19.md",
+          "added"
+        ],
+        [
+          "docs/COMBAT_V4_SOURCE_VL_REAL_PILOT_HANDOFF_2026-10-18.md",
+          "added"
+        ],
+        [
+          "godot/assets/combat_v4/source_vl/ani011_at.webp",
+          "added"
+        ],
+        [
+          "godot/assets/combat_v4/source_vl/ani011_bat.webp",
+          "added"
+        ],
+        [
+          "godot/assets/combat_v4/source_vl/ani011_die.webp",
+          "added"
+        ],
+        [
+          "godot/assets/combat_v4/source_vl/ani011_pst.webp",
+          "added"
+        ],
+        [
+          "godot/assets/combat_v4/source_vl/ani011_st.webp",
+          "added"
+        ],
+        [
+          "godot/assets/combat_v4/source_vl/ani011_wlk.webp",
+          "added"
+        ],
+        [
+          "godot/assets/combat_v4/source_vl/atlas_manifest.json",
+          "added"
+        ],
+        [
+          "godot/assets/combat_v4/source_vl/boss019_at01.webp",
+          "added"
+        ],
+        [
+          "godot/assets/combat_v4/source_vl/boss019_bat.webp",
+          "added"
+        ],
+        [
+          "godot/assets/combat_v4/source_vl/boss019_die.webp",
+          "added"
+        ],
+        [
+          "godot/assets/combat_v4/source_vl/boss019_st.webp",
+          "added"
+        ],
+        [
+          "godot/assets/combat_v4/source_vl/boss019_wlk.webp",
+          "added"
+        ],
+        [
+          "godot/assets/combat_v4/source_vl/vfx_manifest.json",
+          "added"
+        ],
+        [
+          "godot/assets/combat_v4/source_vl/wd_150_jianchuixinghe_a.webp",
+          "added"
+        ],
+        [
+          "godot/assets/combat_v4/source_vl/wd_150_jianchuixinghe_d.webp",
+          "added"
+        ],
+        [
+          "godot/scenes/p3/combat_v4_jx_pilot.tscn",
+          "added"
+        ],
+        [
+          "godot/scenes/p3/combat_v4_pilot.tscn",
+          "added"
+        ],
+        [
+          "godot/src/presentation/p3/combat_v4_effect_atlas.gd",
+          "added"
+        ],
+        [
+          "godot/src/presentation/p3/combat_v4_jx_pilot.gd",
+          "added"
+        ],
+        [
+          "godot/src/presentation/p3/combat_v4_pilot.gd",
+          "added"
+        ],
+        [
+          "godot/src/presentation/p3/combat_v4_sprite_atlas.gd",
+          "added"
+        ],
+        [
+          "godot/src/presentation/p3/map_battle_world_layer_v2.gd",
+          "modified"
+        ],
+        [
+          "godot/src/simulation/combat/jx_pilot_runtime_v1.gd",
+          "added"
+        ],
+        [
+          "godot/src/simulation/combat/jx_pilot_skills_v1.gd",
+          "added"
+        ],
+        [
+          "godot/src/simulation/combat/map_battle_v2.gd",
+          "modified"
+        ],
+        [
+          "godot/tests/presentation/c4_vp01_source_vl_battle_visual_test.gd",
+          "added"
+        ],
+        [
+          "godot/tests/presentation/combat_v4_world_layer_cast_schema_test.gd",
+          "added"
+        ],
+        [
+          "godot/tests/simulation/c4_jx_pilot_effects_test.gd",
+          "added"
+        ],
+        [
+          "tools/qa/RUN-C4-VP01-WINDOWS.cmd",
+          "added"
+        ],
+        [
+          "tools/qa/Run-C4-VP01-Windows.ps1",
+          "added"
+        ],
+        [
+          "tools/qa/Verify-C4-EP01-Windows.cmd",
+          "added"
+        ],
+        [
+          "tools/qa/Verify-C4-EP01-Windows.ps1",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/chatgpt-codex-control-plane-20261026",
+      "status": "diverged",
+      "ahead": 8,
+      "behind": 3664,
+      "decision": "SELECTIVE_REVIEW",
+      "files": [
+        [
+          "docs/handoffs/2026-10-25/TMB_DESKTOP_LONGRUN_MASTER_TASK_MAP_QA_GEAR_VERTICAL_SLICE_2026-10-25.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/2026-10-25/TMB_WORK_MODE_MASTER_CHECKPOINT_MAP_PR33_PR34_2026-10-25.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/2026-10-26/TMB_JX_VFX_ON_SOURCE_A_OPEN_WORLD_PILOT_2026-10-26.md",
+          "added"
+        ],
+        [
+          "docs/operations/TMB_CHATGPT_CODEX_CONTROL_CONTRACT_2026-10-26.md",
+          "added"
+        ],
+        [
+          "godot/data/presentation/pve_source_a_shortlist_v1.json",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/combat-base-luc-duy-mind-redesign-20261023",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/design/TMB_COMBAT_BASE_X100_TUVI_BODY_SEVEN_FOUNDATIONS_MIND_REDESIGN_2026-10-23.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/combat-base-v2-audit-20261023",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/audits/TMB_COMBAT_BASE_V2_STAT_BALANCE_AUDIT_2026-10-23.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/combat-finite-retirement-full-caller-save-migration-20261025",
+      "status": "diverged",
+      "ahead": 9,
+      "behind": 3685,
+      "decision": "SELECTIVE_REVIEW",
+      "files": [
+        [
+          "docs/design/TMB_COMBAT_FINITE_TO_CONTINUOUS_SAVE_ENTITLEMENT_MIGRATION_CONTRACT_2026-10-25.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/TMB_CODEX_COMBAT_FINITE_RETIREMENT_IMPLEMENTATION_PACKET_2026-10-25.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/TMB_COMBAT_CODE_CLEAN_FINITE_WORLD_BOUNDARY_2026-10-25.md",
+          "added"
+        ],
+        [
+          "docs/research/TMB_COMBAT_FINITE_RETIREMENT_EXHAUSTIVE_CALLER_INVENTORY_2026-10-25.md",
+          "added"
+        ],
+        [
+          "godot/src/simulation/combat/hunting_map_v2.gd",
+          "modified"
+        ],
+        [
+          "godot/src/simulation/combat/hunting_pve_run_v2.gd",
+          "modified"
+        ],
+        [
+          "godot/src/simulation/combat/map_battle_snapshot_v2.gd",
+          "modified"
+        ],
+        [
+          "godot/src/simulation/combat/map_battle_v2.gd",
+          "modified"
+        ],
+        [
+          "godot/tests/simulation/combat_finite_world_reward_isolation_test.gd",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/combat-v3-five-elements-mutation-balance-dependencies-20261024",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/design/TMB_COMBAT_V3_NGU_HANH_ROOT_V2_MUTATION_BALANCE_DEPENDENCY_CONTRACT_2026-10-24.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/combat-v3-full-action-balance-proposal-20261024",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/design/TMB_COMBAT_V3_ACTION_SKILL_TTK_BOSS_BALANCE_PROPOSAL_2026-10-24.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/combat-v3-jx1-jx2-kiemthe-skill-mechanics-reference-20261024",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/research/TMB_COMBAT_V3_JX1_JX2_KIEM_THE_SKILL_MECHANICS_ADAPTATION_2026-10-24.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/combat-v3-jx-real-source-forensic-skill-audit-20261024",
+      "status": "diverged",
+      "ahead": 2,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/research/TMB_JX_REAL_SOURCE_SKILL_MISSILE_EFFECT_ANIMATION_AUDIT_2026-10-24.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/combat-v3-multi-disciple-jx-mechanics-engine-design-20261024",
+      "status": "diverged",
+      "ahead": 2,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/design/TMB_COMBAT_V3_MULTI_DISCIPLE_JX_SKILL_ENGINE_ARCHITECTURE_2026-10-24.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/TMB_COMBAT_V3_MASS_SKILL_ENGINE_VERTICAL_SLICE_DEPENDENCY_QA_PACKET_2026-10-24.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/combat-v3-player-readable-current-system-and-skill-contract-20261024",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/design/TMB_COMBAT_V3_REALTIME_SKILL_RANGE_AOE_COOLDOWN_CURRENT_GAP_2026-10-24.md",
+          "added"
+        ]
+      ]
+    }
+  ]
+}
