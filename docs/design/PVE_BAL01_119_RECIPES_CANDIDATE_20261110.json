@@ -4363,5 +4363,646 @@
       },
       "runtime_enabled": false
     }
-  ]
+  ],
+  "d16_source_audit": {
+    "date": "2026-12-03",
+    "source_head": "92921348ae4f42812d0a7e5aca98fa2cbb2386d7",
+    "status": "DESIGN_ONLY_SOURCE_CROSSWALK",
+    "note": "Read-only source-derived supplement; original candidate entries preserved. Current runtime legacy/explicit quality modes differ. No new recipe activation or approved balance. D07 seed stocks, D08 stage logistics and D11 quality risk remain open. Never consume source-role strings as registered IDs.",
+    "source_paths": [
+      "godot/src/simulation/building/medicine_catalogue_v2.gd",
+      "godot/src/simulation/building/building_system.gd",
+      "godot/src/simulation/building/spirit_crop_registry.gd",
+      "godot/src/simulation/building/medicine_resource_source_v1.gd",
+      "godot/src/simulation/resource/resource_registry.gd",
+      "godot/src/simulation/combat/pve_per_kill_reward_v1.gd",
+      "godot/src/simulation/combat/hunting_map_v2.gd"
+    ],
+    "registered_ingredient_sources": {
+      "linh_moc": {
+        "producer": "linh_forest",
+        "required_level": 1,
+        "additional": "truc_thu P0 drop 0.25; instanced thanh_truc_lam"
+      },
+      "thanh_thiet": {
+        "producer": "mine",
+        "required_level": 1,
+        "additional": "instanced thanh_truc_lam, bach_thach_khe"
+      },
+      "thanh_linh_thao": {
+        "producer": "spirit_field",
+        "required_level": 1,
+        "additional": "truc_thu P0 drop 0.05; instanced thanh_truc_lam"
+      },
+      "linh_coc": {
+        "producer": "spirit_field",
+        "required_level": 1
+      },
+      "tu_van_thao": {
+        "producer": "spirit_field",
+        "required_level": 10,
+        "additional": "instanced bach_thach_khe"
+      },
+      "huyen_thiet": {
+        "producer": "mine",
+        "required_level": 10,
+        "additional": "rare instanced bach_thach_khe, hac_phong_coc"
+      },
+      "tinh_lang_bi": {
+        "producer": "continuous_pve_p0",
+        "species": [
+          {
+            "id": "thanh_lang",
+            "chance": 0.35,
+            "amount": 1
+          },
+          {
+            "id": "hac_lang",
+            "chance": 0.3,
+            "amount": 1
+          }
+        ],
+        "additional": "instanced bach_thach_khe, hac_phong_coc"
+      },
+      "linh_tuy": {
+        "producer": "instanced_hunting_map",
+        "region": "thanh_truc_lam",
+        "rare": true,
+        "limitation": "Not in continuous P0 DROP_TABLES; verify existing instanced access or actual funded market before claiming Q3 reachable."
+      }
+    },
+    "actual_recipe_mode_crosswalk": [
+      {
+        "recipe_id": "sx02_recipe_heal_r01",
+        "legacy_q1_bom": {
+          "thanh_linh_thao": 3
+        },
+        "explicit_grade_mode": [
+          {
+            "quality": 1,
+            "inputs_before_optional_bulk_scaling": {
+              "thanh_linh_thao": 3,
+              "linh_moc": 1
+            },
+            "min_hall_level": 1,
+            "min_profession_level": 0,
+            "output_quantity_at_profession_zero": 36,
+            "base_cycle_ticks": 3,
+            "conditional_source_blocker": null
+          },
+          {
+            "quality": 2,
+            "inputs_before_optional_bulk_scaling": {
+              "thanh_linh_thao": 3,
+              "linh_moc": 1,
+              "tu_van_thao": 1
+            },
+            "min_hall_level": 5,
+            "min_profession_level": 2,
+            "output_quantity_at_profession_zero": 36,
+            "base_cycle_ticks": 3,
+            "conditional_source_blocker": null
+          },
+          {
+            "quality": 3,
+            "inputs_before_optional_bulk_scaling": {
+              "thanh_linh_thao": 3,
+              "linh_moc": 1,
+              "huyen_thiet": 1,
+              "linh_tuy": 1
+            },
+            "min_hall_level": 10,
+            "min_profession_level": 5,
+            "output_quantity_at_profession_zero": 36,
+            "base_cycle_ticks": 3,
+            "conditional_source_blocker": "linh_tuy continuous-world source not verified"
+          },
+          {
+            "quality": 4,
+            "inputs_before_optional_bulk_scaling": {
+              "thanh_linh_thao": 3,
+              "linh_moc": 1,
+              "tu_van_thao": 2,
+              "huyen_thiet": 2,
+              "tinh_lang_bi": 1
+            },
+            "min_hall_level": 20,
+            "min_profession_level": 10,
+            "output_quantity_at_profession_zero": 36,
+            "base_cycle_ticks": 3,
+            "conditional_source_blocker": null
+          }
+        ],
+        "legacy_base_cycle_ticks": 6,
+        "legacy_base_output": 1,
+        "explicit_batch_bonus": "3*floor(profession_level/10)",
+        "state": "CURRENT_CODE_CROSSWALK_NOT_D08_D11_IMPLEMENTATION"
+      },
+      {
+        "recipe_id": "sx02_recipe_tuvi_r01",
+        "legacy_q1_bom": {
+          "thanh_linh_thao": 2,
+          "linh_coc": 1
+        },
+        "explicit_grade_mode": [
+          {
+            "quality": 1,
+            "inputs_before_optional_bulk_scaling": {
+              "thanh_linh_thao": 2,
+              "linh_coc": 1,
+              "thanh_thiet": 2,
+              "linh_moc": 1
+            },
+            "min_hall_level": 1,
+            "min_profession_level": 0,
+            "output_quantity_at_profession_zero": 36,
+            "base_cycle_ticks": 3,
+            "conditional_source_blocker": null
+          },
+          {
+            "quality": 2,
+            "inputs_before_optional_bulk_scaling": {
+              "thanh_linh_thao": 2,
+              "linh_coc": 1,
+              "thanh_thiet": 2,
+              "linh_moc": 1,
+              "tu_van_thao": 1
+            },
+            "min_hall_level": 5,
+            "min_profession_level": 2,
+            "output_quantity_at_profession_zero": 36,
+            "base_cycle_ticks": 3,
+            "conditional_source_blocker": null
+          },
+          {
+            "quality": 3,
+            "inputs_before_optional_bulk_scaling": {
+              "thanh_linh_thao": 2,
+              "linh_coc": 1,
+              "thanh_thiet": 2,
+              "linh_moc": 1,
+              "huyen_thiet": 1,
+              "linh_tuy": 1
+            },
+            "min_hall_level": 10,
+            "min_profession_level": 5,
+            "output_quantity_at_profession_zero": 36,
+            "base_cycle_ticks": 3,
+            "conditional_source_blocker": "linh_tuy continuous-world source not verified"
+          },
+          {
+            "quality": 4,
+            "inputs_before_optional_bulk_scaling": {
+              "thanh_linh_thao": 2,
+              "linh_coc": 1,
+              "thanh_thiet": 2,
+              "linh_moc": 1,
+              "tu_van_thao": 2,
+              "huyen_thiet": 2,
+              "tinh_lang_bi": 1
+            },
+            "min_hall_level": 20,
+            "min_profession_level": 10,
+            "output_quantity_at_profession_zero": 36,
+            "base_cycle_ticks": 3,
+            "conditional_source_blocker": null
+          }
+        ],
+        "legacy_base_cycle_ticks": 6,
+        "legacy_base_output": 1,
+        "explicit_batch_bonus": "3*floor(profession_level/10)",
+        "state": "CURRENT_CODE_CROSSWALK_NOT_D08_D11_IMPLEMENTATION"
+      },
+      {
+        "recipe_id": "sx02_recipe_body_r01",
+        "legacy_q1_bom": {
+          "linh_coc": 3,
+          "thanh_thiet": 2,
+          "linh_moc": 1
+        },
+        "explicit_grade_mode": [
+          {
+            "quality": 1,
+            "inputs_before_optional_bulk_scaling": {
+              "linh_coc": 3,
+              "thanh_thiet": 2,
+              "linh_moc": 1
+            },
+            "min_hall_level": 1,
+            "min_profession_level": 0,
+            "output_quantity_at_profession_zero": 36,
+            "base_cycle_ticks": 3,
+            "conditional_source_blocker": null
+          },
+          {
+            "quality": 2,
+            "inputs_before_optional_bulk_scaling": {
+              "linh_coc": 3,
+              "thanh_thiet": 2,
+              "linh_moc": 1,
+              "tu_van_thao": 1
+            },
+            "min_hall_level": 5,
+            "min_profession_level": 2,
+            "output_quantity_at_profession_zero": 36,
+            "base_cycle_ticks": 3,
+            "conditional_source_blocker": null
+          },
+          {
+            "quality": 3,
+            "inputs_before_optional_bulk_scaling": {
+              "linh_coc": 3,
+              "thanh_thiet": 2,
+              "linh_moc": 1,
+              "huyen_thiet": 1,
+              "linh_tuy": 1
+            },
+            "min_hall_level": 10,
+            "min_profession_level": 5,
+            "output_quantity_at_profession_zero": 36,
+            "base_cycle_ticks": 3,
+            "conditional_source_blocker": "linh_tuy continuous-world source not verified"
+          },
+          {
+            "quality": 4,
+            "inputs_before_optional_bulk_scaling": {
+              "linh_coc": 3,
+              "thanh_thiet": 2,
+              "linh_moc": 1,
+              "tu_van_thao": 2,
+              "huyen_thiet": 2,
+              "tinh_lang_bi": 1
+            },
+            "min_hall_level": 20,
+            "min_profession_level": 10,
+            "output_quantity_at_profession_zero": 36,
+            "base_cycle_ticks": 3,
+            "conditional_source_blocker": null
+          }
+        ],
+        "legacy_base_cycle_ticks": 3,
+        "legacy_base_output": 36,
+        "explicit_batch_bonus": "3*floor(profession_level/10)",
+        "state": "CURRENT_CODE_CROSSWALK_NOT_D08_D11_IMPLEMENTATION"
+      },
+      {
+        "recipe_id": "sx02_recipe_break_r01",
+        "legacy_q1_bom": {
+          "thanh_linh_thao": 3,
+          "tinh_lang_bi": 1,
+          "linh_moc": 1
+        },
+        "explicit_grade_mode": [
+          {
+            "quality": 1,
+            "inputs_before_optional_bulk_scaling": {
+              "thanh_linh_thao": 3,
+              "tinh_lang_bi": 1,
+              "linh_moc": 1
+            },
+            "min_hall_level": 1,
+            "min_profession_level": 0,
+            "output_quantity_at_profession_zero": 6,
+            "base_cycle_ticks": 3,
+            "conditional_source_blocker": null
+          },
+          {
+            "quality": 2,
+            "inputs_before_optional_bulk_scaling": {
+              "thanh_linh_thao": 3,
+              "tinh_lang_bi": 1,
+              "linh_moc": 1,
+              "tu_van_thao": 1
+            },
+            "min_hall_level": 5,
+            "min_profession_level": 2,
+            "output_quantity_at_profession_zero": 6,
+            "base_cycle_ticks": 3,
+            "conditional_source_blocker": null
+          },
+          {
+            "quality": 3,
+            "inputs_before_optional_bulk_scaling": {
+              "thanh_linh_thao": 3,
+              "tinh_lang_bi": 1,
+              "linh_moc": 1,
+              "huyen_thiet": 1,
+              "linh_tuy": 1
+            },
+            "min_hall_level": 10,
+            "min_profession_level": 5,
+            "output_quantity_at_profession_zero": 6,
+            "base_cycle_ticks": 3,
+            "conditional_source_blocker": "linh_tuy continuous-world source not verified"
+          },
+          {
+            "quality": 4,
+            "inputs_before_optional_bulk_scaling": {
+              "thanh_linh_thao": 3,
+              "tinh_lang_bi": 2,
+              "linh_moc": 1,
+              "tu_van_thao": 2,
+              "huyen_thiet": 2
+            },
+            "min_hall_level": 20,
+            "min_profession_level": 10,
+            "output_quantity_at_profession_zero": 6,
+            "base_cycle_ticks": 3,
+            "conditional_source_blocker": null
+          }
+        ],
+        "legacy_base_cycle_ticks": 3,
+        "legacy_base_output": 6,
+        "explicit_batch_bonus": "floor(profession_level/20)",
+        "state": "CURRENT_CODE_CROSSWALK_NOT_D08_D11_IMPLEMENTATION"
+      },
+      {
+        "recipe_id": "sx02_recipe_heal_r02",
+        "legacy_q1_bom": {
+          "tu_van_thao": 2,
+          "thanh_linh_thao": 2
+        },
+        "explicit_grade_mode": [
+          {
+            "quality": 1,
+            "inputs_before_optional_bulk_scaling": {
+              "tu_van_thao": 2,
+              "thanh_linh_thao": 2,
+              "linh_moc": 1
+            },
+            "min_hall_level": 10,
+            "min_profession_level": 3,
+            "output_quantity_at_profession_zero": 36,
+            "base_cycle_ticks": 3,
+            "conditional_source_blocker": null
+          },
+          {
+            "quality": 2,
+            "inputs_before_optional_bulk_scaling": {
+              "tu_van_thao": 3,
+              "thanh_linh_thao": 2,
+              "linh_moc": 1
+            },
+            "min_hall_level": 10,
+            "min_profession_level": 3,
+            "output_quantity_at_profession_zero": 36,
+            "base_cycle_ticks": 3,
+            "conditional_source_blocker": null
+          },
+          {
+            "quality": 3,
+            "inputs_before_optional_bulk_scaling": {
+              "tu_van_thao": 2,
+              "thanh_linh_thao": 2,
+              "linh_moc": 1,
+              "huyen_thiet": 1,
+              "linh_tuy": 1
+            },
+            "min_hall_level": 10,
+            "min_profession_level": 5,
+            "output_quantity_at_profession_zero": 36,
+            "base_cycle_ticks": 3,
+            "conditional_source_blocker": "linh_tuy continuous-world source not verified"
+          },
+          {
+            "quality": 4,
+            "inputs_before_optional_bulk_scaling": {
+              "tu_van_thao": 4,
+              "thanh_linh_thao": 2,
+              "linh_moc": 1,
+              "huyen_thiet": 2,
+              "tinh_lang_bi": 1
+            },
+            "min_hall_level": 20,
+            "min_profession_level": 10,
+            "output_quantity_at_profession_zero": 36,
+            "base_cycle_ticks": 3,
+            "conditional_source_blocker": null
+          }
+        ],
+        "legacy_base_cycle_ticks": 10,
+        "legacy_base_output": 1,
+        "explicit_batch_bonus": "3*floor(profession_level/10)",
+        "state": "CURRENT_CODE_CROSSWALK_NOT_D08_D11_IMPLEMENTATION"
+      },
+      {
+        "recipe_id": "sx02_recipe_tuvi_r02",
+        "legacy_q1_bom": {
+          "tu_van_thao": 2,
+          "linh_coc": 2
+        },
+        "explicit_grade_mode": [
+          {
+            "quality": 1,
+            "inputs_before_optional_bulk_scaling": {
+              "tu_van_thao": 2,
+              "linh_coc": 2,
+              "thanh_thiet": 2,
+              "linh_moc": 1
+            },
+            "min_hall_level": 10,
+            "min_profession_level": 3,
+            "output_quantity_at_profession_zero": 36,
+            "base_cycle_ticks": 3,
+            "conditional_source_blocker": null
+          },
+          {
+            "quality": 2,
+            "inputs_before_optional_bulk_scaling": {
+              "tu_van_thao": 3,
+              "linh_coc": 2,
+              "thanh_thiet": 2,
+              "linh_moc": 1
+            },
+            "min_hall_level": 10,
+            "min_profession_level": 3,
+            "output_quantity_at_profession_zero": 36,
+            "base_cycle_ticks": 3,
+            "conditional_source_blocker": null
+          },
+          {
+            "quality": 3,
+            "inputs_before_optional_bulk_scaling": {
+              "tu_van_thao": 2,
+              "linh_coc": 2,
+              "thanh_thiet": 2,
+              "linh_moc": 1,
+              "huyen_thiet": 1,
+              "linh_tuy": 1
+            },
+            "min_hall_level": 10,
+            "min_profession_level": 5,
+            "output_quantity_at_profession_zero": 36,
+            "base_cycle_ticks": 3,
+            "conditional_source_blocker": "linh_tuy continuous-world source not verified"
+          },
+          {
+            "quality": 4,
+            "inputs_before_optional_bulk_scaling": {
+              "tu_van_thao": 4,
+              "linh_coc": 2,
+              "thanh_thiet": 2,
+              "linh_moc": 1,
+              "huyen_thiet": 2,
+              "tinh_lang_bi": 1
+            },
+            "min_hall_level": 20,
+            "min_profession_level": 10,
+            "output_quantity_at_profession_zero": 36,
+            "base_cycle_ticks": 3,
+            "conditional_source_blocker": null
+          }
+        ],
+        "legacy_base_cycle_ticks": 10,
+        "legacy_base_output": 1,
+        "explicit_batch_bonus": "3*floor(profession_level/10)",
+        "state": "CURRENT_CODE_CROSSWALK_NOT_D08_D11_IMPLEMENTATION"
+      },
+      {
+        "recipe_id": "sx02_recipe_body_r02",
+        "legacy_q1_bom": {
+          "tu_van_thao": 2,
+          "huyen_thiet": 2,
+          "linh_moc": 1
+        },
+        "explicit_grade_mode": [
+          {
+            "quality": 1,
+            "inputs_before_optional_bulk_scaling": {
+              "tu_van_thao": 2,
+              "huyen_thiet": 2,
+              "linh_moc": 1
+            },
+            "min_hall_level": 10,
+            "min_profession_level": 3,
+            "output_quantity_at_profession_zero": 36,
+            "base_cycle_ticks": 3,
+            "conditional_source_blocker": null
+          },
+          {
+            "quality": 2,
+            "inputs_before_optional_bulk_scaling": {
+              "tu_van_thao": 3,
+              "huyen_thiet": 2,
+              "linh_moc": 1
+            },
+            "min_hall_level": 10,
+            "min_profession_level": 3,
+            "output_quantity_at_profession_zero": 36,
+            "base_cycle_ticks": 3,
+            "conditional_source_blocker": null
+          },
+          {
+            "quality": 3,
+            "inputs_before_optional_bulk_scaling": {
+              "tu_van_thao": 2,
+              "huyen_thiet": 3,
+              "linh_moc": 1,
+              "linh_tuy": 1
+            },
+            "min_hall_level": 10,
+            "min_profession_level": 5,
+            "output_quantity_at_profession_zero": 36,
+            "base_cycle_ticks": 3,
+            "conditional_source_blocker": "linh_tuy continuous-world source not verified"
+          },
+          {
+            "quality": 4,
+            "inputs_before_optional_bulk_scaling": {
+              "tu_van_thao": 4,
+              "huyen_thiet": 4,
+              "linh_moc": 1,
+              "tinh_lang_bi": 1
+            },
+            "min_hall_level": 20,
+            "min_profession_level": 10,
+            "output_quantity_at_profession_zero": 36,
+            "base_cycle_ticks": 3,
+            "conditional_source_blocker": null
+          }
+        ],
+        "legacy_base_cycle_ticks": 3,
+        "legacy_base_output": 36,
+        "explicit_batch_bonus": "3*floor(profession_level/10)",
+        "state": "CURRENT_CODE_CROSSWALK_NOT_D08_D11_IMPLEMENTATION"
+      },
+      {
+        "recipe_id": "sx02_recipe_break_r02",
+        "legacy_q1_bom": {
+          "tu_van_thao": 3,
+          "tinh_lang_bi": 2,
+          "linh_moc": 1
+        },
+        "explicit_grade_mode": [
+          {
+            "quality": 1,
+            "inputs_before_optional_bulk_scaling": {
+              "tu_van_thao": 3,
+              "tinh_lang_bi": 2,
+              "linh_moc": 1
+            },
+            "min_hall_level": 10,
+            "min_profession_level": 3,
+            "output_quantity_at_profession_zero": 6,
+            "base_cycle_ticks": 3,
+            "conditional_source_blocker": null
+          },
+          {
+            "quality": 2,
+            "inputs_before_optional_bulk_scaling": {
+              "tu_van_thao": 4,
+              "tinh_lang_bi": 2,
+              "linh_moc": 1
+            },
+            "min_hall_level": 10,
+            "min_profession_level": 3,
+            "output_quantity_at_profession_zero": 6,
+            "base_cycle_ticks": 3,
+            "conditional_source_blocker": null
+          },
+          {
+            "quality": 3,
+            "inputs_before_optional_bulk_scaling": {
+              "tu_van_thao": 3,
+              "tinh_lang_bi": 2,
+              "linh_moc": 1,
+              "huyen_thiet": 1,
+              "linh_tuy": 1
+            },
+            "min_hall_level": 10,
+            "min_profession_level": 5,
+            "output_quantity_at_profession_zero": 6,
+            "base_cycle_ticks": 3,
+            "conditional_source_blocker": "linh_tuy continuous-world source not verified"
+          },
+          {
+            "quality": 4,
+            "inputs_before_optional_bulk_scaling": {
+              "tu_van_thao": 5,
+              "tinh_lang_bi": 3,
+              "linh_moc": 1,
+              "huyen_thiet": 2
+            },
+            "min_hall_level": 20,
+            "min_profession_level": 10,
+            "output_quantity_at_profession_zero": 6,
+            "base_cycle_ticks": 3,
+            "conditional_source_blocker": null
+          }
+        ],
+        "legacy_base_cycle_ticks": 3,
+        "legacy_base_output": 6,
+        "explicit_batch_bonus": "floor(profession_level/20)",
+        "state": "CURRENT_CODE_CROSSWALK_NOT_D08_D11_IMPLEMENTATION"
+      }
+    ],
+    "unresolved": {
+      "unsourced_recipe_families": 111,
+      "unsourced_quality_ids": 444,
+      "body_gate_generic_kill_xp_conflict": "Existing P0 body=25 and party share are legacy pilot; D13 forbids generic kill Body EXP",
+      "seed_lifecycle": "Current crop fee is not a conserved seed item stock; explicit D07/D08 migration required",
+      "balance": "Current explicit grade output bonuses are distinct authored existing quantity rule; D06 forbids speed/yield double counting, not all explicit quantity effects. Reconcile D11 capacity/risk before activation",
+      "bulk": "Optional SX_V55 common-input scaling must be applied only when policy enabled; never combine normal inputs with bulk yields as guaranteed same mode"
+    }
+  }
 }
