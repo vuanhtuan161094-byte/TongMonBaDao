@@ -1,0 +1,447 @@
+{
+  "base": "e29fc6e558a4b35bb6e3e56fe849e7462c1794e4",
+  "counts": {
+    "SELECTIVE_REVIEW": 3,
+    "DOCS_ADDED_REVIEW": 11
+  },
+  "rows": [
+    {
+      "head": "docs/three-buildings-codex-handoff-20261101",
+      "status": "diverged",
+      "ahead": 5,
+      "behind": 3482,
+      "decision": "SELECTIVE_REVIEW",
+      "files": [
+        [
+          "CURRENT_CHECKPOINT.md",
+          "modified"
+        ],
+        [
+          "NEXT_CHAT_HANDOFF.md",
+          "modified"
+        ],
+        [
+          "docs/handoffs/2026-11-01/CODEX_TRI_FACILITY_INTEGRATION_PROMPT.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/2026-11-01/TMB_TRI_FACILITY_FROZEN_ARCHITECTURE_CODEX_HANDOFF.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/tmb-agent-skills-20261022",
+      "status": "diverged",
+      "ahead": 82,
+      "behind": 3740,
+      "decision": "SELECTIVE_REVIEW",
+      "files": [
+        [
+          ".agents/skills/tmb-asset-gate/SKILL.md",
+          "added"
+        ],
+        [
+          ".agents/skills/tmb-autoplay-ai/SKILL.md",
+          "added"
+        ],
+        [
+          ".agents/skills/tmb-balance-lab/SKILL.md",
+          "added"
+        ],
+        [
+          ".agents/skills/tmb-godot-evidence/SKILL.md",
+          "added"
+        ],
+        [
+          ".agents/skills/tmb-project-director/SKILL.md",
+          "added"
+        ],
+        [
+          ".agents/skills/tmb-ui-playtest/SKILL.md",
+          "added"
+        ],
+        [
+          "AGENTS.md",
+          "modified"
+        ],
+        [
+          "docs/AI_AGENT_SKILLS_AUTO_DISCOVERY_CARE_QA_2026-10-22.md",
+          "added"
+        ],
+        [
+          "docs/AI_AGENT_SKILLS_TMB_2026-10-22.md",
+          "added"
+        ],
+        [
+          "docs/design/B3_V2_BOSS_COOP_PARTICIPATION_STONES_ANTI_EXPLOIT_CONTRACT_2026-10-22.md",
+          "added"
+        ],
+        [
+          "docs/design/B3_V2_BOSS_PARTICIPATION_THRESHOLD_WITHDRAWAL_FIXTURES_2026-10-22.md",
+          "added"
+        ],
+        [
+          "docs/design/B3_V2_END_TO_END_GAMEPLAY_GAP_AUDIT_AND_PRIORITY_2026-10-22.md",
+          "added"
+        ],
+        [
+          "docs/design/B3_V2_LIVING_SECT_CONTINUOUS_HUNT_ARCHITECTURE_2026-10-22.md",
+          "added"
+        ],
+        [
+          "docs/design/B3_V2_LOOT_BOSS_DISCIPLE_PROGRESSION_ECONOMY_CONTRACT_2026-10-22.md",
+          "added"
+        ],
+        [
+          "docs/design/B3_V2_MONSTER_AI_SPAWN_ELITE_BOSS_WORLD_CONTRACT_2026-10-22.md",
+          "added"
+        ],
+        [
+          "docs/design/B3_V2_PERSISTENT_PVE_WORLD_RUNTIME_CONTRACT_2026-10-22.md",
+          "added"
+        ],
+        [
+          "docs/design/B3_V2_TEAM_AI_TARGETING_AGGRO_RECOVERY_CONTRACT_2026-10-22.md",
+          "added"
+        ],
+        [
+          "docs/design/LOI_LONG_AI_VIDEO_TO_SPRITE_STUDIO_PIPELINE_V2_2026-10-22.md",
+          "added"
+        ],
+        [
+          "docs/design/LOI_LONG_VISUAL_ASSET_TO_SOURCEA_PACK_PRODUCTION_PLAN_2026-10-22.md",
+          "added"
+        ],
+        [
+          "docs/design/TMB_300_REALM_MAP_FIELD_PILL_BALANCE_LAB_2026-10-22.md",
+          "added"
+        ],
+        [
+          "docs/design/TMB_300_REALM_PACE_SCENARIOS_2026-10-22.csv",
+          "added"
+        ],
+        [
+          "docs/handoffs/2026-10-21/TMB_B23_BACKEND_B3_RESEARCH_CHECKPOINT_2026-10-21.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/2026-10-21/TMB_CROSS_STREAM_INTEGRATION_ROADMAP_2026-10-21.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/2026-10-21/TMB_FOUR_ZIP_REVIEW_AND_NEXT_CODEX_2026-10-21.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/2026-10-21/TMB_MASTER_PROGRAM_CHECKPOINT_2026-10-21.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/2026-10-21/TMB_PAUSE_RESUME_PRIORITY_B23_2026-10-21.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/2026-10-21/TMB_SA_LIB_01_RECOVERY_PLAN_2026-10-21.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/2026-10-21/TMB_V5_1_VISUAL_ACCEPTANCE_2026-10-21.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/2026-10-22/B3_FAST_TRACK_ONE_SHOT_PLAYABLE_HUNT_2026-10-22.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/2026-10-22/B3_NEXT_ONE_SHOT_RECOVERY_PILLS_AUTOHUNT_2026-10-22.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/2026-10-22/B3_PH0_FIRST_CODE_AUTHORIZATION_PACKET_PERSISTENT_HUNT_2026-10-22.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/2026-10-22/B3_PH1_REAL_DISCIPLE_RESPAWN_READY_PACKET_2026-10-22.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/2026-10-22/TMB_FOUR_REVIEW_PACKETS_TRIAGE_AND_INTEGRATION_PLAN_2026-10-22.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/2026-10-22/TMB_NEXT_CODEX_PROMPTS_B3_SOURCEA_STUDIO_V51_MAP_2026-10-22.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/2026-10-22/TMB_SOURCEA_CAMPAIGN_0405Z_REVIEW_AND_NEXT_GATE_2026-10-22.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/2026-10-22/TMB_SOURCEA_SAFE_CONVERSION_PERFORMANCE_NEXT_2026-10-22.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/2026-10-22/TMB_SOURCE_A_FULL_EXTRACTION_AND_B3_FOCUS_PLAN_2026-10-22.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/TMB_B3_CARE_TO_MAIN_READY_2026-10-22.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/TMB_CHATGPT_PLUGIN_CREATOR_SETUP_PROMPT_2026-10-22.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/TMB_CODEX_MAIN_SKILLS_AND_CARE_INTEGRATION_PROMPT_2026-10-22.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/tmb-crosssystem-content-reconciliation-20261023",
+      "status": "diverged",
+      "ahead": 14,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/audits/TMB_CROSS_SYSTEM_ROOT_CAUSE_CORRECTION_REGISTER_2026-10-23.md",
+          "added"
+        ],
+        [
+          "docs/design/BD01A_FORGE_V2_TIER_QUALITY_PROBABILITY_TRANSACTION_OPTIONS_2026-10-23.md",
+          "added"
+        ],
+        [
+          "docs/design/BD01_COMBAT_BASE_GEAR_POWER_FORGE_OPTIONS_2026-10-23.md",
+          "added"
+        ],
+        [
+          "docs/design/TMB_CROSS_SYSTEM_REALM_CONTENT_INTEGRITY_CONTRACT_2026-10-23.md",
+          "added"
+        ],
+        [
+          "docs/design/TMB_R01_R03_CROSS_SYSTEM_REAL_SOURCE_VS_TARGET_MATRIX_2026-10-23.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/PLAYABLE_UI_LEGACY_MIX_ROOT_CAUSE_AND_VISUAL_GATE_2026-10-23.md",
+          "added"
+        ],
+        [
+          "docs/roadmaps/TMB_BACKEND_DESIGN_GAP_QUEUE_2026-10-23.md",
+          "added"
+        ],
+        [
+          "docs/roadmaps/TMB_MASTER_ROADMAP_PLAYABLE_TO_V1_2026-10-23.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/tmb-d7-combat16-birth-odds-freeze-20261023",
+      "status": "diverged",
+      "ahead": 2,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/design/TMB_D7_COMBAT16_FOUNDATIONS_BIRTH_DISTRIBUTION_NUMERIC_FREEZE_2026-10-23.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/tmb-d7-dual-pool-deep-audit-20261023",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/design/TMB_V3_TAM_CAN_TU_TINH_TWO_INDEPENDENT_POOLS_AUDIT_2026-10-23.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/tmb-d7-final-crosssystem-impact-gate-20261023",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/audits/TMB_D7_TWO_POOLS_FULL_SYSTEM_IMPACT_PRELOCK_2026-10-23.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/tmb-master-completion-roadmap-20261023",
+      "status": "diverged",
+      "ahead": 2,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/roadmaps/TMB_BACKEND_DESIGN_GAP_QUEUE_2026-10-23.md",
+          "added"
+        ],
+        [
+          "docs/roadmaps/TMB_MASTER_ROADMAP_PLAYABLE_TO_V1_2026-10-23.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/tmb-status-20261021-v5-sa-lib",
+      "status": "diverged",
+      "ahead": 15,
+      "behind": 3740,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/handoffs/2026-10-21/TMB_B23_BACKEND_B3_RESEARCH_CHECKPOINT_2026-10-21.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/2026-10-21/TMB_CROSS_STREAM_INTEGRATION_ROADMAP_2026-10-21.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/2026-10-21/TMB_FOUR_ZIP_REVIEW_AND_NEXT_CODEX_2026-10-21.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/2026-10-21/TMB_MASTER_PROGRAM_CHECKPOINT_2026-10-21.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/2026-10-21/TMB_PAUSE_RESUME_PRIORITY_B23_2026-10-21.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/2026-10-21/TMB_SA_LIB_01_RECOVERY_PLAN_2026-10-21.md",
+          "added"
+        ],
+        [
+          "docs/handoffs/2026-10-21/TMB_V5_1_VISUAL_ACCEPTANCE_2026-10-21.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/tmb-tam-can-tu-tinh-v3-numeric-lock-20261023",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/design/TMB_V3_TAM_CAN_TU_TINH_COMBAT_NUMERIC_DESIGN_LOCK_2026-10-23.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/tmb-two-codex-recovery-20261027",
+      "status": "diverged",
+      "ahead": 7,
+      "behind": 3601,
+      "decision": "SELECTIVE_REVIEW",
+      "files": [
+        [
+          "CURRENT_CHECKPOINT.md",
+          "modified"
+        ],
+        [
+          "NEXT_CHAT_HANDOFF.md",
+          "modified"
+        ],
+        [
+          "README.md",
+          "modified"
+        ],
+        [
+          "docs/operations/TMB_CODEX1_CORE_RECOVERY_EXECUTION_2026-10-27.md",
+          "added"
+        ],
+        [
+          "docs/operations/TMB_CODEX2_PLAYABLE_VISUAL_FPS_EXECUTION_2026-10-27.md",
+          "added"
+        ],
+        [
+          "docs/operations/TMB_TWO_CODEX_COORDINATION_2026-10-27.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/ttl-20-camp-monster-catalog-loot-economy-v3-20261024",
+      "status": "diverged",
+      "ahead": 2,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/design/TMB_TTL_20_CAMPS_MONSTER_SPECIES_FIVE_ELEMENTS_CATALOG_V3_2026-10-24.md",
+          "added"
+        ],
+        [
+          "docs/design/TMB_TTL_MONSTER_KILL_LOOT_EQUIPMENT_ECONOMY_BALANCE_V3_2026-10-24.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/ttl-20-camps-map-topology-five-difficulties-design-20261024",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/design/TMB_THANH_TRUC_LAM_20_CAMPS_TERRAIN_SPAWN_DIFFICULTY_RTS_WORLD_CONTRACT_2026-10-24.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/ttl-v3-loot-recipe-eligibility-balance-20261024",
+      "status": "diverged",
+      "ahead": 2,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/design/TMB_TTL_V3_MONSTER_LOOT_RECIPE_GRADE_MANUAL_BALANCE_OWNER_REVIEW_2026-10-24.md",
+          "added"
+        ],
+        [
+          "docs/research/TMB_TTL_V3_LOOT_SUPPLY_CRAFTING_FRAGMENT_SENSITIVITY_2026-10-24.md",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "docs/ttl-v3-rare-loot-three-profiles-gear-scaling-20261024",
+      "status": "diverged",
+      "ahead": 2,
+      "behind": 3738,
+      "decision": "DOCS_ADDED_REVIEW",
+      "files": [
+        [
+          "docs/design/TMB_TTL_V3_THREE_RARITY_PROFILES_EQUIPMENT_MANUAL_GRADE_OWNER_CONTRACT_2026-10-24.md",
+          "added"
+        ],
+        [
+          "docs/research/TMB_TTL_V3_RARITY_30_DAY_30_1000_3000_ROSTER_FORECAST_2026-10-24.md",
+          "added"
+        ]
+      ]
+    }
+  ]
+}
