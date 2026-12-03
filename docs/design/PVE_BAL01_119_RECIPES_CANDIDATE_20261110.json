@@ -15707,7 +15707,52 @@
         "reference_plot_minutes": 12,
         "reference_480min_plot_cycles": 40,
         "note": "existing crop cycle and fee reference",
-        "capacity": "one crop per reserved plot; worker released during growth; mature waits for harvest, delivery separate"
+        "capacity": "one crop per reserved plot; worker released during growth; mature waits for harvest, delivery separate",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r03",
+            "sx02_recipe_heal_r04",
+            "sx02_recipe_heal_r05",
+            "sx02_recipe_heal_r06",
+            "sx02_recipe_heal_r07",
+            "sx02_recipe_heal_r08",
+            "sx02_recipe_heal_r09",
+            "sx02_recipe_heal_r10",
+            "sx02_recipe_heal_r11",
+            "sx02_recipe_heal_r12",
+            "sx02_recipe_heal_r13",
+            "sx02_recipe_heal_r14",
+            "sx02_recipe_heal_r15",
+            "sx02_recipe_heal_r16",
+            "sx02_recipe_heal_r17",
+            "sx02_recipe_heal_r18",
+            "sx02_recipe_heal_r19",
+            "sx02_recipe_heal_r20",
+            "sx02_recipe_heal_r21",
+            "sx02_recipe_heal_r22",
+            "sx02_recipe_heal_r23",
+            "sx02_recipe_heal_r24",
+            "sx02_recipe_heal_r25",
+            "sx02_recipe_heal_r26",
+            "sx02_recipe_heal_r27",
+            "sx02_recipe_heal_r28",
+            "sx02_recipe_heal_r29",
+            "sx02_recipe_heal_r30"
+          ],
+          "gear_matrix_realm_rows": [],
+          "body_gate_source_realms": [
+            1,
+            2,
+            3
+          ]
+        },
+        "unlock_candidate": {
+          "field_level": 1,
+          "existing_field_milestones_retained": true,
+          "requires_actual_seed_stock": true,
+          "requires_actual_plot": true,
+          "proposed_realm_theme_not_hard_character_gate": true
+        }
       },
       "linh_coc": {
         "kind": "crop",
@@ -15739,7 +15784,48 @@
         "reference_plot_minutes": 10,
         "reference_480min_plot_cycles": 48,
         "note": "existing crop cycle and fee reference",
-        "capacity": "one crop per reserved plot; worker released during growth; mature waits for harvest, delivery separate"
+        "capacity": "one crop per reserved plot; worker released during growth; mature waits for harvest, delivery separate",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_tuvi_r03",
+            "sx02_recipe_tuvi_r04",
+            "sx02_recipe_tuvi_r05",
+            "sx02_recipe_tuvi_r06",
+            "sx02_recipe_tuvi_r07",
+            "sx02_recipe_tuvi_r08",
+            "sx02_recipe_tuvi_r09",
+            "sx02_recipe_tuvi_r10",
+            "sx02_recipe_tuvi_r11",
+            "sx02_recipe_tuvi_r12",
+            "sx02_recipe_tuvi_r13",
+            "sx02_recipe_tuvi_r14",
+            "sx02_recipe_tuvi_r15",
+            "sx02_recipe_tuvi_r16",
+            "sx02_recipe_tuvi_r17",
+            "sx02_recipe_tuvi_r18",
+            "sx02_recipe_tuvi_r19",
+            "sx02_recipe_tuvi_r20",
+            "sx02_recipe_tuvi_r21",
+            "sx02_recipe_tuvi_r22",
+            "sx02_recipe_tuvi_r23",
+            "sx02_recipe_tuvi_r24",
+            "sx02_recipe_tuvi_r25",
+            "sx02_recipe_tuvi_r26",
+            "sx02_recipe_tuvi_r27",
+            "sx02_recipe_tuvi_r28",
+            "sx02_recipe_tuvi_r29",
+            "sx02_recipe_tuvi_r30"
+          ],
+          "gear_matrix_realm_rows": [],
+          "body_gate_source_realms": []
+        },
+        "unlock_candidate": {
+          "field_level": 1,
+          "existing_field_milestones_retained": true,
+          "requires_actual_seed_stock": true,
+          "requires_actual_plot": true,
+          "proposed_realm_theme_not_hard_character_gate": true
+        }
       },
       "tu_van_thao": {
         "kind": "crop",
@@ -15771,7 +15857,87 @@
         "reference_plot_minutes": 24,
         "reference_480min_plot_cycles": 20,
         "note": "existing field Lv10 milestone retained",
-        "capacity": "one crop per reserved plot; worker released during growth; mature waits for harvest, delivery separate"
+        "capacity": "one crop per reserved plot; worker released during growth; mature waits for harvest, delivery separate",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r03",
+            "sx02_recipe_tuvi_r03",
+            "sx02_recipe_body_r03",
+            "sx02_recipe_break_r03",
+            "sx02_recipe_heal_r04",
+            "sx02_recipe_tuvi_r04",
+            "sx02_recipe_body_r04",
+            "sx02_recipe_break_r04",
+            "sx02_recipe_heal_r05",
+            "sx02_recipe_tuvi_r05",
+            "sx02_recipe_body_r05",
+            "sx02_recipe_break_r05",
+            "sx02_recipe_heal_r06",
+            "sx02_recipe_tuvi_r06",
+            "sx02_recipe_body_r06",
+            "sx02_recipe_break_r06",
+            "sx02_recipe_tuvi_r07",
+            "sx02_recipe_break_r07",
+            "sx02_recipe_tuvi_r08",
+            "sx02_recipe_break_r08",
+            "sx02_recipe_tuvi_r09",
+            "sx02_recipe_break_r09",
+            "sx02_recipe_tuvi_r10",
+            "sx02_recipe_break_r10",
+            "sx02_recipe_tuvi_r11",
+            "sx02_recipe_break_r11",
+            "sx02_recipe_tuvi_r12",
+            "sx02_recipe_break_r12",
+            "sx02_recipe_tuvi_r13",
+            "sx02_recipe_break_r13",
+            "sx02_recipe_tuvi_r14",
+            "sx02_recipe_break_r14",
+            "sx02_recipe_tuvi_r15",
+            "sx02_recipe_break_r15",
+            "sx02_recipe_tuvi_r16",
+            "sx02_recipe_break_r16",
+            "sx02_recipe_tuvi_r17",
+            "sx02_recipe_break_r17",
+            "sx02_recipe_tuvi_r18",
+            "sx02_recipe_break_r18",
+            "sx02_recipe_tuvi_r19",
+            "sx02_recipe_break_r19",
+            "sx02_recipe_tuvi_r20",
+            "sx02_recipe_break_r20",
+            "sx02_recipe_tuvi_r21",
+            "sx02_recipe_break_r21",
+            "sx02_recipe_tuvi_r22",
+            "sx02_recipe_break_r22",
+            "sx02_recipe_tuvi_r23",
+            "sx02_recipe_break_r23",
+            "sx02_recipe_tuvi_r24",
+            "sx02_recipe_break_r24",
+            "sx02_recipe_tuvi_r25",
+            "sx02_recipe_break_r25",
+            "sx02_recipe_tuvi_r26",
+            "sx02_recipe_break_r26",
+            "sx02_recipe_tuvi_r27",
+            "sx02_recipe_break_r27",
+            "sx02_recipe_tuvi_r28",
+            "sx02_recipe_break_r28",
+            "sx02_recipe_tuvi_r29",
+            "sx02_recipe_break_r29",
+            "sx02_recipe_tuvi_r30"
+          ],
+          "gear_matrix_realm_rows": [],
+          "body_gate_source_realms": [
+            4,
+            5,
+            6
+          ]
+        },
+        "unlock_candidate": {
+          "field_level": 10,
+          "existing_field_milestones_retained": true,
+          "requires_actual_seed_stock": true,
+          "requires_actual_plot": true,
+          "proposed_realm_theme_not_hard_character_gate": true
+        }
       },
       "huyet_linh_sam": {
         "kind": "crop",
@@ -15803,7 +15969,41 @@
         "reference_plot_minutes": 40,
         "reference_480min_plot_cycles": 12,
         "note": "candidate new crop using existing resource ID",
-        "capacity": "one crop per reserved plot; worker released during growth; mature waits for harvest, delivery separate"
+        "capacity": "one crop per reserved plot; worker released during growth; mature waits for harvest, delivery separate",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r07",
+            "sx02_recipe_tuvi_r07",
+            "sx02_recipe_body_r07",
+            "sx02_recipe_break_r07",
+            "sx02_recipe_heal_r08",
+            "sx02_recipe_tuvi_r08",
+            "sx02_recipe_body_r08",
+            "sx02_recipe_break_r08",
+            "sx02_recipe_heal_r09",
+            "sx02_recipe_tuvi_r09",
+            "sx02_recipe_body_r09",
+            "sx02_recipe_break_r09",
+            "sx02_recipe_heal_r10",
+            "sx02_recipe_tuvi_r10",
+            "sx02_recipe_body_r10",
+            "sx02_recipe_break_r10"
+          ],
+          "gear_matrix_realm_rows": [],
+          "body_gate_source_realms": [
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "unlock_candidate": {
+          "field_level": 25,
+          "existing_field_milestones_retained": true,
+          "requires_actual_seed_stock": true,
+          "requires_actual_plot": true,
+          "proposed_realm_theme_not_hard_character_gate": true
+        }
       },
       "kim_cot_thao": {
         "kind": "crop",
@@ -15835,7 +16035,41 @@
         "reference_plot_minutes": 52,
         "reference_480min_plot_cycles": 9,
         "note": "candidate new crop using existing resource ID",
-        "capacity": "one crop per reserved plot; worker released during growth; mature waits for harvest, delivery separate"
+        "capacity": "one crop per reserved plot; worker released during growth; mature waits for harvest, delivery separate",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r11",
+            "sx02_recipe_tuvi_r11",
+            "sx02_recipe_body_r11",
+            "sx02_recipe_break_r11",
+            "sx02_recipe_heal_r12",
+            "sx02_recipe_tuvi_r12",
+            "sx02_recipe_body_r12",
+            "sx02_recipe_break_r12",
+            "sx02_recipe_heal_r13",
+            "sx02_recipe_tuvi_r13",
+            "sx02_recipe_body_r13",
+            "sx02_recipe_break_r13",
+            "sx02_recipe_heal_r14",
+            "sx02_recipe_tuvi_r14",
+            "sx02_recipe_body_r14",
+            "sx02_recipe_break_r14"
+          ],
+          "gear_matrix_realm_rows": [],
+          "body_gate_source_realms": [
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        "unlock_candidate": {
+          "field_level": 38,
+          "existing_field_milestones_retained": true,
+          "requires_actual_seed_stock": true,
+          "requires_actual_plot": true,
+          "proposed_realm_theme_not_hard_character_gate": true
+        }
       },
       "tien_tuy_lien": {
         "kind": "crop",
@@ -15867,7 +16101,36 @@
         "reference_plot_minutes": 64,
         "reference_480min_plot_cycles": 7,
         "note": "candidate new crop using existing resource ID",
-        "capacity": "one crop per reserved plot; worker released during growth; mature waits for harvest, delivery separate"
+        "capacity": "one crop per reserved plot; worker released during growth; mature waits for harvest, delivery separate",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r15",
+            "sx02_recipe_tuvi_r15",
+            "sx02_recipe_body_r15",
+            "sx02_recipe_break_r15",
+            "sx02_recipe_heal_r16",
+            "sx02_recipe_tuvi_r16",
+            "sx02_recipe_body_r16",
+            "sx02_recipe_break_r16",
+            "sx02_recipe_heal_r17",
+            "sx02_recipe_tuvi_r17",
+            "sx02_recipe_body_r17",
+            "sx02_recipe_break_r17"
+          ],
+          "gear_matrix_realm_rows": [],
+          "body_gate_source_realms": [
+            15,
+            16,
+            17
+          ]
+        },
+        "unlock_candidate": {
+          "field_level": 51,
+          "existing_field_milestones_retained": true,
+          "requires_actual_seed_stock": true,
+          "requires_actual_plot": true,
+          "proposed_realm_theme_not_hard_character_gate": true
+        }
       },
       "linh_moc": {
         "kind": "forest",
@@ -15883,7 +16146,104 @@
         "regrow_interval_minutes_candidate": 8,
         "reference_480min_sustainable_units": 120,
         "note": "existing 2-unit work batch, 4 active base minutes",
-        "capacity": "shared per actual node, no per-worker reset; reserve batch before extraction, actual receipt; no reloading for stock"
+        "capacity": "shared per actual node, no per-worker reset; reserve batch before extraction, actual receipt; no reloading for stock",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_body_r03",
+            "sx02_recipe_break_r03",
+            "sx02_recipe_body_r04",
+            "sx02_recipe_break_r04",
+            "sx02_recipe_body_r05",
+            "sx02_recipe_break_r05",
+            "sx02_recipe_body_r06",
+            "sx02_recipe_break_r06",
+            "sx02_recipe_body_r07",
+            "sx02_recipe_break_r07",
+            "sx02_recipe_body_r08",
+            "sx02_recipe_break_r08",
+            "sx02_recipe_body_r09",
+            "sx02_recipe_break_r09",
+            "sx02_recipe_body_r10",
+            "sx02_recipe_break_r10",
+            "sx02_recipe_body_r11",
+            "sx02_recipe_break_r11",
+            "sx02_recipe_body_r12",
+            "sx02_recipe_break_r12",
+            "sx02_recipe_body_r13",
+            "sx02_recipe_break_r13",
+            "sx02_recipe_body_r14",
+            "sx02_recipe_break_r14",
+            "sx02_recipe_body_r15",
+            "sx02_recipe_break_r15",
+            "sx02_recipe_body_r16",
+            "sx02_recipe_break_r16",
+            "sx02_recipe_body_r17",
+            "sx02_recipe_break_r17",
+            "sx02_recipe_body_r18",
+            "sx02_recipe_break_r18",
+            "sx02_recipe_body_r19",
+            "sx02_recipe_break_r19",
+            "sx02_recipe_body_r20",
+            "sx02_recipe_break_r20",
+            "sx02_recipe_body_r21",
+            "sx02_recipe_break_r21",
+            "sx02_recipe_body_r22",
+            "sx02_recipe_break_r22",
+            "sx02_recipe_body_r23",
+            "sx02_recipe_break_r23",
+            "sx02_recipe_body_r24",
+            "sx02_recipe_break_r24",
+            "sx02_recipe_body_r25",
+            "sx02_recipe_break_r25",
+            "sx02_recipe_body_r26",
+            "sx02_recipe_break_r26",
+            "sx02_recipe_body_r27",
+            "sx02_recipe_break_r27",
+            "sx02_recipe_body_r28",
+            "sx02_recipe_break_r28",
+            "sx02_recipe_body_r29",
+            "sx02_recipe_break_r29",
+            "sx02_recipe_body_r30"
+          ],
+          "gear_matrix_realm_rows": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30
+          ],
+          "body_gate_source_realms": []
+        },
+        "unlock_candidate": {
+          "building_level": 1,
+          "requires_actual_node_and_route": true,
+          "requires_available_unreserved_stock": true,
+          "requires_work_eligibility": true,
+          "source_realm_theme": 1
+        }
       },
       "huyen_thiet": {
         "kind": "mine",
@@ -15899,7 +16259,75 @@
         "regrow_interval_minutes_candidate": 8,
         "reference_480min_sustainable_units": 60,
         "note": "existing Lv10 50% of 2-unit base reference; actual level scaling may differ",
-        "capacity": "shared per actual node, no per-worker reset; reserve batch before extraction, actual receipt; no reloading for stock"
+        "capacity": "shared per actual node, no per-worker reset; reserve batch before extraction, actual receipt; no reloading for stock",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_tuvi_r03",
+            "sx02_recipe_body_r03",
+            "sx02_recipe_tuvi_r04",
+            "sx02_recipe_body_r04",
+            "sx02_recipe_tuvi_r05",
+            "sx02_recipe_body_r05",
+            "sx02_recipe_tuvi_r06",
+            "sx02_recipe_body_r06",
+            "sx02_recipe_tuvi_r07",
+            "sx02_recipe_body_r07",
+            "sx02_recipe_tuvi_r08",
+            "sx02_recipe_body_r08",
+            "sx02_recipe_tuvi_r09",
+            "sx02_recipe_body_r09",
+            "sx02_recipe_tuvi_r10",
+            "sx02_recipe_body_r10",
+            "sx02_recipe_tuvi_r11",
+            "sx02_recipe_body_r11",
+            "sx02_recipe_tuvi_r12",
+            "sx02_recipe_body_r12",
+            "sx02_recipe_tuvi_r13",
+            "sx02_recipe_body_r13",
+            "sx02_recipe_tuvi_r14",
+            "sx02_recipe_body_r14",
+            "sx02_recipe_tuvi_r15",
+            "sx02_recipe_body_r15",
+            "sx02_recipe_tuvi_r16",
+            "sx02_recipe_body_r16",
+            "sx02_recipe_tuvi_r17",
+            "sx02_recipe_body_r17",
+            "sx02_recipe_tuvi_r18",
+            "sx02_recipe_body_r18",
+            "sx02_recipe_tuvi_r19",
+            "sx02_recipe_body_r19",
+            "sx02_recipe_tuvi_r20",
+            "sx02_recipe_body_r20"
+          ],
+          "gear_matrix_realm_rows": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "body_gate_source_realms": []
+        },
+        "unlock_candidate": {
+          "building_level": 10,
+          "requires_actual_node_and_route": true,
+          "requires_available_unreserved_stock": true,
+          "requires_work_eligibility": true,
+          "source_realm_theme": 2
+        }
       },
       "than_mach_tinh": {
         "kind": "mine",
@@ -15915,7 +16343,67 @@
         "regrow_interval_minutes_candidate": 16,
         "reference_480min_sustainable_units": 60,
         "note": "candidate deep vein, existing registered Body material",
-        "capacity": "shared per actual node, no per-worker reset; reserve batch before extraction, actual receipt; no reloading for stock"
+        "capacity": "shared per actual node, no per-worker reset; reserve batch before extraction, actual receipt; no reloading for stock",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r21",
+            "sx02_recipe_tuvi_r21",
+            "sx02_recipe_body_r21",
+            "sx02_recipe_break_r21",
+            "sx02_recipe_heal_r22",
+            "sx02_recipe_tuvi_r22",
+            "sx02_recipe_body_r22",
+            "sx02_recipe_break_r22",
+            "sx02_recipe_heal_r23",
+            "sx02_recipe_tuvi_r23",
+            "sx02_recipe_body_r23",
+            "sx02_recipe_break_r23",
+            "sx02_recipe_heal_r24",
+            "sx02_recipe_tuvi_r24",
+            "sx02_recipe_body_r24",
+            "sx02_recipe_break_r24",
+            "sx02_recipe_heal_r25",
+            "sx02_recipe_tuvi_r25",
+            "sx02_recipe_body_r25",
+            "sx02_recipe_break_r25",
+            "sx02_recipe_tuvi_r26",
+            "sx02_recipe_body_r26",
+            "sx02_recipe_tuvi_r27",
+            "sx02_recipe_body_r27",
+            "sx02_recipe_tuvi_r28",
+            "sx02_recipe_body_r28",
+            "sx02_recipe_tuvi_r29",
+            "sx02_recipe_body_r29",
+            "sx02_recipe_tuvi_r30",
+            "sx02_recipe_body_r30"
+          ],
+          "gear_matrix_realm_rows": [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30
+          ],
+          "body_gate_source_realms": [
+            21,
+            22,
+            23,
+            24,
+            25
+          ]
+        },
+        "unlock_candidate": {
+          "building_level": 70,
+          "requires_actual_node_and_route": true,
+          "requires_available_unreserved_stock": true,
+          "requires_work_eligibility": true,
+          "source_realm_theme": 21
+        }
       },
       "bat_hoai_tuy_dich": {
         "kind": "gather",
@@ -15931,7 +16419,36 @@
         "regrow_interval_minutes_candidate": 24,
         "reference_480min_sustainable_units": 40,
         "note": "candidate marrow spring at realm18 ecological zone6",
-        "capacity": "shared per actual node, no per-worker reset; reserve batch before extraction, actual receipt; no reloading for stock"
+        "capacity": "shared per actual node, no per-worker reset; reserve batch before extraction, actual receipt; no reloading for stock",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r18",
+            "sx02_recipe_tuvi_r18",
+            "sx02_recipe_body_r18",
+            "sx02_recipe_break_r18",
+            "sx02_recipe_heal_r19",
+            "sx02_recipe_tuvi_r19",
+            "sx02_recipe_body_r19",
+            "sx02_recipe_break_r19",
+            "sx02_recipe_heal_r20",
+            "sx02_recipe_tuvi_r20",
+            "sx02_recipe_body_r20",
+            "sx02_recipe_break_r20"
+          ],
+          "gear_matrix_realm_rows": [],
+          "body_gate_source_realms": [
+            18,
+            19,
+            20
+          ]
+        },
+        "unlock_candidate": {
+          "building_level": null,
+          "requires_actual_node_and_route": true,
+          "requires_available_unreserved_stock": true,
+          "requires_work_eligibility": true,
+          "source_realm_theme": 18
+        }
       },
       "hon_don_tuy_hoa": {
         "kind": "gather",
@@ -15947,7 +16464,44 @@
         "regrow_interval_minutes_candidate": 36,
         "reference_480min_sustainable_units": 26,
         "note": "candidate chaos essence spring at realm26 ecological zone6",
-        "capacity": "shared per actual node, no per-worker reset; reserve batch before extraction, actual receipt; no reloading for stock"
+        "capacity": "shared per actual node, no per-worker reset; reserve batch before extraction, actual receipt; no reloading for stock",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r26",
+            "sx02_recipe_tuvi_r26",
+            "sx02_recipe_body_r26",
+            "sx02_recipe_break_r26",
+            "sx02_recipe_heal_r27",
+            "sx02_recipe_tuvi_r27",
+            "sx02_recipe_body_r27",
+            "sx02_recipe_break_r27",
+            "sx02_recipe_heal_r28",
+            "sx02_recipe_tuvi_r28",
+            "sx02_recipe_body_r28",
+            "sx02_recipe_break_r28",
+            "sx02_recipe_heal_r29",
+            "sx02_recipe_tuvi_r29",
+            "sx02_recipe_body_r29",
+            "sx02_recipe_break_r29",
+            "sx02_recipe_heal_r30",
+            "sx02_recipe_tuvi_r30",
+            "sx02_recipe_body_r30"
+          ],
+          "gear_matrix_realm_rows": [],
+          "body_gate_source_realms": [
+            26,
+            27,
+            28,
+            29
+          ]
+        },
+        "unlock_candidate": {
+          "building_level": null,
+          "requires_actual_node_and_route": true,
+          "requires_available_unreserved_stock": true,
+          "requires_work_eligibility": true,
+          "source_realm_theme": 26
+        }
       },
       "tmb.monster.material.r03.essence": {
         "kind": "normal_monster",
@@ -15970,7 +16524,30 @@
           "moc_co_ve"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r03",
+            "sx02_recipe_tuvi_r03",
+            "sx02_recipe_break_r03"
+          ],
+          "gear_matrix_realm_rows": [
+            3
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r03",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 3,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r03.bone": {
         "kind": "normal_monster",
@@ -15991,7 +16568,28 @@
         "alternate_existing_candidate_species": [],
         "other_candidate_sources_deferred": [],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_body_r03"
+          ],
+          "gear_matrix_realm_rows": [
+            3
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r03",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 3,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r04.essence": {
         "kind": "normal_monster",
@@ -16020,7 +16618,30 @@
           "huyet_to_yeu_chu"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r04",
+            "sx02_recipe_tuvi_r04",
+            "sx02_recipe_break_r04"
+          ],
+          "gear_matrix_realm_rows": [
+            4
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r04",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 4,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r04.bone": {
         "kind": "normal_monster",
@@ -16046,7 +16667,28 @@
           "huyet_to_yeu_chu"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_body_r04"
+          ],
+          "gear_matrix_realm_rows": [
+            4
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r04",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 4,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r05.essence": {
         "kind": "normal_monster",
@@ -16070,7 +16712,30 @@
           "han_dam_ngac"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r05",
+            "sx02_recipe_tuvi_r05",
+            "sx02_recipe_break_r05"
+          ],
+          "gear_matrix_realm_rows": [
+            5
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r05",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 5,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r05.bone": {
         "kind": "normal_monster",
@@ -16094,7 +16759,28 @@
           "han_dam_ngac"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_body_r05"
+          ],
+          "gear_matrix_realm_rows": [
+            5
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r05",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 5,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r06.essence": {
         "kind": "normal_monster",
@@ -16122,7 +16808,30 @@
           "huyen_giap_ba_ha"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r06",
+            "sx02_recipe_tuvi_r06",
+            "sx02_recipe_break_r06"
+          ],
+          "gear_matrix_realm_rows": [
+            6
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r06",
+          "zone": "c05",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 6,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r06.bone": {
         "kind": "normal_monster",
@@ -16148,7 +16857,28 @@
           "huyen_giap_ba_ha"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_body_r06"
+          ],
+          "gear_matrix_realm_rows": [
+            6
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r06",
+          "zone": "c05",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 6,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r07.essence": {
         "kind": "normal_monster",
@@ -16169,7 +16899,30 @@
         "alternate_existing_candidate_species": [],
         "other_candidate_sources_deferred": [],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r07",
+            "sx02_recipe_tuvi_r07",
+            "sx02_recipe_break_r07"
+          ],
+          "gear_matrix_realm_rows": [
+            7
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r07",
+          "zone": "c05",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 7,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r07.bone": {
         "kind": "normal_monster",
@@ -16192,7 +16945,28 @@
           "vien_yeu_quyen_su"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_body_r07"
+          ],
+          "gear_matrix_realm_rows": [
+            7
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r07",
+          "zone": "c05",
+          "camp_ordinal": 2,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 7,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r08.essence": {
         "kind": "normal_monster",
@@ -16217,7 +16991,30 @@
           "xich_viem_chu_tuoc"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r08",
+            "sx02_recipe_tuvi_r08",
+            "sx02_recipe_break_r08"
+          ],
+          "gear_matrix_realm_rows": [
+            8
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r08",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 8,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r08.bone": {
         "kind": "normal_monster",
@@ -16242,7 +17039,28 @@
           "xich_viem_chu_tuoc"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_body_r08"
+          ],
+          "gear_matrix_realm_rows": [
+            8
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r08",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 8,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r09.essence": {
         "kind": "normal_monster",
@@ -16266,7 +17084,30 @@
           "thiet_duc_co_ung"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r09",
+            "sx02_recipe_tuvi_r09",
+            "sx02_recipe_break_r09"
+          ],
+          "gear_matrix_realm_rows": [
+            9
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r09",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 9,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r09.bone": {
         "kind": "normal_monster",
@@ -16287,7 +17128,28 @@
         "alternate_existing_candidate_species": [],
         "other_candidate_sources_deferred": [],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_body_r09"
+          ],
+          "gear_matrix_realm_rows": [
+            9
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r09",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 9,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r10.essence": {
         "kind": "normal_monster",
@@ -16313,7 +17175,30 @@
           "loi_cham_yeu_phong"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r10",
+            "sx02_recipe_tuvi_r10",
+            "sx02_recipe_break_r10"
+          ],
+          "gear_matrix_realm_rows": [
+            10
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r10",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 10,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r10.bone": {
         "kind": "normal_monster",
@@ -16337,7 +17222,28 @@
           "loi_cham_yeu_phong"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_body_r10"
+          ],
+          "gear_matrix_realm_rows": [
+            10
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r10",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 10,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "linh_thu_cot_ngoc": {
         "kind": "normal_monster",
@@ -16358,7 +17264,35 @@
         "alternate_existing_candidate_species": [],
         "other_candidate_sources_deferred": [],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r11",
+            "sx02_recipe_tuvi_r11",
+            "sx02_recipe_break_r11"
+          ],
+          "gear_matrix_realm_rows": [
+            11
+          ],
+          "body_gate_source_realms": [
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r11",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 11,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r11.bone": {
         "kind": "normal_monster",
@@ -16379,7 +17313,28 @@
         "alternate_existing_candidate_species": [],
         "other_candidate_sources_deferred": [],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_body_r11"
+          ],
+          "gear_matrix_realm_rows": [
+            11
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r11",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 11,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r12.essence": {
         "kind": "normal_monster",
@@ -16407,7 +17362,30 @@
           "thanh_lan_ung_long"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r12",
+            "sx02_recipe_tuvi_r12",
+            "sx02_recipe_break_r12"
+          ],
+          "gear_matrix_realm_rows": [
+            12
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r12",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 12,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r12.bone": {
         "kind": "normal_monster",
@@ -16433,7 +17411,28 @@
           "thanh_lan_ung_long"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_body_r12"
+          ],
+          "gear_matrix_realm_rows": [
+            12
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r12",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 12,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r13.essence": {
         "kind": "normal_monster",
@@ -16457,7 +17456,30 @@
           "huyet_ha_ma_ve"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r13",
+            "sx02_recipe_tuvi_r13",
+            "sx02_recipe_break_r13"
+          ],
+          "gear_matrix_realm_rows": [
+            13
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r13",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 13,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r13.bone": {
         "kind": "normal_monster",
@@ -16481,7 +17503,28 @@
           "huyet_ha_ma_ve"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_body_r13"
+          ],
+          "gear_matrix_realm_rows": [
+            13
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r13",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 13,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r14.essence": {
         "kind": "normal_monster",
@@ -16511,7 +17554,30 @@
           "thanh_long_ho_gioi"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r14",
+            "sx02_recipe_tuvi_r14",
+            "sx02_recipe_break_r14"
+          ],
+          "gear_matrix_realm_rows": [
+            14
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r14",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 14,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r14.bone": {
         "kind": "normal_monster",
@@ -16539,7 +17605,28 @@
           "thanh_long_ho_gioi"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_body_r14"
+          ],
+          "gear_matrix_realm_rows": [
+            14
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r14",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 14,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r15.essence": {
         "kind": "normal_monster",
@@ -16560,7 +17647,30 @@
         "alternate_existing_candidate_species": [],
         "other_candidate_sources_deferred": [],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r15",
+            "sx02_recipe_tuvi_r15",
+            "sx02_recipe_break_r15"
+          ],
+          "gear_matrix_realm_rows": [
+            15
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r15",
+          "zone": "c05",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 15,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r15.bone": {
         "kind": "normal_monster",
@@ -16581,7 +17691,28 @@
         "alternate_existing_candidate_species": [],
         "other_candidate_sources_deferred": [],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_body_r15"
+          ],
+          "gear_matrix_realm_rows": [
+            15
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r15",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 15,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r16.essence": {
         "kind": "normal_monster",
@@ -16606,7 +17737,30 @@
           "cuu_cung_co_quan"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r16",
+            "sx02_recipe_tuvi_r16",
+            "sx02_recipe_break_r16"
+          ],
+          "gear_matrix_realm_rows": [
+            16
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r16",
+          "zone": "c05",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 16,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r16.bone": {
         "kind": "normal_monster",
@@ -16629,7 +17783,28 @@
           "hoa_nha_yeu_soai"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_body_r16"
+          ],
+          "gear_matrix_realm_rows": [
+            16
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r16",
+          "zone": "c05",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 16,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r17.essence": {
         "kind": "normal_monster",
@@ -16652,7 +17827,30 @@
           "thanh_quang_ky_lan"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r17",
+            "sx02_recipe_tuvi_r17",
+            "sx02_recipe_break_r17"
+          ],
+          "gear_matrix_realm_rows": [
+            17
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r17",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 17,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r17.bone": {
         "kind": "normal_monster",
@@ -16675,7 +17873,28 @@
           "thanh_quang_ky_lan"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_body_r17"
+          ],
+          "gear_matrix_realm_rows": [
+            17
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r17",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 17,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "dai_la_kim_cot": {
         "kind": "normal_monster",
@@ -16700,7 +17919,34 @@
           "huyen_ngoc_phap_khoi"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r18",
+            "sx02_recipe_tuvi_r18",
+            "sx02_recipe_break_r18"
+          ],
+          "gear_matrix_realm_rows": [
+            18
+          ],
+          "body_gate_source_realms": [
+            18,
+            19,
+            20
+          ]
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r18",
+          "zone": "c05",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 18,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r18.bone": {
         "kind": "normal_monster",
@@ -16724,7 +17970,28 @@
           "kim_giac_yeu_ve"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_body_r18"
+          ],
+          "gear_matrix_realm_rows": [
+            18
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r18",
+          "zone": "c05",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 18,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r19.essence": {
         "kind": "normal_monster",
@@ -16751,7 +18018,30 @@
           "thien_cong_chien_khoi"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r19",
+            "sx02_recipe_tuvi_r19",
+            "sx02_recipe_break_r19"
+          ],
+          "gear_matrix_realm_rows": [
+            19
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r19",
+          "zone": "c05",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 19,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r19.bone": {
         "kind": "normal_monster",
@@ -16776,7 +18066,28 @@
           "loi_duc_yeu_tuong"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_body_r19"
+          ],
+          "gear_matrix_realm_rows": [
+            19
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r19",
+          "zone": "c05",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 19,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r20.essence": {
         "kind": "normal_monster",
@@ -16806,7 +18117,30 @@
           "van_giap_huyen_vu"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r20",
+            "sx02_recipe_tuvi_r20",
+            "sx02_recipe_break_r20"
+          ],
+          "gear_matrix_realm_rows": [
+            20
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r20",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 20,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r20.bone": {
         "kind": "normal_monster",
@@ -16834,7 +18168,28 @@
           "van_giap_huyen_vu"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_body_r20"
+          ],
+          "gear_matrix_realm_rows": [
+            20
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r20",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 20,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r21.essence": {
         "kind": "normal_monster",
@@ -16855,7 +18210,30 @@
         "alternate_existing_candidate_species": [],
         "other_candidate_sources_deferred": [],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r21",
+            "sx02_recipe_tuvi_r21",
+            "sx02_recipe_break_r21"
+          ],
+          "gear_matrix_realm_rows": [
+            21
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r21",
+          "zone": "c05",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 21,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "than_thu_cot": {
         "kind": "normal_monster",
@@ -16876,7 +18254,34 @@
         "alternate_existing_candidate_species": [],
         "other_candidate_sources_deferred": [],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_body_r21"
+          ],
+          "gear_matrix_realm_rows": [
+            21
+          ],
+          "body_gate_source_realms": [
+            21,
+            22,
+            23,
+            24,
+            25
+          ]
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r21",
+          "zone": "c05",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 21,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r22.essence": {
         "kind": "normal_monster",
@@ -16902,7 +18307,30 @@
           "kim_giac_ty_huu"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r22",
+            "sx02_recipe_tuvi_r22",
+            "sx02_recipe_break_r22"
+          ],
+          "gear_matrix_realm_rows": [
+            22
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r22",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 22,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r22.bone": {
         "kind": "normal_monster",
@@ -16926,7 +18354,28 @@
           "kim_giac_ty_huu"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_body_r22"
+          ],
+          "gear_matrix_realm_rows": [
+            22
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r22",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 22,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r23.essence": {
         "kind": "normal_monster",
@@ -16947,7 +18396,30 @@
         "alternate_existing_candidate_species": [],
         "other_candidate_sources_deferred": [],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r23",
+            "sx02_recipe_tuvi_r23",
+            "sx02_recipe_break_r23"
+          ],
+          "gear_matrix_realm_rows": [
+            23
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r23",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 23,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r23.bone": {
         "kind": "normal_monster",
@@ -16968,7 +18440,28 @@
         "alternate_existing_candidate_species": [],
         "other_candidate_sources_deferred": [],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_body_r23"
+          ],
+          "gear_matrix_realm_rows": [
+            23
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r23",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 23,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r24.essence": {
         "kind": "normal_monster",
@@ -16996,7 +18489,30 @@
           "tinh_hoa_trung_vuong"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r24",
+            "sx02_recipe_tuvi_r24",
+            "sx02_recipe_break_r24"
+          ],
+          "gear_matrix_realm_rows": [
+            24
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r24",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 24,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r24.bone": {
         "kind": "normal_monster",
@@ -17022,7 +18538,28 @@
           "tinh_hoa_trung_vuong"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_body_r24"
+          ],
+          "gear_matrix_realm_rows": [
+            24
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r24",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 24,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r25.essence": {
         "kind": "normal_monster",
@@ -17047,7 +18584,30 @@
           "bat_hoai_than_khoi"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r25",
+            "sx02_recipe_tuvi_r25",
+            "sx02_recipe_break_r25"
+          ],
+          "gear_matrix_realm_rows": [
+            25
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r25",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 25,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r25.bone": {
         "kind": "normal_monster",
@@ -17070,7 +18630,28 @@
           "van_ma_ho_phap"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_body_r25"
+          ],
+          "gear_matrix_realm_rows": [
+            25
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r25",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 25,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r26.essence": {
         "kind": "normal_monster",
@@ -17093,7 +18674,30 @@
           "vo_sinh_quy_ton"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r26",
+            "sx02_recipe_tuvi_r26",
+            "sx02_recipe_break_r26"
+          ],
+          "gear_matrix_realm_rows": [
+            26
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r26",
+          "zone": "c05",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 26,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r26.bone": {
         "kind": "normal_monster",
@@ -17118,7 +18722,28 @@
           "tinh_ha_chuc_long"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_body_r26"
+          ],
+          "gear_matrix_realm_rows": [
+            26
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r26",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 26,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r27.essence": {
         "kind": "normal_monster",
@@ -17142,7 +18767,30 @@
           "that_phach_quy_de"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r27",
+            "sx02_recipe_tuvi_r27",
+            "sx02_recipe_break_r27"
+          ],
+          "gear_matrix_realm_rows": [
+            27
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r27",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 27,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r27.bone": {
         "kind": "normal_monster",
@@ -17165,7 +18813,28 @@
           "thon_nhat_cu_vien"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_body_r27"
+          ],
+          "gear_matrix_realm_rows": [
+            27
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r27",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 27,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r28.essence": {
         "kind": "normal_monster",
@@ -17189,7 +18858,30 @@
           "hu_vo_ma_de"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r28",
+            "sx02_recipe_tuvi_r28",
+            "sx02_recipe_break_r28"
+          ],
+          "gear_matrix_realm_rows": [
+            28
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r28",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 28,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r28.bone": {
         "kind": "normal_monster",
@@ -17213,7 +18905,28 @@
           "hu_vo_ma_de"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_body_r28"
+          ],
+          "gear_matrix_realm_rows": [
+            28
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r28",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 28,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r29.essence": {
         "kind": "normal_monster",
@@ -17236,7 +18949,33 @@
           "tich_diet_thi_than"
         ],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_heal_r29",
+            "sx02_recipe_tuvi_r29",
+            "sx02_recipe_break_r29",
+            "sx02_recipe_heal_r30",
+            "sx02_recipe_tuvi_r30"
+          ],
+          "gear_matrix_realm_rows": [
+            29,
+            30
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r29",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 29,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tmb.monster.material.r29.bone": {
         "kind": "normal_monster",
@@ -17257,7 +18996,30 @@
         "alternate_existing_candidate_species": [],
         "other_candidate_sources_deferred": [],
         "eligibility": "real ordinary monster defeat in authored habitat, no summon no_reward, material receipt then actual cargo delivery",
-        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill"
+        "rate_method": "1.25 x maximum Q1 daily-equivalent demand / 60 directed kills, round up to 5 pp, preserve larger historical candidate probability, cap 65%; Q4 demand assessed separately; no guarantee per kill",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [
+            "sx02_recipe_body_r29",
+            "sx02_recipe_body_r30"
+          ],
+          "gear_matrix_realm_rows": [
+            29,
+            30
+          ],
+          "body_gate_source_realms": []
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r29",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 29,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       }
     },
     "realm_demand": [
@@ -19231,13 +20993,31 @@
         "probability_candidate": 0.35,
         "quantity_candidate": 1,
         "alternate": "hac_lang 0.30 or authored instanced reward",
-        "source_realm": 1
+        "source_realm": 1,
+        "consumer_refs": {
+          "alchemy_recipe_ids": [],
+          "gear_matrix_realm_rows": [],
+          "body_gate_source_realms": [
+            1,
+            2,
+            3
+          ]
+        }
       },
       "linh_tuy": {
         "kind": "existing_instance_or_market",
         "status": "CODE_REFERENCE_UNCHANGED",
         "source_realm": 1,
-        "route": "Thanh Truc Lam rare valid encounter reward; historical guarantee after 4 eligible wins; paid NPC base 14 LT, bounded stock/quota"
+        "route": "Thanh Truc Lam rare valid encounter reward; historical guarantee after 4 eligible wins; paid NPC base 14 LT, bounded stock/quota",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [],
+          "gear_matrix_realm_rows": [],
+          "body_gate_source_realms": [
+            4,
+            5,
+            6
+          ]
+        }
       },
       "huyet_thu_tinh_huyet": {
         "kind": "normal_monster",
@@ -19248,7 +21028,29 @@
         "probability_candidate": 0.05,
         "quantity_candidate": 1,
         "respawn_seconds_candidate": 15,
-        "route_status": "existing candidate drop"
+        "route_status": "existing candidate drop",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [],
+          "gear_matrix_realm_rows": [],
+          "body_gate_source_realms": [
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r07",
+          "zone": "c05",
+          "camp_ordinal": 2,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 7,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "tien_thu_chan_cot": {
         "kind": "normal_monster",
@@ -19259,7 +21061,28 @@
         "probability_candidate": 0.05,
         "quantity_candidate": 1,
         "respawn_seconds_candidate": 15,
-        "route_status": "existing candidate drop"
+        "route_status": "existing candidate drop",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [],
+          "gear_matrix_realm_rows": [],
+          "body_gate_source_realms": [
+            15,
+            16,
+            17
+          ]
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r15",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 15,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "bat_diet_than_cot": {
         "kind": "normal_monster",
@@ -19270,7 +21093,29 @@
         "probability_candidate": 0.05,
         "quantity_candidate": 1,
         "respawn_seconds_candidate": 15,
-        "route_status": "existing candidate drop"
+        "route_status": "existing candidate drop",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [],
+          "gear_matrix_realm_rows": [],
+          "body_gate_source_realms": [
+            26,
+            27,
+            28,
+            29
+          ]
+        },
+        "camp_address_candidate": {
+          "map": "hunt_r26",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "unlock_candidate": {
+          "requires_accessible_travel_route": true,
+          "recommended_realm": 26,
+          "no_hard_realm_gate": true,
+          "requires_valid_registered_material_and_drop_consumer": true
+        }
       },
       "an_nhan_gioi": {
         "kind": "body_gate_trial",
@@ -19278,7 +21123,14 @@
         "route": "proposed nonboss Body eligibility trial; one owned seal per eligible disciple and gate, no repeat free payout; existing paid market fallback",
         "status": "TRIAL_OUTCOME_CANDIDATE",
         "reward_units": 1,
-        "repeat_policy": "one per eligible unresolved gate; allocate to protected gate reserve; no repeat while seal available/reserved/consumed"
+        "repeat_policy": "one per eligible unresolved gate; allocate to protected gate reserve; no repeat while seal available/reserved/consumed",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [],
+          "gear_matrix_realm_rows": [],
+          "body_gate_source_realms": [
+            10
+          ]
+        }
       },
       "an_tien_gioi": {
         "kind": "body_gate_trial",
@@ -19286,7 +21138,14 @@
         "route": "proposed nonboss Body eligibility trial; one owned seal per eligible disciple and gate, no repeat free payout; existing paid market fallback",
         "status": "TRIAL_OUTCOME_CANDIDATE",
         "reward_units": 1,
-        "repeat_policy": "one per eligible unresolved gate; allocate to protected gate reserve; no repeat while seal available/reserved/consumed"
+        "repeat_policy": "one per eligible unresolved gate; allocate to protected gate reserve; no repeat while seal available/reserved/consumed",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [],
+          "gear_matrix_realm_rows": [],
+          "body_gate_source_realms": [
+            20
+          ]
+        }
       },
       "an_than_gioi": {
         "kind": "body_gate_trial",
@@ -19294,7 +21153,14 @@
         "route": "proposed nonboss Body eligibility trial; one owned seal per eligible disciple and gate, no repeat free payout; existing paid market fallback",
         "status": "TRIAL_OUTCOME_CANDIDATE",
         "reward_units": 1,
-        "repeat_policy": "one per eligible unresolved gate; allocate to protected gate reserve; no repeat while seal available/reserved/consumed"
+        "repeat_policy": "one per eligible unresolved gate; allocate to protected gate reserve; no repeat while seal available/reserved/consumed",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [],
+          "gear_matrix_realm_rows": [],
+          "body_gate_source_realms": [
+            29
+          ]
+        }
       },
       "thanh_thiet": {
         "kind": "mine",
@@ -19307,7 +21173,19 @@
         "node_capacity_units_candidate": 24,
         "regrow_units_candidate": 2,
         "regrow_interval_minutes_candidate": 8,
-        "reference_480min_sustainable_units": 120
+        "reference_480min_sustainable_units": 120,
+        "consumer_refs": {
+          "alchemy_recipe_ids": [],
+          "gear_matrix_realm_rows": [],
+          "body_gate_source_realms": []
+        },
+        "unlock_candidate": {
+          "building_level": 1,
+          "requires_actual_node_and_route": true,
+          "requires_available_unreserved_stock": true,
+          "requires_work_eligibility": true,
+          "source_realm_theme": 1
+        }
       },
       "yeu_dan": {
         "kind": "existing_normal_drop",
@@ -19316,7 +21194,12 @@
         "source_realm": 1,
         "probability_candidate": 0.08,
         "quantity_candidate": 1,
-        "alternate": "thanh_lang 0.03; authored instance route"
+        "alternate": "thanh_lang 0.03; authored instance route",
+        "consumer_refs": {
+          "alchemy_recipe_ids": [],
+          "gear_matrix_realm_rows": [],
+          "body_gate_source_realms": []
+        }
       }
     },
     "supplemental_profile_count": 10,
@@ -22605,7 +24488,70 @@
           "satiety_limit_not_supply_or_joint_body_allowance": true
         }
       ],
-      "note": "Fractional daily-equivalent demands for weekly gear and gates; actual inventory orders integer, reserve whole gate, no fractional craft. For same species take max of expected kills per ingredient (shared kill may drop both); sum across different species, map travel and probability tail may exceed this estimate. No stock/route/worker guarantee. Alchemy assumes old candidate 3-minute cycle; does not include learning/repair, food, wages, queue, seeds, trial time, actual forge work, supply travel beyond reference, retries, or offline. Plot time not worker time. 20,000 pills/day theoretical maximum shared with Body at cost50, not a target."
+      "note": "Fractional daily-equivalent demands for weekly gear and gates; actual inventory orders integer, reserve whole gate, no fractional craft. For same species take max of expected kills per ingredient (shared kill may drop both); sum across different species, map travel and probability tail may exceed this estimate. No stock/route/worker guarantee. Alchemy assumes old candidate 3-minute cycle; does not include learning/repair, food, wages, queue, seeds, trial time, actual forge work, supply travel beyond reference, retries, or offline. Plot time not worker time. 20,000 pills/day theoretical maximum shared with Body at cost50, not a target.",
+      "summary": {
+        "q1_over_480_worker_minutes": [
+          27,
+          28,
+          29
+        ],
+        "q4_over_480_worker_minutes": [
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "q4_node_shortages": [
+          {
+            "realm": 26,
+            "id": "hon_don_tuy_hoa",
+            "demand": 26.714285714285715,
+            "sustainable": 26
+          },
+          {
+            "realm": 27,
+            "id": "hon_don_tuy_hoa",
+            "demand": 27.571428571428573,
+            "sustainable": 26
+          },
+          {
+            "realm": 28,
+            "id": "hon_don_tuy_hoa",
+            "demand": 29.428571428571427,
+            "sustainable": 26
+          },
+          {
+            "realm": 29,
+            "id": "hon_don_tuy_hoa",
+            "demand": 30.57142857142857,
+            "sustainable": 26
+          }
+        ],
+        "remaining_unmodeled_sources": [
+          "linh_tuy"
+        ],
+        "warning": "A single Q1/Q4 batch of Tu Vi per day is a source sizing case, not a progression target. Must separately choose progression time budget and design earned XP/production scale; do not change frozen progression table or current potion potency in this pass."
+      }
     },
     "reservation_contract": {
       "priority": [
@@ -22631,6 +24577,191 @@
       ],
       "invalid_rates": [],
       "runtime_enabled": 8
+    },
+    "source_camp_assignment_candidate": {
+      "assignments": {
+        "xich_diem_bao": {
+          "map": "hunt_r03",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "bich_nhan_toan_nghe": {
+          "map": "hunt_r04",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "bach_ho_tran_vuc": {
+          "map": "hunt_r05",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "cot_giap_ma_tuong": {
+          "map": "hunt_r06",
+          "zone": "c05",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "vo_dau_quy_tuong": {
+          "map": "hunt_r07",
+          "zone": "c05",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "anh_duc_ma_sat": {
+          "map": "hunt_r07",
+          "zone": "c05",
+          "camp_ordinal": 2,
+          "normal_slot_budget_candidate": 2
+        },
+        "hac_lan_ngu_yeu": {
+          "map": "hunt_r08",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "kim_vu_ung": {
+          "map": "hunt_r09",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "bach_cot_cuu_anh": {
+          "map": "hunt_r10",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "u_minh_mieu": {
+          "map": "hunt_r11",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "liet_hoa_su": {
+          "map": "hunt_r12",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "hac_vu_yeu_tuong": {
+          "map": "hunt_r13",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "bach_cot_yeu_nhan": {
+          "map": "hunt_r14",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "quy_hoa_phap_su": {
+          "map": "hunt_r15",
+          "zone": "c05",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "hac_giac_yeu_vien": {
+          "map": "hunt_r15",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "dia_nguc_ma_soai": {
+          "map": "hunt_r16",
+          "zone": "c05",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "bang_phach_giao": {
+          "map": "hunt_r17",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "huyen_uyen_ma_quan": {
+          "map": "hunt_r18",
+          "zone": "c05",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "bat_tu_huyet_ma": {
+          "map": "hunt_r19",
+          "zone": "c05",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "cuu_thien_phuong_hoang": {
+          "map": "hunt_r20",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "huyet_nguyet_quy_vuong": {
+          "map": "hunt_r21",
+          "zone": "c05",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "hu_khong_thien_chu": {
+          "map": "hunt_r22",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "hu_khong_linh_mieu": {
+          "map": "hunt_r23",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "hon_don_hung_thu": {
+          "map": "hunt_r24",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "cuu_u_yeu_ton": {
+          "map": "hunt_r25",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "hu_khong_yeu_lien": {
+          "map": "hunt_r26",
+          "zone": "c05",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "cuu_u_huyet_hat": {
+          "map": "hunt_r26",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "diet_gioi_ma_su": {
+          "map": "hunt_r27",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "hon_nguyen_lan_thu": {
+          "map": "hunt_r28",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        },
+        "vo_tuong_yeu_long": {
+          "map": "hunt_r29",
+          "zone": "c04",
+          "camp_ordinal": 1,
+          "normal_slot_budget_candidate": 2
+        }
+      },
+      "notes": "Design addresses in locked 30-map/10-zone/2-camp-per-zone topology, not new map/slot IDs. Two normal positions per assigned species are a sizing candidate; aggregate per-camp and 40 live world cap override; other camp inhabitants not yet authored. Share slots and cooldowns across teams, not per player; use existing slot-generation/receipt rules. Legacy r1 actual maps unaffected."
     }
   }
 }
