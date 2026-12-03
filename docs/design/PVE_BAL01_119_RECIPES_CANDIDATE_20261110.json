@@ -15663,5 +15663,2253 @@
         ]
       }
     }
+  },
+  "d16_acquisition": {
+    "date": "2026-12-03",
+    "status": "CANDIDATE_DESIGN_NOT_RUNTIME",
+    "source_head": "f51fc396812a9317c5b90a7d6610c8707661b274",
+    "units": "simulation minute; 60 actual seconds per scheduler minute; no offline entitlement",
+    "assumptions": [
+      "Reference demand for one developing disciple: one batch per available core family per simulated day (including break only for a pending gate); one baseline ten-slot kit and one exact next Body gate per seven days for sensitivity, not actual progression promise. Reserve the complete gate before spending shared materials, not just daily equivalent.",
+      "Reference duty 480 eligible activity minutes per day per worker/hunter for sizing only; no new duty limit or speed buff. Roundtrip 4 minutes for physical source sensitivity, real path determines actual duration. One actor one main job; parallel plots consume actual worker action time and separate plot capacity.",
+      "Q1 and Q4 are alternate demand cases, not simultaneous orders; no guarantee of premium output. Original BOM and locked Body gate manifest remain unchanged. No changes to legacy live yields, seed fees, skill or XP values."
+    ],
+    "production_profiles": {
+      "thanh_linh_thao": {
+        "kind": "crop",
+        "status": "D08_SEED_LIFECYCLE_CANDIDATE",
+        "field_level": 1,
+        "source_realm_theme": 1,
+        "seed": {
+          "stock_key_crop_id": "thanh_linh_thao",
+          "not_new_resource_id": true,
+          "consume_per_plant": 1,
+          "harvest_seed_return": 1,
+          "initial_source": "funded seed order from actual merchant stock; proposal, not current vendor item",
+          "daily_vendor_restock_candidate": 8,
+          "first_seed_price_lt_candidate": 4,
+          "legacy_fee_migration": "replace legacy planting fee with seed acquisition cost for old three crops; do not charge both; no free seed on load",
+          "propagation": {
+            "input_harvest_units": 1,
+            "active_minutes": 2,
+            "output_additional_seeds": 1,
+            "consumes_input": true,
+            "eligible_only_at_valid_nursery": true
+          }
+        },
+        "plant_minutes_candidate": 1,
+        "passive_growth_minutes_candidate": 10,
+        "harvest_minutes_candidate": 1,
+        "output_units_candidate": 3,
+        "planting_cost_after_seed_lt_candidate": 0,
+        "reference_plot_minutes": 12,
+        "reference_480min_plot_cycles": 40,
+        "note": "existing crop cycle and fee reference",
+        "capacity": "one crop per reserved plot; worker released during growth; mature waits for harvest, delivery separate"
+      },
+      "linh_coc": {
+        "kind": "crop",
+        "status": "D08_SEED_LIFECYCLE_CANDIDATE",
+        "field_level": 1,
+        "source_realm_theme": 1,
+        "seed": {
+          "stock_key_crop_id": "linh_coc",
+          "not_new_resource_id": true,
+          "consume_per_plant": 1,
+          "harvest_seed_return": 1,
+          "initial_source": "funded seed order from actual merchant stock; proposal, not current vendor item",
+          "daily_vendor_restock_candidate": 8,
+          "first_seed_price_lt_candidate": 3,
+          "legacy_fee_migration": "replace legacy planting fee with seed acquisition cost for old three crops; do not charge both; no free seed on load",
+          "propagation": {
+            "input_harvest_units": 1,
+            "active_minutes": 2,
+            "output_additional_seeds": 1,
+            "consumes_input": true,
+            "eligible_only_at_valid_nursery": true
+          }
+        },
+        "plant_minutes_candidate": 1,
+        "passive_growth_minutes_candidate": 8,
+        "harvest_minutes_candidate": 1,
+        "output_units_candidate": 5,
+        "planting_cost_after_seed_lt_candidate": 0,
+        "reference_plot_minutes": 10,
+        "reference_480min_plot_cycles": 48,
+        "note": "existing crop cycle and fee reference",
+        "capacity": "one crop per reserved plot; worker released during growth; mature waits for harvest, delivery separate"
+      },
+      "tu_van_thao": {
+        "kind": "crop",
+        "status": "D08_SEED_LIFECYCLE_CANDIDATE",
+        "field_level": 10,
+        "source_realm_theme": 2,
+        "seed": {
+          "stock_key_crop_id": "tu_van_thao",
+          "not_new_resource_id": true,
+          "consume_per_plant": 1,
+          "harvest_seed_return": 1,
+          "initial_source": "funded seed order from actual merchant stock; proposal, not current vendor item",
+          "daily_vendor_restock_candidate": 8,
+          "first_seed_price_lt_candidate": 14,
+          "legacy_fee_migration": "replace legacy planting fee with seed acquisition cost for old three crops; do not charge both; no free seed on load",
+          "propagation": {
+            "input_harvest_units": 1,
+            "active_minutes": 2,
+            "output_additional_seeds": 1,
+            "consumes_input": true,
+            "eligible_only_at_valid_nursery": true
+          }
+        },
+        "plant_minutes_candidate": 1,
+        "passive_growth_minutes_candidate": 22,
+        "harvest_minutes_candidate": 1,
+        "output_units_candidate": 3,
+        "planting_cost_after_seed_lt_candidate": 0,
+        "reference_plot_minutes": 24,
+        "reference_480min_plot_cycles": 20,
+        "note": "existing field Lv10 milestone retained",
+        "capacity": "one crop per reserved plot; worker released during growth; mature waits for harvest, delivery separate"
+      },
+      "huyet_linh_sam": {
+        "kind": "crop",
+        "status": "D08_SEED_LIFECYCLE_CANDIDATE",
+        "field_level": 25,
+        "source_realm_theme": 7,
+        "seed": {
+          "stock_key_crop_id": "huyet_linh_sam",
+          "not_new_resource_id": true,
+          "consume_per_plant": 1,
+          "harvest_seed_return": 1,
+          "initial_source": "funded seed order from actual merchant stock; proposal, not current vendor item",
+          "daily_vendor_restock_candidate": 8,
+          "first_seed_price_lt_candidate": 12,
+          "legacy_fee_migration": "replace legacy planting fee with seed acquisition cost for old three crops; do not charge both; no free seed on load",
+          "propagation": {
+            "input_harvest_units": 1,
+            "active_minutes": 4,
+            "output_additional_seeds": 1,
+            "consumes_input": true,
+            "eligible_only_at_valid_nursery": true
+          }
+        },
+        "plant_minutes_candidate": 2,
+        "passive_growth_minutes_candidate": 36,
+        "harvest_minutes_candidate": 2,
+        "output_units_candidate": 4,
+        "planting_cost_after_seed_lt_candidate": 0,
+        "reference_plot_minutes": 40,
+        "reference_480min_plot_cycles": 12,
+        "note": "candidate new crop using existing resource ID",
+        "capacity": "one crop per reserved plot; worker released during growth; mature waits for harvest, delivery separate"
+      },
+      "kim_cot_thao": {
+        "kind": "crop",
+        "status": "D08_SEED_LIFECYCLE_CANDIDATE",
+        "field_level": 38,
+        "source_realm_theme": 11,
+        "seed": {
+          "stock_key_crop_id": "kim_cot_thao",
+          "not_new_resource_id": true,
+          "consume_per_plant": 1,
+          "harvest_seed_return": 1,
+          "initial_source": "funded seed order from actual merchant stock; proposal, not current vendor item",
+          "daily_vendor_restock_candidate": 8,
+          "first_seed_price_lt_candidate": 20,
+          "legacy_fee_migration": "replace legacy planting fee with seed acquisition cost for old three crops; do not charge both; no free seed on load",
+          "propagation": {
+            "input_harvest_units": 1,
+            "active_minutes": 4,
+            "output_additional_seeds": 1,
+            "consumes_input": true,
+            "eligible_only_at_valid_nursery": true
+          }
+        },
+        "plant_minutes_candidate": 2,
+        "passive_growth_minutes_candidate": 48,
+        "harvest_minutes_candidate": 2,
+        "output_units_candidate": 5,
+        "planting_cost_after_seed_lt_candidate": 0,
+        "reference_plot_minutes": 52,
+        "reference_480min_plot_cycles": 9,
+        "note": "candidate new crop using existing resource ID",
+        "capacity": "one crop per reserved plot; worker released during growth; mature waits for harvest, delivery separate"
+      },
+      "tien_tuy_lien": {
+        "kind": "crop",
+        "status": "D08_SEED_LIFECYCLE_CANDIDATE",
+        "field_level": 51,
+        "source_realm_theme": 15,
+        "seed": {
+          "stock_key_crop_id": "tien_tuy_lien",
+          "not_new_resource_id": true,
+          "consume_per_plant": 1,
+          "harvest_seed_return": 1,
+          "initial_source": "funded seed order from actual merchant stock; proposal, not current vendor item",
+          "daily_vendor_restock_candidate": 8,
+          "first_seed_price_lt_candidate": 32,
+          "legacy_fee_migration": "replace legacy planting fee with seed acquisition cost for old three crops; do not charge both; no free seed on load",
+          "propagation": {
+            "input_harvest_units": 1,
+            "active_minutes": 4,
+            "output_additional_seeds": 1,
+            "consumes_input": true,
+            "eligible_only_at_valid_nursery": true
+          }
+        },
+        "plant_minutes_candidate": 2,
+        "passive_growth_minutes_candidate": 60,
+        "harvest_minutes_candidate": 2,
+        "output_units_candidate": 6,
+        "planting_cost_after_seed_lt_candidate": 0,
+        "reference_plot_minutes": 64,
+        "reference_480min_plot_cycles": 7,
+        "note": "candidate new crop using existing resource ID",
+        "capacity": "one crop per reserved plot; worker released during growth; mature waits for harvest, delivery separate"
+      },
+      "linh_moc": {
+        "kind": "forest",
+        "status": "FINITE_NODE_CANDIDATE",
+        "building_level": 1,
+        "source_realm_theme": 1,
+        "location": "existing forest selector",
+        "batch_units_candidate": 2,
+        "active_minutes_candidate": 4,
+        "reference_roundtrip_minutes": 4,
+        "node_capacity_units_candidate": 24,
+        "regrow_units_candidate": 2,
+        "regrow_interval_minutes_candidate": 8,
+        "reference_480min_sustainable_units": 120,
+        "note": "existing 2-unit work batch, 4 active base minutes",
+        "capacity": "shared per actual node, no per-worker reset; reserve batch before extraction, actual receipt; no reloading for stock"
+      },
+      "huyen_thiet": {
+        "kind": "mine",
+        "status": "FINITE_NODE_CANDIDATE",
+        "building_level": 10,
+        "source_realm_theme": 2,
+        "location": "existing mine selector or proposed deep vein",
+        "batch_units_candidate": 1,
+        "active_minutes_candidate": 4,
+        "reference_roundtrip_minutes": 4,
+        "node_capacity_units_candidate": 12,
+        "regrow_units_candidate": 1,
+        "regrow_interval_minutes_candidate": 8,
+        "reference_480min_sustainable_units": 60,
+        "note": "existing Lv10 50% of 2-unit base reference; actual level scaling may differ",
+        "capacity": "shared per actual node, no per-worker reset; reserve batch before extraction, actual receipt; no reloading for stock"
+      },
+      "than_mach_tinh": {
+        "kind": "mine",
+        "status": "FINITE_NODE_CANDIDATE",
+        "building_level": 70,
+        "source_realm_theme": 21,
+        "location": "existing mine selector or proposed deep vein",
+        "batch_units_candidate": 2,
+        "active_minutes_candidate": 8,
+        "reference_roundtrip_minutes": 4,
+        "node_capacity_units_candidate": 16,
+        "regrow_units_candidate": 2,
+        "regrow_interval_minutes_candidate": 16,
+        "reference_480min_sustainable_units": 60,
+        "note": "candidate deep vein, existing registered Body material",
+        "capacity": "shared per actual node, no per-worker reset; reserve batch before extraction, actual receipt; no reloading for stock"
+      },
+      "bat_hoai_tuy_dich": {
+        "kind": "gather",
+        "status": "FINITE_NODE_CANDIDATE",
+        "building_level": null,
+        "source_realm_theme": 18,
+        "location": "hunt_r18 zone c06 proposed gathering site",
+        "batch_units_candidate": 2,
+        "active_minutes_candidate": 8,
+        "reference_roundtrip_minutes": 4,
+        "node_capacity_units_candidate": 12,
+        "regrow_units_candidate": 2,
+        "regrow_interval_minutes_candidate": 24,
+        "reference_480min_sustainable_units": 40,
+        "note": "candidate marrow spring at realm18 ecological zone6",
+        "capacity": "shared per actual node, no per-worker reset; reserve batch before extraction, actual receipt; no reloading for stock"
+      },
+      "hon_don_tuy_hoa": {
+        "kind": "gather",
+        "status": "FINITE_NODE_CANDIDATE",
+        "building_level": null,
+        "source_realm_theme": 26,
+        "location": "hunt_r26 zone c06 proposed gathering site",
+        "batch_units_candidate": 2,
+        "active_minutes_candidate": 8,
+        "reference_roundtrip_minutes": 4,
+        "node_capacity_units_candidate": 12,
+        "regrow_units_candidate": 2,
+        "regrow_interval_minutes_candidate": 36,
+        "reference_480min_sustainable_units": 26,
+        "note": "candidate chaos essence spring at realm26 ecological zone6",
+        "capacity": "shared per actual node, no per-worker reset; reserve batch before extraction, actual receipt; no reloading for stock"
+      }
+    },
+    "realm_demand": [
+      {
+        "realm": 3,
+        "gear_one_full_kit_candidate": {
+          "huyen_thiet": 15,
+          "linh_moc": 7,
+          "tmb.monster.material.r03.bone": 9,
+          "tmb.monster.material.r03.essence": 2
+        },
+        "body_gate_exact_reserve": {
+          "thanh_linh_thao": 24,
+          "tinh_lang_bi": 6
+        },
+        "cases": [
+          {
+            "quality": 1,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 4,
+              "tu_van_thao": 12,
+              "tmb.monster.material.r03.essence": 4,
+              "linh_coc": 2,
+              "huyen_thiet": 4,
+              "linh_moc": 3,
+              "tmb.monster.material.r03.bone": 2
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 7.428571428571429,
+              "tu_van_thao": 12,
+              "tmb.monster.material.r03.essence": 4.285714285714286,
+              "linh_coc": 2,
+              "huyen_thiet": 6.142857142857142,
+              "linh_moc": 4,
+              "tmb.monster.material.r03.bone": 3.2857142857142856,
+              "tinh_lang_bi": 0.8571428571428571
+            }
+          },
+          {
+            "quality": 4,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 4,
+              "tu_van_thao": 28,
+              "tmb.monster.material.r03.essence": 10,
+              "linh_coc": 2,
+              "huyen_thiet": 4,
+              "linh_moc": 3,
+              "tmb.monster.material.r03.bone": 4
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 7.428571428571429,
+              "tu_van_thao": 28,
+              "tmb.monster.material.r03.essence": 10.285714285714286,
+              "linh_coc": 2,
+              "huyen_thiet": 6.142857142857142,
+              "linh_moc": 4,
+              "tmb.monster.material.r03.bone": 5.285714285714286,
+              "tinh_lang_bi": 0.8571428571428571
+            }
+          }
+        ]
+      },
+      {
+        "realm": 4,
+        "gear_one_full_kit_candidate": {
+          "huyen_thiet": 15,
+          "linh_moc": 7,
+          "tmb.monster.material.r04.bone": 9,
+          "tmb.monster.material.r04.essence": 2
+        },
+        "body_gate_exact_reserve": {
+          "tu_van_thao": 12,
+          "linh_tuy": 1
+        },
+        "cases": [
+          {
+            "quality": 1,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 4,
+              "tu_van_thao": 12,
+              "tmb.monster.material.r04.essence": 4,
+              "linh_coc": 2,
+              "huyen_thiet": 4,
+              "linh_moc": 3,
+              "tmb.monster.material.r04.bone": 2
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 4,
+              "tu_van_thao": 13.714285714285714,
+              "tmb.monster.material.r04.essence": 4.285714285714286,
+              "linh_coc": 2,
+              "huyen_thiet": 6.142857142857142,
+              "linh_moc": 4,
+              "tmb.monster.material.r04.bone": 3.2857142857142856,
+              "linh_tuy": 0.14285714285714285
+            }
+          },
+          {
+            "quality": 4,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 4,
+              "tu_van_thao": 28,
+              "tmb.monster.material.r04.essence": 10,
+              "linh_coc": 2,
+              "huyen_thiet": 4,
+              "linh_moc": 3,
+              "tmb.monster.material.r04.bone": 4
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 4,
+              "tu_van_thao": 29.714285714285715,
+              "tmb.monster.material.r04.essence": 10.285714285714286,
+              "linh_coc": 2,
+              "huyen_thiet": 6.142857142857142,
+              "linh_moc": 4,
+              "tmb.monster.material.r04.bone": 5.285714285714286,
+              "linh_tuy": 0.14285714285714285
+            }
+          }
+        ]
+      },
+      {
+        "realm": 5,
+        "gear_one_full_kit_candidate": {
+          "huyen_thiet": 15,
+          "linh_moc": 7,
+          "tmb.monster.material.r05.bone": 9,
+          "tmb.monster.material.r05.essence": 2
+        },
+        "body_gate_exact_reserve": {
+          "tu_van_thao": 16,
+          "linh_tuy": 2
+        },
+        "cases": [
+          {
+            "quality": 1,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 4,
+              "tu_van_thao": 12,
+              "tmb.monster.material.r05.essence": 4,
+              "linh_coc": 2,
+              "huyen_thiet": 4,
+              "linh_moc": 3,
+              "tmb.monster.material.r05.bone": 2
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 4,
+              "tu_van_thao": 14.285714285714285,
+              "tmb.monster.material.r05.essence": 4.285714285714286,
+              "linh_coc": 2,
+              "huyen_thiet": 6.142857142857142,
+              "linh_moc": 4,
+              "tmb.monster.material.r05.bone": 3.2857142857142856,
+              "linh_tuy": 0.2857142857142857
+            }
+          },
+          {
+            "quality": 4,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 4,
+              "tu_van_thao": 28,
+              "tmb.monster.material.r05.essence": 10,
+              "linh_coc": 2,
+              "huyen_thiet": 4,
+              "linh_moc": 3,
+              "tmb.monster.material.r05.bone": 4
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 4,
+              "tu_van_thao": 30.285714285714285,
+              "tmb.monster.material.r05.essence": 10.285714285714286,
+              "linh_coc": 2,
+              "huyen_thiet": 6.142857142857142,
+              "linh_moc": 4,
+              "tmb.monster.material.r05.bone": 5.285714285714286,
+              "linh_tuy": 0.2857142857142857
+            }
+          }
+        ]
+      },
+      {
+        "realm": 6,
+        "gear_one_full_kit_candidate": {
+          "huyen_thiet": 15,
+          "linh_moc": 7,
+          "tmb.monster.material.r06.bone": 9,
+          "tmb.monster.material.r06.essence": 2
+        },
+        "body_gate_exact_reserve": {
+          "tu_van_thao": 24,
+          "linh_tuy": 3
+        },
+        "cases": [
+          {
+            "quality": 1,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 4,
+              "tu_van_thao": 12,
+              "tmb.monster.material.r06.essence": 4,
+              "linh_coc": 2,
+              "huyen_thiet": 4,
+              "linh_moc": 3,
+              "tmb.monster.material.r06.bone": 2
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 4,
+              "tu_van_thao": 15.428571428571429,
+              "tmb.monster.material.r06.essence": 4.285714285714286,
+              "linh_coc": 2,
+              "huyen_thiet": 6.142857142857142,
+              "linh_moc": 4,
+              "tmb.monster.material.r06.bone": 3.2857142857142856,
+              "linh_tuy": 0.42857142857142855
+            }
+          },
+          {
+            "quality": 4,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 4,
+              "tu_van_thao": 28,
+              "tmb.monster.material.r06.essence": 10,
+              "linh_coc": 2,
+              "huyen_thiet": 4,
+              "linh_moc": 3,
+              "tmb.monster.material.r06.bone": 4
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 4,
+              "tu_van_thao": 31.428571428571427,
+              "tmb.monster.material.r06.essence": 10.285714285714286,
+              "linh_coc": 2,
+              "huyen_thiet": 6.142857142857142,
+              "linh_moc": 4,
+              "tmb.monster.material.r06.bone": 5.285714285714286,
+              "linh_tuy": 0.42857142857142855
+            }
+          }
+        ]
+      },
+      {
+        "realm": 7,
+        "gear_one_full_kit_candidate": {
+          "huyen_thiet": 15,
+          "linh_moc": 7,
+          "tmb.monster.material.r07.bone": 9,
+          "tmb.monster.material.r07.essence": 2
+        },
+        "body_gate_exact_reserve": {
+          "huyet_linh_sam": 12,
+          "huyet_thu_tinh_huyet": 3
+        },
+        "cases": [
+          {
+            "quality": 1,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 4,
+              "huyet_linh_sam": 5,
+              "tmb.monster.material.r07.essence": 4,
+              "tu_van_thao": 7,
+              "linh_coc": 2,
+              "huyen_thiet": 4,
+              "linh_moc": 3,
+              "tmb.monster.material.r07.bone": 2
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 4,
+              "huyet_linh_sam": 6.714285714285714,
+              "tmb.monster.material.r07.essence": 4.285714285714286,
+              "tu_van_thao": 7,
+              "linh_coc": 2,
+              "huyen_thiet": 6.142857142857142,
+              "linh_moc": 4,
+              "tmb.monster.material.r07.bone": 3.2857142857142856,
+              "huyet_thu_tinh_huyet": 0.42857142857142855
+            }
+          },
+          {
+            "quality": 4,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 4,
+              "huyet_linh_sam": 21,
+              "tmb.monster.material.r07.essence": 10,
+              "tu_van_thao": 7,
+              "linh_coc": 2,
+              "huyen_thiet": 4,
+              "linh_moc": 3,
+              "tmb.monster.material.r07.bone": 4
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 4,
+              "huyet_linh_sam": 22.714285714285715,
+              "tmb.monster.material.r07.essence": 10.285714285714286,
+              "tu_van_thao": 7,
+              "linh_coc": 2,
+              "huyen_thiet": 6.142857142857142,
+              "linh_moc": 4,
+              "tmb.monster.material.r07.bone": 5.285714285714286,
+              "huyet_thu_tinh_huyet": 0.42857142857142855
+            }
+          }
+        ]
+      },
+      {
+        "realm": 8,
+        "gear_one_full_kit_candidate": {
+          "huyen_thiet": 15,
+          "linh_moc": 7,
+          "tmb.monster.material.r08.bone": 9,
+          "tmb.monster.material.r08.essence": 2
+        },
+        "body_gate_exact_reserve": {
+          "huyet_linh_sam": 16,
+          "huyet_thu_tinh_huyet": 4
+        },
+        "cases": [
+          {
+            "quality": 1,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 5,
+              "huyet_linh_sam": 6,
+              "tmb.monster.material.r08.essence": 4,
+              "tu_van_thao": 9,
+              "linh_coc": 3,
+              "huyen_thiet": 5,
+              "linh_moc": 3,
+              "tmb.monster.material.r08.bone": 2
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 5,
+              "huyet_linh_sam": 8.285714285714285,
+              "tmb.monster.material.r08.essence": 4.285714285714286,
+              "tu_van_thao": 9,
+              "linh_coc": 3,
+              "huyen_thiet": 7.142857142857142,
+              "linh_moc": 4,
+              "tmb.monster.material.r08.bone": 3.2857142857142856,
+              "huyet_thu_tinh_huyet": 0.5714285714285714
+            }
+          },
+          {
+            "quality": 4,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 5,
+              "huyet_linh_sam": 22,
+              "tmb.monster.material.r08.essence": 10,
+              "tu_van_thao": 9,
+              "linh_coc": 3,
+              "huyen_thiet": 5,
+              "linh_moc": 3,
+              "tmb.monster.material.r08.bone": 4
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 5,
+              "huyet_linh_sam": 24.285714285714285,
+              "tmb.monster.material.r08.essence": 10.285714285714286,
+              "tu_van_thao": 9,
+              "linh_coc": 3,
+              "huyen_thiet": 7.142857142857142,
+              "linh_moc": 4,
+              "tmb.monster.material.r08.bone": 5.285714285714286,
+              "huyet_thu_tinh_huyet": 0.5714285714285714
+            }
+          }
+        ]
+      },
+      {
+        "realm": 9,
+        "gear_one_full_kit_candidate": {
+          "huyen_thiet": 15,
+          "linh_moc": 7,
+          "tmb.monster.material.r09.bone": 9,
+          "tmb.monster.material.r09.essence": 2
+        },
+        "body_gate_exact_reserve": {
+          "huyet_linh_sam": 22,
+          "huyet_thu_tinh_huyet": 6
+        },
+        "cases": [
+          {
+            "quality": 1,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 5,
+              "huyet_linh_sam": 6,
+              "tmb.monster.material.r09.essence": 4,
+              "tu_van_thao": 9,
+              "linh_coc": 3,
+              "huyen_thiet": 5,
+              "linh_moc": 3,
+              "tmb.monster.material.r09.bone": 2
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 5,
+              "huyet_linh_sam": 9.142857142857142,
+              "tmb.monster.material.r09.essence": 4.285714285714286,
+              "tu_van_thao": 9,
+              "linh_coc": 3,
+              "huyen_thiet": 7.142857142857142,
+              "linh_moc": 4,
+              "tmb.monster.material.r09.bone": 3.2857142857142856,
+              "huyet_thu_tinh_huyet": 0.8571428571428571
+            }
+          },
+          {
+            "quality": 4,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 5,
+              "huyet_linh_sam": 22,
+              "tmb.monster.material.r09.essence": 10,
+              "tu_van_thao": 9,
+              "linh_coc": 3,
+              "huyen_thiet": 5,
+              "linh_moc": 3,
+              "tmb.monster.material.r09.bone": 4
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 5,
+              "huyet_linh_sam": 25.142857142857142,
+              "tmb.monster.material.r09.essence": 10.285714285714286,
+              "tu_van_thao": 9,
+              "linh_coc": 3,
+              "huyen_thiet": 7.142857142857142,
+              "linh_moc": 4,
+              "tmb.monster.material.r09.bone": 5.285714285714286,
+              "huyet_thu_tinh_huyet": 0.8571428571428571
+            }
+          }
+        ]
+      },
+      {
+        "realm": 10,
+        "gear_one_full_kit_candidate": {
+          "huyen_thiet": 15,
+          "linh_moc": 7,
+          "tmb.monster.material.r10.bone": 9,
+          "tmb.monster.material.r10.essence": 2
+        },
+        "body_gate_exact_reserve": {
+          "huyet_linh_sam": 32,
+          "huyet_thu_tinh_huyet": 8,
+          "an_nhan_gioi": 1
+        },
+        "cases": [
+          {
+            "quality": 1,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 5,
+              "huyet_linh_sam": 6,
+              "tmb.monster.material.r10.essence": 4,
+              "tu_van_thao": 9,
+              "linh_coc": 3,
+              "huyen_thiet": 5,
+              "linh_moc": 3,
+              "tmb.monster.material.r10.bone": 2
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 5,
+              "huyet_linh_sam": 10.571428571428571,
+              "tmb.monster.material.r10.essence": 4.285714285714286,
+              "tu_van_thao": 9,
+              "linh_coc": 3,
+              "huyen_thiet": 7.142857142857142,
+              "linh_moc": 4,
+              "tmb.monster.material.r10.bone": 3.2857142857142856,
+              "huyet_thu_tinh_huyet": 1.1428571428571428,
+              "an_nhan_gioi": 0.14285714285714285
+            }
+          },
+          {
+            "quality": 4,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 5,
+              "huyet_linh_sam": 22,
+              "tmb.monster.material.r10.essence": 10,
+              "tu_van_thao": 9,
+              "linh_coc": 3,
+              "huyen_thiet": 5,
+              "linh_moc": 3,
+              "tmb.monster.material.r10.bone": 4
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 5,
+              "huyet_linh_sam": 26.57142857142857,
+              "tmb.monster.material.r10.essence": 10.285714285714286,
+              "tu_van_thao": 9,
+              "linh_coc": 3,
+              "huyen_thiet": 7.142857142857142,
+              "linh_moc": 4,
+              "tmb.monster.material.r10.bone": 5.285714285714286,
+              "huyet_thu_tinh_huyet": 1.1428571428571428,
+              "an_nhan_gioi": 0.14285714285714285
+            }
+          }
+        ]
+      },
+      {
+        "realm": 11,
+        "gear_one_full_kit_candidate": {
+          "huyen_thiet": 30,
+          "linh_moc": 14,
+          "tmb.monster.material.r11.bone": 18,
+          "linh_thu_cot_ngoc": 4
+        },
+        "body_gate_exact_reserve": {
+          "kim_cot_thao": 12,
+          "linh_thu_cot_ngoc": 3
+        },
+        "cases": [
+          {
+            "quality": 1,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 5,
+              "kim_cot_thao": 6,
+              "linh_thu_cot_ngoc": 4,
+              "tu_van_thao": 9,
+              "linh_coc": 3,
+              "huyen_thiet": 5,
+              "linh_moc": 3,
+              "tmb.monster.material.r11.bone": 2
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 5,
+              "kim_cot_thao": 7.714285714285714,
+              "linh_thu_cot_ngoc": 5,
+              "tu_van_thao": 9,
+              "linh_coc": 3,
+              "huyen_thiet": 9.285714285714285,
+              "linh_moc": 5,
+              "tmb.monster.material.r11.bone": 4.571428571428571
+            }
+          },
+          {
+            "quality": 4,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 5,
+              "kim_cot_thao": 22,
+              "linh_thu_cot_ngoc": 10,
+              "tu_van_thao": 9,
+              "linh_coc": 3,
+              "huyen_thiet": 5,
+              "linh_moc": 3,
+              "tmb.monster.material.r11.bone": 4
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 5,
+              "kim_cot_thao": 23.714285714285715,
+              "linh_thu_cot_ngoc": 11,
+              "tu_van_thao": 9,
+              "linh_coc": 3,
+              "huyen_thiet": 9.285714285714285,
+              "linh_moc": 5,
+              "tmb.monster.material.r11.bone": 6.571428571428571
+            }
+          }
+        ]
+      },
+      {
+        "realm": 12,
+        "gear_one_full_kit_candidate": {
+          "huyen_thiet": 30,
+          "linh_moc": 14,
+          "tmb.monster.material.r12.bone": 18,
+          "tmb.monster.material.r12.essence": 4
+        },
+        "body_gate_exact_reserve": {
+          "kim_cot_thao": 16,
+          "linh_thu_cot_ngoc": 4
+        },
+        "cases": [
+          {
+            "quality": 1,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 5,
+              "kim_cot_thao": 6,
+              "tmb.monster.material.r12.essence": 4,
+              "tu_van_thao": 9,
+              "linh_coc": 3,
+              "huyen_thiet": 5,
+              "linh_moc": 3,
+              "tmb.monster.material.r12.bone": 2
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 5,
+              "kim_cot_thao": 8.285714285714285,
+              "tmb.monster.material.r12.essence": 4.571428571428571,
+              "tu_van_thao": 9,
+              "linh_coc": 3,
+              "huyen_thiet": 9.285714285714285,
+              "linh_moc": 5,
+              "tmb.monster.material.r12.bone": 4.571428571428571,
+              "linh_thu_cot_ngoc": 0.5714285714285714
+            }
+          },
+          {
+            "quality": 4,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 5,
+              "kim_cot_thao": 22,
+              "tmb.monster.material.r12.essence": 10,
+              "tu_van_thao": 9,
+              "linh_coc": 3,
+              "huyen_thiet": 5,
+              "linh_moc": 3,
+              "tmb.monster.material.r12.bone": 4
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 5,
+              "kim_cot_thao": 24.285714285714285,
+              "tmb.monster.material.r12.essence": 10.571428571428571,
+              "tu_van_thao": 9,
+              "linh_coc": 3,
+              "huyen_thiet": 9.285714285714285,
+              "linh_moc": 5,
+              "tmb.monster.material.r12.bone": 6.571428571428571,
+              "linh_thu_cot_ngoc": 0.5714285714285714
+            }
+          }
+        ]
+      },
+      {
+        "realm": 13,
+        "gear_one_full_kit_candidate": {
+          "huyen_thiet": 30,
+          "linh_moc": 14,
+          "tmb.monster.material.r13.bone": 18,
+          "tmb.monster.material.r13.essence": 4
+        },
+        "body_gate_exact_reserve": {
+          "kim_cot_thao": 20,
+          "linh_thu_cot_ngoc": 5
+        },
+        "cases": [
+          {
+            "quality": 1,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 6,
+              "kim_cot_thao": 7,
+              "tmb.monster.material.r13.essence": 5,
+              "tu_van_thao": 11,
+              "linh_coc": 4,
+              "huyen_thiet": 6,
+              "linh_moc": 3,
+              "tmb.monster.material.r13.bone": 2
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 6,
+              "kim_cot_thao": 9.857142857142858,
+              "tmb.monster.material.r13.essence": 5.571428571428571,
+              "tu_van_thao": 11,
+              "linh_coc": 4,
+              "huyen_thiet": 10.285714285714285,
+              "linh_moc": 5,
+              "tmb.monster.material.r13.bone": 4.571428571428571,
+              "linh_thu_cot_ngoc": 0.7142857142857143
+            }
+          },
+          {
+            "quality": 4,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 6,
+              "kim_cot_thao": 23,
+              "tmb.monster.material.r13.essence": 11,
+              "tu_van_thao": 11,
+              "linh_coc": 4,
+              "huyen_thiet": 6,
+              "linh_moc": 3,
+              "tmb.monster.material.r13.bone": 4
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 6,
+              "kim_cot_thao": 25.857142857142858,
+              "tmb.monster.material.r13.essence": 11.571428571428571,
+              "tu_van_thao": 11,
+              "linh_coc": 4,
+              "huyen_thiet": 10.285714285714285,
+              "linh_moc": 5,
+              "tmb.monster.material.r13.bone": 6.571428571428571,
+              "linh_thu_cot_ngoc": 0.7142857142857143
+            }
+          }
+        ]
+      },
+      {
+        "realm": 14,
+        "gear_one_full_kit_candidate": {
+          "huyen_thiet": 30,
+          "linh_moc": 14,
+          "tmb.monster.material.r14.bone": 18,
+          "tmb.monster.material.r14.essence": 4
+        },
+        "body_gate_exact_reserve": {
+          "kim_cot_thao": 24,
+          "linh_thu_cot_ngoc": 6
+        },
+        "cases": [
+          {
+            "quality": 1,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 6,
+              "kim_cot_thao": 7,
+              "tmb.monster.material.r14.essence": 5,
+              "tu_van_thao": 11,
+              "linh_coc": 4,
+              "huyen_thiet": 6,
+              "linh_moc": 3,
+              "tmb.monster.material.r14.bone": 2
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 6,
+              "kim_cot_thao": 10.428571428571429,
+              "tmb.monster.material.r14.essence": 5.571428571428571,
+              "tu_van_thao": 11,
+              "linh_coc": 4,
+              "huyen_thiet": 10.285714285714285,
+              "linh_moc": 5,
+              "tmb.monster.material.r14.bone": 4.571428571428571,
+              "linh_thu_cot_ngoc": 0.8571428571428571
+            }
+          },
+          {
+            "quality": 4,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 6,
+              "kim_cot_thao": 23,
+              "tmb.monster.material.r14.essence": 11,
+              "tu_van_thao": 11,
+              "linh_coc": 4,
+              "huyen_thiet": 6,
+              "linh_moc": 3,
+              "tmb.monster.material.r14.bone": 4
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 6,
+              "kim_cot_thao": 26.428571428571427,
+              "tmb.monster.material.r14.essence": 11.571428571428571,
+              "tu_van_thao": 11,
+              "linh_coc": 4,
+              "huyen_thiet": 10.285714285714285,
+              "linh_moc": 5,
+              "tmb.monster.material.r14.bone": 6.571428571428571,
+              "linh_thu_cot_ngoc": 0.8571428571428571
+            }
+          }
+        ]
+      },
+      {
+        "realm": 15,
+        "gear_one_full_kit_candidate": {
+          "huyen_thiet": 30,
+          "linh_moc": 14,
+          "tmb.monster.material.r15.bone": 18,
+          "tmb.monster.material.r15.essence": 4
+        },
+        "body_gate_exact_reserve": {
+          "tien_tuy_lien": 12,
+          "tien_thu_chan_cot": 3
+        },
+        "cases": [
+          {
+            "quality": 1,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 6,
+              "tien_tuy_lien": 7,
+              "tmb.monster.material.r15.essence": 5,
+              "tu_van_thao": 11,
+              "linh_coc": 4,
+              "huyen_thiet": 6,
+              "linh_moc": 3,
+              "tmb.monster.material.r15.bone": 2
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 6,
+              "tien_tuy_lien": 8.714285714285714,
+              "tmb.monster.material.r15.essence": 5.571428571428571,
+              "tu_van_thao": 11,
+              "linh_coc": 4,
+              "huyen_thiet": 10.285714285714285,
+              "linh_moc": 5,
+              "tmb.monster.material.r15.bone": 4.571428571428571,
+              "tien_thu_chan_cot": 0.42857142857142855
+            }
+          },
+          {
+            "quality": 4,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 6,
+              "tien_tuy_lien": 23,
+              "tmb.monster.material.r15.essence": 11,
+              "tu_van_thao": 11,
+              "linh_coc": 4,
+              "huyen_thiet": 6,
+              "linh_moc": 3,
+              "tmb.monster.material.r15.bone": 4
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 6,
+              "tien_tuy_lien": 24.714285714285715,
+              "tmb.monster.material.r15.essence": 11.571428571428571,
+              "tu_van_thao": 11,
+              "linh_coc": 4,
+              "huyen_thiet": 10.285714285714285,
+              "linh_moc": 5,
+              "tmb.monster.material.r15.bone": 6.571428571428571,
+              "tien_thu_chan_cot": 0.42857142857142855
+            }
+          }
+        ]
+      },
+      {
+        "realm": 16,
+        "gear_one_full_kit_candidate": {
+          "huyen_thiet": 30,
+          "linh_moc": 14,
+          "tmb.monster.material.r16.bone": 18,
+          "tmb.monster.material.r16.essence": 4
+        },
+        "body_gate_exact_reserve": {
+          "tien_tuy_lien": 16,
+          "tien_thu_chan_cot": 4
+        },
+        "cases": [
+          {
+            "quality": 1,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 6,
+              "tien_tuy_lien": 7,
+              "tmb.monster.material.r16.essence": 5,
+              "tu_van_thao": 11,
+              "linh_coc": 4,
+              "huyen_thiet": 6,
+              "linh_moc": 3,
+              "tmb.monster.material.r16.bone": 2
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 6,
+              "tien_tuy_lien": 9.285714285714285,
+              "tmb.monster.material.r16.essence": 5.571428571428571,
+              "tu_van_thao": 11,
+              "linh_coc": 4,
+              "huyen_thiet": 10.285714285714285,
+              "linh_moc": 5,
+              "tmb.monster.material.r16.bone": 4.571428571428571,
+              "tien_thu_chan_cot": 0.5714285714285714
+            }
+          },
+          {
+            "quality": 4,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 6,
+              "tien_tuy_lien": 23,
+              "tmb.monster.material.r16.essence": 11,
+              "tu_van_thao": 11,
+              "linh_coc": 4,
+              "huyen_thiet": 6,
+              "linh_moc": 3,
+              "tmb.monster.material.r16.bone": 4
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 6,
+              "tien_tuy_lien": 25.285714285714285,
+              "tmb.monster.material.r16.essence": 11.571428571428571,
+              "tu_van_thao": 11,
+              "linh_coc": 4,
+              "huyen_thiet": 10.285714285714285,
+              "linh_moc": 5,
+              "tmb.monster.material.r16.bone": 6.571428571428571,
+              "tien_thu_chan_cot": 0.5714285714285714
+            }
+          }
+        ]
+      },
+      {
+        "realm": 17,
+        "gear_one_full_kit_candidate": {
+          "huyen_thiet": 30,
+          "linh_moc": 14,
+          "tmb.monster.material.r17.bone": 18,
+          "tmb.monster.material.r17.essence": 4
+        },
+        "body_gate_exact_reserve": {
+          "tien_tuy_lien": 22,
+          "tien_thu_chan_cot": 6
+        },
+        "cases": [
+          {
+            "quality": 1,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 6,
+              "tien_tuy_lien": 7,
+              "tmb.monster.material.r17.essence": 5,
+              "tu_van_thao": 11,
+              "linh_coc": 4,
+              "huyen_thiet": 6,
+              "linh_moc": 3,
+              "tmb.monster.material.r17.bone": 2
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 6,
+              "tien_tuy_lien": 10.142857142857142,
+              "tmb.monster.material.r17.essence": 5.571428571428571,
+              "tu_van_thao": 11,
+              "linh_coc": 4,
+              "huyen_thiet": 10.285714285714285,
+              "linh_moc": 5,
+              "tmb.monster.material.r17.bone": 4.571428571428571,
+              "tien_thu_chan_cot": 0.8571428571428571
+            }
+          },
+          {
+            "quality": 4,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 6,
+              "tien_tuy_lien": 23,
+              "tmb.monster.material.r17.essence": 11,
+              "tu_van_thao": 11,
+              "linh_coc": 4,
+              "huyen_thiet": 6,
+              "linh_moc": 3,
+              "tmb.monster.material.r17.bone": 4
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 6,
+              "tien_tuy_lien": 26.142857142857142,
+              "tmb.monster.material.r17.essence": 11.571428571428571,
+              "tu_van_thao": 11,
+              "linh_coc": 4,
+              "huyen_thiet": 10.285714285714285,
+              "linh_moc": 5,
+              "tmb.monster.material.r17.bone": 6.571428571428571,
+              "tien_thu_chan_cot": 0.8571428571428571
+            }
+          }
+        ]
+      },
+      {
+        "realm": 18,
+        "gear_one_full_kit_candidate": {
+          "huyen_thiet": 30,
+          "linh_moc": 14,
+          "tmb.monster.material.r18.bone": 18,
+          "dai_la_kim_cot": 4
+        },
+        "body_gate_exact_reserve": {
+          "bat_hoai_tuy_dich": 14,
+          "dai_la_kim_cot": 4
+        },
+        "cases": [
+          {
+            "quality": 1,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 7,
+              "bat_hoai_tuy_dich": 8,
+              "dai_la_kim_cot": 5,
+              "tu_van_thao": 13,
+              "linh_coc": 5,
+              "huyen_thiet": 7,
+              "linh_moc": 3,
+              "tmb.monster.material.r18.bone": 2
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 7,
+              "bat_hoai_tuy_dich": 10,
+              "dai_la_kim_cot": 6.142857142857142,
+              "tu_van_thao": 13,
+              "linh_coc": 5,
+              "huyen_thiet": 11.285714285714285,
+              "linh_moc": 5,
+              "tmb.monster.material.r18.bone": 4.571428571428571
+            }
+          },
+          {
+            "quality": 4,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 7,
+              "bat_hoai_tuy_dich": 24,
+              "dai_la_kim_cot": 11,
+              "tu_van_thao": 13,
+              "linh_coc": 5,
+              "huyen_thiet": 7,
+              "linh_moc": 3,
+              "tmb.monster.material.r18.bone": 4
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 7,
+              "bat_hoai_tuy_dich": 26,
+              "dai_la_kim_cot": 12.142857142857142,
+              "tu_van_thao": 13,
+              "linh_coc": 5,
+              "huyen_thiet": 11.285714285714285,
+              "linh_moc": 5,
+              "tmb.monster.material.r18.bone": 6.571428571428571
+            }
+          }
+        ]
+      },
+      {
+        "realm": 19,
+        "gear_one_full_kit_candidate": {
+          "huyen_thiet": 30,
+          "linh_moc": 14,
+          "tmb.monster.material.r19.bone": 18,
+          "tmb.monster.material.r19.essence": 4
+        },
+        "body_gate_exact_reserve": {
+          "bat_hoai_tuy_dich": 20,
+          "dai_la_kim_cot": 6
+        },
+        "cases": [
+          {
+            "quality": 1,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 7,
+              "bat_hoai_tuy_dich": 8,
+              "tmb.monster.material.r19.essence": 5,
+              "tu_van_thao": 13,
+              "linh_coc": 5,
+              "huyen_thiet": 7,
+              "linh_moc": 3,
+              "tmb.monster.material.r19.bone": 2
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 7,
+              "bat_hoai_tuy_dich": 10.857142857142858,
+              "tmb.monster.material.r19.essence": 5.571428571428571,
+              "tu_van_thao": 13,
+              "linh_coc": 5,
+              "huyen_thiet": 11.285714285714285,
+              "linh_moc": 5,
+              "tmb.monster.material.r19.bone": 4.571428571428571,
+              "dai_la_kim_cot": 0.8571428571428571
+            }
+          },
+          {
+            "quality": 4,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 7,
+              "bat_hoai_tuy_dich": 24,
+              "tmb.monster.material.r19.essence": 11,
+              "tu_van_thao": 13,
+              "linh_coc": 5,
+              "huyen_thiet": 7,
+              "linh_moc": 3,
+              "tmb.monster.material.r19.bone": 4
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 7,
+              "bat_hoai_tuy_dich": 26.857142857142858,
+              "tmb.monster.material.r19.essence": 11.571428571428571,
+              "tu_van_thao": 13,
+              "linh_coc": 5,
+              "huyen_thiet": 11.285714285714285,
+              "linh_moc": 5,
+              "tmb.monster.material.r19.bone": 6.571428571428571,
+              "dai_la_kim_cot": 0.8571428571428571
+            }
+          }
+        ]
+      },
+      {
+        "realm": 20,
+        "gear_one_full_kit_candidate": {
+          "huyen_thiet": 30,
+          "linh_moc": 14,
+          "tmb.monster.material.r20.bone": 18,
+          "tmb.monster.material.r20.essence": 4
+        },
+        "body_gate_exact_reserve": {
+          "bat_hoai_tuy_dich": 30,
+          "dai_la_kim_cot": 9,
+          "an_tien_gioi": 1
+        },
+        "cases": [
+          {
+            "quality": 1,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 7,
+              "bat_hoai_tuy_dich": 8,
+              "tmb.monster.material.r20.essence": 5,
+              "tu_van_thao": 13,
+              "linh_coc": 5,
+              "huyen_thiet": 7,
+              "linh_moc": 3,
+              "tmb.monster.material.r20.bone": 2
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 7,
+              "bat_hoai_tuy_dich": 12.285714285714285,
+              "tmb.monster.material.r20.essence": 5.571428571428571,
+              "tu_van_thao": 13,
+              "linh_coc": 5,
+              "huyen_thiet": 11.285714285714285,
+              "linh_moc": 5,
+              "tmb.monster.material.r20.bone": 4.571428571428571,
+              "dai_la_kim_cot": 1.2857142857142858,
+              "an_tien_gioi": 0.14285714285714285
+            }
+          },
+          {
+            "quality": 4,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 7,
+              "bat_hoai_tuy_dich": 24,
+              "tmb.monster.material.r20.essence": 11,
+              "tu_van_thao": 13,
+              "linh_coc": 5,
+              "huyen_thiet": 7,
+              "linh_moc": 3,
+              "tmb.monster.material.r20.bone": 4
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 7,
+              "bat_hoai_tuy_dich": 28.285714285714285,
+              "tmb.monster.material.r20.essence": 11.571428571428571,
+              "tu_van_thao": 13,
+              "linh_coc": 5,
+              "huyen_thiet": 11.285714285714285,
+              "linh_moc": 5,
+              "tmb.monster.material.r20.bone": 6.571428571428571,
+              "dai_la_kim_cot": 1.2857142857142858,
+              "an_tien_gioi": 0.14285714285714285
+            }
+          }
+        ]
+      },
+      {
+        "realm": 21,
+        "gear_one_full_kit_candidate": {
+          "than_mach_tinh": 45,
+          "linh_moc": 21,
+          "than_thu_cot": 27,
+          "tmb.monster.material.r21.essence": 6
+        },
+        "body_gate_exact_reserve": {
+          "than_mach_tinh": 12,
+          "than_thu_cot": 3
+        },
+        "cases": [
+          {
+            "quality": 1,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 7,
+              "than_mach_tinh": 15,
+              "tmb.monster.material.r21.essence": 5,
+              "tu_van_thao": 13,
+              "linh_coc": 5,
+              "linh_moc": 3,
+              "than_thu_cot": 2
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 7,
+              "than_mach_tinh": 23.142857142857146,
+              "tmb.monster.material.r21.essence": 5.857142857142857,
+              "tu_van_thao": 13,
+              "linh_coc": 5,
+              "linh_moc": 6,
+              "than_thu_cot": 6.2857142857142865
+            }
+          },
+          {
+            "quality": 4,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 7,
+              "than_mach_tinh": 31,
+              "tmb.monster.material.r21.essence": 11,
+              "tu_van_thao": 13,
+              "linh_coc": 5,
+              "linh_moc": 3,
+              "than_thu_cot": 4
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 7,
+              "than_mach_tinh": 39.142857142857146,
+              "tmb.monster.material.r21.essence": 11.857142857142858,
+              "tu_van_thao": 13,
+              "linh_coc": 5,
+              "linh_moc": 6,
+              "than_thu_cot": 8.285714285714286
+            }
+          }
+        ]
+      },
+      {
+        "realm": 22,
+        "gear_one_full_kit_candidate": {
+          "than_mach_tinh": 45,
+          "linh_moc": 21,
+          "tmb.monster.material.r22.bone": 27,
+          "tmb.monster.material.r22.essence": 6
+        },
+        "body_gate_exact_reserve": {
+          "than_mach_tinh": 16,
+          "than_thu_cot": 4
+        },
+        "cases": [
+          {
+            "quality": 1,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 7,
+              "than_mach_tinh": 15,
+              "tmb.monster.material.r22.essence": 5,
+              "tu_van_thao": 13,
+              "linh_coc": 5,
+              "linh_moc": 3,
+              "tmb.monster.material.r22.bone": 2
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 7,
+              "than_mach_tinh": 23.714285714285715,
+              "tmb.monster.material.r22.essence": 5.857142857142857,
+              "tu_van_thao": 13,
+              "linh_coc": 5,
+              "linh_moc": 6,
+              "tmb.monster.material.r22.bone": 5.857142857142858,
+              "than_thu_cot": 0.5714285714285714
+            }
+          },
+          {
+            "quality": 4,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 7,
+              "than_mach_tinh": 31,
+              "tmb.monster.material.r22.essence": 11,
+              "tu_van_thao": 13,
+              "linh_coc": 5,
+              "linh_moc": 3,
+              "tmb.monster.material.r22.bone": 4
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 7,
+              "than_mach_tinh": 39.714285714285715,
+              "tmb.monster.material.r22.essence": 11.857142857142858,
+              "tu_van_thao": 13,
+              "linh_coc": 5,
+              "linh_moc": 6,
+              "tmb.monster.material.r22.bone": 7.857142857142858,
+              "than_thu_cot": 0.5714285714285714
+            }
+          }
+        ]
+      },
+      {
+        "realm": 23,
+        "gear_one_full_kit_candidate": {
+          "than_mach_tinh": 45,
+          "linh_moc": 21,
+          "tmb.monster.material.r23.bone": 27,
+          "tmb.monster.material.r23.essence": 6
+        },
+        "body_gate_exact_reserve": {
+          "than_mach_tinh": 20,
+          "than_thu_cot": 5
+        },
+        "cases": [
+          {
+            "quality": 1,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 8,
+              "than_mach_tinh": 17,
+              "tmb.monster.material.r23.essence": 6,
+              "tu_van_thao": 15,
+              "linh_coc": 6,
+              "linh_moc": 3,
+              "tmb.monster.material.r23.bone": 2
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 8,
+              "than_mach_tinh": 26.28571428571429,
+              "tmb.monster.material.r23.essence": 6.857142857142857,
+              "tu_van_thao": 15,
+              "linh_coc": 6,
+              "linh_moc": 6,
+              "tmb.monster.material.r23.bone": 5.857142857142858,
+              "than_thu_cot": 0.7142857142857143
+            }
+          },
+          {
+            "quality": 4,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 8,
+              "than_mach_tinh": 33,
+              "tmb.monster.material.r23.essence": 12,
+              "tu_van_thao": 15,
+              "linh_coc": 6,
+              "linh_moc": 3,
+              "tmb.monster.material.r23.bone": 4
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 8,
+              "than_mach_tinh": 42.285714285714285,
+              "tmb.monster.material.r23.essence": 12.857142857142858,
+              "tu_van_thao": 15,
+              "linh_coc": 6,
+              "linh_moc": 6,
+              "tmb.monster.material.r23.bone": 7.857142857142858,
+              "than_thu_cot": 0.7142857142857143
+            }
+          }
+        ]
+      },
+      {
+        "realm": 24,
+        "gear_one_full_kit_candidate": {
+          "than_mach_tinh": 45,
+          "linh_moc": 21,
+          "tmb.monster.material.r24.bone": 27,
+          "tmb.monster.material.r24.essence": 6
+        },
+        "body_gate_exact_reserve": {
+          "than_mach_tinh": 24,
+          "than_thu_cot": 6
+        },
+        "cases": [
+          {
+            "quality": 1,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 8,
+              "than_mach_tinh": 17,
+              "tmb.monster.material.r24.essence": 6,
+              "tu_van_thao": 15,
+              "linh_coc": 6,
+              "linh_moc": 3,
+              "tmb.monster.material.r24.bone": 2
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 8,
+              "than_mach_tinh": 26.857142857142858,
+              "tmb.monster.material.r24.essence": 6.857142857142857,
+              "tu_van_thao": 15,
+              "linh_coc": 6,
+              "linh_moc": 6,
+              "tmb.monster.material.r24.bone": 5.857142857142858,
+              "than_thu_cot": 0.8571428571428571
+            }
+          },
+          {
+            "quality": 4,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 8,
+              "than_mach_tinh": 33,
+              "tmb.monster.material.r24.essence": 12,
+              "tu_van_thao": 15,
+              "linh_coc": 6,
+              "linh_moc": 3,
+              "tmb.monster.material.r24.bone": 4
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 8,
+              "than_mach_tinh": 42.85714285714286,
+              "tmb.monster.material.r24.essence": 12.857142857142858,
+              "tu_van_thao": 15,
+              "linh_coc": 6,
+              "linh_moc": 6,
+              "tmb.monster.material.r24.bone": 7.857142857142858,
+              "than_thu_cot": 0.8571428571428571
+            }
+          }
+        ]
+      },
+      {
+        "realm": 25,
+        "gear_one_full_kit_candidate": {
+          "than_mach_tinh": 45,
+          "linh_moc": 21,
+          "tmb.monster.material.r25.bone": 27,
+          "tmb.monster.material.r25.essence": 6
+        },
+        "body_gate_exact_reserve": {
+          "than_mach_tinh": 30,
+          "than_thu_cot": 8
+        },
+        "cases": [
+          {
+            "quality": 1,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 8,
+              "than_mach_tinh": 17,
+              "tmb.monster.material.r25.essence": 6,
+              "tu_van_thao": 15,
+              "linh_coc": 6,
+              "linh_moc": 3,
+              "tmb.monster.material.r25.bone": 2
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 8,
+              "than_mach_tinh": 27.714285714285715,
+              "tmb.monster.material.r25.essence": 6.857142857142857,
+              "tu_van_thao": 15,
+              "linh_coc": 6,
+              "linh_moc": 6,
+              "tmb.monster.material.r25.bone": 5.857142857142858,
+              "than_thu_cot": 1.1428571428571428
+            }
+          },
+          {
+            "quality": 4,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 8,
+              "than_mach_tinh": 33,
+              "tmb.monster.material.r25.essence": 12,
+              "tu_van_thao": 15,
+              "linh_coc": 6,
+              "linh_moc": 3,
+              "tmb.monster.material.r25.bone": 4
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 8,
+              "than_mach_tinh": 43.714285714285715,
+              "tmb.monster.material.r25.essence": 12.857142857142858,
+              "tu_van_thao": 15,
+              "linh_coc": 6,
+              "linh_moc": 6,
+              "tmb.monster.material.r25.bone": 7.857142857142858,
+              "than_thu_cot": 1.1428571428571428
+            }
+          }
+        ]
+      },
+      {
+        "realm": 26,
+        "gear_one_full_kit_candidate": {
+          "than_mach_tinh": 45,
+          "linh_moc": 21,
+          "tmb.monster.material.r26.bone": 27,
+          "tmb.monster.material.r26.essence": 6
+        },
+        "body_gate_exact_reserve": {
+          "hon_don_tuy_hoa": 12,
+          "bat_diet_than_cot": 3
+        },
+        "cases": [
+          {
+            "quality": 1,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 8,
+              "hon_don_tuy_hoa": 9,
+              "tmb.monster.material.r26.essence": 6,
+              "tu_van_thao": 15,
+              "linh_coc": 6,
+              "than_mach_tinh": 8,
+              "linh_moc": 3,
+              "tmb.monster.material.r26.bone": 2
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 8,
+              "hon_don_tuy_hoa": 10.714285714285714,
+              "tmb.monster.material.r26.essence": 6.857142857142857,
+              "tu_van_thao": 15,
+              "linh_coc": 6,
+              "than_mach_tinh": 14.428571428571429,
+              "linh_moc": 6,
+              "tmb.monster.material.r26.bone": 5.857142857142858,
+              "bat_diet_than_cot": 0.42857142857142855
+            }
+          },
+          {
+            "quality": 4,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 8,
+              "hon_don_tuy_hoa": 25,
+              "tmb.monster.material.r26.essence": 12,
+              "tu_van_thao": 15,
+              "linh_coc": 6,
+              "than_mach_tinh": 8,
+              "linh_moc": 3,
+              "tmb.monster.material.r26.bone": 4
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 8,
+              "hon_don_tuy_hoa": 26.714285714285715,
+              "tmb.monster.material.r26.essence": 12.857142857142858,
+              "tu_van_thao": 15,
+              "linh_coc": 6,
+              "than_mach_tinh": 14.428571428571429,
+              "linh_moc": 6,
+              "tmb.monster.material.r26.bone": 7.857142857142858,
+              "bat_diet_than_cot": 0.42857142857142855
+            }
+          }
+        ]
+      },
+      {
+        "realm": 27,
+        "gear_one_full_kit_candidate": {
+          "than_mach_tinh": 45,
+          "linh_moc": 21,
+          "tmb.monster.material.r27.bone": 27,
+          "tmb.monster.material.r27.essence": 6
+        },
+        "body_gate_exact_reserve": {
+          "hon_don_tuy_hoa": 18,
+          "bat_diet_than_cot": 5
+        },
+        "cases": [
+          {
+            "quality": 1,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 8,
+              "hon_don_tuy_hoa": 9,
+              "tmb.monster.material.r27.essence": 6,
+              "tu_van_thao": 15,
+              "linh_coc": 6,
+              "than_mach_tinh": 8,
+              "linh_moc": 3,
+              "tmb.monster.material.r27.bone": 2
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 8,
+              "hon_don_tuy_hoa": 11.571428571428571,
+              "tmb.monster.material.r27.essence": 6.857142857142857,
+              "tu_van_thao": 15,
+              "linh_coc": 6,
+              "than_mach_tinh": 14.428571428571429,
+              "linh_moc": 6,
+              "tmb.monster.material.r27.bone": 5.857142857142858,
+              "bat_diet_than_cot": 0.7142857142857143
+            }
+          },
+          {
+            "quality": 4,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 8,
+              "hon_don_tuy_hoa": 25,
+              "tmb.monster.material.r27.essence": 12,
+              "tu_van_thao": 15,
+              "linh_coc": 6,
+              "than_mach_tinh": 8,
+              "linh_moc": 3,
+              "tmb.monster.material.r27.bone": 4
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 8,
+              "hon_don_tuy_hoa": 27.571428571428573,
+              "tmb.monster.material.r27.essence": 12.857142857142858,
+              "tu_van_thao": 15,
+              "linh_coc": 6,
+              "than_mach_tinh": 14.428571428571429,
+              "linh_moc": 6,
+              "tmb.monster.material.r27.bone": 7.857142857142858,
+              "bat_diet_than_cot": 0.7142857142857143
+            }
+          }
+        ]
+      },
+      {
+        "realm": 28,
+        "gear_one_full_kit_candidate": {
+          "than_mach_tinh": 45,
+          "linh_moc": 21,
+          "tmb.monster.material.r28.bone": 27,
+          "tmb.monster.material.r28.essence": 6
+        },
+        "body_gate_exact_reserve": {
+          "hon_don_tuy_hoa": 24,
+          "bat_diet_than_cot": 7
+        },
+        "cases": [
+          {
+            "quality": 1,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 9,
+              "hon_don_tuy_hoa": 10,
+              "tmb.monster.material.r28.essence": 6,
+              "tu_van_thao": 17,
+              "linh_coc": 7,
+              "than_mach_tinh": 9,
+              "linh_moc": 3,
+              "tmb.monster.material.r28.bone": 2
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 9,
+              "hon_don_tuy_hoa": 13.428571428571429,
+              "tmb.monster.material.r28.essence": 6.857142857142857,
+              "tu_van_thao": 17,
+              "linh_coc": 7,
+              "than_mach_tinh": 15.428571428571429,
+              "linh_moc": 6,
+              "tmb.monster.material.r28.bone": 5.857142857142858,
+              "bat_diet_than_cot": 1
+            }
+          },
+          {
+            "quality": 4,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 9,
+              "hon_don_tuy_hoa": 26,
+              "tmb.monster.material.r28.essence": 12,
+              "tu_van_thao": 17,
+              "linh_coc": 7,
+              "than_mach_tinh": 9,
+              "linh_moc": 3,
+              "tmb.monster.material.r28.bone": 4
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 9,
+              "hon_don_tuy_hoa": 29.428571428571427,
+              "tmb.monster.material.r28.essence": 12.857142857142858,
+              "tu_van_thao": 17,
+              "linh_coc": 7,
+              "than_mach_tinh": 15.428571428571429,
+              "linh_moc": 6,
+              "tmb.monster.material.r28.bone": 7.857142857142858,
+              "bat_diet_than_cot": 1
+            }
+          }
+        ]
+      },
+      {
+        "realm": 29,
+        "gear_one_full_kit_candidate": {
+          "than_mach_tinh": 45,
+          "linh_moc": 21,
+          "tmb.monster.material.r29.bone": 27,
+          "tmb.monster.material.r29.essence": 6
+        },
+        "body_gate_exact_reserve": {
+          "hon_don_tuy_hoa": 32,
+          "bat_diet_than_cot": 10,
+          "an_than_gioi": 1
+        },
+        "cases": [
+          {
+            "quality": 1,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 9,
+              "hon_don_tuy_hoa": 10,
+              "tmb.monster.material.r29.essence": 6,
+              "tu_van_thao": 17,
+              "linh_coc": 7,
+              "than_mach_tinh": 9,
+              "linh_moc": 3,
+              "tmb.monster.material.r29.bone": 2
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 9,
+              "hon_don_tuy_hoa": 14.571428571428571,
+              "tmb.monster.material.r29.essence": 6.857142857142857,
+              "tu_van_thao": 17,
+              "linh_coc": 7,
+              "than_mach_tinh": 15.428571428571429,
+              "linh_moc": 6,
+              "tmb.monster.material.r29.bone": 5.857142857142858,
+              "bat_diet_than_cot": 1.4285714285714286,
+              "an_than_gioi": 0.14285714285714285
+            }
+          },
+          {
+            "quality": 4,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 9,
+              "hon_don_tuy_hoa": 26,
+              "tmb.monster.material.r29.essence": 12,
+              "tu_van_thao": 17,
+              "linh_coc": 7,
+              "than_mach_tinh": 9,
+              "linh_moc": 3,
+              "tmb.monster.material.r29.bone": 4
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 9,
+              "hon_don_tuy_hoa": 30.57142857142857,
+              "tmb.monster.material.r29.essence": 12.857142857142858,
+              "tu_van_thao": 17,
+              "linh_coc": 7,
+              "than_mach_tinh": 15.428571428571429,
+              "linh_moc": 6,
+              "tmb.monster.material.r29.bone": 7.857142857142858,
+              "bat_diet_than_cot": 1.4285714285714286,
+              "an_than_gioi": 0.14285714285714285
+            }
+          }
+        ]
+      },
+      {
+        "realm": 30,
+        "gear_one_full_kit_candidate": {
+          "than_mach_tinh": 45,
+          "linh_moc": 21,
+          "tmb.monster.material.r29.bone": 27,
+          "tmb.monster.material.r29.essence": 6
+        },
+        "body_gate_exact_reserve": {},
+        "cases": [
+          {
+            "quality": 1,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 9,
+              "hon_don_tuy_hoa": 9,
+              "tmb.monster.material.r29.essence": 2,
+              "tu_van_thao": 8,
+              "linh_coc": 7,
+              "than_mach_tinh": 9,
+              "linh_moc": 1,
+              "tmb.monster.material.r29.bone": 2
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 9,
+              "hon_don_tuy_hoa": 9,
+              "tmb.monster.material.r29.essence": 2.857142857142857,
+              "tu_van_thao": 8,
+              "linh_coc": 7,
+              "than_mach_tinh": 15.428571428571429,
+              "linh_moc": 4,
+              "tmb.monster.material.r29.bone": 5.857142857142858
+            }
+          },
+          {
+            "quality": 4,
+            "one_batch_each_family_demand": {
+              "thanh_linh_thao": 9,
+              "hon_don_tuy_hoa": 21,
+              "tmb.monster.material.r29.essence": 6,
+              "tu_van_thao": 8,
+              "linh_coc": 7,
+              "than_mach_tinh": 9,
+              "linh_moc": 1,
+              "tmb.monster.material.r29.bone": 4
+            },
+            "daily_equivalent_including_gear_and_gate": {
+              "thanh_linh_thao": 9,
+              "hon_don_tuy_hoa": 21,
+              "tmb.monster.material.r29.essence": 6.857142857142857,
+              "tu_van_thao": 8,
+              "linh_coc": 7,
+              "than_mach_tinh": 15.428571428571429,
+              "linh_moc": 4,
+              "tmb.monster.material.r29.bone": 7.857142857142858
+            }
+          }
+        ]
+      }
+    ],
+    "body_gate_manifest_reference": [
+      {
+        "source_realm": 1,
+        "main_id": "thanh_linh_thao",
+        "main_qty": 12,
+        "aux_id": "tinh_lang_bi",
+        "aux_qty": 4,
+        "seal_id": null
+      },
+      {
+        "source_realm": 2,
+        "main_id": "thanh_linh_thao",
+        "main_qty": 18,
+        "aux_id": "tinh_lang_bi",
+        "aux_qty": 5,
+        "seal_id": null
+      },
+      {
+        "source_realm": 3,
+        "main_id": "thanh_linh_thao",
+        "main_qty": 24,
+        "aux_id": "tinh_lang_bi",
+        "aux_qty": 6,
+        "seal_id": null
+      },
+      {
+        "source_realm": 4,
+        "main_id": "tu_van_thao",
+        "main_qty": 12,
+        "aux_id": "linh_tuy",
+        "aux_qty": 1,
+        "seal_id": null
+      },
+      {
+        "source_realm": 5,
+        "main_id": "tu_van_thao",
+        "main_qty": 16,
+        "aux_id": "linh_tuy",
+        "aux_qty": 2,
+        "seal_id": null
+      },
+      {
+        "source_realm": 6,
+        "main_id": "tu_van_thao",
+        "main_qty": 24,
+        "aux_id": "linh_tuy",
+        "aux_qty": 3,
+        "seal_id": null
+      },
+      {
+        "source_realm": 7,
+        "main_id": "huyet_linh_sam",
+        "main_qty": 12,
+        "aux_id": "huyet_thu_tinh_huyet",
+        "aux_qty": 3,
+        "seal_id": null
+      },
+      {
+        "source_realm": 8,
+        "main_id": "huyet_linh_sam",
+        "main_qty": 16,
+        "aux_id": "huyet_thu_tinh_huyet",
+        "aux_qty": 4,
+        "seal_id": null
+      },
+      {
+        "source_realm": 9,
+        "main_id": "huyet_linh_sam",
+        "main_qty": 22,
+        "aux_id": "huyet_thu_tinh_huyet",
+        "aux_qty": 6,
+        "seal_id": null
+      },
+      {
+        "source_realm": 10,
+        "main_id": "huyet_linh_sam",
+        "main_qty": 32,
+        "aux_id": "huyet_thu_tinh_huyet",
+        "aux_qty": 8,
+        "seal_id": "an_nhan_gioi"
+      },
+      {
+        "source_realm": 11,
+        "main_id": "kim_cot_thao",
+        "main_qty": 12,
+        "aux_id": "linh_thu_cot_ngoc",
+        "aux_qty": 3,
+        "seal_id": null
+      },
+      {
+        "source_realm": 12,
+        "main_id": "kim_cot_thao",
+        "main_qty": 16,
+        "aux_id": "linh_thu_cot_ngoc",
+        "aux_qty": 4,
+        "seal_id": null
+      },
+      {
+        "source_realm": 13,
+        "main_id": "kim_cot_thao",
+        "main_qty": 20,
+        "aux_id": "linh_thu_cot_ngoc",
+        "aux_qty": 5,
+        "seal_id": null
+      },
+      {
+        "source_realm": 14,
+        "main_id": "kim_cot_thao",
+        "main_qty": 24,
+        "aux_id": "linh_thu_cot_ngoc",
+        "aux_qty": 6,
+        "seal_id": null
+      },
+      {
+        "source_realm": 15,
+        "main_id": "tien_tuy_lien",
+        "main_qty": 12,
+        "aux_id": "tien_thu_chan_cot",
+        "aux_qty": 3,
+        "seal_id": null
+      },
+      {
+        "source_realm": 16,
+        "main_id": "tien_tuy_lien",
+        "main_qty": 16,
+        "aux_id": "tien_thu_chan_cot",
+        "aux_qty": 4,
+        "seal_id": null
+      },
+      {
+        "source_realm": 17,
+        "main_id": "tien_tuy_lien",
+        "main_qty": 22,
+        "aux_id": "tien_thu_chan_cot",
+        "aux_qty": 6,
+        "seal_id": null
+      },
+      {
+        "source_realm": 18,
+        "main_id": "bat_hoai_tuy_dich",
+        "main_qty": 14,
+        "aux_id": "dai_la_kim_cot",
+        "aux_qty": 4,
+        "seal_id": null
+      },
+      {
+        "source_realm": 19,
+        "main_id": "bat_hoai_tuy_dich",
+        "main_qty": 20,
+        "aux_id": "dai_la_kim_cot",
+        "aux_qty": 6,
+        "seal_id": null
+      },
+      {
+        "source_realm": 20,
+        "main_id": "bat_hoai_tuy_dich",
+        "main_qty": 30,
+        "aux_id": "dai_la_kim_cot",
+        "aux_qty": 9,
+        "seal_id": "an_tien_gioi"
+      },
+      {
+        "source_realm": 21,
+        "main_id": "than_mach_tinh",
+        "main_qty": 12,
+        "aux_id": "than_thu_cot",
+        "aux_qty": 3,
+        "seal_id": null
+      },
+      {
+        "source_realm": 22,
+        "main_id": "than_mach_tinh",
+        "main_qty": 16,
+        "aux_id": "than_thu_cot",
+        "aux_qty": 4,
+        "seal_id": null
+      },
+      {
+        "source_realm": 23,
+        "main_id": "than_mach_tinh",
+        "main_qty": 20,
+        "aux_id": "than_thu_cot",
+        "aux_qty": 5,
+        "seal_id": null
+      },
+      {
+        "source_realm": 24,
+        "main_id": "than_mach_tinh",
+        "main_qty": 24,
+        "aux_id": "than_thu_cot",
+        "aux_qty": 6,
+        "seal_id": null
+      },
+      {
+        "source_realm": 25,
+        "main_id": "than_mach_tinh",
+        "main_qty": 30,
+        "aux_id": "than_thu_cot",
+        "aux_qty": 8,
+        "seal_id": null
+      },
+      {
+        "source_realm": 26,
+        "main_id": "hon_don_tuy_hoa",
+        "main_qty": 12,
+        "aux_id": "bat_diet_than_cot",
+        "aux_qty": 3,
+        "seal_id": null
+      },
+      {
+        "source_realm": 27,
+        "main_id": "hon_don_tuy_hoa",
+        "main_qty": 18,
+        "aux_id": "bat_diet_than_cot",
+        "aux_qty": 5,
+        "seal_id": null
+      },
+      {
+        "source_realm": 28,
+        "main_id": "hon_don_tuy_hoa",
+        "main_qty": 24,
+        "aux_id": "bat_diet_than_cot",
+        "aux_qty": 7,
+        "seal_id": null
+      },
+      {
+        "source_realm": 29,
+        "main_id": "hon_don_tuy_hoa",
+        "main_qty": 32,
+        "aux_id": "bat_diet_than_cot",
+        "aux_qty": 10,
+        "seal_id": "an_than_gioi"
+      }
+    ],
+    "source_profile_count": 11
   }
 }
