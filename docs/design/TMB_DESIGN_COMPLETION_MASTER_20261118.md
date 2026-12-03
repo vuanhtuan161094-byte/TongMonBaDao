@@ -383,3 +383,23 @@ Separate executable event replays (not integrated into all 76000 battles): all 3
 Named Boss D5 A-lineage Team6 conditional vs baseline: balanced 9/9 vs 8/9, offense 9/9 vs 8/9, zone/summon 9/9 vs 8/9, guard/control 9/9 vs 8/9. Conditional stronger profile intentionally bundles multiple candidate upgrades. Do not tune around perfect gear or conclude final class balance. 90 expedition target kills 24–51 retained, no new income or EXP schedule assumptions.
 
 **Closure state: OPEN / substantial R4 design and executable reference progress.** Remaining: unify the separate replays with battle engine (all source-authored event predicates/ownership, all technique and mutated-root effects, actual skill slots and charges); true multi-enemy P1 targeting, complete per-node dynamic mechanics incl 255 unselected nodes, authored AoE/interrupt/mobility/AI and boss counterplay; scenario-specific earned loadouts and time/funding. User need not choose routine numerical values; optional decision whether P2 shared effects and missing rare stage29 are acceptable, both currently candidate. No gameplay code, Save, EXP table, activation or merge changes.
+
+
+### I.17 TOTAL COMBAT INTEGRATION CLOSURE R5 — 2026-12-03
+
+Baseline acd1d16c; owner explicitly approved the 196 P2 pairs as shared mechanics with distinct identity/transmission, and realm29/stage3 for 108 missing rare source stages. Preserve all existing ID, EXP, Save and runtime feature gates. Design-only, no merge.
+
+| Artifact | Commit |
+|---|---|
+| [Locked policy and 255 forced-focus node fixtures](D16_COMBAT_INTEGRATION_R5_LOCKED_POLICY_AND_FOCUS_20261203.json) | 6fcee8cc |
+| [Spatial and cast gate fixtures](D16_COMBAT_INTEGRATION_R5_SPATIAL_GATE_REFERENCE_20261203.mjs) | 0aeebe10 |
+| [Unified direct packet fixture](D16_COMBAT_INTEGRATION_R5_DIRECT_PACKET_REFERENCE_20261203.mjs) | a51acf6c |
+| [Team6 predecessor bills and 90 cost floors](D16_COMBAT_INTEGRATION_R5_TEAM6_LEARNING_BOM_90_20261203.json) | 15a5092c |
+
+Cross-read all 2196 normalized nodes; all 196 P2 pairs exactly equal in effective fields, preserve IDs; 144 rare gates including 108 accepted fallbacks. 255 previously omitted IDs =36 mobility+141 ultimate+78 active. All 255 legal gate fixtures selected; 1174 checks, 32 failures (bounded displacement). 35/41 P1 pairs selected different target lists in one multi-target synthetic arrangement; six require discriminating state fixtures. These are gates/targeting, not complete effect executions. Missing or zero mobility power is not a valid displacement specification; 1.2 line width is provisional R4 sizing. Do not equate legacy raw power with physical displacement without source audit.
+
+Unified direct-packet proof of concept invokes existing equipment and special replay kernels in the same settlement, with per-actor state and event dedup. Synthetic four-piece Sát Tinh and two defensive special families: raw 59.01147648, packet 44.14058440704 after 0.85*0.88; naked raw 48. Duplicate, unowned and interrupted cases rejected; zero fixture assertion errors. This is not the unified battle engine: flags, root and critical factors are fixture context, not derived from full battle state; some condition routes remain unmapped, including element-specific matching; no all-special/affix/technique/Dị Linh Căn integrated retest. No replacement of R4 runner.
+
+90 progression keys joined with production; 30 balanced-team loadout bills, exact predecessor closure and per-person cumulative quote floors, one basic and four active slots. No source/slot/family join errors. Realm1 ordinary team floor 1575 study min, 2625 contribution, 1050 stones; realm30 invested floor 7110 min, 11850 contribution, 4740 stones. Not daily costs and not guaranteed owned. 0/90 proven owned: actual personal income, mastery receipts, source eligibility, schedule and equipment ledger missing; no grant of grade1, premium gear or rare based on realm. Reference expedition/XP unchanged.
+
+**OPEN / partial R5 integration.** Next: use real source mobility/interrupt and condition rules; implement full multi-enemy integrated event runner with all channels, complete every node effect and P1 distinguishing fixture, derive mutated root/technique/gear state from earned inputs, rerun 5-difficulty battles and prove 90 acquisition schedules with existing sources. No gameplay code or EXP changes. Do not declare PASS from gate counts or one packet fixture.
