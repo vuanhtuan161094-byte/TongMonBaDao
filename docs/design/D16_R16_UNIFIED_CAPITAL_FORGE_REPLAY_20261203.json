@@ -1,0 +1,3175 @@
+{
+  "status": "R16_CONTINUOUS_CONDITIONAL_CAPITAL_FORGE_LEDGER_NOT_EARNED_BUILD",
+  "baseline": "8a2f5e384ccca4cf6f87b23181384ea3051ce6d6",
+  "sourceFiles": [
+    "D16_COMBAT_INTEGRATION_R12_ORDERED_BUILD_90_20261203.json",
+    "D16_EQUIPMENT_DATABASE_BASE_CANDIDATE.json",
+    "D16_EQUIPMENT_DATABASE_SPECIAL_CANDIDATE.json",
+    "D16_COMBAT_INTEGRATION_R8_WEAPON_BINDINGS_20261203.json",
+    "D16_ECONOMY_BLUEPRINT_TREASURE_ROUTES_CANDIDATE.json",
+    "D16_EQUIPMENT_DATABASE_OPERATIONS_CANDIDATE.json",
+    "D16_COMBAT_INTEGRATION_R14_DYNAMIC_REBALANCE_90_20261203.json",
+    "D16_COMBAT_INTEGRATION_R13_LEARNING_AUTHORITY_90_20261203.json",
+    "D16_PRODUCTION_FACILITIES_CANDIDATE.json"
+  ],
+  "assumptions": [
+    "One model founder, serialized 480 active minutes/day; no six-person grant. Initial site levels and access conditional, starting cash zero. One canonical money ledger integer 1/60 LT and one stock ledger. ECO01 only external source, cooldown 1440 after completion. No duplicated R10/R15 income.",
+    "Normal timer durations use explicit reference one tick = one simulation minute sensitivity, not confirmed runtime conversion. Candidate 15 LT/hour active wage once; ECO01 existing 2 LT separate. No needs, travel except 12 minute deep-vein job, profession qualifications or actual recruitment. Fixed R14 chosen forest candidate for comparison, not global optimum.",
+    "Hunt events are stochastic eligible-life fixtures, not actual combat; market/deep vein access conditional. No realm XP advances are granted; stage labels are target scenarios. Research/craft pay actual exact BOM, no source stock consumed twice. Conditional instances are sect inventory only, not equipped. Learning, recipes, body/tuvi gates, staffing and combat remain unexecuted.",
+    "R12 order quote subtract research and personal learning from aggregate craft time; actual named actor learning is not established. Candidate construction gates tested; actual special source authority still required. Strict mode fails closed."
+  ],
+  "model": "function replay(rows,sourceRows,forestRows,learningRows,seed,conditional){\n const S={clock:0,worked:0,day:0,lastVein:-1440,cash:0,personal:0,gross:0,sinks:0,stock:{},made:{},used:{},levels:{\"Đại Điện\":1,\"Linh Điền\":1,\"Mỏ Linh Khoáng\":1,\"Linh Lâm\":1,\"Luyện Đan Điện\":1},books:new Set(),items:[],jobs:0,veins:0,kills:0,batches:0,market:0,events:0,errors:[],node:16,nextRegen:16,marketDay:-1,quota:0,board:0,sourceLines:0};\n const snapshots=[];let stageRoutes=[],stage=0;\n function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}\n function advance(n){if(!Number.isFinite(n)||n<0)throw Error(\"time\");while(n>0){let day=Math.floor(S.clock/1440);if(day!==S.day){S.day=day;S.worked=0}let free=Math.min(480-S.worked,(day+1)*1440-S.clock);if(free<=0){S.clock=(day+1)*1440;continue}let dt=Math.min(free,n);S.clock+=dt;S.worked+=dt;n-=dt;}}\n function waitTo(t){if(t>S.clock)S.clock=t}\n function fund(n){while(S.cash<n){waitTo(S.lastVein+1440);advance(60);S.lastVein=S.clock;S.cash+=998*60;S.personal+=2*60;S.gross+=1000*60;S.veins++;S.events++}}\n function spend(n){if(n<0||S.cash<n)throw Error(\"unfunded\");S.cash-=n;S.sinks+=n}\n function work(min,fee=0){let pay=Math.ceil(min*15);fund(fee*60+pay);advance(min);spend(fee*60);S.cash-=pay;S.personal+=pay;S.jobs++;S.events++}\n function add(id,n){S.stock[id]=(S.stock[id]??0)+n;S.made[id]=(S.made[id]??0)+n}\n function take(id,n){if((S.stock[id]??0)<n)throw Error(\"missing \"+id);S.stock[id]-=n;S.used[id]=(S.used[id]??0)+n}\n function buy(id,n,price){while(n>0){fund(price*60);let day=Math.floor(S.clock/1440);if(day!==S.marketDay){S.marketDay=day;S.quota=20;S.board=1}let k=Math.min(n,5,S.quota,id===\"tam_mach_ban\"?S.board:Infinity,Math.floor(S.cash/(price*60)));if(!k){waitTo((day+1)*1440);continue}spend(k*price*60);S.quota-=k;if(id===\"tam_mach_ban\")S.board-=k;add(id,k);S.market++;S.events++;n-=k}}\n function regen(){if(S.clock>=S.nextRegen){let count=Math.floor((S.clock-S.nextRegen)/16)+1;S.node=Math.min(16,S.node+2*count);S.nextRegen+=16*count}}\n function procure(id,n){while((S.stock[id]??0)<n){let missing=n-(S.stock[id]??0);if([\"linh_moc\",\"thanh_thiet\",\"huyen_thiet\"].includes(id)){let level=S.levels[id===\"linh_moc\"?\"Linh Lâm\":\"Mỏ Linh Khoáng\"]??1;if(id===\"huyen_thiet\"&&level<10)throw Error(\"mine level 10\");let q=Math.max(1,Math.floor((2+Math.floor(level/10))*(id===\"huyen_thiet\"?.5:1))),t=Math.ceil(10*Math.max(.5,1-(level-1)*.005));let count=Math.ceil(missing/q);for(let i=0;i<count;i++){work(t);add(id,q);S.batches++}continue}\n const route=stageRoutes.find(x=>x.id===id);if(!route)throw Error(\"unknown source \"+id);\n if(route.route===\"NPC_PURCHASE\")buy(id,missing,route.priceLT);\n else if(route.route===\"FRAGMENT_CONVERSION\"){let fragments=missing*100;buy(\"linh_tuyen_chi_tam_manh\",Math.max(0,fragments-(S.stock.linh_tuyen_chi_tam_manh??0)),4);take(\"linh_tuyen_chi_tam_manh\",fragments);add(id,missing);S.events++}\n else if(route.route===\"EXISTING_ID_DEEP_VEIN_DESIGN\"){if((S.levels[\"Mỏ Linh Khoáng\"]??0)<70)throw Error(\"deep mine level\");regen();if(S.node<2){waitTo(S.nextRegen);regen()}S.node-=2;work(12);regen();add(id,2);S.batches++}\n else if(route.route===\"ELIGIBLE_LIFE_LOOT\"){let same=stageRoutes.filter(x=>x.route===\"ELIGIBLE_LIFE_LOOT\"&&x.species===route.species);let tries=0;while((S.stock[id]??0)<n){if(++tries>100000)throw Error(\"hunt limit\");work(4);S.kills++;for(const x of same)if(rand()<x.chance)add(x.id,1)}}else throw Error(\"route \"+route.route);\n }}\n function consume(bom,mult=1){for(const [id,n] of Object.entries(bom))procure(id,n*mult);for(const [id,n] of Object.entries(bom))take(id,n*mult)}\n function build(j){let old=S.levels[j.facility]??0;if(old!==j.from)throw Error(\"prior level \"+j.facility+\" \"+old+\" vs \"+j.from);let u=up.get(fac.get(j.facility)+\":\"+j.to);if(u&&u.min_hall_level>(S.levels[\"Đại Điện\"]??1)&&j.facility!==\"Đại Điện\")throw Error(\"Hall gate \"+j.facility+\" \"+j.to);consume(j.inputs);work(j.minutes,j.fee);S.levels[j.facility]=j.to}\n for(let i=0;i<rows.length;i++){const row=rows[i];stage=row.realm;stageRoutes=sourceRows[i].routes;let begin=S.clock,oldItems=S.items.length,oldJobs=S.jobs,oldVeins=S.veins,oldKills=S.kills,oldCash=S.cash,oldPersonal=S.personal,oldUsed={...S.used},status=\"CONDITIONAL_EXECUTION\",block=null;\n if(!conditional){snapshots.push({realm:stage,status:\"BLOCKED_UNVERIFIED_STARTER_ACCESS_ROSTER_AND_FLAGS\",settled:false});continue}\n try{\n for(const j of forestRows[i].actions)build({facility:\"Linh Lâm\",...j});\n // Hall upgrades must precede other upgrades that depend on them; preserve per-site sequence.\n for(const j of [...row.capital_jobs.filter(x=>x.facility===\"Đại Điện\"),...row.capital_jobs.filter(x=>x.facility!==\"Đại Điện\")])build(j);\n for(const ord of row.gear_orders){let t=templates.get(ord.id),br=routes.get(ord.id)??t?.blueprint_route?.values,c=costs.get(ord.id)??costs.get(t?.base_template);if(!t||!br||!c)throw Error(\"template \"+ord.id);let forge=br[3];if((S.levels[\"Luyện Khí Điện\"]??0)<forge)throw Error(\"forge gate \"+ord.id);\n if(!S.books.has(ord.id)){consume(t.inputs,br[4]);work(br[5]+0?br[6]+br[7]:br[6]+br[7],br[5]);S.books.add(ord.id)}\n // Existing total order quote includes research + craft; use exact order total minus research fee/time.\n let fee=ord.fee-br[5],minutes=ord.minutes-br[6]-br[7];if(fee<0||minutes<0)throw Error(\"quote \"+ord.id);\n consume(t.inputs,ord.new_qty);work(minutes,fee);\n for(let k=0;k<ord.new_qty;k++)S.items.push({id:ord.id,instance:\"model:\"+S.items.length,owner:\"sect\",assigned:false});\n }\n let routeSettled=stageRoutes.map(x=>({id:x.id,planned:x.qty,consumed:(S.used[x.id]??0)-(oldUsed[x.id]??0),ok:(S.used[x.id]??0)-(oldUsed[x.id]??0)===x.qty}));S.sourceLines+=routeSettled.filter(x=>x.ok).length;\n snapshots.push({realm:stage,status,minutes:S.clock-begin,clock:S.clock,sectLT:S.cash/60,founderLT:S.personal/60,newItems:S.items.length-oldItems,newJobs:S.jobs-oldJobs,newVeins:S.veins-oldVeins,newKills:S.kills-oldKills,levels:{...S.levels},routeSettled,learningSteps:learningRows[i].people.reduce((s,p)=>s+p.steps.length,0),learningStatus:\"BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION\",ownership:\"NOT_PROVEN\"});\n }catch(e){block=String(e);S.errors.push({realm:stage,block});snapshots.push({realm:stage,status:\"BLOCKED\",block,clock:S.clock});for(const later of rows.slice(i+1))snapshots.push({realm:later.realm,status:\"BLOCKED_PRIOR_STAGE\"});break}\n }\n const conserve=S.gross===S.cash+S.personal+S.sinks,stockErrors=Object.keys(S.made).filter(id=>S.made[id]-(S.used[id]??0)!==(S.stock[id]??0)||(S.stock[id]??0)<0);\n return {summary:{rows:snapshots.length,executed:snapshots.filter(x=>x.status===\"CONDITIONAL_EXECUTION\").length,clock:S.clock,sectLT:S.cash/60,founderLT:S.personal/60,grossLT:S.gross/60,sinksLT:S.sinks/60,veins:S.veins,jobs:S.jobs,kills:S.kills,batches:S.batches,market:S.market,sourceLines:S.sourceLines,blueprints:S.books.size,items:S.items.length,assigned:0,conserve,stockErrors,errors:S.errors,ownedProven:0},snapshots,closingStock:S.stock};\n}",
+  "tracks": [
+    {
+      "scenario": "ordinary",
+      "summary": {
+        "rows": 30,
+        "executed": 30,
+        "clock": 1209702,
+        "sectLT": 44.25,
+        "founderLT": 74908.75,
+        "grossLT": 451000,
+        "sinksLT": 376047,
+        "veins": 451,
+        "jobs": 27886,
+        "kills": 4341,
+        "batches": 22959,
+        "market": 84,
+        "sourceLines": 32,
+        "blueprints": 132,
+        "items": 627,
+        "assigned": 0,
+        "conserve": true,
+        "stockErrors": [],
+        "errors": [],
+        "ownedProven": 0
+      },
+      "snapshots": [
+        {
+          "realm": 1,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 10364,
+          "clock": 10364,
+          "sectLT": 713,
+          "founderLT": 885,
+          "newItems": 57,
+          "newJobs": 458,
+          "newVeins": 2,
+          "newKills": 348,
+          "levels": {
+            "Đại Điện": 1,
+            "Linh Điền": 1,
+            "Mỏ Linh Khoáng": 1,
+            "Linh Lâm": 1,
+            "Luyện Đan Điện": 1,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "tinh_lang_bi",
+              "planned": 65,
+              "consumed": 65,
+              "ok": true
+            },
+            {
+              "id": "yeu_dan",
+              "planned": 16,
+              "consumed": 16,
+              "ok": true
+            }
+          ],
+          "learningSteps": 66,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 2,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 20319,
+          "clock": 30683,
+          "sectLT": 233.5,
+          "founderLT": 2142.5,
+          "newItems": 0,
+          "newJobs": 455,
+          "newVeins": 3,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 1,
+            "Linh Điền": 10,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 10,
+            "Luyện Đan Điện": 10,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 4
+          },
+          "routeSettled": [
+            {
+              "id": "linh_tuyen_chi_tam",
+              "planned": 1,
+              "consumed": 1,
+              "ok": true
+            },
+            {
+              "id": "tam_mach_ban",
+              "planned": 1,
+              "consumed": 1,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 3,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 63041,
+          "clock": 93724,
+          "sectLT": 147.75,
+          "founderLT": 6552.25,
+          "newItems": 0,
+          "newJobs": 1633,
+          "newVeins": 23,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 11,
+            "Linh Điền": 10,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 10,
+            "Luyện Đan Điện": 10,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 30,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 4,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 31914,
+          "clock": 125638,
+          "sectLT": 27.25,
+          "founderLT": 9140.75,
+          "newItems": 57,
+          "newJobs": 932,
+          "newVeins": 7,
+          "newKills": 206,
+          "levels": {
+            "Đại Điện": 11,
+            "Linh Điền": 10,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 10,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 30,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "tmb.monster.material.r04.bone",
+              "planned": 63,
+              "consumed": 63,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r04.essence",
+              "planned": 14,
+              "consumed": 14,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 5,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 0,
+          "clock": 125638,
+          "sectLT": 27.25,
+          "founderLT": 9140.75,
+          "newItems": 0,
+          "newJobs": 0,
+          "newVeins": 0,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 11,
+            "Linh Điền": 10,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 10,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 30,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 6,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 0,
+          "clock": 125638,
+          "sectLT": 27.25,
+          "founderLT": 9140.75,
+          "newItems": 0,
+          "newJobs": 0,
+          "newVeins": 0,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 11,
+            "Linh Điền": 10,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 10,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 30,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 7,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 28536,
+          "clock": 154174,
+          "sectLT": 474.25,
+          "founderLT": 10965.75,
+          "newItems": 57,
+          "newJobs": 640,
+          "newVeins": 6,
+          "newKills": 252,
+          "levels": {
+            "Đại Điện": 11,
+            "Linh Điền": 25,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 10,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 30,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "linh_tuyen_chi_tam",
+              "planned": 1,
+              "consumed": 1,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r07.bone",
+              "planned": 63,
+              "consumed": 63,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r07.essence",
+              "planned": 14,
+              "consumed": 14,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 8,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 0,
+          "clock": 154174,
+          "sectLT": 474.25,
+          "founderLT": 10965.75,
+          "newItems": 0,
+          "newJobs": 0,
+          "newVeins": 0,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 11,
+            "Linh Điền": 25,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 10,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 30,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 9,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 243,
+          "clock": 154417,
+          "sectLT": 324.5,
+          "founderLT": 11026.5,
+          "newItems": 0,
+          "newJobs": 21,
+          "newVeins": 0,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 11,
+            "Linh Điền": 25,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 12,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 30,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 10,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 14421,
+          "clock": 168838,
+          "sectLT": 187.25,
+          "founderLT": 12192.75,
+          "newItems": 57,
+          "newJobs": 328,
+          "newVeins": 3,
+          "newKills": 182,
+          "levels": {
+            "Đại Điện": 11,
+            "Linh Điền": 25,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 13,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 30,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "tmb.monster.material.r10.bone",
+              "planned": 63,
+              "consumed": 63,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r10.essence",
+              "planned": 14,
+              "consumed": 14,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 11,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 40169,
+          "clock": 209007,
+          "sectLT": 273.25,
+          "founderLT": 14396.75,
+          "newItems": 0,
+          "newJobs": 800,
+          "newVeins": 16,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 15,
+            "Linh Điền": 38,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 15,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 31,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "linh_tuyen_chi_tam",
+              "planned": 1,
+              "consumed": 1,
+              "ok": true
+            }
+          ],
+          "learningSteps": 66,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 12,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 8823,
+          "clock": 217830,
+          "sectLT": 962.5,
+          "founderLT": 15123.5,
+          "newItems": 0,
+          "newJobs": 272,
+          "newVeins": 3,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 15,
+            "Linh Điền": 38,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 17,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 34,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 13,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 32757,
+          "clock": 250587,
+          "sectLT": 5.25,
+          "founderLT": 17714.75,
+          "newItems": 57,
+          "newJobs": 916,
+          "newVeins": 6,
+          "newKills": 377,
+          "levels": {
+            "Đại Điện": 15,
+            "Linh Điền": 38,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 18,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 37,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "tmb.monster.material.r13.bone",
+              "planned": 126,
+              "consumed": 126,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r13.essence",
+              "planned": 28,
+              "consumed": 28,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 14,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 16001,
+          "clock": 266588,
+          "sectLT": 919.25,
+          "founderLT": 18881.75,
+          "newItems": 0,
+          "newJobs": 440,
+          "newVeins": 7,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 16,
+            "Linh Điền": 38,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 20,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 40,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 15,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 90982,
+          "clock": 357570,
+          "sectLT": 13.75,
+          "founderLT": 23794.25,
+          "newItems": 0,
+          "newJobs": 1841,
+          "newVeins": 39,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 22,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 21,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 43,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "linh_tuyen_chi_tam",
+              "planned": 1,
+              "consumed": 1,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 16,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 38866,
+          "clock": 396436,
+          "sectLT": 109.25,
+          "founderLT": 26913.75,
+          "newItems": 57,
+          "newJobs": 1070,
+          "newVeins": 9,
+          "newKills": 375,
+          "levels": {
+            "Đại Điện": 22,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 23,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 46,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "tmb.monster.material.r16.bone",
+              "planned": 126,
+              "consumed": 126,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r16.essence",
+              "planned": 28,
+              "consumed": 28,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 17,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 17057,
+          "clock": 413493,
+          "sectLT": 833,
+          "founderLT": 28233,
+          "newItems": 0,
+          "newJobs": 503,
+          "newVeins": 5,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 22,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 25,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 49,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 18,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 23369,
+          "clock": 436862,
+          "sectLT": 930.75,
+          "founderLT": 30016.25,
+          "newItems": 0,
+          "newJobs": 688,
+          "newVeins": 6,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 22,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 26,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 52,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 19,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 61609,
+          "clock": 498471,
+          "sectLT": 968.75,
+          "founderLT": 34247.25,
+          "newItems": 57,
+          "newJobs": 1452,
+          "newVeins": 21,
+          "newKills": 370,
+          "levels": {
+            "Đại Điện": 24,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 28,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 55,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "tmb.monster.material.r19.bone",
+              "planned": 126,
+              "consumed": 126,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r19.essence",
+              "planned": 28,
+              "consumed": 28,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 20,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 31967,
+          "clock": 530438,
+          "sectLT": 985.75,
+          "founderLT": 36223.25,
+          "newItems": 0,
+          "newJobs": 764,
+          "newVeins": 11,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 25,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 29,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 58,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 21,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 212984,
+          "clock": 743422,
+          "sectLT": 962.75,
+          "founderLT": 48482.25,
+          "newItems": 0,
+          "newJobs": 4726,
+          "newVeins": 94,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 31,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 70,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 31,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 61,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "tam_mach_ban",
+              "planned": 3,
+              "consumed": 3,
+              "ok": true
+            }
+          ],
+          "learningSteps": 66,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 22,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 44360,
+          "clock": 787782,
+          "sectLT": 321,
+          "founderLT": 51990,
+          "newItems": 57,
+          "newJobs": 1230,
+          "newVeins": 12,
+          "newKills": 575,
+          "levels": {
+            "Đại Điện": 31,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 70,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 33,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 64,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "than_mach_tinh",
+              "planned": 306,
+              "consumed": 306,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r22.bone",
+              "planned": 189,
+              "consumed": 189,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r22.essence",
+              "planned": 42,
+              "consumed": 42,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 23,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 13508,
+          "clock": 801290,
+          "sectLT": 268.5,
+          "founderLT": 53068.5,
+          "newItems": 0,
+          "newJobs": 464,
+          "newVeins": 6,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 31,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 70,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 34,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 67,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 24,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 19852,
+          "clock": 821142,
+          "sectLT": 417.75,
+          "founderLT": 54313.25,
+          "newItems": 0,
+          "newJobs": 532,
+          "newVeins": 7,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 31,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 70,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 36,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 70,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 25,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 77490,
+          "clock": 898632,
+          "sectLT": 693.25,
+          "founderLT": 58676.75,
+          "newItems": 57,
+          "newJobs": 1554,
+          "newVeins": 31,
+          "newKills": 583,
+          "levels": {
+            "Đại Điện": 33,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 70,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 37,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 73,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "than_mach_tinh",
+              "planned": 306,
+              "consumed": 306,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r25.bone",
+              "planned": 189,
+              "consumed": 189,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r25.essence",
+              "planned": 42,
+              "consumed": 42,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 26,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 43398,
+          "clock": 942030,
+          "sectLT": 621.25,
+          "founderLT": 60806.75,
+          "newItems": 0,
+          "newJobs": 921,
+          "newVeins": 19,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 34,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 70,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 39,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 76,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 27,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 51988,
+          "clock": 994018,
+          "sectLT": 369,
+          "founderLT": 62970,
+          "newItems": 0,
+          "newJobs": 928,
+          "newVeins": 27,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 36,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 70,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 41,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 79,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 28,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 73161,
+          "clock": 1067179,
+          "sectLT": 558.25,
+          "founderLT": 67469.75,
+          "newItems": 57,
+          "newJobs": 1535,
+          "newVeins": 27,
+          "newKills": 522,
+          "levels": {
+            "Đại Điện": 37,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 70,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 42,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 82,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "than_mach_tinh",
+              "planned": 306,
+              "consumed": 306,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r28.bone",
+              "planned": 189,
+              "consumed": 189,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r28.essence",
+              "planned": 42,
+              "consumed": 42,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 29,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 59280,
+          "clock": 1126459,
+          "sectLT": 384.5,
+          "founderLT": 69928.5,
+          "newItems": 0,
+          "newJobs": 1060,
+          "newVeins": 31,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 39,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 70,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 44,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 85,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 30,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 83243,
+          "clock": 1209702,
+          "sectLT": 44.25,
+          "founderLT": 74908.75,
+          "newItems": 57,
+          "newJobs": 1723,
+          "newVeins": 30,
+          "newKills": 551,
+          "levels": {
+            "Đại Điện": 40,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 70,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 46,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 88,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "than_mach_tinh",
+              "planned": 306,
+              "consumed": 306,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r29.bone",
+              "planned": 189,
+              "consumed": 189,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r29.essence",
+              "planned": 42,
+              "consumed": 42,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        }
+      ],
+      "closingStock": {
+        "linh_moc": 0,
+        "thanh_thiet": 5,
+        "tinh_lang_bi": 0,
+        "yeu_dan": 0,
+        "linh_tuyen_chi_tam_manh": 0,
+        "linh_tuyen_chi_tam": 0,
+        "tam_mach_ban": 0,
+        "huyen_thiet": 0,
+        "tmb.monster.material.r04.bone": 0,
+        "tmb.monster.material.r04.essence": 11,
+        "tmb.monster.material.r07.bone": 0,
+        "tmb.monster.material.r07.essence": 0,
+        "tmb.monster.material.r10.bone": 0,
+        "tmb.monster.material.r10.essence": 11,
+        "tmb.monster.material.r13.bone": 0,
+        "tmb.monster.material.r13.essence": 32,
+        "tmb.monster.material.r16.bone": 0,
+        "tmb.monster.material.r16.essence": 32,
+        "tmb.monster.material.r19.bone": 0,
+        "tmb.monster.material.r19.essence": 19,
+        "than_mach_tinh": 0,
+        "tmb.monster.material.r22.bone": 0,
+        "tmb.monster.material.r22.essence": 54,
+        "tmb.monster.material.r25.bone": 0,
+        "tmb.monster.material.r25.essence": 46,
+        "tmb.monster.material.r28.bone": 0,
+        "tmb.monster.material.r28.essence": 54,
+        "tmb.monster.material.r29.bone": 0,
+        "tmb.monster.material.r29.essence": 43
+      }
+    },
+    {
+      "scenario": "optimized",
+      "summary": {
+        "rows": 30,
+        "executed": 30,
+        "clock": 1210022,
+        "sectLT": 90.25,
+        "founderLT": 74862.75,
+        "grossLT": 451000,
+        "sinksLT": 376047,
+        "veins": 451,
+        "jobs": 27840,
+        "kills": 4295,
+        "batches": 22959,
+        "market": 85,
+        "sourceLines": 32,
+        "blueprints": 132,
+        "items": 627,
+        "assigned": 0,
+        "conserve": true,
+        "stockErrors": [],
+        "errors": [],
+        "ownedProven": 0
+      },
+      "snapshots": [
+        {
+          "realm": 1,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 10444,
+          "clock": 10444,
+          "sectLT": 693,
+          "founderLT": 905,
+          "newItems": 57,
+          "newJobs": 478,
+          "newVeins": 2,
+          "newKills": 368,
+          "levels": {
+            "Đại Điện": 1,
+            "Linh Điền": 1,
+            "Mỏ Linh Khoáng": 1,
+            "Linh Lâm": 1,
+            "Luyện Đan Điện": 1,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "tinh_lang_bi",
+              "planned": 65,
+              "consumed": 65,
+              "ok": true
+            },
+            {
+              "id": "yeu_dan",
+              "planned": 16,
+              "consumed": 16,
+              "ok": true
+            }
+          ],
+          "learningSteps": 66,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 2,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 20239,
+          "clock": 30683,
+          "sectLT": 213.5,
+          "founderLT": 2162.5,
+          "newItems": 0,
+          "newJobs": 455,
+          "newVeins": 3,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 1,
+            "Linh Điền": 10,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 10,
+            "Luyện Đan Điện": 10,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 4
+          },
+          "routeSettled": [
+            {
+              "id": "linh_tuyen_chi_tam",
+              "planned": 1,
+              "consumed": 1,
+              "ok": true
+            },
+            {
+              "id": "tam_mach_ban",
+              "planned": 1,
+              "consumed": 1,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 3,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 63041,
+          "clock": 93724,
+          "sectLT": 127.75,
+          "founderLT": 6572.25,
+          "newItems": 0,
+          "newJobs": 1633,
+          "newVeins": 23,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 11,
+            "Linh Điền": 10,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 10,
+            "Luyện Đan Điện": 10,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 30,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 4,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 31770,
+          "clock": 125494,
+          "sectLT": 24.25,
+          "founderLT": 9143.75,
+          "newItems": 57,
+          "newJobs": 915,
+          "newVeins": 7,
+          "newKills": 189,
+          "levels": {
+            "Đại Điện": 11,
+            "Linh Điền": 10,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 10,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 30,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "tmb.monster.material.r04.bone",
+              "planned": 63,
+              "consumed": 63,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r04.essence",
+              "planned": 14,
+              "consumed": 14,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 5,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 0,
+          "clock": 125494,
+          "sectLT": 24.25,
+          "founderLT": 9143.75,
+          "newItems": 0,
+          "newJobs": 0,
+          "newVeins": 0,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 11,
+            "Linh Điền": 10,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 10,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 30,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 6,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 0,
+          "clock": 125494,
+          "sectLT": 24.25,
+          "founderLT": 9143.75,
+          "newItems": 0,
+          "newJobs": 0,
+          "newVeins": 0,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 11,
+            "Linh Điền": 10,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 10,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 30,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 7,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 28868,
+          "clock": 154362,
+          "sectLT": 424.25,
+          "founderLT": 11015.75,
+          "newItems": 57,
+          "newJobs": 687,
+          "newVeins": 6,
+          "newKills": 299,
+          "levels": {
+            "Đại Điện": 11,
+            "Linh Điền": 25,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 10,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 30,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "linh_tuyen_chi_tam",
+              "planned": 1,
+              "consumed": 1,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r07.bone",
+              "planned": 63,
+              "consumed": 63,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r07.essence",
+              "planned": 14,
+              "consumed": 14,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 8,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 0,
+          "clock": 154362,
+          "sectLT": 424.25,
+          "founderLT": 11015.75,
+          "newItems": 0,
+          "newJobs": 0,
+          "newVeins": 0,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 11,
+            "Linh Điền": 25,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 10,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 30,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 9,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 1203,
+          "clock": 155565,
+          "sectLT": 274.5,
+          "founderLT": 11076.5,
+          "newItems": 0,
+          "newJobs": 21,
+          "newVeins": 0,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 11,
+            "Linh Điền": 25,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 12,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 30,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 10,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 14421,
+          "clock": 169986,
+          "sectLT": 137.25,
+          "founderLT": 12242.75,
+          "newItems": 57,
+          "newJobs": 328,
+          "newVeins": 3,
+          "newKills": 182,
+          "levels": {
+            "Đại Điện": 11,
+            "Linh Điền": 25,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 13,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 30,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "tmb.monster.material.r10.bone",
+              "planned": 63,
+              "consumed": 63,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r10.essence",
+              "planned": 14,
+              "consumed": 14,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 11,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 40461,
+          "clock": 210447,
+          "sectLT": 223.25,
+          "founderLT": 14446.75,
+          "newItems": 0,
+          "newJobs": 800,
+          "newVeins": 16,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 15,
+            "Linh Điền": 38,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 15,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 31,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "linh_tuyen_chi_tam",
+              "planned": 1,
+              "consumed": 1,
+              "ok": true
+            }
+          ],
+          "learningSteps": 66,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 12,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 8823,
+          "clock": 219270,
+          "sectLT": 912.5,
+          "founderLT": 15173.5,
+          "newItems": 0,
+          "newJobs": 272,
+          "newVeins": 3,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 15,
+            "Linh Điền": 38,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 17,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 34,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 13,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 32765,
+          "clock": 252035,
+          "sectLT": 966.25,
+          "founderLT": 17753.75,
+          "newItems": 57,
+          "newJobs": 903,
+          "newVeins": 7,
+          "newKills": 364,
+          "levels": {
+            "Đại Điện": 15,
+            "Linh Điền": 38,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 18,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 37,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "tmb.monster.material.r13.bone",
+              "planned": 126,
+              "consumed": 126,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r13.essence",
+              "planned": 28,
+              "consumed": 28,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 14,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 15993,
+          "clock": 268028,
+          "sectLT": 882.25,
+          "founderLT": 18918.75,
+          "newItems": 0,
+          "newJobs": 440,
+          "newVeins": 6,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 16,
+            "Linh Điền": 38,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 20,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 40,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 15,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 92107,
+          "clock": 360135,
+          "sectLT": 974.75,
+          "founderLT": 23833.25,
+          "newItems": 0,
+          "newJobs": 1841,
+          "newVeins": 40,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 22,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 21,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 43,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "linh_tuyen_chi_tam",
+              "planned": 1,
+              "consumed": 1,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 16,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 38762,
+          "clock": 398897,
+          "sectLT": 83.25,
+          "founderLT": 26939.75,
+          "newItems": 57,
+          "newJobs": 1059,
+          "newVeins": 8,
+          "newKills": 364,
+          "levels": {
+            "Đại Điện": 22,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 23,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 46,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "tmb.monster.material.r16.bone",
+              "planned": 126,
+              "consumed": 126,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r16.essence",
+              "planned": 28,
+              "consumed": 28,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 17,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 16097,
+          "clock": 414994,
+          "sectLT": 807,
+          "founderLT": 28259,
+          "newItems": 0,
+          "newJobs": 503,
+          "newVeins": 5,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 22,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 25,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 49,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 18,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 23208,
+          "clock": 438202,
+          "sectLT": 904.75,
+          "founderLT": 30042.25,
+          "newItems": 0,
+          "newJobs": 688,
+          "newVeins": 6,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 22,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 26,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 52,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 19,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 63097,
+          "clock": 501299,
+          "sectLT": 955.75,
+          "founderLT": 34260.25,
+          "newItems": 57,
+          "newJobs": 1439,
+          "newVeins": 21,
+          "newKills": 357,
+          "levels": {
+            "Đại Điện": 24,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 28,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 55,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "tmb.monster.material.r19.bone",
+              "planned": 126,
+              "consumed": 126,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r19.essence",
+              "planned": 28,
+              "consumed": 28,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 20,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 30579,
+          "clock": 531878,
+          "sectLT": 972.75,
+          "founderLT": 36236.25,
+          "newItems": 0,
+          "newJobs": 764,
+          "newVeins": 11,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 25,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 29,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 58,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 21,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 213037,
+          "clock": 744915,
+          "sectLT": 949.75,
+          "founderLT": 48495.25,
+          "newItems": 0,
+          "newJobs": 4726,
+          "newVeins": 94,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 31,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 70,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 31,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 61,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "tam_mach_ban",
+              "planned": 3,
+              "consumed": 3,
+              "ok": true
+            }
+          ],
+          "learningSteps": 66,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 22,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 44231,
+          "clock": 789146,
+          "sectLT": 327,
+          "founderLT": 51984,
+          "newItems": 57,
+          "newJobs": 1211,
+          "newVeins": 12,
+          "newKills": 556,
+          "levels": {
+            "Đại Điện": 31,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 70,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 33,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 64,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "than_mach_tinh",
+              "planned": 306,
+              "consumed": 306,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r22.bone",
+              "planned": 189,
+              "consumed": 189,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r22.essence",
+              "planned": 42,
+              "consumed": 42,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 23,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 13536,
+          "clock": 802682,
+          "sectLT": 274.5,
+          "founderLT": 53062.5,
+          "newItems": 0,
+          "newJobs": 464,
+          "newVeins": 6,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 31,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 70,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 34,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 67,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 24,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 18460,
+          "clock": 821142,
+          "sectLT": 423.75,
+          "founderLT": 54307.25,
+          "newItems": 0,
+          "newJobs": 532,
+          "newVeins": 7,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 31,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 70,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 36,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 70,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 25,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 76226,
+          "clock": 897368,
+          "sectLT": 782.25,
+          "founderLT": 58587.75,
+          "newItems": 57,
+          "newJobs": 1471,
+          "newVeins": 31,
+          "newKills": 500,
+          "levels": {
+            "Đại Điện": 33,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 70,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 37,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 73,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "than_mach_tinh",
+              "planned": 306,
+              "consumed": 306,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r25.bone",
+              "planned": 189,
+              "consumed": 189,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r25.essence",
+              "planned": 42,
+              "consumed": 42,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 26,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 43222,
+          "clock": 940590,
+          "sectLT": 710.25,
+          "founderLT": 60717.75,
+          "newItems": 0,
+          "newJobs": 921,
+          "newVeins": 19,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 34,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 70,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 39,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 76,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 27,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 51849,
+          "clock": 992439,
+          "sectLT": 458,
+          "founderLT": 62881,
+          "newItems": 0,
+          "newJobs": 928,
+          "newVeins": 27,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 36,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 70,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 41,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 79,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 28,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 73632,
+          "clock": 1066071,
+          "sectLT": 564.25,
+          "founderLT": 67463.75,
+          "newItems": 57,
+          "newJobs": 1618,
+          "newVeins": 27,
+          "newKills": 605,
+          "levels": {
+            "Đại Điện": 37,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 70,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 42,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 82,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "than_mach_tinh",
+              "planned": 306,
+              "consumed": 306,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r28.bone",
+              "planned": 189,
+              "consumed": 189,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r28.essence",
+              "planned": 42,
+              "consumed": 42,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 29,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 61849,
+          "clock": 1127920,
+          "sectLT": 390.5,
+          "founderLT": 69922.5,
+          "newItems": 0,
+          "newJobs": 1060,
+          "newVeins": 31,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 39,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 70,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 44,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 85,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 30,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 82102,
+          "clock": 1210022,
+          "sectLT": 90.25,
+          "founderLT": 74862.75,
+          "newItems": 57,
+          "newJobs": 1683,
+          "newVeins": 30,
+          "newKills": 511,
+          "levels": {
+            "Đại Điện": 40,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 70,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 46,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 88,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "than_mach_tinh",
+              "planned": 306,
+              "consumed": 306,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r29.bone",
+              "planned": 189,
+              "consumed": 189,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r29.essence",
+              "planned": 42,
+              "consumed": 42,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        }
+      ],
+      "closingStock": {
+        "linh_moc": 0,
+        "thanh_thiet": 5,
+        "tinh_lang_bi": 0,
+        "yeu_dan": 0,
+        "linh_tuyen_chi_tam_manh": 0,
+        "linh_tuyen_chi_tam": 0,
+        "tam_mach_ban": 0,
+        "huyen_thiet": 0,
+        "tmb.monster.material.r04.bone": 0,
+        "tmb.monster.material.r04.essence": 4,
+        "tmb.monster.material.r07.bone": 0,
+        "tmb.monster.material.r07.essence": 0,
+        "tmb.monster.material.r10.bone": 0,
+        "tmb.monster.material.r10.essence": 2,
+        "tmb.monster.material.r13.bone": 0,
+        "tmb.monster.material.r13.essence": 37,
+        "tmb.monster.material.r16.bone": 0,
+        "tmb.monster.material.r16.essence": 15,
+        "tmb.monster.material.r19.bone": 0,
+        "tmb.monster.material.r19.essence": 22,
+        "than_mach_tinh": 0,
+        "tmb.monster.material.r22.bone": 0,
+        "tmb.monster.material.r22.essence": 40,
+        "tmb.monster.material.r25.bone": 0,
+        "tmb.monster.material.r25.essence": 40,
+        "tmb.monster.material.r28.bone": 0,
+        "tmb.monster.material.r28.essence": 54,
+        "tmb.monster.material.r29.essence": 34,
+        "tmb.monster.material.r29.bone": 0
+      }
+    },
+    {
+      "scenario": "invested",
+      "summary": {
+        "rows": 30,
+        "executed": 30,
+        "clock": 1208491,
+        "sectLT": 162.75,
+        "founderLT": 74790.25,
+        "grossLT": 451000,
+        "sinksLT": 376047,
+        "veins": 451,
+        "jobs": 27674,
+        "kills": 4079,
+        "batches": 23009,
+        "market": 86,
+        "sourceLines": 32,
+        "blueprints": 132,
+        "items": 627,
+        "assigned": 0,
+        "conserve": true,
+        "stockErrors": [],
+        "errors": [],
+        "ownedProven": 0
+      },
+      "snapshots": [
+        {
+          "realm": 1,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 11620,
+          "clock": 11620,
+          "sectLT": 639,
+          "founderLT": 959,
+          "newItems": 57,
+          "newJobs": 532,
+          "newVeins": 2,
+          "newKills": 422,
+          "levels": {
+            "Đại Điện": 1,
+            "Linh Điền": 1,
+            "Mỏ Linh Khoáng": 1,
+            "Linh Lâm": 1,
+            "Luyện Đan Điện": 1,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "tinh_lang_bi",
+              "planned": 65,
+              "consumed": 65,
+              "ok": true
+            },
+            {
+              "id": "yeu_dan",
+              "planned": 16,
+              "consumed": 16,
+              "ok": true
+            }
+          ],
+          "learningSteps": 66,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 2,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 20503,
+          "clock": 32123,
+          "sectLT": 159.5,
+          "founderLT": 2216.5,
+          "newItems": 0,
+          "newJobs": 455,
+          "newVeins": 3,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 1,
+            "Linh Điền": 10,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 10,
+            "Luyện Đan Điện": 10,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 4
+          },
+          "routeSettled": [
+            {
+              "id": "linh_tuyen_chi_tam",
+              "planned": 1,
+              "consumed": 1,
+              "ok": true
+            },
+            {
+              "id": "tam_mach_ban",
+              "planned": 1,
+              "consumed": 1,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 3,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 70437,
+          "clock": 102560,
+          "sectLT": 713.75,
+          "founderLT": 7249.25,
+          "newItems": 0,
+          "newJobs": 1848,
+          "newVeins": 25,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 11,
+            "Linh Điền": 10,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 10,
+            "Luyện Đan Điện": 20,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 30,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 4,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 32802,
+          "clock": 135362,
+          "sectLT": 592.25,
+          "founderLT": 9838.75,
+          "newItems": 57,
+          "newJobs": 930,
+          "newVeins": 7,
+          "newKills": 202,
+          "levels": {
+            "Đại Điện": 11,
+            "Linh Điền": 10,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 20,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 30,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "tmb.monster.material.r04.bone",
+              "planned": 63,
+              "consumed": 63,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r04.essence",
+              "planned": 14,
+              "consumed": 14,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 5,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 0,
+          "clock": 135362,
+          "sectLT": 592.25,
+          "founderLT": 9838.75,
+          "newItems": 0,
+          "newJobs": 0,
+          "newVeins": 0,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 11,
+            "Linh Điền": 10,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 20,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 30,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 6,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 0,
+          "clock": 135362,
+          "sectLT": 592.25,
+          "founderLT": 9838.75,
+          "newItems": 0,
+          "newJobs": 0,
+          "newVeins": 0,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 11,
+            "Linh Điền": 10,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 20,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 30,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 7,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 26257,
+          "clock": 161619,
+          "sectLT": 102.5,
+          "founderLT": 11600.5,
+          "newItems": 57,
+          "newJobs": 580,
+          "newVeins": 5,
+          "newKills": 193,
+          "levels": {
+            "Đại Điện": 11,
+            "Linh Điền": 25,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 20,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 30,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "linh_tuyen_chi_tam",
+              "planned": 1,
+              "consumed": 1,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r07.bone",
+              "planned": 63,
+              "consumed": 63,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r07.essence",
+              "planned": 14,
+              "consumed": 14,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 8,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 0,
+          "clock": 161619,
+          "sectLT": 102.5,
+          "founderLT": 11600.5,
+          "newItems": 0,
+          "newJobs": 0,
+          "newVeins": 0,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 11,
+            "Linh Điền": 25,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 20,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 30,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 9,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 0,
+          "clock": 161619,
+          "sectLT": 102.5,
+          "founderLT": 11600.5,
+          "newItems": 0,
+          "newJobs": 0,
+          "newVeins": 0,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 11,
+            "Linh Điền": 25,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 20,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 30,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 10,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 14382,
+          "clock": 176001,
+          "sectLT": 26,
+          "founderLT": 12757,
+          "newItems": 57,
+          "newJobs": 341,
+          "newVeins": 3,
+          "newKills": 207,
+          "levels": {
+            "Đại Điện": 11,
+            "Linh Điền": 25,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 20,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 30,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "tmb.monster.material.r10.bone",
+              "planned": 63,
+              "consumed": 63,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r10.essence",
+              "planned": 14,
+              "consumed": 14,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 11,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 37434,
+          "clock": 213435,
+          "sectLT": 309.5,
+          "founderLT": 14880.5,
+          "newItems": 0,
+          "newJobs": 772,
+          "newVeins": 16,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 15,
+            "Linh Điền": 38,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 20,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 31,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "linh_tuyen_chi_tam",
+              "planned": 1,
+              "consumed": 1,
+              "ok": true
+            }
+          ],
+          "learningSteps": 66,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 12,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 8405,
+          "clock": 221840,
+          "sectLT": 228.25,
+          "founderLT": 15515.75,
+          "newItems": 0,
+          "newJobs": 241,
+          "newVeins": 2,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 15,
+            "Linh Điền": 38,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 20,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 34,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 13,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 30406,
+          "clock": 252246,
+          "sectLT": 469.75,
+          "founderLT": 17986.25,
+          "newItems": 57,
+          "newJobs": 824,
+          "newVeins": 7,
+          "newKills": 301,
+          "levels": {
+            "Đại Điện": 15,
+            "Linh Điền": 38,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 20,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 37,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "tmb.monster.material.r13.bone",
+              "planned": 126,
+              "consumed": 126,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r13.essence",
+              "planned": 28,
+              "consumed": 28,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 14,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 14370,
+          "clock": 266616,
+          "sectLT": 818,
+          "founderLT": 18983,
+          "newItems": 0,
+          "newJobs": 381,
+          "newVeins": 6,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 16,
+            "Linh Điền": 38,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 20,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 40,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 15,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 92394,
+          "clock": 359010,
+          "sectLT": 908.25,
+          "founderLT": 23899.75,
+          "newItems": 0,
+          "newJobs": 1842,
+          "newVeins": 40,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 22,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 21,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 43,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "linh_tuyen_chi_tam",
+              "planned": 1,
+              "consumed": 1,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 16,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 38753,
+          "clock": 397763,
+          "sectLT": 19,
+          "founderLT": 27004,
+          "newItems": 57,
+          "newJobs": 1058,
+          "newVeins": 8,
+          "newKills": 364,
+          "levels": {
+            "Đại Điện": 22,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 23,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 46,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "tmb.monster.material.r16.bone",
+              "planned": 126,
+              "consumed": 126,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r16.essence",
+              "planned": 28,
+              "consumed": 28,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 17,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 17057,
+          "clock": 414820,
+          "sectLT": 742.75,
+          "founderLT": 28323.25,
+          "newItems": 0,
+          "newJobs": 503,
+          "newVeins": 5,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 22,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 25,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 49,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 18,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 23132,
+          "clock": 437952,
+          "sectLT": 840.5,
+          "founderLT": 30106.5,
+          "newItems": 0,
+          "newJobs": 688,
+          "newVeins": 6,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 22,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 26,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 52,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 19,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 61988,
+          "clock": 499940,
+          "sectLT": 920.25,
+          "founderLT": 34295.75,
+          "newItems": 57,
+          "newJobs": 1409,
+          "newVeins": 21,
+          "newKills": 326,
+          "levels": {
+            "Đại Điện": 24,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 28,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 55,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "tmb.monster.material.r19.bone",
+              "planned": 126,
+              "consumed": 126,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r19.essence",
+              "planned": 28,
+              "consumed": 28,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 20,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 31929,
+          "clock": 531869,
+          "sectLT": 939.5,
+          "founderLT": 36269.5,
+          "newItems": 0,
+          "newJobs": 763,
+          "newVeins": 11,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 25,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 10,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 29,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 58,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 21,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 213190,
+          "clock": 745059,
+          "sectLT": 914.25,
+          "founderLT": 48530.75,
+          "newItems": 0,
+          "newJobs": 4727,
+          "newVeins": 94,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 31,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 70,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 31,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 61,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "tam_mach_ban",
+              "planned": 3,
+              "consumed": 3,
+              "ok": true
+            }
+          ],
+          "learningSteps": 66,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 22,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 43063,
+          "clock": 788122,
+          "sectLT": 309.75,
+          "founderLT": 52001.25,
+          "newItems": 57,
+          "newJobs": 1194,
+          "newVeins": 12,
+          "newKills": 540,
+          "levels": {
+            "Đại Điện": 31,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 70,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 33,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 64,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "than_mach_tinh",
+              "planned": 306,
+              "consumed": 306,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r22.bone",
+              "planned": 189,
+              "consumed": 189,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r22.essence",
+              "planned": 42,
+              "consumed": 42,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 23,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 14426,
+          "clock": 802548,
+          "sectLT": 257.25,
+          "founderLT": 53079.75,
+          "newItems": 0,
+          "newJobs": 464,
+          "newVeins": 6,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 31,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 70,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 34,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 67,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 24,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 18603,
+          "clock": 821151,
+          "sectLT": 404.25,
+          "founderLT": 54326.75,
+          "newItems": 0,
+          "newJobs": 533,
+          "newVeins": 7,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 31,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 70,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 36,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 70,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 25,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 76249,
+          "clock": 897400,
+          "sectLT": 752.75,
+          "founderLT": 58617.25,
+          "newItems": 57,
+          "newJobs": 1481,
+          "newVeins": 31,
+          "newKills": 510,
+          "levels": {
+            "Đại Điện": 33,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 70,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 37,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 73,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "than_mach_tinh",
+              "planned": 306,
+              "consumed": 306,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r25.bone",
+              "planned": 189,
+              "consumed": 189,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r25.essence",
+              "planned": 42,
+              "consumed": 42,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 26,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 43199,
+          "clock": 940599,
+          "sectLT": 680.75,
+          "founderLT": 60747.25,
+          "newItems": 0,
+          "newJobs": 921,
+          "newVeins": 19,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 34,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 70,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 39,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 76,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 27,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 51840,
+          "clock": 992439,
+          "sectLT": 430.75,
+          "founderLT": 62908.25,
+          "newItems": 0,
+          "newJobs": 927,
+          "newVeins": 27,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 36,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 70,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 41,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 79,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 28,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 73315,
+          "clock": 1065754,
+          "sectLT": 614,
+          "founderLT": 67414,
+          "newItems": 57,
+          "newJobs": 1541,
+          "newVeins": 27,
+          "newKills": 528,
+          "levels": {
+            "Đại Điện": 37,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 70,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 42,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 82,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "than_mach_tinh",
+              "planned": 306,
+              "consumed": 306,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r28.bone",
+              "planned": 189,
+              "consumed": 189,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r28.essence",
+              "planned": 42,
+              "consumed": 42,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 29,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 60866,
+          "clock": 1126620,
+          "sectLT": 440.25,
+          "founderLT": 69872.75,
+          "newItems": 0,
+          "newJobs": 1060,
+          "newVeins": 31,
+          "newKills": 0,
+          "levels": {
+            "Đại Điện": 39,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 70,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 44,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 85,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        },
+        {
+          "realm": 30,
+          "status": "CONDITIONAL_EXECUTION",
+          "minutes": 81871,
+          "clock": 1208491,
+          "sectLT": 162.75,
+          "founderLT": 74790.25,
+          "newItems": 57,
+          "newJobs": 1659,
+          "newVeins": 30,
+          "newKills": 486,
+          "levels": {
+            "Đại Điện": 40,
+            "Linh Điền": 51,
+            "Mỏ Linh Khoáng": 70,
+            "Linh Lâm": 30,
+            "Luyện Đan Điện": 46,
+            "Linh Trù Phòng": 1,
+            "Luyện Khí Điện": 88,
+            "Hậu Cần Điện": 1
+          },
+          "routeSettled": [
+            {
+              "id": "than_mach_tinh",
+              "planned": 306,
+              "consumed": 306,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r29.bone",
+              "planned": 189,
+              "consumed": 189,
+              "ok": true
+            },
+            {
+              "id": "tmb.monster.material.r29.essence",
+              "planned": 42,
+              "consumed": 42,
+              "ok": true
+            }
+          ],
+          "learningSteps": 0,
+          "learningStatus": "BLOCKED_ACTUAL_AUTHORIZATION_MASTERY_AND_PER_ACTOR_PROGRESSION",
+          "ownership": "NOT_PROVEN"
+        }
+      ],
+      "closingStock": {
+        "linh_moc": 3,
+        "thanh_thiet": 5,
+        "tinh_lang_bi": 0,
+        "yeu_dan": 0,
+        "linh_tuyen_chi_tam_manh": 0,
+        "linh_tuyen_chi_tam": 0,
+        "tam_mach_ban": 0,
+        "huyen_thiet": 0,
+        "tmb.monster.material.r04.bone": 0,
+        "tmb.monster.material.r04.essence": 4,
+        "tmb.monster.material.r07.bone": 0,
+        "tmb.monster.material.r07.essence": 0,
+        "tmb.monster.material.r10.bone": 3,
+        "tmb.monster.material.r10.essence": 0,
+        "tmb.monster.material.r13.bone": 0,
+        "tmb.monster.material.r13.essence": 19,
+        "tmb.monster.material.r16.essence": 20,
+        "tmb.monster.material.r16.bone": 0,
+        "tmb.monster.material.r19.bone": 0,
+        "tmb.monster.material.r19.essence": 25,
+        "than_mach_tinh": 0,
+        "tmb.monster.material.r22.bone": 0,
+        "tmb.monster.material.r22.essence": 39,
+        "tmb.monster.material.r25.bone": 0,
+        "tmb.monster.material.r25.essence": 37,
+        "tmb.monster.material.r28.bone": 0,
+        "tmb.monster.material.r28.essence": 27,
+        "tmb.monster.material.r29.bone": 0,
+        "tmb.monster.material.r29.essence": 21
+      }
+    }
+  ],
+  "strict": {
+    "rows": 30,
+    "executed": 0,
+    "clock": 0,
+    "sectLT": 0,
+    "founderLT": 0,
+    "grossLT": 0,
+    "sinksLT": 0,
+    "veins": 0,
+    "jobs": 0,
+    "kills": 0,
+    "batches": 0,
+    "market": 0,
+    "sourceLines": 0,
+    "blueprints": 0,
+    "items": 0,
+    "assigned": 0,
+    "conserve": true,
+    "stockErrors": [],
+    "errors": [],
+    "ownedProven": 0
+  }
+}
