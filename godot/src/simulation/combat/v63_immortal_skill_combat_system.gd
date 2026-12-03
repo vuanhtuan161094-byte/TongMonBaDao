@@ -220,7 +220,10 @@ static func try_boss_cast(battle: MapBattleV2, actor: Dictionary, target: Dictio
 		var cast_target: Dictionary = actor if str(skill.get("effect", "")) == "guard" else target
 		if (actor["position"] as Vector2).distance_to(cast_target["position"]) > float(skill.range):
 			continue
-		var deadline := battle.now + maxf(MapBattleV2.STEP_SECONDS, float(skill.cast_time))
+		var timing := MapBattleV2.world_skill_timing(skill,actor.get("stats",{})) if battle.world_mode else {}
+		var windup := float(timing["windup"]) if battle.world_mode else maxf(MapBattleV2.STEP_SECONDS,float(skill.cast_time))
+		var cooldown := float(timing["cooldown"]) if battle.world_mode else maxf(MapBattleV2.STEP_SECONDS,float(skill.cooldown))
+		var deadline := battle.now+windup
 		var cast := _cast_record(actor, cast_target, id, skill, deadline, boss_id)
 		if str(skill.shape) == "circle":
 			cast["center"] = cast_target["position"]
@@ -228,7 +231,7 @@ static func try_boss_cast(battle: MapBattleV2, actor: Dictionary, target: Dictio
 			cast["line_origin"] = actor["position"]
 			cast["line_direction"] = ((cast_target["position"] as Vector2) - (actor["position"] as Vector2)).normalized()
 		actor["v63_pending_cast"] = cast
-		ready[id] = battle.now + maxf(MapBattleV2.STEP_SECONDS, float(skill.cooldown))
+		ready[id] = battle.now+cooldown
 		actor["v63_skill_ready"] = ready
 		var counter := {"element":str(skill.get("counter_element", boss.get("counter_element", ""))),
 			"until":battle.now + clampf(float(boss.get("counter_window", 1.5)), 0.5, 4.0),
