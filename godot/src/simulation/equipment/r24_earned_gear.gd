@@ -145,11 +145,15 @@ static func _context_affix(line: Dictionary) -> bool:
     var channel := str(line.get("channel",""))
     var condition := str(line.get("condition",""))
     if channel == "direct_damage":
-        return condition in ["direct skill","target HP<=35%"]
+        return condition in ["direct skill","target HP<=35%","target has own debuff"]
     if channel == "basic_attack_damage":
-        return condition == "basic"
-    if channel == "crit_damage" or channel == "damage_reduction":
+        return condition in ["basic","basic vs elite"]
+    if channel == "crit_damage":
         return condition == "direct hit"
+    if channel == "damage_reduction":
+        return condition in ["direct hit","self HP<=35%","elite/boss direct hit"]
+    if channel == "dot_potency":
+        return condition == "owned DoT"
     if channel == "skill_effect":
         return condition in ["metal","wood","water","fire","earth","wind skill"]
     return false
@@ -157,13 +161,13 @@ static func _context_affix(line: Dictionary) -> bool:
 static func _support_affix(line: Dictionary) -> bool:
     var channel := str(line.get("channel",""))
     var condition := str(line.get("condition",""))
-    return (channel == "healing_received" and condition in ["always","actual healing","self HP<=35%"]) or (channel == "healing_done" and condition == "owned healing") or (channel == "shield_effect" and condition in ["owned guard shield","owned shield skill","owned shield"])
+    return (channel == "healing_received" and condition in ["always","actual healing","self HP<=35%","self HP<=20%"]) or (channel == "healing_done" and condition in ["owned healing","ally HP<=35%"]) or (channel == "shield_effect" and condition in ["owned guard shield","owned shield skill","owned shield","ally HP<=35%"])
 
 static func _forge_affix(line: Dictionary) -> bool:
     return str(line.get("pool","")) == "C" and str(line.get("condition","")) == "one eligible forging job" and str(line.get("channel","")) in ["profession_work_speed","profession_xp"]
 
 static func _affix_supported(line: Dictionary) -> bool:
-    return (str(line.get("pool","")) in ["A","B"] and (_global_affix(line) or _context_affix(line) or _support_affix(line))) or _forge_affix(line)
+    return (str(line.get("pool","")) in ["A","B","rare"] and (_global_affix(line) or _context_affix(line) or _support_affix(line))) or _forge_affix(line)
 
 static func _affix_grade(grade: int) -> Dictionary:
     var grades: Array = affix_catalogue().get("grades",[])
@@ -178,7 +182,7 @@ static func roll_global_affixes(slot: String, grade: int, identity: String) -> A
     var pool: Array = []
     for id in defs:
         var line: Dictionary = defs[id]
-        if str(line.get("slot","")) == slot and grade >= int(line.get("minimum_grade",99)) and _affix_supported(line) and int(line.get("weight",0)) > 0:
+        if str(line.get("slot","")) == slot and grade >= int(line.get("minimum_grade",99)) and _affix_supported(line) and str(line.get("pool","")) != "rare" and int(line.get("weight",0)) > 0:
             pool.append(str(id))
     pool.sort()
     var result: Array = []
@@ -207,6 +211,31 @@ static func roll_global_affixes(slot: String, grade: int, identity: String) -> A
             for candidate in pool.duplicate():
                 if str(defs[candidate]["pool"]) == "A":
                     pool.erase(candidate)
+    # Independent rare capacity; existing ordinary roll seed/order is retained.
+    var rare_pool: Array = []
+    for id in defs:
+        var line: Dictionary = defs[id]
+        if str(line.get("slot","")) == slot and str(line.get("pool","")) == "rare" and grade >= int(line.get("minimum_grade",99)) and _affix_supported(line) and int(line.get("weight",0)) > 0:
+            rare_pool.append(str(id))
+    rare_pool.sort()
+    rng.seed = (identity+":rare_affix").hash()
+    for _i in range(int(profile.get("rare",0))):
+        if rare_pool.is_empty():
+            break
+        var total := 0
+        for id in rare_pool:
+            total += int(defs[id]["weight"])
+        var roll := rng.randi_range(1,total)
+        var selected := 0
+        for i in range(rare_pool.size()):
+            roll -= int(defs[rare_pool[i]]["weight"])
+            if roll <= 0:
+                selected = i
+                break
+        var id := str(rare_pool.pop_at(selected))
+        var line: Dictionary = defs[id]
+        var value := rng.randf_range(float(line["min_magnitude"]),float(line["max_magnitude"]))*float(profile["affix_value_factor"])*float(line["sign"])
+        result.append({"id":id,"value":value})
     return result
 
 static func valid_affixes(item: Dictionary, row: Dictionary, grade: int) -> bool:
@@ -214,10 +243,12 @@ static func valid_affixes(item: Dictionary, row: Dictionary, grade: int) -> bool
     if not raw is Array:
         return false
     var profile := _affix_grade(grade)
-    if raw.size() > int(profile.get("normal",0)):
+    if raw.size() > int(profile.get("normal",0))+int(profile.get("rare",0)):
         return false
     var seen: Dictionary = {}
     var general_count := 0
+    var rare_count := 0
+    var normal_count := 0
     var defs: Dictionary = affix_catalogue().get("lines",{})
     for entry in raw:
         if not entry is Dictionary or not entry.has("value"):
@@ -232,6 +263,14 @@ static func valid_affixes(item: Dictionary, row: Dictionary, grade: int) -> bool
         var high := float(line["max_magnitude"])*factor
         if not is_finite(value) or value < minf(low,high)-0.000001 or value > maxf(low,high)+0.000001:
             return false
+        if str(line["pool"]) == "rare":
+            rare_count += 1
+            if rare_count > int(profile.get("rare",0)):
+                return false
+        else:
+            normal_count += 1
+            if normal_count > int(profile.get("normal",0)):
+                return false
         if str(line["pool"]) == "A":
             general_count += 1
             if general_count > 2:
@@ -374,10 +413,11 @@ static func support_factor(actor: Dictionary, target: Dictionary, channel: Strin
         match condition:
             "always","actual healing","owned eligible recovery except lifesteal": applies = true
             "self HP<=35%": applies = self_low
+            "self HP<=20%": applies = float(actor.get("hp",0.0)) <= 0.2*float(actor.get("max_hp",1.0))
             "owned healing","owned guard shield","owned shield skill","owned shield": applies = owned
             "owned shield targets ally": applies = owned and ally
             "owned group shield skill","owned group support skill": applies = owned and group_skill
-            "ally HP <=35%": applies = ally_low
+            "ally HP <=35%","ally HP<=35%": applies = owned and ally_low
         if applies and is_finite(float(effect.get("value",0.0))):
             bonus += float(effect["value"])
     return maxf(0.0,1.0+bonus)
@@ -392,6 +432,37 @@ static func forge_gear_factor(state: SimulationState, worker: DiscipleState, cha
             continue
         bonus += float(effect.get("value",0.0))
     return maxf(0.25,1.0+bonus)
+
+# Only active, source-owned status records can qualify; weaken is attack-down,
+# never silently treated as defense-down.
+static func has_owned_status(actor: Dictionary, target: Dictionary, now: float, dot_only: bool = false) -> bool:
+    var owner := str(actor.get("id",""))
+    if owner.is_empty():
+        return false
+    var statuses: Dictionary = target.get("status_effects",{})
+    for stack in statuses.get("v63_poison",[]):
+        if stack is Dictionary and str(stack.get("owner_id","")) == owner and now < float(stack.get("expires_at",-1.0)):
+            return true
+    var keys := ["burn"] if dot_only else ["burn","weaken","slow"]
+    for key in keys:
+        var row: Dictionary = statuses.get(key,{})
+        if str(row.get("caster","")) == owner and now < float(row.get("until",-1.0)):
+            return true
+    if not dot_only:
+        var mark: Dictionary = target.get("v63_marks",{}).get(owner,{})
+        if now < float(mark.get("until",-1.0)):
+            return true
+    return false
+
+static func owned_poison_factor(actor: Dictionary, channel: String) -> float:
+    var bonus := 0.0
+    for entry in actor.get("r24_context_effects",[]):
+        if not entry is Dictionary or str(entry.get("channel","")) != channel:
+            continue
+        var condition := str(entry.get("condition",""))
+        if (channel == "dot_potency" and condition in ["always","owned DoT"]) or (channel == "control_duration" and condition == "eligible own DoT duration; no extra payout without genuine ticks"):
+            bonus += float(entry.get("value",0.0))
+    return maxf(0.0,1.0+bonus)
 
 static func direct_modifiers(effects: Array, self_actor: Dictionary, other: Dictionary, kind: String, element: String, incoming: bool, critical: bool, now: float, premitigation: float = 0.0, matchup: float = 1.0) -> Dictionary:
     var out := {"ratio_bonus":0.0,"crit_chance":0.0,"crit_damage":0.0,"remaining":1.0}
@@ -416,7 +487,12 @@ static func direct_modifiers(effects: Array, self_actor: Dictionary, other: Dict
             "direct hit": applies = true
             "direct skill": applies = skill
             "eligible direct skill critical hit": applies = skill and critical
-            "self HP <= 35%": applies = self_low
+            "self HP <= 35%","self HP<=35%": applies = self_low
+            "basic vs elite": applies = basic and elite
+            "elite/boss direct hit": applies = incoming and elite
+            "target has own active DoT": applies = not incoming and has_owned_status(self_actor,other,now,true)
+            "target has own debuff": applies = not incoming and has_owned_status(self_actor,other,now)
+            "owned skill actual counter matchup": applies = skill and elemental and matchup > 1.0
             "target HP<=35%","target HP <=35%": applies = other_low
             "elite or boss": applies = elite
             "direct skill vs elite or boss": applies = skill and elite

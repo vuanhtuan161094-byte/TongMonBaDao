@@ -1902,6 +1902,9 @@ static func _apply_poison(battle: MapBattleV2, caster: Dictionary, target: Dicti
     add_count = mini(add_count,maxi(1,requested))
     var snapshot := effective_attack_stats(caster,caster.get("stats",{}))
     var poison_factor := effective_poison_factor(caster)*(1.0+V63LearningSystem.combat_bonus(caster,"poison_factor",skill_id))
+    if not boss_source and str(caster.get("side","")) == "disciple":
+        poison_factor *= R24EarnedGear.owned_poison_factor(caster,"dot_potency")
+        duration *= R24EarnedGear.owned_poison_factor(caster,"control_duration")
     var ordinals: Dictionary = target.get("v63_poison_ordinals", {})
     var previous_ordinal := int(ordinals.get(owner, 0))
     ordinals[owner] = previous_ordinal + add_count

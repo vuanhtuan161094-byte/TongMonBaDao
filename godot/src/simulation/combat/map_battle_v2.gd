@@ -1430,7 +1430,7 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
         matchup_factor = V63SpiritualRootEvaluator.elemental_matchup_factor(
             damage_element,str(target.get("primary_element","neutral")))
     var context_kind := "proc" if kind == "v63_skill" and source_skill_id.is_empty() else kind
-    var outgoing := R24EarnedGear.direct_modifiers(attacker.get("r24_context_effects",[]),attacker,target,context_kind,damage_element,false,false,now)
+    var outgoing := R24EarnedGear.direct_modifiers(attacker.get("r24_context_effects",[]),attacker,target,context_kind,damage_element,false,false,now,0.0,matchup_factor)
     a_stats = a_stats.duplicate(true)
     a_stats["crit_chance"] = float(a_stats.get("crit_chance",0.05))+float(outgoing["crit_chance"])
     var technique_direct := not resolved_skill_id.is_empty() and context_kind in ["basic","v63_skill","learned_skill"]
@@ -1450,8 +1450,9 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
     var crit := false
     if can_crit and kind != "basic_followup":
         crit = rng.chance(CombatStatsV2.effective_crit_chance(a_stats,t_stats))
-    outgoing = R24EarnedGear.direct_modifiers(attacker.get("r24_context_effects",[]),attacker,target,context_kind,damage_element,false,crit,now)
-    ratio *= maxf(0.0,1.0+float(outgoing["ratio_bonus"]))
+    outgoing = R24EarnedGear.direct_modifiers(attacker.get("r24_context_effects",[]),attacker,target,context_kind,damage_element,false,crit,now,0.0,matchup_factor)
+    var basic_imprint_armed := context_kind == "basic" and now < float(attacker.get("r24_chanvan_basic_until",-1.0))
+    ratio *= maxf(0.0,1.0+float(outgoing["ratio_bonus"])+(0.10 if basic_imprint_armed else 0.0))
     a_stats["crit_damage"] = maxf(1.0,float(a_stats.get("crit_damage",1.5))+float(outgoing["crit_damage"]))
     var premitigation := float(a_stats.get("attack",0.0))*ratio*(float(a_stats["crit_damage"]) if crit else 1.0)
     var incoming := R24EarnedGear.direct_modifiers(target.get("r24_context_effects",[]),target,attacker,context_kind,damage_element,true,crit,now,premitigation,matchup_factor)
@@ -1540,6 +1541,7 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
         V63DivineSkillCombatSystem.prevent_lethal(self, target)):
         target["hp"] = 1.0
     attacker["hp"] = float(settlement["attacker_hp_after"])
+    var recovery_triggered := false
     if actual_damage > 0.0 and technique_direct and float(attacker["hp"]) > 0.0 and float(attacker["hp"]) <= 0.3*float(attacker["max_hp"]):
         var recovery := R24EarnedGear.ready_chanvan(attacker,"design.chanvan.03",now)
         if not recovery.is_empty():
@@ -1553,6 +1555,15 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
                 attacker["hp"] = float(attacker["hp"])+amount
                 R24EarnedGear.commit_chanvan(attacker,recovery,now)
                 _event("r24_chanvan_heal",{"actor_id":str(attacker["id"]),"amount":amount})
+                recovery_triggered = true
+    if actual_damage > 0.0 and context_kind == "basic" and float(attacker["hp"]) > 0.0 and str(attacker.get("side","")) == "disciple" and str(target.get("side","")) == "monster":
+        if basic_imprint_armed:
+            attacker.erase("r24_chanvan_basic_until")
+        elif not recovery_triggered:
+            var link := R24EarnedGear.ready_chanvan(attacker,"design.chanvan.09",now)
+            if not link.is_empty():
+                attacker["r24_chanvan_basic_until"] = now+4.0
+                R24EarnedGear.commit_chanvan(attacker,link,now)
     V63HumanSkillCombatSystem.observe_boss_damage(self,target,target_hp_before,attacker,damage_element,kind)
     _sync_linked_hp(attacker)
     _sync_linked_hp(target)

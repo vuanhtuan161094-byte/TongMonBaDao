@@ -70,7 +70,23 @@ func _run() -> void:
         push_error("R24 technique guard predicate mismatch")
         quit(1)
         return
-    if R24EarnedGear.chanvan_catalogue().size() != 118:
+    var rare := R24EarnedGear.roll_global_affixes("belt",12,"test:rare")
+    var rare_count := 0
+    var affix_defs: Dictionary = R24EarnedGear.affix_catalogue().get("lines",{})
+    for entry in rare:
+        if str(affix_defs[entry["id"]].get("pool","")) == "rare":
+            rare_count += 1
+    if rare_count != 2 or not R24EarnedGear.valid_affixes({"r24_affixes":rare},{"slot":"belt"},12) or R24EarnedGear.valid_affixes({"r24_affixes":rare},{"slot":"belt"},6):
+        push_error("R24 rare affix capacity or grade validation mismatch")
+        quit(1)
+        return
+    var owner := {"id":"a"}
+    var victim := {"status_effects":{"v63_poison":[{"owner_id":"a","expires_at":3.0}]}}
+    if not R24EarnedGear.has_owned_status(owner,victim,2.0,true) or R24EarnedGear.has_owned_status(owner,victim,3.0,true) or R24EarnedGear.has_owned_status({"id":"b"},victim,2.0):
+        push_error("R24 owned debuff expiry/owner mismatch")
+        quit(1)
+        return
+    if R24EarnedGear.chanvan_catalogue().size() != 146:
         push_error("R24 supported Chan Van variant coverage mismatch")
         quit(1)
         return
