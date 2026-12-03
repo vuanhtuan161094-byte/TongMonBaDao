@@ -1,0 +1,654 @@
+{
+  "base": "e29fc6e558a4b35bb6e3e56fe849e7462c1794e4",
+  "counts": {
+    "SELECTIVE_REVIEW": 9,
+    "ANCESTOR_ONLY": 5
+  },
+  "rows": [
+    {
+      "head": "feature/an04-2d-cutout-rig-pilot-20261103",
+      "status": "diverged",
+      "ahead": 22,
+      "behind": 3482,
+      "decision": "SELECTIVE_REVIEW",
+      "files": [
+        [
+          ".agents/skills/tmb-sprite-animation/SKILL.md",
+          "added"
+        ],
+        [
+          "AGENTS.md",
+          "modified"
+        ],
+        [
+          "CURRENT_CHECKPOINT.md",
+          "modified"
+        ],
+        [
+          "MO_AN02_QA.cmd",
+          "added"
+        ],
+        [
+          "MO_ANIMATION_LAB.cmd",
+          "added"
+        ],
+        [
+          "NEXT_CHAT_HANDOFF.md",
+          "modified"
+        ],
+        [
+          "docs/animation/AN01_AN02_ASSET_MATRIX_20261103.md",
+          "added"
+        ],
+        [
+          "docs/animation/AN02_1_GODOT_QA_REPORT_20261103.md",
+          "added"
+        ],
+        [
+          "docs/animation/AN02_SHADOW_VISUAL_CONTRACT_20261103.md",
+          "added"
+        ],
+        [
+          "docs/animation/AN04_2D_CUTOUT_CODEX_EXECUTION_CONTRACT_20261103.md",
+          "added"
+        ],
+        [
+          "docs/animation/AN04_ZOOM_AWARE_ART_AND_MOTION_ACCEPTANCE_20261104.md",
+          "added"
+        ],
+        [
+          "godot/scenes/labs/an02_animation_lab.tscn",
+          "added"
+        ],
+        [
+          "godot/src/presentation/labs/an02_animation_lab.gd",
+          "added"
+        ],
+        [
+          "godot/src/presentation/labs/an02_shadow_mask.gdshader",
+          "added"
+        ],
+        [
+          "godot/tests/presentation/an02_animation_gui_capture.gd",
+          "added"
+        ],
+        [
+          "godot/tests/presentation/an02_animation_lab_contract_test.gd",
+          "added"
+        ],
+        [
+          "tools/windows/run/Run-AN02-AnimationLab.cmd",
+          "added"
+        ],
+        [
+          "tools/windows/run/Verify-AN02-AnimationLab.cmd",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "feature/codex-b-uiux-b1-20261102",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 3482,
+      "decision": "SELECTIVE_REVIEW",
+      "files": [
+        [
+          "docs/uiux/B1_TRIFACILITY_UI_QA_20261102.md",
+          "added"
+        ],
+        [
+          "docs/uiux/images/b1_dai_dien.png",
+          "added"
+        ],
+        [
+          "docs/uiux/images/b1_dan_tien_dai.png",
+          "added"
+        ],
+        [
+          "docs/uiux/images/b1_de_tu_xa.png",
+          "added"
+        ],
+        [
+          "godot/scenes/uiux/tri_facility_gallery_b1.tscn",
+          "added"
+        ],
+        [
+          "godot/src/presentation/uiux/dai_dien_screen_b1_v1.gd",
+          "added"
+        ],
+        [
+          "godot/src/presentation/uiux/dai_dien_screen_b1_v1.gd.uid",
+          "added"
+        ],
+        [
+          "godot/src/presentation/uiux/dan_tien_screen_b1_v1.gd",
+          "added"
+        ],
+        [
+          "godot/src/presentation/uiux/dan_tien_screen_b1_v1.gd.uid",
+          "added"
+        ],
+        [
+          "godot/src/presentation/uiux/de_tu_xa_screen_b1_v1.gd",
+          "added"
+        ],
+        [
+          "godot/src/presentation/uiux/de_tu_xa_screen_b1_v1.gd.uid",
+          "added"
+        ],
+        [
+          "godot/src/presentation/uiux/sect_d7_radar_v1.gd",
+          "added"
+        ],
+        [
+          "godot/src/presentation/uiux/sect_d7_radar_v1.gd.uid",
+          "added"
+        ],
+        [
+          "godot/src/presentation/uiux/sect_facility_illustration_v1.gd",
+          "added"
+        ],
+        [
+          "godot/src/presentation/uiux/sect_facility_illustration_v1.gd.uid",
+          "added"
+        ],
+        [
+          "godot/src/presentation/uiux/sect_ui_icon_v1.gd",
+          "added"
+        ],
+        [
+          "godot/src/presentation/uiux/sect_ui_icon_v1.gd.uid",
+          "added"
+        ],
+        [
+          "godot/src/presentation/uiux/sect_ui_theme_v1.gd",
+          "added"
+        ],
+        [
+          "godot/src/presentation/uiux/sect_ui_theme_v1.gd.uid",
+          "added"
+        ],
+        [
+          "godot/src/presentation/uiux/tri_facility_gallery_b1.gd",
+          "added"
+        ],
+        [
+          "godot/src/presentation/uiux/tri_facility_gallery_b1.gd.uid",
+          "added"
+        ],
+        [
+          "godot/tests/presentation/b1_trifacility_capture_screenshots.gd",
+          "added"
+        ],
+        [
+          "godot/tests/presentation/b1_trifacility_capture_screenshots.gd.uid",
+          "added"
+        ],
+        [
+          "godot/tests/presentation/b1_trifacility_layout_test.gd",
+          "added"
+        ],
+        [
+          "godot/tests/presentation/b1_trifacility_layout_test.gd.uid",
+          "added"
+        ],
+        [
+          "godot/tests/presentation/b1_trifacility_ui_contract_test.gd",
+          "added"
+        ],
+        [
+          "godot/tests/presentation/b1_trifacility_ui_contract_test.gd.uid",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "feature/combat-v3-s1-runtime-effects-20261024",
+      "status": "diverged",
+      "ahead": 5,
+      "behind": 3708,
+      "decision": "SELECTIVE_REVIEW",
+      "files": [
+        [
+          "docs/handoffs/TMB_COMBAT_V3_S1_IMPLEMENTATION_CHECKPOINT_2026-10-24.md",
+          "added"
+        ],
+        [
+          "godot/src/simulation/combat/disciple_combat_loadout_v2.gd",
+          "modified"
+        ],
+        [
+          "godot/src/simulation/combat/map_battle_snapshot_v2.gd",
+          "modified"
+        ],
+        [
+          "godot/src/simulation/combat/map_battle_v2.gd",
+          "modified"
+        ],
+        [
+          "godot/tests/simulation/combat_v3_s1_effects_test.gd",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "feature/dai-dien-v2-live-p0-20261101",
+      "status": "diverged",
+      "ahead": 125,
+      "behind": 3483,
+      "decision": "SELECTIVE_REVIEW",
+      "files": [
+        [
+          "docs/qa/DAI_DIEN_V2_LIVE_P0_CODE_HANDOFF_20261101.md",
+          "added"
+        ],
+        [
+          "godot/src/presentation/dai_dien_screen_v1.gd",
+          "added"
+        ],
+        [
+          "godot/src/presentation/p3/sect_isometric_world_v1.gd",
+          "modified"
+        ],
+        [
+          "godot/src/presentation/p3_2_landscape_sect.gd",
+          "modified"
+        ],
+        [
+          "godot/src/simulation/building/building_system.gd",
+          "modified"
+        ],
+        [
+          "godot/src/simulation/combat/disciple_combat_loadout_v2.gd",
+          "modified"
+        ],
+        [
+          "godot/src/simulation/combat/hunting_pve_run_v2.gd",
+          "modified"
+        ],
+        [
+          "godot/src/simulation/core/live_game_runtime_v2.gd",
+          "modified"
+        ],
+        [
+          "godot/src/simulation/cultivation/disciple_tuvi_flow_v2.gd",
+          "modified"
+        ],
+        [
+          "godot/src/simulation/governance/sect_hall_system_v1.gd",
+          "added"
+        ],
+        [
+          "godot/src/simulation/governance/sect_residence_site_v1.gd",
+          "added"
+        ],
+        [
+          "godot/src/simulation/governance/sect_residence_system_v1.gd",
+          "added"
+        ],
+        [
+          "godot/src/simulation/needs/needs_system.gd",
+          "modified"
+        ],
+        [
+          "godot/src/simulation/recruitment/recruitment_system.gd",
+          "modified"
+        ],
+        [
+          "godot/src/simulation/save/save_service.gd",
+          "modified"
+        ],
+        [
+          "godot/src/simulation/state/sect_state.gd",
+          "modified"
+        ],
+        [
+          "godot/src/simulation/state/simulation_state.gd",
+          "modified"
+        ],
+        [
+          "godot/tests/dai_dien_dd06_integrity_test.gd",
+          "added"
+        ],
+        [
+          "godot/tests/dai_dien_dd07_save_recovery_test.gd",
+          "added"
+        ],
+        [
+          "godot/tests/dai_dien_dd092_door_plot_test.gd",
+          "added"
+        ],
+        [
+          "godot/tests/dai_dien_housing_full_loop_test.gd",
+          "added"
+        ],
+        [
+          "godot/tests/dai_dien_v1_smoke.gd",
+          "added"
+        ],
+        [
+          "godot/tests/presentation/p3_4c_building_system_actions_test.gd",
+          "modified"
+        ],
+        [
+          "godot/tests/presentation/sect_door_only_navigation_test.gd",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "feature/dan-tien-c2-ui-p0-20261101",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 3538,
+      "decision": "ANCESTOR_ONLY",
+      "files": []
+    },
+    {
+      "head": "feature/dev-character-studio-mvp",
+      "status": "diverged",
+      "ahead": 1,
+      "behind": 3740,
+      "decision": "SELECTIVE_REVIEW",
+      "files": [
+        [
+          "godot/addons/tmb_character_studio/AUDIT_REPORT_vi.md",
+          "added"
+        ],
+        [
+          "godot/addons/tmb_character_studio/README_vi.md",
+          "added"
+        ],
+        [
+          "godot/addons/tmb_character_studio/core/preset_schema.gd",
+          "added"
+        ],
+        [
+          "godot/addons/tmb_character_studio/core/sandbox_preview.gd",
+          "added"
+        ],
+        [
+          "godot/addons/tmb_character_studio/core/source_a_catalog.gd",
+          "added"
+        ],
+        [
+          "godot/addons/tmb_character_studio/plugin.cfg",
+          "added"
+        ],
+        [
+          "godot/addons/tmb_character_studio/plugin.gd",
+          "added"
+        ],
+        [
+          "godot/addons/tmb_character_studio/presets/mau_phap_tu.json",
+          "added"
+        ],
+        [
+          "godot/addons/tmb_character_studio/tests/run_tests.gd",
+          "added"
+        ],
+        [
+          "godot/addons/tmb_character_studio/ui/character_studio_dock.gd",
+          "added"
+        ],
+        [
+          "godot/addons/tmb_character_studio/ui/preview_stage.gd",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "feature/endgame-visual-lod-pve-world-foundation-20261025",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 3616,
+      "decision": "ANCESTOR_ONLY",
+      "files": []
+    },
+    {
+      "head": "feature/issue70-shadow-3d-animation-lab-20261103",
+      "status": "diverged",
+      "ahead": 31,
+      "behind": 3482,
+      "decision": "SELECTIVE_REVIEW",
+      "files": [
+        [
+          ".agents/skills/tmb-sprite-animation/SKILL.md",
+          "added"
+        ],
+        [
+          "AGENTS.md",
+          "modified"
+        ],
+        [
+          "CURRENT_CHECKPOINT.md",
+          "modified"
+        ],
+        [
+          "MO_AN02_QA.cmd",
+          "added"
+        ],
+        [
+          "MO_ANIMATION_LAB.cmd",
+          "added"
+        ],
+        [
+          "NEXT_CHAT_HANDOFF.md",
+          "modified"
+        ],
+        [
+          "docs/ISSUE70_SHADOW_KIEM_TU_PIPELINE_vi.md",
+          "added"
+        ],
+        [
+          "docs/animation/AN01_AN02_ASSET_MATRIX_20261103.md",
+          "added"
+        ],
+        [
+          "docs/animation/AN02_1_GODOT_QA_REPORT_20261103.md",
+          "added"
+        ],
+        [
+          "docs/animation/AN02_SHADOW_VISUAL_CONTRACT_20261103.md",
+          "added"
+        ],
+        [
+          "godot/data/shadow_pipeline/character_bake_manifest.schema.json",
+          "added"
+        ],
+        [
+          "godot/scenes/labs/an02_animation_lab.tscn",
+          "added"
+        ],
+        [
+          "godot/scenes/labs/shadow_3d_animation_lab.tscn",
+          "added"
+        ],
+        [
+          "godot/src/presentation/labs/an02_animation_lab.gd",
+          "added"
+        ],
+        [
+          "godot/src/presentation/labs/an02_shadow_mask.gdshader",
+          "added"
+        ],
+        [
+          "godot/src/presentation/labs/shadow_3d_animation_lab.gd",
+          "added"
+        ],
+        [
+          "godot/src/presentation/labs/shadow_3d_animation_lab.gd.uid",
+          "added"
+        ],
+        [
+          "godot/src/presentation/labs/shadow_glb_asset_audit.gd",
+          "added"
+        ],
+        [
+          "godot/src/presentation/labs/shadow_glb_asset_audit.gd.uid",
+          "added"
+        ],
+        [
+          "godot/src/presentation/labs/shadow_preview_3d.gdshader",
+          "added"
+        ],
+        [
+          "godot/src/presentation/labs/shadow_preview_3d.gdshader.uid",
+          "added"
+        ],
+        [
+          "godot/tests/presentation/an02_animation_gui_capture.gd",
+          "added"
+        ],
+        [
+          "godot/tests/presentation/an02_animation_lab_contract_test.gd",
+          "added"
+        ],
+        [
+          "godot/tests/presentation/shadow_3d_animation_gui_capture.gd",
+          "added"
+        ],
+        [
+          "godot/tests/presentation/shadow_3d_animation_gui_capture.gd.uid",
+          "added"
+        ],
+        [
+          "tools/windows/run/Run-AN02-AnimationLab.cmd",
+          "added"
+        ],
+        [
+          "tools/windows/run/Verify-AN02-AnimationLab.cmd",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "feature/map-d1b-functional-hub-playable-20261025",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 3684,
+      "decision": "ANCESTOR_ONLY",
+      "files": []
+    },
+    {
+      "head": "feature/map-d2-direct-chatgpt-visual-upgrade-20261025",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 3664,
+      "decision": "ANCESTOR_ONLY",
+      "files": []
+    },
+    {
+      "head": "feature/pve01a-dv203-test-first-20261103",
+      "status": "diverged",
+      "ahead": 13,
+      "behind": 3391,
+      "decision": "SELECTIVE_REVIEW",
+      "files": [
+        [
+          "docs/qa/PVE01A_TEST_FIRST_20261103.md",
+          "added"
+        ],
+        [
+          "godot/tests/presentation/dv2_03_p3_body_training_building_ui_test.gd",
+          "modified"
+        ],
+        [
+          "godot/tests/simulation/dv2_03_realm_body_progress_test.gd",
+          "modified"
+        ],
+        [
+          "godot/tests/simulation/pve_01a_6v10_v63_gate_contract_test.gd",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "feature/pve01b-v63-multicamp-gate-20261103",
+      "status": "diverged",
+      "ahead": 29,
+      "behind": 3391,
+      "decision": "SELECTIVE_REVIEW",
+      "files": [
+        [
+          "docs/qa/PVE01A_TEST_FIRST_20261103.md",
+          "added"
+        ],
+        [
+          "docs/qa/PVE01B_G0_INTEGRATION_HANDOFF_20261103.md",
+          "added"
+        ],
+        [
+          "docs/qa/PVE01B_V63_MULTICAMP_GATE_20261103.md",
+          "added"
+        ],
+        [
+          "godot/src/simulation/combat/hunting_pve_run_v2.gd",
+          "modified"
+        ],
+        [
+          "godot/src/simulation/core/simulation_runtime_clock_v2.gd",
+          "modified"
+        ],
+        [
+          "godot/tests/presentation/dv2_03_p3_body_training_building_ui_test.gd",
+          "modified"
+        ],
+        [
+          "godot/tests/simulation/dv2_03_realm_body_progress_test.gd",
+          "modified"
+        ],
+        [
+          "godot/tests/simulation/pve_01a_6v10_v63_gate_contract_test.gd",
+          "added"
+        ]
+      ]
+    },
+    {
+      "head": "feature/pve-jx-continuous-world-20261026",
+      "status": "behind",
+      "ahead": 0,
+      "behind": 3601,
+      "decision": "ANCESTOR_ONLY",
+      "files": []
+    },
+    {
+      "head": "feature/pve-map-presentation-upgrade-20261025",
+      "status": "diverged",
+      "ahead": 9,
+      "behind": 3685,
+      "decision": "SELECTIVE_REVIEW",
+      "files": [
+        [
+          "docs/handoffs/2026-10-25/TMB_PVE_MAP_PRESENTATION_AND_20_CAMP_PREVIEW_CHECKPOINT_2026-10-25.md",
+          "added"
+        ],
+        [
+          "godot/scenes/p3/pve_world_topology_preview_v1.tscn",
+          "added"
+        ],
+        [
+          "godot/src/presentation/p3/b3_care_combat_v5_presenter.gd",
+          "modified"
+        ],
+        [
+          "godot/src/presentation/p3/b3_care_hunt_landscape_v2.gd",
+          "added"
+        ],
+        [
+          "godot/src/presentation/p3/pve_world_topology_preview_v1.gd",
+          "added"
+        ],
+        [
+          "godot/tests/presentation/b3_pve_hunt_landscape_contract_test.gd",
+          "added"
+        ],
+        [
+          "godot/tests/presentation/pve_world_topology_preview_contract_test.gd",
+          "added"
+        ]
+      ]
+    }
+  ]
+}
