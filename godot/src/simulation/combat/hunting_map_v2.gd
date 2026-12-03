@@ -77,11 +77,11 @@ static func overview(region_id: String) -> Dictionary:
     return {"ok":true,"region_id":region_id,"name":str(data["name"]),"levels":levels,
         "normal_resources":data["resources"].duplicate(true),"rare_resource":data["rare"]}
 
-static func spawn(region_id: String, level: int, encounter_id: String, seed: int) -> Dictionary:
+static func spawn(region_id: String, level: int, encounter_id: String, seed: int, local_leaders: bool = false) -> Dictionary:
     if not valid_choice(region_id,level) or encounter_id.is_empty():
         return {"ok":false,"reason":"unknown_region_level_or_encounter"}
     if R24_REGIONS.has(region_id):
-        return _spawn_r24(region_id,level,encounter_id,seed)
+        return _spawn_r24(region_id,level,encounter_id,seed,local_leaders)
     var content: Dictionary = REGION_CONTENT[region_id]
     var spec: Dictionary = LEVELS[level]
     var rng := GameRng.new(seed)
@@ -124,7 +124,33 @@ static func spawn(region_id: String, level: int, encounter_id: String, seed: int
         "rare_chance":float(spec["rare"]),
         "has_boss":include_boss,"elite_count":elite_count}
 
-static func _spawn_r24(region_id: String, level: int, encounter_id: String, seed: int) -> Dictionary:
+# R3.13 instanced leader adapter: authored difficulty stats, no EXP formula changes.
+static var _local_leaders: Dictionary = {}
+
+static func local_leader(region_id: String) -> Dictionary:
+    if _local_leaders.is_empty():
+        var parsed = JSON.parse_string(FileAccess.get_file_as_string("res://data/combat/r24_local_leaders.json"))
+        if parsed is Dictionary:
+            _local_leaders = parsed
+    return _local_leaders.get(region_id,{})
+
+static func _create_local_leader(row: Dictionary, level: int, encounter_id: String) -> Dictionary:
+    var core := CombatStatsV2.derive(1,1,1,1,0.0)
+    if not bool(core.get("ok",false)):
+        return core
+    var stats: Dictionary = core["stats"].duplicate(true)
+    stats.merge(row["stats"],true)
+    var difficulty: Dictionary = row["difficulties"][level-1]
+    for channel in ["max_hp","attack","defense"]:
+        stats[channel] = float(difficulty[channel])
+    return {"ok":true,"encounter_id":encounter_id,"species_id":str(row["species_id"]),
+        "name":str(row["name"]),"race_id":str(row["race_id"]),"tier":"boss",
+        "element":str(row["element"]),"realm_index":int(row["realm"]),
+        "floor_index":int(row["floor"]),"behavior_ready":false,"loot_ready":false,
+        "hp":float(stats["max_hp"]),"stats":stats,
+        "resistances":row["resistances"].duplicate(true),"v2_hit_ids":{}}
+
+static func _spawn_r24(region_id: String, level: int, encounter_id: String, seed: int, local_leaders: bool = false) -> Dictionary:
     var row: Dictionary = R24_REGIONS[region_id]
     var rng := GameRng.new(seed)
     var monsters: Array = []
@@ -140,9 +166,24 @@ static func _spawn_r24(region_id: String, level: int, encounter_id: String, seed
         actor["region_id"] = region_id
         actor["difficulty_level"] = level
         monsters.append(actor)
-    return {"ok":true,"encounter_id":encounter_id,"region_id":region_id,"level":level,
+    var leader: Dictionary = local_leader(region_id) if local_leaders else {}
+    var leader_rng := GameRng.new(seed+9137)
+    var include_leader := not leader.is_empty() and leader_rng.chance(float(LEVELS[level]["boss_chance"]))
+    var result := {"ok":true,"encounter_id":encounter_id,"region_id":region_id,"level":level,
         "monsters":monsters,"reward_seed":seed,"resource_factor":1.0,"rare_chance":0.0,
-        "has_boss":false,"elite_count":0}
+        "has_boss":include_leader,"elite_count":0}
+    if local_leaders:
+        result["r24_local_leader_version"] = 1
+    if include_leader:
+        var original: Dictionary = monsters[0]
+        var boss := _create_local_leader(leader,level,str(original["encounter_id"]))
+        if not bool(boss.get("ok",false)):
+            return boss
+        for field in ["id","position","region_id","difficulty_level"]:
+            boss[field] = original[field]
+        monsters[0] = boss
+        result["r24_local_leader_id"] = str(leader["id"])
+    return result
 
 static func _r24_preview_drops(spawn_data: Dictionary) -> Dictionary:
     var row: Dictionary = R24_REGIONS.get(str(spawn_data.get("region_id","")),{})
@@ -256,7 +297,7 @@ static func claim_reward(state: SimulationState, spawn_data: Dictionary, battle:
     if R24_REGIONS.has(region):
         # Rebuild the exact spawned roster from the saved seed. Confirm every
         # authored actor really reached HP0, including ID and species.
-        var canonical := spawn(region,int(spawn_data.get("level",0)),encounter_id,int(spawn_data.get("reward_seed",0)))
+        var canonical := spawn(region,int(spawn_data.get("level",0)),encounter_id,int(spawn_data.get("reward_seed",0)),int(spawn_data.get("r24_local_leader_version",0)) == 1)
         if not bool(canonical.get("ok",false)):
             return canonical
         var expected: Array = canonical["monsters"]
@@ -264,6 +305,8 @@ static func claim_reward(state: SimulationState, spawn_data: Dictionary, battle:
             var actual: Dictionary = battle.actors.get(str(mob["id"]),{})
             if str(actual.get("side","")) != "monster" or str(actual.get("species_id","")) != str(mob["species_id"]) or float(actual.get("hp",1.0)) > 0.0:
                 return {"ok":false,"reason":"r24_victory_roster_mismatch"}
+            if int(canonical.get("r24_local_leader_version",0)) == 1 and (str(actual.get("tier","")) != str(mob["tier"]) or not is_equal_approx(float(actual.get("max_hp",0.0)),float(mob["stats"]["max_hp"]))):
+                return {"ok":false,"reason":"r24_leader_roster_mismatch"}
         spawn_data = canonical
     var items := preview_reward(spawn_data)
     var guaranteed := preview_body_guarantee(state,spawn_data)

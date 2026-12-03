@@ -61,6 +61,30 @@ func _run() -> void:
         push_error("R24 chase grade or route mismatch")
         quit(1)
         return
+    var local_count := 0
+    for tier in R24EarnedGear.rare_routes():
+        var route: Dictionary = R24EarnedGear.rare_routes()[tier]
+        if not route.has("local_leader"):
+            continue
+        var region := "hunt_r%02d" % int(tier)
+        var leader := HuntingMapV2.local_leader(region)
+        var old := HuntingMapV2.spawn(region,5,"r24-legacy",817)
+        var spawned := HuntingMapV2.spawn(region,5,"r24-leader",817,true)
+        var replay := HuntingMapV2.spawn(region,5,"r24-leader",817,true)
+        if not bool(old.get("ok",false)) or bool(old.get("has_boss",false)) or not bool(spawned.get("ok",false)) or spawned != replay:
+            push_error("R24 local leader spawn or replay mismatch")
+            quit(1)
+            return
+        var boss: Dictionary = spawned["monsters"][0]
+        if str(spawned.get("r24_local_leader_id","")) != str(route["local_leader"]) or str(boss["tier"]) != "boss" or str(boss["species_id"]) != str(leader["species_id"]) or not is_equal_approx(float(boss["hp"]),float(leader["difficulties"][4]["max_hp"])) or spawned["monsters"].size() != old["monsters"].size() or not is_equal_approx(float(leader["blueprint_probability"]),0.06):
+            push_error("R24 authored leader identity, stats or pool mismatch")
+            quit(1)
+            return
+        local_count += 1
+    if local_count != 25:
+        push_error("R24 local leader route coverage mismatch")
+        quit(1)
+        return
     if V63LearningSystem.r24_legacy_effects().size() != 84:
         push_error("R24 legacy technique effect coverage mismatch")
         quit(1)

@@ -796,17 +796,44 @@ static func chase_grade(roll: float) -> int:
 static func record_boss_blueprint(state: SimulationState, spawn_data: Dictionary, battle: MapBattleV2) -> String:
     if not enabled(state) or battle == null or battle.active or battle.outcome != "win" or battle.world_mode:
         return ""
-    if not state.sect.v2_pve_reward_claims.has(battle.encounter_id) or str(spawn_data.get("encounter_id","")) != battle.encounter_id or int(spawn_data.get("v63_boss_scale_version",0)) != 1:
+    if not state.sect.v2_pve_reward_claims.has(battle.encounter_id) or str(spawn_data.get("encounter_id","")) != battle.encounter_id:
         return ""
     var boss_id := str(spawn_data.get("v63_boss_id",""))
-    if boss_id.is_empty() or V63HumanSkillCombatSystem.boss_definition(boss_id).is_empty():
-        return ""
+    var local_id := str(spawn_data.get("r24_local_leader_id",""))
+    var matching_realm := 0
+    var probability := 0.0
     var defeated := false
-    for actor in battle.actors.values():
-        if str(actor.get("side","")) == "monster" and str(actor.get("v63_boss_id","")) == boss_id and float(actor.get("hp",1.0)) <= 0.0:
-            defeated = true
-            break
-    if not defeated:
+    if not local_id.is_empty():
+        var region := str(spawn_data.get("region_id",""))
+        var leader := HuntingMapV2.local_leader(region)
+        if int(spawn_data.get("r24_local_leader_version",0)) != 1 or str(leader.get("id","")) != local_id or not boss_id.is_empty():
+            return ""
+        var canonical := HuntingMapV2.spawn(region,int(spawn_data.get("level",0)),battle.encounter_id,int(spawn_data.get("reward_seed",0)),true)
+        if not bool(canonical.get("ok",false)) or str(canonical.get("r24_local_leader_id","")) != local_id:
+            return ""
+        var expected: Dictionary = canonical["monsters"][0]
+        var actual: Dictionary = battle.actors.get(str(expected["id"]),{})
+        defeated = str(actual.get("side","")) == "monster" and str(actual.get("tier","")) == "boss" and str(actual.get("species_id","")) == str(expected["species_id"]) and is_equal_approx(float(actual.get("max_hp",0.0)),float(expected["stats"]["max_hp"])) and float(actual.get("hp",1.0)) <= 0.0
+        matching_realm = int(leader["realm"])
+        var route: Dictionary = rare_routes().get(str(matching_realm),{})
+        if str(route.get("local_leader","")) != local_id:
+            return ""
+        probability = float(leader["blueprint_probability"])
+        boss_id = local_id
+    else:
+        if int(spawn_data.get("v63_boss_scale_version",0)) != 1 or boss_id.is_empty() or V63HumanSkillCombatSystem.boss_definition(boss_id).is_empty():
+            return ""
+        for actor in battle.actors.values():
+            if str(actor.get("side","")) == "monster" and str(actor.get("v63_boss_id","")) == boss_id and float(actor.get("hp",1.0)) <= 0.0:
+                defeated = true
+                break
+        for tier in rare_routes():
+            var named_route: Dictionary = rare_routes()[tier]
+            if named_route.get("bosses",[]).has(boss_id):
+                matching_realm = int(tier)
+                probability = float(named_route.get("probability",0.0))
+                break
+    if not defeated or matching_realm <= 0:
         return ""
     var site := BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_R24_FORGE)
     if site == null or site.status != BuildingSystem.STATUS_ACTIVE:
@@ -814,16 +841,6 @@ static func record_boss_blueprint(state: SimulationState, spawn_data: Dictionary
     var snapshot := site.production_state.duplicate(true)
     var claims: Dictionary = snapshot.get("rare_boss_claims",{})
     if claims.has(battle.encounter_id):
-        return ""
-    var matching_realm := 0
-    var probability := 0.0
-    for tier in rare_routes():
-        var route: Dictionary = rare_routes()[tier]
-        if route.get("bosses",[]).has(boss_id):
-            matching_realm = int(tier)
-            probability = float(route.get("probability",0.0))
-            break
-    if matching_realm <= 0:
         return ""
     var books: Dictionary = snapshot.get("rare_blueprints",{})
     var options: Array = []

@@ -109,7 +109,7 @@ func begin(
         actor["disciple"] = null
         actors.append(actor)
     actors.sort_custom(func(a,b): return str(a["id"]) < str(b["id"]))
-    var spawned := HuntingMapV2.spawn(region,level,encounter_id,seed)
+    var spawned := HuntingMapV2.spawn(region,level,encounter_id,seed,v63_boss_id.is_empty() and R24EarnedGear.enabled(state))
     if not bool(spawned.get("ok",false)):
         return spawned
     if not v63_boss_id.is_empty():
@@ -1079,6 +1079,8 @@ func save_state() -> Dictionary:
         "reward_seed":int(spawn_data.get("reward_seed",0)),
         "battle":checkpoint
     }
+    if int(spawn_data.get("r24_local_leader_version",0)) == 1:
+        saved["r24_local_leader_version"] = 1
     var saved_boss_id := str(spawn_data.get("v63_boss_id",""))
     if not saved_boss_id.is_empty():
         saved["v63_boss_id"] = saved_boss_id
@@ -1138,7 +1140,7 @@ static func restore_state(state: SimulationState, saved: Dictionary, preview_ove
     var resumed: MapBattleV2 = decoded["battle"]
     if resumed.encounter_id != id:
         return {"ok":false,"reason":"battle_identity_mismatch"}
-    var spawned := HuntingMapV2.spawn(region,level,id,int(saved.get("reward_seed",0)))
+    var spawned := HuntingMapV2.spawn(region,level,id,int(saved.get("reward_seed",0)),int(saved.get("r24_local_leader_version",0)) == 1)
     if not bool(spawned.get("ok",false)):
         return spawned
     var saved_boss_id := str(saved.get("v63_boss_id",""))
