@@ -193,3 +193,58 @@ Next D14 OPPORTUNITIES & WORLD EVENTS. Reuse Cơ Duyên luck contract, Trait V2,
 - Boss life and events: use M08 independent identity, real schedule/phase/HP/cooldown, authored recovery and bounded support. Existing nine V63 Boss definitions and 7-species origins are not nine independent spawnable persistent bosses. Each must resolve unique authored identity, territory, availability, movement, tactical counterplay, real reward budget and delivery; one settlement per life. Do not infer complete world implementation from standalone cast code or lore. Preserve current 30 hunters/6 per party caps, 1.5 action pace and D14 meaningful event checks. D14 NPC/faction/season effects need real consumer; no synthetic global multiplier.
 - D16.5 source and reward ownership reconciliation recorded; missing Tinh Nguyen IDs and allocations, 4 species tables, 60-family ecology and named Boss world schedules, event catalogue and higher source routes remain OPEN. No gameplay or Save change.
 
+
+## D16.5 — Concrete ecology, material and named-Boss candidate routing
+
+2026-12-03. Design candidate only. References existing species IDs in monster_species_catalogue_200_v1.json, existing 119 recipe candidate file d16_content_bom, and V6.3 bosses. No runtime data changes. The 60-family target is a proposed anchor roster, not final biological families or art acceptance. Selection conserves seven legacy species; then covers each r3–29 ordinary material pair by a greedy set-cover over actual candidate drop rows; r2 adds two existing normal candidates; additional anchors preferentially broaden behavior and elite ecology. Distinct families versus variants still need taxonomic approval. A named Boss encounter is a separate identity from its origin species and is not another automatic spawn. 
+
+| Realm | Candidate anchors (existing IDs) | Ordinary production route |
+|---:|---|---|
+| 1 | truc_thu, thanh_lang, hac_lang, nham_giap_thu, u_hon, huyet_lang_dau_dan, hac_lang_vuong | Existing r1 routes; r2 ordinary candidate source requires authored reward |
+| 2 | thiet_boi_hung, bich_thuy_xa | Existing r1 routes; r2 ordinary candidate source requires authored reward |
+| 3 | xich_diem_bao | tmb.monster.material.r03.essence / tmb.monster.material.r03.bone via xich_diem_bao |
+| 4 | han_suong_ho, bich_nhan_toan_nghe | tmb.monster.material.r04.essence / tmb.monster.material.r04.bone via bich_nhan_toan_nghe |
+| 5 | ho_yeu_mi_su, dang_hon_quy, bach_ho_tran_vuc | tmb.monster.material.r05.essence / tmb.monster.material.r05.bone via bach_ho_tran_vuc |
+| 6 | cot_giap_ma_tuong, phu_van_thach_linh | tmb.monster.material.r06.essence / tmb.monster.material.r06.bone via cot_giap_ma_tuong |
+| 7 | anh_duc_ma_sat, vo_dau_quy_tuong | tmb.monster.material.r07.essence / tmb.monster.material.r07.bone via anh_duc_ma_sat, vo_dau_quy_tuong |
+| 8 | han_duc_yeu_nga, hac_lan_ngu_yeu | tmb.monster.material.r08.essence / tmb.monster.material.r08.bone via hac_lan_ngu_yeu |
+| 9 | kim_vu_ung | tmb.monster.material.r09.essence / tmb.monster.material.r09.bone via kim_vu_ung |
+| 10 | hac_lien_ma_nu, da_du_quy, bach_cot_cuu_anh | tmb.monster.material.r10.essence / tmb.monster.material.r10.bone via bach_cot_cuu_anh |
+| 11 | u_minh_mieu, huyen_vu_tran_hai | linh_thu_cot_ngoc / tmb.monster.material.r11.bone via u_minh_mieu |
+| 12 | liet_hoa_su, bang_phach_loc | tmb.monster.material.r12.essence / tmb.monster.material.r12.bone via liet_hoa_su |
+| 13 | hac_vu_yeu_tuong | tmb.monster.material.r13.essence / tmb.monster.material.r13.bone via hac_vu_yeu_tuong |
+| 14 | bach_cot_yeu_nhan | tmb.monster.material.r14.essence / tmb.monster.material.r14.bone via bach_cot_yeu_nhan |
+| 15 | hac_giac_yeu_vien, quy_hoa_phap_su | tmb.monster.material.r15.essence / tmb.monster.material.r15.bone via hac_giac_yeu_vien, quy_hoa_phap_su |
+| 16 | dia_nguc_ma_soai, hac_phong_cung_ky | tmb.monster.material.r16.essence / tmb.monster.material.r16.bone via dia_nguc_ma_soai |
+| 17 | bich_lan_yeu_co, am_ha_quy_tuong, bang_phach_giao | tmb.monster.material.r17.essence / tmb.monster.material.r17.bone via bang_phach_giao |
+| 18 | huyen_uyen_ma_quan | dai_la_kim_cot / tmb.monster.material.r18.bone via huyen_uyen_ma_quan |
+| 19 | bat_tu_huyet_ma | tmb.monster.material.r19.essence / tmb.monster.material.r19.bone via bat_tu_huyet_ma |
+| 20 | cuu_thien_phuong_hoang | tmb.monster.material.r20.essence / tmb.monster.material.r20.bone via cuu_thien_phuong_hoang |
+| 21 | huyet_nguyet_quy_vuong, van_kiem_co_ve | tmb.monster.material.r21.essence / than_thu_cot via huyet_nguyet_quy_vuong |
+| 22 | hac_nhat_ma_vuong, cuu_u_thi_hoang, hu_khong_thien_chu | tmb.monster.material.r22.essence / tmb.monster.material.r22.bone via hu_khong_thien_chu |
+| 23 | hu_khong_linh_mieu, thai_duong_kim_o | tmb.monster.material.r23.essence / tmb.monster.material.r23.bone via hu_khong_linh_mieu |
+| 24 | hon_don_hung_thu | tmb.monster.material.r24.essence / tmb.monster.material.r24.bone via hon_don_hung_thu |
+| 25 | van_cot_huyet_ho, cuu_u_yeu_ton | tmb.monster.material.r25.essence / tmb.monster.material.r25.bone via cuu_u_yeu_ton |
+| 26 | hu_khong_yeu_lien, cuu_u_huyet_hat | tmb.monster.material.r26.essence / tmb.monster.material.r26.bone via cuu_u_huyet_hat, hu_khong_yeu_lien |
+| 27 | diet_gioi_ma_su, thai_co_co_hoang | tmb.monster.material.r27.essence / tmb.monster.material.r27.bone via diet_gioi_ma_su |
+| 28 | hon_nguyen_lan_thu, hon_don_co_thu | tmb.monster.material.r28.essence / tmb.monster.material.r28.bone via hon_nguyen_lan_thu |
+| 29 | vo_tuong_yeu_long, hon_don_yeu_thanh, hon_nguyen_ma_than | tmb.monster.material.r29.essence / tmb.monster.material.r29.bone via vo_tuong_yeu_long |
+| 30 | No new family: use r29 lineage for ordinary source; named r30 bosses separately | tmb.monster.material.r29.essence / tmb.monster.material.r29.bone via vo_tuong_yeu_long |
+ 
+Anchor count 60; 36 normal / 23 elite / 1 boss origin. All 200 historical candidates preserved, nonselected records are deferred variants/alternatives, NOT automatic extra families. r30 lacks ordinary species in catalogue; baseline supply deliberately uses r29 instead of forcing boss farming. Map identity hunt_rNN remains design-only; actual r1 regions retain separate IDs. For r2, material candidates r02 have no drop rows, so no claim of actual r2 source. Each selected species retains its candidate role/skill/drop metadata pending M06/M07 review; do not blindly copy pilot stats or XP. No new monster ID.
+
+### Nine named-Boss candidate territories and material consumer routes
+
+| Named Boss ID | Proposed territory | Lifecycle trigger candidate | Guaranteed material candidate | Rare material candidate | Fragment generation |
+|---|---|---|---|---|---|
+| tmb.boss.thiet_giap_son_vien | thanh_truc_lam | Territory patrol and scout report | thanh_thiet x1 | tinh_lang_bi x1 (chance OPEN) | human |
+| tmb.boss.xich_viem_lang_vuong | bach_thach_khe | Ecological convergence / event warning | tinh_lang_bi x1 | yeu_dan x1 (chance OPEN) | human |
+| tmb.boss.bach_doc_chu_hau | hac_phong_coc | Secret-realm opening / expedition objective | yeu_dan x1 | linh_tuy x1 (chance OPEN) | human |
+| tmb.boss.loi_nguc_tien_tuong | hunt_r11 | Territory patrol and scout report | linh_thu_cot_ngoc x1 | tmb.monster.material.r11.bone x1 (chance OPEN) | immortal |
+| tmb.boss.han_nguyet_ao_hau | hunt_r15 | Ecological convergence / event warning | tien_thu_chan_cot x1 | tmb.monster.material.r15.bone x1 (chance OPEN) | immortal |
+| tmb.boss.u_minh_co_tien | hunt_r20 | Secret-realm opening / expedition objective | dai_la_kim_cot x1 | tmb.monster.material.r20.essence x1 (chance OPEN) | immortal |
+| tmb.boss.cuu_tieu_kiep_long | hunt_r30 | Territory patrol and scout report | tmb.monster.material.r30.bone x1 | tmb.monster.material.r30.essence x1 (chance OPEN) | divine |
+| tmb.boss.bat_diet_huyet_ma_ton | hunt_r30 | Ecological convergence / event warning | bat_diet_than_cot x1 | tmb.monster.material.r30.bone x1 (chance OPEN) | divine |
+| tmb.boss.thai_so_phap_tac_de | hunt_r30 | Secret-realm opening / expedition objective | hon_don_tuy_hoa x1 | tmb.monster.material.r30.essence x1 (chance OPEN) | divine |
+
+Territory choices are proposed, not runtime routes; all divine definitions retain authored r30 floor10. Boss material quantities x1 are conservative candidates; no claim of balance. No extra mandatory boss source for baseline recipes: normal sources/registered paid sources preserved; r30 boss materials are prestige/high-end future equipment/Chân Văn candidates, not needed for ordinary r30 pills. Bosses grant unique shared life receipt, optional actual fragment/manual award only if source eligibility authored. Preserve original phase thresholds and combat skills, target caps and counterplay. Schedule/cooldown, recovery rate, exact territory geometry, loot chance, named Boss identity versus species compatibility, and meaningful contribution still need implementation-grade design. No new species or Boss IDs.
