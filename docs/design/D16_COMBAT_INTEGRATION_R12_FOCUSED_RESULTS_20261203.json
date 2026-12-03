@@ -1,0 +1,980 @@
+{
+  "status": "R12_FOCUSED_OFFLINE_EXECUTION",
+  "baseline": "60636360e3f8efe95da9a5399edb58d8fe5ffd0a",
+  "model_commit": "ad516c4ec16ad89ebec6e4dccc72027149b2faf5",
+  "wrapper_commit": "6e888c521ad1b214a7727a97dd15efc1e339289c",
+  "tag_checks": {
+    "checks": 598,
+    "failed": 0,
+    "fail": []
+  },
+  "source_battle_cases": 108,
+  "passed": 108,
+  "rows": [
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_01.human",
+      "mode": "ordinary",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_01.human",
+      "mode": "attuned",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_01.immortal.a",
+      "mode": "ordinary",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_01.immortal.a",
+      "mode": "attuned",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_01.immortal.b",
+      "mode": "ordinary",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_01.immortal.b",
+      "mode": "attuned",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_01.divine.a",
+      "mode": "ordinary",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_01.divine.a",
+      "mode": "attuned",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_01.divine.b",
+      "mode": "ordinary",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_01.divine.b",
+      "mode": "attuned",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_02.human",
+      "mode": "ordinary",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_02.human",
+      "mode": "attuned",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_02.immortal.a",
+      "mode": "ordinary",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_02.immortal.a",
+      "mode": "attuned",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_02.immortal.b",
+      "mode": "ordinary",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_02.immortal.b",
+      "mode": "attuned",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_02.divine.a",
+      "mode": "ordinary",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_02.divine.a",
+      "mode": "attuned",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_02.divine.b",
+      "mode": "ordinary",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_02.divine.b",
+      "mode": "attuned",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_03.human",
+      "mode": "ordinary",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_03.human",
+      "mode": "attuned",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_03.immortal.a",
+      "mode": "ordinary",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_03.immortal.a",
+      "mode": "attuned",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_03.immortal.b",
+      "mode": "ordinary",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_03.immortal.b",
+      "mode": "attuned",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_03.divine.a",
+      "mode": "ordinary",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_03.divine.a",
+      "mode": "attuned",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_03.divine.b",
+      "mode": "ordinary",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_03.divine.b",
+      "mode": "attuned",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_04.human",
+      "mode": "ordinary",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_04.human",
+      "mode": "attuned",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_04.immortal.a",
+      "mode": "ordinary",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_04.immortal.a",
+      "mode": "attuned",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_04.immortal.b",
+      "mode": "ordinary",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_04.immortal.b",
+      "mode": "attuned",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_04.divine.a",
+      "mode": "ordinary",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_04.divine.a",
+      "mode": "attuned",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_04.divine.b",
+      "mode": "ordinary",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.active_04.divine.b",
+      "mode": "attuned",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.ultimate.human",
+      "mode": "ordinary",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.ultimate.human",
+      "mode": "attuned",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.ultimate.immortal.a",
+      "mode": "ordinary",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.ultimate.immortal.a",
+      "mode": "attuned",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.ultimate.immortal.b",
+      "mode": "ordinary",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.ultimate.immortal.b",
+      "mode": "attuned",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.ultimate.divine.a",
+      "mode": "ordinary",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.ultimate.divine.a",
+      "mode": "attuned",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.ultimate.divine.b",
+      "mode": "ordinary",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.ultimate.divine.b",
+      "mode": "attuned",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.ultimate.rare.a",
+      "mode": "ordinary",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.ultimate.rare.a",
+      "mode": "attuned",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.ultimate.rare.b",
+      "mode": "ordinary",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.liet_duong_chuong.ultimate.rare.b",
+      "mode": "attuned",
+      "element": "yang",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_01.human",
+      "mode": "ordinary",
+      "element": "ice",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_01.human",
+      "mode": "attuned",
+      "element": "ice",
+      "committed": true,
+      "procs": [
+        "han_an",
+        "han_an"
+      ],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_01.immortal.a",
+      "mode": "ordinary",
+      "element": "ice",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_01.immortal.a",
+      "mode": "attuned",
+      "element": "ice",
+      "committed": true,
+      "procs": [
+        "han_an",
+        "han_an"
+      ],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_01.immortal.b",
+      "mode": "ordinary",
+      "element": "ice",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_01.immortal.b",
+      "mode": "attuned",
+      "element": "ice",
+      "committed": true,
+      "procs": [
+        "han_an",
+        "han_an"
+      ],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_01.divine.a",
+      "mode": "ordinary",
+      "element": "ice",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_01.divine.a",
+      "mode": "attuned",
+      "element": "ice",
+      "committed": true,
+      "procs": [
+        "han_an",
+        "han_an"
+      ],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_01.divine.b",
+      "mode": "ordinary",
+      "element": "ice",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_01.divine.b",
+      "mode": "attuned",
+      "element": "ice",
+      "committed": true,
+      "procs": [
+        "han_an",
+        "han_an"
+      ],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_02.human",
+      "mode": "ordinary",
+      "element": "ice",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_02.human",
+      "mode": "attuned",
+      "element": "ice",
+      "committed": true,
+      "procs": [
+        "han_an",
+        "han_an"
+      ],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_02.immortal.a",
+      "mode": "ordinary",
+      "element": "ice",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_02.immortal.a",
+      "mode": "attuned",
+      "element": "ice",
+      "committed": true,
+      "procs": [
+        "han_an",
+        "han_an"
+      ],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_02.immortal.b",
+      "mode": "ordinary",
+      "element": "ice",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_02.immortal.b",
+      "mode": "attuned",
+      "element": "ice",
+      "committed": true,
+      "procs": [
+        "han_an",
+        "han_an"
+      ],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_02.divine.a",
+      "mode": "ordinary",
+      "element": "ice",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_02.divine.a",
+      "mode": "attuned",
+      "element": "ice",
+      "committed": true,
+      "procs": [
+        "han_an",
+        "han_an"
+      ],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_02.divine.b",
+      "mode": "ordinary",
+      "element": "ice",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_02.divine.b",
+      "mode": "attuned",
+      "element": "ice",
+      "committed": true,
+      "procs": [
+        "han_an",
+        "han_an"
+      ],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_03.human",
+      "mode": "ordinary",
+      "element": "ice",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_03.human",
+      "mode": "attuned",
+      "element": "ice",
+      "committed": true,
+      "procs": [
+        "han_an"
+      ],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_03.immortal.a",
+      "mode": "ordinary",
+      "element": "ice",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_03.immortal.a",
+      "mode": "attuned",
+      "element": "ice",
+      "committed": true,
+      "procs": [
+        "han_an",
+        "han_an"
+      ],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_03.immortal.b",
+      "mode": "ordinary",
+      "element": "ice",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_03.immortal.b",
+      "mode": "attuned",
+      "element": "ice",
+      "committed": true,
+      "procs": [
+        "han_an",
+        "han_an"
+      ],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_03.divine.a",
+      "mode": "ordinary",
+      "element": "ice",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_03.divine.a",
+      "mode": "attuned",
+      "element": "ice",
+      "committed": true,
+      "procs": [
+        "han_an",
+        "han_an"
+      ],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_03.divine.b",
+      "mode": "ordinary",
+      "element": "ice",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_03.divine.b",
+      "mode": "attuned",
+      "element": "ice",
+      "committed": true,
+      "procs": [
+        "han_an",
+        "han_an"
+      ],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_04.human",
+      "mode": "ordinary",
+      "element": "ice",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_04.human",
+      "mode": "attuned",
+      "element": "ice",
+      "committed": true,
+      "procs": [
+        "han_an"
+      ],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_04.immortal.a",
+      "mode": "ordinary",
+      "element": "ice",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_04.immortal.a",
+      "mode": "attuned",
+      "element": "ice",
+      "committed": true,
+      "procs": [
+        "han_an"
+      ],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_04.immortal.b",
+      "mode": "ordinary",
+      "element": "ice",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_04.immortal.b",
+      "mode": "attuned",
+      "element": "ice",
+      "committed": true,
+      "procs": [
+        "han_an"
+      ],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_04.divine.a",
+      "mode": "ordinary",
+      "element": "ice",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_04.divine.a",
+      "mode": "attuned",
+      "element": "ice",
+      "committed": true,
+      "procs": [
+        "han_an",
+        "han_an"
+      ],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_04.divine.b",
+      "mode": "ordinary",
+      "element": "ice",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.active_04.divine.b",
+      "mode": "attuned",
+      "element": "ice",
+      "committed": true,
+      "procs": [
+        "han_an",
+        "han_an"
+      ],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.ultimate.human",
+      "mode": "ordinary",
+      "element": "ice",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.ultimate.human",
+      "mode": "attuned",
+      "element": "ice",
+      "committed": true,
+      "procs": [
+        "han_an"
+      ],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.ultimate.immortal.a",
+      "mode": "ordinary",
+      "element": "ice",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.ultimate.immortal.a",
+      "mode": "attuned",
+      "element": "ice",
+      "committed": true,
+      "procs": [
+        "han_an"
+      ],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.ultimate.immortal.b",
+      "mode": "ordinary",
+      "element": "ice",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.ultimate.immortal.b",
+      "mode": "attuned",
+      "element": "ice",
+      "committed": true,
+      "procs": [
+        "han_an"
+      ],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.ultimate.divine.a",
+      "mode": "ordinary",
+      "element": "ice",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.ultimate.divine.a",
+      "mode": "attuned",
+      "element": "ice",
+      "committed": true,
+      "procs": [
+        "han_an"
+      ],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.ultimate.divine.b",
+      "mode": "ordinary",
+      "element": "ice",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.ultimate.divine.b",
+      "mode": "attuned",
+      "element": "ice",
+      "committed": true,
+      "procs": [
+        "han_an"
+      ],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.ultimate.rare.a",
+      "mode": "ordinary",
+      "element": "ice",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.ultimate.rare.a",
+      "mode": "attuned",
+      "element": "ice",
+      "committed": true,
+      "procs": [
+        "han_an"
+      ],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.ultimate.rare.b",
+      "mode": "ordinary",
+      "element": "ice",
+      "committed": true,
+      "procs": [],
+      "errors": []
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.ultimate.rare.b",
+      "mode": "attuned",
+      "element": "ice",
+      "committed": true,
+      "procs": [
+        "han_an"
+      ],
+      "errors": []
+    }
+  ],
+  "dotTests": [
+    {
+      "mode": "same_owner",
+      "dot_applications": 2,
+      "bursts": 2,
+      "burst_values": [
+        0.15750000000000003,
+        0.135
+      ],
+      "errors": [],
+      "pass": true
+    },
+    {
+      "mode": "other_owner",
+      "dot_applications": 2,
+      "bursts": 0,
+      "burst_values": [],
+      "errors": [],
+      "pass": true
+    }
+  ],
+  "dual": {
+    "affix": "design.affix.weapon.B.5",
+    "base_match": true,
+    "wrong_element_rejected": true
+  },
+  "limitations": [
+    "Module sources loaded into JS isolate with import bindings injected, no Godot or gameplay run.",
+    "Same-owner DoT fixture deliberately combines two school IDs to exercise the conditional kernel; not proof of allowed actual cross-school build.",
+    "No full retest of all equipment, technique, status, boss and geometry channels. Technique effect_hit routing added but not separately exercised here."
+  ]
+}
