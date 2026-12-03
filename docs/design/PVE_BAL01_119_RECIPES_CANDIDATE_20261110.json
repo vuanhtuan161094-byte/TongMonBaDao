@@ -36088,6 +36088,124 @@
           "notes": "Known material value is replacement-cost sensitivity, not a valid all-market offer, not net cash cost. Unknown price not zero. Actual wage, needs, transport, gear work, facility/learning/repair, trial, seed replenishment and risk excluded. Support work deliberately does not credit target hunter kills; avoid double-use of output if pooling."
         }
       ]
+    },
+    "summary": {
+      "validation": {
+        "realm_rows": 30,
+        "case_rows": 90,
+        "supply_rows": 90,
+        "requirement_sum": 48130600000,
+        "gate_count": 29,
+        "invalid_time": 0,
+        "over_satiety": 0,
+        "enabled_recipes": 8
+      },
+      "sums": [
+        {
+          "scenario": "ordinary",
+          "tuvi_days": 423.11000000000007,
+          "body_days": 589.51,
+          "synchronized_days": 589.51,
+          "original_tuvi_days": 21485.149999999998,
+          "original_body_days": 100668.57,
+          "expected_failures": 14.540000000000001,
+          "expected_break_pills": 0,
+          "support_over480": [],
+          "unknown_prices": 51,
+          "unmodeled": [
+            "linh_tuy"
+          ],
+          "node_shortfalls": [],
+          "body_training_base_fee_aligned_schedule_lt": 35370.6
+        },
+        {
+          "scenario": "optimized",
+          "tuvi_days": 312.28,
+          "body_days": 304.36,
+          "synchronized_days": 336.46000000000004,
+          "original_tuvi_days": 16776.829999999998,
+          "original_body_days": 54076.98,
+          "expected_failures": 6.1,
+          "expected_break_pills": 99.23000000000002,
+          "support_over480": [],
+          "unknown_prices": 51,
+          "unmodeled": [
+            "linh_tuy"
+          ],
+          "node_shortfalls": [],
+          "body_training_base_fee_aligned_schedule_lt": 54784.8
+        },
+        {
+          "scenario": "invested",
+          "tuvi_days": 233.22999999999996,
+          "body_days": 197.14000000000001,
+          "synchronized_days": 249.07,
+          "original_tuvi_days": 11555.32,
+          "original_body_days": 34844.619999999995,
+          "expected_failures": 4.2700000000000005,
+          "expected_break_pills": 93.61999999999999,
+          "support_over480": [
+            8,
+            9,
+            10,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            30
+          ],
+          "unknown_prices": 51,
+          "unmodeled": [
+            "linh_tuy"
+          ],
+          "node_shortfalls": [
+            {
+              "realm": 27,
+              "nodes": [
+                {
+                  "id": "hon_don_tuy_hoa",
+                  "nodes": 2
+                }
+              ]
+            },
+            {
+              "realm": 28,
+              "nodes": [
+                {
+                  "id": "hon_don_tuy_hoa",
+                  "nodes": 2
+                }
+              ]
+            },
+            {
+              "realm": 29,
+              "nodes": [
+                {
+                  "id": "hon_don_tuy_hoa",
+                  "nodes": 2
+                }
+              ]
+            }
+          ],
+          "body_training_base_fee_aligned_schedule_lt": 47313.600000000006
+        }
+      ],
+      "scope_note": "Sums are aligned per-realm accumulation sensitivity, not validated chronological simulation of independent tracks. Real characters can be at different Tu Vi/Body realms. Synchronized row max is a conditional pacing illustration, not universal lower bound. No actual calendar/age mapping or offline policy assumed.",
+      "critical_conditions": [
+        "R1/R2 ordinary ready-character assumptions include 180 expedition minutes and 36 pills/track/day; not a one-founder bootstrap result. Early Body bottleneck is deliberately visible with existing locked rates; separate starter feasibility needed. No PvE award assumed before new D13 source.",
+        "R30 ordinary expedition uses R29 species. Body enhanced expedition contribution in benchmark requires explicit approved high-tier context, not recipient-realm multiplier on R29. If no R30 eligible expedition context exists, cap at R29 authorized source coefficient and recompute. Same for production on common crops or minerals; no high-level modifier on low-tier job. Current candidate timeline conditional on real tier-matched consumers.",
+        "High-tier coefficient and fixed potion potency increases are deliberately large due to frozen XP table. They need approval and content-specific unlocks, effect bounds, training fee funding and migration. Don't stack identical coefficients across slots or give free upgrades.",
+        "48.1306B per track frozen. Satiety 1M is not a target to fill. 72 pills consume 3600/day; throughput, costs, stock and eligibility are constraints. Prior historical receipt potency immutable. Any future rebalance of existing unconsumed inventory requires explicit version/migration decision.",
+        "Lifespan canon remains ghost not deletion, restore only if lifespan_max > age. Time conversion simulation day to age-year, race base and realm bonuses still OPEN. Do not infer that the candidate timeline fits actual lifespan. Offline excluded.",
+        "Conditional progression event ceiling 2% of source realm per unique authored event is candidate only. Expected gate refill assumes default chance and full valid requirement, not guaranteed success date. Gate trial cost, exact mentor/technique eligibility, essence identity and recipient eligibility, special Mệnh and actual life/worker models remain open."
+      ]
     }
   }
 }
