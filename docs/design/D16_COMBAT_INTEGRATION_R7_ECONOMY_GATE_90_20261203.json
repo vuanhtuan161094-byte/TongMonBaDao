@@ -1,0 +1,4567 @@
+{
+  "status": "R7_PARTIAL_SOURCE_JOIN_AND_CASH_FEASIBILITY_NOT_OWNERSHIP",
+  "baseline": "69282469",
+  "notes": [
+    "All sums are conditional on R6 partial obligations; ECO01 ceiling not a receipt. No guarantee of funded trade. Existing finance plan is an older candidate, not a solution to revised R6 gaps.",
+    "No new weapon IDs; existing family names are not skill weapon requirements. Weaponless requires explicit none; missing metadata is not none.",
+    "For a nonpositive margin no finite accumulation horizon is claimed. Deferral lower bound is not an executable schedule; mandatory spending cannot be deferred."
+  ],
+  "summary": {
+    "rows": 90,
+    "positive": 38,
+    "nonpositive": 52,
+    "max_daily_gap_lt": 13829.49,
+    "owned_proven": 0,
+    "weapon_rows": 120,
+    "exact_family_matches": 0
+  },
+  "weaponRows": [
+    {
+      "realm": 1,
+      "existing_families": [
+        {
+          "id": "design.gear.r01.weapon.blade",
+          "family": "blade"
+        },
+        {
+          "id": "design.gear.r01.weapon.spear",
+          "family": "spear"
+        },
+        {
+          "id": "design.gear.r01.weapon.fist",
+          "family": "fist"
+        },
+        {
+          "id": "design.gear.r01.weapon.staff",
+          "family": "staff"
+        },
+        {
+          "id": "design.gear.r01.weapon.fan",
+          "family": "fan"
+        },
+        {
+          "id": "design.gear.r01.weapon.orb",
+          "family": "orb"
+        }
+      ],
+      "missing": [
+        {
+          "school": "bow",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "palm",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "poison",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "curse",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        }
+      ]
+    },
+    {
+      "realm": 2,
+      "existing_families": [
+        {
+          "id": "design.gear.r02.weapon.blade",
+          "family": "blade"
+        },
+        {
+          "id": "design.gear.r02.weapon.spear",
+          "family": "spear"
+        },
+        {
+          "id": "design.gear.r02.weapon.fist",
+          "family": "fist"
+        },
+        {
+          "id": "design.gear.r02.weapon.staff",
+          "family": "staff"
+        },
+        {
+          "id": "design.gear.r02.weapon.fan",
+          "family": "fan"
+        },
+        {
+          "id": "design.gear.r02.weapon.orb",
+          "family": "orb"
+        }
+      ],
+      "missing": [
+        {
+          "school": "bow",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "palm",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "poison",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "curse",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        }
+      ]
+    },
+    {
+      "realm": 3,
+      "existing_families": [
+        {
+          "id": "design.gear.r03.weapon.blade",
+          "family": "blade"
+        },
+        {
+          "id": "design.gear.r03.weapon.spear",
+          "family": "spear"
+        },
+        {
+          "id": "design.gear.r03.weapon.fist",
+          "family": "fist"
+        },
+        {
+          "id": "design.gear.r03.weapon.staff",
+          "family": "staff"
+        },
+        {
+          "id": "design.gear.r03.weapon.fan",
+          "family": "fan"
+        },
+        {
+          "id": "design.gear.r03.weapon.orb",
+          "family": "orb"
+        }
+      ],
+      "missing": [
+        {
+          "school": "bow",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "palm",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "poison",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "curse",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        }
+      ]
+    },
+    {
+      "realm": 4,
+      "existing_families": [
+        {
+          "id": "design.gear.r04.weapon.blade",
+          "family": "blade"
+        },
+        {
+          "id": "design.gear.r04.weapon.spear",
+          "family": "spear"
+        },
+        {
+          "id": "design.gear.r04.weapon.fist",
+          "family": "fist"
+        },
+        {
+          "id": "design.gear.r04.weapon.staff",
+          "family": "staff"
+        },
+        {
+          "id": "design.gear.r04.weapon.fan",
+          "family": "fan"
+        },
+        {
+          "id": "design.gear.r04.weapon.orb",
+          "family": "orb"
+        }
+      ],
+      "missing": [
+        {
+          "school": "bow",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "palm",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "poison",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "curse",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        }
+      ]
+    },
+    {
+      "realm": 5,
+      "existing_families": [
+        {
+          "id": "design.gear.r05.weapon.blade",
+          "family": "blade"
+        },
+        {
+          "id": "design.gear.r05.weapon.spear",
+          "family": "spear"
+        },
+        {
+          "id": "design.gear.r05.weapon.fist",
+          "family": "fist"
+        },
+        {
+          "id": "design.gear.r05.weapon.staff",
+          "family": "staff"
+        },
+        {
+          "id": "design.gear.r05.weapon.fan",
+          "family": "fan"
+        },
+        {
+          "id": "design.gear.r05.weapon.orb",
+          "family": "orb"
+        }
+      ],
+      "missing": [
+        {
+          "school": "bow",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "palm",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "poison",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "curse",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        }
+      ]
+    },
+    {
+      "realm": 6,
+      "existing_families": [
+        {
+          "id": "design.gear.r06.weapon.blade",
+          "family": "blade"
+        },
+        {
+          "id": "design.gear.r06.weapon.spear",
+          "family": "spear"
+        },
+        {
+          "id": "design.gear.r06.weapon.fist",
+          "family": "fist"
+        },
+        {
+          "id": "design.gear.r06.weapon.staff",
+          "family": "staff"
+        },
+        {
+          "id": "design.gear.r06.weapon.fan",
+          "family": "fan"
+        },
+        {
+          "id": "design.gear.r06.weapon.orb",
+          "family": "orb"
+        }
+      ],
+      "missing": [
+        {
+          "school": "bow",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "palm",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "poison",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "curse",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        }
+      ]
+    },
+    {
+      "realm": 7,
+      "existing_families": [
+        {
+          "id": "design.gear.r07.weapon.blade",
+          "family": "blade"
+        },
+        {
+          "id": "design.gear.r07.weapon.spear",
+          "family": "spear"
+        },
+        {
+          "id": "design.gear.r07.weapon.fist",
+          "family": "fist"
+        },
+        {
+          "id": "design.gear.r07.weapon.staff",
+          "family": "staff"
+        },
+        {
+          "id": "design.gear.r07.weapon.fan",
+          "family": "fan"
+        },
+        {
+          "id": "design.gear.r07.weapon.orb",
+          "family": "orb"
+        }
+      ],
+      "missing": [
+        {
+          "school": "bow",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "palm",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "poison",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "curse",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        }
+      ]
+    },
+    {
+      "realm": 8,
+      "existing_families": [
+        {
+          "id": "design.gear.r08.weapon.blade",
+          "family": "blade"
+        },
+        {
+          "id": "design.gear.r08.weapon.spear",
+          "family": "spear"
+        },
+        {
+          "id": "design.gear.r08.weapon.fist",
+          "family": "fist"
+        },
+        {
+          "id": "design.gear.r08.weapon.staff",
+          "family": "staff"
+        },
+        {
+          "id": "design.gear.r08.weapon.fan",
+          "family": "fan"
+        },
+        {
+          "id": "design.gear.r08.weapon.orb",
+          "family": "orb"
+        }
+      ],
+      "missing": [
+        {
+          "school": "bow",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "palm",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "poison",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "curse",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        }
+      ]
+    },
+    {
+      "realm": 9,
+      "existing_families": [
+        {
+          "id": "design.gear.r09.weapon.blade",
+          "family": "blade"
+        },
+        {
+          "id": "design.gear.r09.weapon.spear",
+          "family": "spear"
+        },
+        {
+          "id": "design.gear.r09.weapon.fist",
+          "family": "fist"
+        },
+        {
+          "id": "design.gear.r09.weapon.staff",
+          "family": "staff"
+        },
+        {
+          "id": "design.gear.r09.weapon.fan",
+          "family": "fan"
+        },
+        {
+          "id": "design.gear.r09.weapon.orb",
+          "family": "orb"
+        }
+      ],
+      "missing": [
+        {
+          "school": "bow",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "palm",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "poison",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "curse",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        }
+      ]
+    },
+    {
+      "realm": 10,
+      "existing_families": [
+        {
+          "id": "design.gear.r10.weapon.blade",
+          "family": "blade"
+        },
+        {
+          "id": "design.gear.r10.weapon.spear",
+          "family": "spear"
+        },
+        {
+          "id": "design.gear.r10.weapon.fist",
+          "family": "fist"
+        },
+        {
+          "id": "design.gear.r10.weapon.staff",
+          "family": "staff"
+        },
+        {
+          "id": "design.gear.r10.weapon.fan",
+          "family": "fan"
+        },
+        {
+          "id": "design.gear.r10.weapon.orb",
+          "family": "orb"
+        }
+      ],
+      "missing": [
+        {
+          "school": "bow",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "palm",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "poison",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "curse",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        }
+      ]
+    },
+    {
+      "realm": 11,
+      "existing_families": [
+        {
+          "id": "design.gear.r11.weapon.blade",
+          "family": "blade"
+        },
+        {
+          "id": "design.gear.r11.weapon.spear",
+          "family": "spear"
+        },
+        {
+          "id": "design.gear.r11.weapon.fist",
+          "family": "fist"
+        },
+        {
+          "id": "design.gear.r11.weapon.staff",
+          "family": "staff"
+        },
+        {
+          "id": "design.gear.r11.weapon.fan",
+          "family": "fan"
+        },
+        {
+          "id": "design.gear.r11.weapon.orb",
+          "family": "orb"
+        }
+      ],
+      "missing": [
+        {
+          "school": "bow",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "palm",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "poison",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "curse",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        }
+      ]
+    },
+    {
+      "realm": 12,
+      "existing_families": [
+        {
+          "id": "design.gear.r12.weapon.blade",
+          "family": "blade"
+        },
+        {
+          "id": "design.gear.r12.weapon.spear",
+          "family": "spear"
+        },
+        {
+          "id": "design.gear.r12.weapon.fist",
+          "family": "fist"
+        },
+        {
+          "id": "design.gear.r12.weapon.staff",
+          "family": "staff"
+        },
+        {
+          "id": "design.gear.r12.weapon.fan",
+          "family": "fan"
+        },
+        {
+          "id": "design.gear.r12.weapon.orb",
+          "family": "orb"
+        }
+      ],
+      "missing": [
+        {
+          "school": "bow",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "palm",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "poison",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "curse",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        }
+      ]
+    },
+    {
+      "realm": 13,
+      "existing_families": [
+        {
+          "id": "design.gear.r13.weapon.blade",
+          "family": "blade"
+        },
+        {
+          "id": "design.gear.r13.weapon.spear",
+          "family": "spear"
+        },
+        {
+          "id": "design.gear.r13.weapon.fist",
+          "family": "fist"
+        },
+        {
+          "id": "design.gear.r13.weapon.staff",
+          "family": "staff"
+        },
+        {
+          "id": "design.gear.r13.weapon.fan",
+          "family": "fan"
+        },
+        {
+          "id": "design.gear.r13.weapon.orb",
+          "family": "orb"
+        }
+      ],
+      "missing": [
+        {
+          "school": "bow",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "palm",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "poison",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "curse",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        }
+      ]
+    },
+    {
+      "realm": 14,
+      "existing_families": [
+        {
+          "id": "design.gear.r14.weapon.blade",
+          "family": "blade"
+        },
+        {
+          "id": "design.gear.r14.weapon.spear",
+          "family": "spear"
+        },
+        {
+          "id": "design.gear.r14.weapon.fist",
+          "family": "fist"
+        },
+        {
+          "id": "design.gear.r14.weapon.staff",
+          "family": "staff"
+        },
+        {
+          "id": "design.gear.r14.weapon.fan",
+          "family": "fan"
+        },
+        {
+          "id": "design.gear.r14.weapon.orb",
+          "family": "orb"
+        }
+      ],
+      "missing": [
+        {
+          "school": "bow",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "palm",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "poison",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "curse",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        }
+      ]
+    },
+    {
+      "realm": 15,
+      "existing_families": [
+        {
+          "id": "design.gear.r15.weapon.blade",
+          "family": "blade"
+        },
+        {
+          "id": "design.gear.r15.weapon.spear",
+          "family": "spear"
+        },
+        {
+          "id": "design.gear.r15.weapon.fist",
+          "family": "fist"
+        },
+        {
+          "id": "design.gear.r15.weapon.staff",
+          "family": "staff"
+        },
+        {
+          "id": "design.gear.r15.weapon.fan",
+          "family": "fan"
+        },
+        {
+          "id": "design.gear.r15.weapon.orb",
+          "family": "orb"
+        }
+      ],
+      "missing": [
+        {
+          "school": "bow",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "palm",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "poison",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "curse",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        }
+      ]
+    },
+    {
+      "realm": 16,
+      "existing_families": [
+        {
+          "id": "design.gear.r16.weapon.blade",
+          "family": "blade"
+        },
+        {
+          "id": "design.gear.r16.weapon.spear",
+          "family": "spear"
+        },
+        {
+          "id": "design.gear.r16.weapon.fist",
+          "family": "fist"
+        },
+        {
+          "id": "design.gear.r16.weapon.staff",
+          "family": "staff"
+        },
+        {
+          "id": "design.gear.r16.weapon.fan",
+          "family": "fan"
+        },
+        {
+          "id": "design.gear.r16.weapon.orb",
+          "family": "orb"
+        }
+      ],
+      "missing": [
+        {
+          "school": "bow",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "palm",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "poison",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "curse",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        }
+      ]
+    },
+    {
+      "realm": 17,
+      "existing_families": [
+        {
+          "id": "design.gear.r17.weapon.blade",
+          "family": "blade"
+        },
+        {
+          "id": "design.gear.r17.weapon.spear",
+          "family": "spear"
+        },
+        {
+          "id": "design.gear.r17.weapon.fist",
+          "family": "fist"
+        },
+        {
+          "id": "design.gear.r17.weapon.staff",
+          "family": "staff"
+        },
+        {
+          "id": "design.gear.r17.weapon.fan",
+          "family": "fan"
+        },
+        {
+          "id": "design.gear.r17.weapon.orb",
+          "family": "orb"
+        }
+      ],
+      "missing": [
+        {
+          "school": "bow",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "palm",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "poison",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "curse",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        }
+      ]
+    },
+    {
+      "realm": 18,
+      "existing_families": [
+        {
+          "id": "design.gear.r18.weapon.blade",
+          "family": "blade"
+        },
+        {
+          "id": "design.gear.r18.weapon.spear",
+          "family": "spear"
+        },
+        {
+          "id": "design.gear.r18.weapon.fist",
+          "family": "fist"
+        },
+        {
+          "id": "design.gear.r18.weapon.staff",
+          "family": "staff"
+        },
+        {
+          "id": "design.gear.r18.weapon.fan",
+          "family": "fan"
+        },
+        {
+          "id": "design.gear.r18.weapon.orb",
+          "family": "orb"
+        }
+      ],
+      "missing": [
+        {
+          "school": "bow",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "palm",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "poison",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "curse",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        }
+      ]
+    },
+    {
+      "realm": 19,
+      "existing_families": [
+        {
+          "id": "design.gear.r19.weapon.blade",
+          "family": "blade"
+        },
+        {
+          "id": "design.gear.r19.weapon.spear",
+          "family": "spear"
+        },
+        {
+          "id": "design.gear.r19.weapon.fist",
+          "family": "fist"
+        },
+        {
+          "id": "design.gear.r19.weapon.staff",
+          "family": "staff"
+        },
+        {
+          "id": "design.gear.r19.weapon.fan",
+          "family": "fan"
+        },
+        {
+          "id": "design.gear.r19.weapon.orb",
+          "family": "orb"
+        }
+      ],
+      "missing": [
+        {
+          "school": "bow",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "palm",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "poison",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "curse",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        }
+      ]
+    },
+    {
+      "realm": 20,
+      "existing_families": [
+        {
+          "id": "design.gear.r20.weapon.blade",
+          "family": "blade"
+        },
+        {
+          "id": "design.gear.r20.weapon.spear",
+          "family": "spear"
+        },
+        {
+          "id": "design.gear.r20.weapon.fist",
+          "family": "fist"
+        },
+        {
+          "id": "design.gear.r20.weapon.staff",
+          "family": "staff"
+        },
+        {
+          "id": "design.gear.r20.weapon.fan",
+          "family": "fan"
+        },
+        {
+          "id": "design.gear.r20.weapon.orb",
+          "family": "orb"
+        }
+      ],
+      "missing": [
+        {
+          "school": "bow",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "palm",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "poison",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "curse",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        }
+      ]
+    },
+    {
+      "realm": 21,
+      "existing_families": [
+        {
+          "id": "design.gear.r21.weapon.blade",
+          "family": "blade"
+        },
+        {
+          "id": "design.gear.r21.weapon.spear",
+          "family": "spear"
+        },
+        {
+          "id": "design.gear.r21.weapon.fist",
+          "family": "fist"
+        },
+        {
+          "id": "design.gear.r21.weapon.staff",
+          "family": "staff"
+        },
+        {
+          "id": "design.gear.r21.weapon.fan",
+          "family": "fan"
+        },
+        {
+          "id": "design.gear.r21.weapon.orb",
+          "family": "orb"
+        }
+      ],
+      "missing": [
+        {
+          "school": "bow",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "palm",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "poison",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "curse",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        }
+      ]
+    },
+    {
+      "realm": 22,
+      "existing_families": [
+        {
+          "id": "design.gear.r22.weapon.blade",
+          "family": "blade"
+        },
+        {
+          "id": "design.gear.r22.weapon.spear",
+          "family": "spear"
+        },
+        {
+          "id": "design.gear.r22.weapon.fist",
+          "family": "fist"
+        },
+        {
+          "id": "design.gear.r22.weapon.staff",
+          "family": "staff"
+        },
+        {
+          "id": "design.gear.r22.weapon.fan",
+          "family": "fan"
+        },
+        {
+          "id": "design.gear.r22.weapon.orb",
+          "family": "orb"
+        }
+      ],
+      "missing": [
+        {
+          "school": "bow",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "palm",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "poison",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "curse",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        }
+      ]
+    },
+    {
+      "realm": 23,
+      "existing_families": [
+        {
+          "id": "design.gear.r23.weapon.blade",
+          "family": "blade"
+        },
+        {
+          "id": "design.gear.r23.weapon.spear",
+          "family": "spear"
+        },
+        {
+          "id": "design.gear.r23.weapon.fist",
+          "family": "fist"
+        },
+        {
+          "id": "design.gear.r23.weapon.staff",
+          "family": "staff"
+        },
+        {
+          "id": "design.gear.r23.weapon.fan",
+          "family": "fan"
+        },
+        {
+          "id": "design.gear.r23.weapon.orb",
+          "family": "orb"
+        }
+      ],
+      "missing": [
+        {
+          "school": "bow",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "palm",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "poison",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "curse",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        }
+      ]
+    },
+    {
+      "realm": 24,
+      "existing_families": [
+        {
+          "id": "design.gear.r24.weapon.blade",
+          "family": "blade"
+        },
+        {
+          "id": "design.gear.r24.weapon.spear",
+          "family": "spear"
+        },
+        {
+          "id": "design.gear.r24.weapon.fist",
+          "family": "fist"
+        },
+        {
+          "id": "design.gear.r24.weapon.staff",
+          "family": "staff"
+        },
+        {
+          "id": "design.gear.r24.weapon.fan",
+          "family": "fan"
+        },
+        {
+          "id": "design.gear.r24.weapon.orb",
+          "family": "orb"
+        }
+      ],
+      "missing": [
+        {
+          "school": "bow",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "palm",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "poison",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "curse",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        }
+      ]
+    },
+    {
+      "realm": 25,
+      "existing_families": [
+        {
+          "id": "design.gear.r25.weapon.blade",
+          "family": "blade"
+        },
+        {
+          "id": "design.gear.r25.weapon.spear",
+          "family": "spear"
+        },
+        {
+          "id": "design.gear.r25.weapon.fist",
+          "family": "fist"
+        },
+        {
+          "id": "design.gear.r25.weapon.staff",
+          "family": "staff"
+        },
+        {
+          "id": "design.gear.r25.weapon.fan",
+          "family": "fan"
+        },
+        {
+          "id": "design.gear.r25.weapon.orb",
+          "family": "orb"
+        }
+      ],
+      "missing": [
+        {
+          "school": "bow",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "palm",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "poison",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "curse",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        }
+      ]
+    },
+    {
+      "realm": 26,
+      "existing_families": [
+        {
+          "id": "design.gear.r26.weapon.blade",
+          "family": "blade"
+        },
+        {
+          "id": "design.gear.r26.weapon.spear",
+          "family": "spear"
+        },
+        {
+          "id": "design.gear.r26.weapon.fist",
+          "family": "fist"
+        },
+        {
+          "id": "design.gear.r26.weapon.staff",
+          "family": "staff"
+        },
+        {
+          "id": "design.gear.r26.weapon.fan",
+          "family": "fan"
+        },
+        {
+          "id": "design.gear.r26.weapon.orb",
+          "family": "orb"
+        }
+      ],
+      "missing": [
+        {
+          "school": "bow",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "palm",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "poison",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "curse",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        }
+      ]
+    },
+    {
+      "realm": 27,
+      "existing_families": [
+        {
+          "id": "design.gear.r27.weapon.blade",
+          "family": "blade"
+        },
+        {
+          "id": "design.gear.r27.weapon.spear",
+          "family": "spear"
+        },
+        {
+          "id": "design.gear.r27.weapon.fist",
+          "family": "fist"
+        },
+        {
+          "id": "design.gear.r27.weapon.staff",
+          "family": "staff"
+        },
+        {
+          "id": "design.gear.r27.weapon.fan",
+          "family": "fan"
+        },
+        {
+          "id": "design.gear.r27.weapon.orb",
+          "family": "orb"
+        }
+      ],
+      "missing": [
+        {
+          "school": "bow",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "palm",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "poison",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "curse",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        }
+      ]
+    },
+    {
+      "realm": 28,
+      "existing_families": [
+        {
+          "id": "design.gear.r28.weapon.blade",
+          "family": "blade"
+        },
+        {
+          "id": "design.gear.r28.weapon.spear",
+          "family": "spear"
+        },
+        {
+          "id": "design.gear.r28.weapon.fist",
+          "family": "fist"
+        },
+        {
+          "id": "design.gear.r28.weapon.staff",
+          "family": "staff"
+        },
+        {
+          "id": "design.gear.r28.weapon.fan",
+          "family": "fan"
+        },
+        {
+          "id": "design.gear.r28.weapon.orb",
+          "family": "orb"
+        }
+      ],
+      "missing": [
+        {
+          "school": "bow",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "palm",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "poison",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "curse",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        }
+      ]
+    },
+    {
+      "realm": 29,
+      "existing_families": [
+        {
+          "id": "design.gear.r29.weapon.blade",
+          "family": "blade"
+        },
+        {
+          "id": "design.gear.r29.weapon.spear",
+          "family": "spear"
+        },
+        {
+          "id": "design.gear.r29.weapon.fist",
+          "family": "fist"
+        },
+        {
+          "id": "design.gear.r29.weapon.staff",
+          "family": "staff"
+        },
+        {
+          "id": "design.gear.r29.weapon.fan",
+          "family": "fan"
+        },
+        {
+          "id": "design.gear.r29.weapon.orb",
+          "family": "orb"
+        }
+      ],
+      "missing": [
+        {
+          "school": "bow",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "palm",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "poison",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "curse",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        }
+      ]
+    },
+    {
+      "realm": 30,
+      "existing_families": [
+        {
+          "id": "design.gear.r30.weapon.blade",
+          "family": "blade"
+        },
+        {
+          "id": "design.gear.r30.weapon.spear",
+          "family": "spear"
+        },
+        {
+          "id": "design.gear.r30.weapon.fist",
+          "family": "fist"
+        },
+        {
+          "id": "design.gear.r30.weapon.staff",
+          "family": "staff"
+        },
+        {
+          "id": "design.gear.r30.weapon.fan",
+          "family": "fan"
+        },
+        {
+          "id": "design.gear.r30.weapon.orb",
+          "family": "orb"
+        }
+      ],
+      "missing": [
+        {
+          "school": "bow",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "palm",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "poison",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        },
+        {
+          "school": "curse",
+          "exact_family_matches": [],
+          "status": "BLOCKED_CANONICAL_REQUIREMENT_NOT_AUTHORED"
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "realm": 1,
+      "scenario": "ordinary",
+      "reference_daily_obligation_lt": 78.43,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 3,
+      "known_liquidity_floor_lt": 1844.29,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 1,
+      "scenario": "optimized",
+      "reference_daily_obligation_lt": 77.43,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 3,
+      "known_liquidity_floor_lt": 1841.29,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 1,
+      "scenario": "invested",
+      "reference_daily_obligation_lt": 79.43,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 3,
+      "known_liquidity_floor_lt": 1847.29,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 2,
+      "scenario": "ordinary",
+      "reference_daily_obligation_lt": 102.29,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 2,
+      "known_liquidity_floor_lt": 1215.87,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 2,
+      "scenario": "optimized",
+      "reference_daily_obligation_lt": 101.29,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 2,
+      "known_liquidity_floor_lt": 1212.87,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 2,
+      "scenario": "invested",
+      "reference_daily_obligation_lt": 102.29,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 2,
+      "known_liquidity_floor_lt": 1215.87,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 3,
+      "scenario": "ordinary",
+      "reference_daily_obligation_lt": 161.14,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 3,
+      "known_liquidity_floor_lt": 1656.42,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 3,
+      "scenario": "optimized",
+      "reference_daily_obligation_lt": 176.14,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 3,
+      "known_liquidity_floor_lt": 1701.42,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 3,
+      "scenario": "invested",
+      "reference_daily_obligation_lt": 288.14,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 4,
+      "known_liquidity_floor_lt": 2037.42,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 4,
+      "scenario": "ordinary",
+      "reference_daily_obligation_lt": 179.11,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 3,
+      "known_liquidity_floor_lt": 2011.33,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 4,
+      "scenario": "optimized",
+      "reference_daily_obligation_lt": 190.67,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 3,
+      "known_liquidity_floor_lt": 2046.01,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 4,
+      "scenario": "invested",
+      "reference_daily_obligation_lt": 316.26,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 4,
+      "known_liquidity_floor_lt": 2422.7799999999997,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 5,
+      "scenario": "ordinary",
+      "reference_daily_obligation_lt": 213.46,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 4,
+      "known_liquidity_floor_lt": 2461.38,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 5,
+      "scenario": "optimized",
+      "reference_daily_obligation_lt": 228.72,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 4,
+      "known_liquidity_floor_lt": 2507.16,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 5,
+      "scenario": "invested",
+      "reference_daily_obligation_lt": 377.16,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 6,
+      "known_liquidity_floor_lt": 2952.48,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 6,
+      "scenario": "ordinary",
+      "reference_daily_obligation_lt": 248.11,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 5,
+      "known_liquidity_floor_lt": 2932.33,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 6,
+      "scenario": "optimized",
+      "reference_daily_obligation_lt": 270.1,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 5,
+      "known_liquidity_floor_lt": 2998.3,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 6,
+      "scenario": "invested",
+      "reference_daily_obligation_lt": 441.55,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 7,
+      "known_liquidity_floor_lt": 3512.65,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 7,
+      "scenario": "ordinary",
+      "reference_daily_obligation_lt": 298.57,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 6,
+      "known_liquidity_floor_lt": 3471.71,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 7,
+      "scenario": "optimized",
+      "reference_daily_obligation_lt": 312.57,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 6,
+      "known_liquidity_floor_lt": 3513.71,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 7,
+      "scenario": "invested",
+      "reference_daily_obligation_lt": 370.57,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 7,
+      "known_liquidity_floor_lt": 3687.71,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 8,
+      "scenario": "ordinary",
+      "reference_daily_obligation_lt": 444.43,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 9,
+      "known_liquidity_floor_lt": 4356.29,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 8,
+      "scenario": "optimized",
+      "reference_daily_obligation_lt": 456.43,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 9,
+      "known_liquidity_floor_lt": 4392.29,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 8,
+      "scenario": "invested",
+      "reference_daily_obligation_lt": 749.43,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 26,
+      "known_liquidity_floor_lt": 5271.29,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 9,
+      "scenario": "ordinary",
+      "reference_daily_obligation_lt": 512.29,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 12,
+      "known_liquidity_floor_lt": 5072.87,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 9,
+      "scenario": "optimized",
+      "reference_daily_obligation_lt": 525.29,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 12,
+      "known_liquidity_floor_lt": 5111.87,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 9,
+      "scenario": "invested",
+      "reference_daily_obligation_lt": 863.29,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 65,
+      "known_liquidity_floor_lt": 6125.87,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 10,
+      "scenario": "ordinary",
+      "reference_daily_obligation_lt": 591.14,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 17,
+      "known_liquidity_floor_lt": 5897.42,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 10,
+      "scenario": "optimized",
+      "reference_daily_obligation_lt": 721.14,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 27,
+      "known_liquidity_floor_lt": 6287.42,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 10,
+      "scenario": "invested",
+      "reference_daily_obligation_lt": 997.14,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 39.06,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 39.06,
+      "maximum_spend_fraction_if_only_eco01": 0.960827967988447,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 7115.42,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 39.06,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 11,
+      "scenario": "ordinary",
+      "reference_daily_obligation_lt": 444.57,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 16,
+      "known_liquidity_floor_lt": 8106.71,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 11,
+      "scenario": "optimized",
+      "reference_daily_obligation_lt": 497.57,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 18,
+      "known_liquidity_floor_lt": 8265.71,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 11,
+      "scenario": "invested",
+      "reference_daily_obligation_lt": 669.57,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 31,
+      "known_liquidity_floor_lt": 8781.71,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 12,
+      "scenario": "ordinary",
+      "reference_daily_obligation_lt": 680.43,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 30,
+      "known_liquidity_floor_lt": 8180.29,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 12,
+      "scenario": "optimized",
+      "reference_daily_obligation_lt": 695.43,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 32,
+      "known_liquidity_floor_lt": 8225.29,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 12,
+      "scenario": "invested",
+      "reference_daily_obligation_lt": 1048.43,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 90.35,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 90.35,
+      "maximum_spend_fraction_if_only_eco01": 0.9138235266064496,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 9284.29,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 90.35,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 13,
+      "scenario": "ordinary",
+      "reference_daily_obligation_lt": 690.29,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 35,
+      "known_liquidity_floor_lt": 9181.869999999999,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 13,
+      "scenario": "optimized",
+      "reference_daily_obligation_lt": 715.29,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 39,
+      "known_liquidity_floor_lt": 9256.869999999999,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 13,
+      "scenario": "invested",
+      "reference_daily_obligation_lt": 999.29,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 41.21,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 41.21,
+      "maximum_spend_fraction_if_only_eco01": 0.9587607201112791,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 10108.869999999999,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 41.21,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 14,
+      "scenario": "ordinary",
+      "reference_daily_obligation_lt": 793.14,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 65,
+      "known_liquidity_floor_lt": 10578.42,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 14,
+      "scenario": "optimized",
+      "reference_daily_obligation_lt": 821.14,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 0,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 0,
+      "maximum_spend_fraction_if_only_eco01": 1,
+      "conditional_days_if_positive_margin": 78,
+      "known_liquidity_floor_lt": 10662.42,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 0,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "verify actual ECO01 receipts and all source, capital and material gates",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 14,
+      "scenario": "invested",
+      "reference_daily_obligation_lt": 1211.14,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 253.06,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 253.06,
+      "maximum_spend_fraction_if_only_eco01": 0.79105636012352,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 11832.42,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 253.06,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 15,
+      "scenario": "ordinary",
+      "reference_daily_obligation_lt": 1037,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 78.92,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 78.92,
+      "maximum_spend_fraction_if_only_eco01": 0.9238958534233366,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 12585,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 78.92,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 15,
+      "scenario": "optimized",
+      "reference_daily_obligation_lt": 1063,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 104.92,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 104.92,
+      "maximum_spend_fraction_if_only_eco01": 0.9012982126058325,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 12663,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 104.92,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 15,
+      "scenario": "invested",
+      "reference_daily_obligation_lt": 1226,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 267.92,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 267.92,
+      "maximum_spend_fraction_if_only_eco01": 0.781468189233279,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 13152,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 267.92,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 16,
+      "scenario": "ordinary",
+      "reference_daily_obligation_lt": 1289.86,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 331.78,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 331.78,
+      "maximum_spend_fraction_if_only_eco01": 0.7427782860155366,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 14819.58,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 331.78,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 16,
+      "scenario": "optimized",
+      "reference_daily_obligation_lt": 1320.86,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 362.78,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 362.78,
+      "maximum_spend_fraction_if_only_eco01": 0.7253456081643779,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 14912.58,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 362.78,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 16,
+      "scenario": "invested",
+      "reference_daily_obligation_lt": 1737.86,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 779.78,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 779.78,
+      "maximum_spend_fraction_if_only_eco01": 0.5512987237176759,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 16163.58,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": {
+        "id": "huyen_thiet",
+        "price_lt": 34,
+        "qty": 14,
+        "worker_minutes": 116.67,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 476,
+        "incremental_payroll_lt": 240,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 230,
+        "live_sell_catalogue": true,
+        "within_existing_reference_quota": true,
+        "source_registered_price": true,
+        "funding_status": "conditional existing buyer/actual quota and stock",
+        "source_realm": 2,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "conditional_contract": {
+        "id": "tien_tuy_lien",
+        "price_lt": 1125,
+        "qty": 1,
+        "worker_minutes": 1.67,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 1125,
+        "incremental_payroll_lt": 4,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 1115,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 15,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 779.78,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 17,
+      "scenario": "ordinary",
+      "reference_daily_obligation_lt": 1480.71,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 522.63,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 522.63,
+      "maximum_spend_fraction_if_only_eco01": 0.6470409465729279,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 17085.13,
+      "existing_finance_plan_status": "NO_REFERENCE_GAP",
+      "existing_live_quota_solution": null,
+      "conditional_contract": null,
+      "minimum_required_incremental_net_external_lt": 522.63,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 17,
+      "scenario": "optimized",
+      "reference_daily_obligation_lt": 1516.71,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 558.63,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 558.63,
+      "maximum_spend_fraction_if_only_eco01": 0.6316830508139328,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 17193.13,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": {
+        "id": "huyen_thiet",
+        "price_lt": 34,
+        "qty": 4,
+        "worker_minutes": 33.33,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 136,
+        "incremental_payroll_lt": 79,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 51,
+        "live_sell_catalogue": true,
+        "within_existing_reference_quota": true,
+        "source_registered_price": true,
+        "funding_status": "conditional existing buyer/actual quota and stock",
+        "source_realm": 2,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "conditional_contract": {
+        "id": "tien_tuy_lien",
+        "price_lt": 1125,
+        "qty": 1,
+        "worker_minutes": 1.67,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 1125,
+        "incremental_payroll_lt": 4,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 1115,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 15,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 558.63,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 17,
+      "scenario": "invested",
+      "reference_daily_obligation_lt": 2003.71,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 1045.63,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 1045.63,
+      "maximum_spend_fraction_if_only_eco01": 0.4781530261365168,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 18654.13,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "tien_tuy_lien",
+        "price_lt": 1125,
+        "qty": 1,
+        "worker_minutes": 1.67,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 1125,
+        "incremental_payroll_lt": 4,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 1115,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 15,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 1045.63,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 18,
+      "scenario": "ordinary",
+      "reference_daily_obligation_lt": 1374.57,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 416.49,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 416.49,
+      "maximum_spend_fraction_if_only_eco01": 0.6970034265261137,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 18762.71,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": {
+        "id": "huyen_thiet",
+        "price_lt": 34,
+        "qty": 17,
+        "worker_minutes": 141.67,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 578,
+        "incremental_payroll_lt": 383,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 189,
+        "live_sell_catalogue": true,
+        "within_existing_reference_quota": true,
+        "source_registered_price": true,
+        "funding_status": "conditional existing buyer/actual quota and stock",
+        "source_realm": 2,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "conditional_contract": {
+        "id": "tien_tuy_lien",
+        "price_lt": 1125,
+        "qty": 1,
+        "worker_minutes": 1.67,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 1125,
+        "incremental_payroll_lt": 5,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 1114,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 15,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 416.49,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 18,
+      "scenario": "optimized",
+      "reference_daily_obligation_lt": 1584.57,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 626.49,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 626.49,
+      "maximum_spend_fraction_if_only_eco01": 0.6046309093318692,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 19392.71,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "tien_tuy_lien",
+        "price_lt": 1125,
+        "qty": 1,
+        "worker_minutes": 1.67,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 1125,
+        "incremental_payroll_lt": 5,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 1114,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 15,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 626.49,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 18,
+      "scenario": "invested",
+      "reference_daily_obligation_lt": 2176.57,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 1218.49,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 1218.49,
+      "maximum_spend_fraction_if_only_eco01": 0.4401788134541963,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 21168.71,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "tien_tuy_lien",
+        "price_lt": 1125,
+        "qty": 1,
+        "worker_minutes": 1.67,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 1125,
+        "incremental_payroll_lt": 5,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 1114,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 15,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 1218.49,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 19,
+      "scenario": "ordinary",
+      "reference_daily_obligation_lt": 1771.43,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 813.35,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 813.35,
+      "maximum_spend_fraction_if_only_eco01": 0.540851176732922,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 22275.29,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "tien_tuy_lien",
+        "price_lt": 1125,
+        "qty": 1,
+        "worker_minutes": 1.67,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 1125,
+        "incremental_payroll_lt": 6,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 1113,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 15,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 813.35,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 19,
+      "scenario": "optimized",
+      "reference_daily_obligation_lt": 1892.43,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 934.35,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 934.35,
+      "maximum_spend_fraction_if_only_eco01": 0.5062697167134319,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 22638.29,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "tien_tuy_lien",
+        "price_lt": 1125,
+        "qty": 1,
+        "worker_minutes": 1.67,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 1125,
+        "incremental_payroll_lt": 6,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 1113,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 15,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 934.35,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 19,
+      "scenario": "invested",
+      "reference_daily_obligation_lt": 2699.43,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 1741.35,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 1741.35,
+      "maximum_spend_fraction_if_only_eco01": 0.35491937186739425,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 25059.29,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "tien_tuy_lien",
+        "price_lt": 1125,
+        "qty": 2,
+        "worker_minutes": 3.33,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 2250,
+        "incremental_payroll_lt": 11,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 2233,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 15,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 1741.35,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 20,
+      "scenario": "ordinary",
+      "reference_daily_obligation_lt": 2051.29,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 1093.21,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 1093.21,
+      "maximum_spend_fraction_if_only_eco01": 0.46706219013401323,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 25860.87,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "tien_tuy_lien",
+        "price_lt": 1125,
+        "qty": 1,
+        "worker_minutes": 1.67,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 1125,
+        "incremental_payroll_lt": 6,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 1113,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 15,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 1093.21,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 20,
+      "scenario": "optimized",
+      "reference_daily_obligation_lt": 2200.29,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 1242.21,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 1242.21,
+      "maximum_spend_fraction_if_only_eco01": 0.4354335110371815,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 26307.87,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "tien_tuy_lien",
+        "price_lt": 1125,
+        "qty": 1,
+        "worker_minutes": 1.67,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 1125,
+        "incremental_payroll_lt": 6,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 1113,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 15,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 1242.21,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 20,
+      "scenario": "invested",
+      "reference_daily_obligation_lt": 3282.29,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 2324.21,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 2324.21,
+      "maximum_spend_fraction_if_only_eco01": 0.29189376928912436,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 29553.87,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "tien_tuy_lien",
+        "price_lt": 1125,
+        "qty": 2,
+        "worker_minutes": 3.33,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 2250,
+        "incremental_payroll_lt": 12,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 2232,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 15,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 2324.21,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 21,
+      "scenario": "ordinary",
+      "reference_daily_obligation_lt": 2604.71,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 1646.63,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 1646.63,
+      "maximum_spend_fraction_if_only_eco01": 0.36782597678820295,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 34285.13,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "tien_tuy_lien",
+        "price_lt": 1125,
+        "qty": 2,
+        "worker_minutes": 3.33,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 2250,
+        "incremental_payroll_lt": 14,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 2230,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 15,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 1646.63,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 21,
+      "scenario": "optimized",
+      "reference_daily_obligation_lt": 2900.71,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 1942.63,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 1942.63,
+      "maximum_spend_fraction_if_only_eco01": 0.33029154931034127,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 35173.130000000005,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "tien_tuy_lien",
+        "price_lt": 1125,
+        "qty": 2,
+        "worker_minutes": 3.33,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 2250,
+        "incremental_payroll_lt": 14,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 2230,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 15,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 1942.63,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 21,
+      "scenario": "invested",
+      "reference_daily_obligation_lt": 3466.71,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 2508.63,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 2508.63,
+      "maximum_spend_fraction_if_only_eco01": 0.2763657761970283,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 36871.130000000005,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "tien_tuy_lien",
+        "price_lt": 1125,
+        "qty": 2,
+        "worker_minutes": 3.33,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 2250,
+        "incremental_payroll_lt": 14,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 2230,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 15,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 2508.63,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 22,
+      "scenario": "ordinary",
+      "reference_daily_obligation_lt": 2745.57,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 1787.49,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 1787.49,
+      "maximum_spend_fraction_if_only_eco01": 0.34895486183196933,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 36748.71,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "tien_tuy_lien",
+        "price_lt": 1125,
+        "qty": 2,
+        "worker_minutes": 3.33,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 2250,
+        "incremental_payroll_lt": 16,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 2228,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 15,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 1787.49,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 22,
+      "scenario": "optimized",
+      "reference_daily_obligation_lt": 3127.57,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 2169.49,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 2169.49,
+      "maximum_spend_fraction_if_only_eco01": 0.3063336711888143,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 37894.71,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "tien_tuy_lien",
+        "price_lt": 1125,
+        "qty": 2,
+        "worker_minutes": 3.33,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 2250,
+        "incremental_payroll_lt": 16,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 2228,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 15,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 2169.49,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 22,
+      "scenario": "invested",
+      "reference_daily_obligation_lt": 4138.57,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 3180.49,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 3180.49,
+      "maximum_spend_fraction_if_only_eco01": 0.23150025250267608,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 40927.71,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "tien_tuy_lien",
+        "price_lt": 1125,
+        "qty": 3,
+        "worker_minutes": 5,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 3375,
+        "incremental_payroll_lt": 24,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 3345,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 15,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 3180.49,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 23,
+      "scenario": "ordinary",
+      "reference_daily_obligation_lt": 3255.43,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 2297.35,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 2297.35,
+      "maximum_spend_fraction_if_only_eco01": 0.2943021352018013,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 42898.29,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "tien_tuy_lien",
+        "price_lt": 1125,
+        "qty": 2,
+        "worker_minutes": 3.33,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 2250,
+        "incremental_payroll_lt": 19,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 2225,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 15,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 2297.35,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 23,
+      "scenario": "optimized",
+      "reference_daily_obligation_lt": 3715.43,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 2757.35,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 2757.35,
+      "maximum_spend_fraction_if_only_eco01": 0.2578651730755256,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 44278.29,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "tien_tuy_lien",
+        "price_lt": 1125,
+        "qty": 2,
+        "worker_minutes": 3.33,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 2250,
+        "incremental_payroll_lt": 19,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 2225,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 15,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 2757.35,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 23,
+      "scenario": "invested",
+      "reference_daily_obligation_lt": 4885.43,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 3927.35,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 3927.35,
+      "maximum_spend_fraction_if_only_eco01": 0.19610965667300523,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 47788.29,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "tien_tuy_lien",
+        "price_lt": 1125,
+        "qty": 3,
+        "worker_minutes": 5,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 3375,
+        "incremental_payroll_lt": 28,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 3341,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 15,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 3927.35,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 24,
+      "scenario": "ordinary",
+      "reference_daily_obligation_lt": 3760.29,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 2802.21,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 2802.21,
+      "maximum_spend_fraction_if_only_eco01": 0.25478885936988904,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 49888.869999999995,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "tien_tuy_lien",
+        "price_lt": 1125,
+        "qty": 2,
+        "worker_minutes": 3.33,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 2250,
+        "incremental_payroll_lt": 21,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 2223,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 15,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 2802.21,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 24,
+      "scenario": "optimized",
+      "reference_daily_obligation_lt": 4296.29,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 3338.21,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 3338.21,
+      "maximum_spend_fraction_if_only_eco01": 0.22300170612319,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 51496.869999999995,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "tien_tuy_lien",
+        "price_lt": 1125,
+        "qty": 3,
+        "worker_minutes": 5,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 3375,
+        "incremental_payroll_lt": 32,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 3337,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 15,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 3338.21,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 24,
+      "scenario": "invested",
+      "reference_daily_obligation_lt": 5648.29,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 4690.21,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 4690.21,
+      "maximum_spend_fraction_if_only_eco01": 0.16962301864812182,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 55552.869999999995,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "than_mach_tinh",
+        "price_lt": 17250,
+        "qty": 1,
+        "worker_minutes": 6.33,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 17250,
+        "incremental_payroll_lt": 40,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 17204,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 21,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 4690.21,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 25,
+      "scenario": "ordinary",
+      "reference_daily_obligation_lt": 4371.14,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 3413.06,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 3413.06,
+      "maximum_spend_fraction_if_only_eco01": 0.21918309640048134,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 58107.42,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "tien_tuy_lien",
+        "price_lt": 1125,
+        "qty": 3,
+        "worker_minutes": 5,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 3375,
+        "incremental_payroll_lt": 36,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 3333,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 15,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 3413.06,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 25,
+      "scenario": "optimized",
+      "reference_daily_obligation_lt": 4964.14,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 4006.06,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 4006.06,
+      "maximum_spend_fraction_if_only_eco01": 0.1930001974158666,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 59886.42,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "tien_tuy_lien",
+        "price_lt": 1125,
+        "qty": 3,
+        "worker_minutes": 5,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 3375,
+        "incremental_payroll_lt": 36,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 3333,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 15,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 4006.06,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 25,
+      "scenario": "invested",
+      "reference_daily_obligation_lt": 6527.14,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 5569.06,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 5569.06,
+      "maximum_spend_fraction_if_only_eco01": 0.1467840432409907,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 64575.42,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "than_mach_tinh",
+        "price_lt": 17250,
+        "qty": 1,
+        "worker_minutes": 6.33,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 17250,
+        "incremental_payroll_lt": 46,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 17198,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 21,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 5569.06,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 26,
+      "scenario": "ordinary",
+      "reference_daily_obligation_lt": 5559,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 4600.92,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 4600.92,
+      "maximum_spend_fraction_if_only_eco01": 0.17234754452239612,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 69120,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "tien_tuy_lien",
+        "price_lt": 1125,
+        "qty": 3,
+        "worker_minutes": 5,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 3375,
+        "incremental_payroll_lt": 42,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 3327,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 15,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 4600.92,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 26,
+      "scenario": "optimized",
+      "reference_daily_obligation_lt": 6044,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 5085.92,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 5085.92,
+      "maximum_spend_fraction_if_only_eco01": 0.15851753805426871,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 70575,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "than_mach_tinh",
+        "price_lt": 17250,
+        "qty": 1,
+        "worker_minutes": 6.33,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 17250,
+        "incremental_payroll_lt": 53,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 17191,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 21,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 5085.92,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 26,
+      "scenario": "invested",
+      "reference_daily_obligation_lt": 7110,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 6151.92,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 6151.92,
+      "maximum_spend_fraction_if_only_eco01": 0.13475105485232067,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 73773,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "than_mach_tinh",
+        "price_lt": 17250,
+        "qty": 1,
+        "worker_minutes": 6.33,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 17250,
+        "incremental_payroll_lt": 53,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 17191,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 21,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 6151.92,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 27,
+      "scenario": "ordinary",
+      "reference_daily_obligation_lt": 6872.86,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 5914.78,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 5914.78,
+      "maximum_spend_fraction_if_only_eco01": 0.13940048247745482,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 81831.58,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "than_mach_tinh",
+        "price_lt": 17250,
+        "qty": 1,
+        "worker_minutes": 6.33,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 17250,
+        "incremental_payroll_lt": 60,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 17184,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 21,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 5914.78,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 27,
+      "scenario": "optimized",
+      "reference_daily_obligation_lt": 7663.86,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 6705.78,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 6705.78,
+      "maximum_spend_fraction_if_only_eco01": 0.12501272204868044,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 84204.58,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "than_mach_tinh",
+        "price_lt": 17250,
+        "qty": 1,
+        "worker_minutes": 6.33,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 17250,
+        "incremental_payroll_lt": 60,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 17184,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 21,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 6705.78,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 27,
+      "scenario": "invested",
+      "reference_daily_obligation_lt": 9697.86,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 8739.78,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 8739.78,
+      "maximum_spend_fraction_if_only_eco01": 0.09879292957415348,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 90306.58,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "than_mach_tinh",
+        "price_lt": 17250,
+        "qty": 1,
+        "worker_minutes": 6.33,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 17250,
+        "incremental_payroll_lt": 60,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 17184,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 21,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 8739.78,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 28,
+      "scenario": "ordinary",
+      "reference_daily_obligation_lt": 8212.71,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 7254.63,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 7254.63,
+      "maximum_spend_fraction_if_only_eco01": 0.11665820417377457,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 96223.13,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "than_mach_tinh",
+        "price_lt": 17250,
+        "qty": 1,
+        "worker_minutes": 6.33,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 17250,
+        "incremental_payroll_lt": 70,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 17174,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 21,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 7254.63,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 28,
+      "scenario": "optimized",
+      "reference_daily_obligation_lt": 9103.71,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 8145.63,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 8145.63,
+      "maximum_spend_fraction_if_only_eco01": 0.10524061069607886,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 98896.13,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "than_mach_tinh",
+        "price_lt": 17250,
+        "qty": 1,
+        "worker_minutes": 6.33,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 17250,
+        "incremental_payroll_lt": 70,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 17174,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 21,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 8145.63,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 28,
+      "scenario": "invested",
+      "reference_daily_obligation_lt": 11416.71,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 10458.63,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 10458.63,
+      "maximum_spend_fraction_if_only_eco01": 0.08391909753335244,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 105835.13,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "than_mach_tinh",
+        "price_lt": 17250,
+        "qty": 1,
+        "worker_minutes": 6.33,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 17250,
+        "incremental_payroll_lt": 70,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 17174,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 21,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 10458.63,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 29,
+      "scenario": "ordinary",
+      "reference_daily_obligation_lt": 9473.57,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 8515.49,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 8515.49,
+      "maximum_spend_fraction_if_only_eco01": 0.1011318858677352,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 111971.70999999999,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "than_mach_tinh",
+        "price_lt": 17250,
+        "qty": 1,
+        "worker_minutes": 6.33,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 17250,
+        "incremental_payroll_lt": 80,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 17164,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 21,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 8515.49,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 29,
+      "scenario": "optimized",
+      "reference_daily_obligation_lt": 10510.57,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 9552.49,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 9552.49,
+      "maximum_spend_fraction_if_only_eco01": 0.09115395264005663,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 115082.70999999999,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "than_mach_tinh",
+        "price_lt": 17250,
+        "qty": 1,
+        "worker_minutes": 6.33,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 17250,
+        "incremental_payroll_lt": 80,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 17164,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 21,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 9552.49,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 29,
+      "scenario": "invested",
+      "reference_daily_obligation_lt": 14787.57,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 13829.49,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 13829.49,
+      "maximum_spend_fraction_if_only_eco01": 0.06478954960145582,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 127913.70999999999,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "than_mach_tinh",
+        "price_lt": 17250,
+        "qty": 1,
+        "worker_minutes": 6.33,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 17250,
+        "incremental_payroll_lt": 80,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 17164,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 21,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 13829.49,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 30,
+      "scenario": "ordinary",
+      "reference_daily_obligation_lt": 8189.43,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 7231.35,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 7231.35,
+      "maximum_spend_fraction_if_only_eco01": 0.11698982713082595,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 122295.29000000001,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "than_mach_tinh",
+        "price_lt": 17250,
+        "qty": 1,
+        "worker_minutes": 6.33,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 17250,
+        "incremental_payroll_lt": 92,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 17152,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 21,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 7231.35,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 30,
+      "scenario": "optimized",
+      "reference_daily_obligation_lt": 8667.43,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 7709.35,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 7709.35,
+      "maximum_spend_fraction_if_only_eco01": 0.1105379564646037,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 123729.29000000001,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "than_mach_tinh",
+        "price_lt": 17250,
+        "qty": 1,
+        "worker_minutes": 6.33,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 17250,
+        "incremental_payroll_lt": 92,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 17152,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 21,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 7709.35,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    },
+    {
+      "realm": 30,
+      "scenario": "invested",
+      "reference_daily_obligation_lt": 11721.43,
+      "reference_eco01_ceiling_lt": 958.08,
+      "reference_daily_gap_lt": 10763.35,
+      "minimum_daily_cost_deferral_if_no_buyer_lt": 10763.35,
+      "maximum_spend_fraction_if_only_eco01": 0.08173746718617098,
+      "conditional_days_if_positive_margin": null,
+      "known_liquidity_floor_lt": 132891.29,
+      "existing_finance_plan_status": "CONDITIONAL_PROPOSED_SOLUTION",
+      "existing_live_quota_solution": null,
+      "conditional_contract": {
+        "id": "than_mach_tinh",
+        "price_lt": 17250,
+        "qty": 1,
+        "worker_minutes": 6.33,
+        "extra_workers_480": 1,
+        "min_total_sites_or_directed_hunters": 1,
+        "gross_receipt_required_lt": 17250,
+        "incremental_payroll_lt": 92,
+        "incremental_stipend_lt": 2,
+        "meal_shadow_reserve_lt": 4,
+        "net_reference_lt": 17152,
+        "live_sell_catalogue": false,
+        "within_existing_reference_quota": false,
+        "source_registered_price": true,
+        "funding_status": "new funded contract authorization required; no live trade",
+        "source_realm": 21,
+        "eligible_after_full_gate_and_order_reserves": true,
+        "remaining_gap_lt": 0
+      },
+      "minimum_required_incremental_net_external_lt": 10763.35,
+      "funded_external_lt_verified": 0,
+      "ownership_status": "BLOCKED_NOT_PROVEN",
+      "next_gate": "defer only discretionary orders; recompute legitimate progress, or settle documented funded surplus delivery",
+      "gear_missing": [
+        "bow",
+        "palm",
+        "poison",
+        "curse"
+      ]
+    }
+  ]
+}
