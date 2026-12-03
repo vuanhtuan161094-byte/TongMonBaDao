@@ -845,7 +845,7 @@ func _persist_live_state() -> Dictionary:
         # The battle snapshot carries detached, not-yet-awarded cast receipts.
         # Commit their EXP to the owner together with this existing canonical
         # active-run checkpoint; both sides persist in the same save barrier.
-        var mastery := V63PveMasteryReceipts.settle(owner_state, battle)
+        var mastery := V63PveMasteryReceipts.settle(owner_state, battle,region_id)
         if not bool(mastery.get("ok", false)):
             return {"ok": false, "reason": "pve_mastery_settlement_failed",
                 "detail": str(mastery.get("reason", "unknown"))}
@@ -925,7 +925,7 @@ func _settle_terminal() -> Dictionary:
             return {"ok":false,"reason":"participant_already_injured"}
     # Also cover legacy terminal snapshots/recovery paths which settle
     # without an intervening live progress checkpoint.
-    var mastery := V63PveMasteryReceipts.settle(owner_state, battle)
+    var mastery := V63PveMasteryReceipts.settle(owner_state, battle,region_id)
     if not bool(mastery.get("ok", false)):
         return {"ok": false, "reason": "terminal_mastery_settlement_failed",
             "detail": str(mastery.get("reason", "unknown"))}

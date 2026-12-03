@@ -329,6 +329,13 @@ func refresh() -> void:
                         action.text = "TIỀN THÂN"
                     else:
                         action.text = "CHƯA MỞ"
+                elif not known and V63LearningSystem.uses_r24_skill_study(_state,id):
+                    var study := V63LearningSystem.new().can_start_study(_state,d,StringName(id),V63FeatureGates.persisted_preview_overrides(_state))
+                    if not bool(study.get("ok",false)):
+                        reason = str(study.get("reason","r24_skill_study_required"))
+                        action.text = "CHƯA ĐỦ"
+                    else:
+                        action.text = "HỌC %d nhịp"%int(study["definition"]["study_ticks"])
             elif not bool(definition.get("archivable",false)):
                 reason = "Cần nguồn học cấp cao được duyệt."
                 action.text = "CHƯA MỞ"

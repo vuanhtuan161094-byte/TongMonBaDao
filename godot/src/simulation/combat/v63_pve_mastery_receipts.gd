@@ -8,7 +8,7 @@ const MAX_PENDING_PER_ACTOR := 256
 const MAX_HISTORICAL_PER_SKILL := 4096
 const MAX_MASTERY_XP := 1000000.0
 
-static func queue_cast(actor: Dictionary, skill_id: String, event_id: String) -> bool:
+static func queue_cast(actor: Dictionary, skill_id: String, event_id: String, damage_practice: bool = false) -> bool:
     var owner_id := str(actor.get("id", ""))
     var loadout = actor.get("v63_skill_loadout", [])
     if not bool(actor.get("v63_combat_enabled", false)) or owner_id.is_empty() \
@@ -23,12 +23,14 @@ static func queue_cast(actor: Dictionary, skill_id: String, event_id: String) ->
     if not is_finite(xp_delta) or xp_delta < 1.0 or xp_delta > 1.3:
         return false
     pending[event_id] = {"skill_id": skill_id, "xp_delta": xp_delta}
+    if damage_practice and bool(actor.get("r24_earned_practice",false)):
+        pending[event_id]["r24_damage_practice"] = true
     actor["v63_pending_mastery"] = pending
     return true
 
 # Preflight ALL pending receipts into detached knowledge copies before any
 # DiscipleState mutation. The caller owns the existing persistence/save barrier.
-static func settle(state: SimulationState, battle: MapBattleV2) -> Dictionary:
+static func settle(state: SimulationState, battle: MapBattleV2, region_id: String = "") -> Dictionary:
     if state == null or battle == null or battle.encounter_id.is_empty():
         return {"ok": false, "reason": "missing_mastery_settlement_context"}
     var prepared: Dictionary = {}
@@ -102,6 +104,15 @@ static func settle(state: SimulationState, battle: MapBattleV2) -> Dictionary:
             var generation := str(definition.get("generation", "human"))
             var maximum := 12 if generation == "human" else 3
             record["level"] = mini(maximum, 1 + int(float(record["mastery_xp"]) / 100.0))
+            if funded and state.sect.v63_learning_opt_in and bool(payload.get("r24_damage_practice",false)):
+                var map_id := "hunt_r01" if HuntingMapV2.REGION_CONTENT.has(region_id) else region_id
+                if map_id == "hunt_r01" or HuntingMapV2.R24_REGIONS.has(map_id):
+                    var practice: Dictionary = record.get("r24_damage_practice",{})
+                    var encounters: Dictionary = practice.get(map_id,{})
+                    if encounters.size() < 64:
+                        encounters[battle.encounter_id] = true
+                    practice[map_id] = encounters
+                    record["r24_damage_practice"] = practice
             known[skill_id] = record
             if funded and state.sect.v63_learning_opt_in:
                 V63LearningSystem.apply_cast_practice(disciple,techniques,skill_id,event_id,xp_delta)

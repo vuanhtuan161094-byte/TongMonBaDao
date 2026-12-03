@@ -334,6 +334,9 @@ static func learn_skill(state: SimulationState, disciple: DiscipleState, skill_i
             return offer
         if disciple.v63_learned_skill_nodes.has(skill_id):
             return {"ok":true,"duplicate":true,"skill_id":skill_id}
+        if V63LearningSystem.uses_r24_skill_study(state,skill_id):
+            var request := "r24skill:%d:%s:%s"%[state.sect.v63_learning_event_count,str(disciple.id).sha256_text().substr(0,16),skill_id.sha256_text().substr(0,16)]
+            return V63LearningSystem.new().start_study(state,disciple,StringName(skill_id),request,preview_overrides)
         var source_kind := "sect_training_e3" if str(definition.get("generation","")) == "human" else "sect_training_e4"
         disciple.v63_learned_skill_nodes[skill_id] = {"source_kind":source_kind,
             "source_codex_id":"","learned_tick":maxi(state.tick,0),"mastery_xp":0.0,"level":1,
@@ -497,6 +500,7 @@ static func attach_disciple_loadout(state: SimulationState, actor: Dictionary, p
     actor["v63_skill_ready"] = {}
     actor["v63_combat_enabled"] = true
     actor["r24_technique_effects"] = V63LearningSystem.combat_effects(state,disciple)
+    actor["r24_earned_practice"] = EconomySystem.new().r24_funded_jobs_enabled(state) and state.sect.v63_learning_opt_in
     if V63FeatureGates.is_enabled("spiritual_root_v2", preview_overrides):
         if not bool(actor.get("v63_spiritual_root_enabled", false)):
             return _failure("spiritual_root_v2_not_applied_to_combat_loadout")
@@ -1462,6 +1466,7 @@ static func release_cast_base(battle: MapBattleV2, cast: Dictionary, caster: Dic
     var generation := str(definition.get("generation",definition.get("tier","human")))
     var lineage := str(definition.get("lineage",""))
     var meaningful := false
+    var damage_practice := false
     for target in _cast_targets(battle,caster,cast,effect):
         var caster_position: Vector2 = caster.get("position",Vector2.ZERO)
         var target_position: Vector2 = target.get("position",Vector2.ZERO)
@@ -1602,6 +1607,7 @@ static func release_cast_base(battle: MapBattleV2, cast: Dictionary, caster: Dic
             _consume_mark(battle,caster,target,id)
         if damage > 0.0 and str(definition.get("school", "")) == "spear" and str(definition.get("shape", "")) == "line":
             battle._event("v63_spear_line_hit",{"caster":str(caster.id),"target":str(target.id),"skill_id":id,"damage":damage,"target_limit":int(definition.get("target_limit",1))})
+        damage_practice = damage_practice or (damage > 0.0 and str(target.get("side","")) == "monster")
         var poison_school := str(definition.get("school", "")) == "poison"
         meaningful = meaningful or damage > 0.0 or effect in ["guard", "cleanse"] \
             or (not poison_school and str(definition.get("school","")) != "blade" and effect in ["mark", "poison"]) or float(target.hp) > before
@@ -1636,9 +1642,9 @@ static func release_cast_base(battle: MapBattleV2, cast: Dictionary, caster: Dic
             V63DivineSkillCombatSystem.apply_elemental_reaction(battle,caster,target,id,str(cast.get("element", "")))
 
     if meaningful:
-        record_cast_mastery(caster, id, str(cast.get("mastery_event_id", "")))
+        record_cast_mastery(caster, id, str(cast.get("mastery_event_id", "")),damage_practice)
 
-static func record_cast_mastery(caster: Dictionary, skill_id: String, event_id: String) -> bool:
+static func record_cast_mastery(caster: Dictionary, skill_id: String, event_id: String, damage_practice: bool = false) -> bool:
     var disciple = caster.get("linked_disciple", null)
     if event_id.is_empty() or event_id.length() > 512:
         return false
@@ -1646,7 +1652,7 @@ static func record_cast_mastery(caster: Dictionary, skill_id: String, event_id: 
     # Queue the authored cast receipt in the durable battle snapshot rather
     # than silently dropping mastery or mutating the character during combat.
     if not (disciple is DiscipleState):
-        return V63PveMasteryReceipts.queue_cast(caster, skill_id, event_id)
+        return V63PveMasteryReceipts.queue_cast(caster, skill_id, event_id,damage_practice)
     if not disciple.v63_learned_skill_nodes.has(skill_id):
         return false
     var record: Dictionary = disciple.v63_learned_skill_nodes[skill_id].duplicate(true)

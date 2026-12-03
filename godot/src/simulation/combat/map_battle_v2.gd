@@ -150,6 +150,7 @@ func setup(id: String, party: Array, monsters: Array, keep_encounter_open: bool 
             "context_sources":row.get("context_sources",[]).duplicate(true),
             "r24_context_effects":row.get("r24_context_effects",[]).duplicate(true),
             "r24_technique_effects":row.get("r24_technique_effects",[]).duplicate(true),
+            "r24_earned_practice":bool(row.get("r24_earned_practice",false)),
             "next_basic":0.0,"next_skill":0.0,"guard_until":-1.0,
             "learned_guard_until":-1.0,"learned_guard_factor":1.0,"status_effects":{},
             "linked_disciple":row.get("disciple",null),
@@ -1050,6 +1051,7 @@ func add_world_disciple(row: Dictionary) -> Dictionary:
         "context_sources":row.get("context_sources",[]).duplicate(true),
             "r24_context_effects":row.get("r24_context_effects",[]).duplicate(true),
             "r24_technique_effects":row.get("r24_technique_effects",[]).duplicate(true),
+            "r24_earned_practice":bool(row.get("r24_earned_practice",false)),
         "next_basic":now,"next_skill":now,
         "guard_until":-1.0,"learned_guard_until":-1.0,
         "learned_guard_factor":1.0,"status_effects":{},
@@ -1507,6 +1509,11 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
         return 0.0
     var actual_damage := float(settlement["actual_damage"])
     target["hp"] = float(settlement["target_hp_after"])
+    if actual_damage > 0.0 and kind == "basic" and bool(attacker.get("r24_earned_practice",false)) and not bool(attacker.get("r24_basic_practice_recorded",false)) and str(attacker.get("side","")) == "disciple" and str(target.get("side","")) == "monster" and not resolved_skill_id.is_empty():
+        attacker["v63_cast_sequence"] = int(attacker.get("v63_cast_sequence",0))+1
+        var practice_id := "%s/%s/%d"%[encounter_id,str(attacker["id"]),int(attacker["v63_cast_sequence"])]
+        if V63PveMasteryReceipts.queue_cast(attacker,resolved_skill_id,practice_id,true):
+            attacker["r24_basic_practice_recorded"] = true
     if shield_absorbed > 0.0:
         var shield_event := "v63_palm_guard_absorbed" if shield_skill_id.begins_with("tmb.skill.palm.") else "v63_spear_shield_absorbed"
         var shield_absorption_sequence := int(target.get("v63_capacity_shield_absorption_sequence",0))+1
