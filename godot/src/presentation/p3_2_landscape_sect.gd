@@ -6786,6 +6786,25 @@ func _build_r24_forge_controls() -> void:
         action.disabled = worker_picker.item_count == 0 or not _runtime_ui_write_ready() or (str(pair[0]) != "upgrade" and recipe_picker.item_count == 0) or (str(pair[0]) == "specialized" and site.level < 20) or (str(pair[0]) in ["rare_learn","chase"] and site.level < 75)
         action.pressed.connect(Callable(self,"_r24_forge_action").bind(str(pair[0]),worker_picker,recipe_picker,null))
         building_management_container.add_child(action)
+    var supply_label := Label.new()
+    supply_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    building_management_container.add_child(supply_label)
+    var refresh_supply := func(index: int) -> void:
+        if index < 0:
+            return
+        var template_id := str(recipe_picker.get_item_metadata(index))
+        var lines: Array[String] = []
+        for kind in ["enhance_crystal","enhance_ward"]:
+            var plan := R24EarnedGear.enhancement_material_quote(template_id,kind)
+            if not bool(plan.get("ok",false)):
+                continue
+            var parts: Array[String] = []
+            for material in plan["bom"]:
+                parts.append("%s %d/%d"%[ResourceRegistry.new().display_name(StringName(material)),_warehouse_available(StringName(material)),int(plan["bom"][material])])
+            lines.append("%s ×%d · %d LT + công thợ · %d giây gốc · %s"%[ResourceRegistry.new().display_name(StringName(plan["output_id"])),int(plan["output_count"]),int(plan["fee_lt"]),int(plan["seconds"])," · ".join(parts)])
+        supply_label.text = "Nguồn Huyền Tinh/Hộ Luyện Phù theo giai:\n"+"\n".join(lines)
+    recipe_picker.item_selected.connect(refresh_supply)
+    refresh_supply.call(recipe_picker.selected)
     if item_picker.item_count > 0:
         building_management_container.add_child(item_picker)
         item_picker.select(0)
@@ -6891,14 +6910,17 @@ func _build_r24_forge_controls() -> void:
             var destination_id := str(destination_picker.get_item_metadata(destination_picker.selected))
             var plan := R24EarnedGear.enhancement_transfer_quote(state,source_id,destination_id)
             var valid := bool(plan.get("ok",false))
-            transfer.disabled = not valid or not _runtime_ui_write_ready() or EconomySystem.new().r24_available_cash(state) < int(plan.get("fee_lt",0))
+            transfer.disabled = not valid or not _runtime_ui_write_ready() or EconomySystem.new().r24_available_cash(state) < int(plan.get("fee_lt",0)) or not WarehouseSystem.new().can_consume_requirements(state,plan.get("bom",{}))
             var item: Dictionary = state.sect.equipment_items.get(source_id,{})
             var recoverable := R24EarnedGear.EnhancementV2.recovered_materials(item)
             var parts: Array[String] = []
             for id in recoverable:
                 parts.append("%s ×%d"%[ResourceRegistry.new().display_name(StringName(id)),int(recoverable[id])])
             recover.disabled = recoverable.is_empty() or R24EarnedGear.item_reserved(state,source_id) or not _runtime_ui_write_ready()
-            transfer_preview.text = ("Chuyển +%d → +%d · %d LT"%[int(plan["before"]),int(plan["target"]),int(plan["fee_lt"])] if valid else "Chọn món nhận +0, cùng ô/hệ vũ khí/phẩm, cùng hoặc kế cảnh giới.")
+            transfer_preview.text = ("Chuyển +%d → +%d · %d LT"%[int(plan["before"]),int(plan["target"]),int(plan["fee_lt"])] if valid else "Chọn món nhận +0, cùng ô/hệ vũ khí, phẩm bằng hoặc cao hơn, cùng hoặc kế cảnh giới.")
+            if valid:
+                for material in plan.get("bom",{}):
+                    transfer_preview.text += " · %s %d/%d"%[ResourceRegistry.new().display_name(StringName(material)),_warehouse_available(StringName(material)),int(plan["bom"][material])]
             transfer_preview.text += "\nThu hồi 30% tinh đã đầu tư thành công: "+(" · ".join(parts) if not parts.is_empty() else "chưa có tinh thu hồi")
         item_picker.item_selected.connect(refresh_transfer)
         destination_picker.item_selected.connect(refresh_transfer)

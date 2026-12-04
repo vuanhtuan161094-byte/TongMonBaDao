@@ -1504,6 +1504,15 @@ static func migrate_legacy_enhancement(item: Dictionary) -> void:
     if legacy_match or v2_match:
         item["stats"] = flat_stats(row,grade,level)
 
+# One production price per material tier. Picking a cheap ring or expensive
+# set piece cannot change the output economics for the same crystal ID.
+static func enhancement_material_quote(template_id: String, kind: String) -> Dictionary:
+    var row := definition(template_id)
+    if row.is_empty():
+        return {"ok":false,"reason":"unknown_enhancement_template"}
+    var base := definition("design.gear.r%02d.weapon"%EnhancementV2.tier_start(int(row["realm"])))
+    return EnhancementV2.material_order(base,kind)
+
 static func enhancement_quote(template_id: String, grade: int, current: int, packs: int = 1, protected: bool = false) -> Dictionary:
     var row := definition(template_id)
     if row.is_empty():
@@ -1665,7 +1674,7 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
     var material_plan: Dictionary = {}
     match kind:
         "enhance_crystal","enhance_ward":
-            material_plan = EnhancementV2.material_order(row,kind)
+            material_plan = enhancement_material_quote(template_id,kind)
             if not bool(material_plan.get("ok",false)):
                 return material_plan
             inputs = material_plan["bom"].duplicate(true)
@@ -2303,13 +2312,9 @@ static func enhancement_transfer_quote(state: SimulationState, source_id: String
     var b_row := definition(str(b["recipe_id"]))
     var level := int(a["r24_enhancement"])
     var delta := int(b_row["realm"])-int(a_row["realm"])
-    if level <= 0 or int(b["r24_enhancement"]) != 0 or str(a_row["slot"]) != str(b_row["slot"]) or str(a_row["weapon_family"]) != str(b_row["weapon_family"]) or int(a["r24_grade"]) != int(b["r24_grade"]) or delta < 0 or delta > 1:
-        return {"ok":false,"reason":"transfer_requires_same_slot_family_grade_and_same_or_next_realm"}
-    var target := maxi(0,level-2*delta)
-    if target <= 0:
-        return {"ok":false,"reason":"transfer_would_lose_all_levels"}
-    var fee := maxi(1,ceili(float(b_row["value"])*0.015*level*(1.0+0.05*(int(b["r24_grade"])-1))))
-    return {"ok":true,"target":target,"fee_lt":fee,"before":level}
+    if level <= 0 or int(b["r24_enhancement"]) != 0 or str(a_row["slot"]) != str(b_row["slot"]) or str(a_row["weapon_family"]) != str(b_row["weapon_family"]) or int(b["r24_grade"]) < int(a["r24_grade"]) or delta < 0 or delta > 1:
+        return {"ok":false,"reason":"transfer_requires_same_slot_family_equal_or_higher_grade_and_same_or_next_realm"}
+    return EnhancementV2.transfer_terms(int(a_row["realm"]),int(b_row["realm"]),int(a["r24_grade"]),int(b["r24_grade"]),level,int(b_row["value"]))
 
 static func _enhancement_storage_eligible(state: SimulationState, item: Dictionary, id: String) -> bool:
     return not id.is_empty() and str(item.get("id","")) == id and bool(item.get("r24_earned",false)) and str(item.get("location","")) == "storage" and str(item.get("owner_id","")).is_empty() and not item_reserved(state,id) and valid_item(item)
@@ -2319,8 +2324,8 @@ static func transfer_enhancement(state: SimulationState, source_id: String, dest
     if not bool(quote.get("ok",false)):
         return quote
     var fee := int(quote["fee_lt"])
-    if EconomySystem.new().r24_available_cash(state) < fee:
-        return {"ok":false,"reason":"transfer_unfunded"}
+    if EconomySystem.new().r24_available_cash(state) < fee or not WarehouseSystem.new().consume_requirements(state,quote["bom"]):
+        return {"ok":false,"reason":"transfer_unfunded_or_materials_missing"}
     var a: Dictionary = state.sect.equipment_items[source_id].duplicate(true)
     var b: Dictionary = state.sect.equipment_items[destination_id].duplicate(true)
     var target := int(quote["target"])

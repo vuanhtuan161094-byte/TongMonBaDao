@@ -316,21 +316,13 @@ static func claim_reward(state: SimulationState, spawn_data: Dictionary, battle:
                 return {"ok":false,"reason":"r24_leader_roster_mismatch"}
         spawn_data = canonical
     var items := preview_reward(spawn_data)
-    # Only a canonical, defeated boss in a real finite R24 encounter pays.
-    # Included in the existing atomic warehouse claim and duplicate guard.
-    if R24EarnedGear.enabled(state) and R24_REGIONS.has(region):
-        for mob in spawn_data.get("monsters",[]):
-            if str(mob.get("tier","")) != "boss":
-                continue
-            var real: Dictionary = battle.actors.get(str(mob.get("id","")),{})
-            if real.is_empty() or float(real.get("hp",1.0)) > 0.0 or str(real.get("tier","")) != "boss":
-                continue
-            var tier := R24EarnedGear.EnhancementV2.material_tier(int(R24_REGIONS[region]["realm"]))
-            var crystal := R24EarnedGear.EnhancementV2.crystal_id(tier)
-            var ward := R24EarnedGear.EnhancementV2.ward_id(tier)
-            items[crystal] = int(items.get(crystal,0))+4
-            items[ward] = int(items.get(ward,0))+1
-            break
+    # The R24 roster above is canonical. Realm one uses its existing
+    # finite legacy spawn but must independently verify the whole roster.
+    # No extra award for continuous-world, repeated claim, or summons.
+    if R24EarnedGear.enabled(state):
+        var supply := enhancement_boss_supply(spawn_data,battle)
+        for id in supply:
+            items[id] = int(items.get(id,0))+int(supply[id])
     var guaranteed := preview_body_guarantee(state,spawn_data)
     for item_id in guaranteed.keys():
         items[item_id] = int(items.get(item_id,0))+int(guaranteed[item_id])
@@ -373,3 +365,31 @@ static func claim_reward(state: SimulationState, spawn_data: Dictionary, battle:
     var rare_blueprint := R24EarnedGear.record_boss_blueprint(state,spawn_data,battle)
     return {"ok":true,"encounter_id":encounter_id,"region_id":spawn_data["region_id"],
         "level":spawn_data["level"],"items":items,"regional_commission_lt":commission,"r24_rare_blueprint":rare_blueprint}
+
+static func enhancement_boss_supply(spawn_data: Dictionary, battle: MapBattleV2) -> Dictionary:
+    if battle == null or battle.active or battle.world_mode or battle.outcome != "win" or str(spawn_data.get("encounter_id","")) != battle.encounter_id:
+        return {}
+    var region := str(spawn_data.get("region_id",""))
+    var level := int(spawn_data.get("level",0))
+    var roster := spawn_data
+    var realm := 0
+    if R24_REGIONS.has(region):
+        # Caller claim_reward has already reconstructed and checked this roster.
+        realm = int(R24_REGIONS[region]["realm"])
+    elif REGION_CONTENT.has(region):
+        realm = 1
+        roster = spawn(region,level,battle.encounter_id,int(spawn_data.get("reward_seed",0)))
+        if not bool(roster.get("ok",false)):
+            return {}
+    else:
+        return {}
+    var has_boss := false
+    for mob in roster.get("monsters",[]):
+        var real: Dictionary = battle.actors.get(str(mob.get("id","")),{})
+        if str(real.get("side","")) != "monster" or str(real.get("species_id","")) != str(mob.get("species_id","")) or float(real.get("hp",1.0)) > 0.0 or str(real.get("tier","")) != str(mob.get("tier","")):
+            return {}
+        if str(mob.get("tier","")) == "boss":
+            if not is_equal_approx(float(real.get("max_hp",0.0)),float(mob.get("stats",{}).get("max_hp",-1.0))):
+                return {}
+            has_boss = true
+    return R24EarnedGear.EnhancementV2.boss_supply(realm,level) if has_boss else {}

@@ -26,6 +26,40 @@ static func multiplier(level: int) -> float:
 static func material_tier(realm: int) -> int:
     return clampi(ceili(float(realm)/6.0),1,5)
 
+# Keep existing five resource IDs and six-realm bands (save-compatible).
+const CRYSTAL_BATCH := [4,5,6,7,8]
+const FEE_SCALE := [1.0,0.85,0.75,0.70,0.65]
+const BOSS_CRYSTALS := [2,3,4,6,8]
+const BOSS_WARDS := [0,0,1,1,2]
+
+static func tier_start(realm: int) -> int:
+    return 1+6*(material_tier(realm)-1)
+
+static func boss_supply(realm: int, difficulty: int) -> Dictionary:
+    if realm < 1 or realm > 30 or difficulty < 1 or difficulty > 5:
+        return {}
+    var tier := material_tier(realm)
+    var crystals := int(BOSS_CRYSTALS[difficulty-1])+tier-1+int((realm-tier_start(realm))/3)
+    var result := {crystal_id(tier):crystals}
+    var wards := int(BOSS_WARDS[difficulty-1])
+    if wards > 0:
+        result[ward_id(tier)] = wards
+    return result
+
+# Adjacent realm transfers preserve investment within a band. Only crossing
+# the next material band can reduce high enhancement by one; no free tier jump.
+static func transfer_terms(a_realm: int, b_realm: int, a_grade: int, b_grade: int, level: int, value: int) -> Dictionary:
+    if a_realm < 1 or b_realm > 30 or b_realm < a_realm or b_realm > a_realm+1 or a_grade < 1 or b_grade < a_grade or b_grade > 12 or level < 1 or level > 25 or value <= 0:
+        return {"ok":false,"reason":"invalid_transfer_progression"}
+    var crossing := material_tier(a_realm) != material_tier(b_realm)
+    var target := level-1 if crossing and level >= 15 else level
+    var rate := 0.004+0.002*(b_realm-a_realm)+0.001*(b_grade-a_grade)
+    var fee := maxi(1,ceili(float(value)*rate*level*(1.0+0.05*(b_grade-1))))
+    var bom: Dictionary = {}
+    if crossing:
+        bom[crystal_id(material_tier(b_realm))] = maxi(1,ceili(float(level)/5.0)*2)
+    return {"ok":true,"target":target,"fee_lt":fee,"before":level,"bom":bom,"tier_crossing":crossing}
+
 static func crystal_id(tier: int) -> String:
     return "r24.enhance.crystal.%d"%tier
 
@@ -52,7 +86,7 @@ static func material_order(row: Dictionary, kind: String) -> Dictionary:
     return {"ok":true,"bom":inputs,"fee_lt":maxi(1,ceili(float(row["value"])*(0.018 if kind == "enhance_crystal" else 0.025))),
         "seconds":maxi(60,ceili(float(row["seconds"])*0.12)),"wage_cents":wages,
         "output_id":crystal_id(tier) if kind == "enhance_crystal" else ward_id(tier),
-        "output_count":4 if kind == "enhance_crystal" else 1}
+        "output_count":int(CRYSTAL_BATCH[tier-1]) if kind == "enhance_crystal" else 1}
 
 static func quote(row: Dictionary, legacy: Dictionary, grade: int, current: int, packs: int = 1, protected: bool = false) -> Dictionary:
     if row.is_empty() or legacy.is_empty() or grade < 1 or grade > 12 or current < 0 or current >= 25 or packs < 1 or packs > 4:
@@ -89,7 +123,7 @@ static func quote(row: Dictionary, legacy: Dictionary, grade: int, current: int,
         var ward_count := 2 if target >= 25 else 1
         bom[ward] = ward_count
         protection_bom[ward] = ward_count
-    var unit_fee := maxi(1,ceili(float(row["value"])*(0.012+0.0018*target+0.00028*target*target)*grade_factor))
+    var unit_fee := maxi(1,ceili(float(row["value"])*(0.012+0.0018*target+0.00018*target*target)*grade_factor*float(FEE_SCALE[tier-1])))
     var protection_fee := maxi(1,ceili(unit_fee*0.25)) if protected else 0
     var seconds_factor := 0.04+0.012*target
     var seconds := maxi(1,ceili(float(row["seconds"])*seconds_factor))

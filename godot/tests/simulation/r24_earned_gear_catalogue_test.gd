@@ -410,16 +410,57 @@ func _run() -> void:
         push_error("R24 grade/enhancement stats mismatch")
         quit(1)
         return
-    # All 300 base templates x 25 target levels: nonfree, monotone fee.
+    # 300 bases x 12 grades x 25 target levels. Costs and stats must be
+    # monotone within each item's level progression.
     for base_id in enhancement_bases:
-        var previous_fee := 0
-        for target in range(1,26):
-            var quote := R24EarnedGear.enhancement_quote(str(base_id),1,target-1)
-            if not bool(quote.get("ok",false)) or Dictionary(quote.get("bom",{})).is_empty() or int(quote.get("fee_lt",0)) <= 0 or int(quote["fee_lt"]) < previous_fee:
-                push_error("R24 enhancement V2 earned quote: %s +%d"%[base_id,target])
+        var basis := R24EarnedGear.definition(str(base_id))
+        var tier := R24EarnedGear.EnhancementV2.material_tier(int(basis["realm"]))
+        for grade in range(1,13):
+            var previous_fee := 0
+            var previous_stats := R24EarnedGear.flat_stats(basis,grade,0)
+            for target in range(1,26):
+                var quote := R24EarnedGear.enhancement_quote(str(base_id),grade,target-1)
+                var current_stats := R24EarnedGear.flat_stats(basis,grade,target)
+                if not bool(quote.get("ok",false)) or int(quote.get("fee_lt",0)) <= 0 or int(quote["fee_lt"]) < previous_fee or str(quote.get("crystal_id","")) != R24EarnedGear.EnhancementV2.crystal_id(tier):
+                    push_error("R24 enhancement V4 earned quote: %s Q%d +%d"%[base_id,grade,target])
+                    quit(1)
+                    return
+                for channel in previous_stats:
+                    if float(current_stats.get(channel,0.0)) <= float(previous_stats[channel]):
+                        push_error("R24 enhancement V4 stat progression")
+                        quit(1)
+                        return
+                previous_stats = current_stats
+                previous_fee = int(quote["fee_lt"])
+    for realm in range(1,31):
+        var key := "design.gear.r%02d.weapon"%realm
+        var plan := R24EarnedGear.enhancement_material_quote(key,"enhance_crystal")
+        var start := R24EarnedGear.EnhancementV2.tier_start(realm)
+        var canonical := R24EarnedGear.enhancement_material_quote("design.gear.r%02d.weapon"%start,"enhance_crystal")
+        var other := R24EarnedGear.enhancement_material_quote("design.gear.r%02d.ring"%realm,"enhance_crystal")
+        if plan != canonical or other != canonical or int(plan.get("output_count",0)) != 3+R24EarnedGear.EnhancementV2.material_tier(realm):
+            push_error("R24 enhancement V4 same-tier production")
+            quit(1)
+            return
+        for difficulty in range(1,6):
+            var supply := R24EarnedGear.EnhancementV2.boss_supply(realm,difficulty)
+            var crystal := R24EarnedGear.EnhancementV2.crystal_id(R24EarnedGear.EnhancementV2.material_tier(realm))
+            if int(supply.get(crystal,0)) <= 0 or (difficulty > 1 and int(supply[crystal]) <= int(R24EarnedGear.EnhancementV2.boss_supply(realm,difficulty-1)[crystal])):
+                push_error("R24 enhancement V4 boss source progression")
                 quit(1)
                 return
-            previous_fee = int(quote["fee_lt"])
+        if realm < 30:
+            for level in range(1,26):
+                var terms := R24EarnedGear.EnhancementV2.transfer_terms(realm,realm+1,1,12,level,1000)
+                var crosses := R24EarnedGear.EnhancementV2.material_tier(realm) != R24EarnedGear.EnhancementV2.material_tier(realm+1)
+                if not bool(terms.get("ok",false)) or int(terms["target"]) != (level-1 if crosses and level >= 15 else level) or Dictionary(terms["bom"]).is_empty() == crosses:
+                    push_error("R24 enhancement V4 realm transfer")
+                    quit(1)
+                    return
+    if bool(R24EarnedGear.EnhancementV2.transfer_terms(1,3,1,1,25,1000).get("ok",false)) or bool(R24EarnedGear.EnhancementV2.transfer_terms(1,2,12,1,25,1000).get("ok",false)):
+        push_error("R24 enhancement V4 invalid transfer")
+        quit(1)
+        return
     var plain := R24EarnedGear.enhancement_quote("design.gear.r01.weapon",1,14)
     var protected_plan := R24EarnedGear.enhancement_quote("design.gear.r01.weapon",1,14,1,true)
     var boosted := R24EarnedGear.enhancement_quote("design.gear.r01.weapon",1,14,2,false)
