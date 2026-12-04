@@ -62,6 +62,10 @@ func _run() -> void:
         push_error("R11 cumulative capital admission mismatch")
         quit(1)
         return
+    if not _r12_consumer_activation():
+        push_error("R12 live consumer and source route mismatch")
+        quit(1)
+        return
     print("R24 ECONOMY WORKLOAD QUOTE PASS")
     quit(0)
 
@@ -408,3 +412,29 @@ func _r11_capital_budget() -> bool:
         return false
     state.tick += EconomySystem.V2_DAY_TICKS
     return int(economy.r11_capital_budget(state)["remaining"]) == 525
+
+func _r12_consumer_activation() -> bool:
+    var state := P37Factory.create_state(3031224)
+    var economy := EconomySystem.new()
+    var buildings := BuildingSystem.new()
+    if not bool(economy.enable_v1(state).get("ok",false)) or buildings.ensure_main_hall(state) == null:
+        return false
+    state.sect.economy_a_policy["r24_funded_jobs"] = true
+    var field := buildings.primary_building(state,BuildingSystem.TYPE_SPIRIT_FIELD)
+    if field == null or economy.r12_field_default(state,field.production_state):
+        return false
+    var cash := state.sect.spirit_stones
+    var stock := state.sect.warehouse_resources.duplicate(true)
+    if not economy.install_r12_live_consumers(state) or not economy.r12_field_default(state,field.production_state) or str(economy.r11_capital_budget(state)["mode"]) != "balanced":
+        return false
+    if not buildings.set_r9_field_lifecycle(state,field.id,false) or not economy.install_r12_live_consumers(state) or economy.r12_field_default(state,field.production_state):
+        return false
+    for region in EconomySystem.R10_SOURCES:
+        var id := StringName(EconomySystem.R10_SOURCES[region]["resource"])
+        var routes := MedicineResourceSourceV1.routes_for_ingredient(id)
+        var regional: Array = routes.get("regional_expeditions",[])
+        var requirements := {}
+        requirements[str(id)] = 2
+        if regional.size() != 1 or str(regional[0]["region_id"]) != region or not bool(MedicineResourceSourceV1.routes_for_requirements(requirements).get("ok",false)):
+            return false
+    return state.sect.spirit_stones == cash and state.sect.warehouse_resources == stock

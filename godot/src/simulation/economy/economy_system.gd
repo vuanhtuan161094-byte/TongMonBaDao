@@ -247,6 +247,10 @@ func configure_v1(state: SimulationState, key: String, value: Variant) -> Dictio
         if int(value) < minimum or int(value) > maximum:
             return {"ok":false,"reason":"policy_out_of_bounds"}
         policy[key] = int(value)
+    if key == "r24_funded_jobs" and bool(value) and SectHallSystemV1.installed(state) and SX01PillPolicy.active(state):
+        # Existing player-facing funded-job switch owns activation.
+        # Fixtures/legacy modes keep their original explicit contracts.
+        install_r12_live_consumers(state)
     state.sect.economy_a_event_count += 1
     return {"ok":true,"key":key,"value":policy[key]}
 
@@ -625,6 +629,37 @@ func record_capital_payment(state: SimulationState, operation_id: String, site_i
     state.sect.economy_a_receipts[receipt_id] = {"kind":kind,"site_id":site_id,"cost":amount,
         "materials":materials,"day":int(state.tick/V2_DAY_TICKS),"tick":state.tick}
     state.sect.economy_a_event_count += 1
+
+# Native integration, not a second economy. Existing live funded saves
+# get missing defaults once; explicit field/mode choices are preserved.
+const R12_LIVE_KEY := "r12_live_consumers"
+
+func install_r12_live_consumers(state: SimulationState) -> bool:
+    if not r24_funded_jobs_enabled(state) or BuildingSystem.new().sx_v55_bulk_enabled(state):
+        return false
+    var hall := _r7_dispatch_hall(state)
+    if hall == null:
+        return false
+    if bool(hall.production_state.get(R12_LIVE_KEY,false)):
+        return true
+    var data := hall.production_state.duplicate(true)
+    data[R12_LIVE_KEY] = true
+    if not data.has(R11_CAPITAL_KEY):
+        data[R11_CAPITAL_KEY] = "balanced"
+    hall.production_state = data
+    state.building_event_count += 1
+    return true
+
+func r12_live_consumers_enabled(state: SimulationState) -> bool:
+    if not r24_funded_jobs_enabled(state):
+        return false
+    var hall := _r7_dispatch_hall(state)
+    return hall != null and bool(hall.production_state.get(R12_LIVE_KEY,false))
+
+func r12_field_default(state: SimulationState, field_data: Dictionary) -> bool:
+    if field_data.has("r9_lifecycle"):
+        return bool(field_data["r9_lifecycle"])
+    return r12_live_consumers_enabled(state)
 
 # D16 prospective discretionary producer investment controls. Preserve
 # mandatory progression and first Forge construction, and legacy saves.
@@ -1192,13 +1227,13 @@ func process_funded_dispatch(state: SimulationState) -> void:
     var resource := str(job["resource_id"])
     var quantity := int(job["quantity"])
     var earned := int(job["earned"])
+    sync_market_day(state)
     var stock := int(state.sect.economy_a_market_stock.get(resource,0))
     if quantity <= 0 or earned <= 0 or not R24_SALE_PRICES.has(resource) or earned != int(job["unit_price"])*quantity or int(job["unit_price"]) != market_sell_price(StringName(resource)) or quantity > WarehouseSystem.MAX_SAFE_STACK-stock or state.sect.spirit_stones > V2_MAX_STONES-earned:
         cancel_funded_dispatch(state,id)
         return
     # Original buyer reservation remains held until this synchronous commit.
     # Other purchases/sales cannot consume the held NPC budget or quota.
-    sync_market_day(state)
     state.sect.economy_a_market_stock[resource] = stock+quantity
     state.sect.economy_a_market_units_sold += quantity
     state.sect.spirit_stones += earned
@@ -1273,7 +1308,7 @@ func _r10_write(hall: BuildingState, job: Dictionary, region: String = "", node:
     hall.production_state = data
 
 func _r10_worker_ready(state: SimulationState, actor: DiscipleState, realm: int) -> bool:
-    if actor == null or not DiscipleRealmProgressV2.owns_v2_progression(actor) or not DiscipleRealmProgressV2.valid_profile(actor.v2_realm_progress) or not Eco01OriginVein.new().eligible_workers(state).has(actor.id):
+    if actor == null or not DiscipleRealmProgressV2.owns_v2_progression(actor) or not DiscipleRealmProgressV2.valid_profile(actor.v2_realm_progress) or not Eco01OriginVein.new()._worker_ready(state,actor):
         return false
     var progress := DiscipleRealmProgressV2.current(actor)
     return maxi(int(progress["cultivation"]["realm"]),int(progress["body"]["realm"])) >= realm

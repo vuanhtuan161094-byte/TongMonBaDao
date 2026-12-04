@@ -1234,7 +1234,11 @@ func process_tick(state: SimulationState) -> void:
         Eco01OriginVein.new().process_tick(state)
     # Also return outstanding cargo if the economy is disabled while in flight.
     EconomySystem.new().process_funded_dispatch(state)
-    EconomySystem.new().process_regional_expedition(state)
+    var economy := EconomySystem.new()
+    economy.process_regional_expedition(state)
+    if state.tick % 30 == 0 and SectHallSystemV1.installed(state) and SX01PillPolicy.active(state):
+        economy.install_r12_live_consumers(state)
+        _r12_supply_selected_alchemy(state,economy)
     var ids: Array = state.buildings.keys()
     ids.sort()
     for raw_id in ids:
@@ -1255,6 +1259,62 @@ func process_tick(state: SimulationState) -> void:
             _process_alchemy_jobs(state, building)
         if state.sect.economy_a_enabled and (building.building_type == TYPE_MINE or building.building_type == TYPE_LINH_FOREST):
             _process_resource_timers(state,building)
+
+# The existing selected recipe and auto-production policy request only
+# a genuinely missing ingredient. No automatic purchase, grant, or new
+# recipe selection. Explicit high-tier recipe and qualified assigned worker
+# are required before committing expedition wages.
+func _r12_supply_selected_alchemy(state: SimulationState, economy: EconomySystem) -> void:
+    if not economy.r12_live_consumers_enabled(state) or sx_v55_bulk_enabled(state) or not state.sect.workforce_enabled or not bool(state.sect.sx01_pill_policy.get("auto_production",false)) or str(state.sect.sx01_pill_policy.get("recipe_mode","")) != "fixed":
+        return
+    if not economy.r10_active_expedition(state).is_empty():
+        return
+    var workforce := WorkforceSystem.new()
+    var ids: Array = state.disciples.keys()
+    ids.sort()
+    for hall in _buildings_of_type(state,TYPE_ALCHEMY_HALL):
+        if hall.status != STATUS_ACTIVE or not bool(hall.production_state.get("recipe_enabled",true)):
+            continue
+        var recipe := StringName(hall.production_state.get("recipe_id",""))
+        var parsed := MedicineCatalogueV2.parse_recipe(recipe)
+        if int(parsed.get("realm",0)) < 18 or hall.level < alchemy_registry.required_hall_level(recipe):
+            continue
+        var plan: Dictionary = {}
+        for worker_id in active_worker_ids(state,hall):
+            var alchemist: DiscipleState = state.disciples.get(worker_id)
+            if alchemist == null or not DiscipleRealmProgressV2.progression_ready(alchemist):
+                continue
+            var level := workforce.profession_level_for_state(state,alchemist,PROF_ALCHEMY)
+            if level < alchemy_registry.required_profession_level(recipe):
+                continue
+            var candidate := _v57_alchemy_plan(state,hall,recipe,level)
+            if bool(candidate.get("ok",false)):
+                plan = candidate
+                break
+        if plan.is_empty():
+            continue
+        var requirements: Dictionary = plan["requirements"]
+        for region in EconomySystem.R10_SOURCES:
+            var spec: Dictionary = EconomySystem.R10_SOURCES[region]
+            var resource := StringName(spec["resource"])
+            if int(requirements.get(str(resource),0)) <= warehouse.available_quantity(state,resource) or not economy.r10_verified_region(state,region):
+                continue
+            var gather: StringName = &""
+            var haul: StringName = &""
+            for raw_id in ids:
+                var actor: DiscipleState = state.disciples[raw_id]
+                if not economy._r10_worker_ready(state,actor,int(spec["realm"])):
+                    continue
+                if OrganizationSystem.new().combat_role_for_disciple(state,actor.id) == OrganizationSystem.ROLE_LOGISTICS:
+                    if haul == &"" or workforce.profession_level_for_state(state,actor,WorkforceSystem.PROF_LOGISTICS) > workforce.profession_level_for_state(state,state.disciples[haul],WorkforceSystem.PROF_LOGISTICS):
+                        haul = actor.id
+                elif gather == &"" or workforce.profession_level_for_state(state,actor,PROF_MINING) > workforce.profession_level_for_state(state,state.disciples[gather],PROF_MINING):
+                    gather = actor.id
+            if gather == &"" or haul == &"":
+                continue
+            var result := economy.start_regional_expedition(state,region,gather,haul,"auto:%s:%d"%[region,state.tick])
+            if bool(result.get("ok",false)):
+                return
 
 func _default_alchemy_state() -> Dictionary:
     return {"recipe_enabled": true, "recipe_id": str(AlchemyRecipeRegistry.RECIPE_HOI_XUAN_DAN), "job_sequence": 0, "jobs": []}
@@ -1866,7 +1926,8 @@ func set_r9_field_lifecycle(state: SimulationState, field_id: StringName, enable
     return true
 
 func _r9_field_enabled(state: SimulationState, data: Dictionary, worker: DiscipleState) -> bool:
-    return bool(data.get("r9_lifecycle",false)) and worker != null and DiscipleRealmProgressV2.owns_v2_progression(worker) and EconomySystem.new().r24_funded_jobs_enabled(state) and not sx_v55_bulk_enabled(state)
+    var economy := EconomySystem.new()
+    return economy.r12_field_default(state,data) and worker != null and DiscipleRealmProgressV2.owns_v2_progression(worker) and economy.r24_funded_jobs_enabled(state) and not sx_v55_bulk_enabled(state)
 
 func _r9_seed_count(data: Dictionary, crop_id: String) -> int:
     return maxi(0,int(data.get("r9_seeds",{}).get(crop_id,0)))
@@ -2996,12 +3057,20 @@ func _select_crop(state: SimulationState, field: BuildingState, data: Dictionary
 func _select_missing_graded_recipe_crop(state: SimulationState,
         eligible: Array[StringName], recipe_id: StringName) -> StringName:
     var requirements := sx_v55_common_requirements(state,AlchemyRecipeRegistry.new().inputs(recipe_id))
+    var hall := primary_building(state,TYPE_ALCHEMY_HALL)
+    if hall != null and int(MedicineCatalogueV2.parse_recipe(recipe_id).get("realm",0)) >= 3:
+        var quality := maxi(1,int(hall.production_state.get("v57_selected_quality",0)))
+        var plan := MedicineCatalogueV2.r24_plan(recipe_id,quality)
+        if not plan.is_empty():
+            requirements = plan["inputs"]
     if requirements.is_empty():
         return &""
     var growing: Dictionary = {}
     for existing_field in _buildings_of_type(state, TYPE_SPIRIT_FIELD):
         for raw_plot in spirit_field_plots(state, existing_field):
             if not (raw_plot is Dictionary) or str(raw_plot.get("status", "")) != str(PLOT_GROWING):
+                continue
+            if str(raw_plot.get("r9_phase","")) == "propagate":
                 continue
             var planted_id := StringName(raw_plot.get("crop_id", ""))
             if not crop_registry.has(planted_id):

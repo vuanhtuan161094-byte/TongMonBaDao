@@ -72,6 +72,16 @@ static func routes_for_ingredient(resource_id: StringName) -> Dictionary:
                 instance_map_sources.append({"kind":"instanced_hunting_map","region_id":region,
                     "name":row["name"],"rare":true,"species_id":drop["species"],
                     "chance":drop["chance"],"quantity":drop["qty"]})
+    # R10 actual finite expedition delivery is a distinct source, not a
+    # guaranteed PvE drop. The runtime command still checks victory,
+    # workers, node stock, funded wages and return delivery.
+    var regional_sources: Array[Dictionary] = []
+    for region in EconomySystem.R10_SOURCES:
+        var spec: Dictionary = EconomySystem.R10_SOURCES[region]
+        if str(spec["resource"]) == str(resource_id):
+            regional_sources.append({"kind":"regional_expedition","region_id":region,"site":"C06",
+                "realm":int(spec["realm"]),"quantity":EconomySystem.R10_CARGO,
+                "requires_claimed_victory":true,"settlement":"sect_main_warehouse"})
     # The canonical P0 world is a separate continuous route: only an
     # authoritative kill reward with a real, loot-ready species can provide
     # the resource. Discover existing drop tables; never synthesize loot.
@@ -109,7 +119,7 @@ static func routes_for_ingredient(resource_id: StringName) -> Dictionary:
         "spirit_fields":crop_sources,"mines":mine_sources,
         "forests":forest_sources,"npc_markets":npc_sources,
         "instanced_maps":instance_map_sources,
-        "continuous_pve_p0":continuous_pve_sources}
+        "regional_expeditions":regional_sources,"continuous_pve_p0":continuous_pve_sources}
 
 static func routes_for_recipe(recipe_id: StringName) -> Dictionary:
     var registry := AlchemyRecipeRegistry.new()
@@ -139,7 +149,7 @@ static func routes_for_requirements(requirements: Dictionary) -> Dictionary:
             return source
         if source.get("spirit_fields",[]).is_empty() and source.get("mines",[]).is_empty() \
                 and source.get("forests",[]).is_empty() and source.get("npc_markets",[]).is_empty() \
-                and source.get("instanced_maps",[]).is_empty() and source.get("continuous_pve_p0",[]).is_empty():
+                and source.get("instanced_maps",[]).is_empty() and source.get("continuous_pve_p0",[]).is_empty() and source.get("regional_expeditions",[]).is_empty():
             return {"ok":false,"reason":"ingredient_without_authored_source","ingredient_id":str(raw_id)}
         inputs.append({"ingredient_id":str(raw_id),"quantity":int(requirements[raw_id]),
             "source":source})
@@ -168,6 +178,8 @@ static func guidance_text(recipe_id: StringName) -> String:
                 str(hunting_map.get("name","")),
                 " (hiếm)" if bool(hunting_map.get("rare",false)) else ""
             ])
+        for route in source.get("regional_expeditions",[]):
+            choices.append("Thu thập C06 cảnh giới %d: đã thắng và nhận thưởng vùng, cần đệ tử Hậu Cần giao Kho" % int(route["realm"]))
         for p0_route in source.get("continuous_pve_p0",[]):
             choices.append("PvE liên tục %d khu: hạ %s (%.1f%% mỗi lần hạ đúng loài, ×%d)" % [
                 int(p0_route.get("camp_count",0)),
