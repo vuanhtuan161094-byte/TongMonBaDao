@@ -1838,14 +1838,14 @@ func start_mentored_production(state: SimulationState, site_id: StringName, lear
     if site == null or learner == null or mentor_id == &"" or learner_id == mentor_id or not R24EarnedGear.worker_available_for_mentoring(state,learner):
         return {"ok":false,"reason":"mentor_pair_unavailable"}
     var profession := StringName(definition_for(site).get("profession_id",""))
-    if profession not in [PROF_MINING,PROF_HERBALISM,PROF_ALCHEMY] or building_for_profession(state,profession,learner) != site:
+    if profession not in [PROF_MINING,PROF_FORESTRY,PROF_HERBALISM,PROF_ALCHEMY] or building_for_profession(state,profession,learner) != site or site.status != STATUS_ACTIVE:
         return {"ok":false,"reason":"mentor_worksite_mismatch"}
     var workforce := WorkforceSystem.new()
     var level := workforce.profession_level_for_state(state,learner,profession)
     var speed := profession_modifiers.total_work_speed_factor(state,learner,level)
     var xp := workforce.expected_profession_xp_gain(state,learner,profession)
     match profession:
-        PROF_MINING: return _start_resource_timer(state,site,learner,speed,profession,xp,mentor_id)
+        PROF_MINING, PROF_FORESTRY: return _start_resource_timer(state,site,learner,speed,profession,xp,mentor_id)
         PROF_HERBALISM: return perform_spirit_field_step(state,learner,speed,profession_modifiers.total_profession_xp_factor(state,learner,profession),mentor_id)
         PROF_ALCHEMY: return perform_alchemy_step(state,learner,level,speed,xp,mentor_id)
     return {"ok":false,"reason":"mentor_profession_unavailable"}
@@ -2052,6 +2052,10 @@ func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, 
     var plots: Array = data.get("plots", [])
     var ready_index := _r9_ready_plot(data)
     if ready_index >= 0 and DiscipleRealmProgressV2.owns_v2_progression(disciple) and state.sect.economy_a_enabled:
+        # A requested teaching contract must not silently become an ordinary
+        # harvest. Harvest mentorship has no separate authored quote yet.
+        if mentor_id != &"":
+            return {"ok":false,"reason":"field_harvest_mentor_quote_required"}
         return _r9_start_harvest(state,field,data,ready_index,disciple,learning_factor)
     var planned := _first_startable_spirit_plot(state,field,data,disciple)
     if planned.is_empty():
@@ -2377,7 +2381,7 @@ func _process_resource_timers(state: SimulationState, building: BuildingState) -
             remaining.append(job)
             changed = true
             continue
-        if job.has("r8_node_reserved") and (worker.hp <= 0.0 or worker.injury_level != 0 or worker.region_id != &"sect" or not worker.active_pve_encounter_id.is_empty()):
+        if (job.has("r8_node_reserved") or int(job.get("r24_wage_cents",-1)) >= 0) and (worker.hp <= 0.0 or worker.injury_level != 0 or worker.region_id != &"sect" or not worker.active_pve_encounter_id.is_empty()):
             job["finish_tick"] = int(job["finish_tick"])+1
             remaining.append(job)
             changed = true

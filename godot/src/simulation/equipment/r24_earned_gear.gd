@@ -446,6 +446,18 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
             if wage < 0 or not economy.r24_can_admit(state,wage,int(row["fee_lt"])) or not warehouse.can_consume_requirements(state,row["inputs"]):
                 continue
             var kind := "talisman_craft" if personal.has(variant) else "talisman_learn"
+            # A paid mentor is optional: both workers explicitly opt into
+            # talisman work, and the existing quote owns all costs and slots.
+            if kind == "talisman_learn" and int(worker.work_preferences.get("talisman",0)) == 4:
+                for mentor_id in ids:
+                    if mentor_id == worker.id:
+                        continue
+                    var mentor: DiscipleState = state.disciples.get(mentor_id)
+                    if not worker_available_for_mentoring(state,mentor) or workforce.command_kind(mentor) != &"" or int(mentor.work_preferences.get("talisman",0)) != 4 or not data.get("talisman_learned",{}).get(str(mentor_id),{}).has(variant):
+                        continue
+                    var taught := start_talisman_order(state,worker.id,kind,variant,"",mentor_id)
+                    if bool(taught.get("ok",false)):
+                        return taught
             var order := start_talisman_order(state,worker.id,kind,variant)
             if bool(order.get("ok",false)):
                 return order

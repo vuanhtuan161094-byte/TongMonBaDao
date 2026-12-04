@@ -50,6 +50,10 @@ func _run() -> void:
         push_error("R8 finite source capacity/regrowth mismatch")
         quit(1)
         return
+    if not _forestry_mentor_lifecycle():
+        push_error("R24 funded forestry mentor lifecycle mismatch")
+        quit(1)
+        return
     if not _r9_field_lifecycle():
         push_error("R9 phased field seed and harvest mismatch")
         quit(1)
@@ -506,3 +510,70 @@ func _r12_consumer_activation() -> bool:
         if regional.size() != 1 or str(regional[0]["region_id"]) != region or not bool(MedicineResourceSourceV1.routes_for_requirements(requirements).get("ok",false)):
             return false
     return state.sect.spirit_stones == cash and state.sect.warehouse_resources == stock
+
+# Genuine V2 recruits, canonical two-worker site, real resource output and
+# frozen learner/mentor wages. Elevated teacher XP is isolated QA setup.
+func _forestry_mentor_lifecycle() -> bool:
+    var state := P37Factory.create_state(3031225)
+    var buildings := BuildingSystem.new()
+    var economy := EconomySystem.new()
+    var workforce := WorkforceSystem.new()
+    var warehouse := WarehouseSystem.new()
+    if not bool(economy.enable_v1(state).get("ok",false)):
+        return false
+    state.sect.economy_a_policy["r24_funded_jobs"] = true
+    state.sect.economy_a_policy["sect_pay_reserve"] = 0
+    state.sect.spirit_stones = 1000
+    state.sect.disciple_v2_birth_enabled = true
+    state.sect.v2_training_enabled = true
+    state.sect.v2_training_rules = DiscipleTrainingContentV2.canonical_rules()
+    state.sect.disciple_capacity = state.disciples.size()+2
+    var recruits: Array[DiscipleState] = []
+    for seed in [303811,303812]:
+        var candidate := DiscipleGeneratorOpenPoints.new().generate_candidate(state,DiscipleGeneratorV2.SOURCE_ORDINARY,seed)
+        if candidate == null:
+            return false
+        state.recruitment_candidates[candidate.id] = candidate
+        if not bool(RecruitmentSystem.new().accept_candidate(state,candidate.id).get("ok",false)):
+            return false
+        recruits.append(state.disciples[candidate.id])
+    var forest := buildings.primary_building(state,BuildingSystem.TYPE_LINH_FOREST)
+    if forest == null:
+        return false
+    for other in state.disciples.values():
+        if other.work_group_id == forest.worker_group_id:
+            other.work_group_id = &""
+            other.worksite_building_id = &""
+    for actor in recruits:
+        actor.work_group_id = forest.worker_group_id
+        actor.worksite_building_id = forest.id
+        actor.current_action = &"EVALUATE"
+    state.sect.workforce_event_count += 1
+    var learner := recruits[0]
+    var mentor := recruits[1]
+    mentor.profession_xp["forestry"] = 100000.0
+    var resource := buildings.forest_selected_material(forest)
+    var before := warehouse.quantity(state,resource)
+    var cash := state.sect.spirit_stones
+    var learner_wallet := learner.spirit_stones
+    var mentor_wallet := mentor.spirit_stones
+    var xp := workforce.profession_xp(learner,WorkforceSystem.PROF_FORESTRY)
+    var started := buildings.start_mentored_production(state,forest.id,learner.id,mentor.id)
+    if not bool(started.get("ok",false)):
+        push_error("Forestry mentor admission: "+str(started))
+        return false
+    var job: Dictionary = buildings.resource_timer_jobs(forest)[0]
+    if int(job.get("r24_wage_cents",-1)) <= 0 or int(job.get("r24_mentor_wage_cents",-1)) <= 0 or not R24EarnedGear.worker_busy(state,mentor.id) or bool(buildings.start_mentored_production(state,forest.id,learner.id,mentor.id).get("ok",false)) or warehouse.quantity(state,resource) != before or state.sect.spirit_stones != cash:
+        return false
+    var job_id := str(job["job_id"])
+    state.tick = int(job["finish_tick"])
+    buildings._process_resource_timers(state,forest)
+    if warehouse.quantity(state,resource) != before+int(job["output_quantity"]) or workforce.profession_xp(learner,WorkforceSystem.PROF_FORESTRY) <= xp or not state.sect.economy_a_receipts.has("wage:"+job_id) or not state.sect.economy_a_receipts.has("wage:"+job_id+":mentor") or not state.sect.economy_a_receipts.has("mentor:"+job_id):
+        return false
+    var paid := learner.spirit_stones-learner_wallet+mentor.spirit_stones-mentor_wallet
+    if paid <= 0 or cash-state.sect.spirit_stones != paid or R24EarnedGear.worker_busy(state,mentor.id) or not buildings.resource_timer_jobs(forest).is_empty():
+        return false
+    var after := state.sect.spirit_stones
+    var output := warehouse.quantity(state,resource)
+    buildings._process_resource_timers(state,forest)
+    return state.sect.spirit_stones == after and warehouse.quantity(state,resource) == output
