@@ -534,6 +534,17 @@ func perform_work(state: SimulationState, disciple: DiscipleState, profession_id
         return {"ok":false, "completed":false}
     if state.p3_7_buildings_enabled and building_system.disciple_has_active_spirit_plot(state, disciple.id):
         return {"ok":false, "completed":false, "reason":"busy_spirit_plot"}
+    if R24EarnedGear.enabled(state) and profession_id == PROF_FORGING:
+        var template_id := R24EarnedGear.auto_forge_candidate(state,disciple)
+        if template_id.is_empty():
+            return {"ok":false,"completed":false,"reason":"no_funded_earned_forge_demand"}
+        var order := R24EarnedGear.start_order(state,disciple.id,template_id,"craft")
+        if bool(order.get("ok",false)):
+            order["started"] = true
+            order["completed"] = false
+            if command_kind(disciple) == COMMAND_WORK and command_target(disciple) == PROF_FORGING:
+                clear_command(state,disciple)
+        return order
     if state.p3_7_buildings_enabled:
         if profession_id == PROF_MINING:
             return _perform_p3_7_mining(state, disciple)

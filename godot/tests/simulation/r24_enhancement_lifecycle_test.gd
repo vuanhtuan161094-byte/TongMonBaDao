@@ -260,5 +260,25 @@ func _run() -> void:
     worker.locked_equipment_slots.erase("head")
     if not _check(equip.try_auto_upgrade(state,worker) and str(worker.equipped_items.get("head","")) == upgrade_id and str(state.sect.equipment_items[head_id]["location"]) == "storage" and str(state.sect.equipment_items[head_id]["owner_id"]).is_empty() and state.sect.spirit_stones == auto_cash and worker.spirit_stones == auto_wallet,"strictly stronger auto replacement preserves investment"): return
     if not _check(not equip.try_auto_upgrade(state,worker),"auto replacement does not cycle"): return
+    # Auto work must route through a real funded craft, never legacy points.
+    site = buildings.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    var cloak := "design.gear.r01.cloak"
+    site.production_state["blueprints"][cloak] = "qa-researched"
+    site.production_state["learned"][str(worker_id)][cloak] = "qa-learned"
+    state.sect.work_policy = WorkforceSystem.POLICY_PRODUCTION
+    worker.current_action = &"EVALUATE"
+    state.sect.spirit_stones = 10000
+    if not _check(warehouse.add(state,&"linh_moc",5) and warehouse.add(state,&"tinh_lang_bi",5),"auto forge fixture BOM"): return
+    var support_before := state.sect.forge_support_points
+    var forge_xp_before := WorkforceSystem.new().profession_xp(worker,WorkforceSystem.PROF_FORGING)
+    var materials_before := warehouse.quantity(state,&"linh_moc")
+    if not _check(buildings.work_available(state,WorkforceSystem.PROF_FORGING,worker),"auto forge demand eligible"): return
+    var automatic := WorkforceSystem.new().perform_work(state,worker,WorkforceSystem.PROF_FORGING)
+    if not _check(bool(automatic.get("ok",false)) and bool(automatic.get("started",false)) and warehouse.quantity(state,&"linh_moc") == materials_before-1 and state.sect.forge_support_points == support_before,"auto forge real paid admission: "+str(automatic)): return
+    if not _check(not bool(WorkforceSystem.new().perform_work(state,worker,WorkforceSystem.PROF_FORGING).get("ok",false)),"auto forge reservation prevents duplicate"): return
+    _finish(state,site,automatic)
+    var auto_craft_id := "r24_item:"+str(automatic["job_id"])
+    if not _check(state.sect.equipment_items.has(auto_craft_id) and str(state.sect.equipment_items[auto_craft_id]["recipe_id"]) == cloak and state.sect.economy_a_receipts.has("wage:"+str(automatic["job_id"])) and WorkforceSystem.new().profession_xp(worker,WorkforceSystem.PROF_FORGING) > forge_xp_before and state.sect.forge_support_points == support_before,"auto forge output wage and profession XP"): return
+    if not _check(not buildings.work_available(state,WorkforceSystem.PROF_FORGING,worker),"auto forge stock satisfies demand"): return
     print("R24 ENHANCEMENT PAID LIFECYCLE PASS")
     quit(0)

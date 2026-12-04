@@ -2517,6 +2517,63 @@ static func _complete_affix(state: SimulationState, job: Dictionary) -> bool:
     state.sect.equipment_event_count += 1
     return true
 
+# The existing production + combat policies authorize a bounded self-gear
+# demand. Only personally learned ordinary recipes, empty unlocked nonweapon
+# slots and actual paid work qualify. Do not auto research or mass manufacture.
+static func auto_forge_candidate(state: SimulationState, worker: DiscipleState) -> String:
+    if not enabled(state) or state.sect.work_policy != WorkforceSystem.POLICY_PRODUCTION or state.sect.equipment_policy != EquipmentSystem.POLICY_COMBAT or not _available(state,worker):
+        return ""
+    var buildings := BuildingSystem.new()
+    var site := buildings.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    if site == null or site.status != BuildingSystem.STATUS_ACTIVE or worker.work_group_id != &"forge_hall" or not buildings.active_worker_ids(state,site).has(worker.id):
+        return ""
+    var data: Dictionary = site.production_state
+    var jobs: Array = data.get("jobs",[])
+    if occupied_job_slots(jobs) >= buildings.worker_slots(site):
+        return ""
+    var pending_slots: Dictionary = {}
+    for job in jobs:
+        if str(job.get("kind","")) == "upgrade":
+            return ""
+        if str(job.get("kind","")) == "craft":
+            var pending_row := definition(str(job.get("template_id","")))
+            pending_slots[str(pending_row.get("slot",""))] = true
+    var stocked_slots: Dictionary = {}
+    for value in state.sect.equipment_items.values():
+        if value is Dictionary and str(value.get("location","")) == "storage" and str(value.get("owner_id","")).is_empty() and bool(value.get("r24_earned",false)) and can_equip(worker,value):
+            stocked_slots[str(value.get("slot",""))] = true
+    var personal: Dictionary = data.get("learned",{}).get(str(worker.id),{})
+    var ids: Array = personal.keys()
+    ids.sort()
+    var economy := EconomySystem.new()
+    var warehouse := WarehouseSystem.new()
+    var level := WorkforceSystem.new().profession_level_for_state(state,worker,WorkforceSystem.PROF_FORGING)
+    var band := 4 if level >= 500 else (3 if level >= 250 else (2 if level >= 100 else (1 if level >= 25 else 0)))
+    var best := ""
+    var best_realm := -1
+    for raw_id in ids:
+        var id := str(raw_id)
+        var row := definition(id)
+        if row.is_empty() or not data.get("blueprints",{}).has(id) or not str(row.get("set_lineage","")).is_empty():
+            continue
+        var slot := str(row["slot"])
+        if slot == "weapon" or not EquipmentSystem.R24_SLOTS.has(StringName(slot)) or bool(worker.locked_equipment_slots.get(slot,false)) or not str(worker.equipped_items.get(slot,"")).is_empty() or pending_slots.has(slot) or stocked_slots.has(slot):
+            continue
+        var required := int(row["level"])
+        if int(row["realm"]) >= 3:
+            for material in row["bom"]:
+                if str(material).begins_with("tmb.monster.material."):
+                    required = maxi(30,required)
+        if site.level < required or realm(worker) < int(row["realm"]) or not warehouse.can_consume_requirements(state,row["bom"]):
+            continue
+        var labor := WorkforceSystem.r24_craft_workload_quote(int(row["seconds"]),int(row["wage_cents"][band]),"basic")
+        if labor.is_empty() or not economy.r24_can_admit(state,int(labor["wage_cents"])):
+            continue
+        if int(row["realm"]) > best_realm:
+            best = id
+            best_realm = int(row["realm"])
+    return best
+
 static func start_order(state: SimulationState, worker_id: StringName, template_id: String, kind: String, item_id: String = "", distribution: String = "basic", mentor_id: StringName = &"", enhancement_packs: int = 1, enhancement_protected: bool = false) -> Dictionary:
     if not enabled(state) or not state.disciples.has(worker_id):
         return {"ok":false,"reason":"forge_not_enabled"}

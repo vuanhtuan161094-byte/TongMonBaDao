@@ -889,6 +889,16 @@ func is_building_profession(profession_id: StringName) -> bool:
     return building_type_for_profession(profession_id) != &""
 
 func work_available(state: SimulationState, profession_id: StringName, disciple: DiscipleState = null) -> bool:
+    if R24EarnedGear.enabled(state) and profession_id == WorkforceSystem.PROF_FORGING:
+        if disciple != null:
+            return not R24EarnedGear.auto_forge_candidate(state,disciple).is_empty()
+        var forge := primary_building(state,TYPE_R24_FORGE)
+        if forge == null:
+            return false
+        for worker_id in active_worker_ids(state,forge):
+            if not R24EarnedGear.auto_forge_candidate(state,state.disciples.get(worker_id)).is_empty():
+                return true
+        return false
     match profession_id:
         PROF_MINING, PROF_FORESTRY:
             var producer := building_for_profession(state, profession_id, disciple)
