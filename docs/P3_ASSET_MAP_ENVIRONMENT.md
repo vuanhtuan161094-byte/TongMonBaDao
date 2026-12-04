@@ -17,6 +17,8 @@
 | LS-L09 | Quality gate: first approve one coherent concept and modular calibration; then same real module family must compose organic, production-oriented and grand layouts without seams or scale errors. Reject poor source/animation before bulk production. No prototype inflation, no new Studio, no geometric placeholders as finished art. |
 | LS-L10 | Preservation and scope: gameplay/EXP LOCK/+25/Core/Save, 24 AS-CHAR combat sets, PvE topology, monster art, combat VFX HOLD, existing UI/UX/equipment design and shared ownership remain unchanged. MAP01 art replacement is the only exception to approved-art preservation. No merge main, no new branch, no rig, no Codex Cloud, no external paid services. |
 
+> **Current production SOP:** [LS02 Hybrid Asset Factory](#ls02--hybrid-asset-factory-owner-selected-b-2026-12-04). The older single-asset render sequence is superseded; all design locks remain.
+
 ### Engineering baselines — retain unless measured incompatibility requires review
 - Current projection 50×26 px diamond at zoom 1 (25:13 axes); proposed 16×16 chunks (1,024 world chunks), initial unlocked area 96×96 subject to existing land authority, not a free land grant. Preserve existing coordinate/Save mapping and layout version; no implicit migration.
 - LOD starting targets: 4–8 px far, 16–32 px mid, 48–64 px near; approximately ten role/outfit families; reuse compatible art only. Exact frame counts, animation directions, atlas layout, zoom thresholds, batch implementation, route caching budget and visible population cap are tunable, not owner-locked values.
@@ -394,3 +396,24 @@ Production priority: calibration B01/B03/B04/B11 as 4 representative families on
 Status vocabulary: PLANNED / SOURCE_CANDIDATE / REJECTED / TECH_PASS / ART_REVIEWED / OWNER_APPROVED / INTEGRATED / WEB_ACCEPTED. Technical pass is not artistic approval; source presence is not runtime completion. Stop on wrong format or quality, at most two failed attempts of same method before redesign. No repeated full-project QA per texture. Batch visual contact plus final representative native images.
 
 References: [Godot TileSets](https://docs.godotengine.org/en/stable/tutorials/2d/using_tilesets.html) (padding/terrain modes), [Tiled terrain](https://docs.mapeditor.org/en/stable/manual/terrain/) (edge/corner matching), [Godot TileSet](https://docs.godotengine.org/en/stable/classes/class_tileset.html). No external assets copied. No image produced or test executed in this planning update. LS02 next action strictly T01 one grass master, verify repeat and actual projected composition before T02; no bulk art before calibration gate. No new runtime or Save change.
+
+## LS02 — Hybrid Asset Factory (owner selected B, 2026-12-04)
+
+**Current production method.** Supersedes the one-image-per-asset rule and T01-only sequence in the earlier SOP; LS-L01–L10, design gates and gameplay ownership remain unchanged. No fixed-city concept boards, no labels in source images, no crop of concept posters. Use bounded same-family source sheets, independent components, programmatic extraction, registration and composition. Target quantities are batch budgets, not generated counts or PASS.
+
+| Lot | Asset family | Method |
+|---|---|---|
+| AT01 | Grass, earth, stone, water | One 2×2 square source sheet of four flat orthographic material swatches; split independently, verify seams and actual game-scale sampling. T01 prior grass retained as candidate comparator, not forced replacement. |
+| AT02 | Landforms | Native isometric rock/cliff modules, 4–9 per pilot; increase only when separation and scale are reliable. |
+| AT03 | Roads, plazas, shoreline | Shared materials and connection masks by code; no independently painted inconsistent junctions. |
+| AT04–06 | Vegetation, rocks, garden and decor | Native isometric isolated sprites, 9–16 per sheet initially; increase to 25 only if native source resolution supports it. |
+| AT07–11 | Architecture | 4–6 independent same-family structures per sheet; large or complex landmarks separately. Match reference axes, ground pivot, doors, footprint, lighting. |
+| AT12 | Production props | 9–16 per pilot, up to 25 if separation/resolution pass. |
+| AT13 | Mini Chibi | One outfit/action family per sheet; real distinct poses, no rig or fake frame interpolation. |
+| AT14 | Environment and aura | Shared textures and restrained effects; reuse approved clocks and job states. |
+
+Flat materials are sampled in logical world coordinates using the existing 25:13 projection; do not rotate a square image by 45 degrees and call it a projected sprite. Buildings/trees/cliffs have vertical geometry and must be drawn natively in the correct view; never skew or squash a finished building to fake isometric perspective. Texture repeat domain is independent of logical tile and chunk size. Initial test 8/16-cell repeat domains; use world-space variation only after actual seam/scale review.
+
+Use code for deterministic masks, cropping, alpha checks, edge padding, packing, shared material blending, connectivity, composition and metadata; never use code to conceal malformed art. Split source sheets by measured boundaries, reject mixed swatches/clipped cells. Do not upscale low-resolution cells and claim new native detail. Keep original master, SHA256, crop rectangles, actual dimensions and processing provenance. Rework failed cells only; if whole format fails twice, stop that method. Batch QA Q0–Q4 on actual outputs, then Q5 same-kit composition after needed modules exist. Owner visual approval still required before live routes or bulk rollout; Q6 only after authorized runtime implementation. No new studio, no paid services, no main merge, no Codex Cloud.
+
+AT01 is the first permitted pilot lot. Source image and material candidates do not constitute integrated terrain or an approved kit. No new gameplay or runtime authority. Prior T01 is an unapproved candidate. 
