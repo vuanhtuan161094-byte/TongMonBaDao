@@ -201,3 +201,9 @@ Trước khi trình user:
 - nếu là mockup: map có còn là focal point không?
 
 Nếu một câu trả lời là `không`, chưa nên generate/finalize tiếp.
+
+## Owner lock — 2026-12-04: Huyền Mặc Tiên Hiệp
+
+Owner-approved overall direction: Huyền Mặc Tiên Hiệp (Dark Fantasy Xianxia 2D). This reconciles, not replaces, the approved art families. World/architecture/environment: colored hand-painted ink-wash, readable low-contrast ground, coherent isometric perspective and lighting. Characters: preserve the 24 original AS-CHAR sets, frames, sockets and scales; no redesign or pixel conversion. Monsters: existing Guofeng Shuimo direction. Combat VFX: preserve approved assets; Spirit Pixel for new authorized candidates only, existing gates/HOLD unchanged. UI/equipment: retain their separately approved Huyền Kim design systems, no recolor/redesign mandate. R1–R4 experimental ink-wash character conversions are rejected and must not enter runtime. Darkness is a regional mood, not a blanket black/purple tint. Preserve all approved art and source bytes; reuse existing art before authoring verified missing/failed assets; a candidate or technical pass is not owner visual approval.
+
+Current delivery: Web only at 1280×720, ONE GAME; no rig, no paid services, no Codex Cloud, no main merge. World art work does not authorize changes to UI/UX, characters, combat VFX, gameplay, map IDs/topology, save, economy or unlocks. See the current [world art audit and gap queue](P3_ASSET_MAP_ENVIRONMENT.md#owner-world-art-completion--2026-12-04) before commissioning art. Existing exact asset approval takes priority over a general mood direction.
