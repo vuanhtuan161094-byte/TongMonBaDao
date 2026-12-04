@@ -308,3 +308,89 @@ Status: RESEARCH / ENGINEERING RECOMMENDATIONS, not visual approval or implement
 
 ### Recommended next scope
 Keep LS02 art gate, but split its evidence into (a) coherent look-development reference and (b) same-kit modular calibration at native scale. Before bulk art, require both; then LS03 uses existing renderer as foundation. Technical implementation remains after owner visual approval and coordinated shared-writer scope. No change to LS-L01–L10, no code/asset changes, no tests executed in this research review.
+
+## LS02 production inventory and QA — 2026-12-04
+
+Status: DETAILED PRODUCTION PLAN, no new gameplay authority, no art/runtime PASS. Read under LS-L01–L10. User requests individual asset production rather than a whole-scene prompt. Earlier LS02 presentation boards are rejected as production sources; the single scenic concept is architecture mood reference only, not a placement fixture or module source. No need to generate another full-city poster. Start T01. All quantities below are proposed scope/budget, not owner-approved asset counts or evidence of completion.
+
+### Asset work breakdown (planning IDs, not gameplay IDs)
+| ID | Source family | Initial full-kit budget / method |
+|---|---|---|
+| T01 | grass ground | 3 tileable material masters: meadow, short jade grass, worn grass |
+| T02 | earth | 3: dry earth, compact soil, dark damp soil |
+| T03 | stone | 3: weathered stone, gravel, rocky ground |
+| T04 | special ground | 3: cultivation/planting soil, moss, sand/grit; base-material count 12 |
+| T05 | terrain transition | 6 initial compatible pairs: grass-earth, grass-stone, earth-stone, grass-moss, earth-planting soil, earth-sand; generate edge/corner masks or continuous blending by code; add pairs only for real adjacency |
+| T06 | elevation and landform | 12 independent modules: small/medium/large rock ridge; 4 cliff sides; 4 cliff corners; ramp/scenic slope. Cosmetic elevation unless canonical navigation says otherwise |
+| T07 | water | 2 seamless water masters; 16 shore connection states derived/validated from common edge material, not 16 unrelated generated images; 2 waterfall sizes and foam overlay; optional where map permits |
+| R01 | road | 3 material styles (earth, stone, premium stone); 16 N/E/S/W connectivity masks per style, 48 logical variants assembled by code from shared material and registered widths; no per-mask independent generation |
+| R02 | plaza/paving | 6 masters: plain slab, worn slab, decorative center, edge band, inner corner, outer corner |
+| R03 | bridge/access | 4 masters: wood and stone bridges A/B; optional validated access over real water/blocked topology, no forced bridge on flat land |
+| D01 | trees | 12: pine 3, bamboo 3, broadleaf 3, flowering 3 |
+| D02 | low scenery | 12: rock clusters 4, shrubs 4, grasses 4 |
+| D03 | decorative flowers/garden | 8: flower clusters 4, garden planters 2, lotus 2 |
+| D04 | built decoration | 12: fence/wall component masters (straight/end/corner for each), lamps 2, banners 2, stone ornaments 2; connectivity generated as needed |
+| D05 | production props | 16: ore/gem piles 3, log stacks 3, crates/sacks 4, cultivation/harvest tools 3, workshop props 3 |
+| D06 | construction props | 6: scaffolding 2, unfinished base 2, material pile 2; only show actual construction lifecycle |
+| B01–B27 | architecture families | 27 planning families tied to D16 facility/function crosswalk; one source master per supported orientation per family, A/B where actually needed; 27–54 base views before conditional variants, not all runtime-enabled |
+| B-ST | building states | shared scaffolding, active overlays and upgrade embellishments; no blanket full image per level or per state. State cues based on actual jobs/receipts |
+| C01–C10 | Mini Chibi | 8 profession outfits + cultivation/general and departure; 10 planning families; test one shared outfit first, 4 directional idle(2)/walk(4) candidate = 24 cels, add carry/work only as needed; no 168-frame combat requirement |
+| V01 | aura | white→gold progression; 6 sample grades (white/green/blue/purple/amber/gold) to calibrate, NOT locked tier count or progression mapping; shared outline/ring/glow assets, no per-worker emitter |
+| V02 | work effect | 8 role families, one local loop/receipt cue each: dust, leaves, crop activity, alchemy vapor, forge sparks, talisman ink, formation rune, logistics delivery cue. Existing VFX reused where compatible |
+| V03 | environment | cloud, ground mist, rain, ripple, leaf drift, ambient light: 6 effect families, reuse current clocks, no new weather mechanics |
+
+### Architecture crosswalk — D16 has 28 infrastructure/functional records, 27 potential physical families
+Chí Bảo is a functional collection, not mandatory building B28. D16 in [P3_7_BUILDING_TREE_SPEC.md](P3_7_BUILDING_TREE_SPEC.md#d16-content--28-infrastructurefunctional-records-and-candidate-unlock-crosswalk) remains the facility and economic authority. Candidate art may be designed without enabling facility gameplay; verify current source ID and actual consumer before assigning/activating. Do not make new IDs from these art IDs. A visual landmark and implemented service are not the same thing.
+
+| ID | Facility | Distinct silhouette / outdoor work cues |
+|---|---|---|
+| B01 | Đại Điện | civic hall, broad steps, banners, distinct roof mass |
+| B02 | Kho | loading porch, storage doors, stacked goods; one canonical inventory |
+| B03 | Đệ Tử Xá | compact dwelling modules, courtyard/entry |
+| B04 | Linh Điền | planting beds, irrigation edge, harvest states from actual crop |
+| B05 | Mỏ Linh Khoáng | shaft/rock face, ore staging, extraction activity |
+| B06 | Linh Lâm | managed grove, tree/cut/log site; real source state |
+| B07 | Tu Luyện Đài | open meditation platform, unobstructed seats |
+| B08 | Mật Thất | quiet enclosed chambers, discreet entrances |
+| B09 | Y Quán | clinic, herb drying, clear recovery access |
+| B10 | Luyện Đan Điện | alchemy furnace, herbal staging, exhaust |
+| B11 | Luyện Khí Điện | forge, chimney, anvil/workyard |
+| B12 | Săn Yêu Điện | expedition hall, muster yard |
+| B13 | Hậu Cần Điện | loading/cargo distribution yard |
+| B14 | Cổng Tông Môn | physical passable gate, no guidance portal alias |
+| B15 | Phường Thị | market stalls and trading hall |
+| B16 | Phù Lục Điện | paper/ink workshop and drying racks |
+| B17 | Trận Pháp Điện | inscription workbench, formation disc |
+| B18 | Ngự Thú Viện | enclosure and shelter, candidate facility |
+| B19 | Diễn Võ Trường | open weapon practice area, not body training duplicate |
+| B20 | Tàng Kinh Các | tall archive pavilion, scroll motifs |
+| B21 | Tửu Phường | jars and brewing yard |
+| B22 | Linh Trù Phòng | kitchen stove, food preparation porch |
+| B23 | Hoa Phường | flower/craft workshop |
+| B24 | Hồng Trần Phường | optional service courtyard, candidate |
+| B25 | Đấu Giá Các | prestigious trade hall |
+| B26 | Dẫn Tiên Đài | recruitment altar/portal, distinct from gate |
+| B27 | Rèn Thân Đường | strength-training courtyard and implements |
+
+Production priority: calibration B01/B03/B04/B11 as 4 representative families only AFTER T01–R01 basic material calibration; then actual existing/visible facilities, then candidate-only expansion families if authorized. D16 state and live source supersede any older building counts, art aliases or unlock assumptions. No fixed zoning or preset lots.
+
+### Source SOP and module registration
+1. One image call = one material, one independent object or one clearly bounded same-family cel strip only after a sample passes. Prompt only what should be drawn, style, view, composition, alpha/edge requirements and exclusions. No project title, asset plan table, status badges, atlas labels or whole-city instructions. For T01: top-down flat hand-painted muted jade grass seamless square texture, even diffuse light, no objects/roads/borders/text/cast shadows, no isometric diamond; engine projects it. For building: isolated full silhouette, same orthographic 25:13 reference axes, consistent roof scale, one calibrated light direction, transparent background, no terrain slab, labels or other buildings. Prompt cannot guarantee alpha or seamless edges; verify actual pixels.
+2. Source master target material 1024² where available, object master about 1024² or source-native, RGBA PNG for isolated objects, RGB PNG for opaque materials, no JPEG alpha. Actual resolution is measured, never fake upscaled detail. Retain original image, revision, prompt, reference, license/provenance and SHA256. Production exports sized to measured gameplay footprint/zoom; no blanket 256² or crop-based scaling. Building alpha trim retains original pivot/door offsets. Separate optional shadows and effects. Atlas gutter/extrusion initial 2–4 pixels, verify chosen filtering/mips, not universal guarantee. Lossless PNG/WebP after validation.
+3. Register source ID/path/hash, real dimensions/color space, world footprint, pivot/door/work sockets, orientation, render bounds, overhang, shadow/depth convention, collision/terrain authority reference, material family, connection mask, variant group, actual gameplay consumer, approval/status and dependencies. Use existing canonical registry and paths; extend only with coordinated writer; no competing registry, runtime IDs or parallel Studio.
+4. Code derives masks/rotations only if geometric and lighting correctness preserved, tile sampling, repeat-safe materials, path intersections, culling and actual composition. Do not use code to hide bad art, invent animation or indiscriminately mirror asymmetrical objects. Color/material standards and light direction must be measured against approved calibration; do not lock arbitrary hex before it.
+5. Static asset compositor is a check, not a second game. Show actual PNG composition at same world units and zoom; compare identical assets in three arrangements. Only after owner approval and source QA begin coordinated runtime implementation.
+
+### Lean QA gates (batch once, rework failed item only)
+| Gate | Evidence / fail rule |
+|---|---|
+| Q0 brief | correct ID, scope, source role, reference, format; no generated poster/infographic; wrong format => reject |
+| Q1 visual | hand-painted consistency, silhouette, material, scale/light; no clipping, wrong perspective, baked landscape/shadow mismatch, or unwanted objects; fail => do not extract/import |
+| Q2 technical | actual dimensions/format, alpha bbox and fringe on dark/light backgrounds, no opaque background, complete image, source hash and unique asset ID; metadata and safe paths present |
+| Q3 seam | offset wrap preview at half-width/height, 3×3 repeated material, edge mismatch diagnostic plus human visual review; compare actual world-coordinate 3×3 chunks, check all required transition masks and road masks 0–15, no holes/double borders/bleed at native and overview zoom. Edge metric is a diagnostic, not sufficient art PASS. |
+| Q4 fit | place on 50×26 projection grid, check real footprint/anchor/door/overhang against canonical site, neighboring assets, occlusion & allowed orientations; no per-object arbitrary warp or hidden obstruction |
+| Q5 same-kit | 3 genuinely recomposed layouts using identical registered sources, not generated screenshots; organic, dense production, grand; inspect near/far and empty buildable land |
+| Q6 runtime | only after art gate and LS03–06 authorization: native Web capture, actual placement/move/road continuity, existing save/receipts unaffected, real disciple job states, populated performance cases. 60 FPS desired/30 provisional floor on named device, record p95 and spikes; no guarantee. |
+Status vocabulary: PLANNED / SOURCE_CANDIDATE / REJECTED / TECH_PASS / ART_REVIEWED / OWNER_APPROVED / INTEGRATED / WEB_ACCEPTED. Technical pass is not artistic approval; source presence is not runtime completion. Stop on wrong format or quality, at most two failed attempts of same method before redesign. No repeated full-project QA per texture. Batch visual contact plus final representative native images.
+
+References: [Godot TileSets](https://docs.godotengine.org/en/stable/tutorials/2d/using_tilesets.html) (padding/terrain modes), [Tiled terrain](https://docs.mapeditor.org/en/stable/manual/terrain/) (edge/corner matching), [Godot TileSet](https://docs.godotengine.org/en/stable/classes/class_tileset.html). No external assets copied. No image produced or test executed in this planning update. LS02 next action strictly T01 one grass master, verify repeat and actual projected composition before T02; no bulk art before calibration gate. No new runtime or Save change.
