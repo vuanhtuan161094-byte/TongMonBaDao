@@ -311,16 +311,21 @@ func r24_available_cash(state: SimulationState, exclude_job_id: String = "",
     if state == null:
         return 0
     var reserved := r24_reserved_wages(state,exclude_job_id)
-    if not r24_funded_jobs_enabled(state) and reserved == 0:
+    var debt := int(unpaid_work_wages(state).get("total",0)) if include_arrears else 0
+    # Disabling new funded orders cannot erase earned outstanding obligations.
+    # Preserve legacy no-reservation behavior when there is no funded liability.
+    if not r24_funded_jobs_enabled(state) and reserved == 0 and debt == 0:
         return state.sect.spirit_stones
     var floor_cash := maxi(0,int(state.sect.economy_a_policy.get("sect_pay_reserve",0)))
-    var debt := int(unpaid_work_wages(state).get("total",0)) if include_arrears else 0
     return maxi(0,state.sect.spirit_stones-reserved-floor_cash-debt)
 
 func r24_can_admit(state: SimulationState, wage_cents: int, extra_cost: int = 0) -> bool:
-    if wage_cents < 0:
-        return true
-    return r24_available_cash(state) >= maxi(extra_cost,0)+int((wage_cents+99)/100)
+    if state == null or wage_cents < -1 or extra_cost < 0:
+        return false
+    # -1 is the historical no-frozen-wage sentinel, not a free extra-cost bypass.
+    if wage_cents == -1:
+        return r24_available_cash(state) >= extra_cost
+    return r24_available_cash(state) >= extra_cost+int((wage_cents+99)/100)
 
 func settle_work_wage(state: SimulationState, worker: DiscipleState, job_id: String,
         frozen_cents: int = -1) -> Dictionary:
@@ -585,6 +590,9 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
     var hunt_tax := 0
     var region_income := 0
     var study_income := 0
+    var personal_service_income := 0
+    var legacy_work_gross := 0
+    var legacy_work_tax := 0
     var purchases := 0
     var seed_costs := 0
     var wages := 0
@@ -605,6 +613,11 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
                 hunt_tax += maxi(int(receipt.get("tax",0)),0)
             "r24_region_day":
                 region_income += maxi(int(receipt.get("gross",0)),0)
+            "personal_hp_service":
+                personal_service_income += maxi(int(receipt.get("cost",0)),0)
+            "sx_v55_work_income":
+                legacy_work_gross += maxi(int(receipt.get("gross",0)),0)
+                legacy_work_tax += maxi(int(receipt.get("tax",0)),0)
             "market_buy":
                 purchases += maxi(int(receipt.get("cost",0)),0)
             "field_seed":
@@ -621,8 +634,14 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
         "income":income,"origin_income":origin_income,
         "hunt_gross":hunt_gross,"hunt_tax":hunt_tax,"study_income":study_income,"region_income":region_income,
         "purchases":purchases,"seed_costs":seed_costs,"wages":wages,
+        "personal_service_income":personal_service_income,
+        "legacy_work_gross":legacy_work_gross,"legacy_work_tax":legacy_work_tax,
+        # Only classified receipt types; other gameplay sinks remain outside.
+        "recorded_external_gross":income+origin_income+hunt_gross+region_income+legacy_work_gross,
+        "recorded_external_outflow":purchases+seed_costs,
+        "recorded_internal_net_to_sect":hunt_tax+study_income+personal_service_income+legacy_work_tax-wages,
         "net_market_and_wages":income-purchases-wages,
-        "net_recorded":income+origin_income+hunt_tax+study_income+region_income-purchases-seed_costs-wages
+        "net_recorded":income+origin_income+hunt_tax+study_income+region_income+personal_service_income+legacy_work_tax-purchases-seed_costs-wages
     }
 
 # SX-05: market throughput scales only after the Sect actually has 30+

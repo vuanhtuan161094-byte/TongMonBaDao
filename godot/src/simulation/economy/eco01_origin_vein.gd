@@ -106,7 +106,9 @@ func start(state: SimulationState, worker_id: StringName) -> Dictionary:
     data["job"] = {
         "job_id":id, "worker_id":str(actor.id),
         "started_tick":state.tick,"finish_tick":state.tick+JOB_TICKS,
-        "gross":GROSS_STONES,"site_id":str(hall.id)
+        "gross":GROSS_STONES,"site_id":str(hall.id),
+        # Snapshot only future admitted jobs; old jobs retain legacy fallback.
+        "wage_cents":maxi(0,int(state.sect.economy_a_policy.get("wage_per_batch",2)))*100
     }
     var production := hall.production_state.duplicate(true)
     production[KEY] = data
@@ -185,7 +187,7 @@ func process_tick(state: SimulationState) -> void:
         # tick, with no half-created wage or cash receipt.
         return
     state.sect.spirit_stones += GROSS_STONES
-    var wage := EconomySystem.new().settle_work_wage(state,worker,id)
+    var wage := EconomySystem.new().settle_work_wage(state,worker,id,int(job.get("wage_cents",-1)))
     if not bool(wage.get("ok",false)) or bool(wage.get("already_settled",false)):
         # Only the canonical EconomySystem may pay a worker; never partial.
         state.sect.spirit_stones -= GROSS_STONES
