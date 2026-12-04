@@ -1,7 +1,8 @@
 extends RefCounted
 
 # Physical costs are existing earned crafting materials, not free item grants.
-const MULTIPLIERS := [1.0,1.04,1.08,1.12,1.16,1.25,1.30,1.35,1.40,1.45,1.60,1.66,1.72,1.78,1.84,2.05,2.12,2.19,2.26,2.33,2.65,2.75,2.85,2.95,3.05,3.50]
+const LEGACY_V2_MULTIPLIERS := [1.0,1.04,1.08,1.12,1.16,1.25,1.30,1.35,1.40,1.45,1.60,1.66,1.72,1.78,1.84,2.05,2.12,2.19,2.26,2.33,2.65,2.75,2.85,2.95,3.05,3.50]
+const MULTIPLIERS := [1.0,1.04,1.08,1.12,1.16,1.25,1.30,1.35,1.40,1.45,1.55,1.60,1.65,1.70,1.75,1.90,1.95,2.00,2.05,2.10,2.25,2.32,2.39,2.46,2.53,2.75]
 const PROBABILITIES := [0.0,1.0,1.0,1.0,0.95,0.90,0.85,0.80,0.75,0.70,0.65,0.60,0.55,0.50,0.45,0.40,0.37,0.34,0.31,0.28,0.25,0.23,0.21,0.19,0.17,0.15]
 const MILESTONES := [5,10,15,20,25]
 const SLOTS := ["weapon","head","armor","cloak","bracers","gloves","belt","boots","pendant","ring"]
@@ -21,6 +22,37 @@ const SET_LINES := [["max_hp",0.03],["defense",0.04],["attack",0.05],["damage_re
 
 static func multiplier(level: int) -> float:
     return float(MULTIPLIERS[level]) if level >= 0 and level < MULTIPLIERS.size() else 0.0
+
+static func material_tier(realm: int) -> int:
+    return clampi(ceili(float(realm)/6.0),1,5)
+
+static func crystal_id(tier: int) -> String:
+    return "r24.enhance.crystal.%d"%tier
+
+static func ward_id(tier: int) -> String:
+    return "r24.enhance.ward.%d"%tier
+
+static func material_order(row: Dictionary, kind: String) -> Dictionary:
+    if row.is_empty() or kind not in ["enhance_crystal","enhance_ward"]:
+        return {"ok":false,"reason":"invalid_enhancement_material_order"}
+    var realm := int(row.get("realm",0))
+    if realm < 1 or realm > 30:
+        return {"ok":false,"reason":"invalid_enhancement_material_realm"}
+    var tier := material_tier(realm)
+    var inputs: Dictionary = {}
+    for id in row.get("bom",{}):
+        inputs[str(id)] = maxi(1,ceili(float(row["bom"][id])*(0.25 if kind == "enhance_crystal" else 0.15)))
+    if inputs.is_empty():
+        return {"ok":false,"reason":"missing_enhancement_material_basis"}
+    if kind == "enhance_ward":
+        inputs[crystal_id(tier)] = 3
+    var wages: Array = []
+    for wage in row["wage_cents"]:
+        wages.append(maxi(1,ceili(float(wage)*0.12)))
+    return {"ok":true,"bom":inputs,"fee_lt":maxi(1,ceili(float(row["value"])*(0.018 if kind == "enhance_crystal" else 0.025))),
+        "seconds":maxi(60,ceili(float(row["seconds"])*0.12)),"wage_cents":wages,
+        "output_id":crystal_id(tier) if kind == "enhance_crystal" else ward_id(tier),
+        "output_count":4 if kind == "enhance_crystal" else 1}
 
 static func quote(row: Dictionary, legacy: Dictionary, grade: int, current: int, packs: int = 1, protected: bool = false) -> Dictionary:
     if row.is_empty() or legacy.is_empty() or grade < 1 or grade > 12 or current < 0 or current >= 25 or packs < 1 or packs > 4:
@@ -48,6 +80,15 @@ static func quote(row: Dictionary, legacy: Dictionary, grade: int, current: int,
             var extra := maxi(1,ceili(base*(0.30+0.025*(target-15))*grade_factor))
             protection_bom[str(resource)] = extra
             bom[str(resource)] += extra
+    var tier := material_tier(int(row["realm"]))
+    var crystal := crystal_id(tier)
+    var crystal_count := ceili(float(target)/5.0)*packs
+    bom[crystal] = crystal_count
+    if protected:
+        var ward := ward_id(tier)
+        var ward_count := 2 if target >= 25 else 1
+        bom[ward] = ward_count
+        protection_bom[ward] = ward_count
     var unit_fee := maxi(1,ceili(float(row["value"])*(0.012+0.0018*target+0.00028*target*target)*grade_factor))
     var protection_fee := maxi(1,ceili(unit_fee*0.25)) if protected else 0
     var seconds_factor := 0.04+0.012*target
@@ -55,7 +96,7 @@ static func quote(row: Dictionary, legacy: Dictionary, grade: int, current: int,
     var wage_cents: Array = []
     for craft_wage in craft_wages:
         wage_cents.append(maxi(1,ceili(float(craft_wage)*seconds_factor)))
-    return {"ok":true,"version":2,"target":target,"packs":packs,"protected":protected,
+    return {"ok":true,"version":3,"target":target,"packs":packs,"protected":protected,"crystal_id":crystal,"crystal_count":crystal_count,
         "probability":probability,"drop_chance":drop_chance,"drop_levels":drop_levels,
         "actual_drop_probability":0.0 if protected else (1.0-probability)*drop_chance,
         "bom":bom,"protection_bom":protection_bom,"fee_lt":unit_fee*packs+protection_fee,
@@ -108,3 +149,70 @@ static func whole_set_sources(levels: Dictionary) -> Array:
         if weakest >= int(MILESTONES[i]):
             result.append(_source("r24/enhancement/full/%d"%MILESTONES[i],SET_LINES[i]))
     return result
+
+# A recorded success can be recovered only once and only while its level
+# survives. Legacy levels never mint unrecorded resources.
+static func retained_investment(item: Dictionary, level: int) -> Dictionary:
+    var result: Dictionary = {}
+    var ledger = item.get("r24_enhancement_investment",{})
+    if not ledger is Dictionary:
+        return result
+    for key in ledger:
+        var step := int(str(key))
+        var entry = ledger[key]
+        if step < 1 or step > level or str(step) != str(key) or not entry is Dictionary:
+            continue
+        var id := str(entry.get("id",""))
+        var count := int(entry.get("count",0))
+        var permitted := false
+        for tier in range(1,6):
+            if id == crystal_id(tier):
+                permitted = true
+        if permitted and count > 0 and count <= ceili(float(step)/5.0)*4:
+            result[str(step)] = {"id":id,"count":count}
+    return result
+
+static func recovered_materials(item: Dictionary) -> Dictionary:
+    var totals: Dictionary = {}
+    for entry in retained_investment(item,int(item.get("r24_enhancement",0))).values():
+        var id := str(entry["id"])
+        totals[id] = int(totals.get(id,0))+int(entry["count"])
+    var result: Dictionary = {}
+    for id in totals:
+        var recovered := int(floor(float(totals[id])*0.30))
+        if recovered > 0:
+            result[id] = recovered
+    return result
+
+# High-level effects use actual direct-hit settlement, not additional damage
+# packets, summons or independent RNG. Shared actor timers stop multi-hit abuse.
+const PROC_RULES := {
+    "weapon":{"threshold":20,"group":"keen","bonus":0.08,"icd":12.0},
+    "armor":{"threshold":20,"group":"guard","bonus":0.12,"icd":18.0},
+    "ring":{"threshold":25,"group":"finish","bonus":0.10,"icd":15.0},
+    "pendant":{"threshold":25,"group":"ward","bonus":0.10,"icd":20.0}
+}
+
+static func proc_source(id: String, slot: String, level: int) -> Dictionary:
+    var rule: Dictionary = PROC_RULES.get(slot,{})
+    if rule.is_empty() or level < int(rule["threshold"]) or id.is_empty():
+        return {}
+    var result := rule.duplicate(true)
+    result["source_id"] = "r24/enhancement/proc/"+id
+    result["channel"] = "enhancement_proc"
+    return result
+
+static func ready_proc(actor: Dictionary, group: String, now: float) -> Dictionary:
+    if str(actor.get("side","")) != "disciple" or bool(actor.get("is_v63_summon",false)) or now < float(actor.get("r24_enhancement_ready",{}).get(group,-1.0)):
+        return {}
+    for entry in actor.get("r24_context_effects",[]):
+        if entry is Dictionary and str(entry.get("channel","")) == "enhancement_proc" and str(entry.get("group","")) == group:
+            return entry
+    return {}
+
+static func commit_proc(actor: Dictionary, proc: Dictionary, now: float) -> void:
+    if proc.is_empty():
+        return
+    var ready: Dictionary = actor.get("r24_enhancement_ready",{})
+    ready[str(proc["group"])] = now+float(proc["icd"])
+    actor["r24_enhancement_ready"] = ready

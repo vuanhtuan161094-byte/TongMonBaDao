@@ -6718,7 +6718,7 @@ func _build_r24_forge_controls() -> void:
             continue
         item_picker.add_item("%s +%d / +%d"%[str(item["name"]),int(item.get("r24_enhancement",0)),R24EarnedGear.MAX_ENHANCEMENT])
         item_picker.set_item_metadata(item_picker.item_count-1,str(raw_id))
-    for pair in [["research","Nghiên cứu bản vẽ"],["learn","Học bản vẽ"],["craft","Rèn phẩm 1–3"],["specialized","Rèn phẩm 4–7"],["rare_learn","Học bản vẽ hiếm"],["chase","Rèn phẩm 8–12"],["upgrade","Nâng cấp Luyện Khí Điện"]]:
+    for pair in [["research","Nghiên cứu bản vẽ"],["learn","Học bản vẽ"],["craft","Rèn phẩm 1–3"],["specialized","Rèn phẩm 4–7"],["rare_learn","Học bản vẽ hiếm"],["chase","Rèn phẩm 8–12"],["upgrade","Nâng cấp Luyện Khí Điện"],["enhance_crystal","Luyện Huyền Tinh theo cảnh giới bản vẽ"],["enhance_ward","Chế Hộ Luyện Phù theo cảnh giới bản vẽ"]]:
         var action := Button.new()
         action.text = str(pair[1])
         action.disabled = worker_picker.item_count == 0 or not _runtime_ui_write_ready() or (str(pair[0]) != "upgrade" and recipe_picker.item_count == 0) or (str(pair[0]) == "specialized" and site.level < 20) or (str(pair[0]) in ["rare_learn","chase"] and site.level < 75)
@@ -6776,7 +6776,7 @@ func _build_r24_forge_controls() -> void:
             for material in quote["bom"]:
                 var need := int(quote["bom"][material])
                 var available := _warehouse_available(StringName(material))
-                parts.append("%s %d/%d"%[equipment_system.material_name(StringName(material)),available,need])
+                parts.append("%s %d/%d"%[ResourceRegistry.new().display_name(StringName(material)),available,need])
                 funded = funded and available >= need
             var wage_cents := 0
             if worker_picker.selected >= 0:
@@ -6809,6 +6809,42 @@ func _build_r24_forge_controls() -> void:
         enhance.pressed.connect(func() -> void:
             _r24_forge_action("enhance",worker_picker,recipe_picker,item_picker,packs.get_selected_id(),protection.button_pressed))
         building_management_container.add_child(enhance)
+        var destination_picker := OptionButton.new()
+        for index in range(item_picker.item_count):
+            destination_picker.add_item(item_picker.get_item_text(index))
+            destination_picker.set_item_metadata(index,item_picker.get_item_metadata(index))
+        building_management_container.add_child(destination_picker)
+        destination_picker.select(0)
+        var transfer_preview := Label.new()
+        transfer_preview.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        building_management_container.add_child(transfer_preview)
+        var transfer := Button.new()
+        transfer.text = "Chuyển cường hóa · nguồn về +0"
+        building_management_container.add_child(transfer)
+        var recover := Button.new()
+        recover.text = "Thu hồi Huyền Tinh · món đồ về +0"
+        building_management_container.add_child(recover)
+        var refresh_transfer := func(_index: int) -> void:
+            var source_id := str(item_picker.get_item_metadata(item_picker.selected))
+            var destination_id := str(destination_picker.get_item_metadata(destination_picker.selected))
+            var plan := R24EarnedGear.enhancement_transfer_quote(state,source_id,destination_id)
+            var valid := bool(plan.get("ok",false))
+            transfer.disabled = not valid or not _runtime_ui_write_ready() or EconomySystem.new().r24_available_cash(state) < int(plan.get("fee_lt",0))
+            var item: Dictionary = state.sect.equipment_items.get(source_id,{})
+            var recoverable := R24EarnedGear.EnhancementV2.recovered_materials(item)
+            var parts: Array[String] = []
+            for id in recoverable:
+                parts.append("%s ×%d"%[ResourceRegistry.new().display_name(StringName(id)),int(recoverable[id])])
+            recover.disabled = recoverable.is_empty() or R24EarnedGear.item_reserved(state,source_id) or not _runtime_ui_write_ready()
+            transfer_preview.text = ("Chuyển +%d → +%d · %d LT"%[int(plan["before"]),int(plan["target"]),int(plan["fee_lt"])] if valid else "Chọn món nhận +0, cùng ô/hệ vũ khí/phẩm, cùng hoặc kế cảnh giới.")
+            transfer_preview.text += "\nThu hồi 30% tinh đã đầu tư thành công: "+(" · ".join(parts) if not parts.is_empty() else "chưa có tinh thu hồi")
+        item_picker.item_selected.connect(refresh_transfer)
+        destination_picker.item_selected.connect(refresh_transfer)
+        refresh_transfer.call(0)
+        transfer.pressed.connect(func() -> void:
+            _r24_enhancement_exchange("transfer",str(item_picker.get_item_metadata(item_picker.selected)),str(destination_picker.get_item_metadata(destination_picker.selected))))
+        recover.pressed.connect(func() -> void:
+            _r24_enhancement_exchange("recover",str(item_picker.get_item_metadata(item_picker.selected)),""))
         var imprint_picker := OptionButton.new()
         var variants := R24EarnedGear.chanvan_catalogue()
         for variant_id in variants:
@@ -6950,6 +6986,15 @@ func _r24_artifact_action(kind: String, worker_picker: OptionButton, picker: Opt
     var variant_id := str(site.production_state.get("artifacts",{}).get(selected,{}).get("variant","")) if item_mode else selected
     var result := R24EarnedGear.start_artifact_order(state,worker_id,kind,variant_id,item_id)
     building_management_feedback = "Đã nhận công việc · hoàn thành dự kiến phút %d."%int(result.get("finish_tick",0)) if bool(result.get("ok",false)) else "Không thể thực hiện: "+str(result.get("reason",""))
+    if bool(result.get("ok",false)):
+        building_management_feedback += await _persist_ui_action_feedback()
+    _refresh_building_operation_content()
+
+func _r24_enhancement_exchange(kind: String, source_id: String, destination_id: String) -> void:
+    if not _runtime_ui_write_ready():
+        return
+    var result := R24EarnedGear.transfer_enhancement(state,source_id,destination_id) if kind == "transfer" else R24EarnedGear.recover_enhancement(state,source_id)
+    building_management_feedback = "Đã chuyển/thu hồi cường hóa." if bool(result.get("ok",false)) else "Không thể thực hiện: "+str(result.get("reason",""))
     if bool(result.get("ok",false)):
         building_management_feedback += await _persist_ui_action_feedback()
     _refresh_building_operation_content()
@@ -13281,6 +13326,10 @@ func _disciple_equipment_effect_text(item: Dictionary) -> String:
             var source: Dictionary = milestone_sources[i]
             var channel := str(source["channel"])
             lines.append("Mốc +%d: %s +%.1f%s"%[(i+1)*5,str(enhancement_names.get(channel,channel)),float(source["value"])*100.0," điểm %" if str(source["mode"]) == "percentage_points" else "%"])
+        var proc := R24EarnedGear.EnhancementV2.proc_source(str(item.get("id","")),str(item.get("slot","")),enhancement_level)
+        if not proc.is_empty():
+            var names := {"keen":"Phá phong: đòn kỹ năng hợp lệ +8% sát thương","guard":"Hộ thể: khi HP ≤35%, giảm 12% một đòn","finish":"Truy kích: mục tiêu HP ≤30%, +10% sát thương","ward":"Huyền hộ: giảm 10% một đòn nguyên tố"}
+            lines.append("%s · hồi %.0f giây"%[str(names.get(str(proc["group"]),"")),float(proc["icd"])])
         var affix_defs: Dictionary = R24EarnedGear.affix_catalogue().get("lines",{})
         for affix in item.get("r24_affixes",[]):
             var affix_def: Dictionary = affix_defs.get(str(affix.get("id","")),{})

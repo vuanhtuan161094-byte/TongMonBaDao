@@ -370,12 +370,12 @@ func _run() -> void:
     var row := R24EarnedGear.definition("design.gear.r01.weapon")
     var base := R24EarnedGear.flat_stats(row,1)
     var maximum := R24EarnedGear.flat_stats(row,12,25)
-    if not is_equal_approx(float(maximum["attack"]),4.6*1.495*3.5) or not R24EarnedGear.flat_stats(row,12,26).is_empty() or not R24EarnedGear.flat_stats(row,12,-1).is_empty():
+    if not is_equal_approx(float(maximum["attack"]),4.6*1.495*2.75) or not R24EarnedGear.flat_stats(row,12,26).is_empty() or not R24EarnedGear.flat_stats(row,12,-1).is_empty():
         push_error("R24 +25 stat/cap contract mismatch")
         quit(1)
         return
     var improved := R24EarnedGear.flat_stats(row,12,10)
-    if not is_equal_approx(float(base["attack"]),4.6) or not is_equal_approx(float(improved["attack"]),4.6*1.495*1.6):
+    if not is_equal_approx(float(base["attack"]),4.6) or not is_equal_approx(float(improved["attack"]),4.6*1.495*1.55):
         push_error("R24 grade/enhancement stats mismatch")
         quit(1)
         return
@@ -430,6 +430,33 @@ func _run() -> void:
     levels.erase("ring")
     if not R24EarnedGear.EnhancementV2.whole_set_sources(levels).is_empty():
         push_error("R24 enhancement incomplete set bonus")
+        quit(1)
+        return
+    for tier in range(1,6):
+        if not ResourceRegistry.new().has(StringName(R24EarnedGear.EnhancementV2.crystal_id(tier))) or not ResourceRegistry.new().has(StringName(R24EarnedGear.EnhancementV2.ward_id(tier))):
+            push_error("R24 enhancement unregistered material")
+            quit(1)
+            return
+    var crystal_plan := R24EarnedGear.EnhancementV2.material_order(row,"enhance_crystal")
+    var ward_plan := R24EarnedGear.EnhancementV2.material_order(row,"enhance_ward")
+    if int(crystal_plan.get("output_count",0)) != 4 or int(ward_plan.get("bom",{}).get("r24.enhance.crystal.1",0)) != 3 or int(protected_plan["bom"].get("r24.enhance.ward.1",0)) != 1:
+        push_error("R24 enhancement physical source and protection consumption")
+        quit(1)
+        return
+    var proc := R24EarnedGear.EnhancementV2.proc_source("test","weapon",20)
+    var actor := {"side":"disciple","r24_context_effects":[proc]}
+    if R24EarnedGear.EnhancementV2.ready_proc(actor,"keen",0.0).is_empty() or not R24EarnedGear.EnhancementV2.proc_source("test","weapon",19).is_empty():
+        push_error("R24 enhancement proc activation")
+        quit(1)
+        return
+    R24EarnedGear.EnhancementV2.commit_proc(actor,proc,0.0)
+    if not R24EarnedGear.EnhancementV2.ready_proc(actor,"keen",11.99).is_empty() or R24EarnedGear.EnhancementV2.ready_proc(actor,"keen",12.0).is_empty():
+        push_error("R24 enhancement proc cooldown")
+        quit(1)
+        return
+    var invested := {"r24_enhancement":2,"r24_enhancement_investment":{"1":{"id":"r24.enhance.crystal.1","count":4},"2":{"id":"r24.enhance.crystal.1","count":4},"3":{"id":"r24.enhance.crystal.1","count":4}}}
+    if int(R24EarnedGear.EnhancementV2.recovered_materials(invested).get("r24.enhance.crystal.1",0)) != 2 or R24EarnedGear.EnhancementV2.retained_investment(invested,1).size() != 1:
+        push_error("R24 enhancement recoverable investment")
         quit(1)
         return
     var state := P37Factory.create_state(3031101)

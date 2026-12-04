@@ -1469,6 +1469,20 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
         ratio *= R24EarnedGear.sustained_talisman_factor(attacker,"design.phu.12",target)
     if dot_bonus > 0.0:
         ratio *= 1.0+dot_bonus
+    var enhancement_attack: Dictionary = {}
+    var enhancement_guard: Dictionary = {}
+    if str(target.get("side","")) == "monster" and (context_kind == "basic" or owned_root):
+        if float(target["hp"]) <= 0.30*float(target["max_hp"]):
+            enhancement_attack = R24EarnedGear.EnhancementV2.ready_proc(attacker,"finish",now)
+        if enhancement_attack.is_empty() and owned_root:
+            enhancement_attack = R24EarnedGear.EnhancementV2.ready_proc(attacker,"keen",now)
+        if not enhancement_attack.is_empty():
+            ratio *= 1.0+float(enhancement_attack["bonus"])
+    if str(attacker.get("side","")) == "monster" and context_kind in ["basic","v63_skill","learned_skill","area_burst","area_slam"]:
+        if float(target["hp"]) <= 0.35*float(target["max_hp"]):
+            enhancement_guard = R24EarnedGear.EnhancementV2.ready_proc(target,"guard",now)
+        if enhancement_guard.is_empty() and CombatStatsV2.ELEMENTS.has(damage_element):
+            enhancement_guard = R24EarnedGear.EnhancementV2.ready_proc(target,"ward",now)
     var outgoing := R24EarnedGear.direct_modifiers(attacker.get("r24_context_effects",[]),attacker,target,context_kind,damage_element,false,false,now,0.0,matchup_factor)
     a_stats = a_stats.duplicate(true)
     a_stats["crit_chance"] = float(a_stats.get("crit_chance",0.05))+float(outgoing["crit_chance"])
@@ -1561,6 +1575,10 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
             var reduction := 0.15 if str(artifact["group"]) == "design.phapbao.12" else 0.12
             hit["damage"] = float(hit["damage"])*(1.0-reduction*float(artifact["magnitude"]))
             R24EarnedGear.commit_artifact(target,artifact,now)
+    var enhancement_absorbed := 0.0
+    if not enhancement_guard.is_empty() and float(hit.get("damage",0.0)) > 0.0:
+        enhancement_absorbed = float(hit["damage"])*float(enhancement_guard["bonus"])
+        hit["damage"] = float(hit["damage"])-enhancement_absorbed
     var talisman_ward: Dictionary = {}
     if context_kind in ["basic","v63_skill","learned_skill","area_burst","area_slam"] and str(attacker.get("side","")) == "monster":
         talisman_ward = R24EarnedGear.ready_talisman_ward(target,float(hit.get("damage",0.0)))
@@ -1574,6 +1592,12 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
         return 0.0
     var actual_damage := float(settlement["actual_damage"])
     target["hp"] = float(settlement["target_hp_after"])
+    if actual_damage > 0.0 and not enhancement_attack.is_empty():
+        R24EarnedGear.EnhancementV2.commit_proc(attacker,enhancement_attack,now)
+        _event("r24_enhancement_proc",{"actor_id":str(attacker["id"]),"group":str(enhancement_attack["group"]),"target_id":str(target["id"])})
+    if enhancement_absorbed > 0.0:
+        R24EarnedGear.EnhancementV2.commit_proc(target,enhancement_guard,now)
+        _event("r24_enhancement_proc",{"actor_id":str(target["id"]),"group":str(enhancement_guard["group"]),"absorbed":enhancement_absorbed})
     if actual_damage > 0.0 and dot_bonus > 0.0:
         R24EarnedGear.commit_dot_artifact(attacker,root_id)
     if actual_damage > 0.0 and not talisman_ward.is_empty():

@@ -316,6 +316,21 @@ static func claim_reward(state: SimulationState, spawn_data: Dictionary, battle:
                 return {"ok":false,"reason":"r24_leader_roster_mismatch"}
         spawn_data = canonical
     var items := preview_reward(spawn_data)
+    # Only a canonical, defeated boss in a real finite R24 encounter pays.
+    # Included in the existing atomic warehouse claim and duplicate guard.
+    if R24EarnedGear.enabled(state) and R24_REGIONS.has(region):
+        for mob in spawn_data.get("monsters",[]):
+            if str(mob.get("tier","")) != "boss":
+                continue
+            var real: Dictionary = battle.actors.get(str(mob.get("id","")),{})
+            if real.is_empty() or float(real.get("hp",1.0)) > 0.0 or str(real.get("tier","")) != "boss":
+                continue
+            var tier := R24EarnedGear.EnhancementV2.material_tier(int(R24_REGIONS[region]["realm"]))
+            var crystal := R24EarnedGear.EnhancementV2.crystal_id(tier)
+            var ward := R24EarnedGear.EnhancementV2.ward_id(tier)
+            items[crystal] = int(items.get(crystal,0))+4
+            items[ward] = int(items.get(ward,0))+1
+            break
     var guaranteed := preview_body_guarantee(state,spawn_data)
     for item_id in guaranteed.keys():
         items[item_id] = int(items.get(item_id,0))+int(guaranteed[item_id])

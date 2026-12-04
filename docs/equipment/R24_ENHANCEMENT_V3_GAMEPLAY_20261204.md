@@ -1,0 +1,6 @@
+# Enhancement V3 — balance and earned lifecycle
+Baseline a4f90395424695e0304ff11c9050aaf5b14393b7. VFX HOLD, Web only, no merge, no EXP edits.
+- Audit: ordinary full grade 12 +25 at equal realm and floor 1 before other builds V2 ATK/DEF/HP ~2.55/2.80/2.81x naked. V3 curve 1/1.25/1.55/1.90/2.25/2.75 at 0/5/10/15/20/25. Same milestone stat sources; special conditional effects +20 weapon/armor and +25 ring/pendant, distinct shared ICDs, no new damage packets. No Core formula edit.
+- Five Huyền Tinh and five Hộ Luyện Phù bands, realm 1–6, 7–12, 13–18, 19–24, 25–30. Physical timed forge material production from actual template BOM, crystals consumed in each V3 attempt, ward consumed on protection. Boss supply in canonical finite R24 victories only, once per claim. Existing jobs retain saved V2 quote and no new debit.
+- Transfer same slot, family, grade; same realm retains levels, next realm loses 2, target +0, donor +0, paid fee. Recovery 30% of surviving recorded successful crystal investment, no cash, legacy levels without receipts cannot mint materials. Reset to +0.
+- UI production/transfer/recovery actions and material quote, proc tooltip; current forge layout kept. Needs runtime and save-roundtrip verification, UI visual acceptance, affordability validation and QA of actual Boss claim. No claimed CI pass.
