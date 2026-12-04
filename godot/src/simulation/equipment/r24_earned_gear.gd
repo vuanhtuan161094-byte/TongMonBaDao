@@ -200,6 +200,10 @@ static func start_artifact_order(state: SimulationState, worker_id: StringName, 
     state.sect.spirit_stones -= fee
     var sequence := int(data.get("sequence",0))+1
     var job_id := "r24-forge:%s:%d"%[str(site.id),sequence]
+    if fee > 0:
+        var paid_cost := inputs.duplicate(true)
+        paid_cost["spirit_stones"] = fee
+        EconomySystem.new().record_capital_payment(state,job_id,str(site.id),"production_fee",paid_cost)
     jobs.append({"job_id":job_id,"worker_id":str(worker_id),"kind":kind,"template_id":variant_id,"item_id":item_id,"target":target,"inputs":inputs,"fee":fee,"started_tick":state.tick,"finish_tick":state.tick+minutes,"r24_wage_cents":-1})
     data["jobs"] = jobs
     data["sequence"] = sequence
@@ -415,6 +419,10 @@ static func start_talisman_order(state: SimulationState, worker_id: StringName, 
     state.sect.spirit_stones -= fee
     var sequence := int(data.get("sequence",0))+1
     var job_id := "r24-forge:%s:%d"%[str(site.id),sequence]
+    if fee > 0:
+        var paid_cost := inputs.duplicate(true)
+        paid_cost["spirit_stones"] = fee
+        EconomySystem.new().record_capital_payment(state,job_id,str(site.id),"production_fee",paid_cost)
     jobs.append({"job_id":job_id,"worker_id":str(worker_id),"kind":kind,"template_id":variant_id,"item_id":item_id,"target":target,"inputs":inputs,"fee":fee,"started_tick":state.tick,"finish_tick":state.tick+minutes,"r24_wage_cents":wage,"profession_xp_gain":xp,"mentor_id":str(mentor_id)})
     data["jobs"] = jobs
     data["sequence"] = sequence
@@ -1917,6 +1925,9 @@ static func start_build(state: SimulationState, worker_id: StringName) -> Dictio
     state.buildings[str(site.id)] = site
     worker.current_action = &"HOLD"
     state.building_event_count += 1
+    var paid_cost := inputs.duplicate(true)
+    paid_cost["spirit_stones"] = 30
+    EconomySystem.new().record_capital_payment(state,"r24-forge-build:"+str(site.id),str(site.id),"forge_construction",paid_cost)
     return {"ok":true,"building_id":str(site.id),"finish_tick":state.tick+38}
 
 # A direct transmission is the existing timed learning job, with an actual
@@ -2571,6 +2582,10 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
     state.sect.spirit_stones -= fee
     var sequence := int(data.get("sequence",0))+1
     var job_id := "r24-forge:%s:%d"%[str(site.id),sequence]
+    if fee > 0:
+        var paid_cost := inputs.duplicate(true)
+        paid_cost["spirit_stones"] = fee
+        EconomySystem.new().record_capital_payment(state,job_id,str(site.id),"production_fee",paid_cost)
     jobs.append({"job_id":job_id,"worker_id":str(worker_id),"kind":kind,"template_id":template_id,
         "item_id":item_id,"target":target,"distribution":distribution,"inputs":inputs,
         "quality_schema":QUALITY_SCHEMA,"started_tick":state.tick,"finish_tick":state.tick+maxi(1,ceili(float(seconds+passive_seconds)/60.0)),
@@ -2610,6 +2625,9 @@ static func start_upgrade(state: SimulationState, worker_id: StringName) -> Dict
     var sequence := int(data.get("sequence",0))+1
     var job_id := "r24-forge:%s:%d"%[str(site.id),sequence]
     var duration := maxi(1,int(plan["minutes"]))
+    var paid_cost := inputs.duplicate(true)
+    paid_cost["spirit_stones"] = fee
+    EconomySystem.new().record_capital_payment(state,job_id,str(site.id),"forge_upgrade",paid_cost)
     data["jobs"] = [{"job_id":job_id,"kind":"upgrade","worker_id":str(worker_id),
         "target":site.level+1,"started_tick":state.tick,"finish_tick":state.tick+duration,
         "r24_wage_cents":-1,"inputs":inputs,"fee":fee}]

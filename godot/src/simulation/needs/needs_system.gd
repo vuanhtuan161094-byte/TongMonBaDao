@@ -240,7 +240,8 @@ func process_logistics_tick(state: SimulationState) -> void:
             worker.metrics["logistics_completions"] = int(worker.metrics.get("logistics_completions",0))+1
             worker.current_action = &"EVALUATE"
             state.sect.workforce_event_count += 1
-            economy.settle_work_wage(state,worker,job_id,wage)
+            economy.settle_work_wage(state,worker,job_id,wage,
+                {"profession":"logistics","inputs":inputs,"outputs":{"needs_medicine":medicine_units,"needs_supply":supply_units},"elapsed_ticks":1})
         state.sect.needs_stats["r24_last_logistics_tick"] = state.tick
     else:
         state.sect.medicine_stock = mini(MEDICINE_CAP, old_medicine + medicine_per_worker * logistics_count)

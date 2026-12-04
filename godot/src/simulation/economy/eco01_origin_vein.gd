@@ -71,7 +71,7 @@ func eligible_workers(state: SimulationState) -> Array[StringName]:
     return eligible
 
 func _worker_ready(state: SimulationState, actor: DiscipleState) -> bool:
-    if actor == null or actor.region_id != &"sect" or actor.injury_level != 0 \
+    if actor == null or actor.hp <= 0.0 or actor.region_id != &"sect" or actor.injury_level != 0 \
             or not actor.active_pve_encounter_id.is_empty() or actor.active_job_id != &"" \
             or not actor.v63_study_job.is_empty() or not actor.work_cycle_state.is_empty() \
             or not actor.direct_command.is_empty():
@@ -82,7 +82,9 @@ func _worker_ready(state: SimulationState, actor: DiscipleState) -> bool:
         return false
     var buildings := BuildingSystem.new()
     return not buildings.disciple_has_active_timed_recipe(state,actor.id) \
-        and not buildings.disciple_has_active_spirit_plot(state,actor.id)
+        and not buildings.disciple_has_active_spirit_plot(state,actor.id) \
+        and buildings.active_resource_timer_for_worker(state,actor.id).is_empty() \
+        and not R24EarnedGear.worker_busy(state,actor.id)
 
 func start(state: SimulationState, worker_id: StringName) -> Dictionary:
     var hall := _hall(state)

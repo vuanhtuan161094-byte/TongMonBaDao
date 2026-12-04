@@ -38,6 +38,10 @@ func _run() -> void:
         push_error("R5 prospective funded wage band mismatch")
         quit(1)
         return
+    if not _delivery_accounting():
+        push_error("R6 delivered output and fee accounting mismatch")
+        quit(1)
+        return
     print("R24 ECONOMY WORKLOAD QUOTE PASS")
     quit(0)
 
@@ -95,6 +99,9 @@ func _local_dispatch() -> bool:
     needs.process_logistics_tick(state)
     var id := "wage:r24-logistics:30:"+str(worker.id)
     if warehouse.quantity(state,&"linh_coc") != before_stock-2 or state.sect.supply_stock != NeedsSystem.SUPPLY_CAP or not state.sect.economy_a_receipts.has(id) or WorkforceSystem.new().profession_xp(worker,WorkforceSystem.PROF_LOGISTICS) <= before_xp or not R24EarnedGear.worker_busy(state,worker.id):
+        return false
+    var recorded: Dictionary = economy.daily_market_cashflow(state).get("recorded_deliveries",{}).get("logistics",{})
+    if int(recorded.get("batches",0)) != 1 or int(recorded.get("inputs",{}).get("linh_coc",0)) != 2 or int(recorded.get("outputs",{}).get("needs_supply",0)) != 2:
         return false
     var cash := state.sect.spirit_stones
     var xp := WorkforceSystem.new().profession_xp(worker,WorkforceSystem.PROF_LOGISTICS)
@@ -168,3 +175,25 @@ func _capital_and_market_edges() -> bool:
     if bool(buildings.start_upgrade(state,mine.id).get("ok",false)):
         return false
     return int(economy.daily_market_cashflow(state).get("capital_costs",-1)) == price
+
+func _delivery_accounting() -> bool:
+    var state := P37Factory.create_state(3031218)
+    var economy := EconomySystem.new()
+    if not bool(economy.enable_v1(state).get("ok",false)):
+        return false
+    state.sect.spirit_stones = 100
+    state.sect.economy_a_policy["sect_pay_reserve"] = 0
+    var worker: DiscipleState = state.disciples.values()[0]
+    var before := worker.spirit_stones
+    var first := economy.settle_work_wage(state,worker,"qa-delivery",250,{"profession":"mining","outputs":{"thanh_thiet":2},"elapsed_ticks":10})
+    var replay := economy.settle_work_wage(state,worker,"qa-delivery",250,{"profession":"mining","outputs":{"thanh_thiet":99}})
+    if not bool(first.get("ok",false)) or not bool(replay.get("already_settled",false)) or worker.spirit_stones != before+2 or state.sect.spirit_stones != 98:
+        return false
+    # This is an isolated accounting fixture representing an already paid fee;
+    # actual Forge orders invoke the same recorder after the real debit.
+    state.sect.spirit_stones -= 7
+    economy.record_capital_payment(state,"qa-fee","qa-site","production_fee",{"spirit_stones":7,"linh_moc":1})
+    economy.record_capital_payment(state,"qa-fee","qa-site","production_fee",{"spirit_stones":7})
+    var report := economy.daily_market_cashflow(state)
+    var mining: Dictionary = report.get("recorded_deliveries",{}).get("mining",{})
+    return int(mining.get("batches",0)) == 1 and int(mining.get("outputs",{}).get("thanh_thiet",0)) == 2 and int(mining.get("due_wage_lt",0)) == 2 and int(report.get("production_fees",0)) == 7 and int(report.get("net_recorded",0)) == -9

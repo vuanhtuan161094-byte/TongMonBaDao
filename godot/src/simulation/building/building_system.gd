@@ -1599,6 +1599,11 @@ func _process_alchemy_jobs(state: SimulationState, hall: BuildingState) -> void:
         if state.tick < int(job.get("finish_tick", state.tick + 1)):
             remaining.append(job)
             continue
+        var paid_job_id := str(job.get("job_id",""))
+        if state.sect.economy_a_enabled and bool(job.get("economy_a_wage_eligible",false)) and not paid_job_id.is_empty() and state.sect.economy_a_receipts.has("wage:"+paid_job_id):
+            # Replayed completed job cannot deposit a second batch or XP.
+            changed = true
+            continue
         var output_id := StringName(job.get("output_resource_id", ""))
         var output_quantity := maxi(int(job.get("output_quantity", 0)), 0)
         if output_id == &"" or output_quantity <= 0 or not _deposit_resource(state, hall, str(output_id), output_quantity):
@@ -1614,7 +1619,9 @@ func _process_alchemy_jobs(state: SimulationState, hall: BuildingState) -> void:
             worker.metrics["alchemy_completions"] = int(worker.metrics.get("alchemy_completions", 0)) + 1
             state.sect.workforce_event_count += 1
             if state.sect.economy_a_enabled and bool(job.get("economy_a_wage_eligible", false)):
-                EconomySystem.new().settle_work_wage(state, worker, str(job.get("job_id", "")),int(job.get("r24_wage_cents",-1)))
+                EconomySystem.new().settle_work_wage(state, worker, str(job.get("job_id", "")),int(job.get("r24_wage_cents",-1)),
+                    {"profession":"alchemy","site_id":str(hall.id),"outputs":{str(output_id):output_quantity},"inputs":job.get("inputs",{}),
+                    "elapsed_ticks":maxi(0,state.tick-int(job.get("started_tick",state.tick)))})
         if mentor != null and int(job.get("r24_mentor_wage_cents",-1)) >= 0:
             EconomySystem.new().settle_work_wage(state,mentor,str(job["job_id"])+":mentor",int(job["r24_mentor_wage_cents"]))
             var transmissions: Dictionary = data.get("mentor_transmissions",{})
@@ -2058,6 +2065,10 @@ func _process_resource_timers(state: SimulationState, building: BuildingState) -
         var resource_id := StringName(job.get("resource_id",""))
         var units := int(job.get("output_quantity",0))
         var job_id := str(job.get("job_id",""))
+        if not job_id.is_empty() and state.sect.economy_a_receipts.has("wage:"+job_id):
+            # Durable wage receipt also proves this batch already settled.
+            changed = true
+            continue
         if resource_id == R24_DEEP_ORE and (building.building_type != TYPE_MINE \
                 or building.level < 70 or not building.production_state.has("r24_deep_node") \
                 or units != R24_DEEP_BATCH or int(job.get("r24_wage_cents",-1)) < 0):
@@ -2087,7 +2098,9 @@ func _process_resource_timers(state: SimulationState, building: BuildingState) -
         worker.metrics["%s_completions" % profession] = int(worker.metrics.get("%s_completions" % profession,0))+1
         state.sect.workforce_event_count += 1
         if cash_snapshot.is_empty():
-            EconomySystem.new().settle_work_wage(state,worker,job_id,int(job.get("r24_wage_cents",-1)))
+            EconomySystem.new().settle_work_wage(state,worker,job_id,int(job.get("r24_wage_cents",-1)),
+                {"profession":profession,"site_id":str(building.id),"outputs":{str(resource_id):units},
+                "elapsed_ticks":maxi(0,state.tick-int(job.get("started_tick",state.tick)))})
             if mentor != null and int(job.get("r24_mentor_wage_cents",-1)) >= 0:
                 EconomySystem.new().settle_work_wage(state,mentor,job_id+":mentor",int(job["r24_mentor_wage_cents"]))
                 state.sect.economy_a_receipts["mentor:"+job_id] = {"kind":"mentor_transmission","mentor_id":str(mentor_id),"learner_id":str(worker_id),"profession":profession,"resource_id":str(resource_id),"tick":state.tick}
@@ -2376,6 +2389,8 @@ func _resolve_spirit_plot(state: SimulationState, field: BuildingState, plot: Di
     var cash_snapshot: Dictionary = plot.get("sx_v55_r12_work",{})
     var wage_job_id := str(plot.get("economy_a_wage_job_id", ""))
     var worker_id := StringName(plot.get("assigned_worker_id", ""))
+    if not wage_job_id.is_empty() and state.sect.economy_a_receipts.has("wage:"+wage_job_id):
+        return true
     if not cash_snapshot.is_empty():
         var authentic_plan: Dictionary = SX_V55_BULK_PLANS.get(str(crop_id),{})
         if authentic_plan.is_empty() \
@@ -2403,7 +2418,9 @@ func _resolve_spirit_plot(state: SimulationState, field: BuildingState, plot: Di
         state.sect.workforce_event_count += 1
     if state.sect.economy_a_enabled and wage_job_id != "" and state.disciples.has(worker_id):
         if cash_snapshot.is_empty():
-            EconomySystem.new().settle_work_wage(state, state.disciples[worker_id], wage_job_id,int(plot.get("r24_wage_cents",-1)))
+            EconomySystem.new().settle_work_wage(state, state.disciples[worker_id], wage_job_id,int(plot.get("r24_wage_cents",-1)),
+                {"profession":"herbalism","site_id":str(field.id),"outputs":{str(crop_registry.output_resource_id(crop_id)):quantity},
+                "seed_lt":int(plot.get("paid_spirit_stones",0)),"elapsed_ticks":maxi(0,state.tick-int(plot.get("started_tick",state.tick)))})
         else:
             EconomySystem.new().sx_v55_r12_settle(
                 state,state.disciples[worker_id],wage_job_id,cash_snapshot)

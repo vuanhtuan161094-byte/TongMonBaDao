@@ -348,7 +348,7 @@ func r24_can_admit(state: SimulationState, wage_cents: int, extra_cost: int = 0)
     return r24_available_cash(state) >= extra_cost+int((wage_cents+99)/100)
 
 func settle_work_wage(state: SimulationState, worker: DiscipleState, job_id: String,
-        frozen_cents: int = -1) -> Dictionary:
+        frozen_cents: int = -1, delivered: Dictionary = {}) -> Dictionary:
     if state == null or not state.sect.economy_a_enabled or worker == null or job_id.is_empty():
         return {"ok":false,"reason":"invalid_wage_context"}
     var receipt_id := "wage:%s" % job_id
@@ -367,6 +367,11 @@ func settle_work_wage(state: SimulationState, worker: DiscipleState, job_id: Str
         state.sect.spirit_stones -= paid
         worker.spirit_stones += paid
     var receipt := {"kind":"wage","job_id":job_id,"worker_id":str(worker.id),"paid":paid,"due":wage,"tick":state.tick}
+    # Optional actual delivered-work evidence, attached at original settlement.
+    # No separate currency ledger, no inferred output on a legacy replay.
+    if not delivered.is_empty():
+        receipt["delivery"] = delivered.duplicate(true)
+        receipt["frozen_wage_cents"] = frozen_cents
     state.sect.economy_a_receipts[receipt_id] = receipt
     state.sect.economy_a_event_count += 1
     return {"ok":true,"already_settled":false,"receipt":receipt.duplicate(true)}
@@ -600,7 +605,7 @@ func field_seed_preflight_v1(state: SimulationState, crop_id: StringName) -> Dic
 # Called only after canonical building payment succeeds. This is accounting
 # evidence, never a second debit or authority to construct/upgrade a site.
 func record_capital_payment(state: SimulationState, operation_id: String, site_id: String, kind: String, cost: Dictionary) -> void:
-    if state == null or not state.sect.economy_a_enabled or operation_id.is_empty() or kind not in ["building_upgrade","production_annex"]:
+    if state == null or not state.sect.economy_a_enabled or operation_id.is_empty() or kind not in ["building_upgrade","production_annex","forge_construction","forge_upgrade","production_fee"]:
         return
     var receipt_id := "capital:"+operation_id
     if state.sect.economy_a_receipts.has(receipt_id):
@@ -643,7 +648,9 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
     var purchases := 0
     var seed_costs := 0
     var capital_costs := 0
+    var production_fees := 0
     var wages := 0
+    var deliveries: Dictionary = {}
     for raw_receipt in state.sect.economy_a_receipts.values():
         if not (raw_receipt is Dictionary):
             continue
@@ -670,10 +677,29 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
                 purchases += maxi(int(receipt.get("cost",0)),0)
             "field_seed":
                 seed_costs += maxi(int(receipt.get("cost",0)),0)
-            "building_upgrade", "production_annex":
+            "building_upgrade", "production_annex", "forge_construction", "forge_upgrade":
                 capital_costs += maxi(int(receipt.get("cost",0)),0)
+            "production_fee":
+                production_fees += maxi(int(receipt.get("cost",0)),0)
             "wage", "wage_arrears_payment":
                 wages += maxi(int(receipt.get("paid",0)),0)
+                var delivery: Dictionary = receipt.get("delivery",{})
+                var profession := str(delivery.get("profession",""))
+                if profession.is_empty():
+                    continue
+                var row: Dictionary = deliveries.get(profession,{"batches":0,"outputs":{},"inputs":{},"seed_lt":0,"paid_wage_lt":0,"due_wage_lt":0,"elapsed_ticks":0})
+                row["batches"] = int(row["batches"])+1
+                row["seed_lt"] = int(row["seed_lt"])+maxi(0,int(delivery.get("seed_lt",0)))
+                row["paid_wage_lt"] = int(row["paid_wage_lt"])+maxi(0,int(receipt.get("paid",0)))
+                row["due_wage_lt"] = int(row["due_wage_lt"])+maxi(0,int(receipt.get("due",0)))
+                row["elapsed_ticks"] = int(row["elapsed_ticks"])+maxi(0,int(delivery.get("elapsed_ticks",0)))
+                for category in ["outputs","inputs"]:
+                    var totals: Dictionary = row[category]
+                    var quantities: Dictionary = delivery.get(category,{})
+                    for item_id in quantities:
+                        totals[str(item_id)] = int(totals.get(str(item_id),0))+maxi(0,int(quantities[item_id]))
+                    row[category] = totals
+                deliveries[profession] = row
     # New R24 internal study fees are transfers from reserved personal cash,
     # recorded only by the authoritative completed study operation.
     for raw in state.sect.v63_learning_operation_receipts.values():
@@ -684,15 +710,16 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
         "income":income,"origin_income":origin_income,
         "hunt_gross":hunt_gross,"hunt_tax":hunt_tax,"study_income":study_income,"region_income":region_income,
         "purchases":purchases,"seed_costs":seed_costs,"wages":wages,
-        "capital_costs":capital_costs,"capital_position":r24_capital_position(state),
+        "capital_costs":capital_costs,"production_fees":production_fees,"capital_position":r24_capital_position(state),
+        "recorded_deliveries":deliveries,
         "personal_service_income":personal_service_income,
         "legacy_work_gross":legacy_work_gross,"legacy_work_tax":legacy_work_tax,
         # Only classified receipt types; other gameplay sinks remain outside.
         "recorded_external_gross":income+origin_income+hunt_gross+region_income+legacy_work_gross,
-        "recorded_external_outflow":purchases+seed_costs+capital_costs,
+        "recorded_external_outflow":purchases+seed_costs+capital_costs+production_fees,
         "recorded_internal_net_to_sect":hunt_tax+study_income+personal_service_income+legacy_work_tax-wages,
         "net_market_and_wages":income-purchases-wages,
-        "net_recorded":income+origin_income+hunt_tax+study_income+region_income+personal_service_income+legacy_work_tax-purchases-seed_costs-capital_costs-wages
+        "net_recorded":income+origin_income+hunt_tax+study_income+region_income+personal_service_income+legacy_work_tax-purchases-seed_costs-capital_costs-production_fees-wages
     }
 
 # SX-05: market throughput scales only after the Sect actually has 30+
