@@ -87,6 +87,14 @@ func begin(
             floor_index = int(c["floor"])
             body_realm = int(b["realm"])
             body_floor = int(b["floor"])
+        # New earned-region encounters must use real persisted progression.
+        # Existing saved battles are restored through their original snapshot.
+        if HuntingMapV2.R24_REGIONS.has(region) and R24EarnedGear.enabled(state):
+            if not DiscipleRealmProgressV2.progression_ready(living):
+                return {"ok":false,"reason":"regional_party_progression_required","disciple_id":disciple_id}
+            var required_realm := int(HuntingMapV2.R24_REGIONS[region]["realm"])
+            if maxi(realm,body_realm) < required_realm:
+                return {"ok":false,"reason":"regional_party_realm_required","required_realm":required_realm,"disciple_id":disciple_id}
         if scale_boss_to_tier and not v63_boss_id.is_empty():
             var required := V63HumanSkillCombatSystem.boss_challenge_coordinates(V63HumanSkillCombatSystem.boss_definition(v63_boss_id))
             var required_global := DiscipleRealmProgressV2.global_floor(required.x,required.y)

@@ -426,6 +426,17 @@ func _run() -> void:
         push_error("R24 harvest existing roll modifier")
         quit(1)
         return
+    var policy_battle := MapBattleV2.new(17)
+    var policy_boss := {"id":"boss","position":Vector2(5,5)}
+    policy_battle.actors["a"] = {"id":"a","side":"disciple","hp":20.0,"position":Vector2(6,5),"stats":{"defense":5.0}}
+    policy_battle.actors["b"] = {"id":"b","side":"disciple","hp":80.0,"position":Vector2(7,5),"stats":{"defense":25.0}}
+    policy_battle.actors["outside"] = {"id":"outside","side":"disciple","hp":1.0,"position":Vector2(30,5),"stats":{"defense":100.0}}
+    var policy_low := R24EarnedGear.leader_select_target(policy_battle,policy_boss,{"target_policy":"lowest_hp","range":6.0},{})
+    var policy_def := R24EarnedGear.leader_select_target(policy_battle,policy_boss,{"target_policy":"highest_defense","range":6.0},{})
+    if str(policy_low.get("id","")) != "a" or str(policy_def.get("id","")) != "b":
+        push_error("R24 local leader authored target policy")
+        quit(1)
+        return
     var summon_battle := MapBattleV2.new(17)
     summon_battle.actors["boss"] = {"id":"boss","v63_boss_id":"example","v63_custom_boss_ai":true,"v63_summon_ordinal":1,"species_id":"species","race_id":"race","max_hp":1000.0,"stats":{"attack":100.0,"defense":50.0}}
     var summon_row := {"id":"boss/summon/1","side":"monster","tier":"normal","v63_summon_parent":"boss","v63_summon_no_reward":true,"species_id":"species","race_id":"race","max_hp":30.0,"stats":{"attack":30.0,"defense":10.0},"spawn_slot_id":"boss/summon/1","slot_generation":1}

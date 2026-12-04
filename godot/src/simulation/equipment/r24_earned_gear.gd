@@ -3462,6 +3462,40 @@ static func leader_phase_bonus(actor: Dictionary, channel: String, now: float) -
     var modifier: Dictionary = row.get("phase_modifier",{})
     return float(modifier.get("value",0.0)) if str(modifier.get("channel","")) == channel else 0.0
 
+# Authored target policies are evaluated against real living targets in
+# cast range. Stable IDs break ties; never redirect a pending cast on load.
+static func leader_select_target(battle: MapBattleV2, actor: Dictionary, skill: Dictionary, fallback: Dictionary) -> Dictionary:
+    var policy := str(skill.get("target_policy","nearest"))
+    if policy in ["nearest","allies"]:
+        return fallback
+    if not policy in ["lowest_hp","highest_hp","highest_defense","cluster"]:
+        return {}
+    var origin: Vector2 = actor["position"]
+    var reach := float(skill.get("range",0.0))
+    var ids: Array = battle.actors.keys()
+    ids.sort()
+    var candidates: Array = []
+    for id in ids:
+        var candidate: Dictionary = battle.actors[id]
+        if str(candidate.get("side","")) == "disciple" and float(candidate.get("hp",0.0)) > 0.0 and not bool(candidate.get("is_v63_summon",false)) and origin.distance_to(candidate["position"]) <= reach:
+            candidates.append(candidate)
+    var best: Dictionary = {}
+    var best_score := -INF
+    for candidate in candidates:
+        var score := 0.0
+        match policy:
+            "lowest_hp": score = -float(candidate["hp"])
+            "highest_hp": score = float(candidate["hp"])
+            "highest_defense": score = float(candidate.get("stats",{}).get("defense",0.0))
+            "cluster":
+                for other in candidates:
+                    if _leader_matches(other["position"],origin,candidate["position"],str(skill["shape"]),reach):
+                        score += 1.0
+        if is_finite(score) and (best.is_empty() or score > best_score):
+            best = candidate
+            best_score = score
+    return best
+
 static func leader_try_begin(battle: MapBattleV2, actor: Dictionary, target: Dictionary) -> bool:
     if battle.world_mode or target.is_empty() or float(actor.get("hp",0.0)) <= 0.0:
         return false
@@ -3481,17 +3515,23 @@ static func leader_try_begin(battle: MapBattleV2, actor: Dictionary, target: Dic
     if skill.is_empty() or battle.now < float(actor["next_skill"]):
         return false
     var shape := str(skill["shape"])
+    var chosen := target
     if shape in ["self_guard","ally_buff"]:
         center = origin
-    elif origin.distance_to(center) > float(skill["range"]):
-        return false
+    else:
+        chosen = leader_select_target(battle,actor,skill,target)
+        if chosen.is_empty():
+            return false
+        center = chosen["position"]
+        if origin.distance_to(center) > float(skill["range"]):
+            return false
     var delay := float(skill["cast_seconds"])
     # D16 lacks angle/width/radius: use 90-degree cone, 0.8-cell half-width
     # line, and existing boss circle radius 2.8. Save fixed origin/aim.
     var radius := 2.8 if shape == "circle" else float(skill["range"])
     battle.pending_casts.append({"caster":str(actor["id"]),"center":center,"ready":battle.now+delay,
         "radius":radius,"ratio":float(skill["damage_ratio"]),"maximum":int(skill["target_limit"]),
-        "r24_leader_action":"control" if row.has("control_signature") else "signature","origin_x":origin.x,"origin_y":origin.y,"target_id":str(target["id"])})
+        "r24_leader_action":"control" if row.has("control_signature") else "signature","origin_x":origin.x,"origin_y":origin.y,"target_id":str(chosen["id"])})
     actor["next_skill"] = battle.now+float(skill["cooldown_seconds"])
     battle._event("telegraph",{"caster":str(actor["id"]),"center":center,"radius":radius,"release_at":battle.now+delay,"skill":str(skill["id"]),"shape":shape})
     return true
