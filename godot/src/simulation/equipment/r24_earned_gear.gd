@@ -3267,7 +3267,10 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
             elif str(job["distribution"]) == "chase":
                 grade = chase_grade(roll)
             var id := "r24_item:"+job_id
-            if data.get("consumed_items",{}).has(id):
+            if data.get("consumed_items",{}).has(id) or state.sect.equipment_items.has(id):
+                # Existing output without a terminal receipt is ambiguous,
+                # not authorization for a second wage or profession XP.
+                job["blocked_reason"] = "craft_output_without_terminal_receipt"
                 remaining.append(job)
                 continue
             if not state.sect.equipment_items.has(id):

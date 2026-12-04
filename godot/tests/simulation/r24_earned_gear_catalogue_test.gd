@@ -627,6 +627,8 @@ func _run() -> void:
             return
     var loot_state := P37Factory.create_state(2034)
     loot_state.sect.equipment_enabled = true
+    var initial_items := loot_state.sect.equipment_items.duplicate(true)
+    var delivered_ids: Array = []
     var loot_economy := EconomySystem.new()
     loot_economy.enable_v1(loot_state)
     loot_economy.configure_v1(loot_state,"r24_funded_jobs",true)
@@ -639,6 +641,11 @@ func _run() -> void:
             quit(1)
             return
         var acquired := R24EarnedGear.deliver_equipment_loot(loot_state,planned)
+        if acquired.size() != 1 or delivered_ids.has(acquired[0]) or initial_items.has(acquired[0]):
+            push_error("R24 distinct loot delivery realm "+str(r))
+            quit(1)
+            return
+        delivered_ids.append(acquired[0])
         var gear_item: Dictionary = loot_state.sect.equipment_items.get(acquired[0],{})
         if not R24EarnedGear.valid_item(gear_item) or int(R24EarnedGear.definition(str(gear_item["recipe_id"]))["realm"]) != r or int(gear_item["r24_grade"]) < 4 or str(gear_item["r24_source_kind"]) != "loot" or gear_item.has("r24_paid_base_bom"):
             push_error("R24 loot instance ownership/provenance")
@@ -658,8 +665,27 @@ func _run() -> void:
         quit(1)
         return
     var loot_loaded := SimulationState.from_dict(JSON.parse_string(JSON.stringify(loot_state.to_dict())))
-    if loot_loaded == null or loot_loaded.sect.equipment_items.size() != 30 or loot_loaded.sect.r24_equipment_loot_budget != loot_state.sect.r24_equipment_loot_budget:
-        push_error("R24 loot save roundtrip")
+    if loot_loaded == null:
+        push_error("R24 loot save roundtrip: decode rejected")
+        quit(1)
+        return
+    if delivered_ids.size() != 30 or loot_loaded.sect.equipment_items.size() != initial_items.size()+30 or loot_loaded.sect.equipment_items.size() != loot_state.sect.equipment_items.size():
+        push_error("R24 loot save roundtrip: item count initial=%d before=%d after=%d"%[initial_items.size(),loot_state.sect.equipment_items.size(),loot_loaded.sect.equipment_items.size()])
+        quit(1)
+        return
+    for id in loot_state.sect.equipment_items:
+        if not loot_loaded.sect.equipment_items.has(id):
+            push_error("R24 loot save roundtrip: missing "+str(id))
+            quit(1)
+            return
+    for id in delivered_ids:
+        var loaded_item: Dictionary = loot_loaded.sect.equipment_items[id]
+        if not R24EarnedGear.valid_item(loaded_item) or JSON.stringify(loaded_item) != JSON.stringify(loot_state.sect.equipment_items[id]):
+            push_error("R24 loot save roundtrip: changed earned item "+str(id))
+            quit(1)
+            return
+    if JSON.stringify(loot_loaded.sect.r24_equipment_loot_budget) != JSON.stringify(loot_state.sect.r24_equipment_loot_budget):
+        push_error("R24 loot save roundtrip: budget mismatch")
         quit(1)
         return
     print("R24 six-grade construction, migration and loot plan PASS")

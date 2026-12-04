@@ -30,12 +30,12 @@ func _run() -> void:
         and bool(economy.enable_v1(state).get("ok",false))
         and not economy.sx_v55_r12_enabled(state),
         "Source must be six original disciples, 500 LT and public LT2/T2/W2 HOLD"): return
-    if not _check(crops.all_crop_ids().size() == 3
+    if not _check(crops.all_crop_ids().size() == 6 and crops.eligible_crop_ids(1).size() == 2
         and crops.cost(&"linh_coc") == 3
         and crops.cost(&"thanh_linh_thao") == 4
         and crops.cost(&"tu_van_thao") == 14
         and not crops.eligible_crop_ids(1).has(&"tu_van_thao"),
-        "Only real authored field crops 3/4/14 LT allowed"): return
+        "Six authored crops with only two unlocked at Lv1; basic fees 3/4/14 LT"): return
     if not _check(not bool(economy.field_seed_preflight_v1(state,&"made_up_crop").get("ok",false)),
         "Ghost crop earned seed quote"): return
     if not _check(_model_conditional_6_30_1_7_30(state),
@@ -85,6 +85,9 @@ func _run() -> void:
         "Genuine new V2 worker lacks a valid Field slot"): return
     if not _check(bool(economy.configure_v1(state,"r24_funded_jobs",true).get("ok",false)),
         "R24 funded-job policy must enable prospectively"): return
+    # This older test exercises the retained one-stage paid contract;
+    # the separate R9 fixture tests phased plant/grow/harvest/nursery.
+    if not _check(buildings.set_r9_field_lifecycle(state,field.id,false),"explicit legacy field contract"): return
     var before_cash := state.sect.spirit_stones
     var before_receipt_count := state.sect.economy_a_receipts.size()
     var begin := workforce.perform_work(state,actor,WorkforceSystem.PROF_HERBALISM)

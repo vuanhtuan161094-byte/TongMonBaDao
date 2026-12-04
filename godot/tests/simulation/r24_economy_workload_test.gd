@@ -342,12 +342,23 @@ func _r9_field_lifecycle() -> bool:
         return false
     var actor: DiscipleState = state.disciples[candidate.id]
     var field := buildings.primary_building(state,BuildingSystem.TYPE_SPIRIT_FIELD)
-    if field == null or not workforce.assign_group(state,actor.id,&"herbalism_crew") or not workforce.assign_worksite(state,actor.id,field.id) or not buildings.set_r9_field_lifecycle(state,field.id,true) or not buildings.set_spirit_field_policy(state,field.id,BuildingSystem.FIELD_POLICY_FIXED,&"linh_coc"):
+    if field == null:
+        push_error("R9 fixture: missing Field")
+        return false
+    # FIXED policy requires Lv10. Verify the real gate, then use a Lv10
+    # isolated facility fixture instead of changing the gameplay unlock.
+    if field.level < 10 and buildings.set_spirit_field_policy(state,field.id,BuildingSystem.FIELD_POLICY_FIXED,&"linh_coc"):
+        push_error("R9 fixture: early fixed policy bypass")
+        return false
+    field.level = maxi(10,field.level)
+    if not workforce.assign_group(state,actor.id,&"herbalism_crew") or not workforce.assign_worksite(state,actor.id,field.id) or not buildings.set_r9_field_lifecycle(state,field.id,true) or not buildings.set_spirit_field_policy(state,field.id,BuildingSystem.FIELD_POLICY_FIXED,&"linh_coc"):
+        push_error("R9 fixture: qualified Field admission failed")
         return false
     var warehouse := WarehouseSystem.new()
     var before := warehouse.quantity(state,&"linh_coc")
     var planted := buildings.perform_spirit_field_step(state,actor,1.0)
     if not bool(planted.get("ok",false)) or not buildings.disciple_has_active_spirit_plot(state,actor.id):
+        push_error("R9 plant admission: "+str(planted))
         return false
     state.tick += 1
     buildings._process_spirit_field_plots(state,field)
@@ -359,6 +370,7 @@ func _r9_field_lifecycle() -> bool:
         return false
     var harvest := buildings.perform_spirit_field_step(state,actor,1.0)
     if not bool(harvest.get("ok",false)) or str(harvest.get("work_kind","")) != "r9_harvest":
+        push_error("R9 harvest admission: "+str(harvest))
         return false
     state.tick += 1
     buildings._process_spirit_field_plots(state,field)
