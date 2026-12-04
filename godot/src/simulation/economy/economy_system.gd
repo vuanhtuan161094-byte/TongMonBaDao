@@ -1328,7 +1328,7 @@ func _r10_worker_ready(state: SimulationState, actor: DiscipleState, realm: int)
     var progress := DiscipleRealmProgressV2.current(actor)
     return maxi(int(progress["cultivation"]["realm"]),int(progress["body"]["realm"])) >= realm
 
-func start_regional_expedition(state: SimulationState, region: String, gather_id: StringName, haul_id: StringName, request_id: String) -> Dictionary:
+func start_regional_expedition(state: SimulationState, region: String, gather_id: StringName, haul_id: StringName, request_id: String, downstream_wage_cents: int = 0) -> Dictionary:
     if not r24_funded_jobs_enabled(state) or not R10_SOURCES.has(region) or bool(state.sect.economy_a_policy.get("sx_v55_bulk_production",false)) or request_id.is_empty() or request_id.length() > 80 or gather_id == haul_id:
         return {"ok":false,"reason":"expedition_not_authorized"}
     var id := R10_PREFIX+request_id
@@ -1363,7 +1363,7 @@ func start_regional_expedition(state: SimulationState, region: String, gather_id
         return {"ok":false,"reason":"expedition_node_depleted"}
     var gather_wage := r24_quote_cents(state,gather,WorkforceSystem.PROF_MINING,resource)
     var haul_wage := r24_service_wage_cents(state,haul,WorkforceSystem.PROF_LOGISTICS,6000)
-    if gather_wage < 0 or haul_wage < 0 or r24_available_cash(state) < int((gather_wage+99)/100)+int((haul_wage+99)/100):
+    if gather_wage < 0 or haul_wage < 0 or downstream_wage_cents < 0 or r24_available_cash(state) < int((gather_wage+99)/100)+int((haul_wage+99)/100)+int((downstream_wage_cents+99)/100):
         return {"ok":false,"reason":"expedition_wages_unfunded"}
     var workforce := WorkforceSystem.new()
     var level := workforce.profession_level_for_state(state,gather,WorkforceSystem.PROF_MINING)

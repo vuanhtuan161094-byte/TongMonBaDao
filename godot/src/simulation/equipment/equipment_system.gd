@@ -251,9 +251,10 @@ func equipment_score(state: SimulationState, disciple: DiscipleState, item: Dict
     return score
 
 func try_auto_upgrade(state: SimulationState, disciple: DiscipleState) -> bool:
-    # B owns R24 price/wallet policy; until shared trade authority is wired,
-    # never let the old three-slot automatic purchase bypass it.
-    if R24EarnedGear.enabled(state) or not state.sect.equipment_enabled or disciple.region_id != &"sect":
+    # R24 uses earned Sect storage, never the legacy shop/wallet path.
+    if R24EarnedGear.enabled(state):
+        return _try_r24_storage_issue(state,disciple)
+    if not state.sect.equipment_enabled or disciple.region_id != &"sect":
         return false
     var item_ids: Array = state.sect.equipment_items.keys()
     item_ids.sort()
@@ -283,6 +284,43 @@ func try_auto_upgrade(state: SimulationState, disciple: DiscipleState) -> bool:
     if best_id == "":
         return false
     return purchase_and_equip(state, disciple, StringName(best_id))
+
+# Combat policy authorizes conservative automatic allocation of existing
+# unowned earned items via the same manual issue transaction. Balanced and
+# frugal remain manual for R24. Do not replace a Build, spend or change weapon.
+func _try_r24_storage_issue(state: SimulationState, disciple: DiscipleState) -> bool:
+    if state.sect.equipment_policy != POLICY_COMBAT or not R24EarnedGear.worker_available_for_mentoring(state,disciple):
+        return false
+    if not disciple.direct_command.is_empty():
+        return false
+    var ids: Array = state.sect.equipment_items.keys()
+    ids.sort()
+    var best_id := ""
+    var best_realm := -1
+    var best_grade := -1
+    var best_level := -1
+    for id in ids:
+        var item: Dictionary = state.sect.equipment_items[id]
+        var slot := StringName(item.get("slot",""))
+        if slot == SLOT_WEAPON or not R24_SLOTS.has(slot) or bool(disciple.locked_equipment_slots.get(str(slot),false)) or not str(disciple.equipped_items.get(str(slot),"")).is_empty():
+            continue
+        if not bool(item.get("r24_earned",false)) or str(item.get("id","")) != str(id) or str(item.get("location","")) != str(LOCATION_STORAGE) or not str(item.get("owner_id","")).is_empty() or str(item.get("r24_source_kind","")) not in ["craft","loot"] or str(item.get("r24_source_receipt","")).is_empty():
+            continue
+        if not R24EarnedGear.can_equip(disciple,item) or R24EarnedGear.item_reserved(state,str(id)):
+            continue
+        var realm := int(R24EarnedGear.definition(str(item["recipe_id"]))["realm"])
+        var grade := R24EarnedGear.xp_grade(item)
+        var level := int(item.get("r24_enhancement",0))
+        if realm > best_realm or (realm == best_realm and (grade > best_grade or (grade == best_grade and level > best_level))):
+            best_id = str(id)
+            best_realm = realm
+            best_grade = grade
+            best_level = level
+    if best_id.is_empty() or not _equip_item(state,disciple,StringName(best_id)):
+        return false
+    disciple.metrics["auto_equips"] = int(disciple.metrics.get("auto_equips",0))+1
+    state.sect.equipment_event_count += 1
+    return true
 
 func purchase_and_equip(state: SimulationState, disciple: DiscipleState, item_id: StringName) -> bool:
     if not state.sect.equipment_enabled or not state.sect.equipment_items.has(str(item_id)):

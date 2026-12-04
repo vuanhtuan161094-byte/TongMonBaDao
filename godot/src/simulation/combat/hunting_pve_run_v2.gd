@@ -32,6 +32,10 @@ func begin(
     v63_human_combat_session = V63HumanSkillCombatSystem.is_enabled(state,v63_preview_overrides)
     if not v63_boss_id.is_empty() and (not v63_human_combat_session or V63HumanSkillCombatSystem.boss_definition(v63_boss_id).is_empty()):
         return {"ok":false,"reason":"human_boss_gate_off_or_unknown_boss"}
+    # New funded named encounters cannot opt out of the existing authored
+    # tier gate by passing false. Old saved battles retain their own version.
+    if R24EarnedGear.enabled(state) and not v63_boss_id.is_empty():
+        scale_boss_to_tier = true
     if party_members.is_empty() or party_members.size() > MapBattleV2.MAX_DISCIPLES:
         return {"ok":false,"reason":"invalid_party_size"}
     if encounter_id.is_empty() or state.sect.v2_pve_active_runs.has(encounter_id) or state.sect.v2_pve_reward_claims.has(encounter_id) or state.sect.v2_pve_settlement_receipts.has(encounter_id):

@@ -1280,24 +1280,32 @@ func _r12_supply_selected_alchemy(state: SimulationState, economy: EconomySystem
         if int(parsed.get("realm",0)) < 18 or hall.level < alchemy_registry.required_hall_level(recipe):
             continue
         var plan: Dictionary = {}
+        var downstream_wage := -1
         for worker_id in active_worker_ids(state,hall):
             var alchemist: DiscipleState = state.disciples.get(worker_id)
-            if alchemist == null or not DiscipleRealmProgressV2.progression_ready(alchemist):
+            if alchemist == null or not DiscipleRealmProgressV2.progression_ready(alchemist) or not can_disciple_work(state,hall,alchemist) or disciple_has_active_timed_recipe(state,alchemist.id) or not R24EarnedGear.worker_available_for_mentoring(state,alchemist):
                 continue
             var level := workforce.profession_level_for_state(state,alchemist,PROF_ALCHEMY)
             if level < alchemy_registry.required_profession_level(recipe):
                 continue
             var candidate := _v57_alchemy_plan(state,hall,recipe,level)
             if bool(candidate.get("ok",false)):
+                var quality := int(MedicineCatalogueV2.parse_item(StringName(candidate.get("output_resource_id",""))).get("quality",0))
+                var wage := economy.r24_quote_cents(state,alchemist,PROF_ALCHEMY,str(recipe),quality)
+                if quality <= 0 or wage < 0 or not economy.r24_can_admit(state,wage):
+                    continue
                 plan = candidate
+                downstream_wage = wage
                 break
-        if plan.is_empty():
+        if plan.is_empty() or downstream_wage < 0:
             continue
         var requirements: Dictionary = plan["requirements"]
+        if not bool(MedicineResourceSourceV1.routes_for_requirements(requirements).get("ok",false)):
+            continue
         for region in EconomySystem.R10_SOURCES:
             var spec: Dictionary = EconomySystem.R10_SOURCES[region]
             var resource := StringName(spec["resource"])
-            if int(requirements.get(str(resource),0)) <= warehouse.available_quantity(state,resource) or not economy.r10_verified_region(state,region):
+            if bool(warehouse.rule(state,resource).get("locked",false)) or int(requirements.get(str(resource),0)) <= warehouse.available_quantity(state,resource) or not economy.r10_verified_region(state,region):
                 continue
             var gather: StringName = &""
             var haul: StringName = &""
@@ -1312,7 +1320,7 @@ func _r12_supply_selected_alchemy(state: SimulationState, economy: EconomySystem
                     gather = actor.id
             if gather == &"" or haul == &"":
                 continue
-            var result := economy.start_regional_expedition(state,region,gather,haul,"auto:%s:%d"%[region,state.tick])
+            var result := economy.start_regional_expedition(state,region,gather,haul,"auto:%s:%d"%[region,state.tick],downstream_wage)
             if bool(result.get("ok",false)):
                 return
 

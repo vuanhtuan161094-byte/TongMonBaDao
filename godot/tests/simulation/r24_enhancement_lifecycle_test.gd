@@ -234,5 +234,21 @@ func _run() -> void:
             DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path+suffix))
     if not _check(state != null,"reload final paid lifecycle"): return
     if not _check(not bool(R24EarnedGear.dismantle_equipment(state,craft_id,recycle).get("ok",false)) and not state.sect.equipment_items.has(craft_id),"dismantle replay after reload"): return
+    # Explicit policy and actual owned-slot issue, with no shop purchase.
+    worker = state.disciples[worker_id]
+    worker.current_action = &"EVALUATE"
+    var equip := EquipmentSystem.new()
+    var head_id := "qa-auto-head"
+    state.sect.equipment_items[head_id] = R24EarnedGear.make_earned_item("design.gear.r01.head",1,head_id,"loot","qa-auto-fixture","qa-auto-fixture")
+    if not _check(not state.sect.equipment_items[head_id].is_empty(),"auto issue fixture"): return
+    var auto_cash := state.sect.spirit_stones
+    var auto_wallet := worker.spirit_stones
+    if not _check(equip.set_policy(state,EquipmentSystem.POLICY_BALANCED) and not equip.try_auto_upgrade(state,worker),"balanced R24 manual allocation"): return
+    if not _check(equip.set_policy(state,EquipmentSystem.POLICY_COMBAT),"combat allocation policy"): return
+    worker.locked_equipment_slots["head"] = true
+    if not _check(not equip.try_auto_upgrade(state,worker),"auto issue respects lock"): return
+    worker.locked_equipment_slots.erase("head")
+    if not _check(equip.try_auto_upgrade(state,worker) and str(worker.equipped_items.get("head","")) == head_id and str(state.sect.equipment_items[head_id]["owner_id"]) == str(worker_id) and state.sect.spirit_stones == auto_cash and worker.spirit_stones == auto_wallet,"auto issue real Sect item without purchase"): return
+    if not _check(not equip.try_auto_upgrade(state,worker),"auto issue does not replace occupied slots"): return
     print("R24 ENHANCEMENT PAID LIFECYCLE PASS")
     quit(0)
