@@ -460,6 +460,30 @@ func _run() -> void:
         push_error("R24 recovery and mobility set event scope")
         quit(1)
         return
+    var special_lines: Dictionary = R24EarnedGear.affix_catalogue()["lines"]
+    var bound_element := R24EarnedGear.special_affix_binding("qa-item",special_lines["design.affix.weapon.B.5"])
+    var bound_tag := R24EarnedGear.special_affix_binding("qa-ring",special_lines["design.affix.ring.B.5"])
+    if not CombatStatsV2.ELEMENTS.has(bound_element) or not bound_tag in ["active","ultimate"] or not R24EarnedGear.skill_condition_matches("matching authored element",{"binding":bound_element},{"element":bound_element}) or R24EarnedGear.skill_condition_matches("matching authored element",{"binding":bound_element},{"element":"neutral"}) or not R24EarnedGear.skill_condition_matches("owned tagged skill",{"binding":bound_tag},{"slot":bound_tag}) or R24EarnedGear.skill_condition_matches("owned tagged skill",{"binding":bound_tag},{"slot":"passive"}):
+        push_error("R24 special binding scope")
+        quit(1)
+        return
+    var seal_actor := {"side":"disciple","r24_context_effects":[{"channel":"control_duration","condition":"incoming seal of eligible tier reduction","effect_tier":"immortal","value":-0.05}]}
+    if not is_equal_approx(R24EarnedGear.status_context_bonus(seal_actor,{"side":"monster"},"control_duration","seal","lightning",true,"immortal"),-0.05) or not is_zero_approx(R24EarnedGear.status_context_bonus(seal_actor,{"side":"monster"},"control_duration","seal","lightning",true,"divine")) or not is_zero_approx(R24EarnedGear.status_context_bonus(seal_actor,{"side":"monster"},"control_duration","slow","lightning",true,"immortal")):
+        push_error("R24 exact seal tier and effect scope")
+        quit(1)
+        return
+    var mark_id := "tmb.skill.talisman.phong_an_phu.active_01.human"
+    var strike_id := "tmb.skill.talisman.phong_an_phu.active_02.human"
+    var combo_actor := {"id":"qa-caster","side":"disciple","v63_skill_loadout":[mark_id,strike_id]}
+    var marked_target := {"v63_marks":{"qa-caster":{"owner_id":"qa-caster","skill_id":mark_id,"until":5.0}}}
+    if not R24EarnedGear.owned_mark_synergy(combo_actor,marked_target,strike_id,4.0) or R24EarnedGear.owned_mark_synergy(combo_actor,marked_target,mark_id,4.0) or R24EarnedGear.owned_mark_synergy(combo_actor,marked_target,strike_id,5.0):
+        push_error("R24 owned distinct skill synergy scope")
+        quit(1)
+        return
+    if not R24EarnedGear.skill_condition_matches("owned cleanse magnitude not tier",{},{"effect":"cleanse"}) or R24EarnedGear.skill_condition_matches("owned cleanse magnitude not tier",{},{"effect":"heal"}):
+        push_error("R24 cleanse scope")
+        quit(1)
+        return
     var formation_effects := [{"channel":"profession_work_speed","condition":"formation eligible complex active stage","value":0.15},{"channel":"profession_xp","condition":"one eligible formation job","value":0.1}]
     if not WorkforceSystem.VALID_PROFESSIONS.has(WorkforceSystem.PROF_FORMATION) or not is_equal_approx(R24EarnedGear.profession_effect_factor(formation_effects,"formation","profession_work_speed",true),1.15) or not is_equal_approx(R24EarnedGear.profession_effect_factor(formation_effects,"formation","profession_xp"),1.1) or not is_equal_approx(R24EarnedGear.profession_effect_factor(formation_effects,"mining","profession_xp"),1.0):
         push_error("R24 formation paid profession scope")

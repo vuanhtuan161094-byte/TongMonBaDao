@@ -801,7 +801,9 @@ static func status_context_bonus(actor: Dictionary, other: Dictionary, channel: 
             "incoming control reduction","incoming resistible control": applies = incoming and effect in ["slow","stun","knockback"] and channel == "control_duration"
             "incoming slow reduction": applies = incoming and effect == "slow" and channel == "control_duration"
             "incoming control or seal, only matching allowed tier":
-                applies = incoming and effect in ["slow","stun","knockback"] and channel == "control_duration" and effect_tier in ["human","immortal","divine"] and effect_tier == str(entry.get("effect_tier",""))
+                applies = incoming and effect in ["slow","stun","knockback","seal"] and channel == "control_duration" and effect_tier in ["human","immortal","divine"] and effect_tier == str(entry.get("effect_tier",""))
+            "incoming seal of eligible tier reduction":
+                applies = incoming and effect == "seal" and channel == "control_duration" and effect_tier in ["human","immortal","divine"] and effect_tier == str(entry.get("effect_tier",""))
             "owned eligible slow/chill": applies = not incoming and effect == "slow" and channel == "control_duration"
             "owned eligible debuff": applies = not incoming and effect in ["slow","mark"] and channel == "control_duration"
         var value := float(entry.get("value",0.0))
@@ -1270,6 +1272,18 @@ static func _affix_source(line: Dictionary, magnitude: float, source_id: String)
     return {"source_id":source_id,"channel":channel,"mode":mode,"value":magnitude}
 
 # Global sources are only unconditional or element-specific resistance keys.
+static func special_affix_binding(item_id: String, line: Dictionary) -> String:
+    if item_id.is_empty():
+        return ""
+    var condition := str(line.get("condition",""))
+    var key := (item_id+"/"+str(line.get("id",""))).sha256_text()
+    var index := key.substr(0,7).hex_to_int()
+    if condition == "matching authored element":
+        return str(CombatStatsV2.ELEMENTS[index%CombatStatsV2.ELEMENTS.size()])
+    if condition == "owned tagged skill":
+        return "active" if index%2 == 0 else "ultimate"
+    return ""
+
 static func _global_affix(line: Dictionary) -> bool:
     var condition := str(line.get("condition",""))
     return (condition == "always" or (str(line.get("channel","")) == "elemental_resistance" and CombatStatsV2.ELEMENTS.has(condition))) and CombatStatsV2.valid_source(_affix_source(line,float(line.get("min_magnitude",0.0)),"check"))
@@ -1290,13 +1304,13 @@ static func _context_affix(line: Dictionary) -> bool:
     if channel == "effect_hit":
         return condition == "owned debuff vs elite"
     if channel == "control_duration":
-        return condition in ["incoming control reduction","incoming slow reduction","owned eligible debuff"]
+        return condition in ["incoming control reduction","incoming slow reduction","owned eligible debuff","incoming seal of eligible tier reduction"]
     if channel == "dot_potency":
         return condition in ["owned DoT","owned DoT vs elite"]
     if channel == "move_speed":
         return condition in ["after actual displacement 3s","after actual owned displacement 3s"]
     if channel == "skill_effect":
-        return condition in ["metal","wood","water","fire","earth","wind skill","owned wind skill vs chilled target","matching owned weapon skill","owned weapon skill vs elite/boss","owned cast skill","owned cast skill vs elite","owned hand skill","owned guard skill","owned debuff","owned mobility","actual mobility skill","owned real counter matchup"]
+        return condition in ["metal","wood","water","fire","earth","wind skill","owned wind skill vs chilled target","matching owned weapon skill","owned weapon skill vs elite/boss","owned cast skill","owned cast skill vs elite","owned hand skill","owned guard skill","owned debuff","owned mobility","actual mobility skill","owned real counter matchup","matching authored element","owned cleanse magnitude not tier","owned real synergy","owned tagged skill"]
     if channel == "cast_speed":
         return condition == "owned mobility skill"
     return false
@@ -1310,7 +1324,7 @@ static func _forge_affix(line: Dictionary) -> bool:
     return str(line.get("pool","")) == "C" and str(line.get("condition","")) in ["one eligible forging job","one eligible alchemy job","one eligible herbalism job","one eligible mining job","one eligible talisman job","one eligible formation job"] and str(line.get("channel","")) in ["profession_work_speed","profession_xp"]
 
 static func _affix_supported(line: Dictionary) -> bool:
-    return (str(line.get("pool","")) in ["A","B","rare"] and (_global_affix(line) or _context_affix(line) or _support_affix(line))) or _forge_affix(line)
+    return (str(line.get("pool","")) in ["A","B","rare"] and (_global_affix(line) or _context_affix(line) or _support_affix(line) or (str(line.get("channel","")) == "elemental_resistance" and str(line.get("condition","")) == "matching authored element"))) or _forge_affix(line)
 
 static func _affix_grade(grade: int, six: bool = false) -> Dictionary:
     if six:
@@ -1453,8 +1467,14 @@ static func item_affix_sources(item: Dictionary) -> Array:
     var defs: Dictionary = affix_catalogue().get("lines",{})
     for entry in item.get("r24_affixes",[]):
         var id := str(entry["id"])
-        if _global_affix(defs[id]):
-            result.append(_affix_source(defs[id],float(entry["value"]),"r24/affix/"+str(item["id"])+"/"+id))
+        var line: Dictionary = defs[id]
+        if str(line.get("channel","")) == "elemental_resistance" and str(line.get("condition","")) == "matching authored element":
+            var bound := line.duplicate(true)
+            bound["condition"] = special_affix_binding(str(item["id"]),line)
+            if _global_affix(bound):
+                result.append(_affix_source(bound,float(entry["value"]),"r24/affix/"+str(item["id"])+"/"+id))
+        elif _global_affix(line):
+            result.append(_affix_source(line,float(entry["value"]),"r24/affix/"+str(item["id"])+"/"+id))
     result.append_array(EnhancementV2.item_sources(str(item["id"]),str(item["slot"]),int(item.get("r24_enhancement",0))))
     return result
 
@@ -1584,7 +1604,16 @@ static func equipped_context_effects(state: SimulationState, disciple: DiscipleS
         for entry in item.get("r24_affixes",[]):
             var line: Dictionary = defs.get(str(entry["id"]),{})
             if _context_affix(line) or _support_affix(line) or _forge_affix(line):
-                result.append({"source_id":"r24/affix/"+str(item["id"])+"/"+str(entry["id"]),"channel":line["channel"],"condition":line["condition"],"value":float(entry["value"]),"weapon_family":str(item.get("weapon_family",""))})
+                var context := {"source_id":"r24/affix/"+str(item["id"])+"/"+str(entry["id"]),"channel":line["channel"],"condition":line["condition"],"value":float(entry["value"]),"weapon_family":str(item.get("weapon_family",""))}
+                var binding := special_affix_binding(str(item["id"]),line)
+                if not binding.is_empty():
+                    context["binding"] = binding
+                if str(line["condition"]) == "incoming seal of eligible tier reduction":
+                    var item_realm := int(definition(str(item["recipe_id"])).get("realm",0))
+                    if item_realm < 1 or item_realm > 30:
+                        continue
+                    context["effect_tier"] = "human" if item_realm <= 10 else ("immortal" if item_realm <= 20 else "divine")
+                result.append(context)
     result.append_array(equipped_artifacts(state,disciple))
     result.append_array(equipped_talismans(state,disciple))
     return result
@@ -1729,6 +1758,9 @@ static func skill_condition_matches(condition: String, source: Dictionary, skill
         "owned debuff": return effect in ["slow","mark","poison"]
         "owned mobility","actual mobility skill","owned mobility skill": return effect == "mobility"
         "owned wind or mobility skill": return effect == "mobility" or str(skill.get("element","")) == "wind"
+        "matching authored element": return CombatStatsV2.ELEMENTS.has(str(source.get("binding",""))) and str(skill.get("element","")) == str(source.get("binding",""))
+        "owned tagged skill": return str(source.get("binding","")) in ["active","ultimate"] and str(skill.get("slot","")) == str(source.get("binding",""))
+        "owned cleanse magnitude not tier": return effect == "cleanse"
     return false
 
 static func owned_non_damage_factor(actor: Dictionary, skill_id: String, channel: String) -> float:
@@ -1770,6 +1802,18 @@ static func harvest_rare_factor(effects: Array) -> float:
             if is_finite(value):
                 bonus += value
     return maxf(0.0,1.0+bonus)
+
+# Synergy: a different, personally equipped skill created an unexpired mark
+# on this actual target. A same-skill repeat, summon or another owner is not a combo.
+static func owned_mark_synergy(actor: Dictionary, target: Dictionary, skill_id: String, now: float) -> bool:
+    if owned_skill_context(actor,skill_id).is_empty():
+        return false
+    var owner := str(actor.get("id",""))
+    var mark: Dictionary = target.get("v63_marks",{}).get(owner,{})
+    var source := str(mark.get("skill_id",""))
+    if owner.is_empty() or str(mark.get("owner_id","")) != owner or now >= float(mark.get("until",-1.0)) or source == skill_id:
+        return false
+    return str(owned_skill_context(actor,source).get("effect","")) == "mark"
 
 static func direct_modifiers(effects: Array, self_actor: Dictionary, other: Dictionary, kind: String, element: String, incoming: bool, critical: bool, now: float, premitigation: float = 0.0, matchup: float = 1.0, skill_id: String = "") -> Dictionary:
     var out := {"ratio_bonus":0.0,"crit_chance":0.0,"crit_damage":0.0,"remaining":1.0}
@@ -1823,6 +1867,9 @@ static func direct_modifiers(effects: Array, self_actor: Dictionary, other: Dict
             "metal","wood","water","fire","earth": applies = skill and element == condition
             "elemental skill": applies = elemental
             "elemental skill with actual unfavorable matchup": applies = elemental and matchup < 1.0
+            "owned real synergy","owned actual synergy": applies = not incoming and skill and owned_mark_synergy(self_actor,other,skill_id,now)
+            "matching authored element": applies = not incoming and skill and element == str(effect.get("binding","")) and skill_condition_matches(condition,effect,owned_definition)
+            "owned tagged skill": applies = not incoming and skill and skill_condition_matches(condition,effect,owned_definition)
             "matching owned weapon skill","owned weapon skill vs elite/boss","direct owned weapon skill vs target HP<=35%","owned cast skill","owned cast skill vs elite","owned hand skill","owned debuff":
                 applies = not incoming and skill_condition_matches(condition,effect,owned_definition,elite,other_low)
         if not applies:

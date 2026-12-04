@@ -1740,6 +1740,12 @@ static func release_cast_base(battle: MapBattleV2, cast: Dictionary, caster: Dic
             root_status_allowed = eligible_mark and _r24_status_allowed(battle,caster,target,definition,cast)
             if root_status_allowed:
                 _apply_mark(battle,caster,target,id,float(cast.power),float(cast.duration),cast)
+                if id == "tmb.bossskill.loi_nguc_tien_tuong.immortal_2" and boss_id == "tmb.boss.loi_nguc_tien_tuong" and str(target.get("side","")) == "disciple" and bool(target.get("r24_earned_practice",false)) and float(target.get("hp",0.0)) > 0.0:
+                    var seal_factor := clampf(1.0+R24EarnedGear.status_context_bonus(target,caster,"control_duration","seal","lightning",true,"immortal"),0.25,1.0)
+                    var seal_until := battle.now+clampf(float(cast.duration),0.5,12.0)*seal_factor
+                    if seal_until > float(target.get("next_skill",0.0)):
+                        target["next_skill"] = seal_until
+                        _emit_cast_event(battle,cast,"r24_seal_applied",{"caster":str(caster.id),"target":str(target.id),"skill_id":id,"tier":"immortal","until":seal_until})
         elif effect == "consume_poison":
             if damage > 0.0 or str(definition.get("school", "")) != "poison":
                 _consume_poison(battle,caster,target,id)
@@ -2029,6 +2035,28 @@ static func _cleanse_target(battle: MapBattleV2, caster: Dictionary, target: Dic
         if statuses.has(status_id) and cleared.size() < remaining:
             statuses.erase(status_id)
             cleared.append(status_id)
+    var extra_available := poison.size()
+    for status_id in ["burn","weaken","slow"]:
+        if statuses.has(status_id):
+            extra_available += 1
+    if extra_available > 0:
+        var extra_amount := float(maxi(1,count))*maxf(0.0,R24EarnedGear.owned_non_damage_factor(caster,skill_id,"skill_effect")-1.0)
+        var extra := mini(extra_available,floori(extra_amount))
+        if extra < extra_available and extra_amount-float(extra) > 0.0 and battle.rng.chance(extra_amount-float(extra)):
+            extra += 1
+        while extra > 0 and not poison.is_empty():
+            poison.pop_front()
+            removed += 1
+            extra -= 1
+        for status_id in ["burn","weaken","slow"]:
+            if extra > 0 and statuses.has(status_id):
+                statuses.erase(status_id)
+                cleared.append(status_id)
+                extra -= 1
+        if poison.is_empty():
+            statuses.erase("v63_poison")
+        else:
+            statuses["v63_poison"] = poison
     target["status_effects"] = statuses
     var removed_debuff_count := removed + cleared.size()
     _emit_cast_event(battle,cast,"cleanse",{"caster":str(caster.id),"target":str(target.id),"skill_id":skill_id,"poison_stacks":removed,"statuses":cleared,"removed_debuff_count":removed_debuff_count})

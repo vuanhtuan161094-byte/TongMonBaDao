@@ -52,7 +52,7 @@ func begin(
         seed = int(boss_recovery["seed"])
     if not HuntingMapV2.valid_choice(region,level):
         return {"ok":false,"reason":"invalid_map_level"}
-    if HuntingMapV2.R24_REGIONS.has(region) and party_members.size() > 6:
+    if HuntingMapV2.R24_REGIONS.has(region) and not ranked_boss and party_members.size() > 6:
         return {"ok":false,"reason":"regional_party_max_six"}
     var seen: Dictionary = {}
     var actors: Array = []
@@ -146,6 +146,24 @@ func begin(
     if not bool(ready.get("ok",false)):
         return ready
     if not boss_recovery.is_empty():
+        if boss_recovery.has("escorts"):
+            var escorts = boss_recovery["escorts"]
+            if not escorts is Dictionary:
+                return {"ok":false,"reason":"invalid_boss_escort_recovery"}
+            var applied := 0
+            for actor in map_battle.actors.values():
+                if str(actor.get("side","")) != "monster" or str(actor.get("v63_boss_id","")) == v63_boss_id:
+                    continue
+                var key := str(actor["id"])
+                if not escorts.has(key):
+                    return {"ok":false,"reason":"missing_boss_escort_recovery"}
+                var ratio := float(escorts[key])
+                if not is_finite(ratio) or ratio < 0.0 or ratio > 1.0:
+                    return {"ok":false,"reason":"invalid_boss_escort_hp"}
+                actor["hp"] = float(actor["max_hp"])*ratio
+                applied += 1
+            if escorts.size() != applied:
+                return {"ok":false,"reason":"unexpected_boss_escort_recovery"}
         for actor in map_battle.actors.values():
             if str(actor.get("v63_boss_id","")) == v63_boss_id:
                 actor["hp"] = float(actor["max_hp"])*float(boss_recovery["hp_ratio"])
@@ -1019,7 +1037,14 @@ func _settle_terminal() -> Dictionary:
             if battle.outcome != "win":
                 for actor in battle.actors.values():
                     if str(actor.get("v63_boss_id","")) == boss_id and float(actor.get("hp",0.0)) > 0.0:
-                        terminal_receipt["r24_boss_recovery"] = {"life_id":life_id,"seed":int(spawn_data["reward_seed"]),"difficulty":int(spawn_data["level"]),"hp_ratio":float(actor["hp"])/float(actor["max_hp"]),"phase":int(actor.get("v63_boss_phase",1)),"summoned_phase":int(actor.get("v63_summoned_phase",1))}
+                        var escorts: Dictionary = {}
+                        for mob in spawn_data["monsters"]:
+                            var mob_id := str(mob["id"])
+                            if mob_id == str(actor["id"]):
+                                continue
+                            var escort: Dictionary = battle.actors.get(mob_id,{})
+                            escorts[mob_id] = clampf(float(escort.get("hp",0.0))/maxf(1.0,float(escort.get("max_hp",1.0))),0.0,1.0)
+                        terminal_receipt["r24_boss_recovery"] = {"life_id":life_id,"seed":int(spawn_data["reward_seed"]),"difficulty":int(spawn_data["level"]),"hp_ratio":float(actor["hp"])/float(actor["max_hp"]),"phase":int(actor.get("v63_boss_phase",1)),"summoned_phase":int(actor.get("v63_summoned_phase",1)),"escorts":escorts}
     var local_leader_id := str(spawn_data.get("r24_local_leader_id",""))
     if not local_leader_id.is_empty():
         terminal_receipt["r24_local_leader_id"] = local_leader_id
