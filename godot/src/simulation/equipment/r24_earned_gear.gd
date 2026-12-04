@@ -1389,7 +1389,7 @@ static func worker_busy(state: SimulationState, worker_id: StringName) -> bool:
     for value in state.buildings.values():
         if value is BuildingState and value.building_type == BuildingSystem.TYPE_R24_FORGE:
             for job in value.production_state.get("jobs",[]):
-                if str(job.get("worker_id","")) == str(worker_id):
+                if str(job.get("worker_id","")) == str(worker_id) or str(job.get("mentor_id","")) == str(worker_id):
                     return true
     return false
 
@@ -1432,7 +1432,15 @@ static func start_build(state: SimulationState, worker_id: StringName) -> Dictio
     state.building_event_count += 1
     return {"ok":true,"building_id":str(site.id),"finish_tick":state.tick+38}
 
-static func start_order(state: SimulationState, worker_id: StringName, template_id: String, kind: String, item_id: String = "", distribution: String = "basic") -> Dictionary:
+# A direct transmission is the existing timed learning job, with an actual
+# qualified mentor reserved alongside the apprentice. The apprentice earns
+# no wage or XP merely for studying. The mentor is the only paid worker.
+static func mentor_quote_cents(normal_quote: int, normal_seconds: int, study_seconds: int) -> int:
+    if normal_quote < 0 or normal_seconds <= 0 or study_seconds <= 0:
+        return -1
+    return int(floor(float(normal_quote)*float(study_seconds)/float(normal_seconds)))
+
+static func start_order(state: SimulationState, worker_id: StringName, template_id: String, kind: String, item_id: String = "", distribution: String = "basic", mentor_id: StringName = &"") -> Dictionary:
     if not enabled(state) or not state.disciples.has(worker_id):
         return {"ok":false,"reason":"forge_not_enabled"}
     var worker: DiscipleState = state.disciples[worker_id]
@@ -1452,7 +1460,11 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
         return {"ok":false,"reason":"forge_level_required","required_level":minimum_level}
     var data := site.production_state.duplicate(true)
     var jobs: Array = data.get("jobs",[])
-    if jobs.size() >= buildings.worker_slots(site):
+    var occupied := jobs.size()
+    for pending in jobs:
+        if not str(pending.get("mentor_id","")).is_empty():
+            occupied += 1
+    if occupied+(2 if mentor_id != &"" else 1) > buildings.worker_slots(site):
         return {"ok":false,"reason":"forge_station_full"}
     for pending in jobs:
         if str(pending.get("kind","")) == "upgrade":
@@ -1544,6 +1556,21 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
             wage = int(plan["wage_cents"][band])
         _:
             return {"ok":false,"reason":"unknown_order"}
+    var mentor: DiscipleState = null
+    if mentor_id != &"":
+        if kind not in ["learn","rare_learn"] or mentor_id == worker_id:
+            return {"ok":false,"reason":"mentor_requires_distinct_learning_pair"}
+        mentor = state.disciples.get(mentor_id)
+        if not _available(state,mentor) or mentor.work_group_id != &"forge_hall" or not buildings.active_worker_ids(state,site).has(mentor_id):
+            return {"ok":false,"reason":"mentor_not_available"}
+        var mentor_level := WorkforceSystem.new().profession_level_for_state(state,mentor,WorkforceSystem.PROF_FORGING)
+        var mentor_books: Dictionary = data.get("rare_learned" if kind == "rare_learn" else "learned",{}).get(str(mentor_id),{})
+        if mentor_level <= level or not mentor_books.has(template_id):
+            return {"ok":false,"reason":"mentor_requires_owned_blueprint_and_higher_profession"}
+        var mentor_band := 4 if mentor_level >= 500 else (3 if mentor_level >= 250 else (2 if mentor_level >= 100 else (1 if mentor_level >= 25 else 0)))
+        wage = mentor_quote_cents(int(row["wage_cents"][mentor_band]),int(row["seconds"]),seconds)
+        if wage < 0:
+            return {"ok":false,"reason":"mentor_quote_unavailable"}
     if kind in ["craft","enhance"] and seconds > 0:
         var speed := ProfessionModifierSystem.new().total_work_speed_factor(state,worker,level)*forge_gear_factor(state,worker,"profession_work_speed")
         seconds = maxi(1,ceili(float(seconds)/speed))
@@ -1558,13 +1585,15 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
     jobs.append({"job_id":job_id,"worker_id":str(worker_id),"kind":kind,"template_id":template_id,
         "item_id":item_id,"target":target,"distribution":distribution,"inputs":inputs,
         "started_tick":state.tick,"finish_tick":state.tick+maxi(1,ceili(float(seconds+passive_seconds)/60.0)),
-        "r24_wage_cents":wage,"fee":fee,"forge_xp":forge_xp})
+        "r24_wage_cents":wage,"fee":fee,"forge_xp":forge_xp,"mentor_id":str(mentor_id)})
     data["jobs"] = jobs
     data["sequence"] = sequence
     site.production_state = data
     worker.current_action = &"HOLD"
+    if mentor != null:
+        mentor.current_action = &"HOLD"
     state.building_event_count += 1
-    return {"ok":true,"job_id":job_id,"finish_tick":jobs.back()["finish_tick"]}
+    return {"ok":true,"job_id":job_id,"finish_tick":jobs.back()["finish_tick"],"mentor_id":str(mentor_id)}
 
 static func start_upgrade(state: SimulationState, worker_id: StringName) -> Dictionary:
     if not enabled(state) or not state.disciples.has(worker_id):
@@ -1617,6 +1646,12 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
     for job in jobs:
         var worker_id := StringName(job.get("worker_id",""))
         var worker: DiscipleState = state.disciples.get(worker_id)
+        var mentor_id := StringName(job.get("mentor_id",""))
+        var mentor: DiscipleState = state.disciples.get(mentor_id) if mentor_id != &"" else null
+        if mentor_id != &"" and (mentor == null or mentor.hp <= 0.0 or mentor.injury_level != 0 or mentor.region_id != &"sect" or not mentor.active_pve_encounter_id.is_empty()):
+            job["finish_tick"] = int(job["finish_tick"])+1
+            remaining.append(job)
+            continue
         if worker == null or worker.hp <= 0.0 or worker.injury_level != 0 or worker.region_id != &"sect" \
                 or not worker.active_pve_encounter_id.is_empty():
             job["finish_tick"] = int(job["finish_tick"])+1
@@ -1720,8 +1755,13 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
         else:
             remaining.append(job)
             continue
+        if mentor != null:
+            var transmissions: Dictionary = data.get("mentor_transmissions",{})
+            transmissions[job_id] = {"mentor_id":str(mentor_id),"learner_id":str(worker_id),"template_id":template_id,"kind":kind,"tick":state.tick}
+            data["mentor_transmissions"] = transmissions
+            mentor.current_action = &"EVALUATE"
         if int(job.get("r24_wage_cents",-1)) >= 0:
-            EconomySystem.new().settle_work_wage(state,worker,job_id,int(job["r24_wage_cents"]))
+            EconomySystem.new().settle_work_wage(state,mentor if mentor != null else worker,job_id,int(job["r24_wage_cents"]))
         if kind in ["craft","enhance"] and float(job.get("forge_xp",0.0)) > 0.0:
             var profession_key := str(WorkforceSystem.PROF_FORGING)
             worker.profession_xp[profession_key] = WorkforceSystem.new().profession_xp(worker,WorkforceSystem.PROF_FORGING)+float(job["forge_xp"])

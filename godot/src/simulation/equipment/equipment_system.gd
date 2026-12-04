@@ -338,6 +338,8 @@ func unequip_to_storage(state: SimulationState, disciple_id: StringName, slot: S
     if item_id == "" or not state.sect.equipment_items.has(item_id):
         return false
     var item: Dictionary = state.sect.equipment_items[item_id]
+    if bool(item.get("r24_earned",false)) and (disciple.region_id != &"sect" or not disciple.active_pve_encounter_id.is_empty() or str(item.get("owner_id","")) != str(disciple.id) or str(item.get("location","")) != str(LOCATION_EQUIPPED)):
+        return false
     item["location"] = str(LOCATION_STORAGE)
     item["owner_id"] = ""
     state.sect.equipment_items[item_id] = item
@@ -517,7 +519,7 @@ func _equip_item(state: SimulationState, disciple: DiscipleState, item_id: Strin
     var item: Dictionary = state.sect.equipment_items[key]
     var slot := StringName(item.get("slot", ""))
     if bool(item.get("r24_earned",false)):
-        if disciple.region_id != &"sect" or R24EarnedGear.item_reserved(state,key) or not R24EarnedGear.can_equip(disciple,item):
+        if disciple.region_id != &"sect" or not disciple.active_pve_encounter_id.is_empty() or str(item.get("location","")) != str(LOCATION_STORAGE) or not str(item.get("owner_id","")).is_empty() or R24EarnedGear.item_reserved(state,key) or not R24EarnedGear.can_equip(disciple,item):
             return false
     elif not VALID_SLOTS.has(slot):
         return false

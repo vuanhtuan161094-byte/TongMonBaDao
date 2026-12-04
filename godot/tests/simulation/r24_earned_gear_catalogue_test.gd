@@ -256,7 +256,7 @@ func _run() -> void:
         quit(1)
         return
 
-    var status_owner := {"side":"disciple","r24_context_effects":[
+    var context_status_owner := {"side":"disciple","r24_context_effects":[
         {"channel":"effect_resistance","condition":"incoming boss debuff","value":0.04},
         {"channel":"effect_resistance","condition":"incoming slow","value":0.03},
         {"channel":"effect_resistance","condition":"elite or boss encounter","value":0.06},
@@ -265,17 +265,17 @@ func _run() -> void:
         {"channel":"control_duration","condition":"incoming control reduction","value":-0.03},
         {"channel":"control_duration","condition":"incoming slow reduction","value":-0.02},
         {"channel":"control_duration","condition":"incoming resistible control","value":-0.10}]}
-    var status_boss := {"side":"monster","tier":"boss"}
+    var context_status_boss := {"side":"monster","tier":"boss"}
     var status_normal := {"side":"monster","tier":"normal"}
-    if not is_equal_approx(R24EarnedGear.status_context_bonus(status_owner,status_boss,"effect_resistance","slow","",true),0.13) or not is_equal_approx(R24EarnedGear.status_context_bonus(status_owner,status_normal,"effect_resistance","slow","",true),0.03):
+    if not is_equal_approx(R24EarnedGear.status_context_bonus(context_status_owner,context_status_boss,"effect_resistance","slow","",true),0.13) or not is_equal_approx(R24EarnedGear.status_context_bonus(context_status_owner,status_normal,"effect_resistance","slow","",true),0.03):
         push_error("R24 contextual resistance boss and normal isolation")
         quit(1)
         return
-    if not is_equal_approx(R24EarnedGear.status_context_bonus(status_owner,status_boss,"effect_hit","slow","ice",false),0.08) or not is_zero_approx(R24EarnedGear.status_context_bonus(status_owner,status_normal,"effect_hit","mark","fire",false)) or not is_zero_approx(R24EarnedGear.status_context_bonus(status_owner,status_boss,"effect_hit","slow","ice",true)):
+    if not is_equal_approx(R24EarnedGear.status_context_bonus(context_status_owner,context_status_boss,"effect_hit","slow","ice",false),0.08) or not is_zero_approx(R24EarnedGear.status_context_bonus(context_status_owner,status_normal,"effect_hit","mark","fire",false)) or not is_zero_approx(R24EarnedGear.status_context_bonus(context_status_owner,context_status_boss,"effect_hit","slow","ice",true)):
         push_error("R24 conditional outgoing status source isolation")
         quit(1)
         return
-    if not is_equal_approx(R24EarnedGear.status_context_bonus(status_owner,status_boss,"control_duration","slow","",true),-0.15) or not is_equal_approx(R24EarnedGear.status_context_bonus(status_owner,status_boss,"control_duration","stun","",true),-0.13) or not is_zero_approx(R24EarnedGear.status_context_bonus(status_owner,status_boss,"control_duration","poison","",true)):
+    if not is_equal_approx(R24EarnedGear.status_context_bonus(context_status_owner,context_status_boss,"control_duration","slow","",true),-0.15) or not is_equal_approx(R24EarnedGear.status_context_bonus(context_status_owner,context_status_boss,"control_duration","stun","",true),-0.13) or not is_zero_approx(R24EarnedGear.status_context_bonus(context_status_owner,context_status_boss,"control_duration","poison","",true)):
         push_error("R24 incoming control duration scope")
         quit(1)
         return
@@ -337,6 +337,10 @@ func _run() -> void:
     var resist_plan := R24EarnedGear.status_check_plan(status_boss,status_defender,"mark","human","fire","test-mark","",0.0)
     if not bool(resist_plan.get("check",false)) or not is_equal_approx(float(resist_plan["chance"]),0.78):
         push_error("R24 incoming mark resistance calculation")
+        quit(1)
+        return
+    if R24EarnedGear.mentor_quote_cents(100,60,30) != 50 or R24EarnedGear.mentor_quote_cents(100,60,120) != 200 or R24EarnedGear.mentor_quote_cents(100,0,30) != -1:
+        push_error("R24 mentor service quote must use canonical work rate")
         quit(1)
         return
     var row := R24EarnedGear.definition("design.gear.r01.weapon")

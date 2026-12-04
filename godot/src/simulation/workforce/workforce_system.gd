@@ -284,6 +284,8 @@ func issue_command(state: SimulationState, disciple_id: StringName, kind: String
         return false
     var disciple: DiscipleState = state.disciples[disciple_id]
 
+    if R24EarnedGear.worker_busy(state,disciple_id):
+        return false
     if Eco01OriginVein.owns_worker(disciple):
         return false
     if PveInjuryTreatmentV1.treatment_in_progress(state,disciple):
@@ -354,6 +356,8 @@ func command_target(disciple: DiscipleState) -> StringName:
     return StringName(disciple.direct_command.get("target", ""))
 
 func next_action(state: SimulationState, disciple: DiscipleState) -> StringName:
+    if R24EarnedGear.worker_busy(state,disciple.id):
+        return &"HOLD"
     # An ECO-01 Hall job reserves the canonical active_job_id across scheduler
     # ticks; the actor cannot run another work/cultivation cycle simultaneously.
     if Eco01OriginVein.owns_worker(disciple):
