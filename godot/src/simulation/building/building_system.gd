@@ -1847,7 +1847,7 @@ func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, 
             "kind":"field_seed","site_id":str(field.id),
             "plot_id":plot_id,"crop_id":str(crop_id),
             "worker_id":str(disciple.id),"cost":plant_cost,
-            "wage_due_estimate":int(seed_preflight.get("wage_due_estimate",0)),
+            "wage_due_estimate":ceili(float(wage_cents)/100.0) if wage_cents >= 0 else int(seed_preflight.get("wage_due_estimate",0)),
             "day":int(state.tick/EconomySystem.V2_DAY_TICKS),"tick":state.tick
         }
         state.sect.economy_a_event_count += 1
@@ -1872,7 +1872,7 @@ func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, 
         "paid_spirit_stones": plant_cost,
         "base_work_xp": base_crop_xp,
         "field_xp_factor": spirit_field_xp_factor(field),
-        "xp_gain_pending": base_crop_xp * maxf(learning_factor,0.0) * spirit_field_xp_factor(field),
+        "xp_gain_pending": float(plots[plot_index].get("profession_xp_gain",0.0)),
         "stamina_cost": 0.0
     }
 

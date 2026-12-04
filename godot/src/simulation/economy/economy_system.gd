@@ -276,6 +276,15 @@ func r24_quote_cents(state: SimulationState, worker: DiscipleState,
     var legacy := maxi(0,int(state.sect.economy_a_policy.get("wage_per_batch",2)))*100
     return maxi(legacy,int(cap*share/100))
 
+# New explicitly bounded services do not inherit the legacy minimum batch
+# wage; otherwise tiny delivered batches could exceed their authorized cap.
+func r24_service_wage_cents(state: SimulationState, worker: DiscipleState, profession: StringName, cap_cents: int) -> int:
+    if not r24_funded_jobs_enabled(state) or worker == null or cap_cents <= 0 or not WorkforceSystem.VALID_PROFESSIONS.has(profession):
+        return -1
+    var level := WorkforceSystem.new().profession_level_for_state(state,worker,profession)
+    var share := 100 if level >= 500 else (95 if level >= 250 else (90 if level >= 100 else (85 if level >= 25 else 80)))
+    return int(cap_cents*share/100)
+
 # Reserved wage remains in treasury, but cannot finance a second task or a
 # purchase. Scan the canonical pending jobs/plots, never a shadow ledger.
 # Exclude only the job currently being settled. Old jobs have no reservation.

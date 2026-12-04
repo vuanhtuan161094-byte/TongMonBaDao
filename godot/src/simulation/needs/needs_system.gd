@@ -168,6 +168,7 @@ func process_logistics_tick(state: SimulationState) -> void:
     if funded and int(state.sect.needs_stats.get("r24_last_logistics_tick",0)) == state.tick:
         return
     var logistics_count := 0
+    var available_workers: Array[DiscipleState] = []
     var disciple_ids: Array = state.disciples.keys()
     disciple_ids.sort()
     for raw_id in disciple_ids:
@@ -177,7 +178,10 @@ func process_logistics_tick(state: SimulationState) -> void:
                 continue
             if funded and (BuildingSystem.new().disciple_has_active_spirit_plot(state,worker.id) or BuildingSystem.new().disciple_has_active_timed_recipe(state,worker.id) or not BuildingSystem.new().active_resource_timer_for_worker(state,worker.id).is_empty()):
                 continue
+            if funded and (not worker.v63_study_job.is_empty() or R24EarnedGear.worker_busy(state,worker.id) or DiscipleBodyTrainingFacilityV2.has_reserved_slot(state,worker) or PveInjuryTreatmentV1.treatment_in_progress(state,worker)):
+                continue
             logistics_count += 1
+            available_workers.append(worker)
     if logistics_count <= 0:
         return
 
@@ -197,16 +201,46 @@ func process_logistics_tick(state: SimulationState) -> void:
     var old_medicine := state.sect.medicine_stock
     var old_supplies := state.sect.supply_stock
     if funded:
-        # No free output in R24: existing logistics interval converts real,
-        # unreserved inventory 1:1 into the existing needs stock.
-        var medicine_units := mini(MEDICINE_CAP-old_medicine,medicine_per_worker*logistics_count)
-        medicine_units = mini(medicine_units,warehouse.available_quantity(state,HEALING_PILL_ID))
-        var supply_units := mini(SUPPLY_CAP-old_supplies,supplies_per_worker*logistics_count)
-        supply_units = mini(supply_units,warehouse.available_quantity(state,&"linh_coc"))
-        if medicine_units > 0 and warehouse.consume(state,HEALING_PILL_ID,medicine_units):
+        # Retain the existing local dispatch interval and physical inventory
+        # conversion. Each worker earns only for a delivered, funded batch.
+        # D16 ordinary local route: 12 standard seconds, 3 LT ceiling.
+        # Partial deliveries prorate effort and pay; idle intervals earn zero.
+        var economy := EconomySystem.new()
+        var workforce := WorkforceSystem.new()
+        var full_batch := medicine_per_worker+supplies_per_worker
+        for worker in available_workers:
+            var job_id := "r24-logistics:%d:%s"%[state.tick,str(worker.id)]
+            if state.sect.economy_a_receipts.has("wage:"+job_id):
+                continue
+            var medicine_units := mini(MEDICINE_CAP-state.sect.medicine_stock,medicine_per_worker)
+            medicine_units = mini(medicine_units,warehouse.available_quantity(state,HEALING_PILL_ID))
+            var supply_units := mini(SUPPLY_CAP-state.sect.supply_stock,supplies_per_worker)
+            supply_units = mini(supply_units,warehouse.available_quantity(state,&"linh_coc"))
+            var delivered := medicine_units+supply_units
+            if delivered <= 0:
+                continue
+            var cap_cents := int(300*delivered/full_batch)
+            var wage := economy.r24_service_wage_cents(state,worker,WorkforceSystem.PROF_LOGISTICS,cap_cents)
+            if wage < 0 or not economy.r24_can_admit(state,wage):
+                continue
+            var inputs: Dictionary = {}
+            if medicine_units > 0:
+                inputs[str(HEALING_PILL_ID)] = medicine_units
+            if supply_units > 0:
+                inputs["linh_coc"] = supply_units
+            if not warehouse.consume_requirements(state,inputs):
+                continue
             state.sect.medicine_stock += medicine_units
-        if supply_units > 0 and warehouse.consume(state,&"linh_coc",supply_units):
             state.sect.supply_stock += supply_units
+            var standard_seconds := 12.0*float(delivered)/float(full_batch)
+            var xp := workforce.expected_profession_xp_gain(state,worker,WorkforceSystem.PROF_LOGISTICS,WorkforceSystem.r24_workload_base_xp(standard_seconds))
+            xp *= R24EarnedGear.paid_profession_factor(state,worker,"logistics","profession_xp",wage)
+            worker.profession_xp["logistics"] = workforce.profession_xp(worker,WorkforceSystem.PROF_LOGISTICS)+xp
+            worker.metrics["r24_logistics_busy_until"] = state.tick+1
+            worker.metrics["logistics_completions"] = int(worker.metrics.get("logistics_completions",0))+1
+            worker.current_action = &"EVALUATE"
+            state.sect.workforce_event_count += 1
+            economy.settle_work_wage(state,worker,job_id,wage)
         state.sect.needs_stats["r24_last_logistics_tick"] = state.tick
     else:
         state.sect.medicine_stock = mini(MEDICINE_CAP, old_medicine + medicine_per_worker * logistics_count)

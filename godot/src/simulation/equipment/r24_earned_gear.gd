@@ -391,6 +391,13 @@ static func start_talisman_order(state: SimulationState, worker_id: StringName, 
             return {"ok":false,"reason":"unknown_talisman_order"}
     var mentor: DiscipleState = null
     var wage := -1
+    if kind == "talisman_craft":
+        # Separate funded labor from the authored fee. Until a detailed
+        # talisman labor catalogue is approved, use that fee as a ceiling
+        # (the existing mentor reference), not as an extra currency source.
+        wage = EconomySystem.new().r24_service_wage_cents(state,worker,WorkforceSystem.PROF_TALISMAN,int(row["fee_lt"])*100)
+        if wage < 0:
+            return {"ok":false,"reason":"talisman_craft_wage_unavailable"}
     if mentor_id != &"":
         mentor = state.disciples.get(mentor_id)
         if kind != "talisman_learn" or mentor_id == worker_id or not _available(state,mentor) or not buildings.active_worker_ids(state,site).has(mentor_id):
@@ -403,7 +410,7 @@ static func start_talisman_order(state: SimulationState, worker_id: StringName, 
         wage = mini(int(row["fee_lt"])*100,mentor_quote_cents(int(row["fee_lt"])*100,int(row["minutes"]),minutes))
         if not EconomySystem.new().r24_funded_jobs_enabled(state) or wage <= 0 or not EconomySystem.new().r24_can_admit(state,wage,fee):
             return {"ok":false,"reason":"talisman_mentor_unfunded"}
-    if minutes <= 0 or EconomySystem.new().r24_available_cash(state) < fee or not WarehouseSystem.new().consume_requirements(state,inputs):
+    if minutes <= 0 or not EconomySystem.new().r24_can_admit(state,wage,fee) or not WarehouseSystem.new().consume_requirements(state,inputs):
         return {"ok":false,"reason":"talisman_unfunded"}
     state.sect.spirit_stones -= fee
     var sequence := int(data.get("sequence",0))+1
@@ -1858,7 +1865,7 @@ static func worker_busy(state: SimulationState, worker_id: StringName) -> bool:
         var learner: DiscipleState = state.disciples.get(StringName(learner_id))
         if learner != null and str(learner.v63_study_job.get("formation_mentor_id","")) == str(worker_id):
             return true
-    if disciple != null and int(disciple.metrics.get("r24_mentor_active_until",-1)) > state.tick:
+    if disciple != null and (int(disciple.metrics.get("r24_mentor_active_until",-1)) > state.tick or int(disciple.metrics.get("r24_logistics_busy_until",-1)) > state.tick):
         return true
     for value in state.buildings.values():
         if not value is BuildingState:
