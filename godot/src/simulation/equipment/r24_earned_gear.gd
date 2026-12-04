@@ -958,6 +958,7 @@ static func make_earned_item(template_id: String, grade: int, id: String, source
     if source_kind == "craft":
         result["r24_craft_job"] = receipt
         result["r24_paid_base_bom"] = row["bom"].duplicate(true)
+        result["r24_paid_base_bom_receipt"] = receipt
     if six:
         result["r24_quality_schema"] = QUALITY_SCHEMA
         EnhancementV2.write_progress(result,0,0,{})
@@ -2112,7 +2113,8 @@ static func _growth_plan(state: SimulationState, site: BuildingState, worker: Di
     wage += ceili(float(alignment["wage_cents"])*float(row["wage_cents"][band])/maxf(1.0,float(row["wage_cents"][0])))
     return {"ok":true,"kind":kind,"source_id":item_id,"source_recipe":template_id,"source_grade":grade,"source_level":int(item["r24_enhancement"]),"source_xp":int(old_progress["xp"]),
         "target_recipe":target_recipe,"target_grade":target_grade,"target_level":final_level,"xp":xp,"destination_id":destination_id,"reserved_ids":reserved,"fodder":fodder,
-        "chance":chance,"guarantee":guarantee,"inputs":inputs,"fee_lt":fee,"seconds":maxi(1,seconds),"wage_cents":wage,"service_credit":required,"alignment":alignment}
+        "chance":chance,"guarantee":guarantee,"inputs":inputs,"fee_lt":fee,"seconds":maxi(1,seconds),"wage_cents":wage,"service_credit":required,"alignment":alignment,
+        "paid_base_bom":row["bom"].duplicate(true) if kind == "ascend" else {}}
 
 static func growth_quote(state: SimulationState, worker_id: StringName, item_id: String, kind: String, option: String = "") -> Dictionary:
     if not enabled(state) or not state.disciples.has(worker_id):
@@ -2206,7 +2208,9 @@ static func _complete_growth(state: SimulationState, job: Dictionary) -> bool:
                     result["r24_dormant_chanvan"] = imprint
                     result.erase("r24_chanvan")
                     result.erase("r24_chanvan_job")
-                result["r24_paid_base_bom"] = row["bom"].duplicate(true)
+                # Never reconstruct refundable inputs from a possibly retuned live recipe.
+                result["r24_paid_base_bom"] = _admitted_base_bom(plan.get("paid_base_bom",{}),job.get("inputs",{}))
+                result["r24_paid_base_bom_receipt"] = job_id
         result["r24_enhancement"] = target_level
         result["stats"] = flat_stats(row,target_grade,target_level,true)
         EnhancementV2.write_progress(result,int(plan["xp"]),int(progress["portable"]),progress["stock"])
@@ -2563,6 +2567,7 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
     jobs.append({"job_id":job_id,"worker_id":str(worker_id),"kind":kind,"template_id":template_id,
         "item_id":item_id,"target":target,"distribution":distribution,"inputs":inputs,
         "quality_schema":QUALITY_SCHEMA,"started_tick":state.tick,"finish_tick":state.tick+maxi(1,ceili(float(seconds+passive_seconds)/60.0)),
+        "paid_base_bom":row["bom"].duplicate(true) if kind == "craft" else {},
         "r24_wage_cents":wage,"fee":fee,"forge_xp":forge_xp,"mentor_id":str(mentor_id),"enhancement_plan":enhancement_plan,"enhancement_material_plan":material_plan,"growth_plan":growth_plan})
     data["jobs"] = jobs
     data["sequence"] = sequence
@@ -2706,6 +2711,8 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
                 if delivered.is_empty() or (not six and not migrate_quality(delivered)):
                     remaining.append(job)
                     continue
+                delivered["r24_paid_base_bom"] = _admitted_base_bom(job.get("paid_base_bom",{}),job.get("inputs",{}))
+                delivered["r24_paid_base_bom_receipt"] = job_id
                 state.sect.equipment_items[id] = delivered
                 state.sect.equipment_event_count += 1
         elif kind in ["reroll","refine"]:
@@ -3140,6 +3147,90 @@ static func transfer_enhancement(state: SimulationState, source_id: String, dest
     state.sect.equipment_items[source_id] = a
     state.sect.equipment_items[destination_id] = b
     state.sect.equipment_event_count += 2
+    return quote
+
+# EQ05: refundable base material is the frozen, actually debited base BOM,
+# not the present recipe, quality premium, alignment materials or a guessed legacy receipt.
+static func _admitted_base_bom(base: Dictionary, debited: Dictionary) -> Dictionary:
+    var result: Dictionary = {}
+    var registry := ResourceRegistry.new()
+    for id in base:
+        var amount := int(base[id])
+        if amount > 0 and amount <= int(debited.get(id,0)) and registry.has(StringName(id)):
+            result[str(id)] = amount
+    return result
+
+# Quote only. The confirmed command must supply the same quote, including the
+# instance revision, and recheck warehouse capacity and ownership before mutation.
+static func dismantle_quote(state: SimulationState, item_id: String) -> Dictionary:
+    if not enabled(state):
+        return {"ok":false,"reason":"forge_not_enabled"}
+    var item: Dictionary = state.sect.equipment_items.get(item_id,{})
+    if not _enhancement_storage_eligible(state,item,item_id):
+        return {"ok":false,"reason":"dismantle_requires_unreserved_storage_item"}
+    for disciple in state.disciples.values():
+        if disciple.equipped_items.values().has(item_id):
+            return {"ok":false,"reason":"dismantle_item_still_referenced"}
+    var row := definition(str(item["recipe_id"]))
+    var base: Dictionary = {}
+    var rate := 0.0
+    var source := str(item.get("r24_source_kind",""))
+    var receipt := str(item.get("r24_source_receipt",""))
+    var base_receipt := str(item.get("r24_paid_base_bom_receipt",""))
+    var paid = item.get("r24_paid_base_bom",{})
+    # Existing earned craft items have a canonical instance ID and craft job.
+    # New ascensions retain their own independent paid basis receipt.
+    var known_craft := source == "craft" and not receipt.is_empty() and item_id == "r24_item:"+receipt and str(item.get("r24_craft_job","")) == receipt
+    var paid_basis := base_receipt.begins_with("r24-forge:") or known_craft
+    if paid_basis and paid is Dictionary:
+        base = paid
+        rate = 0.30
+    elif source == "loot" and not receipt.is_empty() and item_id == "r24_loot:"+receipt:
+        # Only ordinary base materials, never premium set or rare-source inputs.
+        var ordinary := str(item["recipe_id"])
+        if ordinary.begins_with("design.set."):
+            var piece: Array = set_catalogue().get("pieces",{}).get(ordinary,[])
+            if piece.is_empty():
+                return {"ok":false,"reason":"dismantle_unknown_set_base"}
+            ordinary = str(piece[0])
+        base = definition(ordinary).get("bom",{}).duplicate(true)
+        var rare := str(rare_routes().get(str(int(row["realm"])),{}).get("material",""))
+        if not rare.is_empty():
+            base.erase(rare)
+        rate = 0.15
+    var recovered := EnhancementV2.recovered_materials(item)
+    var registry := ResourceRegistry.new()
+    for id in base:
+        if not registry.has(StringName(id)) or int(base[id]) <= 0:
+            return {"ok":false,"reason":"dismantle_invalid_base_material"}
+        var amount := floori(float(base[id])*rate)
+        if amount > 0:
+            recovered[str(id)] = int(recovered.get(str(id),0))+amount
+    var warehouse := WarehouseSystem.new()
+    for id in recovered:
+        if not registry.has(StringName(id)) or int(recovered[id]) <= 0 or int(recovered[id]) > WarehouseSystem.MAX_SAFE_STACK-warehouse.quantity(state,StringName(id)):
+            return {"ok":false,"reason":"warehouse_overflow"}
+    return {"ok":true,"item_id":item_id,"revision":hash(JSON.stringify(item)),
+        "items":recovered,"receipt":"r24-dismantle:"+item_id}
+
+static func dismantle_equipment(state: SimulationState, item_id: String, confirmed: Dictionary) -> Dictionary:
+    var quote := dismantle_quote(state,item_id)
+    if not bool(quote.get("ok",false)):
+        return quote
+    if confirmed != quote:
+        return {"ok":false,"reason":"dismantle_confirmation_required_or_stale"}
+    var warehouse := WarehouseSystem.new()
+    var before := state.sect.warehouse_resources.duplicate(true)
+    var events := state.sect.warehouse_event_count
+    for id in quote["items"]:
+        if not warehouse.add(state,StringName(id),int(quote["items"][id])):
+            state.sect.warehouse_resources = before
+            state.sect.warehouse_event_count = events
+            return {"ok":false,"reason":"dismantle_warehouse_commit_failed"}
+    # The immutable instance is consumed only after all materials are delivered.
+    # Source creation remains governed by its original paid job/kill receipt.
+    state.sect.equipment_items.erase(item_id)
+    state.sect.equipment_event_count += 1
     return quote
 
 static func recover_enhancement(state: SimulationState, item_id: String) -> Dictionary:

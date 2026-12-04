@@ -135,5 +135,23 @@ func _run() -> void:
         _finish(state,site,refinement)
         var updated: Dictionary = state.sect.equipment_items["qa-promote"]
         if not _check(str(updated["r24_affixes"][0]["id"]) == chosen and is_equal_approx(float(updated["r24_affixes"][0]["percentile"]),minf(1.0,prior_u+0.05)) and R24EarnedGear.valid_item(updated),"paid refinement preserves identity and range"): return
+    # Actual paid craft retains only the admitted base BOM. Dismantle preview
+    # has no effect, stale/unconfirmed requests cannot mutate the inventory.
+    var craft := R24EarnedGear.start_order(state,worker_id,SOURCE,"craft")
+    if not _check(bool(craft.get("ok",false)),"recycle paid craft admission: "+str(craft)): return
+    var craft_id := "r24_item:"+str(craft["job_id"])
+    var paid_bom: Dictionary = site.production_state["jobs"].back()["paid_base_bom"].duplicate(true)
+    _finish(state,site,craft)
+    if not _check(state.sect.equipment_items.has(craft_id) and state.sect.equipment_items[craft_id]["r24_paid_base_bom"] == paid_bom,"frozen paid base BOM"): return
+    var recycle := R24EarnedGear.dismantle_quote(state,craft_id)
+    if not _check(bool(recycle.get("ok",false)) and not bool(R24EarnedGear.dismantle_equipment(state,craft_id,{}).get("ok",false)) and state.sect.equipment_items.has(craft_id),"non-mutating preview and explicit confirmation"): return
+    for resource in paid_bom:
+        if not _check(int(recycle["items"].get(resource,0)) == floori(float(paid_bom[resource])*0.30),"paid base refund fraction"): return
+    var quantities := state.sect.warehouse_resources.duplicate(true)
+    if not _check(bool(R24EarnedGear.dismantle_equipment(state,craft_id,recycle).get("ok",false)) and not state.sect.equipment_items.has(craft_id),"dismantle consumes instance"): return
+    for resource in recycle["items"]:
+        if not _check(warehouse.quantity(state,StringName(resource)) == int(quantities.get(resource,0))+int(recycle["items"][resource]),"dismantle output exact"): return
+    state = SimulationState.from_dict(JSON.parse_string(JSON.stringify(state.to_dict())))
+    if not _check(not bool(R24EarnedGear.dismantle_equipment(state,craft_id,recycle).get("ok",false)) and not state.sect.equipment_items.has(craft_id),"dismantle replay after reload"): return
     print("R24 ENHANCEMENT PAID LIFECYCLE PASS")
     quit(0)
