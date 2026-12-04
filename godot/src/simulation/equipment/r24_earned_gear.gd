@@ -371,7 +371,8 @@ static func start_talisman_order(state: SimulationState, worker_id: StringName, 
             var effects := equipped_context_effects(state,worker)
             var speed := ProfessionModifierSystem.new().total_work_speed_factor(state,worker,level)*profession_effect_factor(effects,"talisman","profession_work_speed")
             minutes = maxi(1,ceili(float(row["minutes"])/speed))
-            xp = workforce.expected_profession_xp_gain(state,worker,WorkforceSystem.PROF_TALISMAN)*profession_effect_factor(effects,"talisman","profession_xp")
+            var standard_xp := WorkforceSystem.r24_workload_base_xp(float(row["minutes"])*60.0)
+            xp = workforce.expected_profession_xp_gain(state,worker,WorkforceSystem.PROF_TALISMAN,standard_xp)*profession_effect_factor(effects,"talisman","profession_xp")
         "talisman_attune":
             if not talisman_occupies_slot(item) or str(item["variant"]) != variant_id or item_reserved(state,item_id):
                 return {"ok":false,"reason":"talisman_item_unavailable"}
@@ -2494,8 +2495,11 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
                     return {"ok":false,"reason":"rare_chase_source_or_specialty_required"}
                 inputs[material] = int(inputs.get(material,0))+ceili(float(row["realm"])/5.0)
                 fee = 20*int(row["realm"])
-            seconds = int(row["seconds"])
-            wage = int(row["wage_cents"][band])
+            var labor := WorkforceSystem.r24_craft_workload_quote(int(row["seconds"]),int(row["wage_cents"][band]),distribution)
+            if labor.is_empty():
+                return {"ok":false,"reason":"craft_labor_quote_unavailable"}
+            seconds = int(labor["seconds"])
+            wage = int(labor["wage_cents"])
         "inscribe":
             var item: Dictionary = state.sect.equipment_items.get(item_id,{})
             var variant: Dictionary = chanvan_catalogue().get(distribution,{})
@@ -2546,8 +2550,9 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
             return {"ok":false,"reason":"mentor_quote_unavailable"}
     if kind in ["craft","enhance","promote","ascend","transfer","enhance_crystal","enhance_ward","reroll","refine"] and seconds > 0:
         var speed := ProfessionModifierSystem.new().total_work_speed_factor(state,worker,level)*forge_gear_factor(state,worker,"profession_work_speed",kind == "craft" and distribution == "chase")
+        var standard_xp := WorkforceSystem.r24_workload_base_xp(float(seconds))
         seconds = maxi(1,ceili(float(seconds)/speed))
-        forge_xp = WorkforceSystem.new().expected_profession_xp_gain(state,worker,WorkforceSystem.PROF_FORGING)*forge_gear_factor(state,worker,"profession_xp")
+        forge_xp = WorkforceSystem.new().expected_profession_xp_gain(state,worker,WorkforceSystem.PROF_FORGING,standard_xp)*forge_gear_factor(state,worker,"profession_xp")
     if seconds <= 0 or not EconomySystem.new().r24_can_admit(state,wage,fee) \
             or EconomySystem.new().r24_available_cash(state) < fee \
             or not WarehouseSystem.new().consume_requirements(state,inputs):

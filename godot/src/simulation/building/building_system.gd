@@ -1535,6 +1535,11 @@ func perform_alchemy_step(state: SimulationState, disciple: DiscipleState, profe
     var gear_speed := R24EarnedGear.paid_profession_factor(state,disciple,"alchemy","profession_work_speed",paid_wage)
     var gear_xp := R24EarnedGear.paid_profession_factor(state,disciple,"alchemy","profession_xp",paid_wage)
     var duration := maxi(1,int(ceil(float(plan.get("cycle_ticks",alchemy_registry.base_cycle_ticks(recipe_id))) * alchemy_factor / maxf(work_speed*gear_speed,0.25))))
+    var xp_snapshot := maxf(profession_xp_gain,0.0)*gear_xp
+    if paid_wage >= 0:
+        # Same authored base cycle, before speed and tick rounding.
+        var standard_seconds := float(plan.get("cycle_ticks",alchemy_registry.base_cycle_ticks(recipe_id)))*60.0
+        xp_snapshot *= WorkforceSystem.r24_workload_base_xp(standard_seconds)/WorkforceSystem.BASE_WORK_XP
     var output_id := StringName(plan.get("output_resource_id",""))
     if output_id == &"":
         output_id = alchemy_registry.output_resource_id(recipe_id)
@@ -1547,7 +1552,7 @@ func perform_alchemy_step(state: SimulationState, disciple: DiscipleState, profe
         "inputs": requirements.duplicate(true),
         "output_resource_id": str(output_id),
         "output_quantity": int(plan.get("output_quantity",alchemy_registry.output_quantity(recipe_id))),
-        "profession_xp_gain": maxf(profession_xp_gain, 0.0)*gear_xp,
+        "profession_xp_gain": xp_snapshot,
         "economy_a_wage_eligible": state.sect.economy_a_enabled and DiscipleRealmProgressV2.owns_v2_progression(disciple),
         "r24_wage_cents": int(check.get("r24_wage_cents",-1)),
         "mentor_id":str(mentor_id),
@@ -1951,6 +1956,8 @@ func _start_resource_timer(state: SimulationState, producer: BuildingState, acto
     if not bulk_plan.is_empty():
         # V5.5-D early-phase target ~49 profession EXP/active hour at Lv1.
         xp_snapshot *= 4.9
+    elif wage_cents >= 0:
+        xp_snapshot *= WorkforceSystem.r24_workload_base_xp(float(base_duration)*60.0)/WorkforceSystem.BASE_WORK_XP
     var data := producer.production_state.duplicate(true)
     if deep:
         node["stock"] = int(node["stock"])-R24_DEEP_BATCH

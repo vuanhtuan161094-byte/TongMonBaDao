@@ -29,6 +29,9 @@ const VALID_POLICIES := [POLICY_BALANCED, POLICY_PRODUCTION, POLICY_CULTIVATION]
 
 const SCHEDULE_CYCLE := 20
 const BASE_WORK_XP := 10.0
+# R2: retain the 10 XP / 10 standard-minute reference, not a global XP buff.
+# Standard productive effort excludes passive enhancement delay and idle time.
+const R24_STANDARD_WORK_SECONDS_PER_XP := 60.0
 const MINING_DURATION := 4.0
 const FORGING_DURATION := 5.0
 const P3_7_XP_LEVEL_SCALE := 24.0
@@ -249,6 +252,23 @@ func p3_7_profession_level(disciple: DiscipleState, profession_id: StringName) -
 
 func profession_level_for_state(state: SimulationState, disciple: DiscipleState, profession_id: StringName) -> int:
     return p3_7_profession_level(disciple, profession_id) if state.p3_7_buildings_enabled else profession_level(disciple, profession_id)
+
+# Only callers with an authored, eligible production order may use this quote.
+# Speed changes completion time, not the nominal effort of the delivered task.
+# No credit occurs here; existing completion transactions own all XP awards.
+static func r24_workload_base_xp(standard_seconds: float) -> float:
+    if not is_finite(standard_seconds) or standard_seconds <= 0.0:
+        return 0.0
+    return standard_seconds/R24_STANDARD_WORK_SECONDS_PER_XP
+
+# Economic mode cost: advanced craftsmanship increases labor effort, not
+# the grade roll or the item identity. Material multipliers remain 1/2/4.
+static func r24_craft_workload_quote(base_seconds: int, base_wage_cents: int, distribution: String) -> Dictionary:
+    if base_seconds <= 0 or base_wage_cents < 0 or distribution not in ["basic","specialized","chase"]:
+        return {}
+    var factor := 2.0 if distribution == "chase" else (1.5 if distribution == "specialized" else 1.0)
+    var seconds := ceili(float(base_seconds)*factor)
+    return {"seconds":seconds,"wage_cents":ceili(float(base_wage_cents)*factor),"base_xp":r24_workload_base_xp(float(seconds))}
 
 # Shared read-only profession-XP preview: the same coefficients as the
 # production commit path. Not a reward transaction and never changes the save.
