@@ -63,7 +63,7 @@ func begin(
         if living.region_id != &"sect" or not [&"EVALUATE",&"IDLE",&"HOLD"].has(living.current_action):
             return {"ok":false,"reason":"disciple_has_conflicting_action_or_location"}
         var buildings := BuildingSystem.new()
-        if not living.work_cycle_state.is_empty() or buildings.disciple_has_active_spirit_plot(state,living.id) or buildings.disciple_has_active_timed_recipe(state,living.id) or DiscipleBodyTrainingFacilityV2.has_reserved_slot(state,living):
+        if living.active_job_id != &"" or not living.v63_study_job.is_empty() or Eco01OriginVein.owns_worker(living) or PveInjuryTreatmentV1.treatment_in_progress(state,living) or not living.work_cycle_state.is_empty() or buildings.disciple_has_active_spirit_plot(state,living.id) or buildings.disciple_has_active_timed_recipe(state,living.id) or DiscipleBodyTrainingFacilityV2.has_reserved_slot(state,living):
             return {"ok":false,"reason":"disciple_has_reserved_occupation"}
         # DV2-03 will persist these independently; until then *explicit
         # passed* canonical progress is required, not inferred from P2 power.
@@ -816,6 +816,8 @@ func claim() -> Dictionary:
             receipt["items"] = result.get("items",{}).duplicate(true)
             receipt["reward_claimed"] = true
             receipt["reward_claim_tick"] = owner_state.tick
+            if result.has("r24_rare_blueprint"):
+                receipt["r24_rare_blueprint"] = str(result["r24_rare_blueprint"])
             if HuntingMapV2.R24_REGIONS.has(region_id):
                 receipt["regional_commission_lt"] = int(result.get("regional_commission_lt",0))
             if mode == "multicamp":
@@ -956,6 +958,9 @@ func _settle_terminal() -> Dictionary:
     var boss_id := str(spawn_data.get("v63_boss_id",""))
     if not boss_id.is_empty():
         terminal_receipt["v63_boss_id"] = boss_id
+    var local_leader_id := str(spawn_data.get("r24_local_leader_id",""))
+    if not local_leader_id.is_empty():
+        terminal_receipt["r24_local_leader_id"] = local_leader_id
     if mode == "multicamp":
         terminal_receipt["mode"] = mode
         terminal_receipt["camp_id"] = PveMultiCampPopulationV1.camp_id(camp_index)
@@ -1223,7 +1228,7 @@ static func restore_state(state: SimulationState, saved: Dictionary, preview_ove
                     return {"ok":false,"reason":"monster_provenance_mismatch"}
                 if not is_equal_approx(float(row["max_hp"]),float(original["stats"]["max_hp"])):
                     return {"ok":false,"reason":"monster_stat_content_incompatible"}
-                if row.has("r24_local_leader_id") and str(row["r24_local_leader_id"]) != str(original.get("r24_local_leader_id","")):
+                if str(row.get("r24_local_leader_id","")) != str(original.get("r24_local_leader_id","")):
                     return {"ok":false,"reason":"local_leader_provenance_mismatch"}
         elif str(row["side"]) == "disciple":
             seen_disciples += 1

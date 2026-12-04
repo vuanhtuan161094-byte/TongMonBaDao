@@ -140,7 +140,7 @@ static func start_artifact_order(state: SimulationState, worker_id: StringName, 
         return {"ok":false,"reason":"artifact_forge_worker_required"}
     var data := site.production_state.duplicate(true)
     var jobs: Array = data.get("jobs",[])
-    if jobs.size() >= buildings.worker_slots(site):
+    if occupied_job_slots(jobs) >= buildings.worker_slots(site):
         return {"ok":false,"reason":"forge_station_full"}
     for pending in jobs:
         if str(pending.get("kind","")) == "upgrade" or (kind == "artifact_research" and str(pending.get("kind","")) == kind and str(pending.get("template_id","")) == variant_id):
@@ -337,7 +337,7 @@ static func start_talisman_order(state: SimulationState, worker_id: StringName, 
         return {"ok":false,"reason":"talisman_cultivation_gate"}
     var data := site.production_state.duplicate(true)
     var jobs: Array = data.get("jobs",[])
-    if jobs.size() >= buildings.worker_slots(site):
+    if occupied_job_slots(jobs) >= buildings.worker_slots(site):
         return {"ok":false,"reason":"forge_station_full"}
     for job in jobs:
         if str(job.get("kind","")) == "upgrade" or (kind == "talisman_research" and str(job.get("kind","")) == kind and str(job.get("template_id","")) == variant_id):
@@ -679,6 +679,8 @@ static func status_context_bonus(actor: Dictionary, other: Dictionary, channel: 
             "water/ice": applies = not incoming and element in ["water","ice"] and channel == "effect_hit"
             "incoming control reduction","incoming resistible control": applies = incoming and effect in ["slow","stun","knockback"] and channel == "control_duration"
             "incoming slow reduction": applies = incoming and effect == "slow" and channel == "control_duration"
+            "owned eligible slow/chill": applies = not incoming and effect == "slow" and channel == "control_duration"
+            "owned eligible debuff": applies = not incoming and effect in ["slow","mark"] and channel == "control_duration"
         var value := float(entry.get("value",0.0))
         if applies and is_finite(value):
             total += value
@@ -938,17 +940,19 @@ static func _context_affix(line: Dictionary) -> bool:
     if channel == "crit_damage":
         return condition == "direct hit"
     if channel == "damage_reduction":
-        return condition in ["direct hit","self HP<=35%","elite/boss direct hit","direct hit while guarding"]
+        return condition in ["direct hit","self HP<=35%","elite/boss direct hit","direct hit while guarding","direct hit after actual mobility skill 3s"]
     if channel == "effect_resistance":
         return condition in ["incoming boss debuff","incoming slow"]
     if channel == "effect_hit":
         return condition == "owned debuff vs elite"
     if channel == "control_duration":
-        return condition in ["incoming control reduction","incoming slow reduction"]
+        return condition in ["incoming control reduction","incoming slow reduction","owned eligible debuff"]
     if channel == "dot_potency":
-        return condition == "owned DoT"
+        return condition in ["owned DoT","owned DoT vs elite"]
+    if channel == "move_speed":
+        return condition in ["after actual displacement 3s","after actual owned displacement 3s"]
     if channel == "skill_effect":
-        return condition in ["metal","wood","water","fire","earth","wind skill"]
+        return condition in ["metal","wood","water","fire","earth","wind skill","owned wind skill vs chilled target"]
     return false
 
 static func _support_affix(line: Dictionary) -> bool:
@@ -1228,14 +1232,15 @@ static func support_factor(actor: Dictionary, target: Dictionary, channel: Strin
 
 # Only the actual paid profession job admission calls this consumer. Do not
 # apply to the generic learning multiplier or to an unrelated job.
-static func profession_effect_factor(effects: Array, profession: String, channel: String) -> float:
-    if not profession in ["alchemy","herbalism","mining","talisman"] or not channel in ["profession_work_speed","profession_xp"]:
+static func profession_effect_factor(effects: Array, profession: String, channel: String, complex_stage: bool = false) -> float:
+    if not profession in ["forging","alchemy","herbalism","mining","talisman"] or not channel in ["profession_work_speed","profession_xp"]:
         return 1.0
     var bonus := 0.0
     for entry in effects:
         if not entry is Dictionary or str(entry.get("channel","")) != channel:
             continue
-        if str(entry.get("condition","")) not in [profession,"one eligible "+profession+" job"]:
+        var condition := str(entry.get("condition",""))
+        if condition not in [profession,"one eligible "+profession+" job"] and not (complex_stage and channel == "profession_work_speed" and condition == profession+" eligible complex active stage"):
             continue
         var value := float(entry.get("value",0.0))
         if is_finite(value):
@@ -1248,15 +1253,10 @@ static func paid_profession_factor(state: SimulationState, worker: DiscipleState
     return profession_effect_factor(equipped_context_effects(state,worker),profession,channel)
 
 # Forge effects are frozen at paid admission; passive wait never benefits.
-static func forge_gear_factor(state: SimulationState, worker: DiscipleState, channel: String) -> float:
+static func forge_gear_factor(state: SimulationState, worker: DiscipleState, channel: String, complex_stage: bool = false) -> float:
     if not state.sect.equipment_enabled:
         return 1.0
-    var bonus := 0.0
-    for effect in equipped_context_effects(state,worker):
-        if str(effect.get("channel","")) != channel or not str(effect.get("condition","")) in ["forging","one eligible forging job"]:
-            continue
-        bonus += float(effect.get("value",0.0))
-    return maxf(0.25,1.0+bonus)
+    return profession_effect_factor(equipped_context_effects(state,worker),"forging",channel,complex_stage)
 
 # Only active, source-owned status records can qualify; weaken is attack-down,
 # never silently treated as defense-down.
@@ -1282,13 +1282,37 @@ static func has_owned_status(actor: Dictionary, target: Dictionary, now: float, 
             return true
     return false
 
-static func owned_poison_factor(actor: Dictionary, channel: String) -> float:
+static func recent_owned_mobility(actor: Dictionary, now: float) -> bool:
+    var last := float(actor.get("r24_last_mobility_at",-1000.0))
+    return str(actor.get("side","")) == "disciple" and not bool(actor.get("is_v63_summon",false)) and now >= last and now < last+3.0
+
+static func mobility_move_factor(actor: Dictionary, now: float) -> float:
+    if not recent_owned_mobility(actor,now):
+        return 1.0
+    var bonus := 0.0
+    for entry in actor.get("r24_context_effects",[]):
+        if entry is Dictionary and str(entry.get("channel","")) == "move_speed" and str(entry.get("condition","")) in ["after actual displacement 3s","after actual owned displacement 3s"]:
+            var value := float(entry.get("value",0.0))
+            if is_finite(value):
+                bonus += value
+    return maxf(0.25,1.0+bonus)
+
+static func status_duration_factor(caster: Dictionary, target: Dictionary, skill_id: String, effect: String, element: String) -> float:
+    var bonus := 0.0
+    if bool(caster.get("r24_earned_practice",false)) and caster.get("v63_skill_loadout",[]).has(skill_id) and not bool(caster.get("is_v63_summon",false)):
+        bonus += status_context_bonus(caster,target,"control_duration",effect,element,false)
+    if bool(target.get("r24_earned_practice",false)) and not bool(target.get("is_v63_summon",false)):
+        bonus += status_context_bonus(target,caster,"control_duration",effect,element,true)
+    return maxf(0.25,1.0+bonus)
+
+static func owned_poison_factor(actor: Dictionary, channel: String, target: Dictionary = {}) -> float:
     var bonus := 0.0
     for entry in actor.get("r24_context_effects",[]):
         if not entry is Dictionary or str(entry.get("channel","")) != channel:
             continue
         var condition := str(entry.get("condition",""))
-        if (channel == "dot_potency" and condition in ["always","owned DoT"]) or (channel == "control_duration" and condition == "eligible own DoT duration; no extra payout without genuine ticks"):
+        var elite_dot := condition == "owned DoT vs elite" and str(target.get("side","")) == "monster" and str(target.get("tier","")) in ["elite","boss"]
+        if (channel == "dot_potency" and (condition in ["always","owned DoT"] or elite_dot)) or (channel == "control_duration" and condition == "eligible own DoT duration; no extra payout without genuine ticks"):
             bonus += float(entry.get("value",0.0))
     return maxf(0.0,1.0+bonus)
 
@@ -1318,6 +1342,13 @@ static func direct_modifiers(effects: Array, self_actor: Dictionary, other: Dict
             "self HP <= 35%","self HP<=35%": applies = self_low
             "basic vs elite": applies = basic and elite
             "elite/boss direct hit": applies = incoming and elite
+            "direct hit after actual mobility skill 3s": applies = incoming and recent_owned_mobility(self_actor,now)
+            "within 3s of actual owned mobility skill displacement": applies = not incoming and skill and recent_owned_mobility(self_actor,now)
+            "owned wind or mobility skill": applies = not incoming and skill and element == "wind"
+            "owned wind skill vs chilled target","water/ice vs chilled target":
+                var slow: Dictionary = other.get("status_effects",{}).get("slow",{})
+                var slow_skill := V63HumanSkillCombatSystem.skill_definition(str(slow.get("skill_id","")))
+                applies = not incoming and skill and (element == "wind" if condition == "owned wind skill vs chilled target" else element in ["water","ice"]) and now < float(slow.get("until",-1.0)) and str(slow_skill.get("element","")) in ["water","ice"]
             "direct hit while guarding": applies = incoming and (now < float(self_actor.get("guard_until",-1.0)) or (now < float(self_actor.get("learned_guard_until",-1.0)) and float(self_actor.get("learned_guard_factor",1.0)) < 1.0))
             "target has own active DoT": applies = not incoming and has_owned_status(self_actor,other,now,true)
             "target has own debuff": applies = not incoming and has_owned_status(self_actor,other,now)
@@ -1420,14 +1451,25 @@ static func can_equip(worker: DiscipleState, item: Dictionary) -> bool:
     return worker != null and DiscipleRealmProgressV2.progression_ready(worker) \
         and valid_item(item) and realm(worker) >= int(definition(str(item["recipe_id"]))["realm"])
 
+static func occupied_job_slots(jobs: Array) -> int:
+    var occupied := jobs.size()
+    for job in jobs:
+        if job is Dictionary and not str(job.get("mentor_id","")).is_empty():
+            occupied += 1
+    return occupied
+
+static func worker_available_for_mentoring(state: SimulationState, worker: DiscipleState) -> bool:
+    return _available(state,worker)
+
 static func worker_busy(state: SimulationState, worker_id: StringName) -> bool:
     if state == null or not state.p3_7_buildings_enabled:
         return false
     for value in state.buildings.values():
-        if value is BuildingState and value.building_type == BuildingSystem.TYPE_R24_FORGE:
-            for job in value.production_state.get("jobs",[]):
-                if str(job.get("worker_id","")) == str(worker_id) or str(job.get("mentor_id","")) == str(worker_id):
-                    return true
+        if not value is BuildingState or value.building_type not in [BuildingSystem.TYPE_R24_FORGE,BuildingSystem.TYPE_ALCHEMY_HALL]:
+            continue
+        for job in value.production_state.get("jobs",[]):
+            if str(job.get("mentor_id","")) == str(worker_id) or (value.building_type == BuildingSystem.TYPE_R24_FORGE and str(job.get("worker_id","")) == str(worker_id)):
+                return true
     return false
 
 static func _available(state: SimulationState, worker: DiscipleState) -> bool:
@@ -1497,10 +1539,7 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
         return {"ok":false,"reason":"forge_level_required","required_level":minimum_level}
     var data := site.production_state.duplicate(true)
     var jobs: Array = data.get("jobs",[])
-    var occupied := jobs.size()
-    for pending in jobs:
-        if not str(pending.get("mentor_id","")).is_empty():
-            occupied += 1
+    var occupied := occupied_job_slots(jobs)
     if occupied+(2 if mentor_id != &"" else 1) > buildings.worker_slots(site):
         return {"ok":false,"reason":"forge_station_full"}
     for pending in jobs:
@@ -1611,7 +1650,7 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
         if wage < 0:
             return {"ok":false,"reason":"mentor_quote_unavailable"}
     if kind in ["craft","enhance"] and seconds > 0:
-        var speed := ProfessionModifierSystem.new().total_work_speed_factor(state,worker,level)*forge_gear_factor(state,worker,"profession_work_speed")
+        var speed := ProfessionModifierSystem.new().total_work_speed_factor(state,worker,level)*forge_gear_factor(state,worker,"profession_work_speed",kind == "craft" and distribution == "chase")
         seconds = maxi(1,ceili(float(seconds)/speed))
         forge_xp = WorkforceSystem.new().expected_profession_xp_gain(state,worker,WorkforceSystem.PROF_FORGING)*forge_gear_factor(state,worker,"profession_xp")
     if seconds <= 0 or not EconomySystem.new().r24_can_admit(state,wage,fee) \

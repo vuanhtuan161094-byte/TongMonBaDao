@@ -669,7 +669,7 @@ func _move_world_actor(actor: Dictionary, destination: Vector2, speed: float, st
     return false
 
 func _effective_move_speed(actor: Dictionary) -> float:
-    var speed := maxf(0.0,float(actor.get("move_speed",2.0)))*(1.0+V63LearningSystem.combat_bonus(actor,"move_speed"))
+    var speed := maxf(0.0,float(actor.get("move_speed",2.0)))*(1.0+V63LearningSystem.combat_bonus(actor,"move_speed"))*R24EarnedGear.mobility_move_factor(actor,now)
     if now < float(actor.get("r24_chanvan_move_until",-1.0)):
         speed *= 1.12
     if now < float(actor.get("r24_artifact_move_until",-1.0)):

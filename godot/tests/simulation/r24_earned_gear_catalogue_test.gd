@@ -343,6 +343,30 @@ func _run() -> void:
         push_error("R24 mentor service quote must use canonical work rate")
         quit(1)
         return
+    var move_affixes := [{"channel":"move_speed","condition":"after actual displacement 3s","value":0.1},{"channel":"damage_reduction","condition":"direct hit after actual mobility skill 3s","value":0.08}]
+    var mobile_actor := {"side":"disciple","hp":100.0,"max_hp":100.0,"r24_last_mobility_at":5.0,"r24_context_effects":move_affixes}
+    if not is_equal_approx(R24EarnedGear.mobility_move_factor(mobile_actor,7.99),1.1) or not is_equal_approx(R24EarnedGear.mobility_move_factor(mobile_actor,8.0),1.0) or not is_equal_approx(R24EarnedGear.mobility_move_factor(mobile_actor,4.99),1.0):
+        push_error("R24 actual displacement expiry")
+        quit(1)
+        return
+    if not is_equal_approx(float(R24EarnedGear.direct_modifiers(move_affixes,mobile_actor,{"side":"monster"},"basic","metal",true,false,6.0)["remaining"]),0.92):
+        push_error("R24 mobility mitigation consumer")
+        quit(1)
+        return
+    var poison_special := {"r24_context_effects":[{"channel":"dot_potency","condition":"owned DoT vs elite","value":0.1}]}
+    if not is_equal_approx(R24EarnedGear.owned_poison_factor(poison_special,"dot_potency",{"side":"monster","tier":"boss"}),1.1) or not is_equal_approx(R24EarnedGear.owned_poison_factor(poison_special,"dot_potency",{"side":"monster","tier":"normal"}),1.0):
+        push_error("R24 elite DoT scope")
+        quit(1)
+        return
+    var complex_work := [{"channel":"profession_work_speed","condition":"forging eligible complex active stage","value":0.2}]
+    if not is_equal_approx(R24EarnedGear.profession_effect_factor(complex_work,"forging","profession_work_speed",true),1.2) or not is_equal_approx(R24EarnedGear.profession_effect_factor(complex_work,"forging","profession_work_speed"),1.0):
+        push_error("R24 complex stage specialization scope")
+        quit(1)
+        return
+    if R24EarnedGear.occupied_job_slots([{"worker_id":"a","mentor_id":"b"},{"worker_id":"c"}]) != 3:
+        push_error("R24 mentor station capacity")
+        quit(1)
+        return
     var row := R24EarnedGear.definition("design.gear.r01.weapon")
     var base := R24EarnedGear.flat_stats(row,1)
     var maximum := R24EarnedGear.flat_stats(row,12,25)

@@ -296,6 +296,10 @@ func r24_reserved_wages(state: SimulationState, exclude_job_id: String = "") -> 
                     continue
                 var id := str(raw.get("job_id",raw.get("economy_a_wage_job_id","")))
                 var cents := int(raw.get("r24_wage_cents",-1))
+                var mentor_cents := int(raw.get("r24_mentor_wage_cents",-1))
+                var mentor_job := id+":mentor"
+                if not id.is_empty() and mentor_cents >= 0 and mentor_job != exclude_job_id and not state.sect.economy_a_receipts.has("wage:"+mentor_job):
+                    total += int((mentor_cents+99)/100)
                 if id.is_empty() or id == exclude_job_id or cents < 0 \
                         or state.sect.economy_a_receipts.has("wage:"+id):
                     continue

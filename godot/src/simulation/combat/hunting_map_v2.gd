@@ -301,12 +301,18 @@ static func claim_reward(state: SimulationState, spawn_data: Dictionary, battle:
         var canonical := spawn(region,int(spawn_data.get("level",0)),encounter_id,int(spawn_data.get("reward_seed",0)),int(spawn_data.get("r24_local_leader_version",0)) == 1)
         if not bool(canonical.get("ok",false)):
             return canonical
+        var named_boss := str(spawn_data.get("v63_boss_id",""))
+        if not named_boss.is_empty():
+            var installed := V63HumanSkillCombatSystem.install_boss_spawn(canonical,named_boss,int(spawn_data.get("v63_boss_scale_version",0)) == 1)
+            if not bool(installed.get("ok",false)):
+                return installed
+            canonical = installed["spawn_data"]
         var expected: Array = canonical["monsters"]
         for mob in expected:
             var actual: Dictionary = battle.actors.get(str(mob["id"]),{})
             if str(actual.get("side","")) != "monster" or str(actual.get("species_id","")) != str(mob["species_id"]) or float(actual.get("hp",1.0)) > 0.0:
                 return {"ok":false,"reason":"r24_victory_roster_mismatch"}
-            if int(canonical.get("r24_local_leader_version",0)) == 1 and (str(actual.get("tier","")) != str(mob["tier"]) or not is_equal_approx(float(actual.get("max_hp",0.0)),float(mob["stats"]["max_hp"]))):
+            if (int(canonical.get("r24_local_leader_version",0)) == 1 or not named_boss.is_empty()) and (str(actual.get("tier","")) != str(mob["tier"]) or not is_equal_approx(float(actual.get("max_hp",0.0)),float(mob["stats"]["max_hp"])) or str(actual.get("r24_local_leader_id","")) != str(mob.get("r24_local_leader_id","")) or str(actual.get("v63_boss_id","")) != str(mob.get("v63_boss_id",""))):
                 return {"ok":false,"reason":"r24_leader_roster_mismatch"}
         spawn_data = canonical
     var items := preview_reward(spawn_data)

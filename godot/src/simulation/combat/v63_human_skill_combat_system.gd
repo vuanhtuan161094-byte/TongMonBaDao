@@ -388,6 +388,18 @@ static func learn_skill(state: SimulationState, disciple: DiscipleState, skill_i
     disciple.v63_learned_skill_nodes[skill_id] = {"source_codex_id":codex_id,"learned_tick":maxi(state.tick,0),"mastery_xp":0.0,"level":1,"branch_id":str(definition.get("branch",""))}
     return {"ok":true,"skill_id":skill_id,"codex_id":codex_id}
 
+# Rare replacements require the learner's own completed, durable paid study.
+static func rare_study_owned(state: SimulationState, disciple: DiscipleState, skill_id: String) -> bool:
+    var route: Dictionary = V63LearningSystem.r24_skill_routes().get(skill_id,{})
+    if not bool(route.get("r24_rare_study",false)):
+        return false
+    var record: Dictionary = disciple.v63_learned_skill_nodes.get(skill_id,{})
+    var job_id := str(record.get("r24_study_job_id",""))
+    if job_id.is_empty() or not disciple.v63_learned_skill_nodes.has(str(route.get("required_parent_node",""))):
+        return false
+    var receipt: Dictionary = state.sect.v63_learning_operation_receipts.get("study:complete:"+job_id,{})
+    return str(receipt.get("operation","")) == "study_completed" and str(receipt.get("disciple_id","")) == str(disciple.id) and str(receipt.get("technique_id","")) == skill_id and str(receipt.get("job_id","")) == job_id
+
 static func equip_skill(state: SimulationState, disciple: DiscipleState, skill_id: String, preview_overrides: Dictionary = {}) -> Dictionary:
     if not is_enabled(state,preview_overrides):
         return _failure("human_skill_combat_disabled")
@@ -396,6 +408,8 @@ static func equip_skill(state: SimulationState, disciple: DiscipleState, skill_i
     var definition := skill_definition(skill_id)
     if definition.is_empty() or not disciple.v63_learned_skill_nodes.has(skill_id):
         return _failure("skill_not_personally_learned")
+    if str(definition.get("variant_type","")) == "rare_replacement" and not rare_study_owned(state,disciple,skill_id):
+        return _failure("rare_skill_completed_study_required")
     if is_sect_training_skill(definition):
         var offer := sect_training_offer(state,disciple,definition,preview_overrides)
         if not bool(offer.get("ok",false)):
@@ -460,6 +474,8 @@ static func attach_disciple_loadout(state: SimulationState, actor: Dictionary, p
     for raw_id in disciple.v63_equipped_skill_ids:
         var skill_id := str(raw_id)
         if disciple.v63_learned_skill_nodes.has(skill_id) and definitions.has(skill_id):
+            if str(definitions[skill_id].get("variant_type","")) == "rare_replacement" and not rare_study_owned(state,disciple,skill_id):
+                continue
             if is_sect_training_skill(definitions[skill_id]) and not V63FeatureGates.is_enabled("sect_school_training",preview_overrides):
                 continue
             if str(definitions[skill_id].get("generation", "")) == "divine":
@@ -1967,7 +1983,7 @@ static func _apply_finite_slow(battle: MapBattleV2, caster: Dictionary, target: 
         return false
     var requested_movement_factor := clampf(float(cast.get("slow_movement_factor",definition.get("slow_movement_factor",1.0))),0.5,1.0)
     var strength := 1.0-requested_movement_factor
-    var duration := clampf(float(cast.get("duration",definition.get("duration",0.0))),MapBattleV2.STEP_SECONDS,8.0)
+    var duration := clampf(float(cast.get("duration",definition.get("duration",0.0)))*R24EarnedGear.status_duration_factor(caster,target,skill_id,"slow",str(definition.get("element",""))),MapBattleV2.STEP_SECONDS,8.0)
     var boss_resisted := str(target.get("tier","")) == "boss" or not str(target.get("v63_boss_id","")).is_empty()
     if boss_resisted:
         strength *= clampf(float(cast.get("boss_effect_strength_factor",definition.get("boss_effect_strength_factor",0.35))),0.0,1.0)
@@ -2022,6 +2038,7 @@ static func _apply_mark(battle: MapBattleV2, caster: Dictionary, target: Diction
     var definition := skill_definition(skill_id)
     var mark_school := str(definition.get("school",""))
     var maximum_factor := 1.15 if mark_school == "blade" else 1.5
+    duration *= R24EarnedGear.status_duration_factor(caster,target,skill_id,"mark",str(definition.get("element","")))
     marks[str(caster.id)] = {"owner_id":str(caster.id),"skill_id":skill_id,"school":mark_school,
         "damage_factor":clampf(power,1.0,maximum_factor),"until":battle.now+clampf(duration,0.5,12.0)}
     target["v63_marks"] = marks
@@ -2073,8 +2090,8 @@ static func _apply_poison(battle: MapBattleV2, caster: Dictionary, target: Dicti
     add_count = mini(add_count,maxi(1,requested))
     var snapshot := effective_attack_stats(caster,caster.get("stats",{}))
     var poison_factor := effective_poison_factor(caster)*(1.0+V63LearningSystem.combat_bonus(caster,"poison_factor",skill_id))
-    if not boss_source and str(caster.get("side","")) == "disciple":
-        poison_factor *= R24EarnedGear.owned_poison_factor(caster,"dot_potency")
+    if not boss_source and str(caster.get("side","")) == "disciple" and caster.get("v63_skill_loadout",[]).has(skill_id) and not bool(caster.get("is_v63_summon",false)):
+        poison_factor *= R24EarnedGear.owned_poison_factor(caster,"dot_potency",target)
         duration *= R24EarnedGear.owned_poison_factor(caster,"control_duration")
     var applied_duration := clampf(duration,1.0,10.0)
     # Only a new stack from an actual owned root cast may spend the imprint.
@@ -2435,7 +2452,7 @@ static func validate_state(state: SimulationState) -> Array[String]:
                         and not branch_id.is_empty() and str(own.get("school","")) == str(skill.get("school","")) \
                         and (skill_branch.is_empty() or skill_branch == branch_id)
                     if str(skill.get("variant_type","")) == "rare_replacement":
-                        valid_source = valid_source and not str(record.get("r24_study_job_id","")).is_empty() and bool(V63LearningSystem.r24_skill_routes().get(id,{}).get("r24_rare_study",false))
+                        valid_source = valid_source and rare_study_owned(state,disciple,id)
                     if generation != "human":
                         var parent_id := str(skill.get("parent_skill_id",""))
                         var parent: Dictionary = definitions.get(parent_id,{})

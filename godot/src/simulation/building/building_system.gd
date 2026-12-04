@@ -1207,7 +1207,9 @@ func _ensure_alchemy_state(hall: BuildingState) -> Dictionary:
                 "output_quantity": maxi(int(raw_job.get("output_quantity", alchemy_registry.output_quantity(current_recipe))), 1),
                 "profession_xp_gain": maxf(float(raw_job.get("profession_xp_gain", 0.0)), 0.0),
                 "economy_a_wage_eligible": bool(raw_job.get("economy_a_wage_eligible", false)),
-                "r24_wage_cents": int(raw_job.get("r24_wage_cents",-1))
+                "r24_wage_cents": int(raw_job.get("r24_wage_cents",-1)),
+                "mentor_id": str(raw_job.get("mentor_id","")),
+                "r24_mentor_wage_cents": int(raw_job.get("r24_mentor_wage_cents",-1))
             })
             seen_workers[worker_id] = true
     data["jobs"] = jobs
@@ -1493,7 +1495,7 @@ func alchemy_can_start(state: SimulationState, disciple: DiscipleState) -> Dicti
     return {"ok": true, "hall_id": str(hall.id), "recipe_id": str(recipe_id),
         "requirements": requirements,"plan":plan,"r24_wage_cents":wage_cents}
 
-func perform_alchemy_step(state: SimulationState, disciple: DiscipleState, profession_level: int, work_speed: float, profession_xp_gain: float) -> Dictionary:
+func perform_alchemy_step(state: SimulationState, disciple: DiscipleState, profession_level: int, work_speed: float, profession_xp_gain: float, mentor_id: StringName = &"") -> Dictionary:
     var check := alchemy_can_start(state, disciple)
     if not bool(check.get("ok", false)):
         return {"ok": false, "completed": false, "reason": str(check.get("reason", "cannot_start"))}
@@ -1502,6 +1504,23 @@ func perform_alchemy_step(state: SimulationState, disciple: DiscipleState, profe
     var recipe_id := StringName(check.get("recipe_id", ""))
     if profession_level < alchemy_registry.required_profession_level(recipe_id):
         return {"ok": false, "completed": false, "reason": "profession_level_too_low"}
+    var mentor: DiscipleState = null
+    var mentor_wage := -1
+    if mentor_id != &"":
+        var learner_wage := int(check.get("r24_wage_cents",-1))
+        var economy := EconomySystem.new()
+        var workforce := WorkforceSystem.new()
+        mentor = state.disciples.get(mentor_id)
+        if mentor_id == disciple.id or learner_wage < 0 or not R24EarnedGear.worker_available_for_mentoring(state,mentor) or not active_worker_ids(state,hall).has(mentor_id) or not R24EarnedGear.worker_available_for_mentoring(state,disciple):
+            return {"ok":false,"completed":false,"reason":"alchemy_mentor_pair_unavailable"}
+        var mentor_level := workforce.profession_level_for_state(state,mentor,PROF_ALCHEMY)
+        var learner_level := workforce.profession_level_for_state(state,disciple,PROF_ALCHEMY)
+        if mentor_level <= learner_level or mentor_level < alchemy_registry.required_profession_level(recipe_id) or R24EarnedGear.occupied_job_slots(data.get("jobs",[]))+2 > worker_slots(hall):
+            return {"ok":false,"completed":false,"reason":"alchemy_mentor_expertise_or_capacity"}
+        var quality := int(MedicineCatalogueV2.parse_item(StringName(check.get("plan",{}).get("output_resource_id",""))).get("quality",0))
+        mentor_wage = economy.r24_quote_cents(state,mentor,PROF_ALCHEMY,str(recipe_id),quality)
+        if mentor_wage < 0 or economy.r24_available_cash(state) < ceili(float(learner_wage)/100.0)+ceili(float(mentor_wage)/100.0):
+            return {"ok":false,"completed":false,"reason":"alchemy_mentor_unfunded"}
     var requirements: Dictionary = check.get("requirements", {}).duplicate(true)
     if not warehouse.consume_requirements(state, requirements):
         return {"ok": false, "completed": false, "reason": "input_commit_failed"}
@@ -1530,13 +1549,17 @@ func perform_alchemy_step(state: SimulationState, disciple: DiscipleState, profe
         "output_quantity": int(plan.get("output_quantity",alchemy_registry.output_quantity(recipe_id))),
         "profession_xp_gain": maxf(profession_xp_gain, 0.0)*gear_xp,
         "economy_a_wage_eligible": state.sect.economy_a_enabled and DiscipleRealmProgressV2.owns_v2_progression(disciple),
-        "r24_wage_cents": int(check.get("r24_wage_cents",-1))
+        "r24_wage_cents": int(check.get("r24_wage_cents",-1)),
+        "mentor_id":str(mentor_id),
+        "r24_mentor_wage_cents":mentor_wage
     }
     var jobs: Array = data.get("jobs", [])
     jobs.append(job)
     data["jobs"] = jobs
     data["job_sequence"] = sequence
     hall.production_state = data
+    if mentor != null:
+        mentor.current_action = &"HOLD"
     state.building_event_count += 1
     return {"ok": true, "completed": false, "started": true, "job": job.duplicate(true), "building_id": str(hall.id), "finish_tick": int(job["finish_tick"])}
 
@@ -1555,6 +1578,13 @@ func _process_alchemy_jobs(state: SimulationState, hall: BuildingState) -> void:
     var changed := false
     for raw_job in jobs:
         var job: Dictionary = raw_job
+        var mentor_id := StringName(job.get("mentor_id",""))
+        var mentor: DiscipleState = state.disciples.get(mentor_id) if mentor_id != &"" else null
+        if mentor_id != &"" and (mentor == null or mentor.hp <= 0.0 or mentor.injury_level != 0 or mentor.region_id != &"sect" or not mentor.active_pve_encounter_id.is_empty()):
+            job["finish_tick"] = int(job["finish_tick"])+1
+            remaining.append(job)
+            changed = true
+            continue
         if state.tick < int(job.get("finish_tick", state.tick + 1)):
             remaining.append(job)
             continue
@@ -1574,6 +1604,12 @@ func _process_alchemy_jobs(state: SimulationState, hall: BuildingState) -> void:
             state.sect.workforce_event_count += 1
             if state.sect.economy_a_enabled and bool(job.get("economy_a_wage_eligible", false)):
                 EconomySystem.new().settle_work_wage(state, worker, str(job.get("job_id", "")),int(job.get("r24_wage_cents",-1)))
+        if mentor != null and int(job.get("r24_mentor_wage_cents",-1)) >= 0:
+            EconomySystem.new().settle_work_wage(state,mentor,str(job["job_id"])+":mentor",int(job["r24_mentor_wage_cents"]))
+            var transmissions: Dictionary = data.get("mentor_transmissions",{})
+            transmissions[str(job["job_id"])] = {"mentor_id":str(mentor_id),"learner_id":str(worker_id),"recipe_id":str(job["recipe_id"]),"tick":state.tick}
+            data["mentor_transmissions"] = transmissions
+            mentor.current_action = &"EVALUATE"
         changed = true
     if changed:
         data["jobs"] = remaining
