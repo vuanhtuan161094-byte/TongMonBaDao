@@ -1513,12 +1513,15 @@ static func enhancement_material_quote(template_id: String, kind: String) -> Dic
     var base := definition("design.gear.r%02d.weapon"%EnhancementV2.tier_start(int(row["realm"])))
     return EnhancementV2.material_order(base,kind)
 
-static func enhancement_quote(template_id: String, grade: int, current: int, packs: int = 1, protected: bool = false) -> Dictionary:
+static func enhancement_progress(item: Dictionary) -> Dictionary:
+    return EnhancementV2.progress(item,definition(str(item.get("recipe_id",""))))
+
+static func enhancement_quote(template_id: String, grade: int, current: int, packs: int = 1, protected: bool = false, item_xp: int = -1) -> Dictionary:
     var row := definition(template_id)
     if row.is_empty():
         return {"ok":false,"reason":"unknown_enhancement_template"}
     var legacy: Dictionary = catalogue().get("enhancements",{}).get(str(row["base_template"])+":"+str(current+1),{})
-    return EnhancementV2.quote(row,legacy,grade,current,packs,protected)
+    return EnhancementV2.quote(row,legacy,grade,current,packs,protected,item_xp)
 
 static func valid_item(item: Dictionary) -> bool:
     var row := definition(str(item.get("recipe_id","")))
@@ -1535,7 +1538,7 @@ static func valid_item(item: Dictionary) -> bool:
     for channel in expected:
         if not actual.has(channel) or not is_equal_approx(float(expected[channel]),float(actual[channel])):
             return false
-    return valid_affixes(item,row,grade) and valid_chanvan(item,row,grade)
+    return valid_affixes(item,row,grade) and valid_chanvan(item,row,grade) and EnhancementV2.valid_progress(item,row)
 
 static func can_equip(worker: DiscipleState, item: Dictionary) -> bool:
     return worker != null and DiscipleRealmProgressV2.progression_ready(worker) \
@@ -1746,7 +1749,7 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
             target = int(item.get("r24_enhancement",0))+1
             if target > MAX_ENHANCEMENT:
                 return {"ok":false,"reason":"enhancement_max_reached","max_level":MAX_ENHANCEMENT}
-            enhancement_plan = enhancement_quote(template_id,int(item["r24_grade"]),target-1,enhancement_packs,enhancement_protected)
+            enhancement_plan = enhancement_quote(template_id,int(item["r24_grade"]),target-1,enhancement_packs,enhancement_protected,int(enhancement_progress(item)["xp"]))
             if not bool(enhancement_plan.get("ok",false)):
                 return enhancement_plan
             inputs = enhancement_plan["bom"].duplicate(true)
@@ -1963,12 +1966,13 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
                 remaining.append(job)
                 continue
             var next_level := int(outcome["level"])
+            var progress := EnhancementV2.settle_progress(item,row,admitted,outcome)
+            if progress.is_empty():
+                remaining.append(job)
+                continue
             item["r24_enhancement"] = next_level
             item["stats"] = flat_stats(row,int(item["r24_grade"]),next_level)
-            var investment := EnhancementV2.retained_investment(item,next_level)
-            if next_level == target and int(admitted.get("version",0)) == 3:
-                investment[str(target)] = {"id":str(admitted["crystal_id"]),"count":int(admitted["crystal_count"])}
-            item["r24_enhancement_investment"] = investment
+            EnhancementV2.write_progress(item,int(progress["xp"]),int(progress["portable"]),progress["stock"])
             item["r24_last_enhancement"] = {"job_id":job_id,"before":target-1,"after":next_level,
                 "outcome":outcome["outcome"],"protected":bool(admitted.get("protected",false)),
                 "packs":int(admitted.get("packs",1)),"probability":float(admitted["probability"]),
@@ -2312,9 +2316,11 @@ static func enhancement_transfer_quote(state: SimulationState, source_id: String
     var b_row := definition(str(b["recipe_id"]))
     var level := int(a["r24_enhancement"])
     var delta := int(b_row["realm"])-int(a_row["realm"])
-    if level <= 0 or int(b["r24_enhancement"]) != 0 or str(a_row["slot"]) != str(b_row["slot"]) or str(a_row["weapon_family"]) != str(b_row["weapon_family"]) or int(b["r24_grade"]) < int(a["r24_grade"]) or delta < 0 or delta > 1:
-        return {"ok":false,"reason":"transfer_requires_same_slot_family_equal_or_higher_grade_and_same_or_next_realm"}
-    return EnhancementV2.transfer_terms(int(a_row["realm"]),int(b_row["realm"]),int(a["r24_grade"]),int(b["r24_grade"]),level,int(b_row["value"]))
+    var source := enhancement_progress(a)
+    var destination := enhancement_progress(b)
+    if int(source["portable"]) <= 0 or int(destination["xp"]) != 0 or int(b["r24_enhancement"]) != 0 or str(a_row["slot"]) != str(b_row["slot"]) or str(a_row["weapon_family"]) != str(b_row["weapon_family"]) or int(b["r24_grade"]) < int(a["r24_grade"]) or delta < 0 or delta > 1:
+        return {"ok":false,"reason":"transfer_requires_portable_xp_empty_destination_same_slot_family_equal_or_higher_grade_adjacent_realm"}
+    return EnhancementV2.transfer_terms(int(a_row["realm"]),int(b_row["realm"]),int(a["r24_grade"]),int(b["r24_grade"]),level,int(b_row["value"]),int(source["portable"]))
 
 static func _enhancement_storage_eligible(state: SimulationState, item: Dictionary, id: String) -> bool:
     return not id.is_empty() and str(item.get("id","")) == id and bool(item.get("r24_earned",false)) and str(item.get("location","")) == "storage" and str(item.get("owner_id","")).is_empty() and not item_reserved(state,id) and valid_item(item)
@@ -2329,8 +2335,10 @@ static func transfer_enhancement(state: SimulationState, source_id: String, dest
     var a: Dictionary = state.sect.equipment_items[source_id].duplicate(true)
     var b: Dictionary = state.sect.equipment_items[destination_id].duplicate(true)
     var target := int(quote["target"])
-    b["r24_enhancement_investment"] = EnhancementV2.retained_investment(a,target)
-    a["r24_enhancement_investment"] = {}
+    var source := enhancement_progress(a)
+    var xp := int(quote["xp"])
+    EnhancementV2.write_progress(b,xp,xp,source["stock"])
+    EnhancementV2.write_progress(a,0,0,{})
     a["r24_enhancement"] = 0
     b["r24_enhancement"] = target
     a["stats"] = flat_stats(definition(str(a["recipe_id"])),int(a["r24_grade"]),0)
@@ -2347,7 +2355,7 @@ static func recover_enhancement(state: SimulationState, item_id: String) -> Dict
     if not enabled(state):
         return {"ok":false,"reason":"forge_not_enabled"}
     var item: Dictionary = state.sect.equipment_items.get(item_id,{})
-    if not _enhancement_storage_eligible(state,item,item_id) or int(item.get("r24_enhancement",0)) <= 0:
+    if not _enhancement_storage_eligible(state,item,item_id) or int(enhancement_progress(item)["xp"]) <= 0:
         return {"ok":false,"reason":"recover_requires_enhanced_unreserved_storage_item"}
     var recovered := EnhancementV2.recovered_materials(item)
     if recovered.is_empty():
@@ -2364,7 +2372,7 @@ static func recover_enhancement(state: SimulationState, item_id: String) -> Dict
             state.sect.warehouse_event_count = events
             return {"ok":false,"reason":"recover_warehouse_commit_failed"}
     item["r24_enhancement"] = 0
-    item["r24_enhancement_investment"] = {}
+    EnhancementV2.write_progress(item,0,0,{})
     item["stats"] = flat_stats(definition(str(item["recipe_id"])),int(item["r24_grade"]),0)
     item.erase("r24_last_enhancement")
     state.sect.equipment_items[item_id] = item

@@ -452,8 +452,9 @@ func _run() -> void:
         if realm < 30:
             for level in range(1,26):
                 var terms := R24EarnedGear.EnhancementV2.transfer_terms(realm,realm+1,1,12,level,1000)
-                var crosses := R24EarnedGear.EnhancementV2.material_tier(realm) != R24EarnedGear.EnhancementV2.material_tier(realm+1)
-                if not bool(terms.get("ok",false)) or int(terms["target"]) != (level-1 if crosses and level >= 15 else level) or Dictionary(terms["bom"]).is_empty() == crosses:
+                var xp := R24EarnedGear.EnhancementV2.xp_threshold(realm,1,level)
+                var expected := R24EarnedGear.EnhancementV2.level_for_xp(realm+1,12,xp)
+                if not bool(terms.get("ok",false)) or int(terms["target"]) != expected or int(terms["xp"]) != xp or int(terms["target"]) > level or not Dictionary(terms["bom"]).is_empty():
                     push_error("R24 enhancement V4 realm transfer")
                     quit(1)
                     return
@@ -529,6 +530,45 @@ func _run() -> void:
     var invested := {"r24_enhancement":2,"r24_enhancement_investment":{"1":{"id":"r24.enhance.crystal.1","count":4},"2":{"id":"r24.enhance.crystal.1","count":4},"3":{"id":"r24.enhance.crystal.1","count":4}}}
     if int(R24EarnedGear.EnhancementV2.recovered_materials(invested).get("r24.enhance.crystal.1",0)) != 2 or R24EarnedGear.EnhancementV2.retained_investment(invested,1).size() != 1:
         push_error("R24 enhancement recoverable investment")
+        quit(1)
+        return
+    # Actual progress conservation including partial destination level,
+    # booster cost, downgrade, and serialized stock (no player grants).
+    var p := {"r24_grade":1,"r24_enhancement":0}
+    var paid := R24EarnedGear.enhancement_quote("design.gear.r01.weapon",1,0,1)
+    var success := R24EarnedGear.EnhancementV2.settle_progress(p,row,paid,{"level":1})
+    if int(success.get("xp",0)) != 100 or int(success.get("portable",0)) != 100:
+        push_error("R24 V4.1 genuine crystal XP")
+        quit(1)
+        return
+    R24EarnedGear.EnhancementV2.write_progress(p,int(success["xp"]),int(success["portable"]),success["stock"])
+    p["r24_enhancement"] = 1
+    var serialized = JSON.parse_string(JSON.stringify(p))
+    if not serialized is Dictionary or not R24EarnedGear.EnhancementV2.valid_progress(serialized,row) or int(R24EarnedGear.EnhancementV2.progress(serialized,row)["portable"]) != 100:
+        push_error("R24 V4.1 XP JSON roundtrip")
+        quit(1)
+        return
+    var lower_xp := R24EarnedGear.EnhancementV2.xp_threshold(1,1,25)
+    var upgraded := R24EarnedGear.EnhancementV2.transfer_terms(1,2,1,12,25,1000,lower_xp)
+    if int(upgraded.get("target",25)) >= 25 or int(upgraded.get("xp",0)) != lower_xp:
+        push_error("R24 V4.1 cheap-item level exploit")
+        quit(1)
+        return
+    var legacy := {"r24_grade":12,"r24_enhancement":25}
+    var legacy_progress := R24EarnedGear.EnhancementV2.progress(legacy,row)
+    if int(legacy_progress["xp"]) <= 0 or int(legacy_progress["portable"]) != 0:
+        push_error("R24 V4.1 legacy level cannot mint portable XP")
+        quit(1)
+        return
+    var high := {"r24_grade":1,"r24_enhancement":14}
+    var high_xp := R24EarnedGear.EnhancementV2.xp_threshold(1,1,14)
+    R24EarnedGear.EnhancementV2.write_progress(high,high_xp,high_xp,{"r24.enhance.crystal.1":int(high_xp/100)})
+    var attempt := R24EarnedGear.enhancement_quote("design.gear.r01.weapon",1,14,2,false,high_xp)
+    var down := R24EarnedGear.EnhancementV2.settle_progress(high,row,attempt,{"level":13})
+    var keep := R24EarnedGear.EnhancementV2.settle_progress(high,row,attempt,{"level":14})
+    var win := R24EarnedGear.EnhancementV2.settle_progress(high,row,attempt,{"level":15})
+    if int(down.get("xp",0)) != R24EarnedGear.EnhancementV2.xp_threshold(1,1,13) or int(keep.get("xp",0)) != high_xp or int(win.get("xp",0)) != high_xp+100*int(attempt["base_crystal_count"]):
+        push_error("R24 V4.1 failure/protection/boosted success XP")
         quit(1)
         return
     var state := P37Factory.create_state(3031101)

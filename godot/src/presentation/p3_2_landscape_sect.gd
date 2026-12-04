@@ -6838,7 +6838,8 @@ func _build_r24_forge_controls() -> void:
             var count := packs.get_selected_id()
             var template_id := str(selected_item.get("recipe_id",""))
             var grade := int(selected_item.get("r24_grade",0))
-            var ordinary := R24EarnedGear.enhancement_quote(template_id,grade,current,count)
+            var item_xp := int(R24EarnedGear.enhancement_progress(selected_item)["xp"])
+            var ordinary := R24EarnedGear.enhancement_quote(template_id,grade,current,count,false,item_xp)
             if not bool(ordinary.get("ok",false)):
                 quote_label.text = "Không có báo giá: "+str(ordinary.get("reason",""))
                 protection.set_pressed_no_signal(false)
@@ -6846,7 +6847,7 @@ func _build_r24_forge_controls() -> void:
             protection.disabled = float(ordinary["actual_drop_probability"]) <= 0.0
             if protection.disabled:
                 protection.set_pressed_no_signal(false)
-            var quote := R24EarnedGear.enhancement_quote(template_id,grade,current,count,protection.button_pressed)
+            var quote := R24EarnedGear.enhancement_quote(template_id,grade,current,count,protection.button_pressed,item_xp)
             if not bool(quote.get("ok",false)):
                 quote_label.text = "Không có báo giá: "+str(quote.get("reason",""))
                 return
@@ -6871,6 +6872,7 @@ func _build_r24_forge_controls() -> void:
                     funded = funded and EconomySystem.new().r24_can_admit(state,wage_cents,int(quote["fee_lt"]))
             var multiplier := R24EarnedGear.EnhancementV2.multiplier(current+1)
             quote_label.text = "Thành công %.1f%% · giữ cấp %.1f%% · tụt %d cấp %.1f%%\nPhí %d LT + công thợ %.2f LT · chỉ số gốc ×%.2f\nVật tư khả dụng/cần: %s"%[success*100.0,(1.0-success-downgrade)*100.0,int(quote["drop_levels"]),downgrade*100.0,int(quote["fee_lt"]),float(wage_cents)/100.0,multiplier," · ".join(parts)]
+            quote_label.text += "\nEXP cường hóa %d/%d · thành công đạt %d EXP · tinh cơ bản %d, phần bổ trợ không cộng EXP."%[item_xp,int(quote["xp_threshold"]),int(quote["xp_after"]),int(quote["base_crystal_count"])]
             if protection.button_pressed:
                 quote_label.text += "\nBảo hộ đã tính vào chi phí; thất bại không tụt cấp."
             var last: Dictionary = selected_item.get("r24_last_enhancement",{})
@@ -6917,7 +6919,7 @@ func _build_r24_forge_controls() -> void:
             for id in recoverable:
                 parts.append("%s ×%d"%[ResourceRegistry.new().display_name(StringName(id)),int(recoverable[id])])
             recover.disabled = recoverable.is_empty() or R24EarnedGear.item_reserved(state,source_id) or not _runtime_ui_write_ready()
-            transfer_preview.text = ("Chuyển +%d → +%d · %d LT"%[int(plan["before"]),int(plan["target"]),int(plan["fee_lt"])] if valid else "Chọn món nhận +0, cùng ô/hệ vũ khí, phẩm bằng hoặc cao hơn, cùng hoặc kế cảnh giới.")
+            transfer_preview.text = ("Chuyển %d EXP · +%d → +%d · mốc kế %d EXP · %d LT"%[int(plan["xp"]),int(plan["before"]),int(plan["target"]),int(plan["next_threshold"]),int(plan["fee_lt"])] if valid else "Chọn món có EXP chuyển được; món nhận chưa có EXP, cùng ô/hệ vũ khí, phẩm bằng hoặc cao hơn, cùng hoặc kế cảnh giới.")
             if valid:
                 for material in plan.get("bom",{}):
                     transfer_preview.text += " · %s %d/%d"%[ResourceRegistry.new().display_name(StringName(material)),_warehouse_available(StringName(material)),int(plan["bom"][material])]
@@ -13407,6 +13409,8 @@ func _disciple_equipment_effect_text(item: Dictionary) -> String:
                 lines.append("%s +%.2f"%[{"max_hp":"HP","attack":"ATK","defense":"DEF"}[channel],float(stats[channel])])
         var enhancement_level := int(item.get("r24_enhancement",0))
         lines.append("Cường hóa +%d / +%d · ×%.2f chỉ số gốc"%[enhancement_level,R24EarnedGear.MAX_ENHANCEMENT,R24EarnedGear.EnhancementV2.multiplier(enhancement_level)])
+        var enhancement_progress := R24EarnedGear.enhancement_progress(item)
+        lines.append("EXP cường hóa %d · EXP chuyển được %d"%[int(enhancement_progress["xp"]),int(enhancement_progress["portable"])])
         var enhancement_names := {"attack":"Tấn công","defense":"Phòng thủ","max_hp":"Sinh lực","crit_chance":"Chí mạng","crit_damage":"Sát thương chí mạng","crit_resistance":"Kháng chí mạng","defense_penetration":"Xuyên phòng thủ","attack_speed":"Tốc đánh","move_speed":"Tốc chạy","cast_speed":"Tốc thi pháp","cooldown_recovery":"Hồi chiêu","effect_hit":"Chính xác hiệu ứng","effect_resistance":"Kháng hiệu ứng","damage_reduction":"Giảm sát thương","lifesteal":"Hút máu","lifesteal_reduction":"Kháng hút máu"}
         var milestone_sources := R24EarnedGear.EnhancementV2.item_sources(str(item.get("id","")),str(item.get("slot","")),enhancement_level)
         for i in range(milestone_sources.size()):

@@ -46,19 +46,152 @@ static func boss_supply(realm: int, difficulty: int) -> Dictionary:
         result[ward_id(tier)] = wards
     return result
 
-# Adjacent realm transfers preserve investment within a band. Only crossing
-# the next material band can reduce high enhancement by one; no free tier jump.
-static func transfer_terms(a_realm: int, b_realm: int, a_grade: int, b_grade: int, level: int, value: int) -> Dictionary:
-    if a_realm < 1 or b_realm > 30 or b_realm < a_realm or b_realm > a_realm+1 or a_grade < 1 or b_grade < a_grade or b_grade > 12 or level < 1 or level > 25 or value <= 0:
+# Fixed units of portable, crystallized enhancement investment. The ratios
+# are based on the canonical tier production cash costs, not on combat EXP.
+const CRYSTAL_XP := [100,200,600,2100,9500]
+
+static func crystal_xp(tier: int) -> int:
+    return int(CRYSTAL_XP[tier-1]) if tier >= 1 and tier <= 5 else 0
+
+static func xp_threshold(realm: int, grade: int, level: int) -> int:
+    if realm < 1 or realm > 30 or grade < 1 or grade > 12 or level < 0 or level > 25:
+        return -1
+    var weight := crystal_xp(material_tier(realm))
+    var factor := 100+10*(realm-tier_start(realm))+5*(grade-1)
+    var total := 0
+    for step in range(1,level+1):
+        total += int(ceili(float(step)/5.0)*weight*factor/100)
+    return total
+
+static func level_for_xp(realm: int, grade: int, xp: int) -> int:
+    if xp < 0 or xp_threshold(realm,grade,0) < 0:
+        return -1
+    for level in range(25,0,-1):
+        if xp >= xp_threshold(realm,grade,level):
+            return level
+    return 0
+
+static func transfer_terms(a_realm: int, b_realm: int, a_grade: int, b_grade: int, level: int, value: int, portable_xp: int = -1) -> Dictionary:
+    if a_realm < 1 or b_realm > 30 or b_realm < a_realm or b_realm > a_realm+1 or a_grade < 1 or b_grade < a_grade or b_grade > 12 or level < 0 or level > 25 or value <= 0:
         return {"ok":false,"reason":"invalid_transfer_progression"}
-    var crossing := material_tier(a_realm) != material_tier(b_realm)
-    var target := level-1 if crossing and level >= 15 else level
+    var xp := portable_xp if portable_xp >= 0 else xp_threshold(a_realm,a_grade,level)
+    if xp <= 0 or xp > xp_threshold(a_realm,a_grade,25)+crystal_xp(material_tier(a_realm))-1 or level_for_xp(a_realm,a_grade,xp) > level:
+        return {"ok":false,"reason":"no_transferable_enhancement_xp"}
+    var target := level_for_xp(b_realm,b_grade,xp)
     var rate := 0.004+0.002*(b_realm-a_realm)+0.001*(b_grade-a_grade)
-    var fee := maxi(1,ceili(float(value)*rate*level*(1.0+0.05*(b_grade-1))))
-    var bom: Dictionary = {}
-    if crossing:
-        bom[crystal_id(material_tier(b_realm))] = maxi(1,ceili(float(level)/5.0)*2)
-    return {"ok":true,"target":target,"fee_lt":fee,"before":level,"bom":bom,"tier_crossing":crossing}
+    var fee := maxi(1,ceili(float(value)*rate*maxi(1,level)*(1.0+0.05*(b_grade-1))))
+    return {"ok":true,"target":target,"fee_lt":fee,"before":level,"bom":{},
+        "xp":xp,"next_threshold":xp_threshold(b_realm,b_grade,mini(25,target+1)),
+        "tier_crossing":material_tier(a_realm) != material_tier(b_realm)}
+
+# Legacy equipped items retain their achieved combat level, but only actual
+# recorded successful crystals can become portable XP. Pre-V3 levels with
+# no material receipt cannot generate a new refund or portable investment.
+static func progress(item: Dictionary, row: Dictionary) -> Dictionary:
+    var realm := int(row.get("realm",0))
+    var grade := int(item.get("r24_grade",0))
+    var level := int(item.get("r24_enhancement",0))
+    if item.has("r24_enhancement_xp"):
+        return {"xp":int(item["r24_enhancement_xp"]),"portable":int(item.get("r24_enhancement_portable_xp",0)),
+            "stock":Dictionary(item.get("r24_enhancement_refund_stock",{})).duplicate(true)}
+    var xp := maxi(0,xp_threshold(realm,grade,level))
+    var portable := 0
+    var stock: Dictionary = {}
+    var ledger := retained_investment(item,level)
+    for key in ledger:
+        var entry: Dictionary = ledger[key]
+        var id := str(entry["id"])
+        var count := int(entry["count"])
+        stock[id] = int(stock.get(id,0))+count
+        for tier in range(1,6):
+            if id == crystal_id(tier):
+                portable += mini(count,ceili(float(int(str(key)))/5.0))*crystal_xp(tier)
+                break
+    return {"xp":xp,"portable":mini(xp,portable),"stock":stock}
+
+static func valid_progress(item: Dictionary, row: Dictionary) -> bool:
+    if not item.has("r24_enhancement_xp"):
+        return not item.has("r24_enhancement_portable_xp") and not item.has("r24_enhancement_refund_stock")
+    var xp = item.get("r24_enhancement_xp")
+    var portable = item.get("r24_enhancement_portable_xp",-1)
+    var stock = item.get("r24_enhancement_refund_stock")
+    if not (xp is int or xp is float) or not (portable is int or portable is float) or not stock is Dictionary:
+        return false
+    if not is_finite(float(xp)) or not is_finite(float(portable)) or int(xp) != xp or int(portable) != portable or xp < 0 or portable < 0 or portable > xp:
+        return false
+    var realm := int(row.get("realm",0))
+    var grade := int(item.get("r24_grade",0))
+    if int(xp) > xp_threshold(realm,grade,25)+crystal_xp(material_tier(realm))-1 or level_for_xp(realm,grade,int(xp)) != int(item.get("r24_enhancement",0)):
+        return false
+    var stock_value := 0
+    for id in stock:
+        var amount = stock[id]
+        if not (amount is int or amount is float) or not is_finite(float(amount)) or int(amount) != amount or amount <= 0 or amount > 100000:
+            return false
+        var weight := 0
+        for tier in range(1,6):
+            if str(id) == crystal_id(tier):
+                weight = crystal_xp(tier)
+        if weight <= 0:
+            return false
+        stock_value += int(amount)*weight
+    # Legacy successful boosted attempts can retain their existing refund
+    # entitlement; current attempts credit only the base crystal investment.
+    return stock_value <= 4*int(xp)
+
+static func write_progress(item: Dictionary, xp: int, portable: int, stock: Dictionary) -> void:
+    item["r24_enhancement_xp"] = xp
+    item["r24_enhancement_portable_xp"] = portable
+    item["r24_enhancement_refund_stock"] = stock.duplicate(true)
+    item.erase("r24_enhancement_investment")
+
+static func settle_progress(item: Dictionary, row: Dictionary, admitted: Dictionary, outcome: Dictionary) -> Dictionary:
+    var old := progress(item,row)
+    var xp := int(old["xp"])
+    var portable := int(old["portable"])
+    var stock: Dictionary = old["stock"]
+    var realm := int(row["realm"])
+    var grade := int(item["r24_grade"])
+    var current := int(item["r24_enhancement"])
+    var next := int(outcome["level"])
+    if int(admitted.get("version",0)) == 4 and int(admitted.get("xp_before",-1)) != xp:
+        return {}
+    if next > current:
+        if int(admitted.get("version",0)) == 4:
+            var count := int(admitted.get("base_crystal_count",0))
+            var weight := crystal_xp(material_tier(realm))
+            var id := crystal_id(material_tier(realm))
+            var need := xp_threshold(realm,grade,next)-xp
+            if count <= 0 or count != ceili(float(need)/weight) or str(admitted.get("crystal_id","")) != id:
+                return {}
+            var gain := count*weight
+            xp += gain
+            portable += gain
+            stock[id] = int(stock.get(id,0))+count
+        else:
+            # Already prepaid V3/V2 work is settled under its original terms.
+            var old_xp := xp
+            xp = xp_threshold(realm,grade,next)
+            if int(admitted.get("version",0)) == 3:
+                var id := str(admitted.get("crystal_id",""))
+                var count := int(admitted.get("crystal_count",0))
+                if id == crystal_id(material_tier(realm)) and count > 0:
+                    portable += mini(xp-old_xp,mini(count,ceili(float(next)/5.0))*crystal_xp(material_tier(realm)))
+                    stock[id] = int(stock.get(id,0))+count
+    elif next < current:
+        var remaining := xp_threshold(realm,grade,next)
+        var ratio := float(remaining)/float(maxi(1,xp))
+        portable = floori(float(portable)*ratio)
+        for id in stock.keys():
+            var retained := floori(float(stock[id])*ratio)
+            if retained <= 0:
+                stock.erase(id)
+            else:
+                stock[id] = retained
+        xp = remaining
+    if level_for_xp(realm,grade,xp) != next:
+        return {}
+    return {"xp":xp,"portable":mini(xp,portable),"stock":stock}
 
 static func crystal_id(tier: int) -> String:
     return "r24.enhance.crystal.%d"%tier
@@ -88,7 +221,7 @@ static func material_order(row: Dictionary, kind: String) -> Dictionary:
         "output_id":crystal_id(tier) if kind == "enhance_crystal" else ward_id(tier),
         "output_count":int(CRYSTAL_BATCH[tier-1]) if kind == "enhance_crystal" else 1}
 
-static func quote(row: Dictionary, legacy: Dictionary, grade: int, current: int, packs: int = 1, protected: bool = false) -> Dictionary:
+static func quote(row: Dictionary, legacy: Dictionary, grade: int, current: int, packs: int = 1, protected: bool = false, item_xp: int = -1) -> Dictionary:
     if row.is_empty() or legacy.is_empty() or grade < 1 or grade > 12 or current < 0 or current >= 25 or packs < 1 or packs > 4:
         return {"ok":false,"reason":"invalid_enhancement_quote"}
     var target := current+1
@@ -116,7 +249,16 @@ static func quote(row: Dictionary, legacy: Dictionary, grade: int, current: int,
             bom[str(resource)] += extra
     var tier := material_tier(int(row["realm"]))
     var crystal := crystal_id(tier)
-    var crystal_count := ceili(float(target)/5.0)*packs
+    var realm := int(row["realm"])
+    var xp_before := item_xp if item_xp >= 0 else xp_threshold(realm,grade,current)
+    if level_for_xp(realm,grade,xp_before) != current:
+        return {"ok":false,"reason":"invalid_enhancement_xp"}
+    var next_threshold := xp_threshold(realm,grade,target)
+    var weight := crystal_xp(tier)
+    var base_crystal_count := ceili(float(next_threshold-xp_before)/weight)
+    # Extra packs buy probability, never extra transferable XP. Fractional
+    # remainder from the base pack stays on this item after success.
+    var crystal_count := base_crystal_count*packs
     bom[crystal] = crystal_count
     if protected:
         var ward := ward_id(tier)
@@ -130,7 +272,7 @@ static func quote(row: Dictionary, legacy: Dictionary, grade: int, current: int,
     var wage_cents: Array = []
     for craft_wage in craft_wages:
         wage_cents.append(maxi(1,ceili(float(craft_wage)*seconds_factor)))
-    return {"ok":true,"version":3,"target":target,"packs":packs,"protected":protected,"crystal_id":crystal,"crystal_count":crystal_count,
+    return {"ok":true,"version":4,"target":target,"packs":packs,"protected":protected,"crystal_id":crystal,"crystal_count":crystal_count,"base_crystal_count":base_crystal_count,"xp_before":xp_before,"xp_after":xp_before+base_crystal_count*weight,"xp_threshold":next_threshold,
         "probability":probability,"drop_chance":drop_chance,"drop_levels":drop_levels,
         "actual_drop_probability":0.0 if protected else (1.0-probability)*drop_chance,
         "bom":bom,"protection_bom":protection_bom,"fee_lt":unit_fee*packs+protection_fee,
@@ -208,9 +350,12 @@ static func retained_investment(item: Dictionary, level: int) -> Dictionary:
 
 static func recovered_materials(item: Dictionary) -> Dictionary:
     var totals: Dictionary = {}
-    for entry in retained_investment(item,int(item.get("r24_enhancement",0))).values():
-        var id := str(entry["id"])
-        totals[id] = int(totals.get(id,0))+int(entry["count"])
+    if item.has("r24_enhancement_xp"):
+        totals = Dictionary(item.get("r24_enhancement_refund_stock",{})).duplicate(true)
+    else:
+        for entry in retained_investment(item,int(item.get("r24_enhancement",0))).values():
+            var id := str(entry["id"])
+            totals[id] = int(totals.get(id,0))+int(entry["count"])
     var result: Dictionary = {}
     for id in totals:
         var recovered := int(floor(float(totals[id])*0.30))
