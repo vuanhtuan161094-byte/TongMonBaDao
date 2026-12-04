@@ -664,7 +664,20 @@ func _run() -> void:
         push_error("R24 shared ordinary loot cap")
         quit(1)
         return
-    var loot_loaded := SimulationState.from_dict(JSON.parse_string(JSON.stringify(loot_state.to_dict())))
+    # Test the production Save/Load codec, not lossy plain JSON floats.
+    var save_path := "user://qa_r24_loot_roundtrip.json"
+    var saves := SaveService.new()
+    for suffix in ["",".bak",".tmp"]:
+        if FileAccess.file_exists(save_path+suffix):
+            DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path+suffix))
+    if saves.save_to_path(loot_state,save_path) != OK:
+        push_error("R24 loot save roundtrip: save failed")
+        quit(1)
+        return
+    var loot_loaded := saves.load_from_path(save_path)
+    for suffix in ["",".bak",".tmp"]:
+        if FileAccess.file_exists(save_path+suffix):
+            DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path+suffix))
     if loot_loaded == null:
         push_error("R24 loot save roundtrip: decode rejected")
         quit(1)
@@ -680,12 +693,16 @@ func _run() -> void:
             return
     for id in delivered_ids:
         var loaded_item: Dictionary = loot_loaded.sect.equipment_items[id]
-        if not R24EarnedGear.valid_item(loaded_item) or JSON.stringify(loaded_item) != JSON.stringify(loot_state.sect.equipment_items[id]):
+        if not R24EarnedGear.valid_item(loaded_item) or not R24EarnedGear.persisted_values_match(loaded_item,loot_state.sect.equipment_items[id]):
             push_error("R24 loot save roundtrip: changed earned item "+str(id))
             quit(1)
             return
-    if JSON.stringify(loot_loaded.sect.r24_equipment_loot_budget) != JSON.stringify(loot_state.sect.r24_equipment_loot_budget):
+    if not R24EarnedGear.persisted_values_match(loot_loaded.sect.r24_equipment_loot_budget,loot_state.sect.r24_equipment_loot_budget):
         push_error("R24 loot save roundtrip: budget mismatch")
+        quit(1)
+        return
+    if not R24EarnedGear.persisted_values_match({"a":[1,0.12345678901234567]},{"a":[1.0,0.12345678901234567]}) or R24EarnedGear.persisted_values_match({"a":[1,0.12345678901234567]},{"a":[1.0,0.12345678901234667]}) or R24EarnedGear.persisted_values_match({"a":1},{"a":"1"}) or R24EarnedGear.persisted_values_match({"a":1},{"a":1,"b":0}):
+        push_error("R24 exact persisted value comparison regression")
         quit(1)
         return
     print("R24 six-grade construction, migration and loot plan PASS")

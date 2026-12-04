@@ -100,13 +100,32 @@ func _run() -> void:
     var attempt := R24EarnedGear.start_order(state,worker_id,SOURCE,"enhance","qa-a")
     if not _check(bool(attempt.get("ok",false)) and warehouse.quantity(state,crystal) == before_crystals and R24EarnedGear.item_reserved(state,"qa-a"),"paid attempt admission: "+str(attempt)): return
     var site_id := str(site.id)
-    var wire = JSON.parse_string(JSON.stringify(state.to_dict()))
-    if not _check(wire is Dictionary,"encode pending order"): return
-    state = SimulationState.from_dict(wire)
+    # Actual SaveService preserves float64; raw JSON.stringify(state) does
+    # not exercise the production codec or its transaction validation.
+    var save_path := "user://qa_r24_pending_paid_transaction.json"
+    var saves := SaveService.new()
+    for suffix in ["",".bak",".tmp"]:
+        if FileAccess.file_exists(save_path+suffix):
+            DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path+suffix))
+    if not _check(saves.save_to_path(state,save_path) == OK,"save pending paid order"): return
+    var loaded := saves.load_from_path(save_path)
+    for suffix in ["",".bak",".tmp"]:
+        if FileAccess.file_exists(save_path+suffix):
+            DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path+suffix))
+    if not _check(loaded != null,"load pending paid order with transaction validation"): return
+    state = loaded
     site = state.buildings[site_id]
+    worker = state.disciples[worker_id]
+    if not _check(R24EarnedGear.validate_transaction_state(state).is_empty(),"pending order transaction validation"): return
+    var saved_job: Dictionary = site.production_state["jobs"][0]
+    var frozen_item: Dictionary = saved_job["item_snapshots"]["qa-a"]
+    if not _check(R24EarnedGear.persisted_values_match(state.sect.equipment_items["qa-a"],frozen_item),"pending snapshot values preserved"): return
+    var changed_item := frozen_item.duplicate(true)
+    changed_item["price"] = int(changed_item["price"])+1
+    if not _check(not R24EarnedGear.persisted_values_match(changed_item,frozen_item),"snapshot rejects changed integer value"): return
     _finish(state,site,attempt)
     var item: Dictionary = state.sect.equipment_items["qa-a"]
-    if not _check(int(item["r24_enhancement"]) == 1 and int(R24EarnedGear.enhancement_progress(item)["xp"]) == 100 and R24EarnedGear.valid_item(item),"pending paid attempt reload and settlement"): return
+    if not _check(int(item["r24_enhancement"]) == 1 and int(R24EarnedGear.enhancement_progress(item)["xp"]) == 100 and R24EarnedGear.valid_item(item),"pending paid attempt reload and settlement: "+str({"jobs":site.production_state.get("jobs",[]),"level":item.get("r24_enhancement"),"progress":R24EarnedGear.enhancement_progress(item),"valid":R24EarnedGear.valid_item(item)})): return
     if not _check(not R24EarnedGear.verified_service_credit(state,item).is_empty(),"settled service credit authority"): return
     var forged_credit := item.duplicate(true)
     forged_credit["r24_service_credit"]["fee_lt"] = int(forged_credit["r24_service_credit"]["fee_lt"])+1
@@ -123,8 +142,14 @@ func _run() -> void:
     if not _check(not R24EarnedGear._special_snapshot_matches(site.production_state,missing_special),"missing special item cannot settle"): return
     var fake_handoff := {"job_id":"qa-handoff","worker_id":str(worker_id),"handoff_count":1,"handoffs":[]}
     if not _check(not R24EarnedGear._valid_handoff_history(state,fake_handoff),"handoff count mismatch rejected"): return
+    var settled_attempt_id := str(attempt["job_id"])
+    if not _check(site.production_state.get("settled_jobs",{}).has(settled_attempt_id) and state.sect.economy_a_receipts.has("wage:"+settled_attempt_id),"paid attempt terminal and wage receipts"): return
+    var paid_cash := state.sect.spirit_stones
+    var paid_worker_cash := worker.spirit_stones
+    var paid_xp := WorkforceSystem.new().profession_xp(worker,WorkforceSystem.PROF_FORGING)
+    site.production_state["jobs"] = [saved_job.duplicate(true)]
     R24EarnedGear.process_site(state,site)
-    if not _check(int(R24EarnedGear.enhancement_progress(state.sect.equipment_items["qa-a"])["xp"]) == 100,"duplicate enhancement settlement"): return
+    if not _check(int(R24EarnedGear.enhancement_progress(state.sect.equipment_items["qa-a"])["xp"]) == 100 and site.production_state["jobs"].is_empty() and state.sect.spirit_stones == paid_cash and worker.spirit_stones == paid_worker_cash and WorkforceSystem.new().profession_xp(worker,WorkforceSystem.PROF_FORGING) == paid_xp,"duplicate enhancement settlement, wage and XP"): return
     var transfer_order := R24EarnedGear.start_order(state,worker_id,SOURCE,"transfer","qa-a","qa-b")
     if not _check(bool(transfer_order.get("ok",false)),"paid transfer admission: "+str(transfer_order)): return
     _finish(state,site,transfer_order)

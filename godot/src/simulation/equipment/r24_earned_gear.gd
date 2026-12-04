@@ -1153,7 +1153,7 @@ static func deliver_equipment_loot(state: SimulationState, plan: Dictionary) -> 
     if not bool(plan.get("ok",false)):
         return ids
     var gear: Dictionary = plan.get("gear",{})
-    if plan.has("budget_before") and plan["budget_before"] != state.sect.r24_equipment_loot_budget:
+    if plan.has("budget_before") and not persisted_values_match(plan["budget_before"],state.sect.r24_equipment_loot_budget):
         return ids
     for id in gear:
         if state.sect.equipment_items.has(id):
@@ -2032,6 +2032,35 @@ static func _add_service(a: Dictionary, b: Dictionary) -> Dictionary:
             result["bom"][material] = int(result["bom"].get(material,0))+int(source["bom"][material])
     return result
 
+# SaveService encodes binary float64 values exactly; ordinary JSON integer
+# fields may load as floats while known schema fields normalize back to ints.
+# Compare persisted values, not Variant representation. No tolerance, no
+# omitted keys, no number/string coercion, no resampling or revaluation.
+static func persisted_values_match(a: Variant, b: Variant) -> bool:
+    if a is Dictionary and b is Dictionary:
+        if a.size() != b.size():
+            return false
+        for key in a:
+            if not b.has(key) or not persisted_values_match(a[key],b[key]):
+                return false
+        return true
+    if a is Array and b is Array:
+        if a.size() != b.size():
+            return false
+        for index in range(a.size()):
+            if not persisted_values_match(a[index],b[index]):
+                return false
+        return true
+    if a is int and b is float:
+        return is_finite(b) and absf(b) <= 9007199254740991.0 and b == floor(b) and a == int(b)
+    if a is float and b is int:
+        return persisted_values_match(b,a)
+    if a is float and b is float:
+        return is_finite(a) and is_finite(b) and a == b
+    if (a is String or a is StringName) and (b is String or b is StringName):
+        return str(a) == str(b)
+    return typeof(a) == typeof(b) and a == b
+
 static func service_receipt_matches(state: SimulationState, item: Dictionary) -> bool:
     var receipt_id := str(item.get("r24_service_receipt",""))
     if receipt_id.is_empty():
@@ -2043,7 +2072,7 @@ static func service_receipt_matches(state: SimulationState, item: Dictionary) ->
     var credit = item.get("r24_service_credit",{})
     if not record is Dictionary or not valid_service_credit(credit):
         return false
-    return str(record.get("status","")) == "completed" and str(record.get("kind","")) in ["enhance","promote","ascend","transfer"] and str(record.get("service_item","")) == str(item.get("id","")) and record.has("service_credit") and record["service_credit"] == credit
+    return str(record.get("status","")) == "completed" and str(record.get("kind","")) in ["enhance","promote","ascend","transfer"] and str(record.get("service_item","")) == str(item.get("id","")) and record.has("service_credit") and persisted_values_match(record["service_credit"],credit)
 
 static func verified_service_credit(state: SimulationState, item: Dictionary) -> Dictionary:
     if not service_receipt_matches(state,item):
@@ -3009,7 +3038,7 @@ static func _special_snapshot_matches(data: Dictionary, job: Dictionary) -> bool
         return false
     if not (artifact_valid(current) if bucket == "artifacts" else talisman_occupies_slot(current)):
         return false
-    return not job.has("special_item_snapshot") or (job["special_item_snapshot"] is Dictionary and current == job["special_item_snapshot"])
+    return not job.has("special_item_snapshot") or (job["special_item_snapshot"] is Dictionary and persisted_values_match(current,job["special_item_snapshot"]))
 
 # Terminal handoffs must retain the same chain as their active job.
 static func _terminal_handoff_matches(state: SimulationState, id: String, record: Dictionary) -> bool:
@@ -3115,7 +3144,7 @@ static func validate_transaction_state(state: SimulationState) -> String:
                 if kind in ["enhance","promote","ascend","transfer","reroll","refine","inscribe"] and (reserved_item.is_empty() or str(reserved_item.get("location","")) != "storage" or not str(reserved_item.get("owner_id","")).is_empty()):
                     return "forge_reserved_item_missing_or_owned:"+key
             for key in job.get("item_snapshots",{}):
-                if not reserved.has(str(key)) or state.sect.equipment_items.get(str(key),{}) != job["item_snapshots"][key]:
+                if not reserved.has(str(key)) or not persisted_values_match(state.sect.equipment_items.get(str(key),{}),job["item_snapshots"][key]):
                     return "forge_item_snapshot_conflict:"+str(key)
     for key in state.sect.equipment_items:
         var item: Dictionary = state.sect.equipment_items[key]
@@ -3203,7 +3232,7 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
         var job_id := str(job["job_id"])
         var snapshot_conflict := false
         for reserved_id in job.get("item_snapshots",{}):
-            if state.sect.equipment_items.get(str(reserved_id),{}) != job["item_snapshots"][reserved_id]:
+            if not persisted_values_match(state.sect.equipment_items.get(str(reserved_id),{}),job["item_snapshots"][reserved_id]):
                 snapshot_conflict = true
                 break
         if snapshot_conflict:
