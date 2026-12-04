@@ -575,7 +575,8 @@ func start_study(state: SimulationState, disciple: DiscipleState, technique_id: 
         formation_mentor = state.disciples[formation_mentor_id]
         formation_wage = int(stone_cost/2)
         var effects := R24EarnedGear.equipped_context_effects(state,formation_mentor) if state.sect.equipment_enabled else []
-        var speed := R24EarnedGear.profession_effect_factor(effects,"formation","profession_work_speed",true)
+        var formation_level := WorkforceSystem.new().profession_level_for_state(state,formation_mentor,WorkforceSystem.PROF_FORMATION)
+        var speed := ProfessionModifierSystem.new().total_work_speed_factor(state,formation_mentor,formation_level)*R24EarnedGear.profession_effect_factor(effects,"formation","profession_work_speed",true)
         var standard_xp := WorkforceSystem.r24_workload_base_xp(float(duration)*60.0)
         duration = maxi(1,ceili(float(duration)/speed))
         formation_xp = WorkforceSystem.new().expected_profession_xp_gain(state,formation_mentor,WorkforceSystem.PROF_FORMATION,standard_xp)*R24EarnedGear.profession_effect_factor(effects,"formation","profession_xp")

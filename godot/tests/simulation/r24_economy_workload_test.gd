@@ -46,6 +46,10 @@ func _run() -> void:
         push_error("R7 funded dispatch escrow/cargo/replay mismatch")
         quit(1)
         return
+    if not _finite_source_regrowth():
+        push_error("R8 finite source capacity/regrowth mismatch")
+        quit(1)
+        return
     print("R24 ECONOMY WORKLOAD QUOTE PASS")
     quit(0)
 
@@ -255,3 +259,28 @@ func _funded_dispatch() -> bool:
     economy.process_funded_dispatch(state)
     var replay := economy.start_funded_dispatch(state,worker.id,resource,1,"qa-deliver")
     return bool(replay.get("already_settled",false)) and state.sect.spirit_stones == after and warehouse.quantity(state,resource) == before_stock-1
+
+func _finite_source_regrowth() -> bool:
+    var state := P37Factory.create_state(3031220)
+    var buildings := BuildingSystem.new()
+    var mine := buildings.primary_building(state,BuildingSystem.TYPE_MINE)
+    var forest := buildings.primary_building(state,BuildingSystem.TYPE_LINH_FOREST)
+    if mine == null or forest == null:
+        return false
+    for resource in BuildingSystem.R8_FINITE_SOURCES:
+        var site := forest if resource == "linh_moc" else mine
+        var spec: Dictionary = BuildingSystem.R8_FINITE_SOURCES[resource]
+        var initial := buildings.r8_source_node_snapshot(site,resource,100)
+        if int(initial.get("stock",0)) != int(spec["capacity"]):
+            return false
+        var data := site.production_state.duplicate(true)
+        var nodes: Dictionary = data.get("r8_source_nodes",{}).duplicate(true)
+        nodes[resource] = {"stock":0,"last_regrow_tick":100}
+        data["r8_source_nodes"] = nodes
+        site.production_state = data
+        var prior := site.production_state.duplicate(true)
+        if int(buildings.r8_source_node_snapshot(site,resource,107)["stock"]) != 0 or int(buildings.r8_source_node_snapshot(site,resource,108)["stock"]) != int(spec["regrow"]):
+            return false
+        if int(buildings.r8_source_node_snapshot(site,resource,10000)["stock"]) != int(spec["capacity"]) or site.production_state != prior:
+            return false
+    return buildings.r8_source_node_snapshot(forest,"thanh_thiet",108).is_empty()

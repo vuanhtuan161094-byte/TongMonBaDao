@@ -44,6 +44,13 @@ const R24_DEEP_ORE := &"than_mach_tinh"
 const R24_DEEP_CAPACITY := 16
 const R24_DEEP_BATCH := 2
 const R24_DEEP_REGROW_TICKS := 16
+# D16 R24 source rows: actual finite ordinary nodes, scoped to each paid
+# worksite. Seconds are rounded only for the existing minute scheduler.
+const R8_FINITE_SOURCES := {
+    "linh_moc":{"capacity":24,"batch":2,"regrow":2,"interval":8,"seconds":4},
+    "thanh_thiet":{"capacity":24,"batch":2,"regrow":2,"interval":8,"seconds":8},
+    "huyen_thiet":{"capacity":12,"batch":1,"regrow":1,"interval":8,"seconds":8}
+}
 # Existing real forestry timer/carry-cycle output is controlled per BUILDING,
 # not a new production authority. Legacy Forest defaults to Linh Moc.
 const FOREST_MATERIAL_OPTIONS := {
@@ -628,6 +635,33 @@ func r24_deep_node_snapshot(mine: BuildingState, tick: int) -> Dictionary:
     return {"stock":mini(R24_DEEP_CAPACITY,stock+intervals*R24_DEEP_BATCH),
         "last_regrow_tick":last+intervals*R24_DEEP_REGROW_TICKS}
 
+# Pure snapshot; changing selector, worker or saving cannot refill a node.
+# Initial stock is natural worksite capacity, not granted Warehouse items.
+func r8_source_node_snapshot(site: BuildingState, resource_id: String, tick: int) -> Dictionary:
+    if site == null or not R8_FINITE_SOURCES.has(resource_id):
+        return {}
+    if (resource_id == "linh_moc" and site.building_type != TYPE_LINH_FOREST) or (resource_id != "linh_moc" and site.building_type != TYPE_MINE):
+        return {}
+    var spec: Dictionary = R8_FINITE_SOURCES[resource_id]
+    var nodes: Dictionary = site.production_state.get("r8_source_nodes",{})
+    var raw: Dictionary = nodes.get(resource_id,{})
+    var capacity := int(spec["capacity"])
+    if raw.is_empty():
+        return {"stock":capacity,"last_regrow_tick":tick}
+    var stock := clampi(int(raw.get("stock",0)),0,capacity)
+    var last := clampi(int(raw.get("last_regrow_tick",tick)),0,tick)
+    var intervals := int((tick-last)/int(spec["interval"]))
+    return {"stock":mini(capacity,stock+intervals*int(spec["regrow"])),
+        "last_regrow_tick":last+intervals*int(spec["interval"])}
+
+func _r8_store_node(data: Dictionary, resource: String, node: Dictionary) -> void:
+    var nodes: Dictionary = data.get("r8_source_nodes",{}).duplicate(true)
+    nodes[resource] = node.duplicate(true)
+    data["r8_source_nodes"] = nodes
+
+func _r8_ordinary_finite(state: SimulationState, worker: DiscipleState, resource: String) -> bool:
+    return R8_FINITE_SOURCES.has(resource) and EconomySystem.new().r24_funded_jobs_enabled(state) and not sx_v55_bulk_enabled(state) and DiscipleRealmProgressV2.owns_v2_progression(worker)
+
 # SX-07B: worksite-level output selection; already running timers/carry-cycles
 # keep their saved resource_id and output_quantity regardless of changes.
 func forest_selected_material(forest: BuildingState) -> StringName:
@@ -855,7 +889,21 @@ func work_available(state: SimulationState, profession_id: StringName, disciple:
     match profession_id:
         PROF_MINING, PROF_FORESTRY:
             var producer := building_for_profession(state, profession_id, disciple)
-            return producer != null and (disciple == null or (can_disciple_work(state, producer, disciple) and not disciple_has_active_timed_recipe(state,disciple.id)))
+            if producer == null:
+                return false
+            if disciple == null:
+                return true
+            if not can_disciple_work(state,producer,disciple) or disciple_has_active_timed_recipe(state,disciple.id):
+                return false
+            var resource := mine_selected_ore(producer) if producer.building_type == TYPE_MINE else forest_selected_material(producer)
+            if _r8_ordinary_finite(state,disciple,str(resource)):
+                var spec: Dictionary = R8_FINITE_SOURCES[str(resource)]
+                if int(r8_source_node_snapshot(producer,str(resource),state.tick).get("stock",0)) < int(spec["batch"]):
+                    return false
+            if resource == R24_DEEP_ORE and (not _r24_deep_mine_enabled(state,producer) or int(r24_deep_node_snapshot(producer,state.tick)["stock"]) < R24_DEEP_BATCH):
+                return false
+            var economy := EconomySystem.new()
+            return economy.r24_can_admit(state,economy.r24_quote_cents(state,disciple,profession_id,str(resource)))
         PROF_ALCHEMY:
             if disciple == null:
                 for hall in _buildings_of_type(state, TYPE_ALCHEMY_HALL):
@@ -1939,6 +1987,11 @@ func _start_resource_timer(state: SimulationState, producer: BuildingState, acto
             return {"ok":false,"reason":"deep_vein_depleted"}
         # R23 active extraction: 120 seconds. Existing timer is one minute/tick.
         base_duration = 2
+    var finite := _r8_ordinary_finite(state,actor,str(selected_resource))
+    var finite_spec: Dictionary = R8_FINITE_SOURCES.get(str(selected_resource),{}) if finite else {}
+    var finite_node: Dictionary = r8_source_node_snapshot(producer,str(selected_resource),state.tick) if finite else {}
+    if finite and int(finite_node.get("stock",0)) < int(finite_spec["batch"]):
+        return {"ok":false,"reason":"source_node_depleted"}
     var bulk_plan := sx_v55_plan(state,producer,selected_resource)
     if not bulk_plan.is_empty():
         base_duration = int(bulk_plan.get("cycle_ticks",base_duration))
@@ -1963,6 +2016,10 @@ func _start_resource_timer(state: SimulationState, producer: BuildingState, acto
     var gear_xp := R24EarnedGear.paid_profession_factor(state,actor,str(profession_id),"profession_xp",wage_cents)
     var duration := maxi(1,int(ceil(float(base_duration) * building_time_factor * steward_factor / maxf(speed*gear_speed,0.25))))
     var output_units := mine_ore_batch_units(producer,selected_resource) if producer.building_type == TYPE_MINE else forest_material_batch_units(producer,selected_resource)
+    if finite:
+        # Fixed physical batch; facility and profession improve service time,
+        # not resource creation above the node's actual available stock.
+        output_units = int(finite_spec["batch"])
     if not bulk_plan.is_empty():
         # Same normal +0.5% per facility level; old jobs retain their snapshots.
         output_units = maxi(1,int(round(float(bulk_plan.get("yield",0)) * (
@@ -1972,8 +2029,12 @@ func _start_resource_timer(state: SimulationState, producer: BuildingState, acto
         # V5.5-D early-phase target ~49 profession EXP/active hour at Lv1.
         xp_snapshot *= 4.9
     elif wage_cents >= 0:
-        xp_snapshot *= WorkforceSystem.r24_workload_base_xp(float(base_duration)*60.0)/WorkforceSystem.BASE_WORK_XP
+        var standard_seconds := float(finite_spec["seconds"]) if finite else float(base_duration)*60.0
+        xp_snapshot *= WorkforceSystem.r24_workload_base_xp(standard_seconds)/WorkforceSystem.BASE_WORK_XP
     var data := producer.production_state.duplicate(true)
+    if finite:
+        finite_node["stock"] = int(finite_node["stock"])-output_units
+        _r8_store_node(data,str(selected_resource),finite_node)
     if deep:
         node["stock"] = int(node["stock"])-R24_DEEP_BATCH
         data["r24_deep_node"] = node
@@ -1990,6 +2051,8 @@ func _start_resource_timer(state: SimulationState, producer: BuildingState, acto
         "profession_xp_gain":xp_snapshot,
         "started_tick":state.tick,"finish_tick":state.tick+duration
     }
+    if finite:
+        job["r8_node_reserved"] = output_units
     if not bulk_plan.is_empty():
         var cash_snapshot := EconomySystem.new().sx_v55_r12_work_snapshot(
             state,actor,producer.building_type,str(bulk_plan.get("plan_id","")),duration)
@@ -2027,6 +2090,14 @@ func cancel_resource_timer(state: SimulationState, disciple_id: StringName) -> b
                     var node := r24_deep_node_snapshot(building,state.tick)
                     node["stock"] = mini(R24_DEEP_CAPACITY,int(node["stock"])+R24_DEEP_BATCH)
                     data["r24_deep_node"] = node
+                var resource := str(cancelled.get("resource_id",""))
+                var reserved := int(cancelled.get("r8_node_reserved",0))
+                if reserved > 0 and R8_FINITE_SOURCES.has(resource) and not state.sect.economy_a_receipts.has("wage:"+str(cancelled.get("job_id",""))):
+                    var spec: Dictionary = R8_FINITE_SOURCES[resource]
+                    var ordinary := r8_source_node_snapshot(building,resource,state.tick)
+                    if not ordinary.is_empty():
+                        ordinary["stock"] = mini(int(spec["capacity"]),int(ordinary["stock"])+mini(reserved,int(spec["batch"])))
+                        _r8_store_node(data,resource,ordinary)
                 data["economy_a_jobs"] = jobs
                 building.production_state = data
                 state.building_event_count += 1
@@ -2056,6 +2127,11 @@ func _process_resource_timers(state: SimulationState, building: BuildingState) -
             remaining.append(job)
             changed = true
             continue
+        if job.has("r8_node_reserved") and (worker.hp <= 0.0 or worker.injury_level != 0 or worker.region_id != &"sect" or not worker.active_pve_encounter_id.is_empty()):
+            job["finish_tick"] = int(job["finish_tick"])+1
+            remaining.append(job)
+            changed = true
+            continue
         if worker.active_pve_encounter_id != "":
             remaining.append(job)
             continue
@@ -2076,6 +2152,12 @@ func _process_resource_timers(state: SimulationState, building: BuildingState) -
                 or units != R24_DEEP_BATCH or int(job.get("r24_wage_cents",-1)) < 0):
             remaining.append(job)
             continue
+        if job.has("r8_node_reserved"):
+            var spec: Dictionary = R8_FINITE_SOURCES.get(str(resource_id),{})
+            var nodes: Dictionary = building.production_state.get("r8_source_nodes",{})
+            if spec.is_empty() or not nodes.has(str(resource_id)) or units != int(spec["batch"]) or int(job["r8_node_reserved"]) != units or int(job.get("r24_wage_cents",-1)) < 0:
+                remaining.append(job)
+                continue
         var cash_snapshot: Dictionary = job.get("sx_v55_r12_work",{})
         if not cash_snapshot.is_empty():
             # A coherent forged amount/time must not bypass the real producer.
