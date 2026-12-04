@@ -222,6 +222,8 @@ static func release_cast(battle: MapBattleV2, cast: Dictionary, caster: Dictiona
 static func _create_zone(battle: MapBattleV2, cast: Dictionary, caster: Dictionary, skill: Dictionary) -> void:
     if battle == null or float(caster.get("hp", 0.0)) <= 0.0 or not bool(caster.get("v63_formation_combat_enabled", false)):
         return
+    if bool(caster.get("r24_earned_practice",false)) and not caster.get("v63_skill_loadout",[]).has(str(skill.get("id",""))):
+        return
     var center_value: Variant = cast.get("center", caster.get("position", Vector2.ZERO))
     if not (center_value is Vector2):
         battle._event("skill_miss", {"caster":str(caster.get("id", "")), "skill_id":str(skill.get("id", "")), "reason":"formation_zone_center_invalid"})
@@ -288,6 +290,8 @@ static func process_zones(battle: MapBattleV2) -> void:
                 continue
             var zone: Dictionary = raw_zone
             if float(owner.get("hp", 0.0)) <= 0.0 or not bool(owner.get("v63_formation_combat_enabled", false)):
+                continue
+            if bool(owner.get("r24_earned_practice",false)) and (str(zone.get("owner_id","")) != owner_id or not owner.get("v63_skill_loadout",[]).has(str(zone.get("skill_id","")))):
                 continue
             if battle.now >= float(zone.get("expires_at", -1.0)):
                 battle._event("v63_formation_zone_expired", {

@@ -1483,7 +1483,7 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
             enhancement_guard = R24EarnedGear.EnhancementV2.ready_proc(target,"guard",now)
         if enhancement_guard.is_empty() and CombatStatsV2.ELEMENTS.has(damage_element):
             enhancement_guard = R24EarnedGear.EnhancementV2.ready_proc(target,"ward",now)
-    var outgoing := R24EarnedGear.direct_modifiers(attacker.get("r24_context_effects",[]),attacker,target,context_kind,damage_element,false,false,now,0.0,matchup_factor)
+    var outgoing := R24EarnedGear.direct_modifiers(attacker.get("r24_context_effects",[]),attacker,target,context_kind,damage_element,false,false,now,0.0,matchup_factor,resolved_skill_id)
     a_stats = a_stats.duplicate(true)
     a_stats["crit_chance"] = float(a_stats.get("crit_chance",0.05))+float(outgoing["crit_chance"])
     if owned_root and bool(cast_event_context.get("r24_armor_talisman",false)):
@@ -1507,7 +1507,7 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
     var crit := false
     if can_crit and kind != "basic_followup":
         crit = rng.chance(CombatStatsV2.effective_crit_chance(a_stats,t_stats))
-    outgoing = R24EarnedGear.direct_modifiers(attacker.get("r24_context_effects",[]),attacker,target,context_kind,damage_element,false,crit,now,0.0,matchup_factor)
+    outgoing = R24EarnedGear.direct_modifiers(attacker.get("r24_context_effects",[]),attacker,target,context_kind,damage_element,false,crit,now,0.0,matchup_factor,resolved_skill_id)
     var basic_imprint_armed := context_kind == "basic" and now < float(attacker.get("r24_chanvan_basic_until",-1.0))
     ratio *= maxf(0.0,1.0+float(outgoing["ratio_bonus"])+(0.10 if basic_imprint_armed else 0.0))
     a_stats["crit_damage"] = maxf(1.0,float(a_stats.get("crit_damage",1.5))+float(outgoing["crit_damage"])+clampf(float(cast_event_context.get("r24_artifact_crit_damage",0.0)),0.0,0.15))
@@ -2113,7 +2113,7 @@ func add_v63_boss_summons(boss: Dictionary, requested: int) -> int:
         ordinal += 1
         var summon: Dictionary = boss.duplicate(true)
         for key in summon.keys():
-            if str(key).begins_with("v63_"):
+            if str(key).begins_with("v63_") or str(key).begins_with("r24_"):
                 summon.erase(key)
         var summon_id := parent + "/summon/" + str(ordinal)
         summon["id"] = summon_id
@@ -2128,6 +2128,9 @@ func add_v63_boss_summons(boss: Dictionary, requested: int) -> int:
         if not _position_allowed(summon.position):
             continue
         summon["status_effects"] = {}
+        summon["guard_until"] = -1.0
+        summon["learned_guard_until"] = -1.0
+        summon["learned_guard_factor"] = 1.0
         summon["next_basic"] = now + STEP_SECONDS
         summon["next_skill"] = now + 4.0
         summon["spawn_slot_id"] = summon_id

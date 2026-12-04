@@ -798,6 +798,30 @@ func finish(max_steps: int = 400) -> Dictionary:
         return settled
     return {"ok":true,"summary":battle.summary(),"already_settled":bool(settled.get("already_settled",false))}
 
+# Summons are derived from an actual saved Boss life, not extra authored
+# loot-bearing monsters. They must not invalidate a legitimate mid-fight save.
+static func valid_saved_boss_summon(battle_value: MapBattleV2, row: Dictionary, expected: Dictionary, boss_id: String) -> bool:
+    if boss_id.is_empty() or not bool(row.get("v63_summon_no_reward",false)) or str(row.get("tier","")) != "normal" or str(row.get("side","")) != "monster" or bool(row.get("v63_custom_boss_ai",false)):
+        return false
+    var parent_id := str(row.get("v63_summon_parent",""))
+    if not expected.has(parent_id) or not battle_value.actors.has(parent_id):
+        return false
+    var parent: Dictionary = battle_value.actors[parent_id]
+    var prefix := parent_id+"/summon/"
+    var summon_id := str(row.get("id",""))
+    if not summon_id.begins_with(prefix):
+        return false
+    var suffix := summon_id.substr(prefix.length())
+    if not suffix.is_valid_int() or int(suffix) <= 0 or int(suffix) > int(parent.get("v63_summon_ordinal",0)):
+        return false
+    if str(parent.get("v63_boss_id","")) != boss_id or not bool(parent.get("v63_custom_boss_ai",false)) or str(row.get("species_id","")) != str(parent.get("species_id","")) or str(row.get("race_id","")) != str(parent.get("race_id","")) or str(row.get("spawn_slot_id","")) != summon_id or int(row.get("slot_generation",0)) != 1:
+        return false
+    if not is_equal_approx(float(row.get("max_hp",0.0)),maxf(1.0,float(parent.get("max_hp",0.0))*0.03)):
+        return false
+    var stats: Dictionary = row.get("stats",{})
+    var parent_stats: Dictionary = parent.get("stats",{})
+    return is_equal_approx(float(stats.get("attack",-1.0)),maxf(1.0,float(parent_stats.get("attack",0.0))*0.3)) and is_equal_approx(float(stats.get("defense",-1.0)),maxf(0.0,float(parent_stats.get("defense",0.0))*0.2))
+
 func claim() -> Dictionary:
     if battle == null or owner_state == null:
         return {"ok":false,"reason":"no_session"}
@@ -1220,7 +1244,10 @@ static func restore_state(state: SimulationState, saved: Dictionary, preview_ove
                 seen_slots[slot_id] = true
             else:
                 if not expected.has(actor_id):
-                    return {"ok":false,"reason":"unexpected_saved_monster"}
+                    if not valid_saved_boss_summon(resumed,row,expected,saved_boss_id):
+                        return {"ok":false,"reason":"unexpected_saved_monster"}
+                    seen_monsters -= 1
+                    continue
                 var original: Dictionary = expected[actor_id]
                 if str(row.get("species_id","")) != str(original["species_id"]) or \
                     str(row.get("tier","")) != str(original["tier"]) or \
@@ -1253,6 +1280,8 @@ static func restore_state(state: SimulationState, saved: Dictionary, preview_ove
         for skill_id in actor_loadout:
             var skill_key := str(skill_id)
             var personally_equipped := owner_disciple.v63_equipped_skill_ids.has(skill_key) and owner_disciple.v63_learned_skill_nodes.has(skill_key)
+            if str(V63HumanSkillCombatSystem.skill_definition(skill_key).get("variant_type","")) == "rare_replacement" and not V63HumanSkillCombatSystem.rare_study_owned(state,owner_disciple,skill_key):
+                return {"ok":false,"reason":"saved_rare_skill_missing_personal_study"}
             if not personally_equipped and not V63HumanSkillCombatSystem.is_derived_equipped_move(owner_disciple,skill_key):
                 return {"ok":false,"reason":"saved_skill_not_personally_equipped"}
     if mode_value == "multicamp":

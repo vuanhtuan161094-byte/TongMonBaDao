@@ -1801,6 +1801,8 @@ func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, 
         # 49 EXP/active hour baseline; one XP receipt after real harvest.
         base_crop_xp = 49.0 * float(base_crop_cycle) / 60.0
     var rare_factor := profession_modifiers.rare_event_factor(state, disciple)
+    if wage_cents >= 0 and R24EarnedGear.enabled(state) and state.sect.equipment_enabled:
+        rare_factor *= R24EarnedGear.harvest_rare_factor(R24EarnedGear.equipped_context_effects(state,disciple))
     var plot_id := str(plots[plot_index].get("plot_id", "plot_%03d" % [plot_index + 1]))
 
     plots[plot_index] = {

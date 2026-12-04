@@ -954,7 +954,7 @@ static func _context_affix(line: Dictionary) -> bool:
     if channel == "basic_attack_damage":
         return condition in ["basic","basic vs elite"]
     if channel == "crit_damage":
-        return condition == "direct hit"
+        return condition in ["direct hit","direct owned weapon skill vs target HP<=35%"]
     if channel == "damage_reduction":
         return condition in ["direct hit","self HP<=35%","elite/boss direct hit","direct hit while guarding","direct hit after actual mobility skill 3s"]
     if channel == "effect_resistance":
@@ -968,7 +968,9 @@ static func _context_affix(line: Dictionary) -> bool:
     if channel == "move_speed":
         return condition in ["after actual displacement 3s","after actual owned displacement 3s"]
     if channel == "skill_effect":
-        return condition in ["metal","wood","water","fire","earth","wind skill","owned wind skill vs chilled target"]
+        return condition in ["metal","wood","water","fire","earth","wind skill","owned wind skill vs chilled target","matching owned weapon skill","owned weapon skill vs elite/boss","owned cast skill","owned cast skill vs elite","owned hand skill","owned guard skill","owned debuff","owned mobility","actual mobility skill"]
+    if channel == "cast_speed":
+        return condition == "owned mobility skill"
     return false
 
 static func _support_affix(line: Dictionary) -> bool:
@@ -1219,7 +1221,7 @@ static func equipped_context_effects(state: SimulationState, disciple: DiscipleS
         for entry in item.get("r24_affixes",[]):
             var line: Dictionary = defs.get(str(entry["id"]),{})
             if _context_affix(line) or _support_affix(line) or _forge_affix(line):
-                result.append({"source_id":"r24/affix/"+str(item["id"])+"/"+str(entry["id"]),"channel":line["channel"],"condition":line["condition"],"value":float(entry["value"])})
+                result.append({"source_id":"r24/affix/"+str(item["id"])+"/"+str(entry["id"]),"channel":line["channel"],"condition":line["condition"],"value":float(entry["value"]),"weapon_family":str(item.get("weapon_family",""))})
     result.append_array(equipped_artifacts(state,disciple))
     result.append_array(equipped_talismans(state,disciple))
     return result
@@ -1335,7 +1337,58 @@ static func owned_poison_factor(actor: Dictionary, channel: String, target: Dict
             bonus += float(entry.get("value",0.0))
     return maxf(0.0,1.0+bonus)
 
-static func direct_modifiers(effects: Array, self_actor: Dictionary, other: Dictionary, kind: String, element: String, incoming: bool, critical: bool, now: float, premitigation: float = 0.0, matchup: float = 1.0) -> Dictionary:
+# Contextual bonuses require the equipped source, never a guessed tag
+# or an unrelated proc. Weapon matching uses the actual crafted weapon family.
+static func owned_skill_context(actor: Dictionary, skill_id: String) -> Dictionary:
+    if skill_id.is_empty() or str(actor.get("side","")) != "disciple" or bool(actor.get("is_v63_summon",false)) or not actor.get("v63_skill_loadout",[]).has(skill_id):
+        return {}
+    return V63HumanSkillCombatSystem.skill_definition(skill_id)
+
+static func skill_condition_matches(condition: String, source: Dictionary, skill: Dictionary, elite: bool = false, low: bool = false) -> bool:
+    if skill.is_empty():
+        return false
+    var school := str(skill.get("school",""))
+    var effect := str(skill.get("effect",""))
+    var weapon := str(source.get("weapon_family",""))
+    var matching_weapon := not weapon.is_empty() and (school == weapon or (weapon == "fist" and school == "palm") or (weapon == "blade" and school == "dual_blade"))
+    var cast_skill := float(skill.get("cast_time",0.0)) > 0.0 and str(skill.get("slot","")) in ["active","ultimate"]
+    match condition:
+        "matching owned weapon skill": return matching_weapon
+        "owned weapon skill vs elite/boss": return matching_weapon and elite
+        "direct owned weapon skill vs target HP<=35%": return matching_weapon and low
+        "owned cast skill": return cast_skill
+        "owned cast skill vs elite": return cast_skill and elite
+        "owned hand skill": return school == "palm"
+        "owned guard skill": return effect == "guard"
+        "owned defensive sword skill": return school == "sword" and effect == "guard"
+        "owned debuff": return effect in ["slow","mark","poison"]
+        "owned mobility","actual mobility skill","owned mobility skill": return effect == "mobility"
+    return false
+
+static func owned_non_damage_factor(actor: Dictionary, skill_id: String, channel: String) -> float:
+    var skill := owned_skill_context(actor,skill_id)
+    if skill.is_empty():
+        return 1.0
+    var bonus := 0.0
+    for entry in actor.get("r24_context_effects",[]):
+        if not entry is Dictionary or str(entry.get("channel","")) != channel:
+            continue
+        if skill_condition_matches(str(entry.get("condition","")),entry,skill):
+            var value := float(entry.get("value",0.0))
+            if is_finite(value):
+                bonus += value
+    return maxf(0.25,1.0+bonus)
+
+static func harvest_rare_factor(effects: Array) -> float:
+    var bonus := 0.0
+    for entry in effects:
+        if entry is Dictionary and str(entry.get("channel","")) == "lucky_harvest_chance" and str(entry.get("condition","")) == "one actual crop-cycle check":
+            var value := float(entry.get("value",0.0))
+            if is_finite(value):
+                bonus += value
+    return maxf(0.0,1.0+bonus)
+
+static func direct_modifiers(effects: Array, self_actor: Dictionary, other: Dictionary, kind: String, element: String, incoming: bool, critical: bool, now: float, premitigation: float = 0.0, matchup: float = 1.0, skill_id: String = "") -> Dictionary:
     var out := {"ratio_bonus":0.0,"crit_chance":0.0,"crit_damage":0.0,"remaining":1.0}
     var basic := kind == "basic"
     var skill := kind in ["v63_skill","learned_skill"]
@@ -1346,6 +1399,7 @@ static func direct_modifiers(effects: Array, self_actor: Dictionary, other: Dict
     var other_low := float(other.get("hp",0.0)) <= 0.35*float(other.get("max_hp",1.0))
     var elite := str(other.get("tier","")) in ["elite","boss"]
     var elemental := CombatStatsV2.ELEMENTS.has(element) and skill
+    var owned_definition := owned_skill_context(self_actor,skill_id) if skill and not incoming else {}
     for effect in effects:
         if not effect is Dictionary:
             continue
@@ -1386,6 +1440,8 @@ static func direct_modifiers(effects: Array, self_actor: Dictionary, other: Dict
             "metal","wood","water","fire","earth": applies = skill and element == condition
             "elemental skill": applies = elemental
             "elemental skill with actual unfavorable matchup": applies = elemental and matchup < 1.0
+            "matching owned weapon skill","owned weapon skill vs elite/boss","direct owned weapon skill vs target HP<=35%","owned cast skill","owned cast skill vs elite","owned hand skill","owned debuff":
+                applies = not incoming and skill_condition_matches(condition,effect,owned_definition,elite,other_low)
         if not applies:
             continue
         var value := float(effect.get("value",0.0))

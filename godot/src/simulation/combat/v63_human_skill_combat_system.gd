@@ -1277,7 +1277,7 @@ static func _try_mobility(battle: MapBattleV2, actor: Dictionary, target: Dictio
     var origin: Vector2 = actor["position"]
     actor["position"] = destination
     complete_earned_mobility(battle,actor,id,origin)
-    actor["v63_evasion_until"] = battle.now+maxf(MapBattleV2.STEP_SECONDS,float(skill.get("duration",1.0)))
+    actor["v63_evasion_until"] = battle.now+maxf(MapBattleV2.STEP_SECONDS,float(skill.get("duration",1.0))*R24EarnedGear.owned_non_damage_factor(actor,id,"skill_effect"))
     ready[id] = battle.now+maxf(MapBattleV2.STEP_SECONDS,float(skill.cooldown))
     actor["v63_skill_ready"] = ready
     actor["next_skill"] = battle.now+MapBattleV2.STEP_SECONDS
@@ -1314,8 +1314,10 @@ static func _try_world_mobility(battle: MapBattleV2, actor: Dictionary, target: 
     actor["move_order_position"] = destination
     actor["move_order_active"] = true
     actor["r24_pending_mobility"] = {"skill_id":id,"origin":origin,"destination":destination}
-    actor["v63_evasion_until"] = battle.now+maxf(MapBattleV2.STEP_SECONDS,float(skill.get("duration",1.0)))
-    var timing := MapBattleV2.world_skill_timing(skill,effective_attack_stats(actor,actor.get("stats",{})))
+    actor["v63_evasion_until"] = battle.now+maxf(MapBattleV2.STEP_SECONDS,float(skill.get("duration",1.0))*R24EarnedGear.owned_non_damage_factor(actor,id,"skill_effect"))
+    var mobility_stats := effective_attack_stats(actor,actor.get("stats",{}))
+    mobility_stats["cast_speed"] = (1.0+float(mobility_stats.get("cast_speed",0.0)))*R24EarnedGear.owned_non_damage_factor(actor,id,"cast_speed")-1.0
+    var timing := MapBattleV2.world_skill_timing(skill,mobility_stats)
     ready[id] = battle.now+float(timing["cooldown"])
     actor["world_recover_until"] = battle.now+MapBattleV2.WORLD_SKILL_RECOVERY
     actor["v63_skill_ready"] = ready
@@ -1449,6 +1451,8 @@ static func _cast_record(caster: Dictionary, target: Dictionary, id: String, ski
     var power := float(skill.get("power", 0.0))
     if effect in ["poison", "heal", "guard", "mark"]:
         power *= root_factor
+    if effect == "guard":
+        power *= R24EarnedGear.owned_non_damage_factor(caster,id,"skill_effect")
     var cast := {"caster":str(caster.id),"target_id":str(target.id),"v63_skill_id":id,"ready":deadline,
         "ratio":ratio,"element":str(skill.element),"effect":effect,"shape":str(skill.shape),
         "caster_position_at_cast":caster.get("position",Vector2.ZERO),"target_position_at_cast":target.get("position",Vector2.ZERO),
@@ -1691,7 +1695,7 @@ static func release_cast_base(battle: MapBattleV2, cast: Dictionary, caster: Dic
             var guard_until := battle.now+clampf(float(cast.duration),0.5,12.0)
             if str(cast.get("guard_mode",definition.get("guard_mode","mitigation"))) == "capacity_shield":
                 var capacity := maxf(0.0,float(target.get("max_hp",0.0))*clampf(float(cast.get("guard_capacity_ratio",definition.get("guard_capacity_ratio",0.0))),0.0,0.8))
-                capacity *= R24EarnedGear.support_factor(caster,target,"shield_effect",true,int(cast.get("maximum",1)) > 1)
+                capacity *= R24EarnedGear.support_factor(caster,target,"shield_effect",true,int(cast.get("maximum",1)) > 1)*R24EarnedGear.owned_non_damage_factor(caster,id,"skill_effect")
                 if str(definition.get("school","")) == "sword" and capacity > 0.0:
                     var imprint := R24EarnedGear.ready_chanvan(caster,"design.chanvan.08",battle.now)
                     if not imprint.is_empty() and capacity*1.10 > float(target.get("v63_capacity_shield_remaining",0.0)):

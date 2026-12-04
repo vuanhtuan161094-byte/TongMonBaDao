@@ -373,6 +373,31 @@ func _run() -> void:
         push_error("R24 mentored production invalid admission")
         quit(1)
         return
+    var scoped_id := "tmb.skill.sword.ngu_kiem.active_01.human"
+    var scoped_actor := {"side":"disciple","hp":100.0,"max_hp":100.0,"v63_skill_loadout":[scoped_id]}
+    var scoped_target := {"side":"monster","tier":"boss","hp":30.0,"max_hp":100.0}
+    var scoped_sources := [{"channel":"skill_effect","condition":"matching owned weapon skill","weapon_family":"sword","value":0.04},{"channel":"skill_effect","condition":"owned weapon skill vs elite/boss","weapon_family":"sword","value":0.05},{"channel":"crit_damage","condition":"direct owned weapon skill vs target HP<=35%","weapon_family":"sword","value":0.06},{"channel":"skill_effect","condition":"matching owned weapon skill","weapon_family":"bow","value":0.2}]
+    var scoped_hit := R24EarnedGear.direct_modifiers(scoped_sources,scoped_actor,scoped_target,"v63_skill","metal",false,true,1.0,0.0,1.0,scoped_id)
+    if not is_equal_approx(float(scoped_hit["ratio_bonus"]),0.09) or not is_equal_approx(float(scoped_hit["crit_damage"]),0.06) or not is_zero_approx(float(R24EarnedGear.direct_modifiers(scoped_sources,scoped_actor,scoped_target,"v63_skill","metal",false,true,1.0)["ratio_bonus"])):
+        push_error("R24 owned weapon skill context")
+        quit(1)
+        return
+    if not is_equal_approx(R24EarnedGear.harvest_rare_factor([{"channel":"lucky_harvest_chance","condition":"one actual crop-cycle check","value":0.1}]),1.1):
+        push_error("R24 harvest existing roll modifier")
+        quit(1)
+        return
+    var summon_battle := MapBattleV2.new(17)
+    summon_battle.actors["boss"] = {"id":"boss","v63_boss_id":"example","v63_custom_boss_ai":true,"v63_summon_ordinal":1,"species_id":"species","race_id":"race","max_hp":1000.0,"stats":{"attack":100.0,"defense":50.0}}
+    var summon_row := {"id":"boss/summon/1","side":"monster","tier":"normal","v63_summon_parent":"boss","v63_summon_no_reward":true,"species_id":"species","race_id":"race","max_hp":30.0,"stats":{"attack":30.0,"defense":10.0},"spawn_slot_id":"boss/summon/1","slot_generation":1}
+    if not HuntingPveRunV2.valid_saved_boss_summon(summon_battle,summon_row,{"boss":{}},"example"):
+        push_error("R24 saved boss summon provenance")
+        quit(1)
+        return
+    summon_row["v63_summon_no_reward"] = false
+    if HuntingPveRunV2.valid_saved_boss_summon(summon_battle,summon_row,{"boss":{}},"example"):
+        push_error("R24 reject loot bearing summon")
+        quit(1)
+        return
     var row := R24EarnedGear.definition("design.gear.r01.weapon")
     var base := R24EarnedGear.flat_stats(row,1)
     var maximum := R24EarnedGear.flat_stats(row,12,25)
