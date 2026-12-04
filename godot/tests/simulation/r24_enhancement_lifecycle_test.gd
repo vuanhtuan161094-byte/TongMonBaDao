@@ -372,5 +372,45 @@ func _run() -> void:
     if not _check(V63LearningSystem.auto_study_lineage(worker).is_empty(),"conflicting lineage fails closed"): return
     if not _check(not V63LearningSystem.auto_skill_successor(worker,lineage_a,"a"),"already equipped is not a new action"): return
     if not _check(not bool(R24EarnedGear.auto_recover_paused_order(state,site).get("ok",false)),"auto handoff requires production policy"): return
+    # Paused time must not produce material or count as completed work.
+    # Use a real funded order, then exercise canonical handoff/settlement.
+    state.sect.work_policy = WorkforceSystem.POLICY_PRODUCTION
+    worker.current_action = &"EVALUATE"
+    worker.work_group_id = site.worker_group_id
+    worker.worksite_building_id = site.id
+    state.sect.workforce_event_count += 1
+    var handoff_stock := warehouse.quantity(state,crystal)
+    var interrupted := R24EarnedGear.start_order(state,worker_id,SOURCE,"enhance_crystal")
+    if not _check(bool(interrupted.get("ok",false)),"auto handoff actual order: "+str(interrupted)): return
+    var handoff_job_id := str(interrupted["job_id"])
+    state.tick += 1
+    R24EarnedGear.process_site(state,site)
+    var live_job: Dictionary = site.production_state["jobs"][0]
+    var work_done := int(live_job["work_done_ticks"])
+    var finish_before := int(live_job["finish_tick"])
+    var full_wage := int(live_job["r24_wage_cents"])
+    worker.injury_level = 1
+    state.tick += 3
+    R24EarnedGear.process_site(state,site)
+    var paused: Dictionary = site.production_state["jobs"][0]
+    if not _check(int(paused["finish_tick"]) == finish_before+3 and int(paused["work_done_ticks"]) == work_done and warehouse.quantity(state,crystal) == handoff_stock,"multi-tick pause preserves remaining work"): return
+    # Reassign the existing slot in this isolated QA fixture.
+    worker.work_group_id = &""
+    worker.worksite_building_id = &""
+    teacher.work_group_id = site.worker_group_id
+    teacher.worksite_building_id = site.id
+    teacher.current_action = &"EVALUATE"
+    teacher.work_preferences["forging"] = 4
+    state.sect.workforce_event_count += 1
+    var handoff_quote := R24EarnedGear.paid_reassignment_quote(state,handoff_job_id,teacher.id)
+    if not _check(bool(handoff_quote.get("ok",false)),"same-band handoff quote: "+str(handoff_quote)): return
+    var recovery := R24EarnedGear.auto_recover_paused_order(state,site)
+    if not _check(bool(recovery.get("ok",false)) and str(site.production_state["jobs"][0]["worker_id"]) == str(teacher.id) and int(recovery["earned_cents"])+int(recovery["remaining_cents"]) == full_wage,"actual automatic paid handoff: "+str(recovery)): return
+    if not _check(not bool(R24EarnedGear.auto_recover_paused_order(state,site).get("ok",false)),"auto handoff cannot repeat"): return
+    state.tick = int(site.production_state["jobs"][0]["finish_tick"])
+    R24EarnedGear.process_site(state,site)
+    if not _check(site.production_state["jobs"].is_empty() and warehouse.quantity(state,crystal) == handoff_stock+4 and state.sect.economy_a_receipts.has("wage:"+handoff_job_id),"handoff produces once with canonical wage"): return
+    R24EarnedGear.process_site(state,site)
+    if not _check(warehouse.quantity(state,crystal) == handoff_stock+4,"handoff output cannot replay"): return
     print("R24 ENHANCEMENT PAID LIFECYCLE PASS")
     quit(0)

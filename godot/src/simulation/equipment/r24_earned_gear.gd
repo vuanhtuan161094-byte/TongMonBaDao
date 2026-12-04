@@ -2967,6 +2967,16 @@ static func _advance_work_clock(job: Dictionary, now: int, active: bool) -> void
         job["work_done_ticks"] = mini(int(job["work_total_ticks"]),int(job["work_done_ticks"])+elapsed)
     job["work_last_tick"] = maxi(now,int(job["work_last_tick"]))
 
+# Preserve the frozen remaining active work even when processing resumes
+# after multiple ticks. Legacy jobs keep their historical one-tick behavior.
+static func _pause_work_clock(job: Dictionary, now: int) -> void:
+    if job.has("work_total_ticks"):
+        var elapsed := maxi(0,now-int(job["work_last_tick"]))
+        job["finish_tick"] = int(job["finish_tick"])+elapsed
+    else:
+        job["finish_tick"] = int(job["finish_tick"])+1
+    _advance_work_clock(job,now,false)
+
 # Cents are a share of the already contracted wage, rounded down; remainder
 # stays reserved. This is a prospective whole-active-envelope rule only.
 static func _earned_work_cents(job: Dictionary) -> int:
@@ -3191,7 +3201,7 @@ static func reassign_paid_order(state: SimulationState, job_id: String, replacem
 # Explicit production policy and positive forging preference are required.
 # Never cancel work, invent a missing payee, or transfer a specialist contract.
 static func auto_recover_paused_order(state: SimulationState, site: BuildingState) -> Dictionary:
-    if not enabled(state) or site == null or state.sect.work_policy != WorkforceSystem.POLICY_PRODUCTION:
+    if not enabled(state) or site == null or not state.sect.workforce_enabled or site.status != BuildingSystem.STATUS_ACTIVE or state.sect.work_policy != WorkforceSystem.POLICY_PRODUCTION:
         return {"ok":false,"reason":"auto_handoff_policy"}
     var workforce := WorkforceSystem.new()
     var ids: Array = BuildingSystem.new().active_worker_ids(state,site)
@@ -3444,15 +3454,13 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
         var mentor_id := StringName(job.get("mentor_id",""))
         var mentor: DiscipleState = state.disciples.get(mentor_id) if mentor_id != &"" else null
         if mentor_id != &"" and (mentor == null or mentor.hp <= 0.0 or mentor.injury_level != 0 or mentor.region_id != &"sect" or not mentor.active_pve_encounter_id.is_empty()):
-            job["finish_tick"] = int(job["finish_tick"])+1
-            _advance_work_clock(job,state.tick,false)
+            _pause_work_clock(job,state.tick)
             job["blocked_reason"] = "mentor_unavailable"
             remaining.append(job)
             continue
         if worker == null or worker.hp <= 0.0 or worker.injury_level != 0 or worker.region_id != &"sect" \
                 or not worker.active_pve_encounter_id.is_empty():
-            job["finish_tick"] = int(job["finish_tick"])+1
-            _advance_work_clock(job,state.tick,false)
+            _pause_work_clock(job,state.tick)
             job["blocked_reason"] = "worker_unavailable"
             remaining.append(job)
             continue

@@ -1298,9 +1298,10 @@ func _r12_supply_selected_alchemy(state: SimulationState, economy: EconomySystem
             continue
         var plan: Dictionary = {}
         var downstream_wage := -1
+        var downstream_id: StringName = &""
         for worker_id in active_worker_ids(state,hall):
             var alchemist: DiscipleState = state.disciples.get(worker_id)
-            if alchemist == null or not DiscipleRealmProgressV2.progression_ready(alchemist) or not can_disciple_work(state,hall,alchemist) or disciple_has_active_timed_recipe(state,alchemist.id) or not R24EarnedGear.worker_available_for_mentoring(state,alchemist):
+            if alchemist == null or not DiscipleRealmProgressV2.progression_ready(alchemist) or not can_disciple_work(state,hall,alchemist) or disciple_has_active_timed_recipe(state,alchemist.id) or not R24EarnedGear.worker_available_for_mentoring(state,alchemist) or workforce.command_kind(alchemist) != &"" or workforce.effective_priority(state,alchemist,PROF_ALCHEMY) <= 0:
                 continue
             var level := workforce.profession_level_for_state(state,alchemist,PROF_ALCHEMY)
             if level < alchemy_registry.required_profession_level(recipe):
@@ -1313,6 +1314,7 @@ func _r12_supply_selected_alchemy(state: SimulationState, economy: EconomySystem
                     continue
                 plan = candidate
                 downstream_wage = wage
+                downstream_id = alchemist.id
                 break
         if plan.is_empty() or downstream_wage < 0:
             continue
@@ -1324,22 +1326,40 @@ func _r12_supply_selected_alchemy(state: SimulationState, economy: EconomySystem
             var resource := StringName(spec["resource"])
             if bool(warehouse.rule(state,resource).get("locked",false)) or int(requirements.get(str(resource),0)) <= warehouse.available_quantity(state,resource) or not economy.r10_verified_region(state,region):
                 continue
-            var gather: StringName = &""
-            var haul: StringName = &""
+            # Select the best qualified funded pair; keep the downstream
+            # alchemist free and never commandeer a disabled profession.
+            var gatherers: Array = []
+            var haulers: Array = []
+            var organization := OrganizationSystem.new()
             for raw_id in ids:
                 var actor: DiscipleState = state.disciples[raw_id]
-                if not economy._r10_worker_ready(state,actor,int(spec["realm"])):
+                if actor.id == downstream_id or not economy._r10_worker_ready(state,actor,int(spec["realm"])) or workforce.command_kind(actor) != &"":
                     continue
-                if OrganizationSystem.new().combat_role_for_disciple(state,actor.id) == OrganizationSystem.ROLE_LOGISTICS:
-                    if haul == &"" or workforce.profession_level_for_state(state,actor,WorkforceSystem.PROF_LOGISTICS) > workforce.profession_level_for_state(state,state.disciples[haul],WorkforceSystem.PROF_LOGISTICS):
-                        haul = actor.id
-                elif gather == &"" or workforce.profession_level_for_state(state,actor,PROF_MINING) > workforce.profession_level_for_state(state,state.disciples[gather],PROF_MINING):
-                    gather = actor.id
-            if gather == &"" or haul == &"":
-                continue
-            var result := economy.start_regional_expedition(state,region,gather,haul,"auto:%s:%d"%[region,state.tick],downstream_wage)
-            if bool(result.get("ok",false)):
-                return
+                var logistics := organization.combat_role_for_disciple(state,actor.id) == OrganizationSystem.ROLE_LOGISTICS
+                var profession := WorkforceSystem.PROF_LOGISTICS if logistics else PROF_MINING
+                if workforce.effective_priority(state,actor,profession) <= 0:
+                    continue
+                var wage := economy.r24_service_wage_cents(state,actor,profession,6000) if logistics else economy.r24_quote_cents(state,actor,profession,str(resource))
+                if wage < 0:
+                    continue
+                var entry := {"id":actor.id,"level":workforce.profession_level_for_state(state,actor,profession),"wage":wage}
+                if logistics:
+                    haulers.append(entry)
+                else:
+                    gatherers.append(entry)
+            var order_by_level := func(a: Dictionary,b: Dictionary) -> bool:
+                return str(a["id"]) < str(b["id"]) if int(a["level"]) == int(b["level"]) else int(a["level"]) > int(b["level"])
+            gatherers.sort_custom(order_by_level)
+            haulers.sort_custom(order_by_level)
+            var available := economy.r24_available_cash(state)
+            var downstream_cost := int((downstream_wage+99)/100)
+            for gather in gatherers:
+                for haul in haulers:
+                    if int((int(gather["wage"])+99)/100)+int((int(haul["wage"])+99)/100)+downstream_cost > available:
+                        continue
+                    var result := economy.start_regional_expedition(state,region,StringName(gather["id"]),StringName(haul["id"]),"auto:%s:%d"%[region,state.tick],downstream_wage)
+                    if bool(result.get("ok",false)):
+                        return
 
 func _default_alchemy_state() -> Dictionary:
     return {"recipe_enabled": true, "recipe_id": str(AlchemyRecipeRegistry.RECIPE_HOI_XUAN_DAN), "job_sequence": 0, "jobs": []}
