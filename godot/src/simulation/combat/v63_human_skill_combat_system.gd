@@ -1834,11 +1834,8 @@ static func record_cast_mastery(caster: Dictionary, skill_id: String, event_id: 
     if not disciple.v63_learned_skill_nodes.has(skill_id):
         return false
     var record: Dictionary = disciple.v63_learned_skill_nodes[skill_id].duplicate(true)
-    var receipts: Dictionary = record.get("mastery_cast_receipts", {})
-    if receipts.has(event_id) or receipts.size() >= 4096:
+    if V63LearningSystem.record_cast_receipt(record,"mastery_cast_receipts",str(disciple.id),event_id) != 1:
         return false
-    receipts[event_id] = true
-    record["mastery_cast_receipts"] = receipts
     var mastery_multiplier := V63SpiritualRootEvaluator.attached_skill_mastery_factor(caster, skill_id)
     record["mastery_xp"] = minf(1000000.0,
         float(record.get("mastery_xp", 0.0)) + mastery_multiplier)

@@ -88,20 +88,15 @@ static func settle(state: SimulationState, battle: MapBattleV2, region_id: Strin
             if not (known[skill_id] is Dictionary):
                 return {"ok": false, "reason": "invalid_pending_mastery_knowledge"}
             var record: Dictionary = known[skill_id].duplicate(true)
-            var receipts_value = record.get("mastery_cast_receipts", {})
-            if not (receipts_value is Dictionary):
-                return {"ok": false, "reason": "invalid_mastery_receipt_history"}
-            var receipts: Dictionary = receipts_value
-            if receipts.has(event_id):
+            var receipt_status := V63LearningSystem.record_cast_receipt(record,"mastery_cast_receipts",actor_id,event_id)
+            if receipt_status < 0:
+                return {"ok":false,"reason":"invalid_mastery_receipt_history"}
+            if receipt_status == 0:
                 acknowledged += 1
                 continue
-            if receipts.size() >= MAX_HISTORICAL_PER_SKILL:
-                return {"ok": false, "reason": "mastery_receipt_history_full"}
             var prior_xp := float(record.get("mastery_xp", -1.0))
             if not is_finite(prior_xp) or prior_xp < 0.0 or prior_xp > MAX_MASTERY_XP:
                 return {"ok": false, "reason": "invalid_mastery_prior_xp"}
-            receipts[event_id] = true
-            record["mastery_cast_receipts"] = receipts
             record["mastery_xp"] = minf(MAX_MASTERY_XP, prior_xp + xp_delta)
             var generation := str(definition.get("generation", "human"))
             var maximum := 12 if generation == "human" else 3

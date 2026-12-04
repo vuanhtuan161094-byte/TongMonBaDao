@@ -112,6 +112,67 @@ static func combat_bonus(actor: Dictionary, channel: String, skill_id: String = 
             amount += float(effect["value"])
     return amount
 
+# Preserve legacy exact keys. Overflow stores exact sequence intervals per
+# encounter, not a lossy high-water mark. 1=new, 0=replay, -1=invalid.
+static func record_cast_receipt(record: Dictionary, history_key: String, disciple_id: String, event_id: String) -> int:
+    var raw_history = record.get(history_key,{})
+    var range_key := history_key+"_ranges"
+    var raw_ranges = record.get(range_key,{})
+    if not raw_history is Dictionary or not raw_ranges is Dictionary or event_id.is_empty():
+        return -1
+    var history: Dictionary = raw_history
+    var ranges: Dictionary = raw_ranges
+    if history.has(event_id):
+        return 0
+    if history.size() < 4096 and ranges.is_empty():
+        history[event_id] = true
+        record[history_key] = history
+        return 1
+    var delimiter := "/"+disciple_id+"/"
+    var index := event_id.rfind(delimiter)
+    if disciple_id.is_empty() or index <= 0:
+        return -1
+    var encounter := event_id.substr(0,index)
+    var suffix := event_id.substr(index+delimiter.length())
+    if not suffix.is_valid_int():
+        return -1
+    var sequence := int(suffix)
+    if sequence <= 0 or sequence > 9007199254740991 or str(sequence) != suffix:
+        return -1
+    var raw_intervals = ranges.get(encounter,[])
+    if not raw_intervals is Array:
+        return -1
+    var intervals: Array = []
+    var last_end := 0
+    for raw_interval in raw_intervals:
+        if not raw_interval is String:
+            return -1
+        var parts := str(raw_interval).split(":")
+        if parts.size() != 2 or not parts[0].is_valid_int() or not parts[1].is_valid_int():
+            return -1
+        var lo := int(parts[0])
+        var hi := int(parts[1])
+        if lo <= last_end or hi < lo or hi > 9007199254740991 or str(lo) != parts[0] or str(hi) != parts[1]:
+            return -1
+        if sequence >= lo and sequence <= hi:
+            return 0
+        intervals.append([lo,hi])
+        last_end = hi
+    intervals.append([sequence,sequence])
+    intervals.sort_custom(func(a,b): return int(a[0]) < int(b[0]))
+    var merged: Array = []
+    for interval in intervals:
+        if not merged.is_empty() and int(interval[0]) <= int(merged[-1][1])+1:
+            merged[-1][1] = maxi(int(merged[-1][1]),int(interval[1]))
+        else:
+            merged.append(interval)
+    var encoded: Array = []
+    for interval in merged:
+        encoded.append("%d:%d"%[int(interval[0]),int(interval[1])])
+    ranges[encounter] = encoded
+    record[range_key] = ranges
+    return 1
+
 # Award only to the personally equipped main technique from a genuine owned
 # matching-school cast receipt. Uses the existing mastery scale, not Tu Vi.
 static func apply_cast_practice(disciple: DiscipleState, known: Dictionary, skill_id: String, event_id: String, xp_delta: float) -> bool:
@@ -125,14 +186,11 @@ static func apply_cast_practice(disciple: DiscipleState, known: Dictionary, skil
     if str(info.get("branch","")) != "common" and str(info.get("branch","")) != str(disciple.v63_combat_branch_id):
         return false
     var record: Dictionary = known[key].duplicate(true)
-    var receipts: Dictionary = record.get("r24_practice_receipts",{})
-    if receipts.has(event_id) or receipts.size() >= 4096:
-        return false
     var xp := float(record.get("mastery_xp",0.0))
     if not is_finite(xp) or xp < 0.0:
         return false
-    receipts[event_id] = true
-    record["r24_practice_receipts"] = receipts
+    if record_cast_receipt(record,"r24_practice_receipts",str(disciple.id),event_id) != 1:
+        return false
     record["mastery_xp"] = minf(1000000.0,xp+xp_delta)
     record["mastery_stage"] = mastery_stage_for_xp(float(record["mastery_xp"]))
     known[key] = record
@@ -176,6 +234,11 @@ static func distinct_practice_count(record: Dictionary, disciple_id: String) -> 
         var suffix := key.substr(index+delimiter.length())
         if suffix.is_valid_int() and int(suffix) > 0:
             encounters[key.substr(0,index)] = true
+    var compacted = record.get("mastery_cast_receipts_ranges",{})
+    if compacted is Dictionary:
+        for encounter_id in compacted:
+            if not str(encounter_id).is_empty() and compacted[encounter_id] is Array and not compacted[encounter_id].is_empty():
+                encounters[str(encounter_id)] = true
     return encounters.size()
 
 static func r24_source_reason(disciple: DiscipleState, info: Dictionary) -> String:
