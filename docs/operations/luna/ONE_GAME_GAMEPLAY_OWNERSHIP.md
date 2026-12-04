@@ -1,4 +1,6 @@
 # ONE GAME — Exclusive gameplay ownership and cross-system integration
+
+> **Current routing — 2026-12-05:** [CURRENT_CHECKPOINT](../../../CURRENT_CHECKPOINT.md#tmb-current-status) is the single whole-project progress/debt/next-packet ledger. The later [unified execution decision](ONE_GAME_UNIFIED_GAMEPLAY_EXECUTION.md) supersedes the separate A/B delivery queues below; module boundaries, transaction contracts and historical issue evidence are retained. A/B names identify modules/history, not two competing implementation streams. UI/art authority stays separate. Add new debt status to the current checkpoint, with a link to the existing relevant Cxx/Xxx/contract record; do not maintain duplicate current-status tables here.
 Owner directive 2026-12-04 10:34 ICT. Applies to PR72 integration/pve-p0-playable-ui-20261103; supersedes previous ambiguous gameplay ownership. No new branch or duplicate runtime. User-approved division, not an agent proposal.
 
 ## Owners

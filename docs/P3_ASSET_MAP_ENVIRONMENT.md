@@ -1,5 +1,7 @@
 # P3 — MAP / TERRAIN / ENVIRONMENT VISUAL AUTHORITY
 
+> **Progress pointer — 2026-12-05:** this file remains MAP01 design authority. Current production state and next work live in [CURRENT_CHECKPOINT](../CURRENT_CHECKPOINT.md#tmb-current-status): owner-reported **AT03-R5**, static/uncommitted, artifacts not yet located in this consolidation; **AT07 NEXT**, four architecture samples, not started. Older LS02/AT01-first progress wording below does not reset R5. Reported static QA is not owner visual, Godot or Web acceptance; existing runtime/asset gates remain.
+
 ## MAP01 — MASTER DESIGN LOCK (2026-12-04)
 
 **Status: OWNER DIRECTION LOCKED / ENGINEERING BASELINE / ART AND IMPLEMENTATION PENDING.** This section is the single current decision index for the freeform Living Sect City Builder. Read it before any MAP01 work. Older sections below remain evidence/detail only where compatible; conflicting fixed-position, mandatory district, small-estate, mobile, mandatory old-art reuse and LS01 mockup instructions are superseded for MAP01. This does not alter non-MAP01 authorities. No new versioned design documents or parallel map engines.

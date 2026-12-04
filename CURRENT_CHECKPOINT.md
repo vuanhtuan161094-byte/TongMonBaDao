@@ -1,3 +1,184 @@
+<!-- TMB_CURRENT_STATUS_BEGIN -->
+<a id="tmb-current-status"></a>
+
+# TÔNG MÔN BÁ ĐẠO — TIẾN ĐỘ HỢP NHẤT
+
+**Cập nhật: 05/12/2026 (GMT+7). Một bảng tiến độ, một hàng đợi hoàn thiện.**
+
+Đại nhân yêu cầu gộp tiến độ trên GitHub để hoàn thành từng phần. Phần này là đầu mối **trạng thái hiện hành** của toàn dự án; các đoạn checkpoint cũ phía dưới là lịch sử. Tài liệu thiết kế vẫn giữ thẩm quyền theo miền. Không dùng số lượng tài liệu, asset, catalogue hoặc test để suy ra tỷ lệ hoàn thành game.
+
+| Mục | Trạng thái hiện hành |
+|---|---|
+| Repo / nhánh tích hợp | `vuanhtuan161094-byte/TongMonBaDao` / `integration/pve-p0-playable-ui-20261103`, [Draft PR #72](https://github.com/vuanhtuan161094-byte/TongMonBaDao/pull/72). |
+| Baseline code đã đối chiếu | [`bb575f3f98d30d1b66bf6666fba6372e43b96dcb`](https://github.com/vuanhtuan161094-byte/TongMonBaDao/commit/bb575f3f98d30d1b66bf6666fba6372e43b96dcb). Commit hợp nhất tiến độ chỉ thay tài liệu; cần đọc lại live HEAD trước công việc tiếp theo. |
+| Mục tiêu sản phẩm hiện tại | **Một game Web, một save, một pipeline.** Godot 4.7.2; chưa có nghiệm thu Web toàn vòng chơi. Các yêu cầu Windows/Android và merge trong mô tả release cũ không phải lệnh thực thi hiện hành. |
+| Checkpoint hình ảnh gần nhất | **AT03-R5 — Natural Modular Terrain**, theo cập nhật trực tiếp của Đại nhân; **chưa commit, chưa đối chiếu hiện vật, chưa nghiệm thu Godot/Web**. |
+| Việc sản xuất tiếp theo | **AT07 — Native Architecture Calibration**, bốn mẫu: Đại Điện, Đệ Tử Xá, Linh Điền, Luyện Khí Điện. **NEXT / chưa bắt đầu**; cần truy xuất bộ R5 thực tế trước. |
+| CI của baseline | [Run #200 — 47377202555](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/47377202555), **FAIL** tại `R24 funded forestry mentor lifecycle mismatch`. Các nhóm khác có PASS riêng; không gọi cả baseline là CI xanh. |
+| Hợp nhất ở lượt này | Tập hợp trạng thái, bằng chứng, nợ và thứ tự làm; không triển khai AT07, sửa gameplay, thay asset, đổi công thức hoặc nghiệm thu sản phẩm. |
+
+## 1. Cách đọc trạng thái và nguồn
+
+- **DESIGN LOCK:** đã có quyết định thiết kế; chưa suy ra đã có code.
+- **CODE:** có đường chạy/consumer trong source; chưa suy ra đã kiểm thử hết.
+- **FOCUSED PASS:** chỉ test, môi trường và SHA ghi kèm đã đạt.
+- **OWNER-REPORTED:** thông tin Đại nhân cung cấp; chưa được đối chiếu hiện vật trong đợt này.
+- **CANDIDATE / VISUAL PENDING:** có sản phẩm thử, còn cần review; tự chấm hoặc technical QA không thay thế chủ dự án duyệt.
+- **OPEN / NOT VERIFIED:** còn việc hoặc thiếu bằng chứng; không tự gán PASS/FAIL cho phần chưa chạy.
+- **ACCEPTED SCOPE:** phạm vi đã được chốt; vẫn phải chứng minh các hành trình còn thiếu trong chính phạm vi đó.
+
+Ưu tiên chỉ thị mới nhất của Đại nhân, rồi thiết kế đã khóa đúng phạm vi. Khi báo cáo thực tế, ghi riêng code/commit, kiểm thử, duyệt hình ảnh và nghiệm thu Web. Cập nhật ngoài GitHub có thể mới hơn commit; phải ghi nguồn và vị trí hiện vật, không bỏ qua cũng không tự coi đã tích hợp.
+
+**Giới hạn kiểm kê:** đã đối chiếu nhánh PR #72, tài liệu hiện hành, audit source và kiểm tra tập trung được mô tả dưới đây, cùng checkpoint R5 Đại nhân cung cấp trong phiên. Không khẳng định đã thu hồi mọi file local, mọi chat khác hoặc mọi nhánh lịch sử. Các khoảng trống đó được ghi rõ thay vì tự tạo tiến độ.
+
+## 2. Bảng tiến độ toàn game
+
+| Phần | Đã có / trạng thái có bằng chứng | Còn thiếu để khép phần này | Nguồn chính |
+|---|---|---|---|
+| Nền tảng và quyền sở hữu dữ liệu | CODE: một simulation clock/scheduler, SaveService, Warehouse, receipt và One Active Job. Parser và SAFE-02 của baseline PASS. | Các consumer phải cùng giữ nguồn dữ liệu, payment, cancellation, replay và save migration; chưa nghiệm thu toàn game. | [Kiến trúc][audit-architecture], [execution][audit-execution], [CI][audit-ci] |
+| MAP01 — terrain/đường/bờ nước | OWNER-REPORTED: AT03-R5 có montage modular mới và QA tĩnh được báo cáo. Freeform 512×512, khoảng đất tự xây và lớp terrain/road/scenery/building là DESIGN LOCK. | Thu hồi source/manifest/ảnh/log R5; kiểm tra hiện vật và phối hợp với kiến trúc. Godot/Web PENDING. Không quay về AT01/T01 vì header cũ. | [MAP01](docs/P3_ASSET_MAP_ENVIRONMENT.md), mục 3 dưới đây |
+| MAP01 — kiến trúc/công trình | AT07 NEXT: bốn mẫu Đại Điện, Đệ Tử Xá, Linh Điền, Luyện Khí Điện. | Chưa xác nhận đủ bốn asset, tỷ lệ/pivot/cửa/footprint/bóng; chưa có bộ AT07 được duyệt hoặc native evidence. | [MAP01](docs/P3_ASSET_MAP_ENVIRONMENT.md), mục 4 |
+| UI/UX và 12 cơ sở | Baseline CODE có 3 B1 và 9 destination dùng fullscreen host; có profile, thao tác thật, guide 5 bước, shortcut và receipt goals. Đại nhân đang chỉnh lại hướng trình bày; MAP01 là phần đã xác định rõ. | Cần chốt màn nào giữ/thay và nghiệm thu bản mới. Funded gate, refresh, gate nhà phụ, XP text là nợ tích hợp vào màn đích. Không suy ra cả 12 màn đã hoàn thiện hoặc đã được duyệt làm lại. | [Product contract][audit-product], mục 5 U01–U02 |
+| Tuyển và hồ sơ đệ tử | CODE: tuyển V2, D7/identity, Tu Vi và Body; không cần dựng một hệ tuyển song song. | Thức tỉnh bloodline/physique/destiny và lifespan/rescue/reincarnation/inheritance chưa có vòng V2 hoàn chỉnh được chứng minh; giữ OPEN theo schema, không tự mở rộng scope. | [Recruitment][audit-recruit], [Schema][audit-disciple] |
+| Tu Vi, Luyện Thể và đột phá | CODE: 30 cảnh giới × 10 tầng, phân biệt natural/fixed XP, major gate do người chơi yêu cầu, kiểm nguồn/vật liệu/rollback Body. | Chứng minh earned progression tại các mốc 1→11→21→30 và pacing thực tế; giữ EXP LOCK. | [Realm][audit-realm], [Body transaction][audit-body] |
+| Skill, công pháp, mastery và build | CODE/data: 1.408 direct-study routes của 9 trường phái, 252 kỹ pháp R24 cùng catalogue V63. Có paid study, lựa chọn lineage và consumer tự động có điều kiện. | Khép policy funded ON/OFF, nguồn 10/24 distinct encounters, earned learning và build thực tế. 2.196 design nodes không phải 2.196 skill đã chơi/nghiệm thu. | [Direct study][audit-study], [Techniques][audit-techniques], mục 5 G02–G03 |
+| Lore / Thần Thông Chí | Checkpoint SK01 ghi 420 origin/verse, 2.196 mô tả theo lineage, 144 rare variants và view chỉ đọc. Đây là narrative/code candidate, không phải loot hoặc 2.196 truyện riêng được nghiệm thu. | Review văn phong, native UI và liên kết đúng identity; không tự đổi unlock, damage hoặc save từ lore. | Lịch sử SK01 phía dưới; [AGENTS](AGENTS.md) |
+| Trang bị, cường hóa, affix/set | CODE: earned craft/loot, item ownership, affix/set consumers, +25, transfer/investment; paid lifecycle và catalogue/XP PASS trên baseline. Các predicate từng bị thiếu đã có quyết định triển khai sau đó. | Chứng minh kiếm/nâng đồ bằng nguồn thu thật, đủ ca effect trong combat, negative scopes, build diversity và giá trị đầu tư; không quay lại kết luận mọi affix đều là placeholder. | [Gear/enhancement][audit-enhancement], [execution][audit-execution], [CI][audit-ci] |
+| Kinh tế, kho, vốn và NPC | CODE: kho thật, frozen quote, dự phòng lương, fractional carry, nợ và receipt chống lặp; ECO01/NPC/commission là các nguồn cần phân loại đúng. | Commission tier và reserve nhu yếu phẩm cần đối chiếu; chưa có chứng minh khả năng tự tài trợ 24h/7d/30d hoặc toàn 30 cảnh giới. | [Economy][audit-economy], [D16][audit-economy-lock], mục 5 E04–E05 |
+| Sản xuất, 8 nghề và mentorship | CODE: mining/forestry/field/alchemy cùng các consumer paid forge, logistics, talisman, formation, study có điều kiện. Funded field PASS riêng; workload suite đang FAIL. | Sửa đúng assertion CI, thống nhất R24/legacy cho nguồn mới, đo pacing/giá trị mentor và kiểm nghiệm tích hợp 8 nghề. Không đổi EXP/lương để làm test xanh. | [Building][audit-building], [Workforce][audit-workforce], mục 5 E01–E03 |
+| Tự điều phối tông môn | CODE: các consumer giới hạn theo policy, preference, worker, tồn kho, vốn và One Active Job; không phải tự động miễn phí. | Chứng minh vận hành từ tài nguyên kiếm được, shortage/recovery, ưu tiên người chơi và 8 nghề trong cùng save; nhiều focused fixtures dùng vốn cấp cho test. | [Execution][audit-execution], mục 7 |
+| PvE thường và thế giới săn | CODE: persistent hunting/respawn/reward receipts, 29 region ID R24 và 32 normal anchors; combat/cooldown real-time. | Nhãn behavior mới chưa được dispatcher normal AI tiêu thụ tương ứng; cần natural encounters, loot/equip/return journey và Web. Không gộp leader/Boss AI riêng vào lỗi normal dispatcher. | [Monster catalogue][audit-monsters], [Map battle][audit-mapbattle], mục 5 P01 |
+| Boss và leader | **ACCEPTED SCOPE: finite territory.** Có rank/admission, cooldown theo quyết định /4, retry cùng life, recovery/HP/phase, escort/receipt. Latest execution yêu cầu không mở lại thiết kế Boss. | Nghiệm thu build earned, telegraph, defeat/retry, reward đúng một lần và cold reload trong phạm vi đã chốt. Independent open-world ecology không phải blocker mặc định. | [Execution — Boss scope][audit-execution] |
+| Combat presentation | CODE/candidate: camera, target/HP, receipt timing, world weather/HUD đã có các vòng chỉnh. Real-time fixed combat tempo hiện hành supersedes đề xuất ×2/×3 cũ. | Đánh giá readability và toàn hành trình trên Web với asset được phép, đồng bộ hit/cast/receipt, không dùng scripted damage làm chứng cứ cân bằng tự nhiên. | [AGENTS](AGENTS.md), lịch sử R7/R8.1 |
+| AS-CHAR / Character Studio | 24 bộ AS-CHAR gốc là baseline production được giữ. PF01 chuyển đổi tự động đã bị từ chối; R5-R1 Character Studio là pilot riêng. | Pilot cần review riêng; MAP01/AT07 không cấp phép thay nhân vật gốc, rig hoặc pixel hóa toàn game. | [AGENTS](AGENTS.md), lịch sử PF01 |
+| Monster art | Checkpoint R1/R2 ghi atlas candidate đã nối route cho 7 catalogue entries và focused tech/import checks; R3–R20 có 144 candidate chưa gán (151 master designs theo checkpoint). | Owner visual/native viewport và animation cho candidate còn thiếu; không lấy 151 design làm 151 quái spawnable. Coverage của pilot cũ không chứng minh toàn catalogue R24. | Lịch sử R1/R2/R20; [monster handoff](docs/operations/luna/MONSTER_ART_HANDOFF_20261202.md) |
+| VFX / Spirit Pixel | Có Studio/pipeline và direction source-first Spirit Pixel; 36 branches / 420 families / 2.196 nodes là index thiết kế. Approved legacy VFX giữ riêng. | Source/art/owner/native gates cho từng pilot; VFX production PvE vẫn HOLD theo scope. Không chuyển technical PASS hoặc tham chiếu D-R6 thành art approval của TMB. | [Spirit Pixel contract](docs/operations/TMB_VFX_SPIRIT_PIXEL_TRANSFER_20261202.md), [AGENTS](AGENTS.md) |
+| Save, reload, offline | CODE: canonical SaveService, staged tmp/bak/validation, float codec; Web có synchronous fallback; focused save/warehouse và nhiều lifecycle đã có PASS. | Một hành trình player thật, cold reload, tab/browser restart, pending jobs/rewards/injury không trùng/mất; chưa có Web E2E của bản hợp nhất. Không kết luận Web chưa có fallback. | [SaveService][audit-save], [execution][audit-execution], [CI][audit-ci] |
+| Hiệu năng, Web build và hợp nhất repo | Có workflow export `/play/` và site `/vfx/`, một pipeline hiện hữu. Benchmark 480 roster/6.000 receipts là fixture logic; mục tiêu crowd 1.000–3.000 khác cap 30 hunters. P0-A M14–M16 vẫn OPEN. | Cần Web profiling/FPS/memory, hành trình chơi, artifact đúng SHA và integrity inventory; chưa cần một site/pipeline mới. Không suy ra synthetic benchmark là FPS hoặc nghiệm thu release. | [Web workflow][audit-web], [AGENTS](AGENTS.md), mục 7 |
+
+## 3. Checkpoint ngoài GitHub đã được đưa vào sổ: AT03-R5
+
+**Nguồn:** cập nhật trực tiếp của Đại nhân trong cuộc trao đổi đã yêu cầu hợp nhất tiến độ. **Vị trí file/ảnh/source/hash: chưa xác nhận trong đợt này.** Ghi tiến độ này vào repo không có nghĩa đã upload asset R5.
+
+- Tên: **AT03-R5 — Natural Modular Terrain**; cải tiến từ R4 bằng bộ asset hiện có.
+- Đã báo cáo: mảng thủy mặc chồng nhẹ, cây/đá/trúc thành cụm, đường rộng và chất liệu đá rõ, bờ nước có chiều sâu/chuyển tiếp, giữ đất trống để xây tự do.
+- QA được báo cáo: **256/256 kiểm tra cạnh đường**, M03/M04 ghép chunk không lệch pixel; **chưa chạy lại hoặc xem log/ảnh nguồn ở phiên hợp nhất này**.
+- Không dùng thêm ImageGen trong R5. Đây là lịch sử của R5, không tự biến thành quyết định vĩnh viễn về công cụ cho mọi asset tương lai.
+- Tự đánh giá của checkpoint: **8/10**, đường đất và bờ nước còn chưa thật tự nhiên. Đây không phải nghiệm thu của chủ dự án.
+- Trạng thái: **montage tĩnh; chưa nghiệm thu Godot Web; chưa commit GitHub**. Không xem terrain đã hoàn tất toàn bộ và không tiếp tục đánh bóng vô hạn trước khi thử công trình.
+
+## 4. Công việc tiếp theo — AT07 Native Architecture Calibration
+
+**Mục tiêu:** ghép bốn công trình mẫu với nền AT03-R5 để chốt tính đồng nhất của kiến trúc, terrain và cách xây tự do trước khi nhân rộng. **Trạng thái: NEXT / NOT STARTED / INPUTS UNLOCATED.** Đợt hợp nhất tài liệu không tự bắt đầu sản xuất asset hoặc kích hoạt runtime.
+
+**Đầu vào cần truy xuất:**
+
+1. Bộ R5 thật: source/module, montage M03/M04, cấu hình ghép và bằng chứng QA đang có; ghi đường dẫn, phiên bản/hash và nơi lưu. Không tự đặt đường dẫn hoặc dựng lại một bản “R5” khác.
+2. Kiểm kê ứng viên của **Đại Điện, Đệ Tử Xá, Linh Điền, Luyện Khí Điện**: asset nào có, thiếu gì, nguồn và mức duyệt. Chưa có bằng chứng đủ cả bốn.
+3. Quy ước theo [MAP01 MASTER DESIGN LOCK](docs/P3_ASSET_MAP_ENVIRONMENT.md#map01--master-design-lock-2026-12-04): projection, camera/world scale, điểm chân, footprint, cửa, bóng và layering. Reuse phù hợp trước; thiếu asset ghi rõ và dùng quy trình authoring được phép.
+
+**Đầu ra của một gói AT07:**
+
+- Manifest/selection sheet bốn công trình với source, file/hash, scale, pivot, footprint, door, roof overhang, shadow và render bounds.
+- Contact/composition dùng cùng module trong M03/M04 hoặc layout tương đương được ghi rõ; kiểm tra ở 1× và zoom đại diện, cửa nối đường, độ che khuất và khoảng trống xây dựng.
+- Bảng lỗi còn lại và quyết định giữ/sửa cho từng mẫu; tách **self review**, **owner visual approval**, **native QA**.
+- Sau visual gate và đúng phạm vi native được phép: scene/capture Godot thật có phiên bản nguồn/asset. **Montage không thay native evidence; native không thay nghiệm thu Web.**
+
+**Điều kiện khép gói:** truy xuất được đầu vào → bốn mẫu đạt scale/pivot/door/footprint và nhìn đồng nhất → có review của chủ dự án → có native evidence cho phạm vi được phép. Nếu một gate chưa đạt, ghi chính xác gate và hiện vật thiếu; không tự chuyển sang hàng loạt công trình, toàn 12 UI, AS-CHAR hoặc VFX. Không triển khai freeform runtime/asset activation chỉ từ việc phê duyệt bản kế hoạch này.
+
+## 5. Nợ đã xác định — một danh sách, không mở nhiều đợt sửa song song
+
+Các ID dưới đây là mã theo dõi trong bảng hiện hành, trỏ về hệ thống/issue có sẵn; không tạo hệ thống gameplay mới. Phân biệt **probe tái hiện**, **trace source** và **chưa kiểm chứng**. Các probe của đợt audit chạy trên snapshot riêng, không sửa code repo hoặc save cá nhân; log probe hiện chưa được đưa vào GitHub, vì vậy không ghi chúng thành CI PASS.
+
+| ID / mức bằng chứng | Vấn đề cụ thể | Cách khép đề nghị / gate |
+|---|---|---|
+| E01 — CI FAIL + probe | Forestry mentor test đòi `paid > 0` ngay mẻ 80/85 cents. Probe: mẻ 1 ví 0/0 LT, carry 80/85; mẻ 2 ví 1/1 LT, carry 60/70, quỹ giảm 2 LT; replay giữ nguyên. | Sửa assertion theo bảo toàn `100 × delta_wallet_LT + delta_carry_cents = frozen_quote_cents` từng người trong fixture đủ quỹ; kiểm mẻ thứ hai, output/XP/receipt/release/replay. Giữ quy tắc fractional carry runtime. [Test][audit-workload] |
+| E02 — probe tái hiện | Cùng đệ tử V2, Linh Lâm Lv1 và funded: Linh Mộc 0,0694667 nghề XP/10 tick, Thanh Trúc `forest_r01_wood2` 10,42 XP/10 tick (×150). Missing quote `-1` đi fallback legacy. Quỹ 0: Linh Mộc bị chặn, Thanh Trúc nhận job, giao 2 output và ghi nợ 2 LT; mentor Thanh Trúc lại bị chặn. | Chốt admission/quote cho **job mới** theo R24; giữ quyền/receipt của job legacy đã nhận, không sửa save cũ tùy tiện. Kiểm ma trận nguồn selectable, có/không đủ quỹ, thường/mentor, reload/replay. Không gọi đây là “tiền miễn phí”. [Economy][audit-economy] / [Building][audit-building] |
+| E03 — đo trong fixture, cần quyết định | Linh Mộc ở điều kiện đã đo cần khoảng 346 mẻ/57,67 giờ lên Lv1 theo `24×L²`, nếu giữ công trình/hệ số và làm liên tục. Mentor có cùng thời gian/output/learner XP trong probe nhưng thêm tiền/slot. | Đo pacing và lợi ích mentor bằng vòng kiếm tiền thật; con số trên không phải ETA toàn game. Không tự thêm generic XP multiplier hoặc phá EXP LOCK. [Workforce][audit-workforce] |
+| E04 — trace source vs contract | Commission pin trần ngày theo tier trận thắng đầu, D16 nói tier cao nhất đã xác minh đủ điều kiện. | Nối quyền tier/claim thật và test boundary/replay; không tăng cap tùy ý. [Hunting][audit-hunting] / [D16][audit-economy-lock] |
+| E05 — PARTIAL / NOT VERIFIED | Capital budget trừ wages, arrears và reserve thủ công; chưa chứng minh reserve động cho nhu yếu phẩm hoặc ROI. Auto monster surplus sale dùng NPC escrow từ giao dịch mua, không tự tạo nguồn tiền ròng vô hạn. | Đo cashflow/reserve/shortage và nâng công trình bằng trajectory earned. ECO01/injury recovery có cơ chế thật; chưa có bằng chứng hard softlock để tuyên bố game bế tắc. [Economy][audit-economy] |
+| G01 / U01 — trace source | New Game có Economy-A nhưng `r24_funded_jobs=false`; nút bật funded ở đường panel cũ chưa nối tương đương B1 Đại Điện. Gear craft/loot phụ thuộc funded. | Chốt entry flow của UI đích cùng policy G02; chứng minh New Game vào được vòng paid production/gear qua thao tác thật. Không chỉ vá màn cũ nếu màn sẽ thay. [SectState][audit-state] |
+| G02 — trace source, chưa Web exploit | Funded ON gọi paid study; OFF vẫn có ordinary-skill instant fallback khi thỏa gate V63, trong khi flags/knowledge có thể còn. | Chốt production/migration policy và tính nhất quán ON/OFF trước khi expose toggle; kiểm debit, knowledge, retry/reload. Không đánh đồng rare route có durable gate riêng. [Skill admission][audit-skill-admission] |
+| G03 — trace source | Practice 10/24 đếm **distinct encounter ID**; nhiều kill trong một continuous encounter không tăng tương ứng. | Chứng minh nguồn encounter hợp lệ cho hành trình học và UI nói đúng. Finite routes có thể đáp ứng; chưa kết luận hardlock. [Mastery receipts][audit-mastery] |
+| P01 — trace source | Normal monster behavior dispatcher chỉ tra pilot species, chưa tiêu thụ tương ứng 8 behavior IDs của normal anchors mới. Generic combat vẫn chạy; local leader/Boss có đường riêng. | Nối behavior authored đúng scope, kiểm target/action/receipt và battle tự nhiên; không tự đặt AI/stats mới. [Catalogue][audit-monsters] / [Dispatcher][audit-mapbattle] |
+| U02 — trace source / runtime pending | UI baseline có nguy cơ refresh B1 chậm; gate nhà phụ hiển thị theo số nhà khác backend; XP text Linh Điền giữ số legacy; một số picker giới hạn danh sách. | Chuyển thành acceptance cases cho màn giữ/thay: trạng thái tự cập nhật, lý do khóa đúng, XP/giá/thời gian từ backend, chọn được đệ tử hợp lệ. Guide/onboarding đã có, cần nghiệm thu chứ không ghi “chưa có tutorial”. [Product contract][audit-product] |
+
+## 6. Hàng đợi hoàn thiện theo phần
+
+**Đây là thứ tự điều phối đề nghị từ audit và hướng AT07 Đại nhân đã cung cấp, không phải phê duyệt sẵn mọi implementation packet.** Mỗi lần chỉ có một gói sản xuất chính; đọc/chuẩn bị độc lập có thể làm trước, nhưng không mở writer chồng nhau hoặc đánh dấu một miền xong bằng kết quả của miền khác. Giữ backlog gameplay G01–G07/Cxx/Xxx đã có, không tạo một bộ thiết kế thay thế.
+
+| Thứ tự | Gói / trọng tâm | Điều kiện xong để chuyển tiếp |
+|---|---|---|
+| **1 — NEXT** | **AT07: bốn công trình trên nền R5** | Đủ hiện vật R5, manifest bốn mẫu, review hình ảnh, native proof đúng scope. Mục 4 là work packet hiện hành; không làm lại terrain từ đầu. |
+| 2 | MAP01: module được duyệt, xây/di chuyển công trình và nền trong game | Một lát cắt freeform thật; giữ IDs, level, vốn, worker, inventory khi đặt/di chuyển/save/reload; đối chiếu native và Web ở scope được phép. Không cần mass-produce trước lát cắt. |
+| 3 | UI/UX vòng đầu game | Chốt màn giữ/thay; New Game → Đại Điện → tuyển → phân việc → kho → sản xuất có command, timer, feedback và back navigation thật. Khép G01/U01/U02 cùng backend policy G02; lần lượt nghiệm thu màn dùng trong vòng này. |
+| 4 | Gameplay contracts và kinh tế | Khép E01/E02 trước rebalance; rồi E03–E05, paid learning/mastery và vòng 8 nghề. CI cần thiết đạt tại đúng SHA; không fake tài nguyên hoặc chỉnh formula chỉ để qua test. Có thể đưa E01 lên trước nếu nó chặn nghiệm thu gói 2/3, nhưng ghi rõ thay đổi focus. |
+| 5 | Vòng earned combat hoàn chỉnh | Tuyển thật → nghề → earned gear → practice/study → PvE thường/Boss finite → reward → tiếp tục. Khép normal AI, effect/build, failure/retry/receipt, không mở lại Boss ecology. |
+| 6 | Art/UX còn lại, VFX và crowd theo từng batch | Lấp thiếu sau các pilot được duyệt; giữ original AS-CHAR, source/art/native gates. Từng batch có runtime proof; không biến 200 monster designs hoặc toàn bộ design catalogue thành điều kiện tự động. |
+| 7 | Web toàn game, cân bằng dài hạn và đóng phiên bản | Một save chơi thật, cold reload, offline/shortage, 24h/7d/30d, mốc realm và quy mô; bằng chứng Web đúng SHA. Hoàn tất kiểm kê/integrity P0-A trước cleanup; phát hành/merge là quyết định riêng khi đủ gate. |
+
+## 7. Sổ kiểm chứng và tiêu chí hoàn thành sản phẩm
+
+| Bằng chứng | Kết luận được phép |
+|---|---|
+| [CI #200 tại bb575f3][audit-ci] | Parser PASS; SAFE-02 canonical Save/Warehouse PASS; funded field cashflow PASS; paid enhancement lifecycle PASS; earned gear catalogue/XP PASS. **Economy workload FAIL** tại forestry mentor. Các test sau assertion trong cùng suite chưa được chạy tới. Video skipped; không có Web artifact nghiệm thu. |
+| CI #196–#199 ghi trong execution | PASS cho các SHA trước đó theo log; không thay kết quả của `bb575f3` và không chứng minh full autonomy/Web. |
+| Probe audit snapshot bb575f3 | Tái hiện carry, Linh Mộc/Thanh Trúc và mentor như mục 5; source gốc không bị sửa. Diagnostic logs chưa được commit, cần evidence đúng SHA khi triển khai fix. |
+| R5 256/256, M03/M04 và 8/10 | **OWNER-REPORTED / static / uncommitted**, chưa xem hiện vật hoặc rerun; không suy thành visual approval, Godot hoặc Web PASS. |
+| Fixture nhiều vốn / scripted damage / synthetic benchmark | Chỉ chứng minh trường hợp fixture; không thay earned economy, natural full fight hoặc FPS thật. |
+| Lượt hợp nhất tiến độ này | Chỉ kiểm tính đầy đủ, đường dẫn, bảo toàn lịch sử và diff tài liệu. Không chạy lại game/CI để tạo cảm giác nghiệm thu mới. |
+
+**Một phần chỉ được ghi DONE khi có:** phạm vi khóa rõ; code/asset thực sự nằm ở đâu; SHA/hash; test phù hợp; bằng chứng trải nghiệm/native/Web nếu phần đó yêu cầu; owner approval đối với hình ảnh; nợ còn lại và bước kế tiếp. Không cộng các FOCUSED PASS thành “toàn game PASS”.
+
+**Đích hoàn thiện game:** người chơi mới dùng một build Web và một save để xây/tuyển/kiếm tài nguyên/sản xuất/học/trang bị/chiến đấu/nhận thưởng, xử lý thất bại hoặc thiếu hụt, save/thoát/cold reload và tiếp tục không mất/trùng quyền lợi; UI nói đúng state, art đạt gate, performance đạt mục tiêu đo được, không cần tài nguyên fixture. Cần bằng chứng cụ thể, chưa đạt ở checkpoint này.
+
+## 8. Quy tắc cập nhật để không mất tiến độ giữa các phiên
+
+1. Mỗi phiên đọc **phần này trước**, fetch live PR72 HEAD, rồi [NEXT_CHAT_HANDOFF.md](NEXT_CHAT_HANDOFF.md) và thiết kế đúng miền. Không bắt đầu từ một heading “latest” trong lịch sử.
+2. Ghi một dòng: `ID | trạng thái | nguồn/quyết định | branch+SHA hoặc file+hash | test/native/owner/Web | nợ | bước tiếp`. Nếu chưa commit, ghi nơi lưu thực tế hoặc **CHƯA XÁC NHẬN**; không xóa khỏi tiến độ chỉ vì GitHub chưa có file.
+3. Cập nhật **tại chỗ giữa hai marker TMB_CURRENT_STATUS**. Handoff chỉ tóm tắt gói tiếp theo và trỏ về đây; PR/Issue là cửa vào, không giữ bảng trạng thái cạnh tranh.
+4. Gameplay hiện theo **một delivery stream** trong [unified execution](docs/operations/luna/ONE_GAME_UNIFIED_GAMEPLAY_EXECUTION.md); tên A/B cũ giữ ý nghĩa module/history, không tự tạo hai hàng đợi phê duyệt. UI/art vẫn có gate riêng; shared path một writer, đọc HEAD và update không force.
+5. Đóng một gói với evidence và nợ thật rồi mới chọn gói tiếp. Nếu cần đổi thứ tự vì blocker, ghi lý do và trạng thái gói đang dở; không âm thầm đổi AT07 thành sửa B1 hay quay lại AT01.
+6. Giữ các giới hạn hiện hành: một game/save/clock/Warehouse/job owner; Web only; EXP LOCK, +25; original AS-CHAR; VFX HOLD; không sửa Core, tạo luật tiền/XP giả, rig, merge/main hoặc Codex Cloud từ nhiệm vụ hợp nhất này.
+
+### Nguồn đối chiếu cố định của lần hợp nhất
+
+Các link source dưới đây pin `bb575f3`; hồ sơ thiết kế/authority đang sống cần đọc lại ở live HEAD trước khi triển khai. Những checkpoint được chỉ rõ là “ghi trong lịch sử” giữ nguyên mức bằng chứng vốn có.
+
+[audit-architecture]: https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/bb575f3f98d30d1b66bf6666fba6372e43b96dcb/docs/GAME_SYSTEM_ARCHITECTURE.md
+[audit-execution]: https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/bb575f3f98d30d1b66bf6666fba6372e43b96dcb/docs/operations/luna/ONE_GAME_UNIFIED_GAMEPLAY_EXECUTION.md
+[audit-product]: https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/bb575f3f98d30d1b66bf6666fba6372e43b96dcb/docs/operations/luna/PRODUCT_CONTRACT.md
+[audit-ci]: https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/47377202555/job/145195352804
+[audit-recruit]: https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/bb575f3f98d30d1b66bf6666fba6372e43b96dcb/godot/src/simulation/recruitment/recruitment_system.gd#L152-L210
+[audit-disciple]: https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/bb575f3f98d30d1b66bf6666fba6372e43b96dcb/docs/DISCIPLE_MASTER_SCHEMA.md
+[audit-realm]: https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/bb575f3f98d30d1b66bf6666fba6372e43b96dcb/godot/src/simulation/cultivation/disciple_realm_progress_v2.gd#L228-L332
+[audit-body]: https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/bb575f3f98d30d1b66bf6666fba6372e43b96dcb/godot/src/simulation/cultivation/disciple_body_gate_transaction_v2.gd
+[audit-study]: https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/bb575f3f98d30d1b66bf6666fba6372e43b96dcb/godot/data/combat/r24_direct_skill_study.json
+[audit-techniques]: https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/bb575f3f98d30d1b66bf6666fba6372e43b96dcb/godot/data/combat/r24_earned_techniques.json
+[audit-enhancement]: https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/bb575f3f98d30d1b66bf6666fba6372e43b96dcb/godot/src/simulation/equipment/r24_enhancement_v2.gd
+[audit-economy]: https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/bb575f3f98d30d1b66bf6666fba6372e43b96dcb/godot/src/simulation/economy/economy_system.gd
+[audit-economy-lock]: https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/bb575f3f98d30d1b66bf6666fba6372e43b96dcb/docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json
+[audit-building]: https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/bb575f3f98d30d1b66bf6666fba6372e43b96dcb/godot/src/simulation/building/building_system.gd
+[audit-workforce]: https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/bb575f3f98d30d1b66bf6666fba6372e43b96dcb/godot/src/simulation/workforce/workforce_system.gd
+[audit-monsters]: https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/bb575f3f98d30d1b66bf6666fba6372e43b96dcb/godot/src/simulation/combat/monster_catalogue_v2.gd#L53-L72
+[audit-mapbattle]: https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/bb575f3f98d30d1b66bf6666fba6372e43b96dcb/godot/src/simulation/combat/map_battle_v2.gd#L1237-L1241
+[audit-save]: https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/bb575f3f98d30d1b66bf6666fba6372e43b96dcb/godot/src/simulation/save/save_service.gd
+[audit-web]: https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/bb575f3f98d30d1b66bf6666fba6372e43b96dcb/.github/workflows/wiki-player-pages.yml
+[audit-workload]: https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/bb575f3f98d30d1b66bf6666fba6372e43b96dcb/godot/tests/simulation/r24_economy_workload_test.gd#L516-L579
+[audit-hunting]: https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/bb575f3f98d30d1b66bf6666fba6372e43b96dcb/godot/src/simulation/combat/hunting_map_v2.gd#L233-L254
+[audit-state]: https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/bb575f3f98d30d1b66bf6666fba6372e43b96dcb/godot/src/simulation/state/sect_state.gd#L49
+[audit-skill-admission]: https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/bb575f3f98d30d1b66bf6666fba6372e43b96dcb/godot/src/simulation/combat/v63_human_skill_combat_system.gd#L329-L348
+[audit-mastery]: https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/bb575f3f98d30d1b66bf6666fba6372e43b96dcb/godot/src/simulation/combat/v63_pve_mastery_receipts.gd#L104-L121
+
+<!-- TMB_CURRENT_STATUS_END -->
+
+---
+
+## Lịch sử checkpoint — giữ nguyên để truy vết
+
+Các heading “ACTIVE”, “LATEST”, “NEXT” và chỉ thị theo ngày bên dưới là bản ghi lịch sử. Khi mâu thuẫn về tiến độ hoặc việc làm tiếp, dùng **bảng hợp nhất ở đầu file**, chỉ thị hiện hành và evidence đúng SHA. Các quyết định thiết kế đã khóa vẫn theo nguồn authority tương ứng; không coi nhãn lịch sử là phê duyệt mới.
+
+
 
 ## SK01 — Lore + archive integration (2026-12-02)
 - 420 distinct short origin/verse pairs; 2,196 tier/lineage descriptions generated from actual parent graph; 144 rare variants share family lore. Four linked world events. Narrative is a draft, not verified loot or 2,196 independently authored stories.

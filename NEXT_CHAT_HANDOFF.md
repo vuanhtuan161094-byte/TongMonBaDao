@@ -1,3 +1,34 @@
+<!-- TMB_CURRENT_HANDOFF_BEGIN -->
+# NEXT CHAT — một gói tiếp theo từ bảng tiến độ hợp nhất
+
+**Cập nhật 05/12/2026 (GMT+7).** Đọc [CURRENT_CHECKPOINT — trạng thái hiện hành](CURRENT_CHECKPOINT.md#tmb-current-status) trước; đây là nguồn duy nhất của bảng tiến độ, nợ và hàng đợi toàn game. Fetch live HEAD của `integration/pve-p0-playable-ui-20261103` / Draft PR #72. Baseline đã audit: `bb575f3f98d30d1b66bf6666fba6372e43b96dcb`; commit hợp nhất chỉ thay tài liệu.
+
+## Gói tiếp theo: AT07 — Native Architecture Calibration
+
+**NEXT / chưa thực hiện.** Tiếp từ **AT03-R5 Natural Modular Terrain** Đại nhân cung cấp, thử bốn công trình **Đại Điện, Đệ Tử Xá, Linh Điền, Luyện Khí Điện**. Không bắt đầu lại AT01/T01 hoặc coi sửa B1 cũ là trọng tâm mặc định.
+
+1. Truy xuất hiện vật R5, source/module/manifest M03/M04 và QA; hiện chưa có vị trí được xác nhận trong lần hợp nhất. R5 256/256 và pixel seam PASS là báo cáo của Đại nhân, chưa xem/rerun, chưa commit, chưa Godot/Web acceptance.
+2. Kiểm kê asset thực tế của bốn công trình, đọc [MAP01 master lock](docs/P3_ASSET_MAP_ENVIRONMENT.md#map01--master-design-lock-2026-12-04), chuẩn hóa projection/scale/pivot/footprint/door/shadow, làm composition và review ở 1×/zoom đại diện.
+3. Sau visual gate và đúng phạm vi native được phép, ghi bằng chứng Godot thật. Không dùng montage thay native, hoặc native thay Web. Ghi các gate chưa đạt; chưa mở mass production hay toàn bộ UI/art.
+
+**Work packet chi tiết và tiêu chí khép:** mục 4 của CURRENT_CHECKPOINT. **Hàng đợi sau đó:** mục 6. Các lỗi CI/gameplay là hàng đợi có bằng chứng trong mục 5; baseline CI #200 vẫn FAIL tại forestry mentor, chưa sửa code. Không lặp lại toàn audit hoặc thay wage/EXP để làm test xanh.
+
+## Tiếp quản đúng nguồn
+
+- Latest gameplay delivery theo [unified execution](docs/operations/luna/ONE_GAME_UNIFIED_GAMEPLAY_EXECUTION.md); A/B cũ là module/history, không hai queue. Boss finite territory đã chốt, không mở lại ecology. UI/art giữ gate riêng.
+- Source/asset ngoài GitHub phải ghi vị trí thực tế hoặc CHƯA XÁC NHẬN; không suy ra đã mất, đã upload hoặc đã tích hợp.
+- Kết thúc một gói: cập nhật tại chỗ phần CURRENT_CHECKPOINT giữa marker, ghi SHA/hash, evidence, review, nợ và một gói kế tiếp; cập nhật header handoff này. Không tạo thêm bản báo cáo tiến độ cạnh tranh.
+- Web only, một save/clock/Warehouse/job owner, EXP LOCK, +25, original AS-CHAR, VFX HOLD; không tự mở Core, main/merge, rig, Codex Cloud hoặc scope gameplay mới.
+
+<!-- TMB_CURRENT_HANDOFF_END -->
+
+---
+
+## Handoff lịch sử — không dùng làm thứ tự hiện hành
+
+Các ghi chép cũ dưới đây được giữ nguyên. Đọc bảng hợp nhất và header hiện hành trước, chỉ mở lịch sử đúng miền khi cần truy vết.
+
+
 ## ACTIVE GAMEPLAY HANDOFF — owner split 2026-12-04
 - Authority: [ONE GAME gameplay ownership](docs/operations/luna/ONE_GAME_GAMEPLAY_OWNERSHIP.md). A owns EQ01–08, character/combat/build/loot/integration; B owns economic coefficients, work, facilities and supply. Check latest HEAD and update the shared issue table; no overlapping rewrites.
 - Six-grade implementation 919060e9 CI 47259378059 PASS. Loot 131b087f; paid growth 02056826; later CI pending/cancelled by newer pushes. Preserve work and resolve actual failures. No Web acceptance. Next A: paid lifecycle, affix/recycling/ownership and real loot->equip->combat acceptance; B: X01–X06 as assigned. VFX HOLD, EXP LOCK, no Core, no merge/main or Cloud.
