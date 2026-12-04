@@ -1,0 +1,95 @@
+extends SceneTree
+
+const SOURCE := "design.gear.r01.weapon"
+const DEST := "design.gear.r02.weapon"
+
+func _init() -> void:
+    call_deferred("_run")
+
+func _check(ok: bool, detail: String) -> bool:
+    if not ok:
+        push_error("R24 ENHANCEMENT LIFECYCLE: "+detail)
+        quit(1)
+    return ok
+
+# Isolated QA fixtures only: no player resource grant or bypass.
+func _item(id: String, template_id: String, grade: int, level: int) -> Dictionary:
+    var row := R24EarnedGear.definition(template_id)
+    return {"id":id,"recipe_id":template_id,"name":row["name"],"slot":row["slot"],
+        "quality":"r24_grade_%d"%grade,"path":"","element":"","stats":R24EarnedGear.flat_stats(row,grade,level),
+        "price":int(row["value"]),"location":"storage","owner_id":"","r24_earned":true,
+        "r24_grade":grade,"r24_enhancement":level,"r24_craft_job":"qa-fixture:"+id,"weapon_family":row["weapon_family"],
+        "r24_affixes":[]}
+
+func _finish(state: SimulationState, site: BuildingState, order: Dictionary) -> void:
+    state.tick = int(order["finish_tick"])
+    R24EarnedGear.process_site(state,site)
+
+func _run() -> void:
+    var state := P37Factory.create_state(3034124)
+    var eco := EconomySystem.new()
+    var buildings := BuildingSystem.new()
+    var warehouse := WarehouseSystem.new()
+    state.sect.equipment_enabled = true
+    if not _check(bool(eco.enable_v1(state).get("ok",false)) and bool(eco.configure_v1(state,"r24_funded_jobs",true).get("ok",false)) and R24EarnedGear.enabled(state),"funded forge not enabled"): return
+    state.sect.disciple_v2_birth_enabled = true
+    state.sect.v2_training_enabled = true
+    state.sect.v2_training_rules = DiscipleTrainingContentV2.canonical_rules()
+    state.sect.disciple_capacity = state.disciples.size()+1
+    var candidate := DiscipleGeneratorOpenPoints.new().generate_candidate(state,DiscipleGeneratorV2.SOURCE_ORDINARY,303811)
+    if not _check(candidate != null and not candidate.v2_birth_profile.is_empty(),"candidate unavailable"): return
+    state.recruitment_candidates[candidate.id] = candidate
+    if not _check(bool(RecruitmentSystem.new().accept_candidate(state,candidate.id).get("ok",false)),"candidate admission"): return
+    var worker: DiscipleState = state.disciples[candidate.id]
+    var worker_id := worker.id
+    var site := buildings.create_building(BuildingSystem.TYPE_R24_FORGE)
+    site.level = maxi(1,int(R24EarnedGear.definition(SOURCE)["level"]))
+    site.production_state = {"jobs":[],"blueprints":{},"learned":{},"sequence":0}
+    state.buildings[str(site.id)] = site
+    worker.work_group_id = &"forge_hall"
+    worker.worksite_building_id = site.id
+    state.sect.spirit_stones = 10000
+    if not _check(warehouse.add(state,&"thanh_thiet",100) and warehouse.add(state,&"linh_moc",100),"fixture warehouse setup"): return
+    var crystal := &"r24.enhance.crystal.1"
+    var ward := &"r24.enhance.ward.1"
+    var before_crystals := warehouse.quantity(state,crystal)
+    var before_cash := state.sect.spirit_stones
+    var prod := R24EarnedGear.start_order(state,worker_id,SOURCE,"enhance_crystal")
+    if not _check(bool(prod.get("ok",false)) and warehouse.quantity(state,crystal) == before_crystals and state.sect.spirit_stones < before_cash,"timed crystal admission: "+str(prod)): return
+    _finish(state,site,prod)
+    if not _check(warehouse.quantity(state,crystal) == before_crystals+4 and site.production_state["jobs"].is_empty(),"crystal production output"): return
+    R24EarnedGear.process_site(state,site)
+    if not _check(warehouse.quantity(state,crystal) == before_crystals+4,"duplicate crystal output"): return
+    var before_ward := warehouse.quantity(state,ward)
+    var ward_order := R24EarnedGear.start_order(state,worker_id,SOURCE,"enhance_ward")
+    if not _check(bool(ward_order.get("ok",false)) and warehouse.quantity(state,crystal) == before_crystals+1,"paid ward admission: "+str(ward_order)): return
+    _finish(state,site,ward_order)
+    if not _check(warehouse.quantity(state,ward) == before_ward+1,"ward production output"): return
+    state.sect.equipment_items["qa-a"] = _item("qa-a",SOURCE,1,0)
+    state.sect.equipment_items["qa-b"] = _item("qa-b",DEST,12,0)
+    var attempt := R24EarnedGear.start_order(state,worker_id,SOURCE,"enhance","qa-a")
+    if not _check(bool(attempt.get("ok",false)) and warehouse.quantity(state,crystal) == before_crystals and R24EarnedGear.item_reserved(state,"qa-a"),"paid attempt admission: "+str(attempt)): return
+    var site_id := str(site.id)
+    var wire = JSON.parse_string(JSON.stringify(state.to_dict()))
+    if not _check(wire is Dictionary,"encode pending order"): return
+    state = SimulationState.from_dict(wire)
+    site = state.buildings[site_id]
+    _finish(state,site,attempt)
+    var item: Dictionary = state.sect.equipment_items["qa-a"]
+    if not _check(int(item["r24_enhancement"]) == 1 and int(R24EarnedGear.enhancement_progress(item)["xp"]) == 100 and R24EarnedGear.valid_item(item),"pending paid attempt reload and settlement"): return
+    R24EarnedGear.process_site(state,site)
+    if not _check(int(R24EarnedGear.enhancement_progress(state.sect.equipment_items["qa-a"])["xp"]) == 100,"duplicate enhancement settlement"): return
+    var transfer := R24EarnedGear.transfer_enhancement(state,"qa-a","qa-b")
+    if not _check(bool(transfer.get("ok",false)) and int(transfer["target"]) == 0 and int(R24EarnedGear.enhancement_progress(state.sect.equipment_items["qa-b"])["xp"]) == 100 and int(R24EarnedGear.enhancement_progress(state.sect.equipment_items["qa-a"])["xp"]) == 0,"partial XP transfer: "+str(transfer)): return
+    if not _check(not bool(R24EarnedGear.transfer_enhancement(state,"qa-a","qa-b").get("ok",false)),"duplicate transfer rejected"): return
+    var cap_item := _item("qa-cap",SOURCE,1,25)
+    R24EarnedGear.EnhancementV2.write_progress(cap_item,7500,7500,{"r24.enhance.crystal.1":75})
+    state.sect.equipment_items["qa-cap"] = cap_item
+    state.sect.equipment_items["qa-next"] = _item("qa-next",DEST,12,0)
+    var converted := R24EarnedGear.transfer_enhancement(state,"qa-cap","qa-next")
+    if not _check(bool(converted.get("ok",false)) and int(converted["target"]) == 18 and int(converted["xp"]) == 7500,"high-grade transfer conversion: "+str(converted)): return
+    var stock_before := warehouse.quantity(state,crystal)
+    var recovered := R24EarnedGear.recover_enhancement(state,"qa-next")
+    if not _check(bool(recovered.get("ok",false)) and warehouse.quantity(state,crystal) == stock_before+22 and int(R24EarnedGear.enhancement_progress(state.sect.equipment_items["qa-next"])["xp"]) == 0 and not bool(R24EarnedGear.recover_enhancement(state,"qa-next").get("ok",false)),"one-time physical recovery: "+str(recovered)): return
+    print("R24 ENHANCEMENT PAID LIFECYCLE PASS")
+    quit(0)

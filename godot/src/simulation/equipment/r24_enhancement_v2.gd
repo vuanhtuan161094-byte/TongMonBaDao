@@ -58,10 +58,9 @@ static func xp_threshold(realm: int, grade: int, level: int) -> int:
         return -1
     var weight := crystal_xp(material_tier(realm))
     var factor := 100+10*(realm-tier_start(realm))+5*(grade-1)
-    var total := 0
-    for step in range(1,level+1):
-        total += int(ceili(float(step)/5.0)*weight*factor/100)
-    return total
+    var groups := floori(float(level)/5.0)
+    var units := int(5*groups*(groups+1)/2.0)+(level%5)*(groups+1)
+    return int(units*weight*factor/100.0)
 
 static func level_for_xp(realm: int, grade: int, xp: int) -> int:
     if xp < 0 or xp_threshold(realm,grade,0) < 0:

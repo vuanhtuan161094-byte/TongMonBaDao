@@ -522,13 +522,13 @@ func _run() -> void:
         quit(1)
         return
     var proc := R24EarnedGear.EnhancementV2.proc_source("test","weapon",20)
-    var actor := {"side":"disciple","r24_context_effects":[proc]}
-    if R24EarnedGear.EnhancementV2.ready_proc(actor,"keen",0.0).is_empty() or not R24EarnedGear.EnhancementV2.proc_source("test","weapon",19).is_empty():
+    var enhancement_actor := {"side":"disciple","r24_context_effects":[proc]}
+    if R24EarnedGear.EnhancementV2.ready_proc(enhancement_actor,"keen",0.0).is_empty() or not R24EarnedGear.EnhancementV2.proc_source("test","weapon",19).is_empty():
         push_error("R24 enhancement proc activation")
         quit(1)
         return
-    R24EarnedGear.EnhancementV2.commit_proc(actor,proc,0.0)
-    if not R24EarnedGear.EnhancementV2.ready_proc(actor,"keen",11.99).is_empty() or R24EarnedGear.EnhancementV2.ready_proc(actor,"keen",12.0).is_empty():
+    R24EarnedGear.EnhancementV2.commit_proc(enhancement_actor,proc,0.0)
+    if not R24EarnedGear.EnhancementV2.ready_proc(enhancement_actor,"keen",11.99).is_empty() or R24EarnedGear.EnhancementV2.ready_proc(enhancement_actor,"keen",12.0).is_empty():
         push_error("R24 enhancement proc cooldown")
         quit(1)
         return
