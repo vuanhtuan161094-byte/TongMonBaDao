@@ -157,7 +157,7 @@ func crafting_requirements(state: SimulationState, recipe_id: StringName) -> Dic
     return BuildingSystem.new().sx_v55_common_requirements(state,materials)
 
 func can_craft(state: SimulationState, recipe_id: StringName) -> bool:
-    if not state.sect.equipment_enabled:
+    if not state.sect.equipment_enabled or R24EarnedGear.enabled(state):
         return false
     var data: Dictionary = recipe(recipe_id)
     if data.is_empty():
@@ -251,7 +251,9 @@ func equipment_score(state: SimulationState, disciple: DiscipleState, item: Dict
     return score
 
 func try_auto_upgrade(state: SimulationState, disciple: DiscipleState) -> bool:
-    if not state.sect.equipment_enabled or disciple.region_id != &"sect":
+    # B owns R24 price/wallet policy; until shared trade authority is wired,
+    # never let the old three-slot automatic purchase bypass it.
+    if R24EarnedGear.enabled(state) or not state.sect.equipment_enabled or disciple.region_id != &"sect":
         return false
     var item_ids: Array = state.sect.equipment_items.keys()
     item_ids.sort()
@@ -342,7 +344,7 @@ func unequip_to_storage(state: SimulationState, disciple_id: StringName, slot: S
     if item_id == "" or not state.sect.equipment_items.has(item_id):
         return false
     var item: Dictionary = state.sect.equipment_items[item_id]
-    if bool(item.get("r24_earned",false)) and (disciple.region_id != &"sect" or not disciple.active_pve_encounter_id.is_empty() or str(item.get("owner_id","")) != str(disciple.id) or str(item.get("location","")) != str(LOCATION_EQUIPPED)):
+    if (R24EarnedGear.enabled(state) or bool(item.get("r24_earned",false))) and (disciple.region_id != &"sect" or not disciple.active_pve_encounter_id.is_empty() or str(item.get("owner_id","")) != str(disciple.id) or str(item.get("location","")) != str(LOCATION_EQUIPPED) or R24EarnedGear.item_reserved(state,item_id)):
         return false
     item["location"] = str(LOCATION_STORAGE)
     item["owner_id"] = ""
@@ -522,14 +524,18 @@ func _equip_item(state: SimulationState, disciple: DiscipleState, item_id: Strin
         return false
     var item: Dictionary = state.sect.equipment_items[key]
     var slot := StringName(item.get("slot", ""))
+    if R24EarnedGear.enabled(state) and (disciple.region_id != &"sect" or not disciple.active_pve_encounter_id.is_empty()):
+        return false
     if bool(item.get("r24_earned",false)):
         if disciple.region_id != &"sect" or not disciple.active_pve_encounter_id.is_empty() or str(item.get("location","")) != str(LOCATION_STORAGE) or not str(item.get("owner_id","")).is_empty() or R24EarnedGear.item_reserved(state,key) or not R24EarnedGear.can_equip(disciple,item):
             return false
-    elif not VALID_SLOTS.has(slot):
+    elif not VALID_SLOTS.has(slot) or R24EarnedGear.enabled(state):
         return false
     var old_id := str(disciple.equipped_items.get(str(slot), ""))
     if old_id != "" and old_id != key and state.sect.equipment_items.has(old_id):
         var old_item: Dictionary = state.sect.equipment_items[old_id]
+        if str(old_item.get("owner_id","")) != str(disciple.id) or str(old_item.get("location","")) != str(LOCATION_EQUIPPED) or R24EarnedGear.item_reserved(state,old_id):
+            return false
         old_item["location"] = str(LOCATION_STORAGE)
         old_item["owner_id"] = ""
         state.sect.equipment_items[old_id] = old_item

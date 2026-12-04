@@ -122,5 +122,18 @@ func _run() -> void:
     if not _check(R24EarnedGear.item_reserved(state,fodder_id),"promotion fodder reservation"): return
     _finish(state,site,promotion)
     if not _check(int(state.sect.equipment_items["qa-promote"]["r24_grade"]) == 2 and not state.sect.equipment_items.has(fodder_id) and R24EarnedGear.valid_item(state.sect.equipment_items["qa-promote"]),"paid promotion settlement"): return
+    var promoted: Dictionary = state.sect.equipment_items["qa-promote"]
+    var lines: Array = promoted["r24_affixes"]
+    if not _check(not lines.is_empty(),"promotion opened legal affix capacity"): return
+    var chosen := str(lines[0]["id"])
+    var prior_u := float(lines[0]["percentile"])
+    var def: Dictionary = R24EarnedGear.affix_catalogue()["lines"][chosen]
+    if prior_u < 1.0-0.000001 and not is_equal_approx(float(def["min_magnitude"]),float(def["max_magnitude"])):
+        var refinement := R24EarnedGear.start_order(state,worker_id,SOURCE,"refine","qa-promote",chosen)
+        if not _check(bool(refinement.get("ok",false)),"paid refinement admission: "+str(refinement)): return
+        if not _check(not R24EarnedGear.set_affix_lock(state,"qa-promote",chosen,true),"reserved affix lock rejected"): return
+        _finish(state,site,refinement)
+        var updated: Dictionary = state.sect.equipment_items["qa-promote"]
+        if not _check(str(updated["r24_affixes"][0]["id"]) == chosen and is_equal_approx(float(updated["r24_affixes"][0]["percentile"]),minf(1.0,prior_u+0.05)) and R24EarnedGear.valid_item(updated),"paid refinement preserves identity and range"): return
     print("R24 ENHANCEMENT PAID LIFECYCLE PASS")
     quit(0)

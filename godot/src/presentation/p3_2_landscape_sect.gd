@@ -6963,6 +6963,62 @@ func _build_r24_forge_controls() -> void:
             _r24_growth_action("ascend",worker_picker,item_picker))
         recover.pressed.connect(func() -> void:
             _r24_enhancement_exchange("recover",str(item_picker.get_item_metadata(item_picker.selected)),""))
+        var affix_picker := OptionButton.new()
+        building_management_container.add_child(affix_picker)
+        var affix_status := Label.new()
+        affix_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        building_management_container.add_child(affix_status)
+        var refine_button := Button.new()
+        refine_button.text = "Tinh luyện dòng đã chọn"
+        building_management_container.add_child(refine_button)
+        var reroll_button := Button.new()
+        reroll_button.text = "Tẩy luyện dòng đã chọn"
+        building_management_container.add_child(reroll_button)
+        var lock_button := Button.new()
+        lock_button.text = "Khóa / mở khóa dòng"
+        building_management_container.add_child(lock_button)
+        var refresh_affix_quote := func(_index: int) -> void:
+            var id := str(item_picker.get_item_metadata(item_picker.selected))
+            var line_id := str(affix_picker.get_item_metadata(affix_picker.selected)) if affix_picker.selected >= 0 else ""
+            var worker_id := StringName(str(worker_picker.get_item_metadata(worker_picker.selected))) if worker_picker.selected >= 0 else &""
+            var summaries: Array[String] = []
+            for kind in ["refine","reroll"]:
+                var q := R24EarnedGear.affix_quote(state,worker_id,id,kind,line_id)
+                var button: Button = refine_button if kind == "refine" else reroll_button
+                var ok := bool(q.get("ok",false))
+                button.disabled = not ok or not _runtime_ui_write_ready() or EconomySystem.new().r24_available_cash(state) < int(q.get("fee_lt",0)) or not WarehouseSystem.new().can_consume_requirements(state,q.get("inputs",{}))
+                var detail := "Tinh luyện" if kind == "refine" else "Tẩy luyện"
+                if ok:
+                    detail += " · %d LT + công %.2f LT · %d giây"%[int(q["fee_lt"]),float(q["wage_cents"])/100.0,int(q["seconds"])]
+                    for material in q["inputs"]:
+                        detail += " · %s ×%d"%[ResourceRegistry.new().display_name(StringName(material)),int(q["inputs"][material])]
+                else:
+                    detail += " · "+str(q.get("reason",""))
+                summaries.append(detail)
+            lock_button.disabled = line_id.is_empty() or R24EarnedGear.item_reserved(state,id) or not _runtime_ui_write_ready()
+            affix_status.text = "\n".join(summaries)
+        var refresh_affix_picker := func(_index: int) -> void:
+            affix_picker.clear()
+            var id := str(item_picker.get_item_metadata(item_picker.selected))
+            var item: Dictionary = state.sect.equipment_items.get(id,{})
+            var definitions: Dictionary = R24EarnedGear.affix_catalogue().get("lines",{})
+            for line in item.get("r24_affixes",[]):
+                var def: Dictionary = definitions.get(str(line["id"]),{})
+                affix_picker.add_item("%s · %.4f%s"%[str(def.get("channel",line["id"])),float(line["value"])," · khóa" if bool(line.get("locked",false)) else ""])
+                affix_picker.set_item_metadata(affix_picker.item_count-1,str(line["id"]))
+            if affix_picker.item_count > 0:
+                affix_picker.select(0)
+            refresh_affix_quote.call(0)
+        item_picker.item_selected.connect(refresh_affix_picker)
+        worker_picker.item_selected.connect(refresh_affix_quote)
+        affix_picker.item_selected.connect(refresh_affix_quote)
+        refresh_affix_picker.call(0)
+        refine_button.pressed.connect(func() -> void:
+            _r24_growth_action("refine",worker_picker,item_picker,str(affix_picker.get_item_metadata(affix_picker.selected))))
+        reroll_button.pressed.connect(func() -> void:
+            _r24_growth_action("reroll",worker_picker,item_picker,str(affix_picker.get_item_metadata(affix_picker.selected))))
+        lock_button.pressed.connect(func() -> void:
+            _r24_affix_lock_action(str(item_picker.get_item_metadata(item_picker.selected)),str(affix_picker.get_item_metadata(affix_picker.selected))))
         var imprint_picker := OptionButton.new()
         var variants := R24EarnedGear.chanvan_catalogue()
         for variant_id in variants:
@@ -7107,6 +7163,20 @@ func _r24_artifact_action(kind: String, worker_picker: OptionButton, picker: Opt
     building_management_feedback = "Đã nhận công việc · hoàn thành dự kiến phút %d."%int(result.get("finish_tick",0)) if bool(result.get("ok",false)) else "Không thể thực hiện: "+str(result.get("reason",""))
     if bool(result.get("ok",false)):
         building_management_feedback += await _persist_ui_action_feedback()
+    _refresh_building_operation_content()
+
+func _r24_affix_lock_action(item_id: String, line_id: String) -> void:
+    if not _runtime_ui_write_ready():
+        return
+    var item: Dictionary = state.sect.equipment_items.get(item_id,{})
+    for line in item.get("r24_affixes",[]):
+        if str(line["id"]) != line_id:
+            continue
+        var ok := R24EarnedGear.set_affix_lock(state,item_id,line_id,not bool(line.get("locked",false)))
+        building_management_feedback = "Đã cập nhật khóa thuộc tính." if ok else "Không thể khóa dòng thuộc tính."
+        if ok:
+            building_management_feedback += await _persist_ui_action_feedback()
+        break
     _refresh_building_operation_content()
 
 func _r24_growth_action(kind: String, worker_picker: OptionButton, item_picker: OptionButton, option: String = "") -> void:

@@ -1315,6 +1315,12 @@ static func valid_affixes(item: Dictionary, row: Dictionary, grade: int) -> bool
         var high := float(line["max_magnitude"])*factor
         if not is_finite(value) or value < minf(low,high)-0.000001 or value > maxf(low,high)+0.000001:
             return false
+        if six and entry.has("percentile"):
+            var percentile := float(entry["percentile"])
+            if not is_finite(percentile) or percentile < 0.0 or percentile > 1.0 or absf(value-lerpf(low,high,percentile)) > 0.000001:
+                return false
+        if entry.has("locked") and not entry["locked"] is bool:
+            return false
         if str(line["pool"]) == "rare":
             rare_count += 1
             if rare_count > int(profile.get("rare",0)):
@@ -2232,6 +2238,157 @@ static func _complete_growth(state: SimulationState, job: Dictionary) -> bool:
         state.sect.equipment_event_count += 1
     return true
 
+# EQ03 uses the existing paid job/warehouse/wage authority.
+# Monetary/material/time fractions are the already approved EQ03 baseline;
+# economic owner B may revise them without altering the item transition.
+static func _affix_candidates(item: Dictionary, line_id: String, rare: bool) -> Array:
+    var row := definition(str(item["recipe_id"]))
+    var grade := int(item["r24_grade"])
+    var defs: Dictionary = affix_catalogue().get("lines",{})
+    var used: Dictionary = {}
+    var a_count := 0
+    for line in item.get("r24_affixes",[]):
+        if str(line["id"]) == line_id:
+            continue
+        used[str(line["id"])] = true
+        if str(defs[str(line["id"])]["pool"]) == "A":
+            a_count += 1
+    var options: Array = []
+    for raw_id in defs:
+        var id := str(raw_id)
+        var def: Dictionary = defs[id]
+        if id == line_id or used.has(id) or str(def["slot"]) != str(row["slot"]) or six_grade(int(def["minimum_grade"])) > grade or not _affix_supported(def) or int(def["weight"]) <= 0 or (str(def["pool"]) == "rare") != rare or (str(def["pool"]) == "A" and a_count >= 2):
+            continue
+        options.append(id)
+    options.sort()
+    return options
+
+static func _affix_index(item: Dictionary, line_id: String) -> int:
+    var lines: Array = item.get("r24_affixes",[])
+    for i in range(lines.size()):
+        if str(lines[i]["id"]) == line_id:
+            return i
+    return -1
+
+static func set_affix_lock(state: SimulationState, item_id: String, line_id: String, locked: bool) -> bool:
+    var item: Dictionary = state.sect.equipment_items.get(item_id,{})
+    if not enabled(state) or not _enhancement_storage_eligible(state,item,item_id) or not current_quality(item):
+        return false
+    var index := _affix_index(item,line_id)
+    if index < 0:
+        return false
+    var lines: Array = item["r24_affixes"]
+    if locked:
+        var unlocked := 0
+        for line in lines:
+            if not bool(line.get("locked",false)):
+                unlocked += 1
+        if unlocked <= 1 and not bool(lines[index].get("locked",false)):
+            return false
+    lines[index]["locked"] = locked
+    state.sect.equipment_event_count += 1
+    return true
+
+static func _affix_plan(state: SimulationState, site: BuildingState, worker: DiscipleState, item_id: String, kind: String, option: String, level: int, band: int) -> Dictionary:
+    var item: Dictionary = state.sect.equipment_items.get(item_id,{})
+    if not _enhancement_storage_eligible(state,item,item_id) or not current_quality(item):
+        return {"ok":false,"reason":"affix_requires_current_unreserved_storage_item"}
+    var recipe := str(item["recipe_id"])
+    var row := definition(recipe)
+    var grade := int(item["r24_grade"])
+    var data := site.production_state
+    if not data.get("blueprints",{}).has(recipe) or not data.get("learned",{}).get(str(worker.id),{}).has(recipe):
+        return {"ok":false,"reason":"affix_recipe_not_learned"}
+    var index := _affix_index(item,option)
+    if index < 0:
+        return {"ok":false,"reason":"affix_line_missing"}
+    var line: Dictionary = item["r24_affixes"][index]
+    if bool(line.get("locked",false)):
+        return {"ok":false,"reason":"affix_line_locked"}
+    var defs: Dictionary = affix_catalogue().get("lines",{})
+    var def: Dictionary = defs[option]
+    var rare := str(def["pool"]) == "rare"
+    var profile := _affix_grade(grade,true)
+    var low := float(def["min_magnitude"])
+    var high := float(def["max_magnitude"])
+    var u := float(line.get("percentile",0.0 if is_equal_approx(low,high) else clampf((float(line["value"])/(float(profile["affix_value_factor"])*float(def["sign"]))-low)/(high-low),0.0,1.0)))
+    if kind == "refine" and (u >= 1.0-0.000001 or is_equal_approx(low,high)):
+        return {"ok":false,"reason":"affix_already_perfect"}
+    var candidates := _affix_candidates(item,option,rare) if kind == "reroll" else []
+    if kind == "reroll" and candidates.is_empty():
+        return {"ok":false,"reason":"no_distinct_legal_affix"}
+    var inputs: Dictionary = {}
+    var cost_factor := 2.0 if rare else 1.0
+    for material in row["bom"]:
+        inputs[material] = ceili(float(row["bom"][material])*0.25*cost_factor)
+    if rare:
+        if not _rare_growth_allowed(data,site,worker,recipe,level):
+            return {"ok":false,"reason":"rare_affix_entitlement_required"}
+        var material := str(rare_routes().get(str(int(row["realm"])),{}).get("material",""))
+        if material.is_empty():
+            return {"ok":false,"reason":"rare_affix_source_missing"}
+        inputs[material] = int(inputs.get(material,0))+1
+    var locked_count := 0
+    for other in item["r24_affixes"]:
+        if bool(other.get("locked",false)):
+            locked_count += 1
+    var fee := ceili(float(row["value"])*(0.05 if kind == "refine" else 0.03)*cost_factor*(1.0+0.25*locked_count if kind == "reroll" else 1.0))
+    return {"ok":true,"kind":kind,"item_id":item_id,"recipe":recipe,"grade":grade,"line_id":option,"before":line.duplicate(true),"candidates":candidates,"percentile":u,
+        "reserved_ids":[item_id],"inputs":inputs,"fee_lt":fee,"seconds":maxi(1,ceili(float(row["seconds"])*0.15*cost_factor)),"wage_cents":ceili(float(row["wage_cents"][band])*0.15*cost_factor)}
+
+static func affix_quote(state: SimulationState, worker_id: StringName, item_id: String, kind: String, line_id: String) -> Dictionary:
+    if not enabled(state) or not state.disciples.has(worker_id) or kind not in ["reroll","refine"]:
+        return {"ok":false,"reason":"forge_not_enabled"}
+    var worker: DiscipleState = state.disciples[worker_id]
+    var buildings := BuildingSystem.new()
+    var site := buildings.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    if site == null or site.status != BuildingSystem.STATUS_ACTIVE or not _available(state,worker) or not buildings.active_worker_ids(state,site).has(worker_id):
+        return {"ok":false,"reason":"no_eligible_forge_worker"}
+    var level := WorkforceSystem.new().profession_level_for_state(state,worker,WorkforceSystem.PROF_FORGING)
+    var band := 4 if level >= 500 else (3 if level >= 250 else (2 if level >= 100 else (1 if level >= 25 else 0)))
+    return _affix_plan(state,site,worker,item_id,kind,line_id,level,band)
+
+static func _complete_affix(state: SimulationState, job: Dictionary) -> bool:
+    var plan: Dictionary = job.get("growth_plan",{})
+    if not bool(plan.get("ok",false)):
+        return false
+    var id := str(plan["item_id"])
+    var item := _growth_storage_snapshot(state,id)
+    if item.is_empty() or str(item["recipe_id"]) != str(plan["recipe"]) or int(item["r24_grade"]) != int(plan["grade"]):
+        return false
+    var index := _affix_index(item,str(plan["line_id"]))
+    if index < 0 or item["r24_affixes"][index] != plan["before"]:
+        return false
+    var defs: Dictionary = affix_catalogue().get("lines",{})
+    var line_id := str(plan["line_id"])
+    var u := minf(1.0,float(plan["percentile"])+0.05)
+    if str(plan["kind"]) == "reroll":
+        var rare := str(defs[line_id]["pool"]) == "rare"
+        var candidates := _affix_candidates(item,line_id,rare)
+        if candidates != plan["candidates"] or candidates.is_empty():
+            return false
+        var total := 0
+        for candidate in candidates:
+            total += int(defs[candidate]["weight"])
+        var rng := RandomNumberGenerator.new()
+        rng.seed = (str(state.seed)+":"+str(job["job_id"])+":affix-reroll").hash()
+        var roll := rng.randi_range(1,total)
+        for candidate in candidates:
+            roll -= int(defs[candidate]["weight"])
+            if roll <= 0:
+                line_id = str(candidate)
+                break
+        u = rng.randf()
+    var def: Dictionary = defs[line_id]
+    var profile := _affix_grade(int(item["r24_grade"]),true)
+    item["r24_affixes"][index] = {"id":line_id,"percentile":u,"value":lerpf(float(def["min_magnitude"]),float(def["max_magnitude"]),u)*float(profile["affix_value_factor"])*float(def["sign"])}
+    if not valid_item(item):
+        return false
+    item["r24_last_affix_job"] = str(job["job_id"])
+    state.sect.equipment_items[id] = item
+    state.sect.equipment_event_count += 1
+    return true
+
 static func start_order(state: SimulationState, worker_id: StringName, template_id: String, kind: String, item_id: String = "", distribution: String = "basic", mentor_id: StringName = &"", enhancement_packs: int = 1, enhancement_protected: bool = false) -> Dictionary:
     if not enabled(state) or not state.disciples.has(worker_id):
         return {"ok":false,"reason":"forge_not_enabled"}
@@ -2274,6 +2431,14 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
     var material_plan: Dictionary = {}
     var growth_plan: Dictionary = {}
     match kind:
+        "reroll","refine":
+            growth_plan = _affix_plan(state,site,worker,item_id,kind,distribution,level,band)
+            if not bool(growth_plan.get("ok",false)):
+                return growth_plan
+            inputs = growth_plan["inputs"].duplicate(true)
+            fee = int(growth_plan["fee_lt"])
+            seconds = int(growth_plan["seconds"])
+            wage = int(growth_plan["wage_cents"])
         "promote","ascend","transfer":
             growth_plan = _growth_plan(state,site,worker,item_id,kind,distribution,level,band)
             if not bool(growth_plan.get("ok",false)):
@@ -2379,7 +2544,7 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
         wage = mentor_quote_cents(int(row["wage_cents"][mentor_band]),int(row["seconds"]),seconds)
         if wage < 0:
             return {"ok":false,"reason":"mentor_quote_unavailable"}
-    if kind in ["craft","enhance","promote","ascend","transfer","enhance_crystal","enhance_ward"] and seconds > 0:
+    if kind in ["craft","enhance","promote","ascend","transfer","enhance_crystal","enhance_ward","reroll","refine"] and seconds > 0:
         var speed := ProfessionModifierSystem.new().total_work_speed_factor(state,worker,level)*forge_gear_factor(state,worker,"profession_work_speed",kind == "craft" and distribution == "chase")
         seconds = maxi(1,ceili(float(seconds)/speed))
         forge_xp = WorkforceSystem.new().expected_profession_xp_gain(state,worker,WorkforceSystem.PROF_FORGING)*forge_gear_factor(state,worker,"profession_xp")
@@ -2538,6 +2703,10 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
                     continue
                 state.sect.equipment_items[id] = delivered
                 state.sect.equipment_event_count += 1
+        elif kind in ["reroll","refine"]:
+            if not _complete_affix(state,job):
+                remaining.append(job)
+                continue
         elif kind in ["promote","ascend","transfer"]:
             if not _complete_growth(state,job):
                 remaining.append(job)
@@ -2602,7 +2771,7 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
             mentor.current_action = &"EVALUATE"
         if int(job.get("r24_wage_cents",-1)) >= 0:
             EconomySystem.new().settle_work_wage(state,mentor if mentor != null else worker,job_id,int(job["r24_wage_cents"]))
-        if kind in ["craft","enhance","promote","ascend","transfer","enhance_crystal","enhance_ward"] and float(job.get("forge_xp",0.0)) > 0.0:
+        if kind in ["craft","enhance","promote","ascend","transfer","enhance_crystal","enhance_ward","reroll","refine"] and float(job.get("forge_xp",0.0)) > 0.0:
             var profession_key := str(WorkforceSystem.PROF_FORGING)
             worker.profession_xp[profession_key] = WorkforceSystem.new().profession_xp(worker,WorkforceSystem.PROF_FORGING)+float(job["forge_xp"])
         worker.current_action = &"EVALUATE"
