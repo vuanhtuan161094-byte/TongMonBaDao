@@ -1220,7 +1220,7 @@ static func _context_affix(line: Dictionary) -> bool:
     if channel == "move_speed":
         return condition in ["after actual displacement 3s","after actual owned displacement 3s"]
     if channel == "skill_effect":
-        return condition in ["metal","wood","water","fire","earth","wind skill","owned wind skill vs chilled target","matching owned weapon skill","owned weapon skill vs elite/boss","owned cast skill","owned cast skill vs elite","owned hand skill","owned guard skill","owned debuff","owned mobility","actual mobility skill"]
+        return condition in ["metal","wood","water","fire","earth","wind skill","owned wind skill vs chilled target","matching owned weapon skill","owned weapon skill vs elite/boss","owned cast skill","owned cast skill vs elite","owned hand skill","owned guard skill","owned debuff","owned mobility","actual mobility skill","owned real counter matchup"]
     if channel == "cast_speed":
         return condition == "owned mobility skill"
     return false
@@ -1553,10 +1553,10 @@ static func profession_effect_factor(effects: Array, profession: String, channel
             bonus += value
     return maxf(0.25,1.0+bonus)
 
-static func paid_profession_factor(state: SimulationState, worker: DiscipleState, profession: String, channel: String, wage_cents: int) -> float:
+static func paid_profession_factor(state: SimulationState, worker: DiscipleState, profession: String, channel: String, wage_cents: int, complex_stage: bool = false) -> float:
     if wage_cents < 0 or not state.sect.equipment_enabled or not enabled(state):
         return 1.0
-    return profession_effect_factor(equipped_context_effects(state,worker),profession,channel)
+    return profession_effect_factor(equipped_context_effects(state,worker),profession,channel,complex_stage)
 
 # Forge effects are frozen at paid admission; passive wait never benefits.
 static func forge_gear_factor(state: SimulationState, worker: DiscipleState, channel: String, complex_stage: bool = false) -> float:
@@ -1718,8 +1718,8 @@ static func direct_modifiers(effects: Array, self_actor: Dictionary, other: Dict
             "basic vs elite": applies = basic and elite
             "elite/boss direct hit": applies = incoming and elite
             "direct hit after actual mobility skill 3s": applies = incoming and recent_owned_mobility(self_actor,now)
-            "within 3s of actual owned mobility skill displacement": applies = not incoming and skill and recent_owned_mobility(self_actor,now)
-            "owned wind or mobility skill": applies = not incoming and skill and element == "wind"
+            "within 3s of actual owned mobility skill displacement": applies = not incoming and skill and not owned_definition.is_empty() and recent_owned_mobility(self_actor,now)
+            "owned wind or mobility skill": applies = not incoming and skill and not owned_definition.is_empty() and (element == "wind" or str(owned_definition.get("effect","")) == "mobility")
             "owned wind skill vs chilled target","water/ice vs chilled target":
                 var slow: Dictionary = other.get("status_effects",{}).get("slow",{})
                 var slow_skill := V63HumanSkillCombatSystem.skill_definition(str(slow.get("skill_id","")))
@@ -1728,7 +1728,7 @@ static func direct_modifiers(effects: Array, self_actor: Dictionary, other: Dict
             "target has own active DoT": applies = not incoming and has_owned_status(self_actor,other,now,true)
             "target has own debuff": applies = not incoming and has_owned_status(self_actor,other,now)
             "target defense-down": applies = not incoming and armor_down_value(other,now) > 0.0 and (skill or channel == "all_damage")
-            "owned skill actual counter matchup": applies = skill and elemental and matchup > 1.0
+            "owned skill actual counter matchup","owned real counter matchup": applies = not incoming and skill and not owned_definition.is_empty() and elemental and matchup > 1.0
             "target HP<=35%","target HP <=35%": applies = other_low
             "elite or boss": applies = elite
             "direct skill vs elite or boss": applies = skill and elite
@@ -2231,7 +2231,7 @@ static func _growth_plan(state: SimulationState, site: BuildingState, worker: Di
     return {"ok":true,"kind":kind,"source_id":item_id,"source_recipe":template_id,"source_grade":grade,"source_level":int(item["r24_enhancement"]),"source_xp":int(old_progress["xp"]),
         "target_recipe":target_recipe,"target_grade":target_grade,"target_level":final_level,"xp":xp,"destination_id":destination_id,"reserved_ids":reserved,"fodder":fodder,
         "chance":chance,"guarantee":guarantee,"inputs":inputs,"fee_lt":fee,"seconds":maxi(1,seconds),"wage_cents":wage,"service_credit":required,"alignment":alignment,
-        "paid_base_bom":_salvage_basis(target_recipe) if kind == "ascend" else {}}
+        "paid_base_bom":_admitted_base_bom(_salvage_basis(target_recipe),inputs) if kind == "ascend" else {}}
 
 static func growth_quote(state: SimulationState, worker_id: StringName, item_id: String, kind: String, option: String = "") -> Dictionary:
     if not enabled(state) or not state.disciples.has(worker_id):
@@ -2699,7 +2699,7 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
     jobs.append({"job_id":job_id,"worker_id":str(worker_id),"kind":kind,"template_id":template_id,
         "item_id":item_id,"target":target,"distribution":distribution,"inputs":inputs,
         "quality_schema":QUALITY_SCHEMA,"started_tick":state.tick,"finish_tick":state.tick+maxi(1,ceili(float(seconds+passive_seconds)/60.0)),
-        "paid_base_bom":_salvage_basis(template_id) if kind == "craft" else {},
+        "paid_base_bom":_admitted_base_bom(_salvage_basis(template_id),inputs) if kind == "craft" else {},
         "r24_wage_cents":wage,"fee":fee,"forge_xp":forge_xp,"mentor_id":str(mentor_id),"enhancement_plan":enhancement_plan,"enhancement_material_plan":material_plan,"growth_plan":growth_plan})
     _init_work_clock(jobs.back())
     # Passive work cannot be priced as active labor without a phase contract.

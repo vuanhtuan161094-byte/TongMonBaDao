@@ -408,6 +408,14 @@ func _run() -> void:
         push_error("R24 owned weapon skill context")
         quit(1)
         return
+    var counter_sources := [{"channel":"skill_effect","condition":"owned skill actual counter matchup","value":0.12},{"channel":"skill_effect","condition":"owned real counter matchup","value":0.05}]
+    var counter_hit := R24EarnedGear.direct_modifiers(counter_sources,scoped_actor,scoped_target,"v63_skill","metal",false,false,1.0,0.0,1.2,scoped_id)
+    var counter_unowned := R24EarnedGear.direct_modifiers(counter_sources,scoped_actor,scoped_target,"v63_skill","metal",false,false,1.0,0.0,1.2)
+    var counter_neutral := R24EarnedGear.direct_modifiers(counter_sources,scoped_actor,scoped_target,"v63_skill","metal",false,false,1.0,0.0,1.0,scoped_id)
+    if not is_equal_approx(float(counter_hit["ratio_bonus"]),0.17) or not is_zero_approx(float(counter_unowned["ratio_bonus"])) or not is_zero_approx(float(counter_neutral["ratio_bonus"])):
+        push_error("R24 owned counter matchup set and affix")
+        quit(1)
+        return
     if not is_equal_approx(R24EarnedGear.harvest_rare_factor([{"channel":"lucky_harvest_chance","condition":"one actual crop-cycle check","value":0.1}]),1.1):
         push_error("R24 harvest existing roll modifier")
         quit(1)

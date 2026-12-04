@@ -213,7 +213,12 @@ func _run() -> void:
     var craft_id := "r24_item:"+str(craft["job_id"])
     var paid_bom: Dictionary = site.production_state["jobs"].back()["paid_base_bom"].duplicate(true)
     _finish(state,site,craft)
-    if not _check(state.sect.equipment_items.has(craft_id) and state.sect.equipment_items[craft_id]["r24_paid_base_bom"] == paid_bom,"frozen paid base BOM"): return
+    if not _check(state.sect.equipment_items.has(craft_id),"paid craft output missing: "+str(site.production_state.get("jobs",[]))): return
+    var delivered_bom: Dictionary = state.sect.equipment_items[craft_id].get("r24_paid_base_bom",{})
+    var craft_receipt: Dictionary = site.production_state.get("settled_jobs",{}).get(str(craft["job_id"]),{})
+    if not _check(not paid_bom.is_empty() and R24EarnedGear.persisted_values_match(paid_bom,delivered_bom) and R24EarnedGear.persisted_values_match(craft_receipt.get("salvage_bom",{}),paid_bom),"frozen paid base BOM: "+str({"admitted":paid_bom,"delivered":delivered_bom,"receipt":craft_receipt})): return
+    for material in paid_bom:
+        if not _check(paid_bom[material] is int and delivered_bom[material] is int,"canonical integer paid BOM"): return
     var recycle := R24EarnedGear.dismantle_quote(state,craft_id)
     if not _check(bool(recycle.get("ok",false)) and not bool(R24EarnedGear.dismantle_equipment(state,craft_id,{}).get("ok",false)) and state.sect.equipment_items.has(craft_id),"non-mutating preview and explicit confirmation"): return
     for resource in paid_bom:

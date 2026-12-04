@@ -2213,7 +2213,7 @@ func _start_resource_timer(state: SimulationState, producer: BuildingState, acto
         mentor_wage = R24EarnedGear.production_mentor_quote(state,producer,actor,mentor_id,profession_id,str(selected_resource),wage_cents)
         if mentor_wage < 0:
             return {"ok":false,"reason":"resource_mentor_unavailable_or_unfunded"}
-    var gear_speed := R24EarnedGear.paid_profession_factor(state,actor,str(profession_id),"profession_work_speed",wage_cents)
+    var gear_speed := R24EarnedGear.paid_profession_factor(state,actor,str(profession_id),"profession_work_speed",wage_cents,deep)
     var gear_xp := R24EarnedGear.paid_profession_factor(state,actor,str(profession_id),"profession_xp",wage_cents)
     var duration := maxi(1,int(ceil(float(base_duration) * building_time_factor * steward_factor / maxf(speed*gear_speed,0.25))))
     var output_units := mine_ore_batch_units(producer,selected_resource) if producer.building_type == TYPE_MINE else forest_material_batch_units(producer,selected_resource)

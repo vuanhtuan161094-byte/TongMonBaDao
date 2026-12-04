@@ -1363,7 +1363,7 @@ func start_regional_expedition(state: SimulationState, region: String, gather_id
         return {"ok":false,"reason":"expedition_wages_unfunded"}
     var workforce := WorkforceSystem.new()
     var level := workforce.profession_level_for_state(state,gather,WorkforceSystem.PROF_MINING)
-    var speed := ProfessionModifierSystem.new().total_work_speed_factor(state,gather,level)*R24EarnedGear.paid_profession_factor(state,gather,"mining","profession_work_speed",gather_wage)
+    var speed := ProfessionModifierSystem.new().total_work_speed_factor(state,gather,level)*R24EarnedGear.paid_profession_factor(state,gather,"mining","profession_work_speed",gather_wage,true)
     var extract_ticks := maxi(1,ceili(float(spec["seconds"])/60.0/maxf(0.25,speed)))
     var job := {"job_id":id,"region":region,"site":"C06","resource":resource,"quantity":R10_CARGO,"cargo":0,
         "gather_id":str(gather_id),"haul_id":str(haul_id),"gather_wage":gather_wage,"haul_wage":haul_wage,
