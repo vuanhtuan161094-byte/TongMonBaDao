@@ -449,6 +449,12 @@ func _run() -> void:
         push_error("R24 reject loot bearing summon")
         quit(1)
         return
+    var tinh_than := {"side":"disciple","r24_context_effects":[{"channel":"control_duration","condition":"incoming control or seal, only matching allowed tier","effect_tier":"human","value":-0.15}]}
+    var control_enemy := {"side":"monster","tier":"boss"}
+    if not is_equal_approx(R24EarnedGear.status_context_bonus(tinh_than,control_enemy,"control_duration","slow","water",true,"human"),-0.15) or not is_zero_approx(R24EarnedGear.status_context_bonus(tinh_than,control_enemy,"control_duration","slow","water",true,"immortal")) or not is_zero_approx(R24EarnedGear.status_context_bonus(tinh_than,control_enemy,"control_duration","mark","water",true,"human")):
+        push_error("R24 Tinh Than same-tier real control scope")
+        quit(1)
+        return
     var formation_effects := [{"channel":"profession_work_speed","condition":"formation eligible complex active stage","value":0.15},{"channel":"profession_xp","condition":"one eligible formation job","value":0.1}]
     if not WorkforceSystem.VALID_PROFESSIONS.has(WorkforceSystem.PROF_FORMATION) or not is_equal_approx(R24EarnedGear.profession_effect_factor(formation_effects,"formation","profession_work_speed",true),1.15) or not is_equal_approx(R24EarnedGear.profession_effect_factor(formation_effects,"formation","profession_xp"),1.1) or not is_equal_approx(R24EarnedGear.profession_effect_factor(formation_effects,"mining","profession_xp"),1.0):
         push_error("R24 formation paid profession scope")

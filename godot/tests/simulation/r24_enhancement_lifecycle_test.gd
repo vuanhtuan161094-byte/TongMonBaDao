@@ -307,5 +307,28 @@ func _run() -> void:
     _finish(state,site,attune_phu)
     worker.current_action = &"EVALUATE"
     if not _check(str(site.production_state["talismans"][phu_id]["owner_id"]) == str(worker_id) and not bool(R24EarnedGear.auto_talisman_order(state).get("ok",false)),"auto talisman owned group stops repeat"): return
+    # Isolated fixture for existing paid study, no runtime grants.
+    var learning := V63LearningSystem.new()
+    var study_preview := {"sect_codex":true,"technique_learning":true,"human_skill_combat":true,"sect_school_training":true,"formation_skill_combat":true}
+    state.sect.v63_archive_opt_in = true
+    state.sect.v63_learning_opt_in = true
+    state.sect.v63_skill_combat_opt_in = true
+    for other in state.disciples.values():
+        if other.id != worker_id:
+            other.v63_combat_branch_id = &""
+    worker.v63_combat_branch_id = &"tu_linh_tran"
+    worker.v63_learned_skill_nodes["tmb.skill.formation.basic.human"] = {"mastery_xp":0.0,"level":1}
+    worker.spirit_stones = 500
+    worker.contribution_points = 500
+    worker.current_action = &"EVALUATE"
+    if not _check(not bool(learning.auto_study(state,study_preview).get("ok",false)),"auto study requires cultivation policy"): return
+    state.sect.work_policy = WorkforceSystem.POLICY_CULTIVATION
+    var study_cash := worker.spirit_stones
+    var study_contribution := worker.contribution_points
+    var study := learning.auto_study(state,study_preview)
+    if not _check(bool(study.get("ok",false)) and str(worker.v63_study_job.get("technique_id","")) == "tmb.technique.formation.common.human.base.0" and worker.spirit_stones < study_cash and worker.contribution_points < study_contribution,"auto study reserves real personal costs: "+str(study)): return
+    if not _check(not bool(learning.auto_study(state,study_preview).get("ok",false)),"auto study respects one active job"): return
+    state.tick = int(worker.v63_study_job["finish_tick"])
+    if not _check(learning.process_tick(state,study_preview) == 1 and worker.known_techniques.has("tmb.technique.formation.common.human.base.0") and worker.v63_study_job.is_empty(),"auto study actual completion"): return
     print("R24 ENHANCEMENT PAID LIFECYCLE PASS")
     quit(0)

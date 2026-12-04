@@ -782,7 +782,7 @@ static func commit_talisman(actor: Dictionary, entry: Dictionary, now: float) ->
 # consume special gear. No new status family, no tier promotion.
 # Contextual status sources are evaluated only for a genuine resistible
 # hostile status attempt. Global stat sources are already in the snapshot.
-static func status_context_bonus(actor: Dictionary, other: Dictionary, channel: String, effect: String, element: String, incoming: bool) -> float:
+static func status_context_bonus(actor: Dictionary, other: Dictionary, channel: String, effect: String, element: String, incoming: bool, effect_tier: String = "") -> float:
     var total := 0.0
     if effect.is_empty() or str(actor.get("side","")) != "disciple" or str(other.get("side","")) != "monster":
         return total
@@ -800,6 +800,8 @@ static func status_context_bonus(actor: Dictionary, other: Dictionary, channel: 
             "water/ice": applies = not incoming and element in ["water","ice"] and channel == "effect_hit"
             "incoming control reduction","incoming resistible control": applies = incoming and effect in ["slow","stun","knockback"] and channel == "control_duration"
             "incoming slow reduction": applies = incoming and effect == "slow" and channel == "control_duration"
+            "incoming control or seal, only matching allowed tier":
+                applies = incoming and effect in ["slow","stun","knockback"] and channel == "control_duration" and effect_tier in ["human","immortal","divine"] and effect_tier == str(entry.get("effect_tier",""))
             "owned eligible slow/chill": applies = not incoming and effect == "slow" and channel == "control_duration"
             "owned eligible debuff": applies = not incoming and effect in ["slow","mark"] and channel == "control_duration"
         var value := float(entry.get("value",0.0))
@@ -1539,6 +1541,8 @@ static func equipped_set_effects(state: SimulationState, disciple: DiscipleState
                 var scaled := effect.duplicate(true)
                 scaled["source_id"] = "r24/set/%s/%d/%d"%[str(key),threshold,i]
                 scaled["value"] = float(effect["value"])*scale
+                if str(effect.get("condition","")) == "incoming control or seal, only matching allowed tier":
+                    scaled["effect_tier"] = str(group["generation"])
                 result.append(scaled)
     return result
 
@@ -1682,7 +1686,8 @@ static func status_duration_factor(caster: Dictionary, target: Dictionary, skill
     if bool(caster.get("r24_earned_practice",false)) and caster.get("v63_skill_loadout",[]).has(skill_id) and not bool(caster.get("is_v63_summon",false)):
         bonus += status_context_bonus(caster,target,"control_duration",effect,element,false)
     if bool(target.get("r24_earned_practice",false)) and not bool(target.get("is_v63_summon",false)):
-        bonus += status_context_bonus(target,caster,"control_duration",effect,element,true)
+        var definition := V63HumanSkillCombatSystem.skill_definition(skill_id)
+        bonus += status_context_bonus(target,caster,"control_duration",effect,element,true,str(definition.get("generation","")))
     return maxf(0.25,1.0+bonus)
 
 static func owned_poison_factor(actor: Dictionary, channel: String, target: Dictionary = {}) -> float:
@@ -3752,7 +3757,7 @@ static func leader_release(battle: MapBattleV2, cast: Dictionary, caster: Dictio
         var status := str(effect["id"])
         var duration_factor := 1.0
         if bool(target.get("r24_earned_practice",false)):
-            duration_factor = clampf(1.0+status_context_bonus(target,caster,"control_duration",status,"",true),0.25,1.0)
+            duration_factor = clampf(1.0+status_context_bonus(target,caster,"control_duration",status,"",true,tier),0.25,1.0)
         var until := battle.now+float(effect["duration_seconds"])*duration_factor
         var lock_key := "r24_leader_slow_until" if status == "slow" else "r24_leader_action_lock_until"
         var displacement := Vector2.ZERO

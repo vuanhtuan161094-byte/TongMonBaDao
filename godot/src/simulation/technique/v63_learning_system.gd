@@ -546,6 +546,73 @@ static func formation_mentor_for(state: SimulationState, learner: DiscipleState,
             best = mentor.id
     return best
 
+# Existing cultivation and combat policies authorize bounded Human study.
+# Never choose a branch, higher lineage, rare node or replace a manual loadout.
+func auto_study(state: SimulationState, overrides: Dictionary = {}) -> Dictionary:
+    if not is_enabled(state,overrides) or not EconomySystem.new().r24_funded_jobs_enabled(state) or not state.sect.workforce_enabled or state.sect.work_policy != WorkforceSystem.POLICY_CULTIVATION or state.sect.equipment_policy != EquipmentSystem.POLICY_COMBAT:
+        return _failure("auto_study_policy")
+    var workforce := WorkforceSystem.new()
+    var branches := V63HumanSkillCombatSystem.branch_definitions()
+    var ids: Array = state.disciples.keys()
+    ids.sort()
+    for id in ids:
+        var learner: DiscipleState = state.disciples[id]
+        if not R24EarnedGear.worker_available_for_mentoring(state,learner) or workforce.command_kind(learner) != &"":
+            continue
+        var branch_id := str(learner.v63_combat_branch_id)
+        var school := str(branches.get(branch_id,{}).get("school",""))
+        if school.is_empty():
+            continue
+        var common := "tmb.technique.%s.common.human.base.0"%school
+        var personal := "tmb.technique.%s.%s.human.base.0"%[school,branch_id]
+        if learner.active_technique_main == &"" and learner.known_techniques.has(personal):
+            var equipped := equip_slot(state,learner,"main",StringName(personal),overrides)
+            if bool(equipped.get("ok",false)):
+                return equipped
+        var candidates: Array = [common,personal]
+        var route_ids: Array = r24_skill_routes().keys()
+        route_ids.sort()
+        for raw in route_ids:
+            var key := str(raw)
+            if not key.begins_with("tmb.skill."+school+"."+branch_id+".") or not key.ends_with(".human"):
+                continue
+            var definition := V63HumanSkillCombatSystem.skill_definition(key)
+            if str(definition.get("generation","")) != "human" or str(definition.get("slot","")) not in ["active","ultimate","passive"]:
+                continue
+            var slot := str(definition["slot"])
+            var limit := 4 if slot == "active" else (5 if slot == "passive" else 1)
+            var count := 0
+            var family_present := false
+            for equipped_id in learner.v63_equipped_skill_ids:
+                var current := V63HumanSkillCombatSystem.skill_definition(str(equipped_id))
+                if str(current.get("slot","")) == slot:
+                    count += 1
+                if str(current.get("family_id","")) == str(definition.get("family_id","")):
+                    family_present = true
+            if count >= limit or family_present or learner.v63_equipped_skill_ids.size() >= V63HumanSkillCombatSystem.MAX_SKILLS_PER_DISCIPLE:
+                continue
+            if learner.v63_learned_skill_nodes.has(key):
+                var equipped := V63HumanSkillCombatSystem.equip_skill(state,learner,key,overrides)
+                if bool(equipped.get("ok",false)):
+                    return equipped
+            else:
+                candidates.append(key)
+        for raw in candidates:
+            var key := str(raw)
+            var check := can_start_study(state,learner,StringName(key),overrides)
+            if not bool(check.get("ok",false)):
+                continue
+            var mentor_id := formation_mentor_for(state,learner,key)
+            if mentor_id != &"":
+                var mentor: DiscipleState = state.disciples[mentor_id]
+                if workforce.command_kind(mentor) != &"" or int(mentor.work_preferences.get("formation",0)) <= 0 or int(check["cost"].get("spirit_stones",0)) < 2:
+                    mentor_id = &""
+            var request := "auto-study:%d:%s"%[state.sect.v63_learning_event_count,str(learner.id).sha256_text().substr(0,16)]
+            var result := start_study(state,learner,StringName(key),request,overrides,mentor_id)
+            if bool(result.get("ok",false)):
+                return result
+    return _failure("auto_study_no_eligible_candidate")
+
 func start_study(state: SimulationState, disciple: DiscipleState, technique_id: StringName,
         request_id: String, preview_overrides: Dictionary = {}, formation_mentor_id: StringName = &"") -> Dictionary:
     if not is_enabled(state, preview_overrides):

@@ -1252,6 +1252,8 @@ func process_tick(state: SimulationState) -> void:
     if state.tick % 30 == 0 and economy.r12_live_consumers_enabled(state) and not sx_v55_bulk_enabled(state):
         economy.auto_surplus_dispatch(state)
         R24EarnedGear.auto_talisman_order(state)
+    if state.tick % 30 == 0 and economy.r12_live_consumers_enabled(state) and not sx_v55_bulk_enabled(state):
+        V63LearningSystem.new().auto_study(state,V63FeatureGates.persisted_preview_overrides(state))
     var ids: Array = state.buildings.keys()
     ids.sort()
     for raw_id in ids:
