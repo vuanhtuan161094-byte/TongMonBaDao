@@ -1060,7 +1060,7 @@ static func loot_tier(mob: Dictionary) -> int:
     return -1
 
 static func plan_equipment_loot(state: SimulationState, region: String, mobs: Array, receipt_prefix: String) -> Dictionary:
-    var result := {"ok":true,"gear":{},"budget":state.sect.r24_equipment_loot_budget.duplicate(true)}
+    var result := {"ok":true,"gear":{},"budget":state.sect.r24_equipment_loot_budget.duplicate(true),"budget_before":state.sect.r24_equipment_loot_budget.duplicate(true)}
     if not enabled(state) or region.is_empty() or receipt_prefix.is_empty():
         return result
     var budget: Dictionary = result["budget"]
@@ -1119,6 +1119,11 @@ static func deliver_equipment_loot(state: SimulationState, plan: Dictionary) -> 
     if not bool(plan.get("ok",false)):
         return ids
     var gear: Dictionary = plan.get("gear",{})
+    if plan.has("budget_before") and plan["budget_before"] != state.sect.r24_equipment_loot_budget:
+        return ids
+    for id in gear:
+        if state.sect.equipment_items.has(id):
+            return ids
     for id in gear:
         if not state.sect.equipment_items.has(id):
             state.sect.equipment_items[id] = gear[id].duplicate(true)
@@ -1907,6 +1912,326 @@ static func mentor_quote_cents(normal_quote: int, normal_seconds: int, study_sec
         return -1
     return int(floor(float(normal_quote)*float(study_seconds)/float(normal_seconds)))
 
+# EQ02/03: cumulative non-refundable canonical enhancement service.
+# Crystal XP is a separate account. Service uses the actual ordinary recipe
+# and the band-0 wage basis so higher-paid workers do not mint more credit.
+static func service_cost(template_id: String, grade: int, level: int) -> Dictionary:
+    var result := {"fee_lt":0,"bom":{},"seconds":0,"wage_cents":0}
+    for i in range(level):
+        var plan := enhancement_quote(template_id,grade,i,1,false,-1,true)
+        if not bool(plan.get("ok",false)):
+            return {}
+        result["fee_lt"] = int(result["fee_lt"])+int(plan["fee_lt"])
+        result["seconds"] = int(result["seconds"])+int(plan["seconds"])
+        result["wage_cents"] = int(result["wage_cents"])+int(plan["wage_cents"][0])
+        for material in plan["bom"]:
+            if str(material).begins_with("r24.enhance."):
+                continue
+            result["bom"][material] = int(result["bom"].get(material,0))+int(plan["bom"][material])
+    return result
+
+static func _service_limit(credit: Dictionary, ceiling: Dictionary) -> Dictionary:
+    var result := {"fee_lt":0,"bom":{},"seconds":0,"wage_cents":0}
+    for key in ["fee_lt","seconds","wage_cents"]:
+        result[key] = clampi(int(credit.get(key,0)),0,int(ceiling.get(key,0)))
+    for material in ceiling.get("bom",{}):
+        var amount := clampi(int(credit.get("bom",{}).get(material,0)),0,int(ceiling["bom"][material]))
+        if amount > 0:
+            result["bom"][material] = amount
+    return result
+
+static func _service_difference(required: Dictionary, credit: Dictionary) -> Dictionary:
+    var result := {"fee_lt":0,"bom":{},"seconds":0,"wage_cents":0}
+    for key in ["fee_lt","seconds","wage_cents"]:
+        result[key] = maxi(0,int(required.get(key,0))-int(credit.get(key,0)))
+    for material in required.get("bom",{}):
+        var amount := maxi(0,int(required["bom"][material])-int(credit.get("bom",{}).get(material,0)))
+        if amount > 0:
+            result["bom"][material] = amount
+    return result
+
+static func _add_service(a: Dictionary, b: Dictionary) -> Dictionary:
+    var result := {"fee_lt":0,"bom":{},"seconds":0,"wage_cents":0}
+    for key in ["fee_lt","seconds","wage_cents"]:
+        result[key] = int(a.get(key,0))+int(b.get(key,0))
+    for source in [a,b]:
+        for material in source.get("bom",{}):
+            result["bom"][material] = int(result["bom"].get(material,0))+int(source["bom"][material])
+    return result
+
+static func _record_enhancement_service(item: Dictionary, old_level: int, next_level: int) -> void:
+    if not current_quality(item):
+        return
+    var recipe := str(item["recipe_id"])
+    var grade := int(item["r24_grade"])
+    var before := service_cost(recipe,grade,old_level)
+    var after := service_cost(recipe,grade,next_level)
+    var credit: Dictionary = item.get("r24_service_credit",{})
+    if next_level > old_level:
+        credit = _add_service(credit,_service_difference(after,before))
+    item["r24_service_credit"] = _service_limit(credit,after)
+
+static func successor_template(template_id: String) -> String:
+    var row := definition(template_id)
+    if row.is_empty() or int(row["realm"]) >= 30:
+        return ""
+    var candidate := template_id.replace(".r%02d."%int(row["realm"]),".r%02d."%(int(row["realm"])+1))
+    if candidate == template_id:
+        return ""
+    var next := definition(candidate)
+    if next.is_empty() or int(next["realm"]) != int(row["realm"])+1 or str(next["slot"]) != str(row["slot"]) or str(next["weapon_family"]) != str(row["weapon_family"]) or str(next.get("set_lineage","")) != str(row.get("set_lineage","")):
+        return ""
+    return candidate
+
+static func _rare_growth_allowed(data: Dictionary, site: BuildingState, worker: DiscipleState, template_id: String, level: int) -> bool:
+    return site.level >= 75 and level >= 100 and data.get("rare_blueprints",{}).has(template_id) and data.get("rare_learned",{}).get(str(worker.id),{}).has(template_id)
+
+static func _growth_plan(state: SimulationState, site: BuildingState, worker: DiscipleState, item_id: String, kind: String, option: String, level: int, band: int) -> Dictionary:
+    var item: Dictionary = state.sect.equipment_items.get(item_id,{})
+    if not _enhancement_storage_eligible(state,item,item_id) or not current_quality(item):
+        return {"ok":false,"reason":"growth_requires_current_unreserved_storage_item"}
+    var template_id := str(item["recipe_id"])
+    var row := definition(template_id)
+    var grade := int(item["r24_grade"])
+    var data := site.production_state
+    var target_recipe := template_id
+    var target_grade := grade
+    var old_progress := enhancement_progress(item)
+    var reserved: Array = [item_id]
+    var fodder: Array = []
+    var fee := 0
+    var seconds := 0
+    var wage := 0
+    var inputs: Dictionary = {}
+    var chance := 1.0
+    var guarantee := 0
+    var destination_id := ""
+    var final_level := int(item["r24_enhancement"])
+    var xp := int(old_progress["xp"])
+    if kind == "promote":
+        if grade >= 6:
+            return {"ok":false,"reason":"max_quality"}
+        target_grade += 1
+        var need := int([1,1,2,2,3][grade-1])
+        var ids: Array = state.sect.equipment_items.keys()
+        ids.sort()
+        for raw_id in ids:
+            var id := str(raw_id)
+            if id == item_id:
+                continue
+            var other: Dictionary = state.sect.equipment_items[id]
+            if _enhancement_storage_eligible(state,other,id) and current_quality(other) and str(other["recipe_id"]) == template_id and int(other["r24_grade"]) == grade and int(enhancement_progress(other)["xp"]) == 0 and str(other.get("r24_chanvan","")).is_empty() and str(other.get("r24_dormant_chanvan","")).is_empty():
+                fodder.append(id)
+                if fodder.size() == need:
+                    break
+        if fodder.size() != need:
+            return {"ok":false,"reason":"matching_fodder_missing","required":need,"available":fodder.size()}
+        reserved.append_array(fodder)
+        var scale := float([0.5,0.75,1.0,1.5,2.0][grade-1])
+        for material in row["bom"]:
+            inputs[material] = ceili(float(row["bom"][material])*scale)
+        fee = ceili(float(row["value"])*float([0.05,0.08,0.12,0.18,0.25][grade-1]))
+        var work := float([0.25,0.35,0.50,0.65,0.85][grade-1])
+        seconds = ceili(float(row["seconds"])*work)
+        wage = ceili(float(row["wage_cents"][band])*work)
+        chance = float([1.0,0.85,0.65,0.45,0.25][grade-1])
+        guarantee = int([1,5,8,12,16][grade-1])
+        if int(item.get("r24_promotion_failures",0))+1 >= guarantee:
+            chance = 1.0
+    elif kind == "ascend":
+        target_recipe = successor_template(template_id)
+        if target_recipe.is_empty():
+            return {"ok":false,"reason":"authored_successor_missing"}
+        row = definition(target_recipe)
+        var access := false
+        for disciple in state.disciples.values():
+            if DiscipleRealmProgressV2.progression_ready(disciple) and realm(disciple) >= int(row["realm"]):
+                access = true
+                break
+        if not access:
+            return {"ok":false,"reason":"target_realm_not_reached"}
+        var multiplier := 1 if grade <= 3 else (2 if grade <= 5 else 4)
+        for material in row["bom"]:
+            inputs[material] = int(row["bom"][material])*multiplier
+        seconds = int(row["seconds"])
+        wage = int(row["wage_cents"][band])
+        fee = maxi(1,ceili(float(row["value"])*0.05))
+    elif kind == "transfer":
+        destination_id = option
+        var other: Dictionary = state.sect.equipment_items.get(destination_id,{})
+        var transfer := enhancement_transfer_quote(state,item_id,destination_id)
+        if not bool(transfer.get("ok",false)) or not current_quality(other):
+            return transfer if not bool(transfer.get("ok",false)) else {"ok":false,"reason":"transfer_schema_mismatch"}
+        target_recipe = str(other["recipe_id"])
+        target_grade = int(other["r24_grade"])
+        row = definition(target_recipe)
+        reserved.append(destination_id)
+        xp = int(old_progress["portable"])
+        fee = int(transfer["fee_lt"])
+        seconds = 60
+        wage = maxi(1,ceili(float(row["wage_cents"][band])*0.05))
+    else:
+        return {"ok":false,"reason":"unknown_growth_action"}
+    if kind != "transfer":
+        if not data.get("blueprints",{}).has(target_recipe) or not data.get("learned",{}).get(str(worker.id),{}).has(target_recipe):
+            return {"ok":false,"reason":"target_blueprint_not_learned"}
+        if target_grade >= 4 and site.level < 20:
+            return {"ok":false,"reason":"specialized_forge_level_required"}
+        if target_grade == 6:
+            if not _rare_growth_allowed(data,site,worker,target_recipe,level):
+                return {"ok":false,"reason":"rare_growth_entitlement_required"}
+            var material := str(rare_routes().get(str(int(row["realm"])),{}).get("material",""))
+            if material.is_empty():
+                return {"ok":false,"reason":"rare_growth_source_missing"}
+            inputs[material] = int(inputs.get(material,0))+ceili(float(row["realm"])/5.0)
+    var minimum_level := int(row["level"])
+    if int(row["realm"]) >= 3:
+        for material in row["bom"]:
+            if str(material).begins_with("tmb.monster.material."):
+                minimum_level = maxi(30,minimum_level)
+    if site.level < minimum_level:
+        return {"ok":false,"reason":"target_forge_level_required","required_level":minimum_level}
+    var target_anchor := int(SIX_XP_ANCHOR[target_grade-1])
+    final_level = EnhancementV2.level_for_xp(int(row["realm"]),target_anchor,xp)
+    var required := service_cost(target_recipe,target_grade,final_level)
+    if required.is_empty():
+        return {"ok":false,"reason":"service_alignment_missing"}
+    var existing: Dictionary = item.get("r24_service_credit",{})
+    var alignment := _service_difference(required,existing)
+    for material in alignment["bom"]:
+        inputs[material] = int(inputs.get(material,0))+int(alignment["bom"][material])
+    fee += int(alignment["fee_lt"])
+    seconds += int(alignment["seconds"])
+    wage += ceili(float(alignment["wage_cents"])*float(row["wage_cents"][band])/maxf(1.0,float(row["wage_cents"][0])))
+    return {"ok":true,"kind":kind,"source_id":item_id,"source_recipe":template_id,"source_grade":grade,"source_level":int(item["r24_enhancement"]),"source_xp":int(old_progress["xp"]),
+        "target_recipe":target_recipe,"target_grade":target_grade,"target_level":final_level,"xp":xp,"destination_id":destination_id,"reserved_ids":reserved,"fodder":fodder,
+        "chance":chance,"guarantee":guarantee,"inputs":inputs,"fee_lt":fee,"seconds":maxi(1,seconds),"wage_cents":wage,"service_credit":required,"alignment":alignment}
+
+static func growth_quote(state: SimulationState, worker_id: StringName, item_id: String, kind: String, option: String = "") -> Dictionary:
+    if not enabled(state) or not state.disciples.has(worker_id):
+        return {"ok":false,"reason":"forge_not_enabled"}
+    var worker: DiscipleState = state.disciples[worker_id]
+    var buildings := BuildingSystem.new()
+    var site := buildings.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    if site == null or site.status != BuildingSystem.STATUS_ACTIVE or not _available(state,worker) or not buildings.active_worker_ids(state,site).has(worker_id):
+        return {"ok":false,"reason":"no_eligible_forge_worker"}
+    var level := WorkforceSystem.new().profession_level_for_state(state,worker,WorkforceSystem.PROF_FORGING)
+    var band := 4 if level >= 500 else (3 if level >= 250 else (2 if level >= 100 else (1 if level >= 25 else 0)))
+    return _growth_plan(state,site,worker,item_id,kind,option,level,band)
+
+static func _growth_storage_snapshot(state: SimulationState, id: String) -> Dictionary:
+    var item: Dictionary = state.sect.equipment_items.get(id,{})
+    if item.is_empty() or not current_quality(item) or not valid_item(item) or str(item.get("location","")) != "storage" or not str(item.get("owner_id","")).is_empty():
+        return {}
+    return item.duplicate(true)
+
+static func _complete_growth(state: SimulationState, job: Dictionary) -> bool:
+    var plan: Dictionary = job.get("growth_plan",{})
+    if not bool(plan.get("ok",false)):
+        return false
+    var kind := str(plan["kind"])
+    var source_id := str(plan["source_id"])
+    var source := _growth_storage_snapshot(state,source_id)
+    if source.is_empty() or str(source["recipe_id"]) != str(plan["source_recipe"]) or int(source["r24_grade"]) != int(plan["source_grade"]) or int(source["r24_enhancement"]) != int(plan["source_level"]) or int(enhancement_progress(source)["xp"]) != int(plan["source_xp"]):
+        return false
+    for id in plan["fodder"]:
+        var other := _growth_storage_snapshot(state,str(id))
+        if other.is_empty() or str(other["recipe_id"]) != str(source["recipe_id"]) or int(other["r24_grade"]) != int(source["r24_grade"]) or int(enhancement_progress(other)["xp"]) != 0 or not str(other.get("r24_chanvan","")).is_empty() or not str(other.get("r24_dormant_chanvan","")).is_empty():
+            return false
+    var job_id := str(job["job_id"])
+    var success := float(posmod(hash(str(state.seed)+":"+job_id+":growth"),1000000))/1000000.0 < float(plan["chance"])
+    var result := source.duplicate(true)
+    var destination_id := str(plan["destination_id"])
+    if kind == "transfer":
+        result = _growth_storage_snapshot(state,destination_id)
+        if result.is_empty() or int(enhancement_progress(result)["xp"]) != 0 or str(result["recipe_id"]) != str(plan["target_recipe"]) or int(result["r24_grade"]) != int(plan["target_grade"]):
+            return false
+    if success:
+        var old_grade := int(source["r24_grade"])
+        var target_grade := int(plan["target_grade"])
+        var target_recipe := str(plan["target_recipe"])
+        var row := definition(target_recipe)
+        var progress := enhancement_progress(source)
+        var target_level := int(plan["target_level"])
+        if kind != "transfer":
+            var old_profile := _affix_grade(old_grade,true)
+            var new_profile := _affix_grade(target_grade,true)
+            var defs: Dictionary = affix_catalogue().get("lines",{})
+            var lines: Array = result.get("r24_affixes",[])
+            var seen: Dictionary = {}
+            var normals := 0
+            var rares := 0
+            var generals := 0
+            for entry in lines:
+                var def: Dictionary = defs[str(entry["id"])]
+                var low := float(def["min_magnitude"])
+                var high := float(def["max_magnitude"])
+                var u := float(entry.get("percentile",0.0 if is_equal_approx(low,high) else clampf((float(entry["value"])/(float(old_profile["affix_value_factor"])*float(def["sign"]))-low)/(high-low),0.0,1.0)))
+                entry["percentile"] = u
+                entry["value"] = lerpf(low,high,u)*float(new_profile["affix_value_factor"])*float(def["sign"])
+                seen[str(entry["id"])] = true
+                if str(def["pool"]) == "rare": rares += 1
+                else: normals += 1
+                if str(def["pool"]) == "A": generals += 1
+            if target_grade > old_grade:
+                # Roll only vacancies, preserving existing IDs/percentiles.
+                var additions := roll_global_affixes(str(row["slot"]),target_grade,job_id+":promotion",true)
+                for entry in additions:
+                    var def: Dictionary = defs[str(entry["id"])]
+                    var rare := str(def["pool"]) == "rare"
+                    if seen.has(str(entry["id"])) or (rare and rares >= int(new_profile["rare"])) or (not rare and normals >= int(new_profile["normal"])) or (str(def["pool"]) == "A" and generals >= 2):
+                        continue
+                    lines.append(entry)
+                    seen[str(entry["id"])] = true
+                    if rare: rares += 1
+                    else: normals += 1
+                    if str(def["pool"]) == "A": generals += 1
+            result["r24_affixes"] = lines
+            result["recipe_id"] = target_recipe
+            result["name"] = row["name"]
+            result["price"] = int(row["value"])
+            result["quality"] = quality_key(target_grade,true)
+            result["r24_grade"] = target_grade
+            result["r24_promotion_failures"] = 0
+            if kind == "ascend":
+                var imprint := str(result.get("r24_chanvan",""))
+                if not imprint.is_empty():
+                    result["r24_dormant_chanvan"] = imprint
+                    result.erase("r24_chanvan")
+                    result.erase("r24_chanvan_job")
+                result["r24_paid_base_bom"] = row["bom"].duplicate(true)
+        result["r24_enhancement"] = target_level
+        result["stats"] = flat_stats(row,target_grade,target_level,true)
+        EnhancementV2.write_progress(result,int(plan["xp"]),int(progress["portable"]),progress["stock"])
+        result["r24_service_credit"] = plan["service_credit"].duplicate(true)
+        if kind == "transfer":
+            source["r24_enhancement"] = 0
+            source["stats"] = flat_stats(definition(str(source["recipe_id"])),int(source["r24_grade"]),0,true)
+            EnhancementV2.write_progress(source,0,0,{})
+            source.erase("r24_service_credit")
+            source.erase("r24_last_enhancement")
+            if not valid_item(source):
+                return false
+        result.erase("r24_last_enhancement")
+    else:
+        if kind != "promote":
+            return false
+        result["r24_promotion_failures"] = int(result.get("r24_promotion_failures",0))+1
+    result["r24_last_growth"] = {"job_id":job_id,"kind":kind,"success":success,"target_grade":plan["target_grade"],"target_recipe":plan["target_recipe"]}
+    if not valid_item(result):
+        return false
+    for id in plan["fodder"]:
+        state.sect.equipment_items.erase(str(id))
+        state.sect.equipment_event_count += 1
+    if kind == "transfer":
+        state.sect.equipment_items[source_id] = source
+        state.sect.equipment_items[destination_id] = result
+        state.sect.equipment_event_count += 2
+    else:
+        state.sect.equipment_items[source_id] = result
+        state.sect.equipment_event_count += 1
+    return true
+
 static func start_order(state: SimulationState, worker_id: StringName, template_id: String, kind: String, item_id: String = "", distribution: String = "basic", mentor_id: StringName = &"", enhancement_packs: int = 1, enhancement_protected: bool = false) -> Dictionary:
     if not enabled(state) or not state.disciples.has(worker_id):
         return {"ok":false,"reason":"forge_not_enabled"}
@@ -1947,7 +2272,16 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
     var target := 0
     var enhancement_plan: Dictionary = {}
     var material_plan: Dictionary = {}
+    var growth_plan: Dictionary = {}
     match kind:
+        "promote","ascend","transfer":
+            growth_plan = _growth_plan(state,site,worker,item_id,kind,distribution,level,band)
+            if not bool(growth_plan.get("ok",false)):
+                return growth_plan
+            inputs = growth_plan["inputs"].duplicate(true)
+            fee = int(growth_plan["fee_lt"])
+            seconds = int(growth_plan["seconds"])
+            wage = int(growth_plan["wage_cents"])
         "enhance_crystal","enhance_ward":
             material_plan = enhancement_material_quote(template_id,kind)
             if not bool(material_plan.get("ok",false)):
@@ -2002,7 +2336,7 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
             var variant: Dictionary = chanvan_catalogue().get(distribution,{})
             if site.level < 100 or level < 100 or not personal.has(template_id) or not data.get("rare_blueprints",{}).has(distribution) or variant.is_empty():
                 return {"ok":false,"reason":"chanvan_blueprint_or_specialty_required"}
-            if not bool(item.get("r24_earned",false)) or not valid_item(item) or int(item.get("r24_grade",0)) != (6 if current_quality(item) else 12) or str(item.get("location","")) != "storage" or str(item.get("recipe_id","")) != template_id or not str(item.get("r24_chanvan","")).is_empty() or str(variant["slot"]) != str(row["slot"]) or int(variant["realm"]) != int(row["realm"]):
+            if not _enhancement_storage_eligible(state,item,item_id) or int(item.get("r24_grade",0)) != (6 if current_quality(item) else 12) or str(item.get("location","")) != "storage" or str(item.get("recipe_id","")) != template_id or not str(item.get("r24_chanvan","")).is_empty() or str(variant["slot"]) != str(row["slot"]) or int(variant["realm"]) != int(row["realm"]):
                 return {"ok":false,"reason":"chanvan_requires_matching_empty_max_grade_item"}
             for pending in jobs:
                 if str(pending.get("item_id","")) == item_id:
@@ -2012,8 +2346,7 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
             seconds = int(variant["minutes"])*60
         "enhance":
             var item: Dictionary = state.sect.equipment_items.get(item_id,{})
-            if not bool(item.get("r24_earned",false)) or not valid_item(item) \
-                    or str(item.get("recipe_id","")) != template_id or str(item.get("location","")) != "storage":
+            if not _enhancement_storage_eligible(state,item,item_id) or str(item.get("recipe_id","")) != template_id:
                 return {"ok":false,"reason":"enhancement_requires_owned_storage_item"}
             for pending in jobs:
                 if str(pending.get("item_id","")) == item_id:
@@ -2046,7 +2379,7 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
         wage = mentor_quote_cents(int(row["wage_cents"][mentor_band]),int(row["seconds"]),seconds)
         if wage < 0:
             return {"ok":false,"reason":"mentor_quote_unavailable"}
-    if kind in ["craft","enhance"] and seconds > 0:
+    if kind in ["craft","enhance","promote","ascend","transfer","enhance_crystal","enhance_ward"] and seconds > 0:
         var speed := ProfessionModifierSystem.new().total_work_speed_factor(state,worker,level)*forge_gear_factor(state,worker,"profession_work_speed",kind == "craft" and distribution == "chase")
         seconds = maxi(1,ceili(float(seconds)/speed))
         forge_xp = WorkforceSystem.new().expected_profession_xp_gain(state,worker,WorkforceSystem.PROF_FORGING)*forge_gear_factor(state,worker,"profession_xp")
@@ -2060,7 +2393,7 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
     jobs.append({"job_id":job_id,"worker_id":str(worker_id),"kind":kind,"template_id":template_id,
         "item_id":item_id,"target":target,"distribution":distribution,"inputs":inputs,
         "quality_schema":QUALITY_SCHEMA,"started_tick":state.tick,"finish_tick":state.tick+maxi(1,ceili(float(seconds+passive_seconds)/60.0)),
-        "r24_wage_cents":wage,"fee":fee,"forge_xp":forge_xp,"mentor_id":str(mentor_id),"enhancement_plan":enhancement_plan,"enhancement_material_plan":material_plan})
+        "r24_wage_cents":wage,"fee":fee,"forge_xp":forge_xp,"mentor_id":str(mentor_id),"enhancement_plan":enhancement_plan,"enhancement_material_plan":material_plan,"growth_plan":growth_plan})
     data["jobs"] = jobs
     data["sequence"] = sequence
     site.production_state = data
@@ -2068,7 +2401,7 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
     if mentor != null:
         mentor.current_action = &"HOLD"
     state.building_event_count += 1
-    return {"ok":true,"job_id":job_id,"finish_tick":jobs.back()["finish_tick"],"mentor_id":str(mentor_id),"enhancement_plan":enhancement_plan}
+    return {"ok":true,"job_id":job_id,"finish_tick":jobs.back()["finish_tick"],"mentor_id":str(mentor_id),"enhancement_plan":enhancement_plan,"growth_plan":growth_plan}
 
 static func start_upgrade(state: SimulationState, worker_id: StringName) -> Dictionary:
     if not enabled(state) or not state.disciples.has(worker_id):
@@ -2108,7 +2441,7 @@ static func item_reserved(state: SimulationState, item_id: String) -> bool:
     for value in state.buildings.values():
         if value is BuildingState and value.building_type == BuildingSystem.TYPE_R24_FORGE:
             for job in value.production_state.get("jobs",[]):
-                if str(job.get("item_id","")) == item_id:
+                if str(job.get("item_id","")) == item_id or job.get("growth_plan",{}).get("reserved_ids",[]).has(item_id):
                     return true
     return false
 
@@ -2205,6 +2538,10 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
                     continue
                 state.sect.equipment_items[id] = delivered
                 state.sect.equipment_event_count += 1
+        elif kind in ["promote","ascend","transfer"]:
+            if not _complete_growth(state,job):
+                remaining.append(job)
+                continue
         elif kind == "inscribe":
             var id := str(job["item_id"])
             var item: Dictionary = state.sect.equipment_items.get(id,{})
@@ -2248,6 +2585,7 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
             item["r24_enhancement"] = next_level
             item["stats"] = flat_stats(row,int(item["r24_grade"]),next_level,current_quality(item))
             EnhancementV2.write_progress(item,int(progress["xp"]),int(progress["portable"]),progress["stock"])
+            _record_enhancement_service(item,target-1,next_level)
             item["r24_last_enhancement"] = {"job_id":job_id,"before":target-1,"after":next_level,
                 "outcome":outcome["outcome"],"protected":bool(admitted.get("protected",false)),
                 "packs":int(admitted.get("packs",1)),"probability":float(admitted["probability"]),
@@ -2264,7 +2602,7 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
             mentor.current_action = &"EVALUATE"
         if int(job.get("r24_wage_cents",-1)) >= 0:
             EconomySystem.new().settle_work_wage(state,mentor if mentor != null else worker,job_id,int(job["r24_wage_cents"]))
-        if kind in ["craft","enhance"] and float(job.get("forge_xp",0.0)) > 0.0:
+        if kind in ["craft","enhance","promote","ascend","transfer","enhance_crystal","enhance_ward"] and float(job.get("forge_xp",0.0)) > 0.0:
             var profession_key := str(WorkforceSystem.PROF_FORGING)
             worker.profession_xp[profession_key] = WorkforceSystem.new().profession_xp(worker,WorkforceSystem.PROF_FORGING)+float(job["forge_xp"])
         worker.current_action = &"EVALUATE"
@@ -2606,6 +2944,8 @@ static func transfer_enhancement(state: SimulationState, source_id: String, dest
     var quote := enhancement_transfer_quote(state,source_id,destination_id)
     if not bool(quote.get("ok",false)):
         return quote
+    if current_quality(state.sect.equipment_items[source_id]):
+        return {"ok":false,"reason":"transfer_requires_paid_forge_order"}
     var fee := int(quote["fee_lt"])
     if EconomySystem.new().r24_available_cash(state) < fee or not WarehouseSystem.new().consume_requirements(state,quote["bom"]):
         return {"ok":false,"reason":"transfer_unfunded_or_materials_missing"}
@@ -2652,6 +2992,7 @@ static func recover_enhancement(state: SimulationState, item_id: String) -> Dict
     EnhancementV2.write_progress(item,0,0,{})
     item["stats"] = flat_stats(definition(str(item["recipe_id"])),int(item["r24_grade"]),0,current_quality(item))
     item.erase("r24_last_enhancement")
+    item.erase("r24_service_credit")
     state.sect.equipment_items[item_id] = item
     state.sect.equipment_event_count += 1
     return {"ok":true,"items":recovered,"level":0}

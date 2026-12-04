@@ -88,17 +88,39 @@ func _run() -> void:
     if not _check(int(item["r24_enhancement"]) == 1 and int(R24EarnedGear.enhancement_progress(item)["xp"]) == 100 and R24EarnedGear.valid_item(item),"pending paid attempt reload and settlement"): return
     R24EarnedGear.process_site(state,site)
     if not _check(int(R24EarnedGear.enhancement_progress(state.sect.equipment_items["qa-a"])["xp"]) == 100,"duplicate enhancement settlement"): return
-    var transfer := R24EarnedGear.transfer_enhancement(state,"qa-a","qa-b")
-    if not _check(bool(transfer.get("ok",false)) and int(transfer["target"]) == 0 and int(R24EarnedGear.enhancement_progress(state.sect.equipment_items["qa-b"])["xp"]) == 100 and int(R24EarnedGear.enhancement_progress(state.sect.equipment_items["qa-a"])["xp"]) == 0,"partial XP transfer: "+str(transfer)): return
+    var transfer_order := R24EarnedGear.start_order(state,worker_id,SOURCE,"transfer","qa-a","qa-b")
+    if not _check(bool(transfer_order.get("ok",false)),"paid transfer admission: "+str(transfer_order)): return
+    _finish(state,site,transfer_order)
+    var transfer: Dictionary = transfer_order["growth_plan"]
+    if not _check(bool(transfer.get("ok",false)) and int(transfer["target_level"]) == 0 and int(R24EarnedGear.enhancement_progress(state.sect.equipment_items["qa-b"])["xp"]) == 100 and int(R24EarnedGear.enhancement_progress(state.sect.equipment_items["qa-a"])["xp"]) == 0,"partial XP transfer: "+str(transfer)): return
     if not _check(not bool(R24EarnedGear.transfer_enhancement(state,"qa-a","qa-b").get("ok",false)),"duplicate transfer rejected"): return
     var cap_item := _item("qa-cap",SOURCE,1,25)
     R24EarnedGear.EnhancementV2.write_progress(cap_item,7500,7500,{"r24.enhance.crystal.1":75})
     state.sect.equipment_items["qa-cap"] = cap_item
     state.sect.equipment_items["qa-next"] = _item("qa-next",DEST,6,0)
-    var converted := R24EarnedGear.transfer_enhancement(state,"qa-cap","qa-next")
-    if not _check(bool(converted.get("ok",false)) and int(converted["target"]) == 18 and int(converted["xp"]) == 7500,"high-grade transfer conversion: "+str(converted)): return
+    site.level = 100
+    state.sect.spirit_stones = 1000000
+    warehouse.add(state,&"huyen_thiet",1000)
+    warehouse.add(state,&"linh_moc",1000)
+    var converted_order := R24EarnedGear.start_order(state,worker_id,SOURCE,"transfer","qa-cap","qa-next")
+    if not _check(bool(converted_order.get("ok",false)),"high-grade paid transfer admission: "+str(converted_order)): return
+    var converted: Dictionary = converted_order["growth_plan"]
+    if not _check(int(converted["target_level"]) == 18 and int(converted["xp"]) == 7500 and int(converted["alignment"]["fee_lt"]) > 0,"high-grade transfer alignment: "+str(converted)): return
+    _finish(state,site,converted_order)
+    if not _check(int(state.sect.equipment_items["qa-next"]["r24_enhancement"]) == 18,"high-grade paid transfer settlement"): return
     var stock_before := warehouse.quantity(state,crystal)
     var recovered := R24EarnedGear.recover_enhancement(state,"qa-next")
     if not _check(bool(recovered.get("ok",false)) and warehouse.quantity(state,crystal) == stock_before+22 and int(R24EarnedGear.enhancement_progress(state.sect.equipment_items["qa-next"])["xp"]) == 0 and not bool(R24EarnedGear.recover_enhancement(state,"qa-next").get("ok",false)),"one-time physical recovery: "+str(recovered)): return
+    # Real paid Q1 -> Q2, identity and fodder consumption.
+    site.production_state["blueprints"][SOURCE] = "qa-researched"
+    site.production_state["learned"][str(worker_id)] = {SOURCE:"qa-learned"}
+    state.sect.equipment_items["qa-promote"] = _item("qa-promote",SOURCE,1,0)
+    state.sect.equipment_items["qa-fodder"] = _item("qa-fodder",SOURCE,1,0)
+    var promotion := R24EarnedGear.start_order(state,worker_id,SOURCE,"promote","qa-promote")
+    if not _check(bool(promotion.get("ok",false)),"paid promotion admission: "+str(promotion)): return
+    var fodder_id := str(promotion["growth_plan"]["fodder"][0])
+    if not _check(R24EarnedGear.item_reserved(state,fodder_id),"promotion fodder reservation"): return
+    _finish(state,site,promotion)
+    if not _check(int(state.sect.equipment_items["qa-promote"]["r24_grade"]) == 2 and not state.sect.equipment_items.has(fodder_id) and R24EarnedGear.valid_item(state.sect.equipment_items["qa-promote"]),"paid promotion settlement"): return
     print("R24 ENHANCEMENT PAID LIFECYCLE PASS")
     quit(0)
