@@ -1160,6 +1160,15 @@ func auto_surplus_dispatch(state: SimulationState) -> Dictionary:
         return {"ok":false,"reason":"auto_dispatch_no_authorized_surplus"}
     var ids: Array = state.disciples.keys()
     ids.sort()
+    var wages: Dictionary = {}
+    for id in ids:
+        var candidate: DiscipleState = state.disciples[id]
+        wages[id] = r24_service_wage_cents(state,candidate,WorkforceSystem.PROF_LOGISTICS,300)
+    ids.sort_custom(func(a,b):
+        var wa := int(wages[a])
+        var wb := int(wages[b])
+        return str(a) < str(b) if wa == wb else wa < wb
+    )
     for id in ids:
         var worker: DiscipleState = state.disciples[id]
         if workforce.effective_priority(state,worker,WorkforceSystem.PROF_LOGISTICS) <= 0 or organization.combat_role_for_disciple(state,worker.id) != OrganizationSystem.ROLE_LOGISTICS:

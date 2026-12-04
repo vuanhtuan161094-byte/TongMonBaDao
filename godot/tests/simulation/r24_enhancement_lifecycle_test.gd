@@ -361,10 +361,16 @@ func _run() -> void:
     var lineage_b := "tmb.skill.formation.tu_linh_tran.active_01.immortal.b"
     if not _check(V63LearningSystem.auto_study_lineage(worker).is_empty(),"no automatic lineage choice"): return
     worker.v63_learned_skill_nodes[lineage_a] = {"mastery_xp":0.0,"level":1}
+    if not _check(V63LearningSystem.auto_study_lineage(worker) == "a","personally learned unique lineage before equip"): return
+    worker.v63_equipped_skill_ids.append(formation_node)
+    if not _check(V63LearningSystem.auto_skill_successor(worker,lineage_a,"a") and not V63LearningSystem.auto_skill_successor(worker,lineage_a,"b"),"strict direct parent upgrade"): return
+    worker.v63_equipped_skill_ids.erase(formation_node)
     worker.v63_equipped_skill_ids.append(lineage_a)
     if not _check(V63LearningSystem.auto_study_lineage(worker) == "a","chosen lineage A"): return
     worker.v63_learned_skill_nodes[lineage_b] = {"mastery_xp":0.0,"level":1}
     worker.v63_equipped_skill_ids.append(lineage_b)
     if not _check(V63LearningSystem.auto_study_lineage(worker).is_empty(),"conflicting lineage fails closed"): return
+    if not _check(not V63LearningSystem.auto_skill_successor(worker,lineage_a,"a"),"already equipped is not a new action"): return
+    if not _check(not bool(R24EarnedGear.auto_recover_paused_order(state,site).get("ok",false)),"auto handoff requires production policy"): return
     print("R24 ENHANCEMENT PAID LIFECYCLE PASS")
     quit(0)

@@ -1262,6 +1262,8 @@ func process_tick(state: SimulationState) -> void:
             continue
         if building.building_type == TYPE_R24_FORGE:
             R24EarnedGear.process_site(state,building)
+            if state.tick % 30 == 0 and economy.r12_live_consumers_enabled(state) and not sx_v55_bulk_enabled(state):
+                R24EarnedGear.auto_recover_paused_order(state,building)
         if building.status == STATUS_CONSTRUCTING and building.building_type == TYPE_RESIDENCE:
             SectResidenceSystemV1.complete_due_construction(state, building)
         if building.is_upgrading():

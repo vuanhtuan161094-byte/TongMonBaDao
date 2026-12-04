@@ -3108,6 +3108,11 @@ static func paid_reassignment_quote(state: SimulationState, job_id: String, repl
     for job in data.get("jobs",[]):
         if str(job.get("job_id","")) != job_id:
             continue
+        if not _special_snapshot_matches(data,job):
+            return {"ok":false,"reason":"forge_handoff_special_snapshot_conflict"}
+        for reserved_id in job.get("item_snapshots",{}):
+            if not persisted_values_match(state.sect.equipment_items.get(str(reserved_id),{}),job["item_snapshots"][reserved_id]):
+                return {"ok":false,"reason":"forge_handoff_item_snapshot_conflict"}
         var kind := str(job["kind"])
         if kind not in ["enhance_crystal","enhance_ward","craft"] or not str(job.get("mentor_id","")).is_empty() or int(job.get("r24_wage_cents",-1)) < 0 or not state.sect.economy_a_enabled or int(job.get("work_last_tick",-1)) != state.tick:
             return {"ok":false,"reason":"forge_handoff_specialized_quote_required"}
@@ -3181,6 +3186,33 @@ static func reassign_paid_order(state: SimulationState, job_id: String, replacem
         state.building_event_count += 1
         return quote
     return {"ok":false,"reason":"forge_job_missing"}
+
+# Automatic recovery uses only the existing paid, same-band handoff.
+# Explicit production policy and positive forging preference are required.
+# Never cancel work, invent a missing payee, or transfer a specialist contract.
+static func auto_recover_paused_order(state: SimulationState, site: BuildingState) -> Dictionary:
+    if not enabled(state) or site == null or state.sect.work_policy != WorkforceSystem.POLICY_PRODUCTION:
+        return {"ok":false,"reason":"auto_handoff_policy"}
+    var workforce := WorkforceSystem.new()
+    var ids: Array = BuildingSystem.new().active_worker_ids(state,site)
+    ids.sort()
+    for raw in site.production_state.get("jobs",[]):
+        if not raw is Dictionary or str(raw.get("blocked_reason","")) != "worker_unavailable":
+            continue
+        var job_id := str(raw.get("job_id",""))
+        if job_id.is_empty():
+            continue
+        for id in ids:
+            var replacement: DiscipleState = state.disciples.get(id)
+            if replacement == null or workforce.effective_priority(state,replacement,WorkforceSystem.PROF_FORGING) <= 0 or workforce.command_kind(replacement) != &"" or not [&"EVALUATE",&"IDLE",&"HOLD"].has(replacement.current_action):
+                continue
+            var quote := paid_reassignment_quote(state,job_id,replacement.id)
+            if not bool(quote.get("ok",false)):
+                continue
+            var result := reassign_paid_order(state,job_id,replacement.id,quote)
+            if bool(result.get("ok",false)):
+                return result
+    return {"ok":false,"reason":"auto_handoff_no_eligible_contract"}
 
 # Validate the paid handoff chain without repricing or replaying any wage.
 static func _valid_handoff_history(state: SimulationState, job: Dictionary) -> bool:

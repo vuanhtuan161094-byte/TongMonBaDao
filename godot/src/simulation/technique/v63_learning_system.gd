@@ -562,9 +562,48 @@ static func auto_study_lineage(disciple: DiscipleState) -> String:
         var skill := V63HumanSkillCombatSystem.skill_definition(key)
         if str(skill.get("branch","")) == selected and str(skill.get("generation","")) in ["immortal","divine"] and str(skill.get("lineage","")) in ["a","b"]:
             choices[str(skill["lineage"])] = true
+    if choices.is_empty():
+        for raw in disciple.v63_learned_skill_nodes:
+            var skill := V63HumanSkillCombatSystem.skill_definition(str(raw))
+            if str(skill.get("branch","")) == selected and str(skill.get("generation","")) in ["immortal","divine"] and str(skill.get("variant_type","")) == "successor" and str(skill.get("lineage","")) in ["a","b"]:
+                choices[str(skill["lineage"])] = true
+        for raw in disciple.known_techniques:
+            var info := definition(StringName(str(raw)))
+            if str(info.get("branch","")) == selected and str(info.get("generation","")) in ["immortal","divine"] and str(info.get("lineage","")) in ["a","b"]:
+                choices[str(info["lineage"])] = true
     return str(choices.keys()[0]) if choices.size() == 1 else ""
 
-# Existing policies authorize study, never a branch or loadout replacement.
+# A strict, authored successor replaces only its equipped direct parent.
+# Rare choices, lateral swaps, cross-family and competing lineage stay manual.
+static func auto_skill_successor(learner: DiscipleState, skill_id: String, lineage: String) -> bool:
+    if learner == null or lineage not in ["a","b"] or not learner.v63_learned_skill_nodes.has(skill_id) or learner.v63_equipped_skill_ids.has(skill_id) or not r24_skill_routes().has(skill_id):
+        return false
+    var skill := V63HumanSkillCombatSystem.skill_definition(skill_id)
+    if not V63HumanSkillCombatSystem.is_sect_training_skill(skill) or str(skill.get("variant_type","")) != "successor" or str(skill.get("branch","")) != str(learner.v63_combat_branch_id) or str(skill.get("lineage","")) != lineage:
+        return false
+    var parent_id := str(skill.get("parent_skill_id",""))
+    if parent_id.is_empty() or not learner.v63_equipped_skill_ids.has(parent_id) or not learner.v63_learned_skill_nodes.has(parent_id):
+        return false
+    var parent := V63HumanSkillCombatSystem.skill_definition(parent_id)
+    return str(parent.get("family_id","")) == str(skill.get("family_id","")) and str(parent.get("slot","")) == str(skill.get("slot","")) and (str(parent.get("generation","")) == "human" or (str(parent.get("generation","")) == "immortal" and str(parent.get("lineage","")) == lineage and str(skill.get("generation","")) == "divine"))
+
+static func auto_main_successor(learner: DiscipleState, candidate: String, lineage: String) -> bool:
+    if learner == null or lineage not in ["a","b"] or not learner.known_techniques.has(candidate) or candidate == str(learner.active_technique_main):
+        return false
+    var old_id := str(learner.active_technique_main)
+    if old_id.is_empty() or not learner.known_techniques.has(old_id) or int(learner.known_techniques[old_id].get("mastery_stage",0)) < 3:
+        return false
+    var info := definition(StringName(candidate))
+    var previous := definition(StringName(old_id))
+    if not bool(info.get("r24_skill_source",false)) or str(info.get("branch","")) != str(learner.v63_combat_branch_id) or str(previous.get("branch","")) != str(info.get("branch","")) or str(previous.get("school","")) != str(info.get("school","")) or str(info.get("lineage","")) != lineage or not info.get("slot_types",[]).has("main") or not info.get("prerequisite_technique_ids",[]).has(old_id):
+        return false
+    var old_generation := str(previous.get("generation",""))
+    var new_generation := str(info.get("generation",""))
+    if old_generation == "human":
+        return new_generation == "immortal"
+    return str(previous.get("lineage","")) == lineage and ((old_generation == "immortal" and new_generation == "divine") or (old_generation == "divine" and new_generation == "divine" and int(info.get("divine_stage",0)) == int(previous.get("divine_stage",0))+1))
+
+# Existing policy authorizes only directly earned, same-family progression.
 func auto_study(state: SimulationState, overrides: Dictionary = {}) -> Dictionary:
     if not is_enabled(state,overrides) or not EconomySystem.new().r24_funded_jobs_enabled(state) or not state.sect.workforce_enabled or state.sect.work_policy != WorkforceSystem.POLICY_CULTIVATION or state.sect.equipment_policy != EquipmentSystem.POLICY_COMBAT:
         return _failure("auto_study_policy")
@@ -589,6 +628,13 @@ func auto_study(state: SimulationState, overrides: Dictionary = {}) -> Dictionar
         var candidates: Array = [common,personal]
         var lineage := auto_study_lineage(learner)
         if not lineage.is_empty():
+            var known: Array = learner.known_techniques.keys()
+            known.sort()
+            for raw_known in known:
+                if auto_main_successor(learner,str(raw_known),lineage):
+                    var promoted := equip_slot(state,learner,"main",StringName(str(raw_known)),overrides)
+                    if bool(promoted.get("ok",false)):
+                        return promoted
             var advanced: Array = r24_definitions().keys()
             advanced.sort()
             for raw_technique in advanced:
@@ -606,8 +652,13 @@ func auto_study(state: SimulationState, overrides: Dictionary = {}) -> Dictionar
                 continue
             var generation := str(definition.get("generation",""))
             if generation != "human":
-                if not lineage.is_empty() and generation in ["immortal","divine"] and str(definition.get("lineage","")) == lineage and str(definition.get("variant_type","")) == "successor" and not learner.v63_learned_skill_nodes.has(key):
-                    candidates.append(key)
+                if not lineage.is_empty() and generation in ["immortal","divine"] and str(definition.get("lineage","")) == lineage and V63HumanSkillCombatSystem.is_sect_training_skill(definition) and str(definition.get("variant_type","")) == "successor":
+                    if auto_skill_successor(learner,key,lineage):
+                        var promoted := V63HumanSkillCombatSystem.equip_skill(state,learner,key,overrides)
+                        if bool(promoted.get("ok",false)):
+                            return promoted
+                    elif not learner.v63_learned_skill_nodes.has(key):
+                        candidates.append(key)
                 continue
             var slot := str(definition["slot"])
             var limit := 4 if slot == "active" else (5 if slot == "passive" else 1)
