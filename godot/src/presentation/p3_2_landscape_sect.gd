@@ -6727,17 +6727,87 @@ func _build_r24_forge_controls() -> void:
     if item_picker.item_count > 0:
         building_management_container.add_child(item_picker)
         item_picker.select(0)
+        var packs := OptionButton.new()
+        for count in range(1,5):
+            packs.add_item("%d phần nguyên liệu · tăng xác suất"%count,count)
+        packs.select(0)
+        building_management_container.add_child(packs)
+        var protection := CheckButton.new()
+        protection.text = "Bảo hộ chống tụt cấp (tốn thêm nguyên liệu và LT)"
+        building_management_container.add_child(protection)
+        var quote_label := Label.new()
+        quote_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        building_management_container.add_child(quote_label)
         var enhance := Button.new()
         var refresh_enhance := func(index: int) -> void:
+            if index < 0:
+                return
             var selected_id := str(item_picker.get_item_metadata(index))
             var selected_item: Dictionary = state.sect.equipment_items.get(selected_id,{})
             var current := int(selected_item.get("r24_enhancement",0))
             var capped := current >= R24EarnedGear.MAX_ENHANCEMENT
             enhance.text = "Đã đạt +%d"%R24EarnedGear.MAX_ENHANCEMENT if capped else "Cường hóa +%d → +%d"%[current,current+1]
-            enhance.disabled = capped or worker_picker.item_count == 0 or not _runtime_ui_write_ready()
+            packs.disabled = capped
+            enhance.disabled = true
+            protection.disabled = true
+            if capped:
+                quote_label.text = "Trang bị đã đạt giới hạn cường hóa."
+                protection.set_pressed_no_signal(false)
+                return
+            var count := packs.get_selected_id()
+            var template_id := str(selected_item.get("recipe_id",""))
+            var grade := int(selected_item.get("r24_grade",0))
+            var ordinary := R24EarnedGear.enhancement_quote(template_id,grade,current,count)
+            if not bool(ordinary.get("ok",false)):
+                quote_label.text = "Không có báo giá: "+str(ordinary.get("reason",""))
+                protection.set_pressed_no_signal(false)
+                return
+            protection.disabled = float(ordinary["actual_drop_probability"]) <= 0.0
+            if protection.disabled:
+                protection.set_pressed_no_signal(false)
+            var quote := R24EarnedGear.enhancement_quote(template_id,grade,current,count,protection.button_pressed)
+            if not bool(quote.get("ok",false)):
+                quote_label.text = "Không có báo giá: "+str(quote.get("reason",""))
+                return
+            var success := float(quote["probability"])
+            var downgrade := float(quote["actual_drop_probability"])
+            var parts: Array[String] = []
+            var funded := worker_picker.selected >= 0
+            for material in quote["bom"]:
+                var need := int(quote["bom"][material])
+                var available := _warehouse_available(StringName(material))
+                parts.append("%s %d/%d"%[equipment_system.material_name(StringName(material)),available,need])
+                funded = funded and available >= need
+            var wage_cents := 0
+            if worker_picker.selected >= 0:
+                var selected_worker: DiscipleState = state.disciples.get(StringName(str(worker_picker.get_item_metadata(worker_picker.selected))))
+                if selected_worker == null:
+                    funded = false
+                else:
+                    var level := WorkforceSystem.new().profession_level_for_state(state,selected_worker,WorkforceSystem.PROF_FORGING)
+                    var band := 4 if level >= 500 else (3 if level >= 250 else (2 if level >= 100 else (1 if level >= 25 else 0)))
+                    wage_cents = int(quote["wage_cents"][band])
+                    funded = funded and EconomySystem.new().r24_can_admit(state,wage_cents,int(quote["fee_lt"]))
+            var multiplier := R24EarnedGear.EnhancementV2.multiplier(current+1)
+            quote_label.text = "Thành công %.1f%% · giữ cấp %.1f%% · tụt %d cấp %.1f%%\nPhí %d LT + công thợ %.2f LT · chỉ số gốc ×%.2f\nVật tư khả dụng/cần: %s"%[success*100.0,(1.0-success-downgrade)*100.0,int(quote["drop_levels"]),downgrade*100.0,int(quote["fee_lt"]),float(wage_cents)/100.0,multiplier," · ".join(parts)]
+            if protection.button_pressed:
+                quote_label.text += "\nBảo hộ đã tính vào chi phí; thất bại không tụt cấp."
+            var last: Dictionary = selected_item.get("r24_last_enhancement",{})
+            if not last.is_empty():
+                var outcomes := {"success":"Thành công","downgrade":"Tụt cấp","failure":"Thất bại, giữ cấp","protected_failure":"Bảo hộ giữ cấp"}
+                quote_label.text += "\nLần trước: %s (+%d → +%d)"%[str(outcomes.get(str(last.get("outcome","")),"")),int(last.get("before",0)),int(last.get("after",0))]
+            if not funded:
+                quote_label.text += "\nChưa đủ vật tư, Linh Thạch hoặc thợ."
+            if R24EarnedGear.item_reserved(state,selected_id):
+                quote_label.text += "\nTrang bị đang được giữ cho công việc khác."
+            enhance.disabled = not funded or R24EarnedGear.item_reserved(state,selected_id) or not _runtime_ui_write_ready()
         item_picker.item_selected.connect(refresh_enhance)
+        packs.item_selected.connect(func(_index: int) -> void: refresh_enhance.call(item_picker.selected))
+        protection.toggled.connect(func(_pressed: bool) -> void: refresh_enhance.call(item_picker.selected))
+        worker_picker.item_selected.connect(func(_index: int) -> void: refresh_enhance.call(item_picker.selected))
         refresh_enhance.call(0)
-        enhance.pressed.connect(Callable(self,"_r24_forge_action").bind("enhance",worker_picker,recipe_picker,item_picker))
+        enhance.pressed.connect(func() -> void:
+            _r24_forge_action("enhance",worker_picker,recipe_picker,item_picker,packs.get_selected_id(),protection.button_pressed))
         building_management_container.add_child(enhance)
         var imprint_picker := OptionButton.new()
         var variants := R24EarnedGear.chanvan_catalogue()
@@ -6884,7 +6954,7 @@ func _r24_artifact_action(kind: String, worker_picker: OptionButton, picker: Opt
         building_management_feedback += await _persist_ui_action_feedback()
     _refresh_building_operation_content()
 
-func _r24_forge_action(kind: String, worker_picker: OptionButton, recipe_picker: OptionButton, item_picker: OptionButton) -> void:
+func _r24_forge_action(kind: String, worker_picker: OptionButton, recipe_picker: OptionButton, item_picker: OptionButton, enhancement_packs: int = 1, enhancement_protected: bool = false) -> void:
     if not _runtime_ui_write_ready() or worker_picker.selected < 0:
         return
     var worker_id := StringName(str(worker_picker.get_item_metadata(worker_picker.selected)))
@@ -6900,7 +6970,7 @@ func _r24_forge_action(kind: String, worker_picker: OptionButton, recipe_picker:
     elif kind == "enhance" and item_picker != null and item_picker.selected >= 0:
         var item_id := str(item_picker.get_item_metadata(item_picker.selected))
         var item: Dictionary = state.sect.equipment_items.get(item_id,{})
-        result = R24EarnedGear.start_order(state,worker_id,str(item.get("recipe_id","")),kind,item_id)
+        result = R24EarnedGear.start_order(state,worker_id,str(item.get("recipe_id","")),kind,item_id,"basic",&"",enhancement_packs,enhancement_protected)
     elif recipe_picker != null and recipe_picker.selected >= 0:
         var template_id := str(recipe_picker.get_item_metadata(recipe_picker.selected))
         result = R24EarnedGear.start_order(state,worker_id,template_id,"craft" if kind in ["specialized","chase"] else kind,"",kind if kind in ["specialized","chase"] else "basic")
@@ -13203,7 +13273,14 @@ func _disciple_equipment_effect_text(item: Dictionary) -> String:
         for channel in ["max_hp","attack","defense"]:
             if stats.has(channel):
                 lines.append("%s +%.2f"%[{"max_hp":"HP","attack":"ATK","defense":"DEF"}[channel],float(stats[channel])])
-        lines.append("Cường hóa +%d / +%d"%[int(item.get("r24_enhancement",0)),R24EarnedGear.MAX_ENHANCEMENT])
+        var enhancement_level := int(item.get("r24_enhancement",0))
+        lines.append("Cường hóa +%d / +%d · ×%.2f chỉ số gốc"%[enhancement_level,R24EarnedGear.MAX_ENHANCEMENT,R24EarnedGear.EnhancementV2.multiplier(enhancement_level)])
+        var enhancement_names := {"attack":"Tấn công","defense":"Phòng thủ","max_hp":"Sinh lực","crit_chance":"Chí mạng","crit_damage":"Sát thương chí mạng","crit_resistance":"Kháng chí mạng","defense_penetration":"Xuyên phòng thủ","attack_speed":"Tốc đánh","move_speed":"Tốc chạy","cast_speed":"Tốc thi pháp","cooldown_recovery":"Hồi chiêu","effect_hit":"Chính xác hiệu ứng","effect_resistance":"Kháng hiệu ứng","damage_reduction":"Giảm sát thương","lifesteal":"Hút máu","lifesteal_reduction":"Kháng hút máu"}
+        var milestone_sources := R24EarnedGear.EnhancementV2.item_sources(str(item.get("id","")),str(item.get("slot","")),enhancement_level)
+        for i in range(milestone_sources.size()):
+            var source: Dictionary = milestone_sources[i]
+            var channel := str(source["channel"])
+            lines.append("Mốc +%d: %s +%.1f%s"%[(i+1)*5,str(enhancement_names.get(channel,channel)),float(source["value"])*100.0," điểm %" if str(source["mode"]) == "percentage_points" else "%"])
         var affix_defs: Dictionary = R24EarnedGear.affix_catalogue().get("lines",{})
         for affix in item.get("r24_affixes",[]):
             var affix_def: Dictionary = affix_defs.get(str(affix.get("id","")),{})
