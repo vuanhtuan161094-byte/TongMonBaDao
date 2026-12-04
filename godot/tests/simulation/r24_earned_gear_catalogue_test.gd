@@ -346,13 +346,66 @@ func _run() -> void:
     var row := R24EarnedGear.definition("design.gear.r01.weapon")
     var base := R24EarnedGear.flat_stats(row,1)
     var maximum := R24EarnedGear.flat_stats(row,12,25)
-    if not is_equal_approx(float(maximum["attack"]),4.6*1.495*1.5) or not R24EarnedGear.flat_stats(row,12,26).is_empty() or not R24EarnedGear.flat_stats(row,12,-1).is_empty():
+    if not is_equal_approx(float(maximum["attack"]),4.6*1.495*3.5) or not R24EarnedGear.flat_stats(row,12,26).is_empty() or not R24EarnedGear.flat_stats(row,12,-1).is_empty():
         push_error("R24 +25 stat/cap contract mismatch")
         quit(1)
         return
     var improved := R24EarnedGear.flat_stats(row,12,10)
-    if not is_equal_approx(float(base["attack"]),4.6) or not is_equal_approx(float(improved["attack"]),4.6*1.495*1.2):
+    if not is_equal_approx(float(base["attack"]),4.6) or not is_equal_approx(float(improved["attack"]),4.6*1.495*1.6):
         push_error("R24 grade/enhancement stats mismatch")
+        quit(1)
+        return
+    # All 300 base templates x 25 target levels: nonfree, monotone fee.
+    for base_id in enhancement_bases:
+        var previous_fee := 0
+        for target in range(1,26):
+            var quote := R24EarnedGear.enhancement_quote(str(base_id),1,target-1)
+            if not bool(quote.get("ok",false)) or Dictionary(quote.get("bom",{})).is_empty() or int(quote.get("fee_lt",0)) <= 0 or int(quote["fee_lt"]) < previous_fee:
+                push_error("R24 enhancement V2 earned quote: %s +%d"%[base_id,target])
+                quit(1)
+                return
+            previous_fee = int(quote["fee_lt"])
+    var plain := R24EarnedGear.enhancement_quote("design.gear.r01.weapon",1,14)
+    var protected_plan := R24EarnedGear.enhancement_quote("design.gear.r01.weapon",1,14,1,true)
+    var boosted := R24EarnedGear.enhancement_quote("design.gear.r01.weapon",1,14,2,false)
+    if not bool(protected_plan.get("ok",false)) or int(protected_plan["fee_lt"]) <= int(plain["fee_lt"]) or Dictionary(protected_plan["protection_bom"]).is_empty() or not is_equal_approx(float(boosted["probability"]),0.80):
+        push_error("R24 enhancement protection/boost cost")
+        quit(1)
+        return
+    if int(R24EarnedGear.EnhancementV2.settle_level(14,plain,0.0)["level"]) != 15 or int(R24EarnedGear.EnhancementV2.settle_level(14,plain,0.45)["level"]) != 13 or int(R24EarnedGear.EnhancementV2.settle_level(14,plain,0.9)["level"]) != 14 or int(R24EarnedGear.EnhancementV2.settle_level(14,protected_plan,0.45)["level"]) != 14:
+        push_error("R24 enhancement success/downgrade/hold")
+        quit(1)
+        return
+    var max_plan := R24EarnedGear.enhancement_quote("design.gear.r01.weapon",1,24)
+    if int(R24EarnedGear.EnhancementV2.settle_level(24,max_plan,0.2)["level"]) != 22 or bool(R24EarnedGear.enhancement_quote("design.gear.r01.weapon",1,25).get("ok",false)):
+        push_error("R24 enhancement +25 downgrade/cap")
+        quit(1)
+        return
+    var levels: Dictionary = {}
+    for slot in R24EarnedGear.EnhancementV2.SLOTS:
+        levels[slot] = 25
+        var lines := R24EarnedGear.EnhancementV2.item_sources("test-"+str(slot),str(slot),25)
+        if lines.size() != 5 or R24EarnedGear.EnhancementV2.item_sources("test",str(slot),4).size() != 0:
+            push_error("R24 enhancement item milestones")
+            quit(1)
+            return
+        for source in lines:
+            if not CombatStatsV2.valid_source(source):
+                push_error("R24 enhancement invalid combat source")
+                quit(1)
+                return
+    if R24EarnedGear.EnhancementV2.whole_set_sources(levels).size() != 5:
+        push_error("R24 enhancement full set milestones")
+        quit(1)
+        return
+    for source in R24EarnedGear.EnhancementV2.whole_set_sources(levels):
+        if not CombatStatsV2.valid_source(source):
+            push_error("R24 enhancement invalid full set source")
+            quit(1)
+            return
+    levels.erase("ring")
+    if not R24EarnedGear.EnhancementV2.whole_set_sources(levels).is_empty():
+        push_error("R24 enhancement incomplete set bonus")
         quit(1)
         return
     var state := P37Factory.create_state(3031101)

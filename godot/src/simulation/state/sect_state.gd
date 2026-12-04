@@ -608,6 +608,7 @@ static func _equipment_dictionary(value: Variant) -> Dictionary:
         item["location"] = str(item.get("location", ""))
         item["owner_id"] = str(item.get("owner_id", ""))
         item["stats"] = _float_dictionary(item.get("stats", {}))
+        R24EarnedGear.migrate_legacy_enhancement(item)
         normalized[item_id] = item
     return normalized
 

@@ -3,6 +3,7 @@ extends RefCounted
 
 const DATA := "res://data/equipment/r24_earned_gear.json"
 const MAX_ENHANCEMENT := 25
+const EnhancementV2 := preload("res://src/simulation/equipment/r24_enhancement_v2.gd")
 static var _catalog: Dictionary = {}
 static var _sets_loaded: bool = false
 static var _set_catalog: Dictionary = {}
@@ -1079,6 +1080,7 @@ static func item_affix_sources(item: Dictionary) -> Array:
         var id := str(entry["id"])
         if _global_affix(defs[id]):
             result.append(_affix_source(defs[id],float(entry["value"]),"r24/affix/"+str(item["id"])+"/"+id))
+    result.append_array(EnhancementV2.item_sources(str(item["id"]),str(item["slot"]),int(item.get("r24_enhancement",0))))
     return result
 
 static func set_catalogue() -> Dictionary:
@@ -1161,6 +1163,13 @@ static func equipped_set_effects(state: SimulationState, disciple: DiscipleState
 
 static func set_combat_sources(state: SimulationState, disciple: DiscipleState) -> Array:
     var result: Array = []
+    var levels: Dictionary = {}
+    var equipment := EquipmentSystem.new()
+    for slot in EquipmentSystem.R24_SLOTS:
+        var item := equipment.equipped_item(state,disciple,slot)
+        if bool(item.get("r24_earned",false)) and can_equip(disciple,item):
+            levels[str(slot)] = int(item.get("r24_enhancement",0))
+    result.append_array(EnhancementV2.whole_set_sources(levels))
     for effect in equipped_set_effects(state,disciple):
         if str(effect.get("channel","")) == "elemental_resistance" and str(effect.get("condition","")) == "matching element, each of ten keys":
             for element in CombatStatsV2.ELEMENTS:
@@ -1357,10 +1366,38 @@ static func flat_stats(row: Dictionary, grade: int, enhancement: int = 0) -> Dic
     if grade < 1 or grade > grades.size() or enhancement < 0 or enhancement > MAX_ENHANCEMENT:
         return {}
     var result: Dictionary = {}
-    var multiplier := float(grades[grade-1]["factor"])*(1.0+0.02*enhancement)
+    var multiplier := float(grades[grade-1]["factor"])*EnhancementV2.multiplier(enhancement)
     for channel in row.get("stats",{}):
         result[channel] = float(row["stats"][channel])*multiplier
     return result
+
+# Only exact legacy stat caches migrate; no identity or ownership changes.
+static func migrate_legacy_enhancement(item: Dictionary) -> void:
+    if not bool(item.get("r24_earned",false)) or valid_item(item):
+        return
+    var row := definition(str(item.get("recipe_id","")))
+    var grade := int(item.get("r24_grade",0))
+    var level := int(item.get("r24_enhancement",-1))
+    var grades: Array = catalogue().get("grades",[])
+    if row.is_empty() or grade < 1 or grade > grades.size() or level < 1 or level > MAX_ENHANCEMENT:
+        return
+    if str(item.get("slot","")) != str(row["slot"]) or str(item.get("quality","")) != "r24_grade_%d"%grade or not valid_affixes(item,row,grade) or not valid_chanvan(item,row,grade):
+        return
+    var actual = item.get("stats",{})
+    if not actual is Dictionary or actual.size() != Dictionary(row.get("stats",{})).size():
+        return
+    var legacy_factor := float(grades[grade-1]["factor"])*(1.0+0.02*level)
+    for channel in row["stats"]:
+        if not actual.has(channel) or not is_equal_approx(float(actual[channel]),float(row["stats"][channel])*legacy_factor):
+            return
+    item["stats"] = flat_stats(row,grade,level)
+
+static func enhancement_quote(template_id: String, grade: int, current: int, packs: int = 1, protected: bool = false) -> Dictionary:
+    var row := definition(template_id)
+    if row.is_empty():
+        return {"ok":false,"reason":"unknown_enhancement_template"}
+    var legacy: Dictionary = catalogue().get("enhancements",{}).get(str(row["base_template"])+":"+str(current+1),{})
+    return EnhancementV2.quote(row,legacy,grade,current,packs,protected)
 
 static func valid_item(item: Dictionary) -> bool:
     var row := definition(str(item.get("recipe_id","")))
@@ -1440,7 +1477,7 @@ static func mentor_quote_cents(normal_quote: int, normal_seconds: int, study_sec
         return -1
     return int(floor(float(normal_quote)*float(study_seconds)/float(normal_seconds)))
 
-static func start_order(state: SimulationState, worker_id: StringName, template_id: String, kind: String, item_id: String = "", distribution: String = "basic", mentor_id: StringName = &"") -> Dictionary:
+static func start_order(state: SimulationState, worker_id: StringName, template_id: String, kind: String, item_id: String = "", distribution: String = "basic", mentor_id: StringName = &"", enhancement_packs: int = 1, enhancement_protected: bool = false) -> Dictionary:
     if not enabled(state) or not state.disciples.has(worker_id):
         return {"ok":false,"reason":"forge_not_enabled"}
     var worker: DiscipleState = state.disciples[worker_id]
@@ -1481,6 +1518,7 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
     var level := WorkforceSystem.new().profession_level_for_state(state,worker,WorkforceSystem.PROF_FORGING)
     var band := 4 if level >= 500 else (3 if level >= 250 else (2 if level >= 100 else (1 if level >= 25 else 0)))
     var target := 0
+    var enhancement_plan: Dictionary = {}
     match kind:
         "research":
             if books.has(template_id):
@@ -1547,13 +1585,14 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
             target = int(item.get("r24_enhancement",0))+1
             if target > MAX_ENHANCEMENT:
                 return {"ok":false,"reason":"enhancement_max_reached","max_level":MAX_ENHANCEMENT}
-            var plan: Dictionary = catalogue().get("enhancements",{}).get(str(row["base_template"])+":"+str(target),{})
-            if plan.is_empty():
-                return {"ok":false,"reason":"enhancement_plan_missing"}
-            inputs = plan["bom"].duplicate(true)
-            seconds = int(plan["seconds"])
-            passive_seconds = int(plan["passive_seconds"])
-            wage = int(plan["wage_cents"][band])
+            enhancement_plan = enhancement_quote(template_id,int(item["r24_grade"]),target-1,enhancement_packs,enhancement_protected)
+            if not bool(enhancement_plan.get("ok",false)):
+                return enhancement_plan
+            inputs = enhancement_plan["bom"].duplicate(true)
+            fee = int(enhancement_plan["fee_lt"])
+            seconds = int(enhancement_plan["seconds"])
+            passive_seconds = int(enhancement_plan["passive_seconds"])
+            wage = int(enhancement_plan["wage_cents"][band])
         _:
             return {"ok":false,"reason":"unknown_order"}
     var mentor: DiscipleState = null
@@ -1585,7 +1624,7 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
     jobs.append({"job_id":job_id,"worker_id":str(worker_id),"kind":kind,"template_id":template_id,
         "item_id":item_id,"target":target,"distribution":distribution,"inputs":inputs,
         "started_tick":state.tick,"finish_tick":state.tick+maxi(1,ceili(float(seconds+passive_seconds)/60.0)),
-        "r24_wage_cents":wage,"fee":fee,"forge_xp":forge_xp,"mentor_id":str(mentor_id)})
+        "r24_wage_cents":wage,"fee":fee,"forge_xp":forge_xp,"mentor_id":str(mentor_id),"enhancement_plan":enhancement_plan})
     data["jobs"] = jobs
     data["sequence"] = sequence
     site.production_state = data
@@ -1593,7 +1632,7 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
     if mentor != null:
         mentor.current_action = &"HOLD"
     state.building_event_count += 1
-    return {"ok":true,"job_id":job_id,"finish_tick":jobs.back()["finish_tick"],"mentor_id":str(mentor_id)}
+    return {"ok":true,"job_id":job_id,"finish_tick":jobs.back()["finish_tick"],"mentor_id":str(mentor_id),"enhancement_plan":enhancement_plan}
 
 static func start_upgrade(state: SimulationState, worker_id: StringName) -> Dictionary:
     if not enabled(state) or not state.disciples.has(worker_id):
@@ -1747,10 +1786,22 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
                 remaining.append(job)
                 continue
             var roll := float(posmod((str(state.seed)+":"+job_id).hash(),1000000))/1000000.0
-            if roll < float(plan["probability"]):
-                item["r24_enhancement"] = target
-                item["stats"] = flat_stats(row,int(item["r24_grade"]),target)
-                state.sect.equipment_items[id] = item
+            var admitted: Dictionary = job.get("enhancement_plan",{})
+            # Existing prepaid jobs retain their original probability and no downgrade.
+            if admitted.is_empty():
+                admitted = {"target":target,"probability":float(plan["probability"])}
+            var outcome := EnhancementV2.settle_level(target-1,admitted,roll)
+            if not bool(outcome.get("ok",false)):
+                remaining.append(job)
+                continue
+            var next_level := int(outcome["level"])
+            item["r24_enhancement"] = next_level
+            item["stats"] = flat_stats(row,int(item["r24_grade"]),next_level)
+            item["r24_last_enhancement"] = {"job_id":job_id,"before":target-1,"after":next_level,
+                "outcome":outcome["outcome"],"protected":bool(admitted.get("protected",false)),
+                "packs":int(admitted.get("packs",1)),"probability":float(admitted["probability"]),
+                "fee_lt":int(job.get("fee",0)),"inputs":job.get("inputs",{}).duplicate(true)}
+            state.sect.equipment_items[id] = item
             state.sect.equipment_event_count += 1
         else:
             remaining.append(job)
