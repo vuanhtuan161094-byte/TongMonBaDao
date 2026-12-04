@@ -1281,8 +1281,8 @@ static func roll_global_affixes(slot: String, grade: int, identity: String, six:
             entry["percentile"] = 0.0 if is_equal_approx(minimum,maximum) else clampf((value/factor-minimum)/(maximum-minimum),0.0,1.0)
         result.append(entry)
         var general_count := 0
-        for entry in result:
-            if str(defs[entry["id"]]["pool"]) == "A":
+        for rolled_entry in result:
+            if str(defs[rolled_entry["id"]]["pool"]) == "A":
                 general_count += 1
         if general_count >= 2:
             for candidate in pool.duplicate():

@@ -20,3 +20,6 @@ ONE GAME, Web only, VFX HOLD, +25, EXP LOCK, no Core modification, no merge main
 
 ## G01.1 — CI #176 dependency fix candidate
 CI #176 job 144883675384 failed at direct preflight, EnhancementV2 lines 94/125/156 cannot resolve R24EarnedGear.xp_grade. The Gear runtime preloads EnhancementV2, creating a circular compile dependency; the pure arithmetic module now owns the unchanged schema 2 and [1,3,5,7,9,12] anchor and Gear delegates its existing public method. No XP formula, save field, grade or enhancement cap changed. Preflight checks Gear first and collects all three script diagnostics even if one fails; still fails the job on any failure. The direct Gear parser line was not exposed in #176; this removes a confirmed dependency edge but does not prove all root errors fixed. Exact CI required before G02/G03.
+
+## G01.2 — CI #177 exact parser correction
+CI #177 run 47286812597 job 144885356010: EnhancementV2 direct check PASS; Gear direct check FAIL at line 1284, duplicate local name entry in roll_global_affixes; EconomySystem errors dependent on Gear. Rename only the counting iterator to rolled_entry, retaining RNG seed, roll order, weights, capacity and ordinary A-pool limit. No gameplay formula or tests changed. Exact new HEAD CI required before G02/G03.
