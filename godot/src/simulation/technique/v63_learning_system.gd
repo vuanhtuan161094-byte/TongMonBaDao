@@ -876,7 +876,15 @@ static func validate_state(state: SimulationState) -> Array[String]:
                     errors.append("Study overlaps another reserved occupation for %s." % disciple.id)
                 mapped_jobs[str(disciple.id)] = job_id
         elif disciple.active_job_id != &"":
-            errors.append("Disciple active job id has no D3 study record for %s." % disciple.id)
+            var economy := EconomySystem.new()
+            var dispatch := economy.r7_active_dispatch(state)
+            var expedition := economy.r10_active_expedition(state)
+            var origin := Eco01OriginVein.new().snapshot(state)
+            var owns_dispatch := str(dispatch.get("job_id","")) == str(disciple.active_job_id) and str(dispatch.get("worker_id","")) == str(disciple.id)
+            var owns_expedition := str(expedition.get("job_id","")) == str(disciple.active_job_id) and economy.r10_owns_worker(state,disciple.id)
+            var owns_origin := bool(origin.get("busy",false)) and str(origin.get("job_id","")) == str(disciple.active_job_id) and str(origin.get("worker_id","")) == str(disciple.id)
+            if not (owns_dispatch or owns_expedition or owns_origin):
+                errors.append("Disciple active job id has no D3 study or canonical economy record for %s." % disciple.id)
         elif disciple.current_action == &"STUDY":
             errors.append("Study action has no active D3 job for %s." % disciple.id)
         if state.sect.v63_learning_active_jobs.has(str(disciple.id)) and disciple.v63_study_job.is_empty():

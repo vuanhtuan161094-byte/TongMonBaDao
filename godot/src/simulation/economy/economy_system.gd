@@ -327,6 +327,12 @@ func r24_reserved_wages(state: SimulationState, exclude_job_id: String = "") -> 
     var dispatch := r7_active_dispatch(state)
     if not dispatch.is_empty() and str(dispatch.get("job_id","")) != exclude_job_id and not state.sect.economy_a_receipts.has("wage:"+str(dispatch.get("job_id",""))):
         total += int((maxi(0,int(dispatch.get("wage_cents",0)))+99)/100)
+    var expedition := r10_active_expedition(state)
+    if not expedition.is_empty():
+        for role in ["gather","haul"]:
+            var id := str(expedition["job_id"])+":"+role
+            if id != exclude_job_id and not state.sect.economy_a_receipts.has("wage:"+id):
+                total += int((maxi(0,int(expedition.get(role+"_wage",0)))+99)/100)
     return total
 
 func r24_available_cash(state: SimulationState, exclude_job_id: String = "",
@@ -1162,6 +1168,198 @@ func process_funded_dispatch(state: SimulationState) -> void:
     worker.metrics["logistics_completions"] = int(worker.metrics.get("logistics_completions",0))+1
     state.sect.workforce_event_count += 1
     _r7_release_dispatch(state,hall,job)
+
+
+# D16 regional gathering sites. C06 is a logical destination, not a
+# walkable navigation graph; canonical region and reward authority remain A.
+const R10_SOURCES := {
+    "hunt_r18":{"resource":"bat_hoai_tuy_dich","realm":18,"regrow":24,"seconds":90},
+    "hunt_r26":{"resource":"hon_don_tuy_hoa","realm":26,"regrow":36,"seconds":120}
+}
+const R10_KEY := "r10_regional_expedition"
+const R10_PREFIX := "r10-expedition:"
+const R10_CAPACITY := 12
+const R10_CARGO := 2
+const R10_LEG_TICKS := 2
+
+func r10_active_expedition(state: SimulationState) -> Dictionary:
+    var hall := _r7_dispatch_hall(state)
+    if hall == null:
+        return {}
+    var raw = hall.production_state.get(R10_KEY,{})
+    return raw.duplicate(true) if raw is Dictionary else {}
+
+func r10_owns_worker(state: SimulationState, worker_id: StringName) -> bool:
+    var job := r10_active_expedition(state)
+    return not job.is_empty() and str(worker_id) in [str(job.get("gather_id","")),str(job.get("haul_id",""))]
+
+func r10_verified_region(state: SimulationState, region: String) -> bool:
+    if state == null or not HuntingMapV2.R24_REGIONS.has(region):
+        return false
+    for id in state.sect.v2_pve_settlement_receipts:
+        var receipt: Dictionary = state.sect.v2_pve_settlement_receipts[id]
+        if str(receipt.get("region_id","")) == region and str(receipt.get("outcome","")) == "win" and bool(receipt.get("reward_claimed",false)) and bool(state.sect.v2_pve_reward_claims.get(id,false)):
+            return true
+    return false
+
+func r10_source_snapshot(state: SimulationState, region: String) -> Dictionary:
+    var hall := _r7_dispatch_hall(state)
+    if hall == null or not R10_SOURCES.has(region):
+        return {}
+    var spec: Dictionary = R10_SOURCES[region]
+    var nodes: Dictionary = hall.production_state.get("r10_source_nodes",{})
+    var raw: Dictionary = nodes.get(region,{})
+    var last := clampi(int(raw.get("last_tick",state.tick)),0,state.tick)
+    var intervals := int((state.tick-last)/int(spec["regrow"]))
+    return {"stock":mini(R10_CAPACITY,clampi(int(raw.get("stock",R10_CAPACITY)),0,R10_CAPACITY)+intervals*R10_CARGO),
+        "last_tick":last+intervals*int(spec["regrow"])}
+
+func _r10_write(hall: BuildingState, job: Dictionary, region: String = "", node: Dictionary = {}) -> void:
+    var data := hall.production_state.duplicate(true)
+    if job.is_empty():
+        data.erase(R10_KEY)
+    else:
+        data[R10_KEY] = job.duplicate(true)
+    if not region.is_empty():
+        var nodes: Dictionary = data.get("r10_source_nodes",{}).duplicate(true)
+        nodes[region] = node.duplicate(true)
+        data["r10_source_nodes"] = nodes
+    hall.production_state = data
+
+func _r10_worker_ready(state: SimulationState, actor: DiscipleState, realm: int) -> bool:
+    if actor == null or not DiscipleRealmProgressV2.owns_v2_progression(actor) or not DiscipleRealmProgressV2.valid_profile(actor.v2_realm_progress) or not Eco01OriginVein.new().eligible_workers(state).has(actor.id):
+        return false
+    var progress := DiscipleRealmProgressV2.current(actor)
+    return maxi(int(progress["cultivation"]["realm"]),int(progress["body"]["realm"])) >= realm
+
+func start_regional_expedition(state: SimulationState, region: String, gather_id: StringName, haul_id: StringName, request_id: String) -> Dictionary:
+    if not r24_funded_jobs_enabled(state) or not R10_SOURCES.has(region) or bool(state.sect.economy_a_policy.get("sx_v55_bulk_production",false)) or request_id.is_empty() or request_id.length() > 80 or gather_id == haul_id:
+        return {"ok":false,"reason":"expedition_not_authorized"}
+    var id := R10_PREFIX+request_id
+    var key := "regional:"+id
+    if state.sect.economy_a_receipts.has(key):
+        var prior: Dictionary = state.sect.economy_a_receipts[key]
+        if str(prior.get("region","")) != region or str(prior.get("gather_id","")) != str(gather_id) or str(prior.get("haul_id","")) != str(haul_id):
+            return {"ok":false,"reason":"expedition_request_conflict"}
+        return {"ok":true,"already_settled":true,"receipt":prior.duplicate(true)}
+    var hall := _r7_dispatch_hall(state)
+    if hall == null or hall.status != BuildingSystem.STATUS_ACTIVE:
+        return {"ok":false,"reason":"expedition_hall_unavailable"}
+    var active := r10_active_expedition(state)
+    if not active.is_empty():
+        if str(active["job_id"]) == id and str(active["region"]) == region and str(active["gather_id"]) == str(gather_id) and str(active["haul_id"]) == str(haul_id):
+            return {"ok":true,"already_started":true,"job":active}
+        return {"ok":false,"reason":"expedition_slot_busy"}
+    if not r10_verified_region(state,region):
+        return {"ok":false,"reason":"expedition_region_not_verified"}
+    var spec: Dictionary = R10_SOURCES[region]
+    var gather: DiscipleState = state.disciples.get(gather_id)
+    var haul: DiscipleState = state.disciples.get(haul_id)
+    if not state.sect.workforce_enabled or not _r10_worker_ready(state,gather,int(spec["realm"])) or not _r10_worker_ready(state,haul,int(spec["realm"])) or OrganizationSystem.new().combat_role_for_disciple(state,haul_id) != OrganizationSystem.ROLE_LOGISTICS:
+        return {"ok":false,"reason":"expedition_workers_unavailable"}
+    var resource := str(spec["resource"])
+    if not ResourceRegistry.new().has(StringName(resource)):
+        return {"ok":false,"reason":"expedition_resource_missing"}
+    var node := r10_source_snapshot(state,region)
+    if int(node.get("stock",0)) < R10_CARGO:
+        return {"ok":false,"reason":"expedition_node_depleted"}
+    var gather_wage := r24_quote_cents(state,gather,WorkforceSystem.PROF_MINING,resource)
+    var haul_wage := r24_service_wage_cents(state,haul,WorkforceSystem.PROF_LOGISTICS,6000)
+    if gather_wage < 0 or haul_wage < 0 or r24_available_cash(state) < int((gather_wage+99)/100)+int((haul_wage+99)/100):
+        return {"ok":false,"reason":"expedition_wages_unfunded"}
+    var workforce := WorkforceSystem.new()
+    var level := workforce.profession_level_for_state(state,gather,WorkforceSystem.PROF_MINING)
+    var speed := ProfessionModifierSystem.new().total_work_speed_factor(state,gather,level)*R24EarnedGear.paid_profession_factor(state,gather,"mining","profession_work_speed",gather_wage)
+    var extract_ticks := maxi(1,ceili(float(spec["seconds"])/60.0/maxf(0.25,speed)))
+    var job := {"job_id":id,"region":region,"site":"C06","resource":resource,"quantity":R10_CARGO,"cargo":0,
+        "gather_id":str(gather_id),"haul_id":str(haul_id),"gather_wage":gather_wage,"haul_wage":haul_wage,
+        "gather_xp":workforce.expected_profession_xp_gain(state,gather,WorkforceSystem.PROF_MINING,WorkforceSystem.r24_workload_base_xp(float(spec["seconds"]))),
+        "haul_xp":workforce.expected_profession_xp_gain(state,haul,WorkforceSystem.PROF_LOGISTICS,WorkforceSystem.r24_workload_base_xp(240.0)),
+        "phase":"outbound","started_tick":state.tick,"finish_tick":state.tick+R10_LEG_TICKS,"extract_ticks":extract_ticks}
+    node["stock"] = int(node["stock"])-R10_CARGO
+    _r10_write(hall,job,region,node)
+    for worker in [gather,haul]:
+        worker.active_job_id = StringName(id)
+        worker.current_action = &"HOLD"
+    state.building_event_count += 1
+    return {"ok":true,"job":job.duplicate(true)}
+
+func recall_regional_expedition(state: SimulationState, job_id: String) -> Dictionary:
+    var hall := _r7_dispatch_hall(state)
+    var job := r10_active_expedition(state)
+    if hall == null or job.is_empty() or str(job["job_id"]) != job_id:
+        return {"ok":false,"reason":"expedition_missing"}
+    if str(job["phase"]) in ["return","recall"]:
+        return {"ok":true,"already_returning":true}
+    job["phase"] = "recall"
+    job["finish_tick"] = state.tick+R10_LEG_TICKS
+    _r10_write(hall,job)
+    state.building_event_count += 1
+    return {"ok":true}
+
+func process_regional_expedition(state: SimulationState) -> void:
+    var hall := _r7_dispatch_hall(state)
+    var job := r10_active_expedition(state)
+    if hall == null or job.is_empty() or not state.sect.economy_a_enabled:
+        return
+    var id := str(job["job_id"])
+    var key := "regional:"+id
+    var region := str(job["region"])
+    var spec: Dictionary = R10_SOURCES.get(region,{})
+    if spec.is_empty() or str(job.get("resource","")) != str(spec["resource"]) or int(job.get("quantity",0)) != R10_CARGO:
+        return
+    var gather: DiscipleState = state.disciples.get(StringName(job["gather_id"]))
+    var haul: DiscipleState = state.disciples.get(StringName(job["haul_id"]))
+    if state.sect.economy_a_receipts.has(key):
+        for worker in [gather,haul]:
+            if worker != null and str(worker.active_job_id) == id:
+                worker.active_job_id = &""
+                worker.current_action = &"EVALUATE"
+        _r10_write(hall,{})
+        state.building_event_count += 1
+        return
+    for worker in [gather,haul]:
+        if worker == null or str(worker.active_job_id) != id or worker.hp <= 0.0 or worker.injury_level != 0 or worker.region_id != &"sect" or not worker.active_pve_encounter_id.is_empty():
+            job["finish_tick"] = int(job["finish_tick"])+1
+            _r10_write(hall,job)
+            return
+    if state.tick < int(job["finish_tick"]):
+        return
+    match str(job["phase"]):
+        "outbound":
+            job["phase"] = "extract"
+            job["finish_tick"] = state.tick+int(job["extract_ticks"])
+        "extract":
+            job["cargo"] = R10_CARGO
+            job["phase"] = "return"
+            job["finish_tick"] = state.tick+R10_LEG_TICKS
+        "return","recall":
+            var delivered := str(job["phase"]) == "return"
+            var resource := StringName(job["resource"])
+            if delivered and (int(job.get("cargo",0)) != R10_CARGO or not WarehouseSystem.new().add(state,resource,R10_CARGO)):
+                return
+            if not delivered:
+                var node := r10_source_snapshot(state,region)
+                node["stock"] = mini(R10_CAPACITY,int(node["stock"])+R10_CARGO)
+                _r10_write(hall,job,region,node)
+            var workforce := WorkforceSystem.new()
+            if delivered:
+                var paid := settle_work_wage(state,gather,id+":gather",int(job["gather_wage"]),{"profession":"mining","outputs":{str(resource):R10_CARGO},"elapsed_ticks":int(job["extract_ticks"])})
+                if not bool(paid.get("already_settled",false)):
+                    gather.profession_xp["mining"] = workforce.profession_xp(gather,WorkforceSystem.PROF_MINING)+float(job["gather_xp"])
+            var haul_paid := settle_work_wage(state,haul,id+":haul",int(job["haul_wage"]),{"profession":"logistics","elapsed_ticks":2*R10_LEG_TICKS})
+            if delivered and not bool(haul_paid.get("already_settled",false)):
+                haul.profession_xp["logistics"] = workforce.profession_xp(haul,WorkforceSystem.PROF_LOGISTICS)+float(job["haul_xp"])
+            state.sect.economy_a_receipts[key] = {"kind":"regional_expedition","region":region,"gather_id":str(gather.id),"haul_id":str(haul.id),"resource_id":str(resource),"quantity":R10_CARGO if delivered else 0,"tick":state.tick}
+            state.sect.economy_a_event_count += 1
+            for worker in [gather,haul]:
+                worker.active_job_id = &""
+                worker.current_action = &"EVALUATE"
+            job = {}
+        _:
+            return
+    _r10_write(hall,job)
+    state.building_event_count += 1
 
 # Actual HP restoration service; never alters Injury, EXP, equipment or any
 # Sect-owned resource. Personal Stone debit is matched by Sect Stone credit.

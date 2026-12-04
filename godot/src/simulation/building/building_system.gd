@@ -1195,6 +1195,7 @@ func process_tick(state: SimulationState) -> void:
         Eco01OriginVein.new().process_tick(state)
     # Also return outstanding cargo if the economy is disabled while in flight.
     EconomySystem.new().process_funded_dispatch(state)
+    EconomySystem.new().process_regional_expedition(state)
     var ids: Array = state.buildings.keys()
     ids.sort()
     for raw_id in ids:

@@ -54,6 +54,10 @@ func _run() -> void:
         push_error("R9 phased field seed and harvest mismatch")
         quit(1)
         return
+    if not _r10_regional_gate():
+        push_error("R10 regional authority/node mismatch")
+        quit(1)
+        return
     print("R24 ECONOMY WORKLOAD QUOTE PASS")
     quit(0)
 
@@ -344,3 +348,29 @@ func _r9_field_lifecycle() -> bool:
     var cash := state.sect.spirit_stones
     var second := buildings.perform_spirit_field_step(state,actor,1.0)
     return bool(second.get("ok",false)) and state.sect.spirit_stones == cash and int(field.production_state.get("r9_seeds",{}).get("linh_coc",0)) == 1
+
+func _r10_regional_gate() -> bool:
+    var state := P37Factory.create_state(3031222)
+    var economy := EconomySystem.new()
+    var hall := BuildingSystem.new().ensure_main_hall(state)
+    if hall == null or not bool(economy.enable_v1(state).get("ok",false)):
+        return false
+    state.sect.economy_a_policy["r24_funded_jobs"] = true
+    var ids: Array = state.disciples.keys()
+    if economy.r10_verified_region(state,"hunt_r18") or bool(economy.start_regional_expedition(state,"hunt_r18",StringName(ids[0]),StringName(ids[1]),"closed").get("ok",false)):
+        return false
+    # Isolated predicate fixture, not a gameplay reward.
+    state.sect.v2_pve_settlement_receipts["qa-win"] = {"region_id":"hunt_r18","outcome":"win","reward_claimed":true}
+    if economy.r10_verified_region(state,"hunt_r18"):
+        return false
+    state.sect.v2_pve_reward_claims["qa-win"] = true
+    if not economy.r10_verified_region(state,"hunt_r18") or economy.r10_verified_region(state,"hunt_r26"):
+        return false
+    var data := hall.production_state.duplicate(true)
+    data["r10_source_nodes"] = {"hunt_r18":{"stock":0,"last_tick":0},"hunt_r26":{"stock":0,"last_tick":0}}
+    hall.production_state = data
+    state.tick = 24
+    if int(economy.r10_source_snapshot(state,"hunt_r18")["stock"]) != 2 or int(economy.r10_source_snapshot(state,"hunt_r26")["stock"]) != 0:
+        return false
+    state.tick = 36
+    return int(economy.r10_source_snapshot(state,"hunt_r26")["stock"]) == 2 and economy.r10_source_snapshot(state,"hunt_r17").is_empty()
