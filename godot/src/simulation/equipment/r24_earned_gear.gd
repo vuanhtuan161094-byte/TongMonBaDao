@@ -1650,7 +1650,7 @@ static func skill_condition_matches(condition: String, source: Dictionary, skill
         "owned cast skill vs elite": return cast_skill and elite
         "owned hand skill": return school == "palm"
         "owned guard skill": return effect == "guard"
-        "owned defensive sword skill": return school == "sword" and effect == "guard"
+        "owned defensive sword skill","owned guard/counter sword action": return school == "sword" and effect == "guard"
         "owned debuff": return effect in ["slow","mark","poison"]
         "owned mobility","actual mobility skill","owned mobility skill": return effect == "mobility"
     return false
@@ -1728,7 +1728,7 @@ static func direct_modifiers(effects: Array, self_actor: Dictionary, other: Dict
             "owned wind skill vs chilled target","water/ice vs chilled target":
                 var slow: Dictionary = other.get("status_effects",{}).get("slow",{})
                 var slow_skill := V63HumanSkillCombatSystem.skill_definition(str(slow.get("skill_id","")))
-                applies = not incoming and skill and (element == "wind" if condition == "owned wind skill vs chilled target" else element in ["water","ice"]) and now < float(slow.get("until",-1.0)) and str(slow_skill.get("element","")) in ["water","ice"]
+                applies = not incoming and skill and not owned_definition.is_empty() and (element == "wind" if condition == "owned wind skill vs chilled target" else element in ["water","ice"]) and now < float(slow.get("until",-1.0)) and str(slow_skill.get("element","")) in ["water","ice"]
             "direct hit while guarding": applies = incoming and (now < float(self_actor.get("guard_until",-1.0)) or (now < float(self_actor.get("learned_guard_until",-1.0)) and float(self_actor.get("learned_guard_factor",1.0)) < 1.0))
             "target has own active DoT": applies = not incoming and has_owned_status(self_actor,other,now,true)
             "target has own debuff": applies = not incoming and has_owned_status(self_actor,other,now)

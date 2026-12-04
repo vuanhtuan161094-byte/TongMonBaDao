@@ -249,6 +249,16 @@ func _run() -> void:
     if not _check(not equip.try_auto_upgrade(state,worker),"auto issue respects lock"): return
     worker.locked_equipment_slots.erase("head")
     if not _check(equip.try_auto_upgrade(state,worker) and str(worker.equipped_items.get("head","")) == head_id and str(state.sect.equipment_items[head_id]["owner_id"]) == str(worker_id) and state.sect.spirit_stones == auto_cash and worker.spirit_stones == auto_wallet,"auto issue real Sect item without purchase"): return
-    if not _check(not equip.try_auto_upgrade(state,worker),"auto issue does not replace occupied slots"): return
+    if not _check(not equip.try_auto_upgrade(state,worker),"auto issue does not replace without improvement"): return
+    # Use actual canonical same-template grade 2 output; the grade 1 fixture
+    # has no selected affixes or investments. Old instance stays in storage.
+    var upgrade_id := "qa-auto-head-upgrade"
+    state.sect.equipment_items[upgrade_id] = R24EarnedGear.make_earned_item("design.gear.r01.head",2,upgrade_id,"loot","qa-auto-upgrade","qa-auto-upgrade")
+    if not _check(not state.sect.equipment_items[upgrade_id].is_empty(),"auto upgrade fixture"): return
+    worker.locked_equipment_slots["head"] = true
+    if not _check(not equip.try_auto_upgrade(state,worker),"auto replacement respects lock"): return
+    worker.locked_equipment_slots.erase("head")
+    if not _check(equip.try_auto_upgrade(state,worker) and str(worker.equipped_items.get("head","")) == upgrade_id and str(state.sect.equipment_items[head_id]["location"]) == "storage" and str(state.sect.equipment_items[head_id]["owner_id"]).is_empty() and state.sect.spirit_stones == auto_cash and worker.spirit_stones == auto_wallet,"strictly stronger auto replacement preserves investment"): return
+    if not _check(not equip.try_auto_upgrade(state,worker),"auto replacement does not cycle"): return
     print("R24 ENHANCEMENT PAID LIFECYCLE PASS")
     quit(0)

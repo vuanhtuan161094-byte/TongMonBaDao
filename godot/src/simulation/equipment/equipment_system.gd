@@ -286,8 +286,34 @@ func try_auto_upgrade(state: SimulationState, disciple: DiscipleState) -> bool:
     return purchase_and_equip(state, disciple, StringName(best_id))
 
 # Combat policy authorizes conservative automatic allocation of existing
-# unowned earned items via the same manual issue transaction. Balanced and
-# frugal remain manual for R24. Do not replace a Build, spend or change weapon.
+# earned items via the same manual issue transaction. Balanced/frugal remain
+# manual. Replace only strictly dominated, ordinary, uninvested same-template
+# pieces, and return the old item intact. Never spend or change weapon.
+func _r24_safe_replacement(state: SimulationState, disciple: DiscipleState, slot: StringName, candidate: Dictionary) -> bool:
+    var old_id := str(disciple.equipped_items.get(str(slot),""))
+    if old_id.is_empty():
+        return true
+    var old := equipped_item(state,disciple,slot)
+    if old.is_empty() or not bool(old.get("r24_earned",false)) or not R24EarnedGear.valid_item(old) or R24EarnedGear.item_reserved(state,old_id):
+        return false
+    if str(old.get("recipe_id","")) != str(candidate.get("recipe_id","")) or not str(R24EarnedGear.definition(str(old["recipe_id"])).get("set_lineage","")).is_empty():
+        return false
+    # No automatic disposal of chosen affixes, imprints, service credit or
+    # invested enhancement progress, even if a stronger item is available.
+    if not old.get("r24_affixes",[]).is_empty() or not str(old.get("r24_chanvan","")).is_empty() or not old.get("r24_service_credit",{}).is_empty() or int(old.get("r24_enhancement",0)) > 0 or int(R24EarnedGear.enhancement_progress(old).get("xp",0)) > 0:
+        return false
+    if R24EarnedGear.xp_grade(candidate) < R24EarnedGear.xp_grade(old):
+        return false
+    var improved := false
+    var previous: Dictionary = old["stats"]
+    var next: Dictionary = candidate["stats"]
+    for channel in previous:
+        if not next.has(channel) or float(next[channel]) < float(previous[channel]):
+            return false
+        if float(next[channel]) > float(previous[channel]):
+            improved = true
+    return improved
+
 func _try_r24_storage_issue(state: SimulationState, disciple: DiscipleState) -> bool:
     if state.sect.equipment_policy != POLICY_COMBAT or not R24EarnedGear.worker_available_for_mentoring(state,disciple):
         return false
@@ -302,11 +328,11 @@ func _try_r24_storage_issue(state: SimulationState, disciple: DiscipleState) -> 
     for id in ids:
         var item: Dictionary = state.sect.equipment_items[id]
         var slot := StringName(item.get("slot",""))
-        if slot == SLOT_WEAPON or not R24_SLOTS.has(slot) or bool(disciple.locked_equipment_slots.get(str(slot),false)) or not str(disciple.equipped_items.get(str(slot),"")).is_empty():
+        if slot == SLOT_WEAPON or not R24_SLOTS.has(slot) or bool(disciple.locked_equipment_slots.get(str(slot),false)):
             continue
         if not bool(item.get("r24_earned",false)) or str(item.get("id","")) != str(id) or str(item.get("location","")) != str(LOCATION_STORAGE) or not str(item.get("owner_id","")).is_empty() or str(item.get("r24_source_kind","")) not in ["craft","loot"] or str(item.get("r24_source_receipt","")).is_empty():
             continue
-        if not R24EarnedGear.can_equip(disciple,item) or R24EarnedGear.item_reserved(state,str(id)):
+        if not R24EarnedGear.can_equip(disciple,item) or R24EarnedGear.item_reserved(state,str(id)) or not _r24_safe_replacement(state,disciple,slot,item):
             continue
         var realm := int(R24EarnedGear.definition(str(item["recipe_id"]))["realm"])
         var grade := R24EarnedGear.xp_grade(item)

@@ -650,8 +650,23 @@ func _run() -> void:
             push_error("R24 six-grade migration replay")
             quit(1)
             return
+    var cooldown_state := P37Factory.create_state(2048)
     for boss_id in V63HumanSkillCombatSystem.R24_NAMED_BOSS_ROUTES:
         var route: Dictionary = V63HumanSkillCombatSystem.R24_NAMED_BOSS_ROUTES[boss_id]
+        var cooldown := V63HumanSkillCombatSystem.ranked_boss_cooldown_ticks(boss_id)
+        if cooldown*4 != int(route["cooldown"]):
+            push_error("R24 named boss fourfold cooldown "+boss_id)
+            quit(1)
+            return
+        cooldown_state.sect.v2_pve_settlement_receipts = {"qa-terminal":{"v63_boss_id":boss_id,"settled_tick":100}}
+        cooldown_state.tick = 100+cooldown-1
+        var blocked := V63HumanSkillCombatSystem.ranked_boss_admission(cooldown_state,boss_id,str(route["region"]))
+        cooldown_state.tick += 1
+        var ready := V63HumanSkillCombatSystem.ranked_boss_admission(cooldown_state,boss_id,str(route["region"]))
+        if bool(blocked.get("ok",false)) or int(blocked.get("available_tick",0)) != 100+cooldown or not bool(ready.get("ok",false)):
+            push_error("R24 named boss cooldown exact boundary "+boss_id)
+            quit(1)
+            return
         var base_spawn := HuntingMapV2.spawn(str(route["region"]),5,"qa-ranked:"+boss_id,219)
         var ranked_spawn := V63HumanSkillCombatSystem.install_boss_spawn(base_spawn,boss_id,true,true)
         if not bool(ranked_spawn.get("ok",false)) or str(ranked_spawn["boss_actor"].get("r24_boss_rank","")) != str(route["rank"]) or int(ranked_spawn["boss_actor"]["realm_index"]) != int(route["realm"]):

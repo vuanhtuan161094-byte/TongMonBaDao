@@ -2258,6 +2258,17 @@ static func boss_challenge_coordinates(boss: Dictionary) -> Vector2i:
 # D16 authored candidate routes; apply only to new ranked finite encounters.
 const R24_NAMED_BOSS_ROUTES := {"tmb.boss.thiet_giap_son_vien":{"rank":"thu_linh","region":"thanh_truc_lam","realm":1,"floor":5,"cooldown":120},"tmb.boss.xich_viem_lang_vuong":{"rank":"dai_yeu","region":"bach_thach_khe","realm":1,"floor":7,"cooldown":240},"tmb.boss.bach_doc_chu_hau":{"rank":"yeu_vuong","region":"hac_phong_coc","realm":1,"floor":9,"cooldown":480},"tmb.boss.loi_nguc_tien_tuong":{"rank":"thu_linh","region":"hunt_r11","realm":11,"floor":6,"cooldown":240},"tmb.boss.han_nguyet_ao_hau":{"rank":"dai_yeu","region":"hunt_r15","realm":15,"floor":7,"cooldown":480},"tmb.boss.u_minh_co_tien":{"rank":"yeu_vuong","region":"hunt_r20","realm":20,"floor":10,"cooldown":960},"tmb.boss.cuu_tieu_kiep_long":{"rank":"thu_linh","region":"hunt_r30","realm":30,"floor":10,"cooldown":360},"tmb.boss.bat_diet_huyet_ma_ton":{"rank":"dai_yeu","region":"hunt_r30","realm":30,"floor":10,"cooldown":720},"tmb.boss.thai_so_phap_tac_de":{"rank":"yeu_vuong","region":"hunt_r30","realm":30,"floor":10,"cooldown":1440}}
 
+# Owner decision 2026-12-04: four times faster than D16 candidate.
+# The original route values remain the reference. Future paid acceleration
+# must use the same life/cooldown authority, not spawn a duplicate life.
+const R24_BOSS_COOLDOWN_DIVISOR := 4
+
+static func ranked_boss_cooldown_ticks(boss_id: String) -> int:
+    var route: Dictionary = R24_NAMED_BOSS_ROUTES.get(boss_id,{})
+    if route.is_empty():
+        return 0
+    return maxi(1,ceili(float(route["cooldown"])/float(R24_BOSS_COOLDOWN_DIVISOR)))
+
 static func ranked_boss_admission(state: SimulationState, boss_id: String, region: String) -> Dictionary:
     var route: Dictionary = R24_NAMED_BOSS_ROUTES.get(boss_id,{})
     if route.is_empty() or str(route["region"]) != region:
@@ -2268,10 +2279,10 @@ static func ranked_boss_admission(state: SimulationState, boss_id: String, regio
     var available_tick := 0
     for receipt in state.sect.v2_pve_settlement_receipts.values():
         if receipt is Dictionary and str(receipt.get("v63_boss_id","")) == boss_id:
-            available_tick = maxi(available_tick,int(receipt.get("settled_tick",0))+int(route["cooldown"]))
+            available_tick = maxi(available_tick,int(receipt.get("settled_tick",0))+ranked_boss_cooldown_ticks(boss_id))
     if state.tick < available_tick:
         return {"ok":false,"reason":"named_boss_cooldown","available_tick":available_tick}
-    return {"ok":true,"route":route.duplicate(true)}
+    return {"ok":true,"route":route.duplicate(true),"cooldown_ticks":ranked_boss_cooldown_ticks(boss_id)}
 
 static func install_boss_spawn(spawn_data: Dictionary, boss_id: String, scale_to_tier: bool = false, ranked: bool = false) -> Dictionary:
     var boss := boss_definition(boss_id)
