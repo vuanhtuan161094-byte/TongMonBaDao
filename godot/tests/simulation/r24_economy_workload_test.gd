@@ -240,8 +240,10 @@ func _funded_dispatch() -> bool:
     var start := economy.start_funded_dispatch(state,worker.id,resource,1,"qa-deliver")
     if not bool(start.get("ok",false)) or not R24EarnedGear.worker_busy(state,worker.id):
         return false
+    if bool(economy.sell_to_npc_v1(state,resource,1,"r7-dispatch:qa-deliver").get("ok",false)):
+        return false
     economy.process_funded_dispatch(state)
-    if state.sect.spirit_stones != before_cash:
+    if state.sect.spirit_stones != before_cash or warehouse.quantity(state,resource) != before_stock-1:
         return false
     state.tick += 1
     var wallet := worker.spirit_stones

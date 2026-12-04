@@ -737,7 +737,9 @@ func effective_market_daily_units(state: SimulationState) -> int:
     var day := int(state.tick/V2_DAY_TICKS)
     var sold := state.sect.economy_a_market_units_sold if state.sect.economy_a_market_day == day else 0
     var bought := state.sect.economy_a_market_units_bought if state.sect.economy_a_market_stock_day == day else 0
-    var settled := maxi(sold,bought)
+    var dispatch := r7_active_dispatch(state)
+    var committed := maxi(0,int(dispatch.get("quantity",0))) if int(dispatch.get("day",-1)) == day else 0
+    var settled := maxi(sold+committed,bought)
     if state.disciples.size() < 30:
         return maxi(baseline,settled)
     return maxi(maxi(baseline,mini(4000,state.disciples.size()*8)),settled)
@@ -969,6 +971,10 @@ func sell_quote_v1(state: SimulationState, resource_id: StringName, quantity: in
 func sell_to_npc_v1(state: SimulationState, resource_id: StringName, quantity: int, request_id: String) -> Dictionary:
     if state == null or not state.sect.economy_a_enabled:
         return {"ok":false,"reason":"economy_a_disabled"}
+    # Dispatch owns this receipt namespace; an immediate sale must never
+    # settle an in-flight contract by consuming a second Warehouse batch.
+    if request_id.begins_with(R7_DISPATCH_PREFIX):
+        return {"ok":false,"reason":"dispatch_receipt_namespace_reserved"}
     if request_id.is_empty():
         return {"ok":false,"reason":"missing_request_id"}
     var receipt_id := "market:%s" % request_id
