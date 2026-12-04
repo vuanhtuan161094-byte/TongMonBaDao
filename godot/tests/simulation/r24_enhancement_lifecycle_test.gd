@@ -115,6 +115,12 @@ func _run() -> void:
     state.sect.equipment_items["qa-a"] = forged_credit
     if not _check(R24EarnedGear.validate_transaction_state(state) == "invalid_r24_service_receipt:qa-a","forged credit rejected at Save boundary"): return
     state.sect.equipment_items["qa-a"] = original_item
+    var empty_credit := original_item.duplicate(true)
+    empty_credit["r24_service_credit"] = {}
+    empty_credit["r24_service_receipt"] = "missing-receipt"
+    if not _check(not R24EarnedGear.service_receipt_matches(state,empty_credit),"empty credit is not proof of a receipt"): return
+    var missing_special := {"kind":"artifact_refine","item_id":"missing","template_id":"missing","special_item_snapshot":{}}
+    if not _check(not R24EarnedGear._special_snapshot_matches(site.production_state,missing_special),"missing special item cannot settle"): return
     var fake_handoff := {"job_id":"qa-handoff","worker_id":str(worker_id),"handoff_count":1,"handoffs":[]}
     if not _check(not R24EarnedGear._valid_handoff_history(state,fake_handoff),"handoff count mismatch rejected"): return
     R24EarnedGear.process_site(state,site)

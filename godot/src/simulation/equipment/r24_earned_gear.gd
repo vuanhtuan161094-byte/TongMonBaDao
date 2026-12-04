@@ -206,6 +206,8 @@ static func start_artifact_order(state: SimulationState, worker_id: StringName, 
         EconomySystem.new().record_capital_payment(state,job_id,str(site.id),"production_fee",paid_cost)
     jobs.append({"job_id":job_id,"worker_id":str(worker_id),"kind":kind,"template_id":variant_id,"item_id":item_id,"target":target,"inputs":inputs,"fee":fee,"started_tick":state.tick,"finish_tick":state.tick+minutes,"r24_wage_cents":-1,
         "artifact_success":float(row["refinement_levels"][target-1]["success"]) if kind == "artifact_refine" else -1.0})
+    if kind in ["artifact_refine","artifact_attune"]:
+        jobs.back()["special_item_snapshot"] = item.duplicate(true)
     _init_work_clock(jobs.back())
     data["jobs"] = jobs
     data["sequence"] = sequence
@@ -228,6 +230,8 @@ static func complete_artifact_order(state: SimulationState, data: Dictionary, jo
     var items: Dictionary = data.get("artifacts",{})
     var item_id := str(job.get("item_id",""))
     var item: Dictionary = items.get(item_id,{})
+    if not _special_snapshot_matches(data,job):
+        return false
     match kind:
         "artifact_research":
             if books.has(id):
@@ -430,6 +434,8 @@ static func start_talisman_order(state: SimulationState, worker_id: StringName, 
         EconomySystem.new().record_capital_payment(state,job_id,str(site.id),"production_fee",paid_cost)
     jobs.append({"job_id":job_id,"worker_id":str(worker_id),"kind":kind,"template_id":variant_id,"item_id":item_id,"target":target,"inputs":inputs,"fee":fee,"started_tick":state.tick,"finish_tick":state.tick+minutes,"r24_wage_cents":wage,"profession_xp_gain":xp,"mentor_id":str(mentor_id),
         "talisman_charges":int(row["charges"]) if kind == "talisman_craft" else -1})
+    if kind == "talisman_attune":
+        jobs.back()["special_item_snapshot"] = item.duplicate(true)
     _init_work_clock(jobs.back())
     data["jobs"] = jobs
     data["sequence"] = sequence
@@ -454,6 +460,8 @@ static func complete_talisman_order(state: SimulationState, data: Dictionary, jo
     var items: Dictionary = data.get("talismans",{})
     var item_id := str(job.get("item_id",""))
     var item: Dictionary = items.get(item_id,{})
+    if not _special_snapshot_matches(data,job):
+        return false
     match kind:
         "talisman_research":
             if books.has(id):
@@ -2025,20 +2033,23 @@ static func _add_service(a: Dictionary, b: Dictionary) -> Dictionary:
             result["bom"][material] = int(result["bom"].get(material,0))+int(source["bom"][material])
     return result
 
-static func verified_service_credit(state: SimulationState, item: Dictionary) -> Dictionary:
+static func service_receipt_matches(state: SimulationState, item: Dictionary) -> bool:
     var receipt_id := str(item.get("r24_service_receipt",""))
     if receipt_id.is_empty():
-        return {}
+        return false
     var site := BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_R24_FORGE)
     if site == null:
-        return {}
+        return false
     var record = site.production_state.get("settled_jobs",{}).get(receipt_id,{})
     var credit = item.get("r24_service_credit",{})
     if not record is Dictionary or not valid_service_credit(credit):
+        return false
+    return str(record.get("status","")) == "completed" and str(record.get("kind","")) in ["enhance","promote","ascend","transfer"] and str(record.get("service_item","")) == str(item.get("id","")) and record.has("service_credit") and record["service_credit"] == credit
+
+static func verified_service_credit(state: SimulationState, item: Dictionary) -> Dictionary:
+    if not service_receipt_matches(state,item):
         return {}
-    if str(record.get("status","")) != "completed" or str(record.get("kind","")) not in ["enhance","promote","ascend","transfer"] or str(record.get("service_item","")) != str(item.get("id","")) or not record.has("service_credit") or record["service_credit"] != credit:
-        return {}
-    return credit.duplicate(true)
+    return item.get("r24_service_credit",{}).duplicate(true)
 
 static func _record_enhancement_service(item: Dictionary, old_level: int, next_level: int, admitted: Dictionary) -> void:
     if not current_quality(item):
@@ -2768,6 +2779,8 @@ static func cancel_order_quote(state: SimulationState, job_id: String) -> Dictio
             return {"ok":false,"reason":"forge_job_already_settled"}
         if str(job.get("kind","")) == "build":
             return {"ok":false,"reason":"forge_construction_cancel_policy_required"}
+        if not _valid_handoff_history(state,job):
+            return {"ok":false,"reason":"forge_handoff_history_invalid"}
         var unstarted := state.tick == int(job.get("started_tick",-1))
         if not unstarted and int(job.get("r24_wage_cents",-1)) > 0 and int(job.get("work_last_tick",-1)) != state.tick:
             return {"ok":false,"reason":"forge_wait_for_scheduler_accounting"}
@@ -2820,6 +2833,11 @@ static func cancel_order(state: SimulationState, job_id: String, confirmed: Dict
     var settled: Dictionary = data.get("settled_jobs",{})
     settled[job_id] = {"status":"cancelled","kind":str(job["kind"]),"worker_id":str(job["worker_id"]),
         "tick":state.tick,"returned":quote["items"].duplicate(true),"fee_refund":0,"wage_due_cents":int(quote["wage_due_cents"]),"payee_id":str(quote["payee_id"])}
+    if job.has("handoffs"):
+        settled[job_id]["handoffs"] = job["handoffs"].duplicate(true)
+        settled[job_id]["original_wage_cents"] = int(job["original_wage_cents"])
+        settled[job_id]["final_wage_cents"] = int(job["r24_wage_cents"])
+        settled[job_id]["released_wage_cents"] = int(quote["wage_released_cents"])
     data["settled_jobs"] = settled
     data["jobs"] = remaining
     site.production_state = data
@@ -2976,6 +2994,41 @@ static func _valid_handoff_history(state: SimulationState, job: Dictionary) -> b
         return true
     return previous == str(job.get("worker_id","")) and int(job.get("original_wage_cents",-1)) == total+int(job.get("r24_wage_cents",-1))
 
+# Only prospective jobs have a frozen special-item snapshot; do not
+# manufacture historical snapshots from the current catalogue or ownership.
+static func _special_snapshot_matches(data: Dictionary, job: Dictionary) -> bool:
+    var kind := str(job.get("kind",""))
+    var bucket := "artifacts" if kind in ["artifact_refine","artifact_attune"] else ("talismans" if kind == "talisman_attune" else "")
+    if bucket.is_empty():
+        return not job.has("special_item_snapshot")
+    var id := str(job.get("item_id",""))
+    var items = data.get(bucket,{})
+    if id.is_empty() or not items is Dictionary:
+        return false
+    var current = items.get(id,{})
+    if not current is Dictionary or current.is_empty() or str(current.get("id","")) != id or str(current.get("variant","")) != str(job.get("template_id","")):
+        return false
+    if not (artifact_valid(current) if bucket == "artifacts" else talisman_occupies_slot(current)):
+        return false
+    return not job.has("special_item_snapshot") or (job["special_item_snapshot"] is Dictionary and current == job["special_item_snapshot"])
+
+# Terminal handoffs must retain the same chain as their active job.
+static func _terminal_handoff_matches(state: SimulationState, id: String, record: Dictionary) -> bool:
+    if not record.has("handoffs"):
+        return true
+    var history = record["handoffs"]
+    if not history is Array or history.is_empty():
+        return false
+    var final_cents := int(record.get("final_wage_cents",-1))
+    if final_cents < 0:
+        return false
+    var job := {"job_id":id,"worker_id":record.get("worker_id",""),"handoff_count":history.size(),"handoffs":history,"original_wage_cents":record.get("original_wage_cents",-1),"r24_wage_cents":final_cents}
+    if not _valid_handoff_history(state,job):
+        return false
+    if str(record.get("status","")) == "cancelled":
+        return int(record.get("wage_due_cents",-1)) >= 0 and int(record.get("released_wage_cents",-1)) >= 0 and int(record["wage_due_cents"])+int(record["released_wage_cents"]) == final_cents
+    return true
+
 # EQ07 transaction boundary: validate persisted queues before offline replay.
 static func validate_transaction_state(state: SimulationState) -> String:
     var jobs_seen: Dictionary = {}
@@ -2999,6 +3052,8 @@ static func validate_transaction_state(state: SimulationState) -> String:
                 return "forge_settlement_shape:"+key
             if key != "r24-forge-build:"+str(site.id) and (not key.begins_with(prefix) or not key.trim_prefix(prefix).is_valid_int() or int(key.trim_prefix(prefix)) <= 0 or int(key.trim_prefix(prefix)) > sequence):
                 return "forge_settlement_sequence:"+key
+            if not _terminal_handoff_matches(state,key,record):
+                return "forge_terminal_handoff:"+key
         for raw in raw_jobs:
             if not raw is Dictionary:
                 return "forge_job_shape"
@@ -3028,6 +3083,8 @@ static func validate_transaction_state(state: SimulationState) -> String:
                     return "forge_work_clock:"+id
             if not _valid_handoff_history(state,job):
                 return "forge_handoff_history:"+id
+            if not _special_snapshot_matches(data,job):
+                return "forge_special_snapshot:"+id
             if not job.get("item_snapshots",{}) is Dictionary:
                 return "forge_item_snapshot_shape:"+id
             jobs_seen[id] = true
@@ -3067,7 +3124,7 @@ static func validate_transaction_state(state: SimulationState) -> String:
             continue
         if str(item.get("id","")) != str(key) or not valid_item(item):
             return "invalid_r24_item:"+str(key)
-        if not str(item.get("r24_service_receipt","")).is_empty() and verified_service_credit(state,item) != item.get("r24_service_credit",{}):
+        if not str(item.get("r24_service_receipt","")).is_empty() and not service_receipt_matches(state,item):
             return "invalid_r24_service_receipt:"+str(key)
         var source := str(item.get("r24_source_kind",""))
         var receipt := str(item.get("r24_source_receipt",""))
@@ -3104,6 +3161,10 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
             remaining.append(job)
             continue
         if settled.has(identity):
+            continue
+        if not _valid_handoff_history(state,job) or not _special_snapshot_matches(data,job):
+            job["blocked_reason"] = "transaction_snapshot_or_handoff_conflict"
+            remaining.append(job)
             continue
         if state.sect.economy_a_receipts.has("wage:"+identity):
             # Legacy ambiguous settlement: quarantine rather than mint a
@@ -3294,7 +3355,7 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
             data["mentor_transmissions"] = transmissions
             mentor.current_action = &"EVALUATE"
         if int(job.get("r24_wage_cents",-1)) >= 0:
-            EconomySystem.new().settle_work_wage(state,mentor if mentor != null else worker,job_id,int(job["r24_wage_cents"]))
+            EconomySystem.new().settle_work_wage(state,mentor if mentor != null else worker,job_id,int(job["r24_wage_cents"]),{"kind":"forge_completed","order_kind":kind,"template_id":template_id,"elapsed_ticks":int(job.get("work_done_ticks",0)),"inputs":job.get("inputs",{}).duplicate(true)})
         if kind in ["craft","enhance","promote","ascend","transfer","enhance_crystal","enhance_ward","reroll","refine"] and float(job.get("forge_xp",0.0)) > 0.0:
             var profession_key := str(WorkforceSystem.PROF_FORGING)
             worker.profession_xp[profession_key] = WorkforceSystem.new().profession_xp(worker,WorkforceSystem.PROF_FORGING)+float(job["forge_xp"])
