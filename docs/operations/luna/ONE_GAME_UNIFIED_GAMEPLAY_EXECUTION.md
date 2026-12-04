@@ -1,0 +1,19 @@
+# ONE GAME — Unified gameplay execution and acceptance
+2026-12-04. User decision: combine former Gameplay A and B into one gameplay delivery stream. Baseline ccb4ccca2222bf67f7594f48afed55214ed74f35 (A R4/B R14). Existing code, module boundaries, locked rules and historical records retained. No branch merge or duplicate system.
+## Current gate
+G01 compilation and foundation. CI #175 run 47283754487 job 144875448407 cancelled after script compilation failures during canonical warehouse migration smoke. Prior EconomySystem:337 id inference error absent in this log after B R13; R24EarnedGear unresolved class parser error remains, no source-line diagnosis exposed by dependent script. Factory Nil and Save/consumer failures follow. Direct check-only preflight added before simulation using unchanged strict wrapper; no weakening or claimed repair. Do not edit Core to silence cascades. No additional push until current CI evidence read unless an actual blocker is identified.
+## Single execution backlog
+| Gate | Existing IDs | Acceptance |
+|---|---|---|
+| G01 | compiler / runtime foundation | direct compile, canonical Save/Warehouse, focused economy/enhancement on same HEAD |
+| G02 | C01–C08,C17,X06 | ownership, frozen quotes, terminal receipts, cancellation/handoff, migration, replay; no invented credits |
+| G03 | X01–X06,C16,C22,C26 | earned incomes/sources, eight professions, capacity, production, capital, 30 realms |
+| G04 | C09–C15 | grade, +25, affixes, Chan Van, sets, combat/profession consumers |
+| G05 | C18–C21 | monsters, elites, bosses, loot entitlement and regions |
+| G06 | C23–C25 | trade, wallet, reserve, AI, native UI adapter boundary |
+| G07 | C27–C30 | scaling, catalogue/legacy, earned PvE and exact Web evidence |
+This is an ordering of existing tasks, not a new subsystem. G02/G03 share X06 and other contracts; one implementation and one acceptance matrix, no duplicate ledger.
+## Common contract and outstanding decisions
+Use ONE_GAME_CROSS_SYSTEM_TRANSACTION_CONTRACT_R4.md including B R13/R14 acknowledgement. Narrow same-band, whole-active terms remain binding. Preserve historical assets, no invented payments, exact receipt precedence. Former A/B labels now identify module/history only, not chat owners or separate approval queues. Multi-band/phase/payee/construction/legacy credit policies remain unresolved; do not enable unsupported operations until actual evidence and tests. One shared owner can resolve these within authorized design, not bypass invariants. Art/UI/VFX ownership remains independent.
+## Constraints
+ONE GAME, Web only, VFX HOLD, +25, EXP LOCK, no Core modification, no merge main, no Codex Cloud. No fake resources, no tests weakened, no speculative reprice. Final acceptance requires exact HEAD CI plus actual Web runtime evidence. This commit adds diagnosis and governance, not transaction feature closure.

@@ -65,6 +65,16 @@ jobs:
         run: |
           set -euo pipefail
           bash tools/qa/run_godot_strict.sh --headless --path godot --editor --quit
+      # Compile the two shared foundation owners directly before starting a
+      # simulation. A dependent class failure must not hide the root parser
+      # diagnostic or leave a failed SceneTree running until job timeout.
+      - name: Direct shared foundation parser preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash tools/qa/run_godot_strict.sh --headless --path godot --check-only --script res://src/simulation/equipment/r24_enhancement_v2.gd
+          bash tools/qa/run_godot_strict.sh --headless --path godot --check-only --script res://src/simulation/equipment/r24_earned_gear.gd
+          bash tools/qa/run_godot_strict.sh --headless --path godot --check-only --script res://src/simulation/economy/economy_system.gd
       - name: Canonical save and warehouse smoke
         run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/safe_02_warehouse_migration_test.gd
       - name: Explicit economy workload acceptance

@@ -21,3 +21,6 @@ B accepts the current narrowly scoped frozen-contract terms for same-tick cancel
 
 ## B R14 — terminal precedence
 For R7 dispatch and R10 expedition, an existing terminal delivery/cancellation receipt takes precedence over a stale in-flight snapshot. A lone wage receipt without terminal settlement is ambiguous: reject further admissions, cancellation/recall and runtime delivery for that ID; preserve persisted evidence and do not manufacture cargo or refunds. The runtime guard is not a historical recovery policy or a replacement for shared Save validation. X05/X06 partial; focused R7 replay regression added, not yet executed.
+
+## Unified gameplay governance — G01
+Former A/B labels denote subsystem boundaries only. User has authorized one gameplay delivery stream; one HEAD, one prioritized backlog and one acceptance gate. All existing acknowledged R4/R13/R14 transactional rules remain unchanged. Unresolved quotes and migration policies are tracked in ONE_GAME_UNIFIED_GAMEPLAY_EXECUTION.md, not treated as approved by the consolidation. No separate chat acknowledgement required going forward.
