@@ -70,14 +70,17 @@ static func level_for_xp(realm: int, grade: int, xp: int) -> int:
             return level
     return 0
 
-static func transfer_terms(a_realm: int, b_realm: int, a_grade: int, b_grade: int, level: int, value: int, portable_xp: int = -1) -> Dictionary:
+static func transfer_terms(a_realm: int, b_realm: int, a_grade: int, b_grade: int, level: int, value: int, portable_xp: int = -1, a_quality: int = -1, b_quality: int = -1) -> Dictionary:
     if a_realm < 1 or b_realm > 30 or b_realm < a_realm or b_realm > a_realm+1 or a_grade < 1 or b_grade < a_grade or b_grade > 12 or level < 0 or level > 25 or value <= 0:
         return {"ok":false,"reason":"invalid_transfer_progression"}
     var xp := portable_xp if portable_xp >= 0 else xp_threshold(a_realm,a_grade,level)
     if xp <= 0 or xp > xp_threshold(a_realm,a_grade,25)+crystal_xp(material_tier(a_realm))-1 or level_for_xp(a_realm,a_grade,xp) > level:
         return {"ok":false,"reason":"no_transferable_enhancement_xp"}
     var target := level_for_xp(b_realm,b_grade,xp)
-    var rate := 0.004+0.002*(b_realm-a_realm)+0.001*(b_grade-a_grade)
+    var grade_delta := b_grade-a_grade
+    if a_quality >= 1 and b_quality >= a_quality and b_quality <= 6:
+        grade_delta = b_quality-a_quality
+    var rate := 0.004+0.002*(b_realm-a_realm)+0.001*grade_delta
     var fee := maxi(1,ceili(float(value)*rate*maxi(1,level)*(1.0+0.05*(b_grade-1))))
     return {"ok":true,"target":target,"fee_lt":fee,"before":level,"bom":{},
         "xp":xp,"next_threshold":xp_threshold(b_realm,b_grade,mini(25,target+1)),

@@ -83,6 +83,13 @@ func _run() -> void:
     site.production_state["jobs"] = [cancelled_job]
     R24EarnedGear.process_site(state,site)
     if not _check(site.production_state["jobs"].is_empty() and warehouse.quantity(state,crystal) == before_crystals+4,"cancelled job replay rejected"): return
+    var elapsed_order := R24EarnedGear.start_order(state,worker_id,SOURCE,"enhance_crystal")
+    if not _check(bool(elapsed_order.get("ok",false)),"elapsed cancel admission"): return
+    state.tick += 1
+    R24EarnedGear.process_site(state,site)
+    var elapsed_quote := R24EarnedGear.cancel_order_quote(state,str(elapsed_order["job_id"]))
+    if not _check(bool(elapsed_quote.get("ok",false)) and int(elapsed_quote.get("wage_due_cents",0)) > 0 and elapsed_quote.get("items",{}).is_empty(),"elapsed cancel wage and sunk inputs"): return
+    if not _check(bool(R24EarnedGear.cancel_order(state,str(elapsed_order["job_id"]),elapsed_quote).get("ok",false)) and state.sect.economy_a_receipts.has("wage:"+str(elapsed_order["job_id"])) and warehouse.quantity(state,crystal) == before_crystals+4,"elapsed cancellation canonical settlement"): return
     var before_ward := warehouse.quantity(state,ward)
     var ward_order := R24EarnedGear.start_order(state,worker_id,SOURCE,"enhance_ward")
     if not _check(bool(ward_order.get("ok",false)) and warehouse.quantity(state,crystal) == before_crystals+1,"paid ward admission: "+str(ward_order)): return
