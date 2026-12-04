@@ -355,6 +355,14 @@ func _is_payload_shape_valid(data: Dictionary) -> bool:
     # IDs. On Hall V2 saves that can silently remove a paid House or disciple.
     # Reject the raw wire payload before from_dict() erases that evidence.
     var sect_payload: Dictionary = data["sect"]
+    if sect_payload.has("equipment_items"):
+        var raw_equipment = sect_payload["equipment_items"]
+        if not raw_equipment is Dictionary:
+            return false
+        for key in raw_equipment:
+            var raw_item = raw_equipment[key]
+            if not raw_item is Dictionary or str(raw_item.get("id",key)) != str(key):
+                return false
     if sect_payload.has("hall_governance"):
         if not (data.get("buildings") is Array):
             return false

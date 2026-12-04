@@ -2688,6 +2688,93 @@ static func item_reserved(state: SimulationState, item_id: String) -> bool:
                     return true
     return false
 
+# EQ07: cancellation and reassignment use the same queue and Job ID.
+# Until B supplies partial-labor/refund terms, started paid jobs fail closed.
+static func cancel_order_quote(state: SimulationState, job_id: String) -> Dictionary:
+    var site := BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    if site == null or job_id.is_empty():
+        return {"ok":false,"reason":"forge_job_missing"}
+    for raw in site.production_state.get("jobs",[]):
+        var job: Dictionary = raw
+        if str(job.get("job_id","")) != job_id:
+            continue
+        if site.production_state.get("settled_jobs",{}).has(job_id) or state.sect.economy_a_receipts.has("wage:"+job_id):
+            return {"ok":false,"reason":"forge_job_already_settled"}
+        if str(job.get("kind","")) == "build":
+            return {"ok":false,"reason":"forge_construction_cancel_policy_required"}
+        var unstarted := state.tick == int(job.get("started_tick",-1))
+        if not unstarted and int(job.get("r24_wage_cents",-1)) > 0:
+            return {"ok":false,"reason":"partial_wage_settlement_policy_required"}
+        var returned: Dictionary = job.get("inputs",{}).duplicate(true) if unstarted else {}
+        var warehouse := WarehouseSystem.new()
+        for material in returned:
+            if int(returned[material]) > WarehouseSystem.MAX_SAFE_STACK-warehouse.quantity(state,StringName(material)):
+                return {"ok":false,"reason":"forge_cancel_return_capacity"}
+        return {"ok":true,"job_id":job_id,"job":job.duplicate(true),"tick":state.tick,
+            "items":returned,"fee_refund":0,"wage_released_cents":maxi(0,int(job.get("r24_wage_cents",-1)))}
+    return {"ok":false,"reason":"forge_job_missing"}
+
+static func cancel_order(state: SimulationState, job_id: String, confirmed: Dictionary) -> Dictionary:
+    var quote := cancel_order_quote(state,job_id)
+    if not bool(quote.get("ok",false)):
+        return quote
+    if quote != confirmed:
+        return {"ok":false,"reason":"forge_cancel_confirmation_required_or_stale"}
+    var site := BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    var before := state.sect.warehouse_resources.duplicate(true)
+    var events := state.sect.warehouse_event_count
+    var warehouse := WarehouseSystem.new()
+    for material in quote["items"]:
+        if not warehouse.add(state,StringName(material),int(quote["items"][material])):
+            state.sect.warehouse_resources = before
+            state.sect.warehouse_event_count = events
+            return {"ok":false,"reason":"forge_cancel_return_failed"}
+    var data := site.production_state.duplicate(true)
+    var remaining: Array = []
+    var job: Dictionary = quote["job"]
+    for pending in data.get("jobs",[]):
+        if str(pending.get("job_id","")) != job_id:
+            remaining.append(pending)
+    var settled: Dictionary = data.get("settled_jobs",{})
+    settled[job_id] = {"status":"cancelled","kind":str(job["kind"]),"worker_id":str(job["worker_id"]),
+        "tick":state.tick,"returned":quote["items"].duplicate(true),"fee_refund":0}
+    data["settled_jobs"] = settled
+    data["jobs"] = remaining
+    site.production_state = data
+    for owner_id in [str(job["worker_id"]),str(job.get("mentor_id",""))]:
+        var owner: DiscipleState = state.disciples.get(StringName(owner_id))
+        if owner != null and owner.region_id == &"sect" and owner.current_action == &"HOLD" and not worker_busy(state,owner.id):
+            owner.current_action = &"EVALUATE"
+    state.building_event_count += 1
+    return quote
+
+# A zero-elapsed, zero-wage research/upgrade job can be reassigned without
+# changing any paid quote, outcome seed, learner identity or accrued wage.
+# Other jobs require the B-owned remaining wage/qualification quote.
+static func reassign_unstarted_order(state: SimulationState, job_id: String, replacement_id: StringName) -> Dictionary:
+    var buildings := BuildingSystem.new()
+    var site := buildings.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    var replacement: DiscipleState = state.disciples.get(replacement_id)
+    if site == null or not _available(state,replacement) or replacement.work_group_id != &"forge_hall" or not buildings.active_worker_ids(state,site).has(replacement_id):
+        return {"ok":false,"reason":"forge_replacement_unavailable"}
+    var data := site.production_state.duplicate(true)
+    if data.get("settled_jobs",{}).has(job_id) or state.sect.economy_a_receipts.has("wage:"+job_id):
+        return {"ok":false,"reason":"forge_job_already_settled"}
+    for job in data.get("jobs",[]):
+        if str(job.get("job_id","")) != job_id:
+            continue
+        if state.tick != int(job.get("started_tick",-1)) or int(job.get("r24_wage_cents",-1)) > 0 or not str(job.get("mentor_id","")).is_empty() or str(job.get("kind","")) not in ["research","upgrade"]:
+            return {"ok":false,"reason":"forge_reassignment_requires_remaining_work_quote"}
+        var previous: DiscipleState = state.disciples.get(StringName(str(job["worker_id"])))
+        job["worker_id"] = str(replacement_id)
+        site.production_state = data
+        replacement.current_action = &"HOLD"
+        if previous != null and previous.region_id == &"sect" and previous.current_action == &"HOLD" and not worker_busy(state,previous.id):
+            previous.current_action = &"EVALUATE"
+        state.building_event_count += 1
+        return {"ok":true,"job_id":job_id,"worker_id":str(replacement_id),"finish_tick":int(job["finish_tick"])}
+    return {"ok":false,"reason":"forge_job_missing"}
+
 # EQ07 transaction boundary: validate persisted queues before offline replay.
 static func validate_transaction_state(state: SimulationState) -> String:
     var jobs_seen: Dictionary = {}
@@ -2702,6 +2789,15 @@ static func validate_transaction_state(state: SimulationState) -> String:
         var receipts = data.get("settled_jobs",{})
         if not raw_jobs is Array or not receipts is Dictionary or int(data.get("sequence",0)) < 0:
             return "forge_queue_shape"
+        var prefix := "r24-forge:%s:"%str(site.id)
+        var sequence := int(data.get("sequence",0))
+        for receipt_id in receipts:
+            var record = receipts[receipt_id]
+            var key := str(receipt_id)
+            if not record is Dictionary or str(record.get("status","")) not in ["completed","cancelled"] or str(record.get("worker_id","")).is_empty():
+                return "forge_settlement_shape:"+key
+            if key != "r24-forge-build:"+str(site.id) and (not key.begins_with(prefix) or not key.trim_prefix(prefix).is_valid_int() or int(key.trim_prefix(prefix)) <= 0 or int(key.trim_prefix(prefix)) > sequence):
+                return "forge_settlement_sequence:"+key
         for raw in raw_jobs:
             if not raw is Dictionary:
                 return "forge_job_shape"
@@ -2712,10 +2808,17 @@ static func validate_transaction_state(state: SimulationState) -> String:
             var mentor := str(job.get("mentor_id",""))
             if id.is_empty() or jobs_seen.has(id) or receipts.has(id) or worker.is_empty() or workers_seen.has(worker) or int(job.get("finish_tick",0)) <= int(job.get("started_tick",-1)):
                 return "forge_job_identity_or_timer:"+id
+            if id != "r24-forge-build:"+str(site.id) and (not id.begins_with(prefix) or not id.trim_prefix(prefix).is_valid_int() or int(id.trim_prefix(prefix)) <= 0 or int(id.trim_prefix(prefix)) > sequence):
+                return "forge_job_sequence:"+id
             if kind not in ["build","upgrade","research","learn","rare_learn","craft","enhance","enhance_crystal","enhance_ward","promote","ascend","transfer","reroll","refine","inscribe","artifact_research","artifact_learn","artifact_craft","artifact_refine","artifact_attune","talisman_research","talisman_learn","talisman_craft","talisman_attune"]:
                 return "forge_job_kind:"+id
             if int(job.get("r24_wage_cents",-1)) < -1 or int(job.get("fee",0)) < 0 or not job.get("inputs",{}) is Dictionary:
                 return "forge_job_payment:"+id
+            var registry := ResourceRegistry.new()
+            for material in job.get("inputs",{}):
+                var quantity = job["inputs"][material]
+                if not registry.has(StringName(material)) or not (quantity is int or quantity is float) or not is_finite(float(quantity)) or float(quantity) <= 0.0 or float(quantity) > float(WarehouseSystem.MAX_SAFE_STACK) or float(quantity) != floor(float(quantity)):
+                    return "forge_job_input:"+id
             jobs_seen[id] = true
             workers_seen[worker] = true
             if not mentor.is_empty():
@@ -2770,10 +2873,10 @@ static func validate_transaction_state(state: SimulationState) -> String:
     return ""
 
 static func process_site(state: SimulationState, site: BuildingState) -> void:
+    if site.production_state.get("jobs",[]).is_empty():
+        return
     var data := site.production_state.duplicate(true)
     var jobs: Array = data.get("jobs",[])
-    if jobs.is_empty():
-        return
     var remaining: Array = []
     var settled: Dictionary = data.get("settled_jobs",{})
     for job in jobs:
@@ -2783,19 +2886,32 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
             continue
         if settled.has(identity):
             continue
+        if state.sect.economy_a_receipts.has("wage:"+identity):
+            # Legacy ambiguous settlement: quarantine rather than mint a
+            # second product or XP using an already-paid wage identity.
+            job["blocked_reason"] = "legacy_wage_receipt_conflict"
+            remaining.append(job)
+            continue
+        if int(job.get("r24_wage_cents",-1)) >= 0 and not state.sect.economy_a_enabled:
+            job["blocked_reason"] = "wage_authority_unavailable"
+            remaining.append(job)
+            continue
         var worker_id := StringName(job.get("worker_id",""))
         var worker: DiscipleState = state.disciples.get(worker_id)
         var mentor_id := StringName(job.get("mentor_id",""))
         var mentor: DiscipleState = state.disciples.get(mentor_id) if mentor_id != &"" else null
         if mentor_id != &"" and (mentor == null or mentor.hp <= 0.0 or mentor.injury_level != 0 or mentor.region_id != &"sect" or not mentor.active_pve_encounter_id.is_empty()):
             job["finish_tick"] = int(job["finish_tick"])+1
+            job["blocked_reason"] = "mentor_unavailable"
             remaining.append(job)
             continue
         if worker == null or worker.hp <= 0.0 or worker.injury_level != 0 or worker.region_id != &"sect" \
                 or not worker.active_pve_encounter_id.is_empty():
             job["finish_tick"] = int(job["finish_tick"])+1
+            job["blocked_reason"] = "worker_unavailable"
             remaining.append(job)
             continue
+        job.erase("blocked_reason")
         if state.tick < int(job["finish_tick"]):
             remaining.append(job)
             continue
@@ -2829,6 +2945,7 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
             var output_id := StringName(str(production.get("output_id","")))
             var count := int(production.get("output_count",0))
             if count <= 0 or not WarehouseSystem.new().add(state,output_id,count):
+                job["blocked_reason"] = "output_invalid_or_warehouse_full"
                 remaining.append(job)
                 continue
         elif kind == "research":
@@ -3420,26 +3537,33 @@ static func dismantle_equipment(state: SimulationState, item_id: String, confirm
             return {"ok":false,"reason":"dismantle_warehouse_commit_failed"}
     # Durable consumption evidence is retained in the existing forge authority.
     var site := BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_R24_FORGE)
-    if site == null:
-        state.sect.warehouse_resources = before
-        state.sect.warehouse_event_count = events
-        return {"ok":false,"reason":"dismantle_authority_missing"}
-    var consumed: Dictionary = site.production_state.get("consumed_items",{})
-    consumed[item_id] = {"kind":"dismantle","tick":state.tick,"source_receipt":str(state.sect.equipment_items[item_id].get("r24_source_receipt",""))}
-    site.production_state["consumed_items"] = consumed
+    if site != null:
+        var consumed: Dictionary = site.production_state.get("consumed_items",{})
+        consumed[item_id] = {"kind":"dismantle","tick":state.tick,"source_receipt":str(state.sect.equipment_items[item_id].get("r24_source_receipt",""))}
+        site.production_state["consumed_items"] = consumed
     state.sect.equipment_items.erase(item_id)
     state.sect.equipment_event_count += 1
     return quote
 
-static func recover_enhancement(state: SimulationState, item_id: String) -> Dictionary:
+static func recovery_quote(state: SimulationState, item_id: String) -> Dictionary:
+    if not enabled(state):
+        return {"ok":false,"reason":"forge_not_enabled"}
+    var item: Dictionary = state.sect.equipment_items.get(item_id,{})
+    if not _enhancement_storage_eligible(state,item,item_id) or int(enhancement_progress(item)["xp"]) <= 0:
+        return {"ok":false,"reason":"recover_requires_enhanced_unreserved_storage_item"}
+    return {"ok":true,"item_id":item_id,"revision":hash(JSON.stringify(item)),"items":EnhancementV2.recovered_materials(item),"level":0}
+
+static func recover_enhancement(state: SimulationState, item_id: String, confirmed: Dictionary = {}) -> Dictionary:
     if not enabled(state):
         return {"ok":false,"reason":"forge_not_enabled"}
     var item: Dictionary = state.sect.equipment_items.get(item_id,{})
     if not _enhancement_storage_eligible(state,item,item_id) or int(enhancement_progress(item)["xp"]) <= 0:
         return {"ok":false,"reason":"recover_requires_enhanced_unreserved_storage_item"}
     var recovered := EnhancementV2.recovered_materials(item)
-    if recovered.is_empty():
-        return {"ok":false,"reason":"no_recorded_recoverable_crystals"}
+    if not confirmed.is_empty() and confirmed != recovery_quote(state,item_id):
+        return {"ok":false,"reason":"recovery_confirmation_stale"}
+    if recovered.is_empty() and confirmed.is_empty():
+        return {"ok":false,"reason":"zero_recovery_requires_confirmation"}
     var warehouse := WarehouseSystem.new()
     for id in recovered:
         if int(recovered[id]) > warehouse.MAX_SAFE_STACK-warehouse.quantity(state,StringName(id)):

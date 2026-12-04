@@ -74,6 +74,15 @@ func _run() -> void:
     var replay_cash := state.sect.spirit_stones
     R24EarnedGear.process_site(state,site)
     if not _check(warehouse.quantity(state,crystal) == before_crystals+4 and site.production_state["jobs"].is_empty() and state.sect.spirit_stones == replay_cash and WorkforceSystem.new().profession_xp(worker,WorkforceSystem.PROF_FORGING) == replay_xp,"duplicate crystal output, XP and wage"): return
+    var cancelled_order := R24EarnedGear.start_order(state,worker_id,SOURCE,"enhance_crystal")
+    if not _check(bool(cancelled_order.get("ok",false)),"cancel fixture admission"): return
+    var cancelled_job: Dictionary = site.production_state["jobs"][0].duplicate(true)
+    var cancel_quote := R24EarnedGear.cancel_order_quote(state,str(cancelled_order["job_id"]))
+    if not _check(bool(cancel_quote.get("ok",false)) and not bool(R24EarnedGear.cancel_order(state,str(cancelled_order["job_id"]),{}).get("ok",false)),"cancel confirmation"): return
+    if not _check(bool(R24EarnedGear.cancel_order(state,str(cancelled_order["job_id"]),cancel_quote).get("ok",false)) and site.production_state["jobs"].is_empty() and not R24EarnedGear.worker_busy(state,worker_id),"cancel releases reservation"): return
+    site.production_state["jobs"] = [cancelled_job]
+    R24EarnedGear.process_site(state,site)
+    if not _check(site.production_state["jobs"].is_empty() and warehouse.quantity(state,crystal) == before_crystals+4,"cancelled job replay rejected"): return
     var before_ward := warehouse.quantity(state,ward)
     var ward_order := R24EarnedGear.start_order(state,worker_id,SOURCE,"enhance_ward")
     if not _check(bool(ward_order.get("ok",false)) and warehouse.quantity(state,crystal) == before_crystals+1,"paid ward admission: "+str(ward_order)): return
