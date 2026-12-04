@@ -681,6 +681,33 @@ func _run() -> void:
             push_error("R24 ranked named boss escort identity "+boss_id)
             quit(1)
             return
+    for realm in range(2,30):
+        var region := "hunt_r%02d"%realm
+        var leader := HuntingMapV2.local_leader(region)
+        if leader.is_empty():
+            continue
+        var cooldown := HuntingMapV2.local_leader_cooldown_ticks(region)
+        if cooldown != (30 if realm <= 10 else (45 if realm <= 20 else 60)):
+            push_error("R24 local leader cooldown "+region)
+            quit(1)
+            return
+        cooldown_state.sect.v2_pve_settlement_receipts = {"qa-local-terminal":{"r24_local_leader_id":str(leader["id"]),"settled_tick":100}}
+        cooldown_state.tick = 100+cooldown-1
+        if HuntingMapV2.local_leader_available(cooldown_state,region):
+            push_error("R24 local leader prematurely available "+region)
+            quit(1)
+            return
+        cooldown_state.tick += 1
+        if not HuntingMapV2.local_leader_available(cooldown_state,region):
+            push_error("R24 local leader exact ready tick "+region)
+            quit(1)
+            return
+        cooldown_state.sect.v2_pve_active_runs = {"qa-active":{"region_id":region,"r24_local_leader_id":str(leader["id"])}}
+        if HuntingMapV2.local_leader_available(cooldown_state,region):
+            push_error("R24 local leader duplicate life "+region)
+            quit(1)
+            return
+        cooldown_state.sect.v2_pve_active_runs.clear()
     var loot_state := P37Factory.create_state(2034)
     loot_state.sect.equipment_enabled = true
     var initial_items := loot_state.sect.equipment_items.duplicate(true)

@@ -297,7 +297,31 @@ func _funded_dispatch() -> bool:
         return false
     state.sect.economy_a_receipts[sale_key] = saved_receipt
     economy.process_funded_dispatch(state)
-    return economy.r7_active_dispatch(state).is_empty() and state.sect.spirit_stones == after and warehouse.quantity(state,resource) == before_stock-1 and is_equal_approx(WorkforceSystem.new().profession_xp(worker,WorkforceSystem.PROF_LOGISTICS),xp_before+frozen_xp)
+    if not economy.r7_active_dispatch(state).is_empty() or state.sect.spirit_stones != after or warehouse.quantity(state,resource) != before_stock-1 or not is_equal_approx(WorkforceSystem.new().profession_xp(worker,WorkforceSystem.PROF_LOGISTICS),xp_before+frozen_xp):
+        return false
+    if not economy.install_r12_live_consumers(state):
+        return false
+    state.sect.work_policy = WorkforceSystem.POLICY_PRODUCTION
+    worker.work_preferences["logistics"] = 4
+    worker.current_action = &"EVALUATE"
+    if bool(economy.auto_surplus_dispatch(state).get("ok",false)):
+        return false
+    var reserve := warehouse.quantity(state,resource)-1
+    if reserve <= 0 or not warehouse.set_rule(state,resource,reserve,true) or bool(economy.auto_surplus_dispatch(state).get("ok",false)):
+        return false
+    if not warehouse.set_rule(state,resource,reserve,false):
+        return false
+    # Retain actual buyer funding; no synthetic escrow.
+    if economy.r24_market_escrow_remaining(state) < economy.market_sell_price(resource):
+        return false
+    var automatic := economy.auto_surplus_dispatch(state)
+    if not bool(automatic.get("ok",false)) or warehouse.quantity(state,resource) != reserve or not is_equal_approx(WorkforceSystem.new().profession_xp(worker,WorkforceSystem.PROF_LOGISTICS),xp_before+frozen_xp):
+        return false
+    if bool(economy.auto_surplus_dispatch(state).get("ok",false)):
+        return false
+    state.tick = int(automatic["job"]["finish_tick"])
+    economy.process_funded_dispatch(state)
+    return economy.r7_active_dispatch(state).is_empty() and warehouse.quantity(state,resource) == reserve and state.sect.economy_a_receipts.has("market:"+str(automatic["job"]["job_id"])) and not bool(economy.auto_surplus_dispatch(state).get("ok",false))
 
 func _finite_source_regrowth() -> bool:
     var state := P37Factory.create_state(3031220)

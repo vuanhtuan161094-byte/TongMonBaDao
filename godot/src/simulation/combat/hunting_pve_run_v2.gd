@@ -123,7 +123,10 @@ func begin(
         actor["disciple"] = null
         actors.append(actor)
     actors.sort_custom(func(a,b): return str(a["id"]) < str(b["id"]))
-    var spawned := HuntingMapV2.spawn(region,level,encounter_id,seed,v63_boss_id.is_empty() and R24EarnedGear.enabled(state))
+    # A cooling or occupied local leader does not lock ordinary hunting.
+    # Freeze the original leader-enable decision in the encounter snapshot.
+    var allow_leader := v63_boss_id.is_empty() and R24EarnedGear.enabled(state) and HuntingMapV2.local_leader_available(state,region)
+    var spawned := HuntingMapV2.spawn(region,level,encounter_id,seed,allow_leader)
     if not bool(spawned.get("ok",false)):
         return spawned
     if not v63_boss_id.is_empty():
@@ -1125,6 +1128,8 @@ func save_state() -> Dictionary:
     }
     if int(spawn_data.get("r24_local_leader_version",0)) == 1:
         saved["r24_local_leader_version"] = 1
+        if not str(spawn_data.get("r24_local_leader_id","")).is_empty():
+            saved["r24_local_leader_id"] = str(spawn_data["r24_local_leader_id"])
     var saved_boss_id := str(spawn_data.get("v63_boss_id",""))
     if not saved_boss_id.is_empty():
         saved["v63_boss_id"] = saved_boss_id

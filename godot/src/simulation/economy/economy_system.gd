@@ -1131,6 +1131,47 @@ func _r7_write_dispatch(hall: BuildingState, job: Dictionary) -> void:
         data[R7_DISPATCH_KEY] = job.duplicate(true)
     hall.production_state = data
 
+# Existing production priority + explicit positive logistics priority and
+# positive Warehouse reserve authorize surplus-only paid NPC dispatch.
+# Default/unconfigured resources are never sold automatically.
+func auto_surplus_dispatch(state: SimulationState) -> Dictionary:
+    if not r12_live_consumers_enabled(state) or not state.sect.workforce_enabled or state.sect.work_policy != WorkforceSystem.POLICY_PRODUCTION or not r7_active_dispatch(state).is_empty():
+        return {"ok":false,"reason":"auto_dispatch_policy_or_slot"}
+    var warehouse := WarehouseSystem.new()
+    var workforce := WorkforceSystem.new()
+    var organization := OrganizationSystem.new()
+    var resource_ids: Array = state.sect.warehouse_rules.keys()
+    resource_ids.sort()
+    var best := {}
+    for raw_id in resource_ids:
+        var resource := StringName(raw_id)
+        if not R24_SALE_PRICES.has(str(resource)):
+            continue
+        var rule := warehouse.rule(state,resource)
+        if bool(rule.get("locked",false)) or int(rule.get("reserve_min",0)) <= 0:
+            continue
+        var first := sell_quote_v1(state,resource,1)
+        if not bool(first.get("ok",false)):
+            continue
+        var quote := sell_quote_v1(state,resource,int(first["max_quantity"]))
+        if bool(quote.get("ok",false)) and int(quote["earned"]) > int(best.get("earned",0)):
+            best = quote
+    if best.is_empty():
+        return {"ok":false,"reason":"auto_dispatch_no_authorized_surplus"}
+    var ids: Array = state.disciples.keys()
+    ids.sort()
+    for id in ids:
+        var worker: DiscipleState = state.disciples[id]
+        if workforce.effective_priority(state,worker,WorkforceSystem.PROF_LOGISTICS) <= 0 or organization.combat_role_for_disciple(state,worker.id) != OrganizationSystem.ROLE_LOGISTICS:
+            continue
+        var wage := r24_service_wage_cents(state,worker,WorkforceSystem.PROF_LOGISTICS,300)
+        if wage < 0 or int(best["earned"]) <= int((wage+99)/100) or not r24_can_admit(state,wage):
+            continue
+        var order := start_funded_dispatch(state,worker.id,StringName(best["resource_id"]),int(best["quantity"]),"auto:%d"%state.tick)
+        if bool(order.get("ok",false)):
+            return order
+    return {"ok":false,"reason":"auto_dispatch_no_funded_worker"}
+
 func start_funded_dispatch(state: SimulationState, worker_id: StringName, resource_id: StringName, quantity: int, request_id: String) -> Dictionary:
     if not r24_funded_jobs_enabled(state) or request_id.is_empty() or request_id.length() > 100 or not R24_SALE_PRICES.has(str(resource_id)):
         return {"ok":false,"reason":"funded_dispatch_not_authorized"}

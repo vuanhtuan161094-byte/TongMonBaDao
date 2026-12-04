@@ -134,6 +134,39 @@ static func local_leader(region_id: String) -> Dictionary:
             _local_leaders = parsed
     return _local_leaders.get(region_id,{})
 
+# D16 local leader lifecycle candidate: human/immortal/divine bands
+# 120/180/240 simulation minutes before the owner's fourfold reduction.
+static func local_leader_cooldown_ticks(region_id: String) -> int:
+    var row := local_leader(region_id)
+    if row.is_empty():
+        return 0
+    var realm := int(row["realm"])
+    var original := 120 if realm <= 10 else (180 if realm <= 20 else 240)
+    return maxi(1,ceili(float(original)/float(V63HumanSkillCombatSystem.R24_BOSS_COOLDOWN_DIVISOR)))
+
+static func local_leader_available(state: SimulationState, region_id: String) -> bool:
+    var leader := local_leader(region_id)
+    if leader.is_empty():
+        return false
+    var id := str(leader["id"])
+    var cooldown := local_leader_cooldown_ticks(region_id)
+    for receipt in state.sect.v2_pve_settlement_receipts.values():
+        if receipt is Dictionary and str(receipt.get("r24_local_leader_id","")) == id and state.tick < int(receipt.get("settled_tick",0))+cooldown:
+            return false
+    for saved in state.sect.v2_pve_active_runs.values():
+        if not saved is Dictionary or str(saved.get("region_id","")) != region_id:
+            continue
+        if str(saved.get("r24_local_leader_id","")) == id:
+            return false
+        # Legacy snapshots only saved the enable flag and deterministic seed.
+        if int(saved.get("r24_local_leader_version",0)) == 1 and str(saved.get("v63_boss_id","")).is_empty():
+            var level := int(saved.get("difficulty",0))
+            if LEVELS.has(level):
+                var rng := GameRng.new(int(saved.get("reward_seed",0))+9137)
+                if rng.chance(float(LEVELS[level]["boss_chance"])):
+                    return false
+    return true
+
 static func _create_local_leader(row: Dictionary, level: int, encounter_id: String) -> Dictionary:
     var core := CombatStatsV2.derive(1,1,1,1,0.0)
     if not bool(core.get("ok",false)):

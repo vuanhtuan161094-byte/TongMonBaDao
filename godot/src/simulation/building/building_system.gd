@@ -1249,6 +1249,8 @@ func process_tick(state: SimulationState) -> void:
     if state.tick % 30 == 0 and SectHallSystemV1.installed(state) and SX01PillPolicy.active(state):
         economy.install_r12_live_consumers(state)
         _r12_supply_selected_alchemy(state,economy)
+    if state.tick % 30 == 0 and economy.r12_live_consumers_enabled(state) and not sx_v55_bulk_enabled(state):
+        economy.auto_surplus_dispatch(state)
     var ids: Array = state.buildings.keys()
     ids.sort()
     for raw_id in ids:
