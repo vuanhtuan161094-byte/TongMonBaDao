@@ -50,6 +50,10 @@ func _run() -> void:
         push_error("R8 finite source capacity/regrowth mismatch")
         quit(1)
         return
+    if not _r9_field_lifecycle():
+        push_error("R9 phased field seed and harvest mismatch")
+        quit(1)
+        return
     print("R24 ECONOMY WORKLOAD QUOTE PASS")
     quit(0)
 
@@ -284,3 +288,59 @@ func _finite_source_regrowth() -> bool:
         if int(buildings.r8_source_node_snapshot(site,resource,10000)["stock"]) != int(spec["capacity"]) or site.production_state != prior:
             return false
     return buildings.r8_source_node_snapshot(forest,"thanh_thiet",108).is_empty()
+
+func _r9_field_lifecycle() -> bool:
+    var state := P37Factory.create_state(3031221)
+    var economy := EconomySystem.new()
+    var buildings := BuildingSystem.new()
+    var workforce := WorkforceSystem.new()
+    if not bool(economy.enable_v1(state).get("ok",false)):
+        return false
+    state.sect.economy_a_policy["r24_funded_jobs"] = true
+    state.sect.economy_a_policy["sect_pay_reserve"] = 0
+    state.sect.spirit_stones = 1000
+    state.sect.disciple_v2_birth_enabled = true
+    state.sect.v2_training_enabled = true
+    state.sect.v2_training_rules = DiscipleTrainingContentV2.canonical_rules()
+    state.sect.disciple_capacity = state.disciples.size()+1
+    var candidate := DiscipleGeneratorOpenPoints.new().generate_candidate(state,DiscipleGeneratorV2.SOURCE_ORDINARY,303812)
+    if candidate == null:
+        return false
+    state.recruitment_candidates[candidate.id] = candidate
+    if not bool(RecruitmentSystem.new().accept_candidate(state,candidate.id).get("ok",false)):
+        return false
+    var actor: DiscipleState = state.disciples[candidate.id]
+    var field := buildings.primary_building(state,BuildingSystem.TYPE_SPIRIT_FIELD)
+    if field == null or not workforce.assign_group(state,actor.id,&"herbalism_crew") or not workforce.assign_worksite(state,actor.id,field.id) or not buildings.set_r9_field_lifecycle(state,field.id,true) or not buildings.set_spirit_field_policy(state,field.id,BuildingSystem.FIELD_POLICY_FIXED,&"linh_coc"):
+        return false
+    var warehouse := WarehouseSystem.new()
+    var before := warehouse.quantity(state,&"linh_coc")
+    var planted := buildings.perform_spirit_field_step(state,actor,1.0)
+    if not bool(planted.get("ok",false)) or not buildings.disciple_has_active_spirit_plot(state,actor.id):
+        return false
+    state.tick += 1
+    buildings._process_spirit_field_plots(state,field)
+    if buildings.disciple_has_active_spirit_plot(state,actor.id) or warehouse.quantity(state,&"linh_coc") != before:
+        return false
+    state.tick += 8
+    buildings._process_spirit_field_plots(state,field)
+    if warehouse.quantity(state,&"linh_coc") != before:
+        return false
+    var harvest := buildings.perform_spirit_field_step(state,actor,1.0)
+    if not bool(harvest.get("ok",false)) or str(harvest.get("work_kind","")) != "r9_harvest":
+        return false
+    state.tick += 1
+    buildings._process_spirit_field_plots(state,field)
+    var after := warehouse.quantity(state,&"linh_coc")
+    if after <= before or int(field.production_state.get("r9_seeds",{}).get("linh_coc",0)) != 1:
+        return false
+    var nursery := buildings.start_r9_seed_propagation(state,field.id,actor.id,&"linh_coc")
+    if not bool(nursery.get("ok",false)) or warehouse.quantity(state,&"linh_coc") != after-1:
+        return false
+    state.tick += 2
+    buildings._process_spirit_field_plots(state,field)
+    if int(field.production_state.get("r9_seeds",{}).get("linh_coc",0)) != 2:
+        return false
+    var cash := state.sect.spirit_stones
+    var second := buildings.perform_spirit_field_step(state,actor,1.0)
+    return bool(second.get("ok",false)) and state.sect.spirit_stones == cash and int(field.production_state.get("r9_seeds",{}).get("linh_coc",0)) == 1

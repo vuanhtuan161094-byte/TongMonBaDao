@@ -1811,6 +1811,86 @@ func perform_resource_job_step(state: SimulationState, disciple: DiscipleState, 
         disciple.work_cycle_state = cycle
     return result
 
+# R9 prospective per-field mode, stored in the canonical production state.
+const R9_GROWTH_TICKS := {"thanh_linh_thao":10,"linh_coc":8,"tu_van_thao":22,"huyet_linh_sam":36,"kim_cot_thao":48,"tien_tuy_lien":60}
+const R9_ACTIVE_SECONDS := {"thanh_linh_thao":12,"linh_coc":12,"tu_van_thao":14,"huyet_linh_sam":24,"kim_cot_thao":30,"tien_tuy_lien":72}
+
+func set_r9_field_lifecycle(state: SimulationState, field_id: StringName, enabled: bool) -> bool:
+    var field: BuildingState = state.buildings.get(str(field_id))
+    if field == null or field.building_type != TYPE_SPIRIT_FIELD or not EconomySystem.new().r24_funded_jobs_enabled(state) or sx_v55_bulk_enabled(state):
+        return false
+    var data := _ensure_spirit_field_state(state,field)
+    data["r9_lifecycle"] = enabled
+    field.production_state = data
+    state.building_event_count += 1
+    return true
+
+func _r9_field_enabled(state: SimulationState, data: Dictionary, worker: DiscipleState) -> bool:
+    return bool(data.get("r9_lifecycle",false)) and worker != null and DiscipleRealmProgressV2.owns_v2_progression(worker) and EconomySystem.new().r24_funded_jobs_enabled(state) and not sx_v55_bulk_enabled(state)
+
+func _r9_seed_count(data: Dictionary, crop_id: String) -> int:
+    return maxi(0,int(data.get("r9_seeds",{}).get(crop_id,0)))
+
+func _r9_seed_change(data: Dictionary, crop_id: String, delta: int) -> void:
+    var seeds: Dictionary = data.get("r9_seeds",{}).duplicate(true)
+    seeds[crop_id] = clampi(_r9_seed_count(data,crop_id)+delta,0,WarehouseSystem.MAX_SAFE_STACK)
+    data["r9_seeds"] = seeds
+
+func _r9_ready_plot(data: Dictionary) -> int:
+    var plots: Array = data.get("plots",[])
+    for i in range(plots.size()):
+        if str(plots[i].get("r9_phase","")) == "ready":
+            return i
+    return -1
+
+func _r9_worker_ready(state: SimulationState, field: BuildingState, worker: DiscipleState) -> bool:
+    return worker != null and can_disciple_work(state,field,worker) and DiscipleRealmProgressV2.owns_v2_progression(worker) and worker.hp > 0.0 and worker.injury_level == 0 and worker.work_cycle_state.is_empty() and active_resource_timer_for_worker(state,worker.id).is_empty() and not disciple_has_active_timed_recipe(state,worker.id) and not disciple_has_active_spirit_plot(state,worker.id) and not DiscipleBodyTrainingFacilityV2.has_reserved_slot(state,worker) and not PveInjuryTreatmentV1.treatment_in_progress(state,worker)
+
+func _r9_start_harvest(state: SimulationState, field: BuildingState, data: Dictionary, index: int, worker: DiscipleState, learning_factor: float) -> Dictionary:
+    if not _r9_worker_ready(state,field,worker):
+        return {"ok":false,"reason":"harvest_worker_unavailable"}
+    var plots: Array = data["plots"]
+    var plot: Dictionary = plots[index]
+    plot["r9_phase"] = "harvest"
+    plot["assigned_worker_id"] = str(worker.id)
+    plot["finish_tick"] = state.tick+1
+    var active_seconds := float(R9_ACTIVE_SECONDS.get(str(plot["crop_id"]),12))*0.5
+    plot["profession_xp_gain"] = WorkforceSystem.r24_workload_base_xp(active_seconds)*maxf(0.0,learning_factor)*spirit_field_xp_factor(field)*R24EarnedGear.paid_profession_factor(state,worker,"herbalism","profession_xp",int(plot["r24_wage_cents"]))
+    plots[index] = plot
+    data["plots"] = plots
+    field.production_state = data
+    state.building_event_count += 1
+    return {"ok":true,"started":true,"completed":false,"work_kind":"r9_harvest","plot_id":str(plot["plot_id"]),"finish_tick":state.tick+1}
+
+# One real crop becomes one seed after two ticks of paid nursery work.
+# No independent Warehouse ID or free seed migration.
+func start_r9_seed_propagation(state: SimulationState, field_id: StringName, worker_id: StringName, crop_id: StringName) -> Dictionary:
+    var field: BuildingState = state.buildings.get(str(field_id))
+    var worker: DiscipleState = state.disciples.get(worker_id)
+    if field == null or field.building_type != TYPE_SPIRIT_FIELD or not crop_registry.eligible_crop_ids(field.level).has(crop_id):
+        return {"ok":false,"reason":"nursery_or_crop_unavailable"}
+    var data := _ensure_spirit_field_state(state,field)
+    if not _r9_field_enabled(state,data,worker) or not _r9_worker_ready(state,field,worker):
+        return {"ok":false,"reason":"nursery_worker_unavailable"}
+    var plots: Array = data["plots"]
+    var index := _first_empty_plot_index(plots)
+    var economy := EconomySystem.new()
+    var wage := economy.r24_service_wage_cents(state,worker,PROF_HERBALISM,crop_registry.cost(crop_id)*100)
+    if index < 0 or wage < 0 or not economy.r24_can_admit(state,wage) or _r9_seed_count(data,str(crop_id)) >= WarehouseSystem.MAX_SAFE_STACK:
+        return {"ok":false,"reason":"nursery_unfunded_or_full"}
+    var sequence := int(data.get("plant_sequence",0))+1
+    var id := "%s_plot_%06d" % [str(field.id),sequence]
+    if state.sect.economy_a_receipts.has("wage:"+id) or not warehouse.consume(state,crop_registry.output_resource_id(crop_id),1):
+        return {"ok":false,"reason":"nursery_input_unavailable"}
+    plots[index] = {"plot_id":str(plots[index]["plot_id"]),"crop_id":str(crop_id),"status":str(PLOT_GROWING),
+        "started_tick":state.tick,"finish_tick":state.tick+2,"assigned_worker_id":str(worker.id),"paid_spirit_stones":0,
+        "routine_yield":1,"rare_factor":1.0,"economy_a_wage_job_id":id,"r24_wage_cents":wage,"r9_phase":"propagate"}
+    data["plots"] = plots
+    data["plant_sequence"] = sequence
+    field.production_state = data
+    state.building_event_count += 1
+    return {"ok":true,"started":true,"job_id":id,"finish_tick":state.tick+2}
+
 func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, work_speed: float, learning_factor: float = 1.0, mentor_id: StringName = &"") -> Dictionary:
     var field := _building_for_disciple(state, TYPE_SPIRIT_FIELD, disciple)
     if field == null or not can_disciple_work(state, field, disciple):
@@ -1820,6 +1900,9 @@ func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, 
 
     var data := _ensure_spirit_field_state(state, field)
     var plots: Array = data.get("plots", [])
+    var ready_index := _r9_ready_plot(data)
+    if ready_index >= 0 and DiscipleRealmProgressV2.owns_v2_progression(disciple) and EconomySystem.new().r24_funded_jobs_enabled(state):
+        return _r9_start_harvest(state,field,data,ready_index,disciple,learning_factor)
     var planned := _first_startable_spirit_plot(state,field,data,disciple)
     if planned.is_empty():
         return {"ok": false, "completed": false, "reason": "no_affordable_or_needed_crop"}
@@ -1830,7 +1913,11 @@ func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, 
 
     # ECO-03: use the exact authored crop cost. A failed preflight cannot
     # debit cash, reserve a plot or leave an orphan seed receipt.
-    var seed_preflight := EconomySystem.new().field_seed_preflight_v1(state,crop_id)
+    var phased := _r9_field_enabled(state,data,disciple)
+    if phased and not _r9_worker_ready(state,field,disciple):
+        return {"ok":false,"reason":"plant_worker_unavailable"}
+    var reuse_seed := phased and _r9_seed_count(data,str(crop_id)) > 0
+    var seed_preflight := {"ok":true,"cost":0} if reuse_seed else EconomySystem.new().field_seed_preflight_v1(state,crop_id)
     if not bool(seed_preflight.get("ok",false)):
         return {"ok":false,"completed":false,
             "reason":str(seed_preflight.get("reason","invalid_field_seed"))}
@@ -1856,6 +1943,8 @@ func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, 
         if mentor_wage < 0:
             return {"ok":false,"reason":"field_mentor_unavailable_or_unfunded"}
     state.sect.spirit_stones -= plant_cost
+    if reuse_seed:
+        _r9_seed_change(data,str(crop_id),-1)
     var affinity := _crop_affinity_factor(disciple, crop_id)
     var gear_speed := R24EarnedGear.paid_profession_factor(state,disciple,"herbalism","profession_work_speed",wage_cents)
     var gear_xp := R24EarnedGear.paid_profession_factor(state,disciple,"herbalism","profession_xp",wage_cents)
@@ -1891,6 +1980,16 @@ func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, 
         # have already credited EXP at sowing; do not reward them twice.
         "profession_xp_gain": base_crop_xp * maxf(learning_factor,0.0) * spirit_field_xp_factor(field)*gear_xp
     }
+    if phased:
+        var staged: Dictionary = plots[plot_index]
+        var standard_seconds := float(R9_ACTIVE_SECONDS[str(crop_id)])
+        staged["r9_phase"] = "plant"
+        staged["r9_growth_ticks"] = int(R9_GROWTH_TICKS[str(crop_id)])
+        staged["r9_plant_wage"] = int(wage_cents/2)
+        staged["r9_plant_xp"] = WorkforceSystem.r24_workload_base_xp(standard_seconds*0.5)*maxf(0.0,learning_factor)*spirit_field_xp_factor(field)*gear_xp
+        staged["finish_tick"] = state.tick+1
+        plots[plot_index] = staged
+        duration = 1
     if not bulk_crop_plan.is_empty():
         var cash_snapshot := EconomySystem.new().sx_v55_r12_work_snapshot(
             state,disciple,field.building_type,str(bulk_crop_plan.get("plan_id","")),duration)
@@ -2435,7 +2534,67 @@ func _process_spirit_field_plots(state: SimulationState, field: BuildingState) -
             continue
         if state.tick < int(plot.get("finish_tick", state.tick + 1)):
             continue
-        if not _resolve_spirit_plot(state, field, plot):
+        var phase := str(plot.get("r9_phase",""))
+        if not phase.is_empty():
+            if not state.sect.economy_a_enabled:
+                continue
+            if phase == "grow":
+                plot["r9_phase"] = "ready"
+                plots[index] = plot
+                changed = true
+                continue
+            if phase == "ready":
+                continue
+            var worker: DiscipleState = state.disciples.get(StringName(plot.get("assigned_worker_id","")))
+            if worker == null or worker.hp <= 0.0 or worker.injury_level != 0 or worker.region_id != &"sect" or not worker.active_pve_encounter_id.is_empty():
+                continue
+            var id := str(plot.get("economy_a_wage_job_id",""))
+            var crop := str(plot["crop_id"])
+            var economy := EconomySystem.new()
+            if phase == "plant":
+                var wage := int(plot["r9_plant_wage"])
+                var receipt := economy.settle_work_wage(state,worker,id,wage,{"profession":"herbalism","site_id":str(field.id),"elapsed_ticks":1})
+                if not bool(receipt.get("ok",false)):
+                    continue
+                if not bool(receipt.get("already_settled",false)):
+                    worker.profession_xp["herbalism"] = float(worker.profession_xp.get("herbalism",0.0))+float(plot["r9_plant_xp"])
+                    state.sect.workforce_event_count += 1
+                plot["r24_wage_cents"] = int(plot["r24_wage_cents"])-wage
+                plot["economy_a_wage_job_id"] = id+":harvest"
+                plot["assigned_worker_id"] = ""
+                plot["r9_phase"] = "grow"
+                plot["finish_tick"] = state.tick+int(plot["r9_growth_ticks"])
+                plots[index] = plot
+                changed = true
+                # Publish reduced wage reservation before settling other plots.
+                data["plots"] = plots
+                field.production_state = data
+                continue
+            if phase == "propagate":
+                if _r9_seed_count(data,crop) >= WarehouseSystem.MAX_SAFE_STACK:
+                    continue
+                var outputs := {}
+                outputs["seed:"+crop] = 1
+                var receipt := economy.settle_work_wage(state,worker,id,int(plot["r24_wage_cents"]),{"profession":"herbalism","site_id":str(field.id),"inputs":{str(crop_registry.output_resource_id(StringName(crop))):1},"outputs":outputs,"elapsed_ticks":2})
+                if not bool(receipt.get("ok",false)):
+                    continue
+                if not bool(receipt.get("already_settled",false)):
+                    _r9_seed_change(data,crop,1)
+                    var workforce := WorkforceSystem.new()
+                    var xp := workforce.expected_profession_xp_gain(state,worker,PROF_HERBALISM,WorkforceSystem.r24_workload_base_xp(120.0))
+                    worker.profession_xp["herbalism"] = float(worker.profession_xp.get("herbalism",0.0))+xp
+                    state.sect.workforce_event_count += 1
+            elif phase == "harvest":
+                if _r9_seed_count(data,crop) >= WarehouseSystem.MAX_SAFE_STACK:
+                    continue
+                var replay := state.sect.economy_a_receipts.has("wage:"+id)
+                if not _resolve_spirit_plot(state,field,plot):
+                    continue
+                if not replay:
+                    _r9_seed_change(data,crop,1)
+            else:
+                continue
+        elif not _resolve_spirit_plot(state, field, plot):
             continue
         plots[index] = _empty_plot(str(plot.get("plot_id", "plot_%03d" % [index + 1])))
         changed = true
@@ -2627,6 +2786,10 @@ func _normalize_plot(value: Variant, index: int) -> Dictionary:
     }
     if value.has("profession_xp_gain"):
         normalized["profession_xp_gain"] = maxf(float(value.get("profession_xp_gain",0.0)),0.0)
+    if str(value.get("r9_phase","")) in ["plant","grow","ready","harvest","propagate"]:
+        for key in ["r9_phase","r9_growth_ticks","r9_plant_wage","r9_plant_xp"]:
+            if value.has(key):
+                normalized[key] = value[key]
     # Keep new, explicitly gated economic snapshots immutable during plot
     # normalization; old crops without this key retain their old wages/EXP.
     if value.get("sx_v55_r12_work",{}) is Dictionary \
@@ -2655,6 +2818,8 @@ func _first_empty_plot_index(plots: Array) -> int:
 
 func _field_has_startable_plot(state: SimulationState, field: BuildingState, worker: DiscipleState = null) -> bool:
     var data := _ensure_spirit_field_state(state, field)
+    if _r9_ready_plot(data) >= 0 and EconomySystem.new().r24_funded_jobs_enabled(state) and (worker == null or DiscipleRealmProgressV2.owns_v2_progression(worker)):
+        return true
     return not _first_startable_spirit_plot(state,field,data,worker).is_empty()
 
 func _first_startable_spirit_plot(state: SimulationState,field: BuildingState,data: Dictionary,worker: DiscipleState = null) -> Dictionary:
@@ -2678,7 +2843,8 @@ func _select_crop(state: SimulationState, field: BuildingState, data: Dictionary
         var wage_cents := -1
         if worker != null and DiscipleRealmProgressV2.owns_v2_progression(worker):
             wage_cents = economy.r24_quote_cents(state,worker,PROF_HERBALISM,str(crop_registry.output_resource_id(crop_id)))
-        var committed_cost := crop_registry.cost(crop_id)+int((maxi(0,wage_cents)+99)/100)
+        var seed_cost := 0 if _r9_field_enabled(state,data,worker) and _r9_seed_count(data,str(crop_id)) > 0 else crop_registry.cost(crop_id)
+        var committed_cost := seed_cost+int((maxi(0,wage_cents)+99)/100)
         if available_cash >= committed_cost:
             eligible.append(crop_id)
     if eligible.is_empty():

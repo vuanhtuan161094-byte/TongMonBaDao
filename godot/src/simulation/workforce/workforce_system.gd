@@ -701,7 +701,9 @@ func _perform_p3_7_herbalism(state: SimulationState, disciple: DiscipleState) ->
     )
     if not bool(result.get("ok", false)):
         return result
-    result["work_cultivation_gain"] = _grant_p3_7_work_cultivation(state, disciple, PROF_HERBALISM)
+    # Harvest is part of the same crop, not a second cultivation grant.
+    if str(result.get("work_kind","")) != "r9_harvest":
+        result["work_cultivation_gain"] = _grant_p3_7_work_cultivation(state, disciple, PROF_HERBALISM)
     disciple.metrics["work_actions"] = int(disciple.metrics.get("work_actions", 0)) + 1
     if bool(result.get("started",false)) and command_kind(disciple) == COMMAND_WORK and command_target(disciple) == PROF_HERBALISM:
         clear_command(state, disciple)
