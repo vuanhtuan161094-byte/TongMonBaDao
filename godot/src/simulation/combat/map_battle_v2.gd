@@ -203,6 +203,8 @@ func setup(id: String, party: Array, monsters: Array, keep_encounter_open: bool 
                 v63_monster_actor[field] = row[field].duplicate(true) if row[field] is Array or row[field] is Dictionary else row[field]
         if not keep_encounter_open and row.has("r24_local_leader_id"):
             v63_monster_actor["r24_local_leader_id"] = str(row["r24_local_leader_id"])
+        if not keep_encounter_open and row.has("r24_boss_rank"):
+            v63_monster_actor["r24_boss_rank"] = str(row["r24_boss_rank"])
         if keep_encounter_open:
             entries[entries.size() - 1]["spawn_slot_id"] = str(row.get("spawn_slot_id", ""))
             entries[entries.size() - 1]["slot_generation"] = int(row.get("slot_generation", 0))

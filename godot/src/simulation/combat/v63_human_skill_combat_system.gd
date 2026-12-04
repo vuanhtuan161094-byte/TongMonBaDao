@@ -2255,7 +2255,25 @@ static func boss_challenge_coordinates(boss: Dictionary) -> Vector2i:
         "divine": return Vector2i(int(boss.get("zone_realm_index",30)),int(boss.get("zone_floor_index",10)))
         _: return Vector2i.ZERO
 
-static func install_boss_spawn(spawn_data: Dictionary, boss_id: String, scale_to_tier: bool = false) -> Dictionary:
+# D16 authored candidate routes; apply only to new ranked finite encounters.
+const R24_NAMED_BOSS_ROUTES := {"tmb.boss.thiet_giap_son_vien":{"rank":"thu_linh","region":"thanh_truc_lam","realm":1,"floor":5,"cooldown":120},"tmb.boss.xich_viem_lang_vuong":{"rank":"dai_yeu","region":"bach_thach_khe","realm":1,"floor":7,"cooldown":240},"tmb.boss.bach_doc_chu_hau":{"rank":"yeu_vuong","region":"hac_phong_coc","realm":1,"floor":9,"cooldown":480},"tmb.boss.loi_nguc_tien_tuong":{"rank":"thu_linh","region":"hunt_r11","realm":11,"floor":6,"cooldown":240},"tmb.boss.han_nguyet_ao_hau":{"rank":"dai_yeu","region":"hunt_r15","realm":15,"floor":7,"cooldown":480},"tmb.boss.u_minh_co_tien":{"rank":"yeu_vuong","region":"hunt_r20","realm":20,"floor":10,"cooldown":960},"tmb.boss.cuu_tieu_kiep_long":{"rank":"thu_linh","region":"hunt_r30","realm":30,"floor":10,"cooldown":360},"tmb.boss.bat_diet_huyet_ma_ton":{"rank":"dai_yeu","region":"hunt_r30","realm":30,"floor":10,"cooldown":720},"tmb.boss.thai_so_phap_tac_de":{"rank":"yeu_vuong","region":"hunt_r30","realm":30,"floor":10,"cooldown":1440}}
+
+static func ranked_boss_admission(state: SimulationState, boss_id: String, region: String) -> Dictionary:
+    var route: Dictionary = R24_NAMED_BOSS_ROUTES.get(boss_id,{})
+    if route.is_empty() or str(route["region"]) != region:
+        return _failure("ranked_boss_wrong_territory")
+    for snapshot in state.sect.v2_pve_active_runs.values():
+        if snapshot is Dictionary and str(snapshot.get("v63_boss_id","")) == boss_id:
+            return _failure("named_boss_life_already_active")
+    var available_tick := 0
+    for receipt in state.sect.v2_pve_settlement_receipts.values():
+        if receipt is Dictionary and str(receipt.get("v63_boss_id","")) == boss_id:
+            available_tick = maxi(available_tick,int(receipt.get("settled_tick",0))+int(route["cooldown"]))
+    if state.tick < available_tick:
+        return {"ok":false,"reason":"named_boss_cooldown","available_tick":available_tick}
+    return {"ok":true,"route":route.duplicate(true)}
+
+static func install_boss_spawn(spawn_data: Dictionary, boss_id: String, scale_to_tier: bool = false, ranked: bool = false) -> Dictionary:
     var boss := boss_definition(boss_id)
     var monsters = spawn_data.get("monsters",null)
     if boss.is_empty() or not bool(spawn_data.get("ok",false)) or not (monsters is Array) or monsters.is_empty():
@@ -2273,7 +2291,12 @@ static func install_boss_spawn(spawn_data: Dictionary, boss_id: String, scale_to
         return _failure("boss_spawn_map_identity_invalid")
     var row: Dictionary = monsters[0]
     var coords := Vector2i.ZERO
-    if HuntingMapV2.R24_REGIONS.has(region_id):
+    var ranked_route: Dictionary = R24_NAMED_BOSS_ROUTES.get(boss_id,{})
+    if ranked:
+        if ranked_route.is_empty() or str(ranked_route["region"]) != region_id:
+            return _failure("ranked_boss_wrong_territory")
+        coords = Vector2i(int(ranked_route["realm"]),int(ranked_route["floor"]))
+    elif HuntingMapV2.R24_REGIONS.has(region_id):
         # R24 regions have authored actor floors, not a legacy map floor.
         # Do not read a missing REGION_CONTENT key or downscale the region.
         var region: Dictionary = HuntingMapV2.R24_REGIONS[region_id]
@@ -2285,7 +2308,7 @@ static func install_boss_spawn(spawn_data: Dictionary, boss_id: String, scale_to
     else:
         var region: Dictionary = HuntingMapV2.REGION_CONTENT[region_id]
         coords = Vector2i(int(region.realm),int(region.floor))
-    if scale_to_tier and str(boss.get("tier_band","")) != "human":
+    if not ranked and scale_to_tier and str(boss.get("tier_band","")) != "human":
         var required := boss_challenge_coordinates(boss)
         if not HuntingMapV2.R24_REGIONS.has(region_id) or required.x*10+required.y > coords.x*10+coords.y:
             coords = required
@@ -2318,7 +2341,7 @@ static func install_boss_spawn(spawn_data: Dictionary, boss_id: String, scale_to
     var result: Dictionary = spawn_data.duplicate(true)
     var updated: Array = monsters.duplicate(true)
     updated[0] = origin
-    if scale_to_tier and str(boss.get("tier_band","")) != "human":
+    if not ranked and scale_to_tier and str(boss.get("tier_band","")) != "human":
         # Rebuild every escort with its original species and spawn identity.
         for i in range(1,updated.size()):
             var prior: Dictionary = updated[i]
@@ -2335,6 +2358,10 @@ static func install_boss_spawn(spawn_data: Dictionary, boss_id: String, scale_to
             updated[i] = escort
     if scale_to_tier:
         result["v63_boss_scale_version"] = 1
+    if ranked:
+        origin["r24_boss_rank"] = str(ranked_route["rank"])
+        updated[0] = origin
+        result["r24_named_boss_rank_version"] = 1
     result["monsters"] = updated
     result["has_boss"] = true
     result["v63_boss_id"] = boss_id

@@ -295,7 +295,7 @@ static func claim_reward(state: SimulationState, spawn_data: Dictionary, battle:
     if state.sect.v2_pve_reward_claims.has(encounter_id):
         return {"ok":false,"reason":"duplicate_claim"}
     var region := str(spawn_data.get("region_id",""))
-    if R24_REGIONS.has(region):
+    if R24_REGIONS.has(region) or int(spawn_data.get("r24_named_boss_rank_version",0)) == 1:
         # Rebuild the exact spawned roster from the saved seed. Confirm every
         # authored actor really reached HP0, including ID and species.
         var canonical := spawn(region,int(spawn_data.get("level",0)),encounter_id,int(spawn_data.get("reward_seed",0)),int(spawn_data.get("r24_local_leader_version",0)) == 1)
@@ -303,7 +303,7 @@ static func claim_reward(state: SimulationState, spawn_data: Dictionary, battle:
             return canonical
         var named_boss := str(spawn_data.get("v63_boss_id",""))
         if not named_boss.is_empty():
-            var installed := V63HumanSkillCombatSystem.install_boss_spawn(canonical,named_boss,int(spawn_data.get("v63_boss_scale_version",0)) == 1)
+            var installed := V63HumanSkillCombatSystem.install_boss_spawn(canonical,named_boss,int(spawn_data.get("v63_boss_scale_version",0)) == 1,int(spawn_data.get("r24_named_boss_rank_version",0)) == 1)
             if not bool(installed.get("ok",false)):
                 return installed
             canonical = installed["spawn_data"]
@@ -320,7 +320,7 @@ static func claim_reward(state: SimulationState, spawn_data: Dictionary, battle:
         var loot_roster := spawn(region,int(spawn_data.get("level",0)),encounter_id,int(spawn_data.get("reward_seed",0)),int(spawn_data.get("r24_local_leader_version",0)) == 1)
         var boss_id := str(spawn_data.get("v63_boss_id",""))
         if bool(loot_roster.get("ok",false)) and not boss_id.is_empty():
-            var installed_loot := V63HumanSkillCombatSystem.install_boss_spawn(loot_roster,boss_id,int(spawn_data.get("v63_boss_scale_version",0)) == 1)
+            var installed_loot := V63HumanSkillCombatSystem.install_boss_spawn(loot_roster,boss_id,int(spawn_data.get("v63_boss_scale_version",0)) == 1,int(spawn_data.get("r24_named_boss_rank_version",0)) == 1)
             loot_roster = installed_loot.get("spawn_data",{}) if bool(installed_loot.get("ok",false)) else {}
         var verified := bool(loot_roster.get("ok",false))
         var mobs: Array = loot_roster.get("monsters",[])
@@ -399,7 +399,8 @@ static func enhancement_boss_supply(spawn_data: Dictionary, battle: MapBattleV2)
         realm = int(R24_REGIONS[region]["realm"])
     elif REGION_CONTENT.has(region):
         realm = 1
-        roster = spawn(region,level,battle.encounter_id,int(spawn_data.get("reward_seed",0)))
+        if int(spawn_data.get("r24_named_boss_rank_version",0)) != 1:
+            roster = spawn(region,level,battle.encounter_id,int(spawn_data.get("reward_seed",0)))
         if not bool(roster.get("ok",false)):
             return {}
     else:

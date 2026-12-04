@@ -34,8 +34,12 @@ func begin(
         return {"ok":false,"reason":"human_boss_gate_off_or_unknown_boss"}
     # New funded named encounters cannot opt out of the existing authored
     # tier gate by passing false. Old saved battles retain their own version.
-    if R24EarnedGear.enabled(state) and not v63_boss_id.is_empty():
+    var ranked_boss := R24EarnedGear.enabled(state) and not v63_boss_id.is_empty()
+    if ranked_boss:
         scale_boss_to_tier = true
+        var admission := V63HumanSkillCombatSystem.ranked_boss_admission(state,v63_boss_id,region)
+        if not bool(admission.get("ok",false)):
+            return admission
     if party_members.is_empty() or party_members.size() > MapBattleV2.MAX_DISCIPLES:
         return {"ok":false,"reason":"invalid_party_size"}
     if encounter_id.is_empty() or state.sect.v2_pve_active_runs.has(encounter_id) or state.sect.v2_pve_reward_claims.has(encounter_id) or state.sect.v2_pve_settlement_receipts.has(encounter_id):
@@ -91,16 +95,14 @@ func begin(
             floor_index = int(c["floor"])
             body_realm = int(b["realm"])
             body_floor = int(b["floor"])
-        # New earned-region encounters must use real persisted progression.
-        # Existing saved battles are restored through their original snapshot.
-        if HuntingMapV2.R24_REGIONS.has(region) and R24EarnedGear.enabled(state):
-            if not DiscipleRealmProgressV2.progression_ready(living):
-                return {"ok":false,"reason":"regional_party_progression_required","disciple_id":disciple_id}
-            var required_realm := int(HuntingMapV2.R24_REGIONS[region]["realm"])
-            if maxi(realm,body_realm) < required_realm:
-                return {"ok":false,"reason":"regional_party_realm_required","required_realm":required_realm,"disciple_id":disciple_id}
+        # M03C: ordinary hunting uses recommended power, not a realm lock.
         if scale_boss_to_tier and not v63_boss_id.is_empty():
             var required := V63HumanSkillCombatSystem.boss_challenge_coordinates(V63HumanSkillCombatSystem.boss_definition(v63_boss_id))
+            if ranked_boss:
+                if not DiscipleRealmProgressV2.progression_ready(living):
+                    return {"ok":false,"reason":"named_boss_progression_required","disciple_id":disciple_id}
+                var route: Dictionary = V63HumanSkillCombatSystem.R24_NAMED_BOSS_ROUTES[v63_boss_id]
+                required = Vector2i(int(route["realm"]),int(route["floor"]))
             var required_global := DiscipleRealmProgressV2.global_floor(required.x,required.y)
             var best_global := maxi(DiscipleRealmProgressV2.global_floor(realm,floor_index),DiscipleRealmProgressV2.global_floor(body_realm,body_floor))
             if required_global <= 0 or best_global < required_global:
@@ -125,7 +127,7 @@ func begin(
     if not bool(spawned.get("ok",false)):
         return spawned
     if not v63_boss_id.is_empty():
-        var installed_boss := V63HumanSkillCombatSystem.install_boss_spawn(spawned,v63_boss_id,scale_boss_to_tier)
+        var installed_boss := V63HumanSkillCombatSystem.install_boss_spawn(spawned,v63_boss_id,scale_boss_to_tier,ranked_boss)
         if not bool(installed_boss.get("ok",false)):
             return installed_boss
         spawned = installed_boss["spawn_data"]
@@ -850,6 +852,7 @@ func claim() -> Dictionary:
         if owner_state.sect.v2_pve_settlement_receipts.has(battle.encounter_id):
             var receipt: Dictionary = owner_state.sect.v2_pve_settlement_receipts[battle.encounter_id]
             receipt["items"] = result.get("items",{}).duplicate(true)
+            receipt["equipment_ids"] = result.get("equipment_ids",[]).duplicate(true)
             receipt["reward_claimed"] = true
             receipt["reward_claim_tick"] = owner_state.tick
             if result.has("r24_rare_blueprint"):
@@ -1127,6 +1130,8 @@ func save_state() -> Dictionary:
         saved["v63_boss_id"] = saved_boss_id
         if int(spawn_data.get("v63_boss_scale_version",0)) == 1:
             saved["v63_boss_scale_version"] = 1
+        if int(spawn_data.get("r24_named_boss_rank_version",0)) == 1:
+            saved["r24_named_boss_rank_version"] = 1
     for reward_field in ["v63_codex_rewards","v63_codex_drop_table"]:
         var reward_data = spawn_data.get(reward_field,{})
         if reward_data is Dictionary and not reward_data.is_empty():
@@ -1186,7 +1191,7 @@ static func restore_state(state: SimulationState, saved: Dictionary, preview_ove
         return spawned
     var saved_boss_id := str(saved.get("v63_boss_id",""))
     if not saved_boss_id.is_empty():
-        var installed_boss := V63HumanSkillCombatSystem.install_boss_spawn(spawned,saved_boss_id,int(saved.get("v63_boss_scale_version",0)) == 1)
+        var installed_boss := V63HumanSkillCombatSystem.install_boss_spawn(spawned,saved_boss_id,int(saved.get("v63_boss_scale_version",0)) == 1,int(saved.get("r24_named_boss_rank_version",0)) == 1)
         if not bool(installed_boss.get("ok",false)):
             return installed_boss
         spawned = installed_boss["spawn_data"]

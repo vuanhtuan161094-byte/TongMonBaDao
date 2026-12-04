@@ -333,6 +333,8 @@ func r24_reserved_wages(state: SimulationState, exclude_job_id: String = "") -> 
         total += int((maxi(0,int(dispatch.get("wage_cents",0)))+99)/100)
     var expedition := r10_active_expedition(state)
     if not expedition.is_empty():
+        # Reserve downstream wage headroom until delivery or recall.
+        total += int((maxi(0,int(expedition.get("downstream_wage_cents",0)))+99)/100)
         for role in ["gather","haul"]:
             var id := str(expedition["job_id"])+":"+str(role)
             if id != exclude_job_id and not state.sect.economy_a_receipts.has("wage:"+id):
@@ -1370,7 +1372,7 @@ func start_regional_expedition(state: SimulationState, region: String, gather_id
     var speed := ProfessionModifierSystem.new().total_work_speed_factor(state,gather,level)*R24EarnedGear.paid_profession_factor(state,gather,"mining","profession_work_speed",gather_wage,true)
     var extract_ticks := maxi(1,ceili(float(spec["seconds"])/60.0/maxf(0.25,speed)))
     var job := {"job_id":id,"region":region,"site":"C06","resource":resource,"quantity":R10_CARGO,"cargo":0,
-        "gather_id":str(gather_id),"haul_id":str(haul_id),"gather_wage":gather_wage,"haul_wage":haul_wage,
+        "gather_id":str(gather_id),"haul_id":str(haul_id),"gather_wage":gather_wage,"haul_wage":haul_wage,"downstream_wage_cents":downstream_wage_cents,
         "gather_xp":workforce.expected_profession_xp_gain(state,gather,WorkforceSystem.PROF_MINING,WorkforceSystem.r24_workload_base_xp(float(spec["seconds"])))*R24EarnedGear.paid_profession_factor(state,gather,"mining","profession_xp",gather_wage),
         "haul_xp":workforce.expected_profession_xp_gain(state,haul,WorkforceSystem.PROF_LOGISTICS,WorkforceSystem.r24_workload_base_xp(240.0)),
         "phase":"outbound","started_tick":state.tick,"finish_tick":state.tick+R10_LEG_TICKS,"extract_ticks":extract_ticks}

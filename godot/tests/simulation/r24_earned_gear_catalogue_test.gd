@@ -650,6 +650,22 @@ func _run() -> void:
             push_error("R24 six-grade migration replay")
             quit(1)
             return
+    for boss_id in V63HumanSkillCombatSystem.R24_NAMED_BOSS_ROUTES:
+        var route: Dictionary = V63HumanSkillCombatSystem.R24_NAMED_BOSS_ROUTES[boss_id]
+        var base_spawn := HuntingMapV2.spawn(str(route["region"]),5,"qa-ranked:"+boss_id,219)
+        var ranked_spawn := V63HumanSkillCombatSystem.install_boss_spawn(base_spawn,boss_id,true,true)
+        if not bool(ranked_spawn.get("ok",false)) or str(ranked_spawn["boss_actor"].get("r24_boss_rank","")) != str(route["rank"]) or int(ranked_spawn["boss_actor"]["realm_index"]) != int(route["realm"]):
+            push_error("R24 ranked named boss route "+boss_id+": "+str(ranked_spawn.get("reason","")))
+            quit(1)
+            return
+        if R24EarnedGear.loot_tier(ranked_spawn["boss_actor"]) != ["thu_linh","dai_yeu","yeu_vuong"].find(str(route["rank"]))+2:
+            push_error("R24 ranked boss loot tier "+boss_id)
+            quit(1)
+            return
+        if not R24EarnedGear.persisted_values_match(base_spawn["monsters"][1],ranked_spawn["spawn_data"]["monsters"][1]):
+            push_error("R24 ranked named boss escort identity "+boss_id)
+            quit(1)
+            return
     var loot_state := P37Factory.create_state(2034)
     loot_state.sect.equipment_enabled = true
     var initial_items := loot_state.sect.equipment_items.duplicate(true)
