@@ -256,6 +256,29 @@ func _run() -> void:
         quit(1)
         return
 
+    var status_owner := {"side":"disciple","r24_context_effects":[
+        {"channel":"effect_resistance","condition":"incoming boss debuff","value":0.04},
+        {"channel":"effect_resistance","condition":"incoming slow","value":0.03},
+        {"channel":"effect_resistance","condition":"elite or boss encounter","value":0.06},
+        {"channel":"effect_hit","condition":"owned debuff vs elite","value":0.04},
+        {"channel":"effect_hit","condition":"water/ice","value":0.04},
+        {"channel":"control_duration","condition":"incoming control reduction","value":-0.03},
+        {"channel":"control_duration","condition":"incoming slow reduction","value":-0.02},
+        {"channel":"control_duration","condition":"incoming resistible control","value":-0.10}]}
+    var status_boss := {"side":"monster","tier":"boss"}
+    var status_normal := {"side":"monster","tier":"normal"}
+    if not is_equal_approx(R24EarnedGear.status_context_bonus(status_owner,status_boss,"effect_resistance","slow","",true),0.13) or not is_equal_approx(R24EarnedGear.status_context_bonus(status_owner,status_normal,"effect_resistance","slow","",true),0.03):
+        push_error("R24 contextual resistance boss and normal isolation")
+        quit(1)
+        return
+    if not is_equal_approx(R24EarnedGear.status_context_bonus(status_owner,status_boss,"effect_hit","slow","ice",false),0.08) or not is_zero_approx(R24EarnedGear.status_context_bonus(status_owner,status_normal,"effect_hit","mark","fire",false)) or not is_zero_approx(R24EarnedGear.status_context_bonus(status_owner,status_boss,"effect_hit","slow","ice",true)):
+        push_error("R24 conditional outgoing status source isolation")
+        quit(1)
+        return
+    if not is_equal_approx(R24EarnedGear.status_context_bonus(status_owner,status_boss,"control_duration","slow","",true),-0.15) or not is_equal_approx(R24EarnedGear.status_context_bonus(status_owner,status_boss,"control_duration","stun","",true),-0.13) or not is_zero_approx(R24EarnedGear.status_context_bonus(status_owner,status_boss,"control_duration","poison","",true)):
+        push_error("R24 incoming control duration scope")
+        quit(1)
+        return
     var talisman_work := [{"channel":"profession_work_speed","condition":"one eligible talisman job","value":0.15},{"channel":"profession_xp","condition":"talisman","value":0.10}]
     if not is_equal_approx(R24EarnedGear.profession_effect_factor(talisman_work,"talisman","profession_work_speed"),1.15) or not is_equal_approx(R24EarnedGear.profession_effect_factor(talisman_work,"talisman","profession_xp"),1.10) or not is_equal_approx(R24EarnedGear.profession_effect_factor(talisman_work,"alchemy","profession_work_speed"),1.0):
         push_error("R24 talisman profession source isolation")
