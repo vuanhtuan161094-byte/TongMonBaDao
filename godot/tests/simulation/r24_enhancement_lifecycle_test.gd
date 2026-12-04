@@ -16,9 +16,9 @@ func _check(ok: bool, detail: String) -> bool:
 func _item(id: String, template_id: String, grade: int, level: int) -> Dictionary:
     var row := R24EarnedGear.definition(template_id)
     return {"id":id,"recipe_id":template_id,"name":row["name"],"slot":row["slot"],
-        "quality":"r24_grade_%d"%grade,"path":"","element":"","stats":R24EarnedGear.flat_stats(row,grade,level),
+        "quality":R24EarnedGear.quality_key(grade,true),"path":"","element":"","stats":R24EarnedGear.flat_stats(row,grade,level,true),
         "price":int(row["value"]),"location":"storage","owner_id":"","r24_earned":true,
-        "r24_grade":grade,"r24_enhancement":level,"r24_craft_job":"qa-fixture:"+id,"weapon_family":row["weapon_family"],
+        "r24_quality_schema":2,"r24_grade":grade,"r24_enhancement":level,"r24_craft_job":"qa-fixture:"+id,"weapon_family":row["weapon_family"],
         "r24_affixes":[]}
 
 func _finish(state: SimulationState, site: BuildingState, order: Dictionary) -> void:
@@ -75,7 +75,7 @@ func _run() -> void:
     _finish(state,site,ward_order)
     if not _check(warehouse.quantity(state,ward) == before_ward+1,"ward production output"): return
     state.sect.equipment_items["qa-a"] = _item("qa-a",SOURCE,1,0)
-    state.sect.equipment_items["qa-b"] = _item("qa-b",DEST,12,0)
+    state.sect.equipment_items["qa-b"] = _item("qa-b",DEST,6,0)
     var attempt := R24EarnedGear.start_order(state,worker_id,SOURCE,"enhance","qa-a")
     if not _check(bool(attempt.get("ok",false)) and warehouse.quantity(state,crystal) == before_crystals and R24EarnedGear.item_reserved(state,"qa-a"),"paid attempt admission: "+str(attempt)): return
     var site_id := str(site.id)
@@ -94,7 +94,7 @@ func _run() -> void:
     var cap_item := _item("qa-cap",SOURCE,1,25)
     R24EarnedGear.EnhancementV2.write_progress(cap_item,7500,7500,{"r24.enhance.crystal.1":75})
     state.sect.equipment_items["qa-cap"] = cap_item
-    state.sect.equipment_items["qa-next"] = _item("qa-next",DEST,12,0)
+    state.sect.equipment_items["qa-next"] = _item("qa-next",DEST,6,0)
     var converted := R24EarnedGear.transfer_enhancement(state,"qa-cap","qa-next")
     if not _check(bool(converted.get("ok",false)) and int(converted["target"]) == 18 and int(converted["xp"]) == 7500,"high-grade transfer conversion: "+str(converted)): return
     var stock_before := warehouse.quantity(state,crystal)

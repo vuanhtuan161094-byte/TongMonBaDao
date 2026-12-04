@@ -6780,7 +6780,7 @@ func _build_r24_forge_controls() -> void:
             continue
         item_picker.add_item("%s +%d / +%d"%[str(item["name"]),int(item.get("r24_enhancement",0)),R24EarnedGear.MAX_ENHANCEMENT])
         item_picker.set_item_metadata(item_picker.item_count-1,str(raw_id))
-    for pair in [["research","Nghiên cứu bản vẽ"],["learn","Học bản vẽ"],["craft","Rèn phẩm 1–3"],["specialized","Rèn phẩm 4–7"],["rare_learn","Học bản vẽ hiếm"],["chase","Rèn phẩm 8–12"],["upgrade","Nâng cấp Luyện Khí Điện"],["enhance_crystal","Luyện Huyền Tinh theo cảnh giới bản vẽ"],["enhance_ward","Chế Hộ Luyện Phù theo cảnh giới bản vẽ"]]:
+    for pair in [["research","Nghiên cứu bản vẽ"],["learn","Học bản vẽ"],["craft","Rèn phẩm 1–3"],["specialized","Rèn phẩm 3–5"],["rare_learn","Học bản vẽ hiếm"],["chase","Rèn phẩm 4–6"],["upgrade","Nâng cấp Luyện Khí Điện"],["enhance_crystal","Luyện Huyền Tinh theo cảnh giới bản vẽ"],["enhance_ward","Chế Hộ Luyện Phù theo cảnh giới bản vẽ"]]:
         var action := Button.new()
         action.text = str(pair[1])
         action.disabled = worker_picker.item_count == 0 or not _runtime_ui_write_ready() or (str(pair[0]) != "upgrade" and recipe_picker.item_count == 0) or (str(pair[0]) == "specialized" and site.level < 20) or (str(pair[0]) in ["rare_learn","chase"] and site.level < 75)
@@ -6839,7 +6839,7 @@ func _build_r24_forge_controls() -> void:
             var template_id := str(selected_item.get("recipe_id",""))
             var grade := int(selected_item.get("r24_grade",0))
             var item_xp := int(R24EarnedGear.enhancement_progress(selected_item)["xp"])
-            var ordinary := R24EarnedGear.enhancement_quote(template_id,grade,current,count,false,item_xp)
+            var ordinary := R24EarnedGear.enhancement_quote(template_id,grade,current,count,false,item_xp,R24EarnedGear.current_quality(selected_item))
             if not bool(ordinary.get("ok",false)):
                 quote_label.text = "Không có báo giá: "+str(ordinary.get("reason",""))
                 protection.set_pressed_no_signal(false)
@@ -6847,7 +6847,7 @@ func _build_r24_forge_controls() -> void:
             protection.disabled = float(ordinary["actual_drop_probability"]) <= 0.0
             if protection.disabled:
                 protection.set_pressed_no_signal(false)
-            var quote := R24EarnedGear.enhancement_quote(template_id,grade,current,count,protection.button_pressed,item_xp)
+            var quote := R24EarnedGear.enhancement_quote(template_id,grade,current,count,protection.button_pressed,item_xp,R24EarnedGear.current_quality(selected_item))
             if not bool(quote.get("ok",false)):
                 quote_label.text = "Không có báo giá: "+str(quote.get("reason",""))
                 return
@@ -6943,7 +6943,7 @@ func _build_r24_forge_controls() -> void:
             building_management_container.add_child(imprint_picker)
             imprint_picker.select(0)
             var inscribe := Button.new()
-            inscribe.text = "Khắc Chân Văn vào trang bị phẩm 12"
+            inscribe.text = "Khắc Chân Văn vào Thần phẩm"
             inscribe.disabled = site.level < 100 or worker_picker.item_count == 0 or not _runtime_ui_write_ready()
             inscribe.pressed.connect(Callable(self,"_r24_forge_action").bind("inscribe",worker_picker,imprint_picker,item_picker))
             building_management_container.add_child(inscribe)

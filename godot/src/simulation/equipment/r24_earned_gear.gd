@@ -26,7 +26,7 @@ static func valid_chanvan(item: Dictionary, row: Dictionary, grade: int) -> bool
     if imprint.is_empty():
         return true
     var variant: Dictionary = chanvan_catalogue().get(imprint,{})
-    return grade == 12 and not variant.is_empty() and str(variant.get("slot","")) == str(row["slot"]) and int(variant.get("realm",0)) == int(row["realm"]) and not str(item.get("r24_chanvan_job","")).is_empty()
+    return grade == (6 if current_quality(item) else 12) and not variant.is_empty() and str(variant.get("slot","")) == str(row["slot"]) and int(variant.get("realm",0)) == int(row["realm"]) and not str(item.get("r24_chanvan_job","")).is_empty()
 
 # The combat actor owns ICD state, persisted by existing battle snapshots.
 # Read without consuming; consume only when the eligible event commits.
@@ -915,6 +915,108 @@ static func record_boss_blueprint(state: SimulationState, spawn_data: Dictionary
     state.building_event_count += 1
     return selected
 
+const QUALITY_SCHEMA := 2
+const SIX_NAMES := ["Phàm phẩm","Lương phẩm","Thượng phẩm","Cực phẩm","Tuyệt phẩm","Thần phẩm"]
+const SIX_BASE := [1.0,1.08,1.17,1.27,1.38,1.495]
+const SIX_AFFIX := [1.0,1.05,1.10,1.15,1.20,1.275]
+const SIX_NORMAL := [0,2,3,4,5,6]
+const SIX_RARE := [0,0,0,1,1,2]
+const OLD_TO_SIX := [1,2,2,3,3,4,4,5,5,6,6,6]
+const SIX_XP_ANCHOR := [1,3,5,7,9,12]
+
+static func six_grade(old_grade: int) -> int:
+    return int(OLD_TO_SIX[old_grade-1]) if old_grade >= 1 and old_grade <= 12 else 0
+
+static func current_quality(item: Dictionary) -> bool:
+    return int(item.get("r24_quality_schema",0)) == QUALITY_SCHEMA
+
+static func xp_grade(item: Dictionary) -> int:
+    var grade := int(item.get("r24_grade",0))
+    return int(SIX_XP_ANCHOR[grade-1]) if current_quality(item) and grade >= 1 and grade <= 6 else grade
+
+static func quality_key(grade: int, six: bool) -> String:
+    return ("r24_grade6_%d" if six else "r24_grade_%d")%grade
+
+static func new_grade(roll: float, distribution: String) -> int:
+    if distribution == "chase":
+        return 4 if roll < 60.0 else (5 if roll < 95.0 else 6)
+    if distribution == "specialized":
+        return 3 if roll < 55.0 else (4 if roll < 90.0 else 5)
+    return 1 if roll < 70.0 else (2 if roll < 95.0 else 3)
+
+static func make_earned_item(template_id: String, grade: int, id: String, source_kind: String, receipt: String, seed_key: String, six: bool = true) -> Dictionary:
+    var row := definition(template_id)
+    if row.is_empty() or id.is_empty() or receipt.is_empty() or source_kind not in ["craft","loot"] or grade < 1 or grade > (6 if six else 12):
+        return {}
+    var result := {"id":id,"recipe_id":template_id,"name":row["name"],"slot":row["slot"],
+        "quality":quality_key(grade,six),"path":"","element":"","stats":flat_stats(row,grade,0,six),
+        "price":int(row["value"]),"location":"storage","owner_id":"","r24_earned":true,
+        "r24_grade":grade,"r24_enhancement":0,"weapon_family":row["weapon_family"],
+        "r24_affixes":roll_global_affixes(str(row["slot"]),grade,seed_key,six),
+        "r24_source_kind":source_kind,"r24_source_receipt":receipt}
+    if source_kind == "craft":
+        result["r24_craft_job"] = receipt
+        result["r24_paid_base_bom"] = row["bom"].duplicate(true)
+    if six:
+        result["r24_quality_schema"] = QUALITY_SCHEMA
+        EnhancementV2.write_progress(result,0,0,{})
+    return result if valid_item(result) else {}
+
+# Convert only a validated historical instance. Pending paid jobs retain
+# their old grade until settlement; the loader calls migrate_unreserved_items
+# after reconstructing all forge reservations.
+static func migrate_quality(item: Dictionary) -> bool:
+    if current_quality(item) or not bool(item.get("r24_earned",false)):
+        return true
+    if not valid_item(item):
+        return false
+    var row := definition(str(item["recipe_id"]))
+    var old := int(item["r24_grade"])
+    var grade := six_grade(old)
+    var old_profile := _affix_grade(old)
+    var next_profile := _affix_grade(grade,true)
+    var previous := enhancement_progress(item)
+    var copy := item.duplicate(true)
+    var lines: Array = copy.get("r24_affixes",[])
+    var defs: Dictionary = affix_catalogue().get("lines",{})
+    for line in lines:
+        var definition_row: Dictionary = defs[str(line["id"])]
+        var old_factor := float(old_profile["affix_value_factor"])*float(definition_row["sign"])
+        var low := float(definition_row["min_magnitude"])
+        var high := float(definition_row["max_magnitude"])
+        var u := 0.0 if is_equal_approx(low,high) else clampf((float(line["value"])/old_factor-low)/(high-low),0.0,1.0)
+        line["value"] = lerpf(low,high,u)*float(next_profile["affix_value_factor"])*float(definition_row["sign"])
+        line["percentile"] = u
+    copy["r24_quality_schema"] = QUALITY_SCHEMA
+    copy["r24_grade"] = grade
+    copy["quality"] = quality_key(grade,true)
+    var old_level := int(copy["r24_enhancement"])
+    var realm_id := int(row["realm"])
+    var new_anchor := xp_grade(copy)
+    var old_floor := EnhancementV2.xp_threshold(realm_id,old,old_level)
+    var new_floor := EnhancementV2.xp_threshold(realm_id,new_anchor,old_level)
+    var surplus := maxi(0,int(previous["xp"])-old_floor)
+    var xp := maxi(int(previous["xp"]),new_floor+surplus)
+    var cap := EnhancementV2.xp_threshold(realm_id,new_anchor,25)+EnhancementV2.crystal_xp(EnhancementV2.material_tier(realm_id))-1
+    xp = mini(xp,cap)
+    var new_level := EnhancementV2.level_for_xp(realm_id,new_anchor,xp)
+    copy["r24_enhancement"] = new_level
+    copy["stats"] = flat_stats(row,grade,new_level,true)
+    EnhancementV2.write_progress(copy,xp,mini(int(previous["portable"]),xp),previous["stock"])
+    if not valid_item(copy):
+        return false
+    item.clear()
+    item.merge(copy)
+    return true
+
+static func migrate_unreserved_items(state: SimulationState) -> bool:
+    for id in state.sect.equipment_items:
+        var item: Dictionary = state.sect.equipment_items[id]
+        if bool(item.get("r24_earned",false)) and not current_quality(item) and not item_reserved(state,str(id)):
+            if not migrate_quality(item):
+                return false
+    return true
+
 static func catalogue() -> Dictionary:
     if _catalog.is_empty():
         var parsed = JSON.parse_string(FileAccess.get_file_as_string(DATA))
@@ -984,20 +1086,24 @@ static func _forge_affix(line: Dictionary) -> bool:
 static func _affix_supported(line: Dictionary) -> bool:
     return (str(line.get("pool","")) in ["A","B","rare"] and (_global_affix(line) or _context_affix(line) or _support_affix(line))) or _forge_affix(line)
 
-static func _affix_grade(grade: int) -> Dictionary:
+static func _affix_grade(grade: int, six: bool = false) -> Dictionary:
+    if six:
+        if grade < 1 or grade > 6:
+            return {}
+        return {"normal":SIX_NORMAL[grade-1],"rare":SIX_RARE[grade-1],"affix_value_factor":SIX_AFFIX[grade-1]}
     var grades: Array = affix_catalogue().get("grades",[])
     if grade < 1 or grade > grades.size():
         return {}
     return grades[grade-1]
 
-static func roll_global_affixes(slot: String, grade: int, identity: String) -> Array:
-    var profile := _affix_grade(grade)
+static func roll_global_affixes(slot: String, grade: int, identity: String, six: bool = false) -> Array:
+    var profile := _affix_grade(grade,six)
     var capacity := int(profile.get("normal",0))
     var defs: Dictionary = affix_catalogue().get("lines",{})
     var pool: Array = []
     for id in defs:
         var line: Dictionary = defs[id]
-        if str(line.get("slot","")) == slot and grade >= int(line.get("minimum_grade",99)) and _affix_supported(line) and str(line.get("pool","")) != "rare" and int(line.get("weight",0)) > 0:
+        if str(line.get("slot","")) == slot and grade >= (six_grade(int(line.get("minimum_grade",99))) if six else int(line.get("minimum_grade",99))) and _affix_supported(line) and str(line.get("pool","")) != "rare" and int(line.get("weight",0)) > 0:
             pool.append(str(id))
     pool.sort()
     var result: Array = []
@@ -1030,7 +1136,7 @@ static func roll_global_affixes(slot: String, grade: int, identity: String) -> A
     var rare_pool: Array = []
     for id in defs:
         var line: Dictionary = defs[id]
-        if str(line.get("slot","")) == slot and str(line.get("pool","")) == "rare" and grade >= int(line.get("minimum_grade",99)) and _affix_supported(line) and int(line.get("weight",0)) > 0:
+        if str(line.get("slot","")) == slot and str(line.get("pool","")) == "rare" and grade >= (six_grade(int(line.get("minimum_grade",99))) if six else int(line.get("minimum_grade",99))) and _affix_supported(line) and int(line.get("weight",0)) > 0:
             rare_pool.append(str(id))
     rare_pool.sort()
     rng.seed = (identity+":rare_affix").hash()
@@ -1057,7 +1163,10 @@ static func valid_affixes(item: Dictionary, row: Dictionary, grade: int) -> bool
     var raw = item.get("r24_affixes",[])
     if not raw is Array:
         return false
-    var profile := _affix_grade(grade)
+    var six := current_quality(item)
+    var profile := _affix_grade(grade,six)
+    if profile.is_empty():
+        return false
     if raw.size() > int(profile.get("normal",0))+int(profile.get("rare",0)):
         return false
     var seen: Dictionary = {}
@@ -1070,7 +1179,7 @@ static func valid_affixes(item: Dictionary, row: Dictionary, grade: int) -> bool
             return false
         var id := str(entry.get("id",""))
         var line: Dictionary = defs.get(id,{})
-        if seen.has(id) or not _affix_supported(line) or str(line.get("slot","")) != str(row["slot"]) or grade < int(line.get("minimum_grade",99)):
+        if seen.has(id) or not _affix_supported(line) or str(line.get("slot","")) != str(row["slot"]) or grade < (six_grade(int(line.get("minimum_grade",99))) if six else int(line.get("minimum_grade",99))):
             return false
         var value := float(entry["value"])
         var factor := float(profile["affix_value_factor"])*float(line["sign"])
@@ -1168,6 +1277,14 @@ static func equipped_set_effects(state: SimulationState, disciple: DiscipleState
         if tiers.size() < 2:
             continue
         tiers.sort()
+        var minimum_realm := maxi(1,maxi(int(tiers.back())-1,realm(disciple)-2))
+        var eligible: Array = []
+        for tier in tiers:
+            if int(tier) >= minimum_realm:
+                eligible.append(tier)
+        tiers = eligible
+        if tiers.size() < 2:
+            continue
         var weakest := int(tiers[0])
         var rule: Dictionary = set_catalogue().get("sets",{}).get(group["lineage"],{})
         var scale := float(rule.get("generation_scale",{}).get(group["generation"],0.0))*(1.0+0.01*float((weakest-1)%10))
@@ -1189,7 +1306,7 @@ static func set_combat_sources(state: SimulationState, disciple: DiscipleState) 
     var equipment := EquipmentSystem.new()
     for slot in EquipmentSystem.R24_SLOTS:
         var item := equipment.equipped_item(state,disciple,slot)
-        if bool(item.get("r24_earned",false)) and can_equip(disciple,item):
+        if bool(item.get("r24_earned",false)) and can_equip(disciple,item) and int(definition(str(item["recipe_id"]))["realm"]) >= maxi(1,realm(disciple)-2):
             levels[str(slot)] = int(item.get("r24_enhancement",0))
     result.append_array(EnhancementV2.whole_set_sources(levels))
     for effect in equipped_set_effects(state,disciple):
@@ -1484,19 +1601,19 @@ static func enabled(state: SimulationState) -> bool:
 static func realm(worker: DiscipleState) -> int:
     return maxi(int(worker.v2_realm_progress.get("cultivation",{}).get("realm",0)),int(worker.v2_realm_progress.get("body",{}).get("realm",0)))
 
-static func flat_stats(row: Dictionary, grade: int, enhancement: int = 0) -> Dictionary:
+static func flat_stats(row: Dictionary, grade: int, enhancement: int = 0, six: bool = false) -> Dictionary:
     var grades: Array = catalogue().get("grades",[])
-    if grade < 1 or grade > grades.size() or enhancement < 0 or enhancement > MAX_ENHANCEMENT:
+    if grade < 1 or grade > (6 if six else grades.size()) or enhancement < 0 or enhancement > MAX_ENHANCEMENT:
         return {}
     var result: Dictionary = {}
-    var multiplier := float(grades[grade-1]["factor"])*EnhancementV2.multiplier(enhancement)
+    var multiplier := (float(SIX_BASE[grade-1]) if six else float(grades[grade-1]["factor"]))*EnhancementV2.multiplier(enhancement)
     for channel in row.get("stats",{}):
         result[channel] = float(row["stats"][channel])*multiplier
     return result
 
 # Only exact legacy stat caches migrate; no identity or ownership changes.
 static func migrate_legacy_enhancement(item: Dictionary) -> void:
-    if not bool(item.get("r24_earned",false)) or valid_item(item):
+    if not bool(item.get("r24_earned",false)) or current_quality(item) or valid_item(item):
         return
     var row := definition(str(item.get("recipe_id","")))
     var grade := int(item.get("r24_grade",0))
@@ -1533,22 +1650,33 @@ static func enhancement_material_quote(template_id: String, kind: String) -> Dic
 static func enhancement_progress(item: Dictionary) -> Dictionary:
     return EnhancementV2.progress(item,definition(str(item.get("recipe_id",""))))
 
-static func enhancement_quote(template_id: String, grade: int, current: int, packs: int = 1, protected: bool = false, item_xp: int = -1) -> Dictionary:
+static func enhancement_quote(template_id: String, grade: int, current: int, packs: int = 1, protected: bool = false, item_xp: int = -1, six: bool = false) -> Dictionary:
     var row := definition(template_id)
     if row.is_empty():
         return {"ok":false,"reason":"unknown_enhancement_template"}
     var legacy: Dictionary = catalogue().get("enhancements",{}).get(str(row["base_template"])+":"+str(current+1),{})
-    return EnhancementV2.quote(row,legacy,grade,current,packs,protected,item_xp)
+    var basis := definition(str(row["base_template"]))
+    if six:
+        # Preserve family-specific authored costs where the ordinary template is available.
+        var ordinary_id := template_id
+        if template_id.begins_with("design.set."):
+            ordinary_id = str(set_catalogue().get("pieces",{}).get(template_id,[])[0])
+        basis = definition(ordinary_id)
+        if grade < 1 or grade > 6:
+            return {"ok":false,"reason":"invalid_quality_grade"}
+    else:
+        basis = row
+    return EnhancementV2.quote(basis,legacy,int(SIX_XP_ANCHOR[grade-1]) if six else grade,current,packs,protected,item_xp)
 
 static func valid_item(item: Dictionary) -> bool:
     var row := definition(str(item.get("recipe_id","")))
     var grade := int(item.get("r24_grade",0))
     var level := int(item.get("r24_enhancement",0))
-    if row.is_empty() or grade < 1 or grade > 12 or level < 0 or level > MAX_ENHANCEMENT:
+    if row.is_empty() or grade < 1 or grade > (6 if current_quality(item) else 12) or level < 0 or level > MAX_ENHANCEMENT:
         return false
-    if str(item.get("slot","")) != str(row["slot"]) or str(item.get("quality","")) != "r24_grade_%d"%grade:
+    if str(item.get("slot","")) != str(row["slot"]) or str(item.get("quality","")) != quality_key(grade,current_quality(item)):
         return false
-    var expected := flat_stats(row,grade,level)
+    var expected := flat_stats(row,grade,level,current_quality(item))
     var actual: Dictionary = item.get("stats",{})
     if actual.size() != expected.size():
         return false
@@ -1751,8 +1879,8 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
             var variant: Dictionary = chanvan_catalogue().get(distribution,{})
             if site.level < 100 or level < 100 or not personal.has(template_id) or not data.get("rare_blueprints",{}).has(distribution) or variant.is_empty():
                 return {"ok":false,"reason":"chanvan_blueprint_or_specialty_required"}
-            if not bool(item.get("r24_earned",false)) or not valid_item(item) or int(item.get("r24_grade",0)) != 12 or str(item.get("location","")) != "storage" or str(item.get("recipe_id","")) != template_id or not str(item.get("r24_chanvan","")).is_empty() or str(variant["slot"]) != str(row["slot"]) or int(variant["realm"]) != int(row["realm"]):
-                return {"ok":false,"reason":"chanvan_requires_matching_empty_grade12_item"}
+            if not bool(item.get("r24_earned",false)) or not valid_item(item) or int(item.get("r24_grade",0)) != (6 if current_quality(item) else 12) or str(item.get("location","")) != "storage" or str(item.get("recipe_id","")) != template_id or not str(item.get("r24_chanvan","")).is_empty() or str(variant["slot"]) != str(row["slot"]) or int(variant["realm"]) != int(row["realm"]):
+                return {"ok":false,"reason":"chanvan_requires_matching_empty_max_grade_item"}
             for pending in jobs:
                 if str(pending.get("item_id","")) == item_id:
                     return {"ok":false,"reason":"item_reserved"}
@@ -1770,7 +1898,7 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
             target = int(item.get("r24_enhancement",0))+1
             if target > MAX_ENHANCEMENT:
                 return {"ok":false,"reason":"enhancement_max_reached","max_level":MAX_ENHANCEMENT}
-            enhancement_plan = enhancement_quote(template_id,int(item["r24_grade"]),target-1,enhancement_packs,enhancement_protected,int(enhancement_progress(item)["xp"]))
+            enhancement_plan = enhancement_quote(template_id,int(item["r24_grade"]),target-1,enhancement_packs,enhancement_protected,int(enhancement_progress(item)["xp"]),current_quality(item))
             if not bool(enhancement_plan.get("ok",false)):
                 return enhancement_plan
             inputs = enhancement_plan["bom"].duplicate(true)
@@ -1808,7 +1936,7 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
     var job_id := "r24-forge:%s:%d"%[str(site.id),sequence]
     jobs.append({"job_id":job_id,"worker_id":str(worker_id),"kind":kind,"template_id":template_id,
         "item_id":item_id,"target":target,"distribution":distribution,"inputs":inputs,
-        "started_tick":state.tick,"finish_tick":state.tick+maxi(1,ceili(float(seconds+passive_seconds)/60.0)),
+        "quality_schema":QUALITY_SCHEMA,"started_tick":state.tick,"finish_tick":state.tick+maxi(1,ceili(float(seconds+passive_seconds)/60.0)),
         "r24_wage_cents":wage,"fee":fee,"forge_xp":forge_xp,"mentor_id":str(mentor_id),"enhancement_plan":enhancement_plan,"enhancement_material_plan":material_plan})
     data["jobs"] = jobs
     data["sequence"] = sequence
@@ -1945,11 +2073,14 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
                 grade = chase_grade(roll)
             var id := "r24_item:"+job_id
             if not state.sect.equipment_items.has(id):
-                state.sect.equipment_items[id] = {"id":id,"recipe_id":template_id,"name":row["name"],"slot":row["slot"],
-                    "quality":"r24_grade_%d"%grade,"path":"","element":"","stats":flat_stats(row,grade),
-                    "price":int(row["value"]),"location":"storage","owner_id":"","r24_earned":true,
-                    "r24_grade":grade,"r24_enhancement":0,"r24_craft_job":job_id,"weapon_family":row["weapon_family"],
-                    "r24_affixes":roll_global_affixes(str(row["slot"]),grade,str(state.seed)+":"+job_id)}
+                var six := int(job.get("quality_schema",0)) == QUALITY_SCHEMA
+                if six:
+                    grade = new_grade(roll,str(job["distribution"]))
+                var delivered := make_earned_item(template_id,grade,id,"craft",job_id,str(state.seed)+":"+job_id,six)
+                if delivered.is_empty() or (not six and not migrate_quality(delivered)):
+                    remaining.append(job)
+                    continue
+                state.sect.equipment_items[id] = delivered
                 state.sect.equipment_event_count += 1
         elif kind == "inscribe":
             var id := str(job["item_id"])
@@ -1992,7 +2123,7 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
                 remaining.append(job)
                 continue
             item["r24_enhancement"] = next_level
-            item["stats"] = flat_stats(row,int(item["r24_grade"]),next_level)
+            item["stats"] = flat_stats(row,int(item["r24_grade"]),next_level,current_quality(item))
             EnhancementV2.write_progress(item,int(progress["xp"]),int(progress["portable"]),progress["stock"])
             item["r24_last_enhancement"] = {"job_id":job_id,"before":target-1,"after":next_level,
                 "outcome":outcome["outcome"],"protected":bool(admitted.get("protected",false)),
@@ -2017,6 +2148,8 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
         state.building_event_count += 1
     data["jobs"] = remaining
     site.production_state = data
+    # A finished historical order releases its item for one-time migration.
+    migrate_unreserved_items(state)
 
 
 # R3.14 finite local leaders only. Existing battle owns damage and receipts.
@@ -2339,9 +2472,9 @@ static func enhancement_transfer_quote(state: SimulationState, source_id: String
     var delta := int(b_row["realm"])-int(a_row["realm"])
     var source := enhancement_progress(a)
     var destination := enhancement_progress(b)
-    if int(source["portable"]) <= 0 or int(destination["xp"]) != 0 or int(b["r24_enhancement"]) != 0 or str(a_row["slot"]) != str(b_row["slot"]) or str(a_row["weapon_family"]) != str(b_row["weapon_family"]) or int(b["r24_grade"]) < int(a["r24_grade"]) or delta < 0 or delta > 1:
+    if int(source["portable"]) <= 0 or int(destination["xp"]) != 0 or int(b["r24_enhancement"]) != 0 or str(a_row["slot"]) != str(b_row["slot"]) or str(a_row["weapon_family"]) != str(b_row["weapon_family"]) or current_quality(a) != current_quality(b) or xp_grade(b) < xp_grade(a) or delta < 0 or delta > 1:
         return {"ok":false,"reason":"transfer_requires_portable_xp_empty_destination_same_slot_family_equal_or_higher_grade_adjacent_realm"}
-    return EnhancementV2.transfer_terms(int(a_row["realm"]),int(b_row["realm"]),int(a["r24_grade"]),int(b["r24_grade"]),level,int(b_row["value"]),int(source["portable"]))
+    return EnhancementV2.transfer_terms(int(a_row["realm"]),int(b_row["realm"]),xp_grade(a),xp_grade(b),level,int(b_row["value"]),int(source["portable"]))
 
 static func _enhancement_storage_eligible(state: SimulationState, item: Dictionary, id: String) -> bool:
     return not id.is_empty() and str(item.get("id","")) == id and bool(item.get("r24_earned",false)) and str(item.get("location","")) == "storage" and str(item.get("owner_id","")).is_empty() and not item_reserved(state,id) and valid_item(item)
@@ -2362,8 +2495,8 @@ static func transfer_enhancement(state: SimulationState, source_id: String, dest
     EnhancementV2.write_progress(a,0,0,{})
     a["r24_enhancement"] = 0
     b["r24_enhancement"] = target
-    a["stats"] = flat_stats(definition(str(a["recipe_id"])),int(a["r24_grade"]),0)
-    b["stats"] = flat_stats(definition(str(b["recipe_id"])),int(b["r24_grade"]),target)
+    a["stats"] = flat_stats(definition(str(a["recipe_id"])),int(a["r24_grade"]),0,current_quality(a))
+    b["stats"] = flat_stats(definition(str(b["recipe_id"])),int(b["r24_grade"]),target,current_quality(b))
     a.erase("r24_last_enhancement")
     b.erase("r24_last_enhancement")
     state.sect.spirit_stones -= fee
@@ -2394,7 +2527,7 @@ static func recover_enhancement(state: SimulationState, item_id: String) -> Dict
             return {"ok":false,"reason":"recover_warehouse_commit_failed"}
     item["r24_enhancement"] = 0
     EnhancementV2.write_progress(item,0,0,{})
-    item["stats"] = flat_stats(definition(str(item["recipe_id"])),int(item["r24_grade"]),0)
+    item["stats"] = flat_stats(definition(str(item["recipe_id"])),int(item["r24_grade"]),0,current_quality(item))
     item.erase("r24_last_enhancement")
     state.sect.equipment_items[item_id] = item
     state.sect.equipment_event_count += 1

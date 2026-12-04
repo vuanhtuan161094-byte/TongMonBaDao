@@ -431,6 +431,9 @@ static func from_dict(data: Dictionary) -> SimulationState:
             if building.id != &"":
                 state.buildings[str(building.id)] = building
 
+    if not R24EarnedGear.migrate_unreserved_items(state):
+        push_error("R24 incompatible equipment quality migration")
+        return null
     var care_error := B3MedicalAutoplayV1.validate(state)
     if not care_error.is_empty():
         push_error("B3 CARE: incompatible save: "+care_error)

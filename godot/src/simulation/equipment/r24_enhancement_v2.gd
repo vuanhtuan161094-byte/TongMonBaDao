@@ -88,7 +88,7 @@ static func transfer_terms(a_realm: int, b_realm: int, a_grade: int, b_grade: in
 # no material receipt cannot generate a new refund or portable investment.
 static func progress(item: Dictionary, row: Dictionary) -> Dictionary:
     var realm := int(row.get("realm",0))
-    var grade := int(item.get("r24_grade",0))
+    var grade := R24EarnedGear.xp_grade(item)
     var level := int(item.get("r24_enhancement",0))
     if item.has("r24_enhancement_xp"):
         return {"xp":int(item["r24_enhancement_xp"]),"portable":int(item.get("r24_enhancement_portable_xp",0)),
@@ -119,7 +119,7 @@ static func valid_progress(item: Dictionary, row: Dictionary) -> bool:
     if not is_finite(float(xp)) or not is_finite(float(portable)) or int(xp) != xp or int(portable) != portable or xp < 0 or portable < 0 or portable > xp:
         return false
     var realm := int(row.get("realm",0))
-    var grade := int(item.get("r24_grade",0))
+    var grade := R24EarnedGear.xp_grade(item)
     if int(xp) > xp_threshold(realm,grade,25)+crystal_xp(material_tier(realm))-1 or level_for_xp(realm,grade,int(xp)) != int(item.get("r24_enhancement",0)):
         return false
     var stock_value := 0
@@ -150,7 +150,7 @@ static func settle_progress(item: Dictionary, row: Dictionary, admitted: Diction
     var portable := int(old["portable"])
     var stock: Dictionary = old["stock"]
     var realm := int(row["realm"])
-    var grade := int(item["r24_grade"])
+    var grade := R24EarnedGear.xp_grade(item)
     var current := int(item["r24_enhancement"])
     var next := int(outcome["level"])
     if int(admitted.get("version",0)) == 4 and int(admitted.get("xp_before",-1)) != xp:

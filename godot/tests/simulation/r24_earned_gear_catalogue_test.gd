@@ -608,5 +608,23 @@ func _run() -> void:
         push_error("R24 unapproved station creation")
         quit(1)
         return
+    for q in range(1,7):
+        var created := R24EarnedGear.make_earned_item("design.gear.r01.weapon",q,"qa-quality-%d"%q,"craft","qa-receipt-%d"%q,"qa-roll-%d"%q)
+        if created.is_empty() or not R24EarnedGear.valid_item(created) or not R24EarnedGear.current_quality(created):
+            push_error("R24 six-grade constructor")
+            quit(1)
+            return
+    for old_q in range(1,13):
+        var migrated := R24EarnedGear.make_earned_item("design.gear.r01.weapon",old_q,"qa-old-%d"%old_q,"craft","qa-old-receipt-%d"%old_q,"qa-old-roll-%d"%old_q,false)
+        if migrated.is_empty() or not R24EarnedGear.migrate_quality(migrated) or not R24EarnedGear.valid_item(migrated) or int(migrated["r24_grade"]) != R24EarnedGear.six_grade(old_q):
+            push_error("R24 six-grade migration "+str(old_q))
+            quit(1)
+            return
+        var snapshot := migrated.duplicate(true)
+        if not R24EarnedGear.migrate_quality(migrated) or snapshot != migrated:
+            push_error("R24 six-grade migration replay")
+            quit(1)
+            return
+    print("R24 six-grade construction and migration PASS")
     print("R24 catalogue, flat scaling, closed admission PASS")
     quit(0)
