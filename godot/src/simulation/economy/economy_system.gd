@@ -1172,9 +1172,11 @@ func start_funded_dispatch(state: SimulationState, worker_id: StringName, resour
         return {"ok":false,"reason":"dispatch_stock_unavailable"}
     # Cargo leaves free Warehouse stock exactly once; the Hall job is its
     # sole in-flight owner. Buyer escrow and sale quota are encumbered below.
+    var workforce := WorkforceSystem.new()
+    var xp := workforce.expected_profession_xp_gain(state,worker,WorkforceSystem.PROF_LOGISTICS,WorkforceSystem.r24_workload_base_xp(12.0))
     var job := {"job_id":id,"worker_id":str(worker_id),"resource_id":str(resource_id),
         "quantity":quantity,"unit_price":int(quote["unit_price"]),"earned":int(quote["earned"]),
-        "wage_cents":wage,"day":day,"started_tick":state.tick,"finish_tick":state.tick+R7_DISPATCH_TICKS}
+        "wage_cents":wage,"profession_xp_gain":xp,"day":day,"started_tick":state.tick,"finish_tick":state.tick+R7_DISPATCH_TICKS}
     _r7_write_dispatch(hall,job)
     worker.active_job_id = StringName(id)
     worker.current_action = &"HOLD"
@@ -1255,7 +1257,9 @@ func process_funded_dispatch(state: SimulationState) -> void:
     settle_work_wage(state,worker,id,int(job["wage_cents"]),
         {"profession":"logistics","inputs":{resource:quantity},"outputs":{"npc_delivered":quantity},"elapsed_ticks":R7_DISPATCH_TICKS})
     var workforce := WorkforceSystem.new()
-    var xp := workforce.expected_profession_xp_gain(state,worker,WorkforceSystem.PROF_LOGISTICS,WorkforceSystem.r24_workload_base_xp(12.0))
+    # New contracts freeze the entitlement at admission; preserve the old
+    # calculation for already admitted legacy dispatches without this field.
+    var xp := float(job["profession_xp_gain"]) if job.has("profession_xp_gain") else workforce.expected_profession_xp_gain(state,worker,WorkforceSystem.PROF_LOGISTICS,WorkforceSystem.r24_workload_base_xp(12.0))
     worker.profession_xp["logistics"] = workforce.profession_xp(worker,WorkforceSystem.PROF_LOGISTICS)+xp
     worker.metrics["logistics_completions"] = int(worker.metrics.get("logistics_completions",0))+1
     state.sect.workforce_event_count += 1

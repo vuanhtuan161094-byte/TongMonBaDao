@@ -55,7 +55,7 @@ static func artifact_catalogue() -> Dictionary:
 
 static func artifact_valid(item: Dictionary) -> bool:
     var row: Dictionary = artifact_catalogue().get(str(item.get("variant","")),{})
-    return not row.is_empty() and not str(item.get("craft_job","")).is_empty() and int(item.get("level",0)) in [0,1,2,3,4,5] and int(item.get("slot",-1)) in [-1,0,1]
+    return not row.is_empty() and not str(item.get("craft_job","")).is_empty() and not str(item.get("id","")).is_empty() and int(item.get("level",0)) in [0,1,2,3,4,5] and int(item.get("slot",-1)) in [-1,0,1] and (str(item.get("owner_id","")).is_empty() == (int(item.get("slot",-1)) == -1))
 
 static func artifact_magnitude(item: Dictionary) -> float:
     if not artifact_valid(item):
@@ -76,7 +76,7 @@ static func equipped_artifacts(state: SimulationState, disciple: DiscipleState) 
     for slot in [0,1]:
         for id in items:
             var item: Dictionary = items[id]
-            if not artifact_valid(item) or str(item.get("owner_id","")) != str(disciple.id) or int(item.get("slot",-1)) != slot or item_reserved(state,str(id)):
+            if not artifact_valid(item) or str(item.get("id","")) != str(id) or str(item.get("owner_id","")) != str(disciple.id) or int(item.get("slot",-1)) != slot or item_reserved(state,str(id)):
                 continue
             var row: Dictionary = artifact_catalogue()[str(item["variant"])]
             if used_groups.has(row["group"]) or int(disciple.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]):
@@ -382,7 +382,9 @@ static func start_talisman_order(state: SimulationState, worker_id: StringName, 
             var workforce := WorkforceSystem.new()
             var level := workforce.profession_level_for_state(state,worker,WorkforceSystem.PROF_TALISMAN)
             var effects := equipped_context_effects(state,worker)
-            var speed := ProfessionModifierSystem.new().total_work_speed_factor(state,worker,level)*profession_effect_factor(effects,"talisman","profession_work_speed")
+            # Sustained talismans are the existing complex inscription class;
+            # apply the set bonus only to this active production timer.
+            var speed := ProfessionModifierSystem.new().total_work_speed_factor(state,worker,level)*profession_effect_factor(effects,"talisman","profession_work_speed",str(row.get("mode","")) == "sustained")
             minutes = maxi(1,ceili(float(row["minutes"])/speed))
             var standard_xp := WorkforceSystem.r24_workload_base_xp(float(row["minutes"])*60.0)
             xp = workforce.expected_profession_xp_gain(state,worker,WorkforceSystem.PROF_TALISMAN,standard_xp)*profession_effect_factor(effects,"talisman","profession_xp")
@@ -1560,7 +1562,7 @@ static func paid_profession_factor(state: SimulationState, worker: DiscipleState
 
 # Forge effects are frozen at paid admission; passive wait never benefits.
 static func forge_gear_factor(state: SimulationState, worker: DiscipleState, channel: String, complex_stage: bool = false) -> float:
-    if not state.sect.equipment_enabled:
+    if not enabled(state):
         return 1.0
     return profession_effect_factor(equipped_context_effects(state,worker),"forging",channel,complex_stage)
 

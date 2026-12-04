@@ -1983,14 +1983,17 @@ func start_r9_seed_propagation(state: SimulationState, field_id: StringName, wor
     var id := "%s_plot_%06d" % [str(field.id),sequence]
     if state.sect.economy_a_receipts.has("wage:"+id) or not warehouse.consume(state,crop_registry.output_resource_id(crop_id),1):
         return {"ok":false,"reason":"nursery_input_unavailable"}
+    var workforce := WorkforceSystem.new()
+    var xp := workforce.expected_profession_xp_gain(state,worker,PROF_HERBALISM,WorkforceSystem.r24_workload_base_xp(120.0))*R24EarnedGear.paid_profession_factor(state,worker,"herbalism","profession_xp",wage)
+    var duration := maxi(1,ceili(2.0/R24EarnedGear.paid_profession_factor(state,worker,"herbalism","profession_work_speed",wage)))
     plots[index] = {"plot_id":str(plots[index]["plot_id"]),"crop_id":str(crop_id),"status":str(PLOT_GROWING),
-        "started_tick":state.tick,"finish_tick":state.tick+2,"assigned_worker_id":str(worker.id),"paid_spirit_stones":0,
-        "routine_yield":1,"rare_factor":1.0,"economy_a_wage_job_id":id,"r24_wage_cents":wage,"r9_phase":"propagate"}
+        "started_tick":state.tick,"finish_tick":state.tick+duration,"assigned_worker_id":str(worker.id),"paid_spirit_stones":0,
+        "routine_yield":1,"rare_factor":1.0,"economy_a_wage_job_id":id,"r24_wage_cents":wage,"r9_phase":"propagate","profession_xp_gain":xp}
     data["plots"] = plots
     data["plant_sequence"] = sequence
     field.production_state = data
     state.building_event_count += 1
-    return {"ok":true,"started":true,"job_id":id,"finish_tick":state.tick+2}
+    return {"ok":true,"started":true,"job_id":id,"finish_tick":state.tick+duration}
 
 func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, work_speed: float, learning_factor: float = 1.0, mentor_id: StringName = &"") -> Dictionary:
     var field := _building_for_disciple(state, TYPE_SPIRIT_FIELD, disciple)
@@ -2677,13 +2680,13 @@ func _process_spirit_field_plots(state: SimulationState, field: BuildingState) -
                     continue
                 var outputs := {}
                 outputs["seed:"+crop] = 1
-                var receipt := economy.settle_work_wage(state,worker,id,int(plot["r24_wage_cents"]),{"profession":"herbalism","site_id":str(field.id),"inputs":{str(crop_registry.output_resource_id(StringName(crop))):1},"outputs":outputs,"elapsed_ticks":2})
+                var receipt := economy.settle_work_wage(state,worker,id,int(plot["r24_wage_cents"]),{"profession":"herbalism","site_id":str(field.id),"inputs":{str(crop_registry.output_resource_id(StringName(crop))):1},"outputs":outputs,"elapsed_ticks":int(plot["finish_tick"])-int(plot["started_tick"])})
                 if not bool(receipt.get("ok",false)):
                     continue
                 if not bool(receipt.get("already_settled",false)):
                     _r9_seed_change(data,crop,1)
                     var workforce := WorkforceSystem.new()
-                    var xp := workforce.expected_profession_xp_gain(state,worker,PROF_HERBALISM,WorkforceSystem.r24_workload_base_xp(120.0))
+                    var xp := float(plot["profession_xp_gain"]) if plot.has("profession_xp_gain") else workforce.expected_profession_xp_gain(state,worker,PROF_HERBALISM,WorkforceSystem.r24_workload_base_xp(120.0))
                     worker.profession_xp["herbalism"] = float(worker.profession_xp.get("herbalism",0.0))+xp
                     state.sect.workforce_event_count += 1
             elif phase == "harvest":

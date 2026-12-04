@@ -258,8 +258,10 @@ func _funded_dispatch() -> bool:
     if not bool(economy.cancel_funded_dispatch(state,"r7-dispatch:qa-cancel").get("ok",false)) or warehouse.quantity(state,resource) != before_stock or economy.r24_market_escrow_remaining(state) != before_escrow:
         return false
     var start := economy.start_funded_dispatch(state,worker.id,resource,1,"qa-deliver")
-    if not bool(start.get("ok",false)) or not R24EarnedGear.worker_busy(state,worker.id):
+    if not bool(start.get("ok",false)) or not R24EarnedGear.worker_busy(state,worker.id) or not start["job"].has("profession_xp_gain"):
         return false
+    var xp_before := WorkforceSystem.new().profession_xp(worker,WorkforceSystem.PROF_LOGISTICS)
+    var frozen_xp := float(start["job"]["profession_xp_gain"])
     if bool(economy.sell_to_npc_v1(state,resource,1,"r7-dispatch:qa-deliver").get("ok",false)):
         return false
     economy.process_funded_dispatch(state)
@@ -269,6 +271,8 @@ func _funded_dispatch() -> bool:
     var wallet := worker.spirit_stones
     economy.process_funded_dispatch(state)
     var paid := worker.spirit_stones-wallet
+    if not is_equal_approx(WorkforceSystem.new().profession_xp(worker,WorkforceSystem.PROF_LOGISTICS),xp_before+frozen_xp):
+        return false
     if state.sect.spirit_stones != before_cash+17-paid or warehouse.quantity(state,resource) != before_stock-1 or not economy.r7_active_dispatch(state).is_empty() or economy.r24_market_escrow_remaining(state) != before_escrow-17:
         return false
     var after := state.sect.spirit_stones
@@ -293,7 +297,7 @@ func _funded_dispatch() -> bool:
         return false
     state.sect.economy_a_receipts[sale_key] = saved_receipt
     economy.process_funded_dispatch(state)
-    return economy.r7_active_dispatch(state).is_empty() and state.sect.spirit_stones == after and warehouse.quantity(state,resource) == before_stock-1
+    return economy.r7_active_dispatch(state).is_empty() and state.sect.spirit_stones == after and warehouse.quantity(state,resource) == before_stock-1 and is_equal_approx(WorkforceSystem.new().profession_xp(worker,WorkforceSystem.PROF_LOGISTICS),xp_before+frozen_xp)
 
 func _finite_source_regrowth() -> bool:
     var state := P37Factory.create_state(3031220)
