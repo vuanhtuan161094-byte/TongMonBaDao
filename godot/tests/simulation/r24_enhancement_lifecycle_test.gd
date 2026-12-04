@@ -107,6 +107,16 @@ func _run() -> void:
     _finish(state,site,attempt)
     var item: Dictionary = state.sect.equipment_items["qa-a"]
     if not _check(int(item["r24_enhancement"]) == 1 and int(R24EarnedGear.enhancement_progress(item)["xp"]) == 100 and R24EarnedGear.valid_item(item),"pending paid attempt reload and settlement"): return
+    if not _check(not R24EarnedGear.verified_service_credit(state,item).is_empty(),"settled service credit authority"): return
+    var forged_credit := item.duplicate(true)
+    forged_credit["r24_service_credit"]["fee_lt"] = int(forged_credit["r24_service_credit"]["fee_lt"])+1
+    if not _check(R24EarnedGear.verified_service_credit(state,forged_credit).is_empty(),"unverified service credit cannot waive alignment"): return
+    var original_item := item.duplicate(true)
+    state.sect.equipment_items["qa-a"] = forged_credit
+    if not _check(R24EarnedGear.validate_transaction_state(state) == "invalid_r24_service_receipt:qa-a","forged credit rejected at Save boundary"): return
+    state.sect.equipment_items["qa-a"] = original_item
+    var fake_handoff := {"job_id":"qa-handoff","worker_id":str(worker_id),"handoff_count":1,"handoffs":[]}
+    if not _check(not R24EarnedGear._valid_handoff_history(state,fake_handoff),"handoff count mismatch rejected"): return
     R24EarnedGear.process_site(state,site)
     if not _check(int(R24EarnedGear.enhancement_progress(state.sect.equipment_items["qa-a"])["xp"]) == 100,"duplicate enhancement settlement"): return
     var transfer_order := R24EarnedGear.start_order(state,worker_id,SOURCE,"transfer","qa-a","qa-b")
