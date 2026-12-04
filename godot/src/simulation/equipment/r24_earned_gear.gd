@@ -2,6 +2,7 @@ class_name R24EarnedGear
 extends RefCounted
 
 const DATA := "res://data/equipment/r24_earned_gear.json"
+const MAX_ENHANCEMENT := 25
 static var _catalog: Dictionary = {}
 static var _sets_loaded: bool = false
 static var _set_catalog: Dictionary = {}
@@ -1312,7 +1313,7 @@ static func realm(worker: DiscipleState) -> int:
 
 static func flat_stats(row: Dictionary, grade: int, enhancement: int = 0) -> Dictionary:
     var grades: Array = catalogue().get("grades",[])
-    if grade < 1 or grade > grades.size() or enhancement < 0 or enhancement > 10:
+    if grade < 1 or grade > grades.size() or enhancement < 0 or enhancement > MAX_ENHANCEMENT:
         return {}
     var result: Dictionary = {}
     var multiplier := float(grades[grade-1]["factor"])*(1.0+0.02*enhancement)
@@ -1324,7 +1325,7 @@ static func valid_item(item: Dictionary) -> bool:
     var row := definition(str(item.get("recipe_id","")))
     var grade := int(item.get("r24_grade",0))
     var level := int(item.get("r24_enhancement",0))
-    if row.is_empty() or grade < 1 or grade > 12 or level < 0 or level > 10:
+    if row.is_empty() or grade < 1 or grade > 12 or level < 0 or level > MAX_ENHANCEMENT:
         return false
     if str(item.get("slot","")) != str(row["slot"]) or str(item.get("quality","")) != "r24_grade_%d"%grade:
         return false
@@ -1491,6 +1492,8 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
                 if str(pending.get("item_id","")) == item_id:
                     return {"ok":false,"reason":"item_reserved"}
             target = int(item.get("r24_enhancement",0))+1
+            if target > MAX_ENHANCEMENT:
+                return {"ok":false,"reason":"enhancement_max_reached","max_level":MAX_ENHANCEMENT}
             var plan: Dictionary = catalogue().get("enhancements",{}).get(str(row["base_template"])+":"+str(target),{})
             if plan.is_empty():
                 return {"ok":false,"reason":"enhancement_plan_missing"}
@@ -1660,7 +1663,7 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
             var id := str(job["item_id"])
             var item: Dictionary = state.sect.equipment_items.get(id,{})
             var target := int(job["target"])
-            if not valid_item(item) or str(item.get("location","")) != "storage" or int(item["r24_enhancement"])+1 != target:
+            if target < 1 or target > MAX_ENHANCEMENT or not valid_item(item) or str(item.get("location","")) != "storage" or int(item["r24_enhancement"])+1 != target:
                 remaining.append(job)
                 continue
             var plan: Dictionary = catalogue().get("enhancements",{}).get(str(row["base_template"])+":"+str(target),{})

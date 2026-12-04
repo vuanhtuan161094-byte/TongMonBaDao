@@ -6716,7 +6716,7 @@ func _build_r24_forge_controls() -> void:
         var item: Dictionary = state.sect.equipment_items[raw_id]
         if not bool(item.get("r24_earned",false)) or str(item.get("location","")) != "storage":
             continue
-        item_picker.add_item("%s +%d"%[str(item["name"]),int(item.get("r24_enhancement",0))])
+        item_picker.add_item("%s +%d / +%d"%[str(item["name"]),int(item.get("r24_enhancement",0)),R24EarnedGear.MAX_ENHANCEMENT])
         item_picker.set_item_metadata(item_picker.item_count-1,str(raw_id))
     for pair in [["research","Nghiên cứu bản vẽ"],["learn","Học bản vẽ"],["craft","Rèn phẩm 1–3"],["specialized","Rèn phẩm 4–7"],["rare_learn","Học bản vẽ hiếm"],["chase","Rèn phẩm 8–12"],["upgrade","Nâng cấp Luyện Khí Điện"]]:
         var action := Button.new()
@@ -6728,8 +6728,15 @@ func _build_r24_forge_controls() -> void:
         building_management_container.add_child(item_picker)
         item_picker.select(0)
         var enhance := Button.new()
-        enhance.text = "Cường hóa trang bị trong kho"
-        enhance.disabled = worker_picker.item_count == 0 or not _runtime_ui_write_ready()
+        var refresh_enhance := func(index: int) -> void:
+            var selected_id := str(item_picker.get_item_metadata(index))
+            var selected_item: Dictionary = state.sect.equipment_items.get(selected_id,{})
+            var current := int(selected_item.get("r24_enhancement",0))
+            var capped := current >= R24EarnedGear.MAX_ENHANCEMENT
+            enhance.text = "Đã đạt +%d"%R24EarnedGear.MAX_ENHANCEMENT if capped else "Cường hóa +%d → +%d"%[current,current+1]
+            enhance.disabled = capped or worker_picker.item_count == 0 or not _runtime_ui_write_ready()
+        item_picker.item_selected.connect(refresh_enhance)
+        refresh_enhance.call(0)
         enhance.pressed.connect(Callable(self,"_r24_forge_action").bind("enhance",worker_picker,recipe_picker,item_picker))
         building_management_container.add_child(enhance)
         var imprint_picker := OptionButton.new()
@@ -13196,7 +13203,7 @@ func _disciple_equipment_effect_text(item: Dictionary) -> String:
         for channel in ["max_hp","attack","defense"]:
             if stats.has(channel):
                 lines.append("%s +%.2f"%[{"max_hp":"HP","attack":"ATK","defense":"DEF"}[channel],float(stats[channel])])
-        lines.append("Cường hóa +%d"%int(item.get("r24_enhancement",0)))
+        lines.append("Cường hóa +%d / +%d"%[int(item.get("r24_enhancement",0)),R24EarnedGear.MAX_ENHANCEMENT])
         var affix_defs: Dictionary = R24EarnedGear.affix_catalogue().get("lines",{})
         for affix in item.get("r24_affixes",[]):
             var affix_def: Dictionary = affix_defs.get(str(affix.get("id","")),{})

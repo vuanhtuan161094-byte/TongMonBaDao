@@ -6,10 +6,28 @@ func _init() -> void:
 func _run() -> void:
     var data := R24EarnedGear.catalogue()
     if Dictionary(data.get("gear",{})).size() != 510 or Array(data.get("grades",[])).size() != 12 \
-            or Dictionary(data.get("enhancements",{})).size() != 3000 or Dictionary(data.get("forge_upgrades",{})).size() != 99:
+            or Dictionary(data.get("enhancements",{})).size() != 7500 or Dictionary(data.get("forge_upgrades",{})).size() != 99:
         push_error("R24 catalogue coverage mismatch")
         quit(1)
         return
+    var enhancement_bases: Dictionary = {}
+    for gear_row in data["gear"].values():
+        enhancement_bases[str(gear_row["base_template"])] = true
+    if enhancement_bases.size() != 300 or R24EarnedGear.MAX_ENHANCEMENT != 25:
+        push_error("R24 enhancement base or cap mismatch")
+        quit(1)
+        return
+    for base_id in enhancement_bases:
+        for enhancement_level in range(1,R24EarnedGear.MAX_ENHANCEMENT+1):
+            var plan: Dictionary = data["enhancements"].get(str(base_id)+":"+str(enhancement_level),{})
+            if plan.is_empty() or float(plan.get("probability",0.0)) <= 0.0 or float(plan.get("probability",0.0)) > 1.0 or int(plan.get("seconds",0)) <= 0 or Array(plan.get("wage_cents",[])).size() != 5:
+                push_error("R24 enhancement quote missing/invalid: %s +%d"%[base_id,enhancement_level])
+                quit(1)
+                return
+        if data["enhancements"].has(str(base_id)+":26"):
+            push_error("R24 enhancement exceeds cap")
+            quit(1)
+            return
     if R24EarnedGear.set_templates().size() != 2800 or Dictionary(R24EarnedGear.set_catalogue().get("sets",{})).size() != 24:
         push_error("R24 set catalogue coverage mismatch")
         quit(1)
@@ -289,6 +307,11 @@ func _run() -> void:
         return
     var row := R24EarnedGear.definition("design.gear.r01.weapon")
     var base := R24EarnedGear.flat_stats(row,1)
+    var maximum := R24EarnedGear.flat_stats(row,12,25)
+    if not is_equal_approx(float(maximum["attack"]),4.6*1.495*1.5) or not R24EarnedGear.flat_stats(row,12,26).is_empty() or not R24EarnedGear.flat_stats(row,12,-1).is_empty():
+        push_error("R24 +25 stat/cap contract mismatch")
+        quit(1)
+        return
     var improved := R24EarnedGear.flat_stats(row,12,10)
     if not is_equal_approx(float(base["attack"]),4.6) or not is_equal_approx(float(improved["attack"]),4.6*1.495*1.2):
         push_error("R24 grade/enhancement stats mismatch")
