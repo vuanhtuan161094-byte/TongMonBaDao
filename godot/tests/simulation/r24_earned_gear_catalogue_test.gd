@@ -491,8 +491,8 @@ func _run() -> void:
             push_error("R24 enhancement item milestones")
             quit(1)
             return
-        for source in lines:
-            if not CombatStatsV2.valid_source(source):
+        for item_source in lines:
+            if not CombatStatsV2.valid_source(item_source):
                 push_error("R24 enhancement invalid combat source")
                 quit(1)
                 return
@@ -500,8 +500,8 @@ func _run() -> void:
         push_error("R24 enhancement full set milestones")
         quit(1)
         return
-    for source in R24EarnedGear.EnhancementV2.whole_set_sources(levels):
-        if not CombatStatsV2.valid_source(source):
+    for set_source in R24EarnedGear.EnhancementV2.whole_set_sources(levels):
+        if not CombatStatsV2.valid_source(set_source):
             push_error("R24 enhancement invalid full set source")
             quit(1)
             return
