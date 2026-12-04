@@ -280,5 +280,32 @@ func _run() -> void:
     var auto_craft_id := "r24_item:"+str(automatic["job_id"])
     if not _check(state.sect.equipment_items.has(auto_craft_id) and str(state.sect.equipment_items[auto_craft_id]["recipe_id"]) == cloak and state.sect.economy_a_receipts.has("wage:"+str(automatic["job_id"])) and WorkforceSystem.new().profession_xp(worker,WorkforceSystem.PROF_FORGING) > forge_xp_before and state.sect.forge_support_points == support_before,"auto forge output wage and profession XP"): return
     if not _check(not buildings.work_available(state,WorkforceSystem.PROF_FORGING,worker),"auto forge stock satisfies demand"): return
+    var phu := "design.phu.01.r01"
+    site.level = maxi(site.level,int(R24EarnedGear.talisman_catalogue()[phu]["facility"]))
+    site.production_state["talisman_blueprints"] = {phu:"qa-researched"}
+    state.sect.workforce_enabled = true
+    worker.current_action = &"EVALUATE"
+    worker.work_preferences["talisman"] = 0
+    if not _check(not bool(R24EarnedGear.auto_talisman_order(state).get("ok",false)),"auto talisman requires opt-in"): return
+    worker.work_preferences["talisman"] = 4
+    if not _check(warehouse.add(state,&"yeu_dan",6) and warehouse.add(state,&"linh_moc",4),"auto talisman fixture BOM"): return
+    var phu_xp := WorkforceSystem.new().profession_xp(worker,WorkforceSystem.PROF_TALISMAN)
+    var learn_phu := R24EarnedGear.auto_talisman_order(state)
+    if not _check(bool(learn_phu.get("ok",false)) and str(site.production_state["jobs"][0]["kind"]) == "talisman_learn","auto talisman real study: "+str(learn_phu)): return
+    if not _check(not bool(R24EarnedGear.auto_talisman_order(state).get("ok",false)),"auto talisman worker reserved"): return
+    _finish(state,site,learn_phu)
+    if not _check(site.production_state["talisman_learned"][str(worker_id)].has(phu) and is_equal_approx(WorkforceSystem.new().profession_xp(worker,WorkforceSystem.PROF_TALISMAN),phu_xp),"study grants recipe not production XP"): return
+    worker.current_action = &"EVALUATE"
+    var craft_phu := R24EarnedGear.auto_talisman_order(state)
+    if not _check(bool(craft_phu.get("ok",false)) and str(site.production_state["jobs"][0]["kind"]) == "talisman_craft","auto talisman real craft: "+str(craft_phu)): return
+    _finish(state,site,craft_phu)
+    var phu_id := "r24_talisman:"+str(craft_phu["job_id"])
+    if not _check(site.production_state["talismans"].has(phu_id) and state.sect.economy_a_receipts.has("wage:"+str(craft_phu["job_id"])) and WorkforceSystem.new().profession_xp(worker,WorkforceSystem.PROF_TALISMAN) > phu_xp,"auto talisman paid output"): return
+    worker.current_action = &"EVALUATE"
+    var attune_phu := R24EarnedGear.auto_talisman_order(state)
+    if not _check(bool(attune_phu.get("ok",false)) and str(site.production_state["jobs"][0]["item_id"]) == phu_id,"auto talisman stock before craft: "+str(attune_phu)): return
+    _finish(state,site,attune_phu)
+    worker.current_action = &"EVALUATE"
+    if not _check(str(site.production_state["talismans"][phu_id]["owner_id"]) == str(worker_id) and not bool(R24EarnedGear.auto_talisman_order(state).get("ok",false)),"auto talisman owned group stops repeat"): return
     print("R24 ENHANCEMENT PAID LIFECYCLE PASS")
     quit(0)

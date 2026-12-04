@@ -335,6 +335,75 @@ static func _talisman_owner_slot(data: Dictionary, owner: String, group: String,
             return slot
     return -1
 
+# One canonical self-supply order; explicit personal preference and
+# production/combat policies authorize only existing researched recipes.
+static func auto_talisman_order(state: SimulationState) -> Dictionary:
+    var economy := EconomySystem.new()
+    if not enabled(state) or not economy.r24_funded_jobs_enabled(state) or not state.sect.workforce_enabled or state.sect.work_policy != WorkforceSystem.POLICY_PRODUCTION or state.sect.equipment_policy != EquipmentSystem.POLICY_COMBAT:
+        return {"ok":false,"reason":"auto_talisman_policy"}
+    var buildings := BuildingSystem.new()
+    var site := buildings.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    if site == null or site.status != BuildingSystem.STATUS_ACTIVE:
+        return {"ok":false,"reason":"auto_talisman_site"}
+    var data: Dictionary = site.production_state
+    var jobs: Array = data.get("jobs",[])
+    if occupied_job_slots(jobs) >= buildings.worker_slots(site):
+        return {"ok":false,"reason":"auto_talisman_capacity"}
+    for job in jobs:
+        if str(job.get("kind","")) == "upgrade":
+            return {"ok":false,"reason":"auto_talisman_upgrade"}
+    var workforce := WorkforceSystem.new()
+    var warehouse := WarehouseSystem.new()
+    var ids: Array = buildings.active_worker_ids(state,site)
+    ids.sort()
+    var books: Dictionary = data.get("talisman_blueprints",{})
+    var book_ids: Array = books.keys()
+    book_ids.sort()
+    var items: Dictionary = data.get("talismans",{})
+    var item_ids: Array = items.keys()
+    item_ids.sort()
+    for worker_id in ids:
+        var worker: DiscipleState = state.disciples.get(worker_id)
+        if not worker_available_for_mentoring(state,worker) or workforce.command_kind(worker) != &"" or int(worker.work_preferences.get("talisman",0)) <= 0 or worker.work_group_id != &"forge_hall":
+            continue
+        var cultivation := int(worker.v2_realm_progress.get("cultivation",{}).get("realm",0))
+        var stock_groups := {}
+        for raw_item_id in item_ids:
+            var item_id := str(raw_item_id)
+            var item: Dictionary = items[raw_item_id]
+            var variant := str(item.get("variant",""))
+            var row: Dictionary = talisman_catalogue().get(variant,{})
+            if row.is_empty() or str(item.get("id","")) != item_id or not str(item.get("owner_id","")).is_empty() or not talisman_occupies_slot(item) or site.level < int(row["facility"]) or cultivation < int(row["realm"]):
+                continue
+            stock_groups[str(row["group"])] = true
+            if item_reserved(state,item_id) or _talisman_owner_slot(data,str(worker.id),str(row["group"]),item_id) < 0:
+                continue
+            var attune := start_talisman_order(state,worker.id,"talisman_attune",variant,item_id)
+            if bool(attune.get("ok",false)):
+                return attune
+        var personal: Dictionary = data.get("talisman_learned",{}).get(str(worker.id),{})
+        for raw_variant in book_ids:
+            var variant := str(raw_variant)
+            var row: Dictionary = talisman_catalogue().get(variant,{})
+            if row.is_empty() or site.level < int(row["facility"]) or cultivation < int(row["realm"]) or stock_groups.has(str(row["group"])) or _talisman_owner_slot(data,str(worker.id),str(row["group"]),"") < 0:
+                continue
+            var pending := false
+            for job in jobs:
+                var planned: Dictionary = talisman_catalogue().get(str(job.get("template_id","")),{})
+                if str(job.get("kind","")) in ["talisman_craft","talisman_learn"] and str(planned.get("group","")) == str(row["group"]):
+                    pending = true
+                    break
+            if pending:
+                continue
+            var wage := economy.r24_service_wage_cents(state,worker,WorkforceSystem.PROF_TALISMAN,int(row["fee_lt"])*100)
+            if wage < 0 or not economy.r24_can_admit(state,wage,int(row["fee_lt"])) or not warehouse.can_consume_requirements(state,row["inputs"]):
+                continue
+            var kind := "talisman_craft" if personal.has(variant) else "talisman_learn"
+            var order := start_talisman_order(state,worker.id,kind,variant)
+            if bool(order.get("ok",false)):
+                return order
+    return {"ok":false,"reason":"auto_talisman_no_eligible_demand"}
+
 static func start_talisman_order(state: SimulationState, worker_id: StringName, kind: String, variant_id: String, item_id: String = "", mentor_id: StringName = &"") -> Dictionary:
     if not enabled(state) or not state.disciples.has(worker_id):
         return {"ok":false,"reason":"talisman_disabled"}
