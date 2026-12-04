@@ -322,7 +322,7 @@ static func _talisman_owner_slot(data: Dictionary, owner: String, group: String,
             return slot
     return -1
 
-static func start_talisman_order(state: SimulationState, worker_id: StringName, kind: String, variant_id: String, item_id: String = "") -> Dictionary:
+static func start_talisman_order(state: SimulationState, worker_id: StringName, kind: String, variant_id: String, item_id: String = "", mentor_id: StringName = &"") -> Dictionary:
     if not enabled(state) or not state.disciples.has(worker_id):
         return {"ok":false,"reason":"talisman_disabled"}
     var worker: DiscipleState = state.disciples[worker_id]
@@ -337,7 +337,7 @@ static func start_talisman_order(state: SimulationState, worker_id: StringName, 
         return {"ok":false,"reason":"talisman_cultivation_gate"}
     var data := site.production_state.duplicate(true)
     var jobs: Array = data.get("jobs",[])
-    if occupied_job_slots(jobs) >= buildings.worker_slots(site):
+    if occupied_job_slots(jobs)+(2 if mentor_id != &"" else 1) > buildings.worker_slots(site):
         return {"ok":false,"reason":"forge_station_full"}
     for job in jobs:
         if str(job.get("kind","")) == "upgrade" or (kind == "talisman_research" and str(job.get("kind","")) == kind and str(job.get("template_id","")) == variant_id):
@@ -388,16 +388,32 @@ static func start_talisman_order(state: SimulationState, worker_id: StringName, 
             minutes = int(row["attune_minutes"])
         _:
             return {"ok":false,"reason":"unknown_talisman_order"}
+    var mentor: DiscipleState = null
+    var wage := -1
+    if mentor_id != &"":
+        mentor = state.disciples.get(mentor_id)
+        if kind != "talisman_learn" or mentor_id == worker_id or not _available(state,mentor) or not buildings.active_worker_ids(state,site).has(mentor_id):
+            return {"ok":false,"reason":"talisman_mentor_unavailable"}
+        var workforce := WorkforceSystem.new()
+        if not data.get("talisman_learned",{}).get(str(mentor_id),{}).has(variant_id) or workforce.profession_level_for_state(state,mentor,WorkforceSystem.PROF_TALISMAN) <= workforce.profession_level_for_state(state,worker,WorkforceSystem.PROF_TALISMAN):
+            return {"ok":false,"reason":"talisman_mentor_requires_personal_recipe_and_higher_level"}
+        # Use the authored craft fee as a conservative separate service ceiling,
+        # prorated to study time, never debit or redirect the production fee.
+        wage = mini(int(row["fee_lt"])*100,mentor_quote_cents(int(row["fee_lt"])*100,int(row["minutes"]),minutes))
+        if not EconomySystem.new().r24_funded_jobs_enabled(state) or wage <= 0 or not EconomySystem.new().r24_can_admit(state,wage,fee):
+            return {"ok":false,"reason":"talisman_mentor_unfunded"}
     if minutes <= 0 or EconomySystem.new().r24_available_cash(state) < fee or not WarehouseSystem.new().consume_requirements(state,inputs):
         return {"ok":false,"reason":"talisman_unfunded"}
     state.sect.spirit_stones -= fee
     var sequence := int(data.get("sequence",0))+1
     var job_id := "r24-forge:%s:%d"%[str(site.id),sequence]
-    jobs.append({"job_id":job_id,"worker_id":str(worker_id),"kind":kind,"template_id":variant_id,"item_id":item_id,"target":target,"inputs":inputs,"fee":fee,"started_tick":state.tick,"finish_tick":state.tick+minutes,"r24_wage_cents":-1,"profession_xp_gain":xp})
+    jobs.append({"job_id":job_id,"worker_id":str(worker_id),"kind":kind,"template_id":variant_id,"item_id":item_id,"target":target,"inputs":inputs,"fee":fee,"started_tick":state.tick,"finish_tick":state.tick+minutes,"r24_wage_cents":wage,"profession_xp_gain":xp,"mentor_id":str(mentor_id)})
     data["jobs"] = jobs
     data["sequence"] = sequence
     site.production_state = data
     worker.current_action = &"HOLD"
+    if mentor != null:
+        mentor.current_action = &"HOLD"
     state.building_event_count += 1
     return {"ok":true,"job_id":job_id,"finish_tick":state.tick+minutes}
 
@@ -1468,17 +1484,40 @@ static func occupied_job_slots(jobs: Array) -> int:
     return occupied
 
 static func worker_available_for_mentoring(state: SimulationState, worker: DiscipleState) -> bool:
-    return _available(state,worker)
+    return _available(state,worker) and worker.current_action in [&"HOLD",&"IDLE",&"EVALUATE"]
+
+static func production_mentor_quote(state: SimulationState, site: BuildingState, learner: DiscipleState, mentor_id: StringName, profession: StringName, resource_id: String, learner_wage: int, extra_cost: int = 0) -> int:
+    if mentor_id == &"" or learner == null or mentor_id == learner.id or learner_wage < 0 or not worker_available_for_mentoring(state,learner):
+        return -1
+    var mentor: DiscipleState = state.disciples.get(mentor_id)
+    if not worker_available_for_mentoring(state,mentor) or not BuildingSystem.new().active_worker_ids(state,site).has(mentor_id):
+        return -1
+    var workforce := WorkforceSystem.new()
+    if workforce.profession_level_for_state(state,mentor,profession) <= workforce.profession_level_for_state(state,learner,profession):
+        return -1
+    var economy := EconomySystem.new()
+    var quote := economy.r24_quote_cents(state,mentor,profession,resource_id)
+    if quote < 0 or economy.r24_available_cash(state) < extra_cost+ceili(float(learner_wage)/100.0)+ceili(float(quote)/100.0):
+        return -1
+    return quote
 
 static func worker_busy(state: SimulationState, worker_id: StringName) -> bool:
     if state == null or not state.p3_7_buildings_enabled:
         return false
+    var disciple: DiscipleState = state.disciples.get(worker_id)
+    if disciple != null and int(disciple.metrics.get("r24_mentor_active_until",-1)) > state.tick:
+        return true
     for value in state.buildings.values():
-        if not value is BuildingState or value.building_type not in [BuildingSystem.TYPE_R24_FORGE,BuildingSystem.TYPE_ALCHEMY_HALL]:
+        if not value is BuildingState:
             continue
-        for job in value.production_state.get("jobs",[]):
-            if str(job.get("mentor_id","")) == str(worker_id) or (value.building_type == BuildingSystem.TYPE_R24_FORGE and str(job.get("worker_id","")) == str(worker_id)):
-                return true
+        if value.building_type in [BuildingSystem.TYPE_R24_FORGE,BuildingSystem.TYPE_ALCHEMY_HALL]:
+            for job in value.production_state.get("jobs",[]):
+                if str(job.get("mentor_id","")) == str(worker_id) or (value.building_type == BuildingSystem.TYPE_R24_FORGE and str(job.get("worker_id","")) == str(worker_id)):
+                    return true
+        elif value.building_type in [BuildingSystem.TYPE_MINE,BuildingSystem.TYPE_LINH_FOREST]:
+            for job in value.production_state.get("economy_a_jobs",[]):
+                if str(job.get("mentor_id","")) == str(worker_id):
+                    return true
     return false
 
 static func _available(state: SimulationState, worker: DiscipleState) -> bool:

@@ -817,7 +817,7 @@ func active_worker_ids(state: SimulationState, building: BuildingState) -> Array
     return result
 
 func can_disciple_work(state: SimulationState, building: BuildingState, disciple: DiscipleState) -> bool:
-    if disciple != null and (not disciple.active_pve_encounter_id.is_empty() or disciple.active_job_id != &"" or not disciple.v63_study_job.is_empty()):
+    if disciple != null and (not disciple.active_pve_encounter_id.is_empty() or disciple.active_job_id != &"" or not disciple.v63_study_job.is_empty() or R24EarnedGear.worker_busy(state,disciple.id)):
         return false
     if not state.p3_7_buildings_enabled or building == null:
         return false
@@ -1616,6 +1616,26 @@ func _process_alchemy_jobs(state: SimulationState, hall: BuildingState) -> void:
         hall.production_state = data
         state.building_event_count += 1
 
+# Explicit player action; all production still uses its canonical admission
+# and outcome, not a new teaching EXP or resource generator.
+func start_mentored_production(state: SimulationState, site_id: StringName, learner_id: StringName, mentor_id: StringName) -> Dictionary:
+    var site: BuildingState = state.buildings.get(str(site_id))
+    var learner: DiscipleState = state.disciples.get(learner_id)
+    if site == null or learner == null or mentor_id == &"" or learner_id == mentor_id or not R24EarnedGear.worker_available_for_mentoring(state,learner):
+        return {"ok":false,"reason":"mentor_pair_unavailable"}
+    var profession := StringName(definition_for(site).get("profession_id",""))
+    if profession not in [PROF_MINING,PROF_HERBALISM,PROF_ALCHEMY] or building_for_profession(state,profession,learner) != site:
+        return {"ok":false,"reason":"mentor_worksite_mismatch"}
+    var workforce := WorkforceSystem.new()
+    var level := workforce.profession_level_for_state(state,learner,profession)
+    var speed := profession_modifiers.total_work_speed_factor(state,learner,level)
+    var xp := workforce.expected_profession_xp_gain(state,learner,profession)
+    match profession:
+        PROF_MINING: return _start_resource_timer(state,site,learner,speed,profession,xp,mentor_id)
+        PROF_HERBALISM: return perform_spirit_field_step(state,learner,speed,profession_modifiers.total_profession_xp_factor(state,learner,profession),mentor_id)
+        PROF_ALCHEMY: return perform_alchemy_step(state,learner,level,speed,xp,mentor_id)
+    return {"ok":false,"reason":"mentor_profession_unavailable"}
+
 func perform_mining_step(state: SimulationState, disciple: DiscipleState, work_speed: float, profession_xp_gain: float = 0.0) -> Dictionary:
     return perform_resource_job_step(state, disciple, work_speed, PROF_MINING, profession_xp_gain)
 
@@ -1723,7 +1743,7 @@ func perform_resource_job_step(state: SimulationState, disciple: DiscipleState, 
         disciple.work_cycle_state = cycle
     return result
 
-func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, work_speed: float, learning_factor: float = 1.0) -> Dictionary:
+func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, work_speed: float, learning_factor: float = 1.0, mentor_id: StringName = &"") -> Dictionary:
     var field := _building_for_disciple(state, TYPE_SPIRIT_FIELD, disciple)
     if field == null or not can_disciple_work(state, field, disciple):
         return {"ok": false, "completed": false, "reason": "no_active_spirit_field_slot"}
@@ -1760,6 +1780,13 @@ func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, 
             or economy.r24_available_cash(state) < plant_cost:
         return {"ok":false,"completed":false,"reason":"insufficient_funded_wage_or_seed"}
 
+    var mentor_wage := -1
+    if mentor_id != &"":
+        if not bulk_crop_plan.is_empty():
+            return {"ok":false,"reason":"field_mentor_bulk_unavailable"}
+        mentor_wage = R24EarnedGear.production_mentor_quote(state,field,disciple,mentor_id,PROF_HERBALISM,str(crop_registry.output_resource_id(crop_id)),wage_cents,plant_cost)
+        if mentor_wage < 0:
+            return {"ok":false,"reason":"field_mentor_unavailable_or_unfunded"}
     state.sect.spirit_stones -= plant_cost
     var affinity := _crop_affinity_factor(disciple, crop_id)
     var gear_speed := R24EarnedGear.paid_profession_factor(state,disciple,"herbalism","profession_work_speed",wage_cents)
@@ -1817,6 +1844,14 @@ func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, 
             "day":int(state.tick/EconomySystem.V2_DAY_TICKS),"tick":state.tick
         }
         state.sect.economy_a_event_count += 1
+    # A real accepted sowing action is the teaching event. Do not keep the
+    # mentor occupied or pay extra wages during passive crop growth.
+    if mentor_id != &"":
+        var mentor: DiscipleState = state.disciples[mentor_id]
+        mentor.metrics["r24_mentor_active_until"] = state.tick+1
+        mentor.current_action = &"HOLD"
+        economy.settle_work_wage(state,mentor,seed_receipt_id+":mentor",mentor_wage)
+        state.sect.economy_a_receipts["mentor:"+seed_receipt_id] = {"kind":"mentor_transmission","mentor_id":str(mentor_id),"learner_id":str(disciple.id),"profession":"herbalism","crop_id":str(crop_id),"tick":state.tick}
 
     return {
         "ok": true,
@@ -1859,7 +1894,7 @@ func active_resource_timer_for_worker(state: SimulationState, disciple_id: Strin
                 return (raw_job as Dictionary).duplicate(true)
     return {}
 
-func _start_resource_timer(state: SimulationState, producer: BuildingState, actor: DiscipleState, speed: float, profession_id: StringName, xp_gain: float) -> Dictionary:
+func _start_resource_timer(state: SimulationState, producer: BuildingState, actor: DiscipleState, speed: float, profession_id: StringName, xp_gain: float, mentor_id: StringName = &"") -> Dictionary:
     if not state.sect.p3_7_resources_enabled or not can_disciple_work(state,producer,actor):
         return {"ok":false,"reason":"missing_canonical_job_slot"}
     if disciple_has_active_timed_recipe(state,actor.id) or disciple_has_active_spirit_plot(state,actor.id) or actor.work_group_id == &"body_training_crew":
@@ -1895,6 +1930,13 @@ func _start_resource_timer(state: SimulationState, producer: BuildingState, acto
     var wage_cents := economy.r24_quote_cents(state,actor,profession_id,str(selected_resource))
     if (deep and wage_cents < 0) or not economy.r24_can_admit(state,wage_cents):
         return {"ok":false,"reason":"insufficient_funded_wage"}
+    var mentor_wage := -1
+    if mentor_id != &"":
+        if not bulk_plan.is_empty() or R24EarnedGear.occupied_job_slots(resource_timer_jobs(producer))+2 > worker_slots(producer):
+            return {"ok":false,"reason":"resource_mentor_capacity_or_bulk"}
+        mentor_wage = R24EarnedGear.production_mentor_quote(state,producer,actor,mentor_id,profession_id,str(selected_resource),wage_cents)
+        if mentor_wage < 0:
+            return {"ok":false,"reason":"resource_mentor_unavailable_or_unfunded"}
     var gear_speed := R24EarnedGear.paid_profession_factor(state,actor,str(profession_id),"profession_work_speed",wage_cents)
     var gear_xp := R24EarnedGear.paid_profession_factor(state,actor,str(profession_id),"profession_xp",wage_cents)
     var duration := maxi(1,int(ceil(float(base_duration) * building_time_factor * steward_factor / maxf(speed*gear_speed,0.25))))
@@ -1920,6 +1962,7 @@ func _start_resource_timer(state: SimulationState, producer: BuildingState, acto
         "output_quantity":output_units,
         "r24_wage_cents":wage_cents,
         "production_plan_id":str(bulk_plan.get("plan_id","")),
+        "mentor_id":str(mentor_id),"r24_mentor_wage_cents":mentor_wage,
         "profession_xp_gain":xp_snapshot,
         "started_tick":state.tick,"finish_tick":state.tick+duration
     }
@@ -1932,6 +1975,9 @@ func _start_resource_timer(state: SimulationState, producer: BuildingState, acto
     data["economy_a_sequence"] = sequence
     data["economy_a_jobs"] = jobs
     producer.production_state = data
+    if mentor_id != &"":
+        state.disciples[mentor_id].current_action = &"HOLD"
+        actor.current_action = &"HOLD"
     state.building_event_count += 1
     return {"ok":true,"started":true,"completed":false,"job_id":str(job["job_id"]),"finish_tick":int(job["finish_tick"]),"phase":"timed","profession_id":str(profession_id),"building_id":str(producer.id),"stamina_cost":0.0}
 
@@ -1948,6 +1994,9 @@ func cancel_resource_timer(state: SimulationState, disciple_id: StringName) -> b
         for index in range(jobs.size()):
             if jobs[index] is Dictionary and str(jobs[index].get("worker_id","")) == str(disciple_id):
                 var cancelled: Dictionary = jobs[index]
+                var mentor_id := StringName(cancelled.get("mentor_id",""))
+                if mentor_id != &"" and state.disciples.has(mentor_id):
+                    state.disciples[mentor_id].current_action = &"EVALUATE"
                 jobs.remove_at(index)
                 var data := building.production_state.duplicate(true)
                 if StringName(cancelled.get("resource_id","")) == R24_DEEP_ORE and data.has("r24_deep_node"):
@@ -1976,6 +2025,13 @@ func _process_resource_timers(state: SimulationState, building: BuildingState) -
             remaining.append(job)
             continue
         var worker: DiscipleState = state.disciples[worker_id]
+        var mentor_id := StringName(job.get("mentor_id",""))
+        var mentor: DiscipleState = state.disciples.get(mentor_id) if mentor_id != &"" else null
+        if mentor_id != &"" and (mentor == null or mentor.hp <= 0.0 or mentor.injury_level != 0 or mentor.region_id != &"sect" or not mentor.active_pve_encounter_id.is_empty() or worker.hp <= 0.0 or worker.injury_level != 0):
+            job["finish_tick"] = int(job["finish_tick"])+1
+            remaining.append(job)
+            changed = true
+            continue
         if worker.active_pve_encounter_id != "":
             remaining.append(job)
             continue
@@ -2017,6 +2073,10 @@ func _process_resource_timers(state: SimulationState, building: BuildingState) -
         state.sect.workforce_event_count += 1
         if cash_snapshot.is_empty():
             EconomySystem.new().settle_work_wage(state,worker,job_id,int(job.get("r24_wage_cents",-1)))
+            if mentor != null and int(job.get("r24_mentor_wage_cents",-1)) >= 0:
+                EconomySystem.new().settle_work_wage(state,mentor,job_id+":mentor",int(job["r24_mentor_wage_cents"]))
+                state.sect.economy_a_receipts["mentor:"+job_id] = {"kind":"mentor_transmission","mentor_id":str(mentor_id),"learner_id":str(worker_id),"profession":profession,"resource_id":str(resource_id),"tick":state.tick}
+                mentor.current_action = &"EVALUATE"
         else:
             EconomySystem.new().sx_v55_r12_settle(state,worker,job_id,cash_snapshot)
         changed = true

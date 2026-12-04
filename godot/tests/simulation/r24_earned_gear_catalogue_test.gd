@@ -367,6 +367,12 @@ func _run() -> void:
         push_error("R24 mentor station capacity")
         quit(1)
         return
+    var mentor_state := P37Factory.create_state(3031193)
+    var mentor_buildings := BuildingSystem.new()
+    if bool(mentor_buildings.start_mentored_production(mentor_state,&"missing_site",&"no_learner",&"no_mentor").get("ok",false)) or R24EarnedGear.production_mentor_quote(mentor_state,null,null,&"none",WorkforceSystem.PROF_MINING,"thanh_thiet",0) != -1:
+        push_error("R24 mentored production invalid admission")
+        quit(1)
+        return
     var row := R24EarnedGear.definition("design.gear.r01.weapon")
     var base := R24EarnedGear.flat_stats(row,1)
     var maximum := R24EarnedGear.flat_stats(row,12,25)

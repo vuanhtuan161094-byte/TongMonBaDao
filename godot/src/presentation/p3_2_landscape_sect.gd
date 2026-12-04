@@ -5203,6 +5203,11 @@ func _rebuild_building_management_controls() -> void:
         SectMapPresentation.DEST_MINE:
             # Upgrades stay visible without scrolling through every disciple.
             _build_mine_upgrade_control()
+            var mentor_mine := _selected_operation_building()
+            if mentor_mine == null or mentor_mine.building_type != BuildingSystem.TYPE_MINE:
+                mentor_mine = BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_MINE)
+            if mentor_mine != null:
+                _build_production_mentor_controls(mentor_mine)
             _build_work_management(WorkforceSystem.PROF_MINING, &"mining_crew", "Đội Khai Khoáng", "Khai khoáng")
         SectMapPresentation.DEST_LINH_FOREST:
             var forest := _selected_operation_building()
@@ -6663,6 +6668,62 @@ func _build_forge_craft_controls() -> void:
         materials.add_theme_color_override("font_color", Color(0.24, 0.22, 0.18, 0.76))
         row.add_child(materials)
 
+func _mentor_picker(site: BuildingState, caption_text: String) -> OptionButton:
+    var picker := OptionButton.new()
+    picker.add_item(caption_text)
+    picker.set_item_metadata(0,"")
+    for id in BuildingSystem.new().active_worker_ids(state,site):
+        var worker: DiscipleState = state.disciples.get(id)
+        if R24EarnedGear.worker_available_for_mentoring(state,worker):
+            picker.add_item(worker.display_name)
+            picker.set_item_metadata(picker.item_count-1,str(id))
+    building_management_container.add_child(picker)
+    return picker
+
+func _build_production_mentor_controls(site: BuildingState) -> void:
+    if not EconomySystem.new().r24_funded_jobs_enabled(state):
+        return
+    _add_management_section_label("TRUYỀN NGHỀ TRỰC TIẾP")
+    var learner := _mentor_picker(site,"Chọn học đồ")
+    var mentor := _mentor_picker(site,"Chọn sư phụ")
+    var button := Button.new()
+    button.text = "Bắt đầu thực hành có hướng dẫn"
+    button.disabled = learner.item_count < 3 or not _runtime_ui_write_ready()
+    button.pressed.connect(Callable(self,"_production_mentor_action").bind(site.id,learner,mentor))
+    building_management_container.add_child(button)
+
+func _production_mentor_action(site_id: StringName, learner: OptionButton, mentor: OptionButton) -> void:
+    if not _runtime_ui_write_ready() or learner.selected <= 0 or mentor.selected <= 0:
+        return
+    var result := BuildingSystem.new().start_mentored_production(state,site_id,StringName(str(learner.get_item_metadata(learner.selected))),StringName(str(mentor.get_item_metadata(mentor.selected))))
+    building_management_feedback = "Đã bắt đầu thực hành có hướng dẫn." if bool(result.get("ok",false)) else "Không thể truyền nghề: "+str(result.get("reason",""))
+    if bool(result.get("ok",false)):
+        building_management_feedback += await _persist_ui_action_feedback()
+    _refresh_building_operation_content()
+
+func _forge_mentor_action(kind: String, learner: OptionButton, recipes: OptionButton, mentor: OptionButton) -> void:
+    if not _runtime_ui_write_ready() or learner.selected < 0 or recipes.selected < 0 or mentor.selected <= 0:
+        return
+    var learner_id := StringName(str(learner.get_item_metadata(learner.selected)))
+    var mentor_id := StringName(str(mentor.get_item_metadata(mentor.selected)))
+    var recipe_id := str(recipes.get_item_metadata(recipes.selected))
+    var result := R24EarnedGear.start_talisman_order(state,learner_id,kind,recipe_id,"",mentor_id) if kind == "talisman_learn" else R24EarnedGear.start_order(state,learner_id,recipe_id,kind,"","basic",mentor_id)
+    building_management_feedback = "Đã bắt đầu truyền nghề." if bool(result.get("ok",false)) else "Không thể truyền nghề: "+str(result.get("reason",""))
+    if bool(result.get("ok",false)):
+        building_management_feedback += await _persist_ui_action_feedback()
+    _refresh_building_operation_content()
+
+func _add_forge_mentor_controls(site: BuildingState, learner: OptionButton, recipes: OptionButton, kinds: Array) -> void:
+    if not EconomySystem.new().r24_funded_jobs_enabled(state):
+        return
+    var mentor := _mentor_picker(site,"Chọn sư phụ truyền nghề")
+    for kind in kinds:
+        var button := Button.new()
+        button.text = "Truyền bản vẽ hiếm" if kind == "rare_learn" else "Truyền nghề Chế Phù" if kind == "talisman_learn" else "Truyền bản vẽ Luyện Khí"
+        button.disabled = learner.item_count == 0 or recipes.item_count == 0 or mentor.item_count < 2 or not _runtime_ui_write_ready()
+        button.pressed.connect(Callable(self,"_forge_mentor_action").bind(str(kind),learner,recipes,mentor))
+        building_management_container.add_child(button)
+
 func _build_r24_forge_controls() -> void:
     _add_management_section_label("LUYỆN KHÍ ĐIỆN · RÈN TRANG BỊ")
     var site := BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_R24_FORGE)
@@ -6711,6 +6772,7 @@ func _build_r24_forge_controls() -> void:
     building_management_container.add_child(recipe_picker)
     if recipe_picker.item_count > 0:
         recipe_picker.select(0)
+    _add_forge_mentor_controls(site,worker_picker,recipe_picker,["learn","rare_learn"])
     var item_picker := OptionButton.new()
     for raw_id in state.sect.equipment_items:
         var item: Dictionary = state.sect.equipment_items[raw_id]
@@ -6877,6 +6939,7 @@ func _build_r24_talisman_controls(site: BuildingState, worker_picker: OptionButt
         recipes.add_item("R%d · %s"%[int(row["realm"]),str(row["name"])])
         recipes.set_item_metadata(recipes.item_count-1,str(id))
     building_management_container.add_child(recipes)
+    _add_forge_mentor_controls(site,worker_picker,recipes,["talisman_learn"])
     for pair in [["talisman_research","Nghiên cứu bản vẽ Phù"],["talisman_learn","Học Chế Phù"],["talisman_craft","Chế tạo Phù"]]:
         var button := Button.new()
         button.text = str(pair[1])
@@ -7278,6 +7341,7 @@ func _build_spirit_field_management() -> void:
 
     # Put actual upgrade control first, not after the scrollable roster.
     _build_worksite_upgrade_control(field)
+    _build_production_mentor_controls(field)
     _build_spirit_plot_crop_preferences(field)
     _add_management_section_label("CHÍNH SÁCH CÂY TRỒNG")
     var policy_row := HBoxContainer.new()
@@ -7907,6 +7971,7 @@ func _build_alchemy_management() -> void:
     # Backend already had paid upgrade authority; the player must actually
     # be able to reach it before the recipe and workforce scroll area.
     _build_worksite_upgrade_control(hall)
+    _build_production_mentor_controls(hall)
     _build_work_management(WorkforceSystem.PROF_ALCHEMY, &"alchemy_crew", "Đội Luyện Đan", "Luyện đan")
     _add_management_section_label("ĐAN PHƯƠNG · HỒI XUÂN / TỤ KHÍ")
     var enabled := bool(hall.production_state.get("recipe_enabled", true))
