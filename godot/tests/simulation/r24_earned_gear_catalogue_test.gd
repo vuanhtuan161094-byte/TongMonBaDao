@@ -696,6 +696,11 @@ func _run() -> void:
         cooldown_state.sect.v2_pve_settlement_receipts = {"qa-terminal":{"v63_boss_id":boss_id,"settled_tick":100}}
         cooldown_state.tick = 100+cooldown-1
         var blocked := V63HumanSkillCombatSystem.ranked_boss_admission(cooldown_state,boss_id,str(route["region"]))
+        var marker := V63HumanSkillCombatSystem.ranked_boss_world_status(cooldown_state,boss_id)
+        if str(marker.get("phase","")) != "warning" or bool(marker.get("can_challenge",true)) or str(marker.get("region","")) != str(route["region"]):
+            push_error("R24 boss territory warning "+boss_id)
+            quit(1)
+            return
         cooldown_state.tick += 1
         var ready := V63HumanSkillCombatSystem.ranked_boss_admission(cooldown_state,boss_id,str(route["region"]))
         if bool(blocked.get("ok",false)) or int(blocked.get("available_tick",0)) != 100+cooldown or not bool(ready.get("ok",false)):
@@ -710,6 +715,17 @@ func _run() -> void:
         var life: Dictionary = retry.get("recovery",{})
         if bool(recovering.get("ok",false)) or not bool(retry.get("ok",false)) or str(life.get("life_id","")) != "qa-life" or int(life.get("difficulty",0)) != 3 or int(life.get("seed",0)) != 219 or int(life.get("phase",0)) != 3 or not is_equal_approx(float(life.get("hp_ratio",0.0)),0.25+40.0*V63HumanSkillCombatSystem.ranked_boss_recovery_rate(boss_id)):
             push_error("R24 named boss living recovery "+boss_id)
+            quit(1)
+            return
+        cooldown_state.sect.v2_pve_settlement_receipts["qa-living"]["r24_boss_recovery"]["retreated"] = true
+        var retreat := V63HumanSkillCombatSystem.ranked_boss_world_status(cooldown_state,boss_id)
+        if str(retreat.get("phase","")) != "retreated" or bool(retreat.get("can_challenge",true)) or int(retreat.get("available_tick",0)) != 208:
+            push_error("R24 boss retreat schedule "+boss_id)
+            quit(1)
+            return
+        cooldown_state.tick = 208
+        if not bool(V63HumanSkillCombatSystem.ranked_boss_world_status(cooldown_state,boss_id).get("can_challenge",false)):
+            push_error("R24 boss return same life "+boss_id)
             quit(1)
             return
         var base_spawn := HuntingMapV2.spawn(str(route["region"]),5,"qa-ranked:"+boss_id,219)

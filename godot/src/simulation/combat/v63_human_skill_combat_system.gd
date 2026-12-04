@@ -2329,7 +2329,53 @@ static func ranked_boss_recovery(state: SimulationState, boss_id: String) -> Dic
     var result := life.duplicate(true)
     var elapsed := maxi(0,state.tick-int(latest.get("settled_tick",0)))*60
     result["hp_ratio"] = minf(1.0,hp+float(maxi(0,elapsed-20))*ranked_boss_recovery_rate(boss_id))
-    result["available_tick"] = int(latest.get("settled_tick",0))+1
+    result["available_tick"] = int(latest.get("settled_tick",0))+(8 if bool(life.get("retreated",false)) else 1)
+    return result
+
+# Authoritative territory and timing projection, derived from the existing
+# settlement/active-run ledger. Reading a marker never spawns or rerolls.
+static func ranked_boss_coordinates(boss_id: String) -> Vector2i:
+    var route: Dictionary = R24_NAMED_BOSS_ROUTES.get(boss_id,{})
+    return Vector2i(int(route.get("realm",0)),int(route.get("floor",0)))
+
+static func ranked_boss_world_status(state: SimulationState, boss_id: String) -> Dictionary:
+    var route: Dictionary = R24_NAMED_BOSS_ROUTES.get(boss_id,{})
+    if state == null or route.is_empty():
+        return {"ok":false,"phase":"unknown"}
+    var region := str(route["region"])
+    var result := {"ok":true,"boss_id":boss_id,"region":region,"rank":str(route["rank"]),"phase":"ready","available_tick":0,"can_challenge":true}
+    for raw in state.sect.v2_pve_active_runs.values():
+        if raw is Dictionary and str(raw.get("v63_boss_id","")) == boss_id:
+            result["phase"] = "active"
+            result["can_challenge"] = false
+            return result
+    var admission := ranked_boss_admission(state,boss_id,region)
+    var life := ranked_boss_recovery(state,boss_id)
+    if bool(life.get("invalid",false)):
+        result["phase"] = "invalid"
+        result["can_challenge"] = false
+        return result
+    if not life.is_empty():
+        result["hp_ratio"] = float(life["hp_ratio"])
+        result["boss_phase"] = int(life["phase"])
+        result["difficulty"] = int(life["difficulty"])
+        result["life_id"] = str(life["life_id"])
+        result["available_tick"] = int(life["available_tick"])
+        result["can_challenge"] = bool(admission.get("ok",false))
+        result["phase"] = "ready" if result["can_challenge"] else ("retreated" if bool(life.get("retreated",false)) else "recovering")
+        return result
+    var ready_tick := int(admission.get("available_tick",0))
+    if not bool(admission.get("ok",false)) and str(admission.get("reason","")) != "named_boss_cooldown":
+        result["phase"] = "invalid"
+        result["can_challenge"] = false
+        return result
+    # Cooldown remains exactly the owner-approved fourfold duration.
+    # D16 warning 30/60/90s is rounded up to existing simulation minutes.
+    if ready_tick > state.tick:
+        var warning := 2 if str(route["rank"]) == "yeu_vuong" else 1
+        result["available_tick"] = ready_tick
+        result["can_challenge"] = false
+        result["phase"] = "warning" if ready_tick-state.tick <= warning else "cooldown"
     return result
 
 static func ranked_boss_admission(state: SimulationState, boss_id: String, region: String) -> Dictionary:

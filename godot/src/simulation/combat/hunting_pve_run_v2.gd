@@ -1044,7 +1044,12 @@ func _settle_terminal() -> Dictionary:
                                 continue
                             var escort: Dictionary = battle.actors.get(mob_id,{})
                             escorts[mob_id] = clampf(float(escort.get("hp",0.0))/maxf(1.0,float(escort.get("max_hp",1.0))),0.0,1.0)
-                        terminal_receipt["r24_boss_recovery"] = {"life_id":life_id,"seed":int(spawn_data["reward_seed"]),"difficulty":int(spawn_data["level"]),"hp_ratio":float(actor["hp"])/float(actor["max_hp"]),"phase":int(actor.get("v63_boss_phase",1)),"summoned_phase":int(actor.get("v63_summoned_phase",1)),"escorts":escorts}
+                        var hp_ratio := float(actor["hp"])/float(actor["max_hp"])
+                        var rank := str(V63HumanSkillCombatSystem.R24_NAMED_BOSS_ROUTES[boss_id]["rank"])
+                        # D16 Dai Yeu retreats only after the encounter has no
+                        # participating hunters; preserve that same wounded life.
+                        var retreated := rank == "dai_yeu" and hp_ratio <= 0.15
+                        terminal_receipt["r24_boss_recovery"] = {"life_id":life_id,"seed":int(spawn_data["reward_seed"]),"difficulty":int(spawn_data["level"]),"hp_ratio":hp_ratio,"phase":int(actor.get("v63_boss_phase",1)),"summoned_phase":int(actor.get("v63_summoned_phase",1)),"escorts":escorts,"retreated":retreated}
     var local_leader_id := str(spawn_data.get("r24_local_leader_id",""))
     if not local_leader_id.is_empty():
         terminal_receipt["r24_local_leader_id"] = local_leader_id

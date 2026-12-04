@@ -2153,8 +2153,7 @@ func _populate_v63_boss_selector() -> void:
             var tier := str(row.get("tier_band","human"))
             var tier_label := "Nhân" if tier == "human" else ("Tiên" if tier == "immortal" else "Thần")
             var display := str(row.get("name",row.get("name_vi",row.get("display_name",boss_id))))
-            # Live route remains bound to Thanh Truc Lam (realm 1).
-            var coords := V63HumanSkillCombatSystem.boss_challenge_coordinates(row)
+            var coords := V63HumanSkillCombatSystem.ranked_boss_coordinates(boss_id) if state != null and R24EarnedGear.enabled(state) else V63HumanSkillCombatSystem.boss_challenge_coordinates(row)
             var playable := coords.x > 0
             selector.add_item("%s · %s · %d-%d" % [display,tier_label,coords.x,coords.y])
             var index := selector.item_count-1
@@ -2194,7 +2193,12 @@ func _refresh_v63_boss_selection_details(_selected_index: int = -1) -> void:
     var display_name := str(boss.get("name_vi",boss.get("name",boss_id))).strip_edges()
     var tier := str(boss.get("tier_band",boss.get("band","human")))
     var tier_label := "Nhân" if tier == "human" else ("Tiên" if tier == "immortal" else "Thần")
-    var coordinates := V63HumanSkillCombatSystem.boss_challenge_coordinates(boss)
+    var ranked := state != null and R24EarnedGear.enabled(state)
+    var route: Dictionary = V63HumanSkillCombatSystem.R24_NAMED_BOSS_ROUTES.get(boss_id,{})
+    var territory := str(route.get("region","thanh_truc_lam")) if ranked else "thanh_truc_lam"
+    var map_row: Dictionary = HuntingMapV2.R24_REGIONS.get(territory,HuntingMapV2.REGION_CONTENT.get(territory,{}))
+    var territory_name := str(map_row.get("name",territory))
+    var coordinates := V63HumanSkillCombatSystem.ranked_boss_coordinates(boss_id) if ranked else V63HumanSkillCombatSystem.boss_challenge_coordinates(boss)
     var has_portrait := boss_id == "tmb.boss.thiet_giap_son_vien"
     pve_party_picker_boss_art_frame.visible = has_portrait
     if has_portrait:
@@ -2214,14 +2218,23 @@ func _refresh_v63_boss_selection_details(_selected_index: int = -1) -> void:
                 var readiness := _pve_boss_member_readiness(member,required_floor)
                 if bool(readiness.get("ok",false)) and bool(readiness.get("qualified",false)):
                     qualified_count += 1
-        pve_party_picker_boss_details.text = "Hạng: %s\nSân đấu: Thanh Trúc Lâm\n\nĐiều kiện đội: đủ 6 đệ tử; mỗi người đạt Cảnh %d, tầng %d bằng Tu Vi hoặc Luyện Thể.\n\nĐội hiện tại: %d / 6" % [
-            tier_label,coordinates.x,coordinates.y,pve_party_selected_ids.size()]
-        pve_party_picker_boss_details.text += "\nĐạt mốc Tu Vi/Luyện Thể: %d / 6" % qualified_count
+        pve_party_picker_boss_details.text = "Hạng: %s\nLãnh địa: %s\nCảnh %d, tầng %d (Tu Vi hoặc Luyện Thể).\nĐội: %d / %d · Đạt mốc: %d" % [
+            tier_label,territory_name,coordinates.x,coordinates.y,pve_party_selected_ids.size(),30 if ranked else 6,qualified_count]
     var preview_open := V63FeatureGates.is_enabled("boss_encounters",_current_v63_preview_overrides())
     pve_party_picker_boss_gate.text = (
         "Boss preview đang mở trong Save này. Săn thường không bị thay đổi."
         if preview_open else "Boss đang khóa. Chỉ xem hồ sơ; săn thường vẫn khả dụng."
     )
+    if ranked and preview_open:
+        var status := V63HumanSkillCombatSystem.ranked_boss_world_status(state,boss_id)
+        var phase := str(status.get("phase","unknown"))
+        var remaining := maxi(0,int(status.get("available_tick",0))-state.tick)
+        var labels := {"ready":"Sẵn sàng","active":"Đang giao chiến","cooldown":"Hồi sinh","warning":"Sắp xuất hiện","recovering":"Đang hồi phục","retreated":"Đã rút lui","invalid":"Dữ liệu chưa hợp lệ"}
+        pve_party_picker_boss_gate.text = str(labels.get(phase,phase)) + (" · %d phút"%remaining if remaining > 0 else "")
+        if status.has("hp_ratio"):
+            pve_party_picker_boss_gate.text += " · HP %.0f%% · Pha %d"%[100.0*float(status["hp_ratio"]),int(status["boss_phase"])]
+        if pve_party_picker_boss_start != null and not bool(status.get("can_challenge",false)):
+            pve_party_picker_boss_start.disabled = true
     pve_party_picker_boss_gate.add_theme_color_override(
         "font_color",Color("b9d6bd") if preview_open else Color("e6a783"))
 
@@ -2233,7 +2246,7 @@ func _pve_selected_boss_requirement() -> Dictionary:
     var boss := V63HumanSkillCombatSystem.boss_definition(boss_id)
     if boss.is_empty():
         return {}
-    var coordinates := V63HumanSkillCombatSystem.boss_challenge_coordinates(boss)
+    var coordinates := V63HumanSkillCombatSystem.ranked_boss_coordinates(boss_id) if state != null and R24EarnedGear.enabled(state) else V63HumanSkillCombatSystem.boss_challenge_coordinates(boss)
     if coordinates.x <= 0:
         return {}
     return {
@@ -2367,8 +2380,10 @@ func _start_v63_boss_for_picked_party() -> void:
     if not V63FeatureGates.is_enabled("boss_encounters",_current_v63_preview_overrides()):
         pve_party_picker_feedback.text = "Boss đang khóa. Săn thường vẫn mở; hãy bật Kỹ năng trong bảng trận nếu muốn thử Boss."
         return
-    if pve_party_selected_ids.size() != 6 or pve_party_picker_boss_selector == null:
-        pve_party_picker_feedback.text = "Hãy chọn đủ sáu đệ tử và một Boss."
+    var ranked := R24EarnedGear.enabled(state)
+    var selected_count := pve_party_selected_ids.size()
+    if (selected_count < 1 or selected_count > MapBattleV2.MAX_DISCIPLES if ranked else selected_count != 6) or pve_party_picker_boss_selector == null:
+        pve_party_picker_feedback.text = "Chọn 1–30 đệ tử và một Boss." if ranked else "Hãy chọn đủ sáu đệ tử và một Boss."
         return
     if runtime_session == null or runtime_session.owner == null or runtime_session.owner.runtime_write_blocked \
             or not state.sect.b3_hunt.is_empty() or not state.sect.v2_pve_active_runs.is_empty():
@@ -2382,28 +2397,35 @@ func _start_v63_boss_for_picked_party() -> void:
     if boss_definition.is_empty():
         pve_party_picker_feedback.text = "Boss không có trong danh mục."
         return
-    var party := _multicamp_party_for_ids(pve_party_selected_ids)
-    if party.size() != 6:
+    var party := _multicamp_party_for_ids(pve_party_selected_ids,ranked)
+    if party.size() != selected_count:
         pve_party_picker_feedback.text = "Đội vừa thay đổi trạng thái; làm mới lựa chọn trước khi thách Boss."
         _populate_pve_party_picker()
         return
-    var coords := V63HumanSkillCombatSystem.boss_challenge_coordinates(boss_definition)
+    var route: Dictionary = V63HumanSkillCombatSystem.R24_NAMED_BOSS_ROUTES.get(boss_id,{})
+    var territory := str(route.get("region","thanh_truc_lam")) if ranked else "thanh_truc_lam"
+    var coords := V63HumanSkillCombatSystem.ranked_boss_coordinates(boss_id) if ranked else V63HumanSkillCombatSystem.boss_challenge_coordinates(boss_definition)
     var required := DiscipleRealmProgressV2.global_floor(coords.x,coords.y)
     for member in party:
         var best := maxi(DiscipleRealmProgressV2.global_floor(int(member["realm"]),int(member["floor"])),
             DiscipleRealmProgressV2.global_floor(int(member["body_realm"]),int(member["body_floor"])))
         if best < required:
-            pve_party_picker_feedback.text = "Cả sáu đệ tử cần đạt cảnh %d tầng %d (Tu Vi hoặc Luyện Thể)." % [coords.x,coords.y]
+            pve_party_picker_feedback.text = "Mỗi đệ tử cần đạt cảnh %d tầng %d (Tu Vi hoặc Luyện Thể)." % [coords.x,coords.y]
             return
-    var selected_level := HuntingMapV2.selected_level(state,"thanh_truc_lam")
-    var map_choice := HuntingMapV2.choose_level(state,"thanh_truc_lam",selected_level)
+    if ranked:
+        var status := V63HumanSkillCombatSystem.ranked_boss_world_status(state,boss_id)
+        if not bool(status.get("can_challenge",false)):
+            pve_party_picker_feedback.text = "Boss chưa sẵn sàng: %s"%str(status.get("phase","unknown"))
+            return
+    var selected_level := HuntingMapV2.selected_level(state,territory)
+    var map_choice := HuntingMapV2.choose_level(state,territory,selected_level)
     if not bool(map_choice.get("ok",false)):
         pve_party_picker_feedback.text = "Bản đồ Boss chưa sẵn sàng: %s" % str(map_choice.get("reason","không đủ điều kiện"))
         return
     var encounter_id := "pve:v63_boss:%s:%d:%d" % [
         boss_id.validate_node_name(),state.seed,state.sect.v2_pve_settlement_receipts.size()]
     var session := HuntingPveRunV2.new()
-    var result := session.begin(state,"thanh_truc_lam",encounter_id,
+    var result := session.begin(state,territory,encounter_id,
         state.seed ^ state.tick ^ boss_id.hash(),party,boss_id,_current_v63_preview_overrides(),true)
     if not bool(result.get("ok",false)):
         pve_party_picker_feedback.text = "Chưa thể vào trận Boss: %s" % str(result.get("reason","không đủ điều kiện"))
@@ -3104,7 +3126,7 @@ func _update_pve_party_picker_controls(eligible_count: int) -> void:
         pve_party_picker_start.disabled = not can_start or (regional and (selected_count > 6 or pve_party_picker_join_mode))
         pve_party_picker_start.text = "Săn theo vùng" if regional else ("Thêm vào bãi săn" if pve_party_picker_join_mode else "Vào bãi săn")
     if pve_party_picker_boss_start != null:
-        pve_party_picker_boss_start.disabled = not boss_preview_enabled or pve_party_picker_join_mode             or selected_count != 6 or not new_world_ready or active_elsewhere             or pve_party_picker_boss_selector == null             or pve_party_picker_boss_selector.item_count == 0
+        pve_party_picker_boss_start.disabled = not boss_preview_enabled or pve_party_picker_join_mode             or (selected_count < 1 or selected_count > MapBattleV2.MAX_DISCIPLES if R24EarnedGear.enabled(state) else selected_count != 6) or not new_world_ready or active_elsewhere             or pve_party_picker_boss_selector == null             or pve_party_picker_boss_selector.item_count == 0
         pve_party_picker_boss_start.text = "Thách Boss" if boss_preview_enabled else "Boss chưa mở"
         pve_party_picker_boss_start.tooltip_text = (
             "Thử thách Boss bằng chế độ xem trước kỹ năng đã bật trên bản lưu."
@@ -10587,9 +10609,9 @@ func _multicamp_party_for_selected(first_id: StringName) -> Array:
         return []
     return _multicamp_party_for_ids(candidates)
 
-func _multicamp_party_for_ids(member_ids: Array) -> Array:
+func _multicamp_party_for_ids(member_ids: Array, ranked_boss: bool = false) -> Array:
     var result: Array = []
-    if member_ids.size() != 6:
+    if (member_ids.is_empty() or member_ids.size() > MapBattleV2.MAX_DISCIPLES if ranked_boss else member_ids.size() != 6):
         return result
     var candidates: Array[StringName] = []
     var seen: Dictionary = {}
@@ -10606,10 +10628,12 @@ func _multicamp_party_for_ids(member_ids: Array) -> Array:
         var profile: Dictionary = DiscipleRealmProgressV2.current(disciple)
         var cultivation: Dictionary = profile["cultivation"]
         var body: Dictionary = profile["body"]
-        var role := "frontline" if i < 2 else ("mage" if i == 2 else ("healer" if i == 3 else "ranged"))
+        var slot := i%6
+        var group := floori(float(i)/6.0)
+        var role := "frontline" if slot < 2 else ("mage" if slot == 2 else ("healer" if slot == 3 else "ranged"))
         result.append({
-            "disciple_id":str(id),"party_id":"thanh_truc_lam_c01_party",
-            "role":role,"position":Vector2(8.0+float(i%3)*0.55,8.7+float(int(i/3))*0.55),
+            "disciple_id":str(id),"party_id":"ranked_boss_party_%d"%group if ranked_boss else "thanh_truc_lam_c01_party",
+            "role":role,"position":Vector2(8.0+float(slot%3)*0.55,8.7+float(int(slot/3))*0.55+float(group)*0.85),
             "realm":int(cultivation["realm"]),"floor":int(cultivation["floor"]),
             "body_realm":int(body["realm"]),"body_floor":int(body["floor"])
         })
