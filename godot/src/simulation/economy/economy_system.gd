@@ -334,7 +334,7 @@ func r24_reserved_wages(state: SimulationState, exclude_job_id: String = "") -> 
     var expedition := r10_active_expedition(state)
     if not expedition.is_empty():
         for role in ["gather","haul"]:
-            var id := str(expedition["job_id"])+":"+role
+            var id := str(expedition["job_id"])+":"+str(role)
             if id != exclude_job_id and not state.sect.economy_a_receipts.has("wage:"+id):
                 total += int((maxi(0,int(expedition.get(role+"_wage",0)))+99)/100)
     return total

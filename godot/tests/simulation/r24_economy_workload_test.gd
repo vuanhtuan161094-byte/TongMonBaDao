@@ -381,7 +381,16 @@ func _r10_regional_gate() -> bool:
     if int(economy.r10_source_snapshot(state,"hunt_r18")["stock"]) != 2 or int(economy.r10_source_snapshot(state,"hunt_r26")["stock"]) != 0:
         return false
     state.tick = 36
-    return int(economy.r10_source_snapshot(state,"hunt_r26")["stock"]) == 2 and economy.r10_source_snapshot(state,"hunt_r17").is_empty()
+    if int(economy.r10_source_snapshot(state,"hunt_r26")["stock"]) != 2 or not economy.r10_source_snapshot(state,"hunt_r17").is_empty():
+        return false
+    # Isolated encumbrance fixture: both contracts reserve independently,
+    # and excluding one payee never releases the other payee's wage.
+    var baseline := economy.r24_reserved_wages(state)
+    var expedition_id := EconomySystem.R10_PREFIX+"qa-reserve"
+    data = hall.production_state.duplicate(true)
+    data[EconomySystem.R10_KEY] = {"job_id":expedition_id,"gather_wage":101,"haul_wage":299}
+    hall.production_state = data
+    return economy.r24_reserved_wages(state) == baseline+5 and economy.r24_reserved_wages(state,expedition_id+":gather") == baseline+3 and economy.r24_reserved_wages(state,expedition_id+":haul") == baseline+2
 
 func _r11_capital_budget() -> bool:
     var state := P37Factory.create_state(3031223)
