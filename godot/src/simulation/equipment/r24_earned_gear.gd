@@ -900,7 +900,7 @@ static func _context_affix(line: Dictionary) -> bool:
     var channel := str(line.get("channel",""))
     var condition := str(line.get("condition",""))
     if channel == "direct_damage":
-        return condition in ["direct skill","target HP<=35%","target has own debuff"]
+        return condition in ["direct skill","target HP<=35%","target has own debuff","target defense-down"]
     if channel == "basic_attack_damage":
         return condition in ["basic","basic vs elite"]
     if channel == "crit_damage":
@@ -1270,6 +1270,7 @@ static func direct_modifiers(effects: Array, self_actor: Dictionary, other: Dict
             "elite/boss direct hit": applies = incoming and elite
             "target has own active DoT": applies = not incoming and has_owned_status(self_actor,other,now,true)
             "target has own debuff": applies = not incoming and has_owned_status(self_actor,other,now)
+            "target defense-down": applies = not incoming and armor_down_value(other,now) > 0.0 and (skill or channel == "all_damage")
             "owned skill actual counter matchup": applies = skill and elemental and matchup > 1.0
             "target HP<=35%","target HP <=35%": applies = other_low
             "elite or boss": applies = elite
@@ -1956,3 +1957,32 @@ static func leader_tick_poison(battle: MapBattleV2) -> void:
             battle._deal_direct(caster,target,float(skill["effect"]["magnitude"]),"dot",false,str(skill["element"]),false)
         if battle.now >= float(status.get("until",-1.0)):
             target.erase("r24_leader_poison")
+
+# R3.15B: source-limited armor break. The authored spear family is the only
+# player source. Finite 16% / 3s uses the existing local-leader armor-down
+# magnitude as an implementation choice, not a Core stat or passive grant.
+const R24_ARMOR_BREAK_FAMILY := "tmb.skill.spear.pha_tran_thuong.active_02"
+
+static func armor_down_value(target: Dictionary, now: float) -> float:
+    var player: Dictionary = target.get("r24_player_defense_down",{})
+    var value := 0.0
+    if now < float(player.get("until",-1.0)) and str(player.get("skill_id","")) in [R24_ARMOR_BREAK_FAMILY+".human",R24_ARMOR_BREAK_FAMILY+".immortal.a",R24_ARMOR_BREAK_FAMILY+".immortal.b",R24_ARMOR_BREAK_FAMILY+".divine.a",R24_ARMOR_BREAK_FAMILY+".divine.b"]:
+        value = 0.16
+    return maxf(value,leader_status_value(target,"defense_down",now))
+
+static func armor_break_source(battle: MapBattleV2, caster: Dictionary, target: Dictionary, skill: Dictionary, cast_id: String, damage: float) -> bool:
+    var id := str(skill.get("id",""))
+    if damage <= 0.0 or cast_id.is_empty() or str(skill.get("family_id","")) != R24_ARMOR_BREAK_FAMILY or str(caster.get("side","")) != "disciple" or str(target.get("side","")) != "monster" or float(target.get("hp",0.0)) <= 0.0 or bool(caster.get("is_v63_summon",false)) or not bool(caster.get("r24_earned_practice",false)) or not caster.get("v63_skill_loadout",[]).has(id):
+        return false
+    var chance := CombatStatsV2.ordinary_status_chance(1.0,caster["stats"],target["stats"])
+    if chance <= 0.0 or (chance < 1.0 and not battle.rng.chance(chance)):
+        return false
+    target["r24_player_defense_down"] = {"caster":str(caster["id"]),"skill_id":id,"until":battle.now+3.0}
+    battle._event("r24_defense_down",{"caster":str(caster["id"]),"target":str(target["id"]),"skill_id":id,"cast_id":cast_id,"value":0.16,"until":battle.now+3.0})
+    return true
+
+static func ready_armor_talisman(actor: Dictionary, target: Dictionary, skill: Dictionary, now: float) -> Dictionary:
+    var id := str(skill.get("id",""))
+    if not bool(actor.get("r24_earned_practice",false)) or str(target.get("side","")) != "monster" or float(target.get("hp",0.0)) <= 0.0 or not actor.get("v63_skill_loadout",[]).has(id) or str(skill.get("slot","")) not in ["active","ultimate"] or str(skill.get("effect","")) not in ["damage","consume_poison","mark","slow","poison"] or float(skill.get("damage_ratio",0.0)) <= 0.0 or armor_down_value(target,now) <= 0.0:
+        return {}
+    return ready_talisman(actor,"design.phu.10",now)

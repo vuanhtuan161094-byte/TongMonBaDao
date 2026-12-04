@@ -1419,9 +1419,9 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
     t_stats["defense"] = float(t_stats.get("defense",0.0))*R24EarnedGear.sustained_talisman_factor(target,"design.phu.06")
     if not world_mode:
         a_stats["attack"] = float(a_stats.get("attack",0.0))*(1.0+R24EarnedGear.leader_status_value(attacker,"attack_buff",now))
-        t_stats["defense"] = float(t_stats["defense"])*(1.0-R24EarnedGear.leader_status_value(target,"defense_down",now))
         if kind not in ["dot","v63_poison","r24_special_packet"]:
             ratio *= 1.0+R24EarnedGear.leader_status_value(target,"mark",now,str(attacker["id"]))
+    t_stats["defense"] = float(t_stats["defense"])*(1.0-R24EarnedGear.armor_down_value(target,now))
     var leader_reduction := R24EarnedGear.leader_phase_bonus(target,"damage_reduction",now)
     if leader_reduction > 0.0:
         t_stats["damage_reduction"] = minf(0.95,float(t_stats.get("damage_reduction",0.0))+leader_reduction)
@@ -1472,6 +1472,8 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
     var outgoing := R24EarnedGear.direct_modifiers(attacker.get("r24_context_effects",[]),attacker,target,context_kind,damage_element,false,false,now,0.0,matchup_factor)
     a_stats = a_stats.duplicate(true)
     a_stats["crit_chance"] = float(a_stats.get("crit_chance",0.05))+float(outgoing["crit_chance"])
+    if owned_root and bool(cast_event_context.get("r24_armor_talisman",false)):
+        a_stats["defense_penetration"] = minf(1.0,float(a_stats.get("defense_penetration",0.0))+0.06)
     if context_kind == "v63_skill" and damage_element == "lightning" and not str(cast_event_context.get("cast_id","")).is_empty():
         a_stats["crit_chance"] = float(a_stats["crit_chance"])+clampf(float(cast_event_context.get("r24_talisman_crit",0.0)),0.0,0.05)
     var technique_direct := not resolved_skill_id.is_empty() and context_kind in ["basic","v63_skill","learned_skill"]

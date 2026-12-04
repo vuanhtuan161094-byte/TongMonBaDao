@@ -1325,6 +1325,9 @@ static func _begin_cast(battle: MapBattleV2, actor: Dictionary, target: Dictiona
     actor["v63_cast_sequence"] = int(actor.get("v63_cast_sequence", 0)) + 1
     var cast := _cast_record(actor,target,id,skill,deadline)
     cast["mastery_event_id"] = "%s/%s/%d" % [battle.encounter_id,str(actor.id),int(actor.v63_cast_sequence)]
+    var armor_phu := R24EarnedGear.ready_armor_talisman(actor,target,skill,battle.now)
+    if not armor_phu.is_empty():
+        cast["r24_armor_talisman"] = armor_phu.duplicate(true)
     if str(actor.get("side","")) == "disciple" and actor.get("v63_skill_loadout",[]).has(id):
         var element := str(skill.get("element",""))
         var effect := str(skill.get("effect",""))
@@ -1609,6 +1612,9 @@ static func release_cast_base(battle: MapBattleV2, cast: Dictionary, caster: Dic
                         "skill_id":id,"shape":str(cast.get("shape",definition.get("shape","single_target"))),
                         "caster_position_at_cast":cast.get("caster_position_at_cast",Vector2.ZERO),
                         "target_position_at_cast":cast.get("target_position_at_cast",Vector2.ZERO)}
+                var armor_entry: Dictionary = cast.get("r24_armor_talisman",{})
+                if not armor_entry.is_empty() and not cast_id.is_empty() and str(armor_entry.get("group","")) == "design.phu.10":
+                    hit_context["r24_armor_talisman"] = true
                 var action_phu: Dictionary = cast.get("r24_action_talisman",{})
                 if str(action_phu.get("group","")) == "design.phu.09" and str(cast.element) == "lightning":
                     hit_context["r24_talisman_crit"] = 0.05
@@ -1650,6 +1656,8 @@ static func release_cast_base(battle: MapBattleV2, cast: Dictionary, caster: Dic
                         "v63_skill",false,str(cast.element),false)
                     battle._event("poison_cleanse_counter", {"caster":str(caster.id),"target":str(target.id),
                         "skill_id":id,"bonus_ratio":counter_bonus,"actual_damage":proc_counter,"icd":12.0})
+        if damage > 0.0 and boss_id.is_empty():
+            R24EarnedGear.armor_break_source(battle,caster,target,definition,cast_id,damage)
         var root_status_allowed := true
         if effect == "poison":
             if damage > 0.0 or str(definition.get("school", "")) != "poison":
@@ -1767,6 +1775,9 @@ static func release_cast_base(battle: MapBattleV2, cast: Dictionary, caster: Dic
             V63DivineSkillCombatSystem.apply_elemental_reaction(battle,caster,target,id,str(cast.get("element", "")))
 
     if (damage_practice or effect_practice) and boss_id.is_empty() and not cast_id.is_empty() and str(caster.get("side","")) == "disciple" and caster.get("v63_skill_loadout",[]).has(id):
+        var armor_used: Dictionary = cast.get("r24_armor_talisman",{})
+        if damage_practice and not armor_used.is_empty() and R24EarnedGear.commit_talisman(caster,armor_used,battle.now):
+            battle._event("r24_talisman_used",{"actor_id":str(caster["id"]),"item_id":str(armor_used["item_id"]),"variant":str(armor_used["variant"]),"cast_id":cast_id})
         var phu: Dictionary = cast.get("r24_action_talisman",{})
         if not phu.is_empty() and R24EarnedGear.commit_talisman(caster,phu,battle.now):
             battle._event("r24_talisman_used",{"actor_id":str(caster["id"]),"item_id":str(phu["item_id"]),"variant":str(phu["variant"]),"cast_id":cast_id})

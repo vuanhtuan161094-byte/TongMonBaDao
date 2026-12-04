@@ -160,7 +160,7 @@ func _run() -> void:
         quit(1)
         return
 
-    if R24EarnedGear.talisman_catalogue().size() != 274:
+    if R24EarnedGear.talisman_catalogue().size() != 301:
         push_error("R24 live talisman catalogue must contain only implemented families")
         quit(1)
         return
@@ -238,6 +238,20 @@ func _run() -> void:
         quit(1)
         return
 
+    var armor_id := "tmb.skill.spear.pha_tran_thuong.active_02.human"
+    var armor_phu := {"channel":"talisman","group":"design.phu.10","item_id":"test-armor","variant":"design.phu.10.r04","effect_tier":"human","charges":6}
+    var armor_actor := {"side":"disciple","hp":100.0,"r24_earned_practice":true,"v63_skill_loadout":[armor_id],"r24_context_effects":[armor_phu]}
+    var armor_target := {"side":"monster","hp":100.0,"r24_player_defense_down":{"caster":"test-spear","skill_id":armor_id,"until":3.0}}
+    var armor_skill := V63HumanSkillCombatSystem.skill_definition(armor_id)
+    if not is_equal_approx(R24EarnedGear.armor_down_value(armor_target,2.99),0.16) or not is_zero_approx(R24EarnedGear.armor_down_value(armor_target,3.0)) or R24EarnedGear.ready_armor_talisman(armor_actor,armor_target,armor_skill,0.0).is_empty() or not R24EarnedGear.ready_armor_talisman(armor_actor,armor_target,armor_skill,3.0).is_empty():
+        push_error("R24 armor down provenance, expiry or talisman gate")
+        quit(1)
+        return
+    var armor_mods := R24EarnedGear.direct_modifiers([{"channel":"direct_damage","condition":"target defense-down","value":0.05},{"channel":"all_damage","condition":"target defense-down","value":0.08}],armor_actor,armor_target,"v63_skill","metal",false,false,0.0)
+    if not is_equal_approx(float(armor_mods["ratio_bonus"]),0.13):
+        push_error("R24 armor-down affix and set consumer")
+        quit(1)
+        return
     var calm_phu := {"channel":"talisman","group":"design.phu.05","item_id":"test-calm","variant":"design.phu.05.r03","effect_tier":"human","charges":5}
     var calm_target := {"side":"disciple","hp":100.0,"r24_earned_practice":true,"stats":{"effect_resistance":0.2},"r24_context_effects":[calm_phu]}
     var calm_caster := {"side":"monster","stats":{"effect_hit":0.0}}

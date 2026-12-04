@@ -6679,7 +6679,7 @@
     "research_minutes": 80,
     "learn_minutes": 18,
     "attune_minutes": 38,
-    "enabled": false
+    "enabled": true
   },
   "design.phu.10.r05": {
     "realm": 5,
@@ -6705,7 +6705,7 @@
     "research_minutes": 85,
     "learn_minutes": 20,
     "attune_minutes": 40,
-    "enabled": false
+    "enabled": true
   },
   "design.phu.10.r06": {
     "realm": 6,
@@ -6731,7 +6731,7 @@
     "research_minutes": 90,
     "learn_minutes": 22,
     "attune_minutes": 42,
-    "enabled": false
+    "enabled": true
   },
   "design.phu.10.r07": {
     "realm": 7,
@@ -6757,7 +6757,7 @@
     "research_minutes": 95,
     "learn_minutes": 24,
     "attune_minutes": 44,
-    "enabled": false
+    "enabled": true
   },
   "design.phu.10.r08": {
     "realm": 8,
@@ -6783,7 +6783,7 @@
     "research_minutes": 100,
     "learn_minutes": 26,
     "attune_minutes": 46,
-    "enabled": false
+    "enabled": true
   },
   "design.phu.10.r09": {
     "realm": 9,
@@ -6809,7 +6809,7 @@
     "research_minutes": 105,
     "learn_minutes": 28,
     "attune_minutes": 48,
-    "enabled": false
+    "enabled": true
   },
   "design.phu.10.r10": {
     "realm": 10,
@@ -6835,7 +6835,7 @@
     "research_minutes": 110,
     "learn_minutes": 30,
     "attune_minutes": 50,
-    "enabled": false
+    "enabled": true
   },
   "design.phu.10.r11": {
     "realm": 11,
@@ -6861,7 +6861,7 @@
     "research_minutes": 115,
     "learn_minutes": 32,
     "attune_minutes": 52,
-    "enabled": false
+    "enabled": true
   },
   "design.phu.10.r12": {
     "realm": 12,
@@ -6887,7 +6887,7 @@
     "research_minutes": 120,
     "learn_minutes": 34,
     "attune_minutes": 54,
-    "enabled": false
+    "enabled": true
   },
   "design.phu.10.r13": {
     "realm": 13,
@@ -6913,7 +6913,7 @@
     "research_minutes": 125,
     "learn_minutes": 36,
     "attune_minutes": 56,
-    "enabled": false
+    "enabled": true
   },
   "design.phu.10.r14": {
     "realm": 14,
@@ -6939,7 +6939,7 @@
     "research_minutes": 130,
     "learn_minutes": 38,
     "attune_minutes": 58,
-    "enabled": false
+    "enabled": true
   },
   "design.phu.10.r15": {
     "realm": 15,
@@ -6965,7 +6965,7 @@
     "research_minutes": 135,
     "learn_minutes": 40,
     "attune_minutes": 60,
-    "enabled": false
+    "enabled": true
   },
   "design.phu.10.r16": {
     "realm": 16,
@@ -6991,7 +6991,7 @@
     "research_minutes": 140,
     "learn_minutes": 42,
     "attune_minutes": 62,
-    "enabled": false
+    "enabled": true
   },
   "design.phu.10.r17": {
     "realm": 17,
@@ -7017,7 +7017,7 @@
     "research_minutes": 145,
     "learn_minutes": 44,
     "attune_minutes": 64,
-    "enabled": false
+    "enabled": true
   },
   "design.phu.10.r18": {
     "realm": 18,
@@ -7043,7 +7043,7 @@
     "research_minutes": 150,
     "learn_minutes": 46,
     "attune_minutes": 66,
-    "enabled": false
+    "enabled": true
   },
   "design.phu.10.r19": {
     "realm": 19,
@@ -7069,7 +7069,7 @@
     "research_minutes": 155,
     "learn_minutes": 48,
     "attune_minutes": 68,
-    "enabled": false
+    "enabled": true
   },
   "design.phu.10.r20": {
     "realm": 20,
@@ -7095,7 +7095,7 @@
     "research_minutes": 160,
     "learn_minutes": 50,
     "attune_minutes": 70,
-    "enabled": false
+    "enabled": true
   },
   "design.phu.10.r21": {
     "realm": 21,
@@ -7121,7 +7121,7 @@
     "research_minutes": 165,
     "learn_minutes": 52,
     "attune_minutes": 72,
-    "enabled": false
+    "enabled": true
   },
   "design.phu.10.r22": {
     "realm": 22,
@@ -7147,7 +7147,7 @@
     "research_minutes": 170,
     "learn_minutes": 54,
     "attune_minutes": 74,
-    "enabled": false
+    "enabled": true
   },
   "design.phu.10.r23": {
     "realm": 23,
@@ -7173,7 +7173,7 @@
     "research_minutes": 175,
     "learn_minutes": 56,
     "attune_minutes": 76,
-    "enabled": false
+    "enabled": true
   },
   "design.phu.10.r24": {
     "realm": 24,
@@ -7199,7 +7199,7 @@
     "research_minutes": 180,
     "learn_minutes": 58,
     "attune_minutes": 78,
-    "enabled": false
+    "enabled": true
   },
   "design.phu.10.r25": {
     "realm": 25,
@@ -7225,7 +7225,7 @@
     "research_minutes": 185,
     "learn_minutes": 60,
     "attune_minutes": 80,
-    "enabled": false
+    "enabled": true
   },
   "design.phu.10.r26": {
     "realm": 26,
@@ -7251,7 +7251,7 @@
     "research_minutes": 190,
     "learn_minutes": 62,
     "attune_minutes": 82,
-    "enabled": false
+    "enabled": true
   },
   "design.phu.10.r27": {
     "realm": 27,
@@ -7277,7 +7277,7 @@
     "research_minutes": 195,
     "learn_minutes": 64,
     "attune_minutes": 84,
-    "enabled": false
+    "enabled": true
   },
   "design.phu.10.r28": {
     "realm": 28,
@@ -7303,7 +7303,7 @@
     "research_minutes": 200,
     "learn_minutes": 66,
     "attune_minutes": 86,
-    "enabled": false
+    "enabled": true
   },
   "design.phu.10.r29": {
     "realm": 29,
@@ -7329,7 +7329,7 @@
     "research_minutes": 205,
     "learn_minutes": 68,
     "attune_minutes": 88,
-    "enabled": false
+    "enabled": true
   },
   "design.phu.10.r30": {
     "realm": 30,
@@ -7355,7 +7355,7 @@
     "research_minutes": 210,
     "learn_minutes": 70,
     "attune_minutes": 90,
-    "enabled": false
+    "enabled": true
   },
   "design.phu.11.r07": {
     "realm": 7,
