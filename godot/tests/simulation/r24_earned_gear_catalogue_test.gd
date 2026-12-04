@@ -284,9 +284,9 @@ func _run() -> void:
         push_error("R24 talisman profession source isolation")
         quit(1)
         return
-    var guarded_actor := {"side":"disciple","hp":80.0,"max_hp":100.0,"learned_guard_factor":0.8,"learned_guard_until":3.0}
+    var guarded_context_actor := {"side":"disciple","hp":80.0,"max_hp":100.0,"learned_guard_factor":0.8,"learned_guard_until":3.0}
     var guarded_effect := [{"channel":"damage_reduction","condition":"direct hit while guarding","value":0.1}]
-    if not is_equal_approx(float(R24EarnedGear.direct_modifiers(guarded_effect,guarded_actor,{"side":"monster"},"basic","metal",true,false,1.0)["remaining"]),0.9) or not is_equal_approx(float(R24EarnedGear.direct_modifiers(guarded_effect,guarded_actor,{"side":"monster"},"basic","metal",true,false,3.0)["remaining"]),1.0):
+    if not is_equal_approx(float(R24EarnedGear.direct_modifiers(guarded_effect,guarded_context_actor,{"side":"monster"},"basic","metal",true,false,1.0)["remaining"]),0.9) or not is_equal_approx(float(R24EarnedGear.direct_modifiers(guarded_effect,guarded_context_actor,{"side":"monster"},"basic","metal",true,false,3.0)["remaining"]),1.0):
         push_error("R24 guarded affix expiry")
         quit(1)
         return

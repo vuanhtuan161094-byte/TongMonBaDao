@@ -58,7 +58,7 @@ static func preview(state: SimulationState,battle: MapBattleV2,
     var loot_ready := bool(MonsterCatalogueV2.SPECIES[species].get("loot_ready",false))
     # Fail closed if catalogue readiness and the authoritative drop table drift.
     # An empty outcome is legal; a missing configured table is not.
-    var has_drop_table := DROP_TABLES.has(species) and not DROP_TABLES.get(species, []).is_empty()
+    var has_drop_table: bool = DROP_TABLES.has(species) and not DROP_TABLES.get(species, []).is_empty()
     if loot_ready != has_drop_table:
         return {"ok":false,"reason":"p0_loot_catalogue_table_mismatch"}
     if loot_ready:

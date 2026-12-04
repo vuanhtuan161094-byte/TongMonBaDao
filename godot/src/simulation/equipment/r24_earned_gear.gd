@@ -707,7 +707,7 @@ static func status_check_plan(caster: Dictionary, target: Dictionary, effect: St
         return {"check":false}
     if bool(caster.get("is_v63_summon",false)) or bool(target.get("is_v63_summon",false)):
         return {"check":false}
-    var owned := str(caster.get("side","")) == "disciple" and bool(caster.get("r24_earned_practice",false)) and not root_id.is_empty() and caster.get("v63_skill_loadout",[]).has(skill_id)
+    var owned: bool = str(caster.get("side","")) == "disciple" and bool(caster.get("r24_earned_practice",false)) and not root_id.is_empty() and caster.get("v63_skill_loadout",[]).has(skill_id)
     var incoming := str(caster.get("side","")) == "monster" and str(target.get("side","")) == "disciple" and bool(target.get("r24_earned_practice",false)) and not str(caster.get("v63_boss_id","")).is_empty()
     if not owned and not incoming:
         return {"check":false}

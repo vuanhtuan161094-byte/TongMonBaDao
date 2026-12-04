@@ -1463,7 +1463,7 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
             damage_element,str(target.get("primary_element","neutral")))
     var context_kind := "proc" if kind == "v63_skill" and source_skill_id.is_empty() else kind
     var root_id := str(cast_event_context.get("cast_id",""))
-    var owned_root := context_kind == "v63_skill" and not root_id.is_empty() and attacker.get("v63_skill_loadout",[]).has(resolved_skill_id) and str(attacker.get("side","")) == "disciple" and not bool(attacker.get("is_v63_summon",false)) and str(target.get("side","")) == "monster"
+    var owned_root: bool = context_kind == "v63_skill" and not root_id.is_empty() and attacker.get("v63_skill_loadout",[]).has(resolved_skill_id) and str(attacker.get("side","")) == "disciple" and not bool(attacker.get("is_v63_summon",false)) and str(target.get("side","")) == "monster"
     var dot_bonus := R24EarnedGear.dot_artifact_bonus(attacker,target,now,root_id) if owned_root else 0.0
     if context_kind in ["basic","v63_skill","learned_skill"]:
         ratio *= R24EarnedGear.sustained_talisman_factor(attacker,"design.phu.12",target)
