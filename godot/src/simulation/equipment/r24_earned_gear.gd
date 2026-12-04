@@ -658,6 +658,31 @@ static func commit_talisman(actor: Dictionary, entry: Dictionary, now: float) ->
 # R24 only: explicit finite hostile root-status check. The existing chance
 # evaluator owns the probability formula; guaranteed/immune effects never
 # consume special gear. No new status family, no tier promotion.
+# Contextual status sources are evaluated only for a genuine resistible
+# hostile status attempt. Global stat sources are already in the snapshot.
+static func status_context_bonus(actor: Dictionary, other: Dictionary, channel: String, effect: String, element: String, incoming: bool) -> float:
+    var total := 0.0
+    if effect.is_empty() or str(actor.get("side","")) != "disciple" or str(other.get("side","")) != "monster":
+        return total
+    var elite := str(other.get("tier","")) in ["elite","boss"]
+    var boss := str(other.get("tier","")) == "boss"
+    for entry in actor.get("r24_context_effects",[]):
+        if not entry is Dictionary or str(entry.get("channel","")) != channel:
+            continue
+        var applies := false
+        match str(entry.get("condition","")):
+            "incoming boss debuff": applies = incoming and boss and channel == "effect_resistance"
+            "incoming slow": applies = incoming and effect == "slow" and channel == "effect_resistance"
+            "elite or boss encounter": applies = incoming and elite and channel == "effect_resistance"
+            "owned debuff vs elite": applies = not incoming and elite and channel == "effect_hit"
+            "water/ice": applies = not incoming and element in ["water","ice"] and channel == "effect_hit"
+            "incoming control reduction","incoming resistible control": applies = incoming and effect in ["slow","stun","knockback"] and channel == "control_duration"
+            "incoming slow reduction": applies = incoming and effect == "slow" and channel == "control_duration"
+        var value := float(entry.get("value",0.0))
+        if applies and is_finite(value):
+            total += value
+    return total
+
 static func status_check_plan(caster: Dictionary, target: Dictionary, effect: String, tier: String, element: String, skill_id: String, root_id: String, now: float) -> Dictionary:
     if effect not in ["slow","mark","poison"] or tier not in ["human","immortal","divine"] or float(target.get("hp",0.0)) <= 0.0 or str(caster.get("side","")) == str(target.get("side","")):
         return {"check":false}
@@ -675,6 +700,10 @@ static func status_check_plan(caster: Dictionary, target: Dictionary, effect: St
     # The prior ordinary root status was unconditional; use 1.0 as its
     # authored base probability under R24 only. Existing resistance and
     # hit stats now participate. Guaranteed mechanics stay outside this hook.
+    if owned:
+        attack["effect_hit"] = float(attack.get("effect_hit",0.0))+status_context_bonus(caster,target,"effect_hit",effect,element,false)
+    if incoming:
+        defense["effect_resistance"] = float(defense.get("effect_resistance",0.0))+status_context_bonus(target,caster,"effect_resistance",effect,element,true)
     var before := CombatStatsV2.ordinary_status_chance(1.0,attack,defense)
     if owned:
         var phu := ready_talisman(caster,"design.phu.11",now)
@@ -909,6 +938,12 @@ static func _context_affix(line: Dictionary) -> bool:
         return condition == "direct hit"
     if channel == "damage_reduction":
         return condition in ["direct hit","self HP<=35%","elite/boss direct hit","direct hit while guarding"]
+    if channel == "effect_resistance":
+        return condition in ["incoming boss debuff","incoming slow"]
+    if channel == "effect_hit":
+        return condition == "owned debuff vs elite"
+    if channel == "control_duration":
+        return condition in ["incoming control reduction","incoming slow reduction"]
     if channel == "dot_potency":
         return condition == "owned DoT"
     if channel == "skill_effect":
@@ -1747,9 +1782,11 @@ static func leader_try_begin(battle: MapBattleV2, actor: Dictionary, target: Dic
     battle._event("telegraph",{"caster":str(actor["id"]),"center":center,"radius":radius,"release_at":battle.now+delay,"skill":str(skill["id"]),"shape":shape})
     return true
 
-static func leader_control_chance(caster: Dictionary, target: Dictionary, tier: String, now: float) -> Dictionary:
+static func leader_control_chance(caster: Dictionary, target: Dictionary, tier: String, now: float, effect: String = "") -> Dictionary:
     var defense: Dictionary = target.get("stats",{}).duplicate(true)
     var attack: Dictionary = caster.get("stats",{})
+    if bool(target.get("r24_earned_practice",false)):
+        defense["effect_resistance"] = float(defense.get("effect_resistance",0.0))+status_context_bonus(target,caster,"effect_resistance",effect,"",true)
     var before := CombatStatsV2.ordinary_status_chance(1.0,attack,defense)
     var phu: Dictionary = {}
     var imprint: Dictionary = {}
@@ -1833,7 +1870,10 @@ static func leader_release(battle: MapBattleV2, cast: Dictionary, caster: Dictio
         if damage <= 0.0 or float(target["hp"]) <= 0.0:
             continue
         var status := str(effect["id"])
-        var until := battle.now+float(effect["duration_seconds"])
+        var duration_factor := 1.0
+        if bool(target.get("r24_earned_practice",false)):
+            duration_factor = clampf(1.0+status_context_bonus(target,caster,"control_duration",status,"",true),0.25,1.0)
+        var until := battle.now+float(effect["duration_seconds"])*duration_factor
         var lock_key := "r24_leader_slow_until" if status == "slow" else "r24_leader_action_lock_until"
         var displacement := Vector2.ZERO
         if status == "knockback":
@@ -1841,7 +1881,7 @@ static func leader_release(battle: MapBattleV2, cast: Dictionary, caster: Dictio
             displacement = battle._keep_inside(pos+(pos-origin).normalized()*float(effect["magnitude"]))-pos
         if until <= float(target.get(lock_key,-1.0)) and displacement.is_zero_approx():
             continue
-        var plan := leader_control_chance(caster,target,tier,battle.now)
+        var plan := leader_control_chance(caster,target,tier,battle.now,status)
         var phu: Dictionary = plan["phu"]
         if not phu.is_empty() and commit_talisman(target,phu,battle.now):
             battle._event("r24_talisman_used",{"actor_id":str(target["id"]),"item_id":str(phu["item_id"]),"variant":str(phu["variant"])})
