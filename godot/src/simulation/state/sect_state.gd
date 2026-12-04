@@ -75,6 +75,7 @@ var combat_skill_event_count: int = 0
 var equipment_enabled: bool = false
 var forge_materials: Dictionary = {}
 var equipment_items: Dictionary = {}
+var r24_equipment_loot_budget: Dictionary = {}
 var equipment_forge_index: int = 0
 var equipment_event_count: int = 0
 var equipment_policy: StringName = &"balanced"
@@ -216,6 +217,8 @@ func to_dict() -> Dictionary:
         data["equipment_enabled"] = equipment_enabled
         data["forge_materials"] = forge_materials.duplicate(true)
         data["equipment_items"] = equipment_items.duplicate(true)
+        if not r24_equipment_loot_budget.is_empty():
+            data["r24_equipment_loot_budget"] = r24_equipment_loot_budget.duplicate(true)
         data["equipment_forge_index"] = equipment_forge_index
         data["equipment_event_count"] = equipment_event_count
         data["equipment_policy"] = str(equipment_policy)
@@ -419,6 +422,9 @@ static func from_dict(data: Dictionary) -> SectState:
     state.equipment_enabled = bool(data.get("equipment_enabled", false))
     state.forge_materials = _int_dictionary(data.get("forge_materials", {}))
     state.equipment_items = _equipment_dictionary(data.get("equipment_items", {}))
+    var loot_budget = data.get("r24_equipment_loot_budget",{})
+    if loot_budget is Dictionary:
+        state.r24_equipment_loot_budget = loot_budget.duplicate(true)
     state.equipment_forge_index = maxi(int(data.get("equipment_forge_index", 0)), 0)
     state.equipment_event_count = maxi(int(data.get("equipment_event_count", 0)), 0)
     state.equipment_policy = StringName(data.get("equipment_policy", "balanced"))

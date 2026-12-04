@@ -315,6 +315,26 @@ static func claim_reward(state: SimulationState, spawn_data: Dictionary, battle:
             if (int(canonical.get("r24_local_leader_version",0)) == 1 or not named_boss.is_empty()) and (str(actual.get("tier","")) != str(mob["tier"]) or not is_equal_approx(float(actual.get("max_hp",0.0)),float(mob["stats"]["max_hp"])) or str(actual.get("r24_local_leader_id","")) != str(mob.get("r24_local_leader_id","")) or str(actual.get("v63_boss_id","")) != str(mob.get("v63_boss_id",""))):
                 return {"ok":false,"reason":"r24_leader_roster_mismatch"}
         spawn_data = canonical
+    var gear_plan: Dictionary = {"ok":true,"gear":{}}
+    if R24EarnedGear.enabled(state):
+        var loot_roster := spawn(region,int(spawn_data.get("level",0)),encounter_id,int(spawn_data.get("reward_seed",0)),int(spawn_data.get("r24_local_leader_version",0)) == 1)
+        var boss_id := str(spawn_data.get("v63_boss_id",""))
+        if bool(loot_roster.get("ok",false)) and not boss_id.is_empty():
+            var installed_loot := V63HumanSkillCombatSystem.install_boss_spawn(loot_roster,boss_id,int(spawn_data.get("v63_boss_scale_version",0)) == 1)
+            loot_roster = installed_loot.get("spawn_data",{}) if bool(installed_loot.get("ok",false)) else {}
+        var verified := bool(loot_roster.get("ok",false))
+        var mobs: Array = loot_roster.get("monsters",[])
+        if mobs.is_empty():
+            verified = false
+        for mob in mobs:
+            var actual: Dictionary = battle.actors.get(str(mob["id"]),{})
+            if str(actual.get("side","")) != "monster" or str(actual.get("species_id","")) != str(mob["species_id"]) or str(actual.get("tier","")) != str(mob["tier"]) or float(actual.get("hp",1.0)) > 0.0 or not is_equal_approx(float(actual.get("max_hp",0.0)),float(mob["stats"]["max_hp"])):
+                verified = false
+                break
+        if verified:
+            gear_plan = R24EarnedGear.plan_equipment_loot(state,region,mobs,"finite:"+encounter_id)
+            if not bool(gear_plan.get("ok",false)):
+                return gear_plan
     var items := preview_reward(spawn_data)
     # The R24 roster above is canonical. Realm one uses its existing
     # finite legacy spawn but must independently verify the whole roster.
@@ -360,11 +380,12 @@ static func claim_reward(state: SimulationState, spawn_data: Dictionary, battle:
         state.sect.v2_body_material_progress["linh_tuy_thanh_truc_wins"] = (
             (progress+1) % LINH_TUY_GUARANTEE_WINS
         )
+    var gear_ids := R24EarnedGear.deliver_equipment_loot(state,gear_plan)
     state.sect.v2_pve_reward_claims[encounter_id] = true
     var commission := _r24_settle_commission(state,region)
     var rare_blueprint := R24EarnedGear.record_boss_blueprint(state,spawn_data,battle)
     return {"ok":true,"encounter_id":encounter_id,"region_id":spawn_data["region_id"],
-        "level":spawn_data["level"],"items":items,"regional_commission_lt":commission,"r24_rare_blueprint":rare_blueprint}
+        "level":spawn_data["level"],"items":items,"equipment_ids":gear_ids,"regional_commission_lt":commission,"r24_rare_blueprint":rare_blueprint}
 
 static func enhancement_boss_supply(spawn_data: Dictionary, battle: MapBattleV2) -> Dictionary:
     if battle == null or battle.active or battle.world_mode or battle.outcome != "win" or str(spawn_data.get("encounter_id","")) != battle.encounter_id:

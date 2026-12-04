@@ -1017,6 +1017,117 @@ static func migrate_unreserved_items(state: SimulationState) -> bool:
                 return false
     return true
 
+# EQ08: pure, deterministic loot planning. Only the existing verified
+# victory and HP0 transaction owners call delivery; no separate reward API.
+const LOOT_CHANCES := [0.005,0.05,0.25,0.60,1.0]
+const LOOT_GRADES := [[85,15,0,0,0,0],[35,40,20,5,0,0],[0,45,40,13,2,0],[0,0,55,30,13,2],[0,0,0,65,30,5]]
+const LOOT_SET_CHANCE := [0.0,0.05,0.15,0.35,0.60]
+static var _loot_pools: Dictionary = {}
+
+static func _loot_pool(realm_id: int, slot: String, set_piece: bool) -> Array:
+    var key := "%d:%s:%s"%[realm_id,slot,str(set_piece)]
+    if not _loot_pools.has(key):
+        var source: Dictionary = set_templates() if set_piece else catalogue().get("gear",{})
+        var options: Array = []
+        for id in source:
+            var row: Dictionary = source[id]
+            if int(row["realm"]) == realm_id and str(row["slot"]) == slot:
+                options.append(str(id))
+        options.sort()
+        _loot_pools[key] = options
+    return _loot_pools[key]
+
+static func loot_grade(tier: int, roll: int) -> int:
+    if tier < 0 or tier >= LOOT_GRADES.size() or roll < 1 or roll > 100:
+        return 0
+    for i in range(6):
+        roll -= int(LOOT_GRADES[tier][i])
+        if roll <= 0:
+            return i+1
+    return 0
+
+static func loot_tier(mob: Dictionary) -> int:
+    match str(mob.get("tier","")):
+        "normal": return 0
+        "elite": return 1
+        # Existing generic/local leaders have no proven higher boss rank.
+        # Never infer rank from difficulty or name.
+        "boss":
+            match str(mob.get("r24_boss_rank","")):
+                "dai_yeu": return 3
+                "yeu_vuong": return 4
+                _: return 2
+    return -1
+
+static func plan_equipment_loot(state: SimulationState, region: String, mobs: Array, receipt_prefix: String) -> Dictionary:
+    var result := {"ok":true,"gear":{},"budget":state.sect.r24_equipment_loot_budget.duplicate(true)}
+    if not enabled(state) or region.is_empty() or receipt_prefix.is_empty():
+        return result
+    var budget: Dictionary = result["budget"]
+    var hour := floori(float(state.tick)/60.0)
+    if int(budget.get("hour",-1)) < hour:
+        budget = {"hour":hour,"total":0,"regions":{}}
+    # Fail closed for rewound/malformed budget; base loot still settles.
+    if int(budget.get("hour",-1)) != hour or not budget.get("regions",{}) is Dictionary:
+        return result
+    var regions: Dictionary = budget.get("regions",{}).duplicate(true)
+    var gear: Dictionary = {}
+    for raw in mobs:
+        if not raw is Dictionary:
+            return {"ok":false,"reason":"invalid_loot_roster"}
+        var mob: Dictionary = raw
+        var realm_id := int(mob.get("realm_index",0))
+        var mob_id := str(mob.get("id",""))
+        var tier := loot_tier(mob)
+        if realm_id < 1 or realm_id > 30 or mob_id.is_empty() or tier < 0:
+            continue
+        if tier < 2 and (int(budget.get("total",0)) >= 24 or int(regions.get(region,0)) >= 6):
+            continue
+        var receipt := receipt_prefix+":"+mob_id
+        var id := "r24_loot:"+receipt
+        if state.sect.equipment_items.has(id) or gear.has(id):
+            return {"ok":false,"reason":"equipment_loot_identity_collision"}
+        var rng := GameRng.new(int(hash(str(state.seed)+":"+receipt+":equipment")))
+        if not rng.chance(float(LOOT_CHANCES[tier])):
+            continue
+        var slots := EquipmentSystem.R24_SLOTS
+        var slot := str(slots[rng.randi_range(0,slots.size()-1)])
+        var set_piece := rng.chance(float(LOOT_SET_CHANCE[tier]))
+        var options := _loot_pool(realm_id,slot,set_piece)
+        if options.is_empty() and set_piece:
+            options = _loot_pool(realm_id,slot,false)
+        if options.is_empty():
+            return {"ok":false,"reason":"equipment_loot_pool_missing"}
+        var template := str(options[rng.randi_range(0,options.size()-1)])
+        var grade := loot_grade(tier,rng.randi_range(1,100))
+        var item := make_earned_item(template,grade,id,"loot",receipt,str(state.seed)+":"+receipt)
+        if item.is_empty():
+            return {"ok":false,"reason":"equipment_loot_invalid_instance"}
+        gear[id] = item
+        if tier < 2:
+            budget["total"] = int(budget.get("total",0))+1
+            regions[region] = int(regions.get(region,0))+1
+    budget["regions"] = regions
+    result["gear"] = gear
+    result["budget"] = budget
+    return result
+
+# Caller has already authenticated the kill/victory and committed the existing
+# material/EXP transaction. Dictionary insertion is the final infallible step.
+static func deliver_equipment_loot(state: SimulationState, plan: Dictionary) -> Array:
+    var ids: Array = []
+    if not bool(plan.get("ok",false)):
+        return ids
+    var gear: Dictionary = plan.get("gear",{})
+    for id in gear:
+        if not state.sect.equipment_items.has(id):
+            state.sect.equipment_items[id] = gear[id].duplicate(true)
+            state.sect.equipment_event_count += 1
+            ids.append(str(id))
+    if plan.has("budget"):
+        state.sect.r24_equipment_loot_budget = Dictionary(plan["budget"]).duplicate(true)
+    return ids
+
 static func catalogue() -> Dictionary:
     if _catalog.is_empty():
         var parsed = JSON.parse_string(FileAccess.get_file_as_string(DATA))
@@ -1123,7 +1234,13 @@ static func roll_global_affixes(slot: String, grade: int, identity: String, six:
         var id := str(pool.pop_at(selected))
         var line: Dictionary = defs[id]
         var value := rng.randf_range(float(line["min_magnitude"]),float(line["max_magnitude"]))*float(profile["affix_value_factor"])*float(line["sign"])
-        result.append({"id":id,"value":value})
+        var entry := {"id":id,"value":value}
+        if six:
+            var factor := float(profile["affix_value_factor"])*float(line["sign"])
+            var minimum := float(line["min_magnitude"])
+            var maximum := float(line["max_magnitude"])
+            entry["percentile"] = 0.0 if is_equal_approx(minimum,maximum) else clampf((value/factor-minimum)/(maximum-minimum),0.0,1.0)
+        result.append(entry)
         var general_count := 0
         for entry in result:
             if str(defs[entry["id"]]["pool"]) == "A":
@@ -1156,7 +1273,13 @@ static func roll_global_affixes(slot: String, grade: int, identity: String, six:
         var id := str(rare_pool.pop_at(selected))
         var line: Dictionary = defs[id]
         var value := rng.randf_range(float(line["min_magnitude"]),float(line["max_magnitude"]))*float(profile["affix_value_factor"])*float(line["sign"])
-        result.append({"id":id,"value":value})
+        var entry := {"id":id,"value":value}
+        if six:
+            var factor := float(profile["affix_value_factor"])*float(line["sign"])
+            var minimum := float(line["min_magnitude"])
+            var maximum := float(line["max_magnitude"])
+            entry["percentile"] = 0.0 if is_equal_approx(minimum,maximum) else clampf((value/factor-minimum)/(maximum-minimum),0.0,1.0)
+        result.append(entry)
     return result
 
 static func valid_affixes(item: Dictionary, row: Dictionary, grade: int) -> bool:

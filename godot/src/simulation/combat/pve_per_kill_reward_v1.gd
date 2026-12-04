@@ -133,7 +133,7 @@ static func commit(state: SimulationState,battle: MapBattleV2,
                     or str(earlier.get("species","")) != str(event.get("species_id","")):
                 return {"ok":false,"reason":"p0_replayed_kill_identity_mismatch"}
             return {"ok":true,"duplicate":true,"receipt":earlier.duplicate(true),
-                "items":earlier.get("items",{}),"actor_xp":earlier.get("actor_xp",{})}
+                "items":earlier.get("items",{}),"equipment_ids":earlier.get("equipment_ids",[]),"actor_xp":earlier.get("actor_xp",{})}
         if int(earlier.get("generation",0)) >= generation:
             return {"ok":false,"reason":"p0_duplicate_or_rewound_slot_life"}
     var slot: Dictionary = population.get("slots",{}).get(slot_id,{})
@@ -155,6 +155,15 @@ static func commit(state: SimulationState,battle: MapBattleV2,
     if not bool(plan.get("ok",false)):
         return plan
 
+    var gear_plan: Dictionary = {"ok":true,"gear":{}}
+    if R24EarnedGear.enabled(state) and str(population.get("zone","")) == PveMultiCampPopulationV1.ZONE:
+        var species_id := str(plan["species"])
+        var definition_row: Dictionary = MonsterCatalogueV2.SPECIES.get(species_id,{})
+        var corpse: Dictionary = battle.actors.get(str(event.get("monster_instance_id","")),{})
+        if not definition_row.is_empty() and str(corpse.get("tier","")) == str(definition_row["tier"]):
+            gear_plan = R24EarnedGear.plan_equipment_loot(state,PveMultiCampPopulationV1.ZONE,[{"id":str(event["monster_instance_id"]),"realm_index":1,"tier":definition_row["tier"]}],"world:"+kill_id)
+            if not bool(gear_plan.get("ok",false)):
+                return gear_plan
     var warehouse := WarehouseSystem.new()
     if not state.sect.p3_7_resources_enabled:
         return {"ok":false,"reason":"p0_warehouse_authority_disabled"}
@@ -274,10 +283,11 @@ static func commit(state: SimulationState,battle: MapBattleV2,
         state.sect.economy_a_event_count += 1
         receipt["r24_gross"] = r24_gross
         receipt["r24_tax"] = r24_tax
+    receipt["equipment_ids"] = R24EarnedGear.deliver_equipment_loot(state,gear_plan)
     ledger[slot_id] = receipt
     population["p0_kill_rewards"] = ledger
     var settled := {"ok":true,"duplicate":false,"receipt":receipt,
-        "items":items,"actor_xp":xp}
+        "items":items,"equipment_ids":receipt["equipment_ids"],"actor_xp":xp}
     if earned_stones > 0:
         settled["stones"] = earned_stones
     return settled

@@ -625,6 +625,43 @@ func _run() -> void:
             push_error("R24 six-grade migration replay")
             quit(1)
             return
-    print("R24 six-grade construction and migration PASS")
+    var loot_state := P37Factory.create_state(2034)
+    loot_state.sect.equipment_enabled = true
+    var loot_economy := EconomySystem.new()
+    loot_economy.enable_v1(loot_state)
+    loot_economy.configure_v1(loot_state,"r24_funded_jobs",true)
+    for r in range(1,31):
+        var mob := {"id":"qa-boss-%d"%r,"realm_index":r,"tier":"boss","r24_boss_rank":"yeu_vuong"}
+        var planned := R24EarnedGear.plan_equipment_loot(loot_state,"qa-region-%d"%r,[mob],"qa-verified-%d"%r)
+        var replay := R24EarnedGear.plan_equipment_loot(loot_state,"qa-region-%d"%r,[mob],"qa-verified-%d"%r)
+        if not bool(planned.get("ok",false)) or planned != replay or Dictionary(planned.get("gear",{})).size() != 1:
+            push_error("R24 deterministic loot pool realm "+str(r))
+            quit(1)
+            return
+        var acquired := R24EarnedGear.deliver_equipment_loot(loot_state,planned)
+        var gear_item: Dictionary = loot_state.sect.equipment_items.get(acquired[0],{})
+        if not R24EarnedGear.valid_item(gear_item) or int(R24EarnedGear.definition(str(gear_item["recipe_id"]))["realm"]) != r or int(gear_item["r24_grade"]) < 4 or str(gear_item["r24_source_kind"]) != "loot" or gear_item.has("r24_paid_base_bom"):
+            push_error("R24 loot instance ownership/provenance")
+            quit(1)
+            return
+        if not R24EarnedGear.deliver_equipment_loot(loot_state,planned).is_empty():
+            push_error("R24 duplicate loot delivery")
+            quit(1)
+            return
+    var capped := loot_state.sect.r24_equipment_loot_budget
+    capped["hour"] = floori(float(loot_state.tick)/60.0)
+    capped["total"] = 24
+    capped["regions"] = {"qa-region":6}
+    var normal_plan := R24EarnedGear.plan_equipment_loot(loot_state,"qa-region",[{"id":"qa-normal","realm_index":1,"tier":"normal"}],"qa-capped")
+    if not Dictionary(normal_plan.get("gear",{})).is_empty():
+        push_error("R24 shared ordinary loot cap")
+        quit(1)
+        return
+    var loot_loaded := SimulationState.from_dict(JSON.parse_string(JSON.stringify(loot_state.to_dict())))
+    if loot_loaded == null or loot_loaded.sect.equipment_items.size() != 30 or loot_loaded.sect.r24_equipment_loot_budget != loot_state.sect.r24_equipment_loot_budget:
+        push_error("R24 loot save roundtrip")
+        quit(1)
+        return
+    print("R24 six-grade construction, migration and loot plan PASS")
     print("R24 catalogue, flat scaling, closed admission PASS")
     quit(0)
