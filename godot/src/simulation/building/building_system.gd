@@ -1145,6 +1145,8 @@ func process_tick(state: SimulationState) -> void:
     # only once per authoritative simulation tick, including offline replay.
     if state.sect.economy_a_enabled:
         Eco01OriginVein.new().process_tick(state)
+    # Also return outstanding cargo if the economy is disabled while in flight.
+    EconomySystem.new().process_funded_dispatch(state)
     var ids: Array = state.buildings.keys()
     ids.sort()
     for raw_id in ids:
@@ -1917,7 +1919,7 @@ func active_resource_timer_for_worker(state: SimulationState, disciple_id: Strin
 func _start_resource_timer(state: SimulationState, producer: BuildingState, actor: DiscipleState, speed: float, profession_id: StringName, xp_gain: float, mentor_id: StringName = &"") -> Dictionary:
     if not state.sect.p3_7_resources_enabled or not can_disciple_work(state,producer,actor):
         return {"ok":false,"reason":"missing_canonical_job_slot"}
-    if disciple_has_active_timed_recipe(state,actor.id) or disciple_has_active_spirit_plot(state,actor.id) or actor.work_group_id == &"body_training_crew":
+    if disciple_has_active_timed_recipe(state,actor.id) or disciple_has_active_spirit_plot(state,actor.id) or not active_resource_timer_for_worker(state,actor.id).is_empty() or actor.work_group_id == &"body_training_crew":
         return {"ok":false,"reason":"another_active_job"}
     if actor.region_id != &"sect" or not actor.active_pve_encounter_id.is_empty():
         return {"ok":false,"reason":"worker_not_available"}

@@ -1869,6 +1869,8 @@ static func worker_busy(state: SimulationState, worker_id: StringName) -> bool:
     if state == null or not state.p3_7_buildings_enabled:
         return false
     var disciple: DiscipleState = state.disciples.get(worker_id)
+    if EconomySystem.r7_dispatch_worker(disciple):
+        return true
     for learner_id in state.sect.v63_learning_active_jobs:
         var learner: DiscipleState = state.disciples.get(StringName(learner_id))
         if learner != null and str(learner.v63_study_job.get("formation_mentor_id","")) == str(worker_id):

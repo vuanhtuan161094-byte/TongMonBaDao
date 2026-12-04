@@ -324,6 +324,9 @@ func r24_reserved_wages(state: SimulationState, exclude_job_id: String = "") -> 
                         or state.sect.economy_a_receipts.has("wage:"+id):
                     continue
                 total += int((cents+99)/100)
+    var dispatch := r7_active_dispatch(state)
+    if not dispatch.is_empty() and str(dispatch.get("job_id","")) != exclude_job_id and not state.sect.economy_a_receipts.has("wage:"+str(dispatch.get("job_id",""))):
+        total += int((maxi(0,int(dispatch.get("wage_cents",0)))+99)/100)
     return total
 
 func r24_available_cash(state: SimulationState, exclude_job_id: String = "",
@@ -764,6 +767,9 @@ func r24_market_escrow_remaining(state: SimulationState) -> int:
             balance += maxi(0,int(receipt.get("cost",0)))
         elif str(receipt.get("kind","")) == "market" and bool(receipt.get("r24_funded_buyer",false)):
             balance -= maxi(0,int(receipt.get("earned",0)))
+    var dispatch := r7_active_dispatch(state)
+    if int(dispatch.get("day",-1)) == day:
+        balance -= maxi(0,int(dispatch.get("earned",0)))
     return maxi(0,balance)
 
 func market_sell_price(resource_id: StringName) -> int:
@@ -917,7 +923,9 @@ func market_remaining(state: SimulationState) -> int:
         return 0
     var current_day := int(state.tick / V2_DAY_TICKS)
     var spent := state.sect.economy_a_market_units_sold if state.sect.economy_a_market_day == current_day else 0
-    return maxi(effective_market_daily_units(state)-spent,0)
+    var dispatch := r7_active_dispatch(state)
+    var pending := int(dispatch.get("quantity",0)) if int(dispatch.get("day",-1)) == current_day else 0
+    return maxi(effective_market_daily_units(state)-spent-pending,0)
 
 # ECO-02: read-only, canonical sell quote. One truth for the Hall UI
 # and the transaction: warehouse reserve/lock, NPC quota and exact sale price.
@@ -996,6 +1004,158 @@ func sell_to_npc_v1(state: SimulationState, resource_id: StringName, quantity: i
     state.sect.economy_a_receipts[receipt_id] = receipt
     state.sect.economy_a_event_count += 1
     return {"ok":true,"already_settled":false,"receipt":receipt.duplicate(true)}
+
+
+# R7 funded local dispatch: a single existing Hall worksite slot carries real
+# Warehouse stock to the existing NPC buyer. No new merchant capital, rare
+# tradability, market price, region unlock, Save schema or PvE reward.
+const R7_DISPATCH_KEY := "r7_funded_dispatch"
+const R7_DISPATCH_PREFIX := "r7-dispatch:"
+const R7_DISPATCH_TICKS := 1
+
+static func r7_dispatch_worker(actor: DiscipleState) -> bool:
+    return actor != null and str(actor.active_job_id).begins_with(R7_DISPATCH_PREFIX)
+
+func _r7_dispatch_hall(state: SimulationState) -> BuildingState:
+    if state == null or not state.p3_7_buildings_enabled:
+        return null
+    return BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_MAIN_HALL)
+
+func r7_active_dispatch(state: SimulationState) -> Dictionary:
+    var hall := _r7_dispatch_hall(state)
+    if hall == null:
+        return {}
+    var raw = hall.production_state.get(R7_DISPATCH_KEY,{})
+    return raw.duplicate(true) if raw is Dictionary else {}
+
+func _r7_write_dispatch(hall: BuildingState, job: Dictionary) -> void:
+    var data := hall.production_state.duplicate(true)
+    if job.is_empty():
+        data.erase(R7_DISPATCH_KEY)
+    else:
+        data[R7_DISPATCH_KEY] = job.duplicate(true)
+    hall.production_state = data
+
+func start_funded_dispatch(state: SimulationState, worker_id: StringName, resource_id: StringName, quantity: int, request_id: String) -> Dictionary:
+    if not r24_funded_jobs_enabled(state) or request_id.is_empty() or request_id.length() > 100 or not R24_SALE_PRICES.has(str(resource_id)):
+        return {"ok":false,"reason":"funded_dispatch_not_authorized"}
+    var id := R7_DISPATCH_PREFIX+request_id
+    var receipt_id := "market:"+id
+    var cancelled_id := "cancel:"+id
+    for key in [receipt_id,cancelled_id]:
+        if state.sect.economy_a_receipts.has(key):
+            var prior: Dictionary = state.sect.economy_a_receipts[key]
+            if str(prior.get("worker_id","")) != str(worker_id) or str(prior.get("resource_id","")) != str(resource_id) or int(prior.get("quantity",0)) != quantity:
+                return {"ok":false,"reason":"dispatch_request_conflict"}
+            return {"ok":true,"already_settled":true,"receipt":prior.duplicate(true)}
+    var hall := _r7_dispatch_hall(state)
+    if hall == null or hall.status != BuildingSystem.STATUS_ACTIVE:
+        return {"ok":false,"reason":"dispatch_hall_unavailable"}
+    var active := r7_active_dispatch(state)
+    if not active.is_empty():
+        if str(active.get("job_id","")) == id and str(active.get("worker_id","")) == str(worker_id) and str(active.get("resource_id","")) == str(resource_id) and int(active.get("quantity",0)) == quantity:
+            return {"ok":true,"already_started":true,"job":active}
+        return {"ok":false,"reason":"dispatch_slot_busy"}
+    var worker: DiscipleState = state.disciples.get(worker_id)
+    if worker == null or not state.sect.workforce_enabled or worker.region_id != &"sect" or worker.hp <= 0.0 or worker.injury_level != 0 or worker.active_job_id != &"" or not worker.active_pve_encounter_id.is_empty() or not worker.direct_command.is_empty() or not worker.v63_study_job.is_empty() or not worker.work_cycle_state.is_empty() or not [&"IDLE",&"EVALUATE",&"HOLD"].has(worker.current_action):
+        return {"ok":false,"reason":"dispatch_worker_unavailable"}
+    if OrganizationSystem.new().combat_role_for_disciple(state,worker_id) != OrganizationSystem.ROLE_LOGISTICS or R24EarnedGear.worker_busy(state,worker_id) or PveInjuryTreatmentV1.treatment_in_progress(state,worker) or DiscipleBodyTrainingFacilityV2.has_reserved_slot(state,worker):
+        return {"ok":false,"reason":"dispatch_requires_available_logistics_worker"}
+    var buildings := BuildingSystem.new()
+    if buildings.disciple_has_active_timed_recipe(state,worker_id) or buildings.disciple_has_active_spirit_plot(state,worker_id) or not buildings.active_resource_timer_for_worker(state,worker_id).is_empty():
+        return {"ok":false,"reason":"dispatch_worker_reserved"}
+    var day := int(state.tick/V2_DAY_TICKS)
+    if int((state.tick+R7_DISPATCH_TICKS)/V2_DAY_TICKS) != day:
+        return {"ok":false,"reason":"dispatch_market_day_ending"}
+    var quote := sell_quote_v1(state,resource_id,quantity)
+    if not bool(quote.get("ok",false)):
+        return quote
+    var wage := r24_service_wage_cents(state,worker,WorkforceSystem.PROF_LOGISTICS,300)
+    if wage < 0 or not r24_can_admit(state,wage):
+        return {"ok":false,"reason":"dispatch_wage_unfunded"}
+    if not WarehouseSystem.new().consume(state,resource_id,quantity):
+        return {"ok":false,"reason":"dispatch_stock_unavailable"}
+    # Cargo leaves free Warehouse stock exactly once; the Hall job is its
+    # sole in-flight owner. Buyer escrow and sale quota are encumbered below.
+    var job := {"job_id":id,"worker_id":str(worker_id),"resource_id":str(resource_id),
+        "quantity":quantity,"unit_price":int(quote["unit_price"]),"earned":int(quote["earned"]),
+        "wage_cents":wage,"day":day,"started_tick":state.tick,"finish_tick":state.tick+R7_DISPATCH_TICKS}
+    _r7_write_dispatch(hall,job)
+    worker.active_job_id = StringName(id)
+    worker.current_action = &"HOLD"
+    state.building_event_count += 1
+    return {"ok":true,"job":job.duplicate(true)}
+
+func _r7_release_dispatch(state: SimulationState, hall: BuildingState, job: Dictionary) -> void:
+    var worker: DiscipleState = state.disciples.get(StringName(job.get("worker_id","")))
+    if worker != null and str(worker.active_job_id) == str(job["job_id"]):
+        worker.active_job_id = &""
+        worker.current_action = &"EVALUATE"
+    _r7_write_dispatch(hall,{})
+    state.building_event_count += 1
+
+func cancel_funded_dispatch(state: SimulationState, job_id: String) -> Dictionary:
+    var hall := _r7_dispatch_hall(state)
+    if hall == null or not job_id.begins_with(R7_DISPATCH_PREFIX):
+        return {"ok":false,"reason":"dispatch_missing"}
+    var receipt_id := "cancel:"+job_id
+    if state.sect.economy_a_receipts.has(receipt_id):
+        return {"ok":true,"already_settled":true,"receipt":state.sect.economy_a_receipts[receipt_id].duplicate(true)}
+    var job := r7_active_dispatch(state)
+    if job.is_empty() or str(job.get("job_id","")) != job_id:
+        return {"ok":false,"reason":"dispatch_missing"}
+    if not WarehouseSystem.new().add(state,StringName(job["resource_id"]),int(job["quantity"])):
+        return {"ok":false,"reason":"dispatch_return_capacity"}
+    var receipt := {"kind":"dispatch_cancelled","worker_id":str(job["worker_id"]),"resource_id":str(job["resource_id"]),
+        "quantity":int(job["quantity"]),"tick":state.tick}
+    state.sect.economy_a_receipts[receipt_id] = receipt
+    state.sect.economy_a_event_count += 1
+    _r7_release_dispatch(state,hall,job)
+    return {"ok":true,"receipt":receipt.duplicate(true)}
+
+func process_funded_dispatch(state: SimulationState) -> void:
+    var hall := _r7_dispatch_hall(state)
+    if hall == null:
+        return
+    var job := r7_active_dispatch(state)
+    if job.is_empty():
+        return
+    var id := str(job["job_id"])
+    if state.sect.economy_a_receipts.has("market:"+id) or state.sect.economy_a_receipts.has("cancel:"+id):
+        _r7_release_dispatch(state,hall,job)
+        return
+    var worker: DiscipleState = state.disciples.get(StringName(job["worker_id"]))
+    var day := int(state.tick/V2_DAY_TICKS)
+    if not state.sect.economy_a_enabled or day != int(job["day"]) or worker == null or not r7_dispatch_worker(worker) or str(worker.active_job_id) != id or worker.hp <= 0.0 or worker.injury_level != 0 or worker.region_id != &"sect" or not worker.active_pve_encounter_id.is_empty():
+        cancel_funded_dispatch(state,id)
+        return
+    if state.tick < int(job["finish_tick"]):
+        return
+    var resource := str(job["resource_id"])
+    var quantity := int(job["quantity"])
+    var earned := int(job["earned"])
+    var stock := int(state.sect.economy_a_market_stock.get(resource,0))
+    if quantity <= 0 or earned <= 0 or not R24_SALE_PRICES.has(resource) or earned != int(job["unit_price"])*quantity or int(job["unit_price"]) != market_sell_price(StringName(resource)) or quantity > WarehouseSystem.MAX_SAFE_STACK-stock or state.sect.spirit_stones > V2_MAX_STONES-earned:
+        cancel_funded_dispatch(state,id)
+        return
+    # Original buyer reservation remains held until this synchronous commit.
+    # Other purchases/sales cannot consume the held NPC budget or quota.
+    sync_market_day(state)
+    state.sect.economy_a_market_stock[resource] = stock+quantity
+    state.sect.economy_a_market_units_sold += quantity
+    state.sect.spirit_stones += earned
+    state.sect.economy_a_receipts["market:"+id] = {"kind":"market","request_id":id,"worker_id":str(worker.id),
+        "resource_id":resource,"quantity":quantity,"unit_price":int(job["unit_price"]),"earned":earned,
+        "day":day,"tick":state.tick,"r24_funded_buyer":true,"dispatch":true}
+    state.sect.economy_a_event_count += 1
+    settle_work_wage(state,worker,id,int(job["wage_cents"]),
+        {"profession":"logistics","inputs":{resource:quantity},"outputs":{"npc_delivered":quantity},"elapsed_ticks":R7_DISPATCH_TICKS})
+    var workforce := WorkforceSystem.new()
+    var xp := workforce.expected_profession_xp_gain(state,worker,WorkforceSystem.PROF_LOGISTICS,WorkforceSystem.r24_workload_base_xp(12.0))
+    worker.profession_xp["logistics"] = workforce.profession_xp(worker,WorkforceSystem.PROF_LOGISTICS)+xp
+    worker.metrics["logistics_completions"] = int(worker.metrics.get("logistics_completions",0))+1
+    state.sect.workforce_event_count += 1
+    _r7_release_dispatch(state,hall,job)
 
 # Actual HP restoration service; never alters Injury, EXP, equipment or any
 # Sect-owned resource. Personal Stone debit is matched by Sect Stone credit.

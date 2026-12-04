@@ -42,6 +42,10 @@ func _run() -> void:
         push_error("R6 delivered output and fee accounting mismatch")
         quit(1)
         return
+    if not _funded_dispatch():
+        push_error("R7 funded dispatch escrow/cargo/replay mismatch")
+        quit(1)
+        return
     print("R24 ECONOMY WORKLOAD QUOTE PASS")
     quit(0)
 
@@ -197,3 +201,55 @@ func _delivery_accounting() -> bool:
     var report := economy.daily_market_cashflow(state)
     var mining: Dictionary = report.get("recorded_deliveries",{}).get("mining",{})
     return int(mining.get("batches",0)) == 1 and int(mining.get("outputs",{}).get("thanh_thiet",0)) == 2 and int(mining.get("due_wage_lt",0)) == 2 and int(report.get("production_fees",0)) == 7 and int(report.get("net_recorded",0)) == -9
+
+func _funded_dispatch() -> bool:
+    # Real NPC purchase funds buyer escrow; the only QA grant is starting
+    # stock/cash. No reward from admission, cancellation or duplicate replay.
+    var state := P37Factory.create_state(3031219)
+    var economy := EconomySystem.new()
+    var buildings := BuildingSystem.new()
+    if not bool(economy.enable_v1(state).get("ok",false)) or buildings.ensure_main_hall(state) == null:
+        return false
+    state.sect.economy_a_policy["r24_funded_jobs"] = true
+    state.sect.economy_a_policy["sect_pay_reserve"] = 0
+    state.sect.economy_a_policy["market_daily_units"] = 20
+    state.sect.spirit_stones = 1000
+    state.p1_organization_enabled = true
+    var worker: DiscipleState = state.disciples.values()[0]
+    worker.current_action = &"EVALUATE"
+    worker.region_id = &"sect"
+    if not OrganizationSystem.new().assign_combat_role(state,worker.id,OrganizationSystem.ROLE_LOGISTICS):
+        return false
+    var resource := &"tmb.monster.material.r03.bone"
+    var warehouse := WarehouseSystem.new()
+    if not warehouse.add(state,resource,3):
+        return false
+    if bool(economy.start_funded_dispatch(state,worker.id,resource,1,"empty").get("ok",false)):
+        return false
+    if not bool(economy.buy_from_npc_v1(state,&"tam_mach_ban",1,"qa-fund").get("ok",false)):
+        return false
+    var before_cash := state.sect.spirit_stones
+    var before_escrow := economy.r24_market_escrow_remaining(state)
+    var before_quota := economy.market_remaining(state)
+    var before_stock := warehouse.quantity(state,resource)
+    var job := economy.start_funded_dispatch(state,worker.id,resource,1,"qa-cancel")
+    if not bool(job.get("ok",false)) or state.sect.spirit_stones != before_cash or warehouse.quantity(state,resource) != before_stock-1 or economy.r24_market_escrow_remaining(state) != before_escrow-17 or economy.market_remaining(state) != before_quota-1:
+        return false
+    if not bool(economy.cancel_funded_dispatch(state,"r7-dispatch:qa-cancel").get("ok",false)) or warehouse.quantity(state,resource) != before_stock or economy.r24_market_escrow_remaining(state) != before_escrow:
+        return false
+    var start := economy.start_funded_dispatch(state,worker.id,resource,1,"qa-deliver")
+    if not bool(start.get("ok",false)) or not R24EarnedGear.worker_busy(state,worker.id):
+        return false
+    economy.process_funded_dispatch(state)
+    if state.sect.spirit_stones != before_cash:
+        return false
+    state.tick += 1
+    var wallet := worker.spirit_stones
+    economy.process_funded_dispatch(state)
+    var paid := worker.spirit_stones-wallet
+    if state.sect.spirit_stones != before_cash+17-paid or warehouse.quantity(state,resource) != before_stock-1 or not economy.r7_active_dispatch(state).is_empty() or economy.r24_market_escrow_remaining(state) != before_escrow-17:
+        return false
+    var after := state.sect.spirit_stones
+    economy.process_funded_dispatch(state)
+    var replay := economy.start_funded_dispatch(state,worker.id,resource,1,"qa-deliver")
+    return bool(replay.get("already_settled",false)) and state.sect.spirit_stones == after and warehouse.quantity(state,resource) == before_stock-1
