@@ -2271,11 +2271,24 @@ static func install_boss_spawn(spawn_data: Dictionary, boss_id: String, scale_to
     var level := int(spawn_data.get("level",0))
     if not HuntingMapV2.valid_choice(region_id,level):
         return _failure("boss_spawn_map_identity_invalid")
-    var region: Dictionary = HuntingMapV2.REGION_CONTENT[region_id]
     var row: Dictionary = monsters[0]
-    var coords := Vector2i(int(region.realm),int(region.floor))
+    var coords := Vector2i.ZERO
+    if HuntingMapV2.R24_REGIONS.has(region_id):
+        # R24 regions have authored actor floors, not a legacy map floor.
+        # Do not read a missing REGION_CONTENT key or downscale the region.
+        var region: Dictionary = HuntingMapV2.R24_REGIONS[region_id]
+        if int(row.get("realm_index",0)) != int(region["realm"]):
+            return _failure("boss_spawn_region_realm_mismatch")
+        coords = Vector2i(int(region["realm"]),int(row.get("floor_index",0)))
+        if coords.y < 1 or coords.y > 10:
+            return _failure("boss_spawn_region_floor_invalid")
+    else:
+        var region: Dictionary = HuntingMapV2.REGION_CONTENT[region_id]
+        coords = Vector2i(int(region.realm),int(region.floor))
     if scale_to_tier and str(boss.get("tier_band","")) != "human":
-        coords = boss_challenge_coordinates(boss)
+        var required := boss_challenge_coordinates(boss)
+        if not HuntingMapV2.R24_REGIONS.has(region_id) or required.x*10+required.y > coords.x*10+coords.y:
+            coords = required
     var origin := MonsterCatalogueV2.create_actor(str(boss.origin_species_id),coords.x,coords.y,str(spawn_data.encounter_id)+"/v63_boss")
     if not bool(origin.get("ok",false)):
         return origin

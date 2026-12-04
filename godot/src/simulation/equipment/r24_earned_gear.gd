@@ -1115,6 +1115,8 @@ static func plan_equipment_loot(state: SimulationState, region: String, mobs: Ar
         var realm_id := int(mob.get("realm_index",0))
         var mob_id := str(mob.get("id",""))
         var tier := loot_tier(mob)
+        if bool(mob.get("v63_summon_no_reward",false)) or not str(mob.get("v63_summon_parent","")).is_empty():
+            continue
         if realm_id < 1 or realm_id > 30 or mob_id.is_empty() or tier < 0:
             continue
         if tier < 2 and (int(budget.get("total",0)) >= 24 or int(regions.get(region,0)) >= 6):
@@ -1158,7 +1160,8 @@ static func deliver_equipment_loot(state: SimulationState, plan: Dictionary) -> 
     if plan.has("budget_before") and not persisted_values_match(plan["budget_before"],state.sect.r24_equipment_loot_budget):
         return ids
     for id in gear:
-        if state.sect.equipment_items.has(id):
+        var item = gear[id]
+        if state.sect.equipment_items.has(id) or not item is Dictionary or not valid_item(item) or str(item.get("id","")) != str(id) or str(item.get("r24_source_kind","")) != "loot" or str(id) != "r24_loot:"+str(item.get("r24_source_receipt","")) or str(item.get("location","")) != "storage" or not str(item.get("owner_id","")).is_empty():
             return ids
     for id in gear:
         if not state.sect.equipment_items.has(id):

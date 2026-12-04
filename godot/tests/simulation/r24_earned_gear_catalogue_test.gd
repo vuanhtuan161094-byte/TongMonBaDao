@@ -198,12 +198,18 @@ func _run() -> void:
         push_error("R24 artifact catalogue count mismatch")
         quit(1)
         return
-    var artifact_item := {"variant":"design.phapbao.02.r02","craft_job":"test-only","level":5,"slot":0}
+    var artifact_item := {"id":"qa-artifact","variant":"design.phapbao.02.r02","craft_job":"test-only","level":5,"owner_id":"qa-owner","slot":0}
     if not is_equal_approx(R24EarnedGear.artifact_magnitude(artifact_item),1.16):
         push_error("R24 artifact refinement magnitude mismatch")
         quit(1)
         return
 
+    var invalid_artifact := artifact_item.duplicate(true)
+    invalid_artifact["owner_id"] = ""
+    if R24EarnedGear.artifact_valid(invalid_artifact) or not is_zero_approx(R24EarnedGear.artifact_magnitude(invalid_artifact)):
+        push_error("R24 artifact ownership/slot mismatch")
+        quit(1)
+        return
     if R24EarnedGear.talisman_catalogue().size() != 301:
         push_error("R24 live talisman catalogue must contain only implemented families")
         quit(1)

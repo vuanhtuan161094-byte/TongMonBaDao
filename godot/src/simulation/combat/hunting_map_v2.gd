@@ -310,9 +310,9 @@ static func claim_reward(state: SimulationState, spawn_data: Dictionary, battle:
         var expected: Array = canonical["monsters"]
         for mob in expected:
             var actual: Dictionary = battle.actors.get(str(mob["id"]),{})
-            if str(actual.get("side","")) != "monster" or str(actual.get("species_id","")) != str(mob["species_id"]) or float(actual.get("hp",1.0)) > 0.0:
+            if str(actual.get("side","")) != "monster" or str(actual.get("species_id","")) != str(mob["species_id"]) or not is_finite(float(actual.get("hp",1.0))) or float(actual.get("hp",1.0)) != 0.0 or bool(actual.get("v63_summon_no_reward",false)):
                 return {"ok":false,"reason":"r24_victory_roster_mismatch"}
-            if (int(canonical.get("r24_local_leader_version",0)) == 1 or not named_boss.is_empty()) and (str(actual.get("tier","")) != str(mob["tier"]) or not is_equal_approx(float(actual.get("max_hp",0.0)),float(mob["stats"]["max_hp"])) or str(actual.get("r24_local_leader_id","")) != str(mob.get("r24_local_leader_id","")) or str(actual.get("v63_boss_id","")) != str(mob.get("v63_boss_id",""))):
+            if str(actual.get("tier","")) != str(mob["tier"]) or not is_equal_approx(float(actual.get("max_hp",0.0)),float(mob["stats"]["max_hp"])) or str(actual.get("r24_local_leader_id","")) != str(mob.get("r24_local_leader_id","")) or str(actual.get("v63_boss_id","")) != str(mob.get("v63_boss_id","")):
                 return {"ok":false,"reason":"r24_leader_roster_mismatch"}
         spawn_data = canonical
     var gear_plan: Dictionary = {"ok":true,"gear":{}}
@@ -328,7 +328,7 @@ static func claim_reward(state: SimulationState, spawn_data: Dictionary, battle:
             verified = false
         for mob in mobs:
             var actual: Dictionary = battle.actors.get(str(mob["id"]),{})
-            if str(actual.get("side","")) != "monster" or str(actual.get("species_id","")) != str(mob["species_id"]) or str(actual.get("tier","")) != str(mob["tier"]) or float(actual.get("hp",1.0)) > 0.0 or not is_equal_approx(float(actual.get("max_hp",0.0)),float(mob["stats"]["max_hp"])):
+            if str(actual.get("side","")) != "monster" or str(actual.get("species_id","")) != str(mob["species_id"]) or str(actual.get("tier","")) != str(mob["tier"]) or not is_finite(float(actual.get("hp",1.0))) or float(actual.get("hp",1.0)) != 0.0 or bool(actual.get("v63_summon_no_reward",false)) or str(actual.get("r24_local_leader_id","")) != str(mob.get("r24_local_leader_id","")) or str(actual.get("v63_boss_id","")) != str(mob.get("v63_boss_id","")) or not is_equal_approx(float(actual.get("max_hp",0.0)),float(mob["stats"]["max_hp"])):
                 verified = false
                 break
         if verified:
