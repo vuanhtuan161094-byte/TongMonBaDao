@@ -1141,6 +1141,8 @@ func start_funded_dispatch(state: SimulationState, worker_id: StringName, resour
             if str(prior.get("worker_id","")) != str(worker_id) or str(prior.get("resource_id","")) != str(resource_id) or int(prior.get("quantity",0)) != quantity:
                 return {"ok":false,"reason":"dispatch_request_conflict"}
             return {"ok":true,"already_settled":true,"receipt":prior.duplicate(true)}
+    if state.sect.economy_a_receipts.has("wage:"+id):
+        return {"ok":false,"reason":"dispatch_incomplete_settlement"}
     var hall := _r7_dispatch_hall(state)
     if hall == null or hall.status != BuildingSystem.STATUS_ACTIVE:
         return {"ok":false,"reason":"dispatch_hall_unavailable"}
@@ -1191,6 +1193,11 @@ func cancel_funded_dispatch(state: SimulationState, job_id: String) -> Dictionar
     var hall := _r7_dispatch_hall(state)
     if hall == null or not job_id.begins_with(R7_DISPATCH_PREFIX):
         return {"ok":false,"reason":"dispatch_missing"}
+    # A stale in-flight snapshot must never refund already sold cargo.
+    if state.sect.economy_a_receipts.has("market:"+job_id):
+        return {"ok":false,"reason":"dispatch_already_delivered"}
+    if state.sect.economy_a_receipts.has("wage:"+job_id):
+        return {"ok":false,"reason":"dispatch_incomplete_settlement"}
     var receipt_id := "cancel:"+job_id
     if state.sect.economy_a_receipts.has(receipt_id):
         return {"ok":true,"already_settled":true,"receipt":state.sect.economy_a_receipts[receipt_id].duplicate(true)}
@@ -1216,6 +1223,10 @@ func process_funded_dispatch(state: SimulationState) -> void:
     var id := str(job["job_id"])
     if state.sect.economy_a_receipts.has("market:"+id) or state.sect.economy_a_receipts.has("cancel:"+id):
         _r7_release_dispatch(state,hall,job)
+        return
+    # A wage without its terminal delivery is inconsistent, not permission
+    # to sell or return the same cargo again. Preserve evidence for recovery.
+    if state.sect.economy_a_receipts.has("wage:"+id):
         return
     var worker: DiscipleState = state.disciples.get(StringName(job["worker_id"]))
     var day := int(state.tick/V2_DAY_TICKS)
@@ -1323,6 +1334,8 @@ func start_regional_expedition(state: SimulationState, region: String, gather_id
         if str(prior.get("region","")) != region or str(prior.get("gather_id","")) != str(gather_id) or str(prior.get("haul_id","")) != str(haul_id):
             return {"ok":false,"reason":"expedition_request_conflict"}
         return {"ok":true,"already_settled":true,"receipt":prior.duplicate(true)}
+    if state.sect.economy_a_receipts.has("wage:"+id+":gather") or state.sect.economy_a_receipts.has("wage:"+id+":haul"):
+        return {"ok":false,"reason":"expedition_incomplete_settlement"}
     var hall := _r7_dispatch_hall(state)
     if hall == null or hall.status != BuildingSystem.STATUS_ACTIVE:
         return {"ok":false,"reason":"expedition_hall_unavailable"}
@@ -1366,6 +1379,12 @@ func start_regional_expedition(state: SimulationState, region: String, gather_id
     return {"ok":true,"job":job.duplicate(true)}
 
 func recall_regional_expedition(state: SimulationState, job_id: String) -> Dictionary:
+    if state == null or not job_id.begins_with(R10_PREFIX):
+        return {"ok":false,"reason":"expedition_missing"}
+    if state.sect.economy_a_receipts.has("regional:"+job_id):
+        return {"ok":true,"already_settled":true,"receipt":state.sect.economy_a_receipts["regional:"+job_id].duplicate(true)}
+    if state.sect.economy_a_receipts.has("wage:"+job_id+":gather") or state.sect.economy_a_receipts.has("wage:"+job_id+":haul"):
+        return {"ok":false,"reason":"expedition_incomplete_settlement"}
     var hall := _r7_dispatch_hall(state)
     var job := r10_active_expedition(state)
     if hall == null or job.is_empty() or str(job["job_id"]) != job_id:
@@ -1398,6 +1417,11 @@ func process_regional_expedition(state: SimulationState) -> void:
                 worker.current_action = &"EVALUATE"
         _r10_write(hall,{})
         state.building_event_count += 1
+        return
+    # The existing synchronous settlement writes both wages and the terminal
+    # receipt together. A partial historical snapshot cannot establish
+    # whether Warehouse delivery already happened; never replay its cargo.
+    if state.sect.economy_a_receipts.has("wage:"+id+":gather") or state.sect.economy_a_receipts.has("wage:"+id+":haul"):
         return
     for worker in [gather,haul]:
         if worker == null or str(worker.active_job_id) != id or worker.hp <= 0.0 or worker.injury_level != 0 or worker.region_id != &"sect" or not worker.active_pve_encounter_id.is_empty():

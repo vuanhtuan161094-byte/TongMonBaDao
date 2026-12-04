@@ -274,7 +274,26 @@ func _funded_dispatch() -> bool:
     var after := state.sect.spirit_stones
     economy.process_funded_dispatch(state)
     var replay := economy.start_funded_dispatch(state,worker.id,resource,1,"qa-deliver")
-    return bool(replay.get("already_settled",false)) and state.sect.spirit_stones == after and warehouse.quantity(state,resource) == before_stock-1
+    if not bool(replay.get("already_settled",false)) or state.sect.spirit_stones != after or warehouse.quantity(state,resource) != before_stock-1:
+        return false
+    # Restore a stale copy of an actually delivered order. Cancellation must
+    # not return already sold stock; scheduler replay must not pay again.
+    var hall := buildings.primary_building(state,BuildingSystem.TYPE_MAIN_HALL)
+    economy._r7_write_dispatch(hall,start["job"])
+    var rejected := economy.cancel_funded_dispatch(state,"r7-dispatch:qa-deliver")
+    if bool(rejected.get("ok",false)) or str(rejected.get("reason","")) != "dispatch_already_delivered" or warehouse.quantity(state,resource) != before_stock-1:
+        return false
+    var sale_key := "market:r7-dispatch:qa-deliver"
+    var saved_receipt: Dictionary = state.sect.economy_a_receipts[sale_key]
+    # Deliberately inconsistent test state: real wage receipt, missing
+    # terminal sale. Neither scheduler nor cancel may move stock/cash.
+    state.sect.economy_a_receipts.erase(sale_key)
+    economy.process_funded_dispatch(state)
+    if economy.r7_active_dispatch(state).is_empty() or bool(economy.cancel_funded_dispatch(state,"r7-dispatch:qa-deliver").get("ok",false)) or warehouse.quantity(state,resource) != before_stock-1 or state.sect.spirit_stones != after:
+        return false
+    state.sect.economy_a_receipts[sale_key] = saved_receipt
+    economy.process_funded_dispatch(state)
+    return economy.r7_active_dispatch(state).is_empty() and state.sect.spirit_stones == after and warehouse.quantity(state,resource) == before_stock-1
 
 func _finite_source_regrowth() -> bool:
     var state := P37Factory.create_state(3031220)
