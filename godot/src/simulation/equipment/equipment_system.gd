@@ -359,7 +359,7 @@ func equipped_item(state: SimulationState, disciple: DiscipleState, slot: String
     if item_id == "" or not state.sect.equipment_items.has(item_id):
         return {}
     var item: Dictionary = state.sect.equipment_items[item_id]
-    if StringName(item.get("location", "")) != LOCATION_EQUIPPED or str(item.get("owner_id", "")) != str(disciple.id):
+    if StringName(item.get("location", "")) != LOCATION_EQUIPPED or str(item.get("owner_id", "")) != str(disciple.id) or str(item.get("slot","")) != str(slot):
         return {}
     return item
 
@@ -549,7 +549,7 @@ func _move_unowned_item(state: SimulationState, item_id: StringName, location: S
     if not state.sect.equipment_enabled or not state.sect.equipment_items.has(str(item_id)) or location not in [LOCATION_SHOP, LOCATION_STORAGE]:
         return false
     var item: Dictionary = state.sect.equipment_items[str(item_id)]
-    if StringName(item.get("location", "")) == LOCATION_EQUIPPED or (bool(item.get("r24_earned",false)) and (location == LOCATION_SHOP or R24EarnedGear.item_reserved(state,item_id))):
+    if not str(item.get("owner_id","")).is_empty() or StringName(item.get("location", "")) == LOCATION_EQUIPPED or (bool(item.get("r24_earned",false)) and (location == LOCATION_SHOP or R24EarnedGear.item_reserved(state,item_id))):
         return false
     item["location"] = str(location)
     item["owner_id"] = ""

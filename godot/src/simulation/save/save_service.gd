@@ -276,6 +276,11 @@ func _load_exact(path: String) -> SimulationState:
         candidate_ids.sort()
         for raw_id in candidate_ids:
             workforce.ensure_p3_7_candidate_profile(state, state.recruitment_candidates[raw_id])
+    if state != null:
+        var forge_error := R24EarnedGear.validate_transaction_state(state)
+        if not forge_error.is_empty():
+            push_error("EQ07: incompatible transaction save: "+forge_error)
+            return null
     # DD-07: protect real Hall/Residence ownership before declaring the
     # primary save valid. Invalid saves must fall back to the .bak through
     # load_from_path(), not be quietly reset during live bootstrap.

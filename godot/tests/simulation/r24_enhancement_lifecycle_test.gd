@@ -65,10 +65,15 @@ func _run() -> void:
     var before_cash := state.sect.spirit_stones
     var prod := R24EarnedGear.start_order(state,worker_id,SOURCE,"enhance_crystal")
     if not _check(bool(prod.get("ok",false)) and warehouse.quantity(state,crystal) == before_crystals and state.sect.spirit_stones < before_cash,"timed crystal admission: "+str(prod)): return
+    var replay_job: Dictionary = site.production_state["jobs"][0].duplicate(true)
     _finish(state,site,prod)
     if not _check(warehouse.quantity(state,crystal) == before_crystals+4 and site.production_state["jobs"].is_empty(),"crystal production output"): return
+    site.production_state["jobs"] = [replay_job]
+    if not _check(not R24EarnedGear.validate_transaction_state(state).is_empty(),"settled job rejected at save boundary"): return
+    var replay_xp := WorkforceSystem.new().profession_xp(worker,WorkforceSystem.PROF_FORGING)
+    var replay_cash := state.sect.spirit_stones
     R24EarnedGear.process_site(state,site)
-    if not _check(warehouse.quantity(state,crystal) == before_crystals+4,"duplicate crystal output"): return
+    if not _check(warehouse.quantity(state,crystal) == before_crystals+4 and site.production_state["jobs"].is_empty() and state.sect.spirit_stones == replay_cash and WorkforceSystem.new().profession_xp(worker,WorkforceSystem.PROF_FORGING) == replay_xp,"duplicate crystal output, XP and wage"): return
     var before_ward := warehouse.quantity(state,ward)
     var ward_order := R24EarnedGear.start_order(state,worker_id,SOURCE,"enhance_ward")
     if not _check(bool(ward_order.get("ok",false)) and warehouse.quantity(state,crystal) == before_crystals+1,"paid ward admission: "+str(ward_order)): return
