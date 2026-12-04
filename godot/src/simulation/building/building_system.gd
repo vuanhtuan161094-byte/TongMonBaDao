@@ -539,6 +539,7 @@ func build_paid_production_annex(state: SimulationState, building_type: StringNa
     built.production_state["v57_paid_cost"] = cost.duplicate(true)
     state.buildings[str(built.id)] = built
     state.building_event_count += 1
+    EconomySystem.new().record_capital_payment(state,"annex:"+str(built.id),str(built.id),"production_annex",cost)
     return {"ok":true,"already_settled":false,"building_id":str(built.id),
         "ordinal":int(preview["ordinal"]),"cost":cost.duplicate(true)}
 
@@ -865,7 +866,7 @@ func work_available(state: SimulationState, profession_id: StringName, disciple:
         PROF_HERBALISM:
             if disciple != null:
                 var field := _building_for_disciple(state, TYPE_SPIRIT_FIELD, disciple)
-                return field != null and can_disciple_work(state, field, disciple) and not disciple_has_active_spirit_plot(state, disciple.id, field) and _field_has_startable_plot(state, field)
+                return field != null and can_disciple_work(state, field, disciple) and not disciple_has_active_spirit_plot(state, disciple.id, field) and _field_has_startable_plot(state, field, disciple)
             for field in _buildings_of_type(state, TYPE_SPIRIT_FIELD):
                 if _field_has_startable_plot(state, field):
                     return true
@@ -1119,6 +1120,7 @@ func start_upgrade(state: SimulationState, building_id: StringName, request_id: 
     building.upgrade_required_work = upgrade_required_work(building)
     building.upgrade_progress = 0.0
     state.building_event_count += 1
+    EconomySystem.new().record_capital_payment(state,"upgrade:%s:%d:%d"%[str(building.id),building.upgrade_target_level,state.tick],str(building.id),"building_upgrade",cost)
     if governed:
         var receipts: Dictionary = state.sect.hall_governance.get("upgrade_receipts", {}).duplicate(true)
         receipts[request_id] = {
@@ -1434,14 +1436,18 @@ func alchemy_batch_cost_reference(state: SimulationState, hall_id: StringName,
             material_value += amount*reference
     var wage := maxi(int(state.sect.economy_a_policy.get("wage_per_batch",2)),0) \
         if state.sect.economy_a_enabled else 0
+    var quality := int(MedicineCatalogueV2.parse_item(StringName(plan.get("output_resource_id",""))).get("quality",0))
+    var funded_wage := EconomySystem.new().r24_recipe_wage_reference_cents(state,str(recipe_id),quality,profession_level) if quality > 0 else -1
+    var labor_reference := float(funded_wage)/100.0 if funded_wage >= 0 else float(wage)
     var quantity := int(plan.get("output_quantity",0))
     if quantity <= 0:
         return {"ok":false,"reason":"invalid_output_quantity"}
     return {"ok":unpriced.is_empty(),"pricing_status":"REFERENCE_ONLY" if unpriced.is_empty() else "MISSING_REFERENCE_PRICES",
         "missing_reference_prices":unpriced,
         "materials_reference_lt":material_value,"wage_policy_lt":wage,
-        "total_reference_lt":material_value+wage,
-        "output_quantity":quantity,"per_pill_reference_lt":float(material_value+wage)/float(quantity),
+        "funded_wage_reference_cents":funded_wage,"labor_reference_lt":labor_reference,
+        "total_reference_lt":material_value+labor_reference,
+        "output_quantity":quantity,"per_pill_reference_lt":float(material_value+labor_reference)/float(quantity),
         "cycle_ticks":int(plan.get("cycle_ticks",0)),
         "source_provenance":proof,
         "excludes":["crop_planting_stones","opportunity_cost","tax","npc_buy_premium"]}
@@ -1757,7 +1763,7 @@ func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, 
 
     var data := _ensure_spirit_field_state(state, field)
     var plots: Array = data.get("plots", [])
-    var planned := _first_startable_spirit_plot(state,field,data)
+    var planned := _first_startable_spirit_plot(state,field,data,disciple)
     if planned.is_empty():
         return {"ok": false, "completed": false, "reason": "no_affordable_or_needed_crop"}
     var plot_index := int(planned.get("index",-1))
@@ -2546,27 +2552,33 @@ func _first_empty_plot_index(plots: Array) -> int:
             return index
     return -1
 
-func _field_has_startable_plot(state: SimulationState, field: BuildingState) -> bool:
+func _field_has_startable_plot(state: SimulationState, field: BuildingState, worker: DiscipleState = null) -> bool:
     var data := _ensure_spirit_field_state(state, field)
-    return not _first_startable_spirit_plot(state,field,data).is_empty()
+    return not _first_startable_spirit_plot(state,field,data,worker).is_empty()
 
-func _first_startable_spirit_plot(state: SimulationState,field: BuildingState,data: Dictionary) -> Dictionary:
+func _first_startable_spirit_plot(state: SimulationState,field: BuildingState,data: Dictionary,worker: DiscipleState = null) -> Dictionary:
     var plots: Array = data.get("plots",[])
     for index in range(plots.size()):
         var plot = plots[index]
         if not (plot is Dictionary) or StringName(plot.get("status","")) != PLOT_EMPTY:
             continue
-        var crop_id := _select_crop(state,field,data,str(plot.get("plot_id","")))
+        var crop_id := _select_crop(state,field,data,str(plot.get("plot_id","")),worker)
         if crop_id != &"":
             return {"index":index,"crop_id":str(crop_id)}
     return {}
 
-func _select_crop(state: SimulationState, field: BuildingState, data: Dictionary, plot_id: String = "") -> StringName:
+func _select_crop(state: SimulationState, field: BuildingState, data: Dictionary, plot_id: String = "", worker: DiscipleState = null) -> StringName:
     var eligible: Array[StringName] = []
+    var economy := EconomySystem.new()
+    var available_cash := economy.r24_available_cash(state)
     for crop_id in crop_registry.eligible_crop_ids(field.level):
-        if SpiritCropRegistry.R24_ADVANCED_CROPS.has(str(crop_id)) and (not EconomySystem.new().r24_funded_jobs_enabled(state) or sx_v55_bulk_enabled(state)):
+        if SpiritCropRegistry.R24_ADVANCED_CROPS.has(str(crop_id)) and (not economy.r24_funded_jobs_enabled(state) or sx_v55_bulk_enabled(state) or (worker != null and not DiscipleRealmProgressV2.owns_v2_progression(worker))):
             continue
-        if state.sect.spirit_stones >= crop_registry.cost(crop_id):
+        var wage_cents := -1
+        if worker != null and DiscipleRealmProgressV2.owns_v2_progression(worker):
+            wage_cents = economy.r24_quote_cents(state,worker,PROF_HERBALISM,str(crop_registry.output_resource_id(crop_id)))
+        var committed_cost := crop_registry.cost(crop_id)+int((maxi(0,wage_cents)+99)/100)
+        if available_cash >= committed_cost:
             eligible.append(crop_id)
     if eligible.is_empty():
         return &""

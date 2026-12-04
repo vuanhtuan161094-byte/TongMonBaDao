@@ -272,9 +272,21 @@ func r24_quote_cents(state: SimulationState, worker: DiscipleState,
     if cap < 0:
         return -1
     var level := WorkforceSystem.new().profession_level_for_state(state,worker,profession)
+    return r24_bounded_wage_cents(cap,level)
+
+# Prospective funded contracts only. The legacy wage-per-batch floor remains
+# authoritative for sentinel/old jobs, but cannot override an authored R24 cap.
+# Never mutate an admitted job's frozen entitlement or its fractional carry.
+static func r24_bounded_wage_cents(cap_cents: int, level: int) -> int:
+    if cap_cents < 0:
+        return -1
     var share := 100 if level >= 500 else (95 if level >= 250 else (90 if level >= 100 else (85 if level >= 25 else 80)))
-    var legacy := maxi(0,int(state.sect.economy_a_policy.get("wage_per_batch",2)))*100
-    return maxi(legacy,int(cap*share/100))
+    return int(cap_cents*share/100)
+
+func r24_recipe_wage_reference_cents(state: SimulationState, content_id: String, quality: int, level: int) -> int:
+    if not r24_funded_jobs_enabled(state) or bool(state.sect.economy_a_policy.get("sx_v55_bulk_production",false)):
+        return -1
+    return r24_bounded_wage_cents(int(R24_RECIPE_WAGE_CENTS.get("%s:q%d"%[content_id,quality],-1)),level)
 
 # New explicitly bounded services do not inherit the legacy minimum batch
 # wage; otherwise tiny delivered batches could exceed their authorized cap.
@@ -282,8 +294,7 @@ func r24_service_wage_cents(state: SimulationState, worker: DiscipleState, profe
     if not r24_funded_jobs_enabled(state) or worker == null or cap_cents <= 0 or not WorkforceSystem.VALID_PROFESSIONS.has(profession):
         return -1
     var level := WorkforceSystem.new().profession_level_for_state(state,worker,profession)
-    var share := 100 if level >= 500 else (95 if level >= 250 else (90 if level >= 100 else (85 if level >= 25 else 80)))
-    return int(cap_cents*share/100)
+    return r24_bounded_wage_cents(cap_cents,level)
 
 # Reserved wage remains in treasury, but cannot finance a second task or a
 # purchase. Scan the canonical pending jobs/plots, never a shadow ledger.
@@ -570,23 +581,50 @@ func field_seed_preflight_v1(state: SimulationState, crop_id: StringName) -> Dic
     if cost <= 0:
         return {"ok":false,"reason":"invalid_crop_cost"}
     var cash := state.sect.spirit_stones
+    var free_cash := r24_available_cash(state)
     var wage_due := maxi(int(state.sect.economy_a_policy.get("wage_per_batch",2)),0) \
         if state.sect.economy_a_enabled else 0
     var reserve := maxi(int(state.sect.economy_a_policy.get("sect_pay_reserve",0)),0)
     var after_seed := maxi(0,cash-cost)
     var expected_unfunded_wage := maxi(0,wage_due-maxi(0,after_seed-reserve))
     return {
-        "ok":cash >= cost,
-        "reason":"" if cash >= cost else "insufficient_spirit_stones",
+        "ok":free_cash >= cost,
+        "reason":"" if free_cash >= cost else "insufficient_spirit_stones",
         "crop_id":str(crop_id),"cost":cost,
         "sect_cash":cash,"cash_after_seed":after_seed,
+        "spendable_cash":free_cash,"spendable_after_seed":maxi(0,free_cash-cost),
         "wage_due_estimate":wage_due,
         "wage_unfunded_if_no_new_income":expected_unfunded_wage
     }
 
+# Called only after canonical building payment succeeds. This is accounting
+# evidence, never a second debit or authority to construct/upgrade a site.
+func record_capital_payment(state: SimulationState, operation_id: String, site_id: String, kind: String, cost: Dictionary) -> void:
+    if state == null or not state.sect.economy_a_enabled or operation_id.is_empty() or kind not in ["building_upgrade","production_annex"]:
+        return
+    var receipt_id := "capital:"+operation_id
+    if state.sect.economy_a_receipts.has(receipt_id):
+        return
+    var amount := maxi(0,int(cost.get("spirit_stones",0)))
+    var materials := cost.duplicate(true)
+    materials.erase("spirit_stones")
+    state.sect.economy_a_receipts[receipt_id] = {"kind":kind,"site_id":site_id,"cost":amount,
+        "materials":materials,"day":int(state.tick/V2_DAY_TICKS),"tick":state.tick}
+    state.sect.economy_a_event_count += 1
+
+# Posted cash, encumbrances and actual new capital admission are different.
+# Never treat a stock valuation or a planned realm income ceiling as cash.
+func r24_capital_position(state: SimulationState) -> Dictionary:
+    if state == null:
+        return {}
+    return {"posted_cash":state.sect.spirit_stones,"reserved_wages":r24_reserved_wages(state),
+        "arrears":int(unpaid_work_wages(state).get("total",0)),
+        "policy_reserve":maxi(0,int(state.sect.economy_a_policy.get("sect_pay_reserve",0))),
+        "spendable_cash":r24_available_cash(state)}
+
 # Read-only daily accounting from genuine canonical receipts. The result is
-# still PARTIAL: building upgrades, cultivation and recruitment sinks have
-# separate owners and are not fabricated here.
+# still PARTIAL: old capital payments, cultivation and recruitment sinks are
+# not reconstructed or fabricated here.
 func daily_market_cashflow(state: SimulationState) -> Dictionary:
     if state == null or not state.sect.economy_a_enabled:
         return {"income":0,"origin_income":0,"purchases":0,
@@ -604,6 +642,7 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
     var legacy_work_tax := 0
     var purchases := 0
     var seed_costs := 0
+    var capital_costs := 0
     var wages := 0
     for raw_receipt in state.sect.economy_a_receipts.values():
         if not (raw_receipt is Dictionary):
@@ -631,6 +670,8 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
                 purchases += maxi(int(receipt.get("cost",0)),0)
             "field_seed":
                 seed_costs += maxi(int(receipt.get("cost",0)),0)
+            "building_upgrade", "production_annex":
+                capital_costs += maxi(int(receipt.get("cost",0)),0)
             "wage", "wage_arrears_payment":
                 wages += maxi(int(receipt.get("paid",0)),0)
     # New R24 internal study fees are transfers from reserved personal cash,
@@ -643,14 +684,15 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
         "income":income,"origin_income":origin_income,
         "hunt_gross":hunt_gross,"hunt_tax":hunt_tax,"study_income":study_income,"region_income":region_income,
         "purchases":purchases,"seed_costs":seed_costs,"wages":wages,
+        "capital_costs":capital_costs,"capital_position":r24_capital_position(state),
         "personal_service_income":personal_service_income,
         "legacy_work_gross":legacy_work_gross,"legacy_work_tax":legacy_work_tax,
         # Only classified receipt types; other gameplay sinks remain outside.
         "recorded_external_gross":income+origin_income+hunt_gross+region_income+legacy_work_gross,
-        "recorded_external_outflow":purchases+seed_costs,
+        "recorded_external_outflow":purchases+seed_costs+capital_costs,
         "recorded_internal_net_to_sect":hunt_tax+study_income+personal_service_income+legacy_work_tax-wages,
         "net_market_and_wages":income-purchases-wages,
-        "net_recorded":income+origin_income+hunt_tax+study_income+region_income+personal_service_income+legacy_work_tax-purchases-seed_costs-wages
+        "net_recorded":income+origin_income+hunt_tax+study_income+region_income+personal_service_income+legacy_work_tax-purchases-seed_costs-capital_costs-wages
     }
 
 # SX-05: market throughput scales only after the Sect actually has 30+
@@ -662,8 +704,10 @@ func effective_market_daily_units(state: SimulationState) -> int:
     var baseline := maxi(int(state.sect.economy_a_policy.get("market_daily_units",20)),1)
     # A smaller roster later in the same market day cannot invalidate
     # previously settled, legitimate 480-player purchases and sales.
-    var settled := maxi(state.sect.economy_a_market_units_sold,
-        state.sect.economy_a_market_units_bought)
+    var day := int(state.tick/V2_DAY_TICKS)
+    var sold := state.sect.economy_a_market_units_sold if state.sect.economy_a_market_day == day else 0
+    var bought := state.sect.economy_a_market_units_bought if state.sect.economy_a_market_stock_day == day else 0
+    var settled := maxi(sold,bought)
     if state.disciples.size() < 30:
         return maxi(baseline,settled)
     return maxi(maxi(baseline,mini(4000,state.disciples.size()*8)),settled)
@@ -1011,9 +1055,10 @@ func validate_v1(state: SimulationState) -> Array[String]:
         errors.append("Economy-A must use canonical Warehouse.")
     if state.sect.spirit_stones < 0 or state.sect.spirit_stones > V2_MAX_STONES:
         errors.append("Economy-A Sect Stone balance invalid.")
-    if state.sect.economy_a_market_units_sold < 0 or state.sect.economy_a_market_units_sold > effective_market_daily_units(state):
+    var day := int(state.tick/V2_DAY_TICKS)
+    if state.sect.economy_a_market_units_sold < 0 or (state.sect.economy_a_market_day == day and state.sect.economy_a_market_units_sold > effective_market_daily_units(state)):
         errors.append("Economy-A market quota invalid.")
-    if state.sect.economy_a_market_units_bought < 0 or state.sect.economy_a_market_units_bought > effective_market_daily_units(state):
+    if state.sect.economy_a_market_units_bought < 0 or (state.sect.economy_a_market_stock_day == day and state.sect.economy_a_market_units_bought > effective_market_daily_units(state)):
         errors.append("Economy-A market buy quota invalid.")
     for raw_id in state.sect.economy_a_market_stock.keys():
         if (not V2_MARKET_CATALOG.has(str(raw_id)) and not R24_SALE_PRICES.has(str(raw_id))) or int(state.sect.economy_a_market_stock[raw_id]) < 0 or int(state.sect.economy_a_market_stock[raw_id]) > WarehouseSystem.MAX_SAFE_STACK:

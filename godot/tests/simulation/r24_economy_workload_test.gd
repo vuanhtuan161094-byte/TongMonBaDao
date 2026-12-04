@@ -30,6 +30,14 @@ func _run() -> void:
         push_error("R24 local logistics funded delivery/replay mismatch")
         quit(1)
         return
+    if not _capital_and_market_edges():
+        push_error("R5 capital payment / market rollover mismatch")
+        quit(1)
+        return
+    if not _wage_bands():
+        push_error("R5 prospective funded wage band mismatch")
+        quit(1)
+        return
     print("R24 ECONOMY WORKLOAD QUOTE PASS")
     quit(0)
 
@@ -100,3 +108,63 @@ func _local_dispatch() -> bool:
     state.sect.spirit_stones = 0
     needs.process_logistics_tick(state)
     return state.sect.supply_stock == NeedsSystem.SUPPLY_CAP-2 and warehouse.quantity(state,&"linh_coc") == before_stock-2 and WorkforceSystem.new().profession_xp(worker,WorkforceSystem.PROF_LOGISTICS) == xp
+
+func _wage_bands() -> bool:
+    # Check all authored recipe/source ceilings with no character EXP changes.
+    var caps: Array = EconomySystem.R24_SOURCE_WAGE_CENTS.values()+EconomySystem.R24_RECIPE_WAGE_CENTS.values()
+    for raw in caps:
+        var cap := int(raw)
+        var prior := -1
+        for level in [0,25,100,250,500]:
+            var wage := EconomySystem.r24_bounded_wage_cents(cap,int(level))
+            if wage < prior or wage > cap:
+                return false
+            prior = wage
+        if prior != cap:
+            return false
+    return EconomySystem.r24_bounded_wage_cents(100,0) == 80 and EconomySystem.r24_bounded_wage_cents(100,25) == 85 and EconomySystem.r24_bounded_wage_cents(100,100) == 90 and EconomySystem.r24_bounded_wage_cents(100,250) == 95 and EconomySystem.r24_bounded_wage_cents(-1,0) == -1
+
+func _capital_and_market_edges() -> bool:
+    var state := P37Factory.create_state(3031217)
+    var economy := EconomySystem.new()
+    if not bool(economy.enable_v1(state).get("ok",false)):
+        return false
+    state.sect.economy_a_policy["market_daily_units"] = 20
+    state.sect.economy_a_market_day = 0
+    state.sect.economy_a_market_stock_day = 0
+    state.sect.economy_a_market_units_sold = 100
+    state.sect.economy_a_market_units_bought = 100
+    state.tick = EconomySystem.V2_DAY_TICKS
+    var expected := maxi(20,mini(4000,state.disciples.size()*8)) if state.disciples.size() >= 30 else 20
+    if economy.market_remaining(state) != expected or economy.market_buy_remaining(state) != expected:
+        return false
+    var buildings := BuildingSystem.new()
+    var mine := buildings.primary_building(state,BuildingSystem.TYPE_MINE)
+    if mine == null:
+        return false
+    var cost := buildings.sx_v55_upgrade_cost(state,mine)
+    if cost.is_empty():
+        return false
+    var warehouse := WarehouseSystem.new()
+    for raw_id in cost.keys():
+        if str(raw_id) != "spirit_stones" and not warehouse.add(state,StringName(raw_id),int(cost[raw_id])):
+            return false
+    var price := int(cost["spirit_stones"])
+    state.sect.economy_a_policy["r24_funded_jobs"] = true
+    state.sect.economy_a_policy["sect_pay_reserve"] = 10
+    state.sect.spirit_stones = price+9
+    if bool(buildings.can_start_upgrade(state,mine.id).get("ok",false)):
+        return false
+    state.sect.spirit_stones = price+10
+    var result := buildings.start_upgrade(state,mine.id)
+    if not bool(result.get("ok",false)) or state.sect.spirit_stones != 10:
+        return false
+    var report := economy.daily_market_cashflow(state)
+    if int(report.get("capital_costs",-1)) != price or int(report.get("recorded_external_outflow",-1)) != price or int(report.get("net_recorded",0)) != -price:
+        return false
+    var position := economy.r24_capital_position(state)
+    if int(position.get("spendable_cash",-1)) != 0:
+        return false
+    if bool(buildings.start_upgrade(state,mine.id).get("ok",false)):
+        return false
+    return int(economy.daily_market_cashflow(state).get("capital_costs",-1)) == price
