@@ -585,7 +585,17 @@ static func auto_skill_successor(learner: DiscipleState, skill_id: String, linea
     if parent_id.is_empty() or not learner.v63_equipped_skill_ids.has(parent_id) or not learner.v63_learned_skill_nodes.has(parent_id):
         return false
     var parent := V63HumanSkillCombatSystem.skill_definition(parent_id)
-    return str(parent.get("family_id","")) == str(skill.get("family_id","")) and str(parent.get("slot","")) == str(skill.get("slot","")) and (str(parent.get("generation","")) == "human" or (str(parent.get("generation","")) == "immortal" and str(parent.get("lineage","")) == lineage and str(skill.get("generation","")) == "divine"))
+    var generation := str(skill.get("generation",""))
+    # The canonical equip command can replace multiple skills on a lineage
+    # switch. Autonomy is strictly a one-for-one direct-parent replacement.
+    var replacement_count := 0
+    for raw_old_id in learner.v63_equipped_skill_ids:
+        var old := V63HumanSkillCombatSystem.skill_definition(str(raw_old_id))
+        if str(old.get("family_id","")) == str(skill.get("family_id","")) or (generation in ["immortal","divine"] and str(old.get("generation","")) in ["immortal","divine"] and str(old.get("branch","")) == str(skill.get("branch","")) and str(old.get("lineage","")) != lineage):
+            if str(raw_old_id) != parent_id:
+                return false
+            replacement_count += 1
+    return replacement_count == 1 and str(parent.get("family_id","")) == str(skill.get("family_id","")) and str(parent.get("slot","")) == str(skill.get("slot","")) and ((str(parent.get("generation","")) == "human" and generation == "immortal") or (str(parent.get("generation","")) == "immortal" and str(parent.get("lineage","")) == lineage and generation == "divine"))
 
 static func auto_main_successor(learner: DiscipleState, candidate: String, lineage: String) -> bool:
     if learner == null or lineage not in ["a","b"] or not learner.known_techniques.has(candidate) or candidate == str(learner.active_technique_main):

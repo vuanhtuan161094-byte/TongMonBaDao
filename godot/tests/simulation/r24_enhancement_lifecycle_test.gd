@@ -364,6 +364,9 @@ func _run() -> void:
     if not _check(V63LearningSystem.auto_study_lineage(worker) == "a","personally learned unique lineage before equip"): return
     worker.v63_equipped_skill_ids.append(formation_node)
     if not _check(V63LearningSystem.auto_skill_successor(worker,lineage_a,"a") and not V63LearningSystem.auto_skill_successor(worker,lineage_a,"b"),"strict direct parent upgrade"): return
+    worker.v63_equipped_skill_ids.append(formation_node)
+    if not _check(not V63LearningSystem.auto_skill_successor(worker,lineage_a,"a"),"ambiguous multiple parent replacement rejected"): return
+    worker.v63_equipped_skill_ids.erase(formation_node)
     worker.v63_equipped_skill_ids.erase(formation_node)
     worker.v63_equipped_skill_ids.append(lineage_a)
     if not _check(V63LearningSystem.auto_study_lineage(worker) == "a","chosen lineage A"): return
@@ -412,5 +415,26 @@ func _run() -> void:
     if not _check(site.production_state["jobs"].is_empty() and warehouse.quantity(state,crystal) == handoff_stock+4 and state.sect.economy_a_receipts.has("wage:"+handoff_job_id),"handoff produces once with canonical wage"): return
     R24EarnedGear.process_site(state,site)
     if not _check(warehouse.quantity(state,crystal) == handoff_stock+4,"handoff output cannot replay"): return
+    # Existing crafted stock is offered to an eligible non-forge disciple.
+    # Clearing ownership here is only an isolated QA inventory fixture.
+    var stored_phu: Dictionary = site.production_state["talismans"][phu_id]
+    stored_phu["owner_id"] = ""
+    stored_phu["slot"] = -1
+    for other in state.disciples.values():
+        other.work_preferences["talisman"] = 0
+    teacher.work_group_id = &""
+    teacher.worksite_building_id = &""
+    teacher.current_action = &"EVALUATE"
+    state.sect.workforce_event_count += 1
+    if not _check(not bool(R24EarnedGear.auto_special_stock_attune(state,false).get("ok",false)),"stock allocation requires personal talisman opt-in"): return
+    teacher.work_preferences["talisman"] = 4
+    var special_cash := state.sect.spirit_stones
+    var stock_issue := R24EarnedGear.auto_special_stock_attune(state,false)
+    if not _check(bool(stock_issue.get("ok",false)) and str(site.production_state["jobs"][0]["worker_id"]) == str(teacher.id) and str(site.production_state["jobs"][0]["item_id"]) == phu_id,"non-forge stock attunement: "+str(stock_issue)): return
+    if not _check(not bool(R24EarnedGear.auto_special_stock_attune(state,false).get("ok",false)),"stock attunement reservation prevents duplicate"): return
+    _finish(state,site,stock_issue)
+    if not _check(str(site.production_state["talismans"][phu_id]["owner_id"]) == str(teacher.id) and state.sect.spirit_stones == special_cash and not bool(R24EarnedGear.auto_special_stock_attune(state,false).get("ok",false)),"stock attunement settles once without purchase or seizure"): return
+    # Empty artifact stock cannot generate a phantom item or a new fee.
+    if not _check(not bool(R24EarnedGear.auto_special_stock_attune(state,true).get("ok",false)) and state.sect.spirit_stones == special_cash,"artifact autonomy requires real available stock"): return
     print("R24 ENHANCEMENT PAID LIFECYCLE PASS")
     quit(0)

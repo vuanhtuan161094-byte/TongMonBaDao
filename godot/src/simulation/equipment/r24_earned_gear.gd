@@ -335,6 +335,55 @@ static func _talisman_owner_slot(data: Dictionary, owner: String, group: String,
             return slot
     return -1
 
+# Stock allocation uses the same timed attunement and reservations as
+# manual commands. It cannot manufacture or take another owner's item.
+static func auto_special_stock_attune(state: SimulationState, artifact: bool) -> Dictionary:
+    if not enabled(state) or not EconomySystem.new().r24_funded_jobs_enabled(state) or not state.sect.workforce_enabled or state.sect.work_policy != WorkforceSystem.POLICY_PRODUCTION or state.sect.equipment_policy != EquipmentSystem.POLICY_COMBAT:
+        return {"ok":false,"reason":"auto_special_policy"}
+    var buildings := BuildingSystem.new()
+    var site := buildings.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    if site == null or site.status != BuildingSystem.STATUS_ACTIVE or occupied_job_slots(site.production_state.get("jobs",[])) >= buildings.worker_slots(site):
+        return {"ok":false,"reason":"auto_special_site_or_capacity"}
+    var data := site.production_state
+    for job in data.get("jobs",[]):
+        if str(job.get("kind","")) == "upgrade":
+            return {"ok":false,"reason":"auto_special_upgrade"}
+    var workforce := WorkforceSystem.new()
+    var items: Dictionary = data.get("artifacts" if artifact else "talismans",{})
+    var item_ids: Array = items.keys()
+    item_ids.sort()
+    var disciple_ids: Array = state.disciples.keys()
+    disciple_ids.sort()
+    for raw_id in disciple_ids:
+        var worker: DiscipleState = state.disciples[raw_id]
+        if not worker_available_for_mentoring(state,worker) or workforce.command_kind(worker) != &"":
+            continue
+        if not artifact and int(worker.work_preferences.get("talisman",0)) <= 0:
+            continue
+        var cultivation := int(worker.v2_realm_progress.get("cultivation",{}).get("realm",0))
+        for raw_item_id in item_ids:
+            var item_id := str(raw_item_id)
+            var item: Dictionary = items[raw_item_id]
+            if str(item.get("id","")) != item_id or not str(item.get("owner_id","")).is_empty() or item_reserved(state,item_id):
+                continue
+            var variant := str(item.get("variant",""))
+            var row: Dictionary = artifact_catalogue().get(variant,{}) if artifact else talisman_catalogue().get(variant,{})
+            if row.is_empty() or site.level < int(row["facility"]) or cultivation < int(row["realm"]):
+                continue
+            if artifact:
+                if not artifact_valid(item) or artifact_slots(state,site,str(worker.id),str(row["group"]),item_id) < 0:
+                    continue
+                var order := start_artifact_order(state,worker.id,"artifact_attune",variant,item_id)
+                if bool(order.get("ok",false)):
+                    return order
+            else:
+                if not talisman_occupies_slot(item) or _talisman_owner_slot(data,str(worker.id),str(row["group"]),item_id) < 0:
+                    continue
+                var order := start_talisman_order(state,worker.id,"talisman_attune",variant,item_id)
+                if bool(order.get("ok",false)):
+                    return order
+    return {"ok":false,"reason":"auto_special_no_eligible_stock"}
+
 # One canonical self-supply order; explicit personal preference and
 # production/combat policies authorize only existing researched recipes.
 static func auto_talisman_order(state: SimulationState) -> Dictionary:
@@ -352,6 +401,9 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
     for job in jobs:
         if str(job.get("kind","")) == "upgrade":
             return {"ok":false,"reason":"auto_talisman_upgrade"}
+    var attuned := auto_special_stock_attune(state,false)
+    if bool(attuned.get("ok",false)):
+        return attuned
     var workforce := WorkforceSystem.new()
     var warehouse := WarehouseSystem.new()
     var ids: Array = buildings.active_worker_ids(state,site)
@@ -376,11 +428,6 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
             if row.is_empty() or str(item.get("id","")) != item_id or not str(item.get("owner_id","")).is_empty() or not talisman_occupies_slot(item) or site.level < int(row["facility"]) or cultivation < int(row["realm"]):
                 continue
             stock_groups[str(row["group"])] = true
-            if item_reserved(state,item_id) or _talisman_owner_slot(data,str(worker.id),str(row["group"]),item_id) < 0:
-                continue
-            var attune := start_talisman_order(state,worker.id,"talisman_attune",variant,item_id)
-            if bool(attune.get("ok",false)):
-                return attune
         var personal: Dictionary = data.get("talisman_learned",{}).get(str(worker.id),{})
         for raw_variant in book_ids:
             var variant := str(raw_variant)
