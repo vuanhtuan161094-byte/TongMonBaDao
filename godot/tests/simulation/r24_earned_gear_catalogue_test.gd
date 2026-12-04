@@ -143,8 +143,34 @@ func _run() -> void:
         push_error("R24 Chan Van cooldown mismatch")
         quit(1)
         return
-    if V63LearningSystem.r24_skill_routes().size() != 675:
+    var audited_skill_routes: Dictionary = V63LearningSystem.r24_skill_routes()
+    if audited_skill_routes.size() != 1408:
         push_error("R24 direct skill study route count mismatch")
+        quit(1)
+        return
+    var audited_effect_count := 0
+    for audited_route_id in audited_skill_routes:
+        var audited_route: Dictionary = audited_skill_routes[audited_route_id]
+        var audited_source_id := str(audited_route.get("source_skill_id",""))
+        var audited_source_def := V63HumanSkillCombatSystem.skill_definition(audited_source_id)
+        var audited_kind := str(audited_route.get("practice_kind","damage"))
+        var audited_source_effect := str(audited_source_def.get("effect",""))
+        if str(audited_route.get("id","")) != str(audited_route_id) or V63HumanSkillCombatSystem.skill_definition(str(audited_route_id)).is_empty() or audited_source_def.is_empty() or audited_source_id == str(audited_route_id):
+            push_error("R24 study route source identity mismatch: "+str(audited_route_id))
+            quit(1)
+            return
+        if audited_kind == "effect":
+            audited_effect_count += 1
+            if not audited_source_effect in ["guard","heal","cleanse","mark","slow","mobility","summon","formation_zone"]:
+                push_error("R24 unsupported effect practice source: "+str(audited_route_id))
+                quit(1)
+                return
+        elif audited_kind != "damage" or audited_source_effect in ["guard","heal","cleanse","mobility","formation_zone","summon"]:
+            push_error("R24 impossible damage practice source: "+str(audited_route_id))
+            quit(1)
+            return
+    if audited_effect_count != 615:
+        push_error("R24 effect practice route count mismatch")
         quit(1)
         return
     var direct_route := V63LearningSystem.study_definition(&"tmb.skill.sword.ngu_kiem.active_01.human")
