@@ -398,6 +398,11 @@ func _run() -> void:
         push_error("R24 reject loot bearing summon")
         quit(1)
         return
+    var formation_effects := [{"channel":"profession_work_speed","condition":"formation eligible complex active stage","value":0.15},{"channel":"profession_xp","condition":"one eligible formation job","value":0.1}]
+    if not WorkforceSystem.VALID_PROFESSIONS.has(WorkforceSystem.PROF_FORMATION) or not is_equal_approx(R24EarnedGear.profession_effect_factor(formation_effects,"formation","profession_work_speed",true),1.15) or not is_equal_approx(R24EarnedGear.profession_effect_factor(formation_effects,"formation","profession_xp"),1.1) or not is_equal_approx(R24EarnedGear.profession_effect_factor(formation_effects,"mining","profession_xp"),1.0):
+        push_error("R24 formation paid profession scope")
+        quit(1)
+        return
     var row := R24EarnedGear.definition("design.gear.r01.weapon")
     var base := R24EarnedGear.flat_stats(row,1)
     var maximum := R24EarnedGear.flat_stats(row,12,25)

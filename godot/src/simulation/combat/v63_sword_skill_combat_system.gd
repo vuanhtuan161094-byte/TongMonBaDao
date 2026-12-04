@@ -243,7 +243,7 @@ static func reflect_absorbed(battle: MapBattleV2, defender: Dictionary, attacker
     if str(defender.get("side","")) == str(attacker.get("side","")) or absorbed_damage <= 0.0:
         return 0.0
     var profile := guard_reflection_profile(defender,battle.now)
-    var ratio := float(profile.get("ratio",0.0))
+    var ratio := float(profile.get("ratio",0.0))*R24EarnedGear.counter_factor(defender,attacker,str(profile.get("skill_id","")),"sword")
     if ratio <= 0.0:
         return 0.0
     var stats: Dictionary = defender.get("stats",{})

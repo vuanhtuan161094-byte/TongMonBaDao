@@ -348,6 +348,15 @@ func refresh() -> void:
             action.pressed.connect(Callable(self,"_ask_skill").bind(id,
                 "equip" if known else "learn"))
             row.add_child(action)
+            if not known and reason.is_empty() and V63FormationSkillCombatSystem.is_formation_skill(id):
+                var mentor_id := V63LearningSystem.formation_mentor_for(_state,d,id)
+                if mentor_id != &"":
+                    var guided := Button.new()
+                    guided.text = "TRUYỀN DẠY"
+                    guided.tooltip_text = "Sư phụ: "+str(_state.disciples[mentor_id].display_name)+" · chia phí học hiện hữu, không bỏ điều kiện lĩnh ngộ."
+                    _style_action_button(guided)
+                    guided.pressed.connect(Callable(self,"_ask_skill").bind(id,"formation_mentor"))
+                    row.add_child(guided)
             displayed += 1
     if displayed == 0:
         var empty := Label.new()

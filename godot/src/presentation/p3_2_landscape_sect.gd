@@ -11699,6 +11699,15 @@ func _aschar_skill_action(disciple_id: StringName, skill_id: String, action: Str
             "cancel_method": result = learner.cancel_study(state,disciple,request,skill_id,overrides)
         ok = bool(result.get("ok",false))
         reason = str(result.get("reason","không đủ điều kiện"))
+    elif action == "formation_mentor" and V63HumanSkillCombatSystem.is_enabled(state,overrides):
+        var mentor_id := V63LearningSystem.formation_mentor_for(state,disciple,skill_id)
+        if mentor_id != &"":
+            var request := "formation:"+str(state.sect.v63_learning_event_count)+":"+str(disciple_id).sha256_text().substr(0,16)+":"+skill_id.sha256_text().substr(0,16)
+            var result := V63LearningSystem.new().start_study(state,disciple,StringName(skill_id),request,overrides,mentor_id)
+            ok = bool(result.get("ok",false))
+            reason = str(result.get("reason",""))
+        else:
+            reason = "Không có trận sư đủ điều kiện"
     elif action in ["learn","equip"] and V63HumanSkillCombatSystem.is_enabled(state,overrides):
         var definition := V63HumanSkillCombatSystem.skill_definition(skill_id)
         var school := SectASCharCandidateBridgeV1.school_for_disciple(disciple)

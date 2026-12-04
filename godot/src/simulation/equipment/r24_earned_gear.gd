@@ -950,7 +950,7 @@ static func _context_affix(line: Dictionary) -> bool:
     var channel := str(line.get("channel",""))
     var condition := str(line.get("condition",""))
     if channel == "direct_damage":
-        return condition in ["direct skill","target HP<=35%","target has own debuff","target defense-down"]
+        return condition in ["direct skill","target HP<=35%","target has own debuff","target defense-down","owned counter skill","owned counter skill vs elite"]
     if channel == "basic_attack_damage":
         return condition in ["basic","basic vs elite"]
     if channel == "crit_damage":
@@ -979,7 +979,7 @@ static func _support_affix(line: Dictionary) -> bool:
     return (channel == "healing_received" and condition in ["always","actual healing","self HP<=35%","self HP<=20%"]) or (channel == "healing_done" and condition in ["owned healing","ally HP<=35%"]) or (channel == "shield_effect" and condition in ["owned guard shield","owned shield skill","owned shield","ally HP<=35%","owned guard skill","owned guard at HP<=35%"])
 
 static func _forge_affix(line: Dictionary) -> bool:
-    return str(line.get("pool","")) == "C" and str(line.get("condition","")) in ["one eligible forging job","one eligible alchemy job","one eligible herbalism job","one eligible mining job","one eligible talisman job"] and str(line.get("channel","")) in ["profession_work_speed","profession_xp"]
+    return str(line.get("pool","")) == "C" and str(line.get("condition","")) in ["one eligible forging job","one eligible alchemy job","one eligible herbalism job","one eligible mining job","one eligible talisman job","one eligible formation job"] and str(line.get("channel","")) in ["profession_work_speed","profession_xp"]
 
 static func _affix_supported(line: Dictionary) -> bool:
     return (str(line.get("pool","")) in ["A","B","rare"] and (_global_affix(line) or _context_affix(line) or _support_affix(line))) or _forge_affix(line)
@@ -1254,7 +1254,7 @@ static func support_factor(actor: Dictionary, target: Dictionary, channel: Strin
 # Only the actual paid profession job admission calls this consumer. Do not
 # apply to the generic learning multiplier or to an unrelated job.
 static func profession_effect_factor(effects: Array, profession: String, channel: String, complex_stage: bool = false) -> float:
-    if not profession in ["forging","alchemy","herbalism","mining","talisman"] or not channel in ["profession_work_speed","profession_xp"]:
+    if not profession in ["forging","alchemy","herbalism","mining","talisman","formation"] or not channel in ["profession_work_speed","profession_xp"]:
         return 1.0
     var bonus := 0.0
     for entry in effects:
@@ -1378,6 +1378,23 @@ static func owned_non_damage_factor(actor: Dictionary, skill_id: String, channel
             if is_finite(value):
                 bonus += value
     return maxf(0.25,1.0+bonus)
+
+# Only actual guarded reflection by a personally equipped passive qualifies.
+static func counter_factor(actor: Dictionary, target: Dictionary, passive_id: String, school: String) -> float:
+    if str(actor.get("side","")) != "disciple" or bool(actor.get("is_v63_summon",false)) or not actor.get("v63_passive_ids",[]).has(passive_id):
+        return 1.0
+    var skill := V63HumanSkillCombatSystem.skill_definition(passive_id)
+    if str(skill.get("school","")) != school or float(skill.get("passive_modifiers",{}).get("absorbed_reflect_ratio",0.0)) <= 0.0:
+        return 1.0
+    var bonus := 0.0
+    for entry in actor.get("r24_context_effects",[]):
+        if not entry is Dictionary or str(entry.get("channel","")) not in ["direct_damage","skill_effect"]:
+            continue
+        var condition := str(entry.get("condition",""))
+        var allowed := condition == "owned counter skill" or (condition == "owned counter skill vs elite" and str(target.get("tier","")) in ["elite","boss"]) or (school == "sword" and condition in ["owned counter sword action","owned guard/counter sword action"])
+        if allowed and is_finite(float(entry.get("value",0.0))):
+            bonus += float(entry["value"])
+    return maxf(0.0,1.0+bonus)
 
 static func harvest_rare_factor(effects: Array) -> float:
     var bonus := 0.0
@@ -1573,6 +1590,10 @@ static func worker_busy(state: SimulationState, worker_id: StringName) -> bool:
     if state == null or not state.p3_7_buildings_enabled:
         return false
     var disciple: DiscipleState = state.disciples.get(worker_id)
+    for learner_id in state.sect.v63_learning_active_jobs:
+        var learner: DiscipleState = state.disciples.get(StringName(learner_id))
+        if learner != null and str(learner.v63_study_job.get("formation_mentor_id","")) == str(worker_id):
+            return true
     if disciple != null and int(disciple.metrics.get("r24_mentor_active_until",-1)) > state.tick:
         return true
     for value in state.buildings.values():

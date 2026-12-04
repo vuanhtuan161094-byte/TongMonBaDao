@@ -462,8 +462,29 @@ static func _immortal_prerequisite_reason(disciple: DiscipleState, info: Diction
         return "human_branch_ultimate_level_4_required"
     return ""
 
+# Paid teaching service; all personal study prerequisites remain mandatory.
+static func formation_mentor_for(state: SimulationState, learner: DiscipleState, skill_id: String) -> StringName:
+    if learner == null or not EconomySystem.new().r24_funded_jobs_enabled(state) or not V63LearningSystem.uses_r24_skill_study(state,skill_id) or not V63FormationSkillCombatSystem.is_formation_skill(skill_id):
+        return &""
+    var ids: Array = state.disciples.keys()
+    ids.sort()
+    var best: StringName = &""
+    var best_mastery := -1.0
+    for id in ids:
+        var mentor: DiscipleState = state.disciples[id]
+        if mentor == learner or not R24EarnedGear.worker_available_for_mentoring(state,mentor) or not mentor.v63_learned_skill_nodes.has(skill_id):
+            continue
+        var definition := V63HumanSkillCombatSystem.skill_definition(skill_id)
+        if str(definition.get("variant_type","")) == "rare_replacement" and not V63HumanSkillCombatSystem.rare_study_owned(state,mentor,skill_id):
+            continue
+        var mastery := float(mentor.v63_learned_skill_nodes[skill_id].get("mastery_xp",0.0))
+        if mastery > best_mastery:
+            best_mastery = mastery
+            best = mentor.id
+    return best
+
 func start_study(state: SimulationState, disciple: DiscipleState, technique_id: StringName,
-        request_id: String, preview_overrides: Dictionary = {}) -> Dictionary:
+        request_id: String, preview_overrides: Dictionary = {}, formation_mentor_id: StringName = &"") -> Dictionary:
     if not is_enabled(state, preview_overrides):
         return _failure("technique_learning_disabled")
     if not _valid_operation_id(request_id):
@@ -482,6 +503,18 @@ func start_study(state: SimulationState, disciple: DiscipleState, technique_id: 
     var duration := int(check.definition.get("study_ticks", 0))
     if contribution_cost < 0 or stone_cost < 0 or duration <= 0:
         return _failure("invalid_learning_definition")
+    var formation_mentor: DiscipleState = null
+    var formation_wage := 0
+    var formation_xp := 0.0
+    if formation_mentor_id != &"":
+        if formation_mentor_for(state,disciple,str(technique_id)) != formation_mentor_id or stone_cost < 2:
+            return _failure("formation_mentor_unavailable")
+        formation_mentor = state.disciples[formation_mentor_id]
+        formation_wage = int(stone_cost/2)
+        var effects := R24EarnedGear.equipped_context_effects(state,formation_mentor) if state.sect.equipment_enabled else []
+        var speed := R24EarnedGear.profession_effect_factor(effects,"formation","profession_work_speed",true)
+        duration = maxi(1,ceili(float(duration)/speed))
+        formation_xp = WorkforceSystem.new().expected_profession_xp_gain(state,formation_mentor,WorkforceSystem.PROF_FORMATION)*R24EarnedGear.profession_effect_factor(effects,"formation","profession_xp")
     var next_job_index := state.sect.v63_learning_job_index + 1
     var job_id := "study:%s:%06d" % [str(disciple.id), next_job_index]
     if not _valid_operation_id(job_id) or not _valid_operation_id("study:complete:" + job_id):
@@ -503,7 +536,8 @@ func start_study(state: SimulationState, disciple: DiscipleState, technique_id: 
         "cost_committed":false,
         "r24_internal_study_fee":EconomySystem.new().r24_funded_jobs_enabled(state),
         "r24_source_skill_id":str(check.definition.get("source_skill_id","")),
-        "r24_skill_study":bool(check.definition.get("r24_skill_study",false))
+        "r24_skill_study":bool(check.definition.get("r24_skill_study",false)),
+        "formation_mentor_id":str(formation_mentor_id),"formation_wage":formation_wage,"formation_xp":formation_xp
     }
     # Both personal balances are reserved atomically with the durable job receipt.
     disciple.contribution_points -= contribution_cost
@@ -511,6 +545,8 @@ func start_study(state: SimulationState, disciple: DiscipleState, technique_id: 
     disciple.active_job_id = StringName(job_id)
     disciple.v63_study_job = job
     disciple.current_action = &"STUDY"
+    if formation_mentor != null:
+        formation_mentor.current_action = &"HOLD"
     state.sect.v63_learning_active_jobs[str(disciple.id)] = job_id
     var receipt := {"request_id":request_id,"operation":"study_started","disciple_id":str(disciple.id),
         "technique_id":str(technique_id),"job_id":job_id,"tick":state.tick,
@@ -552,6 +588,9 @@ func cancel_study(state: SimulationState, disciple: DiscipleState, request_id: S
         disciple.active_job_id = &""
     if disciple.current_action == &"STUDY":
         disciple.current_action = StringName(job.get("resume_action", "EVALUATE"))
+    var mentor_id := StringName(job.get("formation_mentor_id",""))
+    if mentor_id != &"" and state.disciples.has(mentor_id):
+        state.disciples[mentor_id].current_action = &"EVALUATE"
     disciple.v63_study_job.clear()
     state.sect.v63_learning_active_jobs.erase(str(disciple.id))
     var receipt := {"request_id":request_id,"operation":"study_cancelled","disciple_id":str(disciple.id),
@@ -586,13 +625,16 @@ func process_tick(state: SimulationState, preview_overrides: Dictionary = {}) ->
         if state.tick <= previous_tick:
             continue
         var elapsed := clampi(int(job.get("progress_ticks", 0)), 0, duration)
-        if learning_enabled and (str(job.get("r24_source_skill_id","")).is_empty() or (disciple.hp > 0.0 and disciple.injury_level == 0 and disciple.region_id == &"sect" and disciple.active_pve_encounter_id.is_empty())):
+        var mentor_id := StringName(job.get("formation_mentor_id",""))
+        var mentor: DiscipleState = state.disciples.get(mentor_id) if mentor_id != &"" else null
+        var mentor_ready := mentor_id == &"" or (mentor != null and mentor.hp > 0.0 and mentor.injury_level == 0 and mentor.region_id == &"sect" and mentor.active_pve_encounter_id.is_empty())
+        if learning_enabled and mentor_ready and (str(job.get("r24_source_skill_id","")).is_empty() or (disciple.hp > 0.0 and disciple.injury_level == 0 and disciple.region_id == &"sect" and disciple.active_pve_encounter_id.is_empty())):
             elapsed = mini(elapsed + state.tick - previous_tick, duration)
         job["progress_ticks"] = elapsed
         job["last_processed_tick"] = state.tick
         job["finish_tick"] = state.tick + maxi(duration - elapsed, 0)
         disciple.v63_study_job = job
-        if learning_enabled and duration > 0 and elapsed >= duration:
+        if learning_enabled and mentor_ready and duration > 0 and elapsed >= duration:
             var result := _complete_study(state, disciple, job)
             if bool(result.get("ok", false)):
                 completed += 1
@@ -820,7 +862,15 @@ func _complete_study(state: SimulationState, disciple: DiscipleState, job: Dicti
     if int(job.get("progress_ticks", 0)) < int(job.get("duration_ticks", 0)) or bool(job.get("cost_committed", true)):
         return _failure("study_not_ready_or_cost_committed")
     var internal_fee := int(cost.get("spirit_stones",0)) if bool(job.get("r24_internal_study_fee",false)) else 0
-    if internal_fee < 0 or state.sect.spirit_stones > EconomySystem.V2_MAX_STONES-internal_fee:
+    var mentor_id := StringName(job.get("formation_mentor_id",""))
+    var mentor: DiscipleState = state.disciples.get(mentor_id) if mentor_id != &"" else null
+    var mentor_wage := int(job.get("formation_wage",0))
+    var mentor_xp := float(job.get("formation_xp",0.0))
+    if mentor_id != &"" and (mentor == null or mentor == disciple or not V63FormationSkillCombatSystem.is_formation_skill(technique_id) or not mentor.v63_learned_skill_nodes.has(technique_id) or mentor_wage <= 0 or mentor_wage != int(internal_fee/2) or mentor.spirit_stones > EconomySystem.V2_MAX_STONES-mentor_wage or not is_finite(mentor_xp) or mentor_xp < 0.0):
+        return _failure("formation_mentor_settlement_invalid")
+    if mentor_id == &"" and (mentor_wage != 0 or mentor_xp != 0.0):
+        return _failure("formation_mentor_missing")
+    if internal_fee < 0 or state.sect.spirit_stones > EconomySystem.V2_MAX_STONES-(internal_fee-mentor_wage):
         return _failure("study_fee_settlement_overflow")
     # Knowledge and the cost commit share this saved completion receipt. The reserved
     # personal balances were deducted at start and are never charged a second time.
@@ -838,10 +888,15 @@ func _complete_study(state: SimulationState, disciple: DiscipleState, job: Dicti
             "r24_source_skill_id":str(job.get("r24_source_skill_id",""))
         }
     job["cost_committed"] = true
-    state.sect.spirit_stones += internal_fee
+    state.sect.spirit_stones += internal_fee-mentor_wage
+    if mentor != null:
+        mentor.spirit_stones += mentor_wage
+        mentor.profession_xp["formation"] = float(mentor.profession_xp.get("formation",0.0))+mentor_xp
+        mentor.current_action = &"EVALUATE"
+        state.sect.workforce_event_count += 1
     var receipt := {"request_id":request_id,"operation":"study_completed","disciple_id":str(disciple.id),
         "technique_id":technique_id,"job_id":job_id,"tick":state.tick,
-        "committed_cost":cost.duplicate(true),"r24_internal_fee_paid":internal_fee}
+        "committed_cost":cost.duplicate(true),"r24_internal_fee_paid":internal_fee-mentor_wage,"formation_mentor_id":str(mentor_id),"formation_wage":mentor_wage,"formation_xp":mentor_xp}
     state.sect.v63_learning_operation_receipts[request_id] = receipt
     state.sect.v63_learning_active_jobs.erase(str(disciple.id))
     if disciple.active_job_id == StringName(job_id):

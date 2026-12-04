@@ -11,7 +11,8 @@ const PROF_MINING := &"mining"
 const PROF_FORESTRY := &"forestry"
 const PROF_LOGISTICS := &"logistics"
 const PROF_TALISMAN := &"talisman"
-const VALID_PROFESSIONS := [PROF_FORGING, PROF_ALCHEMY, PROF_HERBALISM, PROF_MINING, PROF_FORESTRY, PROF_LOGISTICS, PROF_TALISMAN]
+const PROF_FORMATION := &"formation"
+const VALID_PROFESSIONS := [PROF_FORGING, PROF_ALCHEMY, PROF_HERBALISM, PROF_MINING, PROF_FORESTRY, PROF_LOGISTICS, PROF_TALISMAN, PROF_FORMATION]
 
 const COMMAND_WORK := &"WORK_PROFESSION"
 const COMMAND_CULTIVATE := &"CULTIVATE"
@@ -278,7 +279,7 @@ func profession_xp_progress(state: SimulationState, disciple: DiscipleState, pro
 func issue_command(state: SimulationState, disciple_id: StringName, kind: StringName, target: String = "", ttl: int = 40) -> bool:
     if not state.sect.workforce_enabled or not state.disciples.has(disciple_id) or not VALID_COMMANDS.has(kind):
         return false
-    if kind == COMMAND_WORK and (StringName(target) == PROF_TALISMAN or not VALID_PROFESSIONS.has(StringName(target))):
+    if kind == COMMAND_WORK and (StringName(target) in [PROF_TALISMAN,PROF_FORMATION] or not VALID_PROFESSIONS.has(StringName(target))):
         return false
     if kind == COMMAND_HUNT_REGION and not state.regions.has(StringName(target)):
         return false
@@ -499,8 +500,8 @@ func choose_work_profession(state: SimulationState, disciple: DiscipleState) -> 
     return best
 
 func perform_work(state: SimulationState, disciple: DiscipleState, profession_id: StringName) -> Dictionary:
-    if profession_id == PROF_TALISMAN:
-        return {"ok":false,"completed":false,"reason":"talisman_requires_paid_workshop_order"}
+    if profession_id in [PROF_TALISMAN,PROF_FORMATION]:
+        return {"ok":false,"completed":false,"reason":"profession_requires_explicit_paid_order"}
     if R24EarnedGear.worker_busy(state,disciple.id):
         return {"ok":false,"reason":"r24_forge_worker_reserved"}
     if Eco01OriginVein.owns_worker(disciple):
