@@ -330,5 +330,41 @@ func _run() -> void:
     if not _check(not bool(learning.auto_study(state,study_preview).get("ok",false)),"auto study respects one active job"): return
     state.tick = int(worker.v63_study_job["finish_tick"])
     if not _check(learning.process_tick(state,study_preview) == 1 and worker.known_techniques.has("tmb.technique.formation.common.human.base.0") and worker.v63_study_job.is_empty(),"auto study actual completion"): return
+    # Isolated paid mentor fixture, not a production grant.
+    var formation_node := "tmb.skill.formation.tu_linh_tran.active_01.human"
+    var practice: Dictionary = {}
+    for i in range(10):
+        practice["qa-formation-%d"%i] = true
+    worker.v63_learned_skill_nodes["tmb.skill.formation.basic.human"]["r24_damage_practice"] = {"hunt_r01":practice}
+    state.sect.disciple_capacity = state.disciples.size()+1
+    var teacher_candidate := DiscipleGeneratorOpenPoints.new().generate_candidate(state,DiscipleGeneratorV2.SOURCE_ORDINARY,303812)
+    if not _check(teacher_candidate != null,"formation mentor fixture"): return
+    state.recruitment_candidates[teacher_candidate.id] = teacher_candidate
+    if not _check(bool(RecruitmentSystem.new().accept_candidate(state,teacher_candidate.id).get("ok",false)),"formation mentor admission"): return
+    var teacher: DiscipleState = state.disciples[teacher_candidate.id]
+    teacher.current_action = &"EVALUATE"
+    teacher.v63_combat_branch_id = &""
+    teacher.v63_learned_skill_nodes[formation_node] = {"mastery_xp":100.0,"level":1}
+    teacher.work_preferences["formation"] = 0
+    worker.current_action = &"EVALUATE"
+    if not _check(V63LearningSystem.formation_mentor_for(state,worker,formation_node,true) == &"","automatic mentor must opt in"): return
+    teacher.work_preferences["formation"] = 4
+    var teacher_cash := teacher.spirit_stones
+    var teacher_xp := WorkforceSystem.new().profession_xp(teacher,WorkforceSystem.PROF_FORMATION)
+    var personal_cash := worker.spirit_stones
+    var taught := learning.auto_study(state,study_preview)
+    if not _check(bool(taught.get("ok",false)) and str(worker.v63_study_job.get("technique_id","")) == formation_node and str(worker.v63_study_job.get("formation_mentor_id","")) == str(teacher.id) and R24EarnedGear.worker_busy(state,teacher.id) and worker.spirit_stones == personal_cash-16,"auto formation teaching admission: "+str(taught)): return
+    state.tick = int(worker.v63_study_job["finish_tick"])
+    if not _check(learning.process_tick(state,study_preview) == 1 and worker.v63_learned_skill_nodes.has(formation_node) and teacher.spirit_stones == teacher_cash+8 and WorkforceSystem.new().profession_xp(teacher,WorkforceSystem.PROF_FORMATION) > teacher_xp and not R24EarnedGear.worker_busy(state,teacher.id),"formation teaching real settlement"): return
+    if not _check(learning.process_tick(state,study_preview) == 0 and teacher.spirit_stones == teacher_cash+8,"formation mentor wage replay"): return
+    var lineage_a := "tmb.skill.formation.tu_linh_tran.active_01.immortal.a"
+    var lineage_b := "tmb.skill.formation.tu_linh_tran.active_01.immortal.b"
+    if not _check(V63LearningSystem.auto_study_lineage(worker).is_empty(),"no automatic lineage choice"): return
+    worker.v63_learned_skill_nodes[lineage_a] = {"mastery_xp":0.0,"level":1}
+    worker.v63_equipped_skill_ids.append(lineage_a)
+    if not _check(V63LearningSystem.auto_study_lineage(worker) == "a","chosen lineage A"): return
+    worker.v63_learned_skill_nodes[lineage_b] = {"mastery_xp":0.0,"level":1}
+    worker.v63_equipped_skill_ids.append(lineage_b)
+    if not _check(V63LearningSystem.auto_study_lineage(worker).is_empty(),"conflicting lineage fails closed"): return
     print("R24 ENHANCEMENT PAID LIFECYCLE PASS")
     quit(0)

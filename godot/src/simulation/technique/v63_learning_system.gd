@@ -526,7 +526,7 @@ static func _immortal_prerequisite_reason(disciple: DiscipleState, info: Diction
     return ""
 
 # Paid teaching service; all personal study prerequisites remain mandatory.
-static func formation_mentor_for(state: SimulationState, learner: DiscipleState, skill_id: String) -> StringName:
+static func formation_mentor_for(state: SimulationState, learner: DiscipleState, skill_id: String, automatic: bool = false) -> StringName:
     if learner == null or not EconomySystem.new().r24_funded_jobs_enabled(state) or not V63LearningSystem.uses_r24_skill_study(state,skill_id) or not V63FormationSkillCombatSystem.is_formation_skill(skill_id):
         return &""
     var ids: Array = state.disciples.keys()
@@ -537,6 +537,8 @@ static func formation_mentor_for(state: SimulationState, learner: DiscipleState,
         var mentor: DiscipleState = state.disciples[id]
         if mentor == learner or not R24EarnedGear.worker_available_for_mentoring(state,mentor) or not mentor.v63_learned_skill_nodes.has(skill_id):
             continue
+        if automatic and (int(mentor.work_preferences.get("formation",0)) <= 0 or WorkforceSystem.new().command_kind(mentor) != &""):
+            continue
         var definition := V63HumanSkillCombatSystem.skill_definition(skill_id)
         if str(definition.get("variant_type","")) == "rare_replacement" and not V63HumanSkillCombatSystem.rare_study_owned(state,mentor,skill_id):
             continue
@@ -546,8 +548,23 @@ static func formation_mentor_for(state: SimulationState, learner: DiscipleState,
             best = mentor.id
     return best
 
-# Existing cultivation and combat policies authorize bounded Human study.
-# Never choose a branch, higher lineage, rare node or replace a manual loadout.
+# Advanced study follows an already equipped, personally owned A/B choice.
+static func auto_study_lineage(disciple: DiscipleState) -> String:
+    var selected := str(disciple.v63_combat_branch_id)
+    var choices: Dictionary = {}
+    var main := definition(disciple.active_technique_main)
+    if disciple.known_techniques.has(str(disciple.active_technique_main)) and str(main.get("branch","")) == selected and str(main.get("generation","")) in ["immortal","divine"] and str(main.get("lineage","")) in ["a","b"]:
+        choices[str(main["lineage"])] = true
+    for raw in disciple.v63_equipped_skill_ids:
+        var key := str(raw)
+        if not disciple.v63_learned_skill_nodes.has(key):
+            continue
+        var skill := V63HumanSkillCombatSystem.skill_definition(key)
+        if str(skill.get("branch","")) == selected and str(skill.get("generation","")) in ["immortal","divine"] and str(skill.get("lineage","")) in ["a","b"]:
+            choices[str(skill["lineage"])] = true
+    return str(choices.keys()[0]) if choices.size() == 1 else ""
+
+# Existing policies authorize study, never a branch or loadout replacement.
 func auto_study(state: SimulationState, overrides: Dictionary = {}) -> Dictionary:
     if not is_enabled(state,overrides) or not EconomySystem.new().r24_funded_jobs_enabled(state) or not state.sect.workforce_enabled or state.sect.work_policy != WorkforceSystem.POLICY_CULTIVATION or state.sect.equipment_policy != EquipmentSystem.POLICY_COMBAT:
         return _failure("auto_study_policy")
@@ -570,14 +587,27 @@ func auto_study(state: SimulationState, overrides: Dictionary = {}) -> Dictionar
             if bool(equipped.get("ok",false)):
                 return equipped
         var candidates: Array = [common,personal]
+        var lineage := auto_study_lineage(learner)
+        if not lineage.is_empty():
+            var advanced: Array = r24_definitions().keys()
+            advanced.sort()
+            for raw_technique in advanced:
+                var info: Dictionary = r24_definitions()[raw_technique]
+                if str(info.get("school","")) == school and str(info.get("branch","")) == branch_id and str(info.get("generation","")) in ["immortal","divine"] and str(info.get("lineage","")) == lineage and not learner.known_techniques.has(str(raw_technique)):
+                    candidates.append(str(raw_technique))
         var route_ids: Array = r24_skill_routes().keys()
         route_ids.sort()
         for raw in route_ids:
             var key := str(raw)
-            if not key.begins_with("tmb.skill."+school+"."+branch_id+".") or not key.ends_with(".human"):
+            if not key.begins_with("tmb.skill."+school+"."+branch_id+"."):
                 continue
             var definition := V63HumanSkillCombatSystem.skill_definition(key)
-            if str(definition.get("generation","")) != "human" or str(definition.get("slot","")) not in ["active","ultimate","passive"]:
+            if str(definition.get("slot","")) not in ["active","ultimate","passive"]:
+                continue
+            var generation := str(definition.get("generation",""))
+            if generation != "human":
+                if not lineage.is_empty() and generation in ["immortal","divine"] and str(definition.get("lineage","")) == lineage and str(definition.get("variant_type","")) == "successor" and not learner.v63_learned_skill_nodes.has(key):
+                    candidates.append(key)
                 continue
             var slot := str(definition["slot"])
             var limit := 4 if slot == "active" else (5 if slot == "passive" else 1)
@@ -602,19 +632,15 @@ func auto_study(state: SimulationState, overrides: Dictionary = {}) -> Dictionar
             var check := can_start_study(state,learner,StringName(key),overrides)
             if not bool(check.get("ok",false)):
                 continue
-            var mentor_id := formation_mentor_for(state,learner,key)
-            if mentor_id != &"":
-                var mentor: DiscipleState = state.disciples[mentor_id]
-                if workforce.command_kind(mentor) != &"" or int(mentor.work_preferences.get("formation",0)) <= 0 or int(check["cost"].get("spirit_stones",0)) < 2:
-                    mentor_id = &""
+            var mentor_id := formation_mentor_for(state,learner,key,true) if int(check["cost"].get("spirit_stones",0)) >= 2 else &""
             var request := "auto-study:%d:%s"%[state.sect.v63_learning_event_count,str(learner.id).sha256_text().substr(0,16)]
-            var result := start_study(state,learner,StringName(key),request,overrides,mentor_id)
+            var result := start_study(state,learner,StringName(key),request,overrides,mentor_id,true)
             if bool(result.get("ok",false)):
                 return result
     return _failure("auto_study_no_eligible_candidate")
 
 func start_study(state: SimulationState, disciple: DiscipleState, technique_id: StringName,
-        request_id: String, preview_overrides: Dictionary = {}, formation_mentor_id: StringName = &"") -> Dictionary:
+        request_id: String, preview_overrides: Dictionary = {}, formation_mentor_id: StringName = &"", automatic_mentor: bool = false) -> Dictionary:
     if not is_enabled(state, preview_overrides):
         return _failure("technique_learning_disabled")
     if not _valid_operation_id(request_id):
@@ -637,7 +663,7 @@ func start_study(state: SimulationState, disciple: DiscipleState, technique_id: 
     var formation_wage := 0
     var formation_xp := 0.0
     if formation_mentor_id != &"":
-        if formation_mentor_for(state,disciple,str(technique_id)) != formation_mentor_id or stone_cost < 2:
+        if formation_mentor_for(state,disciple,str(technique_id),automatic_mentor) != formation_mentor_id or stone_cost < 2:
             return _failure("formation_mentor_unavailable")
         formation_mentor = state.disciples[formation_mentor_id]
         formation_wage = int(stone_cost/2)

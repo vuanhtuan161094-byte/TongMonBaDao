@@ -1602,7 +1602,8 @@ static func support_factor(actor: Dictionary, target: Dictionary, channel: Strin
         var condition := str(effect.get("condition",""))
         var applies := false
         match condition:
-            "always","actual healing","owned eligible recovery except lifesteal": applies = true
+            "always","actual healing": applies = true
+            "owned eligible recovery except lifesteal": applies = owned
             "self HP<=35%": applies = self_low
             "self HP<=20%": applies = float(actor.get("hp",0.0)) <= 0.2*float(actor.get("max_hp",1.0))
             "owned healing","owned guard shield","owned shield skill","owned shield","owned guard skill": applies = owned
@@ -1727,6 +1728,7 @@ static func skill_condition_matches(condition: String, source: Dictionary, skill
         "owned defensive sword skill","owned guard/counter sword action": return school == "sword" and effect == "guard"
         "owned debuff": return effect in ["slow","mark","poison"]
         "owned mobility","actual mobility skill","owned mobility skill": return effect == "mobility"
+        "owned wind or mobility skill": return effect == "mobility" or str(skill.get("element","")) == "wind"
     return false
 
 static func owned_non_damage_factor(actor: Dictionary, skill_id: String, channel: String) -> float:

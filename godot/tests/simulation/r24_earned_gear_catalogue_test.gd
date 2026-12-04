@@ -455,6 +455,11 @@ func _run() -> void:
         push_error("R24 Tinh Than same-tier real control scope")
         quit(1)
         return
+    var recovery_scope := {"r24_context_effects":[{"channel":"healing_received","condition":"owned eligible recovery except lifesteal","value":0.12}]}
+    if not is_equal_approx(R24EarnedGear.support_factor(recovery_scope,{},"healing_received",true),1.12) or not is_equal_approx(R24EarnedGear.support_factor(recovery_scope,{},"healing_received",false),1.0) or not R24EarnedGear.skill_condition_matches("owned wind or mobility skill",{},{"effect":"mobility"}) or R24EarnedGear.skill_condition_matches("owned wind or mobility skill",{},{"effect":"guard","element":"earth"}):
+        push_error("R24 recovery and mobility set event scope")
+        quit(1)
+        return
     var formation_effects := [{"channel":"profession_work_speed","condition":"formation eligible complex active stage","value":0.15},{"channel":"profession_xp","condition":"one eligible formation job","value":0.1}]
     if not WorkforceSystem.VALID_PROFESSIONS.has(WorkforceSystem.PROF_FORMATION) or not is_equal_approx(R24EarnedGear.profession_effect_factor(formation_effects,"formation","profession_work_speed",true),1.15) or not is_equal_approx(R24EarnedGear.profession_effect_factor(formation_effects,"formation","profession_xp"),1.1) or not is_equal_approx(R24EarnedGear.profession_effect_factor(formation_effects,"mining","profession_xp"),1.0):
         push_error("R24 formation paid profession scope")
