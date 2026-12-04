@@ -1,3 +1,7 @@
+## ACTIVE GAMEPLAY HANDOFF — owner split 2026-12-04
+- Authority: [ONE GAME gameplay ownership](docs/operations/luna/ONE_GAME_GAMEPLAY_OWNERSHIP.md). A owns EQ01–08, character/combat/build/loot/integration; B owns economic coefficients, work, facilities and supply. Check latest HEAD and update the shared issue table; no overlapping rewrites.
+- Six-grade implementation 919060e9 CI 47259378059 PASS. Loot 131b087f; paid growth 02056826; later CI pending/cancelled by newer pushes. Preserve work and resolve actual failures. No Web acceptance. Next A: paid lifecycle, affix/recycling/ownership and real loot->equip->combat acceptance; B: X01–X06 as assigned. VFX HOLD, EXP LOCK, no Core, no merge/main or Cloud.
+
 
 ## SK01 — Lore + archive integration (2026-12-02)
 - 420 distinct short origin/verse pairs; 2,196 tier/lineage descriptions generated from actual parent graph; 144 rare variants share family lore. Four linked world events. Narrative is a draft, not verified loot or 2,196 independently authored stories.
