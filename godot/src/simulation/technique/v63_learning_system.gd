@@ -384,6 +384,8 @@ func can_start_study(state: SimulationState, disciple: DiscipleState, technique_
         return _failure("disciple_not_eligible_by_life_state")
     if not [&"EVALUATE", &"IDLE", &"HOLD"].has(disciple.current_action):
         return _failure("disciple_has_conflicting_action")
+    if R24EarnedGear.worker_busy(state,disciple.id) or Eco01OriginVein.owns_worker(disciple) or PveInjuryTreatmentV1.treatment_in_progress(state,disciple) or not buildings.active_resource_timer_for_worker(state,disciple.id).is_empty():
+        return _failure("disciple_has_reserved_occupation")
     if not disciple.work_cycle_state.is_empty() \
         or buildings.disciple_has_active_spirit_plot(state, disciple.id) \
         or buildings.disciple_has_active_timed_recipe(state, disciple.id) \

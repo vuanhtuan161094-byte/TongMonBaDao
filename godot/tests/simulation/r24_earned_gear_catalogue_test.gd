@@ -256,6 +256,17 @@ func _run() -> void:
         quit(1)
         return
 
+    var talisman_work := [{"channel":"profession_work_speed","condition":"one eligible talisman job","value":0.15},{"channel":"profession_xp","condition":"talisman","value":0.10}]
+    if not is_equal_approx(R24EarnedGear.profession_effect_factor(talisman_work,"talisman","profession_work_speed"),1.15) or not is_equal_approx(R24EarnedGear.profession_effect_factor(talisman_work,"talisman","profession_xp"),1.10) or not is_equal_approx(R24EarnedGear.profession_effect_factor(talisman_work,"alchemy","profession_work_speed"),1.0):
+        push_error("R24 talisman profession source isolation")
+        quit(1)
+        return
+    var guarded_actor := {"side":"disciple","hp":80.0,"max_hp":100.0,"learned_guard_factor":0.8,"learned_guard_until":3.0}
+    var guarded_effect := [{"channel":"damage_reduction","condition":"direct hit while guarding","value":0.1}]
+    if not is_equal_approx(float(R24EarnedGear.direct_modifiers(guarded_effect,guarded_actor,{"side":"monster"},"basic","metal",true,false,1.0)["remaining"]),0.9) or not is_equal_approx(float(R24EarnedGear.direct_modifiers(guarded_effect,guarded_actor,{"side":"monster"},"basic","metal",true,false,3.0)["remaining"]),1.0):
+        push_error("R24 guarded affix expiry")
+        quit(1)
+        return
     var passive_route := V63LearningSystem.study_definition(&"tmb.skill.sword.ngu_kiem.passive_01.human")
     var rare_route := V63LearningSystem.study_definition(&"tmb.skill.sword.ngu_kiem.ultimate.rare.a")
     if not bool(passive_route.get("r24_static_study",false)) or str(passive_route.get("source_skill_id","")).is_empty() or int(passive_route.get("practice_receipts",0)) != 8 or not bool(rare_route.get("r24_rare_study",false)) or str(rare_route.get("required_parent_node","")) != "tmb.skill.sword.ngu_kiem.ultimate.divine.a":

@@ -367,9 +367,10 @@ static func start_talisman_order(state: SimulationState, worker_id: StringName, 
             fee = int(row["fee_lt"])
             var workforce := WorkforceSystem.new()
             var level := workforce.profession_level_for_state(state,worker,WorkforceSystem.PROF_TALISMAN)
-            var speed := ProfessionModifierSystem.new().total_work_speed_factor(state,worker,level)
+            var effects := equipped_context_effects(state,worker)
+            var speed := ProfessionModifierSystem.new().total_work_speed_factor(state,worker,level)*profession_effect_factor(effects,"talisman","profession_work_speed")
             minutes = maxi(1,ceili(float(row["minutes"])/speed))
-            xp = workforce.expected_profession_xp_gain(state,worker,WorkforceSystem.PROF_TALISMAN)
+            xp = workforce.expected_profession_xp_gain(state,worker,WorkforceSystem.PROF_TALISMAN)*profession_effect_factor(effects,"talisman","profession_xp")
         "talisman_attune":
             if not talisman_occupies_slot(item) or str(item["variant"]) != variant_id or item_reserved(state,item_id):
                 return {"ok":false,"reason":"talisman_item_unavailable"}
@@ -907,7 +908,7 @@ static func _context_affix(line: Dictionary) -> bool:
     if channel == "crit_damage":
         return condition == "direct hit"
     if channel == "damage_reduction":
-        return condition in ["direct hit","self HP<=35%","elite/boss direct hit"]
+        return condition in ["direct hit","self HP<=35%","elite/boss direct hit","direct hit while guarding"]
     if channel == "dot_potency":
         return condition == "owned DoT"
     if channel == "skill_effect":
@@ -917,10 +918,10 @@ static func _context_affix(line: Dictionary) -> bool:
 static func _support_affix(line: Dictionary) -> bool:
     var channel := str(line.get("channel",""))
     var condition := str(line.get("condition",""))
-    return (channel == "healing_received" and condition in ["always","actual healing","self HP<=35%","self HP<=20%"]) or (channel == "healing_done" and condition in ["owned healing","ally HP<=35%"]) or (channel == "shield_effect" and condition in ["owned guard shield","owned shield skill","owned shield","ally HP<=35%"])
+    return (channel == "healing_received" and condition in ["always","actual healing","self HP<=35%","self HP<=20%"]) or (channel == "healing_done" and condition in ["owned healing","ally HP<=35%"]) or (channel == "shield_effect" and condition in ["owned guard shield","owned shield skill","owned shield","ally HP<=35%","owned guard skill","owned guard at HP<=35%"])
 
 static func _forge_affix(line: Dictionary) -> bool:
-    return str(line.get("pool","")) == "C" and str(line.get("condition","")) in ["one eligible forging job","one eligible alchemy job","one eligible herbalism job","one eligible mining job"] and str(line.get("channel","")) in ["profession_work_speed","profession_xp"]
+    return str(line.get("pool","")) == "C" and str(line.get("condition","")) in ["one eligible forging job","one eligible alchemy job","one eligible herbalism job","one eligible mining job","one eligible talisman job"] and str(line.get("channel","")) in ["profession_work_speed","profession_xp"]
 
 static func _affix_supported(line: Dictionary) -> bool:
     return (str(line.get("pool","")) in ["A","B","rare"] and (_global_affix(line) or _context_affix(line) or _support_affix(line))) or _forge_affix(line)
@@ -1172,7 +1173,8 @@ static func support_factor(actor: Dictionary, target: Dictionary, channel: Strin
             "always","actual healing","owned eligible recovery except lifesteal": applies = true
             "self HP<=35%": applies = self_low
             "self HP<=20%": applies = float(actor.get("hp",0.0)) <= 0.2*float(actor.get("max_hp",1.0))
-            "owned healing","owned guard shield","owned shield skill","owned shield": applies = owned
+            "owned healing","owned guard shield","owned shield skill","owned shield","owned guard skill": applies = owned
+            "owned guard at HP<=35%": applies = owned and self_low
             "owned shield targets ally": applies = owned and ally
             "owned group shield skill","owned group support skill": applies = owned and group_skill
             "ally HP <=35%","ally HP<=35%": applies = owned and ally_low
@@ -1183,7 +1185,7 @@ static func support_factor(actor: Dictionary, target: Dictionary, channel: Strin
 # Only the actual paid profession job admission calls this consumer. Do not
 # apply to the generic learning multiplier or to an unrelated job.
 static func profession_effect_factor(effects: Array, profession: String, channel: String) -> float:
-    if not profession in ["alchemy","herbalism","mining"] or not channel in ["profession_work_speed","profession_xp"]:
+    if not profession in ["alchemy","herbalism","mining","talisman"] or not channel in ["profession_work_speed","profession_xp"]:
         return 1.0
     var bonus := 0.0
     for entry in effects:
@@ -1228,6 +1230,9 @@ static func has_owned_status(actor: Dictionary, target: Dictionary, now: float, 
         if str(row.get("caster","")) == owner and now < float(row.get("until",-1.0)):
             return true
     if not dot_only:
+        var armor: Dictionary = target.get("r24_player_defense_down",{})
+        if str(armor.get("caster","")) == owner and armor_down_value(target,now) > 0.0:
+            return true
         var mark: Dictionary = target.get("v63_marks",{}).get(owner,{})
         if now < float(mark.get("until",-1.0)):
             return true
@@ -1269,6 +1274,7 @@ static func direct_modifiers(effects: Array, self_actor: Dictionary, other: Dict
             "self HP <= 35%","self HP<=35%": applies = self_low
             "basic vs elite": applies = basic and elite
             "elite/boss direct hit": applies = incoming and elite
+            "direct hit while guarding": applies = incoming and (now < float(self_actor.get("guard_until",-1.0)) or (now < float(self_actor.get("learned_guard_until",-1.0)) and float(self_actor.get("learned_guard_factor",1.0)) < 1.0))
             "target has own active DoT": applies = not incoming and has_owned_status(self_actor,other,now,true)
             "target has own debuff": applies = not incoming and has_owned_status(self_actor,other,now)
             "target defense-down": applies = not incoming and armor_down_value(other,now) > 0.0 and (skill or channel == "all_damage")
