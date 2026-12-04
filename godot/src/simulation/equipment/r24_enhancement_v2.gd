@@ -1,5 +1,14 @@
 extends RefCounted
 
+# Single source for the existing six-grade enhancement XP anchor. Keep the
+# arithmetic module independent of the earned gear runtime that preloads it.
+const QUALITY_SCHEMA := 2
+const SIX_XP_ANCHOR := [1,3,5,7,9,12]
+
+static func xp_grade(item: Dictionary) -> int:
+    var grade := int(item.get("r24_grade",0))
+    return int(SIX_XP_ANCHOR[grade-1]) if int(item.get("r24_quality_schema",0)) == QUALITY_SCHEMA and grade >= 1 and grade <= 6 else grade
+
 # Physical costs are existing earned crafting materials, not free item grants.
 const LEGACY_V2_MULTIPLIERS := [1.0,1.04,1.08,1.12,1.16,1.25,1.30,1.35,1.40,1.45,1.60,1.66,1.72,1.78,1.84,2.05,2.12,2.19,2.26,2.33,2.65,2.75,2.85,2.95,3.05,3.50]
 const MULTIPLIERS := [1.0,1.04,1.08,1.12,1.16,1.25,1.30,1.35,1.40,1.45,1.55,1.60,1.65,1.70,1.75,1.90,1.95,2.00,2.05,2.10,2.25,2.32,2.39,2.46,2.53,2.75]
@@ -91,7 +100,7 @@ static func transfer_terms(a_realm: int, b_realm: int, a_grade: int, b_grade: in
 # no material receipt cannot generate a new refund or portable investment.
 static func progress(item: Dictionary, row: Dictionary) -> Dictionary:
     var realm := int(row.get("realm",0))
-    var grade := R24EarnedGear.xp_grade(item)
+    var grade := xp_grade(item)
     var level := int(item.get("r24_enhancement",0))
     if item.has("r24_enhancement_xp"):
         return {"xp":int(item["r24_enhancement_xp"]),"portable":int(item.get("r24_enhancement_portable_xp",0)),
@@ -122,7 +131,7 @@ static func valid_progress(item: Dictionary, row: Dictionary) -> bool:
     if not is_finite(float(xp)) or not is_finite(float(portable)) or int(xp) != xp or int(portable) != portable or xp < 0 or portable < 0 or portable > xp:
         return false
     var realm := int(row.get("realm",0))
-    var grade := R24EarnedGear.xp_grade(item)
+    var grade := xp_grade(item)
     if int(xp) > xp_threshold(realm,grade,25)+crystal_xp(material_tier(realm))-1 or level_for_xp(realm,grade,int(xp)) != int(item.get("r24_enhancement",0)):
         return false
     var stock_value := 0
@@ -153,7 +162,7 @@ static func settle_progress(item: Dictionary, row: Dictionary, admitted: Diction
     var portable := int(old["portable"])
     var stock: Dictionary = old["stock"]
     var realm := int(row["realm"])
-    var grade := R24EarnedGear.xp_grade(item)
+    var grade := xp_grade(item)
     var current := int(item["r24_enhancement"])
     var next := int(outcome["level"])
     if int(admitted.get("version",0)) == 4 and int(admitted.get("xp_before",-1)) != xp:

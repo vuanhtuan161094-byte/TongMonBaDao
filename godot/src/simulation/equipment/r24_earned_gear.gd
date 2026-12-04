@@ -949,14 +949,14 @@ static func record_boss_blueprint(state: SimulationState, spawn_data: Dictionary
     state.building_event_count += 1
     return selected
 
-const QUALITY_SCHEMA := 2
+const QUALITY_SCHEMA := EnhancementV2.QUALITY_SCHEMA
 const SIX_NAMES := ["Phàm phẩm","Lương phẩm","Thượng phẩm","Cực phẩm","Tuyệt phẩm","Thần phẩm"]
 const SIX_BASE := [1.0,1.08,1.17,1.27,1.38,1.495]
 const SIX_AFFIX := [1.0,1.05,1.10,1.15,1.20,1.275]
 const SIX_NORMAL := [0,2,3,4,5,6]
 const SIX_RARE := [0,0,0,1,1,2]
 const OLD_TO_SIX := [1,2,2,3,3,4,4,5,5,6,6,6]
-const SIX_XP_ANCHOR := [1,3,5,7,9,12]
+const SIX_XP_ANCHOR := EnhancementV2.SIX_XP_ANCHOR
 
 static func six_grade(old_grade: int) -> int:
     return int(OLD_TO_SIX[old_grade-1]) if old_grade >= 1 and old_grade <= 12 else 0
@@ -965,8 +965,7 @@ static func current_quality(item: Dictionary) -> bool:
     return int(item.get("r24_quality_schema",0)) == QUALITY_SCHEMA
 
 static func xp_grade(item: Dictionary) -> int:
-    var grade := int(item.get("r24_grade",0))
-    return int(SIX_XP_ANCHOR[grade-1]) if current_quality(item) and grade >= 1 and grade <= 6 else grade
+    return EnhancementV2.xp_grade(item)
 
 static func quality_key(grade: int, six: bool) -> String:
     return ("r24_grade6_%d" if six else "r24_grade_%d")%grade
