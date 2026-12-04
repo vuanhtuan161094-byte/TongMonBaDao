@@ -1,5 +1,42 @@
 # P3 — MAP / TERRAIN / ENVIRONMENT VISUAL AUTHORITY
 
+## MAP01 — MASTER DESIGN LOCK (2026-12-04)
+
+**Status: OWNER DIRECTION LOCKED / ENGINEERING BASELINE / ART AND IMPLEMENTATION PENDING.** This section is the single current decision index for the freeform Living Sect City Builder. Read it before any MAP01 work. Older sections below remain evidence/detail only where compatible; conflicting fixed-position, mandatory district, small-estate, mobile, mandatory old-art reuse and LS01 mockup instructions are superseded for MAP01. This does not alter non-MAP01 authorities. No new versioned design documents or parallel map engines.
+
+| ID | Locked product direction |
+|---|---|
+| LS-L01 | One freeform sect city builder inside ONE GAME. Player chooses layout, places, rotates where supported, moves eligible buildings, creates roads and decorates. No compulsory districts, fixed grid of lots, or preset city plan. Nine categories are organizational aids only. |
+| LS-L02 | Sect world target 512×512 logical cells; separate from existing PvE world. Isometric 2.5D, continuous pan/zoom, Web Desktop 1280×720. Do not change shared GRID or PvE coordinates as a shortcut. |
+| LS-L03 | Huyền Mặc Tiên Hiệp: colored hand-painted ink-wash, natural scenic terrain, restrained effects, readable architecture and workers. Rebuild MAP01 environment/building art from scratch where needed; no sunk-cost mandate. Old art remains in history and live fallback until replacement acceptance. LS01 geometric layout is rejected as final art. |
+| LS-L04 | True modular assets: separate terrain/material transitions, roads, scenery, buildings, ground anchors, shadows, actors and effects; no fixed painted city background or independent chunk paintings. One projection, scale, palette/material family and light direction. Seamless world-coordinate edges, cross-chunk object ownership and depth sorting. |
+| LS-L05 | Construction must respect unlocked land, real costs, existing prerequisites, occupancy, footprints, reachable doors and transaction/worker ownership. Preserve building IDs, levels, invested capital, assignments and real inventory when moving. No duplicate resource grants or destructive relocation/reset. |
+| LS-L06 | Eight existing professions determine work presentation: mining, forestry, herbalism, alchemy, forging, talisman, formation, logistics. Actual actions and job phases drive travel/work/carry/rest/return; no decorative NPC pretending to produce. Existing scheduler, Warehouse, receipts, clocks and economics remain authority. |
+| LS-L07 | MAP01 Mini Chibi crowd separate from combat art, same real disciple IDs. Shared standardized outfit per actual occupation/activity, no per-disciple bespoke sprite demand. Far view can be a dot; near view shows shared sprite. Progression aura begins white and culminates in gold/divine gold, visually separate from outfit, no new stats or currency. |
+| LS-L08 | Large population target 1,000–3,000; use culling, chunk streaming, shared atlas/batching, LOD and cached routes, bounded updates; no per-actor AStar every frame or per-actor particle emitter. Simulation continues offscreen; render budget must be measured on Web. |
+| LS-L09 | Quality gate: first approve one coherent concept and modular calibration; then same real module family must compose organic, production-oriented and grand layouts without seams or scale errors. Reject poor source/animation before bulk production. No prototype inflation, no new Studio, no geometric placeholders as finished art. |
+| LS-L10 | Preservation and scope: gameplay/EXP LOCK/+25/Core/Save, 24 AS-CHAR combat sets, PvE topology, monster art, combat VFX HOLD, existing UI/UX/equipment design and shared ownership remain unchanged. MAP01 art replacement is the only exception to approved-art preservation. No merge main, no new branch, no rig, no Codex Cloud, no external paid services. |
+
+### Engineering baselines — retain unless measured incompatibility requires review
+- Current projection 50×26 px diamond at zoom 1 (25:13 axes); proposed 16×16 chunks (1,024 world chunks), initial unlocked area 96×96 subject to existing land authority, not a free land grant. Preserve existing coordinate/Save mapping and layout version; no implicit migration.
+- LOD starting targets: 4–8 px far, 16–32 px mid, 48–64 px near; approximately ten role/outfit families; reuse compatible art only. Exact frame counts, animation directions, atlas layout, zoom thresholds, batch implementation, route caching budget and visible population cap are tunable, not owner-locked values.
+- Nine category labels K01–K09: administration, cultivation, residence/health, agriculture/forestry, logistics/commerce, crafting, recruitment, mining, departure. No requirement for nine physical districts or extra buildings.
+- Aura tier count, intermediate colors, mapping to existing realm/achievement, timing/intensity, palette hex, asset count, building visual upgrade tiers, exact road width, terrain seeds and scenic layout remain open until concept/calibration. No new economic travel penalty, road/decor/relocation charge, construction timer, land unlock or balancing formula inferred from art direction.
+
+### Delivery order and stop conditions
+| Gate | Required evidence before proceeding |
+|---|---|
+| LS02 — ART REBUILD | New coherent MAP01 art-direction concept, common style/camera/material references, modular calibration with no visible hard seams; owner visual approval before mass authoring or runtime code. |
+| LS03 — MAP FOUNDATION | Sect-only 512 bounds, seamless chunks, free camera, legacy coordinate compatibility and focused technical proof; coordinate shared paths before writes. |
+| LS04 — FREEFORM CONSTRUCTION | Real placement/move/road commands and valid door access, paid transaction integrity, existing building IDs/levels/ownership preserved through reload. |
+| LS05 — LIVING PRODUCTION | Real eight-role job-to-view mapping, shared outfits/white-to-gold aura, path/LOD/batching without changing economy or timing. |
+| LS06 — WORLD ART INTEGRATION | Complete terrain/roads/architecture/decor modules, same kit across three distinct user layouts; only approved replacement assets enter live routes. |
+| LS07 — WEB ACCEPTANCE | Exact-HEAD native 1280×720 screenshots near/far, boundary crossing, placement and save/reload, real production activity, measured 100/500/1,000/3,000 population cases. Existing focused CI/capture pipeline only. |
+
+LS02 is the next permitted scope: concept and module visual calibration only; no mass production or runtime edits before its visual gate. LS03–LS07 are sequencing labels, not independent implementations or authorization to edit shared gameplay. Existing LS01 detailed engineering notes remain compatible only under this index. Do not reopen locked decisions without a new explicit owner instruction.
+
+
+
 Date: 2026-10-03
 Status: CANONICAL MAP-ENVIRONMENT CONTRACT
 Source availability: MIXED — HISTORICAL PATH PACK UNRECOVERED / OTHER SETS PRODUCTION PENDING

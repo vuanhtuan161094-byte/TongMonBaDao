@@ -1,5 +1,9 @@
 # P3 — ART BIBLE / VISUAL STYLE GUIDE
 
+
+> **MAP01 current authority (2026-12-04):** [MASTER DESIGN LOCK](P3_ASSET_MAP_ENVIRONMENT.md#map01--master-design-lock-2026-12-04). For MAP01, this supersedes conflicting historic fixed-layout and mandatory old-art preservation rules. Other domains unchanged.
+
+
 Date: 2026-10-03
 Status: CANONICAL CROSS-CUTTING VISUAL GUIDE
 Locked since: 2026-10-03

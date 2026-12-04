@@ -1,4 +1,9 @@
 # AGENTS.md — TÔNG MÔN BÁ ĐẠO (compact execution router, 2026-11-29)
+
+
+## Owner lock — MAP01 freeform Living Sect City Builder (2026-12-04)
+For all MAP01 map/building/environment/crowd work, read [MAP01 MASTER DESIGN LOCK](docs/P3_ASSET_MAP_ENVIRONMENT.md#map01--master-design-lock-2026-12-04) FIRST. This is the single current MAP01 decision index; prior fixed layouts and mandatory old-art reuse are superseded only in this scope. Next LS02 concept and modular calibration; no runtime/asset activation before visual gate. Other gameplay, UI/UX, combat art/VFX, PvE, Save and ownership locks unchanged. No new design forks, no merge, rig, paid services or Codex Cloud.
+
 This is a routing/context optimization, not a gameplay redesign, permission change, or release approval. All prior owner decisions and scoped restrictions remain binding. Full previous instructions are preserved verbatim in [legacy policy](docs/operations/luna/AGENTS_LEGACY_20261129.md) (relative paths in that archived text refer to repository root); original location/links at [baseline](https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/d345e1d4883f8258c9f77d85e27a85dd57bf1e64/AGENTS.md). Read relevant sections before changing affected systems; do not ingest unrelated historical sections.
 ## Authority and write safety
 - Latest explicit owner instruction > applicable locked policy/canonical design > authorized packet > actual code and exact-SHA evidence. Never infer owner approval from tests or an agent report.

@@ -1,4 +1,8 @@
 # Start ONE GAME — TMB
+
+
+- MAP01 art/map/construction/crowd: read [MASTER DESIGN LOCK](../../P3_ASSET_MAP_ENVIRONMENT.md#map01--master-design-lock-2026-12-04) before historical map documents. Next scope LS02 visual concept/calibration only; other ownership locks remain.
+
 Current owner scope: Web only, no merge main, no new branch, no rig, no Codex Cloud.
 Use integration/pve-p0-playable-ui-20261103 (Draft PR #72). Fetch live HEAD each session; never treat a historical SHA or this index as the latest gameplay state. Preserve saves/local work. Do not scan the other branches unless explicitly requested.
 
