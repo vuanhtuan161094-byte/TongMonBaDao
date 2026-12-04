@@ -626,6 +626,52 @@ func record_capital_payment(state: SimulationState, operation_id: String, site_i
         "materials":materials,"day":int(state.tick/V2_DAY_TICKS),"tick":state.tick}
     state.sect.economy_a_event_count += 1
 
+# D16 prospective discretionary producer investment controls. Preserve
+# mandatory progression and first Forge construction, and legacy saves.
+const R11_CAPITAL_MODES := {"conserve":20,"balanced":50,"growth":75}
+const R11_CAPITAL_KEY := "r11_capital_mode"
+
+func set_r11_capital_mode(state: SimulationState, mode: String) -> Dictionary:
+    var hall := _r7_dispatch_hall(state)
+    if hall == null or not r24_funded_jobs_enabled(state) or not R11_CAPITAL_MODES.has(mode):
+        return {"ok":false,"reason":"capital_mode_unavailable"}
+    var data := hall.production_state.duplicate(true)
+    data[R11_CAPITAL_KEY] = mode
+    hall.production_state = data
+    state.building_event_count += 1
+    return {"ok":true,"mode":mode,"position":r11_capital_budget(state)}
+
+func r11_is_optional_capital_type(building_type: StringName) -> bool:
+    return building_type in [BuildingSystem.TYPE_MINE,BuildingSystem.TYPE_LINH_FOREST,BuildingSystem.TYPE_SPIRIT_FIELD,BuildingSystem.TYPE_ALCHEMY_HALL,BuildingSystem.TYPE_R24_FORGE]
+
+func r11_capital_budget(state: SimulationState) -> Dictionary:
+    var free := r24_available_cash(state)
+    var hall := _r7_dispatch_hall(state)
+    var mode := str(hall.production_state.get(R11_CAPITAL_KEY,"")) if hall != null else ""
+    var pct := int(R11_CAPITAL_MODES.get(mode,100))
+    if state == null or not R11_CAPITAL_MODES.has(mode) or not r24_funded_jobs_enabled(state):
+        return {"mode":"legacy","free_cash":free,"spent_today":0,"remaining":free}
+    var day := int(state.tick/V2_DAY_TICKS)
+    var spent := 0
+    for raw in state.sect.economy_a_receipts.values():
+        if not raw is Dictionary or int(raw.get("day",-1)) != day:
+            continue
+        var kind := str(raw.get("kind",""))
+        if kind in ["production_annex","forge_upgrade"]:
+            spent += maxi(0,int(raw.get("cost",0)))
+        elif kind == "building_upgrade":
+            var site: BuildingState = state.buildings.get(str(raw.get("site_id","")))
+            if site != null and r11_is_optional_capital_type(site.building_type):
+                spent += maxi(0,int(raw.get("cost",0)))
+    # Reconstruct the daily discretionary base from cash still available
+    # plus actually paid eligible investment. No forecast or stock value.
+    # Repeated purchases cannot each claim a fresh percentage of cash.
+    var remaining := mini(free,maxi(0,int((free+spent)*pct/100)-spent))
+    return {"mode":mode,"share_pct":pct,"free_cash":free,"spent_today":spent,"remaining":remaining}
+
+func r11_can_invest(state: SimulationState, amount: int) -> bool:
+    return amount >= 0 and amount <= int(r11_capital_budget(state).get("remaining",0))
+
 # Posted cash, encumbrances and actual new capital admission are different.
 # Never treat a stock valuation or a planned realm income ceiling as cash.
 func r24_capital_position(state: SimulationState) -> Dictionary:
@@ -634,7 +680,7 @@ func r24_capital_position(state: SimulationState) -> Dictionary:
     return {"posted_cash":state.sect.spirit_stones,"reserved_wages":r24_reserved_wages(state),
         "arrears":int(unpaid_work_wages(state).get("total",0)),
         "policy_reserve":maxi(0,int(state.sect.economy_a_policy.get("sect_pay_reserve",0))),
-        "spendable_cash":r24_available_cash(state)}
+        "spendable_cash":r24_available_cash(state),"discretionary_investment":r11_capital_budget(state)}
 
 # Read-only daily accounting from genuine canonical receipts. The result is
 # still PARTIAL: old capital payments, cultivation and recruitment sinks are

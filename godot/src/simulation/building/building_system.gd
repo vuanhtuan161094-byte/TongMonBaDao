@@ -507,8 +507,11 @@ func preview_production_annex(state: SimulationState, building_type: StringName)
     materials.erase("spirit_stones")
     if not warehouse.can_consume_requirements(state,materials):
         return {"ok":false,"reason":"producer_materials_missing","cost":cost}
-    if EconomySystem.new().r24_available_cash(state) < int(cost.get("spirit_stones",0)):
+    var economy := EconomySystem.new()
+    if economy.r24_available_cash(state) < int(cost.get("spirit_stones",0)):
         return {"ok":false,"reason":"producer_stones_missing","cost":cost}
+    if not economy.r11_can_invest(state,int(cost.get("spirit_stones",0))):
+        return {"ok":false,"reason":"discretionary_capital_limit","cost":cost,"budget":economy.r11_capital_budget(state)}
     return {"ok":true,"building_type":str(building_type),"ordinal":ordinal,"cost":cost}
 
 func build_paid_production_annex(state: SimulationState, building_type: StringName,
@@ -535,7 +538,7 @@ func build_paid_production_annex(state: SimulationState, building_type: StringNa
     if built == null or state.buildings.has(str(built.id)):
         return {"ok":false,"reason":"producer_id_conflict"}
     var price := int(cost["spirit_stones"])
-    if EconomySystem.new().r24_available_cash(state) < price or not warehouse.consume_requirements(state,materials):
+    if not EconomySystem.new().r11_can_invest(state,price) or not warehouse.consume_requirements(state,materials):
         return {"ok":false,"reason":"producer_payment_failed"}
     state.sect.spirit_stones -= price
     if building_type == TYPE_ALCHEMY_HALL:
@@ -1041,6 +1044,39 @@ func cancel_spirit_plot(state: SimulationState, field_id: StringName, plot_id: S
             continue
         if StringName(plots[index].get("status", "")) != PLOT_GROWING:
             return false
+        var plot: Dictionary = plots[index]
+        var phase := str(plot.get("r9_phase",""))
+        var id := str(plot.get("economy_a_wage_job_id",""))
+        if not phase.is_empty():
+            # Completed work cannot be cancelled to refund or duplicate input.
+            if id.is_empty() or state.sect.economy_a_receipts.has("wage:"+id):
+                return false
+            var crop := StringName(plot.get("crop_id",""))
+            if phase == "harvest":
+                # Release the worker; keep the mature crop and its unpaid
+                # frozen wage for the next qualified worker.
+                plot["r9_phase"] = "ready"
+                plot["assigned_worker_id"] = ""
+                plots[index] = plot
+                data["plots"] = plots
+                field.production_state = data
+                state.building_event_count += 1
+                return true
+            if phase in ["grow","ready"]:
+                # Do not destroy accepted investment through a worker-cancel
+                # command while there is no active worker to cancel.
+                return false
+            if phase == "propagate":
+                if not crop_registry.has(crop) or not warehouse.add(state,crop_registry.output_resource_id(crop),1):
+                    return false
+            elif phase == "plant" and bool(plot.get("r11_reused_seed",false)):
+                if _r9_seed_count(data,str(crop)) >= WarehouseSystem.MAX_SAFE_STACK:
+                    return false
+                _r9_seed_change(data,str(crop),1)
+            elif phase != "plant":
+                return false
+            state.sect.economy_a_receipts["cancel:"+id] = {"kind":"field_cancelled","job_id":id,"site_id":str(field.id),"crop_id":str(crop),"phase":phase,"tick":state.tick}
+            state.sect.economy_a_event_count += 1
         plots[index] = _empty_plot(str(plot_id))
         data["plots"] = plots
         field.production_state = data
@@ -1123,9 +1159,12 @@ func can_start_upgrade(state: SimulationState, building_id: StringName) -> Dicti
         if have < need:
             return {"ok": false, "reason": "missing_material", "material_id": str(material_id), "need": need, "have": have}
     var stone_need := int(cost.get("spirit_stones", 0))
-    var cash_available := EconomySystem.new().r24_available_cash(state)
+    var economy := EconomySystem.new()
+    var cash_available := economy.r24_available_cash(state)
     if cash_available < stone_need:
         return {"ok": false, "reason": "missing_spirit_stones", "need": stone_need, "have": cash_available}
+    if economy.r11_is_optional_capital_type(building.building_type) and not economy.r11_can_invest(state,stone_need):
+        return {"ok":false,"reason":"discretionary_capital_limit","need":stone_need,"budget":economy.r11_capital_budget(state)}
     return {"ok": true, "cost": cost}
 
 func start_upgrade(state: SimulationState, building_id: StringName, request_id: String = "") -> Dictionary:
@@ -1902,7 +1941,7 @@ func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, 
     var data := _ensure_spirit_field_state(state, field)
     var plots: Array = data.get("plots", [])
     var ready_index := _r9_ready_plot(data)
-    if ready_index >= 0 and DiscipleRealmProgressV2.owns_v2_progression(disciple) and EconomySystem.new().r24_funded_jobs_enabled(state):
+    if ready_index >= 0 and DiscipleRealmProgressV2.owns_v2_progression(disciple) and state.sect.economy_a_enabled:
         return _r9_start_harvest(state,field,data,ready_index,disciple,learning_factor)
     var planned := _first_startable_spirit_plot(state,field,data,disciple)
     if planned.is_empty():
@@ -1985,6 +2024,7 @@ func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, 
         var staged: Dictionary = plots[plot_index]
         var standard_seconds := float(R9_ACTIVE_SECONDS[str(crop_id)])
         staged["r9_phase"] = "plant"
+        staged["r11_reused_seed"] = reuse_seed
         staged["r9_growth_ticks"] = int(R9_GROWTH_TICKS[str(crop_id)])
         staged["r9_plant_wage"] = int(wage_cents/2)
         staged["r9_plant_xp"] = WorkforceSystem.r24_workload_base_xp(standard_seconds*0.5)*maxf(0.0,learning_factor)*spirit_field_xp_factor(field)*gear_xp
@@ -2788,7 +2828,7 @@ func _normalize_plot(value: Variant, index: int) -> Dictionary:
     if value.has("profession_xp_gain"):
         normalized["profession_xp_gain"] = maxf(float(value.get("profession_xp_gain",0.0)),0.0)
     if str(value.get("r9_phase","")) in ["plant","grow","ready","harvest","propagate"]:
-        for key in ["r9_phase","r9_growth_ticks","r9_plant_wage","r9_plant_xp"]:
+        for key in ["r9_phase","r9_growth_ticks","r9_plant_wage","r9_plant_xp","r11_reused_seed"]:
             if value.has(key):
                 normalized[key] = value[key]
     # Keep new, explicitly gated economic snapshots immutable during plot
@@ -2819,7 +2859,7 @@ func _first_empty_plot_index(plots: Array) -> int:
 
 func _field_has_startable_plot(state: SimulationState, field: BuildingState, worker: DiscipleState = null) -> bool:
     var data := _ensure_spirit_field_state(state, field)
-    if _r9_ready_plot(data) >= 0 and EconomySystem.new().r24_funded_jobs_enabled(state) and (worker == null or DiscipleRealmProgressV2.owns_v2_progression(worker)):
+    if _r9_ready_plot(data) >= 0 and state.sect.economy_a_enabled and (worker == null or DiscipleRealmProgressV2.owns_v2_progression(worker)):
         return true
     return not _first_startable_spirit_plot(state,field,data,worker).is_empty()
 

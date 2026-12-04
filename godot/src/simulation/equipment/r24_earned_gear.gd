@@ -2698,8 +2698,8 @@ static func start_upgrade(state: SimulationState, worker_id: StringName) -> Dict
         return {"ok":false,"reason":"forge_or_hall_level_gate"}
     var fee := int(plan["fee"])
     var inputs: Dictionary = plan["bom"].duplicate(true)
-    if EconomySystem.new().r24_available_cash(state) < fee or not WarehouseSystem.new().consume_requirements(state,inputs):
-        return {"ok":false,"reason":"forge_upgrade_unfunded"}
+    if not EconomySystem.new().r11_can_invest(state,fee) or not WarehouseSystem.new().consume_requirements(state,inputs):
+        return {"ok":false,"reason":"forge_upgrade_unfunded_or_capital_limit"}
     state.sect.spirit_stones -= fee
     var sequence := int(data.get("sequence",0))+1
     var job_id := "r24-forge:%s:%d"%[str(site.id),sequence]

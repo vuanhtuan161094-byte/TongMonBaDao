@@ -58,6 +58,10 @@ func _run() -> void:
         push_error("R10 regional authority/node mismatch")
         quit(1)
         return
+    if not _r11_capital_budget():
+        push_error("R11 cumulative capital admission mismatch")
+        quit(1)
+        return
     print("R24 ECONOMY WORKLOAD QUOTE PASS")
     quit(0)
 
@@ -374,3 +378,33 @@ func _r10_regional_gate() -> bool:
         return false
     state.tick = 36
     return int(economy.r10_source_snapshot(state,"hunt_r26")["stock"]) == 2 and economy.r10_source_snapshot(state,"hunt_r17").is_empty()
+
+func _r11_capital_budget() -> bool:
+    var state := P37Factory.create_state(3031223)
+    var economy := EconomySystem.new()
+    var buildings := BuildingSystem.new()
+    if not bool(economy.enable_v1(state).get("ok",false)) or buildings.ensure_main_hall(state) == null:
+        return false
+    state.sect.economy_a_policy["r24_funded_jobs"] = true
+    state.sect.economy_a_policy["sect_pay_reserve"] = 100
+    state.sect.spirit_stones = 1100
+    if not bool(economy.set_r11_capital_mode(state,"balanced").get("ok",false)):
+        return false
+    if not economy.r11_can_invest(state,500) or economy.r11_can_invest(state,501):
+        return false
+    var mine := buildings.primary_building(state,BuildingSystem.TYPE_MINE)
+    if mine == null:
+        return false
+    # Isolated capital receipt fixture: one actual cash debit. The
+    # admission predicate must subtract today's paid cost, not refresh it.
+    state.sect.spirit_stones -= 300
+    economy.record_capital_payment(state,"qa-invest",str(mine.id),"building_upgrade",{"spirit_stones":300})
+    var budget := economy.r11_capital_budget(state)
+    if int(budget["remaining"]) != 200 or int(budget["spent_today"]) != 300 or economy.r11_can_invest(state,201):
+        return false
+    if not bool(economy.set_r11_capital_mode(state,"conserve").get("ok",false)) or economy.r11_can_invest(state,1):
+        return false
+    if not bool(economy.set_r11_capital_mode(state,"growth").get("ok",false)) or not economy.r11_can_invest(state,450) or economy.r11_can_invest(state,451):
+        return false
+    state.tick += EconomySystem.V2_DAY_TICKS
+    return int(economy.r11_capital_budget(state)["remaining"]) == 525
