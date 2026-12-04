@@ -263,9 +263,11 @@ static func is_sect_training_skill(definition: Dictionary) -> bool:
     var slot := str(definition.get("slot",""))
     if generation == "human":
         return slot in ["basic","mobility","active","ultimate","passive"]
-    # E4: ordinary authored successors only; rare and derived moves stay locked.
+    # E4 ordinary successors plus explicitly sourced R24 rare replacements.
+    var variant := str(definition.get("variant_type",""))
+    var rare := generation == "divine" and variant == "rare_replacement" and bool(V63LearningSystem.r24_skill_routes().get(str(definition.get("id","")),{}).get("r24_rare_study",false))
     return generation in ["immortal","divine"] and slot in ["active","ultimate","passive"] \
-        and str(definition.get("variant_type","")) == "successor" \
+        and (variant == "successor" or rare) \
         and str(definition.get("lineage","")) in ["a","b"] \
         and not str(definition.get("parent_skill_id","")).is_empty()
 
@@ -292,6 +294,8 @@ static func sect_training_required_floor(definition: Dictionary) -> int:
 static func sect_training_offer(state: SimulationState, disciple: DiscipleState, definition: Dictionary, overrides: Dictionary = {}) -> Dictionary:
     if not is_sect_training_skill(definition):
         return _failure("not_sect_training_skill")
+    if str(definition.get("variant_type","")) == "rare_replacement" and not V63LearningSystem.uses_r24_skill_study(state,str(definition.get("id",""))):
+        return _failure("r24_rare_study_disabled")
     if not is_enabled(state,overrides) or not state.sect.v63_learning_opt_in or not V63FeatureGates.is_enabled("sect_school_training",overrides):
         return _failure("sect_training_opt_in_required")
     if disciple == null or not state.disciples.has(disciple.id):
@@ -2430,6 +2434,8 @@ static func validate_state(state: SimulationState) -> Array[String]:
                     valid_source = str(record.get("source_kind","")) == expected_source and str(record.get("source_codex_id","")).is_empty() \
                         and not branch_id.is_empty() and str(own.get("school","")) == str(skill.get("school","")) \
                         and (skill_branch.is_empty() or skill_branch == branch_id)
+                    if str(skill.get("variant_type","")) == "rare_replacement":
+                        valid_source = valid_source and not str(record.get("r24_study_job_id","")).is_empty() and bool(V63LearningSystem.r24_skill_routes().get(id,{}).get("r24_rare_study",false))
                     if generation != "human":
                         var parent_id := str(skill.get("parent_skill_id",""))
                         var parent: Dictionary = definitions.get(parent_id,{})

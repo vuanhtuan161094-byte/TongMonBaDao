@@ -30,6 +30,9 @@ static func uses_r24_skill_study(state: SimulationState, skill_id: String) -> bo
 static func direct_skill_source_reason(disciple: DiscipleState, route: Dictionary) -> String:
     if not DiscipleRealmProgressV2.progression_ready(disciple) or R24EarnedGear.realm(disciple) < int(route["required_realm"]):
         return "r24_skill_realm_required"
+    var parent_id := str(route.get("required_parent_node",""))
+    if not parent_id.is_empty() and not disciple.v63_learned_skill_nodes.has(parent_id):
+        return "r24_skill_predecessor_required"
     var source_id := str(route["source_skill_id"])
     var known: Dictionary = disciple.v63_learned_skill_nodes.get(source_id,{})
     if known.is_empty():

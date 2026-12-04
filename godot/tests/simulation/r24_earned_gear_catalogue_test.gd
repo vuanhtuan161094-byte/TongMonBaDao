@@ -238,6 +238,12 @@ func _run() -> void:
         quit(1)
         return
 
+    var passive_route := V63LearningSystem.study_definition(&"tmb.skill.sword.ngu_kiem.passive_01.human")
+    var rare_route := V63LearningSystem.study_definition(&"tmb.skill.sword.ngu_kiem.ultimate.rare.a")
+    if not bool(passive_route.get("r24_static_study",false)) or str(passive_route.get("source_skill_id","")).is_empty() or int(passive_route.get("practice_receipts",0)) != 8 or not bool(rare_route.get("r24_rare_study",false)) or str(rare_route.get("required_parent_node","")) != "tmb.skill.sword.ngu_kiem.ultimate.divine.a":
+        push_error("R24 earned passive/rare study sources")
+        quit(1)
+        return
     var armor_id := "tmb.skill.spear.pha_tran_thuong.active_02.human"
     var armor_phu := {"channel":"talisman","group":"design.phu.10","item_id":"test-armor","variant":"design.phu.10.r04","effect_tier":"human","charges":6}
     var armor_actor := {"side":"disciple","hp":100.0,"r24_earned_practice":true,"v63_skill_loadout":[armor_id],"r24_context_effects":[armor_phu]}
