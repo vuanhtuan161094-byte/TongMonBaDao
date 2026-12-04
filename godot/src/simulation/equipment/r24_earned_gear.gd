@@ -2480,7 +2480,7 @@ static func _complete_affix(state: SimulationState, job: Dictionary) -> bool:
     if item.is_empty() or str(item["recipe_id"]) != str(plan["recipe"]) or int(item["r24_grade"]) != int(plan["grade"]):
         return false
     var index := _affix_index(item,str(plan["line_id"]))
-    if index < 0 or item["r24_affixes"][index] != plan["before"]:
+    if index < 0 or not persisted_values_match(item["r24_affixes"][index],plan["before"]):
         return false
     var defs: Dictionary = affix_catalogue().get("lines",{})
     var line_id := str(plan["line_id"])
@@ -2488,7 +2488,7 @@ static func _complete_affix(state: SimulationState, job: Dictionary) -> bool:
     if str(plan["kind"]) == "reroll":
         var rare := str(defs[line_id]["pool"]) == "rare"
         var candidates := _affix_candidates(item,line_id,rare)
-        if candidates != plan["candidates"] or candidates.is_empty():
+        if not persisted_values_match(candidates,plan["candidates"]) or candidates.is_empty():
             return false
         var total := 0
         for candidate in candidates:
@@ -2809,6 +2809,11 @@ static func cancel_order_quote(state: SimulationState, job_id: String) -> Dictio
             return {"ok":false,"reason":"forge_construction_cancel_policy_required"}
         if not _valid_handoff_history(state,job):
             return {"ok":false,"reason":"forge_handoff_history_invalid"}
+        if not _special_snapshot_matches(site.production_state,job):
+            return {"ok":false,"reason":"forge_cancel_special_snapshot_conflict"}
+        for reserved_id in job.get("item_snapshots",{}):
+            if not persisted_values_match(state.sect.equipment_items.get(str(reserved_id),{}),job["item_snapshots"][reserved_id]):
+                return {"ok":false,"reason":"forge_cancel_item_snapshot_conflict"}
         var unstarted := state.tick == int(job.get("started_tick",-1))
         if not unstarted and int(job.get("r24_wage_cents",-1)) > 0 and int(job.get("work_last_tick",-1)) != state.tick:
             return {"ok":false,"reason":"forge_wait_for_scheduler_accounting"}
@@ -2999,6 +3004,7 @@ static func _valid_handoff_history(state: SimulationState, job: Dictionary) -> b
         return false
     var previous := ""
     var total := 0
+    var previous_tick := int(job.get("started_tick",0))
     for index in range(history.size()):
         var entry = history[index]
         if not entry is Dictionary:
@@ -3008,7 +3014,7 @@ static func _valid_handoff_history(state: SimulationState, job: Dictionary) -> b
         var to_id := str(entry.get("replacement",""))
         var earned := int(entry.get("earned_cents",-1))
         var tick := int(entry.get("tick",-1))
-        if str(entry.get("segment","")) != segment or from_id.is_empty() or to_id.is_empty() or from_id == to_id or earned < 0 or tick < int(job.get("started_tick",0)) or tick > state.tick or (not previous.is_empty() and previous != from_id):
+        if str(entry.get("segment","")) != segment or from_id.is_empty() or to_id.is_empty() or from_id == to_id or earned < 0 or tick < previous_tick or tick > state.tick or (not previous.is_empty() and previous != from_id):
             return false
         var receipt = state.sect.economy_a_receipts.get("wage:"+segment,{})
         if earned > 0:
@@ -3017,6 +3023,7 @@ static func _valid_handoff_history(state: SimulationState, job: Dictionary) -> b
         elif state.sect.economy_a_receipts.has("wage:"+segment):
             return false
         previous = to_id
+        previous_tick = tick
         total += earned
     if history.is_empty():
         return true
@@ -3053,9 +3060,20 @@ static func _terminal_handoff_matches(state: SimulationState, id: String, record
     var job := {"job_id":id,"worker_id":record.get("worker_id",""),"handoff_count":history.size(),"handoffs":history,"original_wage_cents":record.get("original_wage_cents",-1),"r24_wage_cents":final_cents}
     if not _valid_handoff_history(state,job):
         return false
-    if str(record.get("status","")) == "cancelled":
-        return int(record.get("wage_due_cents",-1)) >= 0 and int(record.get("released_wage_cents",-1)) >= 0 and int(record["wage_due_cents"])+int(record["released_wage_cents"]) == final_cents
-    return true
+    var cancelled := str(record.get("status","")) == "cancelled"
+    var due := int(record.get("wage_due_cents",-1)) if cancelled else final_cents
+    if cancelled and (due < 0 or int(record.get("released_wage_cents",-1)) < 0 or due+int(record["released_wage_cents"]) != final_cents):
+        return false
+    var receipt_id := "wage:"+id
+    if cancelled and due == 0:
+        return not state.sect.economy_a_receipts.has(receipt_id)
+    var receipt = state.sect.economy_a_receipts.get(receipt_id,{})
+    if not receipt is Dictionary or str(receipt.get("kind","")) != "wage" or str(receipt.get("job_id","")) != id or str(receipt.get("worker_id","")) != str(record.get("worker_id","")):
+        return false
+    if int(receipt.get("frozen_wage_cents",-1)) != due:
+        return false
+    var delivery = receipt.get("delivery",{})
+    return delivery is Dictionary and str(delivery.get("kind","")) == ("forge_cancelled" if cancelled else "forge_completed")
 
 # EQ07 transaction boundary: validate persisted queues before offline replay.
 static func validate_transaction_state(state: SimulationState) -> String:

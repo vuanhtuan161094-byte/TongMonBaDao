@@ -1367,7 +1367,7 @@ func start_regional_expedition(state: SimulationState, region: String, gather_id
     var extract_ticks := maxi(1,ceili(float(spec["seconds"])/60.0/maxf(0.25,speed)))
     var job := {"job_id":id,"region":region,"site":"C06","resource":resource,"quantity":R10_CARGO,"cargo":0,
         "gather_id":str(gather_id),"haul_id":str(haul_id),"gather_wage":gather_wage,"haul_wage":haul_wage,
-        "gather_xp":workforce.expected_profession_xp_gain(state,gather,WorkforceSystem.PROF_MINING,WorkforceSystem.r24_workload_base_xp(float(spec["seconds"]))),
+        "gather_xp":workforce.expected_profession_xp_gain(state,gather,WorkforceSystem.PROF_MINING,WorkforceSystem.r24_workload_base_xp(float(spec["seconds"])))*R24EarnedGear.paid_profession_factor(state,gather,"mining","profession_xp",gather_wage),
         "haul_xp":workforce.expected_profession_xp_gain(state,haul,WorkforceSystem.PROF_LOGISTICS,WorkforceSystem.r24_workload_base_xp(240.0)),
         "phase":"outbound","started_tick":state.tick,"finish_tick":state.tick+R10_LEG_TICKS,"extract_ticks":extract_ticks}
     node["stock"] = int(node["stock"])-R10_CARGO

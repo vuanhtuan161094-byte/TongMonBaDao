@@ -150,6 +150,15 @@ func _run() -> void:
     site.production_state["jobs"] = [saved_job.duplicate(true)]
     R24EarnedGear.process_site(state,site)
     if not _check(int(R24EarnedGear.enhancement_progress(state.sect.equipment_items["qa-a"])["xp"]) == 100 and site.production_state["jobs"].is_empty() and state.sect.spirit_stones == paid_cash and worker.spirit_stones == paid_worker_cash and WorkforceSystem.new().profession_xp(worker,WorkforceSystem.PROF_FORGING) == paid_xp,"duplicate enhancement settlement, wage and XP"): return
+    # Preserve actual destination unlock: low-level forge must reject without
+    # spending money or reserving the source/destination. Then use a qualified
+    # isolated fixture to exercise the paid transfer lifecycle.
+    var dest_level := int(R24EarnedGear.definition(DEST)["level"])
+    var low_cash := state.sect.spirit_stones
+    var low_stock := state.sect.warehouse_resources.duplicate(true)
+    var denied_transfer := R24EarnedGear.start_order(state,worker_id,SOURCE,"transfer","qa-a","qa-b")
+    if not _check(not bool(denied_transfer.get("ok",false)) and str(denied_transfer.get("reason","")) == "target_forge_level_required" and int(denied_transfer.get("required_level",0)) == dest_level and state.sect.spirit_stones == low_cash and state.sect.warehouse_resources == low_stock and not R24EarnedGear.item_reserved(state,"qa-a") and not R24EarnedGear.item_reserved(state,"qa-b"),"destination forge unlock and no debit: "+str(denied_transfer)): return
+    site.level = dest_level
     var transfer_order := R24EarnedGear.start_order(state,worker_id,SOURCE,"transfer","qa-a","qa-b")
     if not _check(bool(transfer_order.get("ok",false)),"paid transfer admission: "+str(transfer_order)): return
     _finish(state,site,transfer_order)
@@ -213,7 +222,12 @@ func _run() -> void:
     if not _check(bool(R24EarnedGear.dismantle_equipment(state,craft_id,recycle).get("ok",false)) and not state.sect.equipment_items.has(craft_id),"dismantle consumes instance"): return
     for resource in recycle["items"]:
         if not _check(warehouse.quantity(state,StringName(resource)) == int(quantities.get(resource,0))+int(recycle["items"][resource]),"dismantle output exact"): return
-    state = SimulationState.from_dict(JSON.parse_string(JSON.stringify(state.to_dict())))
+    if not _check(saves.save_to_path(state,save_path) == OK,"save final paid lifecycle"): return
+    state = saves.load_from_path(save_path)
+    for suffix in ["",".bak",".tmp"]:
+        if FileAccess.file_exists(save_path+suffix):
+            DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path+suffix))
+    if not _check(state != null,"reload final paid lifecycle"): return
     if not _check(not bool(R24EarnedGear.dismantle_equipment(state,craft_id,recycle).get("ok",false)) and not state.sect.equipment_items.has(craft_id),"dismantle replay after reload"): return
     print("R24 ENHANCEMENT PAID LIFECYCLE PASS")
     quit(0)
