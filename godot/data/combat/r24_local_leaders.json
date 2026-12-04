@@ -78,6 +78,30 @@
       "telegraph_seconds": 1.5,
       "once_per_life": true,
       "counterplay": "interrupt or disengage during short modifier"
+    },
+    "signature": {
+      "id": "tmb.monster.skill.thiet_boi_hung.signature",
+      "name": "Thiết Bối Hùng · Kim Hộ Giáp",
+      "mechanic": "guard",
+      "shape": "self_guard",
+      "damage_ratio": 0,
+      "range": 0,
+      "target_limit": 1,
+      "cast_seconds": 0.6,
+      "cooldown_seconds": 11,
+      "element": "metal",
+      "effect": {
+        "id": "shield",
+        "duration_seconds": 3,
+        "magnitude": 0.24
+      },
+      "target_policy": "nearest",
+      "telegraph_seconds": 0.6,
+      "interruptible": false,
+      "counterplay": "Ngừng dồn sát thương khi có giáp; phá thế sau khi hết hiệu lực.",
+      "animation_id": "tmb.monster.anim.thiet_boi_hung.cast",
+      "vfx_id": "tmb.monster.vfx.thiet_boi_hung.signature",
+      "status": "authored_not_runtime"
     }
   },
   "hunt_r03": {
@@ -159,6 +183,30 @@
       "telegraph_seconds": 1.5,
       "once_per_life": true,
       "counterplay": "interrupt or disengage during short modifier"
+    },
+    "signature": {
+      "id": "tmb.monster.skill.xich_diem_bao.signature",
+      "name": "Xích Diễm Báo · Hỏa Ảnh Tập",
+      "mechanic": "assassin",
+      "shape": "dash_single",
+      "damage_ratio": 1.848,
+      "range": 6,
+      "target_limit": 1,
+      "cast_seconds": 0.65,
+      "cooldown_seconds": 10,
+      "element": "fire",
+      "effect": {
+        "id": "mark",
+        "duration_seconds": 3,
+        "magnitude": 0.12
+      },
+      "target_policy": "lowest_hp",
+      "telegraph_seconds": 0.65,
+      "interruptible": true,
+      "counterplay": "Bảo vệ mục tiêu máu thấp, giữ khoảng cách.",
+      "animation_id": "tmb.monster.anim.xich_diem_bao.cast",
+      "vfx_id": "tmb.monster.vfx.xich_diem_bao.signature",
+      "status": "authored_not_runtime"
     }
   },
   "hunt_r04": {
@@ -240,6 +288,30 @@
       "telegraph_seconds": 1.5,
       "once_per_life": true,
       "counterplay": "interrupt or disengage during short modifier"
+    },
+    "signature": {
+      "id": "tmb.monster.skill.han_suong_ho.signature",
+      "name": "Hàn Sương Hồ · Băng Hiệu Lệnh",
+      "mechanic": "pack",
+      "shape": "ally_buff",
+      "damage_ratio": 0,
+      "range": 5,
+      "target_limit": 4,
+      "cast_seconds": 0.8,
+      "cooldown_seconds": 12,
+      "element": "ice",
+      "effect": {
+        "id": "attack_buff",
+        "duration_seconds": 4,
+        "magnitude": 0.18
+      },
+      "target_policy": "allies",
+      "telegraph_seconds": 0.8,
+      "interruptible": true,
+      "counterplay": "Ưu tiên hạ thủ lĩnh trước khi đàn được cường hóa.",
+      "animation_id": "tmb.monster.anim.han_suong_ho.cast",
+      "vfx_id": "tmb.monster.vfx.han_suong_ho.signature",
+      "status": "authored_not_runtime"
     }
   },
   "hunt_r05": {
@@ -531,6 +603,30 @@
       "telegraph_seconds": 1.5,
       "once_per_life": true,
       "counterplay": "interrupt or disengage during short modifier"
+    },
+    "signature": {
+      "id": "tmb.monster.skill.anh_duc_ma_sat.signature",
+      "name": "Ảnh Dực Ma Sát · Phong Phệ Độc",
+      "mechanic": "poison",
+      "shape": "cone",
+      "damage_ratio": 0.954,
+      "range": 3,
+      "target_limit": 3,
+      "cast_seconds": 1,
+      "cooldown_seconds": 11,
+      "element": "wind",
+      "effect": {
+        "id": "poison",
+        "duration_seconds": 4,
+        "magnitude": 0.1
+      },
+      "target_policy": "nearest",
+      "telegraph_seconds": 1,
+      "interruptible": true,
+      "counterplay": "Rời vùng phun độc; giải độc nếu có.",
+      "animation_id": "tmb.monster.anim.anh_duc_ma_sat.cast",
+      "vfx_id": "tmb.monster.vfx.anh_duc_ma_sat.signature",
+      "status": "authored_not_runtime"
     }
   },
   "hunt_r08": {
@@ -612,6 +708,30 @@
       "telegraph_seconds": 1.5,
       "once_per_life": true,
       "counterplay": "interrupt or disengage during short modifier"
+    },
+    "signature": {
+      "id": "tmb.monster.skill.han_duc_yeu_nga.signature",
+      "name": "Hàn Dực Yêu Nga · Băng Phá Giáp",
+      "mechanic": "artillery",
+      "shape": "projectile",
+      "damage_ratio": 1.77,
+      "range": 7,
+      "target_limit": 1,
+      "cast_seconds": 0.9,
+      "cooldown_seconds": 8,
+      "element": "ice",
+      "effect": {
+        "id": "defense_down",
+        "duration_seconds": 3,
+        "magnitude": 0.16
+      },
+      "target_policy": "highest_defense",
+      "telegraph_seconds": 0.9,
+      "interruptible": true,
+      "counterplay": "Đổi mục tiêu chịu đòn, tránh đường đạn.",
+      "animation_id": "tmb.monster.anim.han_duc_yeu_nga.cast",
+      "vfx_id": "tmb.monster.vfx.han_duc_yeu_nga.signature",
+      "status": "authored_not_runtime"
     }
   },
   "hunt_r09": {
@@ -798,6 +918,30 @@
       "telegraph_seconds": 1.5,
       "once_per_life": true,
       "counterplay": "interrupt or disengage during short modifier"
+    },
+    "signature": {
+      "id": "tmb.monster.skill.hac_lien_ma_nu.signature",
+      "name": "Hắc Liên Ma Nữ · Âm Ảnh Tập",
+      "mechanic": "assassin",
+      "shape": "dash_single",
+      "damage_ratio": 1.947,
+      "range": 6,
+      "target_limit": 1,
+      "cast_seconds": 0.65,
+      "cooldown_seconds": 9,
+      "element": "nether",
+      "effect": {
+        "id": "mark",
+        "duration_seconds": 3,
+        "magnitude": 0.12
+      },
+      "target_policy": "lowest_hp",
+      "telegraph_seconds": 0.65,
+      "interruptible": true,
+      "counterplay": "Bảo vệ mục tiêu máu thấp, giữ khoảng cách.",
+      "animation_id": "tmb.monster.anim.hac_lien_ma_nu.cast",
+      "vfx_id": "tmb.monster.vfx.hac_lien_ma_nu.signature",
+      "status": "authored_not_runtime"
     }
   },
   "hunt_r12": {
@@ -879,6 +1023,30 @@
       "telegraph_seconds": 1.5,
       "once_per_life": true,
       "counterplay": "interrupt or disengage during short modifier"
+    },
+    "signature": {
+      "id": "tmb.monster.skill.bang_phach_loc.signature",
+      "name": "Băng Phách Lộc · Băng Hiệu Lệnh",
+      "mechanic": "pack",
+      "shape": "ally_buff",
+      "damage_ratio": 0,
+      "range": 5,
+      "target_limit": 4,
+      "cast_seconds": 0.8,
+      "cooldown_seconds": 13,
+      "element": "ice",
+      "effect": {
+        "id": "attack_buff",
+        "duration_seconds": 4,
+        "magnitude": 0.18
+      },
+      "target_policy": "allies",
+      "telegraph_seconds": 0.8,
+      "interruptible": true,
+      "counterplay": "Ưu tiên hạ thủ lĩnh trước khi đàn được cường hóa.",
+      "animation_id": "tmb.monster.anim.bang_phach_loc.cast",
+      "vfx_id": "tmb.monster.vfx.bang_phach_loc.signature",
+      "status": "authored_not_runtime"
     }
   },
   "hunt_r13": {
@@ -1065,6 +1233,30 @@
       "telegraph_seconds": 1.5,
       "once_per_life": true,
       "counterplay": "interrupt or disengage during short modifier"
+    },
+    "signature": {
+      "id": "tmb.monster.skill.bach_cot_yeu_nhan.signature",
+      "name": "Bạch Cốt Yêu Nhân · Thổ Ảnh Tập",
+      "mechanic": "assassin",
+      "shape": "dash_single",
+      "damage_ratio": 1.947,
+      "range": 6,
+      "target_limit": 1,
+      "cast_seconds": 0.65,
+      "cooldown_seconds": 10,
+      "element": "earth",
+      "effect": {
+        "id": "mark",
+        "duration_seconds": 3,
+        "magnitude": 0.12
+      },
+      "target_policy": "lowest_hp",
+      "telegraph_seconds": 0.65,
+      "interruptible": true,
+      "counterplay": "Bảo vệ mục tiêu máu thấp, giữ khoảng cách.",
+      "animation_id": "tmb.monster.anim.bach_cot_yeu_nhan.cast",
+      "vfx_id": "tmb.monster.vfx.bach_cot_yeu_nhan.signature",
+      "status": "authored_not_runtime"
     }
   },
   "hunt_r16": {
@@ -1461,6 +1653,30 @@
       "telegraph_seconds": 1.5,
       "once_per_life": true,
       "counterplay": "interrupt or disengage during short modifier"
+    },
+    "signature": {
+      "id": "tmb.monster.skill.bat_tu_huyet_ma.signature",
+      "name": "Bất Tử Huyết Ma · Âm Phệ Độc",
+      "mechanic": "poison",
+      "shape": "cone",
+      "damage_ratio": 1.062,
+      "range": 3,
+      "target_limit": 3,
+      "cast_seconds": 1,
+      "cooldown_seconds": 9,
+      "element": "nether",
+      "effect": {
+        "id": "poison",
+        "duration_seconds": 4,
+        "magnitude": 0.1
+      },
+      "target_policy": "nearest",
+      "telegraph_seconds": 1,
+      "interruptible": true,
+      "counterplay": "Rời vùng phun độc; giải độc nếu có.",
+      "animation_id": "tmb.monster.anim.bat_tu_huyet_ma.cast",
+      "vfx_id": "tmb.monster.vfx.bat_tu_huyet_ma.signature",
+      "status": "authored_not_runtime"
     }
   },
   "hunt_r21": {
@@ -1647,6 +1863,30 @@
       "telegraph_seconds": 1.5,
       "once_per_life": true,
       "counterplay": "interrupt or disengage during short modifier"
+    },
+    "signature": {
+      "id": "tmb.monster.skill.hac_nhat_ma_vuong.signature",
+      "name": "Hắc Nhật Ma Vương · Hỏa Ảnh Tập",
+      "mechanic": "assassin",
+      "shape": "dash_single",
+      "damage_ratio": 1.749,
+      "range": 6,
+      "target_limit": 1,
+      "cast_seconds": 0.65,
+      "cooldown_seconds": 10,
+      "element": "fire",
+      "effect": {
+        "id": "mark",
+        "duration_seconds": 3,
+        "magnitude": 0.12
+      },
+      "target_policy": "lowest_hp",
+      "telegraph_seconds": 0.65,
+      "interruptible": true,
+      "counterplay": "Bảo vệ mục tiêu máu thấp, giữ khoảng cách.",
+      "animation_id": "tmb.monster.anim.hac_nhat_ma_vuong.cast",
+      "vfx_id": "tmb.monster.vfx.hac_nhat_ma_vuong.signature",
+      "status": "authored_not_runtime"
     }
   },
   "hunt_r23": {
@@ -1728,6 +1968,30 @@
       "telegraph_seconds": 1.5,
       "once_per_life": true,
       "counterplay": "interrupt or disengage during short modifier"
+    },
+    "signature": {
+      "id": "tmb.monster.skill.thai_duong_kim_o.signature",
+      "name": "Thái Dương Kim Ô · Kim Phá Giáp",
+      "mechanic": "artillery",
+      "shape": "projectile",
+      "damage_ratio": 1.77,
+      "range": 7,
+      "target_limit": 1,
+      "cast_seconds": 0.9,
+      "cooldown_seconds": 9,
+      "element": "metal",
+      "effect": {
+        "id": "defense_down",
+        "duration_seconds": 3,
+        "magnitude": 0.16
+      },
+      "target_policy": "highest_defense",
+      "telegraph_seconds": 0.9,
+      "interruptible": true,
+      "counterplay": "Đổi mục tiêu chịu đòn, tránh đường đạn.",
+      "animation_id": "tmb.monster.anim.thai_duong_kim_o.cast",
+      "vfx_id": "tmb.monster.vfx.thai_duong_kim_o.signature",
+      "status": "authored_not_runtime"
     }
   },
   "hunt_r24": {
@@ -1914,6 +2178,30 @@
       "telegraph_seconds": 1.5,
       "once_per_life": true,
       "counterplay": "interrupt or disengage during short modifier"
+    },
+    "signature": {
+      "id": "tmb.monster.skill.van_cot_huyet_ho.signature",
+      "name": "Vạn Cốt Huyết Hổ · Thổ Ảnh Tập",
+      "mechanic": "assassin",
+      "shape": "dash_single",
+      "damage_ratio": 1.947,
+      "range": 6,
+      "target_limit": 1,
+      "cast_seconds": 0.65,
+      "cooldown_seconds": 8,
+      "element": "earth",
+      "effect": {
+        "id": "mark",
+        "duration_seconds": 3,
+        "magnitude": 0.12
+      },
+      "target_policy": "lowest_hp",
+      "telegraph_seconds": 0.65,
+      "interruptible": true,
+      "counterplay": "Bảo vệ mục tiêu máu thấp, giữ khoảng cách.",
+      "animation_id": "tmb.monster.anim.van_cot_huyet_ho.cast",
+      "vfx_id": "tmb.monster.vfx.van_cot_huyet_ho.signature",
+      "status": "authored_not_runtime"
     }
   },
   "hunt_r26": {
@@ -2205,6 +2493,30 @@
       "telegraph_seconds": 1.5,
       "once_per_life": true,
       "counterplay": "interrupt or disengage during short modifier"
+    },
+    "signature": {
+      "id": "tmb.monster.skill.hon_don_co_thu.signature",
+      "name": "Hỗn Độn Cổ Thụ · Mộc Nhiếp Hồn",
+      "mechanic": "drain",
+      "shape": "single",
+      "damage_ratio": 1.219,
+      "range": 4,
+      "target_limit": 1,
+      "cast_seconds": 1,
+      "cooldown_seconds": 11,
+      "element": "wood",
+      "effect": {
+        "id": "lifesteal",
+        "duration_seconds": 0,
+        "magnitude": 0.25
+      },
+      "target_policy": "highest_hp",
+      "telegraph_seconds": 1,
+      "interruptible": true,
+      "counterplay": "Ngắt thi triển hoặc rời tầm đánh.",
+      "animation_id": "tmb.monster.anim.hon_don_co_thu.cast",
+      "vfx_id": "tmb.monster.vfx.hon_don_co_thu.signature",
+      "status": "authored_not_runtime"
     }
   },
   "hunt_r29": {

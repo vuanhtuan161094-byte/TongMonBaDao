@@ -80,6 +80,10 @@ func _run() -> void:
             push_error("R24 authored leader identity, stats or pool mismatch")
             quit(1)
             return
+        if leader.get("control_signature",leader.get("signature",{})).is_empty() or str(leader.get("phase_modifier",{}).get("channel","")).is_empty():
+            push_error("R24 local leader signature coverage mismatch")
+            quit(1)
+            return
         local_count += 1
     if local_count != 25:
         push_error("R24 local leader route coverage mismatch")
@@ -237,8 +241,8 @@ func _run() -> void:
     var calm_phu := {"channel":"talisman","group":"design.phu.05","item_id":"test-calm","variant":"design.phu.05.r03","effect_tier":"human","charges":5}
     var calm_target := {"side":"disciple","hp":100.0,"r24_earned_practice":true,"stats":{"effect_resistance":0.2},"r24_context_effects":[calm_phu]}
     var calm_caster := {"side":"monster","stats":{"effect_hit":0.0}}
-    var calm_plan := R24LocalLeaderCombat.control_chance(calm_caster,calm_target,"human",0.0)
-    if not is_equal_approx(float(calm_plan["chance"]),0.7) or not R24EarnedGear.commit_talisman(calm_target,calm_plan["phu"],0.0) or not is_equal_approx(float(R24LocalLeaderCombat.control_chance(calm_caster,calm_target,"human",1.0)["chance"]),0.8) or not is_equal_approx(float(R24LocalLeaderCombat.control_chance(calm_caster,calm_target,"immortal",25.0)["chance"]),0.8):
+    var calm_plan := R24EarnedGear.leader_control_chance(calm_caster,calm_target,"human",0.0)
+    if not is_equal_approx(float(calm_plan["chance"]),0.7) or not R24EarnedGear.commit_talisman(calm_target,calm_plan["phu"],0.0) or not is_equal_approx(float(R24EarnedGear.leader_control_chance(calm_caster,calm_target,"human",1.0)["chance"]),0.8) or not is_equal_approx(float(R24EarnedGear.leader_control_chance(calm_caster,calm_target,"immortal",25.0)["chance"]),0.8):
         push_error("R24 calm resistance, charge, cooldown or tier mismatch")
         quit(1)
         return

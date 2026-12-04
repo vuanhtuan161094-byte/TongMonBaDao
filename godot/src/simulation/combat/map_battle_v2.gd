@@ -781,6 +781,7 @@ func step(viewed_map: bool = false) -> Dictionary:
     var performance_started_usec := Time.get_ticks_usec() if performance_logging_enabled else 0
     now += STEP_SECONDS
     _process_status_effects()
+    R24EarnedGear.leader_tick_poison(self)
     V63HumanSkillCombatSystem.process_status_effects(self)
     _release_casts()
     var actor_ids: Array = actors.keys()
@@ -831,7 +832,7 @@ func step(viewed_map: bool = false) -> Dictionary:
             if world_mode and str(actor["side"]) == "monster":
                 _patrol_world_actor(actor)
             continue
-        if not world_mode and R24LocalLeaderCombat.try_begin(self,actor,target):
+        if not world_mode and R24EarnedGear.leader_try_begin(self,actor,target):
             continue
         if _try_skittish_withdraw(actor,target):
             continue
@@ -898,7 +899,7 @@ func step(viewed_map: bool = false) -> Dictionary:
             var action_stats: Dictionary = V63HumanSkillCombatSystem.effective_attack_stats(actor,actor.get("stats",{}))
             var interval := CombatStatsV2.effective_interval(
                 1.65 if str(actor["side"]) == "monster" else float(actor.get("basic_interval",1.6)),
-                float(action_stats.get("attack_speed",0.0))+R24LocalLeaderCombat.phase_bonus(actor,"attack_speed",now)
+                float(action_stats.get("attack_speed",0.0))+R24EarnedGear.leader_phase_bonus(actor,"attack_speed",now)
             )
             if interval <= 0.0:
                 # A -100% or worse attack-speed modifier disables basic hits;
@@ -1416,7 +1417,12 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
     var a_stats: Dictionary = V63HumanSkillCombatSystem.effective_attack_stats(attacker,attacker["stats"])
     var t_stats: Dictionary = V63HumanSkillCombatSystem.effective_defense_stats(target,target["stats"])
     t_stats["defense"] = float(t_stats.get("defense",0.0))*R24EarnedGear.sustained_talisman_factor(target,"design.phu.06")
-    var leader_reduction := R24LocalLeaderCombat.phase_bonus(target,"damage_reduction",now)
+    if not world_mode:
+        a_stats["attack"] = float(a_stats.get("attack",0.0))*(1.0+R24EarnedGear.leader_status_value(attacker,"attack_buff",now))
+        t_stats["defense"] = float(t_stats["defense"])*(1.0-R24EarnedGear.leader_status_value(target,"defense_down",now))
+        if kind not in ["dot","v63_poison","r24_special_packet"]:
+            ratio *= 1.0+R24EarnedGear.leader_status_value(target,"mark",now,str(attacker["id"]))
+    var leader_reduction := R24EarnedGear.leader_phase_bonus(target,"damage_reduction",now)
     if leader_reduction > 0.0:
         t_stats["damage_reduction"] = minf(0.95,float(t_stats.get("damage_reduction",0.0))+leader_reduction)
     var unguarded_t_stats: Dictionary = t_stats.duplicate(true)
@@ -1500,6 +1506,13 @@ func _deal_direct(attacker: Dictionary, target: Dictionary, ratio: float, kind: 
     )
     if not bool(hit.get("ok",false)):
         return 0.0
+    if not world_mode and now < float(target.get("r24_leader_shield_until",-1.0)) and not R24EarnedGear.leader_definition(target).is_empty():
+        var leader_shield := maxf(0.0,float(target.get("r24_leader_shield_hp",0.0)))
+        var absorbed := minf(leader_shield,maxf(0.0,float(hit.get("damage",0.0))))
+        if absorbed > 0.0:
+            target["r24_leader_shield_hp"] = leader_shield-absorbed
+            hit["damage"] = float(hit["damage"])-absorbed
+            _event("r24_leader_shield_absorbed",{"actor_id":str(target["id"]),"amount":absorbed})
     var shield_remaining := maxf(0.0,float(target.get("v63_capacity_shield_remaining",0.0)))
     var shield_absorbed := 0.0
     var shield_skill_id := str(target.get("v63_capacity_shield_skill_id",""))
@@ -1898,7 +1911,7 @@ func _release_casts() -> void:
         if world_mode:
             caster["world_recover_until"] = now+WORLD_SKILL_RECOVERY
         if cast.has("r24_leader_action"):
-            R24LocalLeaderCombat.release(self,cast,caster)
+            R24EarnedGear.leader_release(self,cast,caster)
             continue
         if cast.has("v63_skill_id"):
             V63HumanSkillCombatSystem.release_cast(self,cast,caster)

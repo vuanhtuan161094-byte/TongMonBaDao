@@ -1684,3 +1684,275 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
         state.building_event_count += 1
     data["jobs"] = remaining
     site.production_state = data
+
+
+# R3.14 finite local leaders only. Existing battle owns damage and receipts.
+static func leader_definition(actor: Dictionary) -> Dictionary:
+    var id := str(actor.get("r24_local_leader_id",""))
+    if id.is_empty() or str(actor.get("side","")) != "monster" or str(actor.get("tier","")) != "boss":
+        return {}
+    var row := HuntingMapV2.local_leader(id.get_slice("/",0))
+    if str(row.get("id","")) != id or str(row.get("species_id","")) != str(actor.get("species_id","")):
+        return {}
+    return row
+
+static func leader_phase_bonus(actor: Dictionary, channel: String, now: float) -> float:
+    if now >= float(actor.get("r24_leader_phase_until",-1.0)):
+        return 0.0
+    var row := leader_definition(actor)
+    var modifier: Dictionary = row.get("phase_modifier",{})
+    return float(modifier.get("value",0.0)) if str(modifier.get("channel","")) == channel else 0.0
+
+static func leader_try_begin(battle: MapBattleV2, actor: Dictionary, target: Dictionary) -> bool:
+    if battle.world_mode or target.is_empty() or float(actor.get("hp",0.0)) <= 0.0:
+        return false
+    var row := leader_definition(actor)
+    if row.is_empty():
+        return false
+    var origin: Vector2 = actor["position"]
+    var center: Vector2 = target["position"]
+    var phase: Dictionary = row.get("phase_modifier",{})
+    if not phase.is_empty() and not bool(actor.get("r24_leader_phase_spent",false)) and float(actor["hp"])/float(actor["max_hp"]) <= float(row["phase_threshold"]):
+        actor["r24_leader_phase_spent"] = true
+        var delay := float(phase["telegraph_seconds"])
+        battle.pending_casts.append({"caster":str(actor["id"]),"center":origin,"ready":battle.now+delay,"radius":0.0,"ratio":0.0,"maximum":0,"r24_leader_action":"phase"})
+        battle._event("telegraph",{"caster":str(actor["id"]),"center":origin,"radius":0.0,"release_at":battle.now+delay,"skill":"r24_local_leader_phase"})
+        return true
+    var skill: Dictionary = row.get("control_signature",row.get("signature",{}))
+    if skill.is_empty() or battle.now < float(actor["next_skill"]):
+        return false
+    var shape := str(skill["shape"])
+    if shape in ["self_guard","ally_buff"]:
+        center = origin
+    elif origin.distance_to(center) > float(skill["range"]):
+        return false
+    var delay := float(skill["cast_seconds"])
+    # D16 lacks angle/width/radius: use 90-degree cone, 0.8-cell half-width
+    # line, and existing boss circle radius 2.8. Save fixed origin/aim.
+    var radius := 2.8 if shape == "circle" else float(skill["range"])
+    battle.pending_casts.append({"caster":str(actor["id"]),"center":center,"ready":battle.now+delay,
+        "radius":radius,"ratio":float(skill["damage_ratio"]),"maximum":int(skill["target_limit"]),
+        "r24_leader_action":"control" if row.has("control_signature") else "signature","origin_x":origin.x,"origin_y":origin.y,"target_id":str(target["id"])})
+    actor["next_skill"] = battle.now+float(skill["cooldown_seconds"])
+    battle._event("telegraph",{"caster":str(actor["id"]),"center":center,"radius":radius,"release_at":battle.now+delay,"skill":str(skill["id"]),"shape":shape})
+    return true
+
+static func leader_control_chance(caster: Dictionary, target: Dictionary, tier: String, now: float) -> Dictionary:
+    var defense: Dictionary = target.get("stats",{}).duplicate(true)
+    var attack: Dictionary = caster.get("stats",{})
+    var before := CombatStatsV2.ordinary_status_chance(1.0,attack,defense)
+    var phu: Dictionary = {}
+    var imprint: Dictionary = {}
+    if bool(target.get("r24_earned_practice",false)):
+        imprint = ready_chanvan(target,"design.chanvan.05",now)
+        if not imprint.is_empty() and str(imprint.get("effect_tier","")) == tier:
+            defense["effect_resistance"] = float(defense.get("effect_resistance",0.0))+0.12
+        else:
+            imprint = {}
+        phu = ready_talisman(target,"design.phu.05",now)
+        if not phu.is_empty() and str(phu.get("effect_tier","")) == tier:
+            var before_phu := CombatStatsV2.ordinary_status_chance(1.0,attack,defense)
+            defense["effect_resistance"] = float(defense.get("effect_resistance",0.0))+0.10
+            if is_equal_approx(before_phu,CombatStatsV2.ordinary_status_chance(1.0,attack,defense)):
+                phu = {}
+        else:
+            phu = {}
+    var chance := CombatStatsV2.ordinary_status_chance(1.0,attack,defense)
+    if is_equal_approx(before,chance):
+        phu = {}
+        imprint = {}
+    return {"chance":chance,"base_chance":before,"phu":phu,"chanvan":imprint}
+
+static func _leader_matches(point: Vector2, origin: Vector2, aim: Vector2, shape: String, reach: float) -> bool:
+    var delta := point-origin
+    var direction := (aim-origin).normalized()
+    if shape == "circle":
+        return delta.length() <= reach+2.8 and point.distance_to(aim) <= 2.8
+    if direction.is_zero_approx() or delta.length() > reach:
+        return false
+    if shape == "cone":
+        return delta.is_zero_approx() or delta.normalized().dot(direction) >= 0.70710678
+    if shape == "charge_line":
+        return delta.dot(direction) >= 0.0 and absf(delta.cross(direction)) <= 0.8
+    return false
+
+static func leader_release(battle: MapBattleV2, cast: Dictionary, caster: Dictionary) -> void:
+    if battle.world_mode or float(caster.get("hp",0.0)) <= 0.0:
+        return
+    var row := leader_definition(caster)
+    if row.is_empty():
+        return
+    if str(cast.get("r24_leader_action","")) == "phase":
+        if not bool(caster.get("r24_leader_phase_spent",false)) or caster.has("r24_leader_phase_until"):
+            return
+        var phase: Dictionary = row.get("phase_modifier",{})
+        caster["r24_leader_phase_until"] = battle.now+float(phase["duration_seconds"])
+        battle._event("r24_leader_phase",{"actor_id":str(caster["id"]),"channel":str(phase["channel"]),"value":float(phase["value"]),"until":caster["r24_leader_phase_until"]})
+        return
+    if str(cast.get("r24_leader_action","")) == "signature":
+        _leader_release_signature(battle,cast,caster,row)
+        return
+    if str(cast.get("r24_leader_action","")) != "control":
+        return
+    var skill: Dictionary = row.get("control_signature",{})
+    if skill.is_empty():
+        return
+    var origin := Vector2(float(cast.get("origin_x",INF)),float(cast.get("origin_y",INF)))
+    var aim: Vector2 = cast["center"]
+    if not battle.is_world_position_allowed(origin) or origin.distance_to(aim) > float(skill["range"])+0.001:
+        return
+    var ids: Array = battle.actors.keys()
+    ids.sort()
+    var candidates: Array = []
+    for raw_id in ids:
+        var target: Dictionary = battle.actors[raw_id]
+        if str(target.get("side","")) != "disciple" or float(target.get("hp",0.0)) <= 0.0 or bool(target.get("is_v63_summon",false)):
+            continue
+        if _leader_matches(target["position"],origin,aim,str(skill["shape"]),float(skill["range"])):
+            candidates.append(target)
+    candidates.sort_custom(func(a,b):
+        var da: float = (a["position"] as Vector2).distance_squared_to(aim)
+        var db: float = (b["position"] as Vector2).distance_squared_to(aim)
+        return str(a["id"]) < str(b["id"]) if is_equal_approx(da,db) else da < db)
+    var realm := int(row["realm"])
+    var tier := "human" if realm <= 10 else ("immortal" if realm <= 20 else "divine")
+    var effect: Dictionary = skill["effect"]
+    for i in range(mini(candidates.size(),int(skill["target_limit"]))):
+        var target: Dictionary = candidates[i]
+        var damage := battle._deal_direct(caster,target,float(skill["damage_ratio"]),"area_slam",false,str(skill["element"]),false)
+        if damage <= 0.0 or float(target["hp"]) <= 0.0:
+            continue
+        var status := str(effect["id"])
+        var until := battle.now+float(effect["duration_seconds"])
+        var lock_key := "r24_leader_slow_until" if status == "slow" else "r24_leader_action_lock_until"
+        var displacement := Vector2.ZERO
+        if status == "knockback":
+            var pos: Vector2 = target["position"]
+            displacement = battle._keep_inside(pos+(pos-origin).normalized()*float(effect["magnitude"]))-pos
+        if until <= float(target.get(lock_key,-1.0)) and displacement.is_zero_approx():
+            continue
+        var plan := leader_control_chance(caster,target,tier,battle.now)
+        var phu: Dictionary = plan["phu"]
+        if not phu.is_empty() and commit_talisman(target,phu,battle.now):
+            battle._event("r24_talisman_used",{"actor_id":str(target["id"]),"item_id":str(phu["item_id"]),"variant":str(phu["variant"])})
+        var imprint: Dictionary = plan["chanvan"]
+        if not imprint.is_empty():
+            commit_chanvan(target,imprint,battle.now)
+        var chance := float(plan["chance"])
+        var passed := chance >= 1.0 or (chance > 0.0 and battle.rng.chance(chance))
+        battle._event("r24_status_check",{"caster":str(caster["id"]),"target":str(target["id"]),"skill_id":str(skill["id"]),"status":status,"chance":chance,"base_chance":float(plan["base_chance"]),"passed":passed})
+        if not passed:
+            continue
+        target[lock_key] = maxf(float(target.get(lock_key,-1.0)),until)
+        if status == "knockback" and not displacement.is_zero_approx():
+            target["position"] = (target["position"] as Vector2)+displacement
+            battle._event("move",{"actor_id":str(target["id"]),"position":target["position"]})
+        battle._event("r24_leader_control",{"caster":str(caster["id"]),"target":str(target["id"]),"skill_id":str(skill["id"]),"status":status,"until":until})
+
+# Authored non-control signatures. Effects are finite and use canonical HP
+# settlement. A monster's defense-down cannot be re-labelled as a player skill.
+static func _leader_release_signature(battle: MapBattleV2, cast: Dictionary, caster: Dictionary, row: Dictionary) -> void:
+    var skill: Dictionary = row.get("signature",{})
+    if skill.is_empty():
+        return
+    var effect: Dictionary = skill["effect"]
+    var kind := str(effect["id"])
+    var shape := str(skill["shape"])
+    var value := float(effect["magnitude"])
+    var duration := float(effect["duration_seconds"])
+    var origin := Vector2(float(cast.get("origin_x",INF)),float(cast.get("origin_y",INF)))
+    var aim: Vector2 = cast["center"]
+    if not battle.is_world_position_allowed(origin) or origin.distance_to(aim) > float(skill["range"])+0.001:
+        return
+    var ids: Array = battle.actors.keys()
+    ids.sort()
+    if kind == "shield":
+        caster["r24_leader_shield_hp"] = float(caster["max_hp"])*value
+        caster["r24_leader_shield_until"] = battle.now+duration
+        battle._event("r24_leader_shield",{"actor_id":str(caster["id"]),"skill_id":str(skill["id"]),"capacity":caster["r24_leader_shield_hp"],"until":caster["r24_leader_shield_until"]})
+        return
+    if kind == "attack_buff":
+        var allies: Array = []
+        for id in ids:
+            var ally: Dictionary = battle.actors[id]
+            if str(ally.get("side","")) == "monster" and float(ally.get("hp",0.0)) > 0.0 and origin.distance_to(ally["position"]) <= float(skill["range"]):
+                allies.append(ally)
+        allies.sort_custom(func(a,b):
+            var da: float = (a["position"] as Vector2).distance_squared_to(origin)
+            var db: float = (b["position"] as Vector2).distance_squared_to(origin)
+            return str(a["id"]) < str(b["id"]) if is_equal_approx(da,db) else da < db)
+        for i in range(mini(allies.size(),int(skill["target_limit"]))):
+            var ally: Dictionary = allies[i]
+            ally["r24_leader_attack_buff"] = {"value":value,"until":battle.now+duration}
+            battle._event("r24_leader_attack_buff",{"caster":str(caster["id"]),"target":str(ally["id"]),"skill_id":str(skill["id"]),"value":value,"until":battle.now+duration})
+        return
+    var targets: Array = []
+    if shape == "cone":
+        for id in ids:
+            var candidate: Dictionary = battle.actors[id]
+            if str(candidate.get("side","")) == "disciple" and float(candidate.get("hp",0.0)) > 0.0 and not bool(candidate.get("is_v63_summon",false)) and _leader_matches(candidate["position"],origin,aim,shape,float(skill["range"])):
+                targets.append(candidate)
+        targets.sort_custom(func(a,b):
+            var da: float = (a["position"] as Vector2).distance_squared_to(aim)
+            var db: float = (b["position"] as Vector2).distance_squared_to(aim)
+            return str(a["id"]) < str(b["id"]) if is_equal_approx(da,db) else da < db)
+    else:
+        var target: Dictionary = battle.actors.get(str(cast.get("target_id","")),{})
+        if not target.is_empty() and str(target.get("side","")) == "disciple" and float(target.get("hp",0.0)) > 0.0 and not bool(target.get("is_v63_summon",false)) and origin.distance_to(target["position"]) <= float(skill["range"]):
+            targets.append(target)
+            if shape == "dash_single":
+                var destination: Vector2 = target["position"]
+                var direction := (destination-origin).normalized()
+                caster["position"] = battle._keep_inside(destination-direction*1.0)
+                battle._event("move",{"actor_id":str(caster["id"]),"position":caster["position"]})
+    for i in range(mini(targets.size(),int(skill["target_limit"]))):
+        var target: Dictionary = targets[i]
+        var damage := battle._deal_direct(caster,target,float(skill["damage_ratio"]),"area_slam",false,str(skill["element"]),false)
+        if damage <= 0.0:
+            continue
+        if kind == "lifesteal":
+            var restore := minf(float(caster["max_hp"])-float(caster["hp"]),damage*value)
+            if restore > 0.0:
+                caster["hp"] = float(caster["hp"])+restore
+                battle._event("r24_leader_lifesteal",{"actor_id":str(caster["id"]),"amount":restore,"skill_id":str(skill["id"])})
+            continue
+        if float(target["hp"]) <= 0.0:
+            continue
+        var chance := CombatStatsV2.ordinary_status_chance(1.0,caster["stats"],target["stats"])
+        if chance <= 0.0 or (chance < 1.0 and not battle.rng.chance(chance)):
+            continue
+        var status := {"caster":str(caster["id"]),"skill_id":str(skill["id"]),"value":value,"until":battle.now+duration}
+        if kind == "poison":
+            status["next_tick"] = battle.now+1.0
+            status["element"] = str(skill["element"])
+        target["r24_leader_"+kind] = status
+        battle._event("r24_leader_status",{"caster":str(caster["id"]),"target":str(target["id"]),"skill_id":str(skill["id"]),"status":kind,"until":battle.now+duration})
+
+static func leader_status_value(actor: Dictionary, kind: String, now: float, caster_id: String = "") -> float:
+    var status: Dictionary = actor.get("r24_leader_"+kind,{})
+    if now >= float(status.get("until",-1.0)) or (not caster_id.is_empty() and str(status.get("caster","")) != caster_id):
+        return 0.0
+    return clampf(float(status.get("value",0.0)),0.0,0.5)
+
+static func leader_tick_poison(battle: MapBattleV2) -> void:
+    if battle.world_mode:
+        return
+    var ids: Array = battle.actors.keys()
+    ids.sort()
+    for id in ids:
+        var target: Dictionary = battle.actors[id]
+        var status: Dictionary = target.get("r24_leader_poison",{})
+        if status.is_empty():
+            continue
+        var caster: Dictionary = battle.actors.get(str(status.get("caster","")),{})
+        var row := leader_definition(caster)
+        var skill: Dictionary = row.get("signature",{})
+        if float(target.get("hp",0.0)) <= 0.0 or float(caster.get("hp",0.0)) <= 0.0 or str(skill.get("id","")) != str(status.get("skill_id","")) or str(skill.get("effect",{}).get("id","")) != "poison":
+            target.erase("r24_leader_poison")
+            continue
+        var due := float(status.get("next_tick",INF))
+        if due <= battle.now+0.000001 and due <= float(status.get("until",-1.0)):
+            status["next_tick"] = due+1.0
+            battle._deal_direct(caster,target,float(skill["effect"]["magnitude"]),"dot",false,str(skill["element"]),false)
+        if battle.now >= float(status.get("until",-1.0)):
+            target.erase("r24_leader_poison")
