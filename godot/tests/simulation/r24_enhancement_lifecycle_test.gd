@@ -46,8 +46,17 @@ func _run() -> void:
     site.level = maxi(1,int(R24EarnedGear.definition(SOURCE)["level"]))
     site.production_state = {"jobs":[],"blueprints":{},"learned":{},"sequence":0}
     state.buildings[str(site.id)] = site
-    worker.work_group_id = &"forge_hall"
+    # Fixture starts with exactly one assigned forge worker; don't bypass
+    # production slot availability or the canonical worker eligibility guard.
+    for other in state.disciples.values():
+        if other.id != worker_id and other.work_group_id == &"forge_hall":
+            other.work_group_id = &""
+            other.worksite_building_id = &""
+    worker.work_group_id = site.worker_group_id
     worker.worksite_building_id = site.id
+    state.sect.workforce_event_count += 1
+    state.building_event_count += 1
+    if not _check(site == buildings.primary_building(state,BuildingSystem.TYPE_R24_FORGE) and site.status == BuildingSystem.STATUS_ACTIVE and buildings.active_worker_ids(state,site).has(worker_id) and R24EarnedGear._available(state,worker),"forge fixture eligibility: "+str({"site":str(site.id),"status":str(site.status),"group":str(worker.work_group_id),"active":buildings.active_worker_ids(state,site),"id":str(worker_id),"ready":DiscipleRealmProgressV2.progression_ready(worker),"hp":worker.hp,"injury":worker.injury_level,"region":str(worker.region_id),"active_job":str(worker.active_job_id),"study":worker.v63_study_job,"work_cycle":worker.work_cycle_state,"busy":R24EarnedGear.worker_busy(state,worker_id),"timed":buildings.disciple_has_active_timed_recipe(state,worker_id),"plot":buildings.disciple_has_active_spirit_plot(state,worker_id),"body":DiscipleBodyTrainingFacilityV2.has_reserved_slot(state,worker)})): return
     state.sect.spirit_stones = 10000
     if not _check(warehouse.add(state,&"thanh_thiet",100) and warehouse.add(state,&"linh_moc",100),"fixture warehouse setup"): return
     var crystal := &"r24.enhance.crystal.1"

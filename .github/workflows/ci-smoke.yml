@@ -65,11 +65,12 @@ jobs:
           bash tools/qa/run_godot_strict.sh --headless --path godot --editor --quit
       - name: Canonical save and warehouse smoke
         run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/safe_02_warehouse_migration_test.gd
-      - name: Explicit enhancement acceptance (catalogue and XP)
+      - name: Explicit enhancement acceptance (paid lifecycle)
         if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[enhancement-qa]') }}
-        run: |
-          bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/r24_enhancement_lifecycle_test.gd
-          bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/r24_earned_gear_catalogue_test.gd
+        run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/r24_enhancement_lifecycle_test.gd
+      - name: Explicit enhancement acceptance (catalogue and XP)
+        if: ${{ !cancelled() && github.event_name == 'push' && contains(github.event.head_commit.message, '[enhancement-qa]') }}
+        run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/r24_earned_gear_catalogue_test.gd
 
   # Explicitly requested one-off visual capture; ordinary pushes remain smoke-only.
   pve_video:
