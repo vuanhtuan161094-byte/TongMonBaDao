@@ -678,6 +678,16 @@ func _run() -> void:
             push_error("R24 named boss cooldown exact boundary "+boss_id)
             quit(1)
             return
+        cooldown_state.sect.v2_pve_settlement_receipts = {"qa-living":{"v63_boss_id":boss_id,"settled_tick":200,"outcome":"defeat","r24_boss_recovery":{"life_id":"qa-life","seed":219,"difficulty":3,"hp_ratio":0.25,"phase":3,"summoned_phase":1}}}
+        cooldown_state.tick = 200
+        var recovering := V63HumanSkillCombatSystem.ranked_boss_admission(cooldown_state,boss_id,str(route["region"]))
+        cooldown_state.tick = 201
+        var retry := V63HumanSkillCombatSystem.ranked_boss_admission(cooldown_state,boss_id,str(route["region"]))
+        var life: Dictionary = retry.get("recovery",{})
+        if bool(recovering.get("ok",false)) or not bool(retry.get("ok",false)) or str(life.get("life_id","")) != "qa-life" or int(life.get("difficulty",0)) != 3 or int(life.get("seed",0)) != 219 or int(life.get("phase",0)) != 3 or not is_equal_approx(float(life.get("hp_ratio",0.0)),0.25+40.0*V63HumanSkillCombatSystem.ranked_boss_recovery_rate(boss_id)):
+            push_error("R24 named boss living recovery "+boss_id)
+            quit(1)
+            return
         var base_spawn := HuntingMapV2.spawn(str(route["region"]),5,"qa-ranked:"+boss_id,219)
         var ranked_spawn := V63HumanSkillCombatSystem.install_boss_spawn(base_spawn,boss_id,true,true)
         if not bool(ranked_spawn.get("ok",false)) or str(ranked_spawn["boss_actor"].get("r24_boss_rank","")) != str(route["rank"]) or int(ranked_spawn["boss_actor"]["realm_index"]) != int(route["realm"]):

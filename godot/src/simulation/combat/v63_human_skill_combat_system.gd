@@ -2269,6 +2269,41 @@ static func ranked_boss_cooldown_ticks(boss_id: String) -> int:
         return 0
     return maxi(1,ceili(float(route["cooldown"])/float(R24_BOSS_COOLDOWN_DIVISOR)))
 
+# D16 candidate recovery coefficients, applied only between attempts.
+# One simulation tick is one minute; no offline combat or rewards.
+static func ranked_boss_recovery_rate(boss_id: String) -> float:
+    match str(R24_NAMED_BOSS_ROUTES.get(boss_id,{}).get("rank","")):
+        "thu_linh": return 0.002
+        "dai_yeu": return 0.0015
+        "yeu_vuong": return 0.001
+    return 0.0
+
+static func ranked_boss_recovery(state: SimulationState, boss_id: String) -> Dictionary:
+    var latest: Dictionary = {}
+    var latest_id := ""
+    for key in state.sect.v2_pve_settlement_receipts:
+        var receipt = state.sect.v2_pve_settlement_receipts[key]
+        if not receipt is Dictionary or str(receipt.get("v63_boss_id","")) != boss_id:
+            continue
+        if latest.is_empty() or int(receipt.get("settled_tick",0)) > int(latest.get("settled_tick",0)) or (int(receipt.get("settled_tick",0)) == int(latest.get("settled_tick",0)) and str(key) > latest_id):
+            latest = receipt
+            latest_id = str(key)
+    if latest.is_empty() or str(latest.get("outcome","")) == "win":
+        return {}
+    var life: Dictionary = latest.get("r24_boss_recovery",{})
+    if life.is_empty():
+        return {}
+    var hp := float(life.get("hp_ratio",0.0))
+    var phase := int(life.get("phase",0))
+    var summoned := int(life.get("summoned_phase",0))
+    if not is_finite(hp) or hp <= 0.0 or hp > 1.0 or phase < 1 or phase > 3 or summoned < 1 or summoned > phase or not HuntingMapV2.valid_choice(str(R24_NAMED_BOSS_ROUTES[boss_id]["region"]),int(life.get("difficulty",0))) or str(life.get("life_id","")).is_empty():
+        return {"invalid":true}
+    var result := life.duplicate(true)
+    var elapsed := maxi(0,state.tick-int(latest.get("settled_tick",0)))*60
+    result["hp_ratio"] = minf(1.0,hp+float(maxi(0,elapsed-20))*ranked_boss_recovery_rate(boss_id))
+    result["available_tick"] = int(latest.get("settled_tick",0))+1
+    return result
+
 static func ranked_boss_admission(state: SimulationState, boss_id: String, region: String) -> Dictionary:
     var route: Dictionary = R24_NAMED_BOSS_ROUTES.get(boss_id,{})
     if route.is_empty() or str(route["region"]) != region:
@@ -2276,6 +2311,13 @@ static func ranked_boss_admission(state: SimulationState, boss_id: String, regio
     for snapshot in state.sect.v2_pve_active_runs.values():
         if snapshot is Dictionary and str(snapshot.get("v63_boss_id","")) == boss_id:
             return _failure("named_boss_life_already_active")
+    var recovery := ranked_boss_recovery(state,boss_id)
+    if bool(recovery.get("invalid",false)):
+        return _failure("invalid_ranked_boss_recovery")
+    if not recovery.is_empty():
+        if state.tick < int(recovery["available_tick"]):
+            return {"ok":false,"reason":"named_boss_recovering","available_tick":int(recovery["available_tick"])}
+        return {"ok":true,"route":route.duplicate(true),"cooldown_ticks":ranked_boss_cooldown_ticks(boss_id),"recovery":recovery}
     var available_tick := 0
     for receipt in state.sect.v2_pve_settlement_receipts.values():
         if receipt is Dictionary and str(receipt.get("v63_boss_id","")) == boss_id:

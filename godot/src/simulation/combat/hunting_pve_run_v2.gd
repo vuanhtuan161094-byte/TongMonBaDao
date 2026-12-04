@@ -35,16 +35,21 @@ func begin(
     # New funded named encounters cannot opt out of the existing authored
     # tier gate by passing false. Old saved battles retain their own version.
     var ranked_boss := R24EarnedGear.enabled(state) and not v63_boss_id.is_empty()
+    var boss_recovery: Dictionary = {}
     if ranked_boss:
         scale_boss_to_tier = true
         var admission := V63HumanSkillCombatSystem.ranked_boss_admission(state,v63_boss_id,region)
         if not bool(admission.get("ok",false)):
             return admission
+        boss_recovery = admission.get("recovery",{})
     if party_members.is_empty() or party_members.size() > MapBattleV2.MAX_DISCIPLES:
         return {"ok":false,"reason":"invalid_party_size"}
     if encounter_id.is_empty() or state.sect.v2_pve_active_runs.has(encounter_id) or state.sect.v2_pve_reward_claims.has(encounter_id) or state.sect.v2_pve_settlement_receipts.has(encounter_id):
         return {"ok":false,"reason":"duplicate_or_empty_encounter_id"}
     var level := HuntingMapV2.selected_level(state,region)
+    if not boss_recovery.is_empty():
+        level = int(boss_recovery["difficulty"])
+        seed = int(boss_recovery["seed"])
     if not HuntingMapV2.valid_choice(region,level):
         return {"ok":false,"reason":"invalid_map_level"}
     if HuntingMapV2.R24_REGIONS.has(region) and party_members.size() > 6:
@@ -134,10 +139,18 @@ func begin(
         if not bool(installed_boss.get("ok",false)):
             return installed_boss
         spawned = installed_boss["spawn_data"]
+        if ranked_boss:
+            spawned["r24_boss_life_id"] = str(boss_recovery.get("life_id",encounter_id))
     var map_battle := MapBattleV2.new(seed)
     var ready := map_battle.setup(encounter_id,actors,spawned["monsters"])
     if not bool(ready.get("ok",false)):
         return ready
+    if not boss_recovery.is_empty():
+        for actor in map_battle.actors.values():
+            if str(actor.get("v63_boss_id","")) == v63_boss_id:
+                actor["hp"] = float(actor["max_hp"])*float(boss_recovery["hp_ratio"])
+                actor["v63_boss_phase"] = int(boss_recovery["phase"])
+                actor["v63_summoned_phase"] = int(boss_recovery["summoned_phase"])
     owner_state = state
     region_id = region
     spawn_data = spawned
@@ -1000,6 +1013,13 @@ func _settle_terminal() -> Dictionary:
     var boss_id := str(spawn_data.get("v63_boss_id",""))
     if not boss_id.is_empty():
         terminal_receipt["v63_boss_id"] = boss_id
+        if int(spawn_data.get("r24_named_boss_rank_version",0)) == 1:
+            var life_id := str(spawn_data.get("r24_boss_life_id",encounter))
+            terminal_receipt["r24_boss_life_id"] = life_id
+            if battle.outcome != "win":
+                for actor in battle.actors.values():
+                    if str(actor.get("v63_boss_id","")) == boss_id and float(actor.get("hp",0.0)) > 0.0:
+                        terminal_receipt["r24_boss_recovery"] = {"life_id":life_id,"seed":int(spawn_data["reward_seed"]),"difficulty":int(spawn_data["level"]),"hp_ratio":float(actor["hp"])/float(actor["max_hp"]),"phase":int(actor.get("v63_boss_phase",1)),"summoned_phase":int(actor.get("v63_summoned_phase",1))}
     var local_leader_id := str(spawn_data.get("r24_local_leader_id",""))
     if not local_leader_id.is_empty():
         terminal_receipt["r24_local_leader_id"] = local_leader_id
@@ -1137,6 +1157,7 @@ func save_state() -> Dictionary:
             saved["v63_boss_scale_version"] = 1
         if int(spawn_data.get("r24_named_boss_rank_version",0)) == 1:
             saved["r24_named_boss_rank_version"] = 1
+            saved["r24_boss_life_id"] = str(spawn_data.get("r24_boss_life_id",saved["encounter_id"]))
     for reward_field in ["v63_codex_rewards","v63_codex_drop_table"]:
         var reward_data = spawn_data.get(reward_field,{})
         if reward_data is Dictionary and not reward_data.is_empty():
@@ -1200,6 +1221,8 @@ static func restore_state(state: SimulationState, saved: Dictionary, preview_ove
         if not bool(installed_boss.get("ok",false)):
             return installed_boss
         spawned = installed_boss["spawn_data"]
+        if int(saved.get("r24_named_boss_rank_version",0)) == 1:
+            spawned["r24_boss_life_id"] = str(saved.get("r24_boss_life_id",id))
     for reward_field in ["v63_codex_rewards","v63_codex_drop_table"]:
         var reward_data = saved.get(reward_field,{})
         if reward_data is Dictionary and not reward_data.is_empty():

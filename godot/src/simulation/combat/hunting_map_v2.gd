@@ -328,6 +328,12 @@ static func claim_reward(state: SimulationState, spawn_data: Dictionary, battle:
     if state.sect.v2_pve_reward_claims.has(encounter_id):
         return {"ok":false,"reason":"duplicate_claim"}
     var region := str(spawn_data.get("region_id",""))
+    var loot_identity := encounter_id
+    if int(spawn_data.get("r24_named_boss_rank_version",0)) == 1:
+        var terminal: Dictionary = state.sect.v2_pve_settlement_receipts.get(encounter_id,{})
+        loot_identity = str(terminal.get("r24_boss_life_id",spawn_data.get("r24_boss_life_id",encounter_id)))
+        if loot_identity.is_empty():
+            return {"ok":false,"reason":"missing_boss_life_identity"}
     if R24_REGIONS.has(region) or int(spawn_data.get("r24_named_boss_rank_version",0)) == 1:
         # Rebuild the exact spawned roster from the saved seed. Confirm every
         # authored actor really reached HP0, including ID and species.
@@ -365,7 +371,7 @@ static func claim_reward(state: SimulationState, spawn_data: Dictionary, battle:
                 verified = false
                 break
         if verified:
-            gear_plan = R24EarnedGear.plan_equipment_loot(state,region,mobs,"finite:"+encounter_id)
+            gear_plan = R24EarnedGear.plan_equipment_loot(state,region,mobs,"finite:"+loot_identity)
             if not bool(gear_plan.get("ok",false)):
                 return gear_plan
     var items := preview_reward(spawn_data)
