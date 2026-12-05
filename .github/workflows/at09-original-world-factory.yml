@@ -1,0 +1,43 @@
+name: AT09 original world art factory (isolated art)
+on:
+  push:
+    branches: [art/real-model-bake-pilot-20261205]
+    paths:
+      - '.github/workflows/at09-original-world-factory.yml'
+      - 'tools/art/original_world_factory/**'
+permissions:
+  contents: read
+concurrency:
+  group: at09-original-world-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  bake:
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [landmarks, courts, gardens, nature]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/art/original_world_factory
+          sparse-checkout-cone-mode: false
+      - name: Install free Blender CPU
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends blender python3-pil python3-numpy
+      - name: Build original geometry and bake true four directions
+        run: blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python tools/art/original_world_factory/factory.py -- ${{ matrix.group }}
+      - name: Verify RGBA and anchors
+        run: /usr/bin/python3 tools/art/original_world_factory/verify.py ${{ matrix.group }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: original-world-${{ matrix.group }}
+          retention-days: 7
+          path: |
+            world_factory_output/${{ matrix.group }}/*.blend
+            world_factory_output/${{ matrix.group }}/*_r[0-3].png
+            world_factory_output/${{ matrix.group }}/manifest.json
+            world_factory_output/${{ matrix.group }}/review.jpg
