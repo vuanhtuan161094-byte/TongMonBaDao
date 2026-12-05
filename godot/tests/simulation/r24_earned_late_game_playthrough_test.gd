@@ -83,7 +83,12 @@ func _snapshot() -> Dictionary:
     var labor_bonus := 0
     var labor_jobs_by_profession: Dictionary = {}
     var labor_gross_by_profession: Dictionary = {}
+    var business_gross := 0
+    var business_distributed := 0
     for receipt in state.sect.economy_a_receipts.values():
+        if receipt is Dictionary and str(receipt.get("kind","")) == "market":
+            business_gross += maxi(0,int(receipt.get("earned",0)))
+            business_distributed += maxi(0,int(receipt.get("business_distributed",0)))
         if receipt is Dictionary and str(receipt.get("kind","")) == "eco01_origin_vein":
             origin_gross += int(receipt.get("gross",0))
             origin_receipts += 1
@@ -122,6 +127,7 @@ func _snapshot() -> Dictionary:
         "origin_receipts":origin_receipts,
         "labor_gross":labor_gross,"labor_tax":labor_tax,"labor_bonus":labor_bonus,
         "labor_jobs_by_profession":labor_jobs_by_profession,"labor_gross_by_profession":labor_gross_by_profession,
+        "business_gross":business_gross,"business_distributed":business_distributed,"business_sect_net":business_gross-business_distributed,
         "worker_group_counts":assigned,"roster_details":roster_details,
         "all_quality_tuvi_stock":int(stock.get("held_tqd",0)),
         "all_quality_heal_stock":int(stock.get("held_hxd",0)),

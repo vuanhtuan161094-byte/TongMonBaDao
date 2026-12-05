@@ -156,4 +156,50 @@ func _run() -> void:
         _fail("accounting_or_save_invariant",report)
         return
     print("REAL_MINE_EARNED_LABOR_PASS "+JSON.stringify({"job":id,"receipt":receipt,"cashflow":report,"cold_save":true,"started_at_zero_capital":true,"eco01_not_used":true}))
+    var ore_before_sale := warehouse.quantity(state,&"thanh_thiet")
+    var sect_before_sale := state.sect.spirit_stones
+    var wallets_before: Dictionary = {}
+    for member in state.disciples.values():
+        wallets_before[str(member.id)] = member.spirit_stones
+    var sale := economy.sell_to_npc_v1(state,&"thanh_thiet",int(job["output_quantity"]),"qa_real_earned_ore_sale")
+    var sold: Dictionary = sale.get("receipt",{})
+    var gross := int(sold.get("earned",0))
+    var distributed := int(sold.get("business_distributed",-1))
+    var wallets_after: Dictionary = {}
+    var sum_share := 0
+    for member in state.disciples.values():
+        var member_id := str(member.id)
+        wallets_after[member_id] = member.spirit_stones
+        sum_share += member.spirit_stones-int(wallets_before[member_id])
+    var sect_after_sale := state.sect.spirit_stones
+    if not bool(sale.get("ok",false)) or gross <= 0 or distributed != int(gross/4) or sum_share != distributed or sect_after_sale-sect_before_sale != gross-distributed or warehouse.quantity(state,&"thanh_thiet") != ore_before_sale-int(job["output_quantity"]):
+        _fail("real_business_split",{"sale":sale,"sum_share":sum_share,"sect_delta":sect_after_sale-sect_before_sale})
+        return
+    var resold := economy.sell_to_npc_v1(state,&"thanh_thiet",int(job["output_quantity"]),"qa_real_earned_ore_sale")
+    if not bool(resold.get("already_settled",false)) or state.sect.spirit_stones != sect_after_sale:
+        _fail("business_replay",resold)
+        return
+    for member in state.disciples.values():
+        if member.spirit_stones != int(wallets_after[str(member.id)]):
+            _fail("business_replay_wallet",str(member.id))
+            return
+    var sale_save := reopened.save(NOW+ticks*60)
+    var third := LiveGameRuntimeV2.new()
+    var sale_load := third.start(SAVE_PATH,NOW+ticks*60,SEED)
+    if not bool(sale_save.get("ok",false)) or not bool(sale_load.get("loaded",false)):
+        _fail("business_cold_load",sale_load)
+        return
+    state = third.state()
+    if state.sect.spirit_stones != sect_after_sale or not R24EarnedGear.persisted_values_match(state.sect.economy_a_receipts.get("market:qa_real_earned_ore_sale",{}),sold):
+        _fail("business_cold_receipt")
+        return
+    for member in state.disciples.values():
+        if member.spirit_stones != int(wallets_after[str(member.id)]):
+            _fail("business_cold_wallet",str(member.id))
+            return
+    var business_report := economy.daily_market_cashflow(state)
+    if int(business_report.get("business_distributed",-1)) != distributed or int(business_report.get("business_sect_net",-1)) != gross-distributed or not state.validate_invariants().is_empty():
+        _fail("business_cashflow",business_report)
+        return
+    print("R25_REAL_BUSINESS_SPLIT_PASS "+JSON.stringify({"sale":sold,"wallet_delta_sum":sum_share,"cold_save":true,"cashflow":business_report}))
     quit(0)

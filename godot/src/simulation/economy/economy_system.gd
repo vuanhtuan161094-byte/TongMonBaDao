@@ -880,6 +880,7 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
             "net_recorded":0}
     var day := int(state.tick/V2_DAY_TICKS)
     var income := 0
+    var business_distributed := 0
     var origin_income := 0
     var hunt_gross := 0
     var hunt_tax := 0
@@ -909,6 +910,7 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
         match str(receipt.get("kind","")):
             "market":
                 income += maxi(int(receipt.get("earned",0)),0)
+                business_distributed += clampi(int(receipt.get("business_distributed",0)),0,maxi(0,int(receipt.get("earned",0))))
             "eco01_origin_vein":
                 origin_income += maxi(int(receipt.get("gross",0)),0)
             "r24_hunt_day":
@@ -954,7 +956,7 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
                 row["due_wage_lt"] = int(row["due_wage_lt"])+maxi(0,int(receipt.get("due",0)))
                 row["elapsed_ticks"] = int(row["elapsed_ticks"])+maxi(0,int(delivery.get("elapsed_ticks",0)))
                 for field in ["base","bonus","gross","tax","worker_net"]:
-                    var metric := "labor_"+field
+                    var metric: String = "labor_"+str(field)
                     row[metric] = int(row.get(metric,0))+maxi(0,int(receipt.get(metric,0)))
                 for metric in ["output_npc_sell_quote_lt","input_npc_buy_quote_lt","unpriced_output_units"]:
                     row[metric] = int(row.get(metric,0))+maxi(0,int(receipt.get(metric,0)))
@@ -972,7 +974,7 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
                 and int(int(raw.get("tick",-V2_DAY_TICKS))/V2_DAY_TICKS) == day:
             study_income += maxi(0,int(raw.get("r24_internal_fee_paid",0)))
     return {
-        "income":income,"origin_income":origin_income,
+        "income":income,"business_distributed":business_distributed,"business_sect_net":income-business_distributed,"origin_income":origin_income,
         "hunt_gross":hunt_gross,"hunt_tax":hunt_tax,"study_income":study_income,"region_income":region_income,
         "purchases":purchases,"seed_costs":seed_costs,"wages":wages,
         "capital_costs":capital_costs,"production_fees":production_fees,"capital_position":r24_capital_position(state),
@@ -985,8 +987,8 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
         "recorded_external_gross":income+origin_income+hunt_gross+region_income+legacy_work_gross+labor_gross,
         "recorded_external_outflow":purchases+seed_costs+capital_costs+production_fees,
         "recorded_internal_net_to_sect":hunt_tax+study_income+personal_service_income+legacy_work_tax-wages,
-        "net_market_and_wages":income-purchases-wages,
-        "net_recorded":income+origin_income+hunt_tax+study_income+region_income+personal_service_income+legacy_work_tax+labor_tax-purchases-seed_costs-capital_costs-production_fees-wages
+        "net_market_and_wages":income-business_distributed-purchases-wages,
+        "net_recorded":income-business_distributed+origin_income+hunt_tax+study_income+region_income+personal_service_income+legacy_work_tax+labor_tax-purchases-seed_costs-capital_costs-production_fees-wages
     }
 
 # SX-05: market throughput scales only after the Sect actually has 30+
@@ -1230,6 +1232,55 @@ func sell_quote_v1(state: SimulationState, resource_id: StringName, quantity: in
         "earned":unit_price*quantity if reason.is_empty() else 0
     }
 
+# Game-first business income. No separate investment accounts or imaginary
+# profit. Split the actual proceeds of a completed sale once, in its receipt.
+# Legacy/fixture modes and already-admitted legacy dispatch retain their terms.
+const BUSINESS_DISCIPLE_SHARE_PCT := 25
+const BUSINESS_COMMON_GOODS := ["thanh_thiet","linh_moc"]
+
+func live_business_enabled(state: SimulationState) -> bool:
+    return r24_funded_jobs_enabled(state) and state.runtime_last_wall_unix > 0 \
+        and state.sect.v2_training_enabled and SectHallSystemV1.installed(state) \
+        and SX01PillPolicy.active(state) and not bool(state.sect.economy_a_policy.get("sx_v55_bulk_production",false))
+
+# Called only after canonical goods debit and actual buyer payment. All
+# living owned V2 disciples share the proceeds, including cultivators and
+# hunters. Base labor remains the incentive for productive professions.
+# Equal shares; integer remainder goes to the lowest personal balance first.
+# Wallet overflow/unallocated shares stay in treasury. No new money is minted.
+func _split_business_revenue(state: SimulationState, earned: int, receipt: Dictionary) -> void:
+    if not live_business_enabled(state) or earned <= 0:
+        return
+    var ids: Array = []
+    for raw_id in state.disciples.keys():
+        var actor: DiscipleState = state.disciples[raw_id]
+        if actor != null and actor.hp > 0.0 and DiscipleRealmProgressV2.progression_ready(actor):
+            ids.append(raw_id)
+    ids.sort_custom(func(a,b):
+        var lhs: DiscipleState = state.disciples[a]
+        var rhs: DiscipleState = state.disciples[b]
+        return str(a) < str(b) if lhs.spirit_stones == rhs.spirit_stones else lhs.spirit_stones < rhs.spirit_stones
+    )
+    var pool := mini(int(earned*BUSINESS_DISCIPLE_SHARE_PCT/100),state.sect.spirit_stones)
+    var distributed := 0
+    var shares: Dictionary = {}
+    if not ids.is_empty():
+        var each_share := int(pool/ids.size())
+        var remainder := pool%ids.size()
+        for index in range(ids.size()):
+            var actor: DiscipleState = state.disciples[ids[index]]
+            var amount := mini(each_share+(1 if index < remainder else 0),maxi(0,V2_MAX_STONES-actor.spirit_stones))
+            if amount <= 0:
+                continue
+            actor.spirit_stones += amount
+            shares[str(actor.id)] = amount
+            distributed += amount
+    state.sect.spirit_stones -= distributed
+    receipt["business_share_pct"] = BUSINESS_DISCIPLE_SHARE_PCT
+    receipt["business_distributed"] = distributed
+    receipt["business_shares"] = shares
+    receipt["business_sect_net"] = earned-distributed
+
 # NPC purchases create external Stones only against an actual, unreserved Sect
 # Warehouse debit. request_id is user-action idempotency key across reloads.
 func sell_to_npc_v1(state: SimulationState, resource_id: StringName, quantity: int, request_id: String) -> Dictionary:
@@ -1271,6 +1322,7 @@ func sell_to_npc_v1(state: SimulationState, resource_id: StringName, quantity: i
     state.sect.economy_a_market_stock[str(resource_id)] = merchant_stock+quantity
     state.sect.spirit_stones += earned
     var receipt := {"kind":"market","request_id":request_id,"resource_id":str(resource_id),"quantity":quantity,"unit_price":unit_price,"earned":earned,"day":day,"tick":state.tick,"r24_funded_buyer":R24_SALE_PRICES.has(str(resource_id))}
+    _split_business_revenue(state,earned,receipt)
     state.sect.economy_a_receipts[receipt_id] = receipt
     state.sect.economy_a_event_count += 1
     return {"ok":true,"already_settled":false,"receipt":receipt.duplicate(true)}
@@ -1307,9 +1359,10 @@ func _r7_write_dispatch(hall: BuildingState, job: Dictionary) -> void:
         data[R7_DISPATCH_KEY] = job.duplicate(true)
     hall.production_state = data
 
-# Existing production priority + explicit positive logistics priority and
-# positive Warehouse reserve authorize surplus-only paid NPC dispatch.
-# Default/unconfigured resources are never sold automatically.
+# Production policy authorizes sale of ordinary common-goods surplus only,
+# with a conservative default stock floor. Existing explicit lock/reserve,
+# quotas, buyer funds and canonical goods debit remain authoritative.
+# Rare goods still require explicit rules and a qualified logistics worker.
 func auto_surplus_dispatch(state: SimulationState) -> Dictionary:
     if not r12_live_consumers_enabled(state) or not state.sect.workforce_enabled or state.sect.work_policy != WorkforceSystem.POLICY_PRODUCTION or not r7_active_dispatch(state).is_empty():
         return {"ok":false,"reason":"auto_dispatch_policy_or_slot"}
@@ -1317,21 +1370,40 @@ func auto_surplus_dispatch(state: SimulationState) -> Dictionary:
     var workforce := WorkforceSystem.new()
     var organization := OrganizationSystem.new()
     var resource_ids: Array = state.sect.warehouse_rules.keys()
+    var business := live_business_enabled(state)
+    if business:
+        for common in BUSINESS_COMMON_GOODS:
+            if not resource_ids.has(common):
+                resource_ids.append(common)
     resource_ids.sort()
     var best := {}
+    var common_best := {}
     for raw_id in resource_ids:
         var resource := StringName(raw_id)
         if market_sell_price(resource) <= 0:
             continue
         var rule := warehouse.rule(state,resource)
-        if bool(rule.get("locked",false)) or int(rule.get("reserve_min",0)) <= 0:
+        if bool(rule.get("locked",false)):
+            continue
+        var floor_stock := int(rule.get("reserve_min",0))
+        var common := BUSINESS_COMMON_GOODS.has(str(resource))
+        if floor_stock <= 0:
+            # Explicit zero reserve retains old no-auto-sale meaning.
+            if not business or not common or state.sect.warehouse_rules.has(str(resource)):
+                continue
+            floor_stock = maxi(40,state.disciples.size()*4)
+        var surplus := maxi(0,warehouse.quantity(state,resource)-floor_stock)
+        if surplus <= 0:
             continue
         var first := sell_quote_v1(state,resource,1)
         if not bool(first.get("ok",false)):
             continue
-        var quote := sell_quote_v1(state,resource,int(first["max_quantity"]))
-        if bool(quote.get("ok",false)) and int(quote["earned"]) > int(best.get("earned",0)):
-            best = quote
+        var quote := sell_quote_v1(state,resource,mini(surplus,int(first["max_quantity"])))
+        if bool(quote.get("ok",false)):
+            if int(quote["earned"]) > int(best.get("earned",0)):
+                best = quote
+            if common and int(quote["earned"]) > int(common_best.get("earned",0)):
+                common_best = quote
     if best.is_empty():
         return {"ok":false,"reason":"auto_dispatch_no_authorized_surplus"}
     var ids: Array = state.disciples.keys()
@@ -1357,6 +1429,11 @@ func auto_surplus_dispatch(state: SimulationState) -> Dictionary:
         var order := start_funded_dispatch(state,worker.id,StringName(best["resource_id"]),int(best["quantity"]),"auto:%d"%state.tick)
         if bool(order.get("ok",false)):
             return order
+    # No need to assign a dedicated hauler just to clear a small early-game
+    # surplus. A real logistics worker is still preferred for all trade,
+    # earns work income/XP, and remains mandatory for automated rare goods.
+    if business and not common_best.is_empty():
+        return sell_to_npc_v1(state,StringName(common_best["resource_id"]),int(common_best["quantity"]),"auto-hall-sale:%d"%state.tick)
     return {"ok":false,"reason":"auto_dispatch_no_funded_worker"}
 
 func start_funded_dispatch(state: SimulationState, worker_id: StringName, resource_id: StringName, quantity: int, request_id: String) -> Dictionary:
@@ -1487,12 +1564,18 @@ func process_funded_dispatch(state: SimulationState) -> void:
     state.sect.economy_a_market_stock[resource] = stock+quantity
     state.sect.economy_a_market_units_sold += quantity
     state.sect.spirit_stones += earned
-    state.sect.economy_a_receipts["market:"+id] = {"kind":"market","request_id":id,"worker_id":str(worker.id),
+    var market_receipt := {"kind":"market","request_id":id,"worker_id":str(worker.id),
         "resource_id":resource,"quantity":quantity,"unit_price":int(job["unit_price"]),"earned":earned,
         "day":day,"tick":state.tick,"r24_funded_buyer":R24_SALE_PRICES.has(resource),"dispatch":true}
+    state.sect.economy_a_receipts["market:"+id] = market_receipt
     state.sect.economy_a_event_count += 1
     settle_production_income(state,worker,id,int(job["wage_cents"]),
         {"profession":"logistics","inputs":{resource:quantity},"outputs":{"npc_delivered":quantity},"elapsed_ticks":R7_DISPATCH_TICKS},labor)
+    # Pay the hauler's frozen earned labor before distributing sale proceeds
+    # so the existing wallet overflow preflight remains valid.
+    if not labor.is_empty():
+        _split_business_revenue(state,earned,market_receipt)
+        state.sect.economy_a_receipts["market:"+id] = market_receipt
     var workforce := WorkforceSystem.new()
     # New contracts freeze the entitlement at admission; preserve the old
     # calculation for already admitted legacy dispatches without this field.
