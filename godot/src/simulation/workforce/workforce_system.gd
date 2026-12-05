@@ -42,7 +42,7 @@ const TRAIT_MINER := "miner_instinct"
 const TRAIT_HERBALIST := "herbalist_affinity"
 const TRAIT_DILIGENT := "diligent"
 const TRAIT_LAZY := "lazy"
-const PROFESSION_TRAITS := [TRAIT_FORGE, TRAIT_MINER, TRAIT_HERBALIST, TRAIT_DILIGENT, TRAIT_LAZY]
+const PROFESSION_TRAITS := [TRAIT_FORGE, TRAIT_MINER, TRAIT_HERBALIST, TRAIT_DILIGENT, TRAIT_LAZY, "alchemy_talent", "logistics_talent", "forestry_talent", "talisman_talent", "formation_talent"]
 
 var trait_system := TraitSystem.new()
 var building_system := BuildingSystem.new()
@@ -98,10 +98,34 @@ func ensure_p3_7_disciple_profile(state: SimulationState, disciple: DiscipleStat
     _ensure_profession_trait_grades(disciple.profession_traits, disciple.profession_trait_grades)
     _roll_p3_7_profession_talent_if_needed(state, disciple)
 
-func ensure_p3_7_candidate_profile(state: SimulationState, candidate: CandidateState) -> void:
+func ensure_p3_7_candidate_profile(state: SimulationState, candidate: CandidateState, prospective: bool = false) -> void:
     ensure_candidate_profile(state, candidate)
     _ensure_profession_trait_grades(candidate.profession_traits, candidate.profession_trait_grades)
     _roll_p3_7_candidate_talent_if_needed(state, candidate)
+    if prospective and state.sect.disciple_v2_birth_enabled:
+        _unify_new_candidate_talent(state,candidate)
+
+# Only called during admission of a newly generated candidate, before its
+# birth talent layer is finalized. Preserve the existing presence and grade
+# rolls, including the independent personality/roots/foundation RNG streams.
+# Old candidates, founders and recruited disciples are not re-rolled.
+func _unify_new_candidate_talent(state: SimulationState, candidate: CandidateState) -> void:
+    var pool: Array = DiscipleBirthProfileV2.PROFESSION_TALENT_IDS
+    for previous in candidate.profession_traits.duplicate():
+        var old_id := str(previous)
+        if not pool.has(old_id):
+            continue
+        var rng := GameRng.new(_profile_seed(state.seed,str(candidate.id),19431))
+        var new_id := str(pool[rng.randi_range(0,pool.size()-1)])
+        if old_id == new_id or candidate.profession_traits.has(new_id):
+            return
+        var grade := int(candidate.profession_trait_grades.get(old_id,1))
+        candidate.profession_traits.erase(old_id)
+        candidate.profession_trait_grades.erase(old_id)
+        candidate.profession_traits.append(new_id)
+        candidate.profession_traits.sort()
+        candidate.profession_trait_grades[new_id] = grade
+        return
 
 func set_work_policy(state: SimulationState, policy: StringName) -> bool:
     if not state.sect.workforce_enabled or not VALID_POLICIES.has(policy):
@@ -996,13 +1020,7 @@ func _grant_p3_7_work_cultivation(state: SimulationState, disciple: DiscipleStat
     return cultivation_system.add_progress(state, disciple, raw_gain)
 
 func _has_profession_trait(disciple: DiscipleState, profession_id: StringName) -> bool:
-    if profession_id == PROF_FORGING:
-        return disciple.profession_traits.has(TRAIT_FORGE)
-    if profession_id == PROF_MINING:
-        return disciple.profession_traits.has(TRAIT_MINER)
-    if profession_id == PROF_HERBALISM:
-        return disciple.profession_traits.has(TRAIT_HERBALIST)
-    return false
+    return profession_modifiers.profession_talent_grade(disciple,profession_id) > 0
 
 func _ensure_profession_trait_grades(traits: Array, grades: Dictionary) -> void:
     for trait_id in traits:
@@ -1037,7 +1055,10 @@ func _roll_p3_7_candidate_talent_if_needed(state: SimulationState, candidate: Ca
     candidate.profession_trait_grades[trait_id] = profession_modifiers.roll_grade(rng)
 
 func _has_any_p3_7_profession_talent(traits: Array) -> bool:
-    return traits.has(TRAIT_FORGE) or traits.has(TRAIT_MINER) or traits.has(TRAIT_HERBALIST)
+    for id in DiscipleBirthProfileV2.PROFESSION_TALENT_IDS:
+        if traits.has(id):
+            return true
+    return false
 
 func _p3_7_talent_chance(source: StringName) -> float:
     if source == DiscipleGeneratorV2.SOURCE_GACHA:

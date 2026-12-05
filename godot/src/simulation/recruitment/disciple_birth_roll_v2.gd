@@ -6,7 +6,7 @@ extends RefCounted
 const BASE_ROOTS = ["metal", "wood", "water", "fire", "earth"]
 const MUTATIONS = {"metal":"lightning","wood":"wind","water":"ice","fire":"yang","earth":"nether"}
 const PURITY_EXPONENT = [0.45, 0.70, 1.0, 1.5, 2.3]
-const TALENTS = ["forge_talent","miner_instinct","herbalist_affinity"]
+const TALENTS = DiscipleBirthProfileV2.PROFESSION_TALENT_IDS
 
 static func populate(envelope: Dictionary, candidate: CandidateState) -> Dictionary:
     if not DiscipleBirthProfileV2.valid_envelope(envelope) or not DiscipleBirthCatalogueV2.valid_catalogue():

@@ -82,7 +82,7 @@ func generate_candidate(state: SimulationState, source: StringName = DiscipleGen
             if state.sect.physiques_enabled:
                 PhysiqueSystem.new().ensure_candidate_profile(state, candidate_v2)
         if state.p3_7_buildings_enabled:
-            WorkforceSystem.new().ensure_p3_7_candidate_profile(state, candidate_v2)
+            WorkforceSystem.new().ensure_p3_7_candidate_profile(state, candidate_v2, true)
         if state.sect.disciple_v2_birth_enabled:
             DiscipleBirthRollV2.sync_profession_talent(candidate_v2.v2_birth_profile, candidate_v2)
         return candidate_v2

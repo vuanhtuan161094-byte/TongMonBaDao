@@ -9,7 +9,10 @@ const PROFESSION_TALENT_IDS := {
     "mining": "miner_instinct",
     "herbalism": "herbalist_affinity",
     "alchemy": "alchemy_talent",
-    "logistics": "logistics_talent"
+    "logistics": "logistics_talent",
+    "forestry": "forestry_talent",
+    "talisman": "talisman_talent",
+    "formation": "formation_talent"
 }
 
 var character_modifiers := CharacterModifierSystem.new()
@@ -76,17 +79,15 @@ func rare_event_factor(state: SimulationState, disciple: DiscipleState) -> float
 func raw_work_cultivation_ratio_per_hour(profession_level: int) -> float:
     return 0.0005 * (1.0 + 0.0005 * float(maxi(profession_level, 0)))
 
-# Production quality is independent of profession XP and character EXP.
-# Only existing authored talent IDs and actual equipped profession effects
-# are consumed. Freeze this bounded factor on each new paid production job.
-func production_quality_factor(state: SimulationState, disciple: DiscipleState,
-        profession: StringName, level: int, facility: int, equipment_factor: float = 1.0) -> float:
+# Owner 2026-12-05: talent accelerates profession EXP, not product grade.
+# Existing speed/XP affixes are not quality affixes. Fortune is reserved
+# for actual rare-event consumers. Keep the earlier level/station terms
+# only; already-admitted jobs retain their frozen factor.
+func production_quality_factor(_state: SimulationState, _disciple: DiscipleState,
+        _profession: StringName, level: int, facility: int, _equipment_factor: float = 1.0) -> float:
     var mastery := 0.35*clampf(float(level)/100.0,0.0,1.0)
     var station := 0.35*clampf(float(facility-1)/99.0,0.0,1.0)
-    var talent := 0.15*float(profession_talent_grade(disciple,profession))
-    var fortune := 0.25*clampf(rare_event_factor(state,disciple)-1.0,-1.0,2.0)
-    var tools := 0.35*clampf(equipment_factor-1.0,0.0,2.0)
-    return clampf(1.0+mastery+station+talent+fortune+tools,0.75,2.5)
+    return clampf(1.0+mastery+station,1.0,1.7)
 
 # Local deterministic roll: independent of global combat RNG, reload,
 # blocked delivery, or the order in which disciples finish their jobs.

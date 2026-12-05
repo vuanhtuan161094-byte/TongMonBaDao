@@ -1336,11 +1336,13 @@ func merchant_can_spend(state: SimulationState, actor: DiscipleState, cost: int,
     var available := maxi(0,actor.spirit_stones-merchant_reserved_personal_cash(state,actor,receipt_key))
     return available >= cost and available-cost >= floor_cash
 
+static func merchant_gear_grade_quote(base: int, grade: int) -> int:
+    return maxi(1,ceili(float(base)*float([1.0,1.25,1.65,2.3,3.5,5.0][clampi(grade,1,6)-1])))
+
 func merchant_gear_price(item: Dictionary) -> int:
     if not bool(item.get("r24_earned",false)) or not R24EarnedGear.valid_item(item):
         return 0
-    var grade := maxi(1,R24EarnedGear.xp_grade(item))
-    return maxi(1,ceili(float(int(item.get("price",0)))*float([1.0,1.25,1.65,2.3,3.5,5.0][clampi(grade,1,6)-1])))
+    return merchant_gear_grade_quote(int(item.get("price",0)),R24EarnedGear.xp_grade(item))
 
 # A trade-in is allowed only against the actual receipt of the current
 # owner's last paid acquisition. No grant, investment or historic item is
@@ -1435,18 +1437,13 @@ func merchant_record_spend(state: SimulationState, actor: DiscipleState, cost: i
     state.sect.economy_a_receipts[receipt_key] = {"kind":"merchant_equipment","product_kind":kind,"disciple_id":str(actor.id),"item_id":product,"cost":cost,"tick":state.tick,"day":int(state.tick/V2_DAY_TICKS)}
     state.sect.economy_a_event_count += 1
 
-func merchant_consume_pill(state: SimulationState, actor: DiscipleState, resource_id: StringName, sequence: int) -> Dictionary:
-    if state == null or actor == null:
+# Same non-mutating price/affordability decision for auto-selection and
+# the actual purchase. The B3 consumption and receipt still own settlement.
+func merchant_pill_charge_quote(state: SimulationState, actor: DiscipleState, resource_id: StringName) -> Dictionary:
+    if state == null or actor == null or state.disciples.get(actor.id) != actor or actor.hp <= 0.0:
         return {"ok":false,"reason":"merchant_invalid_buyer"}
     if not live_business_enabled(state):
-        return B3PillSatietyV1.consume(state,actor,resource_id,sequence)
-    if state.disciples.get(actor.id) != actor or actor.hp <= 0.0:
-        return {"ok":false,"reason":"merchant_invalid_buyer"}
-    if sequence <= int(actor.b3_pill_state.get("sequence",0)):
-        return B3PillSatietyV1.consume(state,actor,resource_id,sequence)
-    var key := "merchant-pill:%s:%d"%[actor.id,sequence]
-    if state.sect.economy_a_receipts.has(key):
-        return {"ok":false,"reason":"merchant_receipt_conflict"}
+        return {"ok":true,"listed":0,"charged":0}
     var listed := int(merchant_medicine_prices(resource_id).get("internal",0))
     if listed <= 0:
         return {"ok":false,"reason":"merchant_unpriced_pill"}
@@ -1459,6 +1456,25 @@ func merchant_consume_pill(state: SimulationState, actor: DiscipleState, resourc
             return {"ok":false,"reason":"merchant_personal_cash_shortage"}
     if state.sect.spirit_stones > V2_MAX_STONES-charged:
         return {"ok":false,"reason":"merchant_treasury_overflow"}
+    return {"ok":true,"listed":listed,"charged":charged}
+
+func merchant_consume_pill(state: SimulationState, actor: DiscipleState, resource_id: StringName, sequence: int) -> Dictionary:
+    if state == null or actor == null:
+        return {"ok":false,"reason":"merchant_invalid_buyer"}
+    if not live_business_enabled(state):
+        return B3PillSatietyV1.consume(state,actor,resource_id,sequence)
+    if state.disciples.get(actor.id) != actor or actor.hp <= 0.0:
+        return {"ok":false,"reason":"merchant_invalid_buyer"}
+    if sequence <= int(actor.b3_pill_state.get("sequence",0)):
+        return B3PillSatietyV1.consume(state,actor,resource_id,sequence)
+    var key := "merchant-pill:%s:%d"%[actor.id,sequence]
+    if state.sect.economy_a_receipts.has(key):
+        return {"ok":false,"reason":"merchant_receipt_conflict"}
+    var quote := merchant_pill_charge_quote(state,actor,resource_id)
+    if not bool(quote.get("ok",false)):
+        return quote
+    var listed := int(quote["listed"])
+    var charged := int(quote["charged"])
     var used := B3PillSatietyV1.consume(state,actor,resource_id,sequence)
     if not bool(used.get("ok",false)) or bool(used.get("replay",false)):
         return used

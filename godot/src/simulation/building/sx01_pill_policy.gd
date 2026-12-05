@@ -317,7 +317,7 @@ static func review(state: SimulationState) -> void:
             and hp_ratio <= float(policy.get("heal_hp_percent", 60)) / 100.0 \
             and disciple.hp < disciple.max_hp:
             if bool(B3PillSatietyV1.enable(state, disciple).get("ok", false)):
-                var medicine_id := MedicineAllocationV2.best_available(state, disciple, MedicineCatalogueV2.FAMILY_HEAL)
+                var medicine_id := MedicineAllocationV2.best_available(state, disciple, MedicineCatalogueV2.FAMILY_HEAL, true)
                 # The legacy +55 HP pill must not be wasted on huge late
                 # health pools. Do not change manual use or graded heals.
                 if medicine_id == &"" and warehouse.available_quantity(state, HXD) > 0 \
@@ -339,7 +339,7 @@ static func review(state: SimulationState) -> void:
             continue
         if not bool(B3PillSatietyV1.enable(state, disciple).get("ok", false)):
             continue
-        var tuvi_pill := MedicineAllocationV2.best_available(state, disciple, MedicineCatalogueV2.FAMILY_TUVI)
+        var tuvi_pill := MedicineAllocationV2.best_available(state, disciple, MedicineCatalogueV2.FAMILY_TUVI, true)
         if tuvi_pill == &"" and warehouse.available_quantity(state, TQD) > 0:
             tuvi_pill = TQD
         if tuvi_pill == &"":

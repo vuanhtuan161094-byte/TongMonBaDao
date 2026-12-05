@@ -101,6 +101,33 @@ func _run() -> void:
         _fail("frozen_forge_quality",{"ordinary":ordinary_roll,"expert":expert_roll})
         return
     print("R25_PROFESSION_QUALITY_ARITHMETIC_PASS "+JSON.stringify({"normal":mix,"better":better,"weighted_pay":quality_pay}))
+    var modifiers := ProfessionModifierSystem.new()
+    var original_traits := worker.profession_traits.duplicate()
+    var original_grades := worker.profession_trait_grades.duplicate(true)
+    var known_ids: Dictionary = {}
+    for profession in WorkforceSystem.VALID_PROFESSIONS:
+        var trait_id := str(modifiers.profession_talent_id(profession))
+        if trait_id.is_empty() or known_ids.has(trait_id) or not DiscipleBirthRollV2.TALENTS.has(trait_id) or not WorkforceSystem.PROFESSION_TRAITS.has(trait_id):
+            _fail("unified_profession_identity",profession)
+            return
+        known_ids[trait_id] = true
+        worker.profession_traits = []
+        worker.profession_trait_grades = {}
+        var plain := modifiers.production_quality_factor(state,worker,profession,50,20)
+        worker.profession_traits = [trait_id]
+        worker.profession_trait_grades = {trait_id:5}
+        var talented := modifiers.production_quality_factor(state,worker,profession,50,20,3.0)
+        if not is_equal_approx(plain,talented) or not is_equal_approx(modifiers.profession_talent_xp_factor(worker,profession),1.25) or modifiers.production_quality_factor(state,worker,profession,100,20) <= plain:
+            _fail("profession_quality_separation",profession)
+            return
+    worker.profession_traits = original_traits
+    worker.profession_trait_grades = original_grades
+    var targeted := BuildingSystem.alchemy_quality_mix(SEED,"qa-q4-target",10000,4,4,1.0,true)
+    var legacy_target := BuildingSystem.alchemy_quality_mix(SEED,"qa-q4-target",10000,4,4,1.0)
+    if targeted.size() != 4 or int(targeted[2]) <= 0 or int(targeted[3]) <= 0 or int(targeted[2])+int(targeted[3]) != 10000 or legacy_target != [0,0,0,10000] or targeted != BuildingSystem.alchemy_quality_mix(SEED,"qa-q4-target",10000,4,4,1.0,true):
+        _fail("target_grade_variance",{"target":targeted,"legacy":legacy_target})
+        return
+    print("R25_UNIFIED_TALENT_GRADE_PASS "+JSON.stringify({"talents":known_ids,"targeted":targeted,"old_contract":legacy_target}))
     var probe := economy.labor_snapshot(state,worker,WorkforceSystem.PROF_FORGING,120,true)
     var grade6 := economy.labor_delivery_preview(state,worker,"qa_arithmetic_only",probe,6)
     if int(grade6.get("gross",0)) != 180 or int(grade6.get("tax",-1)) != 54:
@@ -282,6 +309,13 @@ func _run() -> void:
     if not warehouse.add(state,medicine_id,1) or not bool(B3PillSatietyV1.enable(state,buyer).get("ok",false)):
         _fail("merchant_fixture_setup")
         return
+    var higher_medicine := MedicineCatalogueV2.item_id(MedicineCatalogueV2.FAMILY_HEAL,int(buyer.v2_realm_progress.get("cultivation",{}).get("realm",1)),4)
+    buyer.spirit_stones = fee
+    if not warehouse.add(state,higher_medicine,1) or bool(economy.merchant_pill_charge_quote(state,buyer,higher_medicine).get("ok",false)) or MedicineAllocationV2.best_available(state,buyer,MedicineCatalogueV2.FAMILY_HEAL,true) != medicine_id:
+        _fail("affordable_pill_selection")
+        return
+    buyer.spirit_stones = fee+50
+    print("R25_AFFORDABLE_PILL_SELECTION_PASS")
     var merchant_before := state.sect.spirit_stones
     var medicine_stock := warehouse.quantity(state,medicine_id)
     var seq := B3PillSatietyV1.next_sequence(buyer)

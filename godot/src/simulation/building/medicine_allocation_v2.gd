@@ -21,7 +21,7 @@ static func legacy_heal_useful_for_auto(disciple: DiscipleState) -> bool:
 # Choose from real Warehouse stock without bypassing locks/reserves.
 # Prefer the strongest useful medicine, breaking equal-heal ties toward the
 # less potent pill to avoid throwing away rarer high-grade medicine.
-static func best_available(state: SimulationState, disciple: DiscipleState, family: String) -> StringName:
+static func best_available(state: SimulationState, disciple: DiscipleState, family: String, paid: bool = false) -> StringName:
     if state == null or disciple == null or not [MedicineCatalogueV2.FAMILY_HEAL, MedicineCatalogueV2.FAMILY_TUVI].has(family):
         return &""
     if not DiscipleRealmProgressV2.progression_ready(disciple):
@@ -31,6 +31,7 @@ static func best_available(state: SimulationState, disciple: DiscipleState, fami
         return &""
     var max_realm := clampi(int(row.get("realm", 1)), 1, MedicineCatalogueV2.MAX_REALM)
     var warehouse := WarehouseSystem.new()
+    var economy := EconomySystem.new()
     var best: StringName = &""
     var best_value := -1.0
     var best_power := 1.0e30
@@ -43,6 +44,8 @@ static func best_available(state: SimulationState, disciple: DiscipleState, fami
         for quality in range(1, MedicineCatalogueV2.MAX_QUALITY + 1):
             var id := MedicineCatalogueV2.item_id(family, realm, quality)
             if warehouse.available_quantity(state, id) <= 0:
+                continue
+            if paid and not bool(economy.merchant_pill_charge_quote(state,disciple,id).get("ok",false)):
                 continue
             var power := float(MedicineCatalogueV2.definition(id).get("potency", 0))
             var useful := minf(power, missing) if family == MedicineCatalogueV2.FAMILY_HEAL else power

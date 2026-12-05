@@ -8,7 +8,7 @@ const PROFILE_VERSION := 1
 const MODULUS := 2147483629
 const BASE_ROOT_IDS := ["metal","wood","water","fire","earth"]
 const MUTATION_IDS := ["lightning","wind","ice","yang","nether"]
-const PROFESSION_TALENT_IDS := ["forge_talent","miner_instinct","herbalist_affinity"]
+const PROFESSION_TALENT_IDS := ["forge_talent","miner_instinct","herbalist_affinity","alchemy_talent","logistics_talent","forestry_talent","talisman_talent","formation_talent"]
 const DOMAINS := [
     "spiritual_root",
     "root_mutation",

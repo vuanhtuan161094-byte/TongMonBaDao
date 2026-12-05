@@ -1622,12 +1622,11 @@ func set_alchemy_quality(state: SimulationState, hall_id: StringName, quality: i
     state.building_event_count += 1
     return {"ok":true,"selected_quality":quality}
 
-# Grade selection is now a paid minimum for prospective live contracts,
-# not a guarantee that every finished pill has that same grade.
-# A lucky batch may exceed the unlocked grade by one; paid catalyst
-# recipes and their original facility/profession admission gates remain.
+# Frozen schema 1 keeps the old paid minimum; new schema 2 treats the paid
+# catalyst grade as a target with variance. Existing catalogue and paid
+# ingredient/admission gates remain, as does the existing promotion ceiling.
 static func alchemy_quality_mix(seed: int, job_id: String, quantity: int,
-        minimum: int, maximum: int, factor: float) -> Array:
+        minimum: int, maximum: int, factor: float, variable_grade: bool = false) -> Array:
     if quantity <= 0 or quantity > 1000000 or minimum < 1 or maximum > 4 or maximum < minimum or not is_finite(factor) or factor < 0.75 or factor > 2.5:
         return []
     var counts: Array = [0,0,0,0]
@@ -1635,8 +1634,16 @@ static func alchemy_quality_mix(seed: int, job_id: String, quantity: int,
     rng.seed = (str(seed)+":"+job_id+":alchemy").sha256_text().substr(0,8).hex_to_int()
     for i in range(quantity):
         var roll := rng.randf()
-        var promotion := 3 if roll < 0.001*factor*factor else (2 if roll < 0.03*factor else (1 if roll < 0.20*factor else 0))
-        var grade := mini(maximum,minimum+promotion)
+        # New paid catalyst grade is an investment target, not a guaranteed
+        # output floor. Older frozen jobs still use the original distribution.
+        var downgrade := 0.20/factor if variable_grade and minimum > 1 else 0.0
+        var grade := minimum
+        if roll < downgrade:
+            grade = minimum-1
+        else:
+            roll = (roll-downgrade)/(1.0-downgrade)
+            var promotion := 3 if roll < 0.001*factor*factor else (2 if roll < 0.03*factor else (1 if roll < 0.20*factor else 0))
+            grade = mini(maximum,minimum+promotion)
         counts[grade-1] = int(counts[grade-1])+1
     return counts
 
@@ -1891,8 +1898,8 @@ func perform_alchemy_step(state: SimulationState, disciple: DiscipleState, profe
                 if candidate == &"" or not bool(MedicineCatalogueV2.definition(candidate).get("craftable",false)):
                     ceiling = grade-1
                     break
-            job["quality_roll"] = {"minimum":minimum,"maximum":ceiling,
-                "factor":profession_modifiers.production_quality_factor(state,disciple,PROF_ALCHEMY,profession_level,hall.level,maxf(gear_speed,gear_xp))}
+            job["quality_roll"] = {"schema":2,"minimum":minimum,"maximum":ceiling,
+                "factor":profession_modifiers.production_quality_factor(state,disciple,PROF_ALCHEMY,profession_level,hall.level)}
     var jobs: Array = data.get("jobs", [])
     jobs.append(job)
     data["jobs"] = jobs
@@ -1957,11 +1964,16 @@ func _process_alchemy_jobs(state: SimulationState, hall: BuildingState) -> void:
             if parsed.is_empty() or minimum != quality or labor.is_empty():
                 remaining.append(job)
                 continue
-            var mix := alchemy_quality_mix(state.seed,paid_job_id,output_quantity,minimum,maximum,float(profile.get("factor",0.0)))
+            var quality_schema := int(profile.get("schema",1))
+            if quality_schema not in [1,2]:
+                remaining.append(job)
+                continue
+            var mix := alchemy_quality_mix(state.seed,paid_job_id,output_quantity,minimum,maximum,float(profile.get("factor",0.0)),quality_schema == 2)
             if mix.is_empty():
                 remaining.append(job)
                 continue
             outputs = {}
+            quality = 0
             for index in range(4):
                 if int(mix[index]) <= 0:
                     continue
@@ -2298,7 +2310,7 @@ func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, 
         rare_factor *= R24EarnedGear.harvest_rare_factor(R24EarnedGear.equipped_context_effects(state,disciple))
     if not labor.is_empty():
         var herbalism_level := WorkforceSystem.new().profession_level_for_state(state,disciple,PROF_HERBALISM)
-        rare_factor *= 1.0+0.12*float(profession_modifiers.profession_talent_grade(disciple,PROF_HERBALISM))+0.002*float(mini(100,herbalism_level))
+        rare_factor *= 1.0+0.002*float(mini(100,herbalism_level))
     var plot_id := str(plots[plot_index].get("plot_id", "plot_%03d" % [plot_index + 1]))
 
     plots[plot_index] = {

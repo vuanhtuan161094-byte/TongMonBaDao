@@ -30,6 +30,11 @@ static func build_members(state: SimulationState, selected_ids: Array,
                 or member.region_id != &"sect" \
                 or not [&"IDLE",&"EVALUATE",&"HOLD"].has(member.current_action) \
                 or not member.active_pve_encounter_id.is_empty() \
+                or member.active_job_id != &"" \
+                or not member.v63_study_job.is_empty() \
+                or Eco01OriginVein.owns_worker(member) \
+                or PveInjuryTreatmentV1.treatment_in_progress(state,member) \
+                or R24EarnedGear.worker_busy(state,member.id) \
                 or not member.work_cycle_state.is_empty() \
                 or not member.work_progress.is_empty() \
                 or not member.worksite_building_id.is_empty():
@@ -208,7 +213,7 @@ static func join_one(owner: SimulationRuntimeOwnerV2, disciple_id: String,
         owner.state,disciple,
         int(record["realm"]),int(record["floor"]),
         int(record["body_realm"]),int(record["body_floor"]),
-        str(record["role"]),position,str(record["party_id"]))
+        str(record["role"]),position,str(record["party_id"]),session.v63_preview_overrides)
     if not bool(actor.get("ok",false)):
         return actor
     var attached := V63HumanSkillCombatSystem.attach_disciple_loadout(

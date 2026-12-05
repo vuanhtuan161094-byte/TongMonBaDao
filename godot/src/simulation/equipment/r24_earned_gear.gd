@@ -658,9 +658,7 @@ static func start_talisman_order(state: SimulationState, worker_id: StringName, 
     var admitted_charges := int(row["charges"]) if kind == "talisman_craft" else -1
     if kind == "talisman_craft" and not income_contract.is_empty() and str(row.get("mode","")) == "charged":
         var level := WorkforceSystem.new().profession_level_for_state(state,worker,WorkforceSystem.PROF_TALISMAN)
-        var effects := equipped_context_effects(state,worker)
-        var tools := maxf(profession_effect_factor(effects,"talisman","profession_work_speed"),profession_effect_factor(effects,"talisman","profession_xp"))
-        var factor := ProfessionModifierSystem.new().production_quality_factor(state,worker,WorkforceSystem.PROF_TALISMAN,level,site.level,tools)
+        var factor := ProfessionModifierSystem.new().production_quality_factor(state,worker,WorkforceSystem.PROF_TALISMAN,level,site.level)
         var roll := ProfessionModifierSystem.production_roll(state.seed,job_id,"talisman")
         if roll < 0.02*factor:
             admitted_charges += maxi(1,int(ceil(float(admitted_charges)*0.5)))
@@ -2834,6 +2832,17 @@ static func auto_forge_candidate(state: SimulationState, worker: DiscipleState) 
             var pending_row := definition(str(job.get("template_id","")))
             pending_slots[str(pending_row.get("slot",""))] = true
     var stocked_slots: Dictionary = {}
+    var stocked_items: Dictionary = {}
+    var economy := EconomySystem.new()
+    var live_demand := economy.live_business_enabled(state)
+    var customers: Array = []
+    if live_demand:
+        var roster: Array = state.disciples.keys()
+        roster.sort()
+        for id in roster:
+            var customer: DiscipleState = state.disciples[id]
+            if customer == worker or (customer != null and customer.direct_command.is_empty() and worker_available_for_mentoring(state,customer)):
+                customers.append(customer)
     for raw_item_id in state.sect.equipment_items:
         var item_id := str(raw_item_id)
         var value = state.sect.equipment_items[raw_item_id]
@@ -2841,13 +2850,18 @@ static func auto_forge_candidate(state: SimulationState, worker: DiscipleState) 
         # currently unreserved item can satisfy this worker's demand.
         if not value is Dictionary or str(value.get("id","")) != item_id or str(value.get("location","")) != "storage" or not str(value.get("owner_id","")).is_empty() or not bool(value.get("r24_earned",false)):
             continue
-        if str(value.get("r24_source_kind","")) not in ["craft","loot"] or str(value.get("r24_source_receipt","")).is_empty() or item_reserved(state,item_id) or not can_equip(worker,value):
+        if str(value.get("r24_source_kind","")) not in ["craft","loot"] or str(value.get("r24_source_receipt","")).is_empty() or item_reserved(state,item_id) or not valid_item(value):
             continue
-        stocked_slots[str(value.get("slot",""))] = true
+        var stock_slot := str(value.get("slot",""))
+        if can_equip(worker,value):
+            stocked_slots[stock_slot] = true
+        if live_demand:
+            var entries: Array = stocked_items.get(stock_slot,[])
+            entries.append(value)
+            stocked_items[stock_slot] = entries
     var personal: Dictionary = data.get("learned",{}).get(str(worker.id),{})
     var ids: Array = personal.keys()
     ids.sort()
-    var economy := EconomySystem.new()
     var warehouse := WarehouseSystem.new()
     var level := WorkforceSystem.new().profession_level_for_state(state,worker,WorkforceSystem.PROF_FORGING)
     var band := 4 if level >= 500 else (3 if level >= 250 else (2 if level >= 100 else (1 if level >= 25 else 0)))
@@ -2859,7 +2873,9 @@ static func auto_forge_candidate(state: SimulationState, worker: DiscipleState) 
         if row.is_empty() or not data.get("blueprints",{}).has(id) or not str(row.get("set_lineage","")).is_empty():
             continue
         var slot := str(row["slot"])
-        if slot == "weapon" or not EquipmentSystem.R24_SLOTS.has(StringName(slot)) or bool(worker.locked_equipment_slots.get(slot,false)) or not str(worker.equipped_items.get(slot,"")).is_empty() or pending_slots.has(slot) or stocked_slots.has(slot):
+        if slot == "weapon" or not EquipmentSystem.R24_SLOTS.has(StringName(slot)) or pending_slots.has(slot):
+            continue
+        if not live_demand and (bool(worker.locked_equipment_slots.get(slot,false)) or not str(worker.equipped_items.get(slot,"")).is_empty() or stocked_slots.has(slot)):
             continue
         var required := int(row["level"])
         if int(row["realm"]) >= 3:
@@ -2868,8 +2884,25 @@ static func auto_forge_candidate(state: SimulationState, worker: DiscipleState) 
                     required = maxi(30,required)
         if site.level < required or realm(worker) < int(row["realm"]) or not warehouse.can_consume_requirements(state,row["bom"]):
             continue
-        if economy.live_business_enabled(state) and not economy.merchant_can_spend(state,worker,maxi(1,int(row.get("value",0))),"merchant-demand:"+id):
-            continue
+        if live_demand:
+            # Actual solvent customer demand, not the craftsman's own slots.
+            # Price the highest basic grade to avoid an unaffordable roll.
+            var demanded := false
+            var maximum_price := EconomySystem.merchant_gear_grade_quote(int(row.get("value",0)),3)
+            for raw_customer in customers:
+                var customer: DiscipleState = raw_customer
+                if realm(customer) < int(row["realm"]) or bool(customer.locked_equipment_slots.get(slot,false)) or not str(customer.equipped_items.get(slot,"")).is_empty() or not economy.merchant_can_spend(state,customer,maximum_price,"merchant-demand:"+id):
+                    continue
+                var supplied := false
+                for available_item in stocked_items.get(slot,[]):
+                    if can_equip(customer,available_item) and economy.merchant_can_spend(state,customer,economy.merchant_gear_price(available_item),"merchant-demand-stock:"+str(available_item["id"])):
+                        supplied = true
+                        break
+                if not supplied:
+                    demanded = true
+                    break
+            if not demanded:
+                continue
         var labor := WorkforceSystem.r24_craft_workload_quote(int(row["seconds"]),int(row["wage_cents"][band]),"basic")
         if labor.is_empty() or not economy.r24_can_admit(state,0 if economy.live_labor_enabled(state,worker) else int(labor["wage_cents"])):
             continue
@@ -3152,8 +3185,7 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
     jobs.back()["work_has_passive"] = passive_seconds > 0
     jobs.back()["admitted_wage_band"] = band
     if kind == "craft" and not income_contract.is_empty():
-        var equipment_factor := maxf(forge_gear_factor(state,worker,"profession_work_speed",distribution == "chase"),forge_gear_factor(state,worker,"profession_xp"))
-        jobs.back()["craft_quality_factor"] = ProfessionModifierSystem.new().production_quality_factor(state,worker,WorkforceSystem.PROF_FORGING,level,site.level,equipment_factor)
+        jobs.back()["craft_quality_factor"] = ProfessionModifierSystem.new().production_quality_factor(state,worker,WorkforceSystem.PROF_FORGING,level,site.level)
     if enhancement_owner != null:
         jobs.back()["personal_enhancement_owner"] = str(enhancement_owner.id)
         jobs.back()["personal_enhancement_cost"] = personal_enhancement_cost
