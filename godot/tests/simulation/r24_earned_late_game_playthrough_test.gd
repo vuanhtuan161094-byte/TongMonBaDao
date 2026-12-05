@@ -39,6 +39,8 @@ var lineage_root := ""
 var recovery_status := ""
 var recovery_actions := 0
 var resumed := false
+var next_workshop_tick := -1
+var formation_review_tick := -1
 
 func _init() -> void:
     call_deferred("_run")
@@ -480,6 +482,7 @@ func _try_earned_dispatch() -> void:
         print("R24_EARNED_LOGISTICS_BLOCK "+JSON.stringify({"tick":state.tick,"worker":str(hauler.id),"action":str(hauler.current_action),"active_job":str(hauler.active_job_id)}))
 
 func _try_earned_workshop() -> void:
+    next_workshop_tick = -1
     if not R24EarnedGear.enabled(state):
         return
     var snapshot := _snapshot()
@@ -526,6 +529,7 @@ func _try_earned_workshop() -> void:
         return
     if site == null:
         var built := R24EarnedGear.start_build(state,worker_id)
+        _remember_workshop_finish(built)
         print("R24_EARNED_WORKSHOP_BUILD "+JSON.stringify(built))
         return
     if site.status != BuildingSystem.STATUS_ACTIVE or not workforce.assign_worksite(state,worker_id,site.id):
@@ -567,11 +571,95 @@ func _try_earned_workshop() -> void:
                     reply = buildings.start_upgrade(state,hall.id,"qa-workshop-hall:%d"%hall.level)
             else:
                 reply = R24EarnedGear.start_upgrade(state,worker_id)
+            _remember_workshop_finish(reply)
             print("R24_EARNED_WORKSHOP_UPGRADE "+JSON.stringify({"tick":state.tick,"forge_level":site.level,"reply":reply}))
             return
         var kind := "talisman_craft" if data.get("talisman_learned",{}).get(str(worker_id),{}).has(variant) else ("talisman_learn" if data.get("talisman_blueprints",{}).has(variant) else "talisman_research")
         reply = R24EarnedGear.start_talisman_order(state,worker_id,kind,variant)
+    _remember_workshop_finish(reply)
     print("R24_EARNED_WORKSHOP_ORDER "+JSON.stringify({"tick":state.tick,"worker":str(worker.id),"reply":reply}))
+
+# Poll the real admitted deadline rather than waiting a full QA hour after
+# short workshop orders. No change to production timers or the game clock.
+func _remember_workshop_finish(reply: Dictionary) -> void:
+    if bool(reply.get("ok",false)):
+        var finish := int(reply.get("finish_tick",-1))
+        if finish > state.tick:
+            next_workshop_tick = finish
+
+# Existing paid study route only. A qualified natural teacher may first need
+# to learn an actually offered skill; no direct skill or profession grants.
+# Protect the journey actor, work occupations and combat roles.
+func _try_earned_formation() -> void:
+    if state.tick < formation_review_tick:
+        return
+    formation_review_tick = state.tick+60
+    var snapshot := _snapshot()
+    if int(snapshot.get("labor_jobs_by_profession",{}).get("formation",0)) > 0:
+        return
+    var learning := V63LearningSystem.new()
+    var workforce := WorkforceSystem.new()
+    var organization := OrganizationSystem.new()
+    var ids: Array = state.disciples.keys()
+    ids.sort()
+    var routes: Array = V63LearningSystem.r24_skill_routes().keys()
+    routes.sort()
+    var branch_counts: Dictionary = {}
+    var rejection_counts: Dictionary = {}
+    var candidates_by_skill: Dictionary = {}
+    for id in ids:
+        var learner: DiscipleState = state.disciples[id]
+        if learner.id == selected or organization.combat_role_for_disciple(state,learner.id) != &"":
+            continue
+        var branch := str(learner.v63_combat_branch_id)
+        if branch not in ["tu_linh_tran","phong_toa_tran","sat_phat_tran"]:
+            continue
+        branch_counts[branch] = int(branch_counts.get(branch,0))+1
+        if workforce.command_kind(learner) != &"" or not R24EarnedGear.worker_available_for_mentoring(state,learner):
+            continue
+        if learner.work_preferences.has("formation") and int(learner.work_preferences["formation"]) <= 0:
+            continue
+        for raw in routes:
+            var key := str(raw)
+            if not key.begins_with("tmb.skill.formation."+branch+".") or learner.v63_learned_skill_nodes.has(key):
+                continue
+            var check := learning.can_start_study(state,learner,StringName(key))
+            if not bool(check.get("ok",false)):
+                var reason := str(check.get("reason","unknown"))
+                rejection_counts[reason] = int(rejection_counts.get(reason,0))+1
+                continue
+            if int(check.get("cost",{}).get("spirit_stones",0)) < 2:
+                continue
+            var mentor_id := V63LearningSystem.formation_mentor_for(state,learner,key,false)
+            if mentor_id != &"" and mentor_id != selected:
+                var mentor: DiscipleState = state.disciples[mentor_id]
+                if organization.combat_role_for_disciple(state,mentor_id) == &"" and workforce.command_kind(mentor) == &"" and (not mentor.work_preferences.has("formation") or int(mentor.work_preferences["formation"]) > 0):
+                    var result := learning.start_study(state,learner,StringName(key),"qa-formation:%d:%s"%[state.tick,str(learner.id)],{},mentor_id)
+                    print("R24_EARNED_FORMATION_ORDER "+JSON.stringify({"tick":state.tick,"learner":str(learner.id),"mentor":str(mentor_id),"skill":key,"reply":result}))
+                    if bool(result.get("ok",false)):
+                        return
+            var eligible: Array = candidates_by_skill.get(key,[])
+            eligible.append(learner.id)
+            candidates_by_skill[key] = eligible
+    # Establish a teacher only when a second real, affordable learner can
+    # use that exact skill, and nobody in the roster already owns it.
+    for key in candidates_by_skill:
+        var eligible: Array = candidates_by_skill[key]
+        if eligible.size() < 2:
+            continue
+        var has_teacher := false
+        for member in state.disciples.values():
+            if member.v63_learned_skill_nodes.has(str(key)):
+                has_teacher = true
+                break
+        if has_teacher:
+            continue
+        var teacher: DiscipleState = state.disciples[eligible[0]]
+        var result := learning.start_study(state,teacher,StringName(key),"qa-formation-first:%d:%s"%[state.tick,str(teacher.id)])
+        print("R24_EARNED_FORMATION_FIRST_STUDY "+JSON.stringify({"tick":state.tick,"teacher":str(teacher.id),"skill":str(key),"reply":result}))
+        if bool(result.get("ok",false)):
+            return
+    print("R24_EARNED_FORMATION_BLOCK "+JSON.stringify({"tick":state.tick,"formation_branches":branch_counts,"study_rejections":rejection_counts,"eligible_skills":candidates_by_skill.size(),"reason":"no_admitted_paid_pair"}))
 
 func _try_capital_recovery() -> void:
     if state.sect.spirit_stones > 0:
@@ -707,7 +795,10 @@ func _run() -> void:
         _try_capital_recovery()
         _try_earned_dispatch()
         _try_earned_workshop()
+        _try_earned_formation()
         var minutes := mini(CHUNK_MINUTES,MAX_SIM_MINUTES-simulated)
+        if next_workshop_tick > state.tick:
+            minutes = mini(minutes,next_workshop_tick-state.tick)
         sim_wall += minutes * 60
         var advanced := runtime.poll(sim_wall,minutes)
         if not bool(advanced.get("ok",false)):
