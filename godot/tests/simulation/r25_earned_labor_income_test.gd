@@ -287,4 +287,20 @@ func _run() -> void:
         _fail("merchant_personal_replay_or_roundtrip",repeated_trade)
         return
     print("R25_MERCHANT_PERSONAL_BUYBACK_FIXTURE_PASS "+JSON.stringify(trade))
+    # External fallback uses existing market quota and one actual item.
+    var export_before := buyer.spirit_stones
+    var export_cash := state.sect.spirit_stones
+    var quota_before := economy.market_remaining(state)
+    var sold_personal := economy.merchant_export_personal_goods(state,buyer,&"thanh_thiet",1,"qa_personal_external")
+    var sale_receipt: Dictionary = sold_personal.get("receipt",{})
+    var export_gross := int(sale_receipt.get("gross",0))
+    var export_tax := int(sale_receipt.get("tax",0))
+    if not bool(sold_personal.get("ok",false)) or export_gross <= 0 or buyer.merchant_goods.has("thanh_thiet") or buyer.spirit_stones != export_before+export_gross-export_tax or state.sect.spirit_stones != export_cash+export_tax or economy.market_remaining(state) != quota_before-1:
+        _fail("merchant_personal_export",sold_personal)
+        return
+    var export_replay := economy.merchant_export_personal_goods(state,buyer,&"thanh_thiet",1,"qa_personal_external")
+    if not bool(export_replay.get("replay",false)) or buyer.spirit_stones != export_before+export_gross-export_tax or economy.market_remaining(state) != quota_before-1 or not state.validate_invariants().is_empty():
+        _fail("merchant_personal_export_replay",export_replay)
+        return
+    print("R25_MERCHANT_PERSONAL_EXPORT_FIXTURE_PASS "+JSON.stringify(sold_personal))
     quit(0)

@@ -889,6 +889,8 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
     var personal_service_income := 0
     var merchant_internal_income := 0
     var merchant_buyback_cost := 0
+    var merchant_personal_export_gross := 0
+    var merchant_personal_export_tax := 0
     var legacy_work_gross := 0
     var legacy_work_tax := 0
     var labor_gross := 0
@@ -926,6 +928,9 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
                 merchant_internal_income += maxi(int(receipt.get("cost",0)),0)
             "merchant_buyback":
                 merchant_buyback_cost += maxi(int(receipt.get("cost",0)),0)
+            "merchant_personal_export":
+                merchant_personal_export_gross += maxi(int(receipt.get("gross",0)),0)
+                merchant_personal_export_tax += maxi(int(receipt.get("tax",0)),0)
             "sx_v55_work_income":
                 legacy_work_gross += maxi(int(receipt.get("gross",0)),0)
                 legacy_work_tax += maxi(int(receipt.get("tax",0)),0)
@@ -985,16 +990,16 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
         "purchases":purchases,"seed_costs":seed_costs,"wages":wages,
         "capital_costs":capital_costs,"production_fees":production_fees,"capital_position":r24_capital_position(state),
         "recorded_deliveries":deliveries,
-        "personal_service_income":personal_service_income,"merchant_internal_income":merchant_internal_income,"merchant_buyback_cost":merchant_buyback_cost,
+        "personal_service_income":personal_service_income,"merchant_internal_income":merchant_internal_income,"merchant_buyback_cost":merchant_buyback_cost,"merchant_personal_export_gross":merchant_personal_export_gross,"merchant_personal_export_tax":merchant_personal_export_tax,
         "legacy_work_gross":legacy_work_gross,"legacy_work_tax":legacy_work_tax,
         "labor_gross":labor_gross,"labor_tax":labor_tax,
         "labor_bonus":labor_bonus,"labor_worker_net":labor_worker_net,"labor_by_worker_realm":labor_by_realm,
         # Only classified receipt types; other gameplay sinks remain outside.
-        "recorded_external_gross":income+origin_income+hunt_gross+region_income+legacy_work_gross+labor_gross,
+        "recorded_external_gross":income+origin_income+hunt_gross+region_income+legacy_work_gross+labor_gross+merchant_personal_export_gross,
         "recorded_external_outflow":purchases+seed_costs+capital_costs+production_fees,
-        "recorded_internal_net_to_sect":hunt_tax+study_income+personal_service_income+merchant_internal_income-merchant_buyback_cost+legacy_work_tax-wages,
+        "recorded_internal_net_to_sect":hunt_tax+study_income+personal_service_income+merchant_internal_income-merchant_buyback_cost+merchant_personal_export_tax+legacy_work_tax-wages,
         "net_market_and_wages":income-business_distributed-purchases-wages,
-        "net_recorded":income-business_distributed+origin_income+hunt_tax+study_income+region_income+personal_service_income+merchant_internal_income-merchant_buyback_cost+legacy_work_tax+labor_tax-purchases-seed_costs-capital_costs-production_fees-wages
+        "net_recorded":income-business_distributed+origin_income+hunt_tax+study_income+region_income+personal_service_income+merchant_internal_income-merchant_buyback_cost+merchant_personal_export_tax+legacy_work_tax+labor_tax-purchases-seed_costs-capital_costs-production_fees-wages
     }
 
 # SX-05: market throughput scales only after the Sect actually has 30+
@@ -1063,7 +1068,17 @@ func _merchant_material_value(registry: ResourceRegistry, resource_id: StringNam
     var value := int(registry.definition(resource_id).get("market_value",0))
     return value if value > 0 else int(V57_BODY_GATE_BASE_PRICES.get(key,0))
 
+static var _merchant_medicine_cache: Dictionary = {}
+
 func merchant_medicine_prices(resource_id: StringName) -> Dictionary:
+    if _merchant_medicine_cache.has(str(resource_id)):
+        return Dictionary(_merchant_medicine_cache[str(resource_id)]).duplicate(true)
+    var quoted := _merchant_medicine_prices_uncached(resource_id)
+    if not quoted.is_empty():
+        _merchant_medicine_cache[str(resource_id)] = quoted.duplicate(true)
+    return quoted
+
+func _merchant_medicine_prices_uncached(resource_id: StringName) -> Dictionary:
     var registry := ResourceRegistry.new()
     if resource_id in [&"hoi_xuan_dan",&"tu_khi_dan"]:
         var requirements := AlchemyRecipeRegistry.new().inputs(resource_id)
@@ -1150,8 +1165,51 @@ func merchant_buy_personal_goods(state: SimulationState, actor: DiscipleState, r
     state.sect.economy_a_event_count += 1
     return {"ok":true,"replay":false,"receipt":receipt.duplicate(true)}
 
-# No sale while hunting or no buyer cash. Keep one unit per type for the
-# owner's future use; unsold goods remain personal across Save/Reload.
+# A real external buyer provides a fallback when the Sect has no funds.
+# Uses the same shared NPC quota and stock as Sect exports, not a new market.
+# No stock can be bought at an internal discount and resold through this path.
+func merchant_export_personal_goods(state: SimulationState, actor: DiscipleState, resource_id: StringName, quantity: int, request_id: String) -> Dictionary:
+    if not personal_goods_eligible(state,resource_id) or actor == null or state.disciples.get(actor.id) != actor or request_id.is_empty() or quantity <= 0:
+        return {"ok":false,"reason":"merchant_invalid_personal_export"}
+    var key := "merchant-export:"+request_id
+    if state.sect.economy_a_receipts.has(key):
+        var prior: Dictionary = state.sect.economy_a_receipts[key]
+        if str(prior.get("disciple_id","")) != str(actor.id) or str(prior.get("resource_id","")) != str(resource_id) or int(prior.get("quantity",0)) != quantity:
+            return {"ok":false,"reason":"merchant_export_conflict"}
+        return {"ok":true,"replay":true,"receipt":prior.duplicate(true)}
+    if actor.hp <= 0.0 or actor.region_id != &"sect" or not actor.active_pve_encounter_id.is_empty():
+        return {"ok":false,"reason":"merchant_export_seller_unavailable"}
+    var stock := int(actor.merchant_goods.get(str(resource_id),0))
+    var unit := market_sell_price(resource_id,state)
+    var per_sale := maxi(1,int(state.sect.economy_a_policy.get("market_max_per_sale",5)))
+    if unit <= 0 or quantity > stock or quantity > market_remaining(state) or quantity > per_sale or quantity > int(V2_MAX_STONES/unit):
+        return {"ok":false,"reason":"merchant_export_stock_or_quota"}
+    var gross := unit*quantity
+    var tax := int(gross*clampi(int(state.sect.economy_a_policy.get("labor_tax_pct",30)),0,100)/100)
+    if actor.spirit_stones > V2_MAX_STONES-(gross-tax) or state.sect.spirit_stones > V2_MAX_STONES-tax:
+        return {"ok":false,"reason":"merchant_export_overflow"}
+    var npc_stock := int(state.sect.economy_a_market_stock.get(str(resource_id),0))
+    if quantity > WarehouseSystem.MAX_SAFE_STACK-npc_stock:
+        return {"ok":false,"reason":"merchant_export_npc_capacity"}
+    sync_market_day(state)
+    npc_stock = int(state.sect.economy_a_market_stock.get(str(resource_id),0))
+    if quantity > WarehouseSystem.MAX_SAFE_STACK-npc_stock:
+        return {"ok":false,"reason":"merchant_export_npc_capacity"}
+    if stock == quantity:
+        actor.merchant_goods.erase(str(resource_id))
+    else:
+        actor.merchant_goods[str(resource_id)] = stock-quantity
+    state.sect.economy_a_market_stock[str(resource_id)] = npc_stock+quantity
+    state.sect.economy_a_market_units_sold += quantity
+    actor.spirit_stones += gross-tax
+    state.sect.spirit_stones += tax
+    var receipt := {"kind":"merchant_personal_export","disciple_id":str(actor.id),"resource_id":str(resource_id),"quantity":quantity,"unit_price":unit,"gross":gross,"tax":tax,"personal":gross-tax,"tick":state.tick,"day":int(state.tick/V2_DAY_TICKS)}
+    state.sect.economy_a_receipts[key] = receipt
+    state.sect.economy_a_event_count += 1
+    return {"ok":true,"replay":false,"receipt":receipt.duplicate(true)}
+
+# Keep one unit per type. First offer surplus to Sect; if it cannot pay,
+# use the existing external buyer. Otherwise hold the goods for later.
 func auto_personal_trade(state: SimulationState) -> void:
     if not live_business_enabled(state):
         return
@@ -1168,9 +1226,16 @@ func auto_personal_trade(state: SimulationState) -> void:
             if not personal_goods_eligible(state,resource):
                 continue
             var unit := maxi(1,int(market_sell_price(resource,state)*70/100))
-            var quantity := mini(maxi(0,int(actor.merchant_goods[raw_resource])-1),int(r24_available_cash(state)/unit))
+            var surplus := maxi(0,int(actor.merchant_goods[raw_resource])-1)
+            var quantity := mini(surplus,int(r24_available_cash(state)/unit))
+            var request := "auto:%s:%s:%d"%[actor.id,resource,state.tick]
             if quantity > 0:
-                merchant_buy_personal_goods(state,actor,resource,quantity,"auto:%s:%s:%d"%[actor.id,resource,state.tick])
+                merchant_buy_personal_goods(state,actor,resource,quantity,request)
+            var remaining := maxi(0,int(actor.merchant_goods.get(str(resource),0))-1)
+            if remaining > 0 and r24_available_cash(state) < unit:
+                var export_quantity := mini(remaining,mini(market_remaining(state),maxi(1,int(state.sect.economy_a_policy.get("market_max_per_sale",5)))))
+                if export_quantity > 0:
+                    merchant_export_personal_goods(state,actor,resource,export_quantity,request)
 
 # Personal purchases do not consume the last basic recovery budget. The
 # authored item value or material + service quote scales with content tier.
