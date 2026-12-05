@@ -56,6 +56,11 @@ func _run() -> void:
     if int(grade6.get("gross",0)) != 180 or int(grade6.get("tax",-1)) != 54:
         _fail("six_grade_quote",grade6)
         return
+    var valuable := economy.labor_snapshot(state,worker,WorkforceSystem.PROF_ALCHEMY,180,true,200000)
+    var valuable_q4 := economy.labor_delivery_preview(state,worker,"qa_value_math_only",valuable,4)
+    if int(valuable_q4.get("base",-1)) != 180 or int(valuable_q4.get("bonus",-1)) != 1000 or int(valuable_q4.get("gross",-1)) != 1180:
+        _fail("bounded_product_premium",valuable_q4)
+        return
     if bool(economy.configure_v1(state,"labor_tax_pct",101).get("ok",false)) or not bool(economy.configure_v1(state,"labor_tax_pct",40).get("ok",false)):
         _fail("tax_policy_range")
         return

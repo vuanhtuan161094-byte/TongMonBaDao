@@ -1326,6 +1326,8 @@ func _r12_supply_selected_alchemy(state: SimulationState, economy: EconomySystem
             if bool(candidate.get("ok",false)):
                 var quality := int(MedicineCatalogueV2.parse_item(StringName(candidate.get("output_resource_id",""))).get("quality",0))
                 var wage := economy.r24_quote_cents(state,alchemist,PROF_ALCHEMY,str(selected_recipe),quality)
+                if wage >= 0 and economy.live_labor_enabled(state,alchemist):
+                    wage = 0
                 if quality <= 0 or wage < 0 or not economy.r24_can_admit(state,wage):
                     continue
                 plan = candidate
@@ -1358,6 +1360,8 @@ func _r12_supply_selected_alchemy(state: SimulationState, economy: EconomySystem
                 var wage := economy.r24_service_wage_cents(state,actor,profession,6000) if logistics else economy.r24_quote_cents(state,actor,profession,str(resource))
                 if wage < 0:
                     continue
+                if economy.live_labor_enabled(state,actor):
+                    wage = 0
                 var entry := {"id":actor.id,"level":workforce.profession_level_for_state(state,actor,profession),"wage":wage}
                 if logistics:
                     haulers.append(entry)
@@ -1714,7 +1718,7 @@ func alchemy_can_start(state: SimulationState, disciple: DiscipleState) -> Dicti
     if int(MedicineCatalogueV2.parse_recipe(recipe_id).get("realm",0)) >= 3 and wage_cents < 0:
         return {"ok":false,"reason":"r24_requires_eligible_paid_alchemist"}
     var labor := economy.labor_snapshot(state,disciple,PROF_ALCHEMY,
-        int(plan.get("cycle_ticks",alchemy_registry.base_cycle_ticks(recipe_id)))*60,true) if wage_cents >= 0 else {}
+        int(plan.get("cycle_ticks",alchemy_registry.base_cycle_ticks(recipe_id)))*60,true,wage_cents) if wage_cents >= 0 else {}
     if not labor.is_empty():
         wage_cents = 0
     if not economy.r24_can_admit(state,wage_cents):

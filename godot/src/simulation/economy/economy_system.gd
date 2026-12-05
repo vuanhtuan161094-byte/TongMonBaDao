@@ -391,12 +391,14 @@ func live_labor_enabled(state: SimulationState, worker: DiscipleState) -> bool:
         and not bool(state.sect.economy_a_policy.get("sx_v55_bulk_production",false))
 
 func labor_snapshot(state: SimulationState, worker: DiscipleState,
-        profession: StringName, seconds: int, premium: bool = false) -> Dictionary:
+        profession: StringName, seconds: int, premium: bool = false, premium_reference_cents: int = 0) -> Dictionary:
     if not live_labor_enabled(state,worker) or not WorkforceSystem.VALID_PROFESSIONS.has(profession) \
             or seconds <= 0 or seconds > LABOR_MAX_SECONDS:
         return {}
     return {"version":2,"worker_id":str(worker.id),"profession":str(profession),
-        "seconds":seconds,"tax_pct":clampi(int(state.sect.economy_a_policy.get("labor_tax_pct",LABOR_TAX_PCT)),0,100),"premium":premium}
+        "seconds":seconds,"tax_pct":clampi(int(state.sect.economy_a_policy.get("labor_tax_pct",LABOR_TAX_PCT)),0,100),"premium":premium,
+        "worker_realm":clampi(int(worker.v2_realm_progress.get("cultivation",{}).get("realm",1)),1,30),
+        "premium_reference_lt":clampi(int(premium_reference_cents/100),0,LABOR_MAX_SECONDS) if premium else 0}
 
 func labor_delivery_preview(state: SimulationState, worker: DiscipleState, job_id: String,
         contract: Dictionary, quality: int = 1, other_sect_credit: int = 0) -> Dictionary:
@@ -417,7 +419,14 @@ func labor_delivery_preview(state: SimulationState, worker: DiscipleState, job_i
     var seconds := int(contract.get("seconds",0))
     if seconds <= 0 or seconds > LABOR_MAX_SECONDS:
         return {"ok":false,"reason":"invalid_labor_seconds"}
-    var bonus := int(seconds*int(premiums[quality])/100) if bool(contract.get("premium",false)) else 0
+    var reference := int(contract.get("premium_reference_lt",0))
+    if reference < 0 or reference > LABOR_MAX_SECONDS:
+        return {"ok":false,"reason":"invalid_labor_premium_reference"}
+    # Base remains exactly one LT per frozen active second. Quality reward
+    # uses the higher of active work and the pre-existing bounded quote.
+    # No new reference means the original time-only premium, including
+    # historical v1/v2 jobs. The actual output quality still decides the rate.
+    var bonus := int(maxi(seconds,reference)*int(premiums[quality])/100) if bool(contract.get("premium",false)) else 0
     var gross := seconds+bonus
     var numerator := gross*tax_pct+clampi(int(worker.metrics.get("labor_tax_carry",0)),0,99)
     var tax := int(numerator/100)
@@ -819,7 +828,19 @@ func r11_capital_budget(state: SimulationState) -> Dictionary:
     # plus actually paid eligible investment. No forecast or stock value.
     # Repeated purchases cannot each claim a fresh percentage of cash.
     var remaining := mini(free,maxi(0,int((free+spent)*pct/100)-spent))
-    return {"mode":mode,"share_pct":pct,"free_cash":free,"spent_today":spent,"remaining":remaining}
+    var operating_floor := 0
+    if state.runtime_last_wall_unix > 0 and state.sect.v2_training_enabled and SX01PillPolicy.active(state):
+        for raw in state.sect.economy_a_receipts.values():
+            if not raw is Dictionary or int(raw.get("tick",-1)) < maxi(0,state.tick-V2_DAY_TICKS):
+                continue
+            if str(raw.get("kind","")) in ["field_seed","market_buy","production_fee"]:
+                operating_floor += maxi(0,int(raw.get("cost",0)))
+        # A high one-off order must not permanently freeze optional capital.
+        # Protect at most half of today's free cash; existing wage/debt and
+        # owner reserve have already been subtracted by r24_available_cash.
+        operating_floor = mini(operating_floor,int(free/2))
+        remaining = mini(remaining,maxi(0,free-operating_floor))
+    return {"mode":mode,"share_pct":pct,"free_cash":free,"spent_today":spent,"remaining":remaining,"operating_cash_floor":operating_floor}
 
 func r11_can_invest(state: SimulationState, amount: int) -> bool:
     return amount >= 0 and amount <= int(r11_capital_budget(state).get("remaining",0))
@@ -862,6 +883,7 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
     var production_fees := 0
     var wages := 0
     var deliveries: Dictionary = {}
+    var labor_by_realm: Dictionary = {}
     for raw_receipt in state.sect.economy_a_receipts.values():
         if not (raw_receipt is Dictionary):
             continue
@@ -898,6 +920,14 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
                 labor_tax += maxi(int(receipt.get("labor_tax",0)),0)
                 labor_bonus += maxi(int(receipt.get("labor_bonus",0)),0)
                 labor_worker_net += maxi(int(receipt.get("labor_worker_net",0)),0)
+                if int(receipt.get("labor_gross",0)) > 0:
+                    var contract: Dictionary = receipt.get("labor_contract",{})
+                    var realm_key := str(int(contract.get("worker_realm",0)))
+                    var realm_row: Dictionary = labor_by_realm.get(realm_key,{"jobs":0,"base":0,"bonus":0,"gross":0,"tax":0,"worker_net":0})
+                    realm_row["jobs"] = int(realm_row["jobs"])+1
+                    for field in ["base","bonus","gross","tax","worker_net"]:
+                        realm_row[field] = int(realm_row[field])+maxi(0,int(receipt.get("labor_"+field,0)))
+                    labor_by_realm[realm_key] = realm_row
                 var delivery: Dictionary = receipt.get("delivery",{})
                 var profession := str(delivery.get("profession",""))
                 if profession.is_empty():
@@ -908,6 +938,9 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
                 row["paid_wage_lt"] = int(row["paid_wage_lt"])+maxi(0,int(receipt.get("paid",0)))
                 row["due_wage_lt"] = int(row["due_wage_lt"])+maxi(0,int(receipt.get("due",0)))
                 row["elapsed_ticks"] = int(row["elapsed_ticks"])+maxi(0,int(delivery.get("elapsed_ticks",0)))
+                for field in ["base","bonus","gross","tax","worker_net"]:
+                    var metric := "labor_"+field
+                    row[metric] = int(row.get(metric,0))+maxi(0,int(receipt.get(metric,0)))
                 for category in ["outputs","inputs"]:
                     var totals: Dictionary = row[category]
                     var quantities: Dictionary = delivery.get(category,{})
@@ -930,7 +963,7 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
         "personal_service_income":personal_service_income,
         "legacy_work_gross":legacy_work_gross,"legacy_work_tax":legacy_work_tax,
         "labor_gross":labor_gross,"labor_tax":labor_tax,
-        "labor_bonus":labor_bonus,"labor_worker_net":labor_worker_net,
+        "labor_bonus":labor_bonus,"labor_worker_net":labor_worker_net,"labor_by_worker_realm":labor_by_realm,
         # Only classified receipt types; other gameplay sinks remain outside.
         "recorded_external_gross":income+origin_income+hunt_gross+region_income+legacy_work_gross+labor_gross,
         "recorded_external_outflow":purchases+seed_costs+capital_costs+production_fees,
@@ -1550,6 +1583,12 @@ func start_regional_expedition(state: SimulationState, region: String, gather_id
         return {"ok":false,"reason":"expedition_node_depleted"}
     var gather_wage := r24_quote_cents(state,gather,WorkforceSystem.PROF_MINING,resource)
     var haul_wage := r24_service_wage_cents(state,haul,WorkforceSystem.PROF_LOGISTICS,6000)
+    var gather_contract := labor_snapshot(state,gather,WorkforceSystem.PROF_MINING,int(spec["seconds"])) if gather_wage >= 0 else {}
+    var haul_contract := labor_snapshot(state,haul,WorkforceSystem.PROF_LOGISTICS,2*R10_LEG_TICKS*60) if haul_wage >= 0 else {}
+    if not gather_contract.is_empty():
+        gather_wage = 0
+    if not haul_contract.is_empty():
+        haul_wage = 0
     if gather_wage < 0 or haul_wage < 0 or downstream_wage_cents < 0 or r24_available_cash(state) < int((gather_wage+99)/100)+int((haul_wage+99)/100)+int((downstream_wage_cents+99)/100):
         return {"ok":false,"reason":"expedition_wages_unfunded"}
     var workforce := WorkforceSystem.new()
@@ -1558,6 +1597,7 @@ func start_regional_expedition(state: SimulationState, region: String, gather_id
     var extract_ticks := maxi(1,ceili(float(spec["seconds"])/60.0/maxf(0.25,speed)))
     var job := {"job_id":id,"region":region,"site":"C06","resource":resource,"quantity":R10_CARGO,"cargo":0,
         "gather_id":str(gather_id),"haul_id":str(haul_id),"gather_wage":gather_wage,"haul_wage":haul_wage,"downstream_wage_cents":downstream_wage_cents,
+        "gather_labor":gather_contract,"haul_labor":haul_contract,
         "gather_xp":workforce.expected_profession_xp_gain(state,gather,WorkforceSystem.PROF_MINING,WorkforceSystem.r24_workload_base_xp(float(spec["seconds"])))*R24EarnedGear.paid_profession_factor(state,gather,"mining","profession_xp",gather_wage),
         "haul_xp":workforce.expected_profession_xp_gain(state,haul,WorkforceSystem.PROF_LOGISTICS,WorkforceSystem.r24_workload_base_xp(240.0)),
         "phase":"outbound","started_tick":state.tick,"finish_tick":state.tick+R10_LEG_TICKS,"extract_ticks":extract_ticks}
@@ -1632,6 +1672,13 @@ func process_regional_expedition(state: SimulationState) -> void:
         "return","recall":
             var delivered := str(job["phase"]) == "return"
             var resource := StringName(job["resource"])
+            var gather_contract: Dictionary = job.get("gather_labor",{})
+            var haul_contract: Dictionary = job.get("haul_labor",{})
+            if delivered:
+                var gather_quote := labor_delivery_preview(state,gather,id+":gather",gather_contract)
+                var haul_quote := labor_delivery_preview(state,haul,id+":haul",haul_contract,1,int(gather_quote.get("tax",0)))
+                if not bool(gather_quote.get("ok",false)) or not bool(haul_quote.get("ok",false)):
+                    return
             if delivered and (int(job.get("cargo",0)) != R10_CARGO or not WarehouseSystem.new().add(state,resource,R10_CARGO)):
                 return
             if not delivered:
@@ -1640,10 +1687,12 @@ func process_regional_expedition(state: SimulationState) -> void:
                 _r10_write(hall,job,region,node)
             var workforce := WorkforceSystem.new()
             if delivered:
-                var paid := settle_work_wage(state,gather,id+":gather",int(job["gather_wage"]),{"profession":"mining","outputs":{str(resource):R10_CARGO},"elapsed_ticks":int(job["extract_ticks"])})
+                var paid := settle_production_income(state,gather,id+":gather",int(job["gather_wage"]),{"profession":"mining","outputs":{str(resource):R10_CARGO},"elapsed_ticks":int(job["extract_ticks"])},gather_contract)
                 if not bool(paid.get("already_settled",false)):
                     gather.profession_xp["mining"] = workforce.profession_xp(gather,WorkforceSystem.PROF_MINING)+float(job["gather_xp"])
-            var haul_paid := settle_work_wage(state,haul,id+":haul",int(job["haul_wage"]),{"profession":"logistics","elapsed_ticks":2*R10_LEG_TICKS})
+            var haul_paid: Dictionary = {}
+            if delivered or haul_contract.is_empty():
+                haul_paid = settle_production_income(state,haul,id+":haul",int(job["haul_wage"]),{"profession":"logistics","elapsed_ticks":2*R10_LEG_TICKS},haul_contract)
             if delivered and not bool(haul_paid.get("already_settled",false)):
                 haul.profession_xp["logistics"] = workforce.profession_xp(haul,WorkforceSystem.PROF_LOGISTICS)+float(job["haul_xp"])
             state.sect.economy_a_receipts[key] = {"kind":"regional_expedition","region":region,"gather_id":str(gather.id),"haul_id":str(haul.id),"resource_id":str(resource),"quantity":R10_CARGO if delivered else 0,"tick":state.tick}

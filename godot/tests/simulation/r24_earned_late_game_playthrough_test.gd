@@ -82,6 +82,7 @@ func _snapshot() -> Dictionary:
     var labor_tax := 0
     var labor_bonus := 0
     var labor_jobs_by_profession: Dictionary = {}
+    var labor_gross_by_profession: Dictionary = {}
     for receipt in state.sect.economy_a_receipts.values():
         if receipt is Dictionary and str(receipt.get("kind","")) == "eco01_origin_vein":
             origin_gross += int(receipt.get("gross",0))
@@ -92,6 +93,12 @@ func _snapshot() -> Dictionary:
             labor_bonus += int(receipt.get("labor_bonus",0))
             var prof := str(receipt.get("labor_contract",{}).get("profession",""))
             labor_jobs_by_profession[prof] = int(labor_jobs_by_profession.get(prof,0))+1
+            labor_gross_by_profession[prof] = int(labor_gross_by_profession.get(prof,0))+int(receipt["labor_gross"])
+    var assigned: Dictionary = {}
+    for value in state.disciples.values():
+        var member: DiscipleState = value
+        var group := str(member.work_group_id)
+        assigned[group] = int(assigned.get(group,0))+1
     return {
         "tick":state.tick,
         "actor":str(selected),
@@ -106,7 +113,8 @@ func _snapshot() -> Dictionary:
         "origin_gross":origin_gross,
         "origin_receipts":origin_receipts,
         "labor_gross":labor_gross,"labor_tax":labor_tax,"labor_bonus":labor_bonus,
-        "labor_jobs_by_profession":labor_jobs_by_profession,
+        "labor_jobs_by_profession":labor_jobs_by_profession,"labor_gross_by_profession":labor_gross_by_profession,
+        "worker_group_counts":assigned,
         "actor_wallet":actor.spirit_stones,
         "ore":warehouse.quantity(state,&"thanh_thiet"),
         "wood":warehouse.quantity(state,&"linh_moc"),

@@ -2943,7 +2943,7 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
         var standard_xp := WorkforceSystem.r24_workload_base_xp(float(seconds))
         seconds = maxi(1,ceili(float(seconds)/speed))
         forge_xp = WorkforceSystem.new().expected_profession_xp_gain(state,worker,WorkforceSystem.PROF_FORGING,standard_xp)*forge_gear_factor(state,worker,"profession_xp")
-    var income_contract := EconomySystem.new().labor_snapshot(state,worker,WorkforceSystem.PROF_FORGING,seconds,kind == "craft") if kind in ["craft","enhance_crystal","enhance_ward"] and mentor_id == &"" and wage >= 0 and passive_seconds == 0 else {}
+    var income_contract := EconomySystem.new().labor_snapshot(state,worker,WorkforceSystem.PROF_FORGING,seconds,kind == "craft",wage) if kind in ["craft","enhance_crystal","enhance_ward"] and mentor_id == &"" and wage >= 0 and passive_seconds == 0 else {}
     if not income_contract.is_empty():
         wage = 0
     if seconds <= 0 or not EconomySystem.new().r24_can_admit(state,wage,fee) \
@@ -3280,6 +3280,8 @@ static func reassign_paid_order(state: SimulationState, job_id: String, replacem
             job["original_labor_seconds"] = int(old.get("original_labor_seconds",income_contract["seconds"]))
             job["labor_contract"] = income_contract.duplicate(true)
             job["labor_contract"]["seconds"] = int(quote["remaining_labor_seconds"])
+            if income_contract.has("premium_reference_lt"):
+                job["labor_contract"]["premium_reference_lt"] = floori(float(income_contract["premium_reference_lt"])*float(quote["remaining_labor_seconds"])/float(income_contract["seconds"]))
             job["labor_contract"]["worker_id"] = str(replacement_id)
             history.back()["labor_seconds"] = int(quote["earned_labor_seconds"])
         job["handoffs"] = history
