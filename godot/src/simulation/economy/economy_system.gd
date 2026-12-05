@@ -1006,7 +1006,9 @@ func effective_market_daily_units(state: SimulationState) -> int:
     var dispatch := r7_active_dispatch(state)
     var committed := maxi(0,int(dispatch.get("quantity",0))) if int(dispatch.get("day",-1)) == day else 0
     var settled := maxi(sold+committed,bought)
-    if state.disciples.size() < 30:
+    # Genuine live business grows with the roster from the first disciple.
+    # Old isolated/legacy scenarios preserve the original 30-person cutoff.
+    if state.disciples.size() < 30 and not live_business_enabled(state):
         return maxi(baseline,settled)
     return maxi(maxi(baseline,mini(4000,state.disciples.size()*8)),settled)
 
@@ -1021,9 +1023,15 @@ func market_buy_remaining(state: SimulationState) -> int:
     var bought := state.sect.economy_a_market_units_bought if state.sect.economy_a_market_stock_day == day else 0
     return maxi(effective_market_daily_units(state)-bought,0)
 
-# Additional regular monster materials sold only against NPC cash actually
-# paid by the player that day. Do not replenish this budget on view or reload.
+# Existing authored prices for regular monster materials, not Boss loot.
+# Legacy/fixture buyers keep the funded escrow. Live game-first trade uses
+# the same external buyer quota as ordinary ore/wood, with real stock debit.
 const R24_SALE_PRICES := {"tmb.monster.material.r03.essence":51,"tmb.monster.material.r03.bone":17,"tmb.monster.material.r04.essence":64,"tmb.monster.material.r04.bone":21,"tmb.monster.material.r05.essence":81,"tmb.monster.material.r05.bone":27,"tmb.monster.material.r06.essence":101,"tmb.monster.material.r06.bone":33,"tmb.monster.material.r07.essence":49,"tmb.monster.material.r07.bone":16,"tmb.monster.material.r08.essence":158,"tmb.monster.material.r08.bone":52,"tmb.monster.material.r09.essence":198,"tmb.monster.material.r09.bone":66,"tmb.monster.material.r10.essence":247,"tmb.monster.material.r10.bone":82,"tmb.monster.material.r11.bone":83,"tmb.monster.material.r12.essence":386,"tmb.monster.material.r12.bone":128,"tmb.monster.material.r13.essence":392,"tmb.monster.material.r13.bone":130,"tmb.monster.material.r14.essence":491,"tmb.monster.material.r14.bone":163,"tmb.monster.material.r15.essence":297,"tmb.monster.material.r15.bone":99,"tmb.monster.material.r16.essence":767,"tmb.monster.material.r16.bone":255,"tmb.monster.material.r17.essence":959,"tmb.monster.material.r17.bone":319,"tmb.monster.material.r18.bone":399,"tmb.monster.material.r19.essence":1498,"tmb.monster.material.r19.bone":499,"tmb.monster.material.r20.essence":1873,"tmb.monster.material.r20.bone":624,"tmb.monster.material.r21.essence":1249,"tmb.monster.material.r22.essence":2927,"tmb.monster.material.r22.bone":975,"tmb.monster.material.r23.essence":3659,"tmb.monster.material.r23.bone":1219,"tmb.monster.material.r24.essence":4573,"tmb.monster.material.r24.bone":1524,"tmb.monster.material.r25.essence":5717,"tmb.monster.material.r25.bone":1905,"tmb.monster.material.r26.essence":3465,"tmb.monster.material.r26.bone":1155,"tmb.monster.material.r27.essence":8933,"tmb.monster.material.r27.bone":2977,"tmb.monster.material.r28.essence":11166,"tmb.monster.material.r28.bone":3722,"tmb.monster.material.r29.essence":13958,"tmb.monster.material.r29.bone":4652}
+
+# Freeze this flag for new dispatches. In-flight saves without it retain the
+# original escrow obligation; settled receipts are never repriced.
+func market_requires_funded_buyer(state: SimulationState, resource_id: StringName) -> bool:
+    return R24_SALE_PRICES.has(str(resource_id)) and not live_business_enabled(state)
 
 func r24_market_escrow_remaining(state: SimulationState) -> int:
     var day := int(state.tick/V2_DAY_TICKS)
@@ -1036,7 +1044,7 @@ func r24_market_escrow_remaining(state: SimulationState) -> int:
         elif str(receipt.get("kind","")) == "market" and bool(receipt.get("r24_funded_buyer",false)):
             balance -= maxi(0,int(receipt.get("earned",0)))
     var dispatch := r7_active_dispatch(state)
-    if int(dispatch.get("day",-1)) == day and R24_SALE_PRICES.has(str(dispatch.get("resource_id",""))):
+    if int(dispatch.get("day",-1)) == day and bool(dispatch.get("r24_funded_buyer",R24_SALE_PRICES.has(str(dispatch.get("resource_id",""))))):
         balance -= maxi(0,int(dispatch.get("earned",0)))
     return maxi(0,balance)
 
@@ -1211,7 +1219,8 @@ func sell_quote_v1(state: SimulationState, resource_id: StringName, quantity: in
     var quota := market_remaining(state)
     var per_sale := maxi(int(state.sect.economy_a_policy.get("market_max_per_sale",5)),1)
     var maximum := mini(available,mini(per_sale,quota)) if unit_price > 0 else 0
-    if R24_SALE_PRICES.has(str(resource_id)) and unit_price > 0:
+    var funded_buyer := market_requires_funded_buyer(state,resource_id)
+    if funded_buyer and unit_price > 0:
         maximum = mini(maximum,int(r24_market_escrow_remaining(state)/unit_price))
     var reason := ""
     if unit_price <= 0:
@@ -1220,7 +1229,7 @@ func sell_quote_v1(state: SimulationState, resource_id: StringName, quantity: in
         reason = "npc_no_buyers_or_daily_quota"
     elif locked or available <= 0:
         reason = "stock_missing_or_reserved"
-    elif R24_SALE_PRICES.has(str(resource_id)) and maximum <= 0:
+    elif funded_buyer and maximum <= 0:
         reason = "r24_buyer_cash_unavailable"
     elif quantity <= 0 or quantity > maximum:
         reason = "invalid_or_over_demand_sale"
@@ -1229,6 +1238,7 @@ func sell_quote_v1(state: SimulationState, resource_id: StringName, quantity: in
         "stock":stock,"reserve_min":reserve_min,"locked":locked,
         "available":available,"quota":quota,"max_per_sale":per_sale,
         "max_quantity":maximum,"quantity":quantity,"unit_price":unit_price,
+        "r24_funded_buyer":funded_buyer,
         "earned":unit_price*quantity if reason.is_empty() else 0
     }
 
@@ -1321,7 +1331,7 @@ func sell_to_npc_v1(state: SimulationState, resource_id: StringName, quantity: i
     state.sect.economy_a_market_units_sold += quantity
     state.sect.economy_a_market_stock[str(resource_id)] = merchant_stock+quantity
     state.sect.spirit_stones += earned
-    var receipt := {"kind":"market","request_id":request_id,"resource_id":str(resource_id),"quantity":quantity,"unit_price":unit_price,"earned":earned,"day":day,"tick":state.tick,"r24_funded_buyer":R24_SALE_PRICES.has(str(resource_id))}
+    var receipt := {"kind":"market","request_id":request_id,"resource_id":str(resource_id),"quantity":quantity,"unit_price":unit_price,"earned":earned,"day":day,"tick":state.tick,"r24_funded_buyer":bool(quote["r24_funded_buyer"])}
     _split_business_revenue(state,earned,receipt)
     state.sect.economy_a_receipts[receipt_id] = receipt
     state.sect.economy_a_event_count += 1
@@ -1330,8 +1340,8 @@ func sell_to_npc_v1(state: SimulationState, resource_id: StringName, quantity: i
 
 # R7 funded local dispatch: a single existing Hall worksite slot carries real
 # Warehouse stock to the existing NPC buyer. Ordinary NPC sales keep their
-# authorized external-income quota; monster materials additionally reserve
-# genuinely funded buyer escrow. No new buyer capital, price, quota or source.
+# authorized external-income quota; legacy monster contracts additionally
+# reserve funded escrow. New live trades freeze the game-first buyer flag.
 const R7_DISPATCH_KEY := "r7_funded_dispatch"
 const R7_DISPATCH_PREFIX := "r7-dispatch:"
 const R7_DISPATCH_TICKS := 1
@@ -1369,12 +1379,19 @@ func auto_surplus_dispatch(state: SimulationState) -> Dictionary:
     var warehouse := WarehouseSystem.new()
     var workforce := WorkforceSystem.new()
     var organization := OrganizationSystem.new()
+    if market_remaining(state) <= 0:
+        return {"ok":false,"reason":"auto_dispatch_no_authorized_surplus"}
     var resource_ids: Array = state.sect.warehouse_rules.keys()
     var business := live_business_enabled(state)
     if business:
         for common in BUSINESS_COMMON_GOODS:
             if not resource_ids.has(common):
                 resource_ids.append(common)
+        # Only already-priced ordinary loot actually in the Warehouse.
+        # No Boss drops, gate seals, medicine or unknown resource auto-sales.
+        for stored_id in state.sect.warehouse_resources:
+            if R24_SALE_PRICES.has(str(stored_id)) and not resource_ids.has(stored_id):
+                resource_ids.append(stored_id)
     resource_ids.sort()
     var best := {}
     var common_best := {}
@@ -1387,11 +1404,14 @@ func auto_surplus_dispatch(state: SimulationState) -> Dictionary:
             continue
         var floor_stock := int(rule.get("reserve_min",0))
         var common := BUSINESS_COMMON_GOODS.has(str(resource))
+        var ordinary_loot := R24_SALE_PRICES.has(str(resource))
         if floor_stock <= 0:
             # Explicit zero reserve retains old no-auto-sale meaning.
-            if not business or not common or state.sect.warehouse_rules.has(str(resource)):
+            if not business or (not common and not ordinary_loot) or state.sect.warehouse_rules.has(str(resource)):
                 continue
-            floor_stock = maxi(40,state.disciples.size()*4)
+            # Loot has no ordinary NPC buyback; retain a larger buffer and
+            # require an actual qualified logistics worker for its auto-sale.
+            floor_stock = maxi(40,state.disciples.size()*4) if common else maxi(80,state.disciples.size()*8)
         var surplus := maxi(0,warehouse.quantity(state,resource)-floor_stock)
         if surplus <= 0:
             continue
@@ -1487,7 +1507,7 @@ func start_funded_dispatch(state: SimulationState, worker_id: StringName, resour
     var job := {"job_id":id,"worker_id":str(worker_id),"resource_id":str(resource_id),
         "quantity":quantity,"unit_price":int(quote["unit_price"]),"earned":int(quote["earned"]),
         "wage_cents":wage,"profession_xp_gain":xp,"day":day,"started_tick":state.tick,"finish_tick":state.tick+R7_DISPATCH_TICKS,
-        "labor_contract":labor}
+        "labor_contract":labor,"r24_funded_buyer":bool(quote["r24_funded_buyer"])}
     _r7_write_dispatch(hall,job)
     worker.active_job_id = StringName(id)
     worker.current_action = &"HOLD"
@@ -1559,14 +1579,14 @@ func process_funded_dispatch(state: SimulationState) -> void:
     var labor: Dictionary = job.get("labor_contract",{})
     if not bool(labor_delivery_preview(state,worker,id,labor,1,earned).get("ok",false)):
         return
-    # Original quota and, for monster materials, buyer cash remain reserved.
-    # Ordinary authorized NPC sales retain the existing external-income source.
+    # Original quota and any frozen legacy buyer escrow remain reserved.
+    # Live ordinary loot sales follow the same external buyer quota as ore.
     state.sect.economy_a_market_stock[resource] = stock+quantity
     state.sect.economy_a_market_units_sold += quantity
     state.sect.spirit_stones += earned
     var market_receipt := {"kind":"market","request_id":id,"worker_id":str(worker.id),
         "resource_id":resource,"quantity":quantity,"unit_price":int(job["unit_price"]),"earned":earned,
-        "day":day,"tick":state.tick,"r24_funded_buyer":R24_SALE_PRICES.has(resource),"dispatch":true}
+        "day":day,"tick":state.tick,"r24_funded_buyer":bool(job.get("r24_funded_buyer",R24_SALE_PRICES.has(resource))),"dispatch":true}
     state.sect.economy_a_receipts["market:"+id] = market_receipt
     state.sect.economy_a_event_count += 1
     settle_production_income(state,worker,id,int(job["wage_cents"]),

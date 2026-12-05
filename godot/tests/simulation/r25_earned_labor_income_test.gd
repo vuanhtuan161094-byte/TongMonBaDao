@@ -156,6 +156,28 @@ func _run() -> void:
         _fail("accounting_or_save_invariant",report)
         return
     print("REAL_MINE_EARNED_LABOR_PASS "+JSON.stringify({"job":id,"receipt":receipt,"cashflow":report,"cold_save":true,"started_at_zero_capital":true,"eco01_not_used":true}))
+    # Real live New Game, before sale: growth from the first roster, no
+    # accidental reopening of an explicitly closed market. Buyer mode probes
+    # are arithmetic/authorization checks, not invented monster loot sales.
+    var baseline_quota := int(state.sect.economy_a_policy["market_daily_units"])
+    var expected_quota := maxi(maxi(baseline_quota,1),mini(4000,state.disciples.size()*8))
+    if economy.effective_market_daily_units(state) < expected_quota:
+        _fail("game_first_small_roster_market",economy.effective_market_daily_units(state))
+        return
+    if not bool(economy.configure_v1(state,"market_daily_units",0).get("ok",false)) or economy.market_remaining(state) != 0 or economy.market_buy_remaining(state) != 0:
+        _fail("game_first_explicit_closed_market")
+        return
+    if not bool(economy.configure_v1(state,"market_daily_units",baseline_quota).get("ok",false)):
+        _fail("game_first_restore_market")
+        return
+    for resource_id in EconomySystem.R24_SALE_PRICES:
+        if economy.market_sell_price(StringName(resource_id)) <= 0 or economy.market_requires_funded_buyer(state,StringName(resource_id)):
+            _fail("game_first_authored_ordinary_loot_buyer",resource_id)
+            return
+    if SX01PillPolicy.realm_demand_target(120,1,30) != 4 or SX01PillPolicy.realm_demand_target(24,1,30) != 1 or SX01PillPolicy.realm_demand_target(24,0,30) != 0 or SX01PillPolicy.realm_demand_target(0,1,30) != 0:
+        _fail("game_first_30_realm_medicine_target_math")
+        return
+    print("R25_GAME_FIRST_MARKET_AND_30_REALM_DEMAND_ARITHMETIC_PASS")
     var ore_before_sale := warehouse.quantity(state,&"thanh_thiet")
     var sect_before_sale := state.sect.spirit_stones
     var wallets_before: Dictionary = {}

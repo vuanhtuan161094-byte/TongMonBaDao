@@ -92,6 +92,14 @@ static func _owned_cultivation_realms(state: SimulationState) -> Array[int]:
     result.sort()
     return result
 
+# Existing sect-wide targets are distributed by occupied realm population.
+# Rounding up gives every occupied tier one useful pill when target > 0;
+# excess from rounding is bounded by the number of occupied tiers minus one.
+static func realm_demand_target(target: int, members: int, population: int) -> int:
+    if target <= 0 or members <= 0 or population <= 0:
+        return 0
+    return ceili(float(target)*float(members)/float(population))
+
 static func stock_plan(state: SimulationState, hall: BuildingState, graded: bool = true) -> Dictionary:
     var warehouse := WarehouseSystem.new()
     var held_hxd := warehouse.quantity(state, HXD)
@@ -146,11 +154,39 @@ static func stock_plan(state: SimulationState, hall: BuildingState, graded: bool
                 else:
                     pending_tqd += quantity
     var policy := state.sect.sx01_pill_policy
+    var target_heal := int(policy.get("target_hoi_xuan_dan",0))
+    var target_tuvi := int(policy.get("target_tu_khi_dan",0))
+    var deficit_heal := maxi(0,target_heal-held_hxd-pending_hxd)
+    var deficit_tuvi := maxi(0,target_tuvi-held_tqd-pending_tqd)
+    var realm_deficits: Dictionary = {}
+    # Graded medicine is consumable only at the matching realm. A surplus
+    # at realm 1 must not satisfy a shortage at realm 30. Keep single-realm
+    # and legacy behavior; multi-realm targets use actual member counts.
+    if realms.size() > 1 and EconomySystem.new().live_business_enabled(state):
+        var members: Dictionary = {}
+        var population := 0
+        for actor in state.disciples.values():
+            if not DiscipleRealmProgressV2.progression_ready(actor) or (actor as DiscipleState).hp <= 0.0:
+                continue
+            var realm := int((actor as DiscipleState).v2_realm_progress.get("cultivation",{}).get("realm",0))
+            if not by_realm.has(realm):
+                continue
+            members[realm] = int(members.get(realm,0))+1
+            population += 1
+        deficit_heal = 0
+        deficit_tuvi = 0
+        for realm in realms:
+            var count := int(members.get(realm,0))
+            var row: Dictionary = by_realm[realm]
+            var missing_heal := maxi(0,realm_demand_target(target_heal,count,population)-int(row["heal"]))
+            var missing_tuvi := maxi(0,realm_demand_target(target_tuvi,count,population)-int(row["tuvi"]))
+            realm_deficits[realm] = {"heal":missing_heal,"tuvi":missing_tuvi}
+            deficit_heal += missing_heal
+            deficit_tuvi += missing_tuvi
     return {"held_hxd":held_hxd,"held_tqd":held_tqd,
         "pending_hxd":pending_hxd,"pending_tqd":pending_tqd,
-        "deficit_hxd":maxi(0,int(policy.get("target_hoi_xuan_dan",0))-held_hxd-pending_hxd),
-        "deficit_tqd":maxi(0,int(policy.get("target_tu_khi_dan",0))-held_tqd-pending_tqd),
-        "graded_by_realm":by_realm}
+        "deficit_hxd":deficit_heal,"deficit_tqd":deficit_tuvi,
+        "graded_by_realm":by_realm,"realm_deficits":realm_deficits}
 
 # The existing auto-use owner already prefers these exact HEAL/TUVI families.
 # Demand chooses their authored recipes for actually owned realms; it never
@@ -190,7 +226,10 @@ static func funded_demand_plan(state: SimulationState, hall: BuildingState,
             var held_b := int(stock.get("graded_by_realm",{}).get(b,{}).get(family,0))
             return a < b if held_a == held_b else held_a < held_b
         )
+        var realm_deficits: Dictionary = stock.get("realm_deficits",{})
         for realm in realms:
+            if not realm_deficits.is_empty() and int(realm_deficits.get(realm,{}).get(family,0)) <= 0:
+                continue
             var recipe := MedicineCatalogueV2.recipe_id(family,realm)
             if not buildings.alchemy_registry.has(recipe) or hall.level < buildings.alchemy_registry.required_hall_level(recipe):
                 continue
