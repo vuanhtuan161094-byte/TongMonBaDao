@@ -1072,6 +1072,9 @@ func _settle_terminal() -> Dictionary:
         terminal_receipt["items"] = {}
         terminal_receipt["battle"] = MapBattleSnapshotV2.save(battle)
     owner_state.sect.v2_pve_settlement_receipts[encounter] = terminal_receipt
+    # Commercial ordinary P0 receipts are settled once at the canonical
+    # terminal barrier. Manual/Boss/legacy trips without this receipt no-op.
+    EconomySystem.new().settle_pve_trip_terminal(owner_state,battle)
     if battle.outcome != "win":
         owner_state.sect.v2_pve_active_runs.erase(encounter)
     return {"ok":true,"already_settled":false,"settled_tick":when}

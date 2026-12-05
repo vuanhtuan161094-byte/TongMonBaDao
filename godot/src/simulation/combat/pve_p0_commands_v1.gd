@@ -10,7 +10,7 @@ extends RefCounted
 const ROLES := ["frontline","ranged","mage","healer"]
 const AUTO_HUNT_PREFIX := "pve:auto_hunter:"
 # Use the existing natural opening probe envelope, not a new combat clock.
-const AUTO_HUNT_TRIP_SECONDS := 120.0
+const AUTO_HUNT_TRIP_SECONDS := float(EconomySystem.PVE_ORDINARY_TRIP_SECONDS)
 const AUTO_HUNT_RECOVERED_HP := 0.72
 
 static func build_members(state: SimulationState, selected_ids: Array,
@@ -307,6 +307,7 @@ static func return_one(owner: SimulationRuntimeOwnerV2,
         disciple.active_pve_encounter_id = str(previous["reservation"])
         return {"ok":false,"reason":"p0_return_checkpoint_failed",
             "detail":checkpoint.get("reason","unknown")}
+    EconomySystem.new().record_pve_trip_withdrawal(owner.state,session.battle.encounter_id,disciple_id,actor_snapshot)
     return {"ok":true,"returned":disciple_id,"injured":downed,
         "hp":returned_hp,"remaining_alive":int(withdrew["remaining_alive"]),
         "save_required":true}
@@ -429,12 +430,20 @@ static func _formation_offer(state: SimulationState, batch: Array, eligible: Arr
     var provider: DiscipleState = state.disciples[StringName(provider_id)]
     var clients: Array = []
     var learners: Array = []
-    for id in batch:
+    # The same ready roster can include a buyer beyond a provider-only
+    # first batch. Keep the configured target, at least one paying slot.
+    var client_limit := clampi(WorkforceSystem.pve_priority_target(state)-1,1,5)
+    var candidates: Array = batch.duplicate()
+    for possible_id in eligible:
+        if not candidates.has(possible_id):
+            candidates.append(possible_id)
+    for id in candidates:
         if str(id) == provider_id:
             continue
         if bool(practice.get(str(id),false)):
-            learners.append(str(id))
-        elif clients.size() < 5:
+            if batch.has(id):
+                learners.append(str(id))
+        elif clients.size() < client_limit:
             var buyer: DiscipleState = state.disciples[StringName(str(id))]
             if not EconomySystem.pve_trip_loss_blocked(state,buyer):
                 clients.append(str(id))
@@ -622,8 +631,10 @@ static func review_autonomous(owner: SimulationRuntimeOwnerV2, allow_launch: boo
 static func _priority_return_services(state: SimulationState, members: Array, trip_battle: MapBattleV2 = null) -> void:
     var economy := EconomySystem.new()
     if trip_battle != null:
-        economy.auto_personal_trade(state,members,trip_battle.encounter_id)
-        economy.close_pve_trip(state,trip_battle)
+        # Canonical terminal owns settlement; this fallback is idempotent.
+        economy.settle_pve_trip_terminal(state,trip_battle)
+        if not state.sect.economy_a_receipts.has("pve-trip:"+trip_battle.encounter_id) and WorkforceSystem.pve_priority_share(state) > 0:
+            economy.auto_personal_trade(state,members)
     elif WorkforceSystem.pve_priority_share(state) > 0:
         economy.auto_personal_trade(state,members)
     if WorkforceSystem.pve_priority_share(state) <= 0:

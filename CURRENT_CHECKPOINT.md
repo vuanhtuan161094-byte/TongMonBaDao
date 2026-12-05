@@ -15,9 +15,16 @@ Theo yêu cầu tiếp tục TOTAL AUTONOMOUS GAMEPLAY FINAL CLOSURE, trọng t�
 | Checkpoint hình ảnh gần nhất | **AT03-R5 — Natural Modular Terrain**, theo cập nhật trực tiếp của Đại nhân; **chưa commit, chưa đối chiếu hiện vật, chưa nghiệm thu Godot/Web**. |
 | Backlog mỹ thuật đã khóa | **AT07 — TOTAL EVOLUTION ATLAS REBUILD**, owner A/C/C/B/A, 7 mốc Lv1/10/20/30/50/75/100; pilot Đại Điện → Đệ Tử Xá → Linh Điền → Luyện Khí Điện. **DESIGN LOCK / SIMPLE 2D FIXED 11×7**; seven appearances, no growing plots; existing live 7×5 unchanged; xem mục 4. |
 | CI hiện hành | [#232 SUCCESS](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/47532440307), latest durable Save tick4833; #230 cancelled, #231 syntax failure corrected. Mandatory paid PvE preparation decision recorded; runtime enforcement pending. |
-| Kết quả lượt này | **R1 PAID FORMATION ESCORT / TRIP ACCOUNTING CANDIDATE — EXACT CI PENDING.** CI233 test parser fixed; CI232 remains latest durable Save. Full earned service, late game and Web acceptance open. |
+| Kết quả lượt này | **COMPILE BOUNDARY / TERMINAL TRIP CLOSURE CANDIDATE — EXACT CI PENDING.** CI234 dependency failure addressed; CI232 remains latest durable Save. Full earned service, late game and Web acceptance open. |
 
 ## 0. TOTAL AUTONOMOUS GAMEPLAY FINAL CLOSURE — bằng chứng hiện hành
+
+### 2026-12-05 — Compile boundary repair and interrupted trip closure (candidate)
+
+- Parent `32fa370874425b65b7c766df8e1922285f68beb0`. CI234 run 47539793873 FAIL at direct foundation parser: EconomySystem referenced PveP0CommandsV1 constant, pulling SectIsometricWorldV1 and preloaded art into the pre-import check. Move shared unchanged 120s constant into EconomySystem, command consumes it, no pipeline weakening or art change. Latest durable CI232 run47532440307 artifact15938283790 remains verified exact source tick4833 / archive345ad04ca03fe3367e942ba1cba8a9d6e6308e5f1141ac6964e7a556debe0f6f.
+- Canonical terminal barrier now closes existing R1 trip journal for natural defeat/ordinary return as well as autonomous return; terminal-only, idempotent, no fee re-payment. Partial withdrawal records actual consumption journal and flags interrupted; mixed/unknown/sustained-upkeep trips do not trigger a false profitability decision. Retain prepaid escort contract, no new refund. No changes to manual/Boss reward or EXP.
+- Formation supplier/funding check routes blocked customers through existing workforce fallback; exclude blocked hunters from viable reserve count, not from owner choices. Provider-only initial batch may include available buyers from same eligible roster within six slots. Talisman investment planner honors resolved group/personal priority. No new supplies or grants.
+- Added isolated FIFO, interrupted cost, exactly-once closure test; longitudinal snapshot includes receipt counts, actual paid formation transfers, realized sales, consumed talisman cost and fully priced member results. All new assertions are candidates pending exact CI. Earned eight professions still 6/8 as of CI232, not claimed PASS. Unsold loot after initial terminal trade, sustained upkeep accounting, R2–R30 services, interruption followed by later sales, and actual earned payments remain open. No Core, EXP, Boss, +25, Save schema, main, new version, cancelled CI or Web acceptance claim.
 
 ### 2026-12-05 — Paid formation escort and realized R1 trip ledger (candidate)
 

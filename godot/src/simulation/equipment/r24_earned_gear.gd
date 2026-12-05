@@ -586,7 +586,7 @@ static func priority_talisman_supply_plan(state: SimulationState) -> Dictionary:
     worker_ids.sort()
     for id in worker_ids:
         var worker: DiscipleState = state.disciples.get(id)
-        if worker != null and worker.hp > 0.0 and worker.injury_level == 0 and DiscipleRealmProgressV2.progression_ready(worker) and worker.work_group_id == &"forge_hall" and int(worker.work_preferences.get("talisman",0)) > 0 and worker.direct_command.is_empty():
+        if worker != null and worker.hp > 0.0 and worker.injury_level == 0 and DiscipleRealmProgressV2.progression_ready(worker) and worker.work_group_id == &"forge_hall" and WorkforceSystem.new().effective_priority(state,worker,WorkforceSystem.PROF_TALISMAN) > 0 and worker.direct_command.is_empty():
             workers.append(worker)
     if workers.is_empty():
         return {}

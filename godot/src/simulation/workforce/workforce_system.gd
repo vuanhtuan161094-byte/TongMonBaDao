@@ -446,6 +446,8 @@ static func pve_paid_preparation_blocked(state: SimulationState, member: Discipl
     var status := R24EarnedGear.hunt_talisman_status(state,member)
     if bool(status.get("required",false)) and not bool(status.get("ready",false)) and not V63LearningSystem.formation_opening_practice_needed(state,member):
         return true
+    if EconomySystem.pve_formation_supply_blocked(state,member):
+        return true
     return EconomySystem.pve_trip_loss_blocked(state,member) and EconomySystem.pve_formation_escort_skill(state,member).is_empty()
 
 static func pve_funding_work(state: SimulationState, member: DiscipleState) -> StringName:
@@ -648,7 +650,7 @@ func auto_fill_production_worksite(state: SimulationState) -> Dictionary:
     if hunter_target > 0:
         for id in ids:
             var candidate: DiscipleState = state.disciples[id]
-            if pve_hunt_intent(state,candidate) and pve_priority_ready(candidate):
+            if pve_hunt_intent(state,candidate) and pve_priority_ready(candidate) and not pve_paid_preparation_blocked(state,candidate):
                 hunter_reserve += 1
     for entry in sites:
         var site: BuildingState = entry["site"]
@@ -661,7 +663,7 @@ func auto_fill_production_worksite(state: SimulationState) -> Dictionary:
                 continue
             if organization.combat_role_for_disciple(state,worker.id) in [OrganizationSystem.ROLE_HUNTER,OrganizationSystem.ROLE_LOGISTICS]:
                 continue
-            if hunter_target > 0 and pve_priority_unassigned(state,worker) and pve_priority_ready(worker):
+            if hunter_target > 0 and pve_priority_unassigned(state,worker) and pve_priority_ready(worker) and not pve_paid_preparation_blocked(state,worker):
                 # A truly empty critical source may take a spare, but never
                 # automatically consume the last viable hunter. Optional
                 # workplaces cannot exhaust the chosen expedition reserve.

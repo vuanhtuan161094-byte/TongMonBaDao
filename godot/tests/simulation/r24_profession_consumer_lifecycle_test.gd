@@ -251,8 +251,35 @@ func _trip_cost_allocation() -> bool:
         total += EconomySystem.pve_trip_talisman_cost_cents(101,6,remaining,1)
     return _check(total == 10100 and EconomySystem.pve_trip_talisman_cost_cents(101,6,3,0) == 0 and EconomySystem.pve_trip_talisman_cost_cents(101,6,3,4) == -1,"exact cost basis and invalid use rejection")
 
+# Isolated bookkeeping fixture, never inserted into the earned journey.
+# Verify an interrupted trip remains incomplete, conserves the paid basis
+# and cannot be closed/charged twice. Actual earned proof is separate.
+func _trip_interruption_accounting() -> bool:
+    var fixture := _fixture()
+    if not _check(not fixture.is_empty(),"trip accounting fixture"): return false
+    var state: SimulationState = fixture["state"]
+    var learner: DiscipleState = fixture["learner"]
+    var id := str(learner.id)
+    var encounter := "pve:auto_hunter:fixture"
+    var key := "pve-trip:"+encounter
+    var row := {"opening_goods":{"yeu_dan":2},"unsold":{"yeu_dan":3},"bounty":12,"sales":0,"formation_paid":24,"formation_received":0,"medicine_quote":0,"talisman_basis":{"paid-item":{"price":101,"acquired":6,"remaining":6}},"practice":false}
+    state.sect.economy_a_receipts[key] = {"kind":"pve_autonomous_trip","status":"active","members":{id:row},"formation_gross":24,"formation_net":17,"formation_tax":7}
+    var economy := EconomySystem.new()
+    economy.record_pve_trip_sale(state,encounter,{"kind":"merchant_buyback","disciple_id":id,"resource_id":"yeu_dan","quantity":4,"cost":40})
+    if not _check(int(row["sales"]) == 20 and int(row["unsold"]["yeu_dan"]) == 1,"FIFO excludes previous inventory and retains unsold loot"): return false
+    economy.record_pve_trip_withdrawal(state,encounter,id,{"r24_talisman_usage":{"paid-item":{"count":2}}})
+    var battle := MapBattleV2.new(1)
+    battle.encounter_id = encounter
+    battle.now = 60.0
+    state.sect.v2_pve_settlement_receipts[encounter] = {"members":{}}
+    var wallet := learner.spirit_stones
+    economy.close_pve_trip(state,battle)
+    var settled: Dictionary = state.sect.economy_a_receipts[key].duplicate(true)
+    economy.close_pve_trip(state,battle)
+    return _check(str(settled["status"]) == "completed" and bool(settled["interrupted"]) and not bool(row["complete"]) and int(row["talisman_cost_cents"]) == 3366 and learner.spirit_stones == wallet and settled == state.sect.economy_a_receipts[key],"interrupted trip cost and no duplicate settlement")
+
 func _run() -> void:
-    if not _trip_cost_allocation() or not _talisman_mentor() or not _artifact_stock() or not _forge_stock_identity():
+    if not _trip_cost_allocation() or not _trip_interruption_accounting() or not _talisman_mentor() or not _artifact_stock() or not _forge_stock_identity():
         quit(1)
         return
     print("R24 PROFESSION CONSUMER LIFECYCLE PASS: TALISMAN MENTOR, PAID OUTPUT, ARTIFACT STOCK, FORGE DEMAND, SAVE/REPLAY")

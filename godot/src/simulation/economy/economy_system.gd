@@ -4,6 +4,9 @@ extends RefCounted
 const HEAL_FEE := 15
 const SUPPLY_FEE := 20
 const MIN_TREASURY_RESERVE := 200
+# Shared ordinary expedition duration. Simulation must not import the UI
+# command bridge (which depends on real Source A textures).
+const PVE_ORDINARY_TRIP_SECONDS := 120
 
 func market_buy_price(state: SimulationState, item_id: String) -> int:
     var base_price := int(state.sect.base_prices.get(item_id, 1))
@@ -1469,7 +1472,7 @@ func open_pve_trip(state: SimulationState, battle: MapBattleV2, offer: Dictionar
                 return {"ok":false,"reason":"formation_escort_buyer_unavailable"}
             gross += cost
         # One existing 120s expedition slot at the locked labor-time anchor.
-        if gross != int(PveP0CommandsV1.AUTO_HUNT_TRIP_SECONDS):
+        if gross != PVE_ORDINARY_TRIP_SECONDS:
             return {"ok":false,"reason":"formation_escort_quote_changed"}
         tax = int(gross*clampi(int(state.sect.economy_a_policy.get("labor_tax_pct",LABOR_TAX_PCT)),0,100)/100)
         if provider.spirit_stones > V2_MAX_STONES-(gross-tax) or state.sect.spirit_stones > V2_MAX_STONES-tax:
@@ -1529,6 +1532,19 @@ func record_pve_trip_medicine(state: SimulationState, encounter: String, member_
     if str(trip.get("status","")) == "active" and not row.is_empty():
         row["medicine_quote"] = int(row["medicine_quote"])+maxi(0,int(merchant_medicine_prices(pill).get("internal",0)))
 
+# A player may withdraw one member while leaving the original trip alive.
+# Preserve the actual observed use journal before removing that actor.
+# No retrospective refund or invented cost; mixed/manual trips are incomplete.
+func record_pve_trip_withdrawal(state: SimulationState, encounter: String, member_id: String, actor: Dictionary) -> void:
+    var trip: Dictionary = state.sect.economy_a_receipts.get("pve-trip:"+encounter,{})
+    var row: Dictionary = trip.get("members",{}).get(member_id,{})
+    if str(trip.get("status","")) != "active" or row.is_empty():
+        return
+    row["withdrawn"] = true
+    row["withdrawal_usage"] = actor.get("r24_talisman_usage",{}).duplicate(true)
+    row["withdrawal_spent"] = actor.get("r24_talisman_spent",{}).duplicate(true)
+    trip["interrupted"] = true
+
 func close_pve_trip(state: SimulationState, battle: MapBattleV2) -> void:
     var trip: Dictionary = state.sect.economy_a_receipts.get("pve-trip:"+battle.encounter_id,{})
     if str(trip.get("status","")) != "active" or not state.sect.v2_pve_settlement_receipts.has(battle.encounter_id):
@@ -1538,12 +1554,19 @@ func close_pve_trip(state: SimulationState, battle: MapBattleV2) -> void:
         var row: Dictionary = members[id]
         var actor: Dictionary = battle.actors.get(str(id),{})
         var used: Dictionary = {}
-        for item_id in actor.get("r24_talisman_usage",{}):
-            used[str(item_id)] = int(actor["r24_talisman_usage"][item_id].get("count",0))
-        for item_id in actor.get("r24_talisman_spent",{}):
+        var usage: Dictionary = row.get("withdrawal_usage",{}) if bool(row.get("withdrawn",false)) else actor.get("r24_talisman_usage",{})
+        var spent: Dictionary = row.get("withdrawal_spent",{}) if bool(row.get("withdrawn",false)) else actor.get("r24_talisman_spent",{})
+        for item_id in usage:
+            used[str(item_id)] = int(usage[item_id].get("count",0))
+        for item_id in spent:
             used[str(item_id)] = maxi(1,int(used.get(str(item_id),0)))
         var cost_cents := 0
-        var complete := not actor.is_empty()
+        var complete := not actor.is_empty() and not bool(trip.get("interrupted",false))
+        # Sustained upkeep is a separate seven-day warehouse credit; the
+        # current charge ledger cannot price it as a consumed personal item.
+        for entry in actor.get("r24_context_effects",[]):
+            if str(entry.get("channel","")) == "talisman" and str(R24EarnedGear.talisman_catalogue().get(str(entry.get("variant","")),{}).get("mode","")) == "sustained":
+                complete = false
         for item_id in used:
             var basis: Dictionary = row["talisman_basis"].get(item_id,{})
             var cents := pve_trip_talisman_cost_cents(int(basis.get("price",0)),int(basis.get("acquired",0)),int(basis.get("remaining",0)),int(used[item_id]))
@@ -1568,6 +1591,52 @@ func close_pve_trip(state: SimulationState, battle: MapBattleV2) -> void:
     trip["settled_tick"] = state.tick
     trip["combat_seconds"] = battle.now
     state.sect.economy_a_event_count += 1
+
+# Only an authoritative terminal receipt can close the commercial journal.
+# This is called at the same terminal Save barrier (including defeat and
+# explicit return), not just from the autonomous command's happy path.
+func settle_pve_trip_terminal(state: SimulationState, battle: MapBattleV2) -> void:
+    var trip: Dictionary = state.sect.economy_a_receipts.get("pve-trip:"+battle.encounter_id,{})
+    if str(trip.get("status","")) != "active" or not state.sect.v2_pve_settlement_receipts.has(battle.encounter_id):
+        return
+    var members: Array = []
+    for raw in battle.actors:
+        var actor: Dictionary = battle.actors[raw]
+        if str(actor.get("side","")) == "disciple" and not bool(actor.get("is_v63_summon",false)):
+            if trip.get("members",{}).has(str(raw)):
+                members.append(str(raw))
+            else:
+                trip["interrupted"] = true
+    if members.size() != trip.get("members",{}).size():
+        trip["interrupted"] = true
+    if not members.is_empty():
+        auto_personal_trade(state,members,battle.encounter_id)
+    close_pve_trip(state,battle)
+
+# Read-only supply check for the existing workforce planner. No new
+# occupation or pricing rule: use the same provider qualifications and
+# minimum possible split of the authored 120-second slot.
+static func pve_formation_supply_blocked(state: SimulationState, member: DiscipleState) -> bool:
+    if member == null or V63LearningSystem.formation_opening_practice_needed(state,member) or not pve_formation_escort_skill(state,member).is_empty():
+        return false
+    if maxi(int(member.v2_realm_progress.get("cultivation",{}).get("realm",0)),int(member.v2_realm_progress.get("body",{}).get("realm",0))) != 1:
+        return false
+    var has_supplier := false
+    var available := false
+    for raw in state.disciples.values():
+        var provider: DiscipleState = raw
+        if not WorkforceSystem.pve_hunt_intent(state,provider) or pve_formation_escort_skill(state,provider).is_empty():
+            continue
+        has_supplier = true
+        if WorkforceSystem.pve_priority_ready(provider) and R24EarnedGear.worker_available_for_mentoring(state,provider):
+            var talisman := R24EarnedGear.hunt_talisman_status(state,provider)
+            if not bool(talisman.get("required",false)) or bool(talisman.get("ready",false)):
+                available = true
+    if not has_supplier:
+        return false
+    var customers := clampi(WorkforceSystem.pve_priority_target(state)-1,1,5)
+    var minimum := ceili(float(PVE_ORDINARY_TRIP_SECONDS)/float(customers))
+    return not available or not EconomySystem.new().merchant_can_spend(state,member,minimum,"pve-formation-funding:"+str(member.id))
 
 # One completed, fully priced, non-positive trip suspends commercial hunts
 # for the remainder of this game day. Unknown/unrealized income is not loss.

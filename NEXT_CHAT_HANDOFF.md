@@ -1,6 +1,13 @@
 <!-- TMB_CURRENT_HANDOFF_BEGIN -->
 # NEXT CHAT — TOTAL GAMEPLAY UNIFICATION
 
+### 2026-12-05 — Compile boundary repair and interrupted trip closure (candidate)
+
+- Parent `32fa370874425b65b7c766df8e1922285f68beb0`. CI234 run 47539793873 FAIL at direct foundation parser: EconomySystem referenced PveP0CommandsV1 constant, pulling SectIsometricWorldV1 and preloaded art into the pre-import check. Move shared unchanged 120s constant into EconomySystem, command consumes it, no pipeline weakening or art change. Latest durable CI232 run47532440307 artifact15938283790 remains verified exact source tick4833 / archive345ad04ca03fe3367e942ba1cba8a9d6e6308e5f1141ac6964e7a556debe0f6f.
+- Canonical terminal barrier now closes existing R1 trip journal for natural defeat/ordinary return as well as autonomous return; terminal-only, idempotent, no fee re-payment. Partial withdrawal records actual consumption journal and flags interrupted; mixed/unknown/sustained-upkeep trips do not trigger a false profitability decision. Retain prepaid escort contract, no new refund. No changes to manual/Boss reward or EXP.
+- Formation supplier/funding check routes blocked customers through existing workforce fallback; exclude blocked hunters from viable reserve count, not from owner choices. Provider-only initial batch may include available buyers from same eligible roster within six slots. Talisman investment planner honors resolved group/personal priority. No new supplies or grants.
+- Added isolated FIFO, interrupted cost, exactly-once closure test; longitudinal snapshot includes receipt counts, actual paid formation transfers, realized sales, consumed talisman cost and fully priced member results. All new assertions are candidates pending exact CI. Earned eight professions still 6/8 as of CI232, not claimed PASS. Unsold loot after initial terminal trade, sustained upkeep accounting, R2–R30 services, interruption followed by later sales, and actual earned payments remain open. No Core, EXP, Boss, +25, Save schema, main, new version, cancelled CI or Web acceptance claim.
+
 ### 2026-12-05 — Paid formation escort and realized R1 trip ledger (candidate)
 
 - Parent `0fcda9dfedd272fd7917151113592f68bfcc2bab`; CI233 run 47538678130 FAIL solely focused test parser: duplicate local paid in r24_profession_consumer_lifecycle_test.gd. Foundation parser, canonical Save/Warehouse and full Source A import PASS; earned journey not run. Rename paid_attune, retain assertions. Latest verified durable CI232 remains exact source tick4833, run 47532440307 / artifact15938283790 / archive345ad04ca03fe3367e942ba1cba8a9d6e6308e5f1141ac6964e7a556debe0f6f / Save fcb4767a48e98293905891c8317568d11e500a18709d3721a16a7e0df065d574. No reset or cancelled CI.

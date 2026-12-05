@@ -184,8 +184,26 @@ func _snapshot() -> Dictionary:
     var paid_enhancement_net := 0
     var paid_product_counts: Dictionary = {}
     var paid_product_amounts: Dictionary = {}
+    var trip_evidence := {"active":0,"completed":0,"interrupted":0,"formation_paid_trips":0,"formation_gross":0,"formation_tax":0,"formation_net":0,"fully_priced_members":0,"nonpositive_members":0,"talisman_cost_cents":0,"realized_sales":0}
     for raw_key in state.sect.economy_a_receipts:
         var transaction: Dictionary = state.sect.economy_a_receipts[raw_key]
+        if str(transaction.get("kind","")) == "pve_autonomous_trip":
+            var status := str(transaction.get("status",""))
+            if status in ["active","completed"]:
+                trip_evidence[status] = int(trip_evidence[status])+1
+            if bool(transaction.get("interrupted",false)):
+                trip_evidence["interrupted"] = int(trip_evidence["interrupted"])+1
+            if int(transaction.get("formation_gross",0)) > 0:
+                trip_evidence["formation_paid_trips"] = int(trip_evidence["formation_paid_trips"])+1
+                for field in ["formation_gross","formation_tax","formation_net"]:
+                    trip_evidence[field] = int(trip_evidence[field])+int(transaction.get(field,0))
+            for row in transaction.get("members",{}).values():
+                trip_evidence["talisman_cost_cents"] = int(trip_evidence["talisman_cost_cents"])+int(row.get("talisman_cost_cents",0))
+                trip_evidence["realized_sales"] = int(trip_evidence["realized_sales"])+int(row.get("sales",0))
+                if bool(row.get("complete",false)):
+                    trip_evidence["fully_priced_members"] = int(trip_evidence["fully_priced_members"])+1
+                    if int(row.get("net_cents",0)) <= 0:
+                        trip_evidence["nonpositive_members"] = int(trip_evidence["nonpositive_members"])+1
         if str(transaction.get("kind","")) != "merchant_equipment":
             continue
         var amount := maxi(0,int(transaction.get("cost",0))-int(transaction.get("refund",0)))
@@ -226,7 +244,7 @@ func _snapshot() -> Dictionary:
         "transmission":state.sect.v63_learning_opt_in,"equipment_policy":str(state.sect.equipment_policy),
         "forge_level":forge.level if forge != null else 0,
         "workshop_next_demand":R24EarnedGear.priority_talisman_supply_plan(state),
-        "paid_product_counts":paid_product_counts,"paid_product_amounts":paid_product_amounts,
+        "paid_product_counts":paid_product_counts,"paid_product_amounts":paid_product_amounts,"pve_trip_evidence":trip_evidence,
         "paid_enhancement_orders":paid_enhancement_orders,"paid_enhancement_completed":paid_enhancement_completed,
         "paid_enhancement_completed_lt":paid_enhancement_net,
         "pve_priority_share":WorkforceSystem.pve_priority_share(state),"pve_priority_target":WorkforceSystem.pve_priority_target(state),
