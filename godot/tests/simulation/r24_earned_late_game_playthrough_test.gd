@@ -469,14 +469,17 @@ func _try_earned_workshop() -> void:
             if worker.work_group_id == &"forge_hall" and worker.id != selected and organization.combat_role_for_disciple(state,worker.id) == &"":
                 return
         if state.disciples.size() >= state.sect.disciple_capacity:
+            print("R24_EARNED_WORKSHOP_BLOCK "+JSON.stringify({"tick":state.tick,"reason":"roster_capacity_full","capacity":state.sect.disciple_capacity}))
             return
         var candidates: Array = state.recruitment_candidates.keys()
         candidates.sort()
         if candidates.is_empty():
+            print("R24_EARNED_WORKSHOP_BLOCK "+JSON.stringify({"tick":state.tick,"reason":"no_real_candidate"}))
             return
         var candidate_id := StringName(str(candidates[0]))
         var recruited := RecruitmentSystem.new().accept_candidate(state,candidate_id)
         if not bool(recruited.get("ok",false)) or not state.disciples.has(candidate_id):
+            print("R24_EARNED_WORKSHOP_BLOCK "+JSON.stringify(recruited))
             return
         worker_id = candidate_id
         print("R24_EARNED_WORKSHOP_RECRUIT "+str(worker_id))
@@ -492,11 +495,38 @@ func _try_earned_workshop() -> void:
     var data := site.production_state
     var reply: Dictionary = {}
     if int(counts.get("forging",0)) == 0:
-        var template := "design.gear.r01.cloak"
+        # Preserve a paid cloak research investment if the earlier run
+        # already admitted/completed it. Otherwise buy no unnecessary rare
+        # ingredients: the ordinary first sword consumes only ore and wood.
+        var template := "design.gear.r01.cloak" if data.get("blueprints",{}).has("design.gear.r01.cloak") else "design.gear.r01.weapon"
         var kind := "craft" if data.get("learned",{}).get(str(worker_id),{}).has(template) else ("learn" if data.get("blueprints",{}).has(template) else "research")
+        if template == "design.gear.r01.cloak" and kind == "craft":
+            var shortage := maxi(0,2-WarehouseSystem.new().available_quantity(state,&"tinh_lang_bi"))
+            if shortage > 0:
+                var purchased := EconomySystem.new().buy_from_npc_v1(state,&"tinh_lang_bi",shortage,"qa-forge-leather:%d"%state.tick)
+                print("R24_EARNED_WORKSHOP_INPUT "+JSON.stringify(purchased))
         reply = R24EarnedGear.start_order(state,worker_id,template,kind)
     else:
-        var variant := "design.phu.01.r01"
+        var variant := "design.phu.02.r01"
+        if data.get("talisman_blueprints",{}).has("design.phu.01.r01"):
+            variant = "design.phu.01.r01"
+        var row: Dictionary = R24EarnedGear.talisman_catalogue().get(variant,{})
+        if row.is_empty():
+            print("R24_EARNED_WORKSHOP_BLOCK "+JSON.stringify({"reason":"talisman_catalogue_unavailable","variant":variant}))
+            return
+        if site.level < int(row["facility"]):
+            # The existing minimum Lv20 is real, not an admission bug.
+            # Pay every level and wait for the canonical queue. Raise the
+            # governing Hall only when the authored next forge plan requires it.
+            var plan: Dictionary = R24EarnedGear.catalogue().get("forge_upgrades",{}).get(str(site.level),{})
+            var hall := buildings.primary_building(state,BuildingSystem.TYPE_MAIN_HALL)
+            if hall != null and not plan.is_empty() and hall.level < int(plan["hall_min"]):
+                if hall.status == BuildingSystem.STATUS_ACTIVE:
+                    reply = buildings.start_upgrade(state,hall.id,"qa-workshop-hall:%d"%hall.level)
+            else:
+                reply = R24EarnedGear.start_upgrade(state,worker_id)
+            print("R24_EARNED_WORKSHOP_UPGRADE "+JSON.stringify({"tick":state.tick,"forge_level":site.level,"reply":reply}))
+            return
         var kind := "talisman_craft" if data.get("talisman_learned",{}).get(str(worker_id),{}).has(variant) else ("talisman_learn" if data.get("talisman_blueprints",{}).has(variant) else "talisman_research")
         reply = R24EarnedGear.start_talisman_order(state,worker_id,kind,variant)
     print("R24_EARNED_WORKSHOP_ORDER "+JSON.stringify({"tick":state.tick,"worker":str(worker.id),"reply":reply}))

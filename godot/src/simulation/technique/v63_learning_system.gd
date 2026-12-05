@@ -619,9 +619,48 @@ static func auto_main_successor(learner: DiscipleState, candidate: String, linea
         return new_generation == "immortal"
     return str(previous.get("lineage","")) == lineage and ((old_generation == "immortal" and new_generation == "divine") or (old_generation == "divine" and new_generation == "divine" and int(info.get("divine_stage",0)) == int(previous.get("divine_stage",0))+1))
 
+# Production can authorize an existing paid Formation mentorship, but
+# not general autonomous combat study or an invented qualified teacher.
+# All ordinary knowledge, practice, school, realm, cost and occupation
+# gates are still checked by can_start_study/start_study.
+func _auto_paid_formation_study(state: SimulationState, overrides: Dictionary) -> Dictionary:
+    var workforce := WorkforceSystem.new()
+    var ids: Array = state.disciples.keys()
+    ids.sort()
+    var routes: Array = r24_skill_routes().keys()
+    routes.sort()
+    for id in ids:
+        var learner: DiscipleState = state.disciples[id]
+        if not R24EarnedGear.worker_available_for_mentoring(state,learner) or workforce.command_kind(learner) != &"":
+            continue
+        if learner.work_preferences.has("formation") and int(learner.work_preferences["formation"]) <= 0:
+            continue
+        var branch := str(learner.v63_combat_branch_id)
+        if branch not in ["tu_linh_tran","phong_toa_tran","sat_phat_tran"]:
+            continue
+        for raw in routes:
+            var key := str(raw)
+            if not key.begins_with("tmb.skill.formation."+branch+".") or learner.v63_learned_skill_nodes.has(key):
+                continue
+            var mentor_id := formation_mentor_for(state,learner,key,true)
+            if mentor_id == &"":
+                continue
+            var check := can_start_study(state,learner,StringName(key),overrides)
+            if not bool(check.get("ok",false)) or int(check.get("cost",{}).get("spirit_stones",0)) < 2:
+                continue
+            var request := "auto-study:%d:%s"%[state.sect.v63_learning_event_count,str(learner.id).sha256_text().substr(0,16)]
+            var result := start_study(state,learner,StringName(key),request,overrides,mentor_id,true)
+            if bool(result.get("ok",false)):
+                return result
+    return _failure("auto_formation_no_qualified_paid_pair")
+
 # Existing policy authorizes only directly earned, same-family progression.
 func auto_study(state: SimulationState, overrides: Dictionary = {}) -> Dictionary:
-    if not is_enabled(state,overrides) or not EconomySystem.new().r24_funded_jobs_enabled(state) or not state.sect.workforce_enabled or state.sect.work_policy != WorkforceSystem.POLICY_CULTIVATION or state.sect.equipment_policy != EquipmentSystem.POLICY_COMBAT:
+    if not is_enabled(state,overrides) or not EconomySystem.new().r24_funded_jobs_enabled(state) or not state.sect.workforce_enabled or state.sect.equipment_policy != EquipmentSystem.POLICY_COMBAT:
+        return _failure("auto_study_policy")
+    if state.sect.work_policy == WorkforceSystem.POLICY_PRODUCTION and EconomySystem.new().live_business_enabled(state):
+        return _auto_paid_formation_study(state,overrides)
+    if state.sect.work_policy != WorkforceSystem.POLICY_CULTIVATION:
         return _failure("auto_study_policy")
     var workforce := WorkforceSystem.new()
     var branches := V63HumanSkillCombatSystem.branch_definitions()
