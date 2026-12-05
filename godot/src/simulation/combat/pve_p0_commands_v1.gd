@@ -400,6 +400,76 @@ static func _route_priority_batch(owner: SimulationRuntimeOwnerV2, ids: Array, t
             return durable
     return {"ok":true,"routes":routes}
 
+# Choose an actually qualified willing R1 specialist from the same existing
+# eligible roster. Training remains bounded; no free formation buff or forced
+# school change. A real shared party retains existing combat semantics.
+static func _formation_offer(state: SimulationState, batch: Array, eligible: Array, practice: Dictionary) -> Dictionary:
+    var suppliers: Array = []
+    var supplier_exists := false
+    for id in state.disciples:
+        var provider: DiscipleState = state.disciples[id]
+        if _autonomous_intent(state,provider) and not EconomySystem.pve_formation_escort_skill(state,provider).is_empty():
+            supplier_exists = true
+            if eligible.has(str(id)):
+                suppliers.append(str(id))
+    if not supplier_exists:
+        return {"ok":true,"ids":batch,"offer":{},"parties":{}}
+    suppliers.sort()
+    if suppliers.is_empty():
+        var training: Array = []
+        for id in batch:
+            if bool(practice.get(str(id),false)):
+                training.append(str(id))
+        return {"ok":not training.is_empty(),"ids":training,"offer":{},"parties":{}}
+    var provider_id := str(suppliers[0])
+    for id in batch:
+        if suppliers.has(str(id)):
+            provider_id = str(id)
+            break
+    var provider: DiscipleState = state.disciples[StringName(provider_id)]
+    var clients: Array = []
+    var learners: Array = []
+    for id in batch:
+        if str(id) == provider_id:
+            continue
+        if bool(practice.get(str(id),false)):
+            learners.append(str(id))
+        elif clients.size() < 5:
+            var buyer: DiscipleState = state.disciples[StringName(str(id))]
+            if not EconomySystem.pve_trip_loss_blocked(state,buyer):
+                clients.append(str(id))
+    var economy := EconomySystem.new()
+    var fee_total := int(AUTO_HUNT_TRIP_SECONDS)
+    # Recompute split after removing buyers who cannot protect their real
+    # recovery reserve. Never substitute a sect grant for a missing wallet.
+    var fees: Dictionary = {}
+    while not clients.is_empty():
+        fees.clear()
+        var rejected: Array = []
+        for index in range(clients.size()):
+            var id := str(clients[index])
+            var fee := int(fee_total/clients.size())+(1 if index < fee_total%clients.size() else 0)
+            if economy.merchant_can_spend(state,state.disciples[StringName(id)],fee,"pve-formation-preview:"+id):
+                fees[id] = fee
+            else:
+                rejected.append(id)
+        if rejected.is_empty():
+            break
+        for id in rejected:
+            clients.erase(id)
+    if clients.is_empty():
+        # No paying demand: do not dispatch a specialist for fictional income.
+        return {"ok":not learners.is_empty(),"ids":learners,"offer":{},"parties":{}}
+    var roster: Array = [provider_id]
+    roster.append_array(clients)
+    for id in learners:
+        if roster.size() < 6:
+            roster.append(id)
+    var parties: Dictionary = {}
+    for id in roster:
+        parties[str(id)] = "formation-escort:"+provider_id
+    return {"ok":true,"ids":roster,"offer":{"provider":provider_id,"skill":EconomySystem.pve_formation_escort_skill(state,provider),"fees":fees},"parties":parties}
+
 static func review_autonomous(owner: SimulationRuntimeOwnerV2, allow_launch: bool = true) -> Dictionary:
     if owner == null or owner.state == null or owner.durable_path.is_empty() \
             or owner.runtime_write_blocked or owner.b3_write_blocked:
@@ -483,21 +553,35 @@ static func review_autonomous(owner: SimulationRuntimeOwnerV2, allow_launch: boo
                     if maxi(int(other_record["realm"]),int(other_record["body_realm"])) != 1:
                         continue
                     batch_ids.append(str(other_id))
+            var eligible: Array = []
+            for possible_id in ids:
+                var possible: DiscipleState = state.disciples[possible_id]
+                if not _autonomous_idle(state,possible) or state.tick <= int(last_return.get(str(possible_id),-2))+1:
+                    continue
+                if maxi(int(possible.v2_realm_progress.get("cultivation",{}).get("realm",0)),int(possible.v2_realm_progress.get("body",{}).get("realm",0))) == 1 and bool(build_members(state,[str(possible_id)]).get("ok",false)):
+                    eligible.append(str(possible_id))
+            var formation := _formation_offer(state,batch_ids,eligible,practice_priority)
+            if not bool(formation.get("ok",false)):
+                continue
+            batch_ids = formation["ids"]
+            id = str(batch_ids[0])
+            encounter = "%s%d:%d:%s" % [AUTO_HUNT_PREFIX,state.seed,state.tick,id]
             if batch_ids.size() > 1:
                 encounter = "%s%d:%d:batch:%s" % [AUTO_HUNT_PREFIX,state.seed,state.tick,_auto_roster_signature(batch_ids)]
-                if state.sect.v2_pve_settlement_receipts.has(encounter):
-                    continue
-                seed = state.seed ^ state.tick ^ int(hash(encounter))
+            if state.sect.v2_pve_settlement_receipts.has(encounter):
+                continue
+            seed = state.seed ^ state.tick ^ int(hash(encounter))
             # The same pinned Source A navigation used by the real P0 entry.
             var navigation := SectIsometricWorldV1.pve_navigation_grid()
             var topology := PveOpenWorldTopologyV1.build(navigation,
                 Vector2(SectIsometricWorldV1.PVE_SPAWN_CELL)+Vector2(0.5,0.5))
             if not bool(topology.get("ok",false)):
                 return {"ok":false,"reason":"autonomous_real_source_a_unavailable","detail":topology}
-            var launched := deploy(owner,encounter,seed,batch_ids,topology)
+            topology["pve_formation_offer"] = formation["offer"]
+            var launched := deploy(owner,encounter,seed,batch_ids,topology,{},formation["parties"])
             if not bool(launched.get("ok",false)):
                 return launched
-            var routing := _route_priority_batch(owner,batch_ids,topology) if WorkforceSystem.pve_priority_share(state) > 0 else {"ok":true,"routes":[]}
+            var routing := _route_priority_batch(owner,batch_ids,topology) if WorkforceSystem.pve_priority_share(state) > 0 and formation["parties"].is_empty() else {"ok":true,"routes":[]}
             if not bool(routing.get("ok",false)):
                 return routing
             return {"ok":true,"changed":true,"action":"launched","encounter_id":encounter,
@@ -535,10 +619,15 @@ static func review_autonomous(owner: SimulationRuntimeOwnerV2, allow_launch: boo
 # Use the real return window before the next launch. Normal scheduled
 # consumers remain intact; this is bounded by one actual terminal receipt,
 # not per render frame. Never spend without the existing price/stock gates.
-static func _priority_return_services(state: SimulationState, members: Array) -> void:
+static func _priority_return_services(state: SimulationState, members: Array, trip_battle: MapBattleV2 = null) -> void:
+    var economy := EconomySystem.new()
+    if trip_battle != null:
+        economy.auto_personal_trade(state,members,trip_battle.encounter_id)
+        economy.close_pve_trip(state,trip_battle)
+    elif WorkforceSystem.pve_priority_share(state) > 0:
+        economy.auto_personal_trade(state,members)
     if WorkforceSystem.pve_priority_share(state) <= 0:
         return
-    EconomySystem.new().auto_personal_trade(state,members)
     var equipment := EquipmentSystem.new()
     if state.sect.equipment_policy != EquipmentSystem.POLICY_COMBAT:
         return
@@ -633,7 +722,7 @@ static func _review_autonomous_active(owner: SimulationRuntimeOwnerV2, encounter
     session.minute_phase = 0.0
     # Return the entire original automatic batch atomically. Do not lose
     # individual pending mastery by removing members from the battle first.
-    _priority_return_services(state,members)
+    _priority_return_services(state,members,session.battle)
     var durable := HuntingPveRunV2.commit_owner(owner)
     if not bool(durable.get("ok",false)):
         return durable

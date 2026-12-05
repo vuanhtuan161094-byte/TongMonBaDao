@@ -321,6 +321,13 @@ func begin_multicamp(owner: SimulationRuntimeOwnerV2, encounter_id: String,
     if not bool(checkpoint.get("ok",false)):
         _rollback_uncommitted_begin()
         return checkpoint
+    # Only the automatic R1 command supplies an offer. Admit the actual
+    # paid escort and accounting snapshot in the existing first Save barrier.
+    if encounter_id.begins_with("pve:auto_hunter:") and distributed:
+        var commercial := EconomySystem.new().open_pve_trip(state,battle,open_world_options.get("pve_formation_offer",{}))
+        if not bool(commercial.get("ok",false)):
+            _rollback_uncommitted_begin()
+            return commercial
     var error := owner.saves.save_to_path(state,owner.durable_path)
     owner.runtime_write_blocked = error != OK
     if error != OK:

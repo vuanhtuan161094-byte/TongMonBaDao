@@ -4360,6 +4360,11 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
             continue
         if merchant_cost > 0:
             EconomySystem.new().merchant_record_spend(state,worker,merchant_cost,merchant_key,str(job["item_id"]),kind)
+            if kind == "talisman_attune":
+                var paid_snapshot: Dictionary = job.get("special_item_snapshot",{})
+                var purchase: Dictionary = state.sect.economy_a_receipts[merchant_key]
+                purchase["charges_at_purchase"] = int(paid_snapshot.get("charges",0))
+                purchase["variant"] = str(paid_snapshot.get("variant",""))
         if mentor != null:
             var transmissions: Dictionary = data.get("mentor_transmissions",{})
             transmissions[job_id] = {"mentor_id":str(mentor_id),"learner_id":str(worker_id),"template_id":template_id,"kind":kind,"tick":state.tick}

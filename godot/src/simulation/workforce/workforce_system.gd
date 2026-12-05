@@ -444,7 +444,9 @@ static func pve_paid_preparation_blocked(state: SimulationState, member: Discipl
     if member == null or not EconomySystem.new().live_business_enabled(state):
         return false
     var status := R24EarnedGear.hunt_talisman_status(state,member)
-    return bool(status.get("required",false)) and not bool(status.get("ready",false)) and not V63LearningSystem.formation_opening_practice_needed(state,member)
+    if bool(status.get("required",false)) and not bool(status.get("ready",false)) and not V63LearningSystem.formation_opening_practice_needed(state,member):
+        return true
+    return EconomySystem.pve_trip_loss_blocked(state,member) and EconomySystem.pve_formation_escort_skill(state,member).is_empty()
 
 static func pve_funding_work(state: SimulationState, member: DiscipleState) -> StringName:
     if member == null or member.work_group_id == &"" or not member.merchant_goods.is_empty():

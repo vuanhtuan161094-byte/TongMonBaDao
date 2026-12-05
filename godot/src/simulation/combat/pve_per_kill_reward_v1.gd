@@ -334,6 +334,7 @@ static func commit(state: SimulationState,battle: MapBattleV2,
     receipt["equipment_ids"] = R24EarnedGear.deliver_equipment_loot(state,gear_plan)
     ledger[slot_id] = receipt
     population["p0_kill_rewards"] = ledger
+    economy.record_pve_trip_kill(state,battle.encounter_id,receipt)
     var settled := {"ok":true,"duplicate":false,"receipt":receipt,
         "items":items,"equipment_ids":receipt["equipment_ids"],"actor_xp":xp}
     if earned_stones > 0:

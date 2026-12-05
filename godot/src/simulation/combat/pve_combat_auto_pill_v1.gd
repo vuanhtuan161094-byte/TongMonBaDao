@@ -107,6 +107,7 @@ static func heal_one(state: SimulationState, battle: MapBattleV2,
     state.sect.needs_stats["healing_pills_used"] = int(
         state.sect.needs_stats.get("healing_pills_used",0))+1
     state.sect.needs_event_count += 1
+    EconomySystem.new().record_pve_trip_medicine(state,battle.encounter_id,actor_id,pill)
     battle._event("combat_pill_used",{"actor_id":actor_id,
         "pill_id":str(pill),"hp_restored":restored,"sequence":sequence})
     return {"ok":true,"used":true,"pill":str(pill),"sequence":sequence,

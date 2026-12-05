@@ -952,6 +952,8 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
                 personal_service_income += maxi(int(receipt.get("cost",0)),0)
             "merchant_pill", "merchant_equipment":
                 merchant_internal_income += maxi(int(receipt.get("cost",0))-maxi(0,int(receipt.get("refund",0))),0)
+            "pve_autonomous_trip":
+                merchant_internal_income += maxi(0,int(receipt.get("formation_tax",0)))
             "merchant_buyback":
                 merchant_buyback_cost += maxi(int(receipt.get("cost",0)),0)
             "merchant_personal_export":
@@ -1342,7 +1344,7 @@ func auto_buy_workshop_shortfall(state: SimulationState, inputs: Dictionary, fee
             return bought
     return {"ok":false,"reason":"workshop_supply_no_real_npc_stock_or_budget"}
 
-func auto_personal_trade(state: SimulationState, returned_ids: Array = []) -> void:
+func auto_personal_trade(state: SimulationState, returned_ids: Array = [], trip_encounter: String = "") -> void:
     if not live_business_enabled(state):
         return
     # A genuine returning expedition may request immediate trade for its
@@ -1375,6 +1377,7 @@ func auto_personal_trade(state: SimulationState, returned_ids: Array = []) -> vo
                 var bought := merchant_buy_personal_goods(state,actor,resource,quantity,request)
                 if bool(bought.get("ok",false)) and not bool(bought.get("replay",false)):
                     buying_budget -= unit*quantity
+                    record_pve_trip_sale(state,trip_encounter,bought["receipt"])
             var remaining := int(actor.merchant_goods.get(str(resource),0))
             if remaining > 0:
                 # Rich disciples retain one unit when the Sect is already
@@ -1382,7 +1385,195 @@ func auto_personal_trade(state: SimulationState, returned_ids: Array = []) -> vo
                 var keep := 1 if shortage <= 0 and actor.spirit_stones > unit*4 else 0
                 var export_quantity := mini(maxi(0,remaining-keep),mini(market_remaining(state),maxi(1,int(state.sect.economy_a_policy.get("market_max_per_sale",5)))))
                 if export_quantity > 0:
-                    merchant_export_personal_goods(state,actor,resource,export_quantity,request)
+                    var exported := merchant_export_personal_goods(state,actor,resource,export_quantity,request)
+                    if bool(exported.get("ok",false)) and not bool(exported.get("replay",false)):
+                        record_pve_trip_sale(state,trip_encounter,exported["receipt"])
+
+# Real R1 ordinary expedition service and cost accounting. The existing
+# economy receipt dictionary is the sole journal; no separate wallet or clock.
+static func pve_formation_escort_skill(state: SimulationState, member: DiscipleState) -> String:
+    if state == null or member == null or not V63LearningSystem.formation_auto_intent(state,member) or not DiscipleRealmProgressV2.progression_ready(member):
+        return ""
+    if maxi(int(member.v2_realm_progress.get("cultivation",{}).get("realm",0)),int(member.v2_realm_progress.get("body",{}).get("realm",0))) != 1:
+        return ""
+    var overrides := V63FeatureGates.persisted_preview_overrides(state)
+    if not V63HumanSkillCombatSystem.is_enabled(state,overrides) or not V63FeatureGates.is_enabled("formation_skill_combat",overrides):
+        return ""
+    for raw in member.v63_equipped_skill_ids:
+        var id := str(raw)
+        if not member.v63_learned_skill_nodes.has(id):
+            continue
+        var skill := V63FormationSkillCombatSystem.skill_definition(id)
+        if str(skill.get("slot","")) in ["active","ultimate"] and str(skill.get("effect","")) in ["formation_zone","guard","slow","damage"]:
+            return id
+    return ""
+
+static func pve_trip_talisman_cost_cents(price: int, acquired: int, remaining: int, used: int) -> int:
+    if price <= 0 or acquired <= 0 or remaining < 0 or remaining > acquired or used < 0 or used > remaining:
+        return -1
+    # Cumulative allocation preserves every cent across partial trips.
+    var before := floori(float(price)*100.0*float(acquired-remaining)/float(acquired))
+    var after := floori(float(price)*100.0*float(acquired-remaining+used)/float(acquired))
+    return after-before
+
+func _pve_trip_talisman_basis(state: SimulationState, member: DiscipleState) -> Dictionary:
+    var result: Dictionary = {}
+    for entry in R24EarnedGear.equipped_talismans(state,member):
+        var item_id := str(entry["item_id"])
+        var latest := -1
+        for raw in state.sect.economy_a_receipts:
+            if not str(raw).begins_with("merchant-special:"):
+                continue
+            var receipt: Dictionary = state.sect.economy_a_receipts[raw]
+            if str(receipt.get("product_kind","")) != "talisman_attune" or str(receipt.get("disciple_id","")) != str(member.id) or str(receipt.get("item_id","")) != item_id or str(receipt.get("variant","")) != str(entry.get("variant","")) or int(receipt.get("tick",-1)) < latest:
+                continue
+            var acquired := int(receipt.get("charges_at_purchase",0))
+            var remaining := int(entry.get("charges",0))
+            if pve_trip_talisman_cost_cents(int(receipt.get("cost",0)),acquired,remaining,0) < 0:
+                continue
+            latest = int(receipt["tick"])
+            result[item_id] = {"price":int(receipt["cost"]),"acquired":acquired,"remaining":remaining,"receipt":str(raw)}
+    return result
+
+func open_pve_trip(state: SimulationState, battle: MapBattleV2, offer: Dictionary) -> Dictionary:
+    if state == null or battle == null or not battle.encounter_id.begins_with("pve:auto_hunter:") or not live_business_enabled(state):
+        return {"ok":true}
+    var key := "pve-trip:"+battle.encounter_id
+    if state.sect.economy_a_receipts.has(key):
+        return {"ok":false,"reason":"duplicate_trip_admission"}
+    var members: Dictionary = {}
+    for raw in battle.actors:
+        var actor: Dictionary = battle.actors[raw]
+        if str(actor.get("side","")) != "disciple" or bool(actor.get("is_v63_summon",false)):
+            continue
+        var member: DiscipleState = state.disciples.get(StringName(str(raw)))
+        if member == null or member.active_pve_encounter_id != battle.encounter_id:
+            return {"ok":false,"reason":"trip_owner_mismatch"}
+        members[str(raw)] = {"opening_goods":member.merchant_goods.duplicate(true),"unsold":{},"bounty":0,"sales":0,"formation_paid":0,"formation_received":0,"medicine_quote":0,"talisman_basis":_pve_trip_talisman_basis(state,member),"practice":V63LearningSystem.formation_opening_practice_needed(state,member)}
+    var provider_id := str(offer.get("provider",""))
+    var fees: Dictionary = offer.get("fees",{})
+    var gross := 0
+    var tax := 0
+    var provider: DiscipleState = null
+    var skill := str(offer.get("skill",""))
+    if not fees.is_empty():
+        provider = state.disciples.get(StringName(provider_id))
+        var actual: Dictionary = battle.actors.get(provider_id,{})
+        if provider == null or not members.has(provider_id) or not bool(actual.get("v63_formation_combat_enabled",false)) or not actual.get("v63_skill_loadout",[]).has(skill) or skill.is_empty() or pve_formation_escort_skill(state,provider) != skill:
+            return {"ok":false,"reason":"formation_escort_not_in_actual_loadout"}
+        for buyer_id in fees:
+            var buyer: DiscipleState = state.disciples.get(StringName(str(buyer_id)))
+            var buyer_actor: Dictionary = battle.actors.get(str(buyer_id),{})
+            var cost := int(fees[buyer_id])
+            if buyer == null or buyer == provider or not members.has(str(buyer_id)) or str(buyer_actor.get("party_id","")) != str(actual.get("party_id","")) or not merchant_can_spend(state,buyer,cost,key):
+                return {"ok":false,"reason":"formation_escort_buyer_unavailable"}
+            gross += cost
+        # One existing 120s expedition slot at the locked labor-time anchor.
+        if gross != int(PveP0CommandsV1.AUTO_HUNT_TRIP_SECONDS):
+            return {"ok":false,"reason":"formation_escort_quote_changed"}
+        tax = int(gross*clampi(int(state.sect.economy_a_policy.get("labor_tax_pct",LABOR_TAX_PCT)),0,100)/100)
+        if provider.spirit_stones > V2_MAX_STONES-(gross-tax) or state.sect.spirit_stones > V2_MAX_STONES-tax:
+            return {"ok":false,"reason":"formation_escort_wallet_overflow"}
+    # All preconditions passed. Pay the real participant for the reserved
+    # escort slot, not a fabricated effect; no minted labor or XP on admission.
+    for buyer_id in fees:
+        var buyer: DiscipleState = state.disciples[StringName(str(buyer_id))]
+        var cost := int(fees[buyer_id])
+        buyer.spirit_stones -= cost
+        members[str(buyer_id)]["formation_paid"] = cost
+    if gross > 0:
+        provider.spirit_stones += gross-tax
+        state.sect.spirit_stones += tax
+        members[provider_id]["formation_received"] = gross-tax
+    state.sect.economy_a_receipts[key] = {"kind":"pve_autonomous_trip","status":"active","encounter_id":battle.encounter_id,"tick":state.tick,"day":int(state.tick/V2_DAY_TICKS),"members":members,"formation_provider":provider_id,"formation_skill":skill,"formation_gross":gross,"formation_tax":tax,"formation_net":gross-tax}
+    state.sect.economy_a_event_count += 1
+    return {"ok":true}
+
+func record_pve_trip_kill(state: SimulationState, encounter: String, receipt: Dictionary) -> void:
+    var trip: Dictionary = state.sect.economy_a_receipts.get("pve-trip:"+encounter,{})
+    var row: Dictionary = trip.get("members",{}).get(str(receipt.get("killer_actor_id","")),{})
+    if str(trip.get("status","")) != "active" or row.is_empty():
+        return
+    row["bounty"] = int(row["bounty"])+maxi(0,int(receipt.get("stones",0)))
+    var unsold: Dictionary = row["unsold"]
+    for resource in receipt.get("personal_items",{}):
+        unsold[str(resource)] = int(unsold.get(str(resource),0))+int(receipt["personal_items"][resource])
+
+func record_pve_trip_sale(state: SimulationState, encounter: String, receipt: Dictionary) -> void:
+    if encounter.is_empty():
+        return
+    var trip: Dictionary = state.sect.economy_a_receipts.get("pve-trip:"+encounter,{})
+    var row: Dictionary = trip.get("members",{}).get(str(receipt.get("disciple_id","")),{})
+    if str(trip.get("status","")) != "active" or row.is_empty():
+        return
+    var resource := str(receipt.get("resource_id",""))
+    var quantity := int(receipt.get("quantity",0))
+    if quantity <= 0:
+        return
+    # FIFO: old goods are not income of this expedition. Unsold new goods
+    # remain unresolved rather than being valued as if cash were received.
+    var opening: Dictionary = row["opening_goods"]
+    var unsold: Dictionary = row["unsold"]
+    var old := mini(quantity,maxi(0,int(opening.get(resource,0))))
+    opening[resource] = int(opening.get(resource,0))-old
+    var fresh := mini(quantity-old,maxi(0,int(unsold.get(resource,0))))
+    if fresh <= 0:
+        return
+    unsold[resource] = int(unsold[resource])-fresh
+    var cash := int(receipt.get("cost",0)) if str(receipt.get("kind","")) == "merchant_buyback" else int(receipt.get("personal",0))
+    row["sales"] = int(row["sales"])+floori(float(cash)*float(fresh)/float(quantity))
+
+func record_pve_trip_medicine(state: SimulationState, encounter: String, member_id: String, pill: StringName) -> void:
+    var trip: Dictionary = state.sect.economy_a_receipts.get("pve-trip:"+encounter,{})
+    var row: Dictionary = trip.get("members",{}).get(member_id,{})
+    if str(trip.get("status","")) == "active" and not row.is_empty():
+        row["medicine_quote"] = int(row["medicine_quote"])+maxi(0,int(merchant_medicine_prices(pill).get("internal",0)))
+
+func close_pve_trip(state: SimulationState, battle: MapBattleV2) -> void:
+    var trip: Dictionary = state.sect.economy_a_receipts.get("pve-trip:"+battle.encounter_id,{})
+    if str(trip.get("status","")) != "active" or not state.sect.v2_pve_settlement_receipts.has(battle.encounter_id):
+        return
+    var members: Dictionary = trip["members"]
+    for id in members:
+        var row: Dictionary = members[id]
+        var actor: Dictionary = battle.actors.get(str(id),{})
+        var used: Dictionary = {}
+        for item_id in actor.get("r24_talisman_usage",{}):
+            used[str(item_id)] = int(actor["r24_talisman_usage"][item_id].get("count",0))
+        for item_id in actor.get("r24_talisman_spent",{}):
+            used[str(item_id)] = maxi(1,int(used.get(str(item_id),0)))
+        var cost_cents := 0
+        var complete := not actor.is_empty()
+        for item_id in used:
+            var basis: Dictionary = row["talisman_basis"].get(item_id,{})
+            var cents := pve_trip_talisman_cost_cents(int(basis.get("price",0)),int(basis.get("acquired",0)),int(basis.get("remaining",0)),int(used[item_id]))
+            if cents < 0:
+                complete = false
+            else:
+                cost_cents += cents
+        for amount in row["unsold"].values():
+            if int(amount) > 0:
+                complete = false
+        var net := 100*(int(row["bounty"])+int(row["sales"])+int(row["formation_received"])-int(row["formation_paid"]))-cost_cents
+        row["talisman_cost_cents"] = cost_cents
+        row["net_cents"] = net
+        row["net_after_sect_medicine_quote_cents"] = net-100*int(row["medicine_quote"])
+        row["complete"] = complete
+        var member: DiscipleState = state.disciples.get(StringName(str(id)))
+        if member != null and not bool(row.get("practice",false)):
+            member.metrics["pve_last_trip_day"] = int(state.tick/V2_DAY_TICKS)
+            member.metrics["pve_last_trip_net_cents"] = net
+            member.metrics["pve_last_trip_complete"] = 1 if complete else 0
+    trip["status"] = "completed"
+    trip["settled_tick"] = state.tick
+    trip["combat_seconds"] = battle.now
+    state.sect.economy_a_event_count += 1
+
+# One completed, fully priced, non-positive trip suspends commercial hunts
+# for the remainder of this game day. Unknown/unrealized income is not loss.
+# Formation training and paid specialist work are separate from profit hunts.
+static func pve_trip_loss_blocked(state: SimulationState, member: DiscipleState) -> bool:
+    return member != null and int(member.metrics.get("pve_last_trip_complete",0)) == 1 and int(member.metrics.get("pve_last_trip_day",-1)) == int(state.tick/V2_DAY_TICKS) and int(member.metrics.get("pve_last_trip_net_cents",1)) <= 0 and not V63LearningSystem.formation_opening_practice_needed(state,member)
 
 # Existing paid timed attunements reserve personal cash by their own job
 # snapshot. No second ledger and cancellation releases the reservation.

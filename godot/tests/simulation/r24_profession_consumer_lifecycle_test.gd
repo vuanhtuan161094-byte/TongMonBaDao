@@ -158,14 +158,14 @@ func _talisman_mentor() -> bool:
     var price := economy.merchant_special_price(row,item,false)
     if not _check(price > 0,"canonical talisman purchase quote"): return false
     mentor.spirit_stones = price+economy.merchant_recovery_reserve(mentor)
-    var paid := R24EarnedGear.start_talisman_order(state,mentor_id,"talisman_attune",TALISMAN,item_id)
-    if not _check(bool(paid.get("ok",false)),"paid preparation attune admitted"): return false
+    var paid_attune := R24EarnedGear.start_talisman_order(state,mentor_id,"talisman_attune",TALISMAN,item_id)
+    if not _check(bool(paid_attune.get("ok",false)),"paid preparation attune admitted"): return false
     var pending: Dictionary = site.production_state["jobs"][0]
     pending["merchant_price"] = price
     pending["merchant_buyer"] = str(mentor_id)
     var before_purchase := mentor.spirit_stones
     if not _check(not bool(R24EarnedGear.hunt_talisman_status(state,mentor).get("ready",false)),"pending order is not a paid usable item"): return false
-    if not _check(_finish(state,site,paid) and mentor.spirit_stones == before_purchase-price,"actual merchant debit and attune completed"): return false
+    if not _check(_finish(state,site,paid_attune) and mentor.spirit_stones == before_purchase-price,"actual merchant debit and attune completed"): return false
     if not _check(bool(R24EarnedGear.hunt_talisman_status(state,mentor).get("ready",false)) and not bool(R24EarnedGear.hunt_talisman_status(state,learner).get("ready",false)),"only actual paid owner is admitted"): return false
     var paid_reload := _reload(state,"paid_preparation")
     if not _check(paid_reload != null and bool(R24EarnedGear.hunt_talisman_status(paid_reload,paid_reload.disciples[mentor_id]).get("ready",false)),"paid readiness survives canonical SaveService"): return false
@@ -244,8 +244,15 @@ func _forge_stock_identity() -> bool:
     if not _check(bool(reserved.get("ok",false)) and R24EarnedGear.item_reserved(state,item_id) and R24EarnedGear.auto_forge_candidate(state,worker) == CLOAK,"reserved stock unavailable to auto-issue does not suppress paid demand: "+str(reserved)): return false
     return true
 
+func _trip_cost_allocation() -> bool:
+    # Isolated arithmetic check: all six partial uses conserve purchase cents.
+    var total := 0
+    for remaining in range(6,0,-1):
+        total += EconomySystem.pve_trip_talisman_cost_cents(101,6,remaining,1)
+    return _check(total == 10100 and EconomySystem.pve_trip_talisman_cost_cents(101,6,3,0) == 0 and EconomySystem.pve_trip_talisman_cost_cents(101,6,3,4) == -1,"exact cost basis and invalid use rejection")
+
 func _run() -> void:
-    if not _talisman_mentor() or not _artifact_stock() or not _forge_stock_identity():
+    if not _trip_cost_allocation() or not _talisman_mentor() or not _artifact_stock() or not _forge_stock_identity():
         quit(1)
         return
     print("R24 PROFESSION CONSUMER LIFECYCLE PASS: TALISMAN MENTOR, PAID OUTPUT, ARTIFACT STOCK, FORGE DEMAND, SAVE/REPLAY")
