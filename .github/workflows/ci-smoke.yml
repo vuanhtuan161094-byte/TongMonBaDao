@@ -26,6 +26,7 @@ on:
       - 'godot/tests/simulation/r24_earned_gear_catalogue_test.gd'
       - 'godot/tests/simulation/r24_enhancement_lifecycle_test.gd'
       - 'godot/tests/simulation/r24_earned_late_game_playthrough_test.gd'
+      - 'godot/tests/simulation/r25_earned_labor_income_test.gd'
       - '!godot/outputs/**'
       - '.github/workflows/**'
       - 'wiki/data/game_system_audit.json'
@@ -140,10 +141,14 @@ jobs:
       # textures or scenes must import the actual Godot project first.
       - name: Late-game QA — full Source A assets import
         id: late_game_import
-        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[late-game-qa]')) || ((github.event_name == 'push' && contains(github.event.head_commit.message, '[earned-resume]')) || (github.event_name == 'workflow_dispatch' && inputs.earned_resume_run_id != ''))) }}
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[late-game-qa]') || contains(github.event.head_commit.message, '[labor-qa]'))) || ((github.event_name == 'push' && contains(github.event.head_commit.message, '[earned-resume]')) || (github.event_name == 'workflow_dispatch' && inputs.earned_resume_run_id != ''))) }}
         run: |
           bash tools/ui/stage_facility_fonts.sh
           bash tools/qa/run_godot_strict.sh --headless --path godot --editor --import
+
+      - name: Earned labor — real New Game, output, income and cold Save
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && steps.late_game_import.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[labor-qa]') }}
+        run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/r25_earned_labor_income_test.gd
 
       # Opt-in evidence only. These tests are NOT a naturally earned 1-to-30 playthrough.
       - name: Late-game QA — New Game R3 real three-process Save and PvE lineage

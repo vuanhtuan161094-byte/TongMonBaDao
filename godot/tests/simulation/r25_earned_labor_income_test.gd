@@ -1,0 +1,87 @@
+extends SceneTree
+
+const SAVE_PATH := "user://qa_r25_earned_labor_income.json"
+const NOW := 1814000000
+const SEED := 20261205
+
+func _init() -> void:
+    call_deferred("_run")
+
+func _fail(reason: String, evidence: Variant = {}) -> void:
+    printerr("EARNED_LABOR_FAIL "+reason+" "+str(evidence))
+    quit(1)
+
+func _run() -> void:
+    for suffix in ["",".bak",".tmp"]:
+        var path: String = SAVE_PATH+str(suffix)
+        if FileAccess.file_exists(path):
+            DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+    var runtime := LiveGameRuntimeV2.new()
+    var opened := runtime.start(SAVE_PATH,NOW,SEED)
+    if not bool(opened.get("ok",false)) or not bool(opened.get("created",false)):
+        _fail("new_game",opened)
+        return
+    var state := runtime.state()
+    var economy := EconomySystem.new()
+    var buildings := BuildingSystem.new()
+    var mine := buildings.primary_building(state,BuildingSystem.TYPE_MINE)
+    if mine == null:
+        _fail("mine_missing")
+        return
+    var ids := buildings.active_worker_ids(state,mine)
+    if ids.is_empty():
+        _fail("miner_missing")
+        return
+    var worker: DiscipleState = state.disciples[ids[0]]
+    var worker_id := worker.id
+    if not economy.live_labor_enabled(state,worker):
+        _fail("live_labor_not_enabled")
+        return
+    var warehouse := WarehouseSystem.new()
+    var ore := warehouse.quantity(state,&"thanh_thiet")
+    var cash_before := state.sect.spirit_stones
+    var wallet_before := worker.spirit_stones
+    var ordered := WorkforceSystem.new().perform_work(state,worker,WorkforceSystem.PROF_MINING)
+    var job := buildings.active_resource_timer_for_worker(state,worker.id)
+    var contract: Dictionary = job.get("labor_contract",{})
+    if not bool(ordered.get("ok",false)) or contract.is_empty() or int(job.get("r24_wage_cents",-1)) != 0:
+        _fail("mine_order",{"order":ordered,"job":job})
+        return
+    var id := str(job.get("job_id",""))
+    if state.sect.spirit_stones != cash_before or worker.spirit_stones != wallet_before or warehouse.quantity(state,&"thanh_thiet") != ore or state.sect.economy_a_receipts.has("wage:"+id):
+        _fail("paid_before_delivery")
+        return
+    var duplicate := WorkforceSystem.new().perform_work(state,worker,WorkforceSystem.PROF_MINING)
+    if bool(duplicate.get("ok",false)):
+        _fail("duplicate_job_accepted")
+        return
+    var ticks := int(job["finish_tick"])-state.tick
+    var advanced := runtime.poll(NOW+ticks*60,ticks)
+    var receipt: Dictionary = state.sect.economy_a_receipts.get("wage:"+id,{})
+    if not bool(advanced.get("ok",false)) or int(receipt.get("labor_gross",0)) != ticks*60 \
+            or int(receipt.get("labor_tax",0))+int(receipt.get("labor_worker_net",0)) != int(receipt.get("labor_gross",0)) \
+            or int(receipt.get("paid",-1)) != 0 or warehouse.quantity(state,&"thanh_thiet") < ore+int(job["output_quantity"]):
+        _fail("earned_mine_delivery",{"advanced":advanced,"receipt":receipt,"job":job})
+        return
+    var wallet := worker.spirit_stones
+    var cash := state.sect.spirit_stones
+    var repeat := economy.settle_production_income(state,worker,id,0,receipt.get("delivery",{}),contract)
+    if not bool(repeat.get("already_settled",false)) or worker.spirit_stones != wallet or state.sect.spirit_stones != cash:
+        _fail("replay_paid_again",repeat)
+        return
+    var saved := runtime.save(NOW+ticks*60)
+    var reopened := LiveGameRuntimeV2.new()
+    var loaded := reopened.start(SAVE_PATH,NOW+ticks*60,SEED)
+    if not bool(saved.get("ok",false)) or not bool(loaded.get("ok",false)) or not bool(loaded.get("loaded",false)):
+        _fail("cold_load",loaded)
+        return
+    state = reopened.state()
+    if state.sect.economy_a_receipts.get("wage:"+id,{}) != receipt or state.sect.spirit_stones != cash or state.disciples[worker_id].spirit_stones != wallet:
+        _fail("cold_receipt_or_balance_changed")
+        return
+    var report := economy.daily_market_cashflow(state)
+    if int(report.get("labor_gross",0)) < int(receipt["labor_gross"]) or not state.validate_invariants().is_empty():
+        _fail("accounting_or_save_invariant",report)
+        return
+    print("REAL_MINE_EARNED_LABOR_PASS "+JSON.stringify({"job":id,"receipt":receipt,"cashflow":report,"cold_save":true}))
+    quit(0)

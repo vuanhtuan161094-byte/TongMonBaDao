@@ -220,6 +220,11 @@ func enable_v1(state: SimulationState) -> Dictionary:
     if state == null or not state.p3_7_buildings_enabled or not state.sect.p3_7_resources_enabled:
         return {"ok":false,"reason":"v2_economy_requires_canonical_warehouse"}
     state.sect.economy_a_enabled = true
+    # Genuine live New Game has already installed Hall and SX01. Keep
+    # legacy/isolated Economy-A activation unchanged.
+    if state.sect.v2_training_enabled and state.sect.disciple_v2_birth_enabled \
+            and SectHallSystemV1.installed(state) and SX01PillPolicy.active(state):
+        state.sect.economy_a_policy["r24_funded_jobs"] = true
     return {"ok":true}
 
 func configure_v1(state: SimulationState, key: String, value: Variant) -> Dictionary:
@@ -369,6 +374,83 @@ func r24_can_admit(state: SimulationState, wage_cents: int, extra_cost: int = 0)
     if wage_cents == -1:
         return r24_available_cash(state) >= extra_cost
     return r24_available_cash(state) >= extra_cost+int((wage_cents+99)/100)
+
+# Owner-directed prospective real labor source. 1 LT per active second.
+# Never pay a clock tick alone. Real producer admission freezes the active
+# time and terminal output/accepted work owns the sole wage receipt.
+const LABOR_TAX_PCT := 30
+const LABOR_QUALITY_PCT := [0,0,10,25,50]
+const LABOR_MAX_SECONDS := 2592000
+
+func live_labor_enabled(state: SimulationState, worker: DiscipleState) -> bool:
+    return r24_funded_jobs_enabled(state) and state.runtime_last_wall_unix > 0 \
+        and state.sect.v2_training_enabled and SectHallSystemV1.installed(state) \
+        and SX01PillPolicy.active(state) and worker != null \
+        and DiscipleRealmProgressV2.owns_v2_progression(worker) \
+        and not bool(state.sect.economy_a_policy.get("sx_v55_bulk_production",false))
+
+func labor_snapshot(state: SimulationState, worker: DiscipleState,
+        profession: StringName, seconds: int, premium: bool = false) -> Dictionary:
+    if not live_labor_enabled(state,worker) or not WorkforceSystem.VALID_PROFESSIONS.has(profession) \
+            or seconds <= 0 or seconds > LABOR_MAX_SECONDS:
+        return {}
+    return {"version":1,"worker_id":str(worker.id),"profession":str(profession),
+        "seconds":seconds,"tax_pct":LABOR_TAX_PCT,"premium":premium}
+
+func labor_delivery_preview(state: SimulationState, worker: DiscipleState, job_id: String,
+        contract: Dictionary, quality: int = 1, other_sect_credit: int = 0) -> Dictionary:
+    if contract.is_empty():
+        return {"ok":true}
+    if state == null or not state.sect.economy_a_enabled or worker == null or job_id.is_empty() \
+            or not state.disciples.has(worker.id) or str(contract.get("worker_id","")) != str(worker.id) \
+            or int(contract.get("version",0)) != 1 or int(contract.get("tax_pct",-1)) != LABOR_TAX_PCT \
+            or not WorkforceSystem.VALID_PROFESSIONS.has(StringName(str(contract.get("profession","")))) \
+            or quality < 1 or quality > 4 or other_sect_credit < 0:
+        return {"ok":false,"reason":"invalid_labor_contract"}
+    if state.sect.economy_a_receipts.has("wage:"+job_id):
+        return {"ok":false,"reason":"labor_already_settled"}
+    var seconds := int(contract.get("seconds",0))
+    if seconds <= 0 or seconds > LABOR_MAX_SECONDS:
+        return {"ok":false,"reason":"invalid_labor_seconds"}
+    var bonus := int(seconds*int(LABOR_QUALITY_PCT[quality])/100) if bool(contract.get("premium",false)) else 0
+    var gross := seconds+bonus
+    var numerator := gross*LABOR_TAX_PCT+clampi(int(worker.metrics.get("labor_tax_carry",0)),0,99)
+    var tax := int(numerator/100)
+    var net := gross-tax
+    if worker.spirit_stones > V2_MAX_STONES-net or state.sect.spirit_stones > V2_MAX_STONES-tax-other_sect_credit:
+        return {"ok":false,"reason":"labor_money_overflow"}
+    return {"ok":true,"base":seconds,"bonus":bonus,"gross":gross,"tax":tax,
+        "net":net,"carry":numerator%100}
+
+# Same wage receipt namespace, NOT an additional salary. Legacy contracts
+# have no snapshot and retain their originally reserved treasury wages.
+func settle_production_income(state: SimulationState, worker: DiscipleState, job_id: String,
+        frozen_cents: int, delivered: Dictionary, contract: Dictionary, quality: int = 1) -> Dictionary:
+    if contract.is_empty():
+        return settle_work_wage(state,worker,job_id,frozen_cents,delivered)
+    if state == null or worker == null:
+        return {"ok":false,"reason":"invalid_labor_context"}
+    var receipt_id := "wage:"+job_id
+    if state.sect.economy_a_receipts.has(receipt_id):
+        var previous: Dictionary = state.sect.economy_a_receipts[receipt_id]
+        if str(previous.get("worker_id","")) != str(worker.id):
+            return {"ok":false,"reason":"conflicting_labor_replay"}
+        return {"ok":true,"already_settled":true,"receipt":previous.duplicate(true)}
+    var result := labor_delivery_preview(state,worker,job_id,contract,quality)
+    if not bool(result.get("ok",false)):
+        return result
+    state.sect.spirit_stones += int(result["tax"])
+    worker.spirit_stones += int(result["net"])
+    worker.metrics["labor_tax_carry"] = int(result["carry"])
+    var receipt := {"kind":"wage","job_id":job_id,"worker_id":str(worker.id),
+        "paid":0,"due":0,"tick":state.tick,"delivery":delivered.duplicate(true),
+        "frozen_wage_cents":0,"labor_contract":contract.duplicate(true),
+        "labor_base":int(result["base"]),"labor_bonus":int(result["bonus"]),
+        "labor_gross":int(result["gross"]),"labor_tax":int(result["tax"]),
+        "labor_worker_net":int(result["net"]),"labor_quality":quality}
+    state.sect.economy_a_receipts[receipt_id] = receipt
+    state.sect.economy_a_event_count += 1
+    return {"ok":true,"already_settled":false,"receipt":receipt.duplicate(true)}
 
 func settle_work_wage(state: SimulationState, worker: DiscipleState, job_id: String,
         frozen_cents: int = -1, delivered: Dictionary = {}) -> Dictionary:
@@ -765,6 +847,10 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
     var personal_service_income := 0
     var legacy_work_gross := 0
     var legacy_work_tax := 0
+    var labor_gross := 0
+    var labor_tax := 0
+    var labor_bonus := 0
+    var labor_worker_net := 0
     var purchases := 0
     var seed_costs := 0
     var capital_costs := 0
@@ -803,6 +889,10 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
                 production_fees += maxi(int(receipt.get("cost",0)),0)
             "wage", "wage_arrears_payment":
                 wages += maxi(int(receipt.get("paid",0)),0)
+                labor_gross += maxi(int(receipt.get("labor_gross",0)),0)
+                labor_tax += maxi(int(receipt.get("labor_tax",0)),0)
+                labor_bonus += maxi(int(receipt.get("labor_bonus",0)),0)
+                labor_worker_net += maxi(int(receipt.get("labor_worker_net",0)),0)
                 var delivery: Dictionary = receipt.get("delivery",{})
                 var profession := str(delivery.get("profession",""))
                 if profession.is_empty():
@@ -834,12 +924,14 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
         "recorded_deliveries":deliveries,
         "personal_service_income":personal_service_income,
         "legacy_work_gross":legacy_work_gross,"legacy_work_tax":legacy_work_tax,
+        "labor_gross":labor_gross,"labor_tax":labor_tax,
+        "labor_bonus":labor_bonus,"labor_worker_net":labor_worker_net,
         # Only classified receipt types; other gameplay sinks remain outside.
-        "recorded_external_gross":income+origin_income+hunt_gross+region_income+legacy_work_gross,
+        "recorded_external_gross":income+origin_income+hunt_gross+region_income+legacy_work_gross+labor_gross,
         "recorded_external_outflow":purchases+seed_costs+capital_costs+production_fees,
         "recorded_internal_net_to_sect":hunt_tax+study_income+personal_service_income+legacy_work_tax-wages,
         "net_market_and_wages":income-purchases-wages,
-        "net_recorded":income+origin_income+hunt_tax+study_income+region_income+personal_service_income+legacy_work_tax-purchases-seed_costs-capital_costs-production_fees-wages
+        "net_recorded":income+origin_income+hunt_tax+study_income+region_income+personal_service_income+legacy_work_tax+labor_tax-purchases-seed_costs-capital_costs-production_fees-wages
     }
 
 # SX-05: market throughput scales only after the Sect actually has 30+
@@ -1203,6 +1295,8 @@ func auto_surplus_dispatch(state: SimulationState) -> Dictionary:
         if workforce.effective_priority(state,worker,WorkforceSystem.PROF_LOGISTICS) <= 0 or organization.combat_role_for_disciple(state,worker.id) != OrganizationSystem.ROLE_LOGISTICS:
             continue
         var wage := r24_service_wage_cents(state,worker,WorkforceSystem.PROF_LOGISTICS,300)
+        if wage >= 0 and live_labor_enabled(state,worker):
+            wage = 0
         if wage < 0 or int(best["earned"]) <= int((wage+99)/100) or not r24_can_admit(state,wage):
             continue
         var order := start_funded_dispatch(state,worker.id,StringName(best["resource_id"]),int(best["quantity"]),"auto:%d"%state.tick)
@@ -1247,6 +1341,9 @@ func start_funded_dispatch(state: SimulationState, worker_id: StringName, resour
     if not bool(quote.get("ok",false)):
         return quote
     var wage := r24_service_wage_cents(state,worker,WorkforceSystem.PROF_LOGISTICS,300)
+    var labor := labor_snapshot(state,worker,WorkforceSystem.PROF_LOGISTICS,12) if wage >= 0 else {}
+    if not labor.is_empty():
+        wage = 0
     if wage < 0 or not r24_can_admit(state,wage):
         return {"ok":false,"reason":"dispatch_wage_unfunded"}
     if not WarehouseSystem.new().consume(state,resource_id,quantity):
@@ -1257,7 +1354,8 @@ func start_funded_dispatch(state: SimulationState, worker_id: StringName, resour
     var xp := workforce.expected_profession_xp_gain(state,worker,WorkforceSystem.PROF_LOGISTICS,WorkforceSystem.r24_workload_base_xp(12.0))
     var job := {"job_id":id,"worker_id":str(worker_id),"resource_id":str(resource_id),
         "quantity":quantity,"unit_price":int(quote["unit_price"]),"earned":int(quote["earned"]),
-        "wage_cents":wage,"profession_xp_gain":xp,"day":day,"started_tick":state.tick,"finish_tick":state.tick+R7_DISPATCH_TICKS}
+        "wage_cents":wage,"profession_xp_gain":xp,"day":day,"started_tick":state.tick,"finish_tick":state.tick+R7_DISPATCH_TICKS,
+        "labor_contract":labor}
     _r7_write_dispatch(hall,job)
     worker.active_job_id = StringName(id)
     worker.current_action = &"HOLD"
@@ -1326,6 +1424,9 @@ func process_funded_dispatch(state: SimulationState) -> void:
     if quantity <= 0 or earned <= 0 or market_sell_price(StringName(resource)) <= 0 or earned != int(job["unit_price"])*quantity or int(job["unit_price"]) != market_sell_price(StringName(resource)) or quantity > WarehouseSystem.MAX_SAFE_STACK-stock or state.sect.spirit_stones > V2_MAX_STONES-earned:
         cancel_funded_dispatch(state,id)
         return
+    var labor: Dictionary = job.get("labor_contract",{})
+    if not bool(labor_delivery_preview(state,worker,id,labor,1,earned).get("ok",false)):
+        return
     # Original quota and, for monster materials, buyer cash remain reserved.
     # Ordinary authorized NPC sales retain the existing external-income source.
     state.sect.economy_a_market_stock[resource] = stock+quantity
@@ -1335,8 +1436,8 @@ func process_funded_dispatch(state: SimulationState) -> void:
         "resource_id":resource,"quantity":quantity,"unit_price":int(job["unit_price"]),"earned":earned,
         "day":day,"tick":state.tick,"r24_funded_buyer":R24_SALE_PRICES.has(resource),"dispatch":true}
     state.sect.economy_a_event_count += 1
-    settle_work_wage(state,worker,id,int(job["wage_cents"]),
-        {"profession":"logistics","inputs":{resource:quantity},"outputs":{"npc_delivered":quantity},"elapsed_ticks":R7_DISPATCH_TICKS})
+    settle_production_income(state,worker,id,int(job["wage_cents"]),
+        {"profession":"logistics","inputs":{resource:quantity},"outputs":{"npc_delivered":quantity},"elapsed_ticks":R7_DISPATCH_TICKS},labor)
     var workforce := WorkforceSystem.new()
     # New contracts freeze the entitlement at admission; preserve the old
     # calculation for already admitted legacy dispatches without this field.

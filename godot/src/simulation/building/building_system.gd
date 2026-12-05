@@ -919,6 +919,8 @@ func work_available(state: SimulationState, profession_id: StringName, disciple:
             var wage := economy.r24_quote_cents(state,disciple,profession_id,str(resource))
             if economy.r24_production_quote_required(state,disciple) and (wage < 0 or producer.status != STATUS_ACTIVE or disciple.hp <= 0.0 or disciple.injury_level != 0):
                 return false
+            if wage >= 0 and economy.live_labor_enabled(state,disciple):
+                wage = 0
             return economy.r24_can_admit(state,wage)
         PROF_ALCHEMY:
             if disciple == null:
@@ -1418,6 +1420,7 @@ func _ensure_alchemy_state(hall: BuildingState) -> Dictionary:
                 "profession_xp_gain": maxf(float(raw_job.get("profession_xp_gain", 0.0)), 0.0),
                 "economy_a_wage_eligible": bool(raw_job.get("economy_a_wage_eligible", false)),
                 "r24_wage_cents": int(raw_job.get("r24_wage_cents",-1)),
+                "labor_contract":raw_job.get("labor_contract",{}).duplicate(true),
                 "mentor_id": str(raw_job.get("mentor_id","")),
                 "r24_mentor_wage_cents": int(raw_job.get("r24_mentor_wage_cents",-1))
             })
@@ -1709,10 +1712,14 @@ func alchemy_can_start(state: SimulationState, disciple: DiscipleState) -> Dicti
             return {"ok":false,"reason":"paid_producer_unavailable"}
     if int(MedicineCatalogueV2.parse_recipe(recipe_id).get("realm",0)) >= 3 and wage_cents < 0:
         return {"ok":false,"reason":"r24_requires_eligible_paid_alchemist"}
+    var labor := economy.labor_snapshot(state,disciple,PROF_ALCHEMY,
+        int(plan.get("cycle_ticks",alchemy_registry.base_cycle_ticks(recipe_id)))*60,true) if wage_cents >= 0 else {}
+    if not labor.is_empty():
+        wage_cents = 0
     if not economy.r24_can_admit(state,wage_cents):
         return {"ok":false,"reason":"insufficient_funded_wage"}
     return {"ok": true, "hall_id": str(hall.id), "recipe_id": str(recipe_id),
-        "requirements": requirements,"plan":plan,"r24_wage_cents":wage_cents}
+        "requirements": requirements,"plan":plan,"r24_wage_cents":wage_cents,"labor_contract":labor}
 
 func perform_alchemy_step(state: SimulationState, disciple: DiscipleState, profession_level: int, work_speed: float, profession_xp_gain: float, mentor_id: StringName = &"") -> Dictionary:
     var check := alchemy_can_start(state, disciple)
@@ -1754,6 +1761,9 @@ func perform_alchemy_step(state: SimulationState, disciple: DiscipleState, profe
     var gear_speed := R24EarnedGear.paid_profession_factor(state,disciple,"alchemy","profession_work_speed",paid_wage)
     var gear_xp := R24EarnedGear.paid_profession_factor(state,disciple,"alchemy","profession_xp",paid_wage)
     var duration := maxi(1,int(ceil(float(plan.get("cycle_ticks",alchemy_registry.base_cycle_ticks(recipe_id))) * alchemy_factor / maxf(work_speed*gear_speed,0.25))))
+    var labor: Dictionary = check.get("labor_contract",{}).duplicate(true)
+    if not labor.is_empty():
+        labor["seconds"] = duration*60
     var xp_snapshot := maxf(profession_xp_gain,0.0)*gear_xp
     if paid_wage >= 0:
         # Same authored base cycle, before speed and tick rounding.
@@ -1774,6 +1784,7 @@ func perform_alchemy_step(state: SimulationState, disciple: DiscipleState, profe
         "profession_xp_gain": xp_snapshot,
         "economy_a_wage_eligible": state.sect.economy_a_enabled and DiscipleRealmProgressV2.owns_v2_progression(disciple),
         "r24_wage_cents": int(check.get("r24_wage_cents",-1)),
+        "labor_contract":labor,
         "mentor_id":str(mentor_id),
         "r24_mentor_wage_cents":mentor_wage
     }
@@ -1830,6 +1841,11 @@ func _process_alchemy_jobs(state: SimulationState, hall: BuildingState) -> void:
             continue
         var output_id := StringName(job.get("output_resource_id", ""))
         var output_quantity := maxi(int(job.get("output_quantity", 0)), 0)
+        var labor: Dictionary = job.get("labor_contract",{})
+        var quality := clampi(int(MedicineCatalogueV2.parse_item(output_id).get("quality",1)),1,4)
+        if not bool(EconomySystem.new().labor_delivery_preview(state,worker,paid_job_id,labor,quality).get("ok",false)):
+            remaining.append(job)
+            continue
         if output_id == &"" or output_quantity <= 0 or not _deposit_resource(state, hall, str(output_id), output_quantity):
             remaining.append(job)
             continue
@@ -1841,9 +1857,9 @@ func _process_alchemy_jobs(state: SimulationState, hall: BuildingState) -> void:
             worker.metrics["alchemy_completions"] = int(worker.metrics.get("alchemy_completions", 0)) + 1
             state.sect.workforce_event_count += 1
             if state.sect.economy_a_enabled and bool(job.get("economy_a_wage_eligible", false)):
-                EconomySystem.new().settle_work_wage(state, worker, str(job.get("job_id", "")),int(job.get("r24_wage_cents",-1)),
+                EconomySystem.new().settle_production_income(state, worker, str(job.get("job_id", "")),int(job.get("r24_wage_cents",-1)),
                     {"profession":"alchemy","site_id":str(hall.id),"outputs":{str(output_id):output_quantity},"inputs":job.get("inputs",{}),
-                    "elapsed_ticks":maxi(0,state.tick-int(job.get("started_tick",state.tick)))})
+                    "elapsed_ticks":maxi(0,state.tick-int(job.get("started_tick",state.tick)))},labor,quality)
         if mentor != null and int(job.get("r24_mentor_wage_cents",-1)) >= 0:
             EconomySystem.new().settle_work_wage(state,mentor,str(job["job_id"])+":mentor",int(job["r24_mentor_wage_cents"]))
             var transmissions: Dictionary = data.get("mentor_transmissions",{})
@@ -2023,11 +2039,15 @@ func _r9_start_harvest(state: SimulationState, field: BuildingState, data: Dicti
     if not _r9_worker_ready(state,field,worker):
         return {"ok":false,"reason":"harvest_worker_unavailable"}
     var plots: Array = data["plots"]
-    var plot: Dictionary = plots[index]
+    var plot: Dictionary = plots[index].duplicate(true)
     plot["r9_phase"] = "harvest"
     plot["assigned_worker_id"] = str(worker.id)
     plot["finish_tick"] = state.tick+1
     var active_seconds := float(R9_ACTIVE_SECONDS.get(str(plot["crop_id"]),12))*0.5
+    if bool(plot.get("earned_labor_crop",false)):
+        # A previously admitted phased plot survives a later policy switch.
+        plot["labor_contract"] = {"version":1,"worker_id":str(worker.id),"profession":"herbalism",
+            "seconds":maxi(1,int(active_seconds)),"tax_pct":EconomySystem.LABOR_TAX_PCT,"premium":true}
     plot["profession_xp_gain"] = WorkforceSystem.r24_workload_base_xp(active_seconds)*maxf(0.0,learning_factor)*spirit_field_xp_factor(field)*R24EarnedGear.paid_profession_factor(state,worker,"herbalism","profession_xp",int(plot["r24_wage_cents"]))
     plots[index] = plot
     data["plots"] = plots
@@ -2049,6 +2069,9 @@ func start_r9_seed_propagation(state: SimulationState, field_id: StringName, wor
     var index := _first_empty_plot_index(plots)
     var economy := EconomySystem.new()
     var wage := economy.r24_service_wage_cents(state,worker,PROF_HERBALISM,crop_registry.cost(crop_id)*100)
+    var labor := economy.labor_snapshot(state,worker,PROF_HERBALISM,120) if wage >= 0 else {}
+    if not labor.is_empty():
+        wage = 0
     if index < 0 or wage < 0 or not economy.r24_can_admit(state,wage) or _r9_seed_count(data,str(crop_id)) >= WarehouseSystem.MAX_SAFE_STACK:
         return {"ok":false,"reason":"nursery_unfunded_or_full"}
     var sequence := int(data.get("plant_sequence",0))+1
@@ -2060,7 +2083,8 @@ func start_r9_seed_propagation(state: SimulationState, field_id: StringName, wor
     var duration := maxi(1,ceili(2.0/R24EarnedGear.paid_profession_factor(state,worker,"herbalism","profession_work_speed",wage)))
     plots[index] = {"plot_id":str(plots[index]["plot_id"]),"crop_id":str(crop_id),"status":str(PLOT_GROWING),
         "started_tick":state.tick,"finish_tick":state.tick+duration,"assigned_worker_id":str(worker.id),"paid_spirit_stones":0,
-        "routine_yield":1,"rare_factor":1.0,"economy_a_wage_job_id":id,"r24_wage_cents":wage,"r9_phase":"propagate","profession_xp_gain":xp}
+        "routine_yield":1,"rare_factor":1.0,"economy_a_wage_job_id":id,"r24_wage_cents":wage,"r9_phase":"propagate","profession_xp_gain":xp,
+        "labor_contract":labor}
     data["plots"] = plots
     data["plant_sequence"] = sequence
     field.production_state = data
@@ -2111,6 +2135,10 @@ func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, 
     var wage_cents := -1
     if DiscipleRealmProgressV2.owns_v2_progression(disciple):
         wage_cents = economy.r24_quote_cents(state,disciple,PROF_HERBALISM,str(crop_registry.output_resource_id(crop_id)))
+    var labor := economy.labor_snapshot(state,disciple,PROF_HERBALISM,
+        maxi(1,int(float(R9_ACTIVE_SECONDS.get(str(crop_id),12))*0.5))) if phased and wage_cents >= 0 else {}
+    if not labor.is_empty():
+        wage_cents = 0
     if not economy.r24_can_admit(state,wage_cents,plant_cost) \
             or economy.r24_available_cash(state) < plant_cost:
         return {"ok":false,"completed":false,"reason":"insufficient_funded_wage_or_seed"}
@@ -2164,6 +2192,8 @@ func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, 
         var staged: Dictionary = plots[plot_index]
         var standard_seconds := float(R9_ACTIVE_SECONDS[str(crop_id)])
         staged["r9_phase"] = "plant"
+        staged["earned_labor_crop"] = not labor.is_empty()
+        staged["labor_contract"] = labor
         staged["r11_reused_seed"] = reuse_seed
         staged["r9_growth_ticks"] = int(R9_GROWTH_TICKS[str(crop_id)])
         staged["r9_plant_wage"] = int(wage_cents/2)
@@ -2288,6 +2318,9 @@ func _start_resource_timer(state: SimulationState, producer: BuildingState, acto
             return {"ok":false,"reason":"r24_production_quote_unavailable"}
         if producer.status != STATUS_ACTIVE or actor.hp <= 0.0 or actor.injury_level != 0:
             return {"ok":false,"reason":"paid_producer_unavailable"}
+    var labor := economy.labor_snapshot(state,actor,profession_id,base_duration*60) if wage_cents >= 0 and bulk_plan.is_empty() else {}
+    if not labor.is_empty():
+        wage_cents = 0
     if (deep and wage_cents < 0) or not economy.r24_can_admit(state,wage_cents):
         return {"ok":false,"reason":"insufficient_funded_wage"}
     var mentor_wage := -1
@@ -2300,6 +2333,10 @@ func _start_resource_timer(state: SimulationState, producer: BuildingState, acto
     var gear_speed := R24EarnedGear.paid_profession_factor(state,actor,str(profession_id),"profession_work_speed",wage_cents,deep)
     var gear_xp := R24EarnedGear.paid_profession_factor(state,actor,str(profession_id),"profession_xp",wage_cents)
     var duration := maxi(1,int(ceil(float(base_duration) * building_time_factor * steward_factor / maxf(speed*gear_speed,0.25))))
+    # Current extraction timers reserve actual active minutes; pause extensions
+    # must not change the entitlement. No extra payout for passive node regrowth.
+    if not labor.is_empty():
+        labor["seconds"] = duration*60
     var output_units := mine_ore_batch_units(producer,selected_resource) if producer.building_type == TYPE_MINE else forest_material_batch_units(producer,selected_resource)
     if finite:
         # Fixed physical batch; facility and profession improve service time,
@@ -2332,6 +2369,7 @@ func _start_resource_timer(state: SimulationState, producer: BuildingState, acto
         "output_quantity":output_units,
         "r24_wage_cents":wage_cents,
         "production_plan_id":str(bulk_plan.get("plan_id","")),
+        "labor_contract":labor,
         "mentor_id":str(mentor_id),"r24_mentor_wage_cents":mentor_wage,
         "profession_xp_gain":xp_snapshot,
         "started_tick":state.tick,"finish_tick":state.tick+duration
@@ -2458,6 +2496,10 @@ func _process_resource_timers(state: SimulationState, building: BuildingState) -
                     or not bool(EconomySystem.new().sx_v55_r12_can_settle(state,worker,job_id,cash_snapshot).get("ok",false)):
                 remaining.append(job)
                 continue
+        var labor: Dictionary = job.get("labor_contract",{})
+        if not bool(EconomySystem.new().labor_delivery_preview(state,worker,job_id,labor).get("ok",false)):
+            remaining.append(job)
+            continue
         if job_id.is_empty() or units <= 0 or not warehouse.add(state,resource_id,units):
             remaining.append(job)
             continue
@@ -2469,9 +2511,9 @@ func _process_resource_timers(state: SimulationState, building: BuildingState) -
         worker.metrics["%s_completions" % profession] = int(worker.metrics.get("%s_completions" % profession,0))+1
         state.sect.workforce_event_count += 1
         if cash_snapshot.is_empty():
-            EconomySystem.new().settle_work_wage(state,worker,job_id,int(job.get("r24_wage_cents",-1)),
+            EconomySystem.new().settle_production_income(state,worker,job_id,int(job.get("r24_wage_cents",-1)),
                 {"profession":profession,"site_id":str(building.id),"outputs":{str(resource_id):units},
-                "elapsed_ticks":maxi(0,state.tick-int(job.get("started_tick",state.tick)))})
+                "elapsed_ticks":maxi(0,state.tick-int(job.get("started_tick",state.tick)))},labor)
             if mentor != null and int(job.get("r24_mentor_wage_cents",-1)) >= 0:
                 EconomySystem.new().settle_work_wage(state,mentor,job_id+":mentor",int(job["r24_mentor_wage_cents"]))
                 state.sect.economy_a_receipts["mentor:"+job_id] = {"kind":"mentor_transmission","mentor_id":str(mentor_id),"learner_id":str(worker_id),"profession":profession,"resource_id":str(resource_id),"tick":state.tick}
@@ -2741,7 +2783,7 @@ func _process_spirit_field_plots(state: SimulationState, field: BuildingState) -
             var economy := EconomySystem.new()
             if phase == "plant":
                 var wage := int(plot["r9_plant_wage"])
-                var receipt := economy.settle_work_wage(state,worker,id,wage,{"profession":"herbalism","site_id":str(field.id),"elapsed_ticks":1})
+                var receipt := economy.settle_production_income(state,worker,id,wage,{"profession":"herbalism","site_id":str(field.id),"elapsed_ticks":1},plot.get("labor_contract",{}))
                 if not bool(receipt.get("ok",false)):
                     continue
                 if not bool(receipt.get("already_settled",false)):
@@ -2749,6 +2791,7 @@ func _process_spirit_field_plots(state: SimulationState, field: BuildingState) -
                     state.sect.workforce_event_count += 1
                 plot["r24_wage_cents"] = int(plot["r24_wage_cents"])-wage
                 plot["economy_a_wage_job_id"] = id+":harvest"
+                plot.erase("labor_contract")
                 plot["assigned_worker_id"] = ""
                 plot["r9_phase"] = "grow"
                 plot["finish_tick"] = state.tick+int(plot["r9_growth_ticks"])
@@ -2763,7 +2806,7 @@ func _process_spirit_field_plots(state: SimulationState, field: BuildingState) -
                     continue
                 var outputs := {}
                 outputs["seed:"+crop] = 1
-                var receipt := economy.settle_work_wage(state,worker,id,int(plot["r24_wage_cents"]),{"profession":"herbalism","site_id":str(field.id),"inputs":{str(crop_registry.output_resource_id(StringName(crop))):1},"outputs":outputs,"elapsed_ticks":int(plot["finish_tick"])-int(plot["started_tick"])})
+                var receipt := economy.settle_production_income(state,worker,id,int(plot["r24_wage_cents"]),{"profession":"herbalism","site_id":str(field.id),"inputs":{str(crop_registry.output_resource_id(StringName(crop))):1},"outputs":outputs,"elapsed_ticks":int(plot["finish_tick"])-int(plot["started_tick"])},plot.get("labor_contract",{}))
                 if not bool(receipt.get("ok",false)):
                     continue
                 if not bool(receipt.get("already_settled",false)):
@@ -2834,6 +2877,10 @@ func _resolve_spirit_plot(state: SimulationState, field: BuildingState, plot: Di
                 or not bool(EconomySystem.new().sx_v55_r12_can_settle(
                     state,state.disciples[worker_id],wage_job_id,cash_snapshot).get("ok",false)):
             return false
+    var labor: Dictionary = plot.get("labor_contract",{})
+    var income_worker: DiscipleState = state.disciples.get(worker_id)
+    if not bool(EconomySystem.new().labor_delivery_preview(state,income_worker,wage_job_id,labor,lucky).get("ok",false)):
+        return false
     if not _deposit_resource(state, field, str(crop_registry.output_resource_id(crop_id)), quantity):
         return false
     # New engine versions settle actual profession EXP at harvest once.
@@ -2849,9 +2896,9 @@ func _resolve_spirit_plot(state: SimulationState, field: BuildingState, plot: Di
         state.sect.workforce_event_count += 1
     if state.sect.economy_a_enabled and wage_job_id != "" and state.disciples.has(worker_id):
         if cash_snapshot.is_empty():
-            EconomySystem.new().settle_work_wage(state, state.disciples[worker_id], wage_job_id,int(plot.get("r24_wage_cents",-1)),
+            EconomySystem.new().settle_production_income(state, state.disciples[worker_id], wage_job_id,int(plot.get("r24_wage_cents",-1)),
                 {"profession":"herbalism","site_id":str(field.id),"outputs":{str(crop_registry.output_resource_id(crop_id)):quantity},
-                "seed_lt":int(plot.get("paid_spirit_stones",0)),"elapsed_ticks":maxi(0,state.tick-int(plot.get("started_tick",state.tick)))})
+                "seed_lt":int(plot.get("paid_spirit_stones",0)),"elapsed_ticks":maxi(0,state.tick-int(plot.get("started_tick",state.tick)))},labor,lucky)
         else:
             EconomySystem.new().sx_v55_r12_settle(
                 state,state.disciples[worker_id],wage_job_id,cash_snapshot)
@@ -2978,6 +3025,10 @@ func _normalize_plot(value: Variant, index: int) -> Dictionary:
         for key in ["r9_phase","r9_growth_ticks","r9_plant_wage","r9_plant_xp","r11_reused_seed"]:
             if value.has(key):
                 normalized[key] = value[key]
+    if bool(value.get("earned_labor_crop",false)):
+        normalized["earned_labor_crop"] = true
+    if value.get("labor_contract",{}) is Dictionary and not value.get("labor_contract",{}).is_empty():
+        normalized["labor_contract"] = value["labor_contract"].duplicate(true)
     # Keep new, explicitly gated economic snapshots immutable during plot
     # normalization; old crops without this key retain their old wages/EXP.
     if value.get("sx_v55_r12_work",{}) is Dictionary \
@@ -3032,6 +3083,8 @@ func _select_crop(state: SimulationState, field: BuildingState, data: Dictionary
         if worker != null and DiscipleRealmProgressV2.owns_v2_progression(worker):
             wage_cents = economy.r24_quote_cents(state,worker,PROF_HERBALISM,str(crop_registry.output_resource_id(crop_id)))
         var seed_cost := 0 if _r9_field_enabled(state,data,worker) and _r9_seed_count(data,str(crop_id)) > 0 else crop_registry.cost(crop_id)
+        if wage_cents >= 0 and _r9_field_enabled(state,data,worker) and economy.live_labor_enabled(state,worker):
+            wage_cents = 0
         var committed_cost := seed_cost+int((maxi(0,wage_cents)+99)/100)
         if available_cash >= committed_cost:
             eligible.append(crop_id)
