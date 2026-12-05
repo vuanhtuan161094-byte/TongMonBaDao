@@ -1,0 +1,48 @@
+name: AT09 grand immortal sword court (isolated art)
+on:
+  push:
+    branches: [art/real-model-bake-pilot-20261205]
+    paths:
+      - '.github/workflows/at09-grand-immortal-sword-court.yml'
+      - 'tools/art/grand_immortal_sword_court/**'
+permissions:
+  contents: read
+concurrency:
+  group: at09-sword-court-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  bake:
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [jian, crystal, flame, court1, court2, court3, court4]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/art/grand_immortal_sword_court
+          sparse-checkout-cone-mode: false
+      - name: Download licensed virtual game models
+        run: python3 tools/art/grand_immortal_sword_court/acquire.py ${{ matrix.group }}
+      - name: Install free Blender CPU
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends blender python3-pil python3-numpy
+      - name: Bake actual meshes, four rotations and court navigation
+        run: blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python tools/art/grand_immortal_sword_court/bake.py -- ${{ matrix.group }}
+      - name: Verify actual RGBA and anchors
+        run: /usr/bin/python3 tools/art/grand_immortal_sword_court/verify.py ${{ matrix.group }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: immortal-sword-${{ matrix.group }}
+          retention-days: 3
+          path: |
+            sword_output/${{ matrix.group }}/*.blend
+            sword_output/${{ matrix.group }}/*_r[0-3].png
+            sword_output/${{ matrix.group }}/*_nav.json
+            sword_output/${{ matrix.group }}/manifest.json
+            sword_output/${{ matrix.group }}/source_credits.json
+            sword_output/${{ matrix.group }}/review.jpg
+            sword_output/${{ matrix.group }}/zoom_*.jpg

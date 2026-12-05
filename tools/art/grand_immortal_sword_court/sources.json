@@ -1,0 +1,29 @@
+[
+  {
+    "id": "jian",
+    "slug": "jian",
+    "author": "vinish.dev",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://vinish.dev/free-3d-models/katanas-and-asian-weapons",
+    "url": "https://vinish-models.pages.dev/katanas-and-asian-weapons/jian.glb"
+  },
+  {
+    "id": "crystal",
+    "slug": "crystal-sword",
+    "author": "vinish.dev",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://vinish.dev/free-3d-models/fantasy-weapons",
+    "url": "https://vinish-models.pages.dev/fantasy-weapons/crystal-sword.glb"
+  },
+  {
+    "id": "flame",
+    "slug": "flame-sword",
+    "author": "vinish.dev",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://vinish.dev/free-3d-models/fantasy-weapons",
+    "url": "https://vinish-models.pages.dev/fantasy-weapons/flame-sword.glb"
+  }
+]
