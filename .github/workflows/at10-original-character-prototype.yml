@@ -1,0 +1,53 @@
+name: AT10 original character prototype (isolated art)
+on:
+  push:
+    branches: [art/original-character-prototype-20261205]
+    paths:
+      - '.github/workflows/at10-original-character-prototype.yml'
+      - 'tools/art/original_character_prototype/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: at10-original-character-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  bake:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/art/original_character_prototype
+          sparse-checkout-cone-mode: false
+      - name: Install the same free Blender CPU pipeline as AT09
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends blender python3-pil python3-numpy
+          blender --version
+      - name: Syntax check
+        run: /usr/bin/python3 -m py_compile tools/art/original_character_prototype/*.py
+      - name: Generate original editable model and render four MAP01 directions
+        run: blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python tools/art/original_character_prototype/create_character.py
+      - name: Verify and export actual sprites
+        run: /usr/bin/python3 tools/art/original_character_prototype/verify.py
+      - name: Upload original BLEND, four directions and review sheet
+        uses: actions/upload-artifact@v4
+        with:
+          name: at10-jade-cultivator-${{ github.sha }}
+          retention-days: 30
+          if-no-files-found: error
+          path: |
+            character_prototype_output/jade_cultivator.blend
+            character_prototype_output/jade_cultivator_r*.png
+            character_prototype_output/review.jpg
+            character_prototype_output/manifest.json
+      - name: Preserve partial evidence if technical gate fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: at10-partial-${{ github.sha }}
+          retention-days: 7
+          if-no-files-found: ignore
+          path: character_prototype_output/
