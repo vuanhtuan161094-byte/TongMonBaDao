@@ -1,0 +1,44 @@
+name: AT09 living sect polish (isolated art)
+on:
+  push:
+    branches: [art/real-model-bake-pilot-20261205]
+    paths:
+      - '.github/workflows/at09-living-sect-polish.yml'
+      - 'tools/art/living_sect_polish/**'
+permissions:
+  contents: read
+concurrency:
+  group: at09-living-polish-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  bake:
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [supports, equipment, detail]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/art/living_sect_polish
+          sparse-checkout-cone-mode: false
+      - name: Acquire pinned licensed model bytes
+        run: python3 tools/art/living_sect_polish/fetch.py ${{ matrix.group }}
+      - name: Install Blender CPU
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends blender python3-pil python3-numpy
+      - name: Bake geometry and depth
+        run: blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python tools/art/living_sect_polish/bake.py -- ${{ matrix.group }}
+      - name: Verify complete four directions
+        run: /usr/bin/python3 tools/art/living_sect_polish/verify.py ${{ matrix.group }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: living-polish-${{ matrix.group }}
+          retention-days: 3
+          path: |
+            hybrid_output/${{ matrix.group }}/manifest.json
+            hybrid_output/${{ matrix.group }}/*_r[0-3].png
+            hybrid_output/${{ matrix.group }}/*_r[0-3]_depth.npz

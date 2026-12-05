@@ -1,0 +1,128 @@
+[
+  {
+    "id": "teahouse",
+    "sha256": "4383591e2c132ad9c2e54e1baf60314d1e5ef2142701a361ed457850ae0dadcb",
+    "url": "https://models.vinish.dev/chinese-buildings/chinese-teahouse.glb",
+    "source_url": "https://vinish.dev/free-3d-models/chinese-buildings",
+    "author": "Vinish",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "pavilion",
+    "sha256": "3e5f8e8a2063c755e9a9630c1b2cbe1e84154267785912f1280bb9bd6c38894c",
+    "url": "https://models.vinish.dev/chinese-buildings/hexagonal-garden-pavilion.glb",
+    "source_url": "https://vinish.dev/free-3d-models/chinese-buildings",
+    "author": "Vinish",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "archway",
+    "sha256": "1e59252f19f14e76a5090b57a6babc8c1edec4eee631f21cfc3a1af16330b0ce",
+    "url": "https://models.vinish.dev/chinese-buildings/painted-memorial-archway.glb",
+    "source_url": "https://vinish.dev/free-3d-models/chinese-buildings",
+    "author": "Vinish",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "anvil",
+    "sha256": "44bfd41dd0831f14f2dc62fc4cc8d524ba37ce3c77f34193497daba71837c46a",
+    "url": "https://vinish-models.pages.dev/blacksmith/double-horn-anvil.glb",
+    "source_url": "https://vinish.dev/free-3d-models/blacksmith",
+    "author": "Vinish",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "dan_lu",
+    "sha256": "426841d68fd3a42719d4743c3e7b1accc0b1ed36fbb46da434e481edd33c72db",
+    "url": "https://models.vinish.dev/ancient-china/bronze-tripod-cauldron.glb",
+    "source_url": "https://vinish.dev/free-3d-models/ancient-china",
+    "author": "Vinish",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "cart",
+    "sha256": "f6bcd4da060e622dda4fc550d40978eef0d8f9de714fc8cfb236308f5b721481",
+    "url": "https://models.vinish.dev/medieval/hay-cart.glb",
+    "source_url": "https://vinish.dev/free-3d-models/medieval",
+    "author": "Vinish",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "crystal",
+    "sha256": "8809d6352f247196e2e69d165dbc7e1e663fa4c9df7f4f04667845ec8f7931e4",
+    "url": "https://vinish-models.pages.dev/alchemy-lab/crystal-cluster.glb",
+    "source_url": "https://vinish.dev/free-3d-models/alchemy-lab",
+    "author": "Vinish",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "logpile",
+    "sha256": "f1099e4db4dd07c9fa13fd42489da8e4312458661c4e4a0fb5b967b9ecdeaa84",
+    "url": "https://models.vinish.dev/logs-stumps-and-branches/round-log-pile.glb",
+    "source_url": "https://vinish.dev/free-3d-models/logs-stumps-and-branches",
+    "author": "Vinish",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "armillary",
+    "sha256": "ed564c082d4701a3cbade0c61041dfa5f401d10e3742123df33e2812534076dc",
+    "url": "https://vinish-models.pages.dev/alchemy-lab/armillary-sphere.glb",
+    "source_url": "https://vinish.dev/free-3d-models/alchemy-lab",
+    "author": "Vinish",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "house",
+    "sha256": "4690f2f36df4439b7ac90ac3c759dc2794dd487462f0ae28305fd7d2e532d504",
+    "url": "https://models.vinish.dev/chinese-buildings/courtyard-house.glb",
+    "source_url": "https://vinish.dev/free-3d-models/chinese-buildings",
+    "author": "Vinish",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "brush",
+    "sha256": "d17a8e8f864e5d220a0a79ea1fff6ab9c9bbd8ed99e859f26d3cc4f3ffca59dc",
+    "url": "https://models.vinish.dev/ancient-china/ink-and-brush-set.glb",
+    "source_url": "https://vinish.dev/free-3d-models/ancient-china",
+    "author": "Vinish",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "censer",
+    "sha256": "7884ca2a32a6561593b3864edcd4a1cd878269a6172061077ed6fee33ea6c4df",
+    "url": "https://models.vinish.dev/ancient-china/mountain-incense-burner.glb",
+    "source_url": "https://vinish.dev/free-3d-models/ancient-china",
+    "author": "Vinish",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "bellows",
+    "sha256": "cc2261fc97285394d7f8854870ccf216cf385c9f3b6c3993118812860f5a09f3",
+    "url": "https://vinish-models.pages.dev/blacksmith/great-bellows.glb",
+    "source_url": "https://vinish.dev/free-3d-models/blacksmith",
+    "author": "Vinish",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "herb",
+    "sha256": "b57ea31c6e167d5943c5899fc3e39d1ea002246358b7d20fff43d7a593c209a9",
+    "url": "https://cdn.mint.gg/owned-artifacts/e8a73d861a62a0bd251af92857380f5ab8d4099a080356f91d7306723d0dd816",
+    "source_url": "https://mint.gg/free-3d-models/potted-basil-herb-plant",
+    "author": "Mint",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+]
