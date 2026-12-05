@@ -547,14 +547,18 @@ static func priority_talisman_supply_plan(state: SimulationState) -> Dictionary:
     if not data.get("jobs",[]).is_empty():
         return {}
     var workers: Array = []
-    for id in buildings.active_worker_ids(state,site):
+    var worker_ids: Array = buildings.active_worker_ids(state,site)
+    worker_ids.sort()
+    for id in worker_ids:
         var worker: DiscipleState = state.disciples.get(id)
         if worker != null and worker.hp > 0.0 and worker.injury_level == 0 and DiscipleRealmProgressV2.progression_ready(worker) and worker.work_group_id == &"forge_hall" and int(worker.work_preferences.get("talisman",0)) > 0 and worker.direct_command.is_empty():
             workers.append(worker)
     if workers.is_empty():
         return {}
     var customers: Array = []
-    for id in _combat_customer_ids(state,state.disciples.keys()):
+    var customer_ids: Array = state.disciples.keys()
+    customer_ids.sort()
+    for id in _combat_customer_ids(state,customer_ids):
         var customer: DiscipleState = state.disciples.get(id)
         if customer != null and customer.hp > 0.0 and customer.direct_command.is_empty() and DiscipleRealmProgressV2.progression_ready(customer) and _talisman_customer_intent(state,customer):
             customers.append(customer)
