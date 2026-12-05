@@ -1262,8 +1262,8 @@ func auto_personal_trade(state: SimulationState) -> void:
             var unit := maxi(1,int(market_sell_price(resource,state)*70/100))
             var held := int(actor.merchant_goods[raw_resource])
             var rule := warehouse.rule(state,resource)
-            var target := maxi(int(rule.get("reserve_min",0)),maxi(40,state.disciples.size()*4))
-            var shortage := maxi(0,target-warehouse.available_quantity(state,resource))
+            var target := maxi(8,state.disciples.size()*2) if R24_SALE_PRICES.has(str(resource)) else maxi(40,state.disciples.size()*4)
+            var shortage := 0 if bool(rule.get("locked",false)) else maxi(0,target-warehouse.available_quantity(state,resource))
             var quantity := mini(held,mini(shortage,int(mini(buying_budget,r24_available_cash(state))/unit)))
             var request := "auto:%s:%s:%d"%[actor.id,resource,state.tick]
             if quantity > 0:
@@ -1313,6 +1313,18 @@ func merchant_gear_price(item: Dictionary) -> int:
         return 0
     var grade := maxi(1,R24EarnedGear.xp_grade(item))
     return maxi(1,ceili(float(int(item.get("price",0)))*(1.0+0.12*float(grade-1))))
+
+# A trade-in is allowed only against the actual receipt of the current
+# owner's last paid acquisition. No grant, investment or historic item is
+# silently priced as cash. The net charge remains a nonnegative transfer.
+func merchant_trade_in_credit(state: SimulationState, actor: DiscipleState, old_item: Dictionary, new_price: int) -> int:
+    if old_item.is_empty() or new_price <= 1 or str(old_item.get("owner_id","")) != str(actor.id):
+        return 0
+    var receipt_key := str(old_item.get("merchant_purchase_receipt",""))
+    var receipt: Dictionary = state.sect.economy_a_receipts.get(receipt_key,{})
+    if receipt_key.is_empty() or str(receipt.get("kind","")) != "merchant_equipment" or str(receipt.get("product_kind","")) != "gear" or str(receipt.get("disciple_id","")) != str(actor.id) or str(receipt.get("item_id","")) != str(old_item.get("id","")):
+        return 0
+    return mini(new_price-1,mini(int(merchant_gear_price(old_item)/2),int(maxi(0,int(receipt.get("cost",0)))/2)))
 
 func merchant_special_price(row: Dictionary, item: Dictionary, artifact: bool) -> int:
     if row.is_empty():

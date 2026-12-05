@@ -398,6 +398,75 @@ static func auto_special_stock_attune(state: SimulationState, artifact: bool) ->
                 return order
     return {"ok":false,"reason":"auto_special_no_eligible_stock"}
 
+# Supply an actual affordable artifact demand through the existing forge
+# learning/crafting transactions. No synthetic blueprint or free item.
+static func auto_artifact_order(state: SimulationState) -> Dictionary:
+    var allocated := auto_special_stock_attune(state,true)
+    if bool(allocated.get("ok",false)):
+        return allocated
+    var economy := EconomySystem.new()
+    if not enabled(state) or not economy.live_business_enabled(state) or not state.sect.workforce_enabled or state.sect.work_policy != WorkforceSystem.POLICY_PRODUCTION or state.sect.equipment_policy != EquipmentSystem.POLICY_COMBAT:
+        return {"ok":false,"reason":"auto_artifact_policy"}
+    var buildings := BuildingSystem.new()
+    var site := buildings.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    if site == null or site.status != BuildingSystem.STATUS_ACTIVE:
+        return {"ok":false,"reason":"auto_artifact_site"}
+    var data := site.production_state
+    var jobs: Array = data.get("jobs",[])
+    if occupied_job_slots(jobs) >= buildings.worker_slots(site):
+        return {"ok":false,"reason":"auto_artifact_capacity"}
+    for job in jobs:
+        if str(job.get("kind","")) == "upgrade":
+            return {"ok":false,"reason":"auto_artifact_upgrade"}
+    var books: Dictionary = data.get("artifact_blueprints",{})
+    var variants: Array = books.keys()
+    variants.sort()
+    var workforce := WorkforceSystem.new()
+    var buyer_ids: Array = state.disciples.keys()
+    buyer_ids.sort()
+    for raw_variant in variants:
+        var variant := str(raw_variant)
+        var row: Dictionary = artifact_catalogue().get(variant,{})
+        if row.is_empty() or site.level < int(row["facility"]):
+            continue
+        var group := str(row["group"])
+        var supplied := false
+        for item in data.get("artifacts",{}).values():
+            if str(item.get("owner_id","")).is_empty() and artifact_valid(item) and str(artifact_catalogue().get(str(item["variant"]),{}).get("group","")) == group:
+                supplied = true
+                break
+        for pending in jobs:
+            if str(pending.get("kind","")) in ["artifact_craft","artifact_learn"] and str(artifact_catalogue().get(str(pending.get("template_id","")),{}).get("group","")) == group:
+                supplied = true
+                break
+        if supplied:
+            continue
+        var price := economy.merchant_special_price(row,{"level":0},true)
+        var demand := false
+        for id in buyer_ids:
+            var buyer: DiscipleState = state.disciples[id]
+            if not worker_available_for_mentoring(state,buyer) or workforce.command_kind(buyer) != &"" or int(buyer.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]) or artifact_slots(state,site,str(buyer.id),group,"") < 0:
+                continue
+            if economy.merchant_can_spend(state,buyer,price,"merchant-demand:"+variant):
+                demand = true
+                break
+        if not demand:
+            continue
+        var workers: Array = buildings.active_worker_ids(state,site)
+        workers.sort()
+        for id in workers:
+            var worker: DiscipleState = state.disciples.get(id)
+            if not worker_available_for_mentoring(state,worker) or workforce.command_kind(worker) != &"" or workforce.effective_priority(state,worker,WorkforceSystem.PROF_FORGING) <= 0 or worker.work_group_id != &"forge_hall":
+                continue
+            var learned: Dictionary = data.get("artifact_learned",{}).get(str(worker.id),{})
+            var kind := "artifact_craft" if learned.has(variant) else "artifact_learn"
+            if kind == "artifact_craft" and (not WarehouseSystem.new().can_consume_requirements(state,row["inputs"]) or economy.r24_available_cash(state) < int(row["fee_lt"])):
+                continue
+            var admitted := start_artifact_order(state,worker.id,kind,variant)
+            if bool(admitted.get("ok",false)):
+                return admitted
+    return {"ok":false,"reason":"auto_artifact_no_funded_demand"}
+
 # One canonical self-supply order; explicit personal preference and
 # production/combat policies authorize only existing researched recipes.
 static func auto_talisman_order(state: SimulationState) -> Dictionary:
@@ -456,6 +525,10 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
                     break
             if pending:
                 continue
+            if economy.live_business_enabled(state):
+                var price := economy.merchant_special_price(row,{"charges":int(row["charges"]),"admitted_charges":int(row["charges"])},false)
+                if not economy.merchant_can_spend(state,worker,price,"merchant-demand:"+variant):
+                    continue
             var wage := economy.r24_service_wage_cents(state,worker,WorkforceSystem.PROF_TALISMAN,int(row["fee_lt"])*100)
             if wage >= 0 and economy.live_labor_enabled(state,worker):
                 wage = 0
@@ -2774,6 +2847,8 @@ static func auto_forge_candidate(state: SimulationState, worker: DiscipleState) 
                 if str(material).begins_with("tmb.monster.material."):
                     required = maxi(30,required)
         if site.level < required or realm(worker) < int(row["realm"]) or not warehouse.can_consume_requirements(state,row["bom"]):
+            continue
+        if economy.live_business_enabled(state) and not economy.merchant_can_spend(state,worker,maxi(1,int(row.get("value",0))),"merchant-demand:"+id):
             continue
         var labor := WorkforceSystem.r24_craft_workload_quote(int(row["seconds"]),int(row["wage_cents"][band]),"basic")
         if labor.is_empty() or not economy.r24_can_admit(state,0 if economy.live_labor_enabled(state,worker) else int(labor["wage_cents"])):

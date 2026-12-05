@@ -263,8 +263,13 @@ static func _r24_settle_commission(state: SimulationState, region: String) -> in
     if amount <= 0 or state.sect.spirit_stones > EconomySystem.V2_MAX_STONES-amount:
         return 0
     state.sect.spirit_stones += amount
-    state.sect.economy_a_receipts[key] = {"kind":"r24_region_day","day":day,
+    var daily := {"kind":"r24_region_day","day":day,
         "tick":state.tick,"realm":tier,"wins":count+1,"gross":int(prior.get("gross",0))+amount}
+    # Preserve previously settled personal shares; old daily caps are intact.
+    if prior.has("merchant_distributed"):
+        daily["merchant_distributed"] = int(prior["merchant_distributed"])
+        daily["merchant_sect_net"] = int(daily["gross"])-int(daily["merchant_distributed"])
+    state.sect.economy_a_receipts[key] = daily
     state.sect.economy_a_event_count += 1
     return amount
 
@@ -337,7 +342,7 @@ static func _merchant_ordinary_members(state: SimulationState, spawn_data: Dicti
         return result
     for actor in battle.actors.values():
         if str(actor.get("side","")) == "monster" and (str(actor.get("tier","")) != "normal" or bool(actor.get("v63_summon_no_reward",false)) or not str(actor.get("v63_boss_id","")).is_empty()):
-            return []
+            return result
     var members: Dictionary = terminal.get("members",{})
     for raw_id in members:
         var id := str(raw_id)

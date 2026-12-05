@@ -329,6 +329,8 @@ func _try_r24_storage_issue(state: SimulationState, disciple: DiscipleState) -> 
     var merchant := economy.live_business_enabled(state)
     var best_cost := 0
     var best_key := ""
+    var best_credit := 0
+    var best_old_id := ""
     for id in ids:
         var item: Dictionary = state.sect.equipment_items[id]
         var slot := StringName(item.get("slot",""))
@@ -339,13 +341,18 @@ func _try_r24_storage_issue(state: SimulationState, disciple: DiscipleState) -> 
         if not R24EarnedGear.can_equip(disciple,item) or R24EarnedGear.item_reserved(state,str(id)) or not _r24_safe_replacement(state,disciple,slot,item):
             continue
         var cost := 0
+        var credit := 0
+        var old_id := str(disciple.equipped_items.get(str(slot),""))
         var purchase_key := "merchant-gear:%s:%s:%d"%[disciple.id,id,state.tick]
         if merchant:
-            # The legacy storage replacement returns an old item to Sect
-            # ownership. Do not confiscate a paid item in an automatic swap.
-            if not str(disciple.equipped_items.get(str(slot),"")).is_empty():
-                continue
             cost = economy.merchant_gear_price(item)
+            if not old_id.is_empty():
+                # The existing strict safe-replacement gate above protects
+                # invested items. Require a proven paid trade-in as well.
+                credit = economy.merchant_trade_in_credit(state,disciple,equipped_item(state,disciple,slot),cost)
+                if credit <= 0:
+                    continue
+                cost -= credit
             if not economy.merchant_can_spend(state,disciple,cost,purchase_key):
                 continue
         var realm := int(R24EarnedGear.definition(str(item["recipe_id"]))["realm"])
@@ -358,10 +365,19 @@ func _try_r24_storage_issue(state: SimulationState, disciple: DiscipleState) -> 
             best_level = level
             best_cost = cost
             best_key = purchase_key
+            best_credit = credit
+            best_old_id = old_id
     if best_id.is_empty() or not _equip_item(state,disciple,StringName(best_id)):
         return false
     if merchant:
         economy.merchant_record_spend(state,disciple,best_cost,best_key,best_id,"gear")
+        state.sect.equipment_items[best_id]["merchant_purchase_receipt"] = best_key
+        if best_credit > 0:
+            # Existing equip transaction has returned the actual old item.
+            state.sect.equipment_items[best_old_id].erase("merchant_purchase_receipt")
+            state.sect.economy_a_receipts[best_key]["trade_in_item_id"] = best_old_id
+            state.sect.economy_a_receipts[best_key]["trade_in_credit"] = best_credit
+            state.sect.economy_a_receipts[best_key]["listed_price"] = best_cost+best_credit
     disciple.metrics["auto_equips"] = int(disciple.metrics.get("auto_equips",0))+1
     state.sect.equipment_event_count += 1
     return true
