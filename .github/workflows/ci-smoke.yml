@@ -158,6 +158,20 @@ jobs:
         if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && steps.late_game_import.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[late-game-qa]') }}
         run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/r24_economy_closure_test.gd
 
+      # Continuous one-Save journey: no QA EXP, currency, equipment or actor grants.
+      # Reuses the same canonical asset import; bounded machine budget is explicit.
+      - name: Late-game QA — one Save earned-only longitudinal playthrough
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && steps.late_game_import.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[late-game-qa]') }}
+        run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/r24_earned_late_game_playthrough_test.gd
+      - name: Upload earned-only QA Save for continuation
+        if: ${{ always() && github.event_name == 'push' && contains(github.event.head_commit.message, '[late-game-qa]') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: earned-late-game-one-save-${{ github.sha }}
+          path: /tmp/tmb-godot-data/godot/app_userdata/Tong Mon Ba Dao/qa_r24_earned_late_game_one_save.json
+          if-no-files-found: warn
+          retention-days: 7
+
   # Explicitly requested one-off visual capture; ordinary pushes remain smoke-only.
   pve_video:
     if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[pve-video]') }}
