@@ -136,12 +136,17 @@ func _snapshot() -> Dictionary:
             labor_gross_by_profession[prof] = int(labor_gross_by_profession.get(prof,0))+int(receipt["labor_gross"])
     var auto_settlements := 0
     var auto_kills := 0
+    var auto_hunter_visits := 0
+    var auto_largest_batch := 0
     var auto_region_claims := 0
     for raw_id in state.sect.v2_pve_settlement_receipts:
         if PveP0CommandsV1.is_autonomous_encounter(str(raw_id)):
             var receipt: Dictionary = state.sect.v2_pve_settlement_receipts[raw_id]
             auto_settlements += 1
             auto_kills += int(receipt.get("kills",0))
+            var roster_count: int = receipt.get("members",{}).size()
+            auto_hunter_visits += roster_count
+            auto_largest_batch = maxi(auto_largest_batch,roster_count)
             if bool(receipt.get("reward_claimed",false)):
                 auto_region_claims += 1
     var assigned: Dictionary = {}
@@ -196,6 +201,7 @@ func _snapshot() -> Dictionary:
         "daily_tuvi_pills_used":int(state.sect.sx01_pill_policy.get("auto_tu_khi_used",{}).get(str(selected),0)),
         "pve_receipts":state.sect.v2_pve_reward_claims.size(),
         "pve_auto_settlements":auto_settlements,"pve_auto_kills":auto_kills,
+        "pve_auto_hunter_visits":auto_hunter_visits,"pve_auto_largest_batch":auto_largest_batch,
         "pve_auto_region_claims":auto_region_claims,
         "production_batches":batches,
         "roster":state.disciples.size(),

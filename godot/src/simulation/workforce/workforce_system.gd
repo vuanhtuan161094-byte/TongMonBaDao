@@ -524,7 +524,11 @@ func next_action(state: SimulationState, disciple: DiscipleState) -> StringName:
         var fallback := pve_funding_work(state,disciple)
         if fallback != &"":
             return _profession_action(fallback)
-        return &"HOLD"
+        # A free reserve member waiting for another party's native map
+        # slot may continue normal training instead of idling the entire
+        # roster. Dedicated Hunters keep their existing ready behavior.
+        if not pve_priority_unassigned(state,disciple) or state.sect.v2_pve_active_runs.is_empty():
+            return &"HOLD"
 
     var schedule_started_usec := Time.get_ticks_usec() if performance_logging_enabled else 0
     var phase := schedule_phase(state, disciple)

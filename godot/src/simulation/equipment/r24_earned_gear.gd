@@ -692,7 +692,8 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
                 var demanded := false
                 for raw_customer in customers:
                     var customer: DiscipleState = raw_customer
-                    if customer == worker or not _talisman_customer_intent(state,customer) or int(customer.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]):
+                    var requested := _talisman_customer_intent(state,customer) if WorkforceSystem.pve_priority_share(state) > 0 else int(customer.work_preferences.get("talisman",0)) > 0
+                    if customer == worker or not requested or int(customer.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]):
                         continue
                     if _talisman_owner_slot(data,str(customer.id),str(row["group"]),"") >= 0 and economy.merchant_can_spend(state,customer,price,"merchant-research-demand:"+variant):
                         demanded = true
