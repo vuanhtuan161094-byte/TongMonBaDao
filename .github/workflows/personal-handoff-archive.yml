@@ -1,0 +1,55 @@
+name: Personal handoff - preserve exact GitHub artifacts
+on:
+  push:
+    branches: [handoff/personal-20261205]
+    paths:
+      - '.github/workflows/personal-handoff-archive.yml'
+      - 'docs/personal-handoff/ARTIFACTS.json'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: tmb-personal-handoff-archive
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: docs/personal-handoff
+          persist-credentials: true
+      - name: Download exact artifact ZIPs and verify byte-for-byte
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess, zipfile
+          root = pathlib.Path('docs/personal-handoff')
+          manifest = json.loads((root / 'ARTIFACTS.json').read_text())
+          assert os.environ['GITHUB_REF_NAME'] == manifest['archive_branch']
+          assert os.environ['GITHUB_REPOSITORY'].lower() == manifest['repository'].lower()
+          for item in manifest['artifacts']:
+              dest = root / 'archive' / item['filename']
+              dest.parent.mkdir(parents=True, exist_ok=True)
+              url = f"https://api.github.com/repos/{manifest['repository']}/actions/artifacts/{item['id']}/zip"
+              subprocess.run(['curl','--fail','--silent','--show-error','--location','--retry','3','-H','Authorization: Bearer '+os.environ['GH_TOKEN'],'-H','Accept: application/vnd.github+json',url,'-o',str(dest)],check=True)
+              assert dest.stat().st_size == item['bytes'], (item['id'], 'size')
+              assert hashlib.sha256(dest.read_bytes()).hexdigest() == item['sha256'], (item['id'], 'sha256')
+              with zipfile.ZipFile(dest) as z:
+                  assert z.testzip() is None, (item['id'], 'CRC')
+              print('VERIFIED', item['id'], item['sha256'], flush=True)
+          print('ALL_ARCHIVES_VERIFIED', len(manifest['artifacts']), flush=True)
+          PY
+      - name: Preserve exact archives on handoff branch only
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = 'handoff/personal-20261205'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f docs/personal-handoff/archive
+          if git diff --cached --quiet; then echo 'Archive already stored'; exit 0; fi
+          git commit -m 'archive(handoff): preserve verified original Save and art ZIPs'
+          git push origin HEAD:refs/heads/handoff/personal-20261205

@@ -1,0 +1,196 @@
+{
+  "schema": "tmb-personal-handoff-artifacts-v1",
+  "snapshot_date": "2026-12-05",
+  "repository": "vuanhtuan161094-byte/TongMonBaDao",
+  "archive_branch": "handoff/personal-20261205",
+  "total_bytes": 97529680,
+  "artifacts": [
+    {
+      "id": 15930333702,
+      "run": 47514842241,
+      "source": "ceefdf0256caca7ee3e497432617ebecaf64fbec",
+      "group": "gameplay-save",
+      "name": "earned-late-game-one-save-ceefdf0256caca7ee3e497432617ebecaf64fbec-47514842241-1",
+      "filename": "gameplay-save/15930333702-earned-late-game-one-save-ceefdf0256caca7ee3e497432617ebecaf64fbec-47514842241-1.zip",
+      "sha256": "371aaf5f24f78c93b1549523b6b5a705463a7e800e4c4e9aa7507d59765627b0",
+      "bytes": 304573,
+      "expires_at": "2026-12-19T11:42:08Z"
+    },
+    {
+      "id": 15933615731,
+      "run": 47521006863,
+      "source": "e8e8619f",
+      "group": "sword-library",
+      "name": "immortal-sword-jian",
+      "filename": "sword-library/15933615731-immortal-sword-jian.zip",
+      "sha256": "3a9ffd39c6aa8a77c90edc5d321bddeb35d67c9efbb33ac6e7e28e02900edcf1",
+      "bytes": 3322058,
+      "expires_at": "2026-12-08T12:42:22Z"
+    },
+    {
+      "id": 15932747764,
+      "run": 47521006863,
+      "source": "e8e8619f",
+      "group": "sword-library",
+      "name": "immortal-sword-crystal",
+      "filename": "sword-library/15932747764-immortal-sword-crystal.zip",
+      "sha256": "f180c5eb4da495b6989506dbfe4e7938cfd454c836a15558e240fc8e737cf22f",
+      "bytes": 3469857,
+      "expires_at": "2026-12-08T12:42:26Z"
+    },
+    {
+      "id": 15933086271,
+      "run": 47521006863,
+      "source": "e8e8619f",
+      "group": "sword-library",
+      "name": "immortal-sword-flame",
+      "filename": "sword-library/15933086271-immortal-sword-flame.zip",
+      "sha256": "98fb198638b5ecc9ccb1d3087ba752be358bc80728230e5ee5b5a622109a2ea0",
+      "bytes": 5131951,
+      "expires_at": "2026-12-08T12:42:08Z"
+    },
+    {
+      "id": 15933087026,
+      "run": 47521439666,
+      "source": "8aff2679",
+      "group": "sword-v2",
+      "name": "immortal-sword-court1",
+      "filename": "sword-v2/15933087026-immortal-sword-court1.zip",
+      "sha256": "cc3713f3a2c0c978d1b4570a7f22117f1f51165ae75db2cef83ad9bfa8f51fa4",
+      "bytes": 2755747,
+      "expires_at": "2026-12-08T12:48:12Z"
+    },
+    {
+      "id": 15933676673,
+      "run": 47521439666,
+      "source": "8aff2679",
+      "group": "sword-v2",
+      "name": "immortal-sword-court2",
+      "filename": "sword-v2/15933676673-immortal-sword-court2.zip",
+      "sha256": "660be81b8fd45fa65ad1c36046298f82a9fb4a9a931a9bc1b8527c6eba8c6395",
+      "bytes": 5371284,
+      "expires_at": "2026-12-08T12:48:02Z"
+    },
+    {
+      "id": 15932863020,
+      "run": 47521439666,
+      "source": "8aff2679",
+      "group": "sword-v2",
+      "name": "immortal-sword-court3",
+      "filename": "sword-v2/15932863020-immortal-sword-court3.zip",
+      "sha256": "bd2fa72b0c0e1195c3955ef82572d1ebb4a73c170527685a7606d4e555d56038",
+      "bytes": 10184833,
+      "expires_at": "2026-12-08T12:48:37Z"
+    },
+    {
+      "id": 15933282479,
+      "run": 47521439666,
+      "source": "8aff2679",
+      "group": "sword-v2",
+      "name": "immortal-sword-court4",
+      "filename": "sword-v2/15933282479-immortal-sword-court4.zip",
+      "sha256": "d4b67384e89b89af3beea13fdad223936c83199870665ae0b37443077f06ab0a",
+      "bytes": 12084269,
+      "expires_at": "2026-12-08T12:48:46Z"
+    },
+    {
+      "id": 15936978835,
+      "run": 47530847736,
+      "source": "f9a1e69ca95fd75e33d327867ef5d452b197141c",
+      "group": "sword-v3-readability",
+      "name": "immortal-sword-v3-readability-court1",
+      "filename": "sword-v3-readability/15936978835-immortal-sword-v3-readability-court1.zip",
+      "sha256": "b07836030fcb4b37386d983ff766fdae26b9a94fed2ee30f44cafbe48b68e50a",
+      "bytes": 3490689,
+      "expires_at": "2026-12-08T14:31:13Z"
+    },
+    {
+      "id": 15937246588,
+      "run": 47530847736,
+      "source": "f9a1e69ca95fd75e33d327867ef5d452b197141c",
+      "group": "sword-v3-readability",
+      "name": "immortal-sword-v3-readability-court2",
+      "filename": "sword-v3-readability/15937246588-immortal-sword-v3-readability-court2.zip",
+      "sha256": "d653b7b3f1da77c22238fe35d6abd3b124ca674db8226b8d1a3374a21725a932",
+      "bytes": 7452066,
+      "expires_at": "2026-12-08T14:32:19Z"
+    },
+    {
+      "id": 15936949419,
+      "run": 47530847736,
+      "source": "f9a1e69ca95fd75e33d327867ef5d452b197141c",
+      "group": "sword-v3-readability",
+      "name": "immortal-sword-v3-readability-court3",
+      "filename": "sword-v3-readability/15936949419-immortal-sword-v3-readability-court3.zip",
+      "sha256": "48add634454f525973cabacb82b4518c29fccf8a00cb6d8122050da899690324",
+      "bytes": 11528708,
+      "expires_at": "2026-12-08T14:33:23Z"
+    },
+    {
+      "id": 15936754978,
+      "run": 47530847736,
+      "source": "f9a1e69ca95fd75e33d327867ef5d452b197141c",
+      "group": "sword-v3-readability",
+      "name": "immortal-sword-v3-readability-court4",
+      "filename": "sword-v3-readability/15936754978-immortal-sword-v3-readability-court4.zip",
+      "sha256": "d83408f0092fec4dfeb2e6adf6896e98f23895fcc143d1413dbebd5000753dd1",
+      "bytes": 14853234,
+      "expires_at": "2026-12-08T14:32:20Z"
+    },
+    {
+      "id": 15930706326,
+      "run": 47514994855,
+      "source": "fa264640",
+      "group": "world",
+      "name": "original-world-landmarks",
+      "filename": "world/15930706326-original-world-landmarks.zip",
+      "sha256": "bc74500a71b8397469055cb517f75e2493d7f4d7639c00d1b30fba2031032324",
+      "bytes": 6570073,
+      "expires_at": "2026-12-12T11:35:06Z"
+    },
+    {
+      "id": 15930775092,
+      "run": 47514778772,
+      "source": "0452a464",
+      "group": "world",
+      "name": "original-world-courts",
+      "filename": "world/15930775092-original-world-courts.zip",
+      "sha256": "328b5a3b7589fb2e5f5a8b7b8b5f7f0def0c0201e7a728e31395d6a84cff1b30",
+      "bytes": 2800403,
+      "expires_at": "2026-12-12T11:32:16Z"
+    },
+    {
+      "id": 15930284025,
+      "run": 47514778772,
+      "source": "0452a464",
+      "group": "world",
+      "name": "original-world-nature",
+      "filename": "world/15930284025-original-world-nature.zip",
+      "sha256": "48b588090340286fca2865b94c641b6f7505b0323301979f05ef59e03bee3284",
+      "bytes": 1930388,
+      "expires_at": "2026-12-12T11:31:51Z"
+    },
+    {
+      "id": 15929948063,
+      "run": 47514778772,
+      "source": "0452a464",
+      "group": "world",
+      "name": "original-world-gardens",
+      "filename": "world/15929948063-original-world-gardens.zip",
+      "sha256": "d53a007a9ee008e81c92bcda53ee624fe2795a7337bcbc187dd49d7a3a124ac3",
+      "bytes": 2636367,
+      "expires_at": "2026-12-12T11:31:32Z"
+    },
+    {
+      "id": 15931383971,
+      "run": 47517895269,
+      "source": "fb72a2b5044b523ac1a19e44877dc957b5b967ab",
+      "group": "character-r6",
+      "name": "at10-jade-cultivator-fb72a2b5044b523ac1a19e44877dc957b5b967ab",
+      "filename": "character-r6/15931383971-at10-jade-cultivator-fb72a2b5044b523ac1a19e44877dc957b5b967ab.zip",
+      "sha256": "95fa4ce88b55948fca9457b5ef07fde05acabdd38aa80934967f0d9b62d70c3b",
+      "bytes": 3643180,
+      "expires_at": "2027-01-04T12:08:08Z"
+    }
+  ]
+}
