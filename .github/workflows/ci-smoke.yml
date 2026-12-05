@@ -2,6 +2,15 @@ name: PR72 OneGame Smoke
 
 on:
   workflow_dispatch:
+    inputs:
+      earned_resume_run_id:
+        description: 'Exact previous earned-only CI run ID (blank = normal manual acceptance)'
+        type: string
+        default: ''
+      earned_resume_artifact:
+        description: 'Exact previous earned-only Save artifact name'
+        type: string
+        default: ''
   push:
     branches:
       - integration/pve-p0-playable-ui-20261103
@@ -49,6 +58,9 @@ jobs:
 
   smoke:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
     timeout-minutes: 15
     env:
       GODOT_AUDIO_DRIVER: Dummy
@@ -128,7 +140,7 @@ jobs:
       # textures or scenes must import the actual Godot project first.
       - name: Late-game QA — full Source A assets import
         id: late_game_import
-        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[late-game-qa]') }}
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[late-game-qa]')) || ((github.event_name == 'push' && contains(github.event.head_commit.message, '[earned-resume]')) || (github.event_name == 'workflow_dispatch' && inputs.earned_resume_run_id != ''))) }}
         run: |
           bash tools/ui/stage_facility_fonts.sh
           bash tools/qa/run_godot_strict.sh --headless --path godot --editor --import
@@ -159,19 +171,75 @@ jobs:
         if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && steps.late_game_import.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[late-game-qa]') }}
         run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/r24_economy_closure_test.gd
 
-      # Continuous one-Save journey: no QA EXP, currency, equipment or actor grants.
-      # Reuses the same canonical asset import; bounded machine budget is explicit.
+      # Continuous earned-only QA: restore a pinned successful checkpoint, never
+      # silently create a new Save on a continuation. Manual dispatch selects
+      # the next exact run/artifact; the push marker bootstraps CI #209.
+      - name: Validate earned-only continuation source
+        id: earned_source
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && steps.late_game_import.outcome == 'success' && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[earned-resume]')) || (github.event_name == 'workflow_dispatch' && inputs.earned_resume_run_id != '')) }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_RUN: ${{ inputs.earned_resume_run_id }}
+          INPUT_ARTIFACT: ${{ inputs.earned_resume_artifact }}
+        run: |
+          set -euo pipefail
+          run_id="${INPUT_RUN:-47481991283}"
+          artifact="${INPUT_ARTIFACT:-}"
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            artifact="earned-late-game-one-save-7b26f23382e279b95b49bc38cc7c63eb9b7b486c"
+          fi
+          [[ "$run_id" =~ ^[0-9]+$ ]]
+          [[ "$artifact" =~ ^earned-late-game-one-save-[0-9a-f]{40}(-[0-9]+-[0-9]+)?$ ]]
+          [[ "$run_id" != "$GITHUB_RUN_ID" ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id" > "$RUNNER_TEMP/earned-source.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts?per_page=100" > "$RUNNER_TEMP/earned-artifacts.json"
+          jq -e --arg branch "$GITHUB_REF_NAME" '.conclusion == "success" and .head_branch == $branch and .name == "PR72 OneGame Smoke"' "$RUNNER_TEMP/earned-source.json" >/dev/null
+          source_sha="$(jq -r '.head_sha' "$RUNNER_TEMP/earned-source.json")"
+          [[ "$artifact" == "earned-late-game-one-save-$source_sha" || "$artifact" == "earned-late-game-one-save-$source_sha-$run_id-"* ]]
+          jq -e --arg name "$artifact" '[.artifacts[] | select(.name == $name and .expired == false)] | length == 1' "$RUNNER_TEMP/earned-artifacts.json" >/dev/null
+          if [[ "$run_id" == 47481991283 ]]; then
+            [[ "$source_sha" == 7b26f23382e279b95b49bc38cc7c63eb9b7b486c ]]
+            jq -e --arg name "$artifact" '.artifacts[] | select(.name == $name) | .id == 15917106718 and .digest == "sha256:5c991d3c647816e808bac6c3aa998f60b9ae8a6397daa91825a95fd0aac8a437"' "$RUNNER_TEMP/earned-artifacts.json" >/dev/null
+          fi
+          printf 'run_id=%s\nartifact=%s\n' "$run_id" "$artifact" >> "$GITHUB_OUTPUT"
+      - name: Download exact earned-only Save
+        id: earned_restore
+        if: ${{ steps.earned_source.outcome == 'success' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.earned_source.outputs.run_id }}
+          name: ${{ steps.earned_source.outputs.artifact }}
+          path: /tmp/tmb-godot-data/godot/app_userdata/Tong Mon Ba Dao
       - name: Late-game QA — one Save earned-only longitudinal playthrough
-        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && steps.late_game_import.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[late-game-qa]') }}
-        run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/r24_earned_late_game_playthrough_test.gd
+        id: earned_journey
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && steps.late_game_import.outcome == 'success' && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[late-game-qa]') && !contains(github.event.head_commit.message, '[earned-resume]')) || (((github.event_name == 'push' && contains(github.event.head_commit.message, '[earned-resume]')) || (github.event_name == 'workflow_dispatch' && inputs.earned_resume_run_id != '')) && steps.earned_restore.outcome == 'success')) }}
+        shell: bash
+        env:
+          R24_EARNED_RESUME: ${{ steps.earned_restore.outcome == 'success' && '1' || '0' }}
+          R24_EARNED_SOURCE_RUN_ID: ${{ steps.earned_source.outputs.run_id }}
+          R24_EARNED_SOURCE_ARTIFACT: ${{ steps.earned_source.outputs.artifact }}
+          R24_EARNED_OUTPUT_ARTIFACT: earned-late-game-one-save-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          save_dir="$XDG_DATA_HOME/godot/app_userdata/Tong Mon Ba Dao"
+          if [[ "$R24_EARNED_RESUME" == 1 ]]; then
+            test -s "$save_dir/qa_r24_earned_late_game_one_save.json"
+          fi
+          bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/r24_earned_late_game_playthrough_test.gd
+          test -s "$save_dir/qa_r24_earned_late_game_one_save.json"
+          test -s "$save_dir/qa_r24_earned_late_game_checkpoint.json"
       - name: Upload earned-only QA Save for continuation
-        if: ${{ always() && github.event_name == 'push' && contains(github.event.head_commit.message, '[late-game-qa]') }}
+        if: ${{ steps.earned_journey.outcome == 'success' }}
         uses: actions/upload-artifact@v4
         with:
-          name: earned-late-game-one-save-${{ github.sha }}
-          path: /tmp/tmb-godot-data/godot/app_userdata/Tong Mon Ba Dao/qa_r24_earned_late_game_one_save.json
-          if-no-files-found: warn
-          retention-days: 7
+          name: earned-late-game-one-save-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            /tmp/tmb-godot-data/godot/app_userdata/Tong Mon Ba Dao/qa_r24_earned_late_game_one_save.json
+            /tmp/tmb-godot-data/godot/app_userdata/Tong Mon Ba Dao/qa_r24_earned_late_game_checkpoint.json
+          if-no-files-found: error
+          retention-days: 14
 
   # Explicitly requested one-off visual capture; ordinary pushes remain smoke-only.
   pve_video:

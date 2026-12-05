@@ -5,6 +5,13 @@ extends SceneTree
 # Deliberately capped by wall-time and simulation-ticks; an unearned milestone
 # MUST remain unaccepted, not be fabricated to make CI green.
 const SAVE_PATH := "user://qa_r24_earned_late_game_one_save.json"
+const CHECKPOINT_PATH := "user://qa_r24_earned_late_game_checkpoint.json"
+# The first successful earned-only Save predated the QA sidecar. Only this
+# exact, independently checked CI #209 checkpoint may bootstrap the lineage.
+const ROOT_RUN := "47481991283"
+const ROOT_ARTIFACT := "earned-late-game-one-save-7b26f23382e279b95b49bc38cc7c63eb9b7b486c"
+const ROOT_ACTOR := &"lam_thanh_vu"
+const RESUME_WALL_BUDGET_MS := 300000
 const START_WALL := 1814000000
 const SEED := 20261205
 const CHUNK_MINUTES := 60
@@ -28,6 +35,10 @@ var milestones: Array = [1]
 var samples: Array = []
 var hunt_evidence: Dictionary = {}
 var pill_policy_evidence: Dictionary = {}
+var lineage_root := ""
+var recovery_status := ""
+var recovery_actions := 0
+var resumed := false
 
 func _init() -> void:
     call_deferred("_run")
@@ -65,6 +76,12 @@ func _snapshot() -> Dictionary:
         if raw_building is BuildingState:
             batches += int(raw_building.metrics.get("production_batches",0))
     var warehouse := WarehouseSystem.new()
+    var origin_gross := 0
+    var origin_receipts := 0
+    for receipt in state.sect.economy_a_receipts.values():
+        if receipt is Dictionary and str(receipt.get("kind","")) == "eco01_origin_vein":
+            origin_gross += int(receipt.get("gross",0))
+            origin_receipts += 1
     return {
         "tick":state.tick,
         "actor":str(selected),
@@ -76,6 +93,8 @@ func _snapshot() -> Dictionary:
         "body_floor":int(body["floor"]),
         "body_cumulative_earned":_cumulative_xp(actor,"body"),
         "treasury":state.sect.spirit_stones,
+        "origin_gross":origin_gross,
+        "origin_receipts":origin_receipts,
         "actor_wallet":actor.spirit_stones,
         "ore":warehouse.quantity(state,&"thanh_thiet"),
         "wood":warehouse.quantity(state,&"linh_moc"),
@@ -303,58 +322,216 @@ func _autonomous_hunt(hunter_id: StringName, start_wall: int) -> Dictionary:
         "no_damage_injection":true
     }
 
+# Restore the unmodified durable game at its own authoritative wall time.
+# The sidecar is QA-only: never loaded as game state or used to grant anything.
+func _resume_existing() -> bool:
+    if not FileAccess.file_exists(SAVE_PATH):
+        _abort("resume_save_missing_no_new_game")
+        return false
+    var durable: SimulationState = SaveService.new().load_from_path(SAVE_PATH)
+    if durable == null or durable.seed != SEED or durable.runtime_last_wall_unix <= 0:
+        _abort("resume_save_invalid")
+        return false
+    var source_run := OS.get_environment("R24_EARNED_SOURCE_RUN_ID")
+    var source_artifact := OS.get_environment("R24_EARNED_SOURCE_ARTIFACT")
+    lineage_root = ROOT_RUN
+    if FileAccess.file_exists(CHECKPOINT_PATH):
+        var metadata: Variant = JSON.parse_string(FileAccess.get_file_as_string(CHECKPOINT_PATH))
+        if not (metadata is Dictionary):
+            _abort("resume_checkpoint_unreadable")
+            return false
+        var meta: Dictionary = metadata
+        if int(meta.get("schema",0)) != 1 or str(meta.get("root_run","")) != ROOT_RUN \
+                or str(meta.get("run_id","")) != source_run \
+                or str(meta.get("artifact_name","")) != source_artifact \
+                or str(meta.get("save_sha256","")) != FileAccess.get_sha256(SAVE_PATH) \
+                or int(meta.get("tick",-1)) != durable.tick \
+                or int(meta.get("wall_unix",-1)) != durable.runtime_last_wall_unix:
+            _abort("resume_checkpoint_lineage_or_hash_mismatch")
+            return false
+        selected = StringName(str(meta.get("actor","")))
+        gate_attempt = int(meta.get("gate_attempt",0))
+        gates_passed = int(meta.get("gates_passed",0))
+        gates_failed = int(meta.get("gates_failed",0))
+        gate_block_reason = str(meta.get("gate_block_reason",""))
+        gate_block_started_tick = int(meta.get("gate_block_started_tick",-1))
+        cold_reloads = int(meta.get("cold_reloads",0))
+        milestones.clear()
+        for target in meta.get("milestones",[]):
+            milestones.append(int(target))
+        if gate_attempt != gates_passed+gates_failed or not milestones.has(1):
+            _abort("resume_qa_gate_metadata_invalid")
+            return false
+    else:
+        if source_run != ROOT_RUN or source_artifact != ROOT_ARTIFACT or durable.tick != 300:
+            _abort("resume_sidecar_missing_not_ci209")
+            return false
+        selected = ROOT_ACTOR
+    if selected != ROOT_ACTOR or not durable.disciples.has(selected):
+        _abort("resume_original_actor_missing")
+        return false
+    state = durable
+    var before := _snapshot()
+    if not FileAccess.file_exists(CHECKPOINT_PATH):
+        if int(before["cultivation_realm"]) != 1 or int(before["cultivation_floor"]) != 1 \
+                or float(before["cultivation_cumulative_earned"]) != 531000.0 \
+                or int(before["treasury"]) != 0 or int(before["roster"]) != 7 \
+                or int(before["ore"]) != 10 or int(before["wood"]) != 1:
+            _abort("ci209_checkpoint_does_not_match_runtime_log",before)
+            return false
+    var wall := durable.runtime_last_wall_unix
+    runtime = LiveGameRuntimeV2.new()
+    var loaded := runtime.start(SAVE_PATH,wall,SEED)
+    if not bool(loaded.get("ok",false)) or not bool(loaded.get("loaded",false)) \
+            or int(loaded.get("catch_up_steps",-1)) != 0:
+        _abort("resume_not_exact_cold_load",loaded)
+        return false
+    state = runtime.state()
+    if _snapshot() != before:
+        _abort("resume_changed_earned_snapshot",{"before":before,"after":_snapshot()})
+        return false
+    cold_reloads += 1
+    print("R24_EARNED_RESUME "+JSON.stringify({
+        "source_run":source_run,"source_artifact":source_artifact,
+        "root_run":lineage_root,"save_sha256":FileAccess.get_sha256(SAVE_PATH),
+        "wall_unix":wall,"snapshot":before,"no_new_game":true
+    }))
+    return true
+
+# This is the same free-to-start paid work command exposed in the Hall UI.
+# It creates a real 60-tick job; only the scheduler settles its wage and gross.
+func _try_capital_recovery() -> void:
+    if state.sect.spirit_stones > 0:
+        return
+    var origin := Eco01OriginVein.new()
+    var status := origin.snapshot(state)
+    var reason := ""
+    if not bool(status.get("ok",false)):
+        reason = str(status.get("reason","origin_unavailable"))
+    elif bool(status.get("busy",false)):
+        reason = "in_flight"
+    elif not bool(status.get("ready",false)):
+        reason = "cooldown"
+    else:
+        var workers := origin.eligible_workers(state)
+        reason = "no_available_non_cultivator"
+        for worker_id in workers:
+            if worker_id == selected:
+                continue
+            var started := origin.start(state,worker_id)
+            if bool(started.get("ok",false)):
+                recovery_actions += 1
+                reason = "real_hall_work_started"
+                print("R24_EARNED_CAPITAL_JOB "+JSON.stringify(started))
+                break
+            reason = str(started.get("reason","origin_start_rejected"))
+    if reason != recovery_status:
+        recovery_status = reason
+        print("R24_EARNED_CAPITAL_STATUS "+JSON.stringify({
+            "tick":state.tick,"reason":reason,"origin":status
+        }))
+
+func _write_checkpoint() -> bool:
+    var sha := FileAccess.get_sha256(SAVE_PATH)
+    var artifact_name := OS.get_environment("R24_EARNED_OUTPUT_ARTIFACT")
+    if sha.is_empty() or lineage_root.is_empty() or artifact_name.is_empty():
+        _abort("checkpoint_provenance_missing")
+        return false
+    var file := FileAccess.open(CHECKPOINT_PATH,FileAccess.WRITE)
+    if file == null:
+        _abort("checkpoint_sidecar_open_failed")
+        return false
+    file.store_string(JSON.stringify({
+        "schema":1,"root_run":lineage_root,
+        "run_id":OS.get_environment("GITHUB_RUN_ID"),
+        "source_sha":OS.get_environment("GITHUB_SHA"),
+        "artifact_name":artifact_name,
+        "source_run":OS.get_environment("R24_EARNED_SOURCE_RUN_ID"),
+        "source_artifact":OS.get_environment("R24_EARNED_SOURCE_ARTIFACT"),
+        "save_sha256":sha,"actor":str(selected),"tick":state.tick,
+        "wall_unix":state.runtime_last_wall_unix,
+        "milestones":milestones,"gate_attempt":gate_attempt,
+        "gates_passed":gates_passed,"gates_failed":gates_failed,
+        "gate_block_reason":gate_block_reason,
+        "gate_block_started_tick":gate_block_started_tick,
+        "cold_reloads":cold_reloads,"snapshot":_snapshot()
+    }))
+    file.close()
+    print("R24_EARNED_CHECKPOINT "+JSON.stringify({
+        "root_run":lineage_root,"save_sha256":sha,"tick":state.tick,
+        "artifact_name":artifact_name
+    }))
+    return true
+
 func _run() -> void:
     if not SAVE_PATH.begins_with("user://qa_r24_earned_late_game_"):
         _abort("qa_namespace_invalid")
         return
-    _clean()
-    runtime = LiveGameRuntimeV2.new()
-    var started := runtime.start(SAVE_PATH,START_WALL,SEED)
-    if not bool(started.get("ok",false)) or not bool(started.get("created",false)):
-        _abort("new_game_failed",started)
-        return
-    state = runtime.state()
-    if state.disciples.size() != 6 or not state.sect.v2_training_enabled:
-        _abort("authentic_new_game_contract_failed",{"roster":state.disciples.size()})
-        return
-
-    # Player-valid policy command; no direct XP, wallet, inventory or stats edits.
-    var best_aptitude := -1.0
-    for raw_id in state.disciples.keys():
-        var actor: DiscipleState = state.disciples[raw_id]
-        if DiscipleRealmProgressV2.progression_ready(actor) and actor.aptitude > best_aptitude:
-            best_aptitude = actor.aptitude
-            selected = actor.id
-    if selected == &"":
-        _abort("no_authentic_v2_founder")
-        return
-    var policy := DiscipleTrainingPolicyV2.set_policy(
-        state,selected,DiscipleTrainingPolicyV2.POLICY_CULTIVATION
-    )
-    if not bool(policy.get("ok",false)):
-        _abort("player_training_policy_rejected",policy)
-        return
-
-    if not _enable_earned_farm_and_pills():
-        return
-    var baseline := _snapshot()
-    samples.append(baseline)
-    print("R24_EARNED_START "+JSON.stringify(baseline))
+    resumed = OS.get_environment("R24_EARNED_RESUME") == "1"
+    var baseline: Dictionary
     var wall_start := Time.get_ticks_msec()
-    var hunter_id := _recruit_real_hunter()
-    if error_seen:
-        return
-    var sim_wall := START_WALL + state.tick*60
-    hunt_evidence = _autonomous_hunt(hunter_id,sim_wall)
-    sim_wall = int(hunt_evidence.get("end_wall",sim_wall))
-    print("R24_EARNED_NATURAL_HUNT "+JSON.stringify(hunt_evidence))
-    if not bool(hunt_evidence.get("ok",false)):
-        _abort("earned_hunt_blocker",hunt_evidence)
-        return
+    var sim_wall := START_WALL
+    if resumed:
+        if not _resume_existing():
+            return
+        baseline = _snapshot()
+        samples.append(baseline)
+        sim_wall = state.runtime_last_wall_unix
+        wall_start = Time.get_ticks_msec()
+    else:
+        lineage_root = OS.get_environment("GITHUB_RUN_ID")
+        if FileAccess.file_exists(CHECKPOINT_PATH):
+            DirAccess.remove_absolute(ProjectSettings.globalize_path(CHECKPOINT_PATH))
+        _clean()
+        runtime = LiveGameRuntimeV2.new()
+        var started := runtime.start(SAVE_PATH,START_WALL,SEED)
+        if not bool(started.get("ok",false)) or not bool(started.get("created",false)):
+            _abort("new_game_failed",started)
+            return
+        state = runtime.state()
+        if state.disciples.size() != 6 or not state.sect.v2_training_enabled:
+            _abort("authentic_new_game_contract_failed",{"roster":state.disciples.size()})
+            return
+
+        # Player-valid policy command; no direct XP, wallet, inventory or stats edits.
+        var best_aptitude := -1.0
+        for raw_id in state.disciples.keys():
+            var actor: DiscipleState = state.disciples[raw_id]
+            if DiscipleRealmProgressV2.progression_ready(actor) and actor.aptitude > best_aptitude:
+                best_aptitude = actor.aptitude
+                selected = actor.id
+        if selected == &"":
+            _abort("no_authentic_v2_founder")
+            return
+        var policy := DiscipleTrainingPolicyV2.set_policy(
+            state,selected,DiscipleTrainingPolicyV2.POLICY_CULTIVATION
+        )
+        if not bool(policy.get("ok",false)):
+            _abort("player_training_policy_rejected",policy)
+            return
+
+        if not _enable_earned_farm_and_pills():
+            return
+        baseline = _snapshot()
+        samples.append(baseline)
+        print("R24_EARNED_START "+JSON.stringify(baseline))
+        wall_start = Time.get_ticks_msec()
+        var hunter_id := _recruit_real_hunter()
+        if error_seen:
+            return
+        sim_wall = START_WALL + state.tick*60
+        hunt_evidence = _autonomous_hunt(hunter_id,sim_wall)
+        sim_wall = int(hunt_evidence.get("end_wall",sim_wall))
+        print("R24_EARNED_NATURAL_HUNT "+JSON.stringify(hunt_evidence))
+        if not bool(hunt_evidence.get("ok",false)):
+            _abort("earned_hunt_blocker",hunt_evidence)
+            return
     var simulated := 0
     var status := "TIMEBOX_NO_UNEARNED_REALM"
     var last_cold_tick := 0
-    while simulated < MAX_SIM_MINUTES and Time.get_ticks_msec()-wall_start < WALL_BUDGET_MS:
+    var budget := RESUME_WALL_BUDGET_MS if resumed else WALL_BUDGET_MS
+    while simulated < MAX_SIM_MINUTES and Time.get_ticks_msec()-wall_start < budget:
+        _try_capital_recovery()
         var minutes := mini(CHUNK_MINUTES,MAX_SIM_MINUTES-simulated)
         sim_wall += minutes * 60
         var advanced := runtime.poll(sim_wall,minutes)
@@ -405,8 +582,12 @@ func _run() -> void:
     if int(final_state["tick"]) <= int(baseline["tick"]):
         _abort("clock_never_advanced",final_state)
         return
+    if not _write_checkpoint():
+        return
     print("R24_EARNED_ONE_SAVE_PROBE_PASS "+JSON.stringify({
         "status":status,
+        "resumed":resumed,"root_run":lineage_root,
+        "recovery_actions":recovery_actions,"recovery_status":recovery_status,
         "source_authority": "checked_out_github_commit",
         "save_path":SAVE_PATH,
         "elapsed_wall_ms":Time.get_ticks_msec()-wall_start,
