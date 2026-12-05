@@ -340,33 +340,8 @@ func _run() -> void:
             _fail("merchant_unpriced_common_output",common_id)
             return
     print("R25_MERCHANT_REGIONAL_ALLOCATION_AND_CATALOGUE_PASS "+JSON.stringify({"gear":gear_count,"special":special_count,"realms":gear_realms.size(),"live_market_quota":economy.effective_market_daily_units(state)}))
-    # Quote-only coverage of the existing 30 realm enhancement curve, +1
-    # and +25 protected. This is not an earned high-realm runtime result.
-    var late_quotes: Dictionary = {}
-    for rank in range(1,31):
-        var template := "design.gear.r%02d.weapon"%rank
-        for current in [0,24]:
-            var plan := R24EarnedGear.enhancement_quote(template,1,int(current),1,int(current)==24,-1,true)
-            if not bool(plan.get("ok",false)):
-                _fail("merchant_enhancement_quote",{"realm":rank,"current":current,"plan":plan})
-                return
-            var fee := int(plan["fee_lt"])
-            var wage := int(plan["wage_cents"][0])
-            var material_charge := economy.merchant_enhancement_price(template,plan["bom"],0,0,state)
-            var price := economy.merchant_enhancement_price(template,plan["bom"],fee,wage,state)
-            var reference_price := economy.merchant_enhancement_price(template,plan["bom"],fee,wage)
-            if material_charge <= 0 or price != material_charge+fee+ceili(float(wage)/100.0):
-                _fail("merchant_enhancement_service_markup",{"realm":rank,"current":current,"price":price})
-                return
-            if rank < 25 and price != reference_price:
-                _fail("merchant_enhancement_early_realm_price_changed",{"realm":rank,"price":price,"reference":reference_price})
-                return
-            if rank >= 25:
-                if price <= 0 or price >= reference_price:
-                    _fail("merchant_late_enhancement_sale_basis",{"realm":rank,"current":current,"price":price,"reference":reference_price})
-                    return
-                late_quotes["%d:+%d"%[rank,int(current)+1]] = {"price_lt":price,"reference_price_lt":reference_price,"minimum_auto_wallet_lt":price*4,"probability":plan["probability"],"materials_charge_lt":material_charge,"fee_lt":fee,"wage_lt":ceili(float(wage)/100.0)}
-    print("R25_LATE_GAME_COST_QUOTES_ONLY "+JSON.stringify(late_quotes))
+    if not _audit_enhancement_quotes(state,economy):
+        return
     # Separate funded service fixture after all earned-only assertions.
     # No material/cash from this fixture is written to the journey Save.
     state.sect.equipment_enabled = true
@@ -454,3 +429,42 @@ func _run() -> void:
         return
     print("R25_MERCHANT_PERSONAL_ENHANCEMENT_FIXTURE_PASS "+JSON.stringify({"cost":actual_cost,"owner":str(buyer.id),"level":1,"same_tick_refund":int(cancel_quote["personal_refund"]),"quote_realms":30}))
     quit(0)
+
+func _audit_enhancement_quotes(state: SimulationState, economy: EconomySystem) -> bool:
+    # Quote-only coverage of the existing 30 realm enhancement curve, +1
+    # and +25 protected. This is not an earned high-realm runtime result.
+    var late_quotes: Dictionary = {}
+    for rank in range(1,31):
+        var template := "design.gear.r%02d.weapon"%rank
+        for current in [0,24]:
+            var plan := R24EarnedGear.enhancement_quote(template,1,int(current),1,int(current)==24,-1,true)
+            if not bool(plan.get("ok",false)):
+                _fail("merchant_enhancement_quote",{"realm":rank,"current":current,"plan":plan})
+                return false
+            var fee := int(plan["fee_lt"])
+            var wage := int(plan["wage_cents"][0])
+            var material_charge := economy.merchant_enhancement_price(template,plan["bom"],0,0,state)
+            var price := economy.merchant_enhancement_price(template,plan["bom"],fee,wage,state)
+            var reference_price := economy.merchant_enhancement_price(template,plan["bom"],fee,wage)
+            if material_charge <= 0 or price != material_charge+fee+ceili(float(wage)/100.0):
+                _fail("merchant_enhancement_service_markup",{"realm":rank,"current":current,"price":price})
+                return false
+            if rank < 25 and price != reference_price:
+                _fail("merchant_enhancement_early_realm_price_changed",{"realm":rank,"price":price,"reference":reference_price})
+                return false
+            if rank >= 25:
+                if price <= 0 or price >= reference_price:
+                    _fail("merchant_late_enhancement_sale_basis",{"realm":rank,"current":current,"price":price,"reference":reference_price})
+                    return false
+                late_quotes["%d:+%d"%[rank,int(current)+1]] = {"price_lt":price,"reference_price_lt":reference_price,"minimum_auto_wallet_lt":price*4,"probability":plan["probability"],"materials_charge_lt":material_charge,"fee_lt":fee,"wage_lt":ceili(float(wage)/100.0)}
+    print("R25_LATE_GAME_COST_QUOTES_ONLY "+JSON.stringify(late_quotes))
+    # These are sale-equivalent costs, not actual loot rates or granted items.
+    var income_basis: Dictionary = {}
+    for rank in range(25,31):
+        var essence_id := StringName("tmb.monster.material.r%02d.essence"%rank)
+        var unit := economy.market_sell_price(essence_id,state)
+        var net := unit-int(unit*clampi(int(state.sect.economy_a_policy.get("labor_tax_pct",30)),0,100)/100)
+        var cost := int(late_quotes["%d:+25"%rank]["price_lt"])
+        income_basis[str(rank)] = {"ordinary_essence_sale_lt":unit,"personal_net_lt":net,"equivalent_essence_for_one_protected_attempt":ceili(float(cost)/net) if net > 0 else -1,"raw_than_mach_tinh_sale_lt":economy.market_sell_price(&"than_mach_tinh",state)}
+    print("R25_LATE_GAME_INCOME_QUOTE_ONLY "+JSON.stringify(income_basis))
+    return true

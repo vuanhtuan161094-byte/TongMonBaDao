@@ -440,6 +440,45 @@ func _resume_existing() -> bool:
 # Exercise the already-authorized paid workshop lifecycle on the same
 # earned journey. No fixture resources, research, worker, XP or instant job.
 # Use an actual free recruit only when the existing residence has capacity.
+func _try_earned_dispatch() -> void:
+    var economy := EconomySystem.new()
+    if not economy.live_business_enabled(state) or not economy.r7_active_dispatch(state).is_empty():
+        return
+    var snapshot := _snapshot()
+    if int(snapshot.get("labor_jobs_by_profession",{}).get("logistics",0)) > 0:
+        return
+    var workforce := WorkforceSystem.new()
+    var organization := OrganizationSystem.new()
+    var warehouse := WarehouseSystem.new()
+    for member in state.disciples.values():
+        var hauler: DiscipleState = member
+        if organization.combat_role_for_disciple(state,hauler.id) != OrganizationSystem.ROLE_LOGISTICS or hauler.id == selected:
+            continue
+        if hauler.work_preferences.has("logistics") and int(hauler.work_preferences["logistics"]) <= 0:
+            continue
+        if R24EarnedGear._available(state,hauler) and workforce.command_kind(hauler) == &"":
+            # A dedicated existing hauler is not an additional forge slot.
+            # Release only its idle forge assignment via the player API.
+            if hauler.work_group_id == &"forge_hall":
+                workforce.assign_group(state,hauler.id,&"")
+            if not hauler.work_preferences.has("logistics"):
+                workforce.set_work_preference(state,hauler.id,WorkforceSystem.PROF_LOGISTICS,4)
+            for resource in [&"thanh_thiet",&"linh_moc"]:
+                var surplus := maxi(0,warehouse.available_quantity(state,resource)-40)
+                if surplus <= 0:
+                    continue
+                var quote := economy.sell_quote_v1(state,resource,1)
+                if not bool(quote.get("ok",false)):
+                    continue
+                var quantity := mini(surplus,int(quote.get("max_quantity",0)))
+                if quantity <= 0:
+                    continue
+                var order := economy.start_funded_dispatch(state,hauler.id,resource,quantity,"qa-earned-dispatch:%d"%state.tick)
+                print("R24_EARNED_LOGISTICS_ORDER "+JSON.stringify({"tick":state.tick,"worker":str(hauler.id),"reply":order}))
+                if bool(order.get("ok",false)):
+                    return
+        print("R24_EARNED_LOGISTICS_BLOCK "+JSON.stringify({"tick":state.tick,"worker":str(hauler.id),"action":str(hauler.current_action),"active_job":str(hauler.active_job_id)}))
+
 func _try_earned_workshop() -> void:
     if not R24EarnedGear.enabled(state):
         return
@@ -490,6 +529,9 @@ func _try_earned_workshop() -> void:
         print("R24_EARNED_WORKSHOP_BUILD "+JSON.stringify(built))
         return
     if site.status != BuildingSystem.STATUS_ACTIVE or not workforce.assign_worksite(state,worker_id,site.id):
+        return
+    if not buildings.active_worker_ids(state,site).has(worker_id):
+        print("R24_EARNED_WORKSHOP_BLOCK "+JSON.stringify({"tick":state.tick,"reason":"forge_slot_occupied","worker":str(worker_id),"active_workers":buildings.active_worker_ids(state,site)}))
         return
     var worker: DiscipleState = state.disciples[worker_id]
     var data := site.production_state
@@ -663,6 +705,7 @@ func _run() -> void:
     var budget := RESUME_WALL_BUDGET_MS if resumed else WALL_BUDGET_MS
     while simulated < MAX_SIM_MINUTES and Time.get_ticks_msec()-wall_start < budget:
         _try_capital_recovery()
+        _try_earned_dispatch()
         _try_earned_workshop()
         var minutes := mini(CHUNK_MINUTES,MAX_SIM_MINUTES-simulated)
         sim_wall += minutes * 60
