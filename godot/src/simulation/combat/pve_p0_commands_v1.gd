@@ -8,6 +8,10 @@ extends RefCounted
 # threaded platforms, or the synchronous runtime save on the single-thread Web export.
 
 const ROLES := ["frontline","ranged","mage","healer"]
+const AUTO_HUNT_PREFIX := "pve:auto_hunter:"
+# Use the existing natural opening probe envelope, not a new combat clock.
+const AUTO_HUNT_TRIP_SECONDS := 120.0
+const AUTO_HUNT_RECOVERED_HP := 0.72
 
 static func build_members(state: SimulationState, selected_ids: Array,
         roles: Dictionary = {}, voluntary_parties: Dictionary = {}) -> Dictionary:
@@ -306,3 +310,184 @@ static func return_one(owner: SimulationRuntimeOwnerV2,
     return {"ok":true,"returned":disciple_id,"injured":downed,
         "hp":returned_hp,"remaining_alive":int(withdrew["remaining_alive"]),
         "save_required":true}
+
+
+# Existing explicit hunter role + funded Production is the opt-in. No worker
+# is reassigned, no combat frame advanced here, and manual/Boss runs are never
+# adopted. The encounter ID is durable across the existing Save schema.
+static func is_autonomous_encounter(encounter: String) -> bool:
+    return encounter.begins_with(AUTO_HUNT_PREFIX)
+
+static func _autonomous_intent(state: SimulationState, member: DiscipleState) -> bool:
+    return state != null and member != null and state.p1_organization_enabled \
+        and OrganizationSystem.new().combat_role_for_disciple(state,member.id) == OrganizationSystem.ROLE_HUNTER \
+        and state.sect.work_policy == WorkforceSystem.POLICY_PRODUCTION \
+        and EconomySystem.new().live_business_enabled(state) \
+        and member.direct_command.is_empty() \
+        and DiscipleTrainingPolicyV2.current_policy(member) == DiscipleTrainingPolicyV2.POLICY_BALANCED
+
+static func _autonomous_idle(state: SimulationState, member: DiscipleState) -> bool:
+    return _autonomous_intent(state,member) and member.max_hp > 0.0 \
+        and member.hp / member.max_hp >= AUTO_HUNT_RECOVERED_HP \
+        and member.stamina > 22.0
+
+static func review_autonomous(owner: SimulationRuntimeOwnerV2, allow_launch: bool = true) -> Dictionary:
+    if owner == null or owner.state == null or owner.durable_path.is_empty() \
+            or owner.runtime_write_blocked or owner.b3_write_blocked:
+        return {"ok":true,"action":"save_barrier_wait"}
+    var state := owner.state
+    if not state.sect.b3_hunt.is_empty():
+        return {"ok":true,"action":"manual_world"}
+    if not state.sect.v2_pve_active_runs.is_empty():
+        if state.sect.v2_pve_active_runs.size() != 1:
+            return {"ok":true,"action":"other_active_runs"}
+        var encounter := str(state.sect.v2_pve_active_runs.keys()[0])
+        if not is_autonomous_encounter(encounter):
+            return {"ok":true,"action":"manual_encounter"}
+        return _review_autonomous_active(owner,encounter)
+    if not allow_launch or not state.p1_organization_enabled \
+            or state.sect.work_policy != WorkforceSystem.POLICY_PRODUCTION \
+            or not EconomySystem.new().live_business_enabled(state):
+        return {"ok":true,"action":"not_launching"}
+
+    var ids: Array = state.disciples.keys()
+    ids.sort()
+    # A returned hunter must get an actual sect tick for the existing recovery,
+    # trade and reinvestment consumers. Never relaunch repeatedly in one tick.
+    var last_return: Dictionary = {}
+    for raw_id in state.sect.v2_pve_settlement_receipts:
+        if not is_autonomous_encounter(str(raw_id)):
+            continue
+        var receipt: Dictionary = state.sect.v2_pve_settlement_receipts[raw_id]
+        for member_id in receipt.get("members",{}):
+            last_return[str(member_id)] = maxi(int(last_return.get(str(member_id),-2)),
+                int(receipt.get("settled_tick",-2)))
+    for raw_id in ids:
+        var member: DiscipleState = state.disciples[raw_id]
+        var id := str(member.id)
+        if not _autonomous_idle(state,member) or state.tick <= int(last_return.get(id,-2))+1:
+            continue
+        var formed := build_members(state,[id])
+        if not bool(formed.get("ok",false)):
+            continue
+        var encounter := "%s%d:%d:%s" % [AUTO_HUNT_PREFIX,state.seed,state.tick,id]
+        if state.sect.v2_pve_settlement_receipts.has(encounter) or state.sect.v2_pve_reward_claims.has(encounter):
+            continue
+        var seed := state.seed ^ state.tick ^ int(hash(encounter))
+        var record: Dictionary = formed["members"][0]
+        var realm := clampi(maxi(int(record["realm"]),int(record["body_realm"])),1,30)
+        if realm == 1:
+            # The same pinned Source A navigation used by the real P0 entry.
+            var navigation := SectIsometricWorldV1.pve_navigation_grid()
+            var topology := PveOpenWorldTopologyV1.build(navigation,
+                Vector2(SectIsometricWorldV1.PVE_SPAWN_CELL)+Vector2(0.5,0.5))
+            if not bool(topology.get("ok",false)):
+                return {"ok":false,"reason":"autonomous_real_source_a_unavailable","detail":topology}
+            var launched := deploy(owner,encounter,seed,[id],topology)
+            if not bool(launched.get("ok",false)):
+                return launched
+            return {"ok":true,"changed":true,"action":"launched","encounter_id":encounter,
+                "hunter":id,"region":PveMultiCampPopulationV1.ZONE}
+        # R24 finite regions use exactly the existing instance, selected
+        # difficulty, loadout and claim owner. Preflight the identical spawn
+        # seed; decline any leader/Elite/Boss, without rerolling or modifying
+        # the authored Boss path. A later real tick may offer another trip.
+        var region := "hunt_r%02d" % realm
+        var level := HuntingMapV2.selected_level(state,region)
+        if not HuntingMapV2.valid_choice(region,level):
+            continue
+        var leader_allowed := R24EarnedGear.enabled(state) and HuntingMapV2.local_leader_available(state,region)
+        var preview := HuntingMapV2.spawn(region,level,encounter,seed,leader_allowed)
+        if not bool(preview.get("ok",false)):
+            return preview
+        if bool(preview.get("has_boss",false)) or int(preview.get("elite_count",0)) > 0:
+            continue
+        var choice := HuntingMapV2.choose_level(state,region,level)
+        if not bool(choice.get("ok",false)):
+            continue
+        var session := HuntingPveRunV2.new()
+        var started := session.begin(state,region,encounter,seed,formed["members"],"",
+            V63FeatureGates.persisted_preview_overrides(state))
+        if not bool(started.get("ok",false)):
+            return started
+        var saved := HuntingPveRunV2.commit_owner(owner)
+        if not bool(saved.get("ok",false)):
+            return saved
+        return {"ok":true,"changed":true,"action":"launched","encounter_id":encounter,
+            "hunter":id,"region":region}
+    return {"ok":true,"action":"no_eligible_hunter"}
+
+static func _review_autonomous_active(owner: SimulationRuntimeOwnerV2, encounter: String) -> Dictionary:
+    var state := owner.state
+    var envelope: Dictionary = state.sect.v2_pve_active_runs[encounter]
+    if not str(envelope.get("v63_boss_id","")).is_empty() \
+            or not str(envelope.get("r24_local_leader_id","")).is_empty():
+        return {"ok":true,"action":"excluded_boss"}
+    var multicamp := str(envelope.get("mode","encounter")) == "multicamp"
+    var session: HuntingPveRunV2
+    if multicamp:
+        var current := _active(owner)
+        if not bool(current.get("ok",false)):
+            return current
+        session = current["session"]
+    else:
+        # The canonical clock advances finite encounters. Only inspect their
+        # snapshot after a terminal receipt; never advance a settled battle.
+        if not state.sect.v2_pve_settlement_receipts.has(encounter):
+            return {"ok":true,"action":"fighting"}
+        var restored := HuntingPveRunV2.resume_active(state,encounter,
+            V63FeatureGates.persisted_preview_overrides(state))
+        if not bool(restored.get("ok",false)):
+            return restored
+        session = restored["session"]
+    var members: Array[String] = []
+    for raw_id in session.battle.actors:
+        if str(session.battle.actors[raw_id].get("side","")) == "disciple":
+            members.append(str(raw_id))
+    # A manual join, a removed original hunter or a manual hold means this
+    # controller must not return the player's party on its own.
+    if members.size() != 1 or not encounter.ends_with(":"+members[0]):
+        return {"ok":true,"action":"manual_or_mixed_roster"}
+    var member: DiscipleState = state.disciples.get(StringName(members[0]),null)
+    if member == null:
+        return {"ok":false,"reason":"autonomous_hunter_missing"}
+    if not multicamp:
+        if not HuntingMapV2.R24_REGIONS.has(session.region_id) \
+                or bool(session.spawn_data.get("has_boss",false)) \
+                or int(session.spawn_data.get("elite_count",0)) > 0 \
+                or session.battle.active or session.battle.outcome != "win":
+            return {"ok":true,"action":"excluded_or_nonwinning_terminal"}
+        var claimed := session.claim()
+        if not bool(claimed.get("ok",false)):
+            return claimed
+        var durable := HuntingPveRunV2.commit_owner(owner)
+        if not bool(durable.get("ok",false)):
+            return durable
+        return {"ok":true,"changed":true,"action":"claimed","encounter_id":encounter,
+            "items":claimed.get("items",{}),"hunter":members[0]}
+    if not session.battle.active:
+        return {"ok":true,"action":"terminal_pending"}
+    var actor: Dictionary = session.battle.actors[members[0]]
+    if str(actor.get("hunt_policy","auto")) != "auto":
+        return {"ok":true,"action":"manual_hunt_policy"}
+    var health := float(actor.get("hp",0.0))/maxf(1.0,float(actor.get("max_hp",1.0)))
+    if _autonomous_intent(state,member) and health > member.retreat_hp_ratio() \
+            and session.battle.now < AUTO_HUNT_TRIP_SECONDS:
+        return {"ok":true,"action":"fighting"}
+    if not session.battle.pending_kill_events().is_empty():
+        return {"ok":true,"action":"pending_authoritative_kill"}
+    # Whole solo expedition retreat retains its terminal roster. P0 per-kill
+    # receipts have already settled through the canonical HP0 journal; this
+    # return must never claim a second region reward. Carry the same partial
+    # minute as the existing runtime clock does for natural terminal events.
+    var phase := session.minute_phase
+    var retreated := session.retreat_multicamp()
+    if not bool(retreated.get("ok",false)):
+        return retreated
+    state.runtime_unconsumed_wall_seconds += phase
+    session.minute_phase = 0.0
+    var durable := HuntingPveRunV2.commit_owner(owner)
+    if not bool(durable.get("ok",false)):
+        return durable
+    return {"ok":true,"changed":true,"action":"returned","encounter_id":encounter,
+        "hunter":members[0],"kills":int(retreated.get("kills",0))}

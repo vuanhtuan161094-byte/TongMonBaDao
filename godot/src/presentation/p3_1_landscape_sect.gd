@@ -581,7 +581,21 @@ func _advance_simulation() -> void:
             performance_last_runtime_save_wait_usec = Time.get_ticks_usec()-save_wait_started_usec
         if not bool(save_result.get("ok",false)):
             push_error("P3 live runtime PvE checkpoint failed: %s" % str(save_result.get("error", "unknown")))
-    if int(result.get("steps_run", 0)) > 0:
+    # The live P3.2-derived Web scene is the orchestration boundary. Do
+    # not launch behind a player's picker or override an open manual hunt.
+    # This review issues commands only; the existing runtime remains the
+    # sole clock and SaveService remains the sole durable writer.
+    var autonomous_changed := false
+    if state != null and has_method("_pve_hunt_overlay_is_open") \
+            and not bool(call("_pve_hunt_overlay_is_open")):
+        var picker := get("pve_party_picker_shade") as CanvasItem
+        if picker == null or not picker.visible:
+            var review := PveP0CommandsV1.review_autonomous(runtime_session.owner,
+                int(result.get("steps_run",0)) > 0)
+            autonomous_changed = bool(review.get("changed",false))
+            if not bool(review.get("ok",false)):
+                push_error("Autonomous hunt command failed: %s" % str(review.get("reason","unknown")))
+    if int(result.get("steps_run", 0)) > 0 or autonomous_changed:
         var refresh_started_usec := Time.get_ticks_usec() if profile else 0
         _refresh_all()
         if profile:

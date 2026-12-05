@@ -101,6 +101,16 @@ func _snapshot() -> Dictionary:
             var prof := str(receipt.get("labor_contract",{}).get("profession",""))
             labor_jobs_by_profession[prof] = int(labor_jobs_by_profession.get(prof,0))+1
             labor_gross_by_profession[prof] = int(labor_gross_by_profession.get(prof,0))+int(receipt["labor_gross"])
+    var auto_settlements := 0
+    var auto_kills := 0
+    var auto_region_claims := 0
+    for raw_id in state.sect.v2_pve_settlement_receipts:
+        if PveP0CommandsV1.is_autonomous_encounter(str(raw_id)):
+            var receipt: Dictionary = state.sect.v2_pve_settlement_receipts[raw_id]
+            auto_settlements += 1
+            auto_kills += int(receipt.get("kills",0))
+            if bool(receipt.get("reward_claimed",false)):
+                auto_region_claims += 1
     var assigned: Dictionary = {}
     var roster_details: Dictionary = {}
     for value in state.disciples.values():
@@ -141,6 +151,8 @@ func _snapshot() -> Dictionary:
         "legacy_tuvi_pills":warehouse.quantity(state,SX01PillPolicy.TQD),
         "daily_tuvi_pills_used":int(state.sect.sx01_pill_policy.get("auto_tu_khi_used",{}).get(str(selected),0)),
         "pve_receipts":state.sect.v2_pve_reward_claims.size(),
+        "pve_auto_settlements":auto_settlements,"pve_auto_kills":auto_kills,
+        "pve_auto_region_claims":auto_region_claims,
         "production_batches":batches,
         "roster":state.disciples.size(),
         "gate_attempts":gate_attempt,
@@ -360,6 +372,83 @@ func _autonomous_hunt(hunter_id: StringName, start_wall: int) -> Dictionary:
         "save_ok":bool(saved.get("ok",false)),
         "no_damage_injection":true
     }
+
+
+# A QA player may explicitly assign a real idle member with no worksite.
+# Runtime never changes a role. Protect the original cultivation actor,
+# occupied producers, existing role holders and all canonical reservations.
+func _try_earned_hunter_intent() -> void:
+    var organization := OrganizationSystem.new()
+    for raw_id in state.disciples:
+        if organization.combat_role_for_disciple(state,StringName(raw_id)) == OrganizationSystem.ROLE_HUNTER:
+            return
+    var ids: Array = state.disciples.keys()
+    ids.sort()
+    for raw_id in ids:
+        var worker: DiscipleState = state.disciples[raw_id]
+        if worker.id == selected or worker.worksite_building_id != &"" \
+                or organization.combat_role_for_disciple(state,worker.id) != &"" \
+                or not worker.direct_command.is_empty() \
+                or DiscipleTrainingPolicyV2.current_policy(worker) != DiscipleTrainingPolicyV2.POLICY_BALANCED:
+            continue
+        var formed := PveP0CommandsV1.build_members(state,[str(worker.id)])
+        if not bool(formed.get("ok",false)):
+            continue
+        if organization.assign_combat_role(state,worker.id,OrganizationSystem.ROLE_HUNTER):
+            print("R24_EARNED_HUNTER_INTENT "+JSON.stringify({"hunter":str(worker.id),
+                "tick":state.tick,"player_role_command":true,"worksite_preserved":true}))
+            return
+    print("R24_EARNED_HUNTER_BLOCK "+JSON.stringify({"tick":state.tick,"reason":"no_unoccupied_real_hunter"}))
+
+# One actual trip per continuation, using the same command consumer as Web.
+# Poll only real elapsed seconds and drain only existing wall debt; no direct
+# damage, scripted reward, extra simulation clock, or manual claim shortcut.
+func _earned_autonomous_cycle(start_wall: int) -> Dictionary:
+    var launched := PveP0CommandsV1.review_autonomous(runtime.owner,true)
+    if not bool(launched.get("ok",false)):
+        return {"ok":false,"detail":launched,"end_wall":start_wall}
+    var encounter := str(launched.get("encounter_id",""))
+    if str(launched.get("action","")) != "launched":
+        return {"ok":true,"action":launched.get("action","blocked"),"end_wall":start_wall}
+    var wall := start_wall
+    var frames := 0
+    var ticks := 0
+    for index in range(600):
+        if not state.sect.v2_pve_active_runs.has(encounter):
+            break
+        if state.runtime_unconsumed_wall_seconds < MapBattleV2.STEP_SECONDS:
+            wall += HUNT_FRAME_SECONDS
+        var progressed := runtime.poll(wall,1)
+        if not bool(progressed.get("ok",false)):
+            return {"ok":false,"reason":"auto_clock_failed","detail":progressed,"end_wall":wall}
+        frames += int(progressed.get("frames_run",0))
+        ticks += int(progressed.get("steps_run",0))
+        var reviewed := PveP0CommandsV1.review_autonomous(runtime.owner,false)
+        if not bool(reviewed.get("ok",false)):
+            return {"ok":false,"reason":"auto_review_failed","detail":reviewed,"end_wall":wall}
+    if state.sect.v2_pve_active_runs.has(encounter):
+        return {"ok":false,"reason":"auto_cycle_not_closed","encounter_id":encounter,"end_wall":wall}
+    var receipt: Dictionary = state.sect.v2_pve_settlement_receipts.get(encounter,{})
+    if receipt.is_empty():
+        return {"ok":false,"reason":"auto_terminal_receipt_missing","encounter_id":encounter,"end_wall":wall}
+    if str(receipt.get("outcome","")) == "win" and HuntingMapV2.R24_REGIONS.has(str(launched.get("region",""))) \
+            and not bool(receipt.get("reward_claimed",false)):
+        return {"ok":false,"reason":"auto_region_win_unclaimed","end_wall":wall}
+    var before_replay := _snapshot()
+    var replay := PveP0CommandsV1.review_autonomous(runtime.owner,false)
+    if not bool(replay.get("ok",false)) or _snapshot() != before_replay:
+        return {"ok":false,"reason":"auto_terminal_replay_changed_state","end_wall":wall}
+    # A lawful terminal event may return a partial minute to the same shared
+    # remainder. Drain only already accrued time before the cold-reload gate.
+    var drained := runtime.poll(wall)
+    if not bool(drained.get("ok",false)):
+        return {"ok":false,"reason":"auto_remaining_clock_failed","detail":drained,"end_wall":wall}
+    ticks += int(drained.get("steps_run",0))
+    return {"ok":true,"action":"terminal","encounter_id":encounter,
+        "hunter":launched.get("hunter",""),"region":launched.get("region",""),
+        "outcome":receipt.get("outcome",""),"kills":int(receipt.get("kills",0)),
+        "reward_claimed":bool(receipt.get("reward_claimed",false)),
+        "frames":frames,"ticks":ticks,"end_wall":wall,"no_damage_injection":true}
 
 # Restore the unmodified durable game at its own authoritative wall time.
 # The sidecar is QA-only: never loaded as game state or used to grant anything.
@@ -790,6 +879,7 @@ func _run() -> void:
     var simulated := 0
     var status := "TIMEBOX_NO_UNEARNED_REALM"
     var last_cold_tick := 0
+    var autonomous_reviewed := false
     var budget := RESUME_WALL_BUDGET_MS if resumed else WALL_BUDGET_MS
     while simulated < MAX_SIM_MINUTES and Time.get_ticks_msec()-wall_start < budget:
         _try_capital_recovery()
@@ -809,6 +899,17 @@ func _run() -> void:
             print("R24_EARNED_CLOCK_BLOCK "+JSON.stringify(advanced))
             break
         simulated += minutes
+        if resumed and not autonomous_reviewed:
+            autonomous_reviewed = true
+            _try_earned_hunter_intent()
+            var cycle := _earned_autonomous_cycle(sim_wall)
+            print("R24_EARNED_AUTONOMOUS_CYCLE "+JSON.stringify(cycle))
+            if not bool(cycle.get("ok",false)):
+                _abort("earned_autonomous_cycle_failed",cycle)
+                return
+            sim_wall = int(cycle.get("end_wall",sim_wall))
+            simulated += int(cycle.get("ticks",0))
+            hunt_evidence = cycle
 
         var p: Dictionary = state.disciples[selected].v2_realm_progress["cultivation"]
         for target in [11,21,30]:
