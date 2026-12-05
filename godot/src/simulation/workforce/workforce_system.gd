@@ -611,6 +611,7 @@ func auto_fill_production_worksite(state: SimulationState) -> Dictionary:
     var pill_stock := SX01PillPolicy.stock_plan(state,medicine_hall) if medicine_hall != null and SX01PillPolicy.active(state) else {}
     var pill_deficit := int(pill_stock.get("deficit_tqd",0))+int(pill_stock.get("deficit_hxd",0))
     var workshop_inputs: Dictionary = R24EarnedGear.priority_talisman_supply_plan(state).get("inputs",{})
+    var workshop_missing := building_system.workshop_source_shortfalls(state,workshop_inputs)
     for type in [BuildingSystem.TYPE_LINH_FOREST,BuildingSystem.TYPE_SPIRIT_FIELD,BuildingSystem.TYPE_ALCHEMY_HALL,BuildingSystem.TYPE_MINE,BuildingSystem.TYPE_R24_FORGE]:
         var site := building_system.primary_building(state,type)
         if site == null or site.status != BuildingSystem.STATUS_ACTIVE or site.worker_group_id == &"" or not state.sect.work_groups.has(str(site.worker_group_id)):
@@ -641,7 +642,16 @@ func auto_fill_production_worksite(state: SimulationState) -> Dictionary:
                 continue
         if need <= 0:
             continue
-        sites.append({"site":site,"profession":profession,"need":need if occupied == 0 else int(need/4),"empty":occupied == 0})
+        var source_id := ""
+        if type == BuildingSystem.TYPE_LINH_FOREST:
+            source_id = str(building_system.forest_selected_material(site))
+        elif type == BuildingSystem.TYPE_MINE:
+            source_id = str(building_system.mine_selected_ore(site))
+        var workshop_critical := not source_id.is_empty() and int(workshop_missing.get(source_id,0)) > 0
+        # A vacant slot producing the actual missing BOM is useful even
+        # when another worker already occupies this same site.
+        var priority := need if occupied == 0 or workshop_critical else int(need/4)
+        sites.append({"site":site,"profession":profession,"need":priority,"empty":occupied == 0,"workshop_critical":workshop_critical})
     sites.sort_custom(func(a,b): return str(a["site"].id) < str(b["site"].id) if int(a["need"]) == int(b["need"]) else int(a["need"]) > int(b["need"]))
     var ids: Array = state.disciples.keys()
     ids.sort()
@@ -683,10 +693,30 @@ func auto_fill_production_worksite(state: SimulationState) -> Dictionary:
                 continue
             var transferred := false
             if donor != null and building_system.active_worker_ids(state,donor).has(worker.id):
-                var critical := bool(entry["empty"]) and pill_deficit > 0 and profession in [PROF_HERBALISM,PROF_ALCHEMY]
-                var surplus := (donor.building_type == BuildingSystem.TYPE_MINE and warehouse.quantity(state,&"thanh_thiet") >= 40) or (donor.building_type == BuildingSystem.TYPE_LINH_FOREST and warehouse.quantity(state,&"linh_moc") >= 40)
-                if not critical or not surplus or not worker.work_preferences.is_empty() or worker.worksite_building_id != &"" or building_system.active_worker_ids(state,donor).size() < 2:
+                var medicine_critical := bool(entry["empty"]) and pill_deficit > 0 and profession in [PROF_HERBALISM,PROF_ALCHEMY]
+                var workshop_critical := bool(entry.get("workshop_critical",false))
+                var donor_resource := ""
+                if donor.building_type == BuildingSystem.TYPE_MINE:
+                    donor_resource = str(building_system.mine_selected_ore(donor))
+                elif donor.building_type == BuildingSystem.TYPE_LINH_FOREST:
+                    donor_resource = str(building_system.forest_selected_material(donor))
+                var surplus := not donor_resource.is_empty() and warehouse.available_quantity(state,StringName(donor_resource)) >= maxi(40,int(workshop_inputs.get(donor_resource,0)))
+                if not (medicine_critical or workshop_critical) or not surplus or not worker.work_preferences.is_empty() or worker.worksite_building_id != &"" or building_system.active_worker_ids(state,donor).size() < 2:
                     continue
+                if workshop_critical:
+                    # Retain a genuinely productive, healthy balanced donor;
+                    # a nominal slot occupied by a cultivator is not supply.
+                    var remaining_worker := false
+                    var donor_profession := StringName(building_system.definition_for(donor).get("profession_id",""))
+                    for other_id in building_system.active_worker_ids(state,donor):
+                        if other_id == worker.id:
+                            continue
+                        var other: DiscipleState = state.disciples.get(other_id)
+                        if other != null and pve_priority_ready(other) and DiscipleTrainingPolicyV2.current_policy(other) == DiscipleTrainingPolicyV2.POLICY_BALANCED and effective_priority(state,other,donor_profession) > 0 and other.direct_command.is_empty() and economy.live_labor_enabled(state,other):
+                            remaining_worker = true
+                            break
+                    if not remaining_worker:
+                        continue
                 transferred = true
             var score := profession_level_for_state(state,worker,profession)*3 + int(worker.work_preferences.get(str(profession),1))*100
             if transferred:

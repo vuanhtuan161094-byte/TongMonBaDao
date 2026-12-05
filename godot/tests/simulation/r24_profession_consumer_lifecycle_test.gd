@@ -332,8 +332,26 @@ func _paid_material_contribution() -> bool:
     print("R24 PAID MATERIAL CONTRIBUTION PASS: ELIGIBLE DELIVERY, REJECTION, NONELIGIBLE, NPC EXPORT, LEGACY REPLAY, COLD REPLAY")
     return true
 
+func _workshop_source_planner() -> bool:
+    # Pure decision checks using the canonical five-level source slot rule.
+    if not _check(BuildingSystem.workshop_capacity_target(1,2,1,5,true,true) == 1,"use existing vacant source slot before upgrade"): return false
+    if not _check(BuildingSystem.workshop_capacity_target(1,2,2,5,false,true) == 1,"no speculative source upgrade without opted-in worker"): return false
+    if not _check(BuildingSystem.workshop_capacity_target(1,2,2,5,true,false) == 1,"no capacity investment for depleted finite source"): return false
+    if not _check(BuildingSystem.workshop_capacity_target(1,2,2,5,true,true) == 5 and BuildingSystem.workshop_capacity_target(5,3,3,5,true,true) == 10,"capacity target follows authored slot interval"): return false
+    var fixture := _fixture()
+    if not _check(not fixture.is_empty(),"workshop source fixture"): return false
+    var state: SimulationState = fixture["state"]
+    var buildings := BuildingSystem.new()
+    var warehouse := WarehouseSystem.new()
+    var wood := warehouse.available_quantity(state,&"linh_moc")
+    var missing := buildings.workshop_source_shortfalls(state,{"linh_moc":wood+4,"thanh_thiet":0})
+    var plan := buildings.workshop_source_plan(state,{"linh_moc":wood+4,"thanh_thiet":0})
+    if not _check(missing == {"linh_moc":4} and plan.get("missing",{}) == missing and warehouse.available_quantity(state,&"linh_moc") == wood,"actual shortage planner is read-only"): return false
+    var higher := BuildingSystem.reinvest_source_levels({"forest_r02_wood":1,"huyen_thiet":1})
+    return _check(int(higher.get("linh_forest",0)) == 10 and int(higher.get("mine",0)) == 10,"existing authored material gates")
+
 func _run() -> void:
-    if not _trip_cost_allocation() or not _trip_interruption_accounting() or not _talisman_mentor() or not _artifact_stock() or not _forge_stock_identity() or not _paid_material_contribution():
+    if not _workshop_source_planner() or not _trip_cost_allocation() or not _trip_interruption_accounting() or not _talisman_mentor() or not _artifact_stock() or not _forge_stock_identity() or not _paid_material_contribution():
         quit(1)
         return
     print("R24 PROFESSION CONSUMER LIFECYCLE PASS: TALISMAN MENTOR, PAID OUTPUT, ARTIFACT STOCK, FORGE DEMAND, SAVE/REPLAY")

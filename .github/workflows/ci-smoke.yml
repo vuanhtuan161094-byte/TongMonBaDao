@@ -209,10 +209,10 @@ jobs:
           INPUT_ARTIFACT: ${{ inputs.earned_resume_artifact }}
         run: |
           set -euo pipefail
-          run_id="${INPUT_RUN:-47544380339}"
+          run_id="${INPUT_RUN:-47546062767}"
           artifact="${INPUT_ARTIFACT:-}"
           if [[ "$GITHUB_EVENT_NAME" == push ]]; then
-            artifact="earned-late-game-one-save-c32cf22b36a4707136ce77471de64fa2276e07d7-47544380339-1"
+            artifact="earned-late-game-one-save-12ab5eaf6f6f959fcc11c076096c4338435d6948-47546062767-1"
           fi
           [[ "$run_id" =~ ^[0-9]+$ ]]
           [[ "$artifact" =~ ^earned-late-game-one-save-[0-9a-f]{40}(-[0-9]+-[0-9]+)?$ ]]
@@ -298,6 +298,10 @@ jobs:
           if [[ "$run_id" == 47544380339 ]]; then
             [[ "$source_sha" == c32cf22b36a4707136ce77471de64fa2276e07d7 ]]
             jq -e --arg name "$artifact" '.artifacts[] | select(.name == $name) | .id == 15943476276 and .digest == "sha256:8469cbe6ef2ad54c3a27035eaa47635fccb22a7c85501d321d708d012a71a7bc"' "$RUNNER_TEMP/earned-artifacts.json" >/dev/null
+          fi
+          if [[ "$run_id" == 47546062767 ]]; then
+            [[ "$source_sha" == 12ab5eaf6f6f959fcc11c076096c4338435d6948 ]]
+            jq -e --arg name "$artifact" '.artifacts[] | select(.name == $name) | .id == 15943504653 and .digest == "sha256:ffd4f7f851cc833b0518e5b6792e9127be6f6b72cb9602a0f479e64e6f018c34"' "$RUNNER_TEMP/earned-artifacts.json" >/dev/null
           fi
           printf 'run_id=%s\nartifact=%s\n' "$run_id" "$artifact" >> "$GITHUB_OUTPUT"
       - name: Download exact earned-only Save

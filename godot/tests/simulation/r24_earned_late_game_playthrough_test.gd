@@ -254,6 +254,7 @@ func _snapshot() -> Dictionary:
         "transmission":state.sect.v63_learning_opt_in,"equipment_policy":str(state.sect.equipment_policy),
         "forge_level":forge.level if forge != null else 0,
         "workshop_next_demand":R24EarnedGear.priority_talisman_supply_plan(state),
+        "workshop_source_plan":BuildingSystem.new().workshop_source_plan(state,R24EarnedGear.priority_talisman_supply_plan(state).get("inputs",{})),
         "paid_product_counts":paid_product_counts,"paid_product_amounts":paid_product_amounts,"pve_trip_evidence":trip_evidence,
         "paid_enhancement_orders":paid_enhancement_orders,"paid_enhancement_completed":paid_enhancement_completed,
         "paid_enhancement_completed_lt":paid_enhancement_net,

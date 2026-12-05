@@ -1317,6 +1317,62 @@ static func reinvest_source_levels(requirements: Dictionary) -> Dictionary:
             targets[str(TYPE_LINH_FOREST)] = maxi(int(targets.get(str(TYPE_LINH_FOREST),0)),level)
     return targets
 
+# Workshop demand is the existing real customer/worker/BOM plan, not a
+# new reserve or hypothetical high-realm demand. Locked stock is excluded.
+func workshop_source_shortfalls(state: SimulationState, inputs: Dictionary) -> Dictionary:
+    var missing: Dictionary = {}
+    for raw in inputs:
+        var resource := StringName(str(raw))
+        if bool(warehouse.rule(state,resource).get("locked",false)):
+            continue
+        var short := maxi(0,int(inputs[raw])-warehouse.available_quantity(state,resource))
+        if short > 0:
+            missing[str(resource)] = short
+    return missing
+
+# Levels follow the authored slot interval. Do not buy extra slots when
+# an existing one is empty, no extra worker wants this profession, or
+# the finite node cannot supply another batch. Pure planning predicate.
+static func workshop_capacity_target(level: int, slots: int, occupied: int, slot_every: int, has_spare_worker: bool, source_ready: bool) -> int:
+    if level <= 0 or slots <= 0 or occupied < slots or slot_every <= 0 or not has_spare_worker or not source_ready:
+        return level
+    return (int(level/slot_every)+1)*slot_every
+
+func workshop_source_plan(state: SimulationState, inputs: Dictionary) -> Dictionary:
+    var missing := workshop_source_shortfalls(state,inputs)
+    var targets := reinvest_source_levels(missing)
+    var evidence: Dictionary = {}
+    var economy := EconomySystem.new()
+    var workforce := WorkforceSystem.new()
+    var organization := OrganizationSystem.new()
+    for type in [TYPE_MINE,TYPE_LINH_FOREST]:
+        var site := primary_building(state,type)
+        if site == null or site.status != STATUS_ACTIVE:
+            continue
+        var resource := str(mine_selected_ore(site) if type == TYPE_MINE else forest_selected_material(site))
+        var short := int(missing.get(resource,0))
+        if short <= 0:
+            continue
+        var profession := StringName(definition_for(site).get("profession_id",""))
+        var slots := worker_slots(site)
+        var assigned := assigned_worker_ids(state,site)
+        var spare := false
+        # Explicitly opted-in, unassigned production workers are the only
+        # evidence for an extra slot. No removal from a hunter/training role.
+        if assigned.size() >= slots:
+            for value in state.disciples.values():
+                var worker: DiscipleState = value
+                if worker.work_group_id == &"" and worker.worksite_building_id == &"" and int(worker.work_preferences.get(str(profession),0)) > 0 and organization.combat_role_for_disciple(state,worker.id) == &"" and worker.direct_command.is_empty() and DiscipleTrainingPolicyV2.current_policy(worker) == DiscipleTrainingPolicyV2.POLICY_BALANCED and economy.live_labor_enabled(state,worker) and R24EarnedGear.worker_available_for_mentoring(state,worker):
+                    spare = true
+                    break
+        var node := r8_source_node_snapshot(site,resource,state.tick)
+        var source_ready := not node.is_empty() and int(node.get("stock",0)) >= int(R8_FINITE_SOURCES.get(resource,{}).get("batch",1))
+        var capacity_level := workshop_capacity_target(site.level,slots,assigned.size(),int(definition_for(site).get("worker_slot_every",0)),spare,source_ready)
+        if capacity_level > site.level:
+            targets[str(type)] = maxi(int(targets.get(str(type),0)),mini(site.max_level,capacity_level))
+        evidence[str(type)] = {"resource":resource,"shortfall":short,"site_level":site.level,"assigned":assigned.size(),"slots":slots,"source_stock":int(node.get("stock",0)),"has_opted_in_spare":spare,"target_level":maxi(site.level,int(targets.get(str(type),0)))}
+    return {"missing":missing,"targets":targets,"sources":evidence}
+
 # Only improve an existing productive site for a real unlocked realm need.
 # Use canonical upgrade quote/commit, not a new construction or budget system.
 # Hold enough materials for ongoing early-game production and preserve the
@@ -1344,6 +1400,10 @@ func auto_reinvest_production(state: SimulationState, economy: EconomySystem) ->
         for type in [TYPE_SPIRIT_FIELD,TYPE_MINE,TYPE_LINH_FOREST]:
             targets[str(type)] = mini(46,highest*2)
     var warehouse := WarehouseSystem.new()
+    var workshop_inputs: Dictionary = R24EarnedGear.priority_talisman_supply_plan(state).get("inputs",{})
+    var workshop_targets: Dictionary = workshop_source_plan(state,workshop_inputs).get("targets",{})
+    for type in workshop_targets:
+        targets[type] = maxi(int(targets.get(type,0)),int(workshop_targets[type]))
     if hall != null and deficit > 0 and bool(state.sect.sx01_pill_policy.get("auto_production",false)) and str(state.sect.sx01_pill_policy.get("recipe_mode","")) == "demand":
         var deficits: Dictionary = demand.get("realm_deficits",{})
         if deficits.is_empty():
@@ -1393,7 +1453,13 @@ func auto_reinvest_production(state: SimulationState, economy: EconomySystem) ->
         var cost: Dictionary = quote["cost"]
         if int(cost.get("spirit_stones",0)) > int(economy.r24_available_cash(state)/4):
             continue
-        if warehouse.available_quantity(state,&"thanh_thiet") < int(cost.get("thanh_thiet",0))+40 or warehouse.available_quantity(state,&"linh_moc") < int(cost.get("linh_moc",0))+40:
+        # Keep the opening 40-unit reserve and the pending workshop BOM
+        # for unrelated projects. A genuinely demanded source investment
+        # can consume its own upgrade BOM but never bypass that reserve.
+        var source_investment := site.level < int(workshop_targets.get(str(type),0))
+        var ore_floor := 40 if source_investment else maxi(40,int(workshop_inputs.get("thanh_thiet",0)))
+        var wood_floor := 40 if source_investment else maxi(40,int(workshop_inputs.get("linh_moc",0)))
+        if warehouse.available_quantity(state,&"thanh_thiet") < int(cost.get("thanh_thiet",0))+ore_floor or warehouse.available_quantity(state,&"linh_moc") < int(cost.get("linh_moc",0))+wood_floor:
             continue
         return start_upgrade(state,site.id)
     return {"ok":false,"reason":"reinvest_no_funded_demand"}
