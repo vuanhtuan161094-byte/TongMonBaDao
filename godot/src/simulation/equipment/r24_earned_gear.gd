@@ -617,6 +617,73 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
             var order := start_talisman_order(state,worker.id,kind,variant)
             if bool(order.get("ok",false)):
                 return order
+    # The prior live planner could only consume a blueprint somebody
+    # manually researched. An explicit talisman craft preference and a
+    # separate affordable customer justify the next ordinary paid investment.
+    # Never auto-research the entire catalogue or override a known route.
+    if live_demand and not customers.is_empty():
+        var variants: Array = talisman_catalogue().keys()
+        variants.sort_custom(func(a,b):
+            var ar: Dictionary = talisman_catalogue()[a]
+            var br: Dictionary = talisman_catalogue()[b]
+            return str(a) < str(b) if int(ar["realm"]) == int(br["realm"]) else int(ar["realm"]) < int(br["realm"]))
+        for worker_id in ids:
+            var worker: DiscipleState = state.disciples.get(worker_id)
+            if not worker_available_for_mentoring(state,worker) or workforce.command_kind(worker) != &"" or int(worker.work_preferences.get("talisman",0)) <= 0 or worker.work_group_id != &"forge_hall":
+                continue
+            var realm_index := int(worker.v2_realm_progress.get("cultivation",{}).get("realm",0))
+            for raw_variant in variants:
+                var variant := str(raw_variant)
+                var row: Dictionary = talisman_catalogue()[variant]
+                if not bool(row.get("enabled",false)) or int(row["realm"]) > realm_index or books.has(variant):
+                    continue
+                var covered := false
+                for known_variant in book_ids:
+                    var known: Dictionary = talisman_catalogue().get(str(known_variant),{})
+                    if str(known.get("group","")) == str(row["group"]) and int(known.get("realm",31)) <= int(row["realm"]):
+                        covered = true
+                        break
+                for job in jobs:
+                    var pending: Dictionary = talisman_catalogue().get(str(job.get("template_id","")),{})
+                    if str(pending.get("group","")) == str(row["group"]):
+                        covered = true
+                        break
+                for raw_item in items.values():
+                    var held: Dictionary = raw_item
+                    var held_row: Dictionary = talisman_catalogue().get(str(held.get("variant","")),{})
+                    if str(held.get("owner_id","")).is_empty() and talisman_occupies_slot(held) and str(held_row.get("group","")) == str(row["group"]):
+                        covered = true
+                        break
+                if covered:
+                    continue
+                var maximum_charges := int(row["charges"])
+                if str(row.get("mode","")) == "charged":
+                    maximum_charges += maxi(1,ceili(float(maximum_charges)*0.5))
+                var price := economy.merchant_special_price(row,{"charges":maximum_charges},false)
+                var demanded := false
+                for raw_customer in customers:
+                    var customer: DiscipleState = raw_customer
+                    if customer == worker or int(customer.work_preferences.get("talisman",0)) <= 0 or int(customer.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]):
+                        continue
+                    if _talisman_owner_slot(data,str(customer.id),str(row["group"]),"") >= 0 and economy.merchant_can_spend(state,customer,price,"merchant-research-demand:"+variant):
+                        demanded = true
+                        break
+                if not demanded:
+                    continue
+                if site.level < int(row["facility"]):
+                    # Same authored next level, Hall, budget, inputs and
+                    # queue as the player command. No level grant or forced
+                    # Hall upgrade. Stop once this requested recipe is open.
+                    if jobs.is_empty():
+                        var upgrade := start_upgrade(state,worker.id)
+                        if bool(upgrade.get("ok",false)):
+                            return upgrade
+                    continue
+                if not economy.r11_can_invest(state,int(row["research_fee"])) or not warehouse.can_consume_requirements(state,row["research_inputs"]):
+                    continue
+                var researched := start_talisman_order(state,worker.id,"talisman_research",variant)
+                if bool(researched.get("ok",false)):
+                    return researched
     return {"ok":false,"reason":"auto_talisman_no_eligible_demand"}
 
 static func start_talisman_order(state: SimulationState, worker_id: StringName, kind: String, variant_id: String, item_id: String = "", mentor_id: StringName = &"") -> Dictionary:

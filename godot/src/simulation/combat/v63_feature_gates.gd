@@ -29,6 +29,20 @@ static func is_enabled(flag_id: String, preview_overrides: Dictionary = {}) -> b
         return false
     return bool(preview_overrides.get(flag_id, DEFAULT_FLAGS[flag_id]))
 
+# Shared explicit player command used by the existing Transmission button
+# and the real-playthrough probe. The caller owns the durable save barrier.
+# No default, catalogue, Boss or content availability rule changes.
+static func apply_player_preview_choice(state: SimulationState, enabled: bool, include_learning: bool = false) -> bool:
+    if state == null:
+        return false
+    if include_learning and (not state.sect.v2_pve_active_runs.is_empty() or not state.sect.b3_hunt.is_empty()):
+        return false
+    state.sect.v63_archive_opt_in = enabled
+    state.sect.v63_skill_combat_opt_in = enabled
+    if include_learning:
+        state.sect.v63_learning_opt_in = enabled
+    return true
+
 # Explicit opt-in survives Save/Reload; no new gate is enabled for legacy saves.
 # A single source of truth is shared by the UI and runtime/offline scheduler.
 static func persisted_preview_overrides(state: SimulationState) -> Dictionary:

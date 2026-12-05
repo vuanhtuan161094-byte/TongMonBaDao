@@ -704,12 +704,56 @@ func _auto_paid_formation_study(state: SimulationState, overrides: Dictionary) -
                 return result
     return _failure("auto_formation_no_qualified_paid_pair")
 
+# Start the actual authored common basic skill before asking for ten
+# distinct practice receipts of that skill. No advanced skill, mastery,
+# technique, contribution or practice is granted here. Respect the player's
+# explicit branch, transmission, occupation and profession/role intent.
+func _auto_foundation_skill(state: SimulationState, overrides: Dictionary) -> Dictionary:
+    var ids: Array = state.disciples.keys()
+    ids.sort()
+    var organization := OrganizationSystem.new()
+    var workforce := WorkforceSystem.new()
+    var branches := V63HumanSkillCombatSystem.branch_definitions()
+    for id in ids:
+        var learner: DiscipleState = state.disciples[id]
+        if not R24EarnedGear.worker_available_for_mentoring(state,learner) or workforce.command_kind(learner) != &"":
+            continue
+        var school := str(branches.get(str(learner.v63_combat_branch_id),{}).get("school",""))
+        if school.is_empty():
+            continue
+        if organization.combat_role_for_disciple(state,learner.id) != OrganizationSystem.ROLE_HUNTER and (school != "formation" or not formation_auto_intent(state,learner)):
+            continue
+        var basic_id := "tmb.skill.%s.basic.human"%school
+        var definition := V63HumanSkillCombatSystem.skill_definition(basic_id)
+        if definition.is_empty() or str(definition.get("slot","")) != "basic" or not V63HumanSkillCombatSystem.is_sect_training_skill(definition):
+            continue
+        var has_basic := false
+        for equipped_id in learner.v63_equipped_skill_ids:
+            if str(V63HumanSkillCombatSystem.skill_definition(str(equipped_id)).get("slot","")) == "basic":
+                has_basic = true
+                break
+        if has_basic:
+            continue
+        if not learner.v63_learned_skill_nodes.has(basic_id):
+            var learned := V63HumanSkillCombatSystem.learn_skill(state,learner,basic_id,overrides)
+            if not bool(learned.get("ok",false)):
+                continue
+            if not learner.v63_learned_skill_nodes.has(basic_id):
+                return learned
+        var equipped := V63HumanSkillCombatSystem.equip_skill(state,learner,basic_id,overrides)
+        if bool(equipped.get("ok",false)):
+            return equipped
+    return _failure("auto_foundation_no_eligible_skill")
+
 # Existing policy authorizes only directly earned, same-family progression.
 func auto_study(state: SimulationState, overrides: Dictionary = {}) -> Dictionary:
     if not is_enabled(state,overrides) or not EconomySystem.new().r24_funded_jobs_enabled(state) or not state.sect.workforce_enabled or state.sect.equipment_policy != EquipmentSystem.POLICY_COMBAT:
         return _failure("auto_study_policy")
     var production := state.sect.work_policy == WorkforceSystem.POLICY_PRODUCTION and EconomySystem.new().live_business_enabled(state)
     if production:
+        var foundation := _auto_foundation_skill(state,overrides)
+        if bool(foundation.get("ok",false)):
+            return foundation
         var teaching := _auto_paid_formation_study(state,overrides)
         if bool(teaching.get("ok",false)):
             return teaching

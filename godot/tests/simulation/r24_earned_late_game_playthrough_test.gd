@@ -87,7 +87,40 @@ func _snapshot() -> Dictionary:
     var labor_gross_by_profession: Dictionary = {}
     var business_gross := 0
     var business_distributed := 0
+    var hunt_gross := 0
+    var hunt_tax := 0
+    var hunt_personal := 0
+    var merchant_buyback := 0
+    var merchant_export := 0
+    var merchant_export_tax := 0
+    var npc_purchases := 0
+    var invested := 0
+    var trade_by_disciple: Dictionary = {}
     for receipt in state.sect.economy_a_receipts.values():
+        if receipt is Dictionary:
+            var kind := str(receipt.get("kind",""))
+            match kind:
+                "r24_hunt_day":
+                    hunt_gross += int(receipt.get("gross",0))
+                    hunt_tax += int(receipt.get("tax",0))
+                    hunt_personal += int(receipt.get("personal",0))
+                "merchant_buyback","merchant_personal_export":
+                    var id := str(receipt.get("disciple_id",""))
+                    var row: Dictionary = trade_by_disciple.get(id,{"buyback":0,"export_gross":0,"export_tax":0,"units":0})
+                    row["units"] = int(row["units"])+int(receipt.get("quantity",0))
+                    if kind == "merchant_buyback":
+                        merchant_buyback += int(receipt.get("cost",0))
+                        row["buyback"] = int(row["buyback"])+int(receipt.get("cost",0))
+                    else:
+                        merchant_export += int(receipt.get("gross",0))
+                        merchant_export_tax += int(receipt.get("tax",0))
+                        row["export_gross"] = int(row["export_gross"])+int(receipt.get("gross",0))
+                        row["export_tax"] = int(row["export_tax"])+int(receipt.get("tax",0))
+                    trade_by_disciple[id] = row
+                "market_buy":
+                    npc_purchases += int(receipt.get("cost",0))
+                "building_upgrade","forge_upgrade","forge_construction","production_annex":
+                    invested += int(receipt.get("cost",0))
         if receipt is Dictionary and str(receipt.get("kind","")) == "market":
             business_gross += maxi(0,int(receipt.get("earned",0)))
             business_distributed += maxi(0,int(receipt.get("business_distributed",0)))
@@ -121,7 +154,12 @@ func _snapshot() -> Dictionary:
             "role":str(OrganizationSystem.new().combat_role_for_disciple(state,member.id)),
             "training_policy":DiscipleTrainingPolicyV2.current_policy(member),
             "profession_preferences":member.work_preferences.duplicate(true),
-            "injury":member.injury_level,"active_job":str(member.active_job_id)}
+            "injury":member.injury_level,"active_job":str(member.active_job_id),
+            "wallet":member.spirit_stones,"hp":member.hp,"max_hp":member.max_hp,"stamina":member.stamina,
+            "branch":str(member.v63_combat_branch_id),"personal_goods":member.merchant_goods.duplicate(true),
+            "basic_practice":int(member.v63_learned_skill_nodes.get("tmb.skill.formation.basic.human",{}).get("r24_damage_practice",{}).get("hunt_r01",{}).size()),
+            "basic_formation_equipped":member.v63_equipped_skill_ids.has("tmb.skill.formation.basic.human")}
+    var forge := BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_R24_FORGE)
     var hall := BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_ALCHEMY_HALL)
     var stock := SX01PillPolicy.stock_plan(state,hall) if hall != null and SX01PillPolicy.active(state) else {}
     return {
@@ -140,6 +178,11 @@ func _snapshot() -> Dictionary:
         "labor_gross":labor_gross,"labor_tax":labor_tax,"labor_bonus":labor_bonus,
         "labor_jobs_by_profession":labor_jobs_by_profession,"labor_gross_by_profession":labor_gross_by_profession,
         "business_gross":business_gross,"business_distributed":business_distributed,"business_sect_net":business_gross-business_distributed,
+        "hunt_gross":hunt_gross,"hunt_tax":hunt_tax,"hunt_personal":hunt_personal,
+        "merchant_buyback":merchant_buyback,"merchant_export":merchant_export,"merchant_export_tax":merchant_export_tax,
+        "trade_by_disciple":trade_by_disciple,"npc_purchases":npc_purchases,"invested":invested,
+        "transmission":state.sect.v63_learning_opt_in,"equipment_policy":str(state.sect.equipment_policy),
+        "forge_level":forge.level if forge != null else 0,
         "worker_group_counts":assigned,"roster_details":roster_details,
         "all_quality_tuvi_stock":int(stock.get("held_tqd",0)),
         "all_quality_heal_stock":int(stock.get("held_hxd",0)),
@@ -423,6 +466,7 @@ func _try_earned_hunter_intent() -> void:
 # Poll only real elapsed seconds and drain only existing wall debt; no direct
 # damage, scripted reward, extra simulation clock, or manual claim shortcut.
 func _earned_autonomous_cycle(start_wall: int) -> Dictionary:
+    var before_trip := _snapshot()
     var launched := PveP0CommandsV1.review_autonomous(runtime.owner,true)
     if not bool(launched.get("ok",false)):
         return {"ok":false,"detail":launched,"end_wall":start_wall}
@@ -463,8 +507,18 @@ func _earned_autonomous_cycle(start_wall: int) -> Dictionary:
     if not bool(drained.get("ok",false)):
         return {"ok":false,"reason":"auto_remaining_clock_failed","detail":drained,"end_wall":wall}
     ticks += int(drained.get("steps_run",0))
+    var after_trip := _snapshot()
+    var hunter_id := str(launched.get("hunter",""))
+    var gross := int(after_trip["hunt_gross"])-int(before_trip["hunt_gross"])
+    var tax := int(after_trip["hunt_tax"])-int(before_trip["hunt_tax"])
+    var personal := int(after_trip["hunt_personal"])-int(before_trip["hunt_personal"])
+    if gross < 0 or tax < 0 or personal < 0 or gross != tax+personal:
+        return {"ok":false,"reason":"hunt_money_receipt_not_conserved","gross":gross,"tax":tax,"personal":personal,"end_wall":wall}
     return {"ok":true,"action":"terminal","encounter_id":encounter,
-        "hunter":launched.get("hunter",""),"region":launched.get("region",""),
+        "hunter":hunter_id,"region":launched.get("region",""),
+        "hunter_before":before_trip["roster_details"].get(hunter_id,{}),
+        "hunter_after":after_trip["roster_details"].get(hunter_id,{}),
+        "hunt_gross_delta":gross,"hunt_tax_delta":tax,"hunt_personal_delta":personal,
         "outcome":receipt.get("outcome",""),"kills":int(receipt.get("kills",0)),
         "reward_claimed":bool(receipt.get("reward_claimed",false)),
         "frames":frames,"ticks":ticks,"end_wall":wall,"no_damage_injection":true}
@@ -603,13 +657,20 @@ func _try_paid_workshop_inputs(inputs: Dictionary,tag: String) -> void:
         var unit_price := economy.market_purchase_price(state,item)
         if unit_price <= 0:
             continue
-        var available := int(state.sect.economy_a_market_stock.get(str(item),0))
-        var quantity := mini(missing,mini(available,economy.market_buy_remaining(state)))
-        quantity = mini(quantity,maxi(1,int(state.sect.economy_a_policy.get("market_max_per_buy",5))))
-        if quantity <= 0:
-            continue
-        var bought := economy.buy_from_npc_v1(state,item,quantity,"%s:%d:%s"%[tag,state.tick,str(item)])
-        print("R24_EARNED_WORKSHOP_INPUT "+JSON.stringify({"tick":state.tick,"item":str(item),"missing":missing,"reply":bought}))
+        # Multiple normal orders may use the real remaining NPC quota in
+        # the same review. Every order has a distinct request; never bypass
+        # per-sale limits, stock, protected cash or the actual missing BOM.
+        for batch in range(8):
+            missing = maxi(0,int(inputs[raw])-warehouse.available_quantity(state,item))
+            var available := int(state.sect.economy_a_market_stock.get(str(item),0))
+            var quantity := mini(missing,mini(available,economy.market_buy_remaining(state)))
+            quantity = mini(quantity,maxi(1,int(state.sect.economy_a_policy.get("market_max_per_buy",5))))
+            if quantity <= 0:
+                break
+            var bought := economy.buy_from_npc_v1(state,item,quantity,"%s:%d:%s:%d"%[tag,state.tick,str(item),batch])
+            print("R24_EARNED_WORKSHOP_INPUT "+JSON.stringify({"tick":state.tick,"item":str(item),"missing":missing,"reply":bought}))
+            if not bool(bought.get("ok",false)) or bool(bought.get("already_settled",false)):
+                break
 
 func _try_earned_workshop() -> void:
     next_workshop_tick = -1
@@ -683,6 +744,10 @@ func _try_earned_workshop() -> void:
                 print("R24_EARNED_WORKSHOP_INPUT "+JSON.stringify(purchased))
         reply = R24EarnedGear.start_order(state,worker_id,template,kind)
     else:
+        # Explicit player profession preference now exists before the
+        # facility gate, so the live demand planner can act autonomously.
+        if not worker.work_preferences.has("talisman"):
+            workforce.set_work_preference(state,worker_id,WorkforceSystem.PROF_TALISMAN,3)
         var variant := "design.phu.02.r01"
         if data.get("talisman_blueprints",{}).has("design.phu.01.r01"):
             variant = "design.phu.01.r01"
@@ -713,8 +778,6 @@ func _try_earned_workshop() -> void:
                 "capital":EconomySystem.new().r11_capital_budget(state),"missing_inputs":missing,"required_fee":int(plan.get("fee",0))}))
             return
         var kind := "talisman_craft" if data.get("talisman_learned",{}).get(str(worker_id),{}).has(variant) else ("talisman_learn" if data.get("talisman_blueprints",{}).has(variant) else "talisman_research")
-        if not worker.work_preferences.has("talisman"):
-            workforce.set_work_preference(state,worker_id,WorkforceSystem.PROF_TALISMAN,3)
         if kind == "talisman_research":
             _try_paid_workshop_inputs(row.get("research_inputs",{}),"qa-talisman-research-input")
         elif kind == "talisman_craft":
@@ -961,6 +1024,20 @@ func _run() -> void:
     var last_cold_tick := 0
     var autonomous_cycles: Array = []
     var autonomous_attempts := 0
+    # CI225 already proved two trips on this lineage. Spend this run on the
+    # next actual trip and missing professions instead of repeating all three.
+    var trip_target := maxi(1,3-int(baseline.get("pve_auto_settlements",0)))
+    if resumed and not state.sect.v63_learning_opt_in:
+        if not V63FeatureGates.apply_player_preview_choice(state,true,true):
+            _abort("player_transmission_choice_blocked")
+            return
+        runtime.owner.scheduler.v63_preview_overrides = V63FeatureGates.persisted_preview_overrides(state)
+        print("R24_EARNED_TRANSMISSION "+JSON.stringify({"tick":state.tick,"explicit_player_choice":true,"enabled":state.sect.v63_learning_opt_in}))
+    if resumed and state.sect.equipment_policy != EquipmentSystem.POLICY_COMBAT:
+        if not EquipmentSystem.new().set_policy(state,EquipmentSystem.POLICY_COMBAT):
+            _abort("player_combat_equipment_policy_blocked")
+            return
+        print("R24_EARNED_COMBAT_POLICY "+str(state.sect.equipment_policy))
     var budget := RESUME_WALL_BUDGET_MS if resumed else WALL_BUDGET_MS
     while simulated < MAX_SIM_MINUTES and Time.get_ticks_msec()-wall_start < budget:
         _try_capital_recovery()
@@ -980,7 +1057,7 @@ func _run() -> void:
             print("R24_EARNED_CLOCK_BLOCK "+JSON.stringify(advanced))
             break
         simulated += minutes
-        if resumed and autonomous_cycles.size() < 3 and Time.get_ticks_msec()-wall_start < budget:
+        if resumed and autonomous_cycles.size() < trip_target and Time.get_ticks_msec()-wall_start < budget:
             autonomous_attempts += 1
             _try_earned_hunter_intent()
             var cycle := _earned_autonomous_cycle(sim_wall)
@@ -999,7 +1076,7 @@ func _run() -> void:
                 last_cold_tick = simulated
             hunt_evidence = {"attempts":autonomous_attempts,
                 "completed_cycles":autonomous_cycles.duplicate(true),
-                "last_review":cycle,"three_cycle_target_met":autonomous_cycles.size() >= 3}
+                "last_review":cycle,"three_cycle_target_met":int(_snapshot()["pve_auto_settlements"]) >= 3}
 
         var p: Dictionary = state.disciples[selected].v2_realm_progress["cultivation"]
         for target in [11,21,30]:

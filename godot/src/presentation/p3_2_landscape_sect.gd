@@ -2319,10 +2319,8 @@ func _set_v63_preview_gate(enabled: bool,persist: bool,include_learning: bool = 
     var previous_archive_opt_in := state.sect.v63_archive_opt_in
     var previous_combat_opt_in := state.sect.v63_skill_combat_opt_in
     var previous_learning_opt_in := state.sect.v63_learning_opt_in
-    state.sect.v63_archive_opt_in = enabled
-    state.sect.v63_skill_combat_opt_in = enabled
-    if include_learning:
-        state.sect.v63_learning_opt_in = enabled
+    if not V63FeatureGates.apply_player_preview_choice(state,enabled,include_learning):
+        return false
     v63_preview_overrides = V63FeatureGates.persisted_preview_overrides(state)
     if runtime_session != null and runtime_session.owner != null and runtime_session.owner.scheduler != null:
         runtime_session.owner.scheduler.v63_preview_overrides = v63_preview_overrides.duplicate(true)

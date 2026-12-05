@@ -362,6 +362,12 @@ static func review_autonomous(owner: SimulationRuntimeOwnerV2, allow_launch: boo
         for member_id in receipt.get("members",{}):
             last_return[str(member_id)] = maxi(int(last_return.get(str(member_id),-2)),
                 int(receipt.get("settled_tick",-2)))
+    # Rotate by the oldest genuine return, then stable ID. An eligible
+    # second hunter must not starve behind the same alphabetic first actor.
+    ids.sort_custom(func(a,b):
+        var at := int(last_return.get(str(a),-2))
+        var bt := int(last_return.get(str(b),-2))
+        return str(a) < str(b) if at == bt else at < bt)
     for raw_id in ids:
         var member: DiscipleState = state.disciples[raw_id]
         var id := str(member.id)
