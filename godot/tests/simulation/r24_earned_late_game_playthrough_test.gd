@@ -617,6 +617,7 @@ func _earned_autonomous_cycle(start_wall: int) -> Dictionary:
         return {"ok":false,"reason":"hunt_money_receipt_not_conserved","gross":gross,"tax":tax,"personal":personal,"end_wall":wall}
     return {"ok":true,"action":"terminal","encounter_id":encounter,
         "hunter":hunter_id,"hunters":hunters,"member_before":member_before,"member_after":member_after,"region":launched.get("region",""),
+        "priority_hunt_routes":launched.get("priority_hunt_routes",[]),
         "hunter_before":before_trip["roster_details"].get(hunter_id,{}),
         "hunter_after":after_trip["roster_details"].get(hunter_id,{}),
         "hunt_gross_delta":gross,"hunt_tax_delta":tax,"hunt_personal_delta":personal,

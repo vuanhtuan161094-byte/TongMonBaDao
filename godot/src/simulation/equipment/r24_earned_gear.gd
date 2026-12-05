@@ -544,8 +544,12 @@ static func priority_talisman_supply_plan(state: SimulationState) -> Dictionary:
     if site == null or hall == null or site.status != BuildingSystem.STATUS_ACTIVE:
         return {}
     var data: Dictionary = site.production_state
-    if not data.get("jobs",[]).is_empty():
-        return {}
+    var has_jobs: bool = not data.get("jobs",[]).is_empty()
+    # An admitted upgrade already owns its BOM. Other jobs must not release
+    # the next upgrade's stock protection while waiting for the forge.
+    for job in data.get("jobs",[]):
+        if str(job.get("kind","")) == "upgrade":
+            return {}
     var workers: Array = []
     var worker_ids: Array = buildings.active_worker_ids(state,site)
     worker_ids.sort()
@@ -609,7 +613,15 @@ static func priority_talisman_supply_plan(state: SimulationState) -> Dictionary:
         for customer in customers:
             if customer == chosen or int(customer.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]):
                 continue
-            if _talisman_owner_slot(data,str(customer.id),str(row["group"]),"") >= 0 and economy.merchant_can_spend(state,customer,price,"merchant-research-demand:"+variant):
+            if _talisman_owner_slot(data,str(customer.id),str(row["group"]),"") < 0:
+                continue
+            var funded := economy.merchant_can_spend(state,customer,price,"merchant-research-demand:"+variant)
+            # A real opted-in hunter can justify the ordinary first workshop
+            # unlock before saving the full finished-item price. Only the
+            # existing sect investment budget funds this level-by-level
+            # upgrade; research, crafting and attunement still need a buyer.
+            var opening_unlock := site.level < int(row["facility"]) and int(row["realm"]) == 1 and int(row["facility"]) <= 20 and WorkforceSystem.pve_hunt_intent(state,customer) and int(customer.work_preferences.get("talisman",0)) > 0
+            if funded or opening_unlock:
                 buyer = customer
                 break
         if buyer == null:
@@ -624,6 +636,8 @@ static func priority_talisman_supply_plan(state: SimulationState) -> Dictionary:
             kind = "upgrade"
             fee = int(upgrade["fee"])
             inputs = upgrade["bom"]
+        if has_jobs and kind != "upgrade":
+            continue
         if not economy.r11_can_invest(state,fee):
             return {}
         var warehouse := WarehouseSystem.new()
@@ -769,6 +783,8 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
         if not warehouse.can_consume_requirements(state,demand["inputs"]):
             return economy.auto_buy_workshop_shortfall(state,demand["inputs"],int(demand["fee"]),"talisman-invest:"+str(demand["variant"]))
         if str(demand["kind"]) == "upgrade":
+            if not jobs.is_empty():
+                return {"ok":false,"reason":"auto_talisman_waiting_for_upgrade_slot"}
             return start_upgrade(state,crafter.id)
         return start_talisman_order(state,crafter.id,"talisman_research",str(demand["variant"]))
     # The prior live planner could only consume a blueprint somebody

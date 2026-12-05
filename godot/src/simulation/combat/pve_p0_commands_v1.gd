@@ -337,6 +337,69 @@ static func _auto_roster_signature(ids: Array) -> String:
     ordered.sort()
     return "|".join(PackedStringArray(ordered)).sha256_text().substr(0,24)
 
+# Keep independent automatic R1 hunters out of the same depleted camp.
+# Use existing walkable movement orders, not spawn relocation or extra monsters.
+# Leave the first group at the real entrance and route the rest only when
+# the path fits the unchanged trip time. Manual parties are not touched.
+static func _route_priority_batch(owner: SimulationRuntimeOwnerV2, ids: Array, topology: Dictionary) -> Dictionary:
+    if ids.size() < 3:
+        return {"ok":true,"routes":[]}
+    var current := _active(owner)
+    if not bool(current.get("ok",false)):
+        return current
+    var session: HuntingPveRunV2 = current["session"]
+    var centers: Array = topology.get("camp_positions",[])
+    if centers.size() < 2:
+        return {"ok":true,"routes":[]}
+    var ordered: Array = ids.duplicate()
+    ordered.sort()
+    var group_size := maxi(2,ceili(float(ordered.size())/4.0))
+    var used: Dictionary = {0:true}
+    var routes: Array = []
+    for start in range(group_size,ordered.size(),group_size):
+        var group: Array = ordered.slice(start,mini(start+group_size,ordered.size()))
+        var leader: Dictionary = session.battle.actors.get(str(group[0]),{})
+        if leader.is_empty():
+            continue
+        var origin: Vector2 = leader["position"]
+        var candidates: Array = []
+        for index in range(1,centers.size()):
+            if not used.has(index):
+                candidates.append(index)
+        candidates.sort_custom(func(x,y):
+            var dx := origin.distance_squared_to(centers[x])
+            var dy := origin.distance_squared_to(centers[y])
+            return int(x) < int(y) if is_equal_approx(dx,dy) else dx < dy)
+        for index in candidates:
+            var destination: Vector2 = centers[index]
+            var speed := INF
+            for raw_id in group:
+                var actor: Dictionary = session.battle.actors.get(str(raw_id),{})
+                speed = minf(speed,maxf(0.1,float(actor.get("move_speed",0.1))))
+            var max_distance := speed*AUTO_HUNT_TRIP_SECONDS*0.35
+            if origin.distance_to(destination) > max_distance:
+                break
+            var path := session.battle._world_path(origin,destination)
+            if path.size() < 2:
+                continue
+            var distance := session.battle._world_route_distance(origin,path)
+            if distance > max_distance:
+                continue
+            var moved := session.battle.order_group_move(group,destination,"auto")
+            if not bool(moved.get("ok",false)):
+                continue
+            used[index] = true
+            routes.append({"camp":int(index),"hunters":group,"route_distance":distance})
+            break
+    if not routes.is_empty():
+        var checkpoint := session._persist_live_state()
+        if not bool(checkpoint.get("ok",false)):
+            return checkpoint
+        var durable := HuntingPveRunV2.commit_owner(owner)
+        if not bool(durable.get("ok",false)):
+            return durable
+    return {"ok":true,"routes":routes}
+
 static func review_autonomous(owner: SimulationRuntimeOwnerV2, allow_launch: bool = true) -> Dictionary:
     if owner == null or owner.state == null or owner.durable_path.is_empty() \
             or owner.runtime_write_blocked or owner.b3_write_blocked:
@@ -424,8 +487,12 @@ static func review_autonomous(owner: SimulationRuntimeOwnerV2, allow_launch: boo
             var launched := deploy(owner,encounter,seed,batch_ids,topology)
             if not bool(launched.get("ok",false)):
                 return launched
+            var routing := _route_priority_batch(owner,batch_ids,topology) if WorkforceSystem.pve_priority_share(state) > 0 else {"ok":true,"routes":[]}
+            if not bool(routing.get("ok",false)):
+                return routing
             return {"ok":true,"changed":true,"action":"launched","encounter_id":encounter,
-                "hunter":id,"hunters":batch_ids.duplicate(),"region":PveMultiCampPopulationV1.ZONE}
+                "hunter":id,"hunters":batch_ids.duplicate(),"region":PveMultiCampPopulationV1.ZONE,
+                "priority_hunt_routes":routing.get("routes",[])}
         # R24 finite regions use exactly the existing instance, selected
         # difficulty, loadout and claim owner. Preflight the identical spawn
         # seed; decline any leader/Elite/Boss, without rerolling or modifying
