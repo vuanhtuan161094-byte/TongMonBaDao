@@ -6,7 +6,7 @@
   "summary": {
     "nativeResources": 34,
     "legacyEquipmentRecipes": 5,
-    "crops": 3,
+    "crops": 6,
     "medicineItems": 476,
     "medicineRecipesDefinedTotal": 119,
     "medicineRecipeBodiesAuthored": 8,
@@ -10415,6 +10415,36 @@
       "plantCost": 14,
       "baseCycleTicks": 24,
       "baseYield": 3,
+      "status": "CROP_IMPLEMENTATION_PRESENT_QA_UNVERIFIED",
+      "source": "godot/src/simulation/building/spirit_crop_registry.gd"
+    },
+    {
+      "id": "huyet_linh_sam",
+      "name": "Huyết Linh Sâm",
+      "fieldLevel": 25,
+      "plantCost": 12,
+      "baseCycleTicks": 40,
+      "baseYield": 4,
+      "status": "CROP_IMPLEMENTATION_PRESENT_QA_UNVERIFIED",
+      "source": "godot/src/simulation/building/spirit_crop_registry.gd"
+    },
+    {
+      "id": "kim_cot_thao",
+      "name": "Kim Cốt Thảo",
+      "fieldLevel": 38,
+      "plantCost": 20,
+      "baseCycleTicks": 52,
+      "baseYield": 5,
+      "status": "CROP_IMPLEMENTATION_PRESENT_QA_UNVERIFIED",
+      "source": "godot/src/simulation/building/spirit_crop_registry.gd"
+    },
+    {
+      "id": "tien_tuy_lien",
+      "name": "Tiên Tủy Liên",
+      "fieldLevel": 51,
+      "plantCost": 32,
+      "baseCycleTicks": 64,
+      "baseYield": 6,
       "status": "CROP_IMPLEMENTATION_PRESENT_QA_UNVERIFIED",
       "source": "godot/src/simulation/building/spirit_crop_registry.gd"
     }

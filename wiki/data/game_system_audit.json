@@ -9,8 +9,8 @@
     "allRepositoryFiles": 4047,
     "testGdFiles": 387,
     "designedBuildingTypes": 26,
-    "registeredBuildingTypes": 8,
-    "designNotRegistered": 20,
+    "registeredBuildingTypes": 9,
+    "designNotRegistered": 19,
     "plannedSetFamilies": 24,
     "plannedSetTemplates": 96,
     "featureChecklist": 49,
@@ -638,15 +638,15 @@
       "summary": "Đã định nghĩa trong BuildingSystem; có đường nâng cấp có điều kiện. Chưa kiểm chứng thao tác GUI/thử trên thiết bị."
     },
     {
-      "id": "planned_luyenkhiien",
+      "id": "r24_forge",
       "name": "LUYỆN KHÍ ĐIỆN",
       "designSource": "docs/P3_7_BUILDING_TREE_SPEC.md",
       "designLine": 915,
-      "runtimePath": null,
-      "codeStatus": "NOT_REGISTERED_AS_BUILDING",
-      "upgradeStatus": "NO_BUILDING_UPGRADE_CODE",
-      "upgradeNote": "Có thiết kế trong cây công trình dài hạn, chưa có loại tương ứng trong BuildingSystem.DEFINITIONS; các hệ độc lập nếu có không đồng nghĩa đã là công trình có thể nâng cấp.",
-      "summary": "Chưa có đường xây/nâng cấp công trình theo mã chính."
+      "runtimePath": "godot/src/simulation/building/building_system.gd",
+      "codeStatus": "REGISTERED_BUILDING",
+      "upgradeStatus": "UPGRADE_BLOCKED",
+      "upgradeNote": "BuildingSystem.DEFINITIONS đăng ký Luyện Khí Điện R24; upgrade_enabled=false. Không suy ra đã có đường nâng cấp hoặc UI nghiệm thu.",
+      "summary": "Đã đăng ký công trình Luyện Khí Điện cho sản xuất R24; đường nâng cấp vẫn khóa và nghiệm thu Web riêng."
     },
     {
       "id": "planned_sanyeuien",

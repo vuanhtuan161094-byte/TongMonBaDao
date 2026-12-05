@@ -35,7 +35,7 @@ def main():
 
     codes = authored_ids("godot/src/simulation/building/building_system.gd",
                          "const DEFINITIONS := {", "\nvar equipment")
-    assert len(codes) == 8 and summary["registeredBuildingTypes"] == 8
+    assert len(codes) == 9 and summary["registeredBuildingTypes"] == 9
     design = (ROOT / "docs/P3_7_BUILDING_TREE_SPEC.md").read_text(encoding="utf-8")
     headings = re.findall(r"^# (\d+)\.\s+(.+)$", design, re.M)
     designed = [(int(n), title) for n, title in headings if 10 <= int(n) <= 35]
@@ -43,8 +43,8 @@ def main():
     assert len(features["buildings"]) == 28
     assert len(set(x["id"] for x in features["buildings"])) == 28
     assert {x["id"] for x in features["buildings"] if x["codeStatus"] == "REGISTERED_BUILDING"} == codes
-    assert len([x for x in features["buildings"] if x["codeStatus"] == "NOT_REGISTERED_AS_BUILDING"]) == 20
-    assert summary["designNotRegistered"] == 20
+    assert len([x for x in features["buildings"] if x["codeStatus"] == "NOT_REGISTERED_AS_BUILDING"]) == 19
+    assert summary["designNotRegistered"] == 19
 
     assert len(features["features"]) == 49 and summary["featureChecklist"] == 49
     assert summary["sx07MaterialSlotsDesigned"] == 630
@@ -74,7 +74,7 @@ def main():
                                "const DEFINITIONS := {", "\nfunc has(")
     assert len(native) == inv["nativeResources"] == 34
     assert len(gear) == inv["legacyEquipmentRecipes"] == 5
-    assert len(crops) == inv["crops"] == 3
+    assert len(crops) == inv["crops"] == 6
     assert len(legacy_pills) == inv["legacyAlchemyRecipes"] == 2
     assert {x["id"] for x in items["nativeResources"]} == native
     assert {x["id"] for x in items["legacyEquipment"]} == gear
@@ -113,7 +113,7 @@ def main():
     for target in ["wiki/audit.html", "wiki/audit.js", "wiki/audit.css"]:
         assert (ROOT / target).is_file()
     print("PASS whole game inventory: 24 simulation modules / 136 scripts; 49 features; "
-          "26 design + 8 registered buildings; 24 sets; 34 resources, 476 pills, 154 archived items, "
+          "26 design + 9 registered buildings; 24 sets; 34 resources, 6 crops, 476 pills, 154 archived items, "
           "159 codices, 84 techniques, 5 gear; SOURCE INVENTORY ONLY — NOT gameplay QA")
 
 
