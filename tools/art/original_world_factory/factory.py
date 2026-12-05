@@ -1,5 +1,5 @@
 """Original scripted Blender architectural models. No imported geometry or paid service."""
-import bpy, math, json, pathlib, sys, hashlib
+import bpy, bmesh, math, json, pathlib, sys, hashlib
 from mathutils import Vector,Matrix
 from bpy_extras.object_utils import world_to_camera_view
 from math import sin,cos,pi,sqrt
@@ -414,17 +414,49 @@ def build_world(asset):
         for x,y in [(-2.18,1.08),(1.92,-1.0)]:
             ellipsoids("shore moss",[(x,y,.12,.46,.38,.12)],"moss")
     else: raise ValueError(asset)
+
+def sanitize_render_geometry(objects):
+    # Cycles BVH build crashed on the complex first pagoda scene on Ubuntu.
+    # Evaluate modifiers, weld tiny duplicate vertices, remove degenerate faces,
+    # triangulate explicitly, and validate real geometry before constructing the BVH.
+    bpy.context.view_layer.update()
+    dg=bpy.context.evaluated_depsgraph_get()
+    for o in objects:
+        evaluated=o.evaluated_get(dg)
+        clean=bpy.data.meshes.new_from_object(evaluated,preserve_all_data_layers=True,depsgraph=dg)
+        o.modifiers.clear()
+        o.data=clean
+        bm=bmesh.new();bm.from_mesh(clean)
+        bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=0.00001)
+        bmesh.ops.dissolve_degenerate(bm,edges=list(bm.edges),dist=0.000001)
+        bad=[f for f in bm.faces if f.calc_area()<1e-10]
+        if bad:bmesh.ops.delete(bm,geom=bad,context="FACES")
+        loose=[v for v in bm.verts if not v.link_faces]
+        if loose:bmesh.ops.delete(bm,geom=loose,context="VERTS")
+        if not bm.faces: raise RuntimeError("Sanitization removed all faces: "+o.name)
+        bmesh.ops.triangulate(bm,faces=list(bm.faces))
+        bm.to_mesh(clean);bm.free();clean.validate(verbose=False);clean.update()
+        assert all(math.isfinite(v) for p in clean.vertices for v in p.co)
+    bpy.context.view_layer.update()
+    print("SANITIZED_RENDER_MESHES",len(objects),flush=True)
+
 groups={"landmarks":["cloudwatch_pagoda","jade_moon_gate"],"courts":["rain_bridge","sword_trial_court"],"gardens":["cloud_rockery","peach_blossom_grove"],"nature":["bamboo_court","moon_lotus_pond"]}
 records=[]
 for asset in groups[GROUP]:
     bpy.ops.wm.read_factory_settings(use_empty=True);M.clear();build_world(asset)
-    objects=[o for o in bpy.context.scene.objects if o.type=="MESH"];lo,hi=bounds(objects)
+    objects=[o for o in bpy.context.scene.objects if o.type=="MESH"]
+    if GROUP=="landmarks":sanitize_render_geometry(objects)
+    lo,hi=bounds(objects)
     root=bpy.data.objects.new("Original architecture root",None);bpy.context.scene.collection.objects.link(root)
     for o in objects:
         world=o.matrix_world.copy();o.parent=root;o.matrix_world=world
     extent=hi-lo;N=max(512,math.ceil((max((extent.x+extent.y)*50,(extent.x+extent.y)*26+extent.z*PPU*cos(EL))+150)/128)*128)
     assert N<=1792
-    s,c=scene_setup(lo,hi,N);origin=screen(s,c,(0,0,0),N);a=screen(s,c,(1,0,0),N);b=screen(s,c,(0,-1,0),N)
+    s,c=scene_setup(lo,hi,N)
+    if GROUP=="landmarks":
+        s.render.threads_mode="FIXED";s.render.threads=2
+        if hasattr(s.cycles,"use_bvh_spatial_split"):s.cycles.use_bvh_spatial_split=False
+    origin=screen(s,c,(0,0,0),N);a=screen(s,c,(1,0,0),N);b=screen(s,c,(0,-1,0),N)
     delta=[[(a[i]-origin[i])/2 for i in range(2)],[(b[i]-origin[i])/2 for i in range(2)]]
     assert all(abs(delta[j][i]-((25,13),(-25,13))[j][i])<.015 for j in range(2) for i in range(2)),delta
     # Editable original Blender project; no third-party geometry.
