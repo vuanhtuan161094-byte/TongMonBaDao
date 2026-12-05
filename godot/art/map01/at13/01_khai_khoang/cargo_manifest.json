@@ -1,0 +1,272 @@
+{
+  "status": "candidate",
+  "canvas": [
+    256,
+    256
+  ],
+  "pivot": [
+    128,
+    236
+  ],
+  "cycle_ms": 720,
+  "source": "AT13_Compact_Movement/walk_candidate + original prop_03",
+  "notes": "2D layer composition; same original walk frames; no rig. Single oblique cargo reused, mirrored for right; no independent carry motion. No runtime acceptance.",
+  "frames": [
+    {
+      "direction": "front",
+      "frame": 0,
+      "duration_ms": 120,
+      "cargo_xy": [
+        130,
+        123
+      ],
+      "cargo_size": [
+        78,
+        81
+      ],
+      "order": "behind",
+      "flip_x": false,
+      "walk_sha256": "6d0dadb296d07fb20092cbce925d9713146dae809fea8052d12ffa2b1de7776f"
+    },
+    {
+      "direction": "front",
+      "frame": 1,
+      "duration_ms": 240,
+      "cargo_xy": [
+        138,
+        125
+      ],
+      "cargo_size": [
+        78,
+        81
+      ],
+      "order": "behind",
+      "flip_x": false,
+      "walk_sha256": "7aeea5d4b688150ef2f0822804eeac2aea67e2c615f8c84cce5d3ef695359bf5"
+    },
+    {
+      "direction": "front",
+      "frame": 2,
+      "duration_ms": 120,
+      "cargo_xy": [
+        135,
+        123
+      ],
+      "cargo_size": [
+        78,
+        81
+      ],
+      "order": "behind",
+      "flip_x": false,
+      "walk_sha256": "40747d048cecfe0d0d36939701cbc90d201b6d28d2becdb6b4a966d382e68fae"
+    },
+    {
+      "direction": "front",
+      "frame": 3,
+      "duration_ms": 240,
+      "cargo_xy": [
+        137,
+        125
+      ],
+      "cargo_size": [
+        78,
+        81
+      ],
+      "order": "behind",
+      "flip_x": false,
+      "walk_sha256": "2c09342bc56cbd3502520ed58c296c0584105c5942b2a3126ef1a93c4497fd31"
+    },
+    {
+      "direction": "right",
+      "frame": 0,
+      "duration_ms": 120,
+      "cargo_xy": [
+        38,
+        123
+      ],
+      "cargo_size": [
+        84,
+        87
+      ],
+      "order": "behind",
+      "flip_x": true,
+      "walk_sha256": "b02a9b6c5940c6e96109ec0df9157d92f1333d05092b8c87a3535ff752f9aabe"
+    },
+    {
+      "direction": "right",
+      "frame": 1,
+      "duration_ms": 240,
+      "cargo_xy": [
+        48,
+        125
+      ],
+      "cargo_size": [
+        84,
+        87
+      ],
+      "order": "behind",
+      "flip_x": true,
+      "walk_sha256": "686e95963c0c4d62d7249e7aee513e1c332a771c407f41833301bf3df0517206"
+    },
+    {
+      "direction": "right",
+      "frame": 2,
+      "duration_ms": 120,
+      "cargo_xy": [
+        38,
+        123
+      ],
+      "cargo_size": [
+        84,
+        87
+      ],
+      "order": "behind",
+      "flip_x": true,
+      "walk_sha256": "45cf8a1b71e7961d863c0c94c6e07ae2ef1ac570a80366d7c391dcb27ed4e843"
+    },
+    {
+      "direction": "right",
+      "frame": 3,
+      "duration_ms": 240,
+      "cargo_xy": [
+        38,
+        125
+      ],
+      "cargo_size": [
+        84,
+        87
+      ],
+      "order": "behind",
+      "flip_x": true,
+      "walk_sha256": "f08ff664e91756325f0e3d000d457db1704f4d395c1b94ed729e3ec748457cd5"
+    },
+    {
+      "direction": "back",
+      "frame": 0,
+      "duration_ms": 120,
+      "cargo_xy": [
+        86,
+        132
+      ],
+      "cargo_size": [
+        88,
+        91
+      ],
+      "order": "front",
+      "flip_x": false,
+      "walk_sha256": "f6af1b9b9d2779a4df58ea28aea466a0ff41a5085a14a4ea55e2283363599a9d"
+    },
+    {
+      "direction": "back",
+      "frame": 1,
+      "duration_ms": 240,
+      "cargo_xy": [
+        79,
+        134
+      ],
+      "cargo_size": [
+        88,
+        91
+      ],
+      "order": "front",
+      "flip_x": false,
+      "walk_sha256": "9ce89dc64a8077f9dbcb3f205c7a8568f0cce09f00a0867af25ec2d84fde867b"
+    },
+    {
+      "direction": "back",
+      "frame": 2,
+      "duration_ms": 120,
+      "cargo_xy": [
+        86,
+        132
+      ],
+      "cargo_size": [
+        88,
+        91
+      ],
+      "order": "front",
+      "flip_x": false,
+      "walk_sha256": "8267e625deb5fd8a658cfea190e3c8f4f92b0e476ca68f893047b8969641f8f5"
+    },
+    {
+      "direction": "back",
+      "frame": 3,
+      "duration_ms": 240,
+      "cargo_xy": [
+        86,
+        134
+      ],
+      "cargo_size": [
+        88,
+        91
+      ],
+      "order": "front",
+      "flip_x": false,
+      "walk_sha256": "908f73ae30ce8a5fb4a8359d2a228e2d67f5c62dae2224b4b330f824c995c568"
+    },
+    {
+      "direction": "left",
+      "frame": 0,
+      "duration_ms": 120,
+      "cargo_xy": [
+        133,
+        123
+      ],
+      "cargo_size": [
+        84,
+        87
+      ],
+      "order": "behind",
+      "flip_x": false,
+      "walk_sha256": "4041273a1b35326b33096b4869d1d208d8d6b223d3b79ae724c23af6ba7f8908"
+    },
+    {
+      "direction": "left",
+      "frame": 1,
+      "duration_ms": 240,
+      "cargo_xy": [
+        137,
+        125
+      ],
+      "cargo_size": [
+        84,
+        87
+      ],
+      "order": "behind",
+      "flip_x": false,
+      "walk_sha256": "410935b004de279ed4b177ace8b1c5c3a9e35e04591415337b18d1c2c65dcad7"
+    },
+    {
+      "direction": "left",
+      "frame": 2,
+      "duration_ms": 120,
+      "cargo_xy": [
+        136,
+        123
+      ],
+      "cargo_size": [
+        84,
+        87
+      ],
+      "order": "behind",
+      "flip_x": false,
+      "walk_sha256": "bd88d006a79a74685486ad8ccf9b7fda5e73b02b147ab2d21781c9ea769cbab0"
+    },
+    {
+      "direction": "left",
+      "frame": 3,
+      "duration_ms": 240,
+      "cargo_xy": [
+        134,
+        125
+      ],
+      "cargo_size": [
+        84,
+        87
+      ],
+      "order": "behind",
+      "flip_x": false,
+      "walk_sha256": "b5b823e80b6657106bb40875de929c6342c5a268b8a28061e472abe9f9dae537"
+    }
+  ]
+}
