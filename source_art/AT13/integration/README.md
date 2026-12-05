@@ -1,0 +1,9 @@
+# AT13 native MAP01 acceptance — staged source only
+
+Parent ed3ed79555c71553039ae7d8159f9d46772a0675. Owner accepted static directional movement for six jobs. Preserve 32 genuine Walk frames, 32 Idle, 64 provisional Work, 56 cargo layers, 8 icons. No ImageGen. Existing game and Save unchanged.
+
+Source archive AT13_MAP01_Fallback.zip CRC verified locally; SHA256 c39298f710719336ac4553c86c4614b5e239967d6890da4e890b34772451e3d2. All 34 runtime atlas/texture PNGs were checked for RGBA, alpha extrema and expected grid dimensions (icon dimensions recorded separately). Binary archive not uploaded: direct Git network unavailable and the connector has no file-path-to-blob transfer. This commit deliberately stages only source candidates outside the Godot project; no runtime activation, parser pass, Web screenshot or CI acceptance is claimed.
+
+at13_job_binding.gd is a read-only candidate index from existing worker and job records, NOT installed or tested in Godot. Legacy cycle travel_out/mining/harvesting/tending/haul_back uses actual phase and positive carried_units; timed mine/forest, alchemy, forging, talisman_craft and artifact_craft/refine use actual unfinished, unblocked owned jobs; formation is paid active mentorship, not fictitious production. Artifact work is a forging task, not an alias for logistics. Passive plots, indoor facilities and logistics retain existing presentation until the correct consumer/visual is verified. No artificial carry for timed recipes. No duplicate outdoor workers for indoor jobs.
+
+Next: import the preserved ZIP, reconcile source paths, use this resolver with the existing AT13 renderer and actual indoor/outdoor presentation consumers, keep preview off until native parser and visual acceptance. Check 48/64/128 px, icon overlap and toggle, pool recycling, carry, Save/Load, exact-HEAD Godot Web 1280x720. Do not replace AS-CHAR, modify gameplay, merge main or cancel CI.

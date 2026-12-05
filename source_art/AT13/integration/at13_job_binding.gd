@@ -1,0 +1,106 @@
+extends RefCounted
+## AT13 presentation-only resolver. Never writes simulation, receipts or Save.
+const FOLDERS := {"mining":"01_khai_khoang", "forestry":"02_linh_lam", "herbalism":"03_linh_thuc", "alchemy":"04_luyen_dan", "forging":"05_luyen_khi", "talisman":"06_che_phu", "artifact":"07_luyen_phap_bao", "formation":"08_tran_phap"}
+const RESOURCE_ACTION := {"mining":&"WORK_MINING", "forestry":&"WORK_FORESTRY", "herbalism":&"WORK_HERBALISM"}
+const RESOURCE_TYPE := {"mining":BuildingSystem.TYPE_MINE, "forestry":BuildingSystem.TYPE_LINH_FOREST, "herbalism":BuildingSystem.TYPE_SPIRIT_FIELD}
+
+static func ready_worker(worker: DiscipleState) -> bool:
+    return worker != null and worker.hp > 0.0 and worker.injury_level == 0 and worker.region_id == &"sect" and worker.active_pve_encounter_id.is_empty() and worker.current_action not in [&"REST", &"HEAL"]
+
+static func row(kind: String, mode: String, building_id: String, outside: bool, cargo: bool = false) -> Dictionary:
+    return {"job":FOLDERS[kind],"mode":mode,"building_id":building_id,"outdoor":outside,"cargo":cargo}
+
+static func live_job(state: SimulationState, site: BuildingState, job: Dictionary) -> bool:
+    var id := str(job.get("job_id",""))
+    if id.is_empty() or not str(job.get("blocked_reason","")).is_empty():
+        return false
+    if state.tick < int(job.get("started_tick",state.tick+1)) or state.tick >= int(job.get("finish_tick",-1)):
+        return false
+    if site.production_state.get("settled_jobs",{}).has(id) or state.sect.economy_a_receipts.has("wage:"+id) or state.sect.economy_a_receipts.has("wage:"+id+":mentor"):
+        return false
+    var worker: DiscipleState = state.disciples.get(StringName(job.get("worker_id","")))
+    if not ready_worker(worker):
+        return false
+    var mentor_id := StringName(job.get("mentor_id",""))
+    return mentor_id == &"" or ready_worker(state.disciples.get(mentor_id))
+
+static func build_index(state: SimulationState) -> Dictionary:
+    var result: Dictionary = {}
+    if state == null:
+        return result
+    var system := BuildingSystem.new()
+    for value in state.buildings.values():
+        if not (value is BuildingState):
+            continue
+        var site: BuildingState = value
+        if site.status != BuildingSystem.STATUS_ACTIVE:
+            continue
+        var bucket := "jobs"
+        if site.building_type in [BuildingSystem.TYPE_MINE, BuildingSystem.TYPE_LINH_FOREST]:
+            bucket = "economy_a_jobs"
+        elif site.building_type not in [BuildingSystem.TYPE_ALCHEMY_HALL, BuildingSystem.TYPE_R24_FORGE]:
+            continue
+        for raw in site.production_state.get(bucket,[]):
+            if not (raw is Dictionary) or not live_job(state,site,raw):
+                continue
+            var kind := ""
+            var outside := false
+            if site.building_type == BuildingSystem.TYPE_MINE:
+                kind = "mining"
+                outside = true
+            elif site.building_type == BuildingSystem.TYPE_LINH_FOREST:
+                kind = "forestry"
+                outside = true
+            elif site.building_type == BuildingSystem.TYPE_ALCHEMY_HALL:
+                kind = "alchemy"
+            else:
+                match str(raw.get("kind","")):
+                    "artifact_craft", "artifact_refine": kind = "artifact"
+                    "talisman_craft": kind = "talisman"
+                    "craft", "enhance", "enhance_crystal", "enhance_ward", "promote", "ascend", "transfer", "reroll", "refine", "inscribe": kind = "forging"
+            if not kind.is_empty():
+                result[str(raw.get("worker_id",""))] = row(kind,"work",str(site.id),outside)
+    for worker in state.disciples.values():
+        if not (worker is DiscipleState) or not ready_worker(worker):
+            continue
+        var id := str(worker.id)
+        if result.has(id):
+            continue
+        var cycle: Dictionary = worker.work_cycle_state
+        var kind := str(cycle.get("profession_id",cycle.get("profession","")))
+        if not RESOURCE_ACTION.has(kind) or worker.current_action != RESOURCE_ACTION[kind]:
+            continue
+        var site = state.buildings.get(str(cycle.get("building_id","")))
+        if not (site is BuildingState) or site.building_type != RESOURCE_TYPE[kind] or site.status != BuildingSystem.STATUS_ACTIVE:
+            continue
+        if not system.active_worker_ids(state,site).has(worker.id):
+            continue
+        match str(cycle.get("phase","")):
+            "travel_out": result[id] = row(kind,"move",str(site.id),true)
+            "haul_back":
+                var carrying := int(cycle.get("carried_units",0)) > 0
+                result[id] = row(kind,"carry" if carrying else "move",str(site.id),true,carrying)
+            "mining", "harvesting", "tending": result[id] = row(kind,"work",str(site.id),true)
+    # Paid formation mentorship is real work, but remains an indoor/study
+    # presentation candidate, never a fabricated outdoor production job.
+    if V63LearningSystem.is_enabled(state):
+        for learner_id in state.sect.v63_learning_active_jobs:
+            var learner: DiscipleState = state.disciples.get(StringName(learner_id))
+            if not ready_worker(learner) or learner.current_action != &"STUDY":
+                continue
+            var study: Dictionary = learner.v63_study_job
+            var mentor_id := StringName(study.get("formation_mentor_id",""))
+            var mentor: DiscipleState = state.disciples.get(mentor_id)
+            if not ready_worker(mentor) or result.has(str(mentor_id)):
+                continue
+            var job_id := str(study.get("job_id",""))
+            if job_id.is_empty() or str(learner.active_job_id) != job_id or str(state.sect.v63_learning_active_jobs[learner_id]) != job_id:
+                continue
+            if int(study.get("progress_ticks",0)) >= int(study.get("duration_ticks",0)) or int(study.get("duration_ticks",0)) <= 0:
+                continue
+            if not V63FormationSkillCombatSystem.is_formation_skill(StringName(study.get("technique_id",""))):
+                continue
+            if int(study.get("formation_wage",0)) <= 0 and study.get("formation_labor",{}).is_empty():
+                continue
+            result[str(mentor_id)] = row("formation","work","",false)
+    return result
