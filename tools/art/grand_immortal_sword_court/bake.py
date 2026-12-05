@@ -1,4 +1,4 @@
-"""Original scripted Blender architectural models. No imported geometry or paid service."""
+"""Original Blender architecture with credited licensed sword meshes; no paid service."""
 import bpy, bmesh, math, json, pathlib, sys, hashlib
 from mathutils import Vector,Matrix
 from bpy_extras.object_utils import world_to_camera_view
@@ -311,8 +311,8 @@ def build_court(tier):
     ring(0,0,.424,R*.58,"bronze",.039)
     family=["jian","crystal","jian","crystal"][tier-1]
     variant=["silver","jade","amber","azure"][tier-1]
-    _,credit=import_sword(family,variant,[2.4,3.2,4.0,4.8][tier-1],(0,0,.42),0,display_width=1.85)
-    used=[credit]
+    monument,credit=import_sword(family,variant,[2.4,3.2,4.0,4.8][tier-1],(0,0,.42),0,display_width=1.85)
+    used=[credit];satellites=[]
     count=[0,4,6,8][tier-1]
     # Satellite swords on separate pedestals. Keep them away from core training slots.
     for j in range(count):
@@ -322,7 +322,7 @@ def build_court(tier):
             a+=.20;x=radius*cos(a);y=radius*sin(a)
         polygon_cylinder("satellite sword socket",(x,y,.055),.36,.22,"court_border",8)
         polygon_cylinder("jade socket",(x,y,.275),.25,.12,"jade",8)
-        _,r=import_sword(("jian","crystal","flame")[j%3],("jade","azure","amber","violet")[j%4],1.08+tier*.13,(x,y,.395),0 if j%2==0 else pi/2,display_width=1.55);used.append(r)
+        swords,r=import_sword(("jian","crystal","flame")[j%3],("jade","azure","amber","violet")[j%4],1.08+tier*.13,(x,y,.395),0 if j%2==0 else pi/2,display_width=1.55);used.append(r);satellites.append(swords)
     # Rear-corner galleries, off the open center; real original roof geometry.
     if tier>=3:
         for x in (-h+2.25,h-2.25):add_gallery(x,h-1.65,"jade")
@@ -332,9 +332,9 @@ def build_court(tier):
             polygon_cylinder("lantern base",(x,y,.055),.29,.13,"stone",8)
             polygon_cylinder("jade lantern column",(x,y,.185),.16,.62,"court_border",8)
             sphere("spirit lantern stone",(x,y,.88),.15,"jade")
-    return size,used,count
+    return size,used,count,monument,satellites
 
-def nav_check(objects,size,tier):
+def nav_check(objects,size,tier,required_slots=None):
     # Conservative evaluated mesh AABBs intersecting the actor's lower 1.1 tiles.
     # Ground and flat inlays below .12 remain walkable; overhead roofs do not block.
     bpy.context.view_layer.update()
@@ -362,13 +362,14 @@ def nav_check(objects,size,tier):
             if n<m:edges.append((n,m))
     stable=[(-5,-5),(5,-5),(-5,5),(5,5)]
     assert all(n in seen for n in stable),("core work slot blocked",stable)
-    slots=stable[:];count=[4,8,12,16][tier-1]
+    slots=[tuple(p) for p in required_slots] if required_slots is not None else stable[:]
+    count=[4,8,12,16][tier-1]
     options=sorted(seen,key=lambda p:(abs(np.hypot(*p)-(size*.64)),p[0],p[1]))
     for p in options:
         if len(slots)>=count:break
         if abs(p[1])>size-2 or abs(p[0])>size-2 or np.hypot(*p)<3.2:continue
         if all(np.hypot(p[0]-x,p[1]-y)>=3 for x,y in slots):slots.append(p)
-    assert len(slots)==count,(len(slots),count)
+    assert len(slots)==count and all(n in seen for n in slots),(slots,count)
     def rotate(n,r):
         x,y=n
         for _ in range(r):x,y=y,-x
@@ -385,6 +386,173 @@ def nav_check(objects,size,tier):
         assert s==nodes and all(rotate(n,r) in s for n in slots)
         tests.append({"rotation":r,"connected_nodes":len(nodes),"edges":len(edges),"slots":len(slots)})
     return {"coordinate_system":"Blender x,y in half-tile units; MAP01 x,-y","footprint":[size,size],"reserved_plot":[20,20],"entry_half_tiles":entry,"slots_half_tiles":slots,"connected_nodes_half_tiles":sorted(seen),"edges_half_tiles":edges,"obstacle_aabb_tiles":rects,"four_rotation_graph_checks":tests,"method":"conservative static AABB and sampled edges; no crowd simulation or runtime pathfinding"}
+
+# V3: original mesh detailing, no ImageGen. All new low ornaments fit the
+# existing blocked footprints; every V2 node, edge and exact slot must survive.
+V2_NODES=(366,488,646,852)
+V2_EDGES=(678,901,1194,1586)
+V2_SLOTS=(
+    ((-5,-5),(5,-5),(-5,5),(5,5)),
+    ((-5,-5),(5,-5),(-5,5),(5,5),(-8,0),(0,-8),(0,8),(8,0)),
+    ((-5,-5),(5,-5),(-5,5),(5,5),(-8,-4),(-8,4),(-4,-8),(-4,8),(4,-8),(4,8),(8,-4),(8,4)),
+    ((-5,-5),(5,-5),(-5,5),(5,5),(-10,-2),(-10,2),(-2,-10),(-2,10),(2,-10),(2,10),(10,-2),(10,2),(-9,-5),(-9,5),(-5,-9),(-5,9)),
+)
+def floor_poly(name,points,material,z=.080):
+    area=sum(points[i][0]*points[(i+1)%len(points)][1]-points[(i+1)%len(points)][0]*points[i][1] for i in range(len(points)))
+    if area<0:points=list(reversed(points))
+    return mesh(name,[(x,y,z) for x,y in points],[tuple(range(len(points)))],material)
+def floor_rect(name,x0,y0,x1,y1,material,z=.064):
+    return floor_poly(name,[(x0,y0),(x1,y0),(x1,y1),(x0,y1)],material,z)
+def slab_batch(name,quads,material,z=.063):
+    verts=[];faces=[]
+    for x0,y0,x1,y1 in quads:
+        j=len(verts);verts.extend([(x0,y0,z),(x1,y0,z),(x1,y1,z),(x0,y1,z)]);faces.append((j,j+1,j+2,j+3))
+    if faces:mesh(name,verts,faces,material)
+def v3_paving(tier,h,slots):
+    themes=[((.25,.29,.27),(.18,.23,.22),(.09,.16,.15)),
+            ((.22,.27,.25),(.16,.22,.19),(.04,.14,.12)),
+            ((.22,.26,.30),(.14,.19,.23),(.045,.09,.15)),
+            ((.27,.26,.24),(.19,.21,.22),(.055,.075,.12))]
+    a,b,c=themes[tier-1]
+    mat("v3_slab_a",a,.72,0,.15);mat("v3_slab_b",b,.74,0,.13)
+    mat("v3_frame",c,.56,.1,.12);mat("v3_pale",(.46,.44,.33),.68,0,.12)
+    mat("v3_deep_jade",(.025,.19,.13),.40,.13,.16);mat("v3_darkstone",(.055,.085,.09),.58,.08,.16)
+    mat("v3_stele",(.16,.21,.20),.63,.05,.12);mat("v3_gold",(.61,.37,.095),.33,.68,.12)
+    mat("v3_luminous_stone",(.085,.42,.29),.28,.13,.10)
+    for o in list(bpy.context.scene.objects):
+        if o.name.startswith("court foundation"):o.data.materials[0]=M["v3_slab_a"]
+        elif o.name.startswith("border"):o.data.materials[0]=M["v3_frame"]
+    slabs=[[],[]]
+    for i in range(-int(h)+1,int(h)-1):
+        for j in range(-int(h)+1,int(h)-1):
+            slabs[(i*7+j*13+(i*j)%3)%2].append((i+.017,j+.017,i+.983,j+.983))
+    for k,quads in enumerate(slabs):slab_batch("hand-set stone paving "+str(k),quads,("v3_slab_a","v3_slab_b")[k])
+    for sign in (-1,1):
+        y0=sign*(h-.62);y1=sign*(h-.29)
+        if sign<0:
+            for x0,x1 in [(-h+.30,-.68),(.68,h-.30)]:
+                floor_rect("open entry border",x0,min(y0,y1),x1,max(y0,y1),"v3_frame",.077)
+        else:floor_rect("rear frame",-h+.30,min(y0,y1),h-.30,max(y0,y1),"v3_frame",.077)
+        x0=sign*(h-.62);x1=sign*(h-.29)
+        floor_rect("side frame",min(x0,x1),-h+.64,max(x0,x1),h-.64,"v3_frame",.077)
+    R=1.42+.12*tier
+    for j in range(8):
+        a=j*pi/4;u=Vector((cos(a),sin(a)));v=Vector((-sin(a),cos(a)))
+        pts=[tuple(u*R),tuple(u*(R+.36)+v*.10),tuple(u*(R+.62)),tuple(u*(R+.36)-v*.10)]
+        floor_poly("bronze blade compass inlay",pts,"v3_gold" if tier>=2 else "v3_pale",.081)
+    if tier>=2:
+        rad=h*.70;wide=.14+.035*tier
+        for j in range(32):
+            a=j*2*pi/32+.017;b=(j+1)*2*pi/32-.017
+            pts=[((rad-wide)*cos(a),(rad-wide)*sin(a)),(rad*cos(a),rad*sin(a)),(rad*cos(b),rad*sin(b)),((rad-wide)*cos(b),(rad-wide)*sin(b))]
+            floor_poly("engraved outer compass band",pts,"v3_deep_jade" if j%4 else "v3_gold",.083)
+    if tier>=3:
+        for j in range(8):
+            a=j*pi/4;u=Vector((cos(a),sin(a)));v=Vector((-sin(a),cos(a)));center=u*(h*.82)
+            floor_poly("four-point seal",[tuple(center+u*.27),tuple(center+v*.16),tuple(center-u*.27),tuple(center-v*.16)],"v3_gold",.083)
+    lines=[]
+    for x2,y2 in slots:
+        x=x2/2;y=y2/2
+        for sx in (-1,1):
+            for sy in (-1,1):
+                lines.append([(x+sx*.32,y+sy*.16,.082),(x+sx*.32,y+sy*.32,.082),(x+sx*.16,y+sy*.32,.082)])
+    tube_batch("flush inherited work point corner inlays",lines,.010,"v3_pale",4)
+def v3_monument(tier,monument,satellites,credits):
+    R=.65+.13*tier;cap=.82*R;stretch=(1.28,1.42,1.52,1.65)[tier-1];width=(1.65,1.90,2.0,2.15)[tier-1]
+    old_height=(2.4,3.2,4.0,4.8)[tier-1]
+    blade_col=((.15,.22,.26),(.035,.31,.22),(.35,.18,.045),(.055,.17,.48))[tier-1]
+    mat("v3_monument_blade",blade_col,.26,.67,.07)
+    mat("v3_monument_edge",(.63,.71,.74) if tier<3 else (.66,.49,.19),.24,.75,.05)
+    for o in monument:
+        for v in o.data.vertices:
+            z=v.co.z;u=max(0,min(1,(z-.42)/old_height));weight=min(1,max(0,(.82-u)/.17))
+            x=v.co.x
+            if abs(x)<cap:v.co.x=math.copysign(min(cap,abs(x)*(1+(width-1)*weight)),x)
+            v.co.z=.42+(z-.42)*stretch
+        o.data.update()
+        for slot in o.material_slots:
+            if slot.material is None:continue
+            n=slot.material.name.lower()
+            if any(k in n for k in ("_edge","_crystal_core")):slot.material=M["v3_monument_edge"]
+            elif any(k in n for k in ("_blade","_crystal")):slot.material=M["v3_monument_blade"]
+    credits[0]["court_v3_display_transform"]={"height_multiplier":stretch,"blade_width_multiplier_max":width,"width_cap_tiles":cap,"court_only_material_override":"darker blade and bright edge; library untouched"}
+    for objects,credit in zip(satellites,credits[1:]):
+        for o in objects:
+            for v in o.data.vertices:v.co.z=.395+(v.co.z-.395)*(1.18+.025*tier)
+            o.data.update()
+        credit["court_v3_display_transform"]={"height_multiplier":1.18+.025*tier}
+    ring(0,0,.175,R*.87,"v3_gold",.025);ring(0,0,.30,R*.60,"v3_gold",.022)
+    for j in range(12 if tier>=3 else 8):
+        a=j*2*pi/(12 if tier>=3 else 8);x,y=R*.78*cos(a),R*.78*sin(a)
+        rod((x,y,.125),(x,y,.185),.024,"v3_gold",n=6)
+def v3_pylons(tier,h):
+    for old in [o for o in bpy.context.scene.objects if o.name.startswith("spirit lantern stone")]:
+        x,y=old.location.x,old.location.y;rear=y>0
+        top=(1.12,1.55,1.93,2.28)[tier-1]
+        if rear and tier<=2:top+=.18
+        if rear and tier>=3:top=1.08
+        old.location.z=top+.14
+        polygon_cylinder("carved octagonal pylon foot",(x,y,.18),.265,.15,"v3_darkstone",8)
+        polygon_cylinder("bronze pylon collar",(x,y,.33),.235,.085,"v3_gold",8)
+        polygon_cylinder("engraved stone shaft",(x,y,.415),.205,top-.415,"v3_stele",8)
+        for j in range(4):
+            a=j*pi/2+pi/4;dx,dy=.19*cos(a),.19*sin(a)
+            rod((x+dx,y+dy,.43),(x+dx,y+dy,top-.10),.032,"v3_darkstone",n=6)
+        for z in (.49,top-.14):ring(x,y,z,.222,"v3_gold",.018)
+        plate_z=(.49+top-.10)/2;plate_h=max(.30,top-.59)
+        for sign in (-1,1):
+            yy=y+sign*.205
+            cube("sword doctrine inset stele",(x,yy,plate_z),(.25,.042,plate_h),"v3_darkstone",.012)
+            zz0=plate_z-plate_h*.31;zz1=plate_z+plate_h*.31;face=yy+sign*.026
+            rod((x,face,zz0),(x,face,zz1),.021,"v3_gold",n=6)
+            rod((x-.085,face,zz1-.09),(x+.085,face,zz1-.09),.017,"v3_gold",n=6)
+        cap=.25 if top<1.20 else .32
+        polygon_cylinder("carved crown",(x,y,top),cap,.085,"v3_darkstone",8)
+        polygon_cylinder("gold cap band",(x,y,top+.085),cap*.84,.06,"v3_gold",8)
+        if tier==2 and rear:
+            roof(.88,.72,top+.17,.28,corner=.09,cx=x,cy=y)
+            old.location.z=top+.57
+        elif tier>=3 and not rear:ring(x,y,top+.18,.22,"v3_gold",.027)
+def v3_galleries(tier,h):
+    if tier<3:return
+    for x in (-h+2.25,h-2.25):
+        y=h-1.65
+        for dx in (-1.48,1.48):
+            for dy in (-.90,.90):
+                for k in range(3):
+                    z=1.82+.11*k
+                    cube("stepped dougong bracket",(x+dx,y+dy,z),(.27+.16*k,.27+.13*k,.10),"wood_light" if k%2 else "wood",.017)
+        cube("carved gold gallery frieze",(x,y-.94,2.03),(2.92,.13,.16),"v3_gold",.017)
+        for k in range(5):
+            xx=x-1.2+k*.60
+            rod((xx-.13,y-1.025,2.03),(xx,y-1.025,2.085),.018,"v3_darkstone",n=6)
+            rod((xx,y-1.025,2.085),(xx+.13,y-1.025,2.03),.018,"v3_darkstone",n=6)
+        if tier==4:
+            cube("upper gallery clerestory",(x,y,3.33),(1.47,.78,.58),"wood",.045)
+            cube("upper gallery bronze course",(x,y,3.57),(1.55,.86,.09),"v3_gold",.018)
+            roof(2.40,1.65,3.66,.66,corner=.18,cx=x,cy=y)
+            rod((x,y,4.25),(x,y,4.55),.045,"v3_gold",n=10)
+            sphere("gallery jade crest",(x,y,4.57),.11,"v3_luminous_stone")
+def v3_polish(tier,size,monument,satellites,credits,baseline):
+    h=size/2
+    v3_paving(tier,h,baseline["slots_half_tiles"])
+    v3_monument(tier,monument,satellites,credits)
+    v3_pylons(tier,h)
+    v3_galleries(tier,h)
+def assert_v2_navigation(baseline,nav,tier):
+    old_nodes={tuple(n) for n in baseline["connected_nodes_half_tiles"]}
+    new_nodes={tuple(n) for n in nav["connected_nodes_half_tiles"]}
+    def edge_set(d):return {tuple(sorted((tuple(a),tuple(b)))) for a,b in d["edges_half_tiles"]}
+    old_edges=edge_set(baseline);new_edges=edge_set(nav)
+    assert len(old_nodes)==V2_NODES[tier-1] and len(old_edges)==V2_EDGES[tier-1],("V2 baseline drift",len(old_nodes),len(old_edges))
+    assert tuple(map(tuple,baseline["slots_half_tiles"]))==V2_SLOTS[tier-1]
+    assert nav["slots_half_tiles"]==baseline["slots_half_tiles"] and nav["entry_half_tiles"]==baseline["entry_half_tiles"]
+    assert nav["footprint"]==baseline["footprint"] and nav["reserved_plot"]==baseline["reserved_plot"]
+    assert old_nodes<=new_nodes,("V2 walkable nodes lost",sorted(old_nodes-new_nodes))
+    assert old_edges<=new_edges,("V2 walkable edges lost",sorted(old_edges-new_edges)[:30])
+    nav["v2_retention"]={"reference_commit":"8aff2679","retained_nodes":len(old_nodes),"retained_edges":len(old_edges),"exact_slots":True,"exact_entry":True,"footprint_unchanged":True,"all_v2_nodes_and_edges_retained":True}
+    print("V2_NAVIGATION_RETAINED",tier,len(old_nodes),len(old_edges),flush=True)
+
 def bake(asset,objects,credits,nav=None):
     lo,hi=bounds(objects)
     root=bpy.data.objects.new("MAP01 pivot",None);bpy.context.scene.collection.objects.link(root)
@@ -419,10 +587,19 @@ if GROUP in ("jian","crystal","flame"):
 else:
     tier=int(GROUP[-1])
     bpy.ops.wm.read_factory_settings(use_empty=True);M.clear()
-    size,credits,count=build_court(tier)
+    size,credits,count,monument,satellites=build_court(tier)
     objects=[o for o in bpy.context.scene.objects if o.type=="MESH"]
     sanitize_render_geometry(objects)
-    nav=nav_check(objects,size,tier);nav["satellite_swords"]=count
+    baseline=nav_check(objects,size,tier)
+    before=set(objects)
+    v3_polish(tier,size,monument,satellites,credits,baseline)
+    objects=[o for o in bpy.context.scene.objects if o.type=="MESH"]
+    sanitize_render_geometry([o for o in objects if o not in before])
+    bpy.context.view_layer.update()
+    nav=nav_check(objects,size,tier,required_slots=baseline["slots_half_tiles"])
+    assert_v2_navigation(baseline,nav,tier)
+    nav["satellite_swords"]=count
+    nav["art_revision"]="V3 premium polish"
     records+=bake("sword_court_t"+str(tier),objects,credits,nav)
     (OUT/"raw.json").write_text(json.dumps(records,indent=2))
 (OUT/"source_credits.json").write_text(json.dumps(list(SOURCE.values()),indent=2))
