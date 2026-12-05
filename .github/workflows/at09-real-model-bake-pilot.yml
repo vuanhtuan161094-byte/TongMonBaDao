@@ -1,0 +1,50 @@
+name: AT09 real model bake pilot (isolated art)
+on:
+  push:
+    branches: [art/real-model-bake-pilot-20261205]
+    paths:
+      - '.github/workflows/at09-real-model-bake-pilot.yml'
+      - 'tools/art/real_model_bake_pilot/**'
+permissions:
+  contents: read
+concurrency:
+  group: at09-real-bake-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  bake:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/art/real_model_bake_pilot
+          sparse-checkout-cone-mode: false
+      - name: Acquire and validate genuine source model bytes
+        run: |
+          set -euo pipefail
+          python3 tools/art/real_model_bake_pilot/fetch_models.py
+      - name: Install free Blender from Ubuntu archive
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends blender python3-pil
+          blender --version
+      - name: Bake identical meshes at four rotations
+        run: |
+          set -euo pipefail
+          blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python tools/art/real_model_bake_pilot/bake.py
+      - name: Verify and assemble MAP01 preview
+        run: |
+          /usr/bin/python3 tools/art/real_model_bake_pilot/compose.py
+          cp pilot_models/sources.json pilot_output/source_credits.json
+      - name: Upload compact evidence
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: at09-real-model-bake-${{ github.sha }}
+          retention-days: 1
+          path: |
+            pilot_output/*_sprite.png
+            pilot_output/*.jpg
+            pilot_output/manifest.json
+            pilot_output/source_credits.json
