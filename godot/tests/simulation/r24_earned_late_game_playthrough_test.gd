@@ -1178,6 +1178,12 @@ func _run() -> void:
         if resumed:
             _try_earned_priority_spare()
         var minutes := mini(CHUNK_MINUTES,MAX_SIM_MINUTES-simulated)
+        # CI229 spent its entire resume budget in the first 60-minute
+        # canonical poll and never reviewed a hunt. Offer a real review
+        # after five earned minutes until a new terminal expedition exists.
+        # This changes only QA batching, never the simulation clock/rates.
+        if resumed and autonomous_cycles.is_empty():
+            minutes = mini(minutes,5)
         if next_workshop_tick > state.tick:
             minutes = mini(minutes,next_workshop_tick-state.tick)
         sim_wall += minutes * 60
