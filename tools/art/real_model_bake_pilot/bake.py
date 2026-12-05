@@ -47,8 +47,10 @@ def setup_scene():
     s=bpy.context.scene
     s.render.engine="CYCLES"
     s.cycles.device="CPU"
-    s.cycles.samples=16
-    s.cycles.use_denoising=True
+    s.cycles.samples=64
+    s.cycles.use_denoising=False
+    s.cycles.use_adaptive_sampling=True
+    s.cycles.adaptive_threshold=0.035
     s.render.resolution_x=N
     s.render.resolution_y=N
     s.render.resolution_percentage=100
