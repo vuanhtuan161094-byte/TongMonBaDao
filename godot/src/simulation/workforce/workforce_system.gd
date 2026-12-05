@@ -467,6 +467,17 @@ func next_action(state: SimulationState, disciple: DiscipleState) -> StringName:
     if disciple.region_id != &"sect":
         return &""
 
+    # Explicit live Hunter role must leave a safe command window for the
+    # canonical PvE consumer. Finish existing reservations and direct orders
+    # above; never interrupt a work cycle, paid study, training slot or care.
+    # Injured or tired hunters continue through the ordinary recovery path.
+    if owns_v2 and disciple.injury_level == 0 and disciple.stamina > 22.0 \
+            and state.p1_organization_enabled and state.sect.work_policy == POLICY_PRODUCTION \
+            and EconomySystem.new().live_business_enabled(state) \
+            and OrganizationSystem.new().combat_role_for_disciple(state,disciple.id) == OrganizationSystem.ROLE_HUNTER \
+            and DiscipleTrainingPolicyV2.current_policy(disciple) == DiscipleTrainingPolicyV2.POLICY_BALANCED:
+        return &"HOLD"
+
     var schedule_started_usec := Time.get_ticks_usec() if performance_logging_enabled else 0
     var phase := schedule_phase(state, disciple)
     _record_performance_stage("workforce_schedule_phase",schedule_started_usec)

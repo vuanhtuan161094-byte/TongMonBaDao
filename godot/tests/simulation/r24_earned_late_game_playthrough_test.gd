@@ -386,7 +386,7 @@ func _try_earned_hunter_intent() -> void:
     ids.sort()
     for raw_id in ids:
         var worker: DiscipleState = state.disciples[raw_id]
-        if worker.id == selected or worker.worksite_building_id != &"" \
+        if worker.id == selected or worker.worksite_building_id != &"" or worker.work_group_id != &"" \
                 or organization.combat_role_for_disciple(state,worker.id) != &"" \
                 or not worker.direct_command.is_empty() \
                 or DiscipleTrainingPolicyV2.current_policy(worker) != DiscipleTrainingPolicyV2.POLICY_BALANCED:
@@ -398,6 +398,25 @@ func _try_earned_hunter_intent() -> void:
             print("R24_EARNED_HUNTER_INTENT "+JSON.stringify({"hunter":str(worker.id),
                 "tick":state.tick,"player_role_command":true,"worksite_preserved":true}))
             return
+    # All eight existing disciples may already have a useful occupation.
+    # Prefer a real new recruit and paid residence, not poaching a producer.
+    if RecruitmentSystem.new().can_accept_more(state):
+        var candidates: Array = state.recruitment_candidates.keys()
+        candidates.sort()
+        if not candidates.is_empty():
+            var candidate_id := StringName(str(candidates[0]))
+            var recruited := RecruitmentSystem.new().accept_candidate(state,candidate_id)
+            if bool(recruited.get("ok",false)) and organization.assign_combat_role(state,candidate_id,OrganizationSystem.ROLE_HUNTER):
+                var hunter: DiscipleState = state.disciples[candidate_id]
+                if hunter.v63_combat_branch_id == &"":
+                    var branch := SectASCharCandidateBridgeV1.assign_branch(state,hunter,"ngu_kiem")
+                    print("R24_EARNED_HUNTER_BRANCH "+JSON.stringify(branch))
+                WorkforceSystem.new().set_work_preference(state,candidate_id,WorkforceSystem.PROF_TALISMAN,3)
+                print("R24_EARNED_HUNTER_RECRUIT "+JSON.stringify({"tick":state.tick,"hunter":str(candidate_id),"reply":recruited}))
+                return
+    else:
+        var house := SectResidenceSystemV1.construct(state,"qa-autonomous-hunter-house")
+        print("R24_EARNED_HUNTER_RESIDENCE "+JSON.stringify({"tick":state.tick,"reply":house}))
     print("R24_EARNED_HUNTER_BLOCK "+JSON.stringify({"tick":state.tick,"reason":"no_unoccupied_real_hunter"}))
 
 # One actual trip per continuation, using the same command consumer as Web.
@@ -570,6 +589,28 @@ func _try_earned_dispatch() -> void:
                     return
         print("R24_EARNED_LOGISTICS_BLOCK "+JSON.stringify({"tick":state.tick,"worker":str(hauler.id),"action":str(hauler.current_action),"active_job":str(hauler.active_job_id)}))
 
+# Buy only the genuine shortfall from the real NPC quota/stock/cash.
+# Never acquire an input with a zero price or a made-up supplier.
+func _try_paid_workshop_inputs(inputs: Dictionary,tag: String) -> void:
+    var economy := EconomySystem.new()
+    var warehouse := WarehouseSystem.new()
+    economy.sync_market_day(state)
+    for raw in inputs:
+        var item := StringName(str(raw))
+        var missing := maxi(0,int(inputs[raw])-warehouse.available_quantity(state,item))
+        if missing == 0:
+            continue
+        var unit_price := economy.market_purchase_price(state,item)
+        if unit_price <= 0:
+            continue
+        var available := int(state.sect.economy_a_market_stock.get(str(item),0))
+        var quantity := mini(missing,mini(available,economy.market_buy_remaining(state)))
+        quantity = mini(quantity,maxi(1,int(state.sect.economy_a_policy.get("market_max_per_buy",5))))
+        if quantity <= 0:
+            continue
+        var bought := economy.buy_from_npc_v1(state,item,quantity,"%s:%d:%s"%[tag,state.tick,str(item)])
+        print("R24_EARNED_WORKSHOP_INPUT "+JSON.stringify({"tick":state.tick,"item":str(item),"missing":missing,"reply":bought}))
+
 func _try_earned_workshop() -> void:
     next_workshop_tick = -1
     if not R24EarnedGear.enabled(state):
@@ -659,11 +700,25 @@ func _try_earned_workshop() -> void:
                 if hall.status == BuildingSystem.STATUS_ACTIVE:
                     reply = buildings.start_upgrade(state,hall.id,"qa-workshop-hall:%d"%hall.level)
             else:
+                if not plan.is_empty() and EconomySystem.new().r11_can_invest(state,int(plan["fee"])):
+                    _try_paid_workshop_inputs(plan.get("bom",{}),"qa-forge-upgrade-input")
                 reply = R24EarnedGear.start_upgrade(state,worker_id)
             _remember_workshop_finish(reply)
-            print("R24_EARNED_WORKSHOP_UPGRADE "+JSON.stringify({"tick":state.tick,"forge_level":site.level,"reply":reply}))
+            var missing: Dictionary = {}
+            for raw in plan.get("bom",{}):
+                var shortage := maxi(0,int(plan["bom"][raw])-WarehouseSystem.new().available_quantity(state,StringName(str(raw))))
+                if shortage > 0:
+                    missing[str(raw)] = shortage
+            print("R24_EARNED_WORKSHOP_UPGRADE "+JSON.stringify({"tick":state.tick,"forge_level":site.level,"reply":reply,
+                "capital":EconomySystem.new().r11_capital_budget(state),"missing_inputs":missing,"required_fee":int(plan.get("fee",0))}))
             return
         var kind := "talisman_craft" if data.get("talisman_learned",{}).get(str(worker_id),{}).has(variant) else ("talisman_learn" if data.get("talisman_blueprints",{}).has(variant) else "talisman_research")
+        if not worker.work_preferences.has("talisman"):
+            workforce.set_work_preference(state,worker_id,WorkforceSystem.PROF_TALISMAN,3)
+        if kind == "talisman_research":
+            _try_paid_workshop_inputs(row.get("research_inputs",{}),"qa-talisman-research-input")
+        elif kind == "talisman_craft":
+            _try_paid_workshop_inputs(row.get("inputs",{}),"qa-talisman-craft-input")
         reply = R24EarnedGear.start_talisman_order(state,worker_id,kind,variant)
     _remember_workshop_finish(reply)
     print("R24_EARNED_WORKSHOP_ORDER "+JSON.stringify({"tick":state.tick,"worker":str(worker.id),"reply":reply}))
@@ -693,6 +748,31 @@ func _try_earned_formation() -> void:
     ids.sort()
     var routes: Array = V63LearningSystem.r24_skill_routes().keys()
     routes.sort()
+    # The prior Save has zero selected formation branches. Simulate the
+    # real player's one-time school choice only for a ready uncommitted
+    # disciple; never rewrite a chosen branch, skill or profession level.
+    var formation_branch := "tu_linh_tran"
+    var formation_members := 0
+    for id in ids:
+        var member: DiscipleState = state.disciples[id]
+        if str(member.v63_combat_branch_id) == formation_branch and member.id != selected \
+                and organization.combat_role_for_disciple(state,member.id) == &"":
+            formation_members += 1
+    if formation_members < 2:
+        for id in ids:
+            var member: DiscipleState = state.disciples[id]
+            if member.id == selected or organization.combat_role_for_disciple(state,member.id) != &"" \
+                    or member.v63_combat_branch_id != &"" or not R24EarnedGear.worker_available_for_mentoring(state,member) \
+                    or workforce.command_kind(member) != &"" or (member.work_preferences.has("formation") and int(member.work_preferences["formation"]) <= 0):
+                continue
+            var admitted := SectASCharCandidateBridgeV1.assign_branch(state,member,formation_branch)
+            print("R24_EARNED_FORMATION_BRANCH "+JSON.stringify({"tick":state.tick,"member":str(member.id),"reply":admitted}))
+            if bool(admitted.get("ok",false)):
+                workforce.set_work_preference(state,member.id,WorkforceSystem.PROF_FORMATION,3)
+                formation_members += 1
+                if formation_members >= 2:
+                    break
+    var overrides := V63FeatureGates.persisted_preview_overrides(state)
     var branch_counts: Dictionary = {}
     var rejection_counts: Dictionary = {}
     var candidates_by_skill: Dictionary = {}
@@ -712,7 +792,7 @@ func _try_earned_formation() -> void:
             var key := str(raw)
             if not key.begins_with("tmb.skill.formation."+branch+".") or learner.v63_learned_skill_nodes.has(key):
                 continue
-            var check := learning.can_start_study(state,learner,StringName(key))
+            var check := learning.can_start_study(state,learner,StringName(key),overrides)
             if not bool(check.get("ok",false)):
                 var reason := str(check.get("reason","unknown"))
                 rejection_counts[reason] = int(rejection_counts.get(reason,0))+1
@@ -723,7 +803,7 @@ func _try_earned_formation() -> void:
             if mentor_id != &"" and mentor_id != selected:
                 var mentor: DiscipleState = state.disciples[mentor_id]
                 if organization.combat_role_for_disciple(state,mentor_id) == &"" and workforce.command_kind(mentor) == &"" and (not mentor.work_preferences.has("formation") or int(mentor.work_preferences["formation"]) > 0):
-                    var result := learning.start_study(state,learner,StringName(key),"qa-formation:%d:%s"%[state.tick,str(learner.id)],{},mentor_id)
+                    var result := learning.start_study(state,learner,StringName(key),"qa-formation:%d:%s"%[state.tick,str(learner.id)],overrides,mentor_id)
                     print("R24_EARNED_FORMATION_ORDER "+JSON.stringify({"tick":state.tick,"learner":str(learner.id),"mentor":str(mentor_id),"skill":key,"reply":result}))
                     if bool(result.get("ok",false)):
                         return
@@ -744,7 +824,7 @@ func _try_earned_formation() -> void:
         if has_teacher:
             continue
         var teacher: DiscipleState = state.disciples[eligible[0]]
-        var result := learning.start_study(state,teacher,StringName(key),"qa-formation-first:%d:%s"%[state.tick,str(teacher.id)])
+        var result := learning.start_study(state,teacher,StringName(key),"qa-formation-first:%d:%s"%[state.tick,str(teacher.id)],overrides)
         print("R24_EARNED_FORMATION_FIRST_STUDY "+JSON.stringify({"tick":state.tick,"teacher":str(teacher.id),"skill":str(key),"reply":result}))
         if bool(result.get("ok",false)):
             return
@@ -879,7 +959,8 @@ func _run() -> void:
     var simulated := 0
     var status := "TIMEBOX_NO_UNEARNED_REALM"
     var last_cold_tick := 0
-    var autonomous_reviewed := false
+    var autonomous_cycles: Array = []
+    var autonomous_attempts := 0
     var budget := RESUME_WALL_BUDGET_MS if resumed else WALL_BUDGET_MS
     while simulated < MAX_SIM_MINUTES and Time.get_ticks_msec()-wall_start < budget:
         _try_capital_recovery()
@@ -899,8 +980,8 @@ func _run() -> void:
             print("R24_EARNED_CLOCK_BLOCK "+JSON.stringify(advanced))
             break
         simulated += minutes
-        if resumed and not autonomous_reviewed:
-            autonomous_reviewed = true
+        if resumed and autonomous_cycles.size() < 3 and Time.get_ticks_msec()-wall_start < budget:
+            autonomous_attempts += 1
             _try_earned_hunter_intent()
             var cycle := _earned_autonomous_cycle(sim_wall)
             print("R24_EARNED_AUTONOMOUS_CYCLE "+JSON.stringify(cycle))
@@ -909,7 +990,16 @@ func _run() -> void:
                 return
             sim_wall = int(cycle.get("end_wall",sim_wall))
             simulated += int(cycle.get("ticks",0))
-            hunt_evidence = cycle
+            if str(cycle.get("action","")) == "terminal":
+                autonomous_cycles.append(cycle)
+                # A completed expedition must survive a fresh runtime, not
+                # just a snapshot held by the same in-memory session.
+                if not _cold_reopen(sim_wall):
+                    return
+                last_cold_tick = simulated
+            hunt_evidence = {"attempts":autonomous_attempts,
+                "completed_cycles":autonomous_cycles.duplicate(true),
+                "last_review":cycle,"three_cycle_target_met":autonomous_cycles.size() >= 3}
 
         var p: Dictionary = state.disciples[selected].v2_realm_progress["cultivation"]
         for target in [11,21,30]:
