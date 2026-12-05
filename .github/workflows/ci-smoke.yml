@@ -123,6 +123,32 @@ jobs:
         if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && github.event_name == 'workflow_dispatch' }}
         run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/presentation/r24_funded_hall_entry_test.gd
 
+      # Opt-in evidence only. These tests are NOT a naturally earned 1-to-30 playthrough.
+      - name: Late-game QA — New Game R3 real three-process Save and PvE lineage
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[late-game-qa]') }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for phase in create continue verify; do
+            echo "LATE_GAME_QA R3 phase=$phase"
+            bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/one_game_r3_continuous_save_test.gd -- "$phase"
+          done
+      - name: Late-game QA — Realm / Body 2x300 progression and breakthrough gates
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[late-game-qa]') }}
+        run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/dv2_03_realm_body_progress_test.gd
+      - name: Late-game QA — Earned worksite funding, 30 paid slots and cold Save
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[late-game-qa]') }}
+        run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/eco05_real_funded_30_slots_test.gd
+      - name: Late-game QA — Organic opening PvE, loot settlement and respawn Save
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[late-game-qa]') }}
+        run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/pve_p0_natural_solo_reward_test.gd
+      - name: Late-game QA — Profession paid consumers and equipment lifecycle
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[late-game-qa]') }}
+        run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/r24_profession_consumer_lifecycle_test.gd
+      - name: Late-game QA — Zero-capital earned economy and NPC sale
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[late-game-qa]') }}
+        run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/r24_economy_closure_test.gd
+
   # Explicitly requested one-off visual capture; ordinary pushes remain smoke-only.
   pve_video:
     if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[pve-video]') }}
