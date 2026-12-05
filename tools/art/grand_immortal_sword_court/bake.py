@@ -485,6 +485,81 @@ def v3_monument(tier,monument,satellites,credits):
     for j in range(12 if tier>=3 else 8):
         a=j*2*pi/(12 if tier>=3 else 8);x,y=R*.78*cos(a),R*.78*sin(a)
         rod((x,y,.125),(x,y,.185),.024,"v3_gold",n=6)
+
+def v3_sword_readability(tier,monument,satellites,credits):
+    # Evidence: V3's satellite blades are near needle silhouettes even at 180%.
+    # Correct display proportions on actual source meshes only; no new sword assets.
+    # Maintain socket-centered geometry and lower clearances; do not move swords.
+    mat("v3_readable_steel",(.30,.39,.43),.31,.50,.05)
+    mat("v3_readable_jade",(.035,.28,.21),.33,.34,.08)
+    mat("v3_readable_azure",(.065,.18,.48),.31,.42,.05)
+    mat("v3_readable_ember",(.52,.17,.045),.32,.40,.07)
+    mat("v3_readable_edge",(.67,.72,.69),.25,.57,.04)
+    mat("v3_readable_bronze",(.65,.41,.13),.31,.62,.04)
+    # Projected x and y ground axes both have 25px/tile at 100%.
+    # Target modest 8-12px blade widths for satellites rather than thin needles.
+    def shape(objects,credit,center,base_z,target,cap,is_main):
+        # The actual imported meshes have identity transforms and baked coordinates.
+        points=np.array([tuple(v.co) for o in objects for v in o.data.vertices])
+        height=float(points[:,2].max()-base_z)
+        assert height>0
+        # Sample intersections of real mesh edges at three cross sections.
+        # This also supports a straight low-poly blade with no intermediate vertices.
+        def section_spans():
+            samples=[]
+            for fraction in (.25,.40,.55):
+                z=base_z+height*fraction
+                xy=[]
+                for o in objects:
+                    for e in o.data.edges:
+                        a,b=(o.data.vertices[i].co for i in e.vertices)
+                        if min(a.z,b.z)<=z<=max(a.z,b.z) and abs(b.z-a.z)>1e-8:
+                            f=(z-a.z)/(b.z-a.z)
+                            xy.append((a.x+f*(b.x-a.x),a.y+f*(b.y-a.y)))
+                if len(xy)>1:samples.append(np.ptp(np.asarray(xy),axis=0))
+            assert samples,("blade cross-section unavailable",credit["family"])
+            return np.max(np.asarray(samples),axis=0)
+        spans=section_spans()
+        axis=int(np.argmax(spans))
+        old_width=float(spans[axis])
+        assert old_width>1e-5
+        # Axis selection uses actual mid-blade geometry, not crossguard covariance.
+        # Preserve source proportions when already readable.
+        factor=max(1.,min(24.,target/old_width))
+        for o in objects:
+            for v in o.data.vertices:
+                u=max(0.,min(1.,(v.co.z-base_z)/height))
+                # Smoothly taper the edit to zero at 87% of source sword height.
+                weight=min(1.,max(0.,(.87-u)/.19))
+                offset=v.co[axis]-center[axis]
+                if abs(offset)<cap:
+                    expanded=math.copysign(min(cap,abs(offset)*(1+(factor-1)*weight)),offset)
+                    v.co[axis]=center[axis]+expanded
+            o.data.update()
+            if not is_main:
+                # Original source material names recorded in each credit manifest.
+                # Override only existing blade/edge surfaces on the display copy.
+                body={"jian":"v3_readable_steel","crystal":"v3_readable_jade","flame":"v3_readable_ember"}[credit["family"]]
+                if credit["family"]=="crystal" and credit["variant"] in ("azure","violet"):body="v3_readable_azure"
+                for slot in o.material_slots:
+                    if slot.material is None:continue
+                    name=slot.material.name.lower()
+                    if any(k in name for k in ("_edge","_crystal_core","_crystal_edge")):
+                        slot.material=M["v3_readable_edge"]
+                    elif any(k in name for k in ("_blade","_crystal","_ember")):
+                        slot.material=M[body]
+        width=float(section_spans()[axis])
+        # Never claim readability from nominal multipliers; measure actual geometry.
+        assert width+1e-5>=old_width,("blade narrowed",credit["family"])
+        credit["v3_readability"]={"measured_axis":"xy"[axis],"mid_blade_width_before_tiles":round(old_width,5),"mid_blade_width_after_tiles":round(width,5),"target_tiles":target,"socket_cap_tiles":cap,"display_only":True,"upper_13_percent_unchanged":True}
+        print("SWORD_READABILITY",tier,credit["family"],round(old_width,4),round(width,4),target,flush=True)
+    # Central blade remains the visual focus. Keep width smaller than pedestal radius.
+    R=.65+.13*tier
+    shape(monument,credits[0],(0.,0.),.42,(.62,.72,.84,.92)[tier-1],R*.72,True)
+    for objects,credit in zip(satellites,credits[1:]):
+        lo,hi=bounds(objects);center=((lo.x+hi.x)/2,(lo.y+hi.y)/2)
+        shape(objects,credit,center,.395,(.30,.34,.38,.42)[tier-1],.29,False)
+
 def v3_pylons(tier,h):
     for old in [o for o in bpy.context.scene.objects if o.name.startswith("spirit lantern stone")]:
         x,y=old.location.x,old.location.y;rear=y>0
@@ -537,6 +612,7 @@ def v3_polish(tier,size,monument,satellites,credits,baseline):
     h=size/2
     v3_paving(tier,h,baseline["slots_half_tiles"])
     v3_monument(tier,monument,satellites,credits)
+    v3_sword_readability(tier,monument,satellites,credits)
     v3_pylons(tier,h)
     v3_galleries(tier,h)
 def assert_v2_navigation(baseline,nav,tier):
@@ -548,8 +624,8 @@ def assert_v2_navigation(baseline,nav,tier):
     assert tuple(map(tuple,baseline["slots_half_tiles"]))==V2_SLOTS[tier-1]
     assert nav["slots_half_tiles"]==baseline["slots_half_tiles"] and nav["entry_half_tiles"]==baseline["entry_half_tiles"]
     assert nav["footprint"]==baseline["footprint"] and nav["reserved_plot"]==baseline["reserved_plot"]
-    assert old_nodes<=new_nodes,("V2 walkable nodes lost",sorted(old_nodes-new_nodes))
-    assert old_edges<=new_edges,("V2 walkable edges lost",sorted(old_edges-new_edges)[:30])
+    assert old_nodes==new_nodes,("V2 walkable nodes changed",sorted(old_nodes-new_nodes),sorted(new_nodes-old_nodes))
+    assert old_edges==new_edges,("V2 walkable edges changed",sorted(old_edges-new_edges)[:30],sorted(new_edges-old_edges)[:30])
     nav["v2_retention"]={"reference_commit":"8aff2679","retained_nodes":len(old_nodes),"retained_edges":len(old_edges),"exact_slots":True,"exact_entry":True,"footprint_unchanged":True,"all_v2_nodes_and_edges_retained":True}
     print("V2_NAVIGATION_RETAINED",tier,len(old_nodes),len(old_edges),flush=True)
 

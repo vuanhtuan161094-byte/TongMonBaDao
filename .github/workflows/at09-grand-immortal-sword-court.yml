@@ -1,4 +1,4 @@
-name: AT09 grand immortal sword court V3 (isolated art)
+name: AT09 grand immortal sword court V3 readability (isolated art)
 on:
   push:
     branches: [art/real-model-bake-pilot-20261205]
@@ -36,7 +36,7 @@ jobs:
         run: /usr/bin/python3 tools/art/grand_immortal_sword_court/verify.py ${{ matrix.group }}
       - uses: actions/upload-artifact@v4
         with:
-          name: immortal-sword-v3-${{ matrix.group }}
+          name: immortal-sword-v3-readability-${{ matrix.group }}
           retention-days: 3
           path: |
             sword_output/${{ matrix.group }}/*.blend
