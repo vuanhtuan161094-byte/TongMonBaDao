@@ -266,6 +266,14 @@ func r24_funded_jobs_enabled(state: SimulationState) -> bool:
     return state != null and state.sect.economy_a_enabled \
         and bool(state.sect.economy_a_policy.get("r24_funded_jobs",false))
 
+# Only new normal V2 production must have an authored funded quote. The -1
+# sentinel is still valid for legacy in-flight settlement and unpaid self-study.
+# Keep that distinction at producer admission, not in generic cash admission.
+func r24_production_quote_required(state: SimulationState, worker: DiscipleState) -> bool:
+    return r24_funded_jobs_enabled(state) and worker != null \
+        and DiscipleRealmProgressV2.owns_v2_progression(worker) \
+        and not bool(state.sect.economy_a_policy.get("sx_v55_bulk_production",false))
+
 func r24_quote_cents(state: SimulationState, worker: DiscipleState,
         profession: StringName, content_id: String, quality: int = 0) -> int:
     if not r24_funded_jobs_enabled(state) or worker == null \
@@ -658,6 +666,26 @@ func r12_live_consumers_enabled(state: SimulationState) -> bool:
     var hall := _r7_dispatch_hall(state)
     return hall != null and bool(hall.production_state.get(R12_LIVE_KEY,false))
 
+# The existing zero-capital source is work, not an automatic cash grant.
+# Only explicit personal mining opt-in may borrow an idle worker for recovery;
+# canonical ECO01 admission still owns occupation, finish time and cooldown.
+func auto_capital_recovery(state: SimulationState) -> Dictionary:
+    if not r12_live_consumers_enabled(state) or not state.sect.workforce_enabled or state.sect.work_policy != WorkforceSystem.POLICY_PRODUCTION or bool(state.sect.economy_a_policy.get("sx_v55_bulk_production",false)) or r24_available_cash(state) > 0:
+        return {"ok":false,"reason":"auto_recovery_policy_or_funds"}
+    var origin := Eco01OriginVein.new()
+    var status := origin.snapshot(state)
+    if not bool(status.get("ready",false)) or bool(status.get("busy",false)):
+        return {"ok":false,"reason":"auto_recovery_site_or_cooldown"}
+    var workforce := WorkforceSystem.new()
+    for id in origin.eligible_workers(state):
+        var worker: DiscipleState = state.disciples[id]
+        if int(worker.work_preferences.get("mining",0)) <= 0 or workforce.command_kind(worker) != &"" or not [&"IDLE",&"EVALUATE",&"HOLD"].has(worker.current_action):
+            continue
+        var started := origin.start(state,worker.id)
+        if bool(started.get("ok",false)):
+            return started
+    return {"ok":false,"reason":"auto_recovery_no_opted_worker"}
+
 func r12_field_default(state: SimulationState, field_data: Dictionary) -> bool:
     if field_data.has("r9_lifecycle"):
         return bool(field_data["r9_lifecycle"])
@@ -859,7 +887,7 @@ func r24_market_escrow_remaining(state: SimulationState) -> int:
         elif str(receipt.get("kind","")) == "market" and bool(receipt.get("r24_funded_buyer",false)):
             balance -= maxi(0,int(receipt.get("earned",0)))
     var dispatch := r7_active_dispatch(state)
-    if int(dispatch.get("day",-1)) == day:
+    if int(dispatch.get("day",-1)) == day and R24_SALE_PRICES.has(str(dispatch.get("resource_id",""))):
         balance -= maxi(0,int(dispatch.get("earned",0)))
     return maxi(0,balance)
 
@@ -1102,8 +1130,9 @@ func sell_to_npc_v1(state: SimulationState, resource_id: StringName, quantity: i
 
 
 # R7 funded local dispatch: a single existing Hall worksite slot carries real
-# Warehouse stock to the existing NPC buyer. No new merchant capital, rare
-# tradability, market price, region unlock, Save schema or PvE reward.
+# Warehouse stock to the existing NPC buyer. Ordinary NPC sales keep their
+# authorized external-income quota; monster materials additionally reserve
+# genuinely funded buyer escrow. No new buyer capital, price, quota or source.
 const R7_DISPATCH_KEY := "r7_funded_dispatch"
 const R7_DISPATCH_PREFIX := "r7-dispatch:"
 const R7_DISPATCH_TICKS := 1
@@ -1145,7 +1174,7 @@ func auto_surplus_dispatch(state: SimulationState) -> Dictionary:
     var best := {}
     for raw_id in resource_ids:
         var resource := StringName(raw_id)
-        if not R24_SALE_PRICES.has(str(resource)):
+        if market_sell_price(resource) <= 0:
             continue
         var rule := warehouse.rule(state,resource)
         if bool(rule.get("locked",false)) or int(rule.get("reserve_min",0)) <= 0:
@@ -1182,7 +1211,7 @@ func auto_surplus_dispatch(state: SimulationState) -> Dictionary:
     return {"ok":false,"reason":"auto_dispatch_no_funded_worker"}
 
 func start_funded_dispatch(state: SimulationState, worker_id: StringName, resource_id: StringName, quantity: int, request_id: String) -> Dictionary:
-    if not r24_funded_jobs_enabled(state) or request_id.is_empty() or request_id.length() > 100 or not R24_SALE_PRICES.has(str(resource_id)):
+    if not r24_funded_jobs_enabled(state) or request_id.is_empty() or request_id.length() > 100 or market_sell_price(resource_id) <= 0:
         return {"ok":false,"reason":"funded_dispatch_not_authorized"}
     var id := R7_DISPATCH_PREFIX+request_id
     var receipt_id := "market:"+id
@@ -1294,17 +1323,17 @@ func process_funded_dispatch(state: SimulationState) -> void:
     var earned := int(job["earned"])
     sync_market_day(state)
     var stock := int(state.sect.economy_a_market_stock.get(resource,0))
-    if quantity <= 0 or earned <= 0 or not R24_SALE_PRICES.has(resource) or earned != int(job["unit_price"])*quantity or int(job["unit_price"]) != market_sell_price(StringName(resource)) or quantity > WarehouseSystem.MAX_SAFE_STACK-stock or state.sect.spirit_stones > V2_MAX_STONES-earned:
+    if quantity <= 0 or earned <= 0 or market_sell_price(StringName(resource)) <= 0 or earned != int(job["unit_price"])*quantity or int(job["unit_price"]) != market_sell_price(StringName(resource)) or quantity > WarehouseSystem.MAX_SAFE_STACK-stock or state.sect.spirit_stones > V2_MAX_STONES-earned:
         cancel_funded_dispatch(state,id)
         return
-    # Original buyer reservation remains held until this synchronous commit.
-    # Other purchases/sales cannot consume the held NPC budget or quota.
+    # Original quota and, for monster materials, buyer cash remain reserved.
+    # Ordinary authorized NPC sales retain the existing external-income source.
     state.sect.economy_a_market_stock[resource] = stock+quantity
     state.sect.economy_a_market_units_sold += quantity
     state.sect.spirit_stones += earned
     state.sect.economy_a_receipts["market:"+id] = {"kind":"market","request_id":id,"worker_id":str(worker.id),
         "resource_id":resource,"quantity":quantity,"unit_price":int(job["unit_price"]),"earned":earned,
-        "day":day,"tick":state.tick,"r24_funded_buyer":true,"dispatch":true}
+        "day":day,"tick":state.tick,"r24_funded_buyer":R24_SALE_PRICES.has(resource),"dispatch":true}
     state.sect.economy_a_event_count += 1
     settle_work_wage(state,worker,id,int(job["wage_cents"]),
         {"profession":"logistics","inputs":{resource:quantity},"outputs":{"npc_delivered":quantity},"elapsed_ticks":R7_DISPATCH_TICKS})

@@ -1,0 +1,231 @@
+extends SceneTree
+
+# Isolated fixtures exercise the canonical consumers and SaveService. Initial
+# funds, knowledge prerequisites and profession levels are not player grants.
+const TALISMAN := "design.phu.01.r01"
+const ARTIFACT := "design.phapbao.02.r02"
+const CLOAK := "design.gear.r01.cloak"
+
+func _init() -> void:
+    call_deferred("_run")
+
+func _check(ok: bool, detail: String) -> bool:
+    if not ok:
+        push_error("R24 PROFESSION CONSUMERS: "+detail)
+    return ok
+
+func _fixture() -> Dictionary:
+    var state := P37Factory.create_state(3035125)
+    var economy := EconomySystem.new()
+    if not bool(economy.enable_v1(state).get("ok",false)) or not bool(economy.configure_v1(state,"r24_funded_jobs",true).get("ok",false)):
+        return {}
+    state.sect.equipment_enabled = true
+    state.sect.workforce_enabled = true
+    state.sect.work_policy = WorkforceSystem.POLICY_PRODUCTION
+    state.sect.equipment_policy = EquipmentSystem.POLICY_COMBAT
+    state.sect.economy_a_policy["sect_pay_reserve"] = 0
+    state.sect.spirit_stones = 100000
+    state.sect.disciple_v2_birth_enabled = true
+    state.sect.v2_training_enabled = true
+    state.sect.v2_training_rules = DiscipleTrainingContentV2.canonical_rules()
+    state.sect.disciple_capacity = state.disciples.size()+2
+    var ids: Array = []
+    for seed_value in [303811,303812]:
+        var candidate := DiscipleGeneratorOpenPoints.new().generate_candidate(state,DiscipleGeneratorV2.SOURCE_ORDINARY,seed_value)
+        if candidate == null:
+            return {}
+        state.recruitment_candidates[candidate.id] = candidate
+        if not bool(RecruitmentSystem.new().accept_candidate(state,candidate.id).get("ok",false)):
+            return {}
+        ids.append(candidate.id)
+    ids.sort()
+    var buildings := BuildingSystem.new()
+    var site := buildings.create_building(BuildingSystem.TYPE_R24_FORGE)
+    site.level = 30
+    site.production_state = {"jobs":[],"blueprints":{},"learned":{},"sequence":0}
+    state.buildings[str(site.id)] = site
+    for worker in state.disciples.values():
+        if worker.work_group_id == &"forge_hall":
+            worker.work_group_id = &""
+            worker.worksite_building_id = &""
+        worker.work_preferences["talisman"] = 0
+    for id in ids:
+        var worker: DiscipleState = state.disciples[id]
+        worker.work_group_id = site.worker_group_id
+        worker.worksite_building_id = site.id
+        worker.current_action = &"EVALUATE"
+        worker.work_preferences["talisman"] = 4
+    state.sect.workforce_event_count += 1
+    state.building_event_count += 1
+    return {"state":state,"site":site,"learner":state.disciples[ids[0]],"mentor":state.disciples[ids[1]]}
+
+func _add_inputs(state: SimulationState, inputs: Dictionary) -> bool:
+    var warehouse := WarehouseSystem.new()
+    for material in inputs:
+        if not warehouse.add(state,StringName(material),int(inputs[material])):
+            return false
+    return true
+
+func _finish(state: SimulationState, site: BuildingState, order: Dictionary) -> bool:
+    if not bool(order.get("ok",false)):
+        return false
+    state.tick = int(order["finish_tick"])
+    R24EarnedGear.process_site(state,site)
+    return site.production_state.get("settled_jobs",{}).has(str(order["job_id"]))
+
+func _reload(state: SimulationState, name: String) -> SimulationState:
+    var path := "user://qa_r24_profession_consumer_"+name+".json"
+    for suffix in ["",".bak",".tmp"]:
+        if FileAccess.file_exists(path+suffix):
+            DirAccess.remove_absolute(ProjectSettings.globalize_path(path+suffix))
+    var saves := SaveService.new()
+    var result: SimulationState = null
+    if saves.save_to_path(state,path) == OK:
+        result = saves.load_from_path(path)
+    for suffix in ["",".bak",".tmp"]:
+        if FileAccess.file_exists(path+suffix):
+            DirAccess.remove_absolute(ProjectSettings.globalize_path(path+suffix))
+    return result
+
+func _talisman_mentor() -> bool:
+    var fixture := _fixture()
+    if not _check(not fixture.is_empty(),"mentor fixture"): return false
+    var state: SimulationState = fixture["state"]
+    var site: BuildingState = fixture["site"]
+    var learner: DiscipleState = fixture["learner"]
+    var mentor: DiscipleState = fixture["mentor"]
+    var learner_id := learner.id
+    var mentor_id := mentor.id
+    var site_id := str(site.id)
+    var row: Dictionary = R24EarnedGear.talisman_catalogue()[TALISMAN]
+    if not _check(_add_inputs(state,row["research_inputs"]) and _add_inputs(state,row["inputs"]),"talisman fixture inputs"): return false
+    if not _check(_finish(state,site,R24EarnedGear.start_talisman_order(state,mentor_id,"talisman_research",TALISMAN)),"paid talisman research"): return false
+    if not _check(_finish(state,site,R24EarnedGear.start_talisman_order(state,mentor_id,"talisman_learn",TALISMAN)),"mentor personal recipe learning"): return false
+    mentor.profession_xp["talisman"] = 24.0
+    var before_cash := state.sect.spirit_stones
+    var before_wallet := mentor.spirit_stones
+    var learner_wallet := learner.spirit_stones
+    var before_carry := int(mentor.metrics.get("r24_wage_fraction_cents",0))
+    var learner_xp := WorkforceSystem.new().profession_xp(learner,WorkforceSystem.PROF_TALISMAN)
+    var mentor_xp := WorkforceSystem.new().profession_xp(mentor,WorkforceSystem.PROF_TALISMAN)
+    var order := R24EarnedGear.auto_talisman_order(state)
+    if not _check(bool(order.get("ok",false)),"automatic paid mentor admission: "+str(order)): return false
+    var job: Dictionary = site.production_state["jobs"][0]
+    var quote := int(job.get("r24_wage_cents",-1))
+    if not _check(str(job["kind"]) == "talisman_learn" and str(job["worker_id"]) == str(learner_id) and str(job["mentor_id"]) == str(mentor_id) and quote > 0 and R24EarnedGear.occupied_job_slots(site.production_state["jobs"]) == 2 and EconomySystem.new().r24_reserved_wages(state) == ceili(float(quote)/100.0),"mentor roles, slot and wage reservation"): return false
+    if not _check(R24EarnedGear.worker_busy(state,learner_id) and R24EarnedGear.worker_busy(state,mentor_id) and state.sect.spirit_stones == before_cash and not bool(R24EarnedGear.auto_talisman_order(state).get("ok",false)),"both workers reserved without admission payout"): return false
+    var frozen_finish := int(job["finish_tick"])
+    mentor.injury_level = 1
+    state.tick += 3
+    R24EarnedGear.process_site(state,site)
+    job = site.production_state["jobs"][0]
+    if not _check(int(job["finish_tick"]) == frozen_finish+3 and int(job["work_done_ticks"]) == 0 and not site.production_state.get("talisman_learned",{}).get(str(learner_id),{}).has(TALISMAN) and state.sect.spirit_stones == before_cash,"unavailable mentor pauses actual work and payment"): return false
+    mentor.injury_level = 0
+    var loaded := _reload(state,"mentor")
+    if not _check(loaded != null,"pending mentor SaveService round trip"): return false
+    state = loaded
+    site = state.buildings[site_id]
+    learner = state.disciples[learner_id]
+    mentor = state.disciples[mentor_id]
+    job = site.production_state["jobs"][0].duplicate(true)
+    if not _check(int(job["r24_wage_cents"]) == quote and R24EarnedGear.worker_busy(state,mentor_id),"loaded frozen quote and occupation"): return false
+    state.tick = int(job["finish_tick"])
+    R24EarnedGear.process_site(state,site)
+    var paid := mentor.spirit_stones-before_wallet
+    var entitlement := 100*paid+int(mentor.metrics.get("r24_wage_fraction_cents",0))-before_carry
+    var job_id := str(job["job_id"])
+    var wage: Dictionary = state.sect.economy_a_receipts.get("wage:"+job_id,{})
+    if not _check(entitlement == quote and state.sect.spirit_stones == before_cash-paid and learner.spirit_stones == learner_wallet and str(wage.get("worker_id","")) == str(mentor_id),"one frozen wage to mentor, internal cash conserved"): return false
+    if not _check(site.production_state.get("talisman_learned",{}).get(str(learner_id),{}).has(TALISMAN) and site.production_state.get("mentor_transmissions",{}).has(job_id) and site.production_state["jobs"].is_empty() and not R24EarnedGear.worker_busy(state,mentor_id) and not R24EarnedGear.worker_busy(state,learner_id),"learning, transmission and both reservations settle"): return false
+    if not _check(WorkforceSystem.new().profession_xp(learner,WorkforceSystem.PROF_TALISMAN) == learner_xp and WorkforceSystem.new().profession_xp(mentor,WorkforceSystem.PROF_TALISMAN) == mentor_xp,"study does not invent productive XP"): return false
+    var settled_cash := state.sect.spirit_stones
+    var settled_wallet := mentor.spirit_stones
+    site.production_state["jobs"] = [job]
+    R24EarnedGear.process_site(state,site)
+    if not _check(site.production_state["jobs"].is_empty() and state.sect.spirit_stones == settled_cash and mentor.spirit_stones == settled_wallet and int(mentor.metrics.get("r24_wage_fraction_cents",0)) == (before_carry+quote)%100,"terminal mentor job cannot replay money or carry"): return false
+    mentor.work_preferences["talisman"] = 0
+    var craft := R24EarnedGear.auto_talisman_order(state)
+    if not _check(bool(craft.get("ok",false)) and str(site.production_state["jobs"][0]["kind"]) == "talisman_craft", "learned recipe reaches paid production"): return false
+    var craft_xp := float(site.production_state["jobs"][0]["profession_xp_gain"])
+    if not _check(_finish(state,site,craft) and site.production_state.get("talismans",{}).has("r24_talisman:"+str(craft["job_id"])) and is_equal_approx(WorkforceSystem.new().profession_xp(learner,WorkforceSystem.PROF_TALISMAN),learner_xp+craft_xp),"paid craft delivers actual talisman and frozen productive XP"): return false
+    return true
+
+func _artifact_stock() -> bool:
+    var fixture := _fixture()
+    if not _check(not fixture.is_empty(),"artifact fixture"): return false
+    var state: SimulationState = fixture["state"]
+    var site: BuildingState = fixture["site"]
+    var crafter: DiscipleState = fixture["mentor"]
+    var recipient: DiscipleState = fixture["learner"]
+    var recipient_id := recipient.id
+    var site_id := str(site.id)
+    crafter.v2_realm_progress["cultivation"]["realm"] = 2
+    recipient.v2_realm_progress["cultivation"]["realm"] = 2
+    recipient.work_group_id = &""
+    recipient.worksite_building_id = &""
+    state.sect.workforce_event_count += 1
+    var row: Dictionary = R24EarnedGear.artifact_catalogue()[ARTIFACT]
+    if not _check(_add_inputs(state,row["research_inputs"]) and _add_inputs(state,row["inputs"]),"artifact fixture inputs"): return false
+    if not _check(_finish(state,site,R24EarnedGear.start_artifact_order(state,crafter.id,"artifact_research",ARTIFACT)) and _finish(state,site,R24EarnedGear.start_artifact_order(state,crafter.id,"artifact_learn",ARTIFACT)),"artifact actual research and learning"): return false
+    var production := R24EarnedGear.start_artifact_order(state,crafter.id,"artifact_craft",ARTIFACT)
+    if not _check(_finish(state,site,production),"artifact paid material production"): return false
+    var item_id := "r24_artifact:"+str(production["job_id"])
+    if not _check(site.production_state.get("artifacts",{}).has(item_id),"artifact production identity"): return false
+    # All other actors are explicitly held; the sole eligible recipient is
+    # outside the forge workforce, as permitted by the existing stock policy.
+    for other in state.disciples.values():
+        if other.id != recipient_id:
+            WorkforceSystem.new().issue_command(state,other.id,WorkforceSystem.COMMAND_HOLD)
+    var before_cash := state.sect.spirit_stones
+    var before_wallet := recipient.spirit_stones
+    var order := R24EarnedGear.auto_special_stock_attune(state,true)
+    if not _check(bool(order.get("ok",false)) and str(site.production_state["jobs"][0]["worker_id"]) == str(recipient_id) and R24EarnedGear.item_reserved(state,item_id),"automatic artifact stock attunement: "+str(order)): return false
+    if not _check(not bool(R24EarnedGear.auto_special_stock_attune(state,true).get("ok",false)),"reserved artifact not assigned twice"): return false
+    var loaded := _reload(state,"artifact")
+    if not _check(loaded != null,"pending artifact SaveService round trip"): return false
+    state = loaded
+    site = state.buildings[site_id]
+    recipient = state.disciples[recipient_id]
+    var replay_job: Dictionary = site.production_state["jobs"][0].duplicate(true)
+    if not _check(_finish(state,site,order),"loaded artifact completes"): return false
+    var item: Dictionary = site.production_state["artifacts"][item_id]
+    if not _check(str(item["owner_id"]) == str(recipient_id) and int(item["slot"]) == 0 and R24EarnedGear.equipped_artifacts(state,recipient).size() == 1 and not R24EarnedGear.item_reserved(state,item_id) and state.sect.spirit_stones == before_cash and recipient.spirit_stones == before_wallet,"actual artifact ownership and combat consumer without new fee"): return false
+    site.production_state["jobs"] = [replay_job]
+    R24EarnedGear.process_site(state,site)
+    return _check(site.production_state["jobs"].is_empty() and site.production_state["artifacts"].size() == 1 and state.sect.spirit_stones == before_cash and not bool(R24EarnedGear.auto_special_stock_attune(state,true).get("ok",false)),"artifact terminal replay and owner retention")
+
+func _forge_stock_identity() -> bool:
+    var fixture := _fixture()
+    if not _check(not fixture.is_empty(),"forge fixture"): return false
+    var state: SimulationState = fixture["state"]
+    var site: BuildingState = fixture["site"]
+    var worker: DiscipleState = fixture["learner"]
+    var other: DiscipleState = fixture["mentor"]
+    site.production_state["blueprints"] = {CLOAK:"qa-blueprint"}
+    site.production_state["learned"] = {str(worker.id):{CLOAK:"qa-personal"},str(other.id):{CLOAK:"qa-personal"}}
+    var row := R24EarnedGear.definition(CLOAK)
+    if not _check(_add_inputs(state,row["bom"]),"forge fixture inputs"): return false
+    var item_id := "qa-consumer-stock"
+    var item := R24EarnedGear.make_earned_item(CLOAK,1,item_id,"craft","qa-craft","qa-consumer-stock",true)
+    state.sect.equipment_items[item_id] = item
+    if not _check(R24EarnedGear.auto_forge_candidate(state,worker).is_empty(),"available earned stock satisfies self-supply"): return false
+    state.sect.equipment_items.erase(item_id)
+    state.sect.equipment_items["qa-wrong-key"] = item
+    if not _check(R24EarnedGear.auto_forge_candidate(state,worker) == CLOAK,"wrong dictionary identity cannot satisfy usable stock"): return false
+    state.sect.equipment_items.erase("qa-wrong-key")
+    state.sect.equipment_items[item_id] = item.duplicate(true)
+    state.sect.equipment_items[item_id].erase("r24_source_kind")
+    state.sect.equipment_items[item_id].erase("r24_source_receipt")
+    if not _check(R24EarnedGear.valid_item(state.sect.equipment_items[item_id]) and R24EarnedGear.auto_forge_candidate(state,worker) == CLOAK,"legacy stock not eligible for automatic issue cannot suppress work"): return false
+    state.sect.equipment_items[item_id] = item
+    if not _check(_add_inputs(state,row["bom"]) and WarehouseSystem.new().add(state,&"r24.enhance.crystal.1",2),"separate enhancement and craft inputs"): return false
+    var reserved := R24EarnedGear.start_order(state,other.id,CLOAK,"enhance",item_id)
+    if not _check(bool(reserved.get("ok",false)) and R24EarnedGear.item_reserved(state,item_id) and R24EarnedGear.auto_forge_candidate(state,worker) == CLOAK,"reserved stock unavailable to auto-issue does not suppress paid demand: "+str(reserved)): return false
+    return true
+
+func _run() -> void:
+    if not _talisman_mentor() or not _artifact_stock() or not _forge_stock_identity():
+        quit(1)
+        return
+    print("R24 PROFESSION CONSUMER LIFECYCLE PASS: TALISMAN MENTOR, PAID OUTPUT, ARTIFACT STOCK, FORGE DEMAND, SAVE/REPLAY")
+    quit(0)

@@ -2721,9 +2721,16 @@ static func auto_forge_candidate(state: SimulationState, worker: DiscipleState) 
             var pending_row := definition(str(job.get("template_id","")))
             pending_slots[str(pending_row.get("slot",""))] = true
     var stocked_slots: Dictionary = {}
-    for value in state.sect.equipment_items.values():
-        if value is Dictionary and str(value.get("location","")) == "storage" and str(value.get("owner_id","")).is_empty() and bool(value.get("r24_earned",false)) and can_equip(worker,value):
-            stocked_slots[str(value.get("slot",""))] = true
+    for raw_item_id in state.sect.equipment_items:
+        var item_id := str(raw_item_id)
+        var value = state.sect.equipment_items[raw_item_id]
+        # Match automatic storage issue: only an identified, earned and
+        # currently unreserved item can satisfy this worker's demand.
+        if not value is Dictionary or str(value.get("id","")) != item_id or str(value.get("location","")) != "storage" or not str(value.get("owner_id","")).is_empty() or not bool(value.get("r24_earned",false)):
+            continue
+        if str(value.get("r24_source_kind","")) not in ["craft","loot"] or str(value.get("r24_source_receipt","")).is_empty() or item_reserved(state,item_id) or not can_equip(worker,value):
+            continue
+        stocked_slots[str(value.get("slot",""))] = true
     var personal: Dictionary = data.get("learned",{}).get(str(worker.id),{})
     var ids: Array = personal.keys()
     ids.sort()

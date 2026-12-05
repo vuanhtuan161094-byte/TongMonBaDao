@@ -553,27 +553,89 @@ func _forestry_mentor_lifecycle() -> bool:
     var mentor := recruits[1]
     mentor.profession_xp["forestry"] = 100000.0
     var resource := buildings.forest_selected_material(forest)
-    var before := warehouse.quantity(state,resource)
-    var cash := state.sect.spirit_stones
-    var learner_wallet := learner.spirit_stones
-    var mentor_wallet := mentor.spirit_stones
-    var xp := workforce.profession_xp(learner,WorkforceSystem.PROF_FORESTRY)
-    var started := buildings.start_mentored_production(state,forest.id,learner.id,mentor.id)
-    if not bool(started.get("ok",false)):
-        push_error("Forestry mentor admission: "+str(started))
-        return false
-    var job: Dictionary = buildings.resource_timer_jobs(forest)[0]
-    if int(job.get("r24_wage_cents",-1)) <= 0 or int(job.get("r24_mentor_wage_cents",-1)) <= 0 or not R24EarnedGear.worker_busy(state,mentor.id) or bool(buildings.start_mentored_production(state,forest.id,learner.id,mentor.id).get("ok",false)) or warehouse.quantity(state,resource) != before or state.sect.spirit_stones != cash:
-        return false
-    var job_id := str(job["job_id"])
-    state.tick = int(job["finish_tick"])
-    buildings._process_resource_timers(state,forest)
-    if warehouse.quantity(state,resource) != before+int(job["output_quantity"]) or workforce.profession_xp(learner,WorkforceSystem.PROF_FORESTRY) <= xp or not state.sect.economy_a_receipts.has("wage:"+job_id) or not state.sect.economy_a_receipts.has("wage:"+job_id+":mentor") or not state.sect.economy_a_receipts.has("mentor:"+job_id):
-        return false
-    var paid := learner.spirit_stones-learner_wallet+mentor.spirit_stones-mentor_wallet
-    if paid <= 0 or cash-state.sect.spirit_stones != paid or R24EarnedGear.worker_busy(state,mentor.id) or not buildings.resource_timer_jobs(forest).is_empty():
-        return false
-    var after := state.sect.spirit_stones
-    var output := warehouse.quantity(state,resource)
-    buildings._process_resource_timers(state,forest)
-    return state.sect.spirit_stones == after and warehouse.quantity(state,resource) == output
+    var learner_id := learner.id
+    var mentor_id := mentor.id
+    var forest_id := forest.id
+    var initial_cash := state.sect.spirit_stones
+    var initial_wallets := learner.spirit_stones+mentor.spirit_stones
+    # The first sub-LT wages are carried, then the second batch pays whole LT.
+    # Assert each worker's entitlement in cents, never require rounding upward.
+    for batch in range(2):
+        var before := warehouse.quantity(state,resource)
+        var cash := state.sect.spirit_stones
+        var learner_wallet := learner.spirit_stones
+        var mentor_wallet := mentor.spirit_stones
+        var learner_carry := int(learner.metrics.get("r24_wage_fraction_cents",0))
+        var mentor_carry := int(mentor.metrics.get("r24_wage_fraction_cents",0))
+        var xp := workforce.profession_xp(learner,WorkforceSystem.PROF_FORESTRY)
+        var started := buildings.start_mentored_production(state,forest.id,learner.id,mentor.id)
+        if not bool(started.get("ok",false)):
+            push_error("Forestry mentor admission: "+str(started))
+            return false
+        var job: Dictionary = buildings.resource_timer_jobs(forest)[0].duplicate(true)
+        var learner_quote := int(job.get("r24_wage_cents",-1))
+        var mentor_quote := int(job.get("r24_mentor_wage_cents",-1))
+        if learner_quote <= 0 or mentor_quote <= 0 or not R24EarnedGear.worker_busy(state,mentor.id) or bool(buildings.start_mentored_production(state,forest.id,learner.id,mentor.id).get("ok",false)) or warehouse.quantity(state,resource) != before or state.sect.spirit_stones != cash:
+            return false
+        var job_id := str(job["job_id"])
+        if batch == 1:
+            # Save with the first batch's carried cents and a real pending job.
+            # Use the production codec, including float64 XP and frozen terms.
+            var path := "user://qa_forestry_mentor_%d.json" % OS.get_process_id()
+            var save := SaveService.new()
+            var saved := save.save_to_path(state,path)
+            var loaded: SimulationState = SaveService.new().load_from_path(path) if saved == OK else null
+            for suffix in ["", ".tmp", ".bak"]:
+                if FileAccess.file_exists(path+suffix):
+                    DirAccess.remove_absolute(ProjectSettings.globalize_path(path+suffix))
+            if loaded == null:
+                push_error("Forestry pending mentor save/reload failed")
+                return false
+            state = loaded
+            learner = state.disciples.get(learner_id)
+            mentor = state.disciples.get(mentor_id)
+            forest = state.buildings.get(forest_id)
+            if learner == null or mentor == null or forest == null or not R24EarnedGear.persisted_values_match(buildings.resource_timer_jobs(forest)[0],job) or int(learner.metrics.get("r24_wage_fraction_cents",0)) != learner_carry or int(mentor.metrics.get("r24_wage_fraction_cents",0)) != mentor_carry:
+                return false
+        state.tick = int(job["finish_tick"])
+        buildings._process_resource_timers(state,forest)
+        if warehouse.quantity(state,resource) != before+int(job["output_quantity"]) or not is_equal_approx(workforce.profession_xp(learner,WorkforceSystem.PROF_FORESTRY)-xp,float(job["profession_xp_gain"])) or not state.sect.economy_a_receipts.has("wage:"+job_id) or not state.sect.economy_a_receipts.has("wage:"+job_id+":mentor") or not state.sect.economy_a_receipts.has("mentor:"+job_id):
+            return false
+        var learner_paid := learner.spirit_stones-learner_wallet
+        var mentor_paid := mentor.spirit_stones-mentor_wallet
+        var next_learner_carry := int(learner.metrics.get("r24_wage_fraction_cents",0))
+        var next_mentor_carry := int(mentor.metrics.get("r24_wage_fraction_cents",0))
+        if 100*learner_paid+next_learner_carry-learner_carry != learner_quote or 100*mentor_paid+next_mentor_carry-mentor_carry != mentor_quote:
+            return false
+        if next_learner_carry < 0 or next_learner_carry >= 100 or next_mentor_carry < 0 or next_mentor_carry >= 100 or cash-state.sect.spirit_stones != learner_paid+mentor_paid or R24EarnedGear.worker_busy(state,mentor.id) or not buildings.resource_timer_jobs(forest).is_empty():
+            return false
+        if batch == 0 and (learner_paid != 0 or mentor_paid != 0):
+            return false
+        if batch == 1 and (learner_paid <= 0 or mentor_paid <= 0):
+            return false
+        var learner_receipt: Dictionary = state.sect.economy_a_receipts["wage:"+job_id]
+        var mentor_receipt: Dictionary = state.sect.economy_a_receipts["wage:"+job_id+":mentor"]
+        if str(learner_receipt["worker_id"]) != str(learner_id) or str(mentor_receipt["worker_id"]) != str(mentor_id) or int(learner_receipt["paid"]) != learner_paid or int(mentor_receipt["paid"]) != mentor_paid or int(learner_receipt["due"]) != learner_paid or int(mentor_receipt["due"]) != mentor_paid:
+            return false
+        var settled := _forestry_settlement_snapshot(state,forest,learner,mentor,resource)
+        buildings._process_resource_timers(state,forest)
+        if settled != _forestry_settlement_snapshot(state,forest,learner,mentor,resource):
+            return false
+        # A stale completed job must not pay either worker or deposit output twice.
+        forest.production_state["economy_a_jobs"] = [job.duplicate(true)]
+        buildings._process_resource_timers(state,forest)
+        if settled != _forestry_settlement_snapshot(state,forest,learner,mentor,resource):
+            return false
+        state.tick += 1
+    return state.sect.spirit_stones+learner.spirit_stones+mentor.spirit_stones == initial_cash+initial_wallets
+
+func _forestry_settlement_snapshot(state: SimulationState, forest: BuildingState,
+        learner: DiscipleState, mentor: DiscipleState, resource: StringName) -> Dictionary:
+    return {"treasury":state.sect.spirit_stones,
+        "wallets":[learner.spirit_stones,mentor.spirit_stones],
+        "carry":[learner.metrics.get("r24_wage_fraction_cents",0),mentor.metrics.get("r24_wage_fraction_cents",0)],
+        "xp":[WorkforceSystem.new().profession_xp(learner,WorkforceSystem.PROF_FORESTRY),WorkforceSystem.new().profession_xp(mentor,WorkforceSystem.PROF_FORESTRY)],
+        "stock":WarehouseSystem.new().quantity(state,resource),
+        "jobs":BuildingSystem.new().resource_timer_jobs(forest).duplicate(true),
+        "mentor_busy":R24EarnedGear.worker_busy(state,mentor.id),
+        "receipts":state.sect.economy_a_receipts.duplicate(true)}

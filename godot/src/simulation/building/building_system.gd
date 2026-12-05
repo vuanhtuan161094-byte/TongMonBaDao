@@ -916,7 +916,10 @@ func work_available(state: SimulationState, profession_id: StringName, disciple:
             if resource == R24_DEEP_ORE and (not _r24_deep_mine_enabled(state,producer) or int(r24_deep_node_snapshot(producer,state.tick)["stock"]) < R24_DEEP_BATCH):
                 return false
             var economy := EconomySystem.new()
-            return economy.r24_can_admit(state,economy.r24_quote_cents(state,disciple,profession_id,str(resource)))
+            var wage := economy.r24_quote_cents(state,disciple,profession_id,str(resource))
+            if economy.r24_production_quote_required(state,disciple) and (wage < 0 or producer.status != STATUS_ACTIVE or disciple.hp <= 0.0 or disciple.injury_level != 0):
+                return false
+            return economy.r24_can_admit(state,wage)
         PROF_ALCHEMY:
             if disciple == null:
                 for hall in _buildings_of_type(state, TYPE_ALCHEMY_HALL):
@@ -1250,6 +1253,7 @@ func process_tick(state: SimulationState) -> void:
         economy.install_r12_live_consumers(state)
         _r12_supply_selected_alchemy(state,economy)
     if state.tick % 30 == 0 and economy.r12_live_consumers_enabled(state) and not sx_v55_bulk_enabled(state):
+        economy.auto_capital_recovery(state)
         economy.auto_surplus_dispatch(state)
         R24EarnedGear.auto_talisman_order(state)
         R24EarnedGear.auto_special_stock_attune(state,true)
@@ -1278,13 +1282,13 @@ func process_tick(state: SimulationState) -> void:
         if state.sect.economy_a_enabled and (building.building_type == TYPE_MINE or building.building_type == TYPE_LINH_FOREST):
             _process_resource_timers(state,building)
 
-# The existing selected recipe and auto-production policy request only
-# a genuinely missing ingredient. No automatic purchase, grant, or new
-# recipe selection. Explicit high-tier recipe and qualified assigned worker
-# are required before committing expedition wages.
+# The fixed selection or existing funded demand planner requests only a
+# genuinely missing authored ingredient. Qualified downstream alchemy and
+# the unchanged R10 region, pair and wage gates authorize the source work.
 func _r12_supply_selected_alchemy(state: SimulationState, economy: EconomySystem) -> void:
-    if not economy.r12_live_consumers_enabled(state) or sx_v55_bulk_enabled(state) or not state.sect.workforce_enabled or not bool(state.sect.sx01_pill_policy.get("auto_production",false)) or str(state.sect.sx01_pill_policy.get("recipe_mode","")) != "fixed":
+    if not economy.r12_live_consumers_enabled(state) or sx_v55_bulk_enabled(state) or not state.sect.workforce_enabled or not bool(state.sect.sx01_pill_policy.get("auto_production",false)) or str(state.sect.sx01_pill_policy.get("recipe_mode","")) not in ["fixed","demand"]:
         return
+    var demand := str(state.sect.sx01_pill_policy.get("recipe_mode","")) == "demand"
     if not economy.r10_active_expedition(state).is_empty():
         return
     var workforce := WorkforceSystem.new()
@@ -1295,7 +1299,7 @@ func _r12_supply_selected_alchemy(state: SimulationState, economy: EconomySystem
             continue
         var recipe := StringName(hall.production_state.get("recipe_id",""))
         var parsed := MedicineCatalogueV2.parse_recipe(recipe)
-        if int(parsed.get("realm",0)) < 18 or hall.level < alchemy_registry.required_hall_level(recipe):
+        if not demand and (int(parsed.get("realm",0)) < 18 or hall.level < alchemy_registry.required_hall_level(recipe)):
             continue
         var plan: Dictionary = {}
         var downstream_wage := -1
@@ -1305,12 +1309,20 @@ func _r12_supply_selected_alchemy(state: SimulationState, economy: EconomySystem
             if alchemist == null or not DiscipleRealmProgressV2.progression_ready(alchemist) or not can_disciple_work(state,hall,alchemist) or disciple_has_active_timed_recipe(state,alchemist.id) or not R24EarnedGear.worker_available_for_mentoring(state,alchemist) or workforce.command_kind(alchemist) != &"" or workforce.effective_priority(state,alchemist,PROF_ALCHEMY) <= 0:
                 continue
             var level := workforce.profession_level_for_state(state,alchemist,PROF_ALCHEMY)
-            if level < alchemy_registry.required_profession_level(recipe):
-                continue
-            var candidate := _v57_alchemy_plan(state,hall,recipe,level)
+            var selected_recipe := recipe
+            var candidate: Dictionary = {}
+            if demand:
+                candidate = SX01PillPolicy.funded_demand_plan(state,hall,alchemist,false)
+                selected_recipe = StringName(candidate.get("recipe_id",""))
+                if int(MedicineCatalogueV2.parse_recipe(selected_recipe).get("realm",0)) < 18:
+                    continue
+            else:
+                if level < alchemy_registry.required_profession_level(recipe):
+                    continue
+                candidate = _v57_alchemy_plan(state,hall,recipe,level)
             if bool(candidate.get("ok",false)):
                 var quality := int(MedicineCatalogueV2.parse_item(StringName(candidate.get("output_resource_id",""))).get("quality",0))
-                var wage := economy.r24_quote_cents(state,alchemist,PROF_ALCHEMY,str(recipe),quality)
+                var wage := economy.r24_quote_cents(state,alchemist,PROF_ALCHEMY,str(selected_recipe),quality)
                 if quality <= 0 or wage < 0 or not economy.r24_can_admit(state,wage):
                     continue
                 plan = candidate
@@ -1659,7 +1671,7 @@ func alchemy_can_start(state: SimulationState, disciple: DiscipleState) -> Dicti
         return {"ok": false, "reason": "recipe_policy_disabled"}
     if disciple_has_active_timed_recipe(state, disciple.id):
         return {"ok": false, "reason": "worker_busy_alchemy"}
-    var recipe_id := SX01PillPolicy.planned_recipe(state, hall) if SX01PillPolicy.active(state) else StringName(data.get("recipe_id", str(AlchemyRecipeRegistry.RECIPE_HOI_XUAN_DAN)))
+    var recipe_id := SX01PillPolicy.planned_recipe(state,hall,disciple) if SX01PillPolicy.active(state) else StringName(data.get("recipe_id", str(AlchemyRecipeRegistry.RECIPE_HOI_XUAN_DAN)))
     if recipe_id == &"":
         return {"ok": false, "reason": "sx01_target_or_ingredients_unavailable"}
     if hall.level < alchemy_registry.required_hall_level(recipe_id):
@@ -1690,6 +1702,11 @@ func alchemy_can_start(state: SimulationState, disciple: DiscipleState) -> Dicti
     var economy := EconomySystem.new()
     if quality > 0 and DiscipleRealmProgressV2.owns_v2_progression(disciple):
         wage_cents = economy.r24_quote_cents(state,disciple,PROF_ALCHEMY,str(recipe_id),quality)
+    if economy.r24_production_quote_required(state,disciple):
+        if wage_cents < 0:
+            return {"ok":false,"reason":"r24_production_quote_unavailable"}
+        if hall.status != STATUS_ACTIVE or disciple.hp <= 0.0 or disciple.injury_level != 0:
+            return {"ok":false,"reason":"paid_producer_unavailable"}
     if int(MedicineCatalogueV2.parse_recipe(recipe_id).get("realm",0)) >= 3 and wage_cents < 0:
         return {"ok":false,"reason":"r24_requires_eligible_paid_alchemist"}
     if not economy.r24_can_admit(state,wage_cents):
@@ -1785,6 +1802,22 @@ func _process_alchemy_jobs(state: SimulationState, hall: BuildingState) -> void:
     var changed := false
     for raw_job in jobs:
         var job: Dictionary = raw_job
+        var paid_job_id := str(job.get("job_id",""))
+        if not paid_job_id.is_empty() and state.sect.economy_a_receipts.has("wage:"+paid_job_id):
+            # Terminal receipt wins even if the old worker is now absent.
+            changed = true
+            continue
+        var worker_id := StringName(job.get("worker_id",""))
+        var worker: DiscipleState = state.disciples.get(worker_id)
+        if int(job.get("r24_wage_cents",-1)) >= 0 and (worker == null or worker.hp <= 0.0 or worker.injury_level != 0 or worker.region_id != &"sect" or not worker.active_pve_encounter_id.is_empty()):
+            job["finish_tick"] = int(job["finish_tick"])+1
+            remaining.append(job)
+            changed = true
+            continue
+        if not paid_job_id.is_empty() and state.sect.economy_a_receipts.has("wage:"+paid_job_id+":mentor"):
+            # A lone mentor payment is not proof that output was delivered.
+            remaining.append(job)
+            continue
         var mentor_id := StringName(job.get("mentor_id",""))
         var mentor: DiscipleState = state.disciples.get(mentor_id) if mentor_id != &"" else null
         if mentor_id != &"" and (mentor == null or mentor.hp <= 0.0 or mentor.injury_level != 0 or mentor.region_id != &"sect" or not mentor.active_pve_encounter_id.is_empty()):
@@ -1795,19 +1828,12 @@ func _process_alchemy_jobs(state: SimulationState, hall: BuildingState) -> void:
         if state.tick < int(job.get("finish_tick", state.tick + 1)):
             remaining.append(job)
             continue
-        var paid_job_id := str(job.get("job_id",""))
-        if state.sect.economy_a_enabled and bool(job.get("economy_a_wage_eligible",false)) and not paid_job_id.is_empty() and state.sect.economy_a_receipts.has("wage:"+paid_job_id):
-            # Replayed completed job cannot deposit a second batch or XP.
-            changed = true
-            continue
         var output_id := StringName(job.get("output_resource_id", ""))
         var output_quantity := maxi(int(job.get("output_quantity", 0)), 0)
         if output_id == &"" or output_quantity <= 0 or not _deposit_resource(state, hall, str(output_id), output_quantity):
             remaining.append(job)
             continue
-        var worker_id := StringName(job.get("worker_id", ""))
-        if state.disciples.has(worker_id):
-            var worker: DiscipleState = state.disciples[worker_id]
+        if worker != null:
             var xp_gain := maxf(float(job.get("profession_xp_gain", 0.0)), 0.0)
             if xp_gain > 0.0:
                 worker.profession_xp[str(PROF_ALCHEMY)] = float(worker.profession_xp.get(str(PROF_ALCHEMY), 0.0)) + xp_gain
@@ -2257,6 +2283,11 @@ func _start_resource_timer(state: SimulationState, producer: BuildingState, acto
     var building_time_factor := _resource_job_duration(producer) / raw_work_duration
     var economy := EconomySystem.new()
     var wage_cents := economy.r24_quote_cents(state,actor,profession_id,str(selected_resource))
+    if economy.r24_production_quote_required(state,actor):
+        if wage_cents < 0:
+            return {"ok":false,"reason":"r24_production_quote_unavailable"}
+        if producer.status != STATUS_ACTIVE or actor.hp <= 0.0 or actor.injury_level != 0:
+            return {"ok":false,"reason":"paid_producer_unavailable"}
     if (deep and wage_cents < 0) or not economy.r24_can_admit(state,wage_cents):
         return {"ok":false,"reason":"insufficient_funded_wage"}
     var mentor_wage := -1
@@ -2369,6 +2400,13 @@ func _process_resource_timers(state: SimulationState, building: BuildingState) -
             remaining.append(raw_job)
             continue
         var job: Dictionary = raw_job
+        var job_id := str(job.get("job_id",""))
+        if not job_id.is_empty() and state.sect.economy_a_receipts.has("wage:"+job_id):
+            changed = true
+            continue
+        if not job_id.is_empty() and state.sect.economy_a_receipts.has("wage:"+job_id+":mentor"):
+            remaining.append(job)
+            continue
         var worker_id := StringName(job.get("worker_id",""))
         if not state.disciples.has(worker_id):
             remaining.append(job)
@@ -2396,11 +2434,6 @@ func _process_resource_timers(state: SimulationState, building: BuildingState) -
             continue
         var resource_id := StringName(job.get("resource_id",""))
         var units := int(job.get("output_quantity",0))
-        var job_id := str(job.get("job_id",""))
-        if not job_id.is_empty() and state.sect.economy_a_receipts.has("wage:"+job_id):
-            # Durable wage receipt also proves this batch already settled.
-            changed = true
-            continue
         if resource_id == R24_DEEP_ORE and (building.building_type != TYPE_MINE \
                 or building.level < 70 or not building.production_state.has("r24_deep_node") \
                 or units != R24_DEEP_BATCH or int(job.get("r24_wage_cents",-1)) < 0):
@@ -3060,6 +3093,11 @@ func _select_crop(state: SimulationState, field: BuildingState, data: Dictionary
         and bool(state.sect.sx01_pill_policy.get("auto_production", false)) \
         and str(state.sect.sx01_pill_policy.get("recipe_mode", "fixed")) == "demand":
         var hall := primary_building(state, TYPE_ALCHEMY_HALL)
+        if SX01PillPolicy.funded_demand_active(state):
+            var funded := SX01PillPolicy.funded_demand_plan(state,hall,null,false)
+            if funded.is_empty():
+                return &""
+            return _select_missing_graded_recipe_crop(state,eligible,StringName(funded["recipe_id"]),funded.get("requirements",{}))
         var pill_plan := SX01PillPolicy.stock_plan(state, hall)
         var herb_needed := (int(pill_plan["deficit_hxd"]) * 3 + int(pill_plan["deficit_tqd"]) * 2) * (
             SX_V55_COMMON_SCALE if sx_v55_bulk_enabled(state) else 1)
@@ -3108,10 +3146,10 @@ func _select_crop(state: SimulationState, field: BuildingState, data: Dictionary
 # stock and already-growing plots. Deficit/yield normalizes unlike crops;
 # stable ID tie-break preserves deterministic Save/Reload behavior.
 func _select_missing_graded_recipe_crop(state: SimulationState,
-        eligible: Array[StringName], recipe_id: StringName) -> StringName:
-    var requirements := sx_v55_common_requirements(state,AlchemyRecipeRegistry.new().inputs(recipe_id))
+        eligible: Array[StringName], recipe_id: StringName, actual_requirements: Dictionary = {}) -> StringName:
+    var requirements := actual_requirements.duplicate(true) if not actual_requirements.is_empty() else sx_v55_common_requirements(state,AlchemyRecipeRegistry.new().inputs(recipe_id))
     var hall := primary_building(state,TYPE_ALCHEMY_HALL)
-    if hall != null and int(MedicineCatalogueV2.parse_recipe(recipe_id).get("realm",0)) >= 3:
+    if actual_requirements.is_empty() and hall != null and int(MedicineCatalogueV2.parse_recipe(recipe_id).get("realm",0)) >= 3:
         var quality := maxi(1,int(hall.production_state.get("v57_selected_quality",0)))
         var plan := MedicineCatalogueV2.r24_plan(recipe_id,quality)
         if not plan.is_empty():

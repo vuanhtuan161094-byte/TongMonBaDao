@@ -3,12 +3,15 @@ extends SceneTree
 # GP-02C1. Deterministic terminal fixtures below exercise transaction edges;
 # the genuine PvE map encounter is exercised separately without synthetic loot.
 const PATH := "user://gp_02c1_injury_settlement_test.json"
+const LEGACY_CONFLICT_CHILD := "gp02c1-legacy-conflict-child"
+const LEGACY_CONFLICT_DIAGNOSTIC := "ERROR: GP-02C1: incompatible saved PvE: legacy_participant_occupation_conflict detail="
+const LEGACY_CONFLICT_PASS := "GP-02C1 LEGACY_FAIL_CLOSED PASS"
 var workforce := WorkforceSystem.new()
 var buildings := BuildingSystem.new()
 var warehouse := WarehouseSystem.new()
 
 func _init() -> void:
-    call_deferred("_run")
+    call_deferred("_run_legacy_conflict_child" if OS.get_cmdline_user_args().has(LEGACY_CONFLICT_CHILD) else "_run")
 
 func _check(ok: bool, id: String, detail: String) -> bool:
     if not ok:
@@ -226,19 +229,54 @@ func _legacy_terminal_and_fail_closed() -> bool:
     if not _check(bool(caught.get("ok",false)) and (owner.state.disciples[actor.id] as DiscipleState).injury_level == 1,"LEGACY_TERM_119","legacy Injury healed before 120 ticks"): return false
     if not _check(bool(owner.update_to(1500000+120*60).get("ok",false)) and (owner.state.disciples[actor.id] as DiscipleState).injury_level == 0,"LEGACY_TERM_120","legacy Injury did not expire on exact tick"): return false
     _cleanup()
+    return _legacy_conflict_boundary()
 
+# Only this deliberately malformed save must emit a canonical push_error.
+# Capture it in a child, require the exact diagnostic once, and reject every
+# other strict-classified error. The normal suite and strict wrapper stay strict.
+func _legacy_conflict_boundary() -> bool:
+    var output: Array = []
+    var params := PackedStringArray([
+        "--headless","--path",ProjectSettings.globalize_path("res://"),
+        "--script","res://tests/simulation/gp_02c1_injury_settlement_test.gd",
+        "--",LEGACY_CONFLICT_CHILD
+    ])
+    var exit_code := OS.execute(OS.get_executable_path(),params,output,true)
+    var captured := "".join(PackedStringArray(output))
+    var strict_errors := RegEx.new()
+    if not _check(strict_errors.compile("SCRIPT ERROR:|(^|[[:space:]])ERROR:|FATAL:|Compilation failed") == OK,"LEGACY_CHILD_FILTER","cannot validate child diagnostics"):
+        return false
+    var expected_count := 0
+    var pass_count := 0
+    var other_errors: Array[String] = []
+    for raw_line in captured.split("\n"):
+        var line := raw_line.strip_edges()
+        if line == LEGACY_CONFLICT_DIAGNOSTIC:
+            expected_count += 1
+        elif strict_errors.search(line) != null:
+            other_errors.append(line)
+        if line == LEGACY_CONFLICT_PASS:
+            pass_count += 1
+    var accepted := exit_code == 0 and expected_count == 1 and pass_count == 1 and other_errors.is_empty()
+    if not accepted:
+        printerr(captured)
+    return _check(accepted,"LEGACY_FAIL_CLOSED","child exit=%d expected_diagnostics=%d assertion_markers=%d other_errors=%s" % [exit_code,expected_count,pass_count,str(other_errors)])
+
+func _run_legacy_conflict_child() -> void:
     var contested := _seed(1)
-    if not _check(not contested.is_empty(),"LEGACY_CONFLICT_SETUP","missing V2 actor"): return false
+    if not _check(not contested.is_empty(),"LEGACY_CONFLICT_SETUP","missing V2 actor"): return
     var badstate: SimulationState = contested["state"]
     var bad: DiscipleState = contested["actors"][0]
     var old := _begin(contested,"gp2c-legacy-contested")
-    if not _check(old != null,"LEGACY_CONFLICT_BEGIN","missing active snapshot"): return false
+    if not _check(old != null,"LEGACY_CONFLICT_BEGIN","missing active snapshot"): return
     bad.active_pve_encounter_id = ""
     bad.work_cycle_state = {"profession":"mining","profession_id":"mining","phase":"haul_back","carried_units":3}
     var old_receipts := badstate.sect.v2_pve_settlement_receipts.size()
+    var source_before := JSON.stringify(badstate.to_dict())
     var parsed := SimulationState.from_dict(badstate.to_dict())
-    if not _check(parsed == null and badstate.sect.v2_pve_settlement_receipts.size() == old_receipts and bad.active_pve_encounter_id.is_empty(),"LEGACY_FAIL_CLOSED","conflicting old occupation created partial receipt/reservation"): return false
-    return true
+    if not _check(parsed == null and badstate.sect.v2_pve_settlement_receipts.size() == old_receipts and bad.active_pve_encounter_id.is_empty()
+        and JSON.stringify(badstate.to_dict()) == source_before,"LEGACY_FAIL_CLOSED","conflicting old occupation created partial receipt/reservation or changed source state"): return
+    quit(0)
 
 
 # Completed, unclaimed legacy win: authentic P3.7 party/battle and genuine

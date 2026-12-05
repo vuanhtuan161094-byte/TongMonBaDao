@@ -20,6 +20,16 @@ func _check(condition: bool, reason: String) -> bool:
     return true if condition else _fail(reason)
 
 func _run() -> void:
+    # Saved delivery evidence is nested. Numeric JSON representation may
+    # differ, but no field, quantity or fractional amount may be discarded.
+    var receipt_probe := {"wage:qa":{"paid":1000000,"delivery":{"outputs":{"thanh_thiet":2}}}}
+    var decoded: Dictionary = JSON.parse_string(JSON.stringify(receipt_probe))
+    if not _check(_receipts_equivalent(receipt_probe,decoded),"Equivalent nested receipt rejected"): return
+    decoded["wage:qa"]["delivery"]["outputs"]["thanh_thiet"] = 3.0
+    if not _check(not _receipts_equivalent(receipt_probe,decoded),"Changed nested output accepted"): return
+    decoded = JSON.parse_string(JSON.stringify(receipt_probe))
+    decoded["wage:qa"]["paid"] = 1000001.0
+    if not _check(not _receipts_equivalent(receipt_probe,decoded),"Changed receipt amount accepted"): return
     if FileAccess.file_exists(SAVE_PATH):
         DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_PATH))
     var state := P37Factory.create_state(471103)
@@ -421,27 +431,7 @@ func _test_field_and_alchemy_wages() -> bool:
 
 
 # JSON numbers can return as float while real in-memory ledger values are
-# integer. Compare field semantics without dropping required receipt fields.
+# integer. Use the exact recursive frozen-snapshot comparator; a shallow or
+# approximate comparison misses nested delivery fields or changed large sums.
 func _receipts_equivalent(expected: Dictionary, actual: Dictionary) -> bool:
-    if expected.size() != actual.size():
-        return false
-    for key in expected.keys():
-        if not actual.has(key):
-            return false
-        var e = expected[key]
-        var a = actual[key]
-        if not (e is Dictionary) or not (a is Dictionary) or e.size() != a.size():
-            return false
-        for field in e.keys():
-            if not a.has(field):
-                return false
-            var left = e[field]
-            var right = a[field]
-            var numeric_left := typeof(left) == TYPE_INT or typeof(left) == TYPE_FLOAT
-            var numeric_right := typeof(right) == TYPE_INT or typeof(right) == TYPE_FLOAT
-            if numeric_left and numeric_right:
-                if not is_equal_approx(float(left),float(right)):
-                    return false
-            elif left != right:
-                return false
-    return true
+    return R24EarnedGear.persisted_values_match(expected,actual)

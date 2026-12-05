@@ -264,7 +264,15 @@ func _hall_extra_model() -> Dictionary:
         var unpaid := maxi(0,int(EconomySystem.new().unpaid_work_wages(_state).get("total",0)))
         economic.append({"label":"Trả nợ lương · %d LT" % unpaid,"action":"arrears","disabled":not connected or unpaid <= 0 or _state.sect.spirit_stones <= maxi(0,int(policy.get("sect_pay_reserve",0)))})
         var bulk := BuildingSystem.new().sx_v55_bulk_enabled(_state)
-        settings.append({"label":"Sản xuất lớn: "+("ĐÃ BẬT" if bulk else "BẬT 60/90/180 phút"),"action":"bulk","disabled":not connected or bulk})
+        var funded := EconomySystem.new().r24_funded_jobs_enabled(_state)
+        var funded_label := "Sản xuất trả công: ĐÃ BẬT" if funded else "BẬT SẢN XUẤT TRẢ CÔNG"
+        if bulk and not funded:
+            funded_label = "Sản xuất trả công: không dùng với sản xuất lớn"
+        settings.append({"label":funded_label,"action":"funded_enable","disabled":not connected or funded or bulk or not owner.has_method("_r24_toggle_funded_jobs_from_ui")})
+        var bulk_label := "Sản xuất lớn: "+("ĐÃ BẬT" if bulk else "BẬT 60/90/180 phút")
+        if funded and not bulk:
+            bulk_label = "Sản xuất lớn: không dùng với sản xuất trả công"
+        settings.append({"label":bulk_label,"action":"bulk","disabled":not connected or bulk or funded})
         settings.append({"label":"Tự chữa HP: "+("BẬT" if bool(policy.get("auto_hp_service",false)) else "TẮT"),"action":"heal","disabled":not connected})
         settings.append({"label":"Hạn mức chữa trị: %d LT/ngày" % int(policy.get("auto_hp_daily_stone_limit",6)),"action":"limit","disabled":not connected})
     return {"cashflow":cash,"economy_actions":economic,"vein_workers":workers,"policy_actions":settings,"policy_groups":[
@@ -282,8 +290,17 @@ func _hall_action(action: String,value: String) -> void:
         "needs": owner.call("_set_needs_priority_from_building",StringName(value))
         "equipment": owner.call("_set_equipment_policy_from_building",StringName(value))
         "enable": owner.call("_economy_a_enable_from_ui")
+        "funded_enable":
+            # The existing command owns admission, live consumers and durable
+            # save. A repeated activation must never toggle earned work off.
+            if not _state.sect.economy_a_enabled or EconomySystem.new().r24_funded_jobs_enabled(_state) or BuildingSystem.new().sx_v55_bulk_enabled(_state) or not owner.has_method("_r24_toggle_funded_jobs_from_ui"):
+                return
+            await owner.call("_r24_toggle_funded_jobs_from_ui")
         "arrears": owner.call("_economy_a_pay_arrears_from_ui")
-        "bulk": owner.call("_sx_v55_enable_bulk_from_ui")
+        "bulk":
+            if EconomySystem.new().r24_funded_jobs_enabled(_state):
+                return
+            owner.call("_sx_v55_enable_bulk_from_ui")
         "heal": owner.call("_economy_a_toggle_heal_from_ui")
         "limit": owner.call("_economy_a_cycle_spend_limit_from_ui")
         "vein_cancel":

@@ -77,37 +77,148 @@ static func set_tuvi_priority(state: SimulationState, disciple_id: StringName, e
     state.sect.sx01_pill_policy["priority_tuvi_ids"] = flags
     return {"ok": true, "disciple_id": str(disciple_id), "enabled": enabled}
 
-static func stock_plan(state: SimulationState, hall: BuildingState) -> Dictionary:
+static func funded_demand_active(state: SimulationState) -> bool:
+    return active(state) and EconomySystem.new().r24_funded_jobs_enabled(state) \
+        and not BuildingSystem.new().sx_v55_bulk_enabled(state)
+
+static func _owned_cultivation_realms(state: SimulationState) -> Array[int]:
+    var result: Array[int] = []
+    for actor in state.disciples.values():
+        if not DiscipleRealmProgressV2.progression_ready(actor):
+            continue
+        var realm := int((actor as DiscipleState).v2_realm_progress.get("cultivation",{}).get("realm",0))
+        if realm >= 1 and realm <= MedicineCatalogueV2.MAX_REALM and not result.has(realm):
+            result.append(realm)
+    result.sort()
+    return result
+
+static func stock_plan(state: SimulationState, hall: BuildingState, graded: bool = true) -> Dictionary:
     var warehouse := WarehouseSystem.new()
     var held_hxd := warehouse.quantity(state, HXD)
     var held_tqd := warehouse.quantity(state, TQD)
     var pending_hxd := 0
     var pending_tqd := 0
-    if hall != null:
-        for raw_job in BuildingSystem.new().alchemy_jobs(state, hall):
-            if not (raw_job is Dictionary):
+    var realms: Array[int] = []
+    if graded and funded_demand_active(state):
+        realms = _owned_cultivation_realms(state)
+    var legacy_heal_counts := true
+    if not realms.is_empty():
+        # A healthy patient can still need a legacy pill later, so use its
+        # maximum possible effect against the existing auto-use threshold.
+        legacy_heal_counts = false
+        for actor in state.disciples.values():
+            if DiscipleRealmProgressV2.progression_ready(actor) and is_finite(actor.max_hp) and actor.max_hp > 0.0 and float(NeedsSystem.HEALING_PILL_HP)/actor.max_hp >= MedicineAllocationV2.MIN_LEGACY_AUTO_HEAL_RATIO:
+                legacy_heal_counts = true
+                break
+        if not legacy_heal_counts:
+            held_hxd = 0
+    var by_realm: Dictionary = {}
+    for realm in realms:
+        var row := {"heal":0,"tuvi":0}
+        for family in [MedicineCatalogueV2.FAMILY_HEAL,MedicineCatalogueV2.FAMILY_TUVI]:
+            for quality in range(1,MedicineCatalogueV2.MAX_QUALITY+1):
+                row[family] = int(row[family])+warehouse.quantity(state,MedicineCatalogueV2.item_id(family,realm,quality))
+        held_hxd += int(row["heal"])
+        held_tqd += int(row["tuvi"])
+        by_realm[realm] = row
+    var sites: Array = [hall] if hall != null else []
+    if not realms.is_empty():
+        # Targets are sect-wide, never multiplied by realm or number of halls.
+        sites = BuildingSystem.new()._buildings_of_type(state,BuildingSystem.TYPE_ALCHEMY_HALL)
+    for site in sites:
+        for raw_job in BuildingSystem.new().alchemy_jobs(state,site):
+            if not raw_job is Dictionary:
                 continue
-            var resource_id := str(raw_job.get("output_resource_id", ""))
-            if resource_id == str(HXD):
-                pending_hxd += maxi(int(raw_job.get("output_quantity", 0)), 0)
-            elif resource_id == str(TQD):
-                pending_tqd += maxi(int(raw_job.get("output_quantity", 0)), 0)
+            var resource_id := StringName(raw_job.get("output_resource_id",""))
+            var quantity := maxi(int(raw_job.get("output_quantity",0)),0)
+            var parsed := MedicineCatalogueV2.parse_item(resource_id)
+            var family := str(parsed.get("family",""))
+            var realm := int(parsed.get("realm",0))
+            if resource_id == HXD:
+                if legacy_heal_counts:
+                    pending_hxd += quantity
+            elif resource_id == TQD:
+                pending_tqd += quantity
+            elif by_realm.has(realm) and family in [MedicineCatalogueV2.FAMILY_HEAL,MedicineCatalogueV2.FAMILY_TUVI]:
+                by_realm[realm][family] = int(by_realm[realm][family])+quantity
+                if family == MedicineCatalogueV2.FAMILY_HEAL:
+                    pending_hxd += quantity
+                else:
+                    pending_tqd += quantity
     var policy := state.sect.sx01_pill_policy
-    var deficit_hxd := maxi(0, int(policy.get("target_hoi_xuan_dan", 0)) - held_hxd - pending_hxd)
-    var deficit_tqd := maxi(0, int(policy.get("target_tu_khi_dan", 0)) - held_tqd - pending_tqd)
-    return {
-        "held_hxd": held_hxd, "held_tqd": held_tqd,
-        "pending_hxd": pending_hxd, "pending_tqd": pending_tqd,
-        "deficit_hxd": deficit_hxd, "deficit_tqd": deficit_tqd
-    }
+    return {"held_hxd":held_hxd,"held_tqd":held_tqd,
+        "pending_hxd":pending_hxd,"pending_tqd":pending_tqd,
+        "deficit_hxd":maxi(0,int(policy.get("target_hoi_xuan_dan",0))-held_hxd-pending_hxd),
+        "deficit_tqd":maxi(0,int(policy.get("target_tu_khi_dan",0))-held_tqd-pending_tqd),
+        "graded_by_realm":by_realm}
+
+# The existing auto-use owner already prefers these exact HEAL/TUVI families.
+# Demand chooses their authored recipes for actually owned realms; it never
+# converts a legacy pill, changes a potency/BOM or invents per-realm quotas.
+static func funded_demand_plan(state: SimulationState, hall: BuildingState,
+        worker: DiscipleState = null, require_inputs: bool = true) -> Dictionary:
+    if not funded_demand_active(state) or hall == null or hall.status != BuildingSystem.STATUS_ACTIVE or not bool(hall.production_state.get("recipe_enabled",true)) or not bool(state.sect.sx01_pill_policy.get("auto_production",false)) or str(state.sect.sx01_pill_policy.get("recipe_mode","")) != "demand":
+        return {}
+    var stock := stock_plan(state,hall)
+    var families: Array[String] = []
+    var reserve := maxi(int(state.sect.sx01_pill_policy.get("medical_soft_reserve",0)),0)
+    if int(stock["deficit_hxd"]) > 0 and int(stock["held_hxd"]) < reserve:
+        families.append(MedicineCatalogueV2.FAMILY_HEAL)
+    if int(stock["deficit_tqd"]) > 0:
+        families.append(MedicineCatalogueV2.FAMILY_TUVI)
+    if int(stock["deficit_hxd"]) > 0 and not families.has(MedicineCatalogueV2.FAMILY_HEAL):
+        families.append(MedicineCatalogueV2.FAMILY_HEAL)
+    var buildings := BuildingSystem.new()
+    var workforce := WorkforceSystem.new()
+    var economy := EconomySystem.new()
+    var warehouse := WarehouseSystem.new()
+    var workers: Array = [worker] if worker != null else []
+    if worker == null:
+        for id in buildings.active_worker_ids(state,hall):
+            var alchemist: DiscipleState = state.disciples.get(id)
+            if alchemist == null or not buildings.can_disciple_work(state,hall,alchemist) or buildings.disciple_has_active_timed_recipe(state,alchemist.id) or not R24EarnedGear.worker_available_for_mentoring(state,alchemist) or workforce.command_kind(alchemist) != &"" or workforce.effective_priority(state,alchemist,WorkforceSystem.PROF_ALCHEMY) <= 0:
+                continue
+            workers.append(alchemist)
+    for family in families:
+        var realms := _owned_cultivation_realms(state)
+        realms.sort_custom(func(a,b):
+            var held_a := int(stock.get("graded_by_realm",{}).get(a,{}).get(family,0))
+            var held_b := int(stock.get("graded_by_realm",{}).get(b,{}).get(family,0))
+            return a < b if held_a == held_b else held_a < held_b
+        )
+        for realm in realms:
+            var recipe := MedicineCatalogueV2.recipe_id(family,realm)
+            if not buildings.alchemy_registry.has(recipe) or hall.level < buildings.alchemy_registry.required_hall_level(recipe):
+                continue
+            for actor in workers:
+                if not DiscipleRealmProgressV2.progression_ready(actor):
+                    continue
+                var level := workforce.profession_level_for_state(state,actor,WorkforceSystem.PROF_ALCHEMY)
+                if level < buildings.alchemy_registry.required_profession_level(recipe):
+                    continue
+                var plan := buildings._v57_alchemy_plan(state,hall,recipe,level)
+                if not bool(plan.get("ok",false)):
+                    continue
+                var output := StringName(plan.get("output_resource_id",""))
+                var quality := int(MedicineCatalogueV2.parse_item(output).get("quality",0))
+                var wage := economy.r24_quote_cents(state,actor,WorkforceSystem.PROF_ALCHEMY,str(recipe),quality)
+                if wage < 0 or not economy.r24_can_admit(state,wage) or bool(warehouse.rule(state,output).get("locked",false)):
+                    continue
+                if require_inputs and not warehouse.can_consume_requirements(state,plan.get("requirements",{})):
+                    continue
+                plan["recipe_id"] = str(recipe)
+                return plan
+    return {}
 
 # Pure read-only planner. This is called in work_available too, where no
 # recipe selection or other persistent state may be mutated.
-static func planned_recipe(state: SimulationState, hall: BuildingState) -> StringName:
+static func planned_recipe(state: SimulationState, hall: BuildingState, worker: DiscipleState = null) -> StringName:
     if not active(state) or not bool(state.sect.sx01_pill_policy.get("auto_production", false)) \
         or str(state.sect.sx01_pill_policy.get("recipe_mode", "fixed")) != "demand":
         return StringName(hall.production_state.get("recipe_id", "hoi_xuan_dan"))
-    var plan := stock_plan(state, hall)
+    if funded_demand_active(state) and (worker == null or DiscipleRealmProgressV2.owns_v2_progression(worker)):
+        return StringName(funded_demand_plan(state,hall,worker).get("recipe_id",""))
+    var plan := stock_plan(state,hall,false)
     var warehouse := WarehouseSystem.new()
     var registry := AlchemyRecipeRegistry.new()
     var reserve := maxi(int(state.sect.sx01_pill_policy.get("medical_soft_reserve", 0)), 0)

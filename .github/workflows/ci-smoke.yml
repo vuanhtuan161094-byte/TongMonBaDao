@@ -85,19 +85,30 @@ jobs:
         run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/safe_02_warehouse_migration_test.gd
       - name: Explicit economy workload acceptance
         if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[economy-qa]') }}
-        run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/r24_economy_workload_test.gd
+        run: |
+          bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/r24_economy_workload_test.gd
+          bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/r24_economy_closure_test.gd
+          bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/sx01_pill_policy_test.gd
+          bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/economy_a_playable_test.gd
       - name: Explicit funded field cashflow acceptance
         if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[economy-qa]') }}
-        run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/r24_funded_field_cashflow_test.gd
+        run: |
+          bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/r24_funded_field_cashflow_test.gd
+          bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/gp_02c1_injury_settlement_test.gd
       - name: Explicit enhancement acceptance (paid lifecycle)
         if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[enhancement-qa]') }}
-        run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/r24_enhancement_lifecycle_test.gd
+        run: |
+          bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/r24_enhancement_lifecycle_test.gd
+          bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/r24_profession_consumer_lifecycle_test.gd
       - name: Explicit mastery receipt overflow acceptance
         if: ${{ !cancelled() && github.event_name == 'push' && contains(github.event.head_commit.message, '[mastery-qa]') }}
         run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/v63_mastery_overflow_replay_test.gd
       - name: Explicit enhancement acceptance (catalogue and XP)
         if: ${{ !cancelled() && github.event_name == 'push' && contains(github.event.head_commit.message, '[enhancement-qa]') }}
         run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/r24_earned_gear_catalogue_test.gd
+      - name: Manual paid production Hall entry acceptance
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && github.event_name == 'workflow_dispatch' }}
+        run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/presentation/r24_funded_hall_entry_test.gd
 
   # Explicitly requested one-off visual capture; ordinary pushes remain smoke-only.
   pve_video:

@@ -230,8 +230,9 @@ static func _r24_preview_drops(spawn_data: Dictionary) -> Dictionary:
                 result[id] = int(result.get(id,0))+int(drop["qty"])
     return result
 
-# One sect-wide regional daily ledger; first eligible won tier pins the day.
-# No advance payment, no roster multiplier, no award for a failed encounter.
+# One sect-wide daily ledger: the first claim at the highest verified
+# eligible tier pins the day. Existing daily pins and tranche prices remain.
+# Called only after claim_reward validates the win and commits its claim flag.
 static func _r24_settle_commission(state: SimulationState, region: String) -> int:
     if not state.sect.economy_a_enabled or not R24_REGIONS.has(region):
         return 0
@@ -240,6 +241,18 @@ static func _r24_settle_commission(state: SimulationState, region: String) -> in
     var prior: Dictionary = state.sect.economy_a_receipts.get(key,{})
     var row: Dictionary = R24_REGIONS[region]
     var tier := int(row["realm"])
+    if prior.is_empty():
+        # The current successful claim is already verified here, while its
+        # terminal receipt's reward_claimed field is finalized by the caller
+        # afterward. Historical regions need both durable claim authorities.
+        var highest := tier
+        var economy := EconomySystem.new()
+        for verified_region in R24_REGIONS:
+            var verified_tier := int(R24_REGIONS[verified_region]["realm"])
+            if verified_tier > highest and economy.r10_verified_region(state,str(verified_region)):
+                highest = verified_tier
+        if tier != highest:
+            return 0 # Lower-tier farming neither pays nor pins this day.
     if int(prior.get("realm",tier)) != tier:
         return 0
     var count := clampi(int(prior.get("wins",0)),0,3)
