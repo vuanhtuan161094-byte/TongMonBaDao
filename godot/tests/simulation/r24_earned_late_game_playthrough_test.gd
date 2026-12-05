@@ -11,7 +11,11 @@ const CHECKPOINT_PATH := "user://qa_r24_earned_late_game_checkpoint.json"
 const ROOT_RUN := "47481991283"
 const ROOT_ARTIFACT := "earned-late-game-one-save-7b26f23382e279b95b49bc38cc7c63eb9b7b486c"
 const ROOT_ACTOR := &"lam_thanh_vu"
-const RESUME_WALL_BUDGET_MS := 300000
+# CI235 consumed 156 wall seconds for one real 120-second battle and
+# advanced only 37 sect ticks within the former five-minute probe. Use
+# twelve minutes inside the existing 25-minute job; no game-time multiplier.
+const RESUME_WALL_BUDGET_MS := 720000
+const FIRST_TRIP_WALL_RESERVE_MS := 180000
 const START_WALL := 1814000000
 const SEED := 20261205
 const CHUNK_MINUTES := 60
@@ -633,7 +637,25 @@ func _earned_autonomous_cycle(start_wall: int) -> Dictionary:
     var base_labor := active_seconds
     if gross < 0 or tax < 0 or personal < 0 or gross != tax+personal:
         return {"ok":false,"reason":"hunt_money_receipt_not_conserved","gross":gross,"tax":tax,"personal":personal,"end_wall":wall}
-    return {"ok":true,"action":"terminal","encounter_id":encounter,
+    # Cross-check the actual earned ordinary-trip journal against independently
+    # observed wallet receipts. Finite realms retain their existing claim path.
+    var trip: Dictionary = state.sect.economy_a_receipts.get("pve-trip:"+encounter,{})
+    if str(launched.get("region","")) == str(PveMultiCampPopulationV1.ZONE):
+        if str(trip.get("status","")) != "completed":
+            return {"ok":false,"reason":"earned_trip_journal_not_closed","end_wall":wall}
+        var recorded_bounty := 0
+        var fees := 0
+        var providers := 0
+        for row in trip.get("members",{}).values():
+            recorded_bounty += int(row.get("bounty",0))
+            fees += int(row.get("formation_paid",0))
+            providers += int(row.get("formation_received",0))
+            var expected_net := 100*(int(row.get("bounty",0))+int(row.get("sales",0))+int(row.get("formation_received",0))-int(row.get("formation_paid",0)))-int(row.get("talisman_cost_cents",0))
+            if int(row.get("net_cents",0)) != expected_net:
+                return {"ok":false,"reason":"earned_trip_member_net_mismatch","end_wall":wall}
+        if recorded_bounty != personal or fees != int(trip.get("formation_gross",0)) or providers != int(trip.get("formation_net",0)) or fees != providers+int(trip.get("formation_tax",0)):
+            return {"ok":false,"reason":"earned_trip_receipts_not_conserved","end_wall":wall,"recorded_bounty":recorded_bounty,"personal":personal,"fees":fees,"providers":providers}
+    return {"ok":true,"action":"terminal","encounter_id":encounter,"earned_trip_receipt":trip.duplicate(true),
         "hunter":hunter_id,"hunters":hunters,"member_before":member_before,"member_after":member_after,"region":launched.get("region",""),
         "priority_hunt_routes":launched.get("priority_hunt_routes",[]),
         "hunter_before":before_trip["roster_details"].get(hunter_id,{}),
@@ -793,6 +815,8 @@ func _try_paid_workshop_inputs(inputs: Dictionary,tag: String) -> void:
             var quantity := mini(missing,mini(available,economy.market_buy_remaining(state)))
             quantity = mini(quantity,maxi(1,int(state.sect.economy_a_policy.get("market_max_per_buy",5))))
             if quantity <= 0:
+                if batch == 0:
+                    print("R24_EARNED_WORKSHOP_SUPPLY_BLOCK "+JSON.stringify({"tick":state.tick,"item":str(item),"missing":missing,"npc_stock":available,"buy_remaining":economy.market_buy_remaining(state),"no_grant":true}))
                 break
             var bought := economy.buy_from_npc_v1(state,item,quantity,"%s:%d:%s:%d"%[tag,state.tick,str(item),batch])
             print("R24_EARNED_WORKSHOP_INPUT "+JSON.stringify({"tick":state.tick,"item":str(item),"missing":missing,"reply":bought}))
@@ -1217,7 +1241,7 @@ func _run() -> void:
             break
         simulated += minutes
         var remaining_wall_ms := budget-int(Time.get_ticks_msec()-wall_start)
-        var trip_headroom := 0 if autonomous_cycles.is_empty() else last_trip_wall_ms+20000
+        var trip_headroom := FIRST_TRIP_WALL_RESERVE_MS if autonomous_cycles.is_empty() else last_trip_wall_ms+20000
         if resumed and autonomous_cycles.size() < trip_target and remaining_wall_ms > trip_headroom:
             autonomous_attempts += 1
             _try_earned_hunter_intent()

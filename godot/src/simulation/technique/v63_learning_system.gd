@@ -24,6 +24,12 @@ static func study_definition(key: StringName) -> Dictionary:
         return route.duplicate(true)
     return definition(key)
 
+# Planner-only early rejection. The canonical admission still repeats all
+# gates in its original order; public rejection reasons remain unchanged.
+static func _auto_direct_source_blocked(learner: DiscipleState, key: String) -> bool:
+    var route: Dictionary = r24_skill_routes().get(key,{})
+    return not route.is_empty() and bool(route.get("r24_skill_study",false)) and not direct_skill_source_reason(learner,route).is_empty()
+
 static func uses_r24_skill_study(state: SimulationState, skill_id: String) -> bool:
     return EconomySystem.new().r24_funded_jobs_enabled(state) and r24_skill_routes().has(skill_id)
 
@@ -669,6 +675,8 @@ func _auto_paid_formation_study(state: SimulationState, overrides: Dictionary) -
             var key := str(raw)
             if not key.begins_with("tmb.skill.formation."+branch+".") or learner.v63_learned_skill_nodes.has(key):
                 continue
+            if _auto_direct_source_blocked(learner,key):
+                continue
             var mentor_id := formation_mentor_for(state,learner,key,true)
             if mentor_id == &"":
                 continue
@@ -693,6 +701,8 @@ func _auto_paid_formation_study(state: SimulationState, overrides: Dictionary) -
         for raw in routes:
             var key := str(raw)
             if not key.begins_with("tmb.skill.formation."+branch+".") or learner.v63_learned_skill_nodes.has(key):
+                continue
+            if _auto_direct_source_blocked(learner,key):
                 continue
             var check := can_start_study(state,learner,StringName(key),overrides)
             if not bool(check.get("ok",false)) or int(check.get("cost",{}).get("spirit_stones",0)) < 2:
@@ -853,6 +863,8 @@ func auto_study(state: SimulationState, overrides: Dictionary = {}) -> Dictionar
                 candidates.append(key)
         for raw in candidates:
             var key := str(raw)
+            if _auto_direct_source_blocked(learner,key):
+                continue
             var check := can_start_study(state,learner,StringName(key),overrides)
             if not bool(check.get("ok",false)):
                 continue
