@@ -2,6 +2,12 @@ name: Publish canonical One Game and Tàng Kinh Các (GitHub Pages)
 
 on:
   workflow_dispatch:
+  # One-shot publish: temporary trigger, removed after dispatch.
+  push:
+    branches:
+      - integration/pve-p0-playable-ui-20261103
+    paths:
+      - '.github/workflows/wiki-player-pages.yml'
 
 permissions:
   contents: read
