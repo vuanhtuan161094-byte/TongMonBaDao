@@ -15,9 +15,16 @@ Theo yêu cầu tiếp tục TOTAL AUTONOMOUS GAMEPLAY FINAL CLOSURE, trọng t�
 | Checkpoint hình ảnh gần nhất | **AT03-R5 — Natural Modular Terrain**, theo cập nhật trực tiếp của Đại nhân; **chưa commit, chưa đối chiếu hiện vật, chưa nghiệm thu Godot/Web**. |
 | Backlog mỹ thuật đã khóa | **AT07 — TOTAL EVOLUTION ATLAS REBUILD**, owner A/C/C/B/A, 7 mốc Lv1/10/20/30/50/75/100; pilot Đại Điện → Đệ Tử Xá → Linh Điền → Luyện Khí Điện. **DESIGN LOCK / SIMPLE 2D FIXED 11×7**; seven appearances, no growing plots; existing live 7×5 unchanged; xem mục 4. |
 | CI hiện hành | [#232 SUCCESS](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/47532440307), latest durable Save tick4833; #230 cancelled, #231 syntax failure corrected. Mandatory paid PvE preparation decision recorded; runtime enforcement pending. |
-| Kết quả lượt này | **SIX EARNED PROFESSIONS / PVE THREE HUNTERS — CI232 PASS — OWNER MANDATORY PREPARATION REQUIREMENT RECORDED.** Full late game and Web acceptance open. |
+| Kết quả lượt này | **PAID TALISMAN ADMISSION / FORMATION PRACTICE CANDIDATE — EXACT CI PENDING.** CI232 remains latest durable Save. Full formation service, late game and Web acceptance open. |
 
 ## 0. TOTAL AUTONOMOUS GAMEPLAY FINAL CLOSURE — bằng chứng hiện hành
+
+### 2026-12-05 — Paid ordinary PvE preparation and formation opening (candidate)
+
+- Owner selected TOTAL AUTONOMOUS GAMEPLAY FINAL CLOSURE. Parent `664a61bef1368aa53fd2e1246be9175bb405128a`; exact prior durable artifact CI232 run 47532440307 / 15938283790 / archive SHA256 345ad04ca03fe3367e942ba1cba8a9d6e6308e5f1141ac6964e7a556debe0f6f / Save fcb4767a48e98293905891c8317568d11e500a18709d3721a16a7e0df065d574 tick4833. Workflow resumes this exact source, validates digest; no reset.
+- Candidate: first completed talisman craft opens autonomous commercial paid-item gate; completed craft history keeps it open despite zero stock. Require actual owned unreserved usable charges + positive matching completed merchant attune receipt. Before first output retain earned bootstrap. Explicit formation apprentices with equipped basic and unmet opening distinct-practice gate may train; prioritize them in rotation without modifying practice or reward. Blocked hunters fall through existing productive schedule, preserving occupation. Opening investment uses resolved buyer intent. Manual/Boss commands unchanged; existing price, recipe, labor, XP, reserve and settlement authority retained.
+- Isolated lifecycle fixture checks pending attune rejection, canonical debit/ownership and SaveService reload; focused test runs before longitudinal continuation. Additional return-window cashflow diagnostic = personal bounty + buyback + export gross - export tax - observed service spend, not complete accrual profit. Exact CI/Web pending.
+- Remaining: no universally priced mechanically useful paid formation preparation service; do not label teaching a recurring expedition fee. Need earned supply, mentor/practice proof, per-actor consumable/formation cost, actual profitability decision and paid reinvestment evidence. First-craft bootstrap and formation exception are implementation choices to avoid deadlock, not proof of all eight careers. No Core, EXP, Boss, +25, Save schema, main, new version or CI cancellation. Keep last durable CI232 Save until newer verified success.
 
 ### 2026-12-05 — Owner decision: mandatory paid PvE preparation (Phù Lục / Trận Pháp)
 

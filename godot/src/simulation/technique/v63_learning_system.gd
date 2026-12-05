@@ -543,6 +543,20 @@ static func formation_auto_intent(state: SimulationState, disciple: DiscipleStat
     return str(disciple.v63_combat_branch_id) in ["tu_linh_tran","phong_toa_tran","sat_phat_tran"]
 
 # Paid teaching service; all personal study prerequisites remain mandatory.
+# Bounded training exception: an opted-in apprentice with the real basic
+# equipped and an unmet authored opening practice gate. No synthetic receipt.
+static func formation_opening_practice_needed(state: SimulationState, disciple: DiscipleState) -> bool:
+    if disciple == null or not formation_auto_intent(state,disciple) or not DiscipleRealmProgressV2.progression_ready(disciple):
+        return false
+    var branch := str(disciple.v63_combat_branch_id)
+    if branch not in ["tu_linh_tran","phong_toa_tran","sat_phat_tran"] or not disciple.v63_equipped_skill_ids.has("tmb.skill.formation.basic.human"):
+        return false
+    var key := "tmb.skill.formation."+branch+".active_01.human"
+    var route: Dictionary = r24_skill_routes().get(key,{})
+    if route.is_empty() or disciple.v63_learned_skill_nodes.has(key) or int(route.get("required_realm",0)) != 1 or int(disciple.v2_realm_progress.get("cultivation",{}).get("realm",0)) != 1 or int(disciple.v2_realm_progress.get("body",{}).get("realm",0)) != 1:
+        return false
+    return direct_skill_source_reason(disciple,route).begins_with("r24_skill_distinct_")
+
 static func formation_mentor_for(state: SimulationState, learner: DiscipleState, skill_id: String, automatic: bool = false) -> StringName:
     if learner == null or not EconomySystem.new().r24_funded_jobs_enabled(state) or not V63LearningSystem.uses_r24_skill_study(state,skill_id) or not V63FormationSkillCombatSystem.is_formation_skill(skill_id):
         return &""
@@ -671,7 +685,7 @@ func _auto_paid_formation_study(state: SimulationState, overrides: Dictionary) -
     var eligible: Dictionary = {}
     for id in ids:
         var learner: DiscipleState = state.disciples[id]
-        if not formation_auto_intent(state,learner) or not R24EarnedGear.worker_available_for_mentoring(state,learner):
+        if not formation_auto_intent(state,learner) or not R24EarnedGear.worker_available_for_mentoring(state,learner) or workforce.command_kind(learner) != &"":
             continue
         var branch := str(learner.v63_combat_branch_id)
         if branch not in ["tu_linh_tran","phong_toa_tran","sat_phat_tran"]:

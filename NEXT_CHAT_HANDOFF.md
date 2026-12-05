@@ -1,6 +1,13 @@
 <!-- TMB_CURRENT_HANDOFF_BEGIN -->
 # NEXT CHAT — TOTAL GAMEPLAY UNIFICATION
 
+### 2026-12-05 — Paid ordinary PvE preparation and formation opening (candidate)
+
+- Owner selected TOTAL AUTONOMOUS GAMEPLAY FINAL CLOSURE. Parent `664a61bef1368aa53fd2e1246be9175bb405128a`; exact prior durable artifact CI232 run 47532440307 / 15938283790 / archive SHA256 345ad04ca03fe3367e942ba1cba8a9d6e6308e5f1141ac6964e7a556debe0f6f / Save fcb4767a48e98293905891c8317568d11e500a18709d3721a16a7e0df065d574 tick4833. Workflow resumes this exact source, validates digest; no reset.
+- Candidate: first completed talisman craft opens autonomous commercial paid-item gate; completed craft history keeps it open despite zero stock. Require actual owned unreserved usable charges + positive matching completed merchant attune receipt. Before first output retain earned bootstrap. Explicit formation apprentices with equipped basic and unmet opening distinct-practice gate may train; prioritize them in rotation without modifying practice or reward. Blocked hunters fall through existing productive schedule, preserving occupation. Opening investment uses resolved buyer intent. Manual/Boss commands unchanged; existing price, recipe, labor, XP, reserve and settlement authority retained.
+- Isolated lifecycle fixture checks pending attune rejection, canonical debit/ownership and SaveService reload; focused test runs before longitudinal continuation. Additional return-window cashflow diagnostic = personal bounty + buyback + export gross - export tax - observed service spend, not complete accrual profit. Exact CI/Web pending.
+- Remaining: no universally priced mechanically useful paid formation preparation service; do not label teaching a recurring expedition fee. Need earned supply, mentor/practice proof, per-actor consumable/formation cost, actual profitability decision and paid reinvestment evidence. First-craft bootstrap and formation exception are implementation choices to avoid deadlock, not proof of all eight careers. No Core, EXP, Boss, +25, Save schema, main, new version or CI cancellation. Keep last durable CI232 Save until newer verified success.
+
 ### 2026-12-05 — Owner decision: mandatory paid PvE preparation (Phù Lục / Trận Pháp)
 
 - Owner directive: disciples must purchase required talisman and formation preparation before hunting; if out of personal money or hunting income is too low, stop hunting. Make both professions serve genuine recurring player demand, not stockpiling. Do not grant money, free products or an artificial revenue stream.

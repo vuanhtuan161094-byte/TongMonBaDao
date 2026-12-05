@@ -363,6 +363,37 @@ static func _talisman_owner_slot(data: Dictionary, owner: String, group: String,
 # A PvE-first player policy also expresses combat demand, but explicit
 # zero personal/group talisman preferences remain an opt-out. Profession
 # admission is still restricted to the actual assigned opted-in crafter.
+# First real output opens the commercial gate. A completed craft remains
+# evidence even when stock is consumed. Manual/Boss commands do not use it.
+static func hunt_talisman_status(state: SimulationState, member: DiscipleState) -> Dictionary:
+    if state == null or member == null or not enabled(state):
+        return {"required":false,"ready":false,"reason":"talisman_system_unavailable"}
+    var site := BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    if site == null:
+        return {"required":false,"ready":false,"reason":"talisman_supply_bootstrap"}
+    var settled: Dictionary = site.production_state.get("settled_jobs",{})
+    var produced := false
+    for job in settled.values():
+        if str(job.get("status","")) == "completed" and str(job.get("kind","")) == "talisman_craft":
+            produced = true
+            break
+    if not produced:
+        return {"required":false,"ready":false,"reason":"talisman_supply_bootstrap"}
+    var usable: Dictionary = {}
+    for entry in equipped_talismans(state,member):
+        if int(entry.get("charges",0)) > 0:
+            usable[str(entry["item_id"])] = true
+    if not usable.is_empty():
+        for raw_key in state.sect.economy_a_receipts:
+            var key := str(raw_key)
+            if not key.begins_with("merchant-special:"):
+                continue
+            var receipt: Dictionary = state.sect.economy_a_receipts[raw_key]
+            var terminal: Dictionary = settled.get(key.trim_prefix("merchant-special:"),{})
+            if str(receipt.get("kind","")) == "merchant_equipment" and str(receipt.get("product_kind","")) == "talisman_attune" and str(receipt.get("disciple_id","")) == str(member.id) and usable.has(str(receipt.get("item_id",""))) and int(receipt.get("cost",0)) > 0 and str(terminal.get("status","")) == "completed" and str(terminal.get("kind","")) == "talisman_attune" and str(terminal.get("worker_id","")) == str(member.id):
+                return {"required":true,"ready":true,"reason":"paid_usable_talisman","receipt":key,"item_id":str(receipt["item_id"])}
+    return {"required":true,"ready":false,"reason":"paid_usable_talisman_required"}
+
 static func _talisman_customer_intent(state: SimulationState, member: DiscipleState) -> bool:
     if member == null:
         return false
@@ -620,7 +651,7 @@ static func priority_talisman_supply_plan(state: SimulationState) -> Dictionary:
             # unlock before saving the full finished-item price. Only the
             # existing sect investment budget funds this level-by-level
             # upgrade; research, crafting and attunement still need a buyer.
-            var opening_unlock := site.level < int(row["facility"]) and int(row["realm"]) == 1 and int(row["facility"]) <= 20 and WorkforceSystem.pve_hunt_intent(state,customer) and int(customer.work_preferences.get("talisman",0)) > 0
+            var opening_unlock := site.level < int(row["facility"]) and int(row["realm"]) == 1 and int(row["facility"]) <= 20 and WorkforceSystem.pve_hunt_intent(state,customer) and _talisman_customer_intent(state,customer)
             if funded or opening_unlock:
                 buyer = customer
                 break

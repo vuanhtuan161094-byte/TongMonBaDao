@@ -438,11 +438,20 @@ static func pve_priority_target(state: SimulationState) -> int:
 static func pve_priority_ready(member: DiscipleState) -> bool:
     return member != null and member.injury_level == 0 and member.max_hp > 0.0 and member.hp/member.max_hp >= 0.72 and member.stamina > 22.0
 
-# A poor assigned hunter may finish a genuinely available production job
-# until the same protected two-heal-pill wallet reserve is restored. Never
-# block a healthy unassigned/zero-wallet character from earning PvE loot.
+# The first real supply chain must exist before enforcing paid preparation.
+# Blocked commercial hunters may use the existing productive schedule.
+static func pve_paid_preparation_blocked(state: SimulationState, member: DiscipleState) -> bool:
+    if member == null or not EconomySystem.new().live_business_enabled(state):
+        return false
+    var status := R24EarnedGear.hunt_talisman_status(state,member)
+    return bool(status.get("required",false)) and not bool(status.get("ready",false)) and not V63LearningSystem.formation_opening_practice_needed(state,member)
+
 static func pve_funding_work(state: SimulationState, member: DiscipleState) -> StringName:
-    if pve_priority_share(state) <= 0 or member == null or member.work_group_id == &"" or not member.merchant_goods.is_empty():
+    if member == null or member.work_group_id == &"" or not member.merchant_goods.is_empty():
+        return &""
+    if pve_paid_preparation_blocked(state,member):
+        return WorkforceSystem.new().choose_work_profession(state,member)
+    if pve_priority_share(state) <= 0:
         return &""
     var economy := EconomySystem.new()
     if maxi(0,member.spirit_stones-economy.merchant_reserved_personal_cash(state,member)) >= economy.merchant_recovery_reserve(member):
@@ -527,7 +536,7 @@ func next_action(state: SimulationState, disciple: DiscipleState) -> StringName:
         # A free reserve member waiting for another party's native map
         # slot may continue normal training instead of idling the entire
         # roster. Dedicated Hunters keep their existing ready behavior.
-        if not pve_priority_unassigned(state,disciple) or state.sect.v2_pve_active_runs.is_empty():
+        if not pve_paid_preparation_blocked(state,disciple) and (not pve_priority_unassigned(state,disciple) or state.sect.v2_pve_active_runs.is_empty()):
             return &"HOLD"
 
     var schedule_started_usec := Time.get_ticks_usec() if performance_logging_enabled else 0

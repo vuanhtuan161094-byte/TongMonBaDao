@@ -624,6 +624,7 @@ func _earned_autonomous_cycle(start_wall: int) -> Dictionary:
         "priority_bounty_delta":int(after_trip["priority_bounty_gross"])-int(before_trip["priority_bounty_gross"]),
         "hunter_buyback_delta":buyback,"hunter_export_gross_delta":exported,"hunter_export_tax_delta":export_tax,
         "hunter_service_spend_delta":services,"hunter_active_seconds":active_seconds,"labor_base_comparison":base_labor,
+        "hunter_return_window_realized_cashflow":personal+buyback+exported-export_tax-services,
         "bounty_per_actor_second":float(gross)/maxf(1.0,active_seconds),
         "realized_personal_before_expenses":personal+buyback+exported-export_tax,
         "outcome":receipt.get("outcome",""),"kills":int(receipt.get("kills",0)),

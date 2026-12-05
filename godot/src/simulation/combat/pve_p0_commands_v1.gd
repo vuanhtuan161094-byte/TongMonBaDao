@@ -322,7 +322,7 @@ static func _autonomous_intent(state: SimulationState, member: DiscipleState) ->
     return WorkforceSystem.pve_hunt_intent(state,member)
 
 static func _autonomous_idle(state: SimulationState, member: DiscipleState) -> bool:
-    if not _autonomous_intent(state,member) or not WorkforceSystem.pve_priority_ready(member) or WorkforceSystem.pve_funding_work(state,member) != &"":
+    if not _autonomous_intent(state,member) or not WorkforceSystem.pve_priority_ready(member) or WorkforceSystem.pve_paid_preparation_blocked(state,member) or WorkforceSystem.pve_funding_work(state,member) != &"":
         return false
     if WorkforceSystem.pve_priority_share(state) > 0:
         # Finish an already paid equipment service before using its next
@@ -433,7 +433,17 @@ static func review_autonomous(owner: SimulationRuntimeOwnerV2, allow_launch: boo
                 int(receipt.get("settled_tick",-2)))
     # Rotate by the oldest genuine return, then stable ID. An eligible
     # second hunter must not starve behind the same alphabetic first actor.
+    # Opening formation learners need distinct real encounters to become
+    # qualified teachers. Preserve oldest-return order within each class.
+    var practice_priority: Dictionary = {}
+    for id in ids:
+        var apprentice: DiscipleState = state.disciples[id]
+        practice_priority[str(id)] = V63LearningSystem.formation_opening_practice_needed(state,apprentice)
     ids.sort_custom(func(a,b):
+        var ap := bool(practice_priority[str(a)])
+        var bp := bool(practice_priority[str(b)])
+        if ap != bp:
+            return ap
         var at := int(last_return.get(str(a),-2))
         var bt := int(last_return.get(str(b),-2))
         return str(a) < str(b) if at == bt else at < bt)

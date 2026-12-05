@@ -148,6 +148,27 @@ func _talisman_mentor() -> bool:
     if not _check(bool(craft.get("ok",false)) and str(site.production_state["jobs"][0]["kind"]) == "talisman_craft", "learned recipe reaches paid production"): return false
     var craft_xp := float(site.production_state["jobs"][0]["profession_xp_gain"])
     if not _check(_finish(state,site,craft) and site.production_state.get("talismans",{}).has("r24_talisman:"+str(craft["job_id"])) and is_equal_approx(WorkforceSystem.new().profession_xp(learner,WorkforceSystem.PROF_TALISMAN),learner_xp+craft_xp),"paid craft delivers actual talisman and frozen productive XP"): return false
+    # Isolated fixture: actual paid attune settlement, not a grant in the
+    # longitudinal player Save.
+    var item_id := "r24_talisman:"+str(craft["job_id"])
+    var blocked := R24EarnedGear.hunt_talisman_status(state,mentor)
+    if not _check(bool(blocked.get("required",false)) and not bool(blocked.get("ready",false)),"first actual craft opens paid preparation gate"): return false
+    var item: Dictionary = site.production_state["talismans"][item_id]
+    var economy := EconomySystem.new()
+    var price := economy.merchant_special_price(row,item,false)
+    if not _check(price > 0,"canonical talisman purchase quote"): return false
+    mentor.spirit_stones = price+economy.merchant_recovery_reserve(mentor)
+    var paid := R24EarnedGear.start_talisman_order(state,mentor_id,"talisman_attune",TALISMAN,item_id)
+    if not _check(bool(paid.get("ok",false)),"paid preparation attune admitted"): return false
+    var pending: Dictionary = site.production_state["jobs"][0]
+    pending["merchant_price"] = price
+    pending["merchant_buyer"] = str(mentor_id)
+    var before_purchase := mentor.spirit_stones
+    if not _check(not bool(R24EarnedGear.hunt_talisman_status(state,mentor).get("ready",false)),"pending order is not a paid usable item"): return false
+    if not _check(_finish(state,site,paid) and mentor.spirit_stones == before_purchase-price,"actual merchant debit and attune completed"): return false
+    if not _check(bool(R24EarnedGear.hunt_talisman_status(state,mentor).get("ready",false)) and not bool(R24EarnedGear.hunt_talisman_status(state,learner).get("ready",false)),"only actual paid owner is admitted"): return false
+    var paid_reload := _reload(state,"paid_preparation")
+    if not _check(paid_reload != null and bool(R24EarnedGear.hunt_talisman_status(paid_reload,paid_reload.disciples[mentor_id]).get("ready",false)),"paid readiness survives canonical SaveService"): return false
     return true
 
 func _artifact_stock() -> bool:
