@@ -271,4 +271,20 @@ func _run() -> void:
         _fail("merchant_consumer_replay",merchant_replay)
         return
     print("R25_MERCHANT_PAID_PILL_FIXTURE_PASS "+JSON.stringify(bought))
+    # Isolated fixture, not part of the earned journey.
+    buyer.merchant_goods["thanh_thiet"] = 3
+    var personal_stock := warehouse.quantity(state,&"thanh_thiet")
+    var wallet_before_buyback := buyer.spirit_stones
+    var cash_before_buyback := state.sect.spirit_stones
+    var price := maxi(1,int(economy.market_sell_price(&"thanh_thiet",state)*70/100))
+    var trade := economy.merchant_buy_personal_goods(state,buyer,&"thanh_thiet",2,"qa_personal_ore")
+    if not bool(trade.get("ok",false)) or int(buyer.merchant_goods.get("thanh_thiet",0)) != 1 or buyer.spirit_stones != wallet_before_buyback+2*price or state.sect.spirit_stones != cash_before_buyback-2*price or warehouse.quantity(state,&"thanh_thiet") != personal_stock+2:
+        _fail("merchant_personal_buyback",trade)
+        return
+    var repeated_trade := economy.merchant_buy_personal_goods(state,buyer,&"thanh_thiet",2,"qa_personal_ore")
+    var copied := DiscipleState.from_dict(buyer.to_dict())
+    if not bool(repeated_trade.get("replay",false)) or int(copied.merchant_goods.get("thanh_thiet",0)) != 1 or buyer.spirit_stones != wallet_before_buyback+2*price or warehouse.quantity(state,&"thanh_thiet") != personal_stock+2:
+        _fail("merchant_personal_replay_or_roundtrip",repeated_trade)
+        return
+    print("R25_MERCHANT_PERSONAL_BUYBACK_FIXTURE_PASS "+JSON.stringify(trade))
     quit(0)

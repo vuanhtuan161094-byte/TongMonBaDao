@@ -115,6 +115,8 @@ var current_action: StringName = &"EVALUATE"
 var region_id: StringName = &"sect"
 var target_region_id: StringName = &""
 var inventory: Dictionary = {}
+# Canonical V2 personal stock; never mixed with legacy wallet/inventory.
+var merchant_goods: Dictionary = {}
 var pending_loot: Dictionary = {}
 var last_decision: Dictionary = {}
 var metrics: Dictionary = {
@@ -270,6 +272,8 @@ func to_dict() -> Dictionary:
         "last_decision": last_decision.duplicate(true),
         "metrics": metrics.duplicate(true)
     }
+    if not merchant_goods.is_empty():
+        data["merchant_goods"] = merchant_goods.duplicate(true)
     if spiritual_root_quality != &"":
         data["spiritual_root_quality"] = str(spiritual_root_quality)
     if not spiritual_root_elements.is_empty():
@@ -450,6 +454,7 @@ static func from_dict(data: Dictionary) -> DiscipleState:
     disciple.region_id = StringName(data.get("region_id", "sect"))
     disciple.target_region_id = StringName(data.get("target_region_id", ""))
     disciple.inventory = _int_dictionary(data.get("inventory", {}))
+    disciple.merchant_goods = _int_dictionary(data.get("merchant_goods", {}))
     disciple.pending_loot = _int_dictionary(data.get("pending_loot", {}))
     disciple.last_decision = _decision_dictionary(data.get("last_decision", {}))
 

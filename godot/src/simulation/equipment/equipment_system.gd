@@ -325,6 +325,10 @@ func _try_r24_storage_issue(state: SimulationState, disciple: DiscipleState) -> 
     var best_realm := -1
     var best_grade := -1
     var best_level := -1
+    var economy := EconomySystem.new()
+    var merchant := economy.live_business_enabled(state)
+    var best_cost := 0
+    var best_key := ""
     for id in ids:
         var item: Dictionary = state.sect.equipment_items[id]
         var slot := StringName(item.get("slot",""))
@@ -334,6 +338,16 @@ func _try_r24_storage_issue(state: SimulationState, disciple: DiscipleState) -> 
             continue
         if not R24EarnedGear.can_equip(disciple,item) or R24EarnedGear.item_reserved(state,str(id)) or not _r24_safe_replacement(state,disciple,slot,item):
             continue
+        var cost := 0
+        var purchase_key := "merchant-gear:%s:%s:%d"%[disciple.id,id,state.tick]
+        if merchant:
+            # The legacy storage replacement returns an old item to Sect
+            # ownership. Do not confiscate a paid item in an automatic swap.
+            if not str(disciple.equipped_items.get(str(slot),"")).is_empty():
+                continue
+            cost = economy.merchant_gear_price(item)
+            if not economy.merchant_can_spend(state,disciple,cost,purchase_key):
+                continue
         var realm := int(R24EarnedGear.definition(str(item["recipe_id"]))["realm"])
         var grade := R24EarnedGear.xp_grade(item)
         var level := int(item.get("r24_enhancement",0))
@@ -342,8 +356,12 @@ func _try_r24_storage_issue(state: SimulationState, disciple: DiscipleState) -> 
             best_realm = realm
             best_grade = grade
             best_level = level
+            best_cost = cost
+            best_key = purchase_key
     if best_id.is_empty() or not _equip_item(state,disciple,StringName(best_id)):
         return false
+    if merchant:
+        economy.merchant_record_spend(state,disciple,best_cost,best_key,best_id,"gear")
     disciple.metrics["auto_equips"] = int(disciple.metrics.get("auto_equips",0))+1
     state.sect.equipment_event_count += 1
     return true

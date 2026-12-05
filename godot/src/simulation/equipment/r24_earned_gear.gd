@@ -371,18 +371,31 @@ static func auto_special_stock_attune(state: SimulationState, artifact: bool) ->
             var row: Dictionary = artifact_catalogue().get(variant,{}) if artifact else talisman_catalogue().get(variant,{})
             if row.is_empty() or site.level < int(row["facility"]) or cultivation < int(row["realm"]):
                 continue
+            var economy := EconomySystem.new()
+            var price := 0
+            var next_job_id := "r24-forge:%s:%d"%[str(site.id),int(data.get("sequence",0))+1]
+            if economy.live_business_enabled(state):
+                price = economy.merchant_special_price(row,item,artifact)
+                if not economy.merchant_can_spend(state,worker,price,"merchant-special:"+next_job_id):
+                    continue
+            var order: Dictionary = {}
             if artifact:
                 if not artifact_valid(item) or artifact_slots(state,site,str(worker.id),str(row["group"]),item_id) < 0:
                     continue
-                var order := start_artifact_order(state,worker.id,"artifact_attune",variant,item_id)
-                if bool(order.get("ok",false)):
-                    return order
+                order = start_artifact_order(state,worker.id,"artifact_attune",variant,item_id)
             else:
                 if not talisman_occupies_slot(item) or _talisman_owner_slot(data,str(worker.id),str(row["group"]),item_id) < 0:
                     continue
-                var order := start_talisman_order(state,worker.id,"talisman_attune",variant,item_id)
-                if bool(order.get("ok",false)):
-                    return order
+                order = start_talisman_order(state,worker.id,"talisman_attune",variant,item_id)
+            if bool(order.get("ok",false)):
+                if price > 0:
+                    # Frozen purchase terms follow the existing timed job.
+                    for pending in site.production_state.get("jobs",[]):
+                        if str(pending.get("job_id","")) == str(order["job_id"]):
+                            pending["merchant_price"] = price
+                            pending["merchant_buyer"] = str(worker.id)
+                            break
+                return order
     return {"ok":false,"reason":"auto_special_no_eligible_stock"}
 
 # One canonical self-supply order; explicit personal preference and
@@ -3615,6 +3628,12 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
             job["blocked_reason"] = "labor_income_delivery_blocked"
             remaining.append(job)
             continue
+        var merchant_cost := int(job.get("merchant_price",0))
+        var merchant_key := "merchant-special:"+job_id
+        if merchant_cost > 0 and (kind not in ["artifact_attune","talisman_attune"] or str(job.get("merchant_buyer","")) != str(worker.id) or not EconomySystem.new().merchant_can_spend(state,worker,merchant_cost,merchant_key,false)):
+            job["blocked_reason"] = "merchant_purchase_cash_shortage"
+            remaining.append(job)
+            continue
         if kind == "build":
             site.status = BuildingSystem.STATUS_ACTIVE
         elif kind == "upgrade":
@@ -3756,6 +3775,8 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
         else:
             remaining.append(job)
             continue
+        if merchant_cost > 0:
+            EconomySystem.new().merchant_record_spend(state,worker,merchant_cost,merchant_key,str(job["item_id"]),kind)
         if mentor != null:
             var transmissions: Dictionary = data.get("mentor_transmissions",{})
             transmissions[job_id] = {"mentor_id":str(mentor_id),"learner_id":str(worker_id),"template_id":template_id,"kind":kind,"tick":state.tick}

@@ -888,6 +888,7 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
     var study_income := 0
     var personal_service_income := 0
     var merchant_internal_income := 0
+    var merchant_buyback_cost := 0
     var legacy_work_gross := 0
     var legacy_work_tax := 0
     var labor_gross := 0
@@ -921,8 +922,10 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
                 region_income += maxi(int(receipt.get("gross",0)),0)
             "personal_hp_service":
                 personal_service_income += maxi(int(receipt.get("cost",0)),0)
-            "merchant_pill":
+            "merchant_pill", "merchant_equipment":
                 merchant_internal_income += maxi(int(receipt.get("cost",0)),0)
+            "merchant_buyback":
+                merchant_buyback_cost += maxi(int(receipt.get("cost",0)),0)
             "sx_v55_work_income":
                 legacy_work_gross += maxi(int(receipt.get("gross",0)),0)
                 legacy_work_tax += maxi(int(receipt.get("tax",0)),0)
@@ -982,16 +985,16 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
         "purchases":purchases,"seed_costs":seed_costs,"wages":wages,
         "capital_costs":capital_costs,"production_fees":production_fees,"capital_position":r24_capital_position(state),
         "recorded_deliveries":deliveries,
-        "personal_service_income":personal_service_income,"merchant_internal_income":merchant_internal_income,
+        "personal_service_income":personal_service_income,"merchant_internal_income":merchant_internal_income,"merchant_buyback_cost":merchant_buyback_cost,
         "legacy_work_gross":legacy_work_gross,"legacy_work_tax":legacy_work_tax,
         "labor_gross":labor_gross,"labor_tax":labor_tax,
         "labor_bonus":labor_bonus,"labor_worker_net":labor_worker_net,"labor_by_worker_realm":labor_by_realm,
         # Only classified receipt types; other gameplay sinks remain outside.
         "recorded_external_gross":income+origin_income+hunt_gross+region_income+legacy_work_gross+labor_gross,
         "recorded_external_outflow":purchases+seed_costs+capital_costs+production_fees,
-        "recorded_internal_net_to_sect":hunt_tax+study_income+personal_service_income+merchant_internal_income+legacy_work_tax-wages,
+        "recorded_internal_net_to_sect":hunt_tax+study_income+personal_service_income+merchant_internal_income-merchant_buyback_cost+legacy_work_tax-wages,
         "net_market_and_wages":income-business_distributed-purchases-wages,
-        "net_recorded":income-business_distributed+origin_income+hunt_tax+study_income+region_income+personal_service_income+merchant_internal_income+legacy_work_tax+labor_tax-purchases-seed_costs-capital_costs-production_fees-wages
+        "net_recorded":income-business_distributed+origin_income+hunt_tax+study_income+region_income+personal_service_income+merchant_internal_income-merchant_buyback_cost+legacy_work_tax+labor_tax-purchases-seed_costs-capital_costs-production_fees-wages
     }
 
 # SX-05: market throughput scales only after the Sect actually has 30+
@@ -1111,6 +1114,106 @@ func merchant_medicine_prices(resource_id: StringName) -> Dictionary:
 
 # Real item and effect are committed by the existing B3 sequence first.
 # No discounted pill inventory, no duplicate charge, no new currency.
+# Only ordinary tradeable resources from personal sources enter this stock.
+# Sect-funded jobs still settle into Sect Warehouse and pay earned labor.
+func personal_goods_eligible(state: SimulationState, resource_id: StringName) -> bool:
+    return live_business_enabled(state) and (V2_MARKET_SELLABLE.has(str(resource_id)) or R24_SALE_PRICES.has(str(resource_id)) or resource_id == &"yeu_dan") and market_sell_price(resource_id,state) > 0
+
+func merchant_buy_personal_goods(state: SimulationState, actor: DiscipleState, resource_id: StringName, quantity: int, request_id: String) -> Dictionary:
+    if not personal_goods_eligible(state,resource_id) or actor == null or state.disciples.get(actor.id) != actor or request_id.is_empty() or quantity <= 0:
+        return {"ok":false,"reason":"merchant_invalid_personal_sale"}
+    var key := "merchant-buy:"+request_id
+    if state.sect.economy_a_receipts.has(key):
+        var prior: Dictionary = state.sect.economy_a_receipts[key]
+        if str(prior.get("disciple_id","")) != str(actor.id) or str(prior.get("resource_id","")) != str(resource_id) or int(prior.get("quantity",0)) != quantity:
+            return {"ok":false,"reason":"merchant_sale_conflict"}
+        return {"ok":true,"replay":true,"receipt":prior.duplicate(true)}
+    if actor.hp <= 0.0 or actor.region_id != &"sect" or not actor.active_pve_encounter_id.is_empty():
+        return {"ok":false,"reason":"merchant_seller_unavailable"}
+    var stock := int(actor.merchant_goods.get(str(resource_id),0))
+    var unit := maxi(1,int(market_sell_price(resource_id,state)*70/100))
+    if quantity > stock or quantity > int(V2_MAX_STONES/unit):
+        return {"ok":false,"reason":"merchant_personal_stock_missing"}
+    var cost := unit*quantity
+    if r24_available_cash(state) < cost or actor.spirit_stones > V2_MAX_STONES-cost:
+        return {"ok":false,"reason":"merchant_buyback_cash_shortage"}
+    if not WarehouseSystem.new().add(state,resource_id,quantity):
+        return {"ok":false,"reason":"merchant_warehouse_capacity"}
+    if stock == quantity:
+        actor.merchant_goods.erase(str(resource_id))
+    else:
+        actor.merchant_goods[str(resource_id)] = stock-quantity
+    state.sect.spirit_stones -= cost
+    actor.spirit_stones += cost
+    var receipt := {"kind":"merchant_buyback","disciple_id":str(actor.id),"resource_id":str(resource_id),"quantity":quantity,"unit_price":unit,"cost":cost,"tick":state.tick,"day":int(state.tick/V2_DAY_TICKS)}
+    state.sect.economy_a_receipts[key] = receipt
+    state.sect.economy_a_event_count += 1
+    return {"ok":true,"replay":false,"receipt":receipt.duplicate(true)}
+
+# No sale while hunting or no buyer cash. Keep one unit per type for the
+# owner's future use; unsold goods remain personal across Save/Reload.
+func auto_personal_trade(state: SimulationState) -> void:
+    if not live_business_enabled(state):
+        return
+    var ids: Array = state.disciples.keys()
+    ids.sort()
+    for raw_id in ids:
+        var actor: DiscipleState = state.disciples[raw_id]
+        if actor == null or actor.hp <= 0.0 or actor.region_id != &"sect" or not actor.active_pve_encounter_id.is_empty():
+            continue
+        var resources: Array = actor.merchant_goods.keys()
+        resources.sort()
+        for raw_resource in resources:
+            var resource := StringName(raw_resource)
+            if not personal_goods_eligible(state,resource):
+                continue
+            var unit := maxi(1,int(market_sell_price(resource,state)*70/100))
+            var quantity := mini(maxi(0,int(actor.merchant_goods[raw_resource])-1),int(r24_available_cash(state)/unit))
+            if quantity > 0:
+                merchant_buy_personal_goods(state,actor,resource,quantity,"auto:%s:%s:%d"%[actor.id,resource,state.tick])
+
+# Personal purchases do not consume the last basic recovery budget. The
+# authored item value or material + service quote scales with content tier.
+func merchant_can_spend(state: SimulationState, actor: DiscipleState, cost: int, receipt_key: String, reserve: bool = true) -> bool:
+    if actor == null or state == null or cost <= 0 or state.disciples.get(actor.id) != actor or state.sect.economy_a_receipts.has(receipt_key) or state.sect.spirit_stones > V2_MAX_STONES-cost:
+        return false
+    var floor_cash := 0
+    if reserve:
+        var realm := clampi(int(actor.v2_realm_progress.get("cultivation",{}).get("realm",1)),1,30)
+        floor_cash = maxi(10,2*int(merchant_medicine_prices(MedicineCatalogueV2.item_id(MedicineCatalogueV2.FAMILY_HEAL,realm,1)).get("internal",0)))
+    return actor.spirit_stones >= cost and actor.spirit_stones-cost >= floor_cash
+
+func merchant_gear_price(item: Dictionary) -> int:
+    if not bool(item.get("r24_earned",false)) or not R24EarnedGear.valid_item(item):
+        return 0
+    var grade := maxi(1,R24EarnedGear.xp_grade(item))
+    return maxi(1,ceili(float(int(item.get("price",0)))*(1.0+0.12*float(grade-1))))
+
+func merchant_special_price(row: Dictionary, item: Dictionary, artifact: bool) -> int:
+    if row.is_empty():
+        return 0
+    var registry := ResourceRegistry.new()
+    var material := 0
+    for ingredient in row.get("inputs",{}):
+        var price := _merchant_material_value(registry,StringName(ingredient))
+        if price <= 0:
+            return 0
+        material += price*int(row["inputs"][ingredient])
+    var base := maxi(1,ceili(1.2*float(material+int(row.get("fee_lt",0))+60*int(row.get("minutes",0)))))
+    if artifact:
+        return ceili(float(base)*(1.0+0.25*float(int(item.get("level",0)))))
+    if str(row.get("mode","")) == "sustained":
+        return base
+    return maxi(1,ceili(float(base)*float(int(item.get("charges",0)))/float(maxi(1,int(item.get("admitted_charges",row.get("charges",1)))))))
+
+# Call ONLY after the canonical item owner has committed the transfer, and
+# after merchant_can_spend in the same synchronous transaction.
+func merchant_record_spend(state: SimulationState, actor: DiscipleState, cost: int, receipt_key: String, product: String, kind: String) -> void:
+    actor.spirit_stones -= cost
+    state.sect.spirit_stones += cost
+    state.sect.economy_a_receipts[receipt_key] = {"kind":"merchant_equipment","product_kind":kind,"disciple_id":str(actor.id),"item_id":product,"cost":cost,"tick":state.tick,"day":int(state.tick/V2_DAY_TICKS)}
+    state.sect.economy_a_event_count += 1
+
 func merchant_consume_pill(state: SimulationState, actor: DiscipleState, resource_id: StringName, sequence: int) -> Dictionary:
     if state == null or actor == null:
         return {"ok":false,"reason":"merchant_invalid_buyer"}
@@ -1155,7 +1258,7 @@ func market_sell_price(resource_id: StringName, state: SimulationState = null) -
         return int(ResourceRegistry.new().definition(resource_id).get("market_value",0))
     if not live_business_enabled(state):
         return 0
-    if R24_SOURCE_WAGE_CENTS.has(str(resource_id)) or BuildingSystem.FOREST_MATERIAL_OPTIONS.has(str(resource_id)):
+    if R24_SOURCE_WAGE_CENTS.has(str(resource_id)) or BuildingSystem.FOREST_MATERIAL_OPTIONS.has(str(resource_id)) or resource_id == &"yeu_dan":
         return maxi(1,int(_merchant_material_value(ResourceRegistry.new(),resource_id)/2))
     if not MedicineCatalogueV2.parse_item(resource_id).is_empty():
         return int(merchant_medicine_prices(resource_id).get("export",0))
@@ -1496,7 +1599,7 @@ func auto_surplus_dispatch(state: SimulationState) -> Dictionary:
         # Only already-priced ordinary loot actually in the Warehouse.
         # No Boss drops, gate seals, medicine or unknown resource auto-sales.
         for stored_id in state.sect.warehouse_resources:
-            if (R24_SALE_PRICES.has(str(stored_id)) or not MedicineCatalogueV2.parse_item(StringName(stored_id)).is_empty()) and not resource_ids.has(stored_id):
+            if (R24_SALE_PRICES.has(str(stored_id)) or str(stored_id) == "yeu_dan" or not MedicineCatalogueV2.parse_item(StringName(stored_id)).is_empty()) and not resource_ids.has(stored_id):
                 resource_ids.append(stored_id)
     resource_ids.sort()
     var best := {}
@@ -1510,7 +1613,7 @@ func auto_surplus_dispatch(state: SimulationState) -> Dictionary:
             continue
         var floor_stock := int(rule.get("reserve_min",0))
         var common := BUSINESS_COMMON_GOODS.has(str(resource))
-        var ordinary_loot := R24_SALE_PRICES.has(str(resource))
+        var ordinary_loot := R24_SALE_PRICES.has(str(resource)) or resource == &"yeu_dan"
         var medicine := MedicineCatalogueV2.parse_item(resource)
         if floor_stock <= 0:
             # Explicit zero reserve retains old no-auto-sale meaning.
@@ -2030,7 +2133,7 @@ func validate_v1(state: SimulationState) -> Array[String]:
     if state.sect.economy_a_market_units_bought < 0 or (state.sect.economy_a_market_stock_day == day and state.sect.economy_a_market_units_bought > effective_market_daily_units(state)):
         errors.append("Economy-A market buy quota invalid.")
     for raw_id in state.sect.economy_a_market_stock.keys():
-        var known_product := R24_SOURCE_WAGE_CENTS.has(str(raw_id)) or BuildingSystem.FOREST_MATERIAL_OPTIONS.has(str(raw_id)) or not MedicineCatalogueV2.parse_item(StringName(raw_id)).is_empty()
+        var known_product := str(raw_id) == "yeu_dan" or R24_SOURCE_WAGE_CENTS.has(str(raw_id)) or BuildingSystem.FOREST_MATERIAL_OPTIONS.has(str(raw_id)) or not MedicineCatalogueV2.parse_item(StringName(raw_id)).is_empty()
         if (not V2_MARKET_CATALOG.has(str(raw_id)) and not R24_SALE_PRICES.has(str(raw_id)) and not known_product) or int(state.sect.economy_a_market_stock[raw_id]) < 0 or int(state.sect.economy_a_market_stock[raw_id]) > WarehouseSystem.MAX_SAFE_STACK:
             errors.append("Economy-A merchant stock invalid.")
     for raw_id in state.sect.economy_a_auto_spend_by_disciple.keys():
@@ -2039,6 +2142,10 @@ func validate_v1(state: SimulationState) -> Array[String]:
     for actor in state.disciples.values():
         if (actor as DiscipleState).spirit_stones < 0 or (actor as DiscipleState).spirit_stones > V2_MAX_STONES:
             errors.append("Economy-A personal Stone balance invalid.")
+        for resource_id in (actor as DiscipleState).merchant_goods:
+            var amount := int((actor as DiscipleState).merchant_goods[resource_id])
+            if amount <= 0 or amount > WarehouseSystem.MAX_SAFE_STACK or not ResourceRegistry.new().has(StringName(resource_id)):
+                errors.append("Economy-A personal goods invalid.")
     for key in state.sect.economy_a_receipts.keys():
         var receipt = state.sect.economy_a_receipts[key]
         if not (receipt is Dictionary) or str(key).is_empty():

@@ -194,11 +194,20 @@ static func commit(state: SimulationState,battle: MapBattleV2,
             personal_actor == null or personal_actor.spirit_stones >
             EconomySystem.V2_MAX_STONES-earned_stones)):
         return {"ok":false,"reason":"pve_candidate_stone_overflow","barrier":true}
+    var economy := EconomySystem.new()
+    var personal_items: Dictionary = {}
+    # Only the authenticated ordinary P0 farm species; Boss/Elite and other
+    # reward paths are untouched. Existing historical drops remain Sect stock.
+    if personal_actor != null and R24_HUNT_STONES.has(str(plan.get("species",""))) and not PveR12BalanceV1.active(state):
+        for raw_item in items:
+            if economy.personal_goods_eligible(state,StringName(raw_item)):
+                personal_items[str(raw_item)] = int(items[raw_item])
     for raw_item in items.keys():
         var item := StringName(str(raw_item))
         var amount := int(items[raw_item])
+        var held := int(personal_actor.merchant_goods.get(str(item),0)) if personal_items.has(str(item)) else warehouse.quantity(state,item)
         if not warehouse.registry.has(item) or amount <= 0 \
-                or amount > warehouse.MAX_SAFE_STACK-warehouse.quantity(state,item):
+                or amount > warehouse.MAX_SAFE_STACK-held:
             return {"ok":false,"reason":"p0_warehouse_capacity_backpressure","barrier":true}
     var xp: Dictionary = plan["actor_xp"]
     var ids: Array = xp.keys()
@@ -230,6 +239,8 @@ static func commit(state: SimulationState,battle: MapBattleV2,
     var item_ids: Array = items.keys()
     item_ids.sort()
     for raw_item in item_ids:
+        if personal_items.has(str(raw_item)):
+            continue
         if not warehouse.add(state,StringName(str(raw_item)),int(items[raw_item])):
             failed = "p0_warehouse_commit_failed"
             break
@@ -260,12 +271,18 @@ static func commit(state: SimulationState,battle: MapBattleV2,
             disciple.max_hp = float(prior["max_hp"])
             disciple.spirit_stones = int(prior["spirit_stones"])
         return {"ok":false,"reason":failed,"barrier":true}
+    # After the original successful reward transaction only; no second
+    # warehouse copy. The original HP0 receipt protects replay.
+    for resource_id in personal_items:
+        personal_actor.merchant_goods[resource_id] = int(personal_actor.merchant_goods.get(resource_id,0))+int(personal_items[resource_id])
     var receipt := {
         "version":VERSION,"kill_id":kill_id,"slot_id":slot_id,
         "generation":generation,"killer_actor_id":str(plan["killer_actor_id"]),
         "species":str(plan["species"]),"items":items.duplicate(true),
         "actor_xp":xp.duplicate(true),"disposition":"DROPPED" if not items.is_empty() else "NO_DROP"
     }
+    if not personal_items.is_empty():
+        receipt["personal_items"] = personal_items.duplicate(true)
     if earned_stones > 0:
         receipt["stones"] = earned_stones
     # This runs only after the authoritative HP0 journal, stock and EXP

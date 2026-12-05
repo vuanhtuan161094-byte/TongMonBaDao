@@ -1257,6 +1257,7 @@ func process_tick(state: SimulationState) -> void:
     if state.tick % 30 == 0 and economy.r12_live_consumers_enabled(state) and not sx_v55_bulk_enabled(state):
         WorkforceSystem.new().auto_fill_production_worksite(state)
         economy.auto_capital_recovery(state)
+        economy.auto_personal_trade(state)
         economy.auto_surplus_dispatch(state)
         R24EarnedGear.auto_talisman_order(state)
         R24EarnedGear.auto_special_stock_attune(state,true)
