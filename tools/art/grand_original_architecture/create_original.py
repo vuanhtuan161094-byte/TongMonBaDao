@@ -95,7 +95,12 @@ def roof(w,d,eave,rise,ridge_ratio=.53,corner=.28,cx=0,cy=0):
         nu=max(18,int((w if side<2 else d)/.12));nt=16
         verts=[p(side,-1+2*i/nu,j/nt) for j in range(nt+1) for i in range(nu+1)]
         faces=[(j*(nu+1)+i,j*(nu+1)+i+1,(j+1)*(nu+1)+i+1,(j+1)*(nu+1)+i) for j in range(nt) for i in range(nu)]
-        o=mesh("curved glazed roof",verts,faces,"tile",True);b=o.modifiers.new("Roof thickness","SOLIDIFY");b.thickness=.085
+        # Outward-facing (upward) normals: opposite panels have opposite winding.
+        # Otherwise the Solidify modifier extrudes above the roof and buries tile ribs.
+        if side in (0,3):faces=[tuple(reversed(face)) for face in faces]
+        o=mesh("curved glazed roof",verts,faces,"tile",True)
+        assert all(p.normal.z>=-1e-5 for p in o.data.polygons if p.area>1e-8), "roof panel normals must face upward"
+        b=o.modifiers.new("Roof thickness","SOLIDIFY");b.thickness=.085;b.offset=-1
         count=max(9,round((w if side<2 else d)/.155))
         paths=[]
         for i in range(count+1):
