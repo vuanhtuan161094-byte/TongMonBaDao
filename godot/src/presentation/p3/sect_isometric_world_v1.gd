@@ -18,6 +18,7 @@ const PVE_STREAM_WATER: Texture2D = preload("res://art/onegame_world_r2/pve_stre
 const PVE_STREAM_HALF_WIDTH := 2.9 # navigation cells
 const PVE_STREAM_TEXTURE_PERIOD := 150.0
 const MAP01_MEADOW: Texture2D = preload("res://art/onegame_world_r2/map01_meadow.svg")
+const ART09_MAP01 = preload("res://src/presentation/p3/art09_map01_source.gd")
 const MAP01_PAVING: Texture2D = preload("res://art/onegame_world_r2/map01_paving.svg")
 const SECT_FLAGSTONE: Texture2D = preload("res://art/onegame_world_r2/map01_sect_flagstone.svg")
 # Original visual candidates for existing navigable landmarks; no new buildings.
@@ -836,6 +837,22 @@ func _load_verified_source_art() -> void:
                     species = PVE_BAMBOO_ASSETS
                 elif selector == 4:
                     species = PVE_RARE_BLOSSOM_ASSETS
+            # Only replace the existing accepted perimeter slots, outside the estate.
+            # Imported art remains presentation-only; no new collision or route.
+            if angled and ART09_MAP01.ACCENTS.has(tile):
+                var art09_kind := str(ART09_MAP01.ACCENTS[tile])
+                var art09_texture := ART09_MAP01.texture_for(art09_kind)
+                if art09_texture != null:
+                    var art09_chunk := Vector2i(tile.x/CHUNK,tile.y/CHUNK)
+                    if not decoration_items_by_chunk.has(art09_chunk):
+                        decoration_items_by_chunk[art09_chunk] = []
+                    var art09_scale := ART09_MAP01.fit_scale(art09_kind,Vector2(150,130))
+                    (decoration_items_by_chunk[art09_chunk] as Array).append({
+                        "world":tree_point,"texture":art09_texture,
+                        "scale":art09_scale,"cell":tile,
+                        "anchor":ART09_MAP01.anchor_for(art09_kind)
+                    })
+                    continue
             var tree_id := str(species[posmod(x*7+y*11,species.size())])
             var rel := "env01_assets/vegetation/%s.png" % tree_id
             var tree := source_art.texture_for(rel)
@@ -2275,8 +2292,8 @@ func _draw() -> void:
             var tex: Texture2D = item["texture"]
             var scaled := tex.get_size()*float(item["scale"])
             # Remove disconnected miniature polygon shadows; retain sprite bases.
-            draw_texture_rect(tex,Rect2(place-Vector2(scaled.x*0.5,
-                scaled.y-4.0),scaled),false)
+            var visual_anchor_px := Vector2(item.get("anchor",Vector2(tex.get_width()*0.5,tex.get_height()-4.0/float(item["scale"]))))*float(item["scale"])
+            draw_texture_rect(tex,Rect2(place-visual_anchor_px,scaled),false)
         else:
             _draw_building(place,str(item["destination"]),bool(item["managed"]),
                 detailed.has(str(item["building_id"])),
@@ -2940,6 +2957,23 @@ func _draw_building(p: Vector2,kind: String, managed: bool, allow_detail: bool =
             draw_string_outline(candidate_font,anchor,label_text,HORIZONTAL_ALIGNMENT_LEFT,-1,12,2,Color(0.16,0.25,0.20))
             draw_string(candidate_font,anchor,label_text,HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color(0.94,0.90,0.76))
         return
+    # Native four-direction ART09 library: select the actual R1 gate span
+    # across the east-west civic access and the R0 herbal gallery. Preserve
+    # canonical landmark positions, labels, selection and collision.
+    if not pve_landscape and map_layout_version >= SectResidenceSiteV1.ISOMETRIC_LAYOUT and kind in ["gate","medicine"]:
+        var art09_texture := ART09_MAP01.texture_for(kind)
+        if art09_texture != null:
+            var maximum := Vector2(MAP01_LANDMARK_SIZES[kind])*_map01_art_scale(kind,building_id)
+            var art09_scale := ART09_MAP01.fit_scale(kind,maximum)
+            draw_texture_rect(art09_texture,Rect2(p-ART09_MAP01.anchor_for(kind)*art09_scale,art09_texture.get_size()*art09_scale),false)
+            var art09_font := ThemeDB.fallback_font
+            if art09_font != null and camera.zoom.x > 0.62:
+                var art09_label := "CỔNG TÔNG MÔN" if kind == "gate" else "Y QUÁN"
+                var art09_width := art09_font.get_string_size(art09_label,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x
+                var art09_baseline := p+Vector2(-art09_width*0.5,24)
+                draw_string_outline(art09_font,art09_baseline,art09_label,HORIZONTAL_ALIGNMENT_LEFT,-1,13,3,Color(0.08,0.15,0.12,0.94))
+                draw_string(art09_font,art09_baseline,art09_label,HORIZONTAL_ALIGNMENT_LEFT,-1,13,Color("f6e8b8"))
+            return
     if not pve_landscape and MAP01_LANDMARKS.has(kind):
         var art: Texture2D = MAP01_LANDMARKS[kind]
         var size: Vector2 = MAP01_LANDMARK_SIZES[kind]*_map01_art_scale(kind,building_id)

@@ -1,0 +1,95 @@
+{
+  "source": "original ART09 Factory source library",
+  "sources": {
+    "gate": {
+      "file": "celestial_gate_r1.png",
+      "sha256": "b71e7565740966736a24d9bc71ea7d241acd8c3c306a3eae26acfc76f478b6c2",
+      "git_blob": "0d7a742233aaa10c04ef28b54e4c390013a4eae2",
+      "size": [
+        474,
+        428
+      ],
+      "anchor_2x": [
+        236.999977,
+        351.670418
+      ],
+      "artifact": 15930606261,
+      "drive_file_id": "1XctrnTCsdNr1yBVvenmKAq-KxFfeTm5F"
+    },
+    "medicine": {
+      "file": "herbal_gallery_r0.png",
+      "sha256": "fd37f6c8c1815fcd4d4948b0266f0394cce6e559d8c9059037c749020cb51b17",
+      "git_blob": "d84180ed6d9a924f79759d67c42db798f3efe6c5",
+      "size": [
+        508,
+        415
+      ],
+      "anchor_2x": [
+        253.999977,
+        301.450928
+      ],
+      "artifact": 15930001748,
+      "drive_file_id": "1ad_5R9iG22xhod5MWY47sQSkZmLXRJ3p"
+    },
+    "bamboo": {
+      "file": "bamboo_court_r0.png",
+      "sha256": "3e9c8743ab136f37d24aae54b67f3db37ad7b7836cd4b3afd5bac84ce67ff7cd",
+      "git_blob": "6924ca1c16d662dfcd3b8b7da3ef57f158b05be4",
+      "size": [
+        370,
+        321
+      ],
+      "anchor_2x": [
+        171.999981,
+        264.207413
+      ],
+      "artifact": 15930284025,
+      "drive_file_id": "1UxHmOi1gVNeuYpGB7rfvpgqP8XDWtwki"
+    },
+    "pond": {
+      "file": "moon_lotus_pond_r0.png",
+      "sha256": "4435c8f6e103ea494246f539b74670a7e04e2123bfccb9993174a699eaae1403",
+      "git_blob": "f122a946ca414896d84b8e1c418b97bfdfcb66ee",
+      "size": [
+        406,
+        204
+      ],
+      "anchor_2x": [
+        203,
+        110.000931
+      ],
+      "artifact": 15930284025,
+      "drive_file_id": "1k2R0XLzBWUKEmUpSjzZGqtmpu02NViVx"
+    },
+    "rock": {
+      "file": "cloud_rockery_r0.png",
+      "sha256": "67f6f4dadb1a0a3205805f1593f3422d55800411ed10a71cd29af3b49acd6430",
+      "git_blob": "6dca29d018fa743b555ba94e6d4bf00e5aee48c7",
+      "size": [
+        343,
+        299
+      ],
+      "anchor_2x": [
+        159.999981,
+        232.538773
+      ],
+      "artifact": 15929948063,
+      "drive_file_id": "1kwa7jDYweklyNXbSLo1uJ98RIESRYOuG"
+    },
+    "peach": {
+      "file": "peach_blossom_grove_r0.png",
+      "sha256": "9db2582fe47423c14c45136946289f32ea4c1feb4ed62495d9b7c04e3f29ec25",
+      "git_blob": "3dbdfd4064adf220042b76ad03d3b59b8d26e427",
+      "size": [
+        420,
+        302
+      ],
+      "anchor_2x": [
+        177.999977,
+        270.624451
+      ],
+      "artifact": 15929948063,
+      "drive_file_id": "1AiCDts4J91LdR6Jw1aBxmebrTODh3b3m"
+    }
+  }
+}

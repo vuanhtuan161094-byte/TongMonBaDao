@@ -110,6 +110,27 @@ jobs:
       - name: Canonical save and warehouse smoke
         id: foundation_save
         run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/safe_02_warehouse_migration_test.gd
+      - name: MAP01 ART09 source and canonical layout acceptance
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[map01-art]') }}
+        run: |
+          bash tools/ui/stage_facility_fonts.sh
+          bash tools/qa/run_godot_strict.sh --headless --path godot --editor --import
+          bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/presentation/art09_map01_source_test.gd
+          bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/presentation/sect_map_d1b_layout_contract_test.gd
+      - name: MAP01 capture production Godot scene
+        if: ${{ success() && github.event_name == 'push' && contains(github.event.head_commit.message, '[map01-art]') }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libgl1
+          mkdir -p "$GITHUB_WORKSPACE/map01-art-evidence"
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 -s res://tests/presentation/tmb_map_d1b_real_capture.gd -- "$GITHUB_WORKSPACE/map01-art-evidence/map01.png" default
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && github.event_name == 'push' && contains(github.event.head_commit.message, '[map01-art]') }}
+        with:
+          name: map01-art-evidence-${{ github.sha }}
+          path: map01-art-evidence/
+          if-no-files-found: warn
+          retention-days: 14
       - name: Explicit economy workload acceptance
         if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[economy-qa]') }}
         run: |
