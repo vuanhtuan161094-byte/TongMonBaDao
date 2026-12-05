@@ -340,4 +340,88 @@ func _run() -> void:
             _fail("merchant_unpriced_common_output",common_id)
             return
     print("R25_MERCHANT_REGIONAL_ALLOCATION_AND_CATALOGUE_PASS "+JSON.stringify({"gear":gear_count,"special":special_count,"realms":gear_realms.size(),"live_market_quota":economy.effective_market_daily_units(state)}))
+    # Quote-only coverage of the existing 30 realm enhancement curve, +1
+    # and +25 protected. This is not an earned high-realm runtime result.
+    for rank in range(1,31):
+        var template := "design.gear.r%02d.weapon"%rank
+        for current in [0,24]:
+            var plan := R24EarnedGear.enhancement_quote(template,1,int(current),1,int(current)==24,-1,true)
+            if not bool(plan.get("ok",false)) or economy.merchant_enhancement_price(template,plan.get("bom",{}),int(plan.get("fee_lt",0)),int(plan.get("wage_cents",[-1])[0])) <= 0:
+                _fail("merchant_enhancement_quote",{"realm":rank,"current":current,"plan":plan})
+                return
+    # Separate funded service fixture after all earned-only assertions.
+    # No material/cash from this fixture is written to the journey Save.
+    state.sect.equipment_enabled = true
+    state.sect.spirit_stones = 10000
+    buyer.spirit_stones = 10000
+    var service_worker: DiscipleState = buyer
+    if not R24EarnedGear._available(state,service_worker):
+        _fail("merchant_service_fixture_worker_busy")
+        return
+    var service_site := buildings.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    if service_site == null:
+        service_site = buildings.create_building(BuildingSystem.TYPE_R24_FORGE)
+        service_site.production_state = {"jobs":[],"blueprints":{},"learned":{},"sequence":0}
+        state.buildings[str(service_site.id)] = service_site
+    for other in state.disciples.values():
+        if other.id != service_worker.id and other.work_group_id == service_site.worker_group_id:
+            other.work_group_id = &""
+            other.worksite_building_id = &""
+    service_worker.work_group_id = service_site.worker_group_id
+    service_worker.worksite_building_id = service_site.id
+    service_worker.current_action = &"EVALUATE"
+    state.sect.workforce_event_count += 1
+    state.building_event_count += 1
+    var service_template := "design.gear.r01.weapon"
+    var service_item_id := "qa-personal-enhancement"
+    var service_item := R24EarnedGear.make_earned_item(service_template,1,service_item_id,"craft","qa-service-item","qa-service",true)
+    state.sect.equipment_items[service_item_id] = service_item
+    if not EquipmentSystem.new().manual_equip(state,buyer.id,StringName(service_item_id),false):
+        _fail("merchant_service_fixture_equip")
+        return
+    var service_plan := R24EarnedGear.enhancement_quote(service_template,1,0,1,false,0,true)
+    for ingredient in service_plan["bom"]:
+        if not warehouse.add(state,StringName(ingredient),int(service_plan["bom"][ingredient])*2):
+            _fail("merchant_service_fixture_stock",ingredient)
+            return
+    var service_wallet := buyer.spirit_stones
+    var service_cash := state.sect.spirit_stones
+    var service_order := R24EarnedGear.start_order(state,service_worker.id,service_template,"enhance",service_item_id)
+    var service_cost := int(service_order.get("personal_enhancement_cost",0))
+    var service_fee := int(service_plan["fee_lt"])
+    if not bool(service_order.get("ok",false)) or service_cost <= 0 or buyer.spirit_stones != service_wallet-service_cost or state.sect.spirit_stones != service_cash+service_cost-service_fee or not R24EarnedGear.item_reserved(state,service_item_id) or not R24EarnedGear.validate_transaction_state(state).is_empty():
+        _fail("merchant_service_admission",{"order":service_order,"invariant":R24EarnedGear.validate_transaction_state(state)})
+        return
+    if EquipmentSystem.new().unequip_to_storage(state,buyer.id,EquipmentSystem.SLOT_WEAPON):
+        _fail("merchant_service_owner_reservation")
+        return
+    var service_job_id := str(service_order["job_id"])
+    var cancel_quote := R24EarnedGear.cancel_order_quote(state,service_job_id)
+    if not bool(R24EarnedGear.cancel_order(state,service_job_id,cancel_quote).get("ok",false)) or buyer.spirit_stones != service_wallet-service_fee or state.sect.spirit_stones != service_cash or R24EarnedGear.item_reserved(state,service_item_id):
+        _fail("merchant_service_refund",cancel_quote)
+        return
+    service_wallet = buyer.spirit_stones
+    var completed_order := R24EarnedGear.start_order(state,service_worker.id,service_template,"enhance",service_item_id)
+    if not bool(completed_order.get("ok",false)):
+        _fail("merchant_service_second_order",completed_order)
+        return
+    var pending_job: Dictionary = service_site.production_state["jobs"][0].duplicate(true)
+    var actual_cost := int(completed_order["personal_enhancement_cost"])
+    var pending_receipt: Dictionary = state.sect.economy_a_receipts["merchant-enhance:"+str(completed_order["job_id"])]
+    state.tick = int(completed_order["finish_tick"])
+    R24EarnedGear.process_site(state,service_site)
+    var improved: Dictionary = state.sect.equipment_items[service_item_id]
+    if int(improved.get("r24_enhancement",0)) != 1 or str(improved.get("owner_id","")) != str(buyer.id) or not service_site.production_state["jobs"].is_empty() or not R24EarnedGear.validate_transaction_state(state).is_empty():
+        _fail("merchant_service_completed",{"item":improved,"invariant":R24EarnedGear.validate_transaction_state(state)})
+        return
+    # Worker may also be the customer; canonical wage credit is distinct
+    # from the one paid service receipt. Verify no replay of either.
+    var after_service_wallet := buyer.spirit_stones
+    var after_service_cash := state.sect.spirit_stones
+    service_site.production_state["jobs"] = [pending_job]
+    R24EarnedGear.process_site(state,service_site)
+    if buyer.spirit_stones != after_service_wallet or state.sect.spirit_stones != after_service_cash or not service_site.production_state["jobs"].is_empty() or int(pending_receipt["cost"]) != actual_cost:
+        _fail("merchant_service_replay")
+        return
+    print("R25_MERCHANT_PERSONAL_ENHANCEMENT_FIXTURE_PASS "+JSON.stringify({"cost":actual_cost,"owner":str(buyer.id),"level":1,"same_tick_refund":int(cancel_quote["personal_refund"]),"quote_realms":30}))
     quit(0)

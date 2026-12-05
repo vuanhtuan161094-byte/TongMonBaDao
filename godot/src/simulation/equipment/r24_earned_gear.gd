@@ -2858,6 +2858,64 @@ static func auto_forge_candidate(state: SimulationState, worker: DiscipleState) 
             best_realm = int(row["realm"])
     return best
 
+# Keep the existing equipped ownership and reserve the real item in its slot.
+static func _personal_enhancement_owner(state: SimulationState, item: Dictionary, id: String) -> DiscipleState:
+    if not bool(item.get("r24_earned",false)) or str(item.get("id","")) != id or str(item.get("location","")) != "equipped" or not valid_item(item):
+        return null
+    var owner: DiscipleState = state.disciples.get(StringName(item.get("owner_id","")))
+    if owner == null or str(owner.equipped_items.get(str(item.get("slot","")),"")) != id:
+        return null
+    return owner
+
+static func _personal_enhancement_paid(state: SimulationState, job: Dictionary) -> bool:
+    var amount := int(job.get("personal_enhancement_cost",0))
+    if amount <= 0 or str(job.get("kind","")) != "enhance":
+        return false
+    var id := str(job.get("item_id",""))
+    var item: Dictionary = state.sect.equipment_items.get(id,{})
+    var owner := _personal_enhancement_owner(state,item,id)
+    if owner == null or str(owner.id) != str(job.get("personal_enhancement_owner","")):
+        return false
+    var receipt: Dictionary = state.sect.economy_a_receipts.get("merchant-enhance:"+str(job["job_id"]),{})
+    return str(receipt.get("kind","")) == "merchant_equipment" and str(receipt.get("product_kind","")) == "enhance" and str(receipt.get("disciple_id","")) == str(owner.id) and str(receipt.get("item_id","")) == id and int(receipt.get("cost",0)) == amount and int(receipt.get("refund",0)) == 0
+
+static func auto_personal_enhancement(state: SimulationState) -> Dictionary:
+    var economy := EconomySystem.new()
+    if not enabled(state) or not economy.live_business_enabled(state) or not state.sect.workforce_enabled or state.sect.work_policy != WorkforceSystem.POLICY_PRODUCTION or state.sect.equipment_policy != EquipmentSystem.POLICY_COMBAT:
+        return {"ok":false,"reason":"personal_enhancement_policy"}
+    var buildings := BuildingSystem.new()
+    var site := buildings.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    if site == null or site.status != BuildingSystem.STATUS_ACTIVE or occupied_job_slots(site.production_state.get("jobs",[])) >= buildings.worker_slots(site):
+        return {"ok":false,"reason":"personal_enhancement_site"}
+    var workforce := WorkforceSystem.new()
+    var ids: Array = state.sect.equipment_items.keys()
+    ids.sort()
+    for worker_id in buildings.active_worker_ids(state,site):
+        var worker: DiscipleState = state.disciples.get(worker_id)
+        if not worker_available_for_mentoring(state,worker) or workforce.command_kind(worker) != &"" or workforce.effective_priority(state,worker,WorkforceSystem.PROF_FORGING) <= 0:
+            continue
+        var profession_level := workforce.profession_level_for_state(state,worker,WorkforceSystem.PROF_FORGING)
+        var band := 4 if profession_level >= 500 else (3 if profession_level >= 250 else (2 if profession_level >= 100 else (1 if profession_level >= 25 else 0)))
+        for raw_id in ids:
+            var id := str(raw_id)
+            var item: Dictionary = state.sect.equipment_items[raw_id]
+            if str(item.get("location","")) != "equipped" or item_reserved(state,id) or int(item.get("r24_enhancement",0)) >= MAX_ENHANCEMENT:
+                continue
+            var owner := _personal_enhancement_owner(state,item,id)
+            if owner == null or owner.hp <= 0.0 or owner.region_id != &"sect" or not owner.active_pve_encounter_id.is_empty() or bool(owner.locked_equipment_slots.get(str(item["slot"]),false)):
+                continue
+            var template := str(item["recipe_id"])
+            var plan := enhancement_quote(template,int(item["r24_grade"]),int(item["r24_enhancement"]),1,false,int(enhancement_progress(item)["xp"]),current_quality(item))
+            if not bool(plan.get("ok",false)) or not WarehouseSystem.new().can_consume_requirements(state,plan["bom"]):
+                continue
+            var price := economy.merchant_enhancement_price(template,plan["bom"],int(plan["fee_lt"]),int(plan["wage_cents"][band]))
+            if price <= 0 or price > int(maxi(0,owner.spirit_stones-economy.merchant_reserved_personal_cash(state,owner))/4):
+                continue
+            var result := start_order(state,worker.id,template,"enhance",id)
+            if bool(result.get("ok",false)):
+                return result
+    return {"ok":false,"reason":"personal_enhancement_no_funded_order"}
+
 static func start_order(state: SimulationState, worker_id: StringName, template_id: String, kind: String, item_id: String = "", distribution: String = "basic", mentor_id: StringName = &"", enhancement_packs: int = 1, enhancement_protected: bool = false) -> Dictionary:
     if not enabled(state) or not state.disciples.has(worker_id):
         return {"ok":false,"reason":"forge_not_enabled"}
@@ -2899,6 +2957,8 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
     var enhancement_plan: Dictionary = {}
     var material_plan: Dictionary = {}
     var growth_plan: Dictionary = {}
+    var enhancement_owner: DiscipleState = null
+    var personal_enhancement_cost := 0
     match kind:
         "reroll","refine":
             growth_plan = _affix_plan(state,site,worker,item_id,kind,distribution,level,band)
@@ -2983,8 +3043,13 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
             seconds = int(variant["minutes"])*60
         "enhance":
             var item: Dictionary = state.sect.equipment_items.get(item_id,{})
-            if not _enhancement_storage_eligible(state,item,item_id) or str(item.get("recipe_id","")) != template_id:
-                return {"ok":false,"reason":"enhancement_requires_owned_storage_item"}
+            if str(item.get("recipe_id","")) != template_id:
+                return {"ok":false,"reason":"enhancement_template_mismatch"}
+            if not _enhancement_storage_eligible(state,item,item_id):
+                if EconomySystem.new().live_business_enabled(state) and not item_reserved(state,item_id):
+                    enhancement_owner = _personal_enhancement_owner(state,item,item_id)
+                if enhancement_owner == null or enhancement_owner.hp <= 0.0 or enhancement_owner.region_id != &"sect" or not enhancement_owner.active_pve_encounter_id.is_empty():
+                    return {"ok":false,"reason":"enhancement_requires_storage_or_present_owner"}
             for pending in jobs:
                 if str(pending.get("item_id","")) == item_id:
                     return {"ok":false,"reason":"item_reserved"}
@@ -3034,13 +3099,21 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
     var income_contract := EconomySystem.new().labor_snapshot(state,worker,WorkforceSystem.PROF_FORGING,seconds,kind == "craft",wage) if kind in ["craft","enhance_crystal","enhance_ward"] and mentor_id == &"" and wage >= 0 and passive_seconds == 0 else {}
     if not income_contract.is_empty():
         wage = 0
-    if seconds <= 0 or not EconomySystem.new().r24_can_admit(state,wage,fee) \
-            or EconomySystem.new().r24_available_cash(state) < fee \
+    var sequence := int(data.get("sequence",0))+1
+    var job_id := "r24-forge:%s:%d"%[str(site.id),sequence]
+    var merchant := EconomySystem.new()
+    var purchase_key := "merchant-enhance:"+job_id
+    if enhancement_owner != null:
+        personal_enhancement_cost = merchant.merchant_enhancement_price(template_id,inputs,fee,wage)
+        if not merchant.merchant_can_spend(state,enhancement_owner,personal_enhancement_cost,purchase_key):
+            return {"ok":false,"reason":"personal_enhancement_unaffordable","price":personal_enhancement_cost}
+    if seconds <= 0 or not merchant.r24_can_admit(state,wage,fee) \
+            or merchant.r24_available_cash(state) < fee \
             or not WarehouseSystem.new().consume_requirements(state,inputs):
         return {"ok":false,"reason":"forge_order_unfunded_or_materials_missing"}
     state.sect.spirit_stones -= fee
-    var sequence := int(data.get("sequence",0))+1
-    var job_id := "r24-forge:%s:%d"%[str(site.id),sequence]
+    if enhancement_owner != null:
+        merchant.merchant_record_spend(state,enhancement_owner,personal_enhancement_cost,purchase_key,item_id,"enhance")
     if fee > 0:
         var paid_cost := inputs.duplicate(true)
         paid_cost["spirit_stones"] = fee
@@ -3055,6 +3128,9 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
     # Passive work cannot be priced as active labor without a phase contract.
     jobs.back()["work_has_passive"] = passive_seconds > 0
     jobs.back()["admitted_wage_band"] = band
+    if enhancement_owner != null:
+        jobs.back()["personal_enhancement_owner"] = str(enhancement_owner.id)
+        jobs.back()["personal_enhancement_cost"] = personal_enhancement_cost
     var snapshots: Dictionary = {}
     if kind in ["enhance","promote","ascend","transfer","reroll","refine","inscribe"] and not item_id.is_empty():
         snapshots[item_id] = state.sect.equipment_items[item_id].duplicate(true)
@@ -3068,7 +3144,7 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
     if mentor != null:
         mentor.current_action = &"HOLD"
     state.building_event_count += 1
-    return {"ok":true,"job_id":job_id,"finish_tick":jobs.back()["finish_tick"],"mentor_id":str(mentor_id),"enhancement_plan":enhancement_plan,"growth_plan":growth_plan}
+    return {"ok":true,"job_id":job_id,"finish_tick":jobs.back()["finish_tick"],"mentor_id":str(mentor_id),"enhancement_plan":enhancement_plan,"growth_plan":growth_plan,"personal_enhancement_cost":personal_enhancement_cost}
 
 static func start_upgrade(state: SimulationState, worker_id: StringName) -> Dictionary:
     if not enabled(state) or not state.disciples.has(worker_id):
@@ -3175,6 +3251,15 @@ static func cancel_order_quote(state: SimulationState, job_id: String) -> Dictio
             if not persisted_values_match(state.sect.equipment_items.get(str(reserved_id),{}),job["item_snapshots"][reserved_id]):
                 return {"ok":false,"reason":"forge_cancel_item_snapshot_conflict"}
         var unstarted := state.tick == int(job.get("started_tick",-1))
+        var personal_refund := 0
+        if job.has("personal_enhancement_cost"):
+            if not _personal_enhancement_paid(state,job):
+                return {"ok":false,"reason":"personal_enhancement_receipt_conflict"}
+            if unstarted:
+                personal_refund = maxi(0,int(job["personal_enhancement_cost"])-int(job.get("fee",0)))
+                var payer: DiscipleState = state.disciples.get(StringName(job["personal_enhancement_owner"]))
+                if payer == null or payer.spirit_stones > EconomySystem.V2_MAX_STONES-personal_refund or EconomySystem.new().r24_available_cash(state,job_id) < personal_refund:
+                    return {"ok":false,"reason":"personal_enhancement_refund_unavailable"}
         if not unstarted and int(job.get("r24_wage_cents",-1)) > 0 and int(job.get("work_last_tick",-1)) != state.tick:
             return {"ok":false,"reason":"forge_wait_for_scheduler_accounting"}
         var due := 0 if unstarted else _earned_work_cents(job)
@@ -3192,7 +3277,7 @@ static func cancel_order_quote(state: SimulationState, job_id: String) -> Dictio
                 return {"ok":false,"reason":"forge_cancel_return_capacity"}
         return {"ok":true,"job_id":job_id,"job":job.duplicate(true),"tick":state.tick,
             "items":returned,"fee_refund":0,"wage_due_cents":due,"payee_id":payee_id,
-            "wage_released_cents":maxi(0,int(job.get("r24_wage_cents",-1))-due)}
+            "wage_released_cents":maxi(0,int(job.get("r24_wage_cents",-1))-due),"personal_refund":personal_refund}
     return {"ok":false,"reason":"forge_job_missing"}
 
 static func cancel_order(state: SimulationState, job_id: String, confirmed: Dictionary) -> Dictionary:
@@ -3220,6 +3305,13 @@ static func cancel_order(state: SimulationState, job_id: String, confirmed: Dict
             state.sect.warehouse_resources = before
             state.sect.warehouse_event_count = events
             return {"ok":false,"reason":"forge_cancel_wage_settlement_failed"}
+    var refund := int(quote.get("personal_refund",0))
+    if refund > 0:
+        var payer: DiscipleState = state.disciples.get(StringName(job["personal_enhancement_owner"]))
+        state.sect.spirit_stones -= refund
+        payer.spirit_stones += refund
+        state.sect.economy_a_receipts["merchant-enhance:"+job_id]["refund"] = refund
+        state.sect.economy_a_event_count += 1
     for pending in data.get("jobs",[]):
         if str(pending.get("job_id","")) != job_id:
             remaining.append(pending)
@@ -3519,6 +3611,7 @@ static func validate_transaction_state(state: SimulationState) -> String:
     var jobs_seen: Dictionary = {}
     var workers_seen: Dictionary = {}
     var items_seen: Dictionary = {}
+    var personal_service_items: Dictionary = {}
     for value in state.buildings.values():
         if not value is BuildingState or value.building_type != BuildingSystem.TYPE_R24_FORGE:
             continue
@@ -3570,6 +3663,10 @@ static func validate_transaction_state(state: SimulationState) -> String:
                 return "forge_handoff_history:"+id
             if not _special_snapshot_matches(data,job):
                 return "forge_special_snapshot:"+id
+            if job.has("personal_enhancement_cost"):
+                if not _personal_enhancement_paid(state,job):
+                    return "forge_personal_enhancement_receipt:"+id
+                personal_service_items[str(job.get("item_id",""))] = true
             if not job.get("item_snapshots",{}) is Dictionary:
                 return "forge_item_snapshot_shape:"+id
             jobs_seen[id] = true
@@ -3598,7 +3695,7 @@ static func validate_transaction_state(state: SimulationState) -> String:
                     return "forge_item_conflict:"+str(key)
                 items_seen[key] = true
                 var reserved_item: Dictionary = state.sect.equipment_items.get(key,{})
-                if kind in ["enhance","promote","ascend","transfer","reroll","refine","inscribe"] and (reserved_item.is_empty() or str(reserved_item.get("location","")) != "storage" or not str(reserved_item.get("owner_id","")).is_empty()):
+                if kind in ["enhance","promote","ascend","transfer","reroll","refine","inscribe"] and not (kind == "enhance" and job.has("personal_enhancement_cost") and str(key) == str(job.get("item_id",""))) and (reserved_item.is_empty() or str(reserved_item.get("location","")) != "storage" or not str(reserved_item.get("owner_id","")).is_empty()):
                     return "forge_reserved_item_missing_or_owned:"+key
             for key in job.get("item_snapshots",{}):
                 if not reserved.has(str(key)) or not persisted_values_match(state.sect.equipment_items.get(str(key),{}),job["item_snapshots"][key]):
@@ -3621,7 +3718,7 @@ static func validate_transaction_state(state: SimulationState) -> String:
         var owner := str(item.get("owner_id",""))
         if location == "equipped":
             var disciple: DiscipleState = state.disciples.get(StringName(owner))
-            if disciple == null or str(disciple.equipped_items.get(str(item["slot"]),"")) != str(key) or items_seen.has(key):
+            if disciple == null or str(disciple.equipped_items.get(str(item["slot"]),"")) != str(key) or (items_seen.has(key) and not personal_service_items.has(str(key))):
                 return "invalid_r24_equipped_mapping:"+str(key)
         elif location not in ["storage","shop"] or not owner.is_empty():
             return "invalid_r24_storage_mapping:"+str(key)
@@ -3811,7 +3908,14 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
             var id := str(job["item_id"])
             var item: Dictionary = state.sect.equipment_items.get(id,{}).duplicate(true)
             var target := int(job["target"])
-            if target < 1 or target > MAX_ENHANCEMENT or not valid_item(item) or str(item.get("location","")) != "storage" or int(item["r24_enhancement"])+1 != target:
+            var personal := job.has("personal_enhancement_cost")
+            if personal:
+                var customer := _personal_enhancement_owner(state,item,id)
+                if not _personal_enhancement_paid(state,job) or customer == null or customer.hp <= 0.0 or customer.region_id != &"sect" or not customer.active_pve_encounter_id.is_empty():
+                    job["blocked_reason"] = "personal_enhancement_owner_or_payment"
+                    remaining.append(job)
+                    continue
+            if target < 1 or target > MAX_ENHANCEMENT or not valid_item(item) or (not personal and str(item.get("location","")) != "storage") or int(item["r24_enhancement"])+1 != target:
                 remaining.append(job)
                 continue
             var plan: Dictionary = catalogue().get("enhancements",{}).get(str(row["base_template"])+":"+str(target),{})

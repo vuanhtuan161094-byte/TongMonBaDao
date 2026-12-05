@@ -1264,6 +1264,8 @@ func process_tick(state: SimulationState) -> void:
             auto_reinvest_production(state,economy)
         R24EarnedGear.auto_talisman_order(state)
         R24EarnedGear.auto_artifact_order(state)
+        if state.tick % 120 == 0:
+            R24EarnedGear.auto_personal_enhancement(state)
     # The same existing sale/dispatch transactions, not additional income
     # or new jobs: review a real surplus every ten minutes.
     if state.tick % 10 == 0 and economy.r12_live_consumers_enabled(state) and economy.live_business_enabled(state) and not sx_v55_bulk_enabled(state):

@@ -927,7 +927,7 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
             "personal_hp_service":
                 personal_service_income += maxi(int(receipt.get("cost",0)),0)
             "merchant_pill", "merchant_equipment":
-                merchant_internal_income += maxi(int(receipt.get("cost",0)),0)
+                merchant_internal_income += maxi(int(receipt.get("cost",0))-maxi(0,int(receipt.get("refund",0))),0)
             "merchant_buyback":
                 merchant_buyback_cost += maxi(int(receipt.get("cost",0)),0)
             "merchant_personal_export":
@@ -1330,6 +1330,47 @@ func merchant_trade_in_credit(state: SimulationState, actor: DiscipleState, old_
     if receipt_key.is_empty() or str(receipt.get("kind","")) != "merchant_equipment" or str(receipt.get("product_kind","")) != "gear" or str(receipt.get("disciple_id","")) != str(actor.id) or str(receipt.get("item_id","")) != str(old_item.get("id","")):
         return 0
     return mini(new_price-1,mini(int(merchant_gear_price(old_item)/2),int(maxi(0,int(receipt.get("cost",0)))/2)))
+
+# Internal enhancement service price from the existing real recipe.
+# Crystal and ward values use authored material batches, NOT NPC sale rights.
+func _merchant_enhancement_unit(template_id: String, resource: StringName, registry: ResourceRegistry) -> int:
+    var ordinary := _merchant_material_value(registry,resource)
+    if ordinary > 0:
+        return ordinary
+    var crystal := R24EarnedGear.enhancement_material_quote(template_id,"enhance_crystal")
+    if not bool(crystal.get("ok",false)):
+        return 0
+    var crystal_cost := int(crystal["fee_lt"])+maxi(int(crystal["seconds"]),ceili(float(crystal["wage_cents"][0])/100.0))
+    for ingredient in crystal["bom"]:
+        var value := _merchant_material_value(registry,StringName(ingredient))
+        if value <= 0:
+            return 0
+        crystal_cost += value*int(crystal["bom"][ingredient])
+    var crystal_unit := ceili(float(crystal_cost)/float(maxi(1,int(crystal["output_count"]))))
+    if resource == StringName(crystal["output_id"]):
+        return crystal_unit
+    var ward := R24EarnedGear.enhancement_material_quote(template_id,"enhance_ward")
+    if not bool(ward.get("ok",false)) or resource != StringName(ward["output_id"]):
+        return 0
+    var ward_cost := int(ward["fee_lt"])+maxi(int(ward["seconds"]),ceili(float(ward["wage_cents"][0])/100.0))
+    for ingredient in ward["bom"]:
+        var value := crystal_unit if str(ingredient) == str(crystal["output_id"]) else _merchant_material_value(registry,StringName(ingredient))
+        if value <= 0:
+            return 0
+        ward_cost += value*int(ward["bom"][ingredient])
+    return ceili(float(ward_cost)/float(maxi(1,int(ward["output_count"]))))
+
+func merchant_enhancement_price(template_id: String, inputs: Dictionary, fee: int, wage_cents: int) -> int:
+    if fee < 0 or wage_cents < 0 or inputs.is_empty():
+        return 0
+    var registry := ResourceRegistry.new()
+    var cost := fee+ceili(float(wage_cents)/100.0)
+    for resource in inputs:
+        var unit := _merchant_enhancement_unit(template_id,StringName(resource),registry)
+        if unit <= 0 or int(inputs[resource]) <= 0:
+            return 0
+        cost += unit*int(inputs[resource])
+    return ceili(float(cost)*1.2) if cost > 0 and cost <= int(V2_MAX_STONES/2) else 0
 
 func merchant_special_price(row: Dictionary, item: Dictionary, artifact: bool) -> int:
     if row.is_empty():
