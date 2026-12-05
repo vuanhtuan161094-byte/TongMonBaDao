@@ -114,6 +114,10 @@ def run(out,baseline=None,actual=None):
             assert abs(view['px_per_world_unit']-212.132032)<.01,view
     for j,(name,im) in enumerate(views.items()):
         im.save(out/f'concept_{name}.png');m=mask(im); data={'target_bbox':list(im.getchannel('A').getbbox()),'target_row_bounds':bounds_by_rows(m,rows),'target_mask_sha256':hashlib.sha256(np.packbits(m).tobytes()).hexdigest()}
+        locked_hashes={'front':'32451f7d096db3a0c947ee7fc44e01a853fd5065284878642bd608824ddec2a7',
+            'side':'8b74c864fcc030415bf522725394b4d787b54a38b14cc7a13b0a76ebd824ba18',
+            'back':'1d1ed397ad347d0eded88086adb673179a3e22f95bfa5178c9bbc917921d800e'}
+        assert data['target_mask_sha256']==locked_hashes[name],('CONCEPT_A_MASK_CHANGED',name)
         prev=previous['views'][name]
         data['baseline_iou']=prev['iou'];data['baseline_row_bounds']=prev['row_bounds']
         assert data['target_row_bounds']==prev['target_row_bounds'],('target raster changed; recalibrate',name)
@@ -123,6 +127,10 @@ def run(out,baseline=None,actual=None):
                 src=Image.open(Path(folder)/f'jade_cultivator_ref_{name}.png').convert('RGBA')
                 assert src.size==(N,N)
                 a=mask(src);data[label+'_iou']=iou(m,a);data[label+'_row_bounds']=bounds_by_rows(a,rows)
+                bands=[(70,120),(120,160),(160,220),(220,270),(270,340),(340,395),(395,445),(445,465)]
+                data[label+'_band_diagnostics']=[{'y':[lo,hi],'iou':iou(m[lo:hi],a[lo:hi]),
+                    'missing_px':int((m[lo:hi]&~a[lo:hi]).sum()),'excess_px':int((a[lo:hi]&~m[lo:hi]).sum())}
+                    for lo,hi in bands]
                 pix=np.full((N,N,3),[232,235,232],dtype=np.uint8);pix[m&a]=[56,135,107];pix[m&~a]=[48,135,207];pix[a&~m]=[228,118,77];Image.fromarray(pix).save(out/f'{label}_overlay_{name}.png')
         if actual:
             data['iou_delta']=data['actual_iou']-data['baseline_iou']
@@ -132,6 +140,9 @@ def run(out,baseline=None,actual=None):
         report['silhouette_gate']='PASS' if all(v['silhouette_gate']=='PASS' for v in report['views'].values()) else 'BELOW_TARGET'
         report['mean_actual_iou']=sum(v['actual_iou'] for v in report['views'].values())/3
         report['mean_baseline_iou']=sum(v['baseline_iou'] for v in report['views'].values())/3
+        report['previous_r5_iou']={'front':0.7978601764129369,'side':0.8123748052526152,'back':0.7978113068866248}
+        report['delta_vs_r5']={k:v['actual_iou']-report['previous_r5_iou'][k] for k,v in report['views'].items()}
+        report['concept_a_mask_lock']='PASS'
         report['art_gate']='MANUAL_REVIEW_REQUIRED'
         report['landmark_gate']='NOT_MEASURED'
         # A failed art target is not a failed render; keep evidence for the next correction.

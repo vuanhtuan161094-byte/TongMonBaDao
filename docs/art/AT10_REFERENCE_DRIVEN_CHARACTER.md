@@ -66,3 +66,28 @@ explicit and artifacts must still be available.
 
 Recompute both baseline and current fit using extracted original artifacts:
 python3 tools/art/original_character_prototype/reference_fit.py review_fit extracted_R4 extracted_R5
+
+
+## R5 measured acceptance and R6 residual correction
+Exact R5: 5441e4fe, CI AT10 #6 run 47517521182 SUCCESS, artifact 15931084494
+(sha256:2f1e9500f003f4650555970b5fdda47661c54ad6651c63dece12776b7c65f181).
+Downloaded and independently recomputed from alpha >=128, with all three
+Concept A PNGs pixel-identical to the originals:
+front 0.7978601764129369, side 0.8123748052526152, back 0.7978113068866248;
+mean 0.802682096184059, +0.0677207083051005 vs R4. No view >=0.85.
+Subjective R5 art assessment 7.4/10; clean, but still toy-like. Not approved.
+R6 is a corrective iteration, not a new gameplay feature:
+- R5 front y300: left sleeve interval [213,252] vs target [205,244].
+  Move distal arm outward by ~8px, preserve shoulder attachment; right +5px.
+- Front y350 torso/skirt [238,336] vs target [246,328]. Smooth garment field
+  narrows the waist and intermediate skirt and lowers hem ~6px, including
+  layers, trim and ornaments. Never individually resize alpha sprites.
+- Side y240 hair [337,352] vs target [318,347]. Broaden actual hair masses
+  in depth and shift toward the nape; taper at the roots and tips.
+- Blade at y390 [381,396] vs target [397,420]; correct actual sword axis and
+  width while keeping grip and hand together. Improve the upper hair mass,
+  eyes and brows for visual character, not extra ornaments.
+- Lock all three original packed alpha mask SHA-256 values in QA; record
+  regional missing/excess pixels and current IoU delta versus R5.
+R6 results must be measured after rendering; no claimed 85% or 8.5/10 yet.
+If R6 fails a view, inspect actual output, do not edit the target or threshold.

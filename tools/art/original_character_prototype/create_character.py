@@ -16,6 +16,8 @@ R4: reference-informed silhouette study; retain the original face and design.
     Do not claim an exact match without a registered, consistent concept sheet.
 R5: fit the original editable model to independent Concept A, using the measured
     R4 projection row intervals in reference_baseline.json. Visual approval is pending.
+R6: measure R5 alpha masks and correct semantic geometry by height/profile;
+    preserve fixed Concept A, MAP01 projection and shared garment layering.
 No external geometry, textures, ImageGen, or runtime gameplay dependencies.
 Front = -Y; ground origin = (0,0,0); Z up. Run from repository root.
 """
@@ -365,24 +367,24 @@ def patch(name,cx,cz,rx,rz,material,depth,almond=False):
     return mesh(name,vs,f,material,"Face")
 for sgn in (-1,1):
     cx=sgn*.155; cz=2.485
-    patch("Almond sclera "+str(sgn),cx,cz,.112,.055,"eye_white",.009,True)
-    patch("Warm iris "+str(sgn),cx-sgn*.005,cz-.003,.044,.046,"iris",.016)
+    patch("Almond sclera "+str(sgn),cx,cz,.112,.063,"eye_white",.009,True)
+    patch("Warm iris "+str(sgn),cx-sgn*.005,cz-.003,.047,.049,"iris",.016)
     patch("Pupil "+str(sgn),cx-sgn*.005,cz-.002,.024,.033,"pupil",.023)
     patch("Eye reflection "+str(sgn),cx-.019,cz+.020,.014,.017,"glint",.029)
     eyelid=[]
     for i in range(25):
-        t=-1+2*i/24; xx=cx+.112*t; zz=cz+.055*(max(0,1-t*t)**.775)+.013*t*sgn
+        t=-1+2*i/24; xx=cx+.112*t; zz=cz+.063*(max(0,1-t*t)**.775)+.013*t*sgn
         eyelid.append(facept(xx,zz,.017))
     line("Upper eyelash "+str(sgn),eyelid,.0105,"brow","Face")
     brow=[]
     for i in range(17):
-        t=-1+2*i/16;xx=cx+.106*t;zz=2.592+.014*(1-t*t)+.032*t*sgn
+        t=-1+2*i/16;xx=cx+.106*t;zz=2.598+.015*(1-t*t)+.014*t*sgn
         brow.append((facept(xx,zz,.013),.004+.013*(1-t*t),.006+.004*(1-t*t)))
     sweep("Sculpted eyebrow "+str(sgn),brow,"brow","Face",14)
     ellipsoid("Ear "+str(sgn),(sgn*.397,.009,2.407),(.084,.074,.125),"skin","Anatomy")
     ellipsoid("Inner ear "+str(sgn),(sgn*.433,-.042,2.409),(.038,.027,.071),"skin_warm","Face")
-ellipsoid("Small stylized nose",(0,face_y(0,2.365)-.011,2.365),(.047,.041,.061),"skin","Face")
-line("Gentle mouth",[facept(-.060+ .12*i/16,2.254+.014*((-1+2*i/16)**2),.009) for i in range(17)],.007,"lip","Face")
+ellipsoid("Small stylized nose",(0,face_y(0,2.365)-.011,2.365),(.039,.036,.050),"skin","Face")
+line("Gentle mouth",[facept(-.060+ .12*i/16,2.254+.009*((-1+2*i/16)**2),.009) for i in range(17)],.007,"lip","Face")
 
 # R3: single sculpted hair cap with asymmetrical hairline and integrated
 # combed strand relief. Avoid separate bulbous front locks / toy pompadour.
@@ -469,7 +471,7 @@ sub=central.modifiers.new("Sculpted central flow","SUBSURF")
 sub.levels=2;sub.render_levels=2
 # Sword: faceted blade, guard and hilt. Downward ready stance, not a floating prop.
 grip=Vector((.765,-.15,1.205))
-axis=Vector((.64,-.12,-.75)).normalized()
+axis=Vector((.760,-.031,-.649)).normalized()
 def at(t):return tuple(grip+axis*t)
 sweep("Wrapped sword grip",[(at(-.18),.037,.032),(at(.145),.037,.032)],"leather","Weapon",24)
 ellipsoid("Sword pommel",at(-.195),(.055,.041,.052),"bronze","Weapon")
@@ -488,13 +490,13 @@ for side in (-1,1):
     ellipsoid("Guard gold finial",tuple(p),(.027,.025,.027),"gold","Weapon",24,14)
 ellipsoid("Guard jade inlay",tuple(g+Vector((0,-.035,0))),(.042,.025,.042),"jade","Weapon")
 vs=[]
-for t,w,d in [(.177,.066,.022),(.25,.075,.024),(.80,.060,.018),(1.08,.027,.010),(1.14,.001,.001)]:
+for t,w,d in [(.177,.083,.022),(.25,.101,.024),(.53,.095,.021),(.80,.077,.018),(1.08,.033,.010),(1.14,.001,.001)]:
     p=Vector(at(t))
     vs.extend(tuple(p+q) for q in (u*w,v*d,-u*w,-v*d))
 f=[(3,2,1,0)]
-for i in range(4):
+for i in range(5):
     for j in range(4): f.append((4*i+j,4*i+(j+1)%4,4*(i+1)+(j+1)%4,4*(i+1)+j))
-f.append((16,17,18,19))
+f.append((20,21,22,23))
 blade=mesh("Forged diamond-section blade",vs,f,"steel","Weapon",False)
 blade.data.materials.append(M["steel_ridge"])
 for p in blade.data.polygons:
@@ -511,11 +513,19 @@ for side,tilt,yaw in [(-1,-13,24),(1,10,-20)]:
     pivot=Vector((side*.252,.013,1.77))
     transform=(Matrix.Translation(pivot)@Matrix.Rotation(math.radians(yaw),4,"Z")
         @Matrix.Rotation(math.radians(tilt),4,"Y")@Matrix.Translation(-pivot))
+    # R6: measured R5 distal sleeve/hand offset (left -8 px, right +5 px).
+    # Translate all weapon vertices rigidly with the hand; only the arm
+    # cloth transitions smoothly to the original shoulder.
+    distal_shift=Vector((side*(.071 if side==-1 else .048),-.024,0))
     for o in list(S.objects):
         if o.type!="MESH":continue
-        if any(o.name==prefix+str(side) for prefix in arm_names) or (side==1 and o in C["Weapon"].objects[:]):
+        is_weapon=side==1 and o in C["Weapon"].objects[:]
+        if any(o.name==prefix+str(side) for prefix in arm_names) or is_weapon:
             for vertex in o.data.vertices:
-                vertex.co=transform@vertex.co
+                z=vertex.co.z
+                w=1 if is_weapon or o.name.startswith(("Hand ","Thumb ")) else max(0,min(1,(1.77-z)/.43))
+                w=w*w*(3-2*w)
+                vertex.co=transform@vertex.co+distal_shift*w
             o.data.update()
 
 # R4: sculpt the entire robe as a continuous, asymmetrically draped volume.
@@ -583,6 +593,61 @@ for ob in list(S.objects):
             y*=1+.07*top
         vertex.co=Vector((x,y,z))
     ob.data.update()
+
+# R6: actual R5 row-band residuals, before root scale.
+# Front waist/skirt is too wide (row 350: 99px vs 83px); hem needs
+# additional ~6px drop. Use one smooth shared field, including the collar,
+# belt, ornaments and both cloth layers, to avoid independent intersections.
+def profile(z,knots):
+    if z<=knots[0][0]: return knots[0][1]
+    if z>=knots[-1][0]: return knots[-1][1]
+    for (za,a),(zb,b) in zip(knots,knots[1:]):
+        if za<=z<=zb:
+            q=(z-za)/(zb-za); q=q*q*(3-2*q)
+            return a+(b-a)*q
+    raise RuntimeError("profile domain")
+cloth_exact=robe_exact|{"Cross collar inner tunic","Wide woven waist belt",
+    "Belt gold cord","Belt medallion bezel","Carved jade belt clasp"}
+cloth_prefix=robe_prefix+("Dark backing inner collar","Inner ivory collar",
+    "Dark backing wrap collar","Dominant ivory wrap collar")
+for ob in list(S.objects):
+    if ob.type!="MESH":continue
+    name=ob.name.split(".")[0]
+    if name in cloth_exact or name.startswith(cloth_prefix):
+        for vertex in ob.data.vertices:
+            x,y,z=vertex.co
+            sx=profile(z,[(.12,.98),(.25,.94),(.48,.90),(.82,.84),(1.12,.84),(1.36,.87),(1.60,.94),(1.82,1)])
+            sy=profile(z,[(.12,1.0),(.25,.98),(.55,.92),(.93,.85),(1.30,.84),(1.65,.94),(1.90,1)])
+            drop=.049*(1-smoothstep(.18,.73,z))
+            vertex.co=Vector((x*sx,.012+(y-.012)*sy,z-drop))
+        ob.data.update()
+    elif name.startswith(("Wide flowing back hair","Central swept hair curtain")):
+        # Side view: target hair has width 29px at row 240 vs R5 15px.
+        # Move the broad volumes forward at the nape and taper at the tips.
+        for vertex in ob.data.vertices:
+            x,y,z=vertex.co
+            q=smoothstep(1.25,1.60,z)*(1-smoothstep(2.35,2.72,z))
+            spread=profile(z,[(1.18,1.05),(1.45,1.55),(1.85,1.85),(2.18,1.65),(2.60,1.20),(2.76,1)])
+            shift=profile(z,[(1.18,.008),(1.46,-.016),(1.83,-.090),(2.10,-.089),(2.38,-.053),(2.76,0)])
+            vertex.co=Vector((x*(1+.13*q),.48+(y-.48)*spread+shift,z))
+        ob.data.update()
+    elif name.startswith(("Sculpted continuous combed hair cap","Broad sculpted swept fringe","Sculpted face and cranium")):
+        # R5 row 100: hair/upper skull is ~38px across, target ~63px.
+        # Broaden and slightly lift the upper mass, but anchor the jaw
+        # and retain the topknot; no change to the reference image.
+        for vertex in ob.data.vertices:
+            x,y,z=vertex.co
+            q=math.exp(-((z-2.91)/.145)**2)
+            vertex.co=Vector((x*(1+.12*q),y*(1+.065*q),z+.052*q))
+        ob.data.update()
+    elif name.startswith("Soft boot "):
+        # More substantial sole in the side view, maintain ground z=0.
+        for vertex in ob.data.vertices:
+            x,y,z=vertex.co
+            side=1 if x>=0 else -1
+            cx=side*.17
+            vertex.co=Vector((cx+(x-cx)*1.07,-.085+(y+.085)*1.15+.016,z))
+        ob.data.update()
 
 # All objects share one origin and scale. Preserve modular mesh collections.
 root=bpy.data.objects.new("Cultivator_ROOT_ground_pivot",None)
@@ -668,6 +733,6 @@ for label,axis in [("front",(0,-1,0)),("side",(1,0,0)),("back",(0,1,0))]:
         "ground_anchor":screen((0,0,0)),"projection":"orthographic",
         "px_per_world_unit":N/d.ortho_scale})
     print("REFERENCE_ORTHO_BAKED",label,flush=True)
-manifest={"revision":"R5","visual_review_basis":"R4 CI 47516817877 artifact 15931537162; Concept A original contour measurement, front 0.72306983 side 0.75874451 back 0.72306983; fit hair, robe and sword stance","asset":"jade_cultivator","source":"original Blender Python meshes only","blender":bpy.app.version_string,"status":"STATIC_PROTOTYPE_ART_REVIEW_REQUIRED","mesh_objects":len(objects),"mesh_vertices":sum(len(o.data.vertices) for o in objects),"height_scale":SCALE,"map_tile_px":[50,26],"camera_elevation_deg":math.degrees(EL),"projection_game_px":delta,"review_px":N,"raw_2x_px":RAW,"game_px":RAW//2,"rig":False,"directions":records,"reference_views":ref_records,"reference_match_status":"ORIGINAL_CONCEPT_A_FIT; SEE reference_fit_report.json; no external exact-likeness claim"}
+manifest={"revision":"R6","visual_review_basis":"R5 CI 47517521182 artifact 15931084494; exact alpha IoU 0.7978601764/0.8123748053/0.7978113069. Correct sleeve separation, fitted waist, lower hem, broad nape hair and sword profile; locked Concept A","asset":"jade_cultivator","source":"original Blender Python meshes only","blender":bpy.app.version_string,"status":"STATIC_PROTOTYPE_ART_REVIEW_REQUIRED","mesh_objects":len(objects),"mesh_vertices":sum(len(o.data.vertices) for o in objects),"height_scale":SCALE,"map_tile_px":[50,26],"camera_elevation_deg":math.degrees(EL),"projection_game_px":delta,"review_px":N,"raw_2x_px":RAW,"game_px":RAW//2,"rig":False,"directions":records,"reference_views":ref_records,"reference_match_status":"ORIGINAL_CONCEPT_A_FIT; SEE reference_fit_report.json; no external exact-likeness claim"}
 (OUT/"raw.json").write_text(json.dumps(manifest,indent=2))
 print("ORIGINAL_CHARACTER_BAKED",json.dumps(manifest),flush=True)
