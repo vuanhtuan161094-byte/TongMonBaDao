@@ -353,8 +353,28 @@ func _workshop_source_planner() -> bool:
     var higher := BuildingSystem.reinvest_source_levels({"forest_r02_wood":1,"huyen_thiet":1})
     return _check(int(higher.get("linh_forest",0)) == 10 and int(higher.get("mine",0)) == 10,"existing authored material gates")
 
+func _sect_specialist_cash() -> bool:
+    var fixture := _fixture()
+    if not _check(not fixture.is_empty(),"specialist cash fixture"): return false
+    var state: SimulationState = fixture["state"]
+    var worker: DiscipleState = fixture["learner"]
+    var economy := EconomySystem.new()
+    for profession in ["talisman","formation"]:
+        var contract := {"version":2,"worker_id":str(worker.id),"profession":profession,"seconds":120,"tax_pct":30,"premium":false,"worker_realm":1,"premium_reference_lt":0,"treasury_funded":true}
+        var id := "qa-sect-specialist:"+profession
+        var cash := state.sect.spirit_stones
+        var wallet := worker.spirit_stones
+        var paid := economy.settle_production_income(state,worker,id,0,{"profession":profession},contract)
+        if not _check(bool(paid.get("ok",false)) and state.sect.spirit_stones == cash-84 and worker.spirit_stones == wallet+84 and int(paid.get("receipt",{}).get("treasury_debit",0)) == 120,"specialist actual treasury transfer "+profession): return false
+        var replay := economy.settle_production_income(state,worker,id,0,{"profession":profession},contract)
+        if not _check(bool(replay.get("already_settled",false)) and state.sect.spirit_stones == cash-84 and worker.spirit_stones == wallet+84,"specialist replay cannot double pay"): return false
+        var impossible: Dictionary = contract.duplicate(true)
+        impossible["seconds"] = state.sect.spirit_stones+1
+        if not _check(not bool(economy.labor_delivery_preview(state,worker,id+":unfunded",impossible).get("ok",false)),"specialist rejects unfunded work"): return false
+    return true
+
 func _run() -> void:
-    if not _workshop_source_planner() or not _trip_cost_allocation() or not _trip_interruption_accounting() or not _talisman_mentor() or not _artifact_stock() or not _forge_stock_identity() or not _paid_material_contribution():
+    if not _sect_specialist_cash() or not _workshop_source_planner() or not _trip_cost_allocation() or not _trip_interruption_accounting() or not _talisman_mentor() or not _artifact_stock() or not _forge_stock_identity() or not _paid_material_contribution():
         quit(1)
         return
     print("R24 PROFESSION CONSUMER LIFECYCLE PASS: TALISMAN MENTOR, PAID OUTPUT, ARTIFACT STOCK, FORGE DEMAND, SAVE/REPLAY")

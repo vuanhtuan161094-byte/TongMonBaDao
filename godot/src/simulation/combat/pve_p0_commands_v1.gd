@@ -449,6 +449,16 @@ static func _formation_offer(state: SimulationState, batch: Array, eligible: Arr
                 clients.append(str(id))
     var economy := EconomySystem.new()
     var fee_total := int(AUTO_HUNT_TRIP_SECONDS)
+    if not clients.is_empty() and economy.r24_available_cash(state) >= fee_total:
+        var funded_roster: Array = [provider_id]
+        funded_roster.append_array(clients)
+        for id in learners:
+            if funded_roster.size() < 6:
+                funded_roster.append(id)
+        var funded_parties: Dictionary = {}
+        for id in funded_roster:
+            funded_parties[str(id)] = "formation-escort:"+provider_id
+        return {"ok":true,"ids":funded_roster,"offer":{"provider":provider_id,"skill":EconomySystem.pve_formation_escort_skill(state,provider),"fees":{},"sect_fee":fee_total},"parties":funded_parties}
     # Recompute split after removing buyers who cannot protect their real
     # recovery reserve. Never substitute a sect grant for a missing wallet.
     var fees: Dictionary = {}

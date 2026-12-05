@@ -652,7 +652,8 @@ static func priority_talisman_supply_plan(state: SimulationState) -> Dictionary:
             # existing sect investment budget funds this level-by-level
             # upgrade; research, crafting and attunement still need a buyer.
             var opening_unlock := site.level < int(row["facility"]) and int(row["realm"]) == 1 and int(row["facility"]) <= 20 and WorkforceSystem.pve_hunt_intent(state,customer) and _talisman_customer_intent(state,customer)
-            if funded or opening_unlock:
+            # A willing future customer justifies a bounded Sect stock order.
+            if funded or opening_unlock or economy.live_business_enabled(state):
                 buyer = customer
                 break
         if buyer == null:
@@ -772,13 +773,21 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
                     if not supplied:
                         demanded = true
                         break
+                # At most one unsold opening stock item per group without
+                # an already funded buyer. Subsequent sales stay canonical.
+                if not demanded and not stock_groups.has(str(row["group"])):
+                    for raw_customer in customers:
+                        var customer: DiscipleState = raw_customer
+                        if customer != worker and int(customer.v2_realm_progress.get("cultivation",{}).get("realm",0)) >= int(row["realm"]) and _talisman_owner_slot(data,str(customer.id),str(row["group"]),"") >= 0:
+                            demanded = true
+                            break
                 if not demanded:
                     continue
             var kind := "talisman_craft" if personal.has(variant) else "talisman_learn"
             if kind == "talisman_craft":
                 var wage := economy.r24_service_wage_cents(state,worker,WorkforceSystem.PROF_TALISMAN,int(row["fee_lt"])*100)
                 if wage >= 0 and economy.live_labor_enabled(state,worker):
-                    wage = 0
+                    wage = int(row["minutes"])*6000
                 if wage < 0 or not economy.r24_can_admit(state,wage,int(row["fee_lt"])):
                     continue
                 if not warehouse.can_consume_requirements(state,row["inputs"]):
@@ -978,9 +987,14 @@ static func start_talisman_order(state: SimulationState, worker_id: StringName, 
         wage = mini(int(row["fee_lt"])*100,mentor_quote_cents(int(row["fee_lt"])*100,int(row["minutes"]),minutes))
         if not EconomySystem.new().r24_funded_jobs_enabled(state) or wage <= 0 or not EconomySystem.new().r24_can_admit(state,wage,fee):
             return {"ok":false,"reason":"talisman_mentor_unfunded"}
-    var income_contract := EconomySystem.new().labor_snapshot(state,worker,WorkforceSystem.PROF_TALISMAN,int(row["minutes"])*60) if kind == "talisman_craft" and wage >= 0 else {}
-    if not income_contract.is_empty():
-        wage = 0
+    var income_contract: Dictionary = {}
+    # Research delivers a blueprint; craft delivers stock. Pay the actual
+    # commissioned worker from treasury using the existing active time rate.
+    if kind in ["talisman_research","talisman_craft"] and mentor_id == &"":
+        var active_seconds := int(row["research_minutes"] if kind == "talisman_research" else row["minutes"])*60
+        income_contract = EconomySystem.new().sect_specialist_contract(state,worker,WorkforceSystem.PROF_TALISMAN,active_seconds)
+        if not income_contract.is_empty():
+            wage = active_seconds*100
     if minutes <= 0 or not EconomySystem.new().r24_can_admit(state,wage,fee) or not WarehouseSystem.new().consume_requirements(state,inputs):
         return {"ok":false,"reason":"talisman_unfunded"}
     state.sect.spirit_stones -= fee
@@ -3704,7 +3718,15 @@ static func cancel_order(state: SimulationState, job_id: String, confirmed: Dict
     var job: Dictionary = quote["job"]
     if int(quote["wage_due_cents"]) > 0:
         var payee: DiscipleState = state.disciples.get(StringName(str(quote["payee_id"])))
-        var wage_result := EconomySystem.new().settle_work_wage(state,payee,job_id,int(quote["wage_due_cents"]),{"kind":"forge_cancelled","work_ticks":int(job.get("work_done_ticks",0))})
+        var economy := EconomySystem.new()
+        var partial: Dictionary = job.get("labor_contract",{}).duplicate(true)
+        var delivery := {"kind":"forge_cancelled","work_ticks":int(job.get("work_done_ticks",0))}
+        var wage_result: Dictionary
+        if bool(partial.get("treasury_funded",false)) and int(quote["wage_due_cents"]) >= 100:
+            partial["seconds"] = int(int(quote["wage_due_cents"])/100)
+            wage_result = economy.settle_production_income(state,payee,job_id,0,delivery,partial)
+        else:
+            wage_result = economy.settle_work_wage(state,payee,job_id,int(quote["wage_due_cents"]),delivery)
         if not bool(wage_result.get("ok",false)) or bool(wage_result.get("already_settled",false)):
             state.sect.warehouse_resources = before
             state.sect.warehouse_event_count = events
@@ -4378,6 +4400,8 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
                     delivery["outputs"] = {"r24_item:"+job_id:1}
                 elif kind == "talisman_craft":
                     delivery["outputs"] = {"r24_talisman:"+job_id:1}
+                elif kind == "talisman_research":
+                    delivery["blueprint_id"] = template_id
                 elif kind == "artifact_craft":
                     delivery["outputs"] = {"r24_artifact:"+job_id:1}
                 elif kind in ["enhance_crystal","enhance_ward"]:

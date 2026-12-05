@@ -351,6 +351,13 @@ func r24_reserved_wages(state: SimulationState, exclude_job_id: String = "") -> 
                         or state.sect.economy_a_receipts.has("wage:"+id):
                     continue
                 total += int((cents+99)/100)
+    # Reserve the existing maximum escort slot until terminal settlement.
+    for raw_run in state.sect.v2_pve_active_runs:
+        var encounter := str(raw_run)
+        var trip: Dictionary = state.sect.economy_a_receipts.get("pve-trip:"+encounter,{})
+        var escort_id := "formation-escort:"+encounter
+        if str(trip.get("status","")) == "active" and escort_id != exclude_job_id and not state.sect.economy_a_receipts.has("wage:"+escort_id):
+            total += maxi(0,int(trip.get("formation_sect_reserved",0)))
     var dispatch := r7_active_dispatch(state)
     if not dispatch.is_empty() and str(dispatch.get("job_id","")) != exclude_job_id and not state.sect.economy_a_receipts.has("wage:"+str(dispatch.get("job_id",""))):
         total += int((maxi(0,int(dispatch.get("wage_cents",0)))+99)/100)
@@ -410,6 +417,16 @@ func labor_snapshot(state: SimulationState, worker: DiscipleState,
         "worker_realm":clampi(int(worker.v2_realm_progress.get("cultivation",{}).get("realm",1)),1,30),
         "premium_reference_lt":clampi(int(premium_reference_cents/100),0,LABOR_MAX_SECONDS) if premium else 0}
 
+# A Sect-funded specialist uses existing active seconds and tax, but
+# transfers real treasury cash instead of issuing new currency.
+func sect_specialist_contract(state: SimulationState, worker: DiscipleState, profession: StringName, seconds: int) -> Dictionary:
+    if profession not in [WorkforceSystem.PROF_TALISMAN,WorkforceSystem.PROF_FORMATION]:
+        return {}
+    var contract := labor_snapshot(state,worker,profession,seconds)
+    if not contract.is_empty():
+        contract["treasury_funded"] = true
+    return contract
+
 func labor_delivery_preview(state: SimulationState, worker: DiscipleState, job_id: String,
         contract: Dictionary, quality: int = 1, other_sect_credit: int = 0) -> Dictionary:
     if contract.is_empty():
@@ -459,6 +476,9 @@ func labor_delivery_preview(state: SimulationState, worker: DiscipleState, job_i
     var numerator := gross*tax_pct+clampi(int(worker.metrics.get("labor_tax_carry",0)),0,99)
     var tax := int(numerator/100)
     var net := gross-tax
+    if bool(contract.get("treasury_funded",false)):
+        if profession not in [WorkforceSystem.PROF_TALISMAN,WorkforceSystem.PROF_FORMATION] or bool(contract.get("premium",false)) or r24_available_cash(state,job_id) < gross:
+            return {"ok":false,"reason":"specialist_treasury_unfunded"}
     if worker.spirit_stones > V2_MAX_STONES-net or state.sect.spirit_stones > V2_MAX_STONES-tax-other_sect_credit:
         return {"ok":false,"reason":"labor_money_overflow"}
     return {"ok":true,"base":seconds,"bonus":bonus,"gross":gross,"tax":tax,
@@ -481,6 +501,9 @@ func settle_production_income(state: SimulationState, worker: DiscipleState, job
     var result := labor_delivery_preview(state,worker,job_id,contract,quality)
     if not bool(result.get("ok",false)):
         return result
+    var funded := bool(contract.get("treasury_funded",false))
+    if funded:
+        state.sect.spirit_stones -= int(result["gross"])
     state.sect.spirit_stones += int(result["tax"])
     worker.spirit_stones += int(result["net"])
     worker.metrics["labor_tax_carry"] = int(result["carry"])
@@ -504,6 +527,9 @@ func settle_production_income(state: SimulationState, worker: DiscipleState, job
         "labor_base":int(result["base"]),"labor_bonus":int(result["bonus"]),
         "labor_gross":int(result["gross"]),"labor_tax":int(result["tax"]),
         "labor_worker_net":int(result["net"]),"labor_quality":quality}
+    if funded:
+        receipt["treasury_debit"] = int(result["gross"])
+        receipt["treasury_net_cost"] = int(result["net"])
     state.sect.economy_a_receipts[receipt_id] = receipt
     state.sect.economy_a_event_count += 1
     return {"ok":true,"already_settled":false,"receipt":receipt.duplicate(true)}
@@ -1467,7 +1493,10 @@ func open_pve_trip(state: SimulationState, battle: MapBattleV2, offer: Dictionar
     var tax := 0
     var provider: DiscipleState = null
     var skill := str(offer.get("skill",""))
-    if not fees.is_empty():
+    var sect_fee := int(offer.get("sect_fee",0))
+    if sect_fee != 0 and (sect_fee != PVE_ORDINARY_TRIP_SECONDS or not fees.is_empty() or r24_available_cash(state) < sect_fee or members.size() < 2):
+        return {"ok":false,"reason":"formation_sect_budget_or_party"}
+    if not fees.is_empty() or sect_fee > 0:
         provider = state.disciples.get(StringName(provider_id))
         var actual: Dictionary = battle.actors.get(provider_id,{})
         if provider == null or not members.has(provider_id) or not bool(actual.get("v63_formation_combat_enabled",false)) or not actual.get("v63_skill_loadout",[]).has(skill) or skill.is_empty() or pve_formation_escort_skill(state,provider) != skill:
@@ -1480,8 +1509,12 @@ func open_pve_trip(state: SimulationState, battle: MapBattleV2, offer: Dictionar
                 return {"ok":false,"reason":"formation_escort_buyer_unavailable"}
             gross += cost
         # One existing 120s expedition slot at the locked labor-time anchor.
-        if gross != PVE_ORDINARY_TRIP_SECONDS:
+        if gross+sect_fee != PVE_ORDINARY_TRIP_SECONDS:
             return {"ok":false,"reason":"formation_escort_quote_changed"}
+        if sect_fee > 0:
+            for id in members:
+                if str(battle.actors.get(id,{}).get("party_id","")) != str(actual.get("party_id","")):
+                    return {"ok":false,"reason":"formation_sect_party_mismatch"}
         tax = int(gross*clampi(int(state.sect.economy_a_policy.get("labor_tax_pct",LABOR_TAX_PCT)),0,100)/100)
         if provider.spirit_stones > V2_MAX_STONES-(gross-tax) or state.sect.spirit_stones > V2_MAX_STONES-tax:
             return {"ok":false,"reason":"formation_escort_wallet_overflow"}
@@ -1496,7 +1529,7 @@ func open_pve_trip(state: SimulationState, battle: MapBattleV2, offer: Dictionar
         provider.spirit_stones += gross-tax
         state.sect.spirit_stones += tax
         members[provider_id]["formation_received"] = gross-tax
-    state.sect.economy_a_receipts[key] = {"kind":"pve_autonomous_trip","status":"active","encounter_id":battle.encounter_id,"tick":state.tick,"day":int(state.tick/V2_DAY_TICKS),"members":members,"formation_provider":provider_id,"formation_skill":skill,"formation_gross":gross,"formation_tax":tax,"formation_net":gross-tax}
+    state.sect.economy_a_receipts[key] = {"kind":"pve_autonomous_trip","status":"active","encounter_id":battle.encounter_id,"tick":state.tick,"day":int(state.tick/V2_DAY_TICKS),"members":members,"formation_provider":provider_id,"formation_skill":skill,"formation_gross":gross,"formation_tax":tax,"formation_net":gross-tax,"formation_sect_reserved":sect_fee,"formation_sect_paid":0}
     state.sect.economy_a_event_count += 1
     return {"ok":true}
 
@@ -1558,6 +1591,23 @@ func close_pve_trip(state: SimulationState, battle: MapBattleV2) -> void:
     if str(trip.get("status","")) != "active" or not state.sect.v2_pve_settlement_receipts.has(battle.encounter_id):
         return
     var members: Dictionary = trip["members"]
+    # Completed shared escort only, actual elapsed seconds capped at the
+    # reserved ordinary slot. A withdrawn/interrupted party is not a delivery.
+    var reserved := int(trip.get("formation_sect_reserved",0))
+    var provider_id := str(trip.get("formation_provider",""))
+    if reserved > 0 and not bool(trip.get("interrupted",false)) and members.has(provider_id) and battle.actors.has(provider_id):
+        var provider: DiscipleState = state.disciples.get(StringName(provider_id))
+        var seconds := mini(reserved,maxi(0,floori(battle.now)))
+        var contract := sect_specialist_contract(state,provider,WorkforceSystem.PROF_FORMATION,seconds)
+        if not contract.is_empty():
+            var paid := settle_production_income(state,provider,"formation-escort:"+battle.encounter_id,0,{"profession":"formation","encounter_id":battle.encounter_id,"skill":str(trip.get("formation_skill",""))},contract)
+            if bool(paid.get("ok",false)):
+                var salary: Dictionary = paid["receipt"]
+                trip["formation_sect_paid"] = int(salary["labor_gross"])
+                trip["formation_gross"] = int(salary["labor_gross"])
+                trip["formation_tax"] = int(salary["labor_tax"])
+                trip["formation_net"] = int(salary["labor_worker_net"])
+                members[provider_id]["formation_received"] = int(salary["labor_worker_net"])
     for id in members:
         var row: Dictionary = members[id]
         var actor: Dictionary = battle.actors.get(str(id),{})
@@ -1644,7 +1694,8 @@ static func pve_formation_supply_blocked(state: SimulationState, member: Discipl
         return false
     var customers := clampi(WorkforceSystem.pve_priority_target(state)-1,1,5)
     var minimum := ceili(float(PVE_ORDINARY_TRIP_SECONDS)/float(customers))
-    return not available or not EconomySystem.new().merchant_can_spend(state,member,minimum,"pve-formation-funding:"+str(member.id))
+    var economy := EconomySystem.new()
+    return not available or (economy.r24_available_cash(state) < PVE_ORDINARY_TRIP_SECONDS and not economy.merchant_can_spend(state,member,minimum,"pve-formation-funding:"+str(member.id)))
 
 # One completed, fully priced, non-positive trip suspends commercial hunts
 # for the remainder of this game day. Unknown/unrealized income is not loss.

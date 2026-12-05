@@ -660,7 +660,8 @@ func _earned_autonomous_cycle(start_wall: int) -> Dictionary:
             var expected_net := 100*(int(row.get("bounty",0))+int(row.get("sales",0))+int(row.get("formation_received",0))-int(row.get("formation_paid",0)))-int(row.get("talisman_cost_cents",0))
             if int(row.get("net_cents",0)) != expected_net:
                 return {"ok":false,"reason":"earned_trip_member_net_mismatch","end_wall":wall}
-        if recorded_bounty != personal or fees != int(trip.get("formation_gross",0)) or providers != int(trip.get("formation_net",0)) or fees != providers+int(trip.get("formation_tax",0)):
+        var sect_paid := int(trip.get("formation_sect_paid",0))
+        if recorded_bounty != personal or fees+sect_paid != int(trip.get("formation_gross",0)) or providers != int(trip.get("formation_net",0)) or fees+sect_paid != providers+int(trip.get("formation_tax",0)):
             return {"ok":false,"reason":"earned_trip_receipts_not_conserved","end_wall":wall,"recorded_bounty":recorded_bounty,"personal":personal,"fees":fees,"providers":providers}
     return {"ok":true,"action":"terminal","encounter_id":encounter,"earned_trip_receipt":trip.duplicate(true),
         "hunter":hunter_id,"hunters":hunters,"member_before":member_before,"member_after":member_after,"region":launched.get("region",""),
