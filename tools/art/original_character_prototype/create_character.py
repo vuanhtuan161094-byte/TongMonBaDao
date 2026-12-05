@@ -39,14 +39,14 @@ def mat(name,color,rough=.48,metal=0,cloth=0):
     M[name]=m
 
 for args in [
-    ("skin",(.72,.43,.30),.46,0,0),("skin_warm",(.60,.28,.19),.48,0,0),
+    ("skin",(.72,.44,.32),.47,0,0),("skin_warm",(.58,.28,.20),.51,0,0),
     ("hair",(.018,.021,.028),.48,0,0),("hair_high",(.030,.034,.044),.48,0,0),
     ("hair_dark",(.014,.013,.021),.44,0,0),("brow",(.033,.021,.023),.55,0,0),
     ("eye_white",(.89,.79,.67),.35,0,0),("iris",(.10,.061,.045),.29,0,0),
     ("pupil",(.009,.007,.01),.28,0,0),("glint",(.95,.95,.89),.30,0,0),
     ("lip",(.35,.105,.084),.58,0,0),
-    ("robe",(.025,.165,.132),.70,0,.10),("robe_light",(.055,.29,.215),.66,0,.10),
-    ("robe_dark",(.021,.106,.10),.63,0,.10),("silk",(.72,.75,.60),.56,0,.07),
+    ("robe",(.018,.104,.078),.68,0,.10),("robe_light",(.040,.193,.138),.63,0,.08),
+    ("robe_dark",(.012,.050,.043),.65,0,.09),("silk",(.73,.72,.58),.57,0,.06),
     ("silk_shadow",(.39,.49,.39),.65,0,.08),("thread",(.69,.50,.20),.47,.27,0),
     ("bronze",(.48,.29,.085),.32,.62,0),("gold",(.72,.49,.15),.32,.65,0),
     ("jade",(.085,.48,.29),.23,.12,0),("leather",(.044,.044,.045),.67,0,0),
@@ -188,16 +188,33 @@ def outer_surface(z,a,extra=.009):
             return tuple(p.lerp(q,(z-z0)/(z1-z0)))
     raise ValueError("Decoration outside robe height")
 
-# Sleeve drape with wide cuff openings and tapered arms.
+# R3: smooth tapered fabric with distinct upper/lower sleeves.
+# The rest pose is sculpted asymmetrically later, keeping prop and hand together.
 for sgn in (-1,1):
-    p=[((sgn*.275,.018,1.765),.138,.14),((sgn*.39,.011,1.71),.19,.19),
-       ((sgn*.51,-.005,1.54),.185,.194),((sgn*.60,-.045,1.40),.195,.215),
-       ((sgn*.69,-.09,1.29),.197,.217),((sgn*.71,-.11,1.27),.19,.207)]
-    sweep("Wide draped sleeve "+str(sgn),p,"robe","Garments",40)
-    sweep("Cuff facing "+str(sgn),[p[-3],((sgn*.704,-.102,1.276),.208,.227),((sgn*.732,-.125,1.244),.194,.208)],"robe_dark","Garments",40)
-    sweep("Cuff gold border "+str(sgn),[((sgn*.705,-.103,1.274),.210,.229),((sgn*.725,-.12,1.252),.201,.220)],"thread","Accessories",40)
-    ellipsoid("Hand "+str(sgn),(sgn*.765,-.145,1.205),(.105,.082,.126),"skin","Anatomy")
-    ellipsoid("Thumb "+str(sgn),(sgn*.72,-.21,1.228),(.045,.046,.074),"skin","Anatomy",28,18)
+    p=[((sgn*.247,.013,1.773),.114,.125),
+       ((sgn*.318,.012,1.737),.150,.158),
+       ((sgn*.390,.011,1.685),.153,.174),
+       ((sgn*.448,.004,1.611),.143,.173),
+       ((sgn*.508,-.008,1.536),.139,.179),
+       ((sgn*.573,-.037,1.445),.148,.192),
+       ((sgn*.634,-.069,1.363),.167,.204),
+       ((sgn*.686,-.086,1.300),.180,.210),
+       ((sgn*.711,-.108,1.267),.179,.204)]
+    sleeve=sweep("Tailored flowing sleeve "+str(sgn),p,"robe","Garments",48)
+    sub=sleeve.modifiers.new("Soft fabric transitions","SUBSURF")
+    sub.levels=1;sub.render_levels=1
+    sweep("Cuff facing "+str(sgn),[((sgn*.660,-.081,1.336),.174,.210),
+         ((sgn*.696,-.099,1.287),.185,.218),
+         ((sgn*.731,-.125,1.244),.173,.199)],"robe_dark","Garments",48)
+    sweep("Cuff gold border "+str(sgn),[((sgn*.703,-.104,1.279),.188,.222),
+         ((sgn*.711,-.111,1.267),.186,.218)],"thread","Accessories",48)
+    ellipsoid("Hand "+str(sgn),(sgn*.765,-.145,1.205),(.091,.074,.112),"skin","Anatomy")
+    ellipsoid("Thumb "+str(sgn),(sgn*.720,-.199,1.231),(.036,.034,.057),"skin","Anatomy",28,18)
+    # Small seam marks are cloth geometry, not texture or image overlays.
+    line("Sleeve bound seam "+str(sgn),[(sgn*.377,-.153,1.694),
+          (sgn*.461,-.170,1.599),(sgn*.531,-.188,1.507),
+          (sgn*.596,-.225,1.426),(sgn*.66,-.261,1.336)],
+          .005,"robe_light","Accessories")
 # R2: tailor both crossed lapels directly onto the torso's front surface.
 # Project every vertex onto the local elliptical cross-section; the old
 # ribbons used hand-entered Y values and disappeared inside the chest.
@@ -237,9 +254,14 @@ def fitted_lapel(name,knots,width,depth,material,piping=False):
     mod.thickness=.004
     mod.offset=0
     if piping: line(name+" fine piping",edge,.0045,"thread","Accessories")
-# Broad crossed silk lapel, layered above the inner collar at the crossing.
-fitted_lapel("Inner right silk collar",[(-.105,1.915),(-.185,1.835),(-.092,1.70),(.075,1.555),(.206,1.415)],.084,.011,"silk")
-fitted_lapel("Outer left crossed silk collar",[(.105,1.915),(.185,1.835),(.090,1.70),(-.072,1.555),(-.206,1.415)],.103,.025,"silk",True)
+# R3: true crossed-front hanfu structure rather than an X-shaped decoration.
+# Short inner lapel ends beneath the dominant right-over-left wrap.
+inner_knots=[(-.112,1.923),(-.163,1.850),(-.110,1.773),(-.012,1.687),(.058,1.643)]
+outer_knots=[(.112,1.923),(.173,1.846),(.110,1.765),(.018,1.677),(-.082,1.555),(-.165,1.423),(-.196,1.349)]
+fitted_lapel("Dark backing inner collar",inner_knots,.125,.012,"robe_dark")
+fitted_lapel("Inner ivory collar",inner_knots,.076,.024,"silk")
+fitted_lapel("Dark backing wrap collar",outer_knots,.143,.031,"robe_dark")
+fitted_lapel("Dominant ivory wrap collar",outer_knots,.092,.044,"silk",True)
 loft("Wide woven waist belt",[(1.205,0,.01,.266,.221),(1.23,0,.01,.278,.234),(1.33,0,.01,.277,.233),(1.36,0,.01,.266,.221)],"robe_dark","Garments")
 for z in (1.235,1.327):
     loft("Belt gold cord",[(z,0,.01,.281,.237),(z+.014,0,.01,.281,.237)],"thread","Accessories")
@@ -252,26 +274,48 @@ ellipsoid("Pendant stone",(-.18,-.282,.91),(.056,.025,.08),"jade","Accessories")
 for i in range(5):
     x=-.18+(i-2)*.016
     line("Pendant tassel",[(x,-.28,.85),(x+.01,-.29,.77),(x-.003,-.30,.71)],.007,"thread","Accessories")
-# Embroidery follows the actual new shell, not guessed independent radii.
-# Broad jade robe remains the dominant field; gold is restrained.
-for side in (-1,1):
-    for z in (.41,.59):
-        pts=[]
-        for i in range(37):
-            u=i/36
-            a=-pi/2+side*(.79+.39*u)
-            zz=z+.027*sin(2*pi*u)
-            pts.append(outer_surface(zz,a,.008))
-        line("Cloud embroidery",pts,.0048,"thread","Accessories")
-# Small rear motif echoes the curved clouds without a large flat decal.
-for k in range(3):
+# R3: build the darker woven edge from the same robe shell vertices.
+# This avoids R1's guessed, intersecting layers.
+def trim_strip(name,rows,cols,extra):
+    vv=[]
+    for j in rows:
+        for i in cols:
+            x,y,z=vs[j*(n+1)+i] # exact outer shell sample
+            cx,cy=skirt[j][1:3]
+            a=math.atan2(y-cy,x-cx)
+            vv.append((x+extra*cos(a),y+extra*sin(a),z))
+    width=len(cols);ff=[]
+    for j in range(len(rows)-1):
+        for i in range(width-1):
+            k=j*width+i
+            ff.append((k,k+1,k+width+1,k+width))
+    o=mesh(name,vv,ff,"robe_dark","Garments")
+    return o
+trim_strip("Woven continuous hem facing",range(2),range(n+1),.008)
+trim_strip("Woven front opening facing right",range(len(skirt)),range(4),.009)
+trim_strip("Woven front opening facing left",range(len(skirt)),range(n-3,n+1),.009)
+# Geometric cloud-scroll motifs; restrained gold on the deep jade field.
+def cloud(name,ca,cz,wa,h):
     pts=[]
-    for i in range(41):
-        u=i/40
-        a=pi/2+(k-1)*.30+.25*(u-.5)
-        z=.48+.026*cos(2*pi*u)
-        pts.append(outer_surface(z,a,.009))
-    line("Rear cloud stitch",pts,.0045,"thread","Accessories")
+    for i in range(72):
+        u=i/71
+        a=ca+wa*(-.52+u)
+        z=cz+h*(.45*sin(2*pi*u)+.18*sin(4*pi*u))
+        pts.append(outer_surface(z,a,.014))
+    line(name,pts,.0052,"thread","Accessories")
+    for sign in (-1,1):
+        pts=[]
+        for i in range(40):
+            u=i/39; angle=sign*1.8*pi*u
+            rad=(1-u)*.15
+            a=ca+sign*.28*wa+wa*rad*cos(angle)
+            z=cz+h*(.38*sin(2*pi*(.5+sign*.28))+.68*rad*sin(angle))
+            pts.append(outer_surface(z,a,.016))
+        line(name+" scroll",pts,.0048,"thread","Accessories")
+for side in (-1,1):
+    cloud("Front auspicious cloud",-pi/2+side*1.06,.385,.39,.077)
+for k in (-1,0,1):
+    cloud("Rear auspicious cloud",pi/2+k*.51,.385,.40,.077)
 
 # Face: custom sectioned chibi head with rounded cheeks and small jaw.
 HEAD=[(2.045,0,-.025,.105,.12),(2.09,0,-.022,.178,.17),(2.15,0,-.012,.252,.223),
@@ -304,18 +348,18 @@ def patch(name,cx,cz,rx,rz,material,depth,almond=False):
     return mesh(name,vs,f,material,"Face")
 for sgn in (-1,1):
     cx=sgn*.155; cz=2.485
-    patch("Almond sclera "+str(sgn),cx,cz,.112,.062,"eye_white",.009,True)
-    patch("Warm iris "+str(sgn),cx-sgn*.005,cz-.003,.048,.051,"iris",.016)
+    patch("Almond sclera "+str(sgn),cx,cz,.112,.055,"eye_white",.009,True)
+    patch("Warm iris "+str(sgn),cx-sgn*.005,cz-.003,.044,.046,"iris",.016)
     patch("Pupil "+str(sgn),cx-sgn*.005,cz-.002,.024,.033,"pupil",.023)
     patch("Eye reflection "+str(sgn),cx-.019,cz+.020,.014,.017,"glint",.029)
     eyelid=[]
     for i in range(25):
-        t=-1+2*i/24; xx=cx+.112*t; zz=cz+.062*(max(0,1-t*t)**.775)+.013*t*sgn
+        t=-1+2*i/24; xx=cx+.112*t; zz=cz+.055*(max(0,1-t*t)**.775)+.013*t*sgn
         eyelid.append(facept(xx,zz,.017))
     line("Upper eyelash "+str(sgn),eyelid,.0105,"brow","Face")
     brow=[]
     for i in range(17):
-        t=-1+2*i/16;xx=cx+.106*t;zz=2.61+.022*(1-t*t)+.022*t*sgn
+        t=-1+2*i/16;xx=cx+.106*t;zz=2.592+.014*(1-t*t)+.032*t*sgn
         brow.append((facept(xx,zz,.013),.004+.013*(1-t*t),.006+.004*(1-t*t)))
     sweep("Sculpted eyebrow "+str(sgn),brow,"brow","Face",14)
     ellipsoid("Ear "+str(sgn),(sgn*.397,.009,2.407),(.084,.074,.125),"skin","Anatomy")
@@ -323,65 +367,79 @@ for sgn in (-1,1):
 ellipsoid("Small stylized nose",(0,face_y(0,2.365)-.011,2.365),(.047,.041,.061),"skin","Face")
 line("Gentle mouth",[facept(-.060+ .12*i/16,2.254+.014*((-1+2*i/16)**2),.009) for i in range(17)],.007,"lip","Face")
 
-# Hair cap is fitted to cranium, with a sculpted asymmetric hairline.
-vs=[(0,.026,3.025)]; faces=[]; n=96; k=26
-for j in range(1,k+1):
-    t=j/k
-    for i in range(n):
-        a=2*pi*i/n; front=max(0,-sin(a)); back=max(0,sin(a))
-        end=1.85-.57*front+ .69*back+.075*cos(3*a)
-        th=t*end
-        vs.append((.441*sin(th)*cos(a),.025+.377*sin(th)*sin(a),2.535+.49*cos(th)))
-faces += [(0,1+i,1+(i+1)%n) for i in range(n)]
-for j in range(k-1):
-    a=1+j*n;b=a+n
-    faces += [(a+i,b+i,b+(i+1)%n,a+(i+1)%n) for i in range(n)]
-cap=mesh("Fitted swept hair cap",vs,faces,"hair","Hair")
-# Sculpted locks with controlled silhouettes; all sections are modeled, not painted.
-locks=[
-    [((.17,-.10,2.99),.105,.075),((.07,-.25,2.92),.145,.076),((-.11,-.336,2.82),.125,.069),((-.27,-.308,2.72),.085,.045),((-.35,-.253,2.60),.012,.012)],
-    [((.21,-.095,2.985),.09,.064),((.30,-.225,2.89),.118,.059),((.36,-.233,2.76),.085,.047),((.39,-.158,2.60),.012,.012)],
-    [((-.05,-.11,3.00),.080,.060),((-.22,-.248,2.925),.095,.058),((-.34,-.25,2.82),.055,.033),((-.397,-.151,2.68),.009,.009)],
-    [((-.32,-.08,2.82),.075,.06),((-.395,-.052,2.61),.062,.049),((-.408,-.04,2.40),.048,.037),((-.35,-.125,2.24),.009,.009)],
-    [((.33,-.055,2.81),.073,.06),((.413,-.035,2.62),.061,.045),((.421,-.015,2.40),.043,.035),((.37,-.11,2.29),.009,.009)],
-]
-for i,sections in enumerate(locks):
-    # Flatten sculpted locks into flowing ribbons close to the scalp.
-    # One subdivision smooths the angular joints without expanding silhouette.
-    slim=[]
-    for p,rx,ry in sections:
-        x,y,z=p
-        slim.append(((x,y+.010 if i<3 else y,z),rx*.84,ry*.65))
-    lock=sweep("Sculpted flattened swept lock %02d"%i,slim,"hair_high" if i==2 else "hair","Hair",24)
-    sub=lock.modifiers.new("Smooth swept hair silhouette","SUBSURF")
-    sub.levels=1
-    sub.render_levels=1
-# Raised strands on back follow cap curvature, with restrained tonal contrast.
-for i in range(10):
-    a=.16+ (pi-.32)*i/9
-    pts=[]
-    for j in range(20):
-        th=.24+2.18*j/19
-        aa=a+.12*sin(th)
-        pts.append((.447*sin(th)*cos(aa),.025+.383*sin(th)*sin(aa),2.535+.495*cos(th)))
-    line("Combed back strand %02d"%i,pts,.0045,"hair_high","Hair")
-ellipsoid("Topknot",(0,.055,3.092),(.185,.158,.177),"hair","Hair")
-loft("Topknot bronze crown",[(3.015,0,.055,.155,.139),(3.045,0,.055,.17,.147),(3.076,0,.055,.168,.145)],"bronze","Accessories")
-line("Jade hairpin",[(-.235,.062,3.072),(.24,.062,3.115)],.021,"gold","Accessories")
-ellipsoid("Hairpin jade finial",(.241,.062,3.115),(.038,.034,.038),"jade","Accessories")
+# R3: single sculpted hair cap with asymmetrical hairline and integrated
+# combed strand relief. Avoid separate bulbous front locks / toy pompadour.
+def hair_point(t,a,extra=0):
+    front=max(0,-sin(a));back=max(0,sin(a))
+    end=1.82-.51*front+.73*back
+    end+=front*(.13*cos(a)+.060*sin(5*a+.8))
+    th=t*end
+    aa=a+.21*sin(pi*t)*(.35+.65*front)
+    relief=.010*cos(16*a+1.6*t)*sin(pi*t)**.7
+    return ((.441+relief+extra)*sin(th)*cos(aa),
+            .025+(.377+relief+extra)*sin(th)*sin(aa),
+            2.535+(.490+.5*relief+extra)*cos(th))
+hv=[(0,.025,3.025)];hf=[];hn=160;hk=44
+for j in range(1,hk+1):
+    for i in range(hn):
+        hv.append(hair_point(j/hk,2*pi*i/hn))
+hf += [(0,1+i,1+(i+1)%hn) for i in range(hn)]
+for j in range(hk-1):
+    a=1+j*hn;b=a+hn
+    hf += [(a+i,b+i,b+(i+1)%hn,a+(i+1)%hn) for i in range(hn)]
+cap=mesh("Sculpted continuous combed hair cap",hv,hf,"hair","Hair")
+# Slim raised swept locks follow the cap parametric surface.
+for lock in range(3):
+    v=[];f=[];count=40;width=12
+    for j in range(count+1):
+        u=j/count
+        th=.23+.77*u
+        center=-1.05-lock*.35-.32*sin(pi*u)
+        half=.035+.145*sin(pi*u)**.7
+        for i in range(width+1):
+            w=-1+2*i/width
+            lift=.005+.025*sin(pi*u)**.65*max(0,1-w*w)
+            v.append(hair_point(th,center+half*w,lift))
+    for j in range(count):
+        for i in range(width):
+            k=j*(width+1)+i
+            f.append((k,k+1,k+width+2,k+width+1))
+    o=mesh("Swept integrated fringe %d"%lock,v,f,"hair","Hair")
+    mod=o.modifiers.new("Fine sculpted lock edge","SOLIDIFY")
+    mod.thickness=.004
+for side in (-1,1):
+    sweep("Tapered temple lock "+str(side),[
+        ((side*.353,-.075,2.78),.048,.043),
+        ((side*.409,-.045,2.60),.047,.036),
+        ((side*.420,-.060,2.43),.032,.029),
+        ((side*.377,-.13,2.25),.006,.008)],"hair","Hair",28)
+# A compact wrapped topknot, with inset crown and restrained jade hairpin.
+ellipsoid("Topknot",(0,.055,3.082),(.166,.147,.157),"hair","Hair")
+loft("Topknot bronze crown",[(3.006,0,.055,.143,.126),
+     (3.027,0,.055,.159,.137),(3.068,0,.055,.155,.132)],"bronze","Accessories")
+for a in (-.60,0,.60):
+    x=.151*sin(a);y=.055-.132*cos(a)
+    ellipsoid("Crown jade inlay",(x,y,3.047),(.018,.010,.015),"jade","Accessories",20,14)
+line("Jade hairpin",[(-.208,.062,3.06),(.222,.062,3.106)],.015,"gold","Accessories")
+ellipsoid("Hairpin jade finial",(.228,.062,3.106),(.029,.027,.029),"jade","Accessories")
 for i in range(7):
     a=2*pi*i/7
-    pts=[(.182*cos(a)*sin(t),.055+.158*sin(a)*sin(t),3.092+.179*cos(t)) for t in [.24+j*1.44/15 for j in range(16)]]
-    line("Topknot comb line",pts,.0045,"hair_high","Hair")
-sweep("Long tied back hair",[
-    ((0,.30,2.70),.15,.10),((.012,.37,2.48),.16,.105),((.055,.40,2.24),.155,.087),
-    ((.08,.395,2.00),.12,.072),((.02,.37,1.82),.08,.045),((-.07,.34,1.73),.009,.009)],"hair","Hair",36)
-for i in range(3):
-    x=(i-1)*.07
-    line("Ponytail strand",[(x,.405,2.52),(x+.05,.49,2.27),(x+.05,.47,2.02),(x-.02,.40,1.84)],.0048,"hair_high","Hair")
+    pts=[(.167*cos(a)*sin(t),.055+.148*sin(a)*sin(t),3.082+.158*cos(t)) for t in [.24+j*1.44/15 for j in range(16)]]
+    line("Topknot comb line",pts,.0035,"hair_high","Hair")
+# Narrow, divided ponytail with long flowing strands.
+for side in (-1,1):
+    pts=[((side*.047,.308,2.70),.080,.080),
+         ((side*.065,.375,2.50),.087,.069),
+         ((side*.064+.027,.418,2.28),.080,.055),
+         ((side*.065+.064,.429,2.07),.055,.046),
+         ((side*.041+.032,.417,1.87),.033,.025),
+         ((side*.021-.048,.385,1.72+(.05 if side>0 else 0)),.005,.006)]
+    tail=sweep("Flowing ponytail lock "+str(side),pts,"hair","Hair",32)
+    sub=tail.modifiers.new("Soft tail silhouette","SUBSURF")
+    sub.levels=1;sub.render_levels=1
 # Sword: faceted blade, guard and hilt. Downward ready stance, not a floating prop.
 grip=Vector((.765,-.15,1.205))
-axis=Vector((.48,-.10,-.87)).normalized()
+axis=Vector((.64,-.12,-.75)).normalized()
 def at(t):return tuple(grip+axis*t)
 sweep("Wrapped sword grip",[(at(-.18),.037,.032),(at(.145),.037,.032)],"leather","Weapon",24)
 ellipsoid("Sword pommel",at(-.195),(.055,.041,.052),"bronze","Weapon")
@@ -391,10 +449,16 @@ for i in range(7):
 u=axis.cross(Vector((0,-1,0))).normalized()
 v=axis.cross(u).normalized()
 g=Vector(at(.15))
-sweep("Flared sword guard",[(tuple(g-u*.15),.031,.03),(tuple(g-u*.07),.049,.034),(tuple(g+u*.07),.049,.034),(tuple(g+u*.15),.031,.03)],"bronze","Weapon",20)
+sweep("Curved cloud sword guard",[(tuple(g-u*.155-axis*.028),.024,.023),
+     (tuple(g-u*.10-axis*.005),.035,.029),(tuple(g-u*.045+axis*.015),.044,.031),
+     (tuple(g+u*.045+axis*.015),.044,.031),(tuple(g+u*.10-axis*.005),.035,.029),
+     (tuple(g+u*.155-axis*.028),.024,.023)],"bronze","Weapon",24)
+for side in (-1,1):
+    p=g+u*(side*.10)-axis*.007
+    ellipsoid("Guard gold finial",tuple(p),(.027,.025,.027),"gold","Weapon",24,14)
 ellipsoid("Guard jade inlay",tuple(g+Vector((0,-.035,0))),(.042,.025,.042),"jade","Weapon")
 vs=[]
-for t,w,d in [(.177,.073,.025),(.26,.087,.023),(.78,.067,.019),(1.12,.028,.011),(1.18,.001,.001)]:
+for t,w,d in [(.177,.066,.022),(.25,.075,.024),(.80,.060,.018),(1.08,.027,.010),(1.14,.001,.001)]:
     p=Vector(at(t))
     vs.extend(tuple(p+q) for q in (u*w,v*d,-u*w,-v*d))
 f=[(3,2,1,0)]
@@ -405,6 +469,24 @@ blade=mesh("Forged diamond-section blade",vs,f,"steel","Weapon",False)
 blade.data.materials.append(M["steel_ridge"])
 for p in blade.data.polygons:
     if p.index%2==0:p.material_index=1
+# Small original engraved ridge on either side of the ricasso.
+for side in (-1,1):
+    pts=[tuple(Vector(at(t))+v*(side*.024)) for t in (.28,.36,.44,.52)]
+    line("Sword ridge inlay",pts,.003,"steel_ridge","Weapon")
+# R3 rest pose: modest asymmetry, preserve the grip by transforming sword
+# with the complete right arm. This is still static mesh art, not rigging.
+arm_names=("Tailored flowing sleeve ","Cuff facing ","Cuff gold border ",
+           "Hand ","Thumb ","Sleeve bound seam ")
+for side,tilt,yaw in [(-1,-17,5),(1,8,-9)]:
+    pivot=Vector((side*.252,.013,1.77))
+    transform=(Matrix.Translation(pivot)@Matrix.Rotation(math.radians(yaw),4,"Z")
+        @Matrix.Rotation(math.radians(tilt),4,"Y")@Matrix.Translation(-pivot))
+    for o in list(S.objects):
+        if o.type!="MESH":continue
+        if any(o.name==prefix+str(side) for prefix in arm_names) or (side==1 and o in C["Weapon"].objects[:]):
+            for vertex in o.data.vertices:
+                vertex.co=transform@vertex.co
+            o.data.update()
 
 # All objects share one origin and scale. Preserve modular mesh collections.
 root=bpy.data.objects.new("Cultivator_ROOT_ground_pivot",None)
@@ -430,21 +512,21 @@ cam=bpy.data.objects.new("MAP01 character camera",d);S.collection.objects.link(c
 direction=Vector((cos(EL)/sqrt(2),-cos(EL)/sqrt(2),sin(EL)))
 cam.location=center+20*direction
 cam.rotation_euler=(center-cam.location).to_track_quat("-Z","Y").to_euler();S.camera=cam
-S.render.engine="CYCLES";S.cycles.device="CPU";S.cycles.samples=32
-S.cycles.use_adaptive_sampling=True;S.cycles.adaptive_threshold=.04
+S.render.engine="CYCLES";S.cycles.device="CPU";S.cycles.samples=64
+S.cycles.use_adaptive_sampling=True;S.cycles.adaptive_threshold=.025
 S.cycles.use_denoising=False;S.cycles.max_bounces=5
 S.render.resolution_x=N;S.render.resolution_y=N;S.render.resolution_percentage=100
 S.render.film_transparent=True;S.render.image_settings.file_format="PNG";S.render.image_settings.color_mode="RGBA"
 S.world=bpy.data.worlds.new("Soft cool sky");S.world.use_nodes=True
 S.world.node_tree.nodes.get("Background").inputs["Color"].default_value=(.83,.90,1,1)
-S.world.node_tree.nodes.get("Background").inputs["Strength"].default_value=.65
+S.world.node_tree.nodes.get("Background").inputs["Strength"].default_value=.46
 S.view_settings.view_transform="AgX"
 try:S.view_settings.look="AgX - Medium High Contrast"
 except Exception:pass
 for name,position,power,size,color in [
-    ("Warm key",(-3,-5,6),650,4,(1,.89,.78)),
-    ("Soft fill",(4,-2,3),350,4,(.78,.90,1)),
-    ("Cool rim",(-2,4,5),520,3,(.79,.90,1))]:
+    ("Warm key",(-3,-5,6),760,3.5,(1,.88,.76)),
+    ("Soft fill",(4,-2,3),275,4,(.78,.90,1)),
+    ("Cool rim",(-2,4,5),570,3,(.80,.91,1))]:
     light=bpy.data.lights.new(name,"AREA");light.energy=power;light.shape="DISK";light.size=size;light.color=color
     ob=bpy.data.objects.new(name,light);S.collection.objects.link(ob);ob.location=center+Vector(position)
     ob.rotation_euler=(center-ob.location).to_track_quat("-Z","Y").to_euler()
@@ -474,6 +556,6 @@ for r in range(4):
     bpy.ops.render.render(write_still=True)
     records.append({"rotation":r,"yaw_degrees":-90*r,"review":filename,"anchor_review_px":origin,"anchor_2x_px":[q/3 for q in origin],"anchor_game_px":[q/6 for q in origin],"bounds_min":lo,"bounds_max":hi})
     print("CHARACTER_DIRECTION_BAKED",r,flush=True)
-manifest={"revision":"R2","visual_review_basis":"R1 CI 47515910140 artifact 15931081452: intersecting robe, clipped collar, bulky hair","asset":"jade_cultivator","source":"original Blender Python meshes only","blender":bpy.app.version_string,"status":"STATIC_PROTOTYPE_ART_REVIEW_REQUIRED","mesh_objects":len(objects),"mesh_vertices":sum(len(o.data.vertices) for o in objects),"height_scale":SCALE,"map_tile_px":[50,26],"camera_elevation_deg":math.degrees(EL),"projection_game_px":delta,"review_px":N,"raw_2x_px":RAW,"game_px":RAW//2,"rig":False,"directions":records}
+manifest={"revision":"R3","visual_review_basis":"R1/R2 actual renders: 47515910140/47516208085, artifact 15931081452/15931346313; refine hair silhouette, crossed collar, sleeves and grip-preserving pose","asset":"jade_cultivator","source":"original Blender Python meshes only","blender":bpy.app.version_string,"status":"STATIC_PROTOTYPE_ART_REVIEW_REQUIRED","mesh_objects":len(objects),"mesh_vertices":sum(len(o.data.vertices) for o in objects),"height_scale":SCALE,"map_tile_px":[50,26],"camera_elevation_deg":math.degrees(EL),"projection_game_px":delta,"review_px":N,"raw_2x_px":RAW,"game_px":RAW//2,"rig":False,"directions":records}
 (OUT/"raw.json").write_text(json.dumps(manifest,indent=2))
 print("ORIGINAL_CHARACTER_BAKED",json.dumps(manifest),flush=True)
