@@ -7,11 +7,13 @@ on:
       - 'tools/art/original_world_factory/**'
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: at09-original-world-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   bake:
+    if: ${{ !contains(github.event.head_commit.message, '[master-guofeng-compose]') }}
     strategy:
       fail-fast: false
       matrix:
@@ -41,3 +43,38 @@ jobs:
             world_factory_output/${{ matrix.group }}/*_r[0-3].png
             world_factory_output/${{ matrix.group }}/manifest.json
             world_factory_output/${{ matrix.group }}/review.jpg
+
+  compose:
+    if: ${{ contains(github.event.head_commit.message, '[master-guofeng-compose]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/art/original_world_factory
+          sparse-checkout-cone-mode: false
+      - name: Install existing Blender CPU toolchain
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends blender python3-pil python3-numpy
+      - name: Retrieve original immutable model archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p source_zips
+          for id in 15930606261 15930001748 15929702842 15930706326 15930775092 15930284025 15929948063 15936754978; do
+            gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/$id/zip" > "source_zips/github-actions-artifact-$id.zip"
+          done
+          python3 tools/art/original_world_factory/native_guofeng_scene.py prepare source_zips source_models
+      - name: Compose actual Blender scene and render fixed camera
+        run: blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python tools/art/original_world_factory/native_guofeng_scene.py -- render source_models native_guofeng_output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: master-guofeng-native-composition
+          retention-days: 7
+          path: |
+            native_guofeng_output/
+            source_models/sources_verified.json
+            source_models/court_source_*.json
