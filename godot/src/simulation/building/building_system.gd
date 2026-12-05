@@ -1257,12 +1257,18 @@ func process_tick(state: SimulationState) -> void:
     if state.tick % 30 == 0 and economy.r12_live_consumers_enabled(state) and not sx_v55_bulk_enabled(state):
         WorkforceSystem.new().auto_fill_production_worksite(state)
         economy.auto_capital_recovery(state)
-        economy.auto_personal_trade(state)
-        economy.auto_surplus_dispatch(state)
+        # Legacy automation retains its previous cadence.
+        if not economy.live_business_enabled(state):
+            economy.auto_surplus_dispatch(state)
         if state.tick % 120 == 0:
             auto_reinvest_production(state,economy)
         R24EarnedGear.auto_talisman_order(state)
         R24EarnedGear.auto_artifact_order(state)
+    # The same existing sale/dispatch transactions, not additional income
+    # or new jobs: review a real surplus every ten minutes.
+    if state.tick % 10 == 0 and economy.r12_live_consumers_enabled(state) and economy.live_business_enabled(state) and not sx_v55_bulk_enabled(state):
+        economy.auto_personal_trade(state)
+        economy.auto_surplus_dispatch(state)
     if state.tick % 30 == 0 and economy.r12_live_consumers_enabled(state) and not sx_v55_bulk_enabled(state):
         V63LearningSystem.new().auto_study(state,V63FeatureGates.persisted_preview_overrides(state))
     var ids: Array = state.buildings.keys()
@@ -1323,7 +1329,7 @@ func auto_reinvest_production(state: SimulationState, economy: EconomySystem) ->
         var busy := false
         for id in assigned_worker_ids(state,site):
             var worker: DiscipleState = state.disciples.get(id)
-            if worker != null and (not worker.work_cycle_state.is_empty() or not worker.work_progress.is_empty() or disciple_has_active_timed_recipe(state,id) or disciple_has_active_spirit_plot(state,id)):
+            if worker != null and (not worker.work_cycle_state.is_empty() or not active_resource_timer_for_worker(state,id).is_empty() or disciple_has_active_timed_recipe(state,id) or disciple_has_active_spirit_plot(state,id)):
                 busy = true
                 break
         if busy:

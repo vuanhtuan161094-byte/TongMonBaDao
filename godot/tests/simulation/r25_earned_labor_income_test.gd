@@ -160,7 +160,7 @@ func _run() -> void:
     # accidental reopening of an explicitly closed market. Buyer mode probes
     # are arithmetic/authorization checks, not invented monster loot sales.
     var baseline_quota := int(state.sect.economy_a_policy["market_daily_units"])
-    var expected_quota := maxi(maxi(baseline_quota,1),mini(4000,state.disciples.size()*8))
+    var expected_quota := maxi(maxi(baseline_quota,1),mini(4000,state.disciples.size()*48))
     if economy.effective_market_daily_units(state) < expected_quota:
         _fail("game_first_small_roster_market",economy.effective_market_daily_units(state))
         return
@@ -335,5 +335,9 @@ func _run() -> void:
             _fail("merchant_talisman_quote",row.get("id",""))
             return
         special_count += 1
-    print("R25_MERCHANT_REGIONAL_ALLOCATION_AND_CATALOGUE_PASS "+JSON.stringify({"gear":gear_count,"special":special_count,"realms":gear_realms.size()}))
+    for common_id in EconomySystem.BUSINESS_COMMON_GOODS:
+        if economy.market_sell_price(StringName(common_id),state) <= 0:
+            _fail("merchant_unpriced_common_output",common_id)
+            return
+    print("R25_MERCHANT_REGIONAL_ALLOCATION_AND_CATALOGUE_PASS "+JSON.stringify({"gear":gear_count,"special":special_count,"realms":gear_realms.size(),"live_market_quota":economy.effective_market_daily_units(state)}))
     quit(0)

@@ -458,7 +458,11 @@ func can_start_study(state: SimulationState, disciple: DiscipleState, technique_
     var cost: Dictionary = info.get("cost", {})
     if disciple.contribution_points < int(cost.get("contribution", 0)):
         return _failure("insufficient_contribution")
-    if disciple.spirit_stones < int(cost.get("spirit_stones", 0)):
+    var spendable_stones := disciple.spirit_stones
+    var economy := EconomySystem.new()
+    if economy.live_business_enabled(state):
+        spendable_stones -= economy.merchant_reserved_personal_cash(state,disciple)
+    if spendable_stones < int(cost.get("spirit_stones", 0)):
         return _failure("insufficient_personal_spirit_stones")
     return {"ok":true,"definition":info,"source_codex_id":source_codex,"cost":cost.duplicate(true)}
 

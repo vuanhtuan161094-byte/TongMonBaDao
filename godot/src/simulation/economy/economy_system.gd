@@ -1023,7 +1023,12 @@ func effective_market_daily_units(state: SimulationState) -> int:
     # Old isolated/legacy scenarios preserve the original 30-person cutoff.
     if state.disciples.size() < 30 and not live_business_enabled(state):
         return maxi(baseline,settled)
-    return maxi(maxi(baseline,mini(4000,state.disciples.size()*8)),settled)
+    # CI216: 7 actual disciples generated 72 more ore and 43 wood in
+    # 300 ticks with no further export revenue. Increase ordinary trade
+    # throughput in live mode only. Keep the shared quota and explicit
+    # zero-market checks; historic buyer contracts remain unchanged.
+    var units_per_disciple := 48 if live_business_enabled(state) else 8
+    return maxi(maxi(baseline,mini(4000,state.disciples.size()*units_per_disciple)),settled)
 
 func market_buy_remaining(state: SimulationState) -> int:
     if state == null or not state.sect.economy_a_enabled:
@@ -1395,7 +1400,7 @@ func market_sell_price(resource_id: StringName, state: SimulationState = null) -
         return int(ResourceRegistry.new().definition(resource_id).get("market_value",0))
     if not live_business_enabled(state):
         return 0
-    if R24_SOURCE_WAGE_CENTS.has(str(resource_id)) or BuildingSystem.FOREST_MATERIAL_OPTIONS.has(str(resource_id)) or resource_id == &"yeu_dan":
+    if R24_SOURCE_WAGE_CENTS.has(str(resource_id)) or BuildingSystem.FOREST_MATERIAL_OPTIONS.has(str(resource_id)) or str(resource_id) in ["ore_r01_c2","ore_r02_c2","yeu_dan"]:
         return maxi(1,int(_merchant_material_value(ResourceRegistry.new(),resource_id)/2))
     if not MedicineCatalogueV2.parse_item(resource_id).is_empty():
         return int(merchant_medicine_prices(resource_id).get("export",0))
@@ -1592,7 +1597,7 @@ func sell_quote_v1(state: SimulationState, resource_id: StringName, quantity: in
 # profit. Split the actual proceeds of a completed sale once, in its receipt.
 # Legacy/fixture modes and already-admitted legacy dispatch retain their terms.
 const BUSINESS_DISCIPLE_SHARE_PCT := 25
-const BUSINESS_COMMON_GOODS := ["thanh_thiet","linh_moc","thanh_linh_thao","linh_coc","forest_r01_wood2","forest_r02_wood","forest_r02_wood2"]
+const BUSINESS_COMMON_GOODS := ["thanh_thiet","linh_moc","thanh_linh_thao","linh_coc","ore_r01_c2","ore_r02_c2","huyen_thiet","forest_r01_wood2","forest_r02_wood","forest_r02_wood2"]
 
 func live_business_enabled(state: SimulationState) -> bool:
     return state != null and r24_funded_jobs_enabled(state) and state.runtime_last_wall_unix > 0 \
@@ -1775,7 +1780,10 @@ func auto_surplus_dispatch(state: SimulationState) -> Dictionary:
         if bool(quote.get("ok",false)):
             if int(quote["earned"]) > int(best.get("earned",0)):
                 best = quote
-            if common and int(quote["earned"]) > int(common_best.get("earned",0)):
+            # Routine pills are genuine surplus after the medicine floor
+            # above. Permit the Hall to sell them if no hauler is available.
+            var routine_medicine := not medicine.is_empty() and str(medicine.get("family","")) in [MedicineCatalogueV2.FAMILY_HEAL,MedicineCatalogueV2.FAMILY_TUVI]
+            if (common or (business and routine_medicine)) and int(quote["earned"]) > int(common_best.get("earned",0)):
                 common_best = quote
     if best.is_empty():
         return {"ok":false,"reason":"auto_dispatch_no_authorized_surplus"}
@@ -2270,7 +2278,7 @@ func validate_v1(state: SimulationState) -> Array[String]:
     if state.sect.economy_a_market_units_bought < 0 or (state.sect.economy_a_market_stock_day == day and state.sect.economy_a_market_units_bought > effective_market_daily_units(state)):
         errors.append("Economy-A market buy quota invalid.")
     for raw_id in state.sect.economy_a_market_stock.keys():
-        var known_product := str(raw_id) == "yeu_dan" or R24_SOURCE_WAGE_CENTS.has(str(raw_id)) or BuildingSystem.FOREST_MATERIAL_OPTIONS.has(str(raw_id)) or not MedicineCatalogueV2.parse_item(StringName(raw_id)).is_empty()
+        var known_product := str(raw_id) in ["yeu_dan","ore_r01_c2","ore_r02_c2"] or R24_SOURCE_WAGE_CENTS.has(str(raw_id)) or BuildingSystem.FOREST_MATERIAL_OPTIONS.has(str(raw_id)) or not MedicineCatalogueV2.parse_item(StringName(raw_id)).is_empty()
         if (not V2_MARKET_CATALOG.has(str(raw_id)) and not R24_SALE_PRICES.has(str(raw_id)) and not known_product) or int(state.sect.economy_a_market_stock[raw_id]) < 0 or int(state.sect.economy_a_market_stock[raw_id]) > WarehouseSystem.MAX_SAFE_STACK:
             errors.append("Economy-A merchant stock invalid.")
     for raw_id in state.sect.economy_a_auto_spend_by_disciple.keys():
