@@ -2912,7 +2912,7 @@ static func auto_personal_enhancement(state: SimulationState) -> Dictionary:
             var plan := enhancement_quote(template,int(item["r24_grade"]),int(item["r24_enhancement"]),1,protected,int(enhancement_progress(item)["xp"]),current_quality(item))
             if not bool(plan.get("ok",false)) or not WarehouseSystem.new().can_consume_requirements(state,plan["bom"]):
                 continue
-            var price := economy.merchant_enhancement_price(template,plan["bom"],int(plan["fee_lt"]),int(plan["wage_cents"][band]))
+            var price := economy.merchant_enhancement_price(template,plan["bom"],int(plan["fee_lt"]),int(plan["wage_cents"][band]),state)
             if price <= 0 or price > int(maxi(0,owner.spirit_stones-economy.merchant_reserved_personal_cash(state,owner))/4):
                 continue
             var result := start_order(state,worker.id,template,"enhance",id,"basic",&"",1,protected)
@@ -3108,7 +3108,7 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
     var merchant := EconomySystem.new()
     var purchase_key := "merchant-enhance:"+job_id
     if enhancement_owner != null:
-        personal_enhancement_cost = merchant.merchant_enhancement_price(template_id,inputs,fee,wage)
+        personal_enhancement_cost = merchant.merchant_enhancement_price(template_id,inputs,fee,wage,state)
         if not merchant.merchant_can_spend(state,enhancement_owner,personal_enhancement_cost,purchase_key):
             return {"ok":false,"reason":"personal_enhancement_unaffordable","price":personal_enhancement_cost}
     if seconds <= 0 or not merchant.r24_can_admit(state,wage,fee) \
@@ -3912,7 +3912,7 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
             var id := str(job["item_id"])
             var item: Dictionary = state.sect.equipment_items.get(id,{}).duplicate(true)
             var target := int(job["target"])
-            var personal := job.has("personal_enhancement_cost")
+            var personal: bool = job.has("personal_enhancement_cost")
             if personal:
                 var customer := _personal_enhancement_owner(state,item,id)
                 if not _personal_enhancement_paid(state,job) or customer == null or customer.hp <= 0.0 or customer.region_id != &"sect" or not customer.active_pve_encounter_id.is_empty():

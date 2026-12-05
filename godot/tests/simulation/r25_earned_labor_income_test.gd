@@ -352,13 +352,20 @@ func _run() -> void:
                 return
             var fee := int(plan["fee_lt"])
             var wage := int(plan["wage_cents"][0])
-            var material_charge := economy.merchant_enhancement_price(template,plan["bom"],0,0)
-            var price := economy.merchant_enhancement_price(template,plan["bom"],fee,wage)
+            var material_charge := economy.merchant_enhancement_price(template,plan["bom"],0,0,state)
+            var price := economy.merchant_enhancement_price(template,plan["bom"],fee,wage,state)
+            var reference_price := economy.merchant_enhancement_price(template,plan["bom"],fee,wage)
             if material_charge <= 0 or price != material_charge+fee+ceili(float(wage)/100.0):
                 _fail("merchant_enhancement_service_markup",{"realm":rank,"current":current,"price":price})
                 return
+            if rank < 25 and price != reference_price:
+                _fail("merchant_enhancement_early_realm_price_changed",{"realm":rank,"price":price,"reference":reference_price})
+                return
             if rank >= 25:
-                late_quotes["%d:+%d"%[rank,int(current)+1]] = {"price_lt":price,"minimum_auto_wallet_lt":price*4,"probability":plan["probability"],"materials_charge_lt":material_charge,"fee_lt":fee,"wage_lt":ceili(float(wage)/100.0)}
+                if price <= 0 or price >= reference_price:
+                    _fail("merchant_late_enhancement_sale_basis",{"realm":rank,"current":current,"price":price,"reference":reference_price})
+                    return
+                late_quotes["%d:+%d"%[rank,int(current)+1]] = {"price_lt":price,"reference_price_lt":reference_price,"minimum_auto_wallet_lt":price*4,"probability":plan["probability"],"materials_charge_lt":material_charge,"fee_lt":fee,"wage_lt":ceili(float(wage)/100.0)}
     print("R25_LATE_GAME_COST_QUOTES_ONLY "+JSON.stringify(late_quotes))
     # Separate funded service fixture after all earned-only assertions.
     # No material/cash from this fixture is written to the journey Save.
