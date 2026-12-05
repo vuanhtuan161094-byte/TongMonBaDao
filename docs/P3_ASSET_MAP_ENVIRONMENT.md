@@ -1,5 +1,7 @@
 # P3 — MAP / TERRAIN / ENVIRONMENT VISUAL AUTHORITY
 
+> **Current hall footprint authority:** [AT07 — GRAND SECT FOOTPRINT LOCK](#at07--grand-sect-footprint-lock-owner-selection-b-2026-12-05). Design-only; supersedes the fixed hall footprint at future milestone upgrades, not live geometry.
+
 > **Progress pointer — 2026-12-05:** [CURRENT_CHECKPOINT](../CURRENT_CHECKPOINT.md#tmb-current-status) tracks production. R5 static/uncommitted; old AT07 art rejected. Current owner-selected production method: [AT07 EVOLUTION ATLAS LOCK](#at07--evolution-atlas-lock-owner-selection-accba-2026-12-05).
 
 ## MAP01 — MASTER DESIGN LOCK (2026-12-04)
@@ -430,3 +432,25 @@ AT01 is the first permitted pilot lot. Source image and material candidates do n
 - Pilot: Đại Điện first, then Đệ Tử Xá, Linh Điền, Luyện Khí Điện. Keep measured legacy footprints (7×5, 3×3, 2×2, 3×3 respectively, subject to exact live authority verification); art does not replace collision or access authority. Four families are the acceptance pilot, not permission to mass-produce all potential 27 families. Full planning budget 27×7=189 primary grade sprites, plus only genuinely supported B orientations. Test a same-family sheet before extending it; no whole-map generation. Source alpha/crop/identity/grade/geometry/pivot/door QA, actual same-kit composition at native projection on recovered R5 modules when available. If only R5 flattened images or R3 reproducible modules are available, label them as static screenshot overlay or R3 fallback; neither establishes R5 modular acceptance. Owner visual gate precedes runtime import. No new Studio, no gameplay/Core/Save changes, no main merge, no Codex Cloud, no external paid services.
 
 Status: DESIGN LOCK / PILOT PENDING. No architecture accepted by this document. Production evidence must be reported separately in CURRENT_CHECKPOINT; prior AT07 attempts are rejected, not completed.
+
+
+## AT07 — GRAND SECT FOOTPRINT LOCK (owner selection B, 2026-12-05)
+
+**Owner-approved design-only exception for Đại Điện (main_hall).** Owner rejects the recent four-sprite hall atlas for art and geometry. Keep A/C/C/B/A evolution, all seven level milestones, Guofeng identity, same-family atlas production and MAP01 projection unchanged. This section overrides the fixed-footprint clause in the earlier AT07 evolution lock for Đại Điện ONLY. Current live canonical hall remains 7×5 until a separately authorized gameplay/Save implementation; other building families retain their existing footprint rules.
+
+| Completed level band | Appearance milestone | Logical footprint (x × y) | Cells | Projected ground bounding width × height at zoom 1 |
+|---|---:|---:|---:|---:|
+| 1–9 | 1 | 7×5 | 35 | 300×156 |
+| 10–19 | 10 | 9×5 | 45 | 350×182 |
+| 20–29 | 20 | 9×7 | 63 | 400×208 |
+| 30–49 | 30 | 11×7 | 77 | 450×234 |
+| 50–74 | 50 | 11×9 | 99 | 500×260 |
+| 75–99 | 75 | 13×11 | 143 | 600×312 |
+| 100 | 100 | 15×13 | 195 | 700×364 |
+
+- Preserve MAP01 512×512 target, logical square cells, projected diamonds 50×26, P(x,y)=(25(x−y),13(x+y)), ground edge slopes ±13/25, equal 27.47-degree screen axes, upright verticals. No change to shared renderer, projection, PvE or existing Save coordinates. Earlier atlas had visibly asymmetric ground edges; do not stretch it into the grid. Use a common ground-unit reference for all tiers. Ground dimensions above exclude roof overhang and vertical height.
+- Architecture grows in width and depth, adding side halls, courtyards, terraces and covered passages as part of a coherent hall complex, not merely adding roof tiers or gold. Main entrance readable; high levels are prestigious but retain the same family identity. No baked external roads, scenery, large glow, or label. Independent native-angle RGBA source sprites in two same-family atlases (1/10/20/30 and 50/75/100); if a shared Lv30 reference is necessary it is not an additional milestone. No single-building generation. Record footprint corners, entrance, ground anchor, actual art bounds and measured angle errors for every extracted candidate. No per-axis raster warp or arbitrary perspective correction. If geometry or aesthetics fail, reject; no claim of acceptance from source images alone.
+- Future transactional design constraint, NOT implementation authorization: preview next required plot and entrance/access before committing a milestone upgrade; verify unlocked terrain, occupancy, reservations, protected corridors, reachable entrances and worker ownership. User can rearrange eligible obstacles via existing authorities; never auto-demolish, auto-move or grant land. A blocked expansion must not debit cost or complete a milestone. The exact anchor/expansion direction, door socket mapping, reservation timing, command/migration strategy and behavior for legacy high-level halls require coordinated design and implementation with gameplay/Save owners later. No implicit migration, no new fee, no new timer. Art tests may propose anchor positions, but do not modify live definitions or saved sites.
+- R5 reference remains static/uncommitted. Test real extracted PNGs at common projection/scale on recovered exact R5 modules if available. If only a flattened R5 image is recovered, explicitly label a static overlay diagnostic, not modular acceptance. Check clashes with roads/objects and display bounding ground polygons; no generated scene as QA. Review all seven scales before extending to other architecture families.
+
+Status: FOOTPRINT DESIGN LOCKED / NEW ATLAS PRODUCTION PENDING. No change to runtime code, Save, economics, upgrade availability, existing occupancy, or prior accepted assets. No merge main, no Codex Cloud, no paid external service.
