@@ -29,3 +29,40 @@ These do not form a registered orthographic sheet of the same character, and som
 
 ## Scope
 R4 uses external visual examples for design study only and generates entirely original geometry. No image generator, downloaded model, texture reuse, gameplay integration, or main merge. Since no agreed multi-view concept has been registered, exact-match validation remains unperformed.
+
+
+## R4 exact artifact and R5 Concept A (2026-12-05)
+R4 CI #5 completed successfully at 44936826 / run 47516817877 / artifact
+15931537162. It is visually clean but not approved for mass production.
+Actual reference review used all three orthographic render alpha channels.
+External source search: nessava, Ancient Chinese Character Pack 1, CC0,
+https://opengameart.org/content/ancient-chinese-character-pack-1 (not a verified
+registered three-view concept); Bilale Boyce, Hanfu Jiancai Jiegou, CC0,
+https://commons.wikimedia.org/wiki/File:Hanfu_Jiancai_Jiegou.png (garment construction
+reference, not a chibi character). The appealing commercial 99scw samples did
+not have verified redistribution/adaptation permission. No external character
+image, texture or model was imported. Do not claim an external exact match.
+
+Concept A is a new original, manually specified vector/contour draft, not an
+ImageGen output or a traced Blender render. The editable contour art and QA
+are stored in reference_fit.py and measurements in reference_baseline.json.
+The front and side are independently authored; the back outline is mirrored
+from the front as required by orthographic projection. The design is a
+technical concept, not yet user-approved final artwork. It may have
+inconsistent hidden details; no guarantee of a unique 3D solution.
+
+Registration: 576x576 canvas, horizontal origin 288, foot ground y=455.584,
+212.132032 pixels/world unit; source model scale 0.55. Use alpha >=128. No
+automatic translation, cropping, rescaling or target adjustment after the
+measurement. Actual R4 IoU: front 0.7230698289861465, side
+0.7587445056645824, back 0.7230698289861465. 14 horizontal bands are saved.
+Target: IoU >= 0.85 each view. Landmark error remains NOT_MEASURED until
+corresponding semantic landmarks are independently annotated. R5 changes
+geometry based on measured discrepancies: broader upper skull and rear hair,
+lower/recentered hem using common garment deformation, lower sword grip
+and more inward sword angle. Run CI; inspect actual overlay and art.
+Never mark art acceptance from numeric IoU alone; below-target IoU must remain
+explicit and artifacts must still be available.
+
+Recompute both baseline and current fit using extracted original artifacts:
+python3 tools/art/original_character_prototype/reference_fit.py review_fit extracted_R4 extracted_R5

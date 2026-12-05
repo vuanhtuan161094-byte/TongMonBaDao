@@ -14,6 +14,8 @@ R4: reference-informed silhouette study; retain the original face and design.
     See docs/art/AT10_REFERENCE_DRIVEN_CHARACTER.md for source and calibration.
     Render orthographic front, side and rear for future measured concept fitting.
     Do not claim an exact match without a registered, consistent concept sheet.
+R5: fit the original editable model to independent Concept A, using the measured
+    R4 projection row intervals in reference_baseline.json. Visual approval is pending.
 No external geometry, textures, ImageGen, or runtime gameplay dependencies.
 Front = -Y; ground origin = (0,0,0); Z up. Run from repository root.
 """
@@ -505,7 +507,7 @@ for side in (-1,1):
 # with the complete right arm. This is still static mesh art, not rigging.
 arm_names=("Tailored flowing sleeve ","Cuff facing ","Cuff gold border ",
            "Hand ","Thumb ","Sleeve bound seam ")
-for side,tilt,yaw in [(-1,-9,24),(1,-2,-12)]:
+for side,tilt,yaw in [(-1,-13,24),(1,10,-20)]:
     pivot=Vector((side*.252,.013,1.77))
     transform=(Matrix.Translation(pivot)@Matrix.Rotation(math.radians(yaw),4,"Z")
         @Matrix.Rotation(math.radians(tilt),4,"Y")@Matrix.Translation(-pivot))
@@ -536,9 +538,9 @@ def sculpt_robe_point(p):
     front=max(0,-sin(a))
     side=cos(a)
     flutter=.025*sin(3*a+.45)*q
-    return Vector((x*(1+.18*q)+.060*q,
-                   .025+(y-.025)*(1+.12*q)+.023*q,
-                   z+q*(.075*front+.031*side+flutter)))
+    return Vector((x*(1+.16*q)-.012*q,
+                   .025+(y-.025)*(1+.035*q)-.020*q,
+                   z+q*(-.066+.025*front+.012*side+.55*flutter)))
 for ob in list(S.objects):
     if ob.type!="MESH":continue
     base_name=ob.name.split(".")[0]
@@ -546,6 +548,41 @@ for ob in list(S.objects):
         for vertex in ob.data.vertices:
             vertex.co=sculpt_robe_point(vertex.co)
         ob.data.update()
+
+# R5 concept A measured calibration. R4 crown/skull is too narrow around
+# screen row 120 (83 px vs target 110); keep crown small but widen the
+# upper cranium and hair smoothly. Rows 208-265 need a broader rear hair
+# curtain. R4 hem ends early and shifts right; the shared drape field above
+# now lowers and recenters it. The sword arm uses the measured lower and
+# inward grip angle above. These are constrained manual mesh corrections,
+# not a claim that a 2D outline determines hidden 3D geometry.
+def smoothstep(a,b,x):
+    u=max(0,min(1,(x-a)/(b-a)))
+    return u*u*(3-2*u)
+for ob in list(S.objects):
+    if ob.type!="MESH":continue
+    n0=ob.name.split(".")[0]
+    in_hair=ob in C["Hair"].objects[:]
+    in_face=ob in C["Face"].objects[:]
+    cranial=(n0=="Sculpted face and cranium" or n0.startswith("Ear "))
+    if not(in_hair or in_face or cranial):continue
+    if n0.startswith("Topknot"):continue
+    is_tail=n0.startswith(("Wide flowing back hair","Central swept hair curtain"))
+    for vertex in ob.data.vertices:
+        x,y,z=vertex.co
+        if is_tail:
+            w=1-smoothstep(2.25,2.72,z)
+            # Wider flowing mass visible from the front; longer, softer tail.
+            x*=1+.29*w
+            y=.30+(y-.30)*(1-.07*w)
+            z-=.105*w
+        else:
+            w=smoothstep(2.20,2.46,z)*(1-smoothstep(2.90,3.055,z))
+            top=math.exp(-((z-2.84)/.20)**2)
+            x*=1+.045*w+.14*top
+            y*=1+.07*top
+        vertex.co=Vector((x,y,z))
+    ob.data.update()
 
 # All objects share one origin and scale. Preserve modular mesh collections.
 root=bpy.data.objects.new("Cultivator_ROOT_ground_pivot",None)
@@ -631,6 +668,6 @@ for label,axis in [("front",(0,-1,0)),("side",(1,0,0)),("back",(0,1,0))]:
         "ground_anchor":screen((0,0,0)),"projection":"orthographic",
         "px_per_world_unit":N/d.ortho_scale})
     print("REFERENCE_ORTHO_BAKED",label,flush=True)
-manifest={"revision":"R4","visual_review_basis":"R3 CI 47516526381 artifact 15931505923: compact toy-like silhouette, short rear hair, rigid hem; refine broad hair masses and asymmetrical drape, with registered orthographic review views","asset":"jade_cultivator","source":"original Blender Python meshes only","blender":bpy.app.version_string,"status":"STATIC_PROTOTYPE_ART_REVIEW_REQUIRED","mesh_objects":len(objects),"mesh_vertices":sum(len(o.data.vertices) for o in objects),"height_scale":SCALE,"map_tile_px":[50,26],"camera_elevation_deg":math.degrees(EL),"projection_game_px":delta,"review_px":N,"raw_2x_px":RAW,"game_px":RAW//2,"rig":False,"directions":records,"reference_views":ref_records,"reference_match_status":"STYLE_INFORMED_ONLY; no registered multi-view concept supplied"}
+manifest={"revision":"R5","visual_review_basis":"R4 CI 47516817877 artifact 15931537162; Concept A original contour measurement, front 0.72306983 side 0.75874451 back 0.72306983; fit hair, robe and sword stance","asset":"jade_cultivator","source":"original Blender Python meshes only","blender":bpy.app.version_string,"status":"STATIC_PROTOTYPE_ART_REVIEW_REQUIRED","mesh_objects":len(objects),"mesh_vertices":sum(len(o.data.vertices) for o in objects),"height_scale":SCALE,"map_tile_px":[50,26],"camera_elevation_deg":math.degrees(EL),"projection_game_px":delta,"review_px":N,"raw_2x_px":RAW,"game_px":RAW//2,"rig":False,"directions":records,"reference_views":ref_records,"reference_match_status":"ORIGINAL_CONCEPT_A_FIT; SEE reference_fit_report.json; no external exact-likeness claim"}
 (OUT/"raw.json").write_text(json.dumps(manifest,indent=2))
 print("ORIGINAL_CHARACTER_BAKED",json.dumps(manifest),flush=True)

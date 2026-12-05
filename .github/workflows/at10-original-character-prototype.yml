@@ -32,6 +32,8 @@ jobs:
         run: blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python tools/art/original_character_prototype/create_character.py
       - name: Verify and export actual sprites
         run: /usr/bin/python3 tools/art/original_character_prototype/verify.py
+      - name: Measure original Concept A against genuine orthographic render
+        run: /usr/bin/python3 tools/art/original_character_prototype/reference_fit.py character_prototype_output/reference_fit - character_prototype_output
       - name: Upload original BLEND, four directions and review sheet
         uses: actions/upload-artifact@v4
         with:
@@ -43,6 +45,7 @@ jobs:
             character_prototype_output/jade_cultivator_r*.png
             character_prototype_output/review.jpg
             character_prototype_output/manifest.json
+            character_prototype_output/reference_fit/
       - name: Preserve partial evidence if technical gate fails
         if: failure()
         uses: actions/upload-artifact@v4
