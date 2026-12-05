@@ -2,7 +2,7 @@
 
 Status: candidate implementation; exact-head runtime acceptance pending.
 
-CI #209: genuine New Game, tick 300, 531000 EXP, treasury 500→0, 7 disciples, ore 40→10, wood 40→1, zero production batches. CI #210 continues that exact save; preserve it.
+CI #209: genuine New Game, tick 300, 531000 EXP, treasury 500→0, 7 disciples, ore 40→10, wood 40→1, zero production batches. CI #210 PASS: root lineage unchanged, tick 960, 1483260 cumulative XP, floor 3, treasury 880, ore 158, wood 1, herb 0, 74 completed production batches, no cultivation pills; ECO01 gross 1000. The next push restores exact CI #210 artifact 15917408201, not CI #209. Focused zero-capital mining QA must pass before continuing the actual checkpoint.
 
 ## Prospective policy
 - One active productive game-second = 1 LT external gross. Completed legitimate work owns the receipt; no pay from login, wall time alone, idle, crop growth, node regrowth, unavailable pauses, or canceled work without a separate accepted partial-work contract.

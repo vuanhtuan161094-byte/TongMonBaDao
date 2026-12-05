@@ -24,6 +24,20 @@ func _run() -> void:
     var state := runtime.state()
     var economy := EconomySystem.new()
     var buildings := BuildingSystem.new()
+    # Spend actual starter capital using the player-facing residence purchase.
+    # No direct treasury assignment or free resource grants. Balanced policy
+    # prevents the optional automated ECO01 recovery from masking this test.
+    if not WorkforceSystem.new().set_work_policy(state,WorkforceSystem.POLICY_BALANCED):
+        _fail("balanced_policy")
+        return
+    var plots := SectResidenceSiteV1.available_plots(state)
+    if plots.is_empty():
+        _fail("residence_plot")
+        return
+    var house := SectResidenceSystemV1.construct(state,"r25_paid_house",plots[0])
+    if not bool(house.get("ok",false)) or state.sect.spirit_stones != 0:
+        _fail("real_zero_capital_after_construction",house)
+        return
     var mine := buildings.primary_building(state,BuildingSystem.TYPE_MINE)
     if mine == null:
         _fail("mine_missing")
@@ -80,8 +94,8 @@ func _run() -> void:
         _fail("cold_receipt_or_balance_changed")
         return
     var report := economy.daily_market_cashflow(state)
-    if int(report.get("labor_gross",0)) < int(receipt["labor_gross"]) or not state.validate_invariants().is_empty():
+    if int(report.get("labor_gross",0)) < int(receipt["labor_gross"]) or int(report.get("origin_income",-1)) != 0 or not state.validate_invariants().is_empty():
         _fail("accounting_or_save_invariant",report)
         return
-    print("REAL_MINE_EARNED_LABOR_PASS "+JSON.stringify({"job":id,"receipt":receipt,"cashflow":report,"cold_save":true}))
+    print("REAL_MINE_EARNED_LABOR_PASS "+JSON.stringify({"job":id,"receipt":receipt,"cashflow":report,"cold_save":true,"started_at_zero_capital":true,"eco01_not_used":true}))
     quit(0)
