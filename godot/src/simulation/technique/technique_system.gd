@@ -21,6 +21,12 @@ const MATERIAL_ESSENCE := &"linh_tuy"
 const MATERIAL_IRON := &"huyen_thiet"
 const MATERIAL_CORE := &"yeu_dan"
 const VALID_MATERIALS := [MATERIAL_ESSENCE, MATERIAL_IRON, MATERIAL_CORE]
+const MATERIAL_CONTRIBUTION_PER_UNIT := 2
+
+# One shared legacy material-delivery rule; no points for other resources,
+# unconsumed stock, or an external NPC sale.
+static func material_contribution(resource_id: StringName, quantity: int) -> int:
+    return quantity*MATERIAL_CONTRIBUTION_PER_UNIT if VALID_MATERIALS.has(resource_id) and quantity > 0 else 0
 
 const RARITY_NAMES := {
     "common": "Phàm phẩm",
@@ -485,7 +491,7 @@ func deposit_special_inventory(state: SimulationState, disciple: DiscipleState) 
                     deposited = true
                 if deposited:
                     material_gain += quantity
-                    contribution_gain += quantity * 2
+                    contribution_gain += material_contribution(StringName(material_id),quantity)
                     remove_keys.append(raw_key)
 
     for key in remove_keys:

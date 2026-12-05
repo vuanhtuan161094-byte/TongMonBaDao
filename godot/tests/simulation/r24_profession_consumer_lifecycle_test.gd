@@ -278,8 +278,62 @@ func _trip_interruption_accounting() -> bool:
     economy.close_pve_trip(state,battle)
     return _check(str(settled["status"]) == "completed" and bool(settled["interrupted"]) and not bool(row["complete"]) and int(row["talisman_cost_cents"]) == 3366 and learner.spirit_stones == wallet and settled == state.sect.economy_a_receipts[key],"interrupted trip cost and no duplicate settlement")
 
+# Isolated transaction fixture only. Never write the longitudinal earned Save.
+func _paid_material_contribution() -> bool:
+    var path := "user://qa_r24_contribution_fixture.json"
+    for suffix in ["",".bak",".tmp"]:
+        if FileAccess.file_exists(path+suffix):
+            DirAccess.remove_absolute(ProjectSettings.globalize_path(path+suffix))
+    var runtime := LiveGameRuntimeV2.new()
+    var started := runtime.start(path,1814000000,3035125)
+    if not _check(bool(started.get("ok",false)) and bool(started.get("created",false)),"contribution fixture start"): return false
+    var state := runtime.state()
+    var economy := EconomySystem.new()
+    var warehouse := WarehouseSystem.new()
+    if not _check(economy.live_business_enabled(state) and state.sect.techniques_enabled,"live contribution fixture policy"): return false
+    var actor: DiscipleState = null
+    for value in state.disciples.values():
+        if value.hp > 0.0 and value.region_id == &"sect" and value.active_pve_encounter_id.is_empty():
+            actor = value
+            break
+    if not _check(actor != null,"contribution seller exists"): return false
+    var id := actor.id
+    # Fixture goods solely for exercising the real transfer, not earned proof.
+    actor.merchant_goods["yeu_dan"] = 2
+    actor.merchant_goods["linh_moc"] = 1
+    var cp := actor.contribution_points
+    var wallet := actor.spirit_stones
+    var treasury := state.sect.spirit_stones
+    var stock := warehouse.quantity(state,&"yeu_dan")
+    var invalid := economy.merchant_buy_personal_goods(state,actor,&"yeu_dan",3,"qa-contribution-invalid")
+    if not _check(not bool(invalid.get("ok",false)) and actor.contribution_points == cp and actor.spirit_stones == wallet and state.sect.spirit_stones == treasury and warehouse.quantity(state,&"yeu_dan") == stock,"rejected transfer grants nothing"): return false
+    var trade := economy.merchant_buy_personal_goods(state,actor,&"yeu_dan",1,"qa-contribution-paid")
+    var receipt: Dictionary = trade.get("receipt",{})
+    var cost := int(receipt.get("cost",0))
+    if not _check(bool(trade.get("ok",false)) and cost > 0 and int(receipt.get("contribution",0)) == 2 and actor.contribution_points == cp+2 and actor.spirit_stones == wallet+cost and state.sect.spirit_stones == treasury-cost and warehouse.quantity(state,&"yeu_dan") == stock+1 and int(actor.merchant_goods.get("yeu_dan",0)) == 1,"paid eligible delivery conserves cash stock and contribution"): return false
+    var ordinary := economy.merchant_buy_personal_goods(state,actor,&"linh_moc",1,"qa-contribution-ordinary")
+    if not _check(bool(ordinary.get("ok",false)) and not ordinary.get("receipt",{}).has("contribution") and actor.contribution_points == cp+2,"ordinary resource grants no contribution"): return false
+    # A legacy matching receipt lacks the new field; replay must not backfill.
+    state.sect.economy_a_receipts["merchant-buy:qa-contribution-legacy"] = {"kind":"merchant_buyback","disciple_id":str(id),"resource_id":"yeu_dan","quantity":1,"unit_price":cost,"cost":cost,"tick":state.tick,"day":0}
+    var legacy := economy.merchant_buy_personal_goods(state,actor,&"yeu_dan",1,"qa-contribution-legacy")
+    if not _check(bool(legacy.get("replay",false)) and actor.contribution_points == cp+2 and int(actor.merchant_goods.get("yeu_dan",0)) == 1,"no retroactive contribution"): return false
+    var exported := economy.merchant_export_personal_goods(state,actor,&"yeu_dan",1,"qa-contribution-export")
+    if not _check(bool(exported.get("ok",false)) and actor.contribution_points == cp+2 and not exported.get("receipt",{}).has("contribution"),"NPC export grants no contribution"): return false
+    var wallet_after := actor.spirit_stones
+    var cash_after := state.sect.spirit_stones
+    var reloaded := _reload(state,"material_contribution")
+    if not _check(reloaded != null,"material contribution canonical reload"): return false
+    var restored: DiscipleState = reloaded.disciples[id]
+    var replay := economy.merchant_buy_personal_goods(reloaded,restored,&"yeu_dan",1,"qa-contribution-paid")
+    if not _check(bool(replay.get("replay",false)) and int(replay.get("receipt",{}).get("contribution",0)) == 2 and restored.contribution_points == cp+2 and restored.spirit_stones == wallet_after and reloaded.sect.spirit_stones == cash_after and warehouse.quantity(reloaded,&"yeu_dan") == stock+1,"cold replay conserves contribution money stock"): return false
+    for suffix in ["",".bak",".tmp"]:
+        if FileAccess.file_exists(path+suffix):
+            DirAccess.remove_absolute(ProjectSettings.globalize_path(path+suffix))
+    print("R24 PAID MATERIAL CONTRIBUTION PASS: ELIGIBLE DELIVERY, REJECTION, NONELIGIBLE, NPC EXPORT, LEGACY REPLAY, COLD REPLAY")
+    return true
+
 func _run() -> void:
-    if not _trip_cost_allocation() or not _trip_interruption_accounting() or not _talisman_mentor() or not _artifact_stock() or not _forge_stock_identity():
+    if not _trip_cost_allocation() or not _trip_interruption_accounting() or not _talisman_mentor() or not _artifact_stock() or not _forge_stock_identity() or not _paid_material_contribution():
         quit(1)
         return
     print("R24 PROFESSION CONSUMER LIFECYCLE PASS: TALISMAN MENTOR, PAID OUTPUT, ARTIFACT STOCK, FORGE DEMAND, SAVE/REPLAY")

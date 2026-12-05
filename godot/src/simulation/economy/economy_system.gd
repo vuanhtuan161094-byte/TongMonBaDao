@@ -1193,6 +1193,11 @@ func merchant_buy_personal_goods(state: SimulationState, actor: DiscipleState, r
     var cost := unit*quantity
     if r24_available_cash(state) < cost or actor.spirit_stones > V2_MAX_STONES-cost:
         return {"ok":false,"reason":"merchant_buyback_cash_shortage"}
+    # Owner-approved reuse of the legacy technique material contribution
+    # rule on an actual Sect buyback. No historical receipt is credited.
+    var contribution := TechniqueSystem.material_contribution(resource_id,quantity) if state.sect.techniques_enabled else 0
+    if contribution > 0 and actor.contribution_points > 9223372036854775807-contribution:
+        return {"ok":false,"reason":"merchant_contribution_overflow"}
     if not WarehouseSystem.new().add(state,resource_id,quantity):
         return {"ok":false,"reason":"merchant_warehouse_capacity"}
     if stock == quantity:
@@ -1201,7 +1206,10 @@ func merchant_buy_personal_goods(state: SimulationState, actor: DiscipleState, r
         actor.merchant_goods[str(resource_id)] = stock-quantity
     state.sect.spirit_stones -= cost
     actor.spirit_stones += cost
+    actor.contribution_points += contribution
     var receipt := {"kind":"merchant_buyback","disciple_id":str(actor.id),"resource_id":str(resource_id),"quantity":quantity,"unit_price":unit,"cost":cost,"tick":state.tick,"day":int(state.tick/V2_DAY_TICKS)}
+    if contribution > 0:
+        receipt["contribution"] = contribution
     state.sect.economy_a_receipts[key] = receipt
     state.sect.economy_a_event_count += 1
     return {"ok":true,"replay":false,"receipt":receipt.duplicate(true)}
@@ -2748,6 +2756,11 @@ func validate_v1(state: SimulationState) -> Array[String]:
         if not (receipt is Dictionary) or str(key).is_empty():
             errors.append("Economy-A has malformed receipt.")
             continue
+        if str(receipt.get("kind","")) == "merchant_buyback" and receipt.has("contribution"):
+            var quantity := int(receipt.get("quantity",0))
+            var expected := TechniqueSystem.material_contribution(StringName(str(receipt.get("resource_id",""))),quantity)
+            if quantity <= 0 or quantity > WarehouseSystem.MAX_SAFE_STACK or expected <= 0 or int(receipt["contribution"]) != expected:
+                errors.append("Economy-A material contribution receipt invalid.")
         if str(receipt.get("kind","")) == "r24_hunt_day" and receipt.has("priority_by_hunter"):
             if not receipt["priority_by_hunter"] is Dictionary:
                 errors.append("PvE bounty roster malformed.")

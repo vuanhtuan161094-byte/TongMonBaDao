@@ -141,7 +141,7 @@ jobs:
       # textures or scenes must import the actual Godot project first.
       - name: Prepare exact late-game import cache key
         id: late_game_cache_key
-        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[late-game-qa]') || contains(github.event.head_commit.message, '[labor-qa]'))) || ((github.event_name == 'push' && contains(github.event.head_commit.message, '[earned-resume]')) || (github.event_name == 'workflow_dispatch' && inputs.earned_resume_run_id != ''))) }}
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[late-game-qa]') || contains(github.event.head_commit.message, '[labor-qa]') || contains(github.event.head_commit.message, '[paid-prep-qa]'))) || ((github.event_name == 'push' && contains(github.event.head_commit.message, '[earned-resume]')) || (github.event_name == 'workflow_dispatch' && inputs.earned_resume_run_id != ''))) }}
         shell: bash
         run: |
           set -euo pipefail
@@ -158,7 +158,7 @@ jobs:
           key: tmb-earned-import-${{ runner.os }}-4.7.2-${{ steps.late_game_cache_key.outputs.asset_key }}
       - name: Late-game QA — full Source A assets import
         id: late_game_import
-        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[late-game-qa]') || contains(github.event.head_commit.message, '[labor-qa]'))) || ((github.event_name == 'push' && contains(github.event.head_commit.message, '[earned-resume]')) || (github.event_name == 'workflow_dispatch' && inputs.earned_resume_run_id != ''))) }}
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[late-game-qa]') || contains(github.event.head_commit.message, '[labor-qa]') || contains(github.event.head_commit.message, '[paid-prep-qa]'))) || ((github.event_name == 'push' && contains(github.event.head_commit.message, '[earned-resume]')) || (github.event_name == 'workflow_dispatch' && inputs.earned_resume_run_id != ''))) }}
         run: |
           bash tools/qa/run_godot_strict.sh --headless --path godot --editor --import
 

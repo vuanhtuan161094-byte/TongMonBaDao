@@ -99,6 +99,8 @@ func _snapshot() -> Dictionary:
     var hunt_tax := 0
     var hunt_personal := 0
     var merchant_buyback := 0
+    var earned_material_contribution := 0
+    var contribution_by_disciple: Dictionary = {}
     var merchant_export := 0
     var merchant_export_tax := 0
     var npc_purchases := 0
@@ -125,6 +127,10 @@ func _snapshot() -> Dictionary:
                     row["units"] = int(row["units"])+int(receipt.get("quantity",0))
                     if kind == "merchant_buyback":
                         merchant_buyback += int(receipt.get("cost",0))
+                        var points := int(receipt.get("contribution",0))
+                        earned_material_contribution += points
+                        if points > 0:
+                            contribution_by_disciple[id] = int(contribution_by_disciple.get(id,0))+points
                         row["buyback"] = int(row["buyback"])+int(receipt.get("cost",0))
                     else:
                         merchant_export += int(receipt.get("gross",0))
@@ -176,7 +182,7 @@ func _snapshot() -> Dictionary:
             "training_policy":DiscipleTrainingPolicyV2.current_policy(member),
             "profession_preferences":member.work_preferences.duplicate(true),
             "injury":member.injury_level,"active_job":str(member.active_job_id),
-            "wallet":member.spirit_stones,"hp":member.hp,"max_hp":member.max_hp,"stamina":member.stamina,
+            "wallet":member.spirit_stones,"contribution":member.contribution_points,"hp":member.hp,"max_hp":member.max_hp,"stamina":member.stamina,
             "branch":str(member.v63_combat_branch_id),"personal_goods":member.merchant_goods.duplicate(true),
             "basic_practice":int(member.v63_learned_skill_nodes.get("tmb.skill.formation.basic.human",{}).get("r24_damage_practice",{}).get("hunt_r01",{}).size()),
             "basic_formation_equipped":member.v63_equipped_skill_ids.has("tmb.skill.formation.basic.human")}
@@ -243,7 +249,7 @@ func _snapshot() -> Dictionary:
         "labor_jobs_by_profession":labor_jobs_by_profession,"labor_gross_by_profession":labor_gross_by_profession,
         "business_gross":business_gross,"business_distributed":business_distributed,"business_sect_net":business_gross-business_distributed,
         "hunt_gross":hunt_gross,"hunt_tax":hunt_tax,"hunt_personal":hunt_personal,
-        "merchant_buyback":merchant_buyback,"merchant_export":merchant_export,"merchant_export_tax":merchant_export_tax,
+        "merchant_buyback":merchant_buyback,"earned_material_contribution":earned_material_contribution,"contribution_by_disciple":contribution_by_disciple,"merchant_export":merchant_export,"merchant_export_tax":merchant_export_tax,
         "trade_by_disciple":trade_by_disciple,"npc_purchases":npc_purchases,"invested":invested,
         "transmission":state.sect.v63_learning_opt_in,"equipment_policy":str(state.sect.equipment_policy),
         "forge_level":forge.level if forge != null else 0,
