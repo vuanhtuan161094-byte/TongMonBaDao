@@ -2905,13 +2905,16 @@ static func auto_personal_enhancement(state: SimulationState) -> Dictionary:
             if owner == null or owner.hp <= 0.0 or owner.region_id != &"sect" or not owner.active_pve_encounter_id.is_empty() or bool(owner.locked_equipment_slots.get(str(item["slot"]),false)):
                 continue
             var template := str(item["recipe_id"])
-            var plan := enhancement_quote(template,int(item["r24_grade"]),int(item["r24_enhancement"]),1,false,int(enhancement_progress(item)["xp"]),current_quality(item))
+            # Auto orders never deliberately risk an existing enhancement
+            # level. Manual commands retain their authored protection choice.
+            var protected := int(item["r24_enhancement"]) >= 14
+            var plan := enhancement_quote(template,int(item["r24_grade"]),int(item["r24_enhancement"]),1,protected,int(enhancement_progress(item)["xp"]),current_quality(item))
             if not bool(plan.get("ok",false)) or not WarehouseSystem.new().can_consume_requirements(state,plan["bom"]):
                 continue
             var price := economy.merchant_enhancement_price(template,plan["bom"],int(plan["fee_lt"]),int(plan["wage_cents"][band]))
             if price <= 0 or price > int(maxi(0,owner.spirit_stones-economy.merchant_reserved_personal_cash(state,owner))/4):
                 continue
-            var result := start_order(state,worker.id,template,"enhance",id)
+            var result := start_order(state,worker.id,template,"enhance",id,"basic",&"",1,protected)
             if bool(result.get("ok",false)):
                 return result
     return {"ok":false,"reason":"personal_enhancement_no_funded_order"}

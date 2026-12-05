@@ -386,6 +386,13 @@ func _run() -> void:
             return
     var service_wallet := buyer.spirit_stones
     var service_cash := state.sect.spirit_stones
+    var service_stock := state.sect.warehouse_resources.duplicate(true)
+    buyer.spirit_stones = 0
+    var denied_service := R24EarnedGear.start_order(state,service_worker.id,service_template,"enhance",service_item_id)
+    if bool(denied_service.get("ok",false)) or state.sect.spirit_stones != service_cash or not R24EarnedGear.persisted_values_match(state.sect.warehouse_resources,service_stock) or R24EarnedGear.item_reserved(state,service_item_id):
+        _fail("merchant_service_unaffordable_mutation",denied_service)
+        return
+    buyer.spirit_stones = service_wallet
     var service_order := R24EarnedGear.start_order(state,service_worker.id,service_template,"enhance",service_item_id)
     var service_cost := int(service_order.get("personal_enhancement_cost",0))
     var service_fee := int(service_plan["fee_lt"])
@@ -408,6 +415,10 @@ func _run() -> void:
     var pending_job: Dictionary = service_site.production_state["jobs"][0].duplicate(true)
     var actual_cost := int(completed_order["personal_enhancement_cost"])
     var pending_receipt: Dictionary = state.sect.economy_a_receipts["merchant-enhance:"+str(completed_order["job_id"])]
+    var service_copy := SimulationState.from_dict(state.to_dict())
+    if service_copy == null or not R24EarnedGear.validate_transaction_state(service_copy).is_empty() or not R24EarnedGear.persisted_values_match(service_copy.sect.economy_a_receipts.get("merchant-enhance:"+str(completed_order["job_id"]),{}),pending_receipt) or int(service_copy.disciples[buyer.id].spirit_stones) != buyer.spirit_stones or not R24EarnedGear.item_reserved(service_copy,service_item_id):
+        _fail("merchant_service_pending_roundtrip")
+        return
     state.tick = int(completed_order["finish_tick"])
     R24EarnedGear.process_site(state,service_site)
     var improved: Dictionary = state.sect.equipment_items[service_item_id]
