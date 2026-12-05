@@ -183,6 +183,7 @@ func _snapshot() -> Dictionary:
         "trade_by_disciple":trade_by_disciple,"npc_purchases":npc_purchases,"invested":invested,
         "transmission":state.sect.v63_learning_opt_in,"equipment_policy":str(state.sect.equipment_policy),
         "forge_level":forge.level if forge != null else 0,
+        "pve_priority_share":WorkforceSystem.pve_priority_share(state),"pve_priority_target":WorkforceSystem.pve_priority_target(state),
         "worker_group_counts":assigned,"roster_details":roster_details,
         "all_quality_tuvi_stock":int(stock.get("held_tqd",0)),
         "all_quality_heal_stock":int(stock.get("held_hxd",0)),
@@ -420,6 +421,34 @@ func _autonomous_hunt(hunter_id: StringName, start_wall: int) -> Dictionary:
 # A QA player may explicitly assign a real idle member with no worksite.
 # Runtime never changes a role. Protect the original cultivation actor,
 # occupied producers, existing role holders and all canonical reservations.
+# QA player recruits a real spare for the new policy. No role override or
+# forced transfer of an existing producer, no free house or candidate.
+func _try_earned_priority_spare() -> void:
+    if WorkforceSystem.pve_priority_share(state) <= 0:
+        return
+    for member in state.disciples.values():
+        if WorkforceSystem.pve_priority_unassigned(state,member):
+            return
+    if not RecruitmentSystem.new().can_accept_more(state):
+        var house := SectResidenceSystemV1.construct(state,"qa-pve-priority-spare-house")
+        print("R24_EARNED_PRIORITY_HOUSE "+JSON.stringify({"tick":state.tick,"reply":house}))
+        return
+    var ids: Array = state.recruitment_candidates.keys()
+    ids.sort()
+    if ids.is_empty():
+        return
+    var id := StringName(str(ids[0]))
+    var accepted := RecruitmentSystem.new().accept_candidate(state,id)
+    if bool(accepted.get("ok",false)):
+        var member: DiscipleState = state.disciples[id]
+        if member.v63_combat_branch_id == &"":
+            var branch := SectASCharCandidateBridgeV1.assign_branch(state,member,"tu_linh_tran")
+            if bool(branch.get("ok",false)):
+                WorkforceSystem.new().set_work_preference(state,id,WorkforceSystem.PROF_FORMATION,3)
+        print("R24_EARNED_PRIORITY_SPARE "+JSON.stringify({"tick":state.tick,"id":str(id),"reply":accepted,"no_role_override":true}))
+    else:
+        print("R24_EARNED_PRIORITY_SPARE_BLOCK "+JSON.stringify(accepted))
+
 func _try_earned_hunter_intent() -> void:
     var organization := OrganizationSystem.new()
     for raw_id in state.disciples:
@@ -509,13 +538,19 @@ func _earned_autonomous_cycle(start_wall: int) -> Dictionary:
     ticks += int(drained.get("steps_run",0))
     var after_trip := _snapshot()
     var hunter_id := str(launched.get("hunter",""))
+    var hunters: Array = launched.get("hunters",[hunter_id])
+    var member_before: Dictionary = {}
+    var member_after: Dictionary = {}
+    for id in hunters:
+        member_before[str(id)] = before_trip["roster_details"].get(str(id),{})
+        member_after[str(id)] = after_trip["roster_details"].get(str(id),{})
     var gross := int(after_trip["hunt_gross"])-int(before_trip["hunt_gross"])
     var tax := int(after_trip["hunt_tax"])-int(before_trip["hunt_tax"])
     var personal := int(after_trip["hunt_personal"])-int(before_trip["hunt_personal"])
     if gross < 0 or tax < 0 or personal < 0 or gross != tax+personal:
         return {"ok":false,"reason":"hunt_money_receipt_not_conserved","gross":gross,"tax":tax,"personal":personal,"end_wall":wall}
     return {"ok":true,"action":"terminal","encounter_id":encounter,
-        "hunter":hunter_id,"region":launched.get("region",""),
+        "hunter":hunter_id,"hunters":hunters,"member_before":member_before,"member_after":member_after,"region":launched.get("region",""),
         "hunter_before":before_trip["roster_details"].get(hunter_id,{}),
         "hunter_after":after_trip["roster_details"].get(hunter_id,{}),
         "hunt_gross_delta":gross,"hunt_tax_delta":tax,"hunt_personal_delta":personal,
@@ -1038,12 +1073,20 @@ func _run() -> void:
             _abort("player_combat_equipment_policy_blocked")
             return
         print("R24_EARNED_COMBAT_POLICY "+str(state.sect.equipment_policy))
+    if resumed and WorkforceSystem.pve_priority_share(state) <= 0:
+        var priority := EconomySystem.new().configure_v1(state,"pve_hunt_share",50)
+        if not bool(priority.get("ok",false)):
+            _abort("player_pve_priority_rejected",priority)
+            return
+        print("R24_EARNED_PRIORITY_POLICY "+JSON.stringify({"tick":state.tick,"share":50,"target":WorkforceSystem.pve_priority_target(state),"player_choice":true}))
     var budget := RESUME_WALL_BUDGET_MS if resumed else WALL_BUDGET_MS
     while simulated < MAX_SIM_MINUTES and Time.get_ticks_msec()-wall_start < budget:
         _try_capital_recovery()
         _try_earned_dispatch()
         _try_earned_workshop()
         _try_earned_formation()
+        if resumed:
+            _try_earned_priority_spare()
         var minutes := mini(CHUNK_MINUTES,MAX_SIM_MINUTES-simulated)
         if next_workshop_tick > state.tick:
             minutes = mini(minutes,next_workshop_tick-state.tick)

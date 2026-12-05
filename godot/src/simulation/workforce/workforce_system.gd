@@ -400,6 +400,55 @@ func command_kind(disciple: DiscipleState) -> StringName:
 func command_target(disciple: DiscipleState) -> StringName:
     return StringName(disciple.direct_command.get("target", ""))
 
+# PvE priority is an optional, persisted choice inside the existing funded
+# Production policy. It is a target, not an order to interrupt specialists.
+static func pve_priority_share(state: SimulationState) -> int:
+    if state == null or not state.sect.workforce_enabled or not state.p1_organization_enabled or state.sect.work_policy != POLICY_PRODUCTION or not EconomySystem.new().live_business_enabled(state):
+        return 0
+    var share := int(state.sect.economy_a_policy.get("pve_hunt_share",0))
+    return share if share in [25,50,75] else 0
+
+static func pve_priority_unassigned(state: SimulationState, member: DiscipleState) -> bool:
+    if pve_priority_share(state) <= 0 or member == null or not DiscipleRealmProgressV2.progression_ready(member) or member.hp <= 0.0:
+        return false
+    if member.work_group_id != &"" or member.worksite_building_id != &"" or OrganizationSystem.new().combat_role_for_disciple(state,member.id) != &"":
+        return false
+    # Formation practice and talisman demand can coexist with a free hunter.
+    # Explicit material/craft/logistics preferences remain protected.
+    for raw in member.work_preferences:
+        if str(raw) not in ["formation","talisman"] and int(member.work_preferences[raw]) > 0:
+            return false
+    return member.direct_command.is_empty() and DiscipleTrainingPolicyV2.current_policy(member) == DiscipleTrainingPolicyV2.POLICY_BALANCED
+
+static func pve_hunt_intent(state: SimulationState, member: DiscipleState) -> bool:
+    if state == null or member == null or not state.p1_organization_enabled or state.sect.work_policy != POLICY_PRODUCTION or not EconomySystem.new().live_business_enabled(state) or not member.direct_command.is_empty() or DiscipleTrainingPolicyV2.current_policy(member) != DiscipleTrainingPolicyV2.POLICY_BALANCED:
+        return false
+    return OrganizationSystem.new().combat_role_for_disciple(state,member.id) == OrganizationSystem.ROLE_HUNTER or pve_priority_unassigned(state,member)
+
+static func pve_priority_target(state: SimulationState) -> int:
+    var share := pve_priority_share(state)
+    if share <= 0:
+        return 0
+    var living := 0
+    for member in state.disciples.values():
+        if member != null and member.hp > 0.0 and DiscipleRealmProgressV2.progression_ready(member):
+            living += 1
+    return mini(MapBattleV2.MAX_DISCIPLES,ceili(float(living)*float(share)/100.0))
+
+static func pve_priority_ready(member: DiscipleState) -> bool:
+    return member != null and member.injury_level == 0 and member.max_hp > 0.0 and member.hp/member.max_hp >= 0.72 and member.stamina > 22.0
+
+# A poor assigned hunter may finish a genuinely available production job
+# until the same protected two-heal-pill wallet reserve is restored. Never
+# block a healthy unassigned/zero-wallet character from earning PvE loot.
+static func pve_funding_work(state: SimulationState, member: DiscipleState) -> StringName:
+    if pve_priority_share(state) <= 0 or member == null or member.work_group_id == &"" or not member.merchant_goods.is_empty():
+        return &""
+    var economy := EconomySystem.new()
+    if maxi(0,member.spirit_stones-economy.merchant_reserved_personal_cash(state,member)) >= economy.merchant_recovery_reserve(member):
+        return &""
+    return WorkforceSystem.new().choose_work_profession(state,member)
+
 func next_action(state: SimulationState, disciple: DiscipleState) -> StringName:
     if R24EarnedGear.worker_busy(state,disciple.id):
         return &"HOLD"
@@ -471,11 +520,10 @@ func next_action(state: SimulationState, disciple: DiscipleState) -> StringName:
     # canonical PvE consumer. Finish existing reservations and direct orders
     # above; never interrupt a work cycle, paid study, training slot or care.
     # Injured or tired hunters continue through the ordinary recovery path.
-    if owns_v2 and disciple.injury_level == 0 and disciple.stamina > 22.0 \
-            and state.p1_organization_enabled and state.sect.work_policy == POLICY_PRODUCTION \
-            and EconomySystem.new().live_business_enabled(state) \
-            and OrganizationSystem.new().combat_role_for_disciple(state,disciple.id) == OrganizationSystem.ROLE_HUNTER \
-            and DiscipleTrainingPolicyV2.current_policy(disciple) == DiscipleTrainingPolicyV2.POLICY_BALANCED:
+    if owns_v2 and pve_hunt_intent(state,disciple) and pve_priority_ready(disciple):
+        var fallback := pve_funding_work(state,disciple)
+        if fallback != &"":
+            return _profession_action(fallback)
         return &"HOLD"
 
     var schedule_started_usec := Time.get_ticks_usec() if performance_logging_enabled else 0
@@ -579,6 +627,13 @@ func auto_fill_production_worksite(state: SimulationState) -> Dictionary:
     sites.sort_custom(func(a,b): return str(a["site"].id) < str(b["site"].id) if int(a["need"]) == int(b["need"]) else int(a["need"]) > int(b["need"]))
     var ids: Array = state.disciples.keys()
     ids.sort()
+    var hunter_target := pve_priority_target(state)
+    var hunter_reserve := 0
+    if hunter_target > 0:
+        for id in ids:
+            var candidate: DiscipleState = state.disciples[id]
+            if pve_hunt_intent(state,candidate) and pve_priority_ready(candidate):
+                hunter_reserve += 1
     for entry in sites:
         var site: BuildingState = entry["site"]
         var profession: StringName = entry["profession"]
@@ -590,6 +645,13 @@ func auto_fill_production_worksite(state: SimulationState) -> Dictionary:
                 continue
             if organization.combat_role_for_disciple(state,worker.id) in [OrganizationSystem.ROLE_HUNTER,OrganizationSystem.ROLE_LOGISTICS]:
                 continue
+            if hunter_target > 0 and pve_priority_unassigned(state,worker) and pve_priority_ready(worker):
+                # A truly empty critical source may take a spare, but never
+                # automatically consume the last viable hunter. Optional
+                # workplaces cannot exhaust the chosen expedition reserve.
+                var critical_vacancy := bool(entry["empty"]) and int(entry["need"]) >= 120
+                if hunter_reserve <= 1 or (hunter_reserve <= hunter_target and not critical_vacancy):
+                    continue
             if worker.work_preferences.has(str(profession)) and int(worker.work_preferences[str(profession)]) <= 0:
                 continue
             # Explicit Production policy may borrow from a stocked donor

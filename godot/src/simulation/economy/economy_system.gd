@@ -238,7 +238,13 @@ func configure_v1(state: SimulationState, key: String, value: Variant) -> Dictio
         return {"ok":false,"reason":"design_hold_r12_no_player_activation"}
     if key == PveR12BalanceV1.POLICY_KEY:
         return {"ok":false,"reason":"design_hold_pve_r12_no_player_activation"}
-    if key in ["auto_hp_service","r24_funded_jobs"]:
+    if key == "pve_hunt_share":
+        # Existing policy dictionary, not a new Save ledger. Only explicit
+        # player modes; zero preserves all old/legacy assignment behavior.
+        if not (value is int or value is float) or int(value) != value or int(value) not in [0,25,50,75]:
+            return {"ok":false,"reason":"policy_out_of_bounds"}
+        policy[key] = int(value)
+    elif key in ["auto_hp_service","r24_funded_jobs"]:
         if not (value is bool):
             return {"ok":false,"reason":"policy_type"}
         policy[key] = value
@@ -1304,15 +1310,17 @@ static func merchant_material_bom_floor(resource_id: StringName) -> int:
                     _collect_merchant_material_floor(stage.get("inputs",{}))
     return int(_merchant_material_floor_cache.get(key,0))
 
-func auto_personal_trade(state: SimulationState) -> void:
+func auto_personal_trade(state: SimulationState, returned_ids: Array = []) -> void:
     if not live_business_enabled(state):
         return
-    var ids: Array = state.disciples.keys()
+    # A genuine returning expedition may request immediate trade for its
+    # own members only. All normal quotas, real goods and cash still apply.
+    var ids: Array = returned_ids.duplicate() if not returned_ids.is_empty() else state.disciples.keys()
     ids.sort()
     var warehouse := WarehouseSystem.new()
     var buying_budget := int(r24_available_cash(state)/4)
     for raw_id in ids:
-        var actor: DiscipleState = state.disciples[raw_id]
+        var actor: DiscipleState = state.disciples.get(StringName(str(raw_id)))
         if actor == null or actor.hp <= 0.0 or actor.region_id != &"sect" or not actor.active_pve_encounter_id.is_empty():
             continue
         var resources: Array = actor.merchant_goods.keys()
@@ -1361,13 +1369,16 @@ func merchant_reserved_personal_cash(state: SimulationState, actor: DiscipleStat
 
 # Personal purchases do not consume the last basic recovery budget. The
 # authored item value or material + service quote scales with content tier.
+func merchant_recovery_reserve(actor: DiscipleState) -> int:
+    if actor == null:
+        return 0
+    var realm := clampi(int(actor.v2_realm_progress.get("cultivation",{}).get("realm",1)),1,30)
+    return maxi(10,2*int(merchant_medicine_prices(MedicineCatalogueV2.item_id(MedicineCatalogueV2.FAMILY_HEAL,realm,1)).get("internal",0)))
+
 func merchant_can_spend(state: SimulationState, actor: DiscipleState, cost: int, receipt_key: String, reserve: bool = true) -> bool:
     if actor == null or state == null or cost <= 0 or state.disciples.get(actor.id) != actor or state.sect.economy_a_receipts.has(receipt_key) or state.sect.spirit_stones > V2_MAX_STONES-cost:
         return false
-    var floor_cash := 0
-    if reserve:
-        var realm := clampi(int(actor.v2_realm_progress.get("cultivation",{}).get("realm",1)),1,30)
-        floor_cash = maxi(10,2*int(merchant_medicine_prices(MedicineCatalogueV2.item_id(MedicineCatalogueV2.FAMILY_HEAL,realm,1)).get("internal",0)))
+    var floor_cash := merchant_recovery_reserve(actor) if reserve else 0
     var available := maxi(0,actor.spirit_stones-merchant_reserved_personal_cash(state,actor,receipt_key))
     return available >= cost and available-cost >= floor_cash
 

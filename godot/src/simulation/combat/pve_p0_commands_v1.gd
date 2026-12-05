@@ -319,17 +319,23 @@ static func is_autonomous_encounter(encounter: String) -> bool:
     return encounter.begins_with(AUTO_HUNT_PREFIX)
 
 static func _autonomous_intent(state: SimulationState, member: DiscipleState) -> bool:
-    return state != null and member != null and state.p1_organization_enabled \
-        and OrganizationSystem.new().combat_role_for_disciple(state,member.id) == OrganizationSystem.ROLE_HUNTER \
-        and state.sect.work_policy == WorkforceSystem.POLICY_PRODUCTION \
-        and EconomySystem.new().live_business_enabled(state) \
-        and member.direct_command.is_empty() \
-        and DiscipleTrainingPolicyV2.current_policy(member) == DiscipleTrainingPolicyV2.POLICY_BALANCED
+    return WorkforceSystem.pve_hunt_intent(state,member)
 
 static func _autonomous_idle(state: SimulationState, member: DiscipleState) -> bool:
-    return _autonomous_intent(state,member) and member.max_hp > 0.0 \
-        and member.hp / member.max_hp >= AUTO_HUNT_RECOVERED_HP \
-        and member.stamina > 22.0
+    if not _autonomous_intent(state,member) or not WorkforceSystem.pve_priority_ready(member) or WorkforceSystem.pve_funding_work(state,member) != &"":
+        return false
+    if WorkforceSystem.pve_priority_share(state) > 0:
+        # Finish an already paid equipment service before using its next
+        # loadout. Never hold an expedition for a merely hypothetical order.
+        for item_id in member.equipped_items.values():
+            if R24EarnedGear.item_reserved(state,str(item_id)):
+                return false
+    return true
+
+static func _auto_roster_signature(ids: Array) -> String:
+    var ordered: Array = ids.duplicate()
+    ordered.sort()
+    return "|".join(PackedStringArray(ordered)).sha256_text().substr(0,24)
 
 static func review_autonomous(owner: SimulationRuntimeOwnerV2, allow_launch: bool = true) -> Dictionary:
     if owner == null or owner.state == null or owner.durable_path.is_empty() \
@@ -383,17 +389,43 @@ static func review_autonomous(owner: SimulationRuntimeOwnerV2, allow_launch: boo
         var record: Dictionary = formed["members"][0]
         var realm := clampi(maxi(int(record["realm"]),int(record["body_realm"])),1,30)
         if realm == 1:
+            # Real P0 supports independent solo hunters in one shared world.
+            # Batch only eligible same-realm actors and cap by native limits.
+            # Existing manual/finite/Boss encounters remain unchanged.
+            var batch_ids: Array = [id]
+            var target := maxi(1,WorkforceSystem.pve_priority_target(state))
+            if target > 1:
+                for other_id in ids:
+                    if batch_ids.size() >= target:
+                        break
+                    if str(other_id) == id:
+                        continue
+                    var other: DiscipleState = state.disciples[other_id]
+                    if not _autonomous_idle(state,other) or state.tick <= int(last_return.get(str(other_id),-2))+1:
+                        continue
+                    var other_formed := build_members(state,[str(other_id)])
+                    if not bool(other_formed.get("ok",false)):
+                        continue
+                    var other_record: Dictionary = other_formed["members"][0]
+                    if maxi(int(other_record["realm"]),int(other_record["body_realm"])) != 1:
+                        continue
+                    batch_ids.append(str(other_id))
+            if batch_ids.size() > 1:
+                encounter = "%s%d:%d:batch:%s" % [AUTO_HUNT_PREFIX,state.seed,state.tick,_auto_roster_signature(batch_ids)]
+                if state.sect.v2_pve_settlement_receipts.has(encounter):
+                    continue
+                seed = state.seed ^ state.tick ^ int(hash(encounter))
             # The same pinned Source A navigation used by the real P0 entry.
             var navigation := SectIsometricWorldV1.pve_navigation_grid()
             var topology := PveOpenWorldTopologyV1.build(navigation,
                 Vector2(SectIsometricWorldV1.PVE_SPAWN_CELL)+Vector2(0.5,0.5))
             if not bool(topology.get("ok",false)):
                 return {"ok":false,"reason":"autonomous_real_source_a_unavailable","detail":topology}
-            var launched := deploy(owner,encounter,seed,[id],topology)
+            var launched := deploy(owner,encounter,seed,batch_ids,topology)
             if not bool(launched.get("ok",false)):
                 return launched
             return {"ok":true,"changed":true,"action":"launched","encounter_id":encounter,
-                "hunter":id,"region":PveMultiCampPopulationV1.ZONE}
+                "hunter":id,"hunters":batch_ids.duplicate(),"region":PveMultiCampPopulationV1.ZONE}
         # R24 finite regions use exactly the existing instance, selected
         # difficulty, loadout and claim owner. Preflight the identical spawn
         # seed; decline any leader/Elite/Boss, without rerolling or modifying
@@ -420,7 +452,7 @@ static func review_autonomous(owner: SimulationRuntimeOwnerV2, allow_launch: boo
         if not bool(saved.get("ok",false)):
             return saved
         return {"ok":true,"changed":true,"action":"launched","encounter_id":encounter,
-            "hunter":id,"region":region}
+            "hunter":id,"hunters":[id],"region":region}
     return {"ok":true,"action":"no_eligible_hunter"}
 
 static func _review_autonomous_active(owner: SimulationRuntimeOwnerV2, encounter: String) -> Dictionary:
@@ -452,11 +484,13 @@ static func _review_autonomous_active(owner: SimulationRuntimeOwnerV2, encounter
             members.append(str(raw_id))
     # A manual join, a removed original hunter or a manual hold means this
     # controller must not return the player's party on its own.
-    if members.size() != 1 or not encounter.ends_with(":"+members[0]):
+    if members.is_empty():
         return {"ok":true,"action":"manual_or_mixed_roster"}
-    var member: DiscipleState = state.disciples.get(StringName(members[0]),null)
-    if member == null:
-        return {"ok":false,"reason":"autonomous_hunter_missing"}
+    members.sort()
+    var exact_solo := members.size() == 1 and encounter.ends_with(":"+members[0])
+    var exact_batch := multicamp and members.size() > 1 and encounter.ends_with(":batch:"+_auto_roster_signature(members))
+    if not exact_solo and not exact_batch:
+        return {"ok":true,"action":"manual_or_mixed_roster"}
     if not multicamp:
         if not HuntingMapV2.R24_REGIONS.has(session.region_id) \
                 or bool(session.spawn_data.get("has_boss",false)) \
@@ -466,6 +500,8 @@ static func _review_autonomous_active(owner: SimulationRuntimeOwnerV2, encounter
         var claimed := session.claim()
         if not bool(claimed.get("ok",false)):
             return claimed
+        if WorkforceSystem.pve_priority_share(state) > 0:
+            EconomySystem.new().auto_personal_trade(state,members)
         var durable := HuntingPveRunV2.commit_owner(owner)
         if not bool(durable.get("ok",false)):
             return durable
@@ -473,12 +509,18 @@ static func _review_autonomous_active(owner: SimulationRuntimeOwnerV2, encounter
             "items":claimed.get("items",{}),"hunter":members[0]}
     if not session.battle.active:
         return {"ok":true,"action":"terminal_pending"}
-    var actor: Dictionary = session.battle.actors[members[0]]
-    if str(actor.get("hunt_policy","auto")) != "auto":
-        return {"ok":true,"action":"manual_hunt_policy"}
-    var health := float(actor.get("hp",0.0))/maxf(1.0,float(actor.get("max_hp",1.0)))
-    if _autonomous_intent(state,member) and health > member.retreat_hp_ratio() \
-            and session.battle.now < AUTO_HUNT_TRIP_SECONDS:
+    var safe := session.battle.now < AUTO_HUNT_TRIP_SECONDS
+    for member_id in members:
+        var member: DiscipleState = state.disciples.get(StringName(member_id),null)
+        if member == null:
+            return {"ok":false,"reason":"autonomous_hunter_missing"}
+        var actor: Dictionary = session.battle.actors[member_id]
+        if str(actor.get("hunt_policy","auto")) != "auto":
+            return {"ok":true,"action":"manual_hunt_policy"}
+        var health := float(actor.get("hp",0.0))/maxf(1.0,float(actor.get("max_hp",1.0)))
+        if not _autonomous_intent(state,member) or health <= member.retreat_hp_ratio():
+            safe = false
+    if safe:
         return {"ok":true,"action":"fighting"}
     if not session.battle.pending_kill_events().is_empty():
         return {"ok":true,"action":"pending_authoritative_kill"}
@@ -492,8 +534,12 @@ static func _review_autonomous_active(owner: SimulationRuntimeOwnerV2, encounter
         return retreated
     state.runtime_unconsumed_wall_seconds += phase
     session.minute_phase = 0.0
+    # Return the entire original automatic batch atomically. Do not lose
+    # individual pending mastery by removing members from the battle first.
+    if WorkforceSystem.pve_priority_share(state) > 0:
+        EconomySystem.new().auto_personal_trade(state,members)
     var durable := HuntingPveRunV2.commit_owner(owner)
     if not bool(durable.get("ok",false)):
         return durable
     return {"ok":true,"changed":true,"action":"returned","encounter_id":encounter,
-        "hunter":members[0],"kills":int(retreated.get("kills",0))}
+        "hunter":members[0],"hunters":members.duplicate(),"kills":int(retreated.get("kills",0))}

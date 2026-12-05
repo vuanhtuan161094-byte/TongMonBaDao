@@ -275,6 +275,8 @@ func _hall_extra_model() -> Dictionary:
         settings.append({"label":bulk_label,"action":"bulk","disabled":not connected or bulk or funded})
         settings.append({"label":"Tự chữa HP: "+("BẬT" if bool(policy.get("auto_hp_service",false)) else "TẮT"),"action":"heal","disabled":not connected})
         settings.append({"label":"Hạn mức chữa trị: %d LT/ngày" % int(policy.get("auto_hp_daily_stone_limit",6)),"action":"limit","disabled":not connected})
+        var hunt_share := int(policy.get("pve_hunt_share",0))
+        settings.append({"label":"Ưu tiên PvE: %d%% · Đổi 0/25/50/75" % hunt_share,"action":"pve_priority","disabled":not connected or not funded or bulk or not owner.has_method("_cycle_pve_priority_from_ui")})
     return {"cashflow":cash,"economy_actions":economic,"vein_workers":workers,"policy_actions":settings,"policy_groups":[
         {"name":"Lao động","action":"work","current":str(_state.sect.work_policy),"choices":[{"name":"Cân bằng","value":WorkforceSystem.POLICY_BALANCED},{"name":"Sản xuất","value":WorkforceSystem.POLICY_PRODUCTION},{"name":"Tu luyện","value":WorkforceSystem.POLICY_CULTIVATION}]},
         {"name":"Hậu cần","action":"needs","current":str(_state.sect.needs_priority),"choices":[{"name":"Cân bằng","value":NeedsSystem.PRIORITY_BALANCED},{"name":"Thuốc","value":NeedsSystem.PRIORITY_MEDICINE},{"name":"Vật tư","value":NeedsSystem.PRIORITY_SUPPLIES}]},
@@ -289,6 +291,9 @@ func _hall_action(action: String,value: String) -> void:
         "work": owner.call("_set_work_policy_from_building",StringName(value))
         "needs": owner.call("_set_needs_priority_from_building",StringName(value))
         "equipment": owner.call("_set_equipment_policy_from_building",StringName(value))
+        "pve_priority":
+            if owner.has_method("_cycle_pve_priority_from_ui"):
+                await owner.call("_cycle_pve_priority_from_ui")
         "enable": owner.call("_economy_a_enable_from_ui")
         "funded_enable":
             # The existing command owns admission, live consumers and durable

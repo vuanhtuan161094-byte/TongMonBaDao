@@ -5487,6 +5487,14 @@ func _build_economy_a_hall_controls() -> void:
     funded_button.tooltip_text = "Báo giá tiền công theo nghề cho mẻ mới có nguồn R23, giữ tiền lương và công nợ trước mua hoặc nâng cấp. Mẻ cũ giữ nguyên."
     funded_button.pressed.connect(_r24_toggle_funded_jobs_from_ui)
     building_management_container.add_child(funded_button)
+    var hunt_priority := Button.new()
+    hunt_priority.name = "PvePriorityShare"
+    var share := int(policy.get("pve_hunt_share",0))
+    hunt_priority.text = "Ưu tiên PvE: %d%% · Đổi 0/25/50/75" % share
+    hunt_priority.custom_minimum_size = Vector2(384,36)
+    hunt_priority.tooltip_text = "Mục tiêu Hunter trên số đệ tử sống, trong chế độ Sản xuất có quỹ. 0% chỉ dùng Hunter chỉ định. Không ép bỏ nghề, lệnh tay hoặc trị thương. Đủ điều kiện mới xuất trận."
+    hunt_priority.pressed.connect(_cycle_pve_priority_from_ui)
+    building_management_container.add_child(hunt_priority)
     # ECO-01: genuine Hall-owned rescue job, not a daily free-login claim.
     var vein := Eco01OriginVein.new()
     var vein_state := vein.snapshot(state)
@@ -5646,6 +5654,29 @@ func _r24_toggle_funded_jobs_from_ui() -> void:
         building_management_feedback = "Đã đổi chính sách quỹ công việc mới."
         building_management_feedback += await _persist_ui_action_feedback()
     _refresh_building_operation_content()
+
+func _set_pve_priority_from_ui(share: int) -> void:
+    if not _runtime_ui_write_ready():
+        return
+    if share > 0 and (not state.sect.workforce_enabled or not state.p1_organization_enabled or not EconomySystem.new().live_business_enabled(state)):
+        building_management_feedback = "Cần bật kinh tế và công việc có quỹ trước."
+        _refresh_building_operation_content()
+        return
+    var result := EconomySystem.new().configure_v1(state,"pve_hunt_share",share)
+    if bool(result.get("ok",false)):
+        if share > 0:
+            WorkforceSystem.new().set_work_policy(state,WorkforceSystem.POLICY_PRODUCTION)
+            EquipmentSystem.new().set_policy(state,EquipmentSystem.POLICY_COMBAT)
+        building_management_feedback = "Đã đặt mục tiêu PvE %d%%. Chỉ xuất trận khi đủ điều kiện." % share
+        building_management_feedback += await _persist_ui_action_feedback()
+    else:
+        building_management_feedback = "Chưa đổi được chính sách PvE: "+str(result.get("reason",""))
+    _refresh_building_operation_content()
+
+func _cycle_pve_priority_from_ui() -> void:
+    var choices := [0,25,50,75]
+    var current := int(state.sect.economy_a_policy.get("pve_hunt_share",0))
+    await _set_pve_priority_from_ui(int(choices[(choices.find(current)+1)%choices.size()]))
 
 func _r24_cycle_hunt_tax_from_ui() -> void:
     if not _runtime_ui_write_ready():

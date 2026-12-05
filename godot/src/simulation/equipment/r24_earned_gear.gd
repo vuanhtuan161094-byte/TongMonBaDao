@@ -360,6 +360,33 @@ static func _talisman_owner_slot(data: Dictionary, owner: String, group: String,
 
 # Stock allocation uses the same timed attunement and reservations as
 # manual commands. It cannot manufacture or take another owner's item.
+# A PvE-first player policy also expresses combat demand, but explicit
+# zero personal/group talisman preferences remain an opt-out. Profession
+# admission is still restricted to the actual assigned opted-in crafter.
+static func _talisman_customer_intent(state: SimulationState, member: DiscipleState) -> bool:
+    if member == null:
+        return false
+    var priority := WorkforceSystem.new().effective_priority(state,member,WorkforceSystem.PROF_TALISMAN)
+    if priority > 0:
+        return true
+    var group: Dictionary = state.sect.work_groups.get(str(member.work_group_id),{})
+    if member.work_preferences.has("talisman") or group.get("priorities",{}).has("talisman"):
+        return false
+    return WorkforceSystem.pve_priority_share(state) > 0 and WorkforceSystem.pve_hunt_intent(state,member)
+
+static func _combat_customer_ids(state: SimulationState, ids: Array) -> Array:
+    if WorkforceSystem.pve_priority_share(state) <= 0:
+        return ids
+    var hunters: Array = []
+    var others: Array = []
+    for id in ids:
+        var member: DiscipleState = state.disciples.get(StringName(str(id)))
+        if WorkforceSystem.pve_hunt_intent(state,member):
+            hunters.append(id)
+        else:
+            others.append(id)
+    return hunters+others
+
 static func auto_special_stock_attune(state: SimulationState, artifact: bool) -> Dictionary:
     if not enabled(state) or not EconomySystem.new().r24_funded_jobs_enabled(state) or not state.sect.workforce_enabled or state.sect.work_policy != WorkforceSystem.POLICY_PRODUCTION or state.sect.equipment_policy != EquipmentSystem.POLICY_COMBAT:
         return {"ok":false,"reason":"auto_special_policy"}
@@ -377,13 +404,14 @@ static func auto_special_stock_attune(state: SimulationState, artifact: bool) ->
     item_ids.sort()
     var disciple_ids: Array = state.disciples.keys()
     disciple_ids.sort()
+    disciple_ids = _combat_customer_ids(state,disciple_ids)
     for raw_id in disciple_ids:
         var worker: DiscipleState = state.disciples[raw_id]
         if not worker_available_for_mentoring(state,worker) or workforce.command_kind(worker) != &"":
             continue
         if not artifact:
-            var opted := workforce.effective_priority(state,worker,WorkforceSystem.PROF_TALISMAN) if EconomySystem.new().live_business_enabled(state) else int(worker.work_preferences.get("talisman",0))
-            if opted <= 0:
+            var opted := _talisman_customer_intent(state,worker) if EconomySystem.new().live_business_enabled(state) else int(worker.work_preferences.get("talisman",0)) > 0
+            if not opted:
                 continue
         var cultivation := int(worker.v2_realm_progress.get("cultivation",{}).get("realm",0))
         for raw_item_id in item_ids:
@@ -534,10 +562,11 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
     if live_demand:
         var customer_ids: Array = state.disciples.keys()
         customer_ids.sort()
+        customer_ids = _combat_customer_ids(state,customer_ids)
         for id in customer_ids:
             var customer: DiscipleState = state.disciples[id]
             # Same resolved personal/group opt-in as stock attunement.
-            if worker_available_for_mentoring(state,customer) and workforce.command_kind(customer) == &"" and workforce.effective_priority(state,customer,WorkforceSystem.PROF_TALISMAN) > 0:
+            if worker_available_for_mentoring(state,customer) and workforce.command_kind(customer) == &"" and _talisman_customer_intent(state,customer):
                 customers.append(customer)
     for worker_id in ids:
         var worker: DiscipleState = state.disciples.get(worker_id)
@@ -663,7 +692,7 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
                 var demanded := false
                 for raw_customer in customers:
                     var customer: DiscipleState = raw_customer
-                    if customer == worker or int(customer.work_preferences.get("talisman",0)) <= 0 or int(customer.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]):
+                    if customer == worker or not _talisman_customer_intent(state,customer) or int(customer.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]):
                         continue
                     if _talisman_owner_slot(data,str(customer.id),str(row["group"]),"") >= 0 and economy.merchant_can_spend(state,customer,price,"merchant-research-demand:"+variant):
                         demanded = true
@@ -3076,6 +3105,17 @@ static func auto_personal_enhancement(state: SimulationState) -> Dictionary:
     var workforce := WorkforceSystem.new()
     var ids: Array = state.sect.equipment_items.keys()
     ids.sort()
+    if WorkforceSystem.pve_priority_share(state) > 0:
+        var hunter_items: Array = []
+        var other_items: Array = []
+        for raw_id in ids:
+            var candidate: Dictionary = state.sect.equipment_items[raw_id]
+            var buyer: DiscipleState = state.disciples.get(StringName(str(candidate.get("owner_id",""))))
+            if WorkforceSystem.pve_hunt_intent(state,buyer):
+                hunter_items.append(raw_id)
+            else:
+                other_items.append(raw_id)
+        ids = hunter_items+other_items
     for worker_id in buildings.active_worker_ids(state,site):
         var worker: DiscipleState = state.disciples.get(worker_id)
         if not worker_available_for_mentoring(state,worker) or workforce.command_kind(worker) != &"" or workforce.effective_priority(state,worker,WorkforceSystem.PROF_FORGING) <= 0:
