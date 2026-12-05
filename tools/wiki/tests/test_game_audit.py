@@ -26,11 +26,11 @@ def main():
     modules = [x for x in SIM.iterdir() if x.is_dir() and list(x.glob("*.gd"))]
     source_scripts = list(SIM.rglob("*.gd"))
     assert len(modules) == 24 and summary["sourceModules"] == len(modules)
-    assert len(source_scripts) == 134 and summary["sourceSimulationGd"] == len(source_scripts)
+    assert len(source_scripts) == 136 and summary["sourceSimulationGd"] == len(source_scripts)
     assert len(features["modules"]) == len(modules)
     for module in features["modules"]:
         scripts = set(str(p.relative_to(ROOT)).replace("\\", "/") for p in (SIM / module["id"]).glob("*.gd"))
-        assert scripts == set(module["sources"]), module["id"]
+        assert scripts == set(module["sources"]) and module["sourceFiles"] == len(scripts), module["id"]
         assert module["status"] == "CODE_PRESENT_QA_CURRENT_UNVERIFIED"
 
     codes = authored_ids("godot/src/simulation/building/building_system.gd",
@@ -112,7 +112,7 @@ def main():
 
     for target in ["wiki/audit.html", "wiki/audit.js", "wiki/audit.css"]:
         assert (ROOT / target).is_file()
-    print("PASS whole game inventory: 24 simulation modules / 134 scripts; 45 features; "
+    print("PASS whole game inventory: 24 simulation modules / 136 scripts; 49 features; "
           "26 design + 8 registered buildings; 24 sets; 34 resources, 476 pills, 154 archived items, "
           "159 codices, 84 techniques, 5 gear; SOURCE INVENTORY ONLY — NOT gameplay QA")
 

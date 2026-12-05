@@ -5,7 +5,7 @@
   "auditType": "Static code-vs-design inventory. No Godot execution performed in audit.",
   "summary": {
     "sourceModules": 24,
-    "sourceSimulationGd": 134,
+    "sourceSimulationGd": 136,
     "allRepositoryFiles": 4047,
     "testGdFiles": 387,
     "designedBuildingTypes": 26,
@@ -276,9 +276,11 @@
     {
       "id": "equipment",
       "name": "Trang bị hệ cũ",
-      "sourceFiles": 1,
+      "sourceFiles": 3,
       "sources": [
-        "godot/src/simulation/equipment/equipment_system.gd"
+        "godot/src/simulation/equipment/equipment_system.gd",
+        "godot/src/simulation/equipment/r24_earned_gear.gd",
+        "godot/src/simulation/equipment/r24_enhancement_v2.gd"
       ],
       "testsByFilename": 2,
       "testExamples": [
