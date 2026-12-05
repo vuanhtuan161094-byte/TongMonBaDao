@@ -1,0 +1,43 @@
+name: AT09 original grand architecture (isolated art)
+on:
+  push:
+    branches: [art/real-model-bake-pilot-20261205]
+    paths:
+      - '.github/workflows/at09-original-grand-architecture.yml'
+      - 'tools/art/grand_original_architecture/**'
+permissions:
+  contents: read
+concurrency:
+  group: at09-original-grand-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  original:
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [hall, garden, profession]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/art/grand_original_architecture
+          sparse-checkout-cone-mode: false
+      - name: Install free Blender CPU
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends blender python3-pil python3-numpy
+      - name: Build original 3D structures and render four directions
+        run: blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python tools/art/grand_original_architecture/create_original.py -- ${{ matrix.group }}
+      - name: Verify RGBA and anchors
+        run: /usr/bin/python3 tools/art/grand_original_architecture/verify.py ${{ matrix.group }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grand-original-${{ matrix.group }}
+          retention-days: 3
+          path: |
+            original_output/${{ matrix.group }}/*.blend
+            original_output/${{ matrix.group }}/*_r[0-3].png
+            original_output/${{ matrix.group }}/manifest.json
+            original_output/${{ matrix.group }}/review.jpg
