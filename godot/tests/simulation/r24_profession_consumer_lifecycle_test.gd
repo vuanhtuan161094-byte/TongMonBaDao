@@ -333,6 +333,9 @@ func _paid_material_contribution() -> bool:
     return true
 
 func _workshop_source_planner() -> bool:
+    # Market/source mission must net pending output and respect explicit opt-outs.
+    if not _check(WorkforceSystem.mission_remaining(52,8,0) == 44 and WorkforceSystem.mission_remaining(52,8,4) == 40 and WorkforceSystem.mission_remaining(52,52,4) == 0,"mission quantity nets stock and reserved deliveries"): return false
+    if not _check(WorkforceSystem.mission_preferences_allow({"formation":3},&"forestry") and not WorkforceSystem.mission_preferences_allow({"forestry":0},&"forestry") and not WorkforceSystem.mission_preferences_allow({"alchemy":3},&"forestry"),"temporary source mission preserves explicit preferences"): return false
     # Pure decision checks using the canonical five-level source slot rule.
     if not _check(BuildingSystem.workshop_capacity_target(1,2,1,5,true,true) == 1,"use existing vacant source slot before upgrade"): return false
     if not _check(BuildingSystem.workshop_capacity_target(1,2,2,5,false,true) == 1,"no speculative source upgrade without opted-in worker"): return false

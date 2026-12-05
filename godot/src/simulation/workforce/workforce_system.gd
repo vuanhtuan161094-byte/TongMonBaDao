@@ -181,6 +181,8 @@ func assign_group(state: SimulationState, disciple_id: StringName, group_id: Str
         if commanded_group != &"" and group_id != commanded_group:
             clear_command(state, disciple)
 
+    if group_id != disciple.work_group_id:
+        disciple.metrics.erase("auto_supply_mission")
     disciple.work_group_id = group_id
     if disciple.worksite_building_id != &"":
         var assigned = state.buildings.get(str(disciple.worksite_building_id))
@@ -226,6 +228,8 @@ func assign_worksite(state: SimulationState, disciple_id: StringName, building_i
         return false
     if disciple.worksite_building_id != building_id and not disciple.work_cycle_state.is_empty():
         building_system.cancel_work_cycle(state, disciple, true)
+    if disciple.worksite_building_id != building_id:
+        disciple.metrics.erase("auto_supply_mission")
     disciple.worksite_building_id = building_id
     state.sect.workforce_event_count += 1
     return true
@@ -477,6 +481,7 @@ func next_action(state: SimulationState, disciple: DiscipleState) -> StringName:
         return &""
 
     _expire_command_if_needed(state, disciple)
+    _release_supply_mission(state,disciple)
     if state.sect.economy_a_enabled:
         var timer_started_usec := Time.get_ticks_usec() if performance_logging_enabled else 0
         var has_resource_timer := not building_system.active_resource_timer_for_worker(state,disciple.id).is_empty()
@@ -597,6 +602,97 @@ func schedule_phase(state: SimulationState, disciple: DiscipleState) -> StringNa
                 return &"cultivate"
             return &"recovery"
 
+# A supply mission is one canonical paid production batch, not a new
+# currency, job queue or resource source. Pending output prevents duplicates.
+static func mission_remaining(required: int, stock: int, pending: int) -> int:
+    return maxi(0,required-maxi(0,stock)-maxi(0,pending))
+
+# Free, healthy disciples may take a temporary source job even when their
+# main interests are Talisman or Formation. Explicit refusals remain binding.
+static func mission_preferences_allow(preferences: Dictionary, profession: StringName) -> bool:
+    if preferences.has(str(profession)):
+        return int(preferences[str(profession)]) > 0
+    for key in preferences:
+        if str(key) not in ["talisman","formation"] and int(preferences[key]) > 0:
+            return false
+    return true
+
+# Only initially unassigned workers get this flag. Release after the real
+# timer has settled (or been cancelled); do not touch a player's new order.
+func _release_supply_mission(state: SimulationState, worker: DiscipleState) -> void:
+    if int(worker.metrics.get("auto_supply_mission",0)) != 1:
+        return
+    if not building_system.active_resource_timer_for_worker(state,worker.id).is_empty():
+        return
+    worker.metrics.erase("auto_supply_mission")
+    if command_kind(worker) != &"" or worker.work_group_id not in [building_system.worker_group_for_profession(PROF_MINING),building_system.worker_group_for_profession(PROF_FORESTRY)]:
+        return
+    assign_group(state,worker.id,&"")
+
+# Market first, then repeat real source missions for the uncovered BOM.
+# Existing resource timers own reservations, delivery, wage, XP and replay.
+func _auto_workshop_supply_mission(state: SimulationState, economy: EconomySystem, plan: Dictionary) -> Dictionary:
+    var inputs: Dictionary = plan.get("inputs",{})
+    if inputs.is_empty() or not economy.r11_can_invest(state,int(plan.get("fee",0))):
+        return {}
+    var bought := economy.auto_buy_workshop_shortfall(state,inputs,int(plan.get("fee",0)),"mission")
+    if bool(bought.get("ok",false)):
+        return bought
+    var warehouse := WarehouseSystem.new()
+    var organization := OrganizationSystem.new()
+    var ids: Array = state.disciples.keys()
+    ids.sort()
+    for type in [BuildingSystem.TYPE_LINH_FOREST,BuildingSystem.TYPE_MINE]:
+        var site := building_system.primary_building(state,type)
+        if site == null or site.status != BuildingSystem.STATUS_ACTIVE or site.worker_group_id == &"":
+            continue
+        var resource := building_system.forest_selected_material(site) if type == BuildingSystem.TYPE_LINH_FOREST else building_system.mine_selected_ore(site)
+        if bool(warehouse.rule(state,resource).get("locked",false)):
+            continue
+        var pending := 0
+        for job in building_system.resource_timer_jobs(site):
+            if str(job.get("resource_id","")) == str(resource):
+                pending += maxi(0,int(job.get("output_quantity",0)))
+        if mission_remaining(int(inputs.get(str(resource),0)),warehouse.available_quantity(state,resource),pending) <= 0:
+            continue
+        var profession := PROF_FORESTRY if type == BuildingSystem.TYPE_LINH_FOREST else PROF_MINING
+        # First dispatch a ready worker already assigned to the actual source.
+        for worker_id in building_system.active_worker_ids(state,site):
+            var worker: DiscipleState = state.disciples.get(worker_id)
+            if not R24EarnedGear.worker_available_for_mentoring(state,worker) or not pve_priority_ready(worker) or command_kind(worker) != &"" or not economy.live_labor_enabled(state,worker) or effective_priority(state,worker,profession) <= 0:
+                continue
+            if not building_system.work_available(state,profession,worker):
+                continue
+            var result := perform_work(state,worker,profession)
+            if bool(result.get("started",false)):
+                return {"ok":true,"kind":"supply_mission","worker_id":str(worker.id),"job_id":str(result.get("job_id","")),"resource_id":str(resource)}
+        if building_system.assigned_worker_ids(state,site).size() >= building_system.worker_slots(site):
+            continue
+        # A temporary extra batch uses a vacant slot, never a forced transfer
+        # from another crew. Preserve at least one viable PvE participant.
+        var free_hunters := 0
+        for id in ids:
+            var candidate: DiscipleState = state.disciples[id]
+            if pve_hunt_intent(state,candidate) and pve_priority_ready(candidate) and R24EarnedGear._available(state,candidate) and not pve_paid_preparation_blocked(state,candidate):
+                free_hunters += 1
+        for id in ids:
+            var worker: DiscipleState = state.disciples[id]
+            if worker.work_group_id != &"" or worker.worksite_building_id != &"" or organization.combat_role_for_disciple(state,worker.id) != &"" or command_kind(worker) != &"":
+                continue
+            if not R24EarnedGear.worker_available_for_mentoring(state,worker) or not pve_priority_ready(worker) or not economy.live_labor_enabled(state,worker) or DiscipleTrainingPolicyV2.current_policy(worker) != DiscipleTrainingPolicyV2.POLICY_BALANCED or not mission_preferences_allow(worker.work_preferences,profession):
+                continue
+            if free_hunters <= 1 and pve_hunt_intent(state,worker) and not pve_paid_preparation_blocked(state,worker):
+                continue
+            if not assign_group(state,worker.id,site.worker_group_id):
+                continue
+            if assign_worksite(state,worker.id,site.id) and building_system.work_available(state,profession,worker):
+                var result := perform_work(state,worker,profession)
+                if bool(result.get("started",false)):
+                    worker.metrics["auto_supply_mission"] = 1
+                    return {"ok":true,"kind":"supply_mission","worker_id":str(worker.id),"job_id":str(result.get("job_id","")),"resource_id":str(resource)}
+            assign_group(state,worker.id,&"")
+    return {}
+
 # Vacant-worksite planner for genuine live production. Existing priorities,
 # eligibility and ownership stay authoritative; no forced jobs or new output.
 # One reassignment per planning interval to avoid thrashing.
@@ -610,7 +706,11 @@ func auto_fill_production_worksite(state: SimulationState) -> Dictionary:
     var medicine_hall := building_system.primary_building(state,BuildingSystem.TYPE_ALCHEMY_HALL)
     var pill_stock := SX01PillPolicy.stock_plan(state,medicine_hall) if medicine_hall != null and SX01PillPolicy.active(state) else {}
     var pill_deficit := int(pill_stock.get("deficit_tqd",0))+int(pill_stock.get("deficit_hxd",0))
-    var workshop_inputs: Dictionary = R24EarnedGear.priority_talisman_supply_plan(state).get("inputs",{})
+    var workshop_plan := R24EarnedGear.priority_talisman_supply_plan(state)
+    var mission := _auto_workshop_supply_mission(state,economy,workshop_plan)
+    if bool(mission.get("ok",false)):
+        return mission
+    var workshop_inputs: Dictionary = workshop_plan.get("inputs",{})
     var workshop_missing := building_system.workshop_source_shortfalls(state,workshop_inputs)
     for type in [BuildingSystem.TYPE_LINH_FOREST,BuildingSystem.TYPE_SPIRIT_FIELD,BuildingSystem.TYPE_ALCHEMY_HALL,BuildingSystem.TYPE_MINE,BuildingSystem.TYPE_R24_FORGE]:
         var site := building_system.primary_building(state,type)
