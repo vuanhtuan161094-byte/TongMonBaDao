@@ -597,6 +597,7 @@ func auto_fill_production_worksite(state: SimulationState) -> Dictionary:
     var medicine_hall := building_system.primary_building(state,BuildingSystem.TYPE_ALCHEMY_HALL)
     var pill_stock := SX01PillPolicy.stock_plan(state,medicine_hall) if medicine_hall != null and SX01PillPolicy.active(state) else {}
     var pill_deficit := int(pill_stock.get("deficit_tqd",0))+int(pill_stock.get("deficit_hxd",0))
+    var workshop_inputs: Dictionary = R24EarnedGear.priority_talisman_supply_plan(state).get("inputs",{})
     for type in [BuildingSystem.TYPE_LINH_FOREST,BuildingSystem.TYPE_SPIRIT_FIELD,BuildingSystem.TYPE_ALCHEMY_HALL,BuildingSystem.TYPE_MINE,BuildingSystem.TYPE_R24_FORGE]:
         var site := building_system.primary_building(state,type)
         if site == null or site.status != BuildingSystem.STATUS_ACTIVE or site.worker_group_id == &"" or not state.sect.work_groups.has(str(site.worker_group_id)):
@@ -608,9 +609,9 @@ func auto_fill_production_worksite(state: SimulationState) -> Dictionary:
         var need := 0
         match profession:
             PROF_FORESTRY:
-                need = 120 if warehouse.quantity(state,&"linh_moc") < 40 else 20
+                need = 120 if warehouse.quantity(state,&"linh_moc") < 40 or warehouse.available_quantity(state,&"linh_moc") < int(workshop_inputs.get("linh_moc",0)) else 20
             PROF_MINING:
-                need = 120 if warehouse.quantity(state,&"thanh_thiet") < 40 else 20
+                need = 120 if warehouse.quantity(state,&"thanh_thiet") < 40 or warehouse.available_quantity(state,&"thanh_thiet") < int(workshop_inputs.get("thanh_thiet",0)) else 20
             PROF_HERBALISM:
                 need = 160 if pill_deficit > 0 and warehouse.quantity(state,&"thanh_linh_thao") < 20 else 25
             PROF_ALCHEMY:

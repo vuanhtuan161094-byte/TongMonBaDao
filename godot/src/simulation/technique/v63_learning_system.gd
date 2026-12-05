@@ -721,7 +721,8 @@ func _auto_foundation_skill(state: SimulationState, overrides: Dictionary) -> Di
         var school := str(branches.get(str(learner.v63_combat_branch_id),{}).get("school",""))
         if school.is_empty():
             continue
-        if organization.combat_role_for_disciple(state,learner.id) != OrganizationSystem.ROLE_HUNTER and (school != "formation" or not formation_auto_intent(state,learner)):
+        var hunter := organization.combat_role_for_disciple(state,learner.id) == OrganizationSystem.ROLE_HUNTER or (WorkforceSystem.pve_priority_share(state) > 0 and WorkforceSystem.pve_hunt_intent(state,learner))
+        if not hunter and (school != "formation" or not formation_auto_intent(state,learner)):
             continue
         var basic_id := "tmb.skill.%s.basic.human"%school
         var definition := V63HumanSkillCombatSystem.skill_definition(basic_id)
@@ -771,7 +772,7 @@ func auto_study(state: SimulationState, overrides: Dictionary = {}) -> Dictionar
         # Explicitly assigned hunters can maintain their owned Build during
         # production policy. Occupied workers, direct orders, all study fees,
         # source/prerequisite gates and the original policy remain unchanged.
-        if production and organization.combat_role_for_disciple(state,learner.id) != OrganizationSystem.ROLE_HUNTER:
+        if production and organization.combat_role_for_disciple(state,learner.id) != OrganizationSystem.ROLE_HUNTER and not (WorkforceSystem.pve_priority_share(state) > 0 and WorkforceSystem.pve_hunt_intent(state,learner)):
             continue
         var branch_id := str(learner.v63_combat_branch_id)
         var school := str(branches.get(branch_id,{}).get("school",""))

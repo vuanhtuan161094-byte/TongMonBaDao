@@ -1310,6 +1310,38 @@ static func merchant_material_bom_floor(resource_id: StringName) -> int:
                     _collect_merchant_material_floor(stage.get("inputs",{}))
     return int(_merchant_material_floor_cache.get(key,0))
 
+# One real NPC order per planning review, not a grant or a new market.
+# Leave the quoted fee and protected operating cash available for admission.
+func auto_buy_workshop_shortfall(state: SimulationState, inputs: Dictionary, fee: int, purpose: String) -> Dictionary:
+    if WorkforceSystem.pve_priority_share(state) <= 0 or purpose.is_empty() or not r11_can_invest(state,fee):
+        return {"ok":false,"reason":"workshop_supply_policy_or_capital"}
+    var warehouse := WarehouseSystem.new()
+    sync_market_day(state)
+    var ids: Array = inputs.keys()
+    ids.sort()
+    for raw in ids:
+        if bool(warehouse.rule(state,StringName(str(raw))).get("locked",false)):
+            return {"ok":false,"reason":"workshop_supply_locked"}
+    for raw in ids:
+        var id := StringName(str(raw))
+        var missing := maxi(0,int(inputs[raw])-warehouse.available_quantity(state,id))
+        var price := market_purchase_price(state,id)
+        if missing <= 0 or price <= 0:
+            continue
+        var request := "workshop-supply:%s:%s:%d"%[purpose,str(id),state.tick]
+        if state.sect.economy_a_receipts.has("market-buy:"+request):
+            continue
+        var stock := int(state.sect.economy_a_market_stock.get(str(id),0))
+        var cap := mini(stock,market_buy_remaining(state))
+        cap = mini(cap,maxi(1,int(state.sect.economy_a_policy.get("market_max_per_buy",5))))
+        var quantity := mini(missing,mini(cap,int(maxi(0,r24_available_cash(state)-fee)/price)))
+        if quantity <= 0 or not r11_can_invest(state,fee+quantity*price):
+            continue
+        var bought := buy_from_npc_v1(state,id,quantity,request)
+        if bool(bought.get("ok",false)):
+            return bought
+    return {"ok":false,"reason":"workshop_supply_no_real_npc_stock_or_budget"}
+
 func auto_personal_trade(state: SimulationState, returned_ids: Array = []) -> void:
     if not live_business_enabled(state):
         return
@@ -1319,6 +1351,7 @@ func auto_personal_trade(state: SimulationState, returned_ids: Array = []) -> vo
     ids.sort()
     var warehouse := WarehouseSystem.new()
     var buying_budget := int(r24_available_cash(state)/4)
+    var workshop_inputs: Dictionary = R24EarnedGear.priority_talisman_supply_plan(state).get("inputs",{})
     for raw_id in ids:
         var actor: DiscipleState = state.disciples.get(StringName(str(raw_id)))
         if actor == null or actor.hp <= 0.0 or actor.region_id != &"sect" or not actor.active_pve_encounter_id.is_empty():
@@ -1334,6 +1367,7 @@ func auto_personal_trade(state: SimulationState, returned_ids: Array = []) -> vo
             var rule := warehouse.rule(state,resource)
             var target := maxi(8,state.disciples.size()*2) if R24_SALE_PRICES.has(str(resource)) else maxi(40,state.disciples.size()*4)
             target = maxi(target,maxi(int(rule.get("reserve_min",0)),merchant_material_bom_floor(resource)))
+            target = maxi(target,int(workshop_inputs.get(str(resource),0)))
             var shortage := 0 if bool(rule.get("locked",false)) else maxi(0,target-warehouse.available_quantity(state,resource))
             var quantity := mini(held,mini(shortage,int(mini(buying_budget,r24_available_cash(state))/unit)))
             var request := "auto:%s:%s:%d"%[actor.id,resource,state.tick]
@@ -1875,6 +1909,7 @@ func auto_surplus_dispatch(state: SimulationState) -> Dictionary:
     if market_remaining(state) <= 0:
         return {"ok":false,"reason":"auto_dispatch_no_authorized_surplus"}
     var resource_ids: Array = state.sect.warehouse_rules.keys()
+    var workshop_inputs: Dictionary = R24EarnedGear.priority_talisman_supply_plan(state).get("inputs",{})
     var business := live_business_enabled(state)
     if business:
         for common in BUSINESS_COMMON_GOODS:
@@ -1917,6 +1952,9 @@ func auto_surplus_dispatch(state: SimulationState) -> Dictionary:
                     continue
                 var policy_key := "target_hoi_xuan_dan" if family == MedicineCatalogueV2.FAMILY_HEAL else "target_tu_khi_dan"
                 floor_stock = maxi(floor_stock,int(state.sect.sx01_pill_policy.get(policy_key,0)))
+        # Keep the next demanded BOM *in addition to* any player reserve.
+        # This is only an automatic sale floor, not a lock on consumption.
+        floor_stock = maxi(floor_stock,int(rule.get("reserve_min",0))+int(workshop_inputs.get(str(resource),0)))
         var surplus := maxi(0,warehouse.quantity(state,resource)-floor_stock)
         if surplus <= 0:
             continue

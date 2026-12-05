@@ -455,6 +455,27 @@ static func review_autonomous(owner: SimulationRuntimeOwnerV2, allow_launch: boo
             "hunter":id,"hunters":[id],"region":region}
     return {"ok":true,"action":"no_eligible_hunter"}
 
+# Use the real return window before the next launch. Normal scheduled
+# consumers remain intact; this is bounded by one actual terminal receipt,
+# not per render frame. Never spend without the existing price/stock gates.
+static func _priority_return_services(state: SimulationState, members: Array) -> void:
+    if WorkforceSystem.pve_priority_share(state) <= 0:
+        return
+    EconomySystem.new().auto_personal_trade(state,members)
+    var equipment := EquipmentSystem.new()
+    if state.sect.equipment_policy != EquipmentSystem.POLICY_COMBAT:
+        return
+    for id in members:
+        var member: DiscipleState = state.disciples.get(StringName(str(id)))
+        if member != null and R24EarnedGear.worker_available_for_mentoring(state,member):
+            equipment.try_auto_upgrade(state,member)
+    # Existing commands admit at most one job each and retain their own
+    # occupation, material, protected cash and +25 caps. A paid service
+    # reserves the actual participant/item, so next launch respects it.
+    R24EarnedGear.auto_special_stock_attune(state,false)
+    R24EarnedGear.auto_personal_enhancement(state)
+    V63LearningSystem.new().auto_study(state,V63FeatureGates.persisted_preview_overrides(state))
+
 static func _review_autonomous_active(owner: SimulationRuntimeOwnerV2, encounter: String) -> Dictionary:
     var state := owner.state
     var envelope: Dictionary = state.sect.v2_pve_active_runs[encounter]
@@ -500,8 +521,7 @@ static func _review_autonomous_active(owner: SimulationRuntimeOwnerV2, encounter
         var claimed := session.claim()
         if not bool(claimed.get("ok",false)):
             return claimed
-        if WorkforceSystem.pve_priority_share(state) > 0:
-            EconomySystem.new().auto_personal_trade(state,members)
+        _priority_return_services(state,members)
         var durable := HuntingPveRunV2.commit_owner(owner)
         if not bool(durable.get("ok",false)):
             return durable
@@ -536,8 +556,7 @@ static func _review_autonomous_active(owner: SimulationRuntimeOwnerV2, encounter
     session.minute_phase = 0.0
     # Return the entire original automatic batch atomically. Do not lose
     # individual pending mastery by removing members from the battle first.
-    if WorkforceSystem.pve_priority_share(state) > 0:
-        EconomySystem.new().auto_personal_trade(state,members)
+    _priority_return_services(state,members)
     var durable := HuntingPveRunV2.commit_owner(owner)
     if not bool(durable.get("ok",false)):
         return durable

@@ -529,6 +529,106 @@ static func auto_artifact_order(state: SimulationState) -> Dictionary:
 
 # One canonical self-supply order; explicit personal preference and
 # production/combat policies authorize only existing researched recipes.
+# Read-only demand for the NEXT ordinary talisman investment. The same
+# plan protects inputs from automatic exports and drives actual paid orders.
+# A customer may be hunting right now: the forecast checks owned wallet and
+# compatible slot, not fictional income or an automatic payment from afar.
+# No player reserve/lock is changed. No advance purchase of a whole tech tree.
+static func priority_talisman_supply_plan(state: SimulationState) -> Dictionary:
+    if WorkforceSystem.pve_priority_share(state) <= 0 or not enabled(state) or state.sect.equipment_policy != EquipmentSystem.POLICY_COMBAT:
+        return {}
+    var buildings := BuildingSystem.new()
+    var economy := EconomySystem.new()
+    var site := buildings.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    var hall := buildings.primary_building(state,BuildingSystem.TYPE_MAIN_HALL)
+    if site == null or hall == null or site.status != BuildingSystem.STATUS_ACTIVE:
+        return {}
+    var data: Dictionary = site.production_state
+    if not data.get("jobs",[]).is_empty():
+        return {}
+    var workers: Array = []
+    for id in buildings.active_worker_ids(state,site):
+        var worker: DiscipleState = state.disciples.get(id)
+        if worker != null and worker.hp > 0.0 and worker.injury_level == 0 and DiscipleRealmProgressV2.progression_ready(worker) and worker.work_group_id == &"forge_hall" and int(worker.work_preferences.get("talisman",0)) > 0 and worker.direct_command.is_empty():
+            workers.append(worker)
+    if workers.is_empty():
+        return {}
+    var customers: Array = []
+    for id in _combat_customer_ids(state,state.disciples.keys()):
+        var customer: DiscipleState = state.disciples.get(id)
+        if customer != null and customer.hp > 0.0 and customer.direct_command.is_empty() and DiscipleRealmProgressV2.progression_ready(customer) and _talisman_customer_intent(state,customer):
+            customers.append(customer)
+    if customers.is_empty():
+        return {}
+    var books: Dictionary = data.get("talisman_blueprints",{})
+    var covered: Dictionary = {}
+    for id in books:
+        var known: Dictionary = talisman_catalogue().get(str(id),{})
+        if not known.is_empty():
+            var group := str(known["group"])
+            covered[group] = mini(int(covered.get(group,31)),int(known["realm"]))
+    for raw in data.get("talismans",{}).values():
+        var item: Dictionary = raw
+        var row: Dictionary = talisman_catalogue().get(str(item.get("variant","")),{})
+        if not row.is_empty() and str(item.get("owner_id","")).is_empty() and talisman_occupies_slot(item):
+            var group := str(row["group"])
+            covered[group] = mini(int(covered.get(group,31)),int(row["realm"]))
+    var variants: Array = talisman_catalogue().keys()
+    variants.sort_custom(func(a,b):
+        var ar: Dictionary = talisman_catalogue()[a]
+        var br: Dictionary = talisman_catalogue()[b]
+        if int(ar["realm"]) != int(br["realm"]):
+            return int(ar["realm"]) < int(br["realm"])
+        if int(ar["facility"]) != int(br["facility"]):
+            return int(ar["facility"]) < int(br["facility"])
+        if int(ar["research_fee"]) != int(br["research_fee"]):
+            return int(ar["research_fee"]) < int(br["research_fee"])
+        return str(a) < str(b))
+    for raw_variant in variants:
+        var variant := str(raw_variant)
+        var row: Dictionary = talisman_catalogue()[variant]
+        if int(covered.get(str(row["group"]),31)) <= int(row["realm"]):
+            continue
+        var chosen: DiscipleState = null
+        for worker in workers:
+            if int(worker.v2_realm_progress.get("cultivation",{}).get("realm",0)) >= int(row["realm"]):
+                chosen = worker
+                if worker_available_for_mentoring(state,worker):
+                    break
+        if chosen == null:
+            continue
+        var charges := int(row["charges"])
+        if str(row.get("mode","")) == "charged":
+            charges += maxi(1,ceili(float(charges)*0.5))
+        var price := economy.merchant_special_price(row,{"charges":charges},false)
+        var buyer: DiscipleState = null
+        for customer in customers:
+            if customer == chosen or int(customer.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]):
+                continue
+            if _talisman_owner_slot(data,str(customer.id),str(row["group"]),"") >= 0 and economy.merchant_can_spend(state,customer,price,"merchant-research-demand:"+variant):
+                buyer = customer
+                break
+        if buyer == null:
+            continue
+        var fee := int(row["research_fee"])
+        var inputs: Dictionary = row["research_inputs"]
+        var kind := "talisman_research"
+        if site.level < int(row["facility"]):
+            var upgrade: Dictionary = catalogue().get("forge_upgrades",{}).get(str(site.level),{})
+            if upgrade.is_empty() or hall.level < int(upgrade["hall_min"]):
+                return {}
+            kind = "upgrade"
+            fee = int(upgrade["fee"])
+            inputs = upgrade["bom"]
+        if not economy.r11_can_invest(state,fee):
+            return {}
+        var warehouse := WarehouseSystem.new()
+        for resource in inputs:
+            if bool(warehouse.rule(state,StringName(str(resource))).get("locked",false)):
+                return {}
+        return {"kind":kind,"variant":variant,"worker":str(chosen.id),"buyer":str(buyer.id),"inputs":inputs.duplicate(true),"fee":fee,"site":str(site.id)}
+    return {}
+
 static func auto_talisman_order(state: SimulationState) -> Dictionary:
     var economy := EconomySystem.new()
     if not enabled(state) or not economy.r24_funded_jobs_enabled(state) or not state.sect.workforce_enabled or state.sect.work_policy != WorkforceSystem.POLICY_PRODUCTION or state.sect.equipment_policy != EquipmentSystem.POLICY_COMBAT:
@@ -625,12 +725,21 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
                         break
                 if not demanded:
                     continue
-            var wage := economy.r24_service_wage_cents(state,worker,WorkforceSystem.PROF_TALISMAN,int(row["fee_lt"])*100)
-            if wage >= 0 and economy.live_labor_enabled(state,worker):
-                wage = 0
-            if wage < 0 or not economy.r24_can_admit(state,wage,int(row["fee_lt"])) or not warehouse.can_consume_requirements(state,row["inputs"]):
-                continue
             var kind := "talisman_craft" if personal.has(variant) else "talisman_learn"
+            if kind == "talisman_craft":
+                var wage := economy.r24_service_wage_cents(state,worker,WorkforceSystem.PROF_TALISMAN,int(row["fee_lt"])*100)
+                if wage >= 0 and economy.live_labor_enabled(state,worker):
+                    wage = 0
+                if wage < 0 or not economy.r24_can_admit(state,wage,int(row["fee_lt"])):
+                    continue
+                if not warehouse.can_consume_requirements(state,row["inputs"]):
+                    if WorkforceSystem.pve_priority_share(state) > 0:
+                        var purchased := economy.auto_buy_workshop_shortfall(state,row["inputs"],int(row["fee_lt"]),"talisman-craft:"+variant)
+                        if bool(purchased.get("ok",false)):
+                            return purchased
+                    continue
+            # Learning the already researched design has no craft BOM.
+            # Its own canonical admission owns all actual fees/mentor gates.
             # A paid mentor is optional: both workers explicitly opt into
             # talisman work, and the existing quote owns all costs and slots.
             if kind == "talisman_learn" and int(worker.work_preferences.get("talisman",0)) == 4:
@@ -646,6 +755,18 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
             var order := start_talisman_order(state,worker.id,kind,variant)
             if bool(order.get("ok",false)):
                 return order
+    if WorkforceSystem.pve_priority_share(state) > 0:
+        var demand := priority_talisman_supply_plan(state)
+        if demand.is_empty():
+            return {"ok":false,"reason":"auto_talisman_no_funded_priority_demand"}
+        var crafter: DiscipleState = state.disciples.get(StringName(demand["worker"]))
+        if not worker_available_for_mentoring(state,crafter):
+            return {"ok":false,"reason":"auto_talisman_priority_worker_busy"}
+        if not warehouse.can_consume_requirements(state,demand["inputs"]):
+            return economy.auto_buy_workshop_shortfall(state,demand["inputs"],int(demand["fee"]),"talisman-invest:"+str(demand["variant"]))
+        if str(demand["kind"]) == "upgrade":
+            return start_upgrade(state,crafter.id)
+        return start_talisman_order(state,crafter.id,"talisman_research",str(demand["variant"]))
     # The prior live planner could only consume a blueprint somebody
     # manually researched. An explicit talisman craft preference and a
     # separate affordable customer justify the next ordinary paid investment.

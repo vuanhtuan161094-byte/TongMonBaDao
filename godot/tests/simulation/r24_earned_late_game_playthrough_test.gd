@@ -201,6 +201,7 @@ func _snapshot() -> Dictionary:
         "trade_by_disciple":trade_by_disciple,"npc_purchases":npc_purchases,"invested":invested,
         "transmission":state.sect.v63_learning_opt_in,"equipment_policy":str(state.sect.equipment_policy),
         "forge_level":forge.level if forge != null else 0,
+        "workshop_next_demand":R24EarnedGear.priority_talisman_supply_plan(state),
         "pve_priority_share":WorkforceSystem.pve_priority_share(state),"pve_priority_target":WorkforceSystem.pve_priority_target(state),
         "worker_group_counts":assigned,"roster_details":roster_details,
         "all_quality_tuvi_stock":int(stock.get("held_tqd",0)),
@@ -705,8 +706,9 @@ func _try_earned_dispatch() -> void:
                 workforce.assign_group(state,hauler.id,&"")
             if not hauler.work_preferences.has("logistics"):
                 workforce.set_work_preference(state,hauler.id,WorkforceSystem.PROF_LOGISTICS,4)
+            var workshop_inputs: Dictionary = R24EarnedGear.priority_talisman_supply_plan(state).get("inputs",{})
             for resource in [&"thanh_thiet",&"linh_moc"]:
-                var surplus := maxi(0,warehouse.available_quantity(state,resource)-40)
+                var surplus := maxi(0,warehouse.available_quantity(state,resource)-maxi(40,int(workshop_inputs.get(str(resource),0))))
                 if surplus <= 0:
                     continue
                 var quote := economy.sell_quote_v1(state,resource,1)
