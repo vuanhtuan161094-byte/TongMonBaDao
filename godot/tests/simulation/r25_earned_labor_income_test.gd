@@ -303,4 +303,37 @@ func _run() -> void:
         _fail("merchant_personal_export_replay",export_replay)
         return
     print("R25_MERCHANT_PERSONAL_EXPORT_FIXTURE_PASS "+JSON.stringify(sold_personal))
+    # Pure allocation test: one real authored tradeable high-realm item,
+    # one protected material. No mutation of journey state.
+    var regional_members: Array[String] = [str(buyer.id)]
+    var regional_items := {"tmb.monster.material.r03.essence":3,"linh_thu_cot_ngoc":1}
+    var allocation := HuntingMapV2.merchant_regional_goods_plan(state,regional_members,regional_items)
+    if int(allocation.get("personal",{}).get(str(buyer.id),{}).get("tmb.monster.material.r03.essence",0)) != 3 or allocation.get("warehouse",{}) != {"linh_thu_cot_ngoc":1} or buyer.merchant_goods.has("tmb.monster.material.r03.essence"):
+        _fail("merchant_regional_allocation",allocation)
+        return
+    # Catalogue-level price coverage, distinct from measured affordability.
+    var gear_realms: Dictionary = {}
+    var gear_count := 0
+    for template in R24EarnedGear.catalogue().get("gear",{}):
+        var row: Dictionary = R24EarnedGear.catalogue()["gear"][template]
+        if int(row.get("value",0)) <= 0:
+            _fail("merchant_gear_catalogue_price",template)
+            return
+        gear_realms[int(row["realm"])] = true
+        gear_count += 1
+    if gear_realms.size() != 30:
+        _fail("merchant_gear_realms",gear_realms)
+        return
+    var special_count := 0
+    for row in R24EarnedGear.artifact_catalogue().values():
+        if economy.merchant_special_price(row,{"level":0},true) <= 0:
+            _fail("merchant_artifact_quote",row.get("id",""))
+            return
+        special_count += 1
+    for row in R24EarnedGear.talisman_catalogue().values():
+        if economy.merchant_special_price(row,{"charges":int(row["charges"]),"admitted_charges":int(row["charges"])},false) <= 0:
+            _fail("merchant_talisman_quote",row.get("id",""))
+            return
+        special_count += 1
+    print("R25_MERCHANT_REGIONAL_ALLOCATION_AND_CATALOGUE_PASS "+JSON.stringify({"gear":gear_count,"special":special_count,"realms":gear_realms.size()}))
     quit(0)

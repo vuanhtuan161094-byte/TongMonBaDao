@@ -1259,6 +1259,8 @@ func process_tick(state: SimulationState) -> void:
         economy.auto_capital_recovery(state)
         economy.auto_personal_trade(state)
         economy.auto_surplus_dispatch(state)
+        if state.tick % 120 == 0:
+            auto_reinvest_production(state,economy)
         R24EarnedGear.auto_talisman_order(state)
         R24EarnedGear.auto_special_stock_attune(state,true)
     if state.tick % 30 == 0 and economy.r12_live_consumers_enabled(state) and not sx_v55_bulk_enabled(state):
@@ -1285,6 +1287,57 @@ func process_tick(state: SimulationState) -> void:
             _process_alchemy_jobs(state, building)
         if state.sect.economy_a_enabled and (building.building_type == TYPE_MINE or building.building_type == TYPE_LINH_FOREST):
             _process_resource_timers(state,building)
+
+# Only improve an existing productive site for a real unlocked realm need.
+# Use canonical upgrade quote/commit, not a new construction or budget system.
+# Hold enough materials for ongoing early-game production and preserve the
+# Hall's explicit progression gates. Never interrupt an admitted job.
+func auto_reinvest_production(state: SimulationState, economy: EconomySystem) -> Dictionary:
+    if not economy.live_business_enabled(state) or state.sect.work_policy != WorkforceSystem.POLICY_PRODUCTION:
+        return {"ok":false,"reason":"reinvest_policy"}
+    var highest := 1
+    for actor in state.disciples.values():
+        if actor != null and actor.hp > 0.0 and DiscipleRealmProgressV2.progression_ready(actor):
+            highest = maxi(highest,int(actor.v2_realm_progress.get("cultivation",{}).get("realm",1)))
+    var hall := primary_building(state,TYPE_ALCHEMY_HALL)
+    var deficit := 0
+    if hall != null and SX01PillPolicy.active(state):
+        var demand := SX01PillPolicy.stock_plan(state,hall)
+        deficit = int(demand.get("deficit_tqd",0))+int(demand.get("deficit_hxd",0))
+    var targets: Dictionary = {}
+    if hall != null and deficit > 0 and bool(state.sect.sx01_pill_policy.get("auto_production",false)):
+        var recipe := MedicineCatalogueV2.recipe_id(MedicineCatalogueV2.FAMILY_TUVI,highest)
+        targets[str(TYPE_ALCHEMY_HALL)] = alchemy_registry.required_hall_level(recipe)
+    # Capacity growth for common source production follows actual resident
+    # realm, not a projected 30-realm kit or imaginary income.
+    if highest >= 2:
+        for type in [TYPE_SPIRIT_FIELD,TYPE_MINE,TYPE_LINH_FOREST]:
+            targets[str(type)] = mini(46,highest*2)
+    var warehouse := WarehouseSystem.new()
+    for type in [TYPE_ALCHEMY_HALL,TYPE_SPIRIT_FIELD,TYPE_MINE,TYPE_LINH_FOREST]:
+        var site := primary_building(state,type)
+        if site == null or site.status != STATUS_ACTIVE or site.level >= int(targets.get(str(type),0)) or assigned_worker_ids(state,site).is_empty():
+            continue
+        if not site.production_state.get("jobs",[]).is_empty() or not site.production_state.get("economy_a_jobs",[]).is_empty():
+            continue
+        var busy := false
+        for id in assigned_worker_ids(state,site):
+            var worker: DiscipleState = state.disciples.get(id)
+            if worker != null and (not worker.work_cycle_state.is_empty() or not worker.work_progress.is_empty() or disciple_has_active_timed_recipe(state,id) or disciple_has_active_spirit_plot(state,id)):
+                busy = true
+                break
+        if busy:
+            continue
+        var quote := can_start_upgrade(state,site.id)
+        if not bool(quote.get("ok",false)):
+            continue
+        var cost: Dictionary = quote["cost"]
+        if int(cost.get("spirit_stones",0)) > int(economy.r24_available_cash(state)/4):
+            continue
+        if warehouse.available_quantity(state,&"thanh_thiet") < int(cost.get("thanh_thiet",0))+40 or warehouse.available_quantity(state,&"linh_moc") < int(cost.get("linh_moc",0))+40:
+            continue
+        return start_upgrade(state,site.id)
+    return {"ok":false,"reason":"reinvest_no_funded_demand"}
 
 # The fixed selection or existing funded demand planner requests only a
 # genuinely missing authored ingredient. Qualified downstream alchemy and

@@ -885,6 +885,7 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
     var hunt_gross := 0
     var hunt_tax := 0
     var region_income := 0
+    var regional_personal_income := 0
     var study_income := 0
     var personal_service_income := 0
     var merchant_internal_income := 0
@@ -922,6 +923,7 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
                 hunt_tax += maxi(int(receipt.get("tax",0)),0)
             "r24_region_day":
                 region_income += maxi(int(receipt.get("gross",0)),0)
+                regional_personal_income += clampi(int(receipt.get("merchant_distributed",0)),0,maxi(0,int(receipt.get("gross",0))))
             "personal_hp_service":
                 personal_service_income += maxi(int(receipt.get("cost",0)),0)
             "merchant_pill", "merchant_equipment":
@@ -986,7 +988,7 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
             study_income += maxi(0,int(raw.get("r24_internal_fee_paid",0)))
     return {
         "income":income,"business_distributed":business_distributed,"business_sect_net":income-business_distributed,"origin_income":origin_income,
-        "hunt_gross":hunt_gross,"hunt_tax":hunt_tax,"study_income":study_income,"region_income":region_income,
+        "hunt_gross":hunt_gross,"hunt_tax":hunt_tax,"study_income":study_income,"region_income":region_income,"regional_personal_income":regional_personal_income,
         "purchases":purchases,"seed_costs":seed_costs,"wages":wages,
         "capital_costs":capital_costs,"production_fees":production_fees,"capital_position":r24_capital_position(state),
         "recorded_deliveries":deliveries,
@@ -999,7 +1001,7 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
         "recorded_external_outflow":purchases+seed_costs+capital_costs+production_fees,
         "recorded_internal_net_to_sect":hunt_tax+study_income+personal_service_income+merchant_internal_income-merchant_buyback_cost+merchant_personal_export_tax+legacy_work_tax-wages,
         "net_market_and_wages":income-business_distributed-purchases-wages,
-        "net_recorded":income-business_distributed+origin_income+hunt_tax+study_income+region_income+personal_service_income+merchant_internal_income-merchant_buyback_cost+merchant_personal_export_tax+legacy_work_tax+labor_tax-purchases-seed_costs-capital_costs-production_fees-wages
+        "net_recorded":income-business_distributed+origin_income+hunt_tax+study_income+region_income-regional_personal_income+personal_service_income+merchant_internal_income-merchant_buyback_cost+merchant_personal_export_tax+legacy_work_tax+labor_tax-purchases-seed_costs-capital_costs-production_fees-wages
     }
 
 # SX-05: market throughput scales only after the Sect actually has 30+
@@ -1208,13 +1210,45 @@ func merchant_export_personal_goods(state: SimulationState, actor: DiscipleState
     state.sect.economy_a_event_count += 1
     return {"ok":true,"replay":false,"receipt":receipt.duplicate(true)}
 
-# Keep one unit per type. First offer surplus to Sect; if it cannot pay,
-# use the existing external buyer. Otherwise hold the goods for later.
+# Share half of the already credited regional commission with the actual
+# normal expedition members. The existing daily cap/gross is unchanged.
+# Called ONLY after the canonical victory claim and commission settlement.
+func merchant_share_regional_commission(state: SimulationState, members: Array[String], commission: int) -> Dictionary:
+    if not live_business_enabled(state) or members.is_empty() or commission <= 0:
+        return {}
+    var day := int(state.tick/V2_DAY_TICKS)
+    var key := "r24-region-day:%d"%day
+    if not state.sect.economy_a_receipts.has(key):
+        return {}
+    var receipt: Dictionary = state.sect.economy_a_receipts[key]
+    var pool := mini(int(commission/2),state.sect.spirit_stones)
+    var distributed := 0
+    var shares: Dictionary = {}
+    for index in range(members.size()):
+        var actor: DiscipleState = state.disciples.get(StringName(members[index]))
+        if actor == null:
+            continue
+        var amount := mini(int(pool/members.size())+(1 if index < pool%members.size() else 0),maxi(0,V2_MAX_STONES-actor.spirit_stones))
+        if amount <= 0:
+            continue
+        actor.spirit_stones += amount
+        shares[members[index]] = amount
+        distributed += amount
+    state.sect.spirit_stones -= distributed
+    receipt["merchant_distributed"] = int(receipt.get("merchant_distributed",0))+distributed
+    receipt["merchant_sect_net"] = int(receipt.get("gross",0))-int(receipt["merchant_distributed"])
+    return shares
+
+# Buy only material that the Sect actually needs. Preserve working cash;
+# if supply is sufficient or the buying budget is used up, export directly.
+# Single-unit drops can be sold immediately to fill a genuine shortage.
 func auto_personal_trade(state: SimulationState) -> void:
     if not live_business_enabled(state):
         return
     var ids: Array = state.disciples.keys()
     ids.sort()
+    var warehouse := WarehouseSystem.new()
+    var buying_budget := int(r24_available_cash(state)/4)
     for raw_id in ids:
         var actor: DiscipleState = state.disciples[raw_id]
         if actor == null or actor.hp <= 0.0 or actor.region_id != &"sect" or not actor.active_pve_encounter_id.is_empty():
@@ -1226,16 +1260,41 @@ func auto_personal_trade(state: SimulationState) -> void:
             if not personal_goods_eligible(state,resource):
                 continue
             var unit := maxi(1,int(market_sell_price(resource,state)*70/100))
-            var surplus := maxi(0,int(actor.merchant_goods[raw_resource])-1)
-            var quantity := mini(surplus,int(r24_available_cash(state)/unit))
+            var held := int(actor.merchant_goods[raw_resource])
+            var rule := warehouse.rule(state,resource)
+            var target := maxi(int(rule.get("reserve_min",0)),maxi(40,state.disciples.size()*4))
+            var shortage := maxi(0,target-warehouse.available_quantity(state,resource))
+            var quantity := mini(held,mini(shortage,int(mini(buying_budget,r24_available_cash(state))/unit)))
             var request := "auto:%s:%s:%d"%[actor.id,resource,state.tick]
             if quantity > 0:
-                merchant_buy_personal_goods(state,actor,resource,quantity,request)
-            var remaining := maxi(0,int(actor.merchant_goods.get(str(resource),0))-1)
-            if remaining > 0 and r24_available_cash(state) < unit:
-                var export_quantity := mini(remaining,mini(market_remaining(state),maxi(1,int(state.sect.economy_a_policy.get("market_max_per_sale",5)))))
+                var bought := merchant_buy_personal_goods(state,actor,resource,quantity,request)
+                if bool(bought.get("ok",false)) and not bool(bought.get("replay",false)):
+                    buying_budget -= unit*quantity
+            var remaining := int(actor.merchant_goods.get(str(resource),0))
+            if remaining > 0:
+                # Rich disciples retain one unit when the Sect is already
+                # supplied; cash-poor sellers or unmet need can sell all.
+                var keep := 1 if shortage <= 0 and actor.spirit_stones > unit*4 else 0
+                var export_quantity := mini(maxi(0,remaining-keep),mini(market_remaining(state),maxi(1,int(state.sect.economy_a_policy.get("market_max_per_sale",5)))))
                 if export_quantity > 0:
                     merchant_export_personal_goods(state,actor,resource,export_quantity,request)
+
+# Existing paid timed attunements reserve personal cash by their own job
+# snapshot. No second ledger and cancellation releases the reservation.
+func merchant_reserved_personal_cash(state: SimulationState, actor: DiscipleState, except_receipt: String = "") -> int:
+    var reserved := 0
+    if state == null or actor == null:
+        return reserved
+    for site in state.buildings.values():
+        if not site is BuildingState or site.building_type != BuildingSystem.TYPE_R24_FORGE:
+            continue
+        for job in site.production_state.get("jobs",[]):
+            if str(job.get("merchant_buyer","")) != str(actor.id):
+                continue
+            var key := "merchant-special:"+str(job.get("job_id",""))
+            if key != except_receipt and not state.sect.economy_a_receipts.has(key):
+                reserved += maxi(0,int(job.get("merchant_price",0)))
+    return reserved
 
 # Personal purchases do not consume the last basic recovery budget. The
 # authored item value or material + service quote scales with content tier.
@@ -1246,7 +1305,8 @@ func merchant_can_spend(state: SimulationState, actor: DiscipleState, cost: int,
     if reserve:
         var realm := clampi(int(actor.v2_realm_progress.get("cultivation",{}).get("realm",1)),1,30)
         floor_cash = maxi(10,2*int(merchant_medicine_prices(MedicineCatalogueV2.item_id(MedicineCatalogueV2.FAMILY_HEAL,realm,1)).get("internal",0)))
-    return actor.spirit_stones >= cost and actor.spirit_stones-cost >= floor_cash
+    var available := maxi(0,actor.spirit_stones-merchant_reserved_personal_cash(state,actor,receipt_key))
+    return available >= cost and available-cost >= floor_cash
 
 func merchant_gear_price(item: Dictionary) -> int:
     if not bool(item.get("r24_earned",false)) or not R24EarnedGear.valid_item(item):
@@ -1296,7 +1356,7 @@ func merchant_consume_pill(state: SimulationState, actor: DiscipleState, resourc
         return {"ok":false,"reason":"merchant_unpriced_pill"}
     var charged := listed
     var healing := resource_id == &"hoi_xuan_dan" or str(MedicineCatalogueV2.parse_item(resource_id).get("family","")) == MedicineCatalogueV2.FAMILY_HEAL
-    if actor.spirit_stones < charged:
+    if actor.spirit_stones-merchant_reserved_personal_cash(state,actor) < charged:
         if healing and actor.hp/maxf(actor.max_hp,1.0) <= 0.35:
             charged = 0
         else:

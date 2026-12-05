@@ -325,6 +325,62 @@ static func preview_body_guarantee(state: SimulationState, spawn_data: Dictionar
         return {"linh_tuy":1}
     return {}
 
+# Only ordinary, canonical finite regional victories with a committed
+# terminal roster qualify for personal trade. Boss/Elite, named leaders,
+# summons, codex and guaranteed gate materials remain on their old path.
+static func _merchant_ordinary_members(state: SimulationState, spawn_data: Dictionary, battle: MapBattleV2) -> Array[String]:
+    var result: Array[String] = []
+    if not EconomySystem.new().live_business_enabled(state) or not R24_REGIONS.has(str(spawn_data.get("region_id",""))) or bool(spawn_data.get("has_boss",false)) or not str(spawn_data.get("v63_boss_id","")).is_empty() or not str(spawn_data.get("r24_local_leader_id","")).is_empty():
+        return result
+    var terminal: Dictionary = state.sect.v2_pve_settlement_receipts.get(battle.encounter_id,{})
+    if str(terminal.get("outcome","")) != "win" or str(terminal.get("region_id","")) != str(spawn_data.get("region_id","")) or not str(terminal.get("v63_boss_id","")).is_empty() or not str(terminal.get("r24_local_leader_id","")).is_empty():
+        return result
+    for actor in battle.actors.values():
+        if str(actor.get("side","")) == "monster" and (str(actor.get("tier","")) != "normal" or bool(actor.get("v63_summon_no_reward",false)) or not str(actor.get("v63_boss_id","")).is_empty()):
+            return []
+    var members: Dictionary = terminal.get("members",{})
+    for raw_id in members:
+        var id := str(raw_id)
+        var disciple: DiscipleState = state.disciples.get(StringName(id))
+        if disciple != null and DiscipleRealmProgressV2.progression_ready(disciple) and str(battle.actors.get(id,{}).get("side","")) == "disciple":
+            result.append(id)
+    result.sort()
+    return result
+
+# Pure allocation of already-rolled ordinary merchandise. Leave any
+# untradeable / full personal stack in the original canonical Warehouse.
+static func merchant_regional_goods_plan(state: SimulationState, members: Array[String], items: Dictionary) -> Dictionary:
+    var personal: Dictionary = {}
+    var common := items.duplicate(true)
+    if members.is_empty():
+        return {"personal":personal,"warehouse":common}
+    var keys: Array = items.keys()
+    keys.sort()
+    var cursor := 0
+    for raw_id in keys:
+        var resource := str(raw_id)
+        if not EconomySystem.R24_SALE_PRICES.has(resource):
+            continue
+        var amount := maxi(0,int(items[raw_id]))
+        for offset in range(members.size()):
+            var index := (cursor+offset)%members.size()
+            var id := members[index]
+            var actor: DiscipleState = state.disciples.get(StringName(id))
+            if actor == null:
+                continue
+            var share := int(amount/members.size())+(1 if offset < amount%members.size() else 0)
+            var owned: Dictionary = personal.get(id,{})
+            var room := maxi(0,WarehouseSystem.MAX_SAFE_STACK-int(actor.merchant_goods.get(resource,0)))
+            var allocated := mini(room,share)
+            if allocated > 0:
+                owned[resource] = allocated
+                personal[id] = owned
+                common[raw_id] = int(common[raw_id])-allocated
+        cursor = (cursor+amount)%members.size()
+        if int(common[raw_id]) == 0:
+            common.erase(raw_id)
+    return {"personal":personal,"warehouse":common}
+
 static func claim_reward(state: SimulationState, spawn_data: Dictionary, battle: MapBattleV2,
         preview_overrides: Dictionary = {}) -> Dictionary:
     if not state.sect.p3_7_resources_enabled or battle == null or battle.active:
@@ -388,6 +444,10 @@ static func claim_reward(state: SimulationState, spawn_data: Dictionary, battle:
             if not bool(gear_plan.get("ok",false)):
                 return gear_plan
     var items := preview_reward(spawn_data)
+    var merchant_members := _merchant_ordinary_members(state,spawn_data,battle)
+    var personal_plan := merchant_regional_goods_plan(state,merchant_members,items)
+    var warehouse_items: Dictionary = personal_plan["warehouse"]
+    var personal_items: Dictionary = personal_plan["personal"]
     # The R24 roster above is canonical. Realm one uses its existing
     # finite legacy spawn but must independently verify the whole roster.
     # No extra award for continuous-world, repeated claim, or summons.
@@ -395,27 +455,31 @@ static func claim_reward(state: SimulationState, spawn_data: Dictionary, battle:
         var supply := enhancement_boss_supply(spawn_data,battle)
         for id in supply:
             items[id] = int(items.get(id,0))+int(supply[id])
+            warehouse_items[id] = int(warehouse_items.get(id,0))+int(supply[id])
     var guaranteed := preview_body_guarantee(state,spawn_data)
     for item_id in guaranteed.keys():
         items[item_id] = int(items.get(item_id,0))+int(guaranteed[item_id])
+        warehouse_items[item_id] = int(warehouse_items.get(item_id,0))+int(guaranteed[item_id])
     var codex_items := V63SectArchiveSystem.boss_victory_manual(state,spawn_data,battle,preview_overrides)
     for item_id in codex_items:
         items[item_id] = int(items.get(item_id,0))+int(codex_items[item_id])
+        warehouse_items[item_id] = int(warehouse_items.get(item_id,0))+int(codex_items[item_id])
     var registry := ResourceRegistry.new()
     var warehouse := WarehouseSystem.new()
     # Preflight ALL items before mutation: all-or-nothing, no partial payout.
     for item_id in items.keys():
-        var count := int(items[item_id])
-        if not registry.has(StringName(item_id)) or count <= 0:
+        if not registry.has(StringName(item_id)) or int(items[item_id]) <= 0:
             return {"ok":false,"reason":"unregistered_resource"}
+    for item_id in warehouse_items:
+        var count := int(warehouse_items[item_id])
         if count > warehouse.MAX_SAFE_STACK - warehouse.quantity(state,StringName(item_id)):
             return {"ok":false,"reason":"warehouse_overflow"}
-    var ids: Array = items.keys()
+    var ids: Array = warehouse_items.keys()
     ids.sort()
     var old_items := state.sect.warehouse_resources.duplicate(true)
     var old_events := state.sect.warehouse_event_count
     for item_id in ids:
-        if not warehouse.add(state,StringName(item_id),int(items[item_id])):
+        if not warehouse.add(state,StringName(item_id),int(warehouse_items[item_id])):
             state.sect.warehouse_resources = old_items
             state.sect.warehouse_event_count = old_events
             return {"ok":false,"reason":"warehouse_commit_failed"}
@@ -432,12 +496,19 @@ static func claim_reward(state: SimulationState, spawn_data: Dictionary, battle:
         state.sect.v2_body_material_progress["linh_tuy_thanh_truc_wins"] = (
             (progress+1) % LINH_TUY_GUARANTEE_WINS
         )
+    # No extra drop is minted; the same claim flag protects all allocations.
+    for id in personal_items:
+        var owner: DiscipleState = state.disciples[StringName(id)]
+        for resource in personal_items[id]:
+            owner.merchant_goods[resource] = int(owner.merchant_goods.get(resource,0))+int(personal_items[id][resource])
     var gear_ids := R24EarnedGear.deliver_equipment_loot(state,gear_plan)
     state.sect.v2_pve_reward_claims[encounter_id] = true
     var commission := _r24_settle_commission(state,region)
+    var regional_shares := EconomySystem.new().merchant_share_regional_commission(state,merchant_members,commission)
     var rare_blueprint := R24EarnedGear.record_boss_blueprint(state,spawn_data,battle)
     return {"ok":true,"encounter_id":encounter_id,"region_id":spawn_data["region_id"],
-        "level":spawn_data["level"],"items":items,"equipment_ids":gear_ids,"regional_commission_lt":commission,"r24_rare_blueprint":rare_blueprint}
+        "level":spawn_data["level"],"items":items,"equipment_ids":gear_ids,"regional_commission_lt":commission,"r24_rare_blueprint":rare_blueprint,
+        "personal_items":personal_items,"warehouse_items":warehouse_items,"regional_commission_shares":regional_shares}
 
 static func enhancement_boss_supply(spawn_data: Dictionary, battle: MapBattleV2) -> Dictionary:
     if battle == null or battle.active or battle.world_mode or battle.outcome != "win" or str(spawn_data.get("encounter_id","")) != battle.encounter_id:

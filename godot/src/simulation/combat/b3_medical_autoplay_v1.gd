@@ -78,7 +78,7 @@ static func review(state: SimulationState, battle: MapBattleV2) -> void:
             pill_id = &"hoi_xuan_dan"
         var used := {"ok":false}
         if pill_id != &"":
-            used = B3PillSatietyV1.consume(state,d,pill_id,B3PillSatietyV1.next_sequence(d))
+            used = EconomySystem.new().merchant_consume_pill(state,d,pill_id,B3PillSatietyV1.next_sequence(d))
         if used["ok"]:
             p["heals"] = int(p["heals"])+1
             p["status"] = "PILL_RECOVERY"

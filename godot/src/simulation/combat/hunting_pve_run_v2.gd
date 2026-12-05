@@ -893,6 +893,11 @@ func claim() -> Dictionary:
                 receipt["r24_rare_blueprint"] = str(result["r24_rare_blueprint"])
             if HuntingMapV2.R24_REGIONS.has(region_id):
                 receipt["regional_commission_lt"] = int(result.get("regional_commission_lt",0))
+                if not result.get("personal_items",{}).is_empty():
+                    receipt["merchant_personal_items"] = result["personal_items"].duplicate(true)
+                    receipt["merchant_warehouse_items"] = result["warehouse_items"].duplicate(true)
+                if not result.get("regional_commission_shares",{}).is_empty():
+                    receipt["merchant_regional_shares"] = result["regional_commission_shares"].duplicate(true)
             if mode == "multicamp":
                 receipt["mode"] = mode
                 receipt["camp_id"] = PveMultiCampPopulationV1.camp_id(camp_index)
