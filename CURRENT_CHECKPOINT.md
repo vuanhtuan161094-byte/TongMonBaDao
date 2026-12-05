@@ -13,7 +13,7 @@
 | Baseline code đã đối chiếu | [`bb575f3f98d30d1b66bf6666fba6372e43b96dcb`](https://github.com/vuanhtuan161094-byte/TongMonBaDao/commit/bb575f3f98d30d1b66bf6666fba6372e43b96dcb). Commit hợp nhất tiến độ chỉ thay tài liệu; cần đọc lại live HEAD trước công việc tiếp theo. |
 | Mục tiêu sản phẩm hiện tại | **Một game Web, một save, một pipeline.** Godot 4.7.2; chưa có nghiệm thu Web toàn vòng chơi. Các yêu cầu Windows/Android và merge trong mô tả release cũ không phải lệnh thực thi hiện hành. |
 | Checkpoint hình ảnh gần nhất | **AT03-R5 — Natural Modular Terrain**, theo cập nhật trực tiếp của Đại nhân; **chưa commit, chưa đối chiếu hiện vật, chưa nghiệm thu Godot/Web**. |
-| Việc sản xuất tiếp theo | **AT07 — Native Architecture Calibration**, bốn mẫu: Đại Điện, Đệ Tử Xá, Linh Điền, Luyện Khí Điện. **NEXT / chưa bắt đầu**; cần truy xuất bộ R5 thực tế trước. |
+| Việc sản xuất tiếp theo | **AT07 — TOTAL EVOLUTION ATLAS REBUILD**. Chủ dự án chọn A/C/C/B/A: quốc phong rực rỡ, 7 mốc Lv1/10/20/30/50/75/100, tiến hóa kiến trúc + vật liệu + linh khí, màu riêng theo nghề, atlas nhiều cấp cùng họ. AT07 cũ bị loại; pilot Đại Điện → Đệ Tử Xá → Linh Điền → Luyện Khí Điện. **DESIGN LOCK / PILOT PENDING.** |
 | CI của baseline | [Run #200 — 47377202555](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/47377202555), **FAIL** tại `R24 funded forestry mentor lifecycle mismatch`. Các nhóm khác có PASS riêng; không gọi cả baseline là CI xanh. |
 | Hợp nhất ở lượt này | Tập hợp trạng thái, bằng chứng, nợ và thứ tự làm; không triển khai AT07, sửa gameplay, thay asset, đổi công thức hoặc nghiệm thu sản phẩm. |
 
@@ -37,7 +37,7 @@
 |---|---|---|---|
 | Nền tảng và quyền sở hữu dữ liệu | CODE: một simulation clock/scheduler, SaveService, Warehouse, receipt và One Active Job. Parser và SAFE-02 của baseline PASS. | Các consumer phải cùng giữ nguồn dữ liệu, payment, cancellation, replay và save migration; chưa nghiệm thu toàn game. | [Kiến trúc][audit-architecture], [execution][audit-execution], [CI][audit-ci] |
 | MAP01 — terrain/đường/bờ nước | OWNER-REPORTED: AT03-R5 có montage modular mới và QA tĩnh được báo cáo. Freeform 512×512, khoảng đất tự xây và lớp terrain/road/scenery/building là DESIGN LOCK. | Thu hồi source/manifest/ảnh/log R5; kiểm tra hiện vật và phối hợp với kiến trúc. Godot/Web PENDING. Không quay về AT01/T01 vì header cũ. | [MAP01](docs/P3_ASSET_MAP_ENVIRONMENT.md), mục 3 dưới đây |
-| MAP01 — kiến trúc/công trình | AT07 NEXT: bốn mẫu Đại Điện, Đệ Tử Xá, Linh Điền, Luyện Khí Điện. | Chưa xác nhận đủ bốn asset, tỷ lệ/pivot/cửa/footprint/bóng; chưa có bộ AT07 được duyệt hoặc native evidence. | [MAP01](docs/P3_ASSET_MAP_ENVIRONMENT.md), mục 4 |
+| MAP01 — kiến trúc/công trình | AT07 EVOLUTION ATLAS: 7 mốc ngoại hình, atlas cùng họ; loại bộ kiến trúc thử cũ. | Pilot 4 họ, kiểm tra nguồn/alpha/footprint/pivot/cửa/độ đồng nhất; chưa duyệt ảnh hoặc native evidence. | [MAP01](docs/P3_ASSET_MAP_ENVIRONMENT.md), mục 4 |
 | UI/UX và 12 cơ sở | Baseline CODE có 3 B1 và 9 destination dùng fullscreen host; có profile, thao tác thật, guide 5 bước, shortcut và receipt goals. Đại nhân đang chỉnh lại hướng trình bày; MAP01 là phần đã xác định rõ. | Cần chốt màn nào giữ/thay và nghiệm thu bản mới. Funded gate, refresh, gate nhà phụ, XP text là nợ tích hợp vào màn đích. Không suy ra cả 12 màn đã hoàn thiện hoặc đã được duyệt làm lại. | [Product contract][audit-product], mục 5 U01–U02 |
 | Tuyển và hồ sơ đệ tử | CODE: tuyển V2, D7/identity, Tu Vi và Body; không cần dựng một hệ tuyển song song. | Thức tỉnh bloodline/physique/destiny và lifespan/rescue/reincarnation/inheritance chưa có vòng V2 hoàn chỉnh được chứng minh; giữ OPEN theo schema, không tự mở rộng scope. | [Recruitment][audit-recruit], [Schema][audit-disciple] |
 | Tu Vi, Luyện Thể và đột phá | CODE: 30 cảnh giới × 10 tầng, phân biệt natural/fixed XP, major gate do người chơi yêu cầu, kiểm nguồn/vật liệu/rollback Body. | Chứng minh earned progression tại các mốc 1→11→21→30 và pacing thực tế; giữ EXP LOCK. | [Realm][audit-realm], [Body transaction][audit-body] |
@@ -67,24 +67,10 @@
 - Tự đánh giá của checkpoint: **8/10**, đường đất và bờ nước còn chưa thật tự nhiên. Đây không phải nghiệm thu của chủ dự án.
 - Trạng thái: **montage tĩnh; chưa nghiệm thu Godot Web; chưa commit GitHub**. Không xem terrain đã hoàn tất toàn bộ và không tiếp tục đánh bóng vô hạn trước khi thử công trình.
 
-## 4. Công việc tiếp theo — AT07 Native Architecture Calibration
+## 4. Công việc tiếp theo — AT07 Total Evolution Atlas Rebuild
 
-**Mục tiêu:** ghép bốn công trình mẫu với nền AT03-R5 để chốt tính đồng nhất của kiến trúc, terrain và cách xây tự do trước khi nhân rộng. **Trạng thái: NEXT / NOT STARTED / INPUTS UNLOCATED.** Đợt hợp nhất tài liệu không tự bắt đầu sản xuất asset hoặc kích hoạt runtime.
+**DESIGN LOCK / PILOT PENDING.** Owner selection A/C/C/B/A supersedes earlier single-grade calibration. Read [MAP01 design authority](docs/P3_ASSET_MAP_ENVIRONMENT.md#at07--evolution-atlas-lock-owner-selection-accba-2026-12-05). Pilot four families, first sheet Đại Điện Lv1/10/20/30, second sheet remaining Lv50/75/100. All grades preserve logical footprint and door, separate effects, no gameplay changes. Confirm actual source files, grade identity, alpha, projection and composition using real sprites. R5 screenshots alone do not establish a recoverable module kit. Reuse earlier reproducible modules only with explicit fallback labeling. Stop failed art before bulk production; separate static candidate, owner approval, native and Web evidence. No new runtime activation, design fork, Save changes, main merge, Codex Cloud or paid services.
 
-**Đầu vào cần truy xuất:**
-
-1. Bộ R5 thật: source/module, montage M03/M04, cấu hình ghép và bằng chứng QA đang có; ghi đường dẫn, phiên bản/hash và nơi lưu. Không tự đặt đường dẫn hoặc dựng lại một bản “R5” khác.
-2. Kiểm kê ứng viên của **Đại Điện, Đệ Tử Xá, Linh Điền, Luyện Khí Điện**: asset nào có, thiếu gì, nguồn và mức duyệt. Chưa có bằng chứng đủ cả bốn.
-3. Quy ước theo [MAP01 MASTER DESIGN LOCK](docs/P3_ASSET_MAP_ENVIRONMENT.md#map01--master-design-lock-2026-12-04): projection, camera/world scale, điểm chân, footprint, cửa, bóng và layering. Reuse phù hợp trước; thiếu asset ghi rõ và dùng quy trình authoring được phép.
-
-**Đầu ra của một gói AT07:**
-
-- Manifest/selection sheet bốn công trình với source, file/hash, scale, pivot, footprint, door, roof overhang, shadow và render bounds.
-- Contact/composition dùng cùng module trong M03/M04 hoặc layout tương đương được ghi rõ; kiểm tra ở 1× và zoom đại diện, cửa nối đường, độ che khuất và khoảng trống xây dựng.
-- Bảng lỗi còn lại và quyết định giữ/sửa cho từng mẫu; tách **self review**, **owner visual approval**, **native QA**.
-- Sau visual gate và đúng phạm vi native được phép: scene/capture Godot thật có phiên bản nguồn/asset. **Montage không thay native evidence; native không thay nghiệm thu Web.**
-
-**Điều kiện khép gói:** truy xuất được đầu vào → bốn mẫu đạt scale/pivot/door/footprint và nhìn đồng nhất → có review của chủ dự án → có native evidence cho phạm vi được phép. Nếu một gate chưa đạt, ghi chính xác gate và hiện vật thiếu; không tự chuyển sang hàng loạt công trình, toàn 12 UI, AS-CHAR hoặc VFX. Không triển khai freeform runtime/asset activation chỉ từ việc phê duyệt bản kế hoạch này.
 
 ## 5. Nợ đã xác định — một danh sách, không mở nhiều đợt sửa song song
 
@@ -109,7 +95,7 @@ Các ID dưới đây là mã theo dõi trong bảng hiện hành, trỏ về h�
 
 | Thứ tự | Gói / trọng tâm | Điều kiện xong để chuyển tiếp |
 |---|---|---|
-| **1 — NEXT** | **AT07: bốn công trình trên nền R5** | Đủ hiện vật R5, manifest bốn mẫu, review hình ảnh, native proof đúng scope. Mục 4 là work packet hiện hành; không làm lại terrain từ đầu. |
+| **1 — NEXT** | **AT07: evolution atlas, bốn họ thí điểm** | Atlas nhiều mốc cùng họ, nguồn/pivot/cửa/footprint, ghép thật, review mỹ thuật, native proof đúng scope. Mục 4 là work packet hiện hành. |
 | 2 | MAP01: module được duyệt, xây/di chuyển công trình và nền trong game | Một lát cắt freeform thật; giữ IDs, level, vốn, worker, inventory khi đặt/di chuyển/save/reload; đối chiếu native và Web ở scope được phép. Không cần mass-produce trước lát cắt. |
 | 3 | UI/UX vòng đầu game | Chốt màn giữ/thay; New Game → Đại Điện → tuyển → phân việc → kho → sản xuất có command, timer, feedback và back navigation thật. Khép G01/U01/U02 cùng backend policy G02; lần lượt nghiệm thu màn dùng trong vòng này. |
 | 4 | Gameplay contracts và kinh tế | Khép E01/E02 trước rebalance; rồi E03–E05, paid learning/mastery và vòng 8 nghề. CI cần thiết đạt tại đúng SHA; không fake tài nguyên hoặc chỉnh formula chỉ để qua test. Có thể đưa E01 lên trước nếu nó chặn nghiệm thu gói 2/3, nhưng ghi rõ thay đổi focus. |
