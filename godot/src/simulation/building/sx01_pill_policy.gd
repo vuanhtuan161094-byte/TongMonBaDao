@@ -324,7 +324,7 @@ static func review(state: SimulationState) -> void:
                     and MedicineAllocationV2.legacy_heal_useful_for_auto(disciple):
                     medicine_id = HXD
                 if medicine_id != &"":
-                    var healed := B3PillSatietyV1.consume(state, disciple, medicine_id, B3PillSatietyV1.next_sequence(disciple))
+                    var healed := EconomySystem.new().merchant_consume_pill(state, disciple, medicine_id, B3PillSatietyV1.next_sequence(disciple))
                     if bool(healed.get("ok", false)) and not bool(healed.get("replay", false)):
                         continue
         # Only explicitly Chuyên Tu disciples auto-consume Tụ Khí Đan;
@@ -344,7 +344,7 @@ static func review(state: SimulationState) -> void:
             tuvi_pill = TQD
         if tuvi_pill == &"":
             continue
-        var consumed := B3PillSatietyV1.consume(state, disciple, tuvi_pill, B3PillSatietyV1.next_sequence(disciple))
+        var consumed := EconomySystem.new().merchant_consume_pill(state, disciple, tuvi_pill, B3PillSatietyV1.next_sequence(disciple))
         if bool(consumed.get("ok", false)) and not bool(consumed.get("replay", false)):
             used_today[str(disciple.id)] = count + 1
     policy["auto_tu_khi_used"] = used_today

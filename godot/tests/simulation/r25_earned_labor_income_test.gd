@@ -224,4 +224,51 @@ func _run() -> void:
         _fail("business_cashflow",business_report)
         return
     print("R25_REAL_BUSINESS_SPLIT_PASS "+JSON.stringify({"sale":sold,"wallet_delta_sum":sum_share,"cold_save":true,"cashflow":business_report}))
+    var merchant_realms: Dictionary = {}
+    var medicine_count := 0
+    for resource_id in MedicineCatalogueV2.all_item_ids():
+        if not bool(MedicineCatalogueV2.definition(resource_id).get("craftable",false)):
+            continue
+        var prices := economy.merchant_medicine_prices(resource_id)
+        var internal_price := int(prices.get("internal",0))
+        var exported := int(prices.get("export",0))
+        if internal_price <= 0 or exported <= internal_price or int(prices.get("buyback",0)) >= internal_price or economy.market_sell_price(resource_id,state) != exported:
+            _fail("merchant_authored_medicine_quote",{"resource":str(resource_id),"prices":prices})
+            return
+        var parsed_item := MedicineCatalogueV2.parse_item(resource_id)
+        merchant_realms[int(parsed_item["realm"])] = true
+        medicine_count += 1
+    if merchant_realms.size() != 30:
+        _fail("merchant_missing_realms",merchant_realms)
+        return
+    print("R25_MERCHANT_30_REALM_PRICE_ARITHMETIC_PASS "+str(medicine_count))
+    # Independent transaction fixture AFTER the earned-only checks.
+    # Do not save this modified fixture or use it as a journey source.
+    var buyer: DiscipleState = null
+    for member in state.disciples.values():
+        if not B3MedicalAutoplayV1.busy(state,member) and DiscipleRealmProgressV2.progression_ready(member):
+            buyer = member
+            break
+    if buyer == null:
+        _fail("merchant_fixture_no_idle_buyer")
+        return
+    var medicine_id := MedicineCatalogueV2.item_id(MedicineCatalogueV2.FAMILY_HEAL,int(buyer.v2_realm_progress.get("cultivation",{}).get("realm",1)),1)
+    var fee := int(economy.merchant_medicine_prices(medicine_id)["internal"])
+    buyer.hp = buyer.max_hp*0.5
+    buyer.spirit_stones = fee+50
+    if not warehouse.add(state,medicine_id,1) or not bool(B3PillSatietyV1.enable(state,buyer).get("ok",false)):
+        _fail("merchant_fixture_setup")
+        return
+    var merchant_before := state.sect.spirit_stones
+    var medicine_stock := warehouse.quantity(state,medicine_id)
+    var seq := B3PillSatietyV1.next_sequence(buyer)
+    var bought := economy.merchant_consume_pill(state,buyer,medicine_id,seq)
+    if not bool(bought.get("ok",false)) or buyer.spirit_stones != 50 or state.sect.spirit_stones != merchant_before+fee or warehouse.quantity(state,medicine_id) != medicine_stock-1:
+        _fail("merchant_consumer_transaction",bought)
+        return
+    var merchant_replay := economy.merchant_consume_pill(state,buyer,medicine_id,seq)
+    if not bool(merchant_replay.get("replay",false)) or buyer.spirit_stones != 50 or state.sect.spirit_stones != merchant_before+fee or warehouse.quantity(state,medicine_id) != medicine_stock-1:
+        _fail("merchant_consumer_replay",merchant_replay)
+        return
+    print("R25_MERCHANT_PAID_PILL_FIXTURE_PASS "+JSON.stringify(bought))
     quit(0)

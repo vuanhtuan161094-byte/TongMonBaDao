@@ -1564,6 +1564,10 @@ func _v57_alchemy_plan(state: SimulationState, hall: BuildingState,
     var requirements := alchemy_registry.inputs(recipe_id)
     var requested := int(hall.production_state.get("v57_selected_quality",0))
     var high_recipe := MedicineCatalogueV2.parse_recipe(recipe_id)
+    # Demand mode uses the existing authored standard Q1 batch, not the
+    # legacy single-pill pilot. Fixed/manual and in-flight jobs untouched.
+    if requested == 0 and not high_recipe.is_empty() and EconomySystem.new().live_business_enabled(state) and str(state.sect.sx01_pill_policy.get("recipe_mode","")) == "demand":
+        requested = 1
     if int(high_recipe.get("realm",0)) >= 3:
         # No legacy two-LT salary or SX bulk multiplier for these new plans.
         if not EconomySystem.new().r24_funded_jobs_enabled(state) or sx_v55_bulk_enabled(state):
