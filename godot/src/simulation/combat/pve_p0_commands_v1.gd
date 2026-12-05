@@ -417,11 +417,8 @@ static func _formation_offer(state: SimulationState, batch: Array, eligible: Arr
         return {"ok":true,"ids":batch,"offer":{},"parties":{}}
     suppliers.sort()
     if suppliers.is_empty():
-        var training: Array = []
-        for id in batch:
-            if bool(practice.get(str(id),false)):
-                training.append(str(id))
-        return {"ok":not training.is_empty(),"ids":training,"offer":{},"parties":{}}
+        # An occupied specialist cannot stop ordinary eligible hunts.
+        return {"ok":true,"ids":batch,"offer":{},"parties":{}}
     var provider_id := str(suppliers[0])
     for id in batch:
         if suppliers.has(str(id)):
@@ -449,7 +446,7 @@ static func _formation_offer(state: SimulationState, batch: Array, eligible: Arr
                 clients.append(str(id))
     var economy := EconomySystem.new()
     var fee_total := int(AUTO_HUNT_TRIP_SECONDS)
-    if not clients.is_empty() and economy.r24_available_cash(state) >= fee_total:
+    if (not clients.is_empty() or not learners.is_empty()) and economy.r24_available_cash(state) >= fee_total:
         var funded_roster: Array = [provider_id]
         funded_roster.append_array(clients)
         for id in learners:
@@ -477,8 +474,9 @@ static func _formation_offer(state: SimulationState, batch: Array, eligible: Arr
         for id in rejected:
             clients.erase(id)
     if clients.is_empty():
-        # No paying demand: do not dispatch a specialist for fictional income.
-        return {"ok":not learners.is_empty(),"ids":learners,"offer":{},"parties":{}}
+        # No funded service is sold, but the original eligible roster
+        # may still hunt and earn. No escort fee or benefit is invented.
+        return {"ok":true,"ids":batch,"offer":{},"parties":{}}
     var roster: Array = [provider_id]
     roster.append_array(clients)
     for id in learners:

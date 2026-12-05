@@ -363,8 +363,8 @@ static func _talisman_owner_slot(data: Dictionary, owner: String, group: String,
 # A PvE-first player policy also expresses combat demand, but explicit
 # zero personal/group talisman preferences remain an opt-out. Profession
 # admission is still restricted to the actual assigned opted-in crafter.
-# First real output opens the commercial gate. A completed craft remains
-# evidence even when stock is consumed. Manual/Boss commands do not use it.
+# First real output opens paid-preparation tracking, not a hard admission
+# gate for ordinary hunts. The actual purchase/attunement proof stays strict.
 static func hunt_talisman_status(state: SimulationState, member: DiscipleState) -> Dictionary:
     if state == null or member == null or not enabled(state):
         return {"required":false,"ready":false,"reason":"talisman_system_unavailable"}
@@ -600,6 +600,43 @@ static func priority_talisman_supply_plan(state: SimulationState) -> Dictionary:
     if customers.is_empty():
         return {}
     var books: Dictionary = data.get("talisman_blueprints",{})
+    # Feed an already learned recipe's real missing BOM into the same
+    # market/source mission planner before looking for new research.
+    # A single unowned stock item or pending craft suppresses this reserve.
+    if not has_jobs:
+        var known_ids: Array = books.keys()
+        known_ids.sort()
+        for raw_known in known_ids:
+            var known_id := str(raw_known)
+            var known: Dictionary = talisman_catalogue().get(known_id,{})
+            if known.is_empty() or not bool(known.get("enabled",false)) or site.level < int(known["facility"]):
+                continue
+            var stocked := false
+            for raw_item in data.get("talismans",{}).values():
+                var item: Dictionary = raw_item
+                var item_row: Dictionary = talisman_catalogue().get(str(item.get("variant","")),{})
+                if str(item_row.get("group","")) == str(known["group"]) and str(item.get("owner_id","")).is_empty() and talisman_occupies_slot(item):
+                    stocked = true
+                    break
+            if stocked:
+                continue
+            var warehouse := WarehouseSystem.new()
+            if warehouse.can_consume_requirements(state,known["inputs"]):
+                continue
+            var locked := false
+            for resource in known["inputs"]:
+                if bool(warehouse.rule(state,StringName(str(resource))).get("locked",false)):
+                    locked = true
+                    break
+            var fee := int(known["fee_lt"])
+            if locked or not economy.r11_can_invest(state,fee) or not economy.r24_can_admit(state,int(known["minutes"])*6000,fee):
+                continue
+            for worker in workers:
+                if int(worker.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(known["realm"]) or not data.get("talisman_learned",{}).get(str(worker.id),{}).has(known_id):
+                    continue
+                for customer in customers:
+                    if customer != worker and int(customer.v2_realm_progress.get("cultivation",{}).get("realm",0)) >= int(known["realm"]) and _talisman_owner_slot(data,str(customer.id),str(known["group"]),"") >= 0:
+                        return {"kind":"talisman_craft","variant":known_id,"worker":str(worker.id),"buyer":str(customer.id),"inputs":known["inputs"].duplicate(true),"fee":fee,"site":str(site.id)}
     var covered: Dictionary = {}
     for id in books:
         var known: Dictionary = talisman_catalogue().get(str(id),{})
@@ -826,7 +863,7 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
             if not jobs.is_empty():
                 return {"ok":false,"reason":"auto_talisman_waiting_for_upgrade_slot"}
             return start_upgrade(state,crafter.id)
-        return start_talisman_order(state,crafter.id,"talisman_research",str(demand["variant"]))
+        return start_talisman_order(state,crafter.id,str(demand["kind"]),str(demand["variant"]))
     # The prior live planner could only consume a blueprint somebody
     # manually researched. An explicit talisman craft preference and a
     # separate affordable customer justify the next ordinary paid investment.

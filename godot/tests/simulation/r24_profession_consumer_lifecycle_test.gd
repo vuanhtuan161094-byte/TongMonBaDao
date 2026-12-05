@@ -152,7 +152,7 @@ func _talisman_mentor() -> bool:
     # longitudinal player Save.
     var item_id := "r24_talisman:"+str(craft["job_id"])
     var blocked := R24EarnedGear.hunt_talisman_status(state,mentor)
-    if not _check(bool(blocked.get("required",false)) and not bool(blocked.get("ready",false)),"first actual craft opens paid preparation gate"): return false
+    if not _check(bool(blocked.get("required",false)) and not bool(blocked.get("ready",false)),"first actual craft opens paid preparation tracking"): return false
     var item: Dictionary = site.production_state["talismans"][item_id]
     var economy := EconomySystem.new()
     var price := economy.merchant_special_price(row,item,false)
@@ -166,7 +166,7 @@ func _talisman_mentor() -> bool:
     var before_purchase := mentor.spirit_stones
     if not _check(not bool(R24EarnedGear.hunt_talisman_status(state,mentor).get("ready",false)),"pending order is not a paid usable item"): return false
     if not _check(_finish(state,site,paid_attune) and mentor.spirit_stones == before_purchase-price,"actual merchant debit and attune completed"): return false
-    if not _check(bool(R24EarnedGear.hunt_talisman_status(state,mentor).get("ready",false)) and not bool(R24EarnedGear.hunt_talisman_status(state,learner).get("ready",false)),"only actual paid owner is admitted"): return false
+    if not _check(bool(R24EarnedGear.hunt_talisman_status(state,mentor).get("ready",false)) and not bool(R24EarnedGear.hunt_talisman_status(state,learner).get("ready",false)),"only actual paid owner is marked prepared"): return false
     var paid_reload := _reload(state,"paid_preparation")
     if not _check(paid_reload != null and bool(R24EarnedGear.hunt_talisman_status(paid_reload,paid_reload.disciples[mentor_id]).get("ready",false)),"paid readiness survives canonical SaveService"): return false
     return true
@@ -373,8 +373,17 @@ func _sect_specialist_cash() -> bool:
         if not _check(not bool(economy.labor_delivery_preview(state,worker,id+":unfunded",impossible).get("ok",false)),"specialist rejects unfunded work"): return false
     return true
 
+func _ordinary_hunt_fallback() -> bool:
+    var fixture := _fixture()
+    if not _check(not fixture.is_empty(),"ordinary hunt fallback fixture"): return false
+    var state: SimulationState = fixture["state"]
+    var worker: DiscipleState = fixture["learner"]
+    var batch: Array = [str(worker.id)]
+    var offer := PveP0CommandsV1._formation_offer(state,batch,batch,{})
+    return _check(bool(offer.get("ok",false)) and offer.get("ids",[]) == batch and offer.get("offer",{}).is_empty() and offer.get("parties",{}).is_empty(),"ordinary hunt needs no fabricated escort")
+
 func _run() -> void:
-    if not _sect_specialist_cash() or not _workshop_source_planner() or not _trip_cost_allocation() or not _trip_interruption_accounting() or not _talisman_mentor() or not _artifact_stock() or not _forge_stock_identity() or not _paid_material_contribution():
+    if not _ordinary_hunt_fallback() or not _sect_specialist_cash() or not _workshop_source_planner() or not _trip_cost_allocation() or not _trip_interruption_accounting() or not _talisman_mentor() or not _artifact_stock() or not _forge_stock_identity() or not _paid_material_contribution():
         quit(1)
         return
     print("R24 PROFESSION CONSUMER LIFECYCLE PASS: TALISMAN MENTOR, PAID OUTPUT, ARTIFACT STOCK, FORGE DEMAND, SAVE/REPLAY")

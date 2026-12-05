@@ -442,16 +442,12 @@ static func pve_priority_target(state: SimulationState) -> int:
 static func pve_priority_ready(member: DiscipleState) -> bool:
     return member != null and member.injury_level == 0 and member.max_hp > 0.0 and member.hp/member.max_hp >= 0.72 and member.stamina > 22.0
 
-# The first real supply chain must exist before enforcing paid preparation.
-# Blocked commercial hunters may use the existing productive schedule.
+# Optional paid equipment and escorts must not lock the basic income
+# that lets a disciple afford them. Keep the existing daily loss stop,
+# and leave injury, recovery, occupation and realm admission unchanged.
 static func pve_paid_preparation_blocked(state: SimulationState, member: DiscipleState) -> bool:
     if member == null or not EconomySystem.new().live_business_enabled(state):
         return false
-    var status := R24EarnedGear.hunt_talisman_status(state,member)
-    if bool(status.get("required",false)) and not bool(status.get("ready",false)) and not V63LearningSystem.formation_opening_practice_needed(state,member):
-        return true
-    if EconomySystem.pve_formation_supply_blocked(state,member):
-        return true
     return EconomySystem.pve_trip_loss_blocked(state,member) and EconomySystem.pve_formation_escort_skill(state,member).is_empty()
 
 static func pve_funding_work(state: SimulationState, member: DiscipleState) -> StringName:
