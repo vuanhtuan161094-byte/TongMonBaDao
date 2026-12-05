@@ -1488,6 +1488,7 @@ func _ensure_alchemy_state(hall: BuildingState) -> Dictionary:
                 "economy_a_wage_eligible": bool(raw_job.get("economy_a_wage_eligible", false)),
                 "r24_wage_cents": int(raw_job.get("r24_wage_cents",-1)),
                 "labor_contract":raw_job.get("labor_contract",{}).duplicate(true),
+                "quality_roll":raw_job.get("quality_roll",{}).duplicate(true),
                 "mentor_id": str(raw_job.get("mentor_id","")),
                 "r24_mentor_wage_cents": int(raw_job.get("r24_mentor_wage_cents",-1))
             })
@@ -1620,6 +1621,24 @@ func set_alchemy_quality(state: SimulationState, hall_id: StringName, quality: i
         SX01PillPolicy.configure(state,"recipe_mode","fixed")
     state.building_event_count += 1
     return {"ok":true,"selected_quality":quality}
+
+# Grade selection is now a paid minimum for prospective live contracts,
+# not a guarantee that every finished pill has that same grade.
+# A lucky batch may exceed the unlocked grade by one; paid catalyst
+# recipes and their original facility/profession admission gates remain.
+static func alchemy_quality_mix(seed: int, job_id: String, quantity: int,
+        minimum: int, maximum: int, factor: float) -> Array:
+    if quantity <= 0 or quantity > 1000000 or minimum < 1 or maximum > 4 or maximum < minimum or not is_finite(factor) or factor < 0.75 or factor > 2.5:
+        return []
+    var counts: Array = [0,0,0,0]
+    var rng := RandomNumberGenerator.new()
+    rng.seed = (str(seed)+":"+job_id+":alchemy").sha256_text().substr(0,8).hex_to_int()
+    for i in range(quantity):
+        var roll := rng.randf()
+        var promotion := 3 if roll < 0.001*factor*factor else (2 if roll < 0.03*factor else (1 if roll < 0.20*factor else 0))
+        var grade := mini(maximum,minimum+promotion)
+        counts[grade-1] = int(counts[grade-1])+1
+    return counts
 
 func _v57_alchemy_plan(state: SimulationState, hall: BuildingState,
         recipe_id: StringName, profession_level: int) -> Dictionary:
@@ -1858,6 +1877,22 @@ func perform_alchemy_step(state: SimulationState, disciple: DiscipleState, profe
         "mentor_id":str(mentor_id),
         "r24_mentor_wage_cents":mentor_wage
     }
+    if not labor.is_empty():
+        var parsed := MedicineCatalogueV2.parse_item(output_id)
+        if not parsed.is_empty():
+            var minimum := int(parsed["quality"])
+            var unlocked := minimum
+            for grade in range(minimum+1,5):
+                if hall.level >= int(V57_QUALITY_HALL_LEVEL[grade-1]) and profession_level >= int(V57_QUALITY_PROF_LEVEL[grade-1]):
+                    unlocked = grade
+            var ceiling := mini(4,unlocked+1)
+            for grade in range(minimum+1,ceiling+1):
+                var candidate := MedicineCatalogueV2.item_id(str(parsed["family"]),int(parsed["realm"]),grade)
+                if candidate == &"" or not bool(MedicineCatalogueV2.definition(candidate).get("craftable",false)):
+                    ceiling = grade-1
+                    break
+            job["quality_roll"] = {"minimum":minimum,"maximum":ceiling,
+                "factor":profession_modifiers.production_quality_factor(state,disciple,PROF_ALCHEMY,profession_level,hall.level,maxf(gear_speed,gear_xp))}
     var jobs: Array = data.get("jobs", [])
     jobs.append(job)
     data["jobs"] = jobs
@@ -1913,10 +1948,32 @@ func _process_alchemy_jobs(state: SimulationState, hall: BuildingState) -> void:
         var output_quantity := maxi(int(job.get("output_quantity", 0)), 0)
         var labor: Dictionary = job.get("labor_contract",{})
         var quality := clampi(int(MedicineCatalogueV2.parse_item(output_id).get("quality",1)),1,4)
+        var outputs: Dictionary = {str(output_id):output_quantity}
+        var profile: Dictionary = job.get("quality_roll",{})
+        if not profile.is_empty():
+            var parsed := MedicineCatalogueV2.parse_item(output_id)
+            var minimum := int(profile.get("minimum",0))
+            var maximum := int(profile.get("maximum",0))
+            if parsed.is_empty() or minimum != quality or labor.is_empty():
+                remaining.append(job)
+                continue
+            var mix := alchemy_quality_mix(state.seed,paid_job_id,output_quantity,minimum,maximum,float(profile.get("factor",0.0)))
+            if mix.is_empty():
+                remaining.append(job)
+                continue
+            outputs = {}
+            for index in range(4):
+                if int(mix[index]) <= 0:
+                    continue
+                var graded_id := MedicineCatalogueV2.item_id(str(parsed["family"]),int(parsed["realm"]),index+1)
+                outputs[str(graded_id)] = int(mix[index])
+                quality = index+1
+            labor = labor.duplicate(true)
+            labor["quality_mix"] = mix
         if not bool(EconomySystem.new().labor_delivery_preview(state,worker,paid_job_id,labor,quality).get("ok",false)):
             remaining.append(job)
             continue
-        if output_id == &"" or output_quantity <= 0 or not _deposit_resource(state, hall, str(output_id), output_quantity):
+        if output_id == &"" or output_quantity <= 0 or not _deposit_resources(state,hall,outputs):
             remaining.append(job)
             continue
         if worker != null:
@@ -1928,7 +1985,7 @@ func _process_alchemy_jobs(state: SimulationState, hall: BuildingState) -> void:
             state.sect.workforce_event_count += 1
             if state.sect.economy_a_enabled and bool(job.get("economy_a_wage_eligible", false)):
                 EconomySystem.new().settle_production_income(state, worker, str(job.get("job_id", "")),int(job.get("r24_wage_cents",-1)),
-                    {"profession":"alchemy","site_id":str(hall.id),"outputs":{str(output_id):output_quantity},"inputs":job.get("inputs",{}),
+                    {"profession":"alchemy","site_id":str(hall.id),"outputs":outputs,"inputs":job.get("inputs",{}),
                     "elapsed_ticks":maxi(0,state.tick-int(job.get("started_tick",state.tick)))},labor,quality)
         if mentor != null and int(job.get("r24_mentor_wage_cents",-1)) >= 0:
             EconomySystem.new().settle_work_wage(state,mentor,str(job["job_id"])+":mentor",int(job["r24_mentor_wage_cents"]))
@@ -2239,6 +2296,9 @@ func perform_spirit_field_step(state: SimulationState, disciple: DiscipleState, 
     var rare_factor := profession_modifiers.rare_event_factor(state, disciple)
     if wage_cents >= 0 and R24EarnedGear.enabled(state) and state.sect.equipment_enabled:
         rare_factor *= R24EarnedGear.harvest_rare_factor(R24EarnedGear.equipped_context_effects(state,disciple))
+    if not labor.is_empty():
+        var herbalism_level := WorkforceSystem.new().profession_level_for_state(state,disciple,PROF_HERBALISM)
+        rare_factor *= 1.0+0.12*float(profession_modifiers.profession_talent_grade(disciple,PROF_HERBALISM))+0.002*float(mini(100,herbalism_level))
     var plot_id := str(plots[plot_index].get("plot_id", "plot_%03d" % [plot_index + 1]))
 
     plots[plot_index] = {
@@ -3344,19 +3404,31 @@ func _building_for_disciple(state: SimulationState, building_type: StringName, d
     return primary_building(state, building_type)
 
 func _deposit_resource(state: SimulationState, building: BuildingState, resource_id: String, quantity: int) -> bool:
-    if quantity <= 0:
+    return _deposit_resources(state,building,{resource_id:quantity})
+
+# Preflight all distinct stacks before committing any output. A mixed
+# batch counts as one production event and never pays for partial delivery.
+func _deposit_resources(state: SimulationState, building: BuildingState, outputs: Dictionary) -> bool:
+    if outputs.is_empty():
         return false
-    if state.sect.p3_7_resources_enabled:
-        # A full Warehouse is expected backpressure for timed jobs, not a lost delivery.
-        if quantity > WarehouseSystem.MAX_SAFE_STACK - warehouse.quantity(state, StringName(resource_id)):
+    var total := 0
+    for resource_id in outputs:
+        var quantity := int(outputs[resource_id])
+        if quantity <= 0:
             return false
-        if not warehouse.add(state, StringName(resource_id), quantity):
-            push_error("BuildingSystem: failed to deposit canonical resource %s x%d." % [resource_id, quantity])
+        if state.sect.p3_7_resources_enabled and (not warehouse.registry.has(StringName(resource_id)) or quantity > WarehouseSystem.MAX_SAFE_STACK-warehouse.quantity(state,StringName(resource_id))):
             return false
-    else:
-        state.sect.forge_materials[resource_id] = int(state.sect.forge_materials.get(resource_id, 0)) + quantity
+        total += quantity
+    for resource_id in outputs:
+        var quantity := int(outputs[resource_id])
+        if state.sect.p3_7_resources_enabled:
+            if not warehouse.add(state,StringName(resource_id),quantity):
+                push_error("BuildingSystem: preflighted output rejected")
+                return false
+        else:
+            state.sect.forge_materials[resource_id] = int(state.sect.forge_materials.get(resource_id,0))+quantity
     building.metrics["production_batches"] = int(building.metrics.get("production_batches", 0)) + 1
-    building.metrics["units_produced"] = int(building.metrics.get("units_produced", 0)) + quantity
+    building.metrics["units_produced"] = int(building.metrics.get("units_produced", 0)) + total
     state.building_event_count += 1
     SectHallSystemV1.record_prestige(state, 1)
     if building.building_type == TYPE_ALCHEMY_HALL:

@@ -78,6 +78,29 @@ func _run() -> void:
             _fail("profession_base_quote",{"profession":profession,"quote":quote})
             return
     print("R25_ALL_30_RECIPE_QUOTE_TIERS_AND_EIGHT_LANES_ARITHMETIC_PASS "+JSON.stringify(audited_realms))
+    # Isolated deterministic arithmetic only, not a claim of earned
+    # high-tier items. No fixture state enters the continuation Save.
+    var mix := BuildingSystem.alchemy_quality_mix(SEED,"qa-quality-mix",10000,1,4,1.0)
+    var better := BuildingSystem.alchemy_quality_mix(SEED,"qa-quality-mix",10000,1,4,2.5)
+    if mix.size() != 4 or better.size() != 4 or mix != BuildingSystem.alchemy_quality_mix(SEED,"qa-quality-mix",10000,1,4,1.0) or int(mix[0])+int(mix[1])+int(mix[2])+int(mix[3]) != 10000 or int(better[0]) >= int(mix[0]):
+        _fail("mixed_quality_rng",{"normal":mix,"better":better})
+        return
+    var capped := BuildingSystem.alchemy_quality_mix(SEED,"qa-quality-mix",10000,1,2,2.5)
+    if int(capped[2])+int(capped[3]) != 0:
+        _fail("mixed_quality_gate",capped)
+        return
+    var quality_contract := economy.labor_snapshot(state,worker,WorkforceSystem.PROF_ALCHEMY,180,true)
+    quality_contract["quality_mix"] = [30,4,1,1]
+    var quality_pay := economy.labor_delivery_preview(state,worker,"qa-quality-pay",quality_contract,4)
+    if not bool(quality_pay.get("ok",false)) or int(quality_pay.get("bonus",-1)) != 5:
+        _fail("weighted_pill_grade_pay",quality_pay)
+        return
+    var ordinary_roll := R24EarnedGear.craft_quality_roll(SEED,"qa-quality-forge",1.0)
+    var expert_roll := R24EarnedGear.craft_quality_roll(SEED,"qa-quality-forge",2.5)
+    if expert_roll < ordinary_roll or expert_roll != R24EarnedGear.craft_quality_roll(SEED,"qa-quality-forge",2.5):
+        _fail("frozen_forge_quality",{"ordinary":ordinary_roll,"expert":expert_roll})
+        return
+    print("R25_PROFESSION_QUALITY_ARITHMETIC_PASS "+JSON.stringify({"normal":mix,"better":better,"weighted_pay":quality_pay}))
     var probe := economy.labor_snapshot(state,worker,WorkforceSystem.PROF_FORGING,120,true)
     var grade6 := economy.labor_delivery_preview(state,worker,"qa_arithmetic_only",probe,6)
     if int(grade6.get("gross",0)) != 180 or int(grade6.get("tax",-1)) != 54:

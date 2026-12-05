@@ -428,6 +428,24 @@ func labor_delivery_preview(state: SimulationState, worker: DiscipleState, job_i
     # No new reference means the original time-only premium, including
     # historical v1/v2 jobs. The actual output quality still decides the rate.
     var bonus := int(maxi(seconds,reference)*int(premiums[quality])/100) if bool(contract.get("premium",false)) else 0
+    if contract.has("quality_mix"):
+        var mix: Array = contract.get("quality_mix",[])
+        if profession != WorkforceSystem.PROF_ALCHEMY or not bool(contract.get("premium",false)) or mix.size() != 4:
+            return {"ok":false,"reason":"invalid_labor_quality_mix"}
+        var count := 0
+        var weighted := 0
+        var highest := 0
+        for index in range(4):
+            var amount := int(mix[index])
+            if amount < 0 or amount > 1000000 or float(mix[index]) != float(amount):
+                return {"ok":false,"reason":"invalid_labor_quality_count"}
+            count += amount
+            weighted += amount*int(LABOR_QUALITY_PCT[index+1])
+            if amount > 0:
+                highest = index+1
+        if count <= 0 or count > 1000000 or highest != quality:
+            return {"ok":false,"reason":"invalid_labor_quality_total"}
+        bonus = int(float(maxi(seconds,reference))*float(weighted)/float(100*count))
     var gross := seconds+bonus
     var numerator := gross*tax_pct+clampi(int(worker.metrics.get("labor_tax_carry",0)),0,99)
     var tax := int(numerator/100)
@@ -1131,6 +1149,11 @@ func _merchant_medicine_prices_uncached(resource_id: StringName) -> Dictionary:
     var wage_ref := int(R24_RECIPE_WAGE_CENTS.get("%s:q%d"%[recipe,quality],0)/100)
     var labor := 180+int(maxi(180,wage_ref)*int(LABOR_QUALITY_PCT[quality])/100)
     var reference := maxi(1,ceili(float(materials+labor)/float(batch)))
+    # Rarity value is a floor, not a replacement for expensive actual BOMs.
+    if quality > 1:
+        var base_id := MedicineCatalogueV2.item_id(family,realm,1)
+        var base_quote := merchant_medicine_prices(base_id)
+        reference = maxi(reference,int(base_quote.get("reference",0))*int([1,2,4,8][quality-1]))
     var internal_price := ceili(float(reference)*1.2)
     return {"reference":reference,"internal":internal_price,"export":ceili(float(internal_price)*1.5),"buyback":maxi(1,int(internal_price*70/100))}
 
@@ -1317,7 +1340,7 @@ func merchant_gear_price(item: Dictionary) -> int:
     if not bool(item.get("r24_earned",false)) or not R24EarnedGear.valid_item(item):
         return 0
     var grade := maxi(1,R24EarnedGear.xp_grade(item))
-    return maxi(1,ceili(float(int(item.get("price",0)))*(1.0+0.12*float(grade-1))))
+    return maxi(1,ceili(float(int(item.get("price",0)))*float([1.0,1.25,1.65,2.3,3.5,5.0][clampi(grade,1,6)-1])))
 
 # A trade-in is allowed only against the actual receipt of the current
 # owner's last paid acquisition. No grant, investment or historic item is
@@ -1402,7 +1425,7 @@ func merchant_special_price(row: Dictionary, item: Dictionary, artifact: bool) -
         return ceili(float(base)*(1.0+0.25*float(int(item.get("level",0)))))
     if str(row.get("mode","")) == "sustained":
         return base
-    return maxi(1,ceili(float(base)*float(int(item.get("charges",0)))/float(maxi(1,int(item.get("admitted_charges",row.get("charges",1)))))))
+    return maxi(1,ceili(float(base)*float(int(item.get("charges",0)))/float(maxi(1,int(row.get("charges",1))))))
 
 # Call ONLY after the canonical item owner has committed the transfer, and
 # after merchant_can_spend in the same synchronous transaction.

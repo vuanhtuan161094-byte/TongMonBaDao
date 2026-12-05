@@ -655,8 +655,19 @@ static func start_talisman_order(state: SimulationState, worker_id: StringName, 
         var paid_cost := inputs.duplicate(true)
         paid_cost["spirit_stones"] = fee
         EconomySystem.new().record_capital_payment(state,job_id,str(site.id),"production_fee",paid_cost)
+    var admitted_charges := int(row["charges"]) if kind == "talisman_craft" else -1
+    if kind == "talisman_craft" and not income_contract.is_empty() and str(row.get("mode","")) == "charged":
+        var level := WorkforceSystem.new().profession_level_for_state(state,worker,WorkforceSystem.PROF_TALISMAN)
+        var effects := equipped_context_effects(state,worker)
+        var tools := maxf(profession_effect_factor(effects,"talisman","profession_work_speed"),profession_effect_factor(effects,"talisman","profession_xp"))
+        var factor := ProfessionModifierSystem.new().production_quality_factor(state,worker,WorkforceSystem.PROF_TALISMAN,level,site.level,tools)
+        var roll := ProfessionModifierSystem.production_roll(state.seed,job_id,"talisman")
+        if roll < 0.02*factor:
+            admitted_charges += maxi(1,int(ceil(float(admitted_charges)*0.5)))
+        elif roll < 0.15*factor:
+            admitted_charges += 1
     jobs.append({"job_id":job_id,"worker_id":str(worker_id),"kind":kind,"template_id":variant_id,"item_id":item_id,"target":target,"inputs":inputs,"fee":fee,"started_tick":state.tick,"finish_tick":state.tick+minutes,"r24_wage_cents":wage,"profession_xp_gain":xp,"mentor_id":str(mentor_id),
-        "talisman_charges":int(row["charges"]) if kind == "talisman_craft" else -1,
+        "talisman_charges":admitted_charges,
         "labor_contract":income_contract})
     if kind == "talisman_attune":
         jobs.back()["special_item_snapshot"] = item.duplicate(true)
@@ -1197,6 +1208,14 @@ static func xp_grade(item: Dictionary) -> int:
 
 static func quality_key(grade: int, six: bool) -> String:
     return ("r24_grade6_%d" if six else "r24_grade_%d")%grade
+
+# Better craftsmen shift the percentile, never bypass the paid basic /
+# specialized / rare-chase material and blueprint gates.
+static func craft_quality_roll(seed: int, job_id: String, factor: float = 0.0) -> float:
+    if factor <= 0.0:
+        return float(posmod((str(seed)+":"+job_id).hash(),10000))/100.0
+    var roll := ProfessionModifierSystem.production_roll(seed,job_id,"forge")
+    return minf(99.9999,100.0*(1.0-pow(1.0-roll,clampf(factor,0.75,2.5))))
 
 static func new_grade(roll: float, distribution: String) -> int:
     if distribution == "chase":
@@ -3132,6 +3151,9 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
     # Passive work cannot be priced as active labor without a phase contract.
     jobs.back()["work_has_passive"] = passive_seconds > 0
     jobs.back()["admitted_wage_band"] = band
+    if kind == "craft" and not income_contract.is_empty():
+        var equipment_factor := maxf(forge_gear_factor(state,worker,"profession_work_speed",distribution == "chase"),forge_gear_factor(state,worker,"profession_xp"))
+        jobs.back()["craft_quality_factor"] = ProfessionModifierSystem.new().production_quality_factor(state,worker,WorkforceSystem.PROF_FORGING,level,site.level,equipment_factor)
     if enhancement_owner != null:
         jobs.back()["personal_enhancement_owner"] = str(enhancement_owner.id)
         jobs.back()["personal_enhancement_cost"] = personal_enhancement_cost
@@ -3798,7 +3820,7 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
         var income_contract: Dictionary = job.get("labor_contract",{})
         var income_quality := 1
         if not income_contract.is_empty() and kind == "craft":
-            var quality_roll := float(posmod((str(state.seed)+":"+job_id).hash(),10000))/100.0
+            var quality_roll := craft_quality_roll(state.seed,job_id,float(job.get("craft_quality_factor",0.0)))
             income_quality = new_grade(quality_roll,str(job["distribution"]))
         if not bool(EconomySystem.new().labor_delivery_preview(state,worker,job_id,income_contract,income_quality).get("ok",false)):
             job["blocked_reason"] = "labor_income_delivery_blocked"
@@ -3859,8 +3881,8 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
             learned[str(worker_id)] = personal
             data["rare_learned"] = learned
         elif kind == "craft":
-            # Roll once from the immutable paid order identity; save/load cannot reroll.
-            var roll := float(posmod((str(state.seed)+":"+job_id).hash(),10000))/100.0
+            # Same deterministic roll as the actual grade-based labor receipt.
+            var roll := craft_quality_roll(state.seed,job_id,float(job.get("craft_quality_factor",0.0)))
             var grade := 1 if roll < 70.0 else (2 if roll < 95.0 else 3)
             if str(job["distribution"]) == "specialized":
                 grade = 4 if roll < 55.0 else (5 if roll < 85.0 else (6 if roll < 97.0 else 7))
