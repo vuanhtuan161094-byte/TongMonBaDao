@@ -16,6 +16,26 @@ const TEAM_SHARE_RANGE := 12.0
 # pilot rewards remain separate and never stack with this contract.
 const R24_HUNT_DAILY_CAP := 120
 const R24_HUNT_STONES := {"truc_thu":4,"thanh_lang":6,"hac_lang":8}
+# PvE-first ordinary R1 pilot: CI226's real trip paid 22 LT for
+# 120 active seconds, against the existing 120 LT base work value.
+# Sixfold makes that exact kill mix 132 LT BEFORE loot; do not alter
+# XP, loot rolls, named bosses, Elite rewards or finite-region payouts.
+const PRIORITY_HUNT_MULTIPLIER := 6
+const PRIORITY_HUNTER_DAY_CAP := EconomySystem.V2_DAY_TICKS * 60
+
+static func ordinary_bounty_quote(state: SimulationState, actor: DiscipleState, species: String, daily: Dictionary) -> Dictionary:
+    var base := int(R24_HUNT_STONES.get(species,0))
+    var priority := false
+    if base > 0 and actor != null and WorkforceSystem.pve_priority_share(state) > 0 and DiscipleRealmProgressV2.progression_ready(actor):
+        var cultivation := int(actor.v2_realm_progress.get("cultivation",{}).get("realm",0))
+        var body := int(actor.v2_realm_progress.get("body",{}).get("realm",0))
+        priority = maxi(cultivation,body) == 1
+    if priority:
+        var paid := int(daily.get("priority_by_hunter",{}).get(str(actor.id),0))
+        return {"gross":mini(base*PRIORITY_HUNT_MULTIPLIER,maxi(0,PRIORITY_HUNTER_DAY_CAP-paid)),"priority":true}
+    # Policy toggling never resets either existing day's budget.
+    var legacy_paid := maxi(0,int(daily.get("gross",0))-int(daily.get("priority_gross",0)))
+    return {"gross":mini(base,maxi(0,R24_HUNT_DAILY_CAP-legacy_paid)),"priority":false}
 
 const DROP_TABLES := {
     "truc_thu":[
@@ -173,14 +193,16 @@ static func commit(state: SimulationState,battle: MapBattleV2,
         StringName(str(plan.get("killer_actor_id",""))),null)
     var r24_gross := 0
     var r24_tax := 0
+    var priority_bounty := false
     var r24_day := int(state.tick/EconomySystem.V2_DAY_TICKS)
     var r24_key := "r24-hunt-day:%d" % r24_day
     var r24_prior: Dictionary = state.sect.economy_a_receipts.get(r24_key,{})
     if state.sect.economy_a_enabled and not PveR12BalanceV1.active(state) \
             and str(population.get("zone","")) == PveMultiCampPopulationV1.ZONE \
             and R24_HUNT_STONES.has(str(plan.get("species",""))) and personal_actor != null:
-        var available := maxi(0,R24_HUNT_DAILY_CAP-int(r24_prior.get("gross",0)))
-        r24_gross = mini(available,int(R24_HUNT_STONES[str(plan["species"])]))
+        var bounty := ordinary_bounty_quote(state,personal_actor,str(plan["species"]),r24_prior)
+        r24_gross = int(bounty["gross"])
+        priority_bounty = bool(bounty["priority"])
         var tax_pct := clampi(int(state.sect.economy_a_policy.get("r24_hunt_tax_pct",0)),0,100)
         r24_tax = int(r24_gross*tax_pct/100)
         # Currency capacity must not obstruct a genuine kill/material receipt.
@@ -296,6 +318,15 @@ static func commit(state: SimulationState,battle: MapBattleV2,
             "personal":int(r24_prior.get("personal",0))+earned_stones,
             "kills":int(r24_prior.get("kills",0))+1
         }
+        if priority_bounty or r24_prior.has("priority_by_hunter"):
+            var by_hunter: Dictionary = r24_prior.get("priority_by_hunter",{}).duplicate(true)
+            var priority_gross := int(r24_prior.get("priority_gross",0))
+            if priority_bounty:
+                var hunter_id := str(personal_actor.id)
+                by_hunter[hunter_id] = int(by_hunter.get(hunter_id,0))+r24_gross
+                priority_gross += r24_gross
+            daily["priority_by_hunter"] = by_hunter
+            daily["priority_gross"] = priority_gross
         state.sect.economy_a_receipts[r24_key] = daily
         state.sect.economy_a_event_count += 1
         receipt["r24_gross"] = r24_gross

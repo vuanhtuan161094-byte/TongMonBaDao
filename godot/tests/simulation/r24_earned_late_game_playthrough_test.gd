@@ -83,6 +83,10 @@ func _snapshot() -> Dictionary:
     var labor_gross := 0
     var labor_tax := 0
     var labor_bonus := 0
+    var labor_seconds := 0
+    var service_by_disciple: Dictionary = {}
+    var service_by_kind: Dictionary = {}
+    var priority_bounty := 0
     var labor_jobs_by_profession: Dictionary = {}
     var labor_gross_by_profession: Dictionary = {}
     var business_gross := 0
@@ -104,6 +108,13 @@ func _snapshot() -> Dictionary:
                     hunt_gross += int(receipt.get("gross",0))
                     hunt_tax += int(receipt.get("tax",0))
                     hunt_personal += int(receipt.get("personal",0))
+                    priority_bounty += int(receipt.get("priority_gross",0))
+                "merchant_pill","merchant_equipment","personal_hp_service":
+                    var buyer_id := str(receipt.get("disciple_id",""))
+                    var product := str(receipt.get("product_kind",kind))
+                    var paid := maxi(0,int(receipt.get("cost",0))-int(receipt.get("refund",0)))
+                    service_by_disciple[buyer_id] = int(service_by_disciple.get(buyer_id,0))+paid
+                    service_by_kind[product] = int(service_by_kind.get(product,0))+paid
                 "merchant_buyback","merchant_personal_export":
                     var id := str(receipt.get("disciple_id",""))
                     var row: Dictionary = trade_by_disciple.get(id,{"buyback":0,"export_gross":0,"export_tax":0,"units":0})
@@ -131,6 +142,7 @@ func _snapshot() -> Dictionary:
             labor_gross += int(receipt["labor_gross"])
             labor_tax += int(receipt.get("labor_tax",0))
             labor_bonus += int(receipt.get("labor_bonus",0))
+            labor_seconds += int(receipt.get("labor_contract",{}).get("seconds",0))
             var prof := str(receipt.get("labor_contract",{}).get("profession",""))
             labor_jobs_by_profession[prof] = int(labor_jobs_by_profession.get(prof,0))+1
             labor_gross_by_profession[prof] = int(labor_gross_by_profession.get(prof,0))+int(receipt["labor_gross"])
@@ -180,7 +192,8 @@ func _snapshot() -> Dictionary:
         "treasury":state.sect.spirit_stones,
         "origin_gross":origin_gross,
         "origin_receipts":origin_receipts,
-        "labor_gross":labor_gross,"labor_tax":labor_tax,"labor_bonus":labor_bonus,
+        "labor_gross":labor_gross,"labor_tax":labor_tax,"labor_bonus":labor_bonus,"labor_seconds":labor_seconds,
+        "service_by_disciple":service_by_disciple,"service_by_kind":service_by_kind,"priority_bounty_gross":priority_bounty,
         "labor_jobs_by_profession":labor_jobs_by_profession,"labor_gross_by_profession":labor_gross_by_profession,
         "business_gross":business_gross,"business_distributed":business_distributed,"business_sect_net":business_gross-business_distributed,
         "hunt_gross":hunt_gross,"hunt_tax":hunt_tax,"hunt_personal":hunt_personal,
@@ -432,11 +445,17 @@ func _autonomous_hunt(hunter_id: StringName, start_wall: int) -> Dictionary:
 func _try_earned_priority_spare() -> void:
     if WorkforceSystem.pve_priority_share(state) <= 0:
         return
+    # Two free, real formation apprentices are needed for the unchanged
+    # ten-practice + paid-mentor gate. Never pull the current forester out
+    # of the essential crew. At most two spare apprentices on this lineage.
+    var formation_spares := 0
     for member in state.disciples.values():
-        if WorkforceSystem.pve_priority_unassigned(state,member):
-            return
+        if WorkforceSystem.pve_priority_unassigned(state,member) and str(member.v63_combat_branch_id) == "tu_linh_tran":
+            formation_spares += 1
+    if formation_spares >= 2:
+        return
     if not RecruitmentSystem.new().can_accept_more(state):
-        var house := SectResidenceSystemV1.construct(state,"qa-pve-priority-spare-house")
+        var house := SectResidenceSystemV1.construct(state,"qa-pve-priority-spare-house:%d"%state.disciples.size())
         print("R24_EARNED_PRIORITY_HOUSE "+JSON.stringify({"tick":state.tick,"reply":house}))
         return
     var ids: Array = state.recruitment_candidates.keys()
@@ -553,6 +572,19 @@ func _earned_autonomous_cycle(start_wall: int) -> Dictionary:
     var gross := int(after_trip["hunt_gross"])-int(before_trip["hunt_gross"])
     var tax := int(after_trip["hunt_tax"])-int(before_trip["hunt_tax"])
     var personal := int(after_trip["hunt_personal"])-int(before_trip["hunt_personal"])
+    var buyback := 0
+    var exported := 0
+    var export_tax := 0
+    var services := 0
+    for id in hunters:
+        var prior_trade: Dictionary = before_trip["trade_by_disciple"].get(str(id),{})
+        var next_trade: Dictionary = after_trip["trade_by_disciple"].get(str(id),{})
+        buyback += int(next_trade.get("buyback",0))-int(prior_trade.get("buyback",0))
+        exported += int(next_trade.get("export_gross",0))-int(prior_trade.get("export_gross",0))
+        export_tax += int(next_trade.get("export_tax",0))-int(prior_trade.get("export_tax",0))
+        services += int(after_trip["service_by_disciple"].get(str(id),0))-int(before_trip["service_by_disciple"].get(str(id),0))
+    var active_seconds := float(frames)*MapBattleV2.STEP_SECONDS*float(hunters.size())
+    var base_labor := active_seconds
     if gross < 0 or tax < 0 or personal < 0 or gross != tax+personal:
         return {"ok":false,"reason":"hunt_money_receipt_not_conserved","gross":gross,"tax":tax,"personal":personal,"end_wall":wall}
     return {"ok":true,"action":"terminal","encounter_id":encounter,
@@ -560,6 +592,11 @@ func _earned_autonomous_cycle(start_wall: int) -> Dictionary:
         "hunter_before":before_trip["roster_details"].get(hunter_id,{}),
         "hunter_after":after_trip["roster_details"].get(hunter_id,{}),
         "hunt_gross_delta":gross,"hunt_tax_delta":tax,"hunt_personal_delta":personal,
+        "priority_bounty_delta":int(after_trip["priority_bounty_gross"])-int(before_trip["priority_bounty_gross"]),
+        "hunter_buyback_delta":buyback,"hunter_export_gross_delta":exported,"hunter_export_tax_delta":export_tax,
+        "hunter_service_spend_delta":services,"hunter_active_seconds":active_seconds,"labor_base_comparison":base_labor,
+        "bounty_per_actor_second":float(gross)/maxf(1.0,active_seconds),
+        "realized_personal_before_expenses":personal+buyback+exported-export_tax,
         "outcome":receipt.get("outcome",""),"kills":int(receipt.get("kills",0)),
         "reward_claimed":bool(receipt.get("reward_claimed",false)),
         "frames":frames,"ticks":ticks,"end_wall":wall,"no_damage_injection":true}
@@ -1067,7 +1104,7 @@ func _run() -> void:
     var autonomous_attempts := 0
     # CI225 already proved two trips on this lineage. Spend this run on the
     # next actual trip and missing professions instead of repeating all three.
-    var trip_target := maxi(1,3-int(baseline.get("pve_auto_settlements",0)))
+    var trip_target := maxi(2,3-int(baseline.get("pve_auto_settlements",0)))
     if resumed and not state.sect.v63_learning_opt_in:
         if not V63FeatureGates.apply_player_preview_choice(state,true,true):
             _abort("player_transmission_choice_blocked")
@@ -1125,7 +1162,8 @@ func _run() -> void:
                 last_cold_tick = simulated
             hunt_evidence = {"attempts":autonomous_attempts,
                 "completed_cycles":autonomous_cycles.duplicate(true),
-                "last_review":cycle,"three_cycle_target_met":int(_snapshot()["pve_auto_settlements"]) >= 3}
+                "last_review":cycle,"three_cycle_target_met":int(_snapshot()["pve_auto_settlements"]) >= 3,
+                "multi_hunter_target_met":int(_snapshot()["pve_auto_largest_batch"]) >= 2}
 
         var p: Dictionary = state.disciples[selected].v2_realm_progress["cultivation"]
         for target in [11,21,30]:

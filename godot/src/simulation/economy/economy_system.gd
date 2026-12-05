@@ -2449,4 +2449,19 @@ func validate_v1(state: SimulationState) -> Array[String]:
         var receipt = state.sect.economy_a_receipts[key]
         if not (receipt is Dictionary) or str(key).is_empty():
             errors.append("Economy-A has malformed receipt.")
+            continue
+        if str(receipt.get("kind","")) == "r24_hunt_day" and receipt.has("priority_by_hunter"):
+            if not receipt["priority_by_hunter"] is Dictionary:
+                errors.append("PvE bounty roster malformed.")
+                continue
+            var paid_total := 0
+            for paid in receipt["priority_by_hunter"].values():
+                if int(paid) < 0 or int(paid) > PvePerKillRewardV1.PRIORITY_HUNTER_DAY_CAP:
+                    errors.append("PvE personal daily bounty exceeds capacity.")
+                paid_total += int(paid)
+            var gross := int(receipt.get("gross",0))
+            var tax := int(receipt.get("tax",0))
+            var personal := int(receipt.get("personal",0))
+            if paid_total != int(receipt.get("priority_gross",-1)) or gross < paid_total or gross-paid_total > PvePerKillRewardV1.R24_HUNT_DAILY_CAP or tax < 0 or personal < 0 or gross != tax+personal:
+                errors.append("PvE daily bounty conservation invalid.")
     return errors

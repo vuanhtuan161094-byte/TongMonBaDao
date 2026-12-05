@@ -5475,7 +5475,7 @@ func _build_economy_a_hall_controls() -> void:
     hunt_tax_button.name = "R24HuntTax"
     hunt_tax_button.text = "Thuế thưởng săn quái: %d%% · Đổi +10%%" % int(policy.get("r24_hunt_tax_pct",0))
     hunt_tax_button.custom_minimum_size = Vector2(384,36)
-    hunt_tax_button.tooltip_text = "Chỉ áp dụng tiền thưởng săn quái mới tại Thanh Trúc Lâm; không đánh thuế lương hay vật phẩm tông môn. Trần thưởng chung 120 LT/ngày."
+    hunt_tax_button.tooltip_text = "Chỉ thuế thưởng quái thường tại Thanh Trúc Lâm. PvE-first R1: 24/36/48 LT, trần theo Hunter tương đương một ngày lao động cơ sở. Chế độ cũ: trần chung 120 LT/ngày."
     hunt_tax_button.pressed.connect(_r24_cycle_hunt_tax_from_ui)
     building_management_container.add_child(hunt_tax_button)
     var funded_button := Button.new()

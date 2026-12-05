@@ -398,7 +398,9 @@ static func from_dict(data: Dictionary) -> SectState:
             var receipt: Variant = state.economy_a_receipts[receipt_id]
             if not receipt is Dictionary or not ["field_seed","r24_hunt_day"].has(str(receipt.get("kind",""))):
                 continue
-            for field in ["cost","wage_due_estimate","day","tick","gross","tax","personal","kills"]:
+            if receipt.has("priority_by_hunter") and receipt["priority_by_hunter"] is Dictionary:
+                receipt["priority_by_hunter"] = _int_dictionary(receipt["priority_by_hunter"])
+            for field in ["cost","wage_due_estimate","day","tick","gross","tax","personal","kills","priority_gross"]:
                 if receipt.has(field) and receipt[field] is float and is_finite(receipt[field]) and receipt[field] == float(int(receipt[field])):
                     receipt[field] = int(receipt[field])
     state.economy_a_market_day = int(data.get("economy_a_market_day", -1))
