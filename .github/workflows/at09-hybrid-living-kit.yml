@@ -1,0 +1,44 @@
+name: AT09 hybrid living kit (isolated art)
+on:
+  push:
+    branches: [art/real-model-bake-pilot-20261205]
+    paths:
+      - '.github/workflows/at09-hybrid-living-kit.yml'
+      - 'tools/art/hybrid_living_kit/**'
+permissions:
+  contents: read
+concurrency:
+  group: at09-hybrid-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  extract:
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [roof-a, roof-b, roof-c, props]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/art/hybrid_living_kit
+          sparse-checkout-cone-mode: false
+      - name: Acquire pinned licensed models
+        run: python3 tools/art/hybrid_living_kit/fetch.py ${{ matrix.group }}
+      - name: Blender CPU setup
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends blender python3-pil python3-numpy
+      - name: Extract and bake components with actual depth
+        run: blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python tools/art/hybrid_living_kit/bake.py -- ${{ matrix.group }}
+      - name: Verify alpha and paired depth
+        run: /usr/bin/python3 tools/art/hybrid_living_kit/verify.py ${{ matrix.group }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hybrid-kit-${{ matrix.group }}
+          retention-days: 3
+          path: |
+            hybrid_output/${{ matrix.group }}/manifest.json
+            hybrid_output/${{ matrix.group }}/*_r[0-3].png
+            hybrid_output/${{ matrix.group }}/*_r[0-3]_depth.npz

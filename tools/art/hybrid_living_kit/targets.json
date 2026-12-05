@@ -1,0 +1,308 @@
+[
+  {
+    "group": "roof-a",
+    "id": "roof_7m",
+    "source": "teahouse",
+    "kind": "roof",
+    "palette": "slate",
+    "min": [
+      -0.03368,
+      -0.935,
+      2.28301
+    ],
+    "max": [
+      7.03368,
+      0.935,
+      3.1528
+    ]
+  },
+  {
+    "group": "roof-a",
+    "id": "roof_4m",
+    "source": "teahouse",
+    "kind": "roof",
+    "palette": "slate",
+    "min": [
+      -0.03368,
+      -0.935,
+      2.28301
+    ],
+    "max": [
+      4.03368,
+      0.935,
+      3.1528
+    ]
+  },
+  {
+    "group": "roof-a",
+    "id": "roof_2m",
+    "source": "teahouse",
+    "kind": "roof",
+    "palette": "slate",
+    "min": [
+      -0.03352,
+      -0.895,
+      2.28301
+    ],
+    "max": [
+      2.03352,
+      0.895,
+      3.1528
+    ]
+  },
+  {
+    "group": "roof-a",
+    "id": "roof_6m",
+    "source": "teahouse",
+    "kind": "roof",
+    "palette": "slate",
+    "min": [
+      -0.03368,
+      -0.935,
+      2.28301
+    ],
+    "max": [
+      6.03368,
+      0.935,
+      3.1528
+    ]
+  },
+  {
+    "group": "roof-b",
+    "id": "roof_6m_ivory",
+    "source": "teahouse",
+    "kind": "roof",
+    "palette": "ivory",
+    "min": [
+      -0.03368,
+      -0.935,
+      2.28301
+    ],
+    "max": [
+      6.03368,
+      0.935,
+      3.1528
+    ]
+  },
+  {
+    "group": "roof-b",
+    "id": "roof_2m_rustic",
+    "source": "teahouse",
+    "kind": "roof",
+    "palette": "rustic",
+    "min": [
+      -0.03352,
+      -0.895,
+      2.28301
+    ],
+    "max": [
+      2.03352,
+      0.895,
+      3.1528
+    ]
+  },
+  {
+    "group": "roof-b",
+    "id": "roof_7m_amber",
+    "source": "teahouse",
+    "kind": "roof",
+    "palette": "amber",
+    "min": [
+      -0.03368,
+      -0.935,
+      2.28301
+    ],
+    "max": [
+      7.03368,
+      0.935,
+      3.1528
+    ]
+  },
+  {
+    "group": "roof-b",
+    "id": "roof_7m_ivory",
+    "source": "teahouse",
+    "kind": "roof",
+    "palette": "ivory",
+    "min": [
+      -0.03368,
+      -0.935,
+      2.28301
+    ],
+    "max": [
+      7.03368,
+      0.935,
+      3.1528
+    ]
+  },
+  {
+    "group": "roof-c",
+    "id": "roof_hall_indigo",
+    "source": "teahouse",
+    "kind": "roof",
+    "palette": "indigo",
+    "min": [
+      -0.03368,
+      -1.07525,
+      2.28373
+    ],
+    "max": [
+      7.03368,
+      1.07525,
+      3.36227
+    ]
+  },
+  {
+    "group": "roof-c",
+    "id": "roof_hip_indigo",
+    "source": "pavilion",
+    "kind": "roof",
+    "palette": "indigo",
+    "min": [
+      -1.575,
+      -1.575,
+      2.16045
+    ],
+    "max": [
+      1.575,
+      1.575,
+      3.59
+    ]
+  },
+  {
+    "group": "roof-c",
+    "id": "roof_hip_jade",
+    "source": "pavilion",
+    "kind": "roof",
+    "palette": "jade",
+    "min": [
+      -1.425,
+      -1.425,
+      2.1544
+    ],
+    "max": [
+      1.425,
+      1.425,
+      3.48
+    ]
+  },
+  {
+    "group": "roof-c",
+    "id": "roof_gate_crown",
+    "source": "archway",
+    "kind": "roof",
+    "palette": "jade",
+    "min": [
+      -1.825,
+      -1.2,
+      2.14615
+    ],
+    "max": [
+      1.825,
+      1.2,
+      3.33
+    ]
+  },
+  {
+    "group": "props",
+    "id": "anvil",
+    "source": "anvil",
+    "kind": "prop",
+    "palette": "original",
+    "min": [
+      -0.27,
+      -0.19,
+      0
+    ],
+    "max": [
+      0.45,
+      0.19,
+      0.605
+    ]
+  },
+  {
+    "group": "props",
+    "id": "dan_cauldron",
+    "source": "dan_lu",
+    "kind": "prop",
+    "palette": "original",
+    "min": [
+      -0.54,
+      -0.46,
+      0
+    ],
+    "max": [
+      0.54,
+      0.46,
+      1.5
+    ]
+  },
+  {
+    "group": "props",
+    "id": "ore_crystal",
+    "source": "crystal",
+    "kind": "prop",
+    "palette": "original",
+    "min": [
+      -0.31089,
+      -0.30485,
+      0
+    ],
+    "max": [
+      0.33846,
+      0.31167,
+      0.91
+    ]
+  },
+  {
+    "group": "props",
+    "id": "handcart",
+    "source": "cart",
+    "kind": "prop",
+    "palette": "original",
+    "min": [
+      -0.44,
+      -0.31,
+      0.01426
+    ],
+    "max": [
+      0.75,
+      0.375,
+      0.55
+    ]
+  },
+  {
+    "group": "props",
+    "id": "log_stack",
+    "source": "logpile",
+    "kind": "prop",
+    "palette": "original",
+    "min": [
+      -0.38,
+      -0.44,
+      0.01
+    ],
+    "max": [
+      0.38,
+      0.44,
+      0.5
+    ]
+  },
+  {
+    "group": "props",
+    "id": "guidance_beacon",
+    "source": "armillary",
+    "kind": "prop",
+    "palette": "original",
+    "min": [
+      -0.44,
+      -0.44,
+      0
+    ],
+    "max": [
+      0.44,
+      0.44,
+      1.51
+    ]
+  }
+]
