@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   bake:
-    if: ${{ !contains(github.event.head_commit.message, '[master-guofeng-compose]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[master-guofeng-compose]') && !contains(github.event.head_commit.message, '[render-calibration]') }}
     strategy:
       fail-fast: false
       matrix:
@@ -78,3 +78,40 @@ jobs:
             native_guofeng_output/
             source_models/sources_verified.json
             source_models/court_source_*.json
+
+  calibration:
+    if: ${{ contains(github.event.head_commit.message, '[render-calibration]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/art/original_world_factory
+          sparse-checkout-cone-mode: false
+      - name: Install existing Blender CPU toolchain
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends blender python3-pil python3-numpy
+      - name: Retrieve immutable original observatory model
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/15930001748/zip" > original.zip
+          echo "52661a0b1f5d318176556b43f9e325ed0db241c9afe4de233038689a60e3700f  original.zip" | sha256sum -c -
+          unzip -p original.zip star_observatory.blend > star_observatory.blend
+          echo "c168c044bcf252ddab4741d0e7e427bb20dba27520323b85aa297b8d0ca0a4f7  star_observatory.blend" | sha256sum -c -
+          python3 -m py_compile tools/art/original_world_factory/render_calibration.py tools/art/original_world_factory/review_calibration.py
+      - name: Render four controlled Cycles variants
+        run: |
+          for mode in A B C D; do
+            blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python tools/art/original_world_factory/render_calibration.py -- star_observatory.blend calibration_output "$mode"
+          done
+      - name: Verify projection depth and compare actual sprites
+        run: /usr/bin/python3 tools/art/original_world_factory/review_calibration.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: art09-render-calibration
+          retention-days: 7
+          path: calibration_output/

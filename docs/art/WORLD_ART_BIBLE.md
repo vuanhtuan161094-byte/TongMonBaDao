@@ -1,6 +1,10 @@
 # TONG MON BA DAO — WORLD ART BIBLE / CONTINUITY CONTRACT
 Date: 2026-12-05. Scope: art branch only. This is the source of truth for future chats, not a new gameplay version. Read this file, the latest checkpoint and actual images before producing assets.
 
+## ART09 controlled render calibration candidate (2026-12-06)
+
+Owner authorized render A/B study only; same original star_observatory.blend from artifact 15930001748, pinned ZIP/model SHA256. Existing original-world factory workflow adds gated calibration job [render-calibration], skips old bake/compose. Four R0 variants: A source Cycles settings; B increased samples and OIDN; C B plus restrained pigment/roughness and soft fill; D C plus subtle Cycles-compatible AO contact tint (NPR-inspired, not full NPR). Geometry hash, actual evaluated BVH depth, identical anchor/camera/projection, opaque mask overlap and common depth equality gates. Comparison sheets 34/100/180% from actual renders. R0 only to avoid unnecessary four-direction bake before owner chooses. No source model edits, no external code/assets imported, no ImageGen, new Factory, gameplay, Save, Core, EXP, Boss or main changes. No result claimed until exact-head artifact verified. Missing legacy compositor dependencies do not block this isolated asset test.
+
 ## ART09 open-source render research — technique transfer, not a new pipeline (2026-12-06)
 
 Owner requests study and lawful reuse of open-source rendering projects to improve actual assets, not ImageGen posters. Read before future art work; original Grand Premium remains baseline. This research is documentation, not integration or a render result.
