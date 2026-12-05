@@ -1,0 +1,187 @@
+[
+  {
+    "id": "main_hall",
+    "title": "Main Hall",
+    "arch": [
+      "palace",
+      "drum_tower"
+    ],
+    "props": [
+      "gong",
+      "censer",
+      "cherry"
+    ]
+  },
+  {
+    "id": "gate",
+    "title": "Sect Gate",
+    "arch": [
+      "archway",
+      "gate_tower"
+    ],
+    "props": [
+      "bamboo",
+      "censer"
+    ]
+  },
+  {
+    "id": "residence",
+    "title": "Residence",
+    "arch": [
+      "mint_house",
+      "house"
+    ],
+    "props": [
+      "cherry",
+      "bamboo"
+    ]
+  },
+  {
+    "id": "medicine",
+    "title": "Medicine Hall",
+    "arch": [
+      "water_house",
+      "house"
+    ],
+    "props": [
+      "herb",
+      "dan_lu"
+    ]
+  },
+  {
+    "id": "cultivation",
+    "title": "Cultivation Court",
+    "arch": [
+      "mint_pavilion",
+      "pavilion"
+    ],
+    "props": [
+      "censer",
+      "crystal",
+      "bamboo"
+    ]
+  },
+  {
+    "id": "training",
+    "title": "Training Hall",
+    "arch": [
+      "archway",
+      "pavilion"
+    ],
+    "props": [
+      "gong",
+      "bamboo"
+    ]
+  },
+  {
+    "id": "forge",
+    "title": "Forging Yard",
+    "arch": [
+      "pavilion",
+      "mint_pavilion"
+    ],
+    "props": [
+      "anvil",
+      "bellows",
+      "dan_lu"
+    ]
+  },
+  {
+    "id": "alchemy",
+    "title": "Alchemy Yard",
+    "arch": [
+      "mint_pavilion",
+      "pavilion"
+    ],
+    "props": [
+      "dan_lu",
+      "censer",
+      "herb"
+    ]
+  },
+  {
+    "id": "field",
+    "title": "Spirit Herb Field",
+    "arch": [],
+    "props": [
+      "herb",
+      "herb",
+      "herb",
+      "herb",
+      "bamboo"
+    ]
+  },
+  {
+    "id": "mine",
+    "title": "Spirit Mine",
+    "arch": [],
+    "props": [
+      "crystal",
+      "crystal",
+      "sluice",
+      "cart"
+    ]
+  },
+  {
+    "id": "linh_forest",
+    "title": "Spirit Forest",
+    "arch": [],
+    "props": [
+      "bamboo",
+      "cherry",
+      "logpile",
+      "bamboo"
+    ]
+  },
+  {
+    "id": "warehouse",
+    "title": "Warehouse",
+    "arch": [
+      "stilt_house",
+      "teahouse"
+    ],
+    "props": [
+      "cart",
+      "logpile"
+    ]
+  },
+  {
+    "id": "talisman",
+    "title": "Talisman Studio (proposal)",
+    "arch": [
+      "teahouse",
+      "pavilion"
+    ],
+    "props": [
+      "brush",
+      "lectern",
+      "censer"
+    ]
+  },
+  {
+    "id": "formation",
+    "title": "Formation Court (proposal)",
+    "arch": [
+      "moon_gate",
+      "pavilion"
+    ],
+    "props": [
+      "armillary",
+      "crystal",
+      "crystal"
+    ]
+  },
+  {
+    "id": "guidance",
+    "title": "Ascension Court",
+    "arch": [
+      "drum_tower",
+      "archway"
+    ],
+    "props": [
+      "armillary",
+      "censer",
+      "cherry"
+    ]
+  }
+]

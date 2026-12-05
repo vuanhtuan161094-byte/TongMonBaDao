@@ -1,0 +1,70 @@
+name: AT09 premium asset factory (isolated art)
+on:
+  push:
+    branches: [art/real-model-bake-pilot-20261205]
+    paths:
+      - '.github/workflows/at09-premium-asset-factory.yml'
+      - 'tools/art/premium_asset_factory/**'
+permissions:
+  contents: read
+concurrency:
+  group: at09-premium-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  bake:
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [arch-a, arch-b, arch-c, gear-a, gear-b, nature]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/art/premium_asset_factory
+          sparse-checkout-cone-mode: false
+      - name: Acquire licensed GLBs
+        run: python3 tools/art/premium_asset_factory/fetch.py ${{ matrix.group }}
+      - name: Blender CPU setup
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends blender python3-pil python3-numpy
+          blender --background --factory-startup --python-exit-code 1 --python-expr 'import numpy; print(numpy.__version__)'
+      - name: Bake exact four rotations
+        run: blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python tools/art/premium_asset_factory/bake.py -- ${{ matrix.group }}
+      - name: Validate real render bytes
+        run: /usr/bin/python3 tools/art/premium_asset_factory/verify.py ${{ matrix.group }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: premium-batch-${{ matrix.group }}
+          retention-days: 2
+          path: |
+            premium_output/${{ matrix.group }}/*_sprite.png
+            premium_output/${{ matrix.group }}/manifest.json
+            premium_output/${{ matrix.group }}/sources.json
+  assemble:
+    needs: bake
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/art/premium_asset_factory
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: premium-batch-*
+          path: premium_inputs
+      - name: Assemble verified batch sprites and report coverage
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends python3-pil
+          /usr/bin/python3 tools/art/premium_asset_factory/assemble.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: premium-factory-${{ github.sha }}
+          retention-days: 2
+          path: premium_final/
