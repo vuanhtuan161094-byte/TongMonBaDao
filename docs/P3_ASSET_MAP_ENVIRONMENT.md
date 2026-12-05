@@ -1,6 +1,8 @@
 # P3 — MAP / TERRAIN / ENVIRONMENT VISUAL AUTHORITY
 
-> **Current hall footprint authority:** [AT07 — GRAND SECT FOOTPRINT LOCK](#at07--grand-sect-footprint-lock-owner-selection-b-2026-12-05). Design-only; supersedes the fixed hall footprint at future milestone upgrades, not live geometry.
+> **Current architecture/footprint authority:** [AT07 — SIMPLE 2D FIXED FOOTPRINT LOCK](#at07--simple-2d-fixed-footprint-lock-owner-selection-a-2026-12-05). Fixed 11×7 design for all seven grades; live 7×5 unchanged. Prior growing plots are superseded.
+
+> **Historical hall footprint authority:** [AT07 — GRAND SECT FOOTPRINT LOCK](#at07--grand-sect-footprint-lock-owner-selection-b-2026-12-05). Design-only; supersedes the fixed hall footprint at future milestone upgrades, not live geometry.
 
 > **Progress pointer — 2026-12-05:** [CURRENT_CHECKPOINT](../CURRENT_CHECKPOINT.md#tmb-current-status) tracks production. R5 static/uncommitted; old AT07 art rejected. Current owner-selected production method: [AT07 EVOLUTION ATLAS LOCK](#at07--evolution-atlas-lock-owner-selection-accba-2026-12-05).
 
@@ -454,3 +456,11 @@ Status: DESIGN LOCK / PILOT PENDING. No architecture accepted by this document. 
 - R5 reference remains static/uncommitted. Test real extracted PNGs at common projection/scale on recovered exact R5 modules if available. If only a flattened R5 image is recovered, explicitly label a static overlay diagnostic, not modular acceptance. Check clashes with roads/objects and display bounding ground polygons; no generated scene as QA. Review all seven scales before extending to other architecture families.
 
 Status: FOOTPRINT DESIGN LOCKED / NEW ATLAS PRODUCTION PENDING. No change to runtime code, Save, economics, upgrade availability, existing occupancy, or prior accepted assets. No merge main, no Codex Cloud, no paid external service.
+
+## AT07 — SIMPLE 2D FIXED FOOTPRINT LOCK (owner selection A, 2026-12-05)
+
+Owner cancels progressive hall plot growth and chooses direct 2D sprite production, not a 3D-to-2D pipeline. This section supersedes the prior growing Grand Sect footprint lock for future Đại Điện art/design ONLY. Seven appearance milestones remain 1/10/20/30/50/75/100. Every grade uses the same proposed-design 11×7 logical plot (77 cells; projected ground bounds 450×234 at zoom 1), same coordinate projection (25(x−y),13(x+y)), stable entrance side and calibrated ground anchor. Distinguish styles by roof silhouette, architecture, material, color and ornament rather than required growth or simple recolor. Height and roof overhang may vary within tested clearance. Art may occupy a subset of the plot. Do not resize the footprint at an upgrade. The existing live hall footprint remains 7×5 until separately authorized implementation; no code or Save changes. Do not silently convert existing plots, move assets or grant land.
+
+Use direct 2D art: source atlas of complete independent hall sprites (first four levels 1/10/20/30, then remaining three 50/75/100); crop alpha, measure ground contact and orientation, use uniform scale and register pivot/entrance, composite actual PNGs at map scale and reject mismatches. No single-building generation, no 3D tools, no new studio, no hand-assembled procedural placeholder as finished art, no baked scenery or exterior roads, no generated map/report as evidence. Colorful original Guofeng; exact palette and names remain art choices. Effects separate. The earlier guide and modular kit are historical experiments, not accepted art or fixed-plot production sources. Keep R5 actual screenshot overlay explicitly static if source compositor remains unavailable. No gameplay, Core, Save, main merge, Codex Cloud or paid external service. Owner visual approval and actual runtime evidence remain separate gates.
+
+Status: FIXED FOOTPRINT DESIGN LOCKED / ART PILOT PENDING.

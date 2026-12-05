@@ -13,7 +13,7 @@ Theo yêu cầu tiếp tục TOTAL AUTONOMOUS GAMEPLAY FINAL CLOSURE, trọng t�
 | Code gameplay hiện hành | [`0aacece962e903d0f9989ff391867b760168c21f`](https://github.com/vuanhtuan161094-byte/TongMonBaDao/commit/0aacece962e903d0f9989ff391867b760168c21f), 13 file, một commit trên nhánh PR #72. Giữ nguyên cập nhật AT07 ở `4bcf34f9`; đọc lại live HEAD trước công việc tiếp theo. |
 | Mục tiêu sản phẩm hiện tại | **Một game Web, một save, một pipeline.** Godot 4.7.2; chưa có nghiệm thu Web toàn vòng chơi. Các yêu cầu Windows/Android và merge trong mô tả release cũ không phải lệnh thực thi hiện hành. |
 | Checkpoint hình ảnh gần nhất | **AT03-R5 — Natural Modular Terrain**, theo cập nhật trực tiếp của Đại nhân; **chưa commit, chưa đối chiếu hiện vật, chưa nghiệm thu Godot/Web**. |
-| Backlog mỹ thuật đã khóa | **AT07 — TOTAL EVOLUTION ATLAS REBUILD**, owner A/C/C/B/A, 7 mốc Lv1/10/20/30/50/75/100; pilot Đại Điện → Đệ Tử Xá → Linh Điền → Luyện Khí Điện. **DESIGN LOCK / GRAND SECT FOOTPRINT B**; prior four-sprite atlas also rejected for art and geometry. Hall design footprints 7×5 → 9×5 → 9×7 → 11×7 → 11×9 → 13×11 → 15×13, live geometry unchanged; xem mục 4. |
+| Backlog mỹ thuật đã khóa | **AT07 — TOTAL EVOLUTION ATLAS REBUILD**, owner A/C/C/B/A, 7 mốc Lv1/10/20/30/50/75/100; pilot Đại Điện → Đệ Tử Xá → Linh Điền → Luyện Khí Điện. **DESIGN LOCK / SIMPLE 2D FIXED 11×7**; seven appearances, no growing plots; existing live 7×5 unchanged; xem mục 4. |
 | CI hiện hành | [Run #201](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/47456571855) **SUCCESS** tại `0aacece9`. CI #200 của `bb575f3` vẫn là kết quả lịch sử FAIL; không ghi lại thành PASS. |
 | Kết quả lượt này | **COMMITTED — FOCUSED CI PASS — WEB EXPORT PASS — WEB PLAYER ACCEPTANCE BLOCKED.** Khép các consumer được mô tả ở mục 0; chưa nghiệm thu toàn 30 cảnh giới hoặc kinh tế dài hạn. |
 
@@ -105,6 +105,10 @@ R5 original flattened renders recovered in current conversation environment: M03
 
 Two art-generation attempts against guide A failed: both returned two rows of seven color variants rather than the four guide-matched sprites; first includes labels, second has merged landscape/glow. No accepted source or extracted art. Guide B art not attempted because A failed Q0. Stop repeating this generation approach per SOP. Preserve the approved footprint and projection; a possible next owner choice is modular palace component atlas and assembly within the guide footprints. No new gameplay, Core, Save, live footprint or asset activation. Local package includes guide PNGs, reproducible scripts, manifest, static overlays and QA; not committed as binary.
  
+### AT07 — owner choice A: Simple 2D fixed footprint (2026-12-05)
+
+**DESIGN LOCK / PILOT PENDING.** Supersedes previous growing hall plot and proposed 3D workflow. Fixed design 11×7 for all seven appearance grades; existing live 7×5 unchanged. Direct 2D atlas, alpha crop, measure ground, register scale/anchor/door and compose on R5. No new Studio or runtime activation. Earlier geometry/module experiments retained as historical only. [Canonical decision](docs/P3_ASSET_MAP_ENVIRONMENT.md#at07--simple-2d-fixed-footprint-lock-owner-selection-a-2026-12-05).
+
 ## 5. Nợ đã xác định — một danh sách, không mở nhiều đợt sửa song song
 
 Các ID dưới đây là mã theo dõi trong bảng hiện hành, trỏ về hệ thống/issue có sẵn; không tạo hệ thống gameplay mới. Phân biệt **probe tái hiện**, **trace source** và **chưa kiểm chứng**. Các probe audit cũ giữ mức bằng chứng lịch sử. Những dòng đã triển khai dưới đây dùng commit/CI hiện hành ở mục 0; không dùng fixture thay nghiệm thu người chơi.
