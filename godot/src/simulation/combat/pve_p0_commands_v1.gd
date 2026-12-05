@@ -36,8 +36,9 @@ static func build_members(state: SimulationState, selected_ids: Array,
                 or PveInjuryTreatmentV1.treatment_in_progress(state,member) \
                 or R24EarnedGear.worker_busy(state,member.id) \
                 or not member.work_cycle_state.is_empty() \
-                or not member.work_progress.is_empty() \
-                or not member.worksite_building_id.is_empty():
+                or not member.work_progress.is_empty():
+            # Assignment alone is not a timed occupation. Keep the assignment
+            # for the return to Sect; actual job/plot/study locks still reject.
             return {"ok":false,"reason":"p0_member_busy_injured_or_outside_sect"}
         var buildings := BuildingSystem.new()
         if buildings.disciple_has_active_spirit_plot(state,member.id) \

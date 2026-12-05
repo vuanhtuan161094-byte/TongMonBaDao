@@ -1296,6 +1296,27 @@ func process_tick(state: SimulationState) -> void:
         if state.sect.economy_a_enabled and (building.building_type == TYPE_MINE or building.building_type == TYPE_LINH_FOREST):
             _process_resource_timers(state,building)
 
+# Source worksite levels come from actual authored ingredient routes, not
+# an assumed relationship between cultivation realm and building level.
+static func reinvest_source_levels(requirements: Dictionary) -> Dictionary:
+    var targets: Dictionary = {}
+    var crops := SpiritCropRegistry.new()
+    for crop_id in crops.all_crop_ids():
+        var output := str(crops.output_resource_id(crop_id))
+        if int(requirements.get(output,0)) > 0:
+            var level := int(crops.definition(crop_id).get("required_field_level",1))
+            targets[str(TYPE_SPIRIT_FIELD)] = maxi(int(targets.get(str(TYPE_SPIRIT_FIELD),0)),level)
+    for resource in requirements:
+        if int(requirements[resource]) <= 0:
+            continue
+        if MINE_ORE_OPTIONS.has(str(resource)):
+            var level := int(MINE_ORE_OPTIONS[str(resource)]["required_level"])
+            targets[str(TYPE_MINE)] = maxi(int(targets.get(str(TYPE_MINE),0)),level)
+        if FOREST_MATERIAL_OPTIONS.has(str(resource)):
+            var level := int(FOREST_MATERIAL_OPTIONS[str(resource)]["required_level"])
+            targets[str(TYPE_LINH_FOREST)] = maxi(int(targets.get(str(TYPE_LINH_FOREST),0)),level)
+    return targets
+
 # Only improve an existing productive site for a real unlocked realm need.
 # Use canonical upgrade quote/commit, not a new construction or budget system.
 # Hold enough materials for ongoing early-game production and preserve the
@@ -1309,8 +1330,9 @@ func auto_reinvest_production(state: SimulationState, economy: EconomySystem) ->
             highest = maxi(highest,int(actor.v2_realm_progress.get("cultivation",{}).get("realm",1)))
     var hall := primary_building(state,TYPE_ALCHEMY_HALL)
     var deficit := 0
+    var demand: Dictionary = {}
     if hall != null and SX01PillPolicy.active(state):
-        var demand := SX01PillPolicy.stock_plan(state,hall)
+        demand = SX01PillPolicy.stock_plan(state,hall)
         deficit = int(demand.get("deficit_tqd",0))+int(demand.get("deficit_hxd",0))
     var targets: Dictionary = {}
     if hall != null and deficit > 0 and bool(state.sect.sx01_pill_policy.get("auto_production",false)):
@@ -1322,6 +1344,35 @@ func auto_reinvest_production(state: SimulationState, economy: EconomySystem) ->
         for type in [TYPE_SPIRIT_FIELD,TYPE_MINE,TYPE_LINH_FOREST]:
             targets[str(type)] = mini(46,highest*2)
     var warehouse := WarehouseSystem.new()
+    if hall != null and deficit > 0 and bool(state.sect.sx01_pill_policy.get("auto_production",false)) and str(state.sect.sx01_pill_policy.get("recipe_mode","")) == "demand":
+        var deficits: Dictionary = demand.get("realm_deficits",{})
+        if deficits.is_empty():
+            deficits[highest] = {"heal":int(demand.get("deficit_hxd",0)),"tuvi":int(demand.get("deficit_tqd",0))}
+        var missing: Dictionary = {}
+        for raw_realm in deficits:
+            var row: Dictionary = deficits[raw_realm]
+            for family in [MedicineCatalogueV2.FAMILY_HEAL,MedicineCatalogueV2.FAMILY_TUVI]:
+                if int(row.get(family,0)) <= 0:
+                    continue
+                var recipe := MedicineCatalogueV2.recipe_id(family,int(raw_realm))
+                if not alchemy_registry.has(recipe):
+                    continue
+                targets[str(TYPE_ALCHEMY_HALL)] = maxi(int(targets.get(str(TYPE_ALCHEMY_HALL),0)),alchemy_registry.required_hall_level(recipe))
+                var inputs := alchemy_registry.inputs(recipe)
+                if int(raw_realm) >= 3:
+                    var quality := clampi(int(hall.production_state.get("v57_selected_quality",0)),1,4)
+                    var plan := MedicineCatalogueV2.r24_plan(recipe,quality)
+                    if not plan.is_empty():
+                        inputs = plan.get("inputs",{}).duplicate(true)
+                for resource in inputs:
+                    if bool(warehouse.rule(state,StringName(resource)).get("locked",false)):
+                        continue
+                    var short := maxi(0,int(inputs[resource])-warehouse.available_quantity(state,StringName(resource)))
+                    if short > 0:
+                        missing[str(resource)] = maxi(int(missing.get(str(resource),0)),short)
+        var source_targets := reinvest_source_levels(missing)
+        for type in source_targets:
+            targets[type] = maxi(int(targets.get(type,0)),int(source_targets[type]))
     for type in [TYPE_ALCHEMY_HALL,TYPE_SPIRIT_FIELD,TYPE_MINE,TYPE_LINH_FOREST]:
         var site := primary_building(state,type)
         if site == null or site.status != STATUS_ACTIVE or site.level >= int(targets.get(str(type),0)) or assigned_worker_ids(state,site).is_empty():

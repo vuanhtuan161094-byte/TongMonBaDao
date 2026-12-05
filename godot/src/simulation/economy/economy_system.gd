@@ -1270,6 +1270,40 @@ func merchant_share_regional_commission(state: SimulationState, members: Array[S
 # Buy only material that the Sect actually needs. Preserve working cash;
 # if supply is sufficient or the buying budget is used up, export directly.
 # Single-unit drops can be sold immediately to fill a genuine shortage.
+# R25: derive the minimum useful ordinary-loot reserve from one real
+# authored operation, not roster size alone. This is a read-only cache of
+# the existing catalogue, not a new stock, recipe or price authority.
+# Optional specialized/chase craft and rare/protected materials retain
+# explicit player planning. No per-disciple catalogue scan each tick.
+static var _merchant_material_floor_cache: Dictionary = {}
+
+static func _collect_merchant_material_floor(inputs: Dictionary, multiplier: int = 1) -> void:
+    for raw in inputs:
+        var key := str(raw)
+        if not R24_SALE_PRICES.has(key) and key != "yeu_dan":
+            continue
+        var needed := maxi(0,int(inputs[raw]))*maxi(1,multiplier)
+        _merchant_material_floor_cache[key] = maxi(int(_merchant_material_floor_cache.get(key,0)),needed)
+
+static func merchant_material_bom_floor(resource_id: StringName) -> int:
+    var key := str(resource_id)
+    if not R24_SALE_PRICES.has(key) and key != "yeu_dan":
+        return 0
+    if _merchant_material_floor_cache.is_empty():
+        for recipe in MedicineCatalogueV2.authored_recipes():
+            _collect_merchant_material_floor(MedicineCatalogueV2.recipe_definition(recipe).get("inputs",{}))
+            for quality in range(1,5):
+                _collect_merchant_material_floor(MedicineCatalogueV2.r24_plan(recipe,quality).get("inputs",{}))
+        for row in R24EarnedGear.catalogue().get("gear",{}).values():
+            _collect_merchant_material_floor(row.get("bom",{}),maxi(1,int(row.get("research_multiplier",1))))
+        for catalog in [R24EarnedGear.artifact_catalogue(),R24EarnedGear.talisman_catalogue()]:
+            for row in catalog.values():
+                _collect_merchant_material_floor(row.get("inputs",{}))
+                _collect_merchant_material_floor(row.get("research_inputs",{}))
+                for stage in row.get("refinement_levels",[]):
+                    _collect_merchant_material_floor(stage.get("inputs",{}))
+    return int(_merchant_material_floor_cache.get(key,0))
+
 func auto_personal_trade(state: SimulationState) -> void:
     if not live_business_enabled(state):
         return
@@ -1291,6 +1325,7 @@ func auto_personal_trade(state: SimulationState) -> void:
             var held := int(actor.merchant_goods[raw_resource])
             var rule := warehouse.rule(state,resource)
             var target := maxi(8,state.disciples.size()*2) if R24_SALE_PRICES.has(str(resource)) else maxi(40,state.disciples.size()*4)
+            target = maxi(target,maxi(int(rule.get("reserve_min",0)),merchant_material_bom_floor(resource)))
             var shortage := 0 if bool(rule.get("locked",false)) else maxi(0,target-warehouse.available_quantity(state,resource))
             var quantity := mini(held,mini(shortage,int(mini(buying_budget,r24_available_cash(state))/unit)))
             var request := "auto:%s:%s:%d"%[actor.id,resource,state.tick]
@@ -1424,7 +1459,8 @@ func merchant_special_price(row: Dictionary, item: Dictionary, artifact: bool) -
         material += price*int(row["inputs"][ingredient])
     var base := maxi(1,ceili(1.2*float(material+int(row.get("fee_lt",0))+60*int(row.get("minutes",0)))))
     if artifact:
-        return ceili(float(base)*(1.0+0.25*float(int(item.get("level",0)))))
+        var refined := ceili(float(base)*(1.0+0.25*float(int(item.get("level",0)))))
+        return merchant_gear_grade_quote(refined,clampi(int(item.get("craft_grade",1)),1,3))
     if str(row.get("mode","")) == "sustained":
         return base
     return maxi(1,ceili(float(base)*float(int(item.get("charges",0)))/float(maxi(1,int(row.get("charges",1))))))
@@ -1862,6 +1898,8 @@ func auto_surplus_dispatch(state: SimulationState) -> Dictionary:
             # Loot has no ordinary NPC buyback; retain a larger buffer and
             # require an actual qualified logistics worker for its auto-sale.
             floor_stock = maxi(40,state.disciples.size()*4) if common or produced else maxi(80,state.disciples.size()*8)
+            if ordinary_loot:
+                floor_stock = maxi(floor_stock,merchant_material_bom_floor(resource))
             if not medicine.is_empty():
                 var family := str(medicine["family"])
                 if family not in [MedicineCatalogueV2.FAMILY_HEAL,MedicineCatalogueV2.FAMILY_TUVI]:

@@ -529,6 +529,19 @@ static func _immortal_prerequisite_reason(disciple: DiscipleState, info: Diction
         return "human_branch_ultimate_level_4_required"
     return ""
 
+# A selected formation branch is existing profession intent. Explicit zero
+# personal/group priority always opts out; legacy automation stays unchanged.
+static func formation_auto_intent(state: SimulationState, disciple: DiscipleState) -> bool:
+    if disciple == null or WorkforceSystem.new().command_kind(disciple) != &"":
+        return false
+    if disciple.work_preferences.has("formation"):
+        return int(disciple.work_preferences["formation"]) > 0
+    var group: Dictionary = state.sect.work_groups.get(str(disciple.work_group_id),{})
+    var priorities: Dictionary = group.get("priorities",{})
+    if priorities.has("formation"):
+        return int(priorities["formation"]) > 0
+    return str(disciple.v63_combat_branch_id) in ["tu_linh_tran","phong_toa_tran","sat_phat_tran"]
+
 # Paid teaching service; all personal study prerequisites remain mandatory.
 static func formation_mentor_for(state: SimulationState, learner: DiscipleState, skill_id: String, automatic: bool = false) -> StringName:
     if learner == null or not EconomySystem.new().r24_funded_jobs_enabled(state) or not V63LearningSystem.uses_r24_skill_study(state,skill_id) or not V63FormationSkillCombatSystem.is_formation_skill(skill_id):
@@ -542,8 +555,8 @@ static func formation_mentor_for(state: SimulationState, learner: DiscipleState,
         if mentor == learner or not R24EarnedGear.worker_available_for_mentoring(state,mentor) or not mentor.v63_learned_skill_nodes.has(skill_id):
             continue
         if automatic:
-            var priority := WorkforceSystem.new().effective_priority(state,mentor,WorkforceSystem.PROF_FORMATION) if EconomySystem.new().live_business_enabled(state) else int(mentor.work_preferences.get("formation",0))
-            if priority <= 0 or WorkforceSystem.new().command_kind(mentor) != &"":
+            var willing := formation_auto_intent(state,mentor) if EconomySystem.new().live_business_enabled(state) else int(mentor.work_preferences.get("formation",0)) > 0
+            if not willing or WorkforceSystem.new().command_kind(mentor) != &"":
                 continue
         var definition := V63HumanSkillCombatSystem.skill_definition(skill_id)
         if str(definition.get("variant_type","")) == "rare_replacement" and not V63HumanSkillCombatSystem.rare_study_owned(state,mentor,skill_id):
@@ -633,7 +646,7 @@ func _auto_paid_formation_study(state: SimulationState, overrides: Dictionary) -
         var learner: DiscipleState = state.disciples[id]
         if not R24EarnedGear.worker_available_for_mentoring(state,learner) or workforce.command_kind(learner) != &"":
             continue
-        if learner.work_preferences.has("formation") and int(learner.work_preferences["formation"]) <= 0:
+        if not formation_auto_intent(state,learner):
             continue
         var branch := str(learner.v63_combat_branch_id)
         if branch not in ["tu_linh_tran","phong_toa_tran","sat_phat_tran"]:
@@ -652,23 +665,69 @@ func _auto_paid_formation_study(state: SimulationState, overrides: Dictionary) -
             var result := start_study(state,learner,StringName(key),request,overrides,mentor_id,true)
             if bool(result.get("ok",false)):
                 return result
+    # Bootstrap a first legitimate teacher only where at least two actual
+    # willing learners can already purchase the same authored skill. No branch,
+    # skill, money, mastery or contribution is granted by the planner.
+    var eligible: Dictionary = {}
+    for id in ids:
+        var learner: DiscipleState = state.disciples[id]
+        if not formation_auto_intent(state,learner) or not R24EarnedGear.worker_available_for_mentoring(state,learner):
+            continue
+        var branch := str(learner.v63_combat_branch_id)
+        if branch not in ["tu_linh_tran","phong_toa_tran","sat_phat_tran"]:
+            continue
+        for raw in routes:
+            var key := str(raw)
+            if not key.begins_with("tmb.skill.formation."+branch+".") or learner.v63_learned_skill_nodes.has(key):
+                continue
+            var check := can_start_study(state,learner,StringName(key),overrides)
+            if not bool(check.get("ok",false)) or int(check.get("cost",{}).get("spirit_stones",0)) < 2:
+                continue
+            var previous: StringName = eligible.get(key,&"")
+            if previous == &"":
+                eligible[key] = learner.id
+                continue
+            var teacher: DiscipleState = state.disciples.get(previous)
+            if teacher == null or teacher == learner:
+                continue
+            # Existing or studying owner can become the mentor naturally.
+            var owned := false
+            for member in state.disciples.values():
+                if member.v63_learned_skill_nodes.has(key) or str(member.v63_study_job.get("technique_id","")) == key:
+                    owned = true
+                    break
+            if owned:
+                continue
+            var request := "auto-study:%d:%s"%[state.sect.v63_learning_event_count,str(teacher.id).sha256_text().substr(0,16)]
+            var result := start_study(state,teacher,StringName(key),request,overrides)
+            if bool(result.get("ok",false)):
+                return result
     return _failure("auto_formation_no_qualified_paid_pair")
 
 # Existing policy authorizes only directly earned, same-family progression.
 func auto_study(state: SimulationState, overrides: Dictionary = {}) -> Dictionary:
     if not is_enabled(state,overrides) or not EconomySystem.new().r24_funded_jobs_enabled(state) or not state.sect.workforce_enabled or state.sect.equipment_policy != EquipmentSystem.POLICY_COMBAT:
         return _failure("auto_study_policy")
-    if state.sect.work_policy == WorkforceSystem.POLICY_PRODUCTION and EconomySystem.new().live_business_enabled(state):
-        return _auto_paid_formation_study(state,overrides)
-    if state.sect.work_policy != WorkforceSystem.POLICY_CULTIVATION:
+    var production := state.sect.work_policy == WorkforceSystem.POLICY_PRODUCTION and EconomySystem.new().live_business_enabled(state)
+    if production:
+        var teaching := _auto_paid_formation_study(state,overrides)
+        if bool(teaching.get("ok",false)):
+            return teaching
+    if not production and state.sect.work_policy != WorkforceSystem.POLICY_CULTIVATION:
         return _failure("auto_study_policy")
     var workforce := WorkforceSystem.new()
+    var organization := OrganizationSystem.new()
     var branches := V63HumanSkillCombatSystem.branch_definitions()
     var ids: Array = state.disciples.keys()
     ids.sort()
     for id in ids:
         var learner: DiscipleState = state.disciples[id]
         if not R24EarnedGear.worker_available_for_mentoring(state,learner) or workforce.command_kind(learner) != &"":
+            continue
+        # Explicitly assigned hunters can maintain their owned Build during
+        # production policy. Occupied workers, direct orders, all study fees,
+        # source/prerequisite gates and the original policy remain unchanged.
+        if production and organization.combat_role_for_disciple(state,learner.id) != OrganizationSystem.ROLE_HUNTER:
             continue
         var branch_id := str(learner.v63_combat_branch_id)
         var school := str(branches.get(branch_id,{}).get("school",""))

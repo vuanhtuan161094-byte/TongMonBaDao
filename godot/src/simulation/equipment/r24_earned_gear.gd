@@ -55,14 +55,20 @@ static func artifact_catalogue() -> Dictionary:
 
 static func artifact_valid(item: Dictionary) -> bool:
     var row: Dictionary = artifact_catalogue().get(str(item.get("variant","")),{})
-    return not row.is_empty() and not str(item.get("craft_job","")).is_empty() and not str(item.get("id","")).is_empty() and int(item.get("level",0)) in [0,1,2,3,4,5] and int(item.get("slot",-1)) in [-1,0,1] and (str(item.get("owner_id","")).is_empty() == (int(item.get("slot",-1)) == -1))
+    var grade := int(item.get("craft_grade",1))
+    return grade in [1,2,3] and float(item.get("craft_grade",1)) == float(grade) and not row.is_empty() and not str(item.get("craft_job","")).is_empty() and not str(item.get("id","")).is_empty() and int(item.get("level",0)) in [0,1,2,3,4,5] and int(item.get("slot",-1)) in [-1,0,1] and (str(item.get("owner_id","")).is_empty() == (int(item.get("slot",-1)) == -1))
 
 static func artifact_magnitude(item: Dictionary) -> float:
     if not artifact_valid(item):
         return 0.0
     var level := int(item.get("level",0))
     var row: Dictionary = artifact_catalogue()[str(item["variant"])]
-    return 1.0 if level == 0 else float(row["refinement_levels"][level-1]["magnitude_factor"])
+    var refinement := 1.0 if level == 0 else float(row["refinement_levels"][level-1]["magnitude_factor"])
+    # Prospective basic craft grades reuse the authored +4/+8% refinement
+    # increments, not a second damage formula. Historical items default Q1.
+    var grade := int(item.get("craft_grade",1))
+    var quality := float(row["refinement_levels"][grade-1]["magnitude_factor"])
+    return refinement + quality - 1.0
 
 static func equipped_artifacts(state: SimulationState, disciple: DiscipleState) -> Array:
     var result: Array = []
@@ -207,6 +213,14 @@ static func start_artifact_order(state: SimulationState, worker_id: StringName, 
         EconomySystem.new().record_capital_payment(state,job_id,str(site.id),"production_fee",paid_cost)
     jobs.append({"job_id":job_id,"worker_id":str(worker_id),"kind":kind,"template_id":variant_id,"item_id":item_id,"target":target,"inputs":inputs,"fee":fee,"started_tick":state.tick,"finish_tick":state.tick+minutes,"r24_wage_cents":-1 if income_contract.is_empty() else 0,
         "labor_contract":income_contract,"artifact_success":float(row["refinement_levels"][target-1]["success"]) if kind == "artifact_refine" else -1.0})
+    if not income_contract.is_empty() and kind in ["artifact_craft","artifact_refine"]:
+        var workforce := WorkforceSystem.new()
+        var level := workforce.profession_level_for_state(state,worker,WorkforceSystem.PROF_FORGING)
+        var standard_xp := WorkforceSystem.r24_workload_base_xp(float(minutes)*60.0)
+        jobs.back()["forge_xp"] = workforce.expected_profession_xp_gain(state,worker,WorkforceSystem.PROF_FORGING,standard_xp)*forge_gear_factor(state,worker,"profession_xp")
+        if kind == "artifact_craft":
+            var factor := ProfessionModifierSystem.new().production_quality_factor(state,worker,WorkforceSystem.PROF_FORGING,level,site.level)
+            jobs.back()["admitted_artifact_grade"] = new_grade(craft_quality_roll(state.seed,job_id,factor),"basic")
     if kind in ["artifact_refine","artifact_attune"]:
         jobs.back()["special_item_snapshot"] = item.duplicate(true)
     _init_work_clock(jobs.back())
@@ -249,7 +263,15 @@ static func complete_artifact_order(state: SimulationState, data: Dictionary, jo
             var crafted_id := "r24_artifact:"+job_id
             if items.has(crafted_id):
                 return false
-            items[crafted_id] = {"id":crafted_id,"variant":id,"craft_job":job_id,"level":0,"owner_id":"","slot":-1}
+            var grade := int(job.get("admitted_artifact_grade",1))
+            if grade not in [1,2,3]:
+                return false
+            var delivered := {"id":crafted_id,"variant":id,"craft_job":job_id,"level":0,"owner_id":"","slot":-1}
+            if job.has("admitted_artifact_grade"):
+                delivered["craft_grade"] = grade
+            if not artifact_valid(delivered):
+                return false
+            items[crafted_id] = delivered
         "artifact_refine":
             if not artifact_valid(item) or str(item["variant"]) != id or not personal.has(id) or int(job["target"]) != int(item["level"])+1 or int(job["target"]) > 5:
                 return false
@@ -359,8 +381,10 @@ static func auto_special_stock_attune(state: SimulationState, artifact: bool) ->
         var worker: DiscipleState = state.disciples[raw_id]
         if not worker_available_for_mentoring(state,worker) or workforce.command_kind(worker) != &"":
             continue
-        if not artifact and int(worker.work_preferences.get("talisman",0)) <= 0:
-            continue
+        if not artifact:
+            var opted := workforce.effective_priority(state,worker,WorkforceSystem.PROF_TALISMAN) if EconomySystem.new().live_business_enabled(state) else int(worker.work_preferences.get("talisman",0))
+            if opted <= 0:
+                continue
         var cultivation := int(worker.v2_realm_progress.get("cultivation",{}).get("realm",0))
         for raw_item_id in item_ids:
             var item_id := str(raw_item_id)
@@ -431,23 +455,31 @@ static func auto_artifact_order(state: SimulationState) -> Dictionary:
             continue
         var group := str(row["group"])
         var supplied := false
-        for item in data.get("artifacts",{}).values():
-            if str(item.get("owner_id","")).is_empty() and artifact_valid(item) and str(artifact_catalogue().get(str(item["variant"]),{}).get("group","")) == group:
-                supplied = true
-                break
         for pending in jobs:
             if str(pending.get("kind","")) in ["artifact_craft","artifact_learn"] and str(artifact_catalogue().get(str(pending.get("template_id","")),{}).get("group","")) == group:
                 supplied = true
                 break
         if supplied:
             continue
-        var price := economy.merchant_special_price(row,{"level":0},true)
+        var price := economy.merchant_special_price(row,{"level":0,"craft_grade":3},true)
         var demand := false
         for id in buyer_ids:
             var buyer: DiscipleState = state.disciples[id]
             if not worker_available_for_mentoring(state,buyer) or workforce.command_kind(buyer) != &"" or int(buyer.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]) or artifact_slots(state,site,str(buyer.id),group,"") < 0:
                 continue
-            if economy.merchant_can_spend(state,buyer,price,"merchant-demand:"+variant):
+            if not economy.merchant_can_spend(state,buyer,price,"merchant-demand:"+variant):
+                continue
+            var stocked := false
+            for stock in data.get("artifacts",{}).values():
+                if not artifact_valid(stock) or not str(stock.get("owner_id","")).is_empty() or item_reserved(state,str(stock.get("id",""))):
+                    continue
+                var stock_row: Dictionary = artifact_catalogue().get(str(stock["variant"]),{})
+                if str(stock_row.get("group","")) != group or int(stock_row.get("facility",101)) > site.level or int(stock_row.get("realm",31)) > int(buyer.v2_realm_progress.get("cultivation",{}).get("realm",0)):
+                    continue
+                if economy.merchant_can_spend(state,buyer,economy.merchant_special_price(stock_row,stock,true),"merchant-demand-stock:"+str(stock["id"])):
+                    stocked = true
+                    break
+            if not stocked:
                 demand = true
                 break
         if not demand:
@@ -497,6 +529,16 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
     var items: Dictionary = data.get("talismans",{})
     var item_ids: Array = items.keys()
     item_ids.sort()
+    var live_demand := economy.live_business_enabled(state)
+    var customers: Array = []
+    if live_demand:
+        var customer_ids: Array = state.disciples.keys()
+        customer_ids.sort()
+        for id in customer_ids:
+            var customer: DiscipleState = state.disciples[id]
+            # Same resolved personal/group opt-in as stock attunement.
+            if worker_available_for_mentoring(state,customer) and workforce.command_kind(customer) == &"" and workforce.effective_priority(state,customer,WorkforceSystem.PROF_TALISMAN) > 0:
+                customers.append(customer)
     for worker_id in ids:
         var worker: DiscipleState = state.disciples.get(worker_id)
         var talisman_priority := workforce.effective_priority(state,worker,WorkforceSystem.PROF_TALISMAN) if worker != null and economy.live_business_enabled(state) else (int(worker.work_preferences.get("talisman",0)) if worker != null else 0)
@@ -516,7 +558,9 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
         for raw_variant in book_ids:
             var variant := str(raw_variant)
             var row: Dictionary = talisman_catalogue().get(variant,{})
-            if row.is_empty() or site.level < int(row["facility"]) or cultivation < int(row["realm"]) or stock_groups.has(str(row["group"])) or _talisman_owner_slot(data,str(worker.id),str(row["group"]),"") < 0:
+            if row.is_empty() or site.level < int(row["facility"]) or cultivation < int(row["realm"]):
+                continue
+            if not live_demand and (stock_groups.has(str(row["group"])) or _talisman_owner_slot(data,str(worker.id),str(row["group"]),"") < 0):
                 continue
             var pending := false
             for job in jobs:
@@ -526,9 +570,31 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
                     break
             if pending:
                 continue
-            if economy.live_business_enabled(state):
-                var price := economy.merchant_special_price(row,{"charges":int(row["charges"]),"admitted_charges":int(row["charges"])},false)
-                if not economy.merchant_can_spend(state,worker,price,"merchant-demand:"+variant):
+            if live_demand:
+                var maximum_charges := int(row["charges"])
+                if str(row.get("mode","")) == "charged":
+                    maximum_charges += maxi(1,ceili(float(maximum_charges)*0.5))
+                var price := economy.merchant_special_price(row,{"charges":maximum_charges},false)
+                var demanded := false
+                for raw_customer in customers:
+                    var customer: DiscipleState = raw_customer
+                    if int(customer.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]) or _talisman_owner_slot(data,str(customer.id),str(row["group"]),"") < 0 or not economy.merchant_can_spend(state,customer,price,"merchant-demand:"+variant):
+                        continue
+                    var supplied := false
+                    for item_id in item_ids:
+                        var stock: Dictionary = items[item_id]
+                        if not str(stock.get("owner_id","")).is_empty() or not talisman_occupies_slot(stock) or item_reserved(state,str(item_id)):
+                            continue
+                        var stock_row: Dictionary = talisman_catalogue().get(str(stock.get("variant","")),{})
+                        if str(stock_row.get("group","")) != str(row["group"]) or site.level < int(stock_row.get("facility",101)) or int(customer.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(stock_row.get("realm",31)):
+                            continue
+                        if economy.merchant_can_spend(state,customer,economy.merchant_special_price(stock_row,stock,false),"merchant-demand-stock:"+str(item_id)):
+                            supplied = true
+                            break
+                    if not supplied:
+                        demanded = true
+                        break
+                if not demanded:
                     continue
             var wage := economy.r24_service_wage_cents(state,worker,WorkforceSystem.PROF_TALISMAN,int(row["fee_lt"])*100)
             if wage >= 0 and economy.live_labor_enabled(state,worker):
@@ -4033,7 +4099,7 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
                     var output: Dictionary = job.get("enhancement_material_plan",{})
                     delivery["outputs"] = {str(output.get("output_id","")):int(output.get("output_count",0))}
             EconomySystem.new().settle_production_income(state,mentor if mentor != null else worker,job_id,int(job["r24_wage_cents"]),delivery,income_contract,income_quality)
-        if kind in ["craft","enhance","promote","ascend","transfer","enhance_crystal","enhance_ward","reroll","refine"] and float(job.get("forge_xp",0.0)) > 0.0:
+        if kind in ["craft","enhance","promote","ascend","transfer","enhance_crystal","enhance_ward","reroll","refine","artifact_craft","artifact_refine"] and float(job.get("forge_xp",0.0)) > 0.0:
             var profession_key := str(WorkforceSystem.PROF_FORGING)
             worker.profession_xp[profession_key] = WorkforceSystem.new().profession_xp(worker,WorkforceSystem.PROF_FORGING)+float(job["forge_xp"])
         var settlement := {"status":"completed","kind":kind,"worker_id":str(worker_id),"tick":state.tick}

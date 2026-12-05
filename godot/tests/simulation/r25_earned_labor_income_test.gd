@@ -383,10 +383,25 @@ func _run() -> void:
         return
     var special_count := 0
     for row in R24EarnedGear.artifact_catalogue().values():
-        if economy.merchant_special_price(row,{"level":0},true) <= 0:
+        var base := economy.merchant_special_price(row,{"level":0},true)
+        var artifact := {"id":"qa-artifact-grade","variant":str(row["id"]),"craft_job":"qa-grade-only","level":0,"owner_id":"","slot":-1}
+        if base <= 0 or not R24EarnedGear.artifact_valid(artifact) or not is_equal_approx(R24EarnedGear.artifact_magnitude(artifact),1.0):
             _fail("merchant_artifact_quote",row.get("id",""))
             return
+        artifact["craft_grade"] = 3
+        if not R24EarnedGear.artifact_valid(artifact) or not is_equal_approx(R24EarnedGear.artifact_magnitude(artifact),1.08) or economy.merchant_special_price(row,artifact,true) != EconomySystem.merchant_gear_grade_quote(base,3):
+            _fail("artifact_craft_grade_value",row.get("id",""))
+            return
+        artifact["level"] = 5
+        if not is_equal_approx(R24EarnedGear.artifact_magnitude(artifact),1.24):
+            _fail("artifact_grade_refinement_independence",row.get("id",""))
+            return
+        artifact["craft_grade"] = 4
+        if R24EarnedGear.artifact_valid(artifact):
+            _fail("artifact_invalid_grade",row.get("id",""))
+            return
         special_count += 1
+    print("R25_ARTIFACT_GRADE_QUOTE_AND_MAGNITUDE_PASS")
     for row in R24EarnedGear.talisman_catalogue().values():
         if economy.merchant_special_price(row,{"charges":int(row["charges"]),"admitted_charges":int(row["charges"])},false) <= 0:
             _fail("merchant_talisman_quote",row.get("id",""))
@@ -397,6 +412,46 @@ func _run() -> void:
             _fail("merchant_unpriced_common_output",common_id)
             return
     print("R25_MERCHANT_REGIONAL_ALLOCATION_AND_CATALOGUE_PASS "+JSON.stringify({"gear":gear_count,"special":special_count,"realms":gear_realms.size(),"live_market_quota":economy.effective_market_daily_units(state)}))
+    # Source-based reserve regression: one real artifact research recipe
+    # already requires 48 bone units, greater than an eight-member 16 cap.
+    var bone_floor := EconomySystem.merchant_material_bom_floor(&"tmb.monster.material.r22.bone")
+    if bone_floor < 48 or EconomySystem.merchant_material_bom_floor(&"linh_thu_cot_ngoc") != 0:
+        _fail("merchant_bom_reserve_floor",bone_floor)
+        return
+    print("R25_MERCHANT_BOM_RESERVE_FLOOR_PASS "+JSON.stringify({"r22_bone":bone_floor,"protected":0}))
+    var source_levels := BuildingSystem.reinvest_source_levels({"tien_tuy_lien":1,"than_mach_tinh":1,"forest_r02_wood":1})
+    if int(source_levels.get(str(BuildingSystem.TYPE_SPIRIT_FIELD),0)) != 51 or int(source_levels.get(str(BuildingSystem.TYPE_MINE),0)) != 70 or int(source_levels.get(str(BuildingSystem.TYPE_LINH_FOREST),0)) != 10 or not BuildingSystem.reinvest_source_levels({"tien_tuy_lien":0}).is_empty():
+        _fail("reinvest_authored_source_gate",source_levels)
+        return
+    print("R25_REINVEST_AUTHORED_SOURCE_GATES_PASS "+JSON.stringify(source_levels))
+    # Static authored source-route diagnostics, not earned reachability.
+    # Cache unique ingredients rather than run a resolver for every grade.
+    var source_inputs: Dictionary = {}
+    for recipe in MedicineCatalogueV2.authored_recipes():
+        for resource in MedicineCatalogueV2.recipe_definition(recipe).get("inputs",{}):
+            source_inputs[str(resource)] = true
+        for quality in range(1,5):
+            for resource in MedicineCatalogueV2.r24_plan(recipe,quality).get("inputs",{}):
+                source_inputs[str(resource)] = true
+    for template in R24EarnedGear.catalogue().get("gear",{}).values():
+        for resource in template.get("bom",{}):
+            source_inputs[str(resource)] = true
+    for catalog in [R24EarnedGear.artifact_catalogue(),R24EarnedGear.talisman_catalogue()]:
+        for row in catalog.values():
+            for field in ["inputs","research_inputs"]:
+                for resource in row.get(field,{}):
+                    source_inputs[str(resource)] = true
+            for stage in row.get("refinement_levels",[]):
+                for resource in stage.get("inputs",{}):
+                    source_inputs[str(resource)] = true
+    var unrouted: Array = []
+    var source_ids: Array = source_inputs.keys()
+    source_ids.sort()
+    for resource in source_ids:
+        var route := MedicineResourceSourceV1.routes_for_requirements({str(resource):1})
+        if not bool(route.get("ok",false)):
+            unrouted.append({"id":str(resource),"reason":str(route.get("reason","unknown"))})
+    print("R25_AUTHORED_SOURCE_GRAPH_DIAGNOSTIC "+JSON.stringify({"unique_ingredients":source_ids.size(),"unresolved_by_existing_resolver":unrouted}))
     if not _audit_enhancement_quotes(state,economy):
         return
     # Separate funded service fixture after all earned-only assertions.
