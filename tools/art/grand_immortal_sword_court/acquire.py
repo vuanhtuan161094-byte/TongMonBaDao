@@ -16,6 +16,7 @@ for r in defs:
             assert data[:4]==b"glTF" and int.from_bytes(data[4:8],"little")==2 and int.from_bytes(data[8:12],"little")==len(data)
             n=int.from_bytes(data[12:16],"little");g=json.loads(data[20:20+n]);assert g.get("meshes")
             assert not any(v.get("uri","") and not v["uri"].startswith("data:") for k in ("buffers","images") for v in g.get(k,[]))
+            assert hashlib.sha256(data).hexdigest()==r["expected_sha256"],"source hash changed; review required"
             p=root/(r["id"]+".glb");p.write_bytes(data)
             records.append(dict(r,download_url=url,sha256=hashlib.sha256(data).hexdigest(),copyright=g["asset"].get("copyright"),nodes=[x.get("name","") for x in g.get("nodes",[])]))
             print("SOURCE_OK",r["id"],records[-1]["sha256"],flush=True);break

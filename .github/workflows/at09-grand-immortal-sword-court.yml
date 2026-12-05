@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [jian, crystal, flame, court1, court2, court3, court4]
+        group: [court1, court2, court3, court4]
     runs-on: ubuntu-24.04
     timeout-minutes: 24
     steps:

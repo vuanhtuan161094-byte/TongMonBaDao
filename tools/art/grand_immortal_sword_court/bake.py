@@ -199,7 +199,7 @@ import numpy as np
 from collections import deque
 SOURCE={r["id"]:r for r in json.loads(pathlib.Path("sword_models/sources.json").read_text())}
 COLORS={"silver":(.65,.73,.78),"jade":(.08,.54,.34),"azure":(.12,.37,.75),"amber":(.86,.43,.10),"violet":(.40,.18,.65),"obsidian":(.075,.10,.17),"celestial":(.78,.79,.59)}
-def import_sword(family,variant,height,pos=(0,0,0),angle=0):
+def import_sword(family,variant,height,pos=(0,0,0),angle=0,display_width=1.0):
     p=pathlib.Path("sword_models")/(family+".glb")
     assert hashlib.sha256(p.read_bytes()).hexdigest()==SOURCE[family]["sha256"]
     before=set(bpy.context.scene.objects)
@@ -228,6 +228,13 @@ def import_sword(family,variant,height,pos=(0,0,0),angle=0):
     direction=Vector(tuple(float(tip_sign if i==axis else 0) for i in range(3)))
     rot=direction.rotation_difference(Vector((0,0,1))).to_matrix().to_4x4()
     for o in keep:o.data.transform(rot)
+    if display_width != 1.0:
+        # Art-only monument proportion: align the blade plane to a ground axis.
+        # This avoids edge-on disappearance in all four MAP01 rotations.
+        xy=np.array([tuple(v.co)[:2] for o in keep for v in o.data.vertices]);_,eigen=np.linalg.eigh(np.cov(xy.T));axis2=eigen[:,-1]
+        align=Matrix.Rotation(-math.atan2(float(axis2[1]),float(axis2[0])),4,"Z")
+        widen=Matrix.Diagonal((display_width,1.0,1.0,1.0))
+        for o in keep:o.data.transform(widen @ align)
     a,b=bounds(keep);scale=height/(b.z-a.z)
     normal=Matrix.Translation(Vector(pos)) @ Matrix.Rotation(angle,4,"Z") @ Matrix.Scale(scale,4) @ Matrix.Translation(Vector((-(a.x+b.x)/2,-(a.y+b.y)/2,-a.z)))
     for o in keep:o.data.transform(normal)
@@ -240,7 +247,7 @@ def import_sword(family,variant,height,pos=(0,0,0),angle=0):
             if original.name not in mats:
                 m=original.copy();mats[original.name]=m
                 if m.use_nodes:
-                    for n in m.node_tree.nodes:
+                    for n in list(m.node_tree.nodes):
                         if n.type!="BSDF_PRINCIPLED":continue
                         em=n.inputs.get("Emission Strength")
                         if em is not None:
@@ -259,7 +266,7 @@ def import_sword(family,variant,height,pos=(0,0,0),angle=0):
                                 bc.default_value=(*(v*.42 for v in COLORS[variant]),1)
                 m.name=family+"_"+variant+"_"+original.name
             slot.material=mats[original.name]
-    return keep,{"family":family,"variant":variant,"source_sha256":SOURCE[family]["sha256"],"removed_scabbard_meshes":removed,"orientation_tip_end":tip_sign,"material_names":sorted(mats)}
+    return keep,{"family":family,"variant":variant,"source_sha256":SOURCE[family]["sha256"],"removed_scabbard_meshes":removed,"orientation_tip_end":tip_sign,"display_width_multiplier":display_width,"material_names":sorted(mats)}
 
 def add_gallery(x,y,theme):
     before=set(bpy.context.scene.objects);pavilion(3.8,2.5,2.3,back=True,rails=False)
@@ -275,11 +282,24 @@ def build_court(tier):
     cube("court foundation",(0,0,.026),(size,size,.052),"court_stone",.008)
     for sign in (-1,1):
         cube("border", (sign*(h-.18),0,.056),(.28,size,.012),"court_border",0)
-        cube("border", (0,sign*(h-.18),.056),(size,.28,.012),"court_border",0)
+        cube("border", (0,sign*(h-.18),.056),(size-.56,.28,.012),"court_border",0)
     paths=[]
     for i in range(-int(h)+1,int(h)):
         paths.extend([[(i,-h+.3,.059),(i,h-.3,.059)],[(-h+.3,i,.059),(h-.3,i,.059)]])
     tube_batch("subtle stone paving seams",paths,.009,"court_inlay",4)
+    # Patterned annulus made of actual stone faces, flush with the walking floor.
+    if tier>=2:
+        mat("court_jade_inlay",(.085,.28,.23),.6,.12,.13)
+        mat("court_pale_inlay",(.46,.52,.43),.65,.03,.10)
+        for j in range(32):
+            inner=h*.46;outer=inner+.30;aa=j*pi/16+.012;bb=(j+1)*pi/16-.012
+            mesh("segmented inlaid ring",[(inner*cos(aa),inner*sin(aa),.070),(outer*cos(aa),outer*sin(aa),.070),(outer*cos(bb),outer*sin(bb),.070),(inner*cos(bb),inner*sin(bb),.070)],[(0,1,2,3)],"court_jade_inlay" if j%2==0 else "court_pale_inlay")
+        if tier>=3:
+            for j in range(8):
+                a=j*pi/4;cx,cy=h*.57*cos(a),h*.57*sin(a)
+                # Decorative cloud/diamond inlays on the floor, not collision or VFX.
+                vertices=[(cx+.30*cos(a+i*pi/2),cy+.30*sin(a+i*pi/2),.072) for i in range(4)]
+                mesh("jade diamond floor ornament",vertices,[(0,1,2,3)],"court_jade_inlay")
     for r in (1.55,h*.46,h*.76):ring(0,0,.073,r,"bronze" if tier>1 else "court_inlay",.021)
     for j in range(8):
         a=j*pi/4
@@ -290,8 +310,8 @@ def build_court(tier):
     polygon_cylinder("monument jade socket",(0,0,.215),R*.72,.20,"jade" if tier>=2 else "stone",12)
     ring(0,0,.424,R*.58,"bronze",.039)
     family=["jian","crystal","jian","crystal"][tier-1]
-    variant=["silver","jade","amber","celestial"][tier-1]
-    _,credit=import_sword(family,variant,[2.4,3.2,4.0,4.8][tier-1],(0,0,.42),pi/9)
+    variant=["silver","jade","amber","azure"][tier-1]
+    _,credit=import_sword(family,variant,[2.4,3.2,4.0,4.8][tier-1],(0,0,.42),0,display_width=1.85)
     used=[credit]
     count=[0,4,6,8][tier-1]
     # Satellite swords on separate pedestals. Keep them away from core training slots.
@@ -302,7 +322,7 @@ def build_court(tier):
             a+=.20;x=radius*cos(a);y=radius*sin(a)
         polygon_cylinder("satellite sword socket",(x,y,.055),.36,.22,"court_border",8)
         polygon_cylinder("jade socket",(x,y,.275),.25,.12,"jade",8)
-        _,r=import_sword(("jian","crystal","flame")[j%3],("jade","azure","amber","violet")[j%4],1.08+tier*.13,(x,y,.395),a+pi/2);used.append(r)
+        _,r=import_sword(("jian","crystal","flame")[j%3],("jade","azure","amber","violet")[j%4],1.08+tier*.13,(x,y,.395),0 if j%2==0 else pi/2,display_width=1.55);used.append(r)
     # Rear-corner galleries, off the open center; real original roof geometry.
     if tier>=3:
         for x in (-h+2.25,h-2.25):add_gallery(x,h-1.65,"jade")
@@ -351,7 +371,7 @@ def nav_check(objects,size,tier):
     assert len(slots)==count,(len(slots),count)
     def rotate(n,r):
         x,y=n
-        for _ in range(r):x,y=-y,x
+        for _ in range(r):x,y=y,-x
         return (x,y)
     tests=[]
     for r in range(4):
