@@ -177,6 +177,30 @@ func _snapshot() -> Dictionary:
             "basic_practice":int(member.v63_learned_skill_nodes.get("tmb.skill.formation.basic.human",{}).get("r24_damage_practice",{}).get("hunt_r01",{}).size()),
             "basic_formation_equipped":member.v63_equipped_skill_ids.has("tmb.skill.formation.basic.human")}
     var forge := BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    # Separate completed, paid service receipts from deposits and work in progress.
+    var workshop_settled: Dictionary = forge.production_state.get("settled_jobs",{}) if forge != null else {}
+    var paid_enhancement_orders := 0
+    var paid_enhancement_completed := 0
+    var paid_enhancement_net := 0
+    var paid_product_counts: Dictionary = {}
+    var paid_product_amounts: Dictionary = {}
+    for raw_key in state.sect.economy_a_receipts:
+        var transaction: Dictionary = state.sect.economy_a_receipts[raw_key]
+        if str(transaction.get("kind","")) != "merchant_equipment":
+            continue
+        var amount := maxi(0,int(transaction.get("cost",0))-int(transaction.get("refund",0)))
+        if amount <= 0:
+            continue
+        var product_kind := str(transaction.get("product_kind",""))
+        paid_product_counts[product_kind] = int(paid_product_counts.get(product_kind,0))+1
+        paid_product_amounts[product_kind] = int(paid_product_amounts.get(product_kind,0))+amount
+        if product_kind == "enhance" and str(raw_key).begins_with("merchant-enhance:"):
+            paid_enhancement_orders += 1
+            var job_id := str(raw_key).trim_prefix("merchant-enhance:")
+            var settlement: Dictionary = workshop_settled.get(job_id,{})
+            if str(settlement.get("status","")) == "completed" and str(settlement.get("kind","")) == "enhance":
+                paid_enhancement_completed += 1
+                paid_enhancement_net += amount
     var hall := BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_ALCHEMY_HALL)
     var stock := SX01PillPolicy.stock_plan(state,hall) if hall != null and SX01PillPolicy.active(state) else {}
     return {
@@ -202,6 +226,9 @@ func _snapshot() -> Dictionary:
         "transmission":state.sect.v63_learning_opt_in,"equipment_policy":str(state.sect.equipment_policy),
         "forge_level":forge.level if forge != null else 0,
         "workshop_next_demand":R24EarnedGear.priority_talisman_supply_plan(state),
+        "paid_product_counts":paid_product_counts,"paid_product_amounts":paid_product_amounts,
+        "paid_enhancement_orders":paid_enhancement_orders,"paid_enhancement_completed":paid_enhancement_completed,
+        "paid_enhancement_completed_lt":paid_enhancement_net,
         "pve_priority_share":WorkforceSystem.pve_priority_share(state),"pve_priority_target":WorkforceSystem.pve_priority_target(state),
         "worker_group_counts":assigned,"roster_details":roster_details,
         "all_quality_tuvi_stock":int(stock.get("held_tqd",0)),
@@ -767,14 +794,31 @@ func _try_earned_workshop() -> void:
     var worker_id: StringName = &""
     var ids: Array = state.disciples.keys()
     ids.sort()
+    # Respect the existing specialist even if currently occupied. This QA
+    # player must not consume a free formation apprentice to bypass a wait.
+    var staffed := false
     for id in ids:
         var worker: DiscipleState = state.disciples[id]
-        if worker.id == selected or organization.combat_role_for_disciple(state,worker.id) != &"" or DiscipleTrainingPolicyV2.current_policy(worker) != DiscipleTrainingPolicyV2.POLICY_BALANCED:
+        if worker.work_group_id != &"forge_hall" or worker.id == selected or organization.combat_role_for_disciple(state,worker.id) != &"":
             continue
-        if worker.work_group_id not in [&"",&"forge_hall"] or not R24EarnedGear._available(state,worker) or workforce.command_kind(worker) != &"":
+        staffed = true
+        if DiscipleTrainingPolicyV2.current_policy(worker) != DiscipleTrainingPolicyV2.POLICY_BALANCED or not R24EarnedGear._available(state,worker) or workforce.command_kind(worker) != &"":
             continue
         worker_id = worker.id
         break
+    if worker_id == &"" and staffed:
+        return
+    if worker_id == &"":
+        for id in ids:
+            var worker: DiscipleState = state.disciples[id]
+            if worker.id == selected or organization.combat_role_for_disciple(state,worker.id) != &"" or DiscipleTrainingPolicyV2.current_policy(worker) != DiscipleTrainingPolicyV2.POLICY_BALANCED:
+                continue
+            if worker.work_group_id != &"" or worker.worksite_building_id != &"" or not R24EarnedGear._available(state,worker) or workforce.command_kind(worker) != &"":
+                continue
+            if str(worker.v63_combat_branch_id) in ["tu_linh_tran","phong_toa_tran","sat_phat_tran"] or int(worker.work_preferences.get("formation",0)) > 0:
+                continue
+            worker_id = worker.id
+            break
     if worker_id == &"":
         # Never recruit another worker while the workshop already has a
         # non-logistics member, even if that member is temporarily busy.
