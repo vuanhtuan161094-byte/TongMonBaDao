@@ -1,6 +1,22 @@
 # TONG MON BA DAO — WORLD ART BIBLE / CONTINUITY CONTRACT
 Date: 2026-12-05. Scope: art branch only. This is the source of truth for future chats, not a new gameplay version. Read this file, the latest checkpoint and actual images before producing assets.
 
+## Owner recovery gate — 2026-12-05 23:46 GMT+7
+
+**RESTORE ART09 GRAND PREMIUM SECT — PARTIAL RECOVERY / EXACT COMPOSITION BLOCKED.** Owner rejects the static `compose_guofeng.py` composition from 19de083a as a continuation baseline. Preserve that commit as history; do not use its procedural terrain, new placements or screenshots as ART09 evidence. No replacement compositor, generation, model rebuild, gameplay change, merge or new version authorized for this recovery task.
+
+Readback: full art tree at 19de083a contains 10,896 entries, not truncated. The four named local AT09 ZIPs and compose_world.py were not found there, in the personal-handoff 17-artifact index, accessible chat/library search, connected Drive search, or current session files. This is a missing-input blocker, not evidence of deletion. The exact Grand Premium scene, original layout, complete 84-slot graph, and original acceptance screenshots have not been restored. Do not conflate earlier premium-factory review images with Grand Premium.
+
+Recovered/inspected locally: 18 original Actions ZIPs (68,796,927 bytes), ZIP CRC clean, actual ZIP SHA256 compared with Actions digests; 200 PNG entries, 68 NPZ depth entries, 16 blend entries, 28 JSON entries. Counts are archive entries, not unique accepted assets. No new render. Artifact IDs by source run:
+- 47508290981: 15927054094, 15927318668, 15927508282, 15927702855, 15928066261 (premium factory; 15927318668 includes report.json, sprite_manifest.json and original map views).
+- 47509551975: 15928211877, 15928680522, 15928760275, 15928890139 (hybrid roof/prop depth and manifest).
+- 47513705837: 15929702842, 15930001748, 15930606261 (original architecture).
+- 47514994855: 15930706326 (landmarks).
+- 47514778772: 15930775092, 15930284025, 15929948063 (successful group artifacts of partial run).
+- 47530847736: 15936978835, 15936754978 (two V3 readability court groups, not full map).
+
+Original binaries remain in their Actions/selected handoff archives; this note does not upload additional ZIPs. Current task stops at exact-source recovery. Highest-value missing input is the original AT09_grand_premium_sect.zip from the original chat/workspace; inspect its actual entries, hashes and dependency references before requesting other archives. Recover the original compose_world.py, layout/reservations, graph/slots, depth buffers, manifests and images; compare exact original before any authorized enhancement. Master Guofeng remains a concept only, not a replacement baseline.
+
 ## Owner requirements (locked)
 - 2D Godot Web, ONE GAME. Orthographic MAP01 50:26. Never swap to true 2:1 or perspective. Fixed camera azimuth; elevation asin(26/50) = approximately 31.33 degrees. Blender coordinates x,-y, ground z=0. A world tile projects to (25,13) and (-25,13) pixels at 100%; 2x offline density = 50*sqrt(2) px/unit. Four directions via actual Z rotations of one 3D model, not AI redraw or blind flips.
 - Open architecture: U/L courtyards, rear/side roofs, open foreground, clear floor and visible work slots. No giant diorama bases, floating plots, walls hiding disciples, baked characters or animated VFX. Ground entrances connect to terrain. Stylized Guofeng / xianxia, natural forms; avoid monochrome repeated roof-and-post stalls.
