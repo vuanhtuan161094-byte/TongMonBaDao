@@ -1170,6 +1170,7 @@ func _run() -> void:
             return
         print("R24_EARNED_PRIORITY_POLICY "+JSON.stringify({"tick":state.tick,"share":50,"target":WorkforceSystem.pve_priority_target(state),"player_choice":true}))
     var budget := RESUME_WALL_BUDGET_MS if resumed else WALL_BUDGET_MS
+    var last_trip_wall_ms := 0
     while simulated < MAX_SIM_MINUTES and Time.get_ticks_msec()-wall_start < budget:
         _try_capital_recovery()
         _try_earned_dispatch()
@@ -1178,11 +1179,11 @@ func _run() -> void:
         if resumed:
             _try_earned_priority_spare()
         var minutes := mini(CHUNK_MINUTES,MAX_SIM_MINUTES-simulated)
-        # CI229 spent its entire resume budget in the first 60-minute
-        # canonical poll and never reviewed a hunt. Offer a real review
-        # after five earned minutes until a new terminal expedition exists.
-        # This changes only QA batching, never the simulation clock/rates.
-        if resumed and autonomous_cycles.is_empty():
+        # CI230 completed a real trip, then an unbounded 60-minute poll
+        # consumed the remaining job deadline before artifact upload.
+        # Keep every continuation poll bounded, including after a hunt.
+        # Same elapsed clock, unchanged admissions and settlement assertions.
+        if resumed:
             minutes = mini(minutes,5)
         if next_workshop_tick > state.tick:
             minutes = mini(minutes,next_workshop_tick-state.tick)
@@ -1196,10 +1197,14 @@ func _run() -> void:
             print("R24_EARNED_CLOCK_BLOCK "+JSON.stringify(advanced))
             break
         simulated += minutes
-        if resumed and autonomous_cycles.size() < trip_target and Time.get_ticks_msec()-wall_start < budget:
+        var remaining_wall_ms := budget-int(Time.get_ticks_msec()-wall_start)
+        var trip_headroom := 0 if autonomous_cycles.is_empty() else last_trip_wall_ms+20000
+        if resumed and autonomous_cycles.size() < trip_target and remaining_wall_ms > trip_headroom:
             autonomous_attempts += 1
             _try_earned_hunter_intent()
+            var trip_started_ms := Time.get_ticks_msec()
             var cycle := _earned_autonomous_cycle(sim_wall)
+            last_trip_wall_ms = int(Time.get_ticks_msec()-trip_started_ms)
             print("R24_EARNED_AUTONOMOUS_CYCLE "+JSON.stringify(cycle))
             if not bool(cycle.get("ok",false)):
                 _abort("earned_autonomous_cycle_failed",cycle)

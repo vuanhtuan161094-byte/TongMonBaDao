@@ -62,8 +62,8 @@ def main() -> int:
     smoke_text = smoke.read_text(encoding="utf-8") if smoke.exists() else ""
     if "integration/pve-p0-playable-ui-20261103" not in smoke_text:
         errors.append("ci-smoke.yml: push trigger must stay scoped to the deployment branch")
-    if "cancel-in-progress: ${{ github.event_name == 'push' }}" not in smoke_text:
-        errors.append("ci-smoke.yml: only a superseded push smoke may be canceled")
+    if "cancel-in-progress: false" not in smoke_text:
+        errors.append("ci-smoke.yml: running canonical Save smoke must not be canceled by another push")
     if "github.event_name == 'push' && 'push' || github.run_id" not in smoke_text:
         errors.append("ci-smoke.yml: each manual acceptance run must have an isolated concurrency group")
     manual_only = "if: ${{ github.event_name == 'workflow_dispatch' }}"

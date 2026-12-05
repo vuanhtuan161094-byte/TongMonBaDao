@@ -40,11 +40,11 @@ on:
 permissions:
   contents: read
 
-# A newer push may replace only an older push smoke. Manual acceptance runs use
-# a separate concurrency group and are never canceled by a subsequent commit.
+# Keep the authoritative Save-producing smoke alive. A later push must
+# never cancel a running earned journey; manual acceptance is isolated.
 concurrency:
   group: pr72-onegame-smoke-${{ github.ref }}-${{ github.event_name == 'push' && 'push' || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'push' }}
+  cancel-in-progress: false
 
 jobs:
   publish_web_after_smoke:
@@ -62,7 +62,7 @@ jobs:
     permissions:
       contents: read
       actions: read
-    timeout-minutes: 15
+    timeout-minutes: 25
     env:
       GODOT_AUDIO_DRIVER: Dummy
       XDG_DATA_HOME: /tmp/tmb-godot-data
@@ -139,11 +139,274 @@ jobs:
 
       # The lean smoke uses a class registry only. Tests that preload Source A
       # textures or scenes must import the actual Godot project first.
+      - name: Prepare exact late-game import cache key
+        id: late_game_cache_key
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[late-game-qa]') || contains(github.event.head_commit.message, '[labor-qa]'))) || ((github.event_name == 'push' && contains(github.event.head_commit.message, '[earned-resume]')) || (github.event_name == 'workflow_dispatch' && inputs.earned_resume_run_id != ''))) }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash tools/ui/stage_facility_fonts.sh
+          # Git object IDs cover asset bytes and importer sidecars without
+          # rereading hundreds of megabytes. Include the actual staged fonts.
+          asset_key="$({ git ls-files -s -- godot ':!godot/tests/**' ':!godot/outputs/**' | grep -Ev '\.(gd|uid)
+
+      - name: Earned labor — real New Game, output, income and cold Save
+        id: earned_labor_qa
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && steps.late_game_import.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[labor-qa]') }}
+        run: |
+          bash tools/qa/run_godot_strict.sh --headless --path godot --check-only --script res://tests/simulation/r25_earned_labor_income_test.gd
+          bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/r25_earned_labor_income_test.gd
+
+      # Opt-in evidence only. These tests are NOT a naturally earned 1-to-30 playthrough.
+      - name: Late-game QA — New Game R3 real three-process Save and PvE lineage
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && steps.late_game_import.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[late-game-qa]') }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for phase in create continue verify; do
+            echo "LATE_GAME_QA R3 phase=$phase"
+            bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/one_game_r3_continuous_save_test.gd -- "$phase"
+          done
+      - name: Late-game QA — Realm / Body 2x300 progression and breakthrough gates
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && steps.late_game_import.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[late-game-qa]') }}
+        run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/dv2_03_realm_body_progress_test.gd
+      - name: Late-game QA — Earned worksite funding, 30 paid slots and cold Save
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && steps.late_game_import.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[late-game-qa]') }}
+        run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/eco05_real_funded_30_slots_test.gd
+      - name: Late-game QA — Organic opening PvE, loot settlement and respawn Save
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && steps.late_game_import.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[late-game-qa]') }}
+        run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/pve_p0_natural_solo_reward_test.gd
+      - name: Late-game QA — Profession paid consumers and equipment lifecycle
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && steps.late_game_import.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[late-game-qa]') }}
+        run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/r24_profession_consumer_lifecycle_test.gd
+      - name: Late-game QA — Zero-capital earned economy and NPC sale
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && steps.late_game_import.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[late-game-qa]') }}
+        run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/r24_economy_closure_test.gd
+
+      # Continuous earned-only QA: restore a pinned successful checkpoint, never
+      # silently create a new Save on a continuation. Manual dispatch selects
+      # the next exact run/artifact; the push marker bootstraps CI #209.
+      - name: Validate earned-only continuation source
+        id: earned_source
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && steps.late_game_import.outcome == 'success' && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[earned-resume]')) || (github.event_name == 'workflow_dispatch' && inputs.earned_resume_run_id != '')) }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_RUN: ${{ inputs.earned_resume_run_id }}
+          INPUT_ARTIFACT: ${{ inputs.earned_resume_artifact }}
+        run: |
+          set -euo pipefail
+          run_id="${INPUT_RUN:-47514842241}"
+          artifact="${INPUT_ARTIFACT:-}"
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            artifact="earned-late-game-one-save-ceefdf0256caca7ee3e497432617ebecaf64fbec-47514842241-1"
+          fi
+          [[ "$run_id" =~ ^[0-9]+$ ]]
+          [[ "$artifact" =~ ^earned-late-game-one-save-[0-9a-f]{40}(-[0-9]+-[0-9]+)?$ ]]
+          [[ "$run_id" != "$GITHUB_RUN_ID" ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id" > "$RUNNER_TEMP/earned-source.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts?per_page=100" > "$RUNNER_TEMP/earned-artifacts.json"
+          jq -e --arg branch "$GITHUB_REF_NAME" '.conclusion == "success" and .head_branch == $branch and .name == "PR72 OneGame Smoke"' "$RUNNER_TEMP/earned-source.json" >/dev/null
+          source_sha="$(jq -r '.head_sha' "$RUNNER_TEMP/earned-source.json")"
+          [[ "$artifact" == "earned-late-game-one-save-$source_sha" || "$artifact" == "earned-late-game-one-save-$source_sha-$run_id-"* ]]
+          jq -e --arg name "$artifact" '[.artifacts[] | select(.name == $name and .expired == false)] | length == 1' "$RUNNER_TEMP/earned-artifacts.json" >/dev/null
+          if [[ "$run_id" == 47481991283 ]]; then
+            [[ "$source_sha" == 7b26f23382e279b95b49bc38cc7c63eb9b7b486c ]]
+            jq -e --arg name "$artifact" '.artifacts[] | select(.name == $name) | .id == 15917106718 and .digest == "sha256:5c991d3c647816e808bac6c3aa998f60b9ae8a6397daa91825a95fd0aac8a437"' "$RUNNER_TEMP/earned-artifacts.json" >/dev/null
+          fi
+          if [[ "$run_id" == 47483533343 ]]; then
+            [[ "$source_sha" == d67aab20c263dac04a933f379fbaa68021784ca3 ]]
+            jq -e --arg name "$artifact" '.artifacts[] | select(.name == $name) | .id == 15917408201 and .digest == "sha256:57c997926cece519e3c390aa105741393e0ae198ad83f77a0c78b2e5c2245652"' "$RUNNER_TEMP/earned-artifacts.json" >/dev/null
+          fi
+          if [[ "$run_id" == 47485332106 ]]; then
+            [[ "$source_sha" == 0e0f948454ba6a6f89689e09c3b02602b307313a ]]
+            jq -e --arg name "$artifact" '.artifacts[] | select(.name == $name) | .id == 15917614138 and .digest == "sha256:5d798d20efa91f3030f2234fc8f5dd6d2811e88e531fd4143b7ac58f164347ea"' "$RUNNER_TEMP/earned-artifacts.json" >/dev/null
+          fi
+          if [[ "$run_id" == 47489185689 ]]; then
+            [[ "$source_sha" == 45005c9b75f02d7068a945ab8681f010da833a9f ]]
+            jq -e --arg name "$artifact" '.artifacts[] | select(.name == $name) | .id == 15920425931 and .digest == "sha256:6a4b4731af0880cd94815c0ceb92a31d37a6535a67ebf0fcd95c967112e30aac"' "$RUNNER_TEMP/earned-artifacts.json" >/dev/null
+          fi
+          if [[ "$run_id" == 47491346729 ]]; then
+            [[ "$source_sha" == 9b8284a518f720db2eface2c9477b849276cf7d1 ]]
+            jq -e --arg name "$artifact" '.artifacts[] | select(.name == $name) | .id == 15921186025 and .digest == "sha256:2e34f0e07c1409b32417465e09f41bcd03d585c31763d1362b8afba6c613f4da"' "$RUNNER_TEMP/earned-artifacts.json" >/dev/null
+          fi
+          if [[ "$run_id" == 47493241817 ]]; then
+            [[ "$source_sha" == 434417efd8cc488d3d8e23a117b742ac24d5c517 ]]
+            jq -e --arg name "$artifact" '.artifacts[] | select(.name == $name) | .id == 15921168755 and .digest == "sha256:f6ace8a4c7f7f8987a78bc667ad593950a141f190f7242890208069ff4ae5fd1"' "$RUNNER_TEMP/earned-artifacts.json" >/dev/null
+          fi
+          if [[ "$run_id" == 47494412459 ]]; then
+            [[ "$source_sha" == e775fa1d16e82a36e957f0f8b7e396284b5a3e53 ]]
+            jq -e --arg name "$artifact" '.artifacts[] | select(.name == $name) | .id == 15921991704 and .digest == "sha256:5647a93929898ef42e9c18eb27e5fda4a903f4ee41983054179499a446fce3cb"' "$RUNNER_TEMP/earned-artifacts.json" >/dev/null
+          fi
+          if [[ "$run_id" == 47497737297 ]]; then
+            [[ "$source_sha" == d70a7ac8fecae531bbf5301eeb8d20b13debdcfc ]]
+            jq -e --arg name "$artifact" '.artifacts[] | select(.name == $name) | .id == 15923687134 and .digest == "sha256:46d252180d1da607ca71637847bde650a9a42453771078a9ff7b76272eecfe13"' "$RUNNER_TEMP/earned-artifacts.json" >/dev/null
+          fi
+          if [[ "$run_id" == 47499459526 ]]; then
+            [[ "$source_sha" == 7c4bfc309ca63657fa498f00be84f26a17c6c580 ]]
+            jq -e --arg name "$artifact" '.artifacts[] | select(.name == $name) | .id == 15924024353 and .digest == "sha256:76579411569fdbdfc7205fc01f029a2c10a902b8aed15f0b70533ef43bd895d5"' "$RUNNER_TEMP/earned-artifacts.json" >/dev/null
+          fi
+          if [[ "$run_id" == 47501225976 ]]; then
+            [[ "$source_sha" == 534d84b4935db71a7b07e01c3ed23175a2cb2053 ]]
+            jq -e --arg name "$artifact" '.artifacts[] | select(.name == $name) | .id == 15925550496 and .digest == "sha256:3e2382e4b6126d33b3fa0a18cdca1bc4b0e19818725a1dc6aa393eea94d89517"' "$RUNNER_TEMP/earned-artifacts.json" >/dev/null
+          fi
+          if [[ "$run_id" == 47503807658 ]]; then
+            [[ "$source_sha" == e6c649d3e01ff7277baa4697d8e3f61d8aab44d2 ]]
+            jq -e --arg name "$artifact" '.artifacts[] | select(.name == $name) | .id == 15926207812 and .digest == "sha256:678fe8b12bc4ee2b0edc9356aa4d8d281c62ec8a2d246f316de2f3d5a36d426a"' "$RUNNER_TEMP/earned-artifacts.json" >/dev/null
+          fi
+          if [[ "$run_id" == 47505392625 ]]; then
+            [[ "$source_sha" == e71c0febbb68e859969da0ecd4fffb3904950d23 ]]
+            jq -e --arg name "$artifact" '.artifacts[] | select(.name == $name) | .id == 15926294603 and .digest == "sha256:fdd09846a0132762616da144ad8894fcffda37b1bda1ec2b1227e4c6c18151ef"' "$RUNNER_TEMP/earned-artifacts.json" >/dev/null
+          fi
+          if [[ "$run_id" == 47506842324 ]]; then
+            [[ "$source_sha" == c125b7e11bbe8f97004159c6c9e34314a7f712b3 ]]
+            jq -e --arg name "$artifact" '.artifacts[] | select(.name == $name) | .id == 15927476711 and .digest == "sha256:4d8e8d515472e2dbd511447551b5921375a374d99cb43e0a618dccf05cce4cb1"' "$RUNNER_TEMP/earned-artifacts.json" >/dev/null
+          fi
+          if [[ "$run_id" == 47508157165 ]]; then
+            [[ "$source_sha" == fa854ad2b38f4c7af43cdedeade0b53cace682e7 ]]
+            jq -e --arg name "$artifact" '.artifacts[] | select(.name == $name) | .id == 15927354463 and .digest == "sha256:595cff6271fe7348e2a0f99d7045681af7b197a2912e91f8c47b5edb48d146bd"' "$RUNNER_TEMP/earned-artifacts.json" >/dev/null
+          fi
+          if [[ "$run_id" == 47509443784 ]]; then
+            [[ "$source_sha" == f29e6379c999e42e440ac4c3067eac9fcebea3fd ]]
+            jq -e --arg name "$artifact" '.artifacts[] | select(.name == $name) | .id == 15928173120 and .digest == "sha256:748b24cfaefda2e168b9bd4c1c99dc4d9c0b28c82f79c3ad389e8a91c71118b0"' "$RUNNER_TEMP/earned-artifacts.json" >/dev/null
+          fi
+          if [[ "$run_id" == 47513577806 ]]; then
+            [[ "$source_sha" == c21ed2356f72b554a12022c583d4d48cbe3a685c ]]
+            jq -e --arg name "$artifact" '.artifacts[] | select(.name == $name) | .id == 15929954173 and .digest == "sha256:3094f4fe74b893a86e72381d061cccff9e7e52a64cbe4f7f9b51267d617bdbdc"' "$RUNNER_TEMP/earned-artifacts.json" >/dev/null
+          fi
+          if [[ "$run_id" == 47514842241 ]]; then
+            [[ "$source_sha" == ceefdf0256caca7ee3e497432617ebecaf64fbec ]]
+            jq -e --arg name "$artifact" '.artifacts[] | select(.name == $name) | .id == 15930333702 and .digest == "sha256:371aaf5f24f78c93b1549523b6b5a705463a7e800e4c4e9aa7507d59765627b0"' "$RUNNER_TEMP/earned-artifacts.json" >/dev/null
+          fi
+          printf 'run_id=%s\nartifact=%s\n' "$run_id" "$artifact" >> "$GITHUB_OUTPUT"
+      - name: Download exact earned-only Save
+        id: earned_restore
+        if: ${{ steps.earned_source.outcome == 'success' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.earned_source.outputs.run_id }}
+          name: ${{ steps.earned_source.outputs.artifact }}
+          path: /tmp/tmb-godot-data/godot/app_userdata/Tong Mon Ba Dao
+      - name: Late-game QA — one Save earned-only longitudinal playthrough
+        id: earned_journey
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && steps.late_game_import.outcome == 'success' && (!contains(github.event.head_commit.message, '[labor-qa]') || steps.earned_labor_qa.outcome == 'success') && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[late-game-qa]') && !contains(github.event.head_commit.message, '[earned-resume]')) || (((github.event_name == 'push' && contains(github.event.head_commit.message, '[earned-resume]')) || (github.event_name == 'workflow_dispatch' && inputs.earned_resume_run_id != '')) && steps.earned_restore.outcome == 'success')) }}
+        shell: bash
+        env:
+          R24_EARNED_RESUME: ${{ steps.earned_restore.outcome == 'success' && '1' || '0' }}
+          R24_EARNED_SOURCE_RUN_ID: ${{ steps.earned_source.outputs.run_id }}
+          R24_EARNED_SOURCE_ARTIFACT: ${{ steps.earned_source.outputs.artifact }}
+          R24_EARNED_OUTPUT_ARTIFACT: earned-late-game-one-save-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          save_dir="$XDG_DATA_HOME/godot/app_userdata/Tong Mon Ba Dao"
+          if [[ "$R24_EARNED_RESUME" == 1 ]]; then
+            test -s "$save_dir/qa_r24_earned_late_game_one_save.json"
+          fi
+          bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/r24_earned_late_game_playthrough_test.gd
+          test -s "$save_dir/qa_r24_earned_late_game_one_save.json"
+          test -s "$save_dir/qa_r24_earned_late_game_checkpoint.json"
+      - name: Upload earned-only QA Save for continuation
+        if: ${{ steps.earned_journey.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: earned-late-game-one-save-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            /tmp/tmb-godot-data/godot/app_userdata/Tong Mon Ba Dao/qa_r24_earned_late_game_one_save.json
+            /tmp/tmb-godot-data/godot/app_userdata/Tong Mon Ba Dao/qa_r24_earned_late_game_checkpoint.json
+          if-no-files-found: error
+          retention-days: 14
+
+  # Explicitly requested one-off visual capture; ordinary pushes remain smoke-only.
+  pve_video:
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[pve-video]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install official Godot 4.7.2 binary
+        shell: bash
+        run: bash tools/qa/install_godot_linux.sh
+
+      - name: Confirm official version
+        run: godot --version
+
+      - name: Restore canonical female Stage A runtime pack
+        shell: bash
+        run: |
+          set -euo pipefail
+          PACK="/tmp/female_normal_v1_stageA_runtime_pack_v2_quant.zip"
+          cat             .github/assets/p3/female_stage_a/part01.b64             .github/assets/p3/female_stage_a/part02.b64             .github/assets/p3/female_stage_a/part03.b64             .github/assets/p3/female_stage_a/part04.b64             .github/assets/p3/female_stage_a/part05.b64             .github/assets/p3/female_stage_a/part06.b64             .github/assets/p3/female_stage_a/part07.b64             .github/assets/p3/female_stage_a/part08.b64             .github/assets/p3/female_stage_a/part09.b64             .github/assets/p3/female_stage_a/part10.b64             .github/assets/p3/female_stage_a/part11.b64             .github/assets/p3/female_stage_a/part12.b64             .github/assets/p3/female_stage_a/part13.b64             .github/assets/p3/female_stage_a/part14.b64             .github/assets/p3/female_stage_a/part15a.b64             .github/assets/p3/female_stage_a/part15b.b64             .github/assets/p3/female_stage_a/part16.b64             .github/assets/p3/female_stage_a/part17.b64             .github/assets/p3/female_stage_a/part18.b64             .github/assets/p3/female_stage_a/part19.b64             .github/assets/p3/female_stage_a/part20.b64             | tr -d '\r\n\t ' | base64 --decode > "$PACK"
+          test "$(stat -c%s "$PACK")" -eq 44838
+          echo "6a4213b9129ffb3f438c21cbb5326672ddf8915323836bf80cb33b8e5fabfdca  $PACK" | sha256sum --check --strict
+          unzip -q "$PACK" -d .
+
+      - name: Install virtual display and Mesa software GL
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libgl1 ffmpeg
+          command -v xvfb-run
+          command -v glxinfo >/dev/null || true
+
+      - name: Stage Vietnamese facility fonts (Noto, system package)
+        shell: bash
+        run: bash tools/ui/stage_facility_fonts.sh
+
+      - name: Import canonical Godot project
+        run: godot --headless --path godot --import
+
+      - name: Focused R5 combat cadence and pending-hit save test
+        run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/pve_r5_combat_timing_test.gd
+
+      - name: Focused R6 field topology and target geometry
+        run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/pve_r6_map_target_test.gd
+
+      - name: Capture actual New Game open-world PvE movie
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/onegame-pve-evidence"
+          export LIBGL_ALWAYS_SOFTWARE=1
+          bash tools/qa/run_godot_strict.sh --headless --path godot --check-only --script res://tests/presentation/onegame_pve_movie_capture.gd
+          # Retain raster evidence and movie on an organic-combat failure.
+          set +e
+          xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh \
+            --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 \
+            --fixed-fps 24 --write-movie "$RUNNER_TEMP/onegame_pve.avi" \
+            -s res://tests/presentation/onegame_pve_movie_capture.gd \
+            -- "$GITHUB_WORKSPACE/onegame-pve-evidence"
+          capture_status=$?
+          set -e
+          if test -s "$RUNNER_TEMP/onegame_pve.avi"; then
+            ffmpeg -y -loglevel error -i "$RUNNER_TEMP/onegame_pve.avi" -an -c:v libx264 -preset fast -pix_fmt yuv420p "$GITHUB_WORKSPACE/onegame-pve-evidence/onegame_pve.mp4"
+          fi
+          printf 'source_sha=%s\n' "$(git rev-parse HEAD)" > onegame-pve-evidence/source-sha.txt
+          exit "$capture_status"
+      - name: Upload native PvE evidence before long regressions
+        id: pve_upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: onegame-pve-movie-${{ github.sha }}
+          path: onegame-pve-evidence/
+          if-no-files-found: warn
+          retention-days: 14
+; sha256sum godot/art/uiux/fonts/*.ttf; } | sha256sum | cut -d' ' -f1)"
+          echo "asset_key=$asset_key" >> "$GITHUB_OUTPUT"
+      - name: Restore or save exact imported assets
+        if: ${{ steps.late_game_cache_key.outcome == 'success' }}
+        uses: actions/cache@v4
+        with:
+          path: godot/.godot/imported
+          key: tmb-earned-import-${{ runner.os }}-4.7.2-${{ steps.late_game_cache_key.outputs.asset_key }}
       - name: Late-game QA — full Source A assets import
         id: late_game_import
         if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && ((github.event_name == 'push' && (contains(github.event.head_commit.message, '[late-game-qa]') || contains(github.event.head_commit.message, '[labor-qa]'))) || ((github.event_name == 'push' && contains(github.event.head_commit.message, '[earned-resume]')) || (github.event_name == 'workflow_dispatch' && inputs.earned_resume_run_id != ''))) }}
         run: |
-          bash tools/ui/stage_facility_fonts.sh
           bash tools/qa/run_godot_strict.sh --headless --path godot --editor --import
 
       - name: Earned labor — real New Game, output, income and cold Save
