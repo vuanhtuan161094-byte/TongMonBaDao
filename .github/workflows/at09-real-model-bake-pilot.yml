@@ -27,8 +27,9 @@ jobs:
       - name: Install free Blender from Ubuntu archive
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y --no-install-recommends blender python3-pil
+          sudo apt-get install -y --no-install-recommends blender python3-pil python3-numpy
           blender --version
+          blender --background --factory-startup --python-exit-code 1 --python-expr 'import numpy; print(numpy.__version__)'
       - name: Bake identical meshes at four rotations
         run: |
           set -euo pipefail
