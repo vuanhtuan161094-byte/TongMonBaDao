@@ -4,6 +4,9 @@ const TRI_B1_LIVE_ADAPTER = preload("res://src/presentation/uiux/tri_facility_li
 const TRI_FACILITY_ART = preload("res://src/presentation/uiux/sect_facility_art_v2.gd")
 const SECT_UI_THEME = preload("res://src/presentation/uiux/sect_ui_theme_v1.gd")
 const SECT_UI_ICON = preload("res://src/presentation/uiux/sect_ui_icon_v1.gd")
+const AT13_BINDING = preload("res://src/presentation/p3/at13_job_binding.gd")
+const AT13_VISUAL = preload("res://src/presentation/p3/at13_worker_visual.gd")
+var at13_active_jobs: Dictionary = {}
 const ZOOM_STEP := 1.12
 const CAMERA_TWEEN_SECONDS := 0.22
 const FOCUS_MARKER_SIZE := Vector2(82.0, 82.0)
@@ -1065,7 +1068,8 @@ func _refresh_world_actor_visibility() -> void:
         var visual_transition := Time.get_ticks_msec() < int(actor_transition_deadline_msec.get(key,0))
         # Busy workers are represented by the worksite panel while inside. Show
         # idle residents and short assignment transitions on the sect map.
-        if not idle_in_sect and not travelling_to_work and not visual_transition:
+        var at13_working := at13_active_jobs.has(key)
+        if not idle_in_sect and not travelling_to_work and not visual_transition and not at13_working:
             continue
         var local_top_left: Vector2 = actor_virtual_positions[key]
         var screen_top_left: Vector2 = screen_transform * local_top_left
@@ -1080,7 +1084,7 @@ func _refresh_world_actor_visibility() -> void:
         var priority := 4
         if is_selected:
             priority = 0
-        elif travelling_to_work or visual_transition:
+        elif travelling_to_work or visual_transition or at13_working:
             priority = 1
         elif disciple.current_action in [&"IDLE",&"EVALUATE"]:
             priority = 2
@@ -1118,6 +1122,7 @@ func _refresh_world_actor_visibility() -> void:
         var actor := actor_nodes.get(key) as ModularDiscipleActor
         if actor != null and is_instance_valid(actor):
             actor.visible = true
+            _at13_sync_visual(key,actor)
     _refresh_actor_status_label_visibility()
 
 func _selected_worker_is_inside_producer(disciple: DiscipleState) -> bool:
@@ -3296,9 +3301,31 @@ func _reconcile_live_actors() -> void:
     if needs_install:
         _install_modular_live_actors()
 
+# Resolve the actual site's existing MAP01 door, not a new position ledger.
+# R24 crafting professions share the fixed Forge landmark. Mentorship has
+# no physical site in Save; cultivation is a display-only staging convention.
+func _at13_destination(row: Dictionary, fallback: StringName) -> StringName:
+    if row.is_empty():
+        return fallback
+    return StringName(row.get("destination",str(fallback)))
+
+func _at13_site(row: Dictionary, fallback: StringName) -> StringName:
+    if row.is_empty():
+        return fallback
+    return StringName(row.get("building_id",""))
+
+func _at13_sync_visual(key: String, actor: ModularDiscipleActor) -> void:
+    var row: Dictionary = at13_active_jobs.get(key,{}).duplicate()
+    if not row.is_empty():
+        # Do not show stationary work while the existing actor tween is walking.
+        if actor_position_tweens.has(actor.get_instance_id()) and str(row.get("mode","")) == "work":
+            row["mode"] = "move"
+    AT13_VISUAL.sync_actor(actor,row,true)
+
 func _sync_actor_positions() -> void:
     var performance_started_usec := Time.get_ticks_usec() if performance_logging_enabled else 0
     _reconcile_live_actors()
+    at13_active_jobs = AT13_BINDING.build_index(state)
     var ids: Array = state.disciples.keys()
     ids.sort()
     var idle_slots := _idle_staging_ordinals(ids)
@@ -3318,10 +3345,12 @@ func _sync_actor_positions() -> void:
             actor_idle_wander_destinations.erase(key)
             actor_idle_wander_indices.erase(key)
             actor_idle_wander_due_msec.erase(key)
+        var at13_row: Dictionary = at13_active_jobs.get(key,{})
+        destination = _at13_destination(at13_row,destination)
         actor_destinations[key] = str(destination)
 
-        var worksite_id := _sect_door_worksite_id(disciple,destination)
-        var actor_offset := _endgame_actor_offset(disciple,index,idle_slots) if _is_idle_wandering_actor(disciple) \
+        var worksite_id := _at13_site(at13_row,_sect_door_worksite_id(disciple,destination))
+        var actor_offset := _endgame_actor_offset(disciple,index,idle_slots) if _is_idle_wandering_actor(disciple) and at13_row.is_empty() \
             else _sect_actor_door_offset(disciple,index,idle_slots,destination)
         var world_foot := _iso_actor_point(destination,worksite_id) + actor_offset
         var target := world_foot - DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
@@ -3368,6 +3397,8 @@ func _sync_actor_positions() -> void:
         else:
             _cancel_actor_position_tween(actor)
 
+        if actor is ModularDiscipleActor:
+            _at13_sync_visual(key,actor as ModularDiscipleActor)
         if actor_status_labels.has(key):
             var status := actor_status_labels[key] as Label
             if is_instance_valid(status):
@@ -3523,7 +3554,7 @@ func _advance_idle_disciple_walks() -> void:
         var disciple_id := StringName(ids[index])
         var key := str(disciple_id)
         var disciple: DiscipleState = state.disciples[disciple_id]
-        if not _is_idle_wandering_actor(disciple):
+        if not _is_idle_wandering_actor(disciple) or at13_active_jobs.has(key):
             continue
         if not actor_idle_wander_destinations.has(key):
             _idle_destination_for(key,index)
@@ -3638,6 +3669,7 @@ func _finish_actor_position_tween(actor: Control, instance_id: int, tween: Tween
     actor_transition_origins.erase(str(disciple_id))
     if state.disciples.has(disciple_id):
         (actor as ModularDiscipleActor).sync_action((state.disciples[disciple_id] as DiscipleState).current_action)
+        _at13_sync_visual(str(disciple_id),actor as ModularDiscipleActor)
         _refresh_actor_status_label_visibility()
 
 func _forget_actor_position_tween(instance_id: int, tween: Tween) -> void:
@@ -3660,6 +3692,7 @@ func _install_modular_live_actors() -> void:
                     old_actor.get_parent().remove_child(old_actor)
                 old_actor.free()
     modular_live_actor_ids.clear()
+    at13_active_jobs = AT13_BINDING.build_index(state)
     if female_motion_library == null:
         return
 
@@ -3674,8 +3707,10 @@ func _install_modular_live_actors() -> void:
         var destination := StringName(actor_destinations.get(key, str(_initial_destination(disciple))))
         destination = SectMapPresentation.destination_for_action(disciple.current_action,destination)
         destination = _sect_effective_door_destination(disciple,destination)
+        var at13_row: Dictionary = at13_active_jobs.get(key,{})
+        destination = _at13_destination(at13_row,destination)
         actor_destinations[key] = str(destination)
-        var worksite_id := _sect_door_worksite_id(disciple,destination)
+        var worksite_id := _at13_site(at13_row,_sect_door_worksite_id(disciple,destination))
         var world_foot := _iso_actor_point(destination,worksite_id) + _sect_actor_door_offset(disciple,index,idle_slots,destination)
         next_positions[key] = world_foot - DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
         modular_live_actor_ids[key] = true
@@ -3732,6 +3767,7 @@ func _materialize_modular_actor(key: String) -> void:
     if (travel_phase or show_transition) and arrival_delta.length() > 1.0 and SectMapCamera.VIEW_RECT.encloses(actor.get_global_rect()):
         actor.play_walk_for_delta(arrival_delta)
         _animate_actor_position(actor,target)
+    _at13_sync_visual(key,actor)
 
 func _take_modular_actor() -> ModularDiscipleActor:
     if not actor_pool.is_empty():
@@ -3749,6 +3785,7 @@ func _recycle_modular_actor(key: String) -> void:
     if actor == null or not is_instance_valid(actor):
         return
     _cancel_actor_position_tween(actor)
+    AT13_VISUAL.sync_actor(actor,{},false)
     actor.visible = false
     actor.reset_for_reuse()
     if actor.get_parent() != null:

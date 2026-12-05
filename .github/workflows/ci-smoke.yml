@@ -116,6 +116,7 @@ jobs:
           bash tools/ui/stage_facility_fonts.sh
           bash tools/qa/run_godot_strict.sh --headless --path godot --editor --import
           bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/presentation/art09_map01_source_test.gd
+          bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/presentation/at13_map01_attachment_test.gd
           bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/presentation/sect_map_d1b_layout_contract_test.gd
       - name: MAP01 capture production Godot scene
         if: ${{ success() && github.event_name == 'push' && contains(github.event.head_commit.message, '[map01-art]') }}

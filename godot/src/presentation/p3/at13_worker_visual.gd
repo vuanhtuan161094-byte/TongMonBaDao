@@ -1,0 +1,125 @@
+extends Node2D
+## Presentation-only candidate. No state writes, no new actors, no rig.
+const ROOT := "res://art/map01/at13/"
+const DIRECTIONS := {"down":0,"front":0,"right":1,"up":2,"back":2,"left":3}
+const SIZE := 64.0
+const CELL := 256
+const PIVOT := Vector2(128,236)
+const NODE_NAME := "AT13WorkerVisual"
+static var cache: Dictionary = {}
+var job := ""
+var mode := ""
+var dir := 0
+var has_walk := false
+var show_badge := false
+var show_cargo := false
+var t_ms := 0.0
+var frame := 0
+var hidden: Array[CanvasItem] = []
+var old_visibility: Array[bool] = []
+
+static func enabled() -> bool:
+    return true
+
+static func texture_for(folder: String, key: String) -> Texture2D:
+    var path := ROOT + folder + "/" + key + ".png"
+    if not cache.has(path):
+        cache[path] = load(path) if ResourceLoader.exists(path) else null
+    return cache[path] as Texture2D
+
+static func sync_actor(actor: ModularDiscipleActor, binding: Dictionary, badges: bool) -> void:
+    var node = actor.get_node_or_null(NODE_NAME)
+    var row := binding if enabled() else {}
+    if not row.is_empty():
+        var folder := str(row["job"])
+        for key in ["idle","work","cargo","job_icon"]:
+            if texture_for(folder,key) == null:
+                row = {}
+                break
+    if row.is_empty():
+        if node != null:
+            node.restore_body()
+            actor.remove_child(node)
+            node.queue_free()
+        return
+    if node == null:
+        node = load("res://src/presentation/p3/at13_worker_visual.gd").new()
+        node.name = NODE_NAME
+        actor.add_child(node)
+        node.position = DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
+        node.z_index = 2
+        node.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+    node.apply_row(actor,row,badges)
+
+func apply_row(actor: ModularDiscipleActor, row: Dictionary, badges: bool) -> void:
+    var next_job := str(row["job"])
+    var next_mode := str(row["mode"])
+    if job != next_job or mode != next_mode:
+        t_ms = 0.0
+        frame = 0
+    job = next_job
+    mode = next_mode
+    dir = int(DIRECTIONS.get(str(actor.facing),0))
+    has_walk = texture_for(job,"walk") != null
+    show_badge = badges
+    show_cargo = bool(row.get("cargo",false)) and mode == "carry"
+    for item in [actor.visual_root,actor.baked_sprite,actor.fallback_visual]:
+        if is_instance_valid(item) and not hidden.has(item):
+            hidden.append(item)
+            old_visibility.append(item.visible)
+        if is_instance_valid(item):
+            item.hide()
+    queue_redraw()
+
+func restore_body() -> void:
+    for i in range(hidden.size()):
+        if is_instance_valid(hidden[i]):
+            hidden[i].visible = old_visibility[i]
+    hidden.clear()
+    old_visibility.clear()
+
+func _exit_tree() -> void:
+    restore_body()
+
+func _process(delta: float) -> void:
+    if not is_visible_in_tree():
+        return
+    var work_ms := 160.0 if job == "08_tran_phap" else (150.0 if job == "07_luyen_phap_bao" else 140.0)
+    var cycle_ms := work_ms*8.0 if mode == "work" else 720.0
+    t_ms = fmod(t_ms + delta*1000.0, cycle_ms)
+    var next := 0
+    if mode == "work":
+        next = int(floor(t_ms / work_ms)) % 8
+    elif has_walk and mode in ["move","carry"]:
+        var u := fmod(t_ms,720.0)
+        if job == "01_khai_khoang":
+            next = 0 if u < 120 else (1 if u < 360 else (2 if u < 480 else 3))
+        else:
+            next = int(floor(u/180.0))
+    if next != frame:
+        frame = next
+        queue_redraw()
+
+func _draw() -> void:
+    if job.is_empty():
+        return
+    var rect := Rect2(-PIVOT*(SIZE/float(CELL)),Vector2.ONE*SIZE)
+    var key := "work" if mode == "work" else ("walk" if has_walk and mode in ["move","carry"] else "idle")
+    var source := Rect2(Vector2(frame%4,dir)*CELL,Vector2.ONE*CELL)
+    if key == "work":
+        source.position.y = floor(float(frame)/4.0)*CELL
+    elif key == "idle":
+        source.position = Vector2(dir*CELL,0)
+    var body := texture_for(job,key)
+    var cargo := texture_for(job,"cargo")
+    var cargo_source := Rect2(Vector2(frame if has_walk else 0,dir)*CELL,Vector2.ONE*CELL)
+    if show_cargo and cargo != null and dir != 2:
+        draw_texture_rect_region(cargo,rect,cargo_source)
+    if body != null:
+        draw_texture_rect_region(body,rect,source)
+    if show_cargo and cargo != null and dir == 2:
+        draw_texture_rect_region(cargo,rect,cargo_source)
+    if show_badge and get_global_transform().x.length()*SIZE >= 36.0:
+        var icon := texture_for(job,"job_icon")
+        if icon != null:
+            draw_texture_rect(icon,Rect2(-12,-SIZE-24,24,24),false)
