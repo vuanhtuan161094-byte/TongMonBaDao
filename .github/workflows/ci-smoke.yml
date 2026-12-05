@@ -16,6 +16,7 @@ on:
       - '!godot/tests/**'
       - 'godot/tests/simulation/r24_earned_gear_catalogue_test.gd'
       - 'godot/tests/simulation/r24_enhancement_lifecycle_test.gd'
+      - 'godot/tests/simulation/r24_earned_late_game_playthrough_test.gd'
       - '!godot/outputs/**'
       - '.github/workflows/**'
       - 'wiki/data/game_system_audit.json'
