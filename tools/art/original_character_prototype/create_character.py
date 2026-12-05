@@ -1,4 +1,15 @@
 """AT10: original Guofeng male cultivator, all geometry authored in Blender Python.
+VISUAL PRODUCTION RECORD (persistent, independent of chat):
+R1: original mesh and four-direction render, technical PASS, visual 5.6/10.
+R2: review actual artifact 15931346313 versus R1 15931081452; visual 6.8/10.
+    Preserve continuous robe clearance and surface-fitted lapels.
+R3: use integrated parametric hair relief rather than thick independent tubes,
+    a short underlap and continuous dominant cross collar, surface-aligned
+    edge strips, restrained cloud ornament, an asymmetric static stance,
+    and a single rigid transform per sword arm (preserves grip).
+    Keep all original editable mesh collections and exact MAP01 ground pivot.
+    Review actual render at 576px and native 96px/2x before further work.
+    Do not claim an art PASS from CI alone; target 8.5/10 remains manual.
 No external geometry, textures, ImageGen, or runtime gameplay dependencies.
 Front = -Y; ground origin = (0,0,0); Z up. Run from repository root.
 """
@@ -256,8 +267,8 @@ def fitted_lapel(name,knots,width,depth,material,piping=False):
     if piping: line(name+" fine piping",edge,.0045,"thread","Accessories")
 # R3: true crossed-front hanfu structure rather than an X-shaped decoration.
 # Short inner lapel ends beneath the dominant right-over-left wrap.
-inner_knots=[(-.112,1.923),(-.163,1.850),(-.110,1.773),(-.012,1.687),(.058,1.643)]
-outer_knots=[(.112,1.923),(.173,1.846),(.110,1.765),(.018,1.677),(-.082,1.555),(-.165,1.423),(-.196,1.349)]
+inner_knots=[(-.112,1.911),(-.163,1.850),(-.110,1.773),(-.012,1.687),(.058,1.643)]
+outer_knots=[(.112,1.908),(.173,1.846),(.110,1.765),(.018,1.677),(-.082,1.555),(-.165,1.423),(-.196,1.349)]
 fitted_lapel("Dark backing inner collar",inner_knots,.125,.012,"robe_dark")
 fitted_lapel("Inner ivory collar",inner_knots,.076,.024,"silk")
 fitted_lapel("Dark backing wrap collar",outer_knots,.143,.031,"robe_dark")
