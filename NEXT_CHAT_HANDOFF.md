@@ -1,24 +1,26 @@
 <!-- TMB_CURRENT_HANDOFF_BEGIN -->
-# NEXT CHAT — một gói tiếp theo từ bảng tiến độ hợp nhất
+# NEXT CHAT — nghiệm thu Web của gameplay đã commit
 
-**Cập nhật 05/12/2026 (GMT+7).** Đọc [CURRENT_CHECKPOINT — trạng thái hiện hành](CURRENT_CHECKPOINT.md#tmb-current-status) trước; đây là nguồn duy nhất của bảng tiến độ, nợ và hàng đợi toàn game. Fetch live HEAD của `integration/pve-p0-playable-ui-20261103` / Draft PR #72. Baseline đã audit: `bb575f3f98d30d1b66bf6666fba6372e43b96dcb`; commit hợp nhất chỉ thay tài liệu.
+**05/12/2026 (GMT+7). Trạng thái: COMMITTED — CI PASS — WEB EXPORT PASS — WEB PLAYER ACCEPTANCE BLOCKED.** Đọc [CURRENT_CHECKPOINT](CURRENT_CHECKPOINT.md#tmb-current-status), fetch live PR #72 HEAD. Code đã kiểm: [`0aacece962e903d0f9989ff391867b760168c21f`](https://github.com/vuanhtuan161094-byte/TongMonBaDao/commit/0aacece962e903d0f9989ff391867b760168c21f); [CI #201 SUCCESS](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/47456571855). Commit tài liệu sau đó không thay runtime; luôn phân biệt docs HEAD với tested code SHA.
 
-## Gói tiếp theo: AT07 — Native Architecture Calibration
+## Một việc tiếp theo: nghiệm thu Web tại đúng source SHA
 
-**NEXT / chưa thực hiện.** Tiếp từ **AT03-R5 Natural Modular Terrain** Đại nhân cung cấp, thử bốn công trình **Đại Điện, Đệ Tử Xá, Linh Điền, Luyện Khí Điện**. Không bắt đầu lại AT01/T01 hoặc coi sửa B1 cũ là trọng tâm mặc định.
+Gói Web đã export và có bản tải về; chưa xác nhận canonical `/play/` được cập nhật tới code SHA này. Cloud browser báo thiếu WebGL2 nên không vào được game. Đường dispatch hiện có đang chờ xác thực phiên GitHub; chưa có bằng chứng browser/player journey hoặc cold browser restart.
 
-1. Truy xuất hiện vật R5, source/module/manifest M03/M04 và QA; hiện chưa có vị trí được xác nhận trong lần hợp nhất. R5 256/256 và pixel seam PASS là báo cáo của Đại nhân, chưa xem/rerun, chưa commit, chưa Godot/Web acceptance.
-2. Kiểm kê asset thực tế của bốn công trình, đọc [MAP01 master lock](docs/P3_ASSET_MAP_ENVIRONMENT.md#map01--master-design-lock-2026-12-04), chuẩn hóa projection/scale/pivot/footprint/door/shadow, làm composition và review ở 1×/zoom đại diện.
-3. Sau visual gate và đúng phạm vi native được phép, ghi bằng chứng Godot thật. Không dùng montage thay native, hoặc native thay Web. Ghi các gate chưa đạt; chưa mở mass production hay toàn bộ UI/art.
+1. Dùng pipeline hiện có `.github/workflows/wiki-player-pages.yml` trên `integration/pve-p0-playable-ui-20261103`; đối chiếu `build-info.txt` và code SHA. Không gọi site live cũ là build mới, không tạo site/branch/workflow khác hoặc bypass gate.
+2. Trên browser hỗ trợ WebGL2: New Game → Đại Điện → Chính sách → **BẬT SẢN XUẤT TRẢ CÔNG**; kiểm save barrier, opt-in, roster/job/tiền/vật phẩm thật. Theo tiếp nguồn→sản xuất→thu/chi→học/đồ→sử dụng; không bơm fixture vào save người chơi.
+3. Đóng/mở màn, save, reload tab, đóng/mở browser và tiếp tục pending job; xác minh không mất/lặp output, lương, commission, item ownership hoặc occupation. Ghi thời điểm/tick, receipt và source SHA cho từng ca.
 
-**Work packet chi tiết và tiêu chí khép:** mục 4 của CURRENT_CHECKPOINT. **Hàng đợi sau đó:** mục 6. Các lỗi CI/gameplay là hàng đợi có bằng chứng trong mục 5; baseline CI #200 vẫn FAIL tại forestry mentor, chưa sửa code. Không lặp lại toàn audit hoặc thay wage/EXP để làm test xanh.
+**Artifact đã export:** `one-game-playable-web-0aacece962e903d0f9989ff391867b760168c21f.zip`, `209480446` bytes; SHA-256 `00e767287f05b0938d2f0700df2bb223c03c1e4f8073f6cba679ca3b83ba9f59`. Có README, build-info và SHA256SUMS. Full isolated import/main parse/AS-CHAR/Hall/export PASS là bằng chứng build/headless, chưa thay browser acceptance.
 
-## Tiếp quản đúng nguồn
+## Đã khép và giới hạn còn mở
 
-- Latest gameplay delivery theo [unified execution](docs/operations/luna/ONE_GAME_UNIFIED_GAMEPLAY_EXECUTION.md); A/B cũ là module/history, không hai queue. Boss finite territory đã chốt, không mở lại ecology. UI/art giữ gate riêng.
-- Source/asset ngoài GitHub phải ghi vị trí thực tế hoặc CHƯA XÁC NHẬN; không suy ra đã mất, đã upload hoặc đã tích hợp.
-- Kết thúc một gói: cập nhật tại chỗ phần CURRENT_CHECKPOINT giữa marker, ghi SHA/hash, evidence, review, nợ và một gói kế tiếp; cập nhật header handoff này. Không tạo thêm bản báo cáo tiến độ cạnh tranh.
-- Web only, một save/clock/Warehouse/job owner, EXP LOCK, +25, original AS-CHAR, VFX HOLD; không tự mở Core, main/merge, rig, Codex Cloud hoặc scope gameplay mới.
+- E01 cents/two-batch forestry mentor; E02 funded source admission; E04 highest verified initial commission tier: CODE + focused CI PASS. Closure suite **241 checks**, thêm paid profession lifecycle và actual-scene Hall entry.
+- Bổ sung zero-capital ECO01, ordinary surplus dispatch, graded medicine demand→field/R10→alchemy→care; alchemy/resource occupation/replay và usable forge stock. Formation/talisman/artifact consumer được kiểm theo quyền hiện có; không thêm manufacture/fee/XP.
+- E03 pacing/mentor ROI, E05 full essential-unit reserve/ROI và 24h/7d/30d/30-realm earned trajectory vẫn OPEN/PARTIAL; không tự chốt từ fixtures hoặc dự báo.
+- AT03-R5/AT07 giữ trạng thái mỹ thuật trong checkpoint. Owner A/C/C/B/A evolution atlas lock từ `4bcf34f9` đã được bảo toàn; không sản xuất/thay asset trong gói này.
+
+**Locks:** ONE GAME · Web only · VFX HOLD · +25 · EXP LOCK · BOSS LOCK · không sửa Core · không merge main · không Codex Cloud · không mở phiên bản/thiết kế mới. Cập nhật đúng marker checkpoint/handoff và unified execution; bảo toàn lịch sử. Cuối phản hồi luôn có options bấm chọn cho Đại nhân.
 
 <!-- TMB_CURRENT_HANDOFF_END -->
 
