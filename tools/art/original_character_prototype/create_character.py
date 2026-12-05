@@ -10,6 +10,10 @@ R3: use integrated parametric hair relief rather than thick independent tubes,
     Keep all original editable mesh collections and exact MAP01 ground pivot.
     Review actual render at 576px and native 96px/2x before further work.
     Do not claim an art PASS from CI alone; target 8.5/10 remains manual.
+R4: reference-informed silhouette study; retain the original face and design.
+    See docs/art/AT10_REFERENCE_DRIVEN_CHARACTER.md for source and calibration.
+    Render orthographic front, side and rear for future measured concept fitting.
+    Do not claim an exact match without a registered, consistent concept sheet.
 No external geometry, textures, ImageGen, or runtime gameplay dependencies.
 Front = -Y; ground origin = (0,0,0); Z up. Run from repository root.
 """
@@ -383,10 +387,10 @@ line("Gentle mouth",[facept(-.060+ .12*i/16,2.254+.014*((-1+2*i/16)**2),.009) fo
 def hair_point(t,a,extra=0):
     front=max(0,-sin(a));back=max(0,sin(a))
     end=1.82-.51*front+.73*back
-    end+=front*(.13*cos(a)+.060*sin(5*a+.8))
+    end+=front*(.19*cos(a)+.050*sin(3*a+.8))
     th=t*end
-    aa=a+.21*sin(pi*t)*(.35+.65*front)
-    relief=.010*cos(16*a+1.6*t)*sin(pi*t)**.7
+    aa=a+.37*sin(pi*t)*(.35+.65*front)
+    relief=.0055*cos(10*a+2.8*t)*sin(pi*t)**.7
     return ((.441+relief+extra)*sin(th)*cos(aa),
             .025+(.377+relief+extra)*sin(th)*sin(aa),
             2.535+(.490+.5*relief+extra)*cos(th))
@@ -399,25 +403,26 @@ for j in range(hk-1):
     a=1+j*hn;b=a+hn
     hf += [(a+i,b+i,b+(i+1)%hn,a+(i+1)%hn) for i in range(hn)]
 cap=mesh("Sculpted continuous combed hair cap",hv,hf,"hair","Hair")
-# Slim raised swept locks follow the cap parametric surface.
+# R4: three broad, softly separated sweep masses instead of many
+# narrow comb ribs. Each starts and terminates on the sculpted cap.
 for lock in range(3):
-    v=[];f=[];count=40;width=12
+    v=[];f=[];count=48;width=16
     for j in range(count+1):
         u=j/count
-        th=.23+.77*u
-        center=-1.05-lock*.35-.32*sin(pi*u)
-        half=.035+.145*sin(pi*u)**.7
+        th=.18+.82*u
+        center=-.82-lock*.38-.44*sin(pi*u*.86)
+        half=.022+.215*sin(pi*u)**.75
         for i in range(width+1):
             w=-1+2*i/width
-            lift=.005+.025*sin(pi*u)**.65*max(0,1-w*w)
+            lift=.003+.036*sin(pi*u)**.75*max(0,1-w*w)**1.4
             v.append(hair_point(th,center+half*w,lift))
     for j in range(count):
         for i in range(width):
             k=j*(width+1)+i
             f.append((k,k+1,k+width+2,k+width+1))
-    o=mesh("Swept integrated fringe %d"%lock,v,f,"hair","Hair")
+    o=mesh("Broad sculpted swept fringe %d"%lock,v,f,"hair","Hair")
     mod=o.modifiers.new("Fine sculpted lock edge","SOLIDIFY")
-    mod.thickness=.004
+    mod.thickness=.003
 for side in (-1,1):
     sweep("Tapered temple lock "+str(side),[
         ((side*.353,-.075,2.78),.048,.043),
@@ -437,17 +442,29 @@ for i in range(7):
     a=2*pi*i/7
     pts=[(.167*cos(a)*sin(t),.055+.148*sin(a)*sin(t),3.082+.158*cos(t)) for t in [.24+j*1.44/15 for j in range(16)]]
     line("Topknot comb line",pts,.0035,"hair_high","Hair")
-# Narrow, divided ponytail with long flowing strands.
+# R4 reference-informed half-up flowing hair. The back curtain consists of
+# broad, flattened sculptural masses, not a cylinder-like short ponytail.
+# Front = -Y. Keep all locks well behind the torso and avoid visible facial overlap.
 for side in (-1,1):
-    pts=[((side*.047,.308,2.70),.080,.080),
-         ((side*.065,.375,2.50),.087,.069),
-         ((side*.064+.027,.418,2.28),.080,.055),
-         ((side*.065+.064,.429,2.07),.055,.046),
-         ((side*.041+.032,.417,1.87),.033,.025),
-         ((side*.021-.048,.385,1.72+(.05 if side>0 else 0)),.005,.006)]
-    tail=sweep("Flowing ponytail lock "+str(side),pts,"hair","Hair",32)
-    sub=tail.modifiers.new("Soft tail silhouette","SUBSURF")
-    sub.levels=1;sub.render_levels=1
+    pts=[((side*.099,.292,2.76),.125,.067),
+         ((side*.150,.355,2.58),.165,.083),
+         ((side*.172,.415,2.37),.171,.071),
+         ((side*.185+.020,.456,2.15),.153,.064),
+         ((side*.196+.040,.481,1.92),.125,.049),
+         ((side*.205+.063,.500,1.68),.088,.038),
+         ((side*.224+.050,.489,1.48+(.09 if side>0 else 0)),.040,.020),
+         ((side*.244+.027,.463,1.38+(.08 if side>0 else 0)),.004,.005)]
+    tail=sweep("Wide flowing back hair "+str(side),pts,"hair","Hair",40)
+    sub=tail.modifiers.new("Soft sculpted hair masses","SUBSURF")
+    sub.levels=2;sub.render_levels=2
+# A broad central lock joins the two sides into a visually coherent silhouette.
+central=sweep("Central swept hair curtain",[
+    ((0,.324,2.73),.135,.068),((.010,.427,2.54),.176,.079),
+    ((.033,.481,2.30),.170,.063),((.078,.526,2.04),.141,.050),
+    ((.116,.549,1.80),.099,.037),((.100,.548,1.55),.058,.023),
+    ((.035,.515,1.34),.006,.006)],"hair","Hair",40)
+sub=central.modifiers.new("Sculpted central flow","SUBSURF")
+sub.levels=2;sub.render_levels=2
 # Sword: faceted blade, guard and hilt. Downward ready stance, not a floating prop.
 grip=Vector((.765,-.15,1.205))
 axis=Vector((.64,-.12,-.75)).normalized()
@@ -488,7 +505,7 @@ for side in (-1,1):
 # with the complete right arm. This is still static mesh art, not rigging.
 arm_names=("Tailored flowing sleeve ","Cuff facing ","Cuff gold border ",
            "Hand ","Thumb ","Sleeve bound seam ")
-for side,tilt,yaw in [(-1,-17,5),(1,8,-9)]:
+for side,tilt,yaw in [(-1,-9,24),(1,-2,-12)]:
     pivot=Vector((side*.252,.013,1.77))
     transform=(Matrix.Translation(pivot)@Matrix.Rotation(math.radians(yaw),4,"Z")
         @Matrix.Rotation(math.radians(tilt),4,"Y")@Matrix.Translation(-pivot))
@@ -498,6 +515,37 @@ for side,tilt,yaw in [(-1,-17,5),(1,8,-9)]:
             for vertex in o.data.vertices:
                 vertex.co=transform@vertex.co
             o.data.update()
+
+# R4: sculpt the entire robe as a continuous, asymmetrically draped volume.
+# Apply one deformation field to both shells, trim and attached ornaments.
+# It preserves layer ordering and waist fit instead of moving surfaces separately.
+robe_exact={"Long pleated inner robe","Continuous folded outer hanfu robe",
+            "Right embroidered opening","Left embroidered opening",
+            "Continuous bound hem","Continuous gold hem",
+            "Falling waist sash","Sash gold seam","Jade pendant cord",
+            "Pendant stone"}
+robe_prefix=("Woven continuous hem facing","Woven front opening facing",
+             "Front auspicious cloud","Rear auspicious cloud","Pendant tassel")
+def sculpt_robe_point(p):
+    x,y,z=p
+    w=max(0,min(1,(1.22-z)/.98))
+    q=w*w*(3-2*w)
+    # A single smooth field preserves the positive R2 shell clearance.
+    # Broad floor-level spread and lifted front make the fabric feel less rigid.
+    a=math.atan2(y-.025,x)
+    front=max(0,-sin(a))
+    side=cos(a)
+    flutter=.025*sin(3*a+.45)*q
+    return Vector((x*(1+.18*q)+.060*q,
+                   .025+(y-.025)*(1+.12*q)+.023*q,
+                   z+q*(.075*front+.031*side+flutter)))
+for ob in list(S.objects):
+    if ob.type!="MESH":continue
+    base_name=ob.name.split(".")[0]
+    if base_name in robe_exact or base_name.startswith(robe_prefix):
+        for vertex in ob.data.vertices:
+            vertex.co=sculpt_robe_point(vertex.co)
+        ob.data.update()
 
 # All objects share one origin and scale. Preserve modular mesh collections.
 root=bpy.data.objects.new("Cultivator_ROOT_ground_pivot",None)
@@ -567,6 +615,22 @@ for r in range(4):
     bpy.ops.render.render(write_still=True)
     records.append({"rotation":r,"yaw_degrees":-90*r,"review":filename,"anchor_review_px":origin,"anchor_2x_px":[q/3 for q in origin],"anchor_game_px":[q/6 for q in origin],"bounds_min":lo,"bounds_max":hi})
     print("CHARACTER_DIRECTION_BAKED",r,flush=True)
-manifest={"revision":"R3","visual_review_basis":"R1/R2 actual renders: 47515910140/47516208085, artifact 15931081452/15931346313; refine hair silhouette, crossed collar, sleeves and grip-preserving pose","asset":"jade_cultivator","source":"original Blender Python meshes only","blender":bpy.app.version_string,"status":"STATIC_PROTOTYPE_ART_REVIEW_REQUIRED","mesh_objects":len(objects),"mesh_vertices":sum(len(o.data.vertices) for o in objects),"height_scale":SCALE,"map_tile_px":[50,26],"camera_elevation_deg":math.degrees(EL),"projection_game_px":delta,"review_px":N,"raw_2x_px":RAW,"game_px":RAW//2,"rig":False,"directions":records}
+# Reference-view turnarounds: exact orthographic views, not MAP01 game sprites.
+# Keep a single root and camera framing; no additional third-party models.
+root.matrix_world=base
+ref_records=[]
+S.cycles.samples=24
+for label,axis in [("front",(0,-1,0)),("side",(1,0,0)),("back",(0,1,0))]:
+    cam.location=center+20*Vector(axis)
+    cam.rotation_euler=(center-cam.location).to_track_quat("-Z","Y").to_euler()
+    bpy.context.view_layer.update()
+    filename="jade_cultivator_ref_"+label+".png"
+    S.render.filepath=str((OUT/filename).resolve())
+    bpy.ops.render.render(write_still=True)
+    ref_records.append({"view":label,"filename":filename,
+        "ground_anchor":screen((0,0,0)),"projection":"orthographic",
+        "px_per_world_unit":N/d.ortho_scale})
+    print("REFERENCE_ORTHO_BAKED",label,flush=True)
+manifest={"revision":"R4","visual_review_basis":"R3 CI 47516526381 artifact 15931505923: compact toy-like silhouette, short rear hair, rigid hem; refine broad hair masses and asymmetrical drape, with registered orthographic review views","asset":"jade_cultivator","source":"original Blender Python meshes only","blender":bpy.app.version_string,"status":"STATIC_PROTOTYPE_ART_REVIEW_REQUIRED","mesh_objects":len(objects),"mesh_vertices":sum(len(o.data.vertices) for o in objects),"height_scale":SCALE,"map_tile_px":[50,26],"camera_elevation_deg":math.degrees(EL),"projection_game_px":delta,"review_px":N,"raw_2x_px":RAW,"game_px":RAW//2,"rig":False,"directions":records,"reference_views":ref_records,"reference_match_status":"STYLE_INFORMED_ONLY; no registered multi-view concept supplied"}
 (OUT/"raw.json").write_text(json.dumps(manifest,indent=2))
 print("ORIGINAL_CHARACTER_BAKED",json.dumps(manifest),flush=True)
