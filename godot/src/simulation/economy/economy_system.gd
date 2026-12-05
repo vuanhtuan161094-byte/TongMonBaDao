@@ -1364,13 +1364,16 @@ func merchant_enhancement_price(template_id: String, inputs: Dictionary, fee: in
     if fee < 0 or wage_cents < 0 or inputs.is_empty():
         return 0
     var registry := ResourceRegistry.new()
-    var cost := fee+ceili(float(wage_cents)/100.0)
+    var materials := 0
     for resource in inputs:
         var unit := _merchant_enhancement_unit(template_id,StringName(resource),registry)
         if unit <= 0 or int(inputs[resource]) <= 0:
             return 0
-        cost += unit*int(inputs[resource])
-    return ceili(float(cost)*1.2) if cost > 0 and cost <= int(V2_MAX_STONES/2) else 0
+        materials += unit*int(inputs[resource])
+    # Charge the authored fee and contracted wage once, at face value.
+    # Only materials carry the existing 20% internal merchant margin.
+    var cost := ceili(float(materials)*1.2)+fee+ceili(float(wage_cents)/100.0)
+    return cost if cost > 0 and cost <= int(V2_MAX_STONES/2) else 0
 
 func merchant_special_price(row: Dictionary, item: Dictionary, artifact: bool) -> int:
     if row.is_empty():
@@ -1779,10 +1782,12 @@ func auto_surplus_dispatch(state: SimulationState) -> Dictionary:
         for common in BUSINESS_COMMON_GOODS:
             if not resource_ids.has(common):
                 resource_ids.append(common)
-        # Only already-priced ordinary loot actually in the Warehouse.
-        # No Boss drops, gate seals, medicine or unknown resource auto-sales.
+        # Include existing priced producer outputs at every authored tier.
+        # No new sale rights, Boss drops, gate seals or unknown resources.
         for stored_id in state.sect.warehouse_resources:
-            if (R24_SALE_PRICES.has(str(stored_id)) or str(stored_id) == "yeu_dan" or not MedicineCatalogueV2.parse_item(StringName(stored_id)).is_empty()) and not resource_ids.has(stored_id):
+            var key := str(stored_id)
+            var produced := R24_SOURCE_WAGE_CENTS.has(key) or BuildingSystem.FOREST_MATERIAL_OPTIONS.has(key)
+            if (produced or R24_SALE_PRICES.has(key) or key == "yeu_dan" or not MedicineCatalogueV2.parse_item(StringName(stored_id)).is_empty()) and not resource_ids.has(stored_id):
                 resource_ids.append(stored_id)
     resource_ids.sort()
     var best := {}
@@ -1797,14 +1802,15 @@ func auto_surplus_dispatch(state: SimulationState) -> Dictionary:
         var floor_stock := int(rule.get("reserve_min",0))
         var common := BUSINESS_COMMON_GOODS.has(str(resource))
         var ordinary_loot := R24_SALE_PRICES.has(str(resource)) or resource == &"yeu_dan"
+        var produced := R24_SOURCE_WAGE_CENTS.has(str(resource)) or BuildingSystem.FOREST_MATERIAL_OPTIONS.has(str(resource))
         var medicine := MedicineCatalogueV2.parse_item(resource)
         if floor_stock <= 0:
             # Explicit zero reserve retains old no-auto-sale meaning.
-            if not business or (not common and not ordinary_loot and medicine.is_empty()) or state.sect.warehouse_rules.has(str(resource)):
+            if not business or (not common and not ordinary_loot and not produced and medicine.is_empty()) or state.sect.warehouse_rules.has(str(resource)):
                 continue
             # Loot has no ordinary NPC buyback; retain a larger buffer and
             # require an actual qualified logistics worker for its auto-sale.
-            floor_stock = maxi(40,state.disciples.size()*4) if common else maxi(80,state.disciples.size()*8)
+            floor_stock = maxi(40,state.disciples.size()*4) if common or produced else maxi(80,state.disciples.size()*8)
             if not medicine.is_empty():
                 var family := str(medicine["family"])
                 if family not in [MedicineCatalogueV2.FAMILY_HEAL,MedicineCatalogueV2.FAMILY_TUVI]:
@@ -1841,7 +1847,14 @@ func auto_surplus_dispatch(state: SimulationState) -> Dictionary:
     )
     for id in ids:
         var worker: DiscipleState = state.disciples[id]
-        if workforce.effective_priority(state,worker,WorkforceSystem.PROF_LOGISTICS) <= 0 or organization.combat_role_for_disciple(state,worker.id) != OrganizationSystem.ROLE_LOGISTICS:
+        if organization.combat_role_for_disciple(state,worker.id) != OrganizationSystem.ROLE_LOGISTICS:
+            continue
+        var group: Dictionary = state.sect.work_groups.get(str(worker.work_group_id),{})
+        var priorities: Dictionary = group.get("priorities",{})
+        # The existing explicit logistics role is a valid default for a
+        # live dispatch, but a personal or group zero still forbids it.
+        var role_default := business and not worker.work_preferences.has("logistics") and not priorities.has("logistics")
+        if workforce.effective_priority(state,worker,WorkforceSystem.PROF_LOGISTICS) <= 0 and not role_default:
             continue
         var wage := r24_service_wage_cents(state,worker,WorkforceSystem.PROF_LOGISTICS,300)
         if wage >= 0 and live_labor_enabled(state,worker):

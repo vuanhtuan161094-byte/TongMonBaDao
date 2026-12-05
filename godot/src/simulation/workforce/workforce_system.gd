@@ -510,14 +510,14 @@ func auto_fill_production_worksite(state: SimulationState) -> Dictionary:
     var medicine_hall := building_system.primary_building(state,BuildingSystem.TYPE_ALCHEMY_HALL)
     var pill_stock := SX01PillPolicy.stock_plan(state,medicine_hall) if medicine_hall != null and SX01PillPolicy.active(state) else {}
     var pill_deficit := int(pill_stock.get("deficit_tqd",0))+int(pill_stock.get("deficit_hxd",0))
-    for type in [BuildingSystem.TYPE_LINH_FOREST,BuildingSystem.TYPE_SPIRIT_FIELD,BuildingSystem.TYPE_ALCHEMY_HALL,BuildingSystem.TYPE_MINE]:
+    for type in [BuildingSystem.TYPE_LINH_FOREST,BuildingSystem.TYPE_SPIRIT_FIELD,BuildingSystem.TYPE_ALCHEMY_HALL,BuildingSystem.TYPE_MINE,BuildingSystem.TYPE_R24_FORGE]:
         var site := building_system.primary_building(state,type)
         if site == null or site.status != BuildingSystem.STATUS_ACTIVE or site.worker_group_id == &"" or not state.sect.work_groups.has(str(site.worker_group_id)):
             continue
         var occupied := building_system.assigned_worker_ids(state,site).size()
         if occupied >= building_system.worker_slots(site):
             continue
-        var profession := StringName(building_system.definition_for(site).get("profession_id",""))
+        var profession := PROF_FORGING if type == BuildingSystem.TYPE_R24_FORGE else StringName(building_system.definition_for(site).get("profession_id",""))
         var need := 0
         match profession:
             PROF_FORESTRY:
@@ -530,6 +530,12 @@ func auto_fill_production_worksite(state: SimulationState) -> Dictionary:
                 if not bool(state.sect.sx01_pill_policy.get("auto_production",false)):
                     continue
                 need = 170 if pill_deficit > 0 else 0
+            PROF_FORGING:
+                if not R24EarnedGear.enabled(state) or state.sect.equipment_policy != EquipmentSystem.POLICY_COMBAT:
+                    continue
+                # Existing paid workshop only. Medicine vacancies win;
+                # never borrow an active production worker for the forge.
+                need = 55
             _:
                 continue
         if need <= 0:

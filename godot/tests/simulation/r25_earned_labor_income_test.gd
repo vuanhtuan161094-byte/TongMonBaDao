@@ -342,13 +342,24 @@ func _run() -> void:
     print("R25_MERCHANT_REGIONAL_ALLOCATION_AND_CATALOGUE_PASS "+JSON.stringify({"gear":gear_count,"special":special_count,"realms":gear_realms.size(),"live_market_quota":economy.effective_market_daily_units(state)}))
     # Quote-only coverage of the existing 30 realm enhancement curve, +1
     # and +25 protected. This is not an earned high-realm runtime result.
+    var late_quotes: Dictionary = {}
     for rank in range(1,31):
         var template := "design.gear.r%02d.weapon"%rank
         for current in [0,24]:
             var plan := R24EarnedGear.enhancement_quote(template,1,int(current),1,int(current)==24,-1,true)
-            if not bool(plan.get("ok",false)) or economy.merchant_enhancement_price(template,plan.get("bom",{}),int(plan.get("fee_lt",0)),int(plan.get("wage_cents",[-1])[0])) <= 0:
+            if not bool(plan.get("ok",false)):
                 _fail("merchant_enhancement_quote",{"realm":rank,"current":current,"plan":plan})
                 return
+            var fee := int(plan["fee_lt"])
+            var wage := int(plan["wage_cents"][0])
+            var material_charge := economy.merchant_enhancement_price(template,plan["bom"],0,0)
+            var price := economy.merchant_enhancement_price(template,plan["bom"],fee,wage)
+            if material_charge <= 0 or price != material_charge+fee+ceili(float(wage)/100.0):
+                _fail("merchant_enhancement_service_markup",{"realm":rank,"current":current,"price":price})
+                return
+            if rank >= 25:
+                late_quotes["%d:+%d"%[rank,int(current)+1]] = {"price_lt":price,"minimum_auto_wallet_lt":price*4,"probability":plan["probability"],"materials_charge_lt":material_charge,"fee_lt":fee,"wage_lt":ceili(float(wage)/100.0)}
+    print("R25_LATE_GAME_COST_QUOTES_ONLY "+JSON.stringify(late_quotes))
     # Separate funded service fixture after all earned-only assertions.
     # No material/cash from this fixture is written to the journey Save.
     state.sect.equipment_enabled = true

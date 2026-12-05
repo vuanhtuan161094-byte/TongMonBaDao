@@ -437,6 +437,70 @@ func _resume_existing() -> bool:
 
 # This is the same free-to-start paid work command exposed in the Hall UI.
 # It creates a real 60-tick job; only the scheduler settles its wage and gross.
+# Exercise the already-authorized paid workshop lifecycle on the same
+# earned journey. No fixture resources, research, worker, XP or instant job.
+# Use an actual free recruit only when the existing residence has capacity.
+func _try_earned_workshop() -> void:
+    if not R24EarnedGear.enabled(state):
+        return
+    var snapshot := _snapshot()
+    var counts: Dictionary = snapshot.get("labor_jobs_by_profession",{})
+    if int(counts.get("forging",0)) > 0 and int(counts.get("talisman",0)) > 0:
+        return
+    var buildings := BuildingSystem.new()
+    var workforce := WorkforceSystem.new()
+    var organization := OrganizationSystem.new()
+    var site := buildings.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    var worker_id: StringName = &""
+    var ids: Array = state.disciples.keys()
+    ids.sort()
+    for id in ids:
+        var worker: DiscipleState = state.disciples[id]
+        if worker.id == selected or organization.combat_role_for_disciple(state,worker.id) != &"" or DiscipleTrainingPolicyV2.current_policy(worker) != DiscipleTrainingPolicyV2.POLICY_BALANCED:
+            continue
+        if worker.work_group_id not in [&"",&"forge_hall"] or not R24EarnedGear._available(state,worker) or workforce.command_kind(worker) != &"":
+            continue
+        worker_id = worker.id
+        break
+    if worker_id == &"":
+        # Never recruit another worker while the workshop already has a
+        # non-logistics member, even if that member is temporarily busy.
+        for worker in state.disciples.values():
+            if worker.work_group_id == &"forge_hall" and worker.id != selected and organization.combat_role_for_disciple(state,worker.id) == &"":
+                return
+        if state.disciples.size() >= state.sect.disciple_capacity:
+            return
+        var candidates: Array = state.recruitment_candidates.keys()
+        candidates.sort()
+        if candidates.is_empty():
+            return
+        var candidate_id := StringName(str(candidates[0]))
+        var recruited := RecruitmentSystem.new().accept_candidate(state,candidate_id)
+        if not bool(recruited.get("ok",false)) or not state.disciples.has(candidate_id):
+            return
+        worker_id = candidate_id
+        print("R24_EARNED_WORKSHOP_RECRUIT "+str(worker_id))
+    if not workforce.assign_group(state,worker_id,&"forge_hall"):
+        return
+    if site == null:
+        var built := R24EarnedGear.start_build(state,worker_id)
+        print("R24_EARNED_WORKSHOP_BUILD "+JSON.stringify(built))
+        return
+    if site.status != BuildingSystem.STATUS_ACTIVE or not workforce.assign_worksite(state,worker_id,site.id):
+        return
+    var worker: DiscipleState = state.disciples[worker_id]
+    var data := site.production_state
+    var reply: Dictionary = {}
+    if int(counts.get("forging",0)) == 0:
+        var template := "design.gear.r01.cloak"
+        var kind := "craft" if data.get("learned",{}).get(str(worker_id),{}).has(template) else ("learn" if data.get("blueprints",{}).has(template) else "research")
+        reply = R24EarnedGear.start_order(state,worker_id,template,kind)
+    else:
+        var variant := "design.phu.01.r01"
+        var kind := "talisman_craft" if data.get("talisman_learned",{}).get(str(worker_id),{}).has(variant) else ("talisman_learn" if data.get("talisman_blueprints",{}).has(variant) else "talisman_research")
+        reply = R24EarnedGear.start_talisman_order(state,worker_id,kind,variant)
+    print("R24_EARNED_WORKSHOP_ORDER "+JSON.stringify({"tick":state.tick,"worker":str(worker.id),"reply":reply}))
+
 func _try_capital_recovery() -> void:
     if state.sect.spirit_stones > 0:
         return
@@ -569,6 +633,7 @@ func _run() -> void:
     var budget := RESUME_WALL_BUDGET_MS if resumed else WALL_BUDGET_MS
     while simulated < MAX_SIM_MINUTES and Time.get_ticks_msec()-wall_start < budget:
         _try_capital_recovery()
+        _try_earned_workshop()
         var minutes := mini(CHUNK_MINUTES,MAX_SIM_MINUTES-simulated)
         sim_wall += minutes * 60
         var advanced := runtime.poll(sim_wall,minutes)

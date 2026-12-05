@@ -499,7 +499,8 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
     item_ids.sort()
     for worker_id in ids:
         var worker: DiscipleState = state.disciples.get(worker_id)
-        if not worker_available_for_mentoring(state,worker) or workforce.command_kind(worker) != &"" or int(worker.work_preferences.get("talisman",0)) <= 0 or worker.work_group_id != &"forge_hall":
+        var talisman_priority := workforce.effective_priority(state,worker,WorkforceSystem.PROF_TALISMAN) if worker != null and economy.live_business_enabled(state) else (int(worker.work_preferences.get("talisman",0)) if worker != null else 0)
+        if not worker_available_for_mentoring(state,worker) or workforce.command_kind(worker) != &"" or talisman_priority <= 0 or worker.work_group_id != &"forge_hall":
             continue
         var cultivation := int(worker.v2_realm_progress.get("cultivation",{}).get("realm",0))
         var stock_groups := {}

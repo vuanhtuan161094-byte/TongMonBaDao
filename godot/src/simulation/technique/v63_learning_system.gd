@@ -541,8 +541,10 @@ static func formation_mentor_for(state: SimulationState, learner: DiscipleState,
         var mentor: DiscipleState = state.disciples[id]
         if mentor == learner or not R24EarnedGear.worker_available_for_mentoring(state,mentor) or not mentor.v63_learned_skill_nodes.has(skill_id):
             continue
-        if automatic and (int(mentor.work_preferences.get("formation",0)) <= 0 or WorkforceSystem.new().command_kind(mentor) != &""):
-            continue
+        if automatic:
+            var priority := WorkforceSystem.new().effective_priority(state,mentor,WorkforceSystem.PROF_FORMATION) if EconomySystem.new().live_business_enabled(state) else int(mentor.work_preferences.get("formation",0))
+            if priority <= 0 or WorkforceSystem.new().command_kind(mentor) != &"":
+                continue
         var definition := V63HumanSkillCombatSystem.skill_definition(skill_id)
         if str(definition.get("variant_type","")) == "rare_replacement" and not V63HumanSkillCombatSystem.rare_study_owned(state,mentor,skill_id):
             continue
