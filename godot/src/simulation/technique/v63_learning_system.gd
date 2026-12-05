@@ -723,6 +723,7 @@ func start_study(state: SimulationState, disciple: DiscipleState, technique_id: 
     var formation_mentor: DiscipleState = null
     var formation_wage := 0
     var formation_xp := 0.0
+    var formation_labor: Dictionary = {}
     if formation_mentor_id != &"":
         if formation_mentor_for(state,disciple,str(technique_id),automatic_mentor) != formation_mentor_id or stone_cost < 2:
             return _failure("formation_mentor_unavailable")
@@ -733,6 +734,9 @@ func start_study(state: SimulationState, disciple: DiscipleState, technique_id: 
         var speed := ProfessionModifierSystem.new().total_work_speed_factor(state,formation_mentor,formation_level)*R24EarnedGear.profession_effect_factor(effects,"formation","profession_work_speed",true)
         var standard_xp := WorkforceSystem.r24_workload_base_xp(float(duration)*60.0)
         duration = maxi(1,ceili(float(duration)/speed))
+        formation_labor = EconomySystem.new().labor_snapshot(state,formation_mentor,WorkforceSystem.PROF_FORMATION,duration*60)
+        if not formation_labor.is_empty():
+            formation_wage = 0
         formation_xp = WorkforceSystem.new().expected_profession_xp_gain(state,formation_mentor,WorkforceSystem.PROF_FORMATION,standard_xp)*R24EarnedGear.profession_effect_factor(effects,"formation","profession_xp")
     var next_job_index := state.sect.v63_learning_job_index + 1
     var job_id := "study:%s:%06d" % [str(disciple.id), next_job_index]
@@ -756,7 +760,8 @@ func start_study(state: SimulationState, disciple: DiscipleState, technique_id: 
         "r24_internal_study_fee":EconomySystem.new().r24_funded_jobs_enabled(state),
         "r24_source_skill_id":str(check.definition.get("source_skill_id","")),
         "r24_skill_study":bool(check.definition.get("r24_skill_study",false)),
-        "formation_mentor_id":str(formation_mentor_id),"formation_wage":formation_wage,"formation_xp":formation_xp
+        "formation_mentor_id":str(formation_mentor_id),"formation_wage":formation_wage,"formation_xp":formation_xp,
+        "formation_labor":formation_labor
     }
     # Both personal balances are reserved atomically with the durable job receipt.
     disciple.contribution_points -= contribution_cost
@@ -1093,12 +1098,16 @@ func _complete_study(state: SimulationState, disciple: DiscipleState, job: Dicti
     var mentor: DiscipleState = state.disciples.get(mentor_id) if mentor_id != &"" else null
     var mentor_wage := int(job.get("formation_wage",0))
     var mentor_xp := float(job.get("formation_xp",0.0))
-    if mentor_id != &"" and (mentor == null or mentor == disciple or not V63FormationSkillCombatSystem.is_formation_skill(technique_id) or not mentor.v63_learned_skill_nodes.has(technique_id) or mentor_wage <= 0 or mentor_wage != int(internal_fee/2) or mentor.spirit_stones > EconomySystem.V2_MAX_STONES-mentor_wage or not is_finite(mentor_xp) or mentor_xp < 0.0):
+    var formation_labor: Dictionary = job.get("formation_labor",{})
+    var wage_valid := mentor_wage == 0 if not formation_labor.is_empty() else mentor_wage > 0 and mentor_wage == int(internal_fee/2)
+    if mentor_id != &"" and (mentor == null or mentor == disciple or not V63FormationSkillCombatSystem.is_formation_skill(technique_id) or not mentor.v63_learned_skill_nodes.has(technique_id) or not wage_valid or mentor.spirit_stones > EconomySystem.V2_MAX_STONES-mentor_wage or not is_finite(mentor_xp) or mentor_xp < 0.0):
         return _failure("formation_mentor_settlement_invalid")
-    if mentor_id == &"" and (mentor_wage != 0 or mentor_xp != 0.0):
+    if mentor_id == &"" and (mentor_wage != 0 or mentor_xp != 0.0 or not formation_labor.is_empty()):
         return _failure("formation_mentor_missing")
     if internal_fee < 0 or state.sect.spirit_stones > EconomySystem.V2_MAX_STONES-(internal_fee-mentor_wage):
         return _failure("study_fee_settlement_overflow")
+    if not bool(EconomySystem.new().labor_delivery_preview(state,mentor,job_id+":formation",formation_labor,1,internal_fee-mentor_wage).get("ok",false)):
+        return _failure("formation_labor_settlement_blocked")
     # Knowledge and the cost commit share this saved completion receipt. The reserved
     # personal balances were deducted at start and are never charged a second time.
     if skill_study:
@@ -1118,6 +1127,8 @@ func _complete_study(state: SimulationState, disciple: DiscipleState, job: Dicti
     state.sect.spirit_stones += internal_fee-mentor_wage
     if mentor != null:
         mentor.spirit_stones += mentor_wage
+        if not formation_labor.is_empty():
+            EconomySystem.new().settle_production_income(state,mentor,job_id+":formation",0,{"profession":"formation","technique_id":technique_id,"learner_id":str(disciple.id),"elapsed_ticks":int(job["duration_ticks"])},formation_labor)
         mentor.profession_xp["formation"] = float(mentor.profession_xp.get("formation",0.0))+mentor_xp
         mentor.current_action = &"EVALUATE"
         state.sect.workforce_event_count += 1

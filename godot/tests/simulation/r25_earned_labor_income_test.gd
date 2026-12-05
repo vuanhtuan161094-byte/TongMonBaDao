@@ -51,6 +51,21 @@ func _run() -> void:
     if not economy.live_labor_enabled(state,worker):
         _fail("live_labor_not_enabled")
         return
+    var probe := economy.labor_snapshot(state,worker,WorkforceSystem.PROF_FORGING,120,true)
+    var grade6 := economy.labor_delivery_preview(state,worker,"qa_arithmetic_only",probe,6)
+    if int(grade6.get("gross",0)) != 180 or int(grade6.get("tax",-1)) != 54:
+        _fail("six_grade_quote",grade6)
+        return
+    if bool(economy.configure_v1(state,"labor_tax_pct",101).get("ok",false)) or not bool(economy.configure_v1(state,"labor_tax_pct",40).get("ok",false)):
+        _fail("tax_policy_range")
+        return
+    var future := economy.labor_snapshot(state,worker,WorkforceSystem.PROF_FORMATION,120)
+    if int(future.get("tax_pct",-1)) != 40 or int(probe.get("tax_pct",-1)) != 30:
+        _fail("tax_not_frozen")
+        return
+    if not bool(economy.configure_v1(state,"labor_tax_pct",30).get("ok",false)):
+        _fail("restore_test_tax")
+        return
     var warehouse := WarehouseSystem.new()
     var ore := warehouse.quantity(state,&"thanh_thiet")
     var cash_before := state.sect.spirit_stones
@@ -90,8 +105,12 @@ func _run() -> void:
         _fail("cold_load",loaded)
         return
     state = reopened.state()
-    if state.sect.economy_a_receipts.get("wage:"+id,{}) != receipt or state.sect.spirit_stones != cash or state.disciples[worker_id].spirit_stones != wallet:
-        _fail("cold_receipt_or_balance_changed")
+    var durable_receipt: Dictionary = state.sect.economy_a_receipts.get("wage:"+id,{})
+    # JSON integer/float representation is not a different saved entitlement.
+    # Exact numeric values, nested fields, types of nonnumbers and balances
+    # must still agree; report evidence instead of silently tolerating drift.
+    if not R24EarnedGear.persisted_values_match(durable_receipt,receipt) or state.sect.spirit_stones != cash or state.disciples[worker_id].spirit_stones != wallet or int(loaded.get("catch_up_steps",-1)) != 0:
+        _fail("cold_receipt_or_balance_changed",{"expected_receipt":receipt,"actual_receipt":durable_receipt,"expected_cash":cash,"actual_cash":state.sect.spirit_stones,"expected_wallet":wallet,"actual_wallet":state.disciples[worker_id].spirit_stones,"catch_up_steps":loaded.get("catch_up_steps",-1)})
         return
     var report := economy.daily_market_cashflow(state)
     if int(report.get("labor_gross",0)) < int(receipt["labor_gross"]) or int(report.get("origin_income",-1)) != 0 or not state.validate_invariants().is_empty():

@@ -497,6 +497,83 @@ func schedule_phase(state: SimulationState, disciple: DiscipleState) -> StringNa
                 return &"cultivate"
             return &"recovery"
 
+# Vacant-worksite planner for genuine live production. Existing priorities,
+# eligibility and ownership stay authoritative; no forced jobs or new output.
+# One reassignment per planning interval to avoid thrashing.
+func auto_fill_production_worksite(state: SimulationState) -> Dictionary:
+    var economy := EconomySystem.new()
+    if not state.sect.workforce_enabled or state.sect.work_policy != POLICY_PRODUCTION or not economy.r12_live_consumers_enabled(state) or state.runtime_last_wall_unix <= 0:
+        return {"ok":false,"reason":"auto_assignment_policy"}
+    var warehouse := WarehouseSystem.new()
+    var organization := OrganizationSystem.new()
+    var sites: Array = []
+    for type in [BuildingSystem.TYPE_LINH_FOREST,BuildingSystem.TYPE_SPIRIT_FIELD,BuildingSystem.TYPE_ALCHEMY_HALL,BuildingSystem.TYPE_MINE]:
+        var site := building_system.primary_building(state,type)
+        if site == null or site.status != BuildingSystem.STATUS_ACTIVE or site.worker_group_id == &"" or not state.sect.work_groups.has(str(site.worker_group_id)):
+            continue
+        var occupied := building_system.assigned_worker_ids(state,site).size()
+        if occupied >= building_system.worker_slots(site):
+            continue
+        var profession := StringName(building_system.definition_for(site).get("profession_id",""))
+        var need := 0
+        match profession:
+            PROF_FORESTRY:
+                need = 120 if warehouse.quantity(state,&"linh_moc") < 40 else 20
+            PROF_MINING:
+                need = 120 if warehouse.quantity(state,&"thanh_thiet") < 40 else 20
+            PROF_HERBALISM:
+                need = 110 if warehouse.quantity(state,&"thanh_linh_thao") < 20 else 25
+            PROF_ALCHEMY:
+                if not bool(state.sect.sx01_pill_policy.get("auto_production",false)):
+                    continue
+                need = 100 if warehouse.quantity(state,SX01PillPolicy.TQD) < int(state.sect.sx01_pill_policy.get("target_tu_khi_dan",20)) else 10
+            _:
+                continue
+        sites.append({"site":site,"profession":profession,"need":need if occupied == 0 else int(need/4)})
+    sites.sort_custom(func(a,b): return str(a["site"].id) < str(b["site"].id) if int(a["need"]) == int(b["need"]) else int(a["need"]) > int(b["need"]))
+    var ids: Array = state.disciples.keys()
+    ids.sort()
+    for entry in sites:
+        var site: BuildingState = entry["site"]
+        var profession: StringName = entry["profession"]
+        var best: DiscipleState = null
+        var best_score := -1
+        for raw_id in ids:
+            var worker: DiscipleState = state.disciples[raw_id]
+            if not economy.live_labor_enabled(state,worker) or not R24EarnedGear.worker_available_for_mentoring(state,worker) or command_kind(worker) != &"" or worker.work_group_id == site.worker_group_id or DiscipleTrainingPolicyV2.current_policy(worker) != DiscipleTrainingPolicyV2.POLICY_BALANCED:
+                continue
+            if organization.combat_role_for_disciple(state,worker.id) in [OrganizationSystem.ROLE_HUNTER,OrganizationSystem.ROLE_LOGISTICS]:
+                continue
+            if worker.work_preferences.has(str(profession)) and int(worker.work_preferences[str(profession)]) <= 0:
+                continue
+            # Only use unassigned or surplus crew, or an idle pre-forge
+            # assignment without an actual facility. Never steal a staffed
+            # productive position or a player-defined positive preference.
+            var donor: BuildingState = null
+            for value in state.buildings.values():
+                if value is BuildingState and value.worker_group_id == worker.work_group_id and building_system.assigned_worker_ids(state,value).has(worker.id):
+                    donor = value
+                    break
+            if not worker.work_preferences.is_empty() and not worker.work_preferences.has(str(profession)):
+                continue
+            if donor != null and building_system.active_worker_ids(state,donor).has(worker.id):
+                continue
+            var score := profession_level_for_state(state,worker,profession)*3 + int(worker.work_preferences.get(str(profession),1))*100
+            if _has_profession_trait(worker,profession):
+                score += 8
+            if score > best_score:
+                best = worker
+                best_score = score
+        if best != null:
+            var former_group := best.work_group_id
+            var former_site := best.worksite_building_id
+            if assign_group(state,best.id,site.worker_group_id):
+                if assign_worksite(state,best.id,site.id):
+                    return {"ok":true,"worker_id":str(best.id),"profession":str(profession),"site_id":str(site.id)}
+                assign_group(state,best.id,former_group)
+                assign_worksite(state,best.id,former_site)
+    return {"ok":false,"reason":"auto_assignment_no_eligible_vacancy"}
+
 func choose_work_profession(state: SimulationState, disciple: DiscipleState) -> StringName:
     var candidates := [PROF_MINING, PROF_FORGING]
     if state.p3_7_buildings_enabled:

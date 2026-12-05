@@ -1255,6 +1255,7 @@ func process_tick(state: SimulationState) -> void:
         economy.install_r12_live_consumers(state)
         _r12_supply_selected_alchemy(state,economy)
     if state.tick % 30 == 0 and economy.r12_live_consumers_enabled(state) and not sx_v55_bulk_enabled(state):
+        WorkforceSystem.new().auto_fill_production_worksite(state)
         economy.auto_capital_recovery(state)
         economy.auto_surplus_dispatch(state)
         R24EarnedGear.auto_talisman_order(state)
@@ -2046,8 +2047,8 @@ func _r9_start_harvest(state: SimulationState, field: BuildingState, data: Dicti
     var active_seconds := float(R9_ACTIVE_SECONDS.get(str(plot["crop_id"]),12))*0.5
     if bool(plot.get("earned_labor_crop",false)):
         # A previously admitted phased plot survives a later policy switch.
-        plot["labor_contract"] = {"version":1,"worker_id":str(worker.id),"profession":"herbalism",
-            "seconds":maxi(1,int(active_seconds)),"tax_pct":EconomySystem.LABOR_TAX_PCT,"premium":true}
+        plot["labor_contract"] = {"version":2,"worker_id":str(worker.id),"profession":"herbalism",
+            "seconds":maxi(1,int(active_seconds)),"tax_pct":clampi(int(state.sect.economy_a_policy.get("labor_tax_pct",EconomySystem.LABOR_TAX_PCT)),0,100),"premium":true}
     plot["profession_xp_gain"] = WorkforceSystem.r24_workload_base_xp(active_seconds)*maxf(0.0,learning_factor)*spirit_field_xp_factor(field)*R24EarnedGear.paid_profession_factor(state,worker,"herbalism","profession_xp",int(plot["r24_wage_cents"]))
     plots[index] = plot
     data["plots"] = plots

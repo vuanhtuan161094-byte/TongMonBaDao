@@ -246,7 +246,7 @@ func configure_v1(state: SimulationState, key: String, value: Variant) -> Dictio
             return {"ok":false,"reason":"policy_type"}
         var minimum := 0 if key in ["sect_pay_reserve","wage_per_batch","auto_hp_daily_stone_limit","market_daily_units"] else 1
         var maximum := 100000 if key != "resource_duration_ticks" else 1440
-        if key == "r24_hunt_tax_pct":
+        if key in ["r24_hunt_tax_pct","labor_tax_pct"]:
             minimum = 0
             maximum = 100
         if int(value) < minimum or int(value) > maximum:
@@ -380,6 +380,7 @@ func r24_can_admit(state: SimulationState, wage_cents: int, extra_cost: int = 0)
 # time and terminal output/accepted work owns the sole wage receipt.
 const LABOR_TAX_PCT := 30
 const LABOR_QUALITY_PCT := [0,0,10,25,50]
+const LABOR_GEAR_QUALITY_PCT := [0,0,5,10,25,35,50]
 const LABOR_MAX_SECONDS := 2592000
 
 func live_labor_enabled(state: SimulationState, worker: DiscipleState) -> bool:
@@ -394,27 +395,31 @@ func labor_snapshot(state: SimulationState, worker: DiscipleState,
     if not live_labor_enabled(state,worker) or not WorkforceSystem.VALID_PROFESSIONS.has(profession) \
             or seconds <= 0 or seconds > LABOR_MAX_SECONDS:
         return {}
-    return {"version":1,"worker_id":str(worker.id),"profession":str(profession),
-        "seconds":seconds,"tax_pct":LABOR_TAX_PCT,"premium":premium}
+    return {"version":2,"worker_id":str(worker.id),"profession":str(profession),
+        "seconds":seconds,"tax_pct":clampi(int(state.sect.economy_a_policy.get("labor_tax_pct",LABOR_TAX_PCT)),0,100),"premium":premium}
 
 func labor_delivery_preview(state: SimulationState, worker: DiscipleState, job_id: String,
         contract: Dictionary, quality: int = 1, other_sect_credit: int = 0) -> Dictionary:
     if contract.is_empty():
         return {"ok":true}
+    var version := int(contract.get("version",0))
+    var tax_pct := int(contract.get("tax_pct",-1))
+    var profession := StringName(str(contract.get("profession","")))
+    var premiums: Array = LABOR_GEAR_QUALITY_PCT if version == 2 and profession == WorkforceSystem.PROF_FORGING else LABOR_QUALITY_PCT
     if state == null or not state.sect.economy_a_enabled or worker == null or job_id.is_empty() \
             or not state.disciples.has(worker.id) or str(contract.get("worker_id","")) != str(worker.id) \
-            or int(contract.get("version",0)) != 1 or int(contract.get("tax_pct",-1)) != LABOR_TAX_PCT \
-            or not WorkforceSystem.VALID_PROFESSIONS.has(StringName(str(contract.get("profession","")))) \
-            or quality < 1 or quality > 4 or other_sect_credit < 0:
+            or version not in [1,2] or tax_pct < 0 or tax_pct > 100 or (version == 1 and tax_pct != LABOR_TAX_PCT) \
+            or not WorkforceSystem.VALID_PROFESSIONS.has(profession) \
+            or quality < 1 or quality >= premiums.size() or other_sect_credit < 0:
         return {"ok":false,"reason":"invalid_labor_contract"}
     if state.sect.economy_a_receipts.has("wage:"+job_id):
         return {"ok":false,"reason":"labor_already_settled"}
     var seconds := int(contract.get("seconds",0))
     if seconds <= 0 or seconds > LABOR_MAX_SECONDS:
         return {"ok":false,"reason":"invalid_labor_seconds"}
-    var bonus := int(seconds*int(LABOR_QUALITY_PCT[quality])/100) if bool(contract.get("premium",false)) else 0
+    var bonus := int(seconds*int(premiums[quality])/100) if bool(contract.get("premium",false)) else 0
     var gross := seconds+bonus
-    var numerator := gross*LABOR_TAX_PCT+clampi(int(worker.metrics.get("labor_tax_carry",0)),0,99)
+    var numerator := gross*tax_pct+clampi(int(worker.metrics.get("labor_tax_carry",0)),0,99)
     var tax := int(numerator/100)
     var net := gross-tax
     if worker.spirit_stones > V2_MAX_STONES-net or state.sect.spirit_stones > V2_MAX_STONES-tax-other_sect_credit:
@@ -433,7 +438,7 @@ func settle_production_income(state: SimulationState, worker: DiscipleState, job
     var receipt_id := "wage:"+job_id
     if state.sect.economy_a_receipts.has(receipt_id):
         var previous: Dictionary = state.sect.economy_a_receipts[receipt_id]
-        if str(previous.get("worker_id","")) != str(worker.id):
+        if str(previous.get("worker_id","")) != str(worker.id) or not R24EarnedGear.persisted_values_match(previous.get("labor_contract",{}),contract) or int(previous.get("labor_quality",-1)) != quality:
             return {"ok":false,"reason":"conflicting_labor_replay"}
         return {"ok":true,"already_settled":true,"receipt":previous.duplicate(true)}
     var result := labor_delivery_preview(state,worker,job_id,contract,quality)

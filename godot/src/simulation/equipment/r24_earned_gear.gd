@@ -195,6 +195,7 @@ static func start_artifact_order(state: SimulationState, worker_id: StringName, 
                 minutes = int(row["attune_minutes"])
         _:
             return {"ok":false,"reason":"unknown_artifact_order"}
+    var income_contract := EconomySystem.new().labor_snapshot(state,worker,WorkforceSystem.PROF_FORGING,minutes*60) if kind in ["artifact_craft","artifact_refine"] else {}
     if minutes <= 0 or EconomySystem.new().r24_available_cash(state) < fee or not WarehouseSystem.new().consume_requirements(state,inputs):
         return {"ok":false,"reason":"artifact_unfunded"}
     state.sect.spirit_stones -= fee
@@ -204,8 +205,8 @@ static func start_artifact_order(state: SimulationState, worker_id: StringName, 
         var paid_cost := inputs.duplicate(true)
         paid_cost["spirit_stones"] = fee
         EconomySystem.new().record_capital_payment(state,job_id,str(site.id),"production_fee",paid_cost)
-    jobs.append({"job_id":job_id,"worker_id":str(worker_id),"kind":kind,"template_id":variant_id,"item_id":item_id,"target":target,"inputs":inputs,"fee":fee,"started_tick":state.tick,"finish_tick":state.tick+minutes,"r24_wage_cents":-1,
-        "artifact_success":float(row["refinement_levels"][target-1]["success"]) if kind == "artifact_refine" else -1.0})
+    jobs.append({"job_id":job_id,"worker_id":str(worker_id),"kind":kind,"template_id":variant_id,"item_id":item_id,"target":target,"inputs":inputs,"fee":fee,"started_tick":state.tick,"finish_tick":state.tick+minutes,"r24_wage_cents":-1 if income_contract.is_empty() else 0,
+        "labor_contract":income_contract,"artifact_success":float(row["refinement_levels"][target-1]["success"]) if kind == "artifact_refine" else -1.0})
     if kind in ["artifact_refine","artifact_attune"]:
         jobs.back()["special_item_snapshot"] = item.duplicate(true)
     _init_work_clock(jobs.back())
@@ -443,6 +444,8 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
             if pending:
                 continue
             var wage := economy.r24_service_wage_cents(state,worker,WorkforceSystem.PROF_TALISMAN,int(row["fee_lt"])*100)
+            if wage >= 0 and economy.live_labor_enabled(state,worker):
+                wage = 0
             if wage < 0 or not economy.r24_can_admit(state,wage,int(row["fee_lt"])) or not warehouse.can_consume_requirements(state,row["inputs"]):
                 continue
             var kind := "talisman_craft" if personal.has(variant) else "talisman_learn"
@@ -553,6 +556,9 @@ static func start_talisman_order(state: SimulationState, worker_id: StringName, 
         wage = mini(int(row["fee_lt"])*100,mentor_quote_cents(int(row["fee_lt"])*100,int(row["minutes"]),minutes))
         if not EconomySystem.new().r24_funded_jobs_enabled(state) or wage <= 0 or not EconomySystem.new().r24_can_admit(state,wage,fee):
             return {"ok":false,"reason":"talisman_mentor_unfunded"}
+    var income_contract := EconomySystem.new().labor_snapshot(state,worker,WorkforceSystem.PROF_TALISMAN,minutes*60) if kind == "talisman_craft" and wage >= 0 else {}
+    if not income_contract.is_empty():
+        wage = 0
     if minutes <= 0 or not EconomySystem.new().r24_can_admit(state,wage,fee) or not WarehouseSystem.new().consume_requirements(state,inputs):
         return {"ok":false,"reason":"talisman_unfunded"}
     state.sect.spirit_stones -= fee
@@ -563,7 +569,8 @@ static func start_talisman_order(state: SimulationState, worker_id: StringName, 
         paid_cost["spirit_stones"] = fee
         EconomySystem.new().record_capital_payment(state,job_id,str(site.id),"production_fee",paid_cost)
     jobs.append({"job_id":job_id,"worker_id":str(worker_id),"kind":kind,"template_id":variant_id,"item_id":item_id,"target":target,"inputs":inputs,"fee":fee,"started_tick":state.tick,"finish_tick":state.tick+minutes,"r24_wage_cents":wage,"profession_xp_gain":xp,"mentor_id":str(mentor_id),
-        "talisman_charges":int(row["charges"]) if kind == "talisman_craft" else -1})
+        "talisman_charges":int(row["charges"]) if kind == "talisman_craft" else -1,
+        "labor_contract":income_contract})
     if kind == "talisman_attune":
         jobs.back()["special_item_snapshot"] = item.duplicate(true)
     _init_work_clock(jobs.back())
@@ -2756,7 +2763,7 @@ static func auto_forge_candidate(state: SimulationState, worker: DiscipleState) 
         if site.level < required or realm(worker) < int(row["realm"]) or not warehouse.can_consume_requirements(state,row["bom"]):
             continue
         var labor := WorkforceSystem.r24_craft_workload_quote(int(row["seconds"]),int(row["wage_cents"][band]),"basic")
-        if labor.is_empty() or not economy.r24_can_admit(state,int(labor["wage_cents"])):
+        if labor.is_empty() or not economy.r24_can_admit(state,0 if economy.live_labor_enabled(state,worker) else int(labor["wage_cents"])):
             continue
         if int(row["realm"]) > best_realm:
             best = id
@@ -2936,6 +2943,9 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
         var standard_xp := WorkforceSystem.r24_workload_base_xp(float(seconds))
         seconds = maxi(1,ceili(float(seconds)/speed))
         forge_xp = WorkforceSystem.new().expected_profession_xp_gain(state,worker,WorkforceSystem.PROF_FORGING,standard_xp)*forge_gear_factor(state,worker,"profession_xp")
+    var income_contract := EconomySystem.new().labor_snapshot(state,worker,WorkforceSystem.PROF_FORGING,seconds,kind == "craft") if kind in ["craft","enhance_crystal","enhance_ward"] and mentor_id == &"" and wage >= 0 and passive_seconds == 0 else {}
+    if not income_contract.is_empty():
+        wage = 0
     if seconds <= 0 or not EconomySystem.new().r24_can_admit(state,wage,fee) \
             or EconomySystem.new().r24_available_cash(state) < fee \
             or not WarehouseSystem.new().consume_requirements(state,inputs):
@@ -2951,7 +2961,8 @@ static func start_order(state: SimulationState, worker_id: StringName, template_
         "item_id":item_id,"target":target,"distribution":distribution,"inputs":inputs,
         "quality_schema":QUALITY_SCHEMA,"started_tick":state.tick,"finish_tick":state.tick+maxi(1,ceili(float(seconds+passive_seconds)/60.0)),
         "paid_base_bom":_admitted_base_bom(_salvage_basis(template_id),inputs) if kind == "craft" else {},
-        "r24_wage_cents":wage,"fee":fee,"forge_xp":forge_xp,"mentor_id":str(mentor_id),"enhancement_plan":enhancement_plan,"enhancement_material_plan":material_plan,"growth_plan":growth_plan})
+        "r24_wage_cents":wage,"fee":fee,"forge_xp":forge_xp,"mentor_id":str(mentor_id),"enhancement_plan":enhancement_plan,"enhancement_material_plan":material_plan,"growth_plan":growth_plan,
+        "labor_contract":income_contract})
     _init_work_clock(jobs.back())
     # Passive work cannot be priced as active labor without a phase contract.
     jobs.back()["work_has_passive"] = passive_seconds > 0
@@ -3132,6 +3143,9 @@ static func cancel_order(state: SimulationState, job_id: String, confirmed: Dict
         settled[job_id]["original_wage_cents"] = int(job["original_wage_cents"])
         settled[job_id]["final_wage_cents"] = int(job["r24_wage_cents"])
         settled[job_id]["released_wage_cents"] = int(quote["wage_released_cents"])
+        if job.has("original_labor_seconds"):
+            settled[job_id]["original_labor_seconds"] = int(job["original_labor_seconds"])
+            settled[job_id]["labor_contract"] = job["labor_contract"].duplicate(true)
     data["settled_jobs"] = settled
     data["jobs"] = remaining
     site.production_state = data
@@ -3212,11 +3226,25 @@ static func paid_reassignment_quote(state: SimulationState, job_id: String, repl
         if due > 0 and prior == null:
             return {"ok":false,"reason":"forge_handoff_payee_missing"}
         var wage_left := int(job["r24_wage_cents"])-due
+        var income_contract: Dictionary = job.get("labor_contract",{})
+        var earned_seconds := 0
+        var remaining_seconds := 0
+        if not income_contract.is_empty():
+            var total_seconds := int(income_contract["seconds"])
+            earned_seconds = mini(total_seconds-1,floori(float(total_seconds)*float(job["work_done_ticks"])/float(job["work_total_ticks"])))
+            remaining_seconds = total_seconds-earned_seconds
         var segment := job_id+":handoff:"+str(int(job.get("handoff_count",0))+1)
         if state.sect.economy_a_receipts.has("wage:"+segment) or EconomySystem.new().r24_available_cash(state,job_id) < ceili(float(due)/100.0)+ceili(float(wage_left)/100.0):
             return {"ok":false,"reason":"forge_handoff_unfunded_or_replayed"}
+        if earned_seconds > 0:
+            var completed_contract := income_contract.duplicate(true)
+            completed_contract["seconds"] = earned_seconds
+            completed_contract["premium"] = false
+            if not bool(EconomySystem.new().labor_delivery_preview(state,prior,segment,completed_contract).get("ok",false)):
+                return {"ok":false,"reason":"forge_handoff_labor_unavailable"}
         return {"ok":true,"job_id":job_id,"job":job.duplicate(true),"replacement_id":str(replacement_id),"tick":state.tick,
-            "segment":segment,"earned_cents":due,"remaining_cents":wage_left,"remaining_ticks":left}
+            "segment":segment,"earned_cents":due,"remaining_cents":wage_left,"remaining_ticks":left,
+            "earned_labor_seconds":earned_seconds,"remaining_labor_seconds":remaining_seconds}
     return {"ok":false,"reason":"forge_job_missing"}
 
 static func reassign_paid_order(state: SimulationState, job_id: String, replacement_id: StringName, confirmed: Dictionary) -> Dictionary:
@@ -3247,6 +3275,13 @@ static func reassign_paid_order(state: SimulationState, job_id: String, replacem
         job.erase("blocked_reason")
         var history: Array = job.get("handoffs",[])
         history.append({"segment":quote["segment"],"previous":str(old["worker_id"]),"replacement":str(replacement_id),"earned_cents":quote["earned_cents"],"tick":state.tick})
+        var income_contract: Dictionary = old.get("labor_contract",{})
+        if not income_contract.is_empty():
+            job["original_labor_seconds"] = int(old.get("original_labor_seconds",income_contract["seconds"]))
+            job["labor_contract"] = income_contract.duplicate(true)
+            job["labor_contract"]["seconds"] = int(quote["remaining_labor_seconds"])
+            job["labor_contract"]["worker_id"] = str(replacement_id)
+            history.back()["labor_seconds"] = int(quote["earned_labor_seconds"])
         job["handoffs"] = history
         # Release the old encumbrance before paying its accrued segment;
         # the remaining contract is still included in B's reservation scan.
@@ -3256,6 +3291,14 @@ static func reassign_paid_order(state: SimulationState, job_id: String, replacem
             if not bool(paid.get("ok",false)) or bool(paid.get("already_settled",false)):
                 site.production_state = before
                 return {"ok":false,"reason":"forge_handoff_wage_settlement_failed"}
+        if int(quote.get("earned_labor_seconds",0)) > 0:
+            var completed_contract := income_contract.duplicate(true)
+            completed_contract["seconds"] = int(quote["earned_labor_seconds"])
+            completed_contract["premium"] = false
+            var paid := EconomySystem.new().settle_production_income(state,previous,str(quote["segment"]),0,{"kind":"forge_handoff","parent_job":job_id,"profession":"forging"},completed_contract)
+            if not bool(paid.get("ok",false)) or bool(paid.get("already_settled",false)):
+                site.production_state = before
+                return {"ok":false,"reason":"forge_handoff_labor_settlement_failed"}
         replacement.current_action = &"HOLD"
         if previous != null and previous.region_id == &"sect" and previous.current_action == &"HOLD" and not worker_busy(state,previous.id):
             previous.current_action = &"EVALUATE"
@@ -3297,6 +3340,7 @@ static func _valid_handoff_history(state: SimulationState, job: Dictionary) -> b
         return false
     var previous := ""
     var total := 0
+    var labor_total := 0
     var previous_tick := int(job.get("started_tick",0))
     for index in range(history.size()):
         var entry = history[index]
@@ -3313,6 +3357,11 @@ static func _valid_handoff_history(state: SimulationState, job: Dictionary) -> b
         if earned > 0:
             if not receipt is Dictionary or str(receipt.get("kind","")) != "wage" or str(receipt.get("worker_id","")) != from_id or int(receipt.get("frozen_wage_cents",-1)) != earned or str(receipt.get("delivery",{}).get("parent_job","")) != str(job.get("job_id","")):
                 return false
+        elif int(entry.get("labor_seconds",0)) > 0:
+            var seconds := int(entry["labor_seconds"])
+            if not receipt is Dictionary or str(receipt.get("kind","")) != "wage" or str(receipt.get("worker_id","")) != from_id or int(receipt.get("labor_base",-1)) != seconds or int(receipt.get("labor_bonus",-1)) != 0 or str(receipt.get("delivery",{}).get("parent_job","")) != str(job.get("job_id","")):
+                return false
+            labor_total += seconds
         elif state.sect.economy_a_receipts.has("wage:"+segment):
             return false
         previous = to_id
@@ -3320,6 +3369,10 @@ static func _valid_handoff_history(state: SimulationState, job: Dictionary) -> b
         total += earned
     if history.is_empty():
         return true
+    if job.has("original_labor_seconds") and int(job["original_labor_seconds"]) != labor_total+int(job.get("labor_contract",{}).get("seconds",0)):
+        return false
+    if not job.has("original_labor_seconds") and labor_total > 0:
+        return false
     return previous == str(job.get("worker_id","")) and int(job.get("original_wage_cents",-1)) == total+int(job.get("r24_wage_cents",-1))
 
 # Only prospective jobs have a frozen special-item snapshot; do not
@@ -3351,6 +3404,9 @@ static func _terminal_handoff_matches(state: SimulationState, id: String, record
     if final_cents < 0:
         return false
     var job := {"job_id":id,"worker_id":record.get("worker_id",""),"handoff_count":history.size(),"handoffs":history,"original_wage_cents":record.get("original_wage_cents",-1),"r24_wage_cents":final_cents}
+    if record.has("original_labor_seconds"):
+        job["original_labor_seconds"] = record["original_labor_seconds"]
+        job["labor_contract"] = record.get("labor_contract",{}).duplicate(true)
     if not _valid_handoff_history(state,job):
         return false
     var cancelled := str(record.get("status","")) == "cancelled"
@@ -3548,6 +3604,15 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
             job["blocked_reason"] = "reserved_item_snapshot_conflict"
             remaining.append(job)
             continue
+        var income_contract: Dictionary = job.get("labor_contract",{})
+        var income_quality := 1
+        if not income_contract.is_empty() and kind == "craft":
+            var quality_roll := float(posmod((str(state.seed)+":"+job_id).hash(),10000))/100.0
+            income_quality = new_grade(quality_roll,str(job["distribution"]))
+        if not bool(EconomySystem.new().labor_delivery_preview(state,worker,job_id,income_contract,income_quality).get("ok",false)):
+            job["blocked_reason"] = "labor_income_delivery_blocked"
+            remaining.append(job)
+            continue
         if kind == "build":
             site.status = BuildingSystem.STATUS_ACTIVE
         elif kind == "upgrade":
@@ -3695,7 +3760,19 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
             data["mentor_transmissions"] = transmissions
             mentor.current_action = &"EVALUATE"
         if int(job.get("r24_wage_cents",-1)) >= 0:
-            EconomySystem.new().settle_work_wage(state,mentor if mentor != null else worker,job_id,int(job["r24_wage_cents"]),{"kind":"forge_completed","order_kind":kind,"template_id":template_id,"elapsed_ticks":int(job.get("work_done_ticks",0)),"inputs":job.get("inputs",{}).duplicate(true)})
+            var delivery := {"kind":"forge_completed","order_kind":kind,"template_id":template_id,"elapsed_ticks":int(job.get("work_done_ticks",0)),"inputs":job.get("inputs",{}).duplicate(true)}
+            if not income_contract.is_empty():
+                delivery["profession"] = str(income_contract["profession"])
+                if kind == "craft":
+                    delivery["outputs"] = {"r24_item:"+job_id:1}
+                elif kind == "talisman_craft":
+                    delivery["outputs"] = {"r24_talisman:"+job_id:1}
+                elif kind == "artifact_craft":
+                    delivery["outputs"] = {"r24_artifact:"+job_id:1}
+                elif kind in ["enhance_crystal","enhance_ward"]:
+                    var output: Dictionary = job.get("enhancement_material_plan",{})
+                    delivery["outputs"] = {str(output.get("output_id","")):int(output.get("output_count",0))}
+            EconomySystem.new().settle_production_income(state,mentor if mentor != null else worker,job_id,int(job["r24_wage_cents"]),delivery,income_contract,income_quality)
         if kind in ["craft","enhance","promote","ascend","transfer","enhance_crystal","enhance_ward","reroll","refine"] and float(job.get("forge_xp",0.0)) > 0.0:
             var profession_key := str(WorkforceSystem.PROF_FORGING)
             worker.profession_xp[profession_key] = WorkforceSystem.new().profession_xp(worker,WorkforceSystem.PROF_FORGING)+float(job["forge_xp"])
@@ -3704,6 +3781,9 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
             settlement["handoffs"] = job["handoffs"].duplicate(true)
             settlement["original_wage_cents"] = int(job["original_wage_cents"])
             settlement["final_wage_cents"] = int(job["r24_wage_cents"])
+            if job.has("original_labor_seconds"):
+                settlement["original_labor_seconds"] = int(job["original_labor_seconds"])
+                settlement["labor_contract"] = job["labor_contract"].duplicate(true)
         if kind in ["craft","ascend"]:
             var salvage_id := "r24_item:"+job_id if kind == "craft" else str(job.get("item_id",""))
             var delivered_item: Dictionary = state.sect.equipment_items.get(salvage_id,{})
