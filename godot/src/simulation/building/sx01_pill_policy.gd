@@ -176,7 +176,11 @@ static func funded_demand_plan(state: SimulationState, hall: BuildingState,
     if worker == null:
         for id in buildings.active_worker_ids(state,hall):
             var alchemist: DiscipleState = state.disciples.get(id)
-            if alchemist == null or not buildings.can_disciple_work(state,hall,alchemist) or buildings.disciple_has_active_timed_recipe(state,alchemist.id) or not R24EarnedGear.worker_available_for_mentoring(state,alchemist) or workforce.command_kind(alchemist) != &"" or workforce.effective_priority(state,alchemist,WorkforceSystem.PROF_ALCHEMY) <= 0:
+            if alchemist == null or alchemist.hp <= 0.0 or alchemist.region_id != &"sect" or workforce.command_kind(alchemist) != &"" or workforce.effective_priority(state,alchemist,WorkforceSystem.PROF_ALCHEMY) <= 0:
+                continue
+            # Material planning grants no work. A temporarily busy assigned
+            # alchemist still owns future ingredient demand.
+            if require_inputs and (not buildings.can_disciple_work(state,hall,alchemist) or buildings.disciple_has_active_timed_recipe(state,alchemist.id) or not R24EarnedGear.worker_available_for_mentoring(state,alchemist)):
                 continue
             workers.append(alchemist)
     for family in families:
@@ -202,6 +206,8 @@ static func funded_demand_plan(state: SimulationState, hall: BuildingState,
                 var output := StringName(plan.get("output_resource_id",""))
                 var quality := int(MedicineCatalogueV2.parse_item(output).get("quality",0))
                 var wage := economy.r24_quote_cents(state,actor,WorkforceSystem.PROF_ALCHEMY,str(recipe),quality)
+                if wage >= 0 and economy.live_labor_enabled(state,actor):
+                    wage = 0
                 if wage < 0 or not economy.r24_can_admit(state,wage) or bool(warehouse.rule(state,output).get("locked",false)):
                     continue
                 if require_inputs and not warehouse.can_consume_requirements(state,plan.get("requirements",{})):

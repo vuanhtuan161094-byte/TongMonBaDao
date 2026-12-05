@@ -507,6 +507,9 @@ func auto_fill_production_worksite(state: SimulationState) -> Dictionary:
     var warehouse := WarehouseSystem.new()
     var organization := OrganizationSystem.new()
     var sites: Array = []
+    var medicine_hall := building_system.primary_building(state,BuildingSystem.TYPE_ALCHEMY_HALL)
+    var pill_stock := SX01PillPolicy.stock_plan(state,medicine_hall) if medicine_hall != null and SX01PillPolicy.active(state) else {}
+    var pill_deficit := int(pill_stock.get("deficit_tqd",0))+int(pill_stock.get("deficit_hxd",0))
     for type in [BuildingSystem.TYPE_LINH_FOREST,BuildingSystem.TYPE_SPIRIT_FIELD,BuildingSystem.TYPE_ALCHEMY_HALL,BuildingSystem.TYPE_MINE]:
         var site := building_system.primary_building(state,type)
         if site == null or site.status != BuildingSystem.STATUS_ACTIVE or site.worker_group_id == &"" or not state.sect.work_groups.has(str(site.worker_group_id)):
@@ -522,14 +525,16 @@ func auto_fill_production_worksite(state: SimulationState) -> Dictionary:
             PROF_MINING:
                 need = 120 if warehouse.quantity(state,&"thanh_thiet") < 40 else 20
             PROF_HERBALISM:
-                need = 110 if warehouse.quantity(state,&"thanh_linh_thao") < 20 else 25
+                need = 160 if pill_deficit > 0 and warehouse.quantity(state,&"thanh_linh_thao") < 20 else 25
             PROF_ALCHEMY:
                 if not bool(state.sect.sx01_pill_policy.get("auto_production",false)):
                     continue
-                need = 100 if warehouse.quantity(state,SX01PillPolicy.TQD) < int(state.sect.sx01_pill_policy.get("target_tu_khi_dan",20)) else 10
+                need = 170 if pill_deficit > 0 else 0
             _:
                 continue
-        sites.append({"site":site,"profession":profession,"need":need if occupied == 0 else int(need/4)})
+        if need <= 0:
+            continue
+        sites.append({"site":site,"profession":profession,"need":need if occupied == 0 else int(need/4),"empty":occupied == 0})
     sites.sort_custom(func(a,b): return str(a["site"].id) < str(b["site"].id) if int(a["need"]) == int(b["need"]) else int(a["need"]) > int(b["need"]))
     var ids: Array = state.disciples.keys()
     ids.sort()
@@ -540,15 +545,14 @@ func auto_fill_production_worksite(state: SimulationState) -> Dictionary:
         var best_score := -1
         for raw_id in ids:
             var worker: DiscipleState = state.disciples[raw_id]
-            if not economy.live_labor_enabled(state,worker) or not R24EarnedGear.worker_available_for_mentoring(state,worker) or command_kind(worker) != &"" or worker.work_group_id == site.worker_group_id or DiscipleTrainingPolicyV2.current_policy(worker) != DiscipleTrainingPolicyV2.POLICY_BALANCED:
+            if not economy.live_labor_enabled(state,worker) or not R24EarnedGear._available(state,worker) or command_kind(worker) != &"" or worker.work_group_id == site.worker_group_id or DiscipleTrainingPolicyV2.current_policy(worker) != DiscipleTrainingPolicyV2.POLICY_BALANCED:
                 continue
             if organization.combat_role_for_disciple(state,worker.id) in [OrganizationSystem.ROLE_HUNTER,OrganizationSystem.ROLE_LOGISTICS]:
                 continue
             if worker.work_preferences.has(str(profession)) and int(worker.work_preferences[str(profession)]) <= 0:
                 continue
-            # Only use unassigned or surplus crew, or an idle pre-forge
-            # assignment without an actual facility. Never steal a staffed
-            # productive position or a player-defined positive preference.
+            # Explicit Production policy may borrow from a stocked donor
+            # crew only for a vacant medicine site, never an explicit site.
             var donor: BuildingState = null
             for value in state.buildings.values():
                 if value is BuildingState and value.worker_group_id == worker.work_group_id and building_system.assigned_worker_ids(state,value).has(worker.id):
@@ -556,9 +560,16 @@ func auto_fill_production_worksite(state: SimulationState) -> Dictionary:
                     break
             if not worker.work_preferences.is_empty() and not worker.work_preferences.has(str(profession)):
                 continue
+            var transferred := false
             if donor != null and building_system.active_worker_ids(state,donor).has(worker.id):
-                continue
+                var critical := bool(entry["empty"]) and pill_deficit > 0 and profession in [PROF_HERBALISM,PROF_ALCHEMY]
+                var surplus := (donor.building_type == BuildingSystem.TYPE_MINE and warehouse.quantity(state,&"thanh_thiet") >= 40) or (donor.building_type == BuildingSystem.TYPE_LINH_FOREST and warehouse.quantity(state,&"linh_moc") >= 40)
+                if not critical or not surplus or not worker.work_preferences.is_empty() or worker.worksite_building_id != &"" or building_system.active_worker_ids(state,donor).size() < 2:
+                    continue
+                transferred = true
             var score := profession_level_for_state(state,worker,profession)*3 + int(worker.work_preferences.get(str(profession),1))*100
+            if transferred:
+                score -= 50
             if _has_profession_trait(worker,profession):
                 score += 8
             if score > best_score:

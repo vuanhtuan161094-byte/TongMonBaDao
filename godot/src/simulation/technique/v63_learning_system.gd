@@ -734,7 +734,7 @@ func start_study(state: SimulationState, disciple: DiscipleState, technique_id: 
         var speed := ProfessionModifierSystem.new().total_work_speed_factor(state,formation_mentor,formation_level)*R24EarnedGear.profession_effect_factor(effects,"formation","profession_work_speed",true)
         var standard_xp := WorkforceSystem.r24_workload_base_xp(float(duration)*60.0)
         duration = maxi(1,ceili(float(duration)/speed))
-        formation_labor = EconomySystem.new().labor_snapshot(state,formation_mentor,WorkforceSystem.PROF_FORMATION,duration*60)
+        formation_labor = EconomySystem.new().labor_snapshot(state,formation_mentor,WorkforceSystem.PROF_FORMATION,int(check.definition.get("study_ticks",0))*60)
         if not formation_labor.is_empty():
             formation_wage = 0
         formation_xp = WorkforceSystem.new().expected_profession_xp_gain(state,formation_mentor,WorkforceSystem.PROF_FORMATION,standard_xp)*R24EarnedGear.profession_effect_factor(effects,"formation","profession_xp")

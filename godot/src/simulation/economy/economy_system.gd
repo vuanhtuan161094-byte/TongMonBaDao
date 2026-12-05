@@ -225,6 +225,7 @@ func enable_v1(state: SimulationState) -> Dictionary:
     if state.sect.v2_training_enabled and state.sect.disciple_v2_birth_enabled \
             and SectHallSystemV1.installed(state) and SX01PillPolicy.active(state):
         state.sect.economy_a_policy["r24_funded_jobs"] = true
+        install_r12_live_consumers(state)
     return {"ok":true}
 
 func configure_v1(state: SimulationState, key: String, value: Variant) -> Dictionary:
@@ -456,8 +457,22 @@ func settle_production_income(state: SimulationState, worker: DiscipleState, job
     state.sect.spirit_stones += int(result["tax"])
     worker.spirit_stones += int(result["net"])
     worker.metrics["labor_tax_carry"] = int(result["carry"])
+    # Executable NPC quote at delivery, not earned cash or inventory valuation.
+    var output_quote_lt := 0
+    var input_quote_lt := 0
+    var unpriced_output_units := 0
+    for resource in delivered.get("outputs",{}):
+        var quantity := maxi(0,int(delivered["outputs"][resource]))
+        var price := market_sell_price(StringName(str(resource)))
+        if price > 0:
+            output_quote_lt += quantity*price
+        else:
+            unpriced_output_units += quantity
+    for resource in delivered.get("inputs",{}):
+        input_quote_lt += maxi(0,int(delivered["inputs"][resource]))*maxi(0,market_purchase_price(state,StringName(str(resource))))
     var receipt := {"kind":"wage","job_id":job_id,"worker_id":str(worker.id),
         "paid":0,"due":0,"tick":state.tick,"delivery":delivered.duplicate(true),
+        "output_npc_sell_quote_lt":output_quote_lt,"input_npc_buy_quote_lt":input_quote_lt,"unpriced_output_units":unpriced_output_units,
         "frozen_wage_cents":0,"labor_contract":contract.duplicate(true),
         "labor_base":int(result["base"]),"labor_bonus":int(result["bonus"]),
         "labor_gross":int(result["gross"]),"labor_tax":int(result["tax"]),
@@ -940,6 +955,8 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
                 row["elapsed_ticks"] = int(row["elapsed_ticks"])+maxi(0,int(delivery.get("elapsed_ticks",0)))
                 for field in ["base","bonus","gross","tax","worker_net"]:
                     var metric := "labor_"+field
+                    row[metric] = int(row.get(metric,0))+maxi(0,int(receipt.get(metric,0)))
+                for metric in ["output_npc_sell_quote_lt","input_npc_buy_quote_lt","unpriced_output_units"]:
                     row[metric] = int(row.get(metric,0))+maxi(0,int(receipt.get(metric,0)))
                 for category in ["outputs","inputs"]:
                     var totals: Dictionary = row[category]

@@ -556,7 +556,7 @@ static func start_talisman_order(state: SimulationState, worker_id: StringName, 
         wage = mini(int(row["fee_lt"])*100,mentor_quote_cents(int(row["fee_lt"])*100,int(row["minutes"]),minutes))
         if not EconomySystem.new().r24_funded_jobs_enabled(state) or wage <= 0 or not EconomySystem.new().r24_can_admit(state,wage,fee):
             return {"ok":false,"reason":"talisman_mentor_unfunded"}
-    var income_contract := EconomySystem.new().labor_snapshot(state,worker,WorkforceSystem.PROF_TALISMAN,minutes*60) if kind == "talisman_craft" and wage >= 0 else {}
+    var income_contract := EconomySystem.new().labor_snapshot(state,worker,WorkforceSystem.PROF_TALISMAN,int(row["minutes"])*60) if kind == "talisman_craft" and wage >= 0 else {}
     if not income_contract.is_empty():
         wage = 0
     if minutes <= 0 or not EconomySystem.new().r24_can_admit(state,wage,fee) or not WarehouseSystem.new().consume_requirements(state,inputs):

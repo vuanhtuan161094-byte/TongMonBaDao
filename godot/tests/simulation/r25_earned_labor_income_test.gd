@@ -51,6 +51,33 @@ func _run() -> void:
     if not economy.live_labor_enabled(state,worker):
         _fail("live_labor_not_enabled")
         return
+    # Pure quote validation of the authored catalogue, not high-tier gameplay.
+    var audited_realms: Dictionary = {}
+    for key in EconomySystem.R24_RECIPE_WAGE_CENTS:
+        var parts := str(key).split(":")
+        var parsed := MedicineCatalogueV2.parse_recipe(StringName(parts[0]))
+        var realm := int(parsed.get("realm",0))
+        var quality := int(parts[1].trim_prefix("q"))
+        if realm < 1 or realm > 30 or quality < 1 or quality > 4:
+            _fail("authored_recipe_quote_invalid",key)
+            return
+        var value_quote := int(EconomySystem.R24_RECIPE_WAGE_CENTS[key])
+        var preview_contract := economy.labor_snapshot(state,worker,WorkforceSystem.PROF_ALCHEMY,180,true,value_quote)
+        var preview := economy.labor_delivery_preview(state,worker,"qa_30_realm_quote",preview_contract,quality)
+        if not bool(preview.get("ok",false)) or int(preview.get("base",0)) != 180 or int(preview["gross"]) != int(preview["net"])+int(preview["tax"]):
+            _fail("authored_quote_arithmetic",{"key":key,"preview":preview})
+            return
+        audited_realms[realm] = int(audited_realms.get(realm,0))+1
+    if audited_realms.size() != 30:
+        _fail("missing_quote_tier",audited_realms)
+        return
+    for profession in WorkforceSystem.VALID_PROFESSIONS:
+        var lane := economy.labor_snapshot(state,worker,profession,120)
+        var quote := economy.labor_delivery_preview(state,worker,"qa_profession_quote",lane)
+        if int(quote.get("base",0)) != 120 or int(quote.get("gross",0)) != 120 or int(quote.get("tax",0)) != 36:
+            _fail("profession_base_quote",{"profession":profession,"quote":quote})
+            return
+    print("R25_ALL_30_RECIPE_QUOTE_TIERS_AND_EIGHT_LANES_ARITHMETIC_PASS "+JSON.stringify(audited_realms))
     var probe := economy.labor_snapshot(state,worker,WorkforceSystem.PROF_FORGING,120,true)
     var grade6 := economy.labor_delivery_preview(state,worker,"qa_arithmetic_only",probe,6)
     if int(grade6.get("gross",0)) != 180 or int(grade6.get("tax",-1)) != 54:
@@ -90,12 +117,19 @@ func _run() -> void:
         _fail("duplicate_job_accepted")
         return
     var ticks := int(job["finish_tick"])-state.tick
+    var authored_seconds := int(BuildingSystem.R8_FINITE_SOURCES["thanh_thiet"]["seconds"])
+    if int(contract.get("seconds",0)) != authored_seconds or authored_seconds != 8:
+        _fail("scheduler_wait_must_not_be_paid",{"contract":contract,"occupation_ticks":ticks})
+        return
     var advanced := runtime.poll(NOW+ticks*60,ticks)
     var receipt: Dictionary = state.sect.economy_a_receipts.get("wage:"+id,{})
-    if not bool(advanced.get("ok",false)) or int(receipt.get("labor_gross",0)) != ticks*60 \
+    if not bool(advanced.get("ok",false)) or int(receipt.get("labor_gross",0)) != authored_seconds \
             or int(receipt.get("labor_tax",0))+int(receipt.get("labor_worker_net",0)) != int(receipt.get("labor_gross",0)) \
             or int(receipt.get("paid",-1)) != 0 or warehouse.quantity(state,&"thanh_thiet") < ore+int(job["output_quantity"]):
         _fail("earned_mine_delivery",{"advanced":advanced,"receipt":receipt,"job":job})
+        return
+    if int(receipt.get("output_npc_sell_quote_lt",-1)) != int(job["output_quantity"])*economy.market_sell_price(&"thanh_thiet"):
+        _fail("actual_output_value_quote",receipt)
         return
     var wallet := worker.spirit_stones
     var cash := state.sect.spirit_stones

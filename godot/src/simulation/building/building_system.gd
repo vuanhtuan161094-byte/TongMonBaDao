@@ -1767,8 +1767,7 @@ func perform_alchemy_step(state: SimulationState, disciple: DiscipleState, profe
     var gear_xp := R24EarnedGear.paid_profession_factor(state,disciple,"alchemy","profession_xp",paid_wage)
     var duration := maxi(1,int(ceil(float(plan.get("cycle_ticks",alchemy_registry.base_cycle_ticks(recipe_id))) * alchemy_factor / maxf(work_speed*gear_speed,0.25))))
     var labor: Dictionary = check.get("labor_contract",{}).duplicate(true)
-    if not labor.is_empty():
-        labor["seconds"] = duration*60
+    # Preserve the authored productive cycle, not rounded occupancy.
     var xp_snapshot := maxf(profession_xp_gain,0.0)*gear_xp
     if paid_wage >= 0:
         # Same authored base cycle, before speed and tick rounding.
@@ -2052,7 +2051,8 @@ func _r9_start_harvest(state: SimulationState, field: BuildingState, data: Dicti
     if bool(plot.get("earned_labor_crop",false)):
         # A previously admitted phased plot survives a later policy switch.
         plot["labor_contract"] = {"version":2,"worker_id":str(worker.id),"profession":"herbalism",
-            "seconds":maxi(1,int(active_seconds)),"tax_pct":clampi(int(state.sect.economy_a_policy.get("labor_tax_pct",EconomySystem.LABOR_TAX_PCT)),0,100),"premium":true}
+            "seconds":maxi(1,int(active_seconds)),"tax_pct":clampi(int(state.sect.economy_a_policy.get("labor_tax_pct",EconomySystem.LABOR_TAX_PCT)),0,100),"premium":true,
+            "worker_realm":clampi(int(worker.v2_realm_progress.get("cultivation",{}).get("realm",1)),1,30)}
     plot["profession_xp_gain"] = WorkforceSystem.r24_workload_base_xp(active_seconds)*maxf(0.0,learning_factor)*spirit_field_xp_factor(field)*R24EarnedGear.paid_profession_factor(state,worker,"herbalism","profession_xp",int(plot["r24_wage_cents"]))
     plots[index] = plot
     data["plots"] = plots
@@ -2323,7 +2323,10 @@ func _start_resource_timer(state: SimulationState, producer: BuildingState, acto
             return {"ok":false,"reason":"r24_production_quote_unavailable"}
         if producer.status != STATUS_ACTIVE or actor.hp <= 0.0 or actor.injury_level != 0:
             return {"ok":false,"reason":"paid_producer_unavailable"}
-    var labor := economy.labor_snapshot(state,actor,profession_id,base_duration*60) if wage_cents >= 0 and bulk_plan.is_empty() else {}
+    # Use the same authored seconds as the existing XP workload. A finite
+    # source's occupation/wait is not another productive second.
+    var active_seconds := int(finite_spec["seconds"]) if finite else base_duration*60
+    var labor := economy.labor_snapshot(state,actor,profession_id,active_seconds) if wage_cents >= 0 and bulk_plan.is_empty() else {}
     if not labor.is_empty():
         wage_cents = 0
     if (deep and wage_cents < 0) or not economy.r24_can_admit(state,wage_cents):
@@ -2338,10 +2341,7 @@ func _start_resource_timer(state: SimulationState, producer: BuildingState, acto
     var gear_speed := R24EarnedGear.paid_profession_factor(state,actor,str(profession_id),"profession_work_speed",wage_cents,deep)
     var gear_xp := R24EarnedGear.paid_profession_factor(state,actor,str(profession_id),"profession_xp",wage_cents)
     var duration := maxi(1,int(ceil(float(base_duration) * building_time_factor * steward_factor / maxf(speed*gear_speed,0.25))))
-    # Current extraction timers reserve actual active minutes; pause extensions
-    # must not change the entitlement. No extra payout for passive node regrowth.
-    if not labor.is_empty():
-        labor["seconds"] = duration*60
+    # The frozen standard active seconds exclude scheduler rounding and pauses.
     var output_units := mine_ore_batch_units(producer,selected_resource) if producer.building_type == TYPE_MINE else forest_material_batch_units(producer,selected_resource)
     if finite:
         # Fixed physical batch; facility and profession improve service time,
