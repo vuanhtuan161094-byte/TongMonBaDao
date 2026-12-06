@@ -373,8 +373,73 @@ func _sect_specialist_cash() -> bool:
         if not _check(not bool(economy.labor_delivery_preview(state,worker,id+":unfunded",impossible).get("ok",false)),"specialist rejects unfunded work"): return false
     return true
 
+# Isolated transaction fixture; not the longitudinal earned Save.
+func _simple_talisman_cycle() -> bool:
+    var path := "user://qa_simple_talisman_cycle.json"
+    for suffix in ["",".bak",".tmp"]:
+        if FileAccess.file_exists(path+suffix):
+            DirAccess.remove_absolute(ProjectSettings.globalize_path(path+suffix))
+    var runtime := LiveGameRuntimeV2.new()
+    var opened := runtime.start(path,1814000000,3035125)
+    if not _check(bool(opened.get("ok",false)) and bool(opened.get("created",false)),"simple cycle fixture start"): return false
+    var state := runtime.state()
+    var economy := EconomySystem.new()
+    var buildings := BuildingSystem.new()
+    var workforce := WorkforceSystem.new()
+    state.sect.spirit_stones = 100000
+    state.sect.economy_a_policy["labor_tax_pct"] = 30
+    state.sect.economy_a_policy["pve_hunt_share"] = 0
+    state.sect.work_policy = WorkforceSystem.POLICY_PRODUCTION
+    state.sect.equipment_policy = EquipmentSystem.POLICY_COMBAT
+    var site := buildings.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
+    if site == null:
+        site = buildings.create_building(BuildingSystem.TYPE_R24_FORGE)
+        state.buildings[str(site.id)] = site
+    site.level = 1
+    var worker: DiscipleState = null
+    for actor in state.disciples.values():
+        actor.work_preferences["talisman"] = 0
+        if worker == null and R24EarnedGear.worker_available_for_mentoring(state,actor):
+            worker = actor
+    if not _check(worker != null and economy.live_business_enabled(state),"simple cycle live worker"): return false
+    if not _check(workforce.assign_group(state,worker.id,site.worker_group_id) and workforce.assign_worksite(state,worker.id,site.id),"simple cycle real forge assignment"): return false
+    worker.current_action = &"EVALUATE"
+    worker.work_preferences["talisman"] = 3
+    var variant := EconomySystem.STARTER_TALISMAN_ID
+    var row: Dictionary = R24EarnedGear.talisman_catalogue()[variant]
+    if not _check(int(row["facility"]) == 1 and not row["inputs"].has("yeu_dan") and _add_inputs(state,row["research_inputs"]) and _add_inputs(state,row["inputs"]),"starter common-material recipe"): return false
+    if not _check(economy.npc_starter_talisman_demand(state,row) and WorkforceSystem.pve_priority_share(state) == 0,"NPC demand without hunting"): return false
+    for kind in ["talisman_research","talisman_learn","talisman_craft"]:
+        var order := R24EarnedGear.auto_talisman_order(state)
+        if not _check(bool(order.get("ok",false)) and not site.production_state.get("jobs",[]).is_empty() and str(site.production_state["jobs"][0]["kind"]) == kind and _finish(state,site,order),"independent "+str(kind)+": "+str(order)): return false
+    var item_ids: Array = site.production_state.get("talismans",{}).keys()
+    if not _check(item_ids.size() == 1 and not WorkforceSystem.pve_paid_preparation_blocked(state,worker),"stock delivered; solo not gated by purchase"): return false
+    var item_id := str(item_ids[0])
+    var before := state.sect.spirit_stones
+    var quota := economy.market_remaining(state)
+    var sold := economy.sell_talisman_to_npc(state,site,item_id)
+    var receipt: Dictionary = sold.get("receipt",{})
+    if not _check(bool(sold.get("ok",false)) and not site.production_state["talismans"].has(item_id) and economy.market_remaining(state) == quota-1 and state.sect.spirit_stones == before+int(receipt.get("business_sect_net",0)) and int(receipt.get("quote",{}).get("sect_margin_floor",0)) > 0,"actual profitable external sale"): return false
+    var site_id := str(site.id)
+    var saved := _reload(state,"simple_talisman_export")
+    if not _check(saved != null,"simple export cold save"): return false
+    state = saved
+    site = state.buildings[site_id]
+    var cash := state.sect.spirit_stones
+    if not _check(bool(economy.sell_talisman_to_npc(state,site,item_id).get("already_settled",false)) and state.sect.spirit_stones == cash,"export exactly once after reload"): return false
+    for resource in row["inputs"]:
+        var purchase := economy.buy_from_npc_v1(state,StringName(str(resource)),int(row["inputs"][resource]),"qa-simple-reinvest:"+str(resource))
+        if not _check(bool(purchase.get("ok",false)),"paid reinvestment "+str(resource)): return false
+    var next := R24EarnedGear.auto_talisman_order(state)
+    if not _check(bool(next.get("ok",false)) and not site.production_state.get("jobs",[]).is_empty() and str(site.production_state["jobs"][0]["kind"]) == "talisman_craft" and _finish(state,site,next),"second craft from real purchased materials"): return false
+    for suffix in ["",".bak",".tmp"]:
+        if FileAccess.file_exists(path+suffix):
+            DirAccess.remove_absolute(ProjectSettings.globalize_path(path+suffix))
+    print("R24 SIMPLE TALISMAN CYCLE PASS: R1, NO HUNTER, PAID CRAFT, EXTERNAL SALE, COLD REPLAY, REINVEST")
+    return true
+
 func _run() -> void:
-    if not _sect_specialist_cash() or not _workshop_source_planner() or not _trip_cost_allocation() or not _trip_interruption_accounting() or not _talisman_mentor() or not _artifact_stock() or not _forge_stock_identity() or not _paid_material_contribution():
+    if not _simple_talisman_cycle() or not _sect_specialist_cash() or not _workshop_source_planner() or not _trip_cost_allocation() or not _trip_interruption_accounting() or not _talisman_mentor() or not _artifact_stock() or not _forge_stock_identity() or not _paid_material_contribution():
         quit(1)
         return
     print("R24 PROFESSION CONSUMER LIFECYCLE PASS: TALISMAN MENTOR, PAID OUTPUT, ARTIFACT STOCK, FORGE DEMAND, SAVE/REPLAY")

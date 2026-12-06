@@ -407,6 +407,14 @@ static func _route_priority_batch(owner: SimulationRuntimeOwnerV2, ids: Array, t
 # Choose an actually qualified willing R1 specialist from the same existing
 # eligible roster. Training remains bounded; no free formation buff or forced
 # school change. A real shared party retains existing combat semantics.
+static func _formation_solo_fallback(state: SimulationState, batch: Array) -> Dictionary:
+    var solo: Array = []
+    for raw_id in batch:
+        var member: DiscipleState = state.disciples.get(StringName(str(raw_id)))
+        if member != null and not EconomySystem.pve_trip_loss_blocked(state,member):
+            solo.append(str(raw_id))
+    return {"ok":not solo.is_empty(),"ids":solo,"offer":{},"parties":{}}
+
 static func _formation_offer(state: SimulationState, batch: Array, eligible: Array, practice: Dictionary) -> Dictionary:
     var suppliers: Array = []
     var supplier_exists := false
@@ -416,15 +424,9 @@ static func _formation_offer(state: SimulationState, batch: Array, eligible: Arr
             supplier_exists = true
             if eligible.has(str(id)):
                 suppliers.append(str(id))
-    if not supplier_exists:
-        return {"ok":true,"ids":batch,"offer":{},"parties":{}}
+    if not supplier_exists or suppliers.is_empty():
+        return _formation_solo_fallback(state,batch)
     suppliers.sort()
-    if suppliers.is_empty():
-        var training: Array = []
-        for id in batch:
-            if bool(practice.get(str(id),false)):
-                training.append(str(id))
-        return {"ok":not training.is_empty(),"ids":training,"offer":{},"parties":{}}
     var provider_id := str(suppliers[0])
     for id in batch:
         if suppliers.has(str(id)):
@@ -463,7 +465,10 @@ static func _formation_offer(state: SimulationState, batch: Array, eligible: Arr
         for index in range(clients.size()):
             var id := str(clients[index])
             var fee := int(fee_total/clients.size())+(1 if index < fee_total%clients.size() else 0)
-            if economy.merchant_can_spend(state,state.disciples[StringName(id)],fee,"pve-formation-preview:"+id):
+            var buyer: DiscipleState = state.disciples[StringName(id)]
+            var previous_priced := int(buyer.metrics.get("pve_last_trip_complete",0)) == 1
+            var can_profit := not previous_priced or int(buyer.metrics.get("pve_last_trip_net_cents",0)) > fee*100
+            if can_profit and economy.merchant_can_spend(state,buyer,fee,"pve-formation-preview:"+id):
                 fees[id] = fee
             else:
                 rejected.append(id)
@@ -472,8 +477,8 @@ static func _formation_offer(state: SimulationState, batch: Array, eligible: Arr
         for id in rejected:
             clients.erase(id)
     if clients.is_empty():
-        # No paying demand: do not dispatch a specialist for fictional income.
-        return {"ok":not learners.is_empty(),"ids":learners,"offer":{},"parties":{}}
+        # No paying demand: ordinary profitable solo work remains available.
+        return _formation_solo_fallback(state,batch)
     var roster: Array = [provider_id]
     roster.append_array(clients)
     for id in learners:

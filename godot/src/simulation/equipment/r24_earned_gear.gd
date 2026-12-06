@@ -566,10 +566,12 @@ static func auto_artifact_order(state: SimulationState) -> Dictionary:
 # compatible slot, not fictional income or an automatic payment from afar.
 # No player reserve/lock is changed. No advance purchase of a whole tech tree.
 static func priority_talisman_supply_plan(state: SimulationState) -> Dictionary:
-    if WorkforceSystem.pve_priority_share(state) <= 0 or not enabled(state) or state.sect.equipment_policy != EquipmentSystem.POLICY_COMBAT:
+    if not enabled(state) or state.sect.work_policy != WorkforceSystem.POLICY_PRODUCTION or state.sect.equipment_policy != EquipmentSystem.POLICY_COMBAT:
         return {}
     var buildings := BuildingSystem.new()
     var economy := EconomySystem.new()
+    if not economy.live_business_enabled(state):
+        return {}
     var site := buildings.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
     var hall := buildings.primary_building(state,BuildingSystem.TYPE_MAIN_HALL)
     if site == null or hall == null or site.status != BuildingSystem.STATUS_ACTIVE:
@@ -597,8 +599,6 @@ static func priority_talisman_supply_plan(state: SimulationState) -> Dictionary:
         var customer: DiscipleState = state.disciples.get(id)
         if customer != null and customer.hp > 0.0 and customer.direct_command.is_empty() and DiscipleRealmProgressV2.progression_ready(customer) and _talisman_customer_intent(state,customer):
             customers.append(customer)
-    if customers.is_empty():
-        return {}
     var books: Dictionary = data.get("talisman_blueprints",{})
     var covered: Dictionary = {}
     var stock_groups: Dictionary = {}
@@ -629,6 +629,9 @@ static func priority_talisman_supply_plan(state: SimulationState) -> Dictionary:
     for raw_variant in variants:
         var variant := str(raw_variant)
         var row: Dictionary = talisman_catalogue()[variant]
+        var npc_demand := economy.npc_starter_talisman_demand(state,row) and not stock_groups.has(str(row["group"]))
+        if WorkforceSystem.pve_priority_share(state) <= 0 and not npc_demand:
+            continue
         var known_recipe := books.has(variant)
         if known_recipe:
             # Existing stock or an in-flight job already covers this group.
@@ -656,16 +659,12 @@ static func priority_talisman_supply_plan(state: SimulationState) -> Dictionary:
             if _talisman_owner_slot(data,str(customer.id),str(row["group"]),"") < 0:
                 continue
             var funded := economy.merchant_can_spend(state,customer,price,"merchant-research-demand:"+variant)
-            # A real opted-in hunter can justify the ordinary first workshop
-            # unlock before saving the full finished-item price. Only the
-            # existing sect investment budget funds this level-by-level
-            # upgrade; research, crafting and attunement still need a buyer.
-            var opening_unlock := site.level < int(row["facility"]) and int(row["realm"]) == 1 and int(row["facility"]) <= 20 and WorkforceSystem.pve_hunt_intent(state,customer) and _talisman_customer_intent(state,customer)
-            # A willing future customer justifies a bounded Sect stock order.
-            if funded or opening_unlock or economy.live_business_enabled(state):
+            # Advanced investment requires an actual solvent customer.
+            # Only the profitable starter NPC quote permits bounded stock.
+            if funded:
                 buyer = customer
                 break
-        if buyer == null:
+        if buyer == null and not npc_demand:
             continue
         var fee := int(row["research_fee"])
         var inputs: Dictionary = row["research_inputs"]
@@ -714,7 +713,7 @@ static func priority_talisman_supply_plan(state: SimulationState) -> Dictionary:
         for resource in inputs:
             if bool(warehouse.rule(state,StringName(str(resource))).get("locked",false)):
                 return {}
-        return {"kind":kind,"variant":variant,"worker":str(chosen.id),"buyer":str(buyer.id),"inputs":inputs.duplicate(true),"fee":fee,"site":str(site.id)}
+        return {"kind":kind,"variant":variant,"worker":str(chosen.id),"buyer":str(buyer.id) if buyer != null else "npc","inputs":inputs.duplicate(true),"fee":fee,"site":str(site.id)}
     return {}
 
 static func auto_talisman_order(state: SimulationState) -> Dictionary:
@@ -746,6 +745,13 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
     var item_ids: Array = items.keys()
     item_ids.sort()
     var live_demand := economy.live_business_enabled(state)
+    if live_demand:
+        # Local paid attunement had first refusal. Unsold finished stock
+        # can leave via the existing finite market without a hunter buyer.
+        for raw_item in item_ids:
+            var exported := economy.sell_talisman_to_npc(state,site,str(raw_item))
+            if bool(exported.get("ok",false)) and not bool(exported.get("already_settled",false)):
+                return exported
     var customers: Array = []
     if live_demand:
         var customer_ids: Array = state.disciples.keys()
@@ -792,7 +798,7 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
                 if str(row.get("mode","")) == "charged":
                     maximum_charges += maxi(1,ceili(float(maximum_charges)*0.5))
                 var price := economy.merchant_special_price(row,{"charges":maximum_charges},false)
-                var demanded := false
+                var demanded := economy.npc_starter_talisman_demand(state,row) and not stock_groups.has(str(row["group"]))
                 for raw_customer in customers:
                     var customer: DiscipleState = raw_customer
                     if int(customer.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]) or _talisman_owner_slot(data,str(customer.id),str(row["group"]),"") < 0 or not economy.merchant_can_spend(state,customer,price,"merchant-demand:"+variant):
@@ -811,14 +817,6 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
                     if not supplied:
                         demanded = true
                         break
-                # At most one unsold opening stock item per group without
-                # an already funded buyer. Subsequent sales stay canonical.
-                if not demanded and not stock_groups.has(str(row["group"])):
-                    for raw_customer in customers:
-                        var customer: DiscipleState = raw_customer
-                        if customer != worker and int(customer.v2_realm_progress.get("cultivation",{}).get("realm",0)) >= int(row["realm"]) and _talisman_owner_slot(data,str(customer.id),str(row["group"]),"") >= 0:
-                            demanded = true
-                            break
                 if not demanded:
                     continue
             var kind := "talisman_craft" if personal.has(variant) else "talisman_learn"
@@ -829,10 +827,9 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
                 if wage < 0 or not economy.r24_can_admit(state,wage,int(row["fee_lt"])):
                     continue
                 if not warehouse.can_consume_requirements(state,row["inputs"]):
-                    if WorkforceSystem.pve_priority_share(state) > 0:
-                        var purchased := economy.auto_buy_workshop_shortfall(state,row["inputs"],int(row["fee_lt"]),"talisman-craft:"+variant)
-                        if bool(purchased.get("ok",false)):
-                            return purchased
+                    var purchased := economy.auto_buy_workshop_shortfall(state,row["inputs"],int(row["fee_lt"])+ceili(float(wage)/100.0),"talisman-craft:"+variant)
+                    if bool(purchased.get("ok",false)):
+                        return purchased
                     continue
             # Learning the already researched design has no craft BOM.
             # Its own canonical admission owns all actual fees/mentor gates.
@@ -851,7 +848,7 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
             var order := start_talisman_order(state,worker.id,kind,variant)
             if bool(order.get("ok",false)):
                 return order
-    if WorkforceSystem.pve_priority_share(state) > 0:
+    if live_demand:
         var demand := priority_talisman_supply_plan(state)
         if demand.is_empty():
             return {"ok":false,"reason":"auto_talisman_no_funded_priority_demand"}

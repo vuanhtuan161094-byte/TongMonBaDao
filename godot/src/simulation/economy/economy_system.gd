@@ -951,6 +951,8 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
     var labor_tax := 0
     var labor_bonus := 0
     var labor_worker_net := 0
+    var treasury_funded_labor_gross := 0
+    var treasury_funded_labor_net := 0
     var purchases := 0
     var seed_costs := 0
     var capital_costs := 0
@@ -1005,6 +1007,9 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
                 labor_tax += maxi(int(receipt.get("labor_tax",0)),0)
                 labor_bonus += maxi(int(receipt.get("labor_bonus",0)),0)
                 labor_worker_net += maxi(int(receipt.get("labor_worker_net",0)),0)
+                if bool(receipt.get("labor_contract",{}).get("treasury_funded",false)):
+                    treasury_funded_labor_gross += maxi(0,int(receipt.get("treasury_debit",0)))
+                    treasury_funded_labor_net += maxi(0,int(receipt.get("treasury_net_cost",0)))
                 if int(receipt.get("labor_gross",0)) > 0:
                     var contract: Dictionary = receipt.get("labor_contract",{})
                     var realm_key := str(int(contract.get("worker_realm",0)))
@@ -1052,11 +1057,11 @@ func daily_market_cashflow(state: SimulationState) -> Dictionary:
         "labor_gross":labor_gross,"labor_tax":labor_tax,
         "labor_bonus":labor_bonus,"labor_worker_net":labor_worker_net,"labor_by_worker_realm":labor_by_realm,
         # Only classified receipt types; other gameplay sinks remain outside.
-        "recorded_external_gross":income+origin_income+hunt_gross+region_income+legacy_work_gross+labor_gross+merchant_personal_export_gross,
+        "recorded_external_gross":income+origin_income+hunt_gross+region_income+legacy_work_gross+labor_gross-treasury_funded_labor_gross+merchant_personal_export_gross,
         "recorded_external_outflow":purchases+seed_costs+capital_costs+production_fees,
-        "recorded_internal_net_to_sect":hunt_tax+study_income+personal_service_income+merchant_internal_income-merchant_buyback_cost+merchant_personal_export_tax+legacy_work_tax-wages,
-        "net_market_and_wages":income-business_distributed-purchases-wages,
-        "net_recorded":income-business_distributed+origin_income+hunt_tax+study_income+region_income-regional_personal_income+personal_service_income+merchant_internal_income-merchant_buyback_cost+merchant_personal_export_tax+legacy_work_tax+labor_tax-purchases-seed_costs-capital_costs-production_fees-wages
+        "recorded_internal_net_to_sect":hunt_tax+study_income+personal_service_income+merchant_internal_income-merchant_buyback_cost+merchant_personal_export_tax+legacy_work_tax-wages-treasury_funded_labor_net,
+        "net_market_and_wages":income-business_distributed-purchases-wages-treasury_funded_labor_net,
+        "net_recorded":income-business_distributed+origin_income+hunt_tax+study_income+region_income-regional_personal_income+personal_service_income+merchant_internal_income-merchant_buyback_cost+merchant_personal_export_tax+legacy_work_tax+labor_tax-treasury_funded_labor_gross-purchases-seed_costs-capital_costs-production_fees-wages
     }
 
 # SX-05: market throughput scales only after the Sect actually has 30+
@@ -1352,7 +1357,8 @@ static func merchant_material_bom_floor(resource_id: StringName) -> int:
 # One real NPC order per planning review, not a grant or a new market.
 # Leave the quoted fee and protected operating cash available for admission.
 func auto_buy_workshop_shortfall(state: SimulationState, inputs: Dictionary, fee: int, purpose: String) -> Dictionary:
-    if WorkforceSystem.pve_priority_share(state) <= 0 or purpose.is_empty() or not r11_can_invest(state,fee):
+    var productive_market := live_business_enabled(state) and state.sect.work_policy == WorkforceSystem.POLICY_PRODUCTION and state.sect.equipment_policy == EquipmentSystem.POLICY_COMBAT and (purpose.begins_with("talisman-") or purpose == "mission")
+    if (WorkforceSystem.pve_priority_share(state) <= 0 and not productive_market) or purpose.is_empty() or not r11_can_invest(state,fee):
         return {"ok":false,"reason":"workshop_supply_policy_or_capital"}
     var warehouse := WarehouseSystem.new()
     sync_market_day(state)
@@ -1486,7 +1492,12 @@ func open_pve_trip(state: SimulationState, battle: MapBattleV2, offer: Dictionar
         var member: DiscipleState = state.disciples.get(StringName(str(raw)))
         if member == null or member.active_pve_encounter_id != battle.encounter_id:
             return {"ok":false,"reason":"trip_owner_mismatch"}
-        members[str(raw)] = {"opening_goods":member.merchant_goods.duplicate(true),"unsold":{},"bounty":0,"sales":0,"formation_paid":0,"formation_received":0,"medicine_quote":0,"talisman_basis":_pve_trip_talisman_basis(state,member),"practice":V63LearningSystem.formation_opening_practice_needed(state,member)}
+        var formation_loadout := false
+        for skill_id in actor.get("v63_skill_loadout",[]):
+            if V63FormationSkillCombatSystem.is_formation_skill(str(skill_id)):
+                formation_loadout = true
+                break
+        members[str(raw)] = {"opening_goods":member.merchant_goods.duplicate(true),"unsold":{},"bounty":0,"sales":0,"formation_paid":0,"formation_received":0,"medicine_quote":0,"talisman_basis":_pve_trip_talisman_basis(state,member),"practice":V63LearningSystem.formation_opening_practice_needed(state,member),"formation_loadout":formation_loadout}
     var provider_id := str(offer.get("provider",""))
     var fees: Dictionary = offer.get("fees",{})
     var gross := 0
@@ -1810,6 +1821,79 @@ func merchant_enhancement_price(template_id: String, inputs: Dictionary, fee: in
     # Only materials carry the existing 20% internal merchant margin.
     var cost := ceili(float(materials)*1.2)+fee+ceili(float(wage_cents)/100.0)
     return cost if cost > 0 and cost <= int(V2_MAX_STONES/2) else 0
+
+# One independent starter-product NPC channel, sharing the existing finite
+# sale quota. External sale consumes actual stock; production wage is paid
+# once by treasury, not a second time by the market.
+const STARTER_TALISMAN_ID := "design.phu.02.r01"
+const TALISMAN_EXPORT_PREFIX := "talisman-export:"
+
+func _talisman_export_margin(state: SimulationState, row: Dictionary, item: Dictionary, inputs: Dictionary, fee: int, net_wage: int) -> Dictionary:
+    var retail := merchant_special_price(row,item,false)
+    var price := int(retail*90/100)
+    var material := 0
+    for key in inputs:
+        var unit := market_purchase_price(state,StringName(str(key)))
+        if unit <= 0 or int(inputs[key]) <= 0:
+            return {"ok":false,"reason":"talisman_replacement_quote_unavailable"}
+        material += unit*int(inputs[key])
+    var retained := price-int(price*BUSINESS_DISCIPLE_SHARE_PCT/100)
+    var margin := retained-material-fee-net_wage
+    return {"ok":price > 0 and margin > 0,"price":price,"replacement_cost":material,"fee":fee,"net_wage":net_wage,"sect_margin_floor":margin}
+
+func npc_starter_talisman_demand(state: SimulationState, row: Dictionary) -> bool:
+    if not live_business_enabled(state) or str(row.get("id","")) != STARTER_TALISMAN_ID or market_remaining(state) <= 0:
+        return false
+    var gross := int(row["minutes"])*60
+    var tax := int(gross*clampi(int(state.sect.economy_a_policy.get("labor_tax_pct",LABOR_TAX_PCT)),0,100)/100)
+    return bool(_talisman_export_margin(state,row,{"charges":int(row["charges"])},row["inputs"],int(row["fee_lt"]),gross-tax).get("ok",false))
+
+func sell_talisman_to_npc(state: SimulationState, site: BuildingState, item_id: String) -> Dictionary:
+    if not live_business_enabled(state) or site == null or state.buildings.get(str(site.id)) != site or site.building_type != BuildingSystem.TYPE_R24_FORGE or item_id.is_empty():
+        return {"ok":false,"reason":"talisman_export_invalid"}
+    var request := TALISMAN_EXPORT_PREFIX+item_id
+    var key := "market:"+request
+    var items: Dictionary = site.production_state.get("talismans",{})
+    if state.sect.economy_a_receipts.has(key):
+        var prior: Dictionary = state.sect.economy_a_receipts[key]
+        if str(prior.get("item_id","")) != item_id or str(prior.get("product_kind","")) != "talisman_export" or items.has(item_id):
+            return {"ok":false,"reason":"talisman_export_replay_conflict"}
+        return {"ok":true,"already_settled":true,"receipt":prior.duplicate(true)}
+    if site.status != BuildingSystem.STATUS_ACTIVE or market_remaining(state) <= 0:
+        return {"ok":false,"reason":"talisman_export_no_buyer"}
+    var item: Dictionary = items.get(item_id,{})
+    var job_id := str(item.get("craft_job",""))
+    var row: Dictionary = R24EarnedGear.talisman_catalogue().get(str(item.get("variant","")),{})
+    if row.is_empty() or not R24EarnedGear.talisman_valid(item) or not R24EarnedGear.talisman_occupies_slot(item) or str(item.get("id","")) != item_id or item_id != "r24_talisman:"+job_id or not str(item.get("owner_id","")).is_empty() or R24EarnedGear.item_reserved(state,item_id) or int(item.get("charges",0)) != int(item.get("admitted_charges",-1)):
+        return {"ok":false,"reason":"talisman_export_unavailable"}
+    var terminal: Dictionary = site.production_state.get("settled_jobs",{}).get(job_id,{})
+    var wage: Dictionary = state.sect.economy_a_receipts.get("wage:"+job_id,{})
+    var delivery: Dictionary = wage.get("delivery",{})
+    var capital: Dictionary = state.sect.economy_a_receipts.get("capital:"+job_id,{})
+    var inputs: Dictionary = delivery.get("inputs",{})
+    if str(terminal.get("status","")) != "completed" or str(terminal.get("kind","")) != "talisman_craft" or str(terminal.get("worker_id","")) != str(wage.get("worker_id","")) or str(delivery.get("order_kind","")) != "talisman_craft" or str(delivery.get("template_id","")) != str(item["variant"]) or int(delivery.get("outputs",{}).get(item_id,0)) != 1 or not bool(wage.get("labor_contract",{}).get("treasury_funded",false)) or int(wage.get("labor_gross",0)) <= 0 or str(capital.get("kind","")) != "production_fee" or str(capital.get("site_id","")) != str(site.id) or not R24EarnedGear.persisted_values_match(capital.get("materials",{}),inputs):
+        return {"ok":false,"reason":"talisman_export_missing_paid_delivery"}
+    var quote := _talisman_export_margin(state,row,item,inputs,int(capital.get("cost",0)),int(wage.get("treasury_net_cost",0)))
+    if not bool(quote.get("ok",false)):
+        return {"ok":false,"reason":"talisman_export_not_profitable"}
+    var price := int(quote["price"])
+    if price > V2_MAX_STONES-state.sect.spirit_stones:
+        return {"ok":false,"reason":"talisman_export_overflow"}
+    sync_market_day(state)
+    var day := int(state.tick/V2_DAY_TICKS)
+    if state.sect.economy_a_market_day != day:
+        state.sect.economy_a_market_day = day
+        state.sect.economy_a_market_units_sold = 0
+    items.erase(item_id)
+    site.production_state["talismans"] = items
+    state.sect.economy_a_market_units_sold += 1
+    state.sect.spirit_stones += price
+    var receipt := {"kind":"market","request_id":request,"product_kind":"talisman_export","resource_id":str(item["variant"]),"item_id":item_id,"craft_job":job_id,"worker_id":str(terminal["worker_id"]),"quantity":1,"unit_price":price,"earned":price,"day":day,"tick":state.tick,"r24_funded_buyer":false,"quote":quote.duplicate(true)}
+    _split_business_revenue(state,price,receipt)
+    state.sect.economy_a_receipts[key] = receipt
+    state.sect.economy_a_event_count += 1
+    state.building_event_count += 1
+    return {"ok":true,"already_settled":false,"receipt":receipt.duplicate(true)}
 
 func merchant_special_price(row: Dictionary, item: Dictionary, artifact: bool) -> int:
     if row.is_empty():
@@ -2144,7 +2228,7 @@ func sell_to_npc_v1(state: SimulationState, resource_id: StringName, quantity: i
         return {"ok":false,"reason":"economy_a_disabled"}
     # Dispatch owns this receipt namespace; an immediate sale must never
     # settle an in-flight contract by consuming a second Warehouse batch.
-    if request_id.begins_with(R7_DISPATCH_PREFIX):
+    if request_id.begins_with(R7_DISPATCH_PREFIX) or request_id.begins_with(TALISMAN_EXPORT_PREFIX):
         return {"ok":false,"reason":"dispatch_receipt_namespace_reserved"}
     if request_id.is_empty():
         return {"ok":false,"reason":"missing_request_id"}

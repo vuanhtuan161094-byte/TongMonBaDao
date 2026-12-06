@@ -447,11 +447,9 @@ static func pve_priority_ready(member: DiscipleState) -> bool:
 static func pve_paid_preparation_blocked(state: SimulationState, member: DiscipleState) -> bool:
     if member == null or not EconomySystem.new().live_business_enabled(state):
         return false
-    var status := R24EarnedGear.hunt_talisman_status(state,member)
-    if bool(status.get("required",false)) and not bool(status.get("ready",false)) and not V63LearningSystem.formation_opening_practice_needed(state,member):
-        return true
-    if EconomySystem.pve_formation_supply_blocked(state,member):
-        return true
+    # Paid preparation is optional for ordinary hunting. A missing
+    # specialist or talisman no longer blocks the source of hunter income.
+    # Keep loss discipline; a qualified specialist can still offer service.
     return EconomySystem.pve_trip_loss_blocked(state,member) and EconomySystem.pve_formation_escort_skill(state,member).is_empty()
 
 static func pve_funding_work(state: SimulationState, member: DiscipleState) -> StringName:

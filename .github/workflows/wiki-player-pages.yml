@@ -2,7 +2,16 @@ name: Publish canonical One Game and Tàng Kinh Các (GitHub Pages)
 
 on:
   workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Deploy public canonical Pages after release checks; false = runner-only playtest'
+        type: boolean
+        default: true
   workflow_call:
+    inputs:
+      publish:
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -178,6 +187,9 @@ jobs:
           retention-days: 14
 
       - name: Upload canonical playable Web export independently of review gate
+        # Do not redistribute restricted Source A binaries in a public repo
+        # merely to obtain internal playtest evidence.
+        if: ${{ inputs.publish || github.event.repository.private }}
         uses: actions/upload-artifact@v4
         with:
           name: one-game-playable-web-${{ github.sha }}
@@ -185,7 +197,32 @@ jobs:
           retention-days: 14
           if-no-files-found: error
 
+      - name: Browser smoke — actual main OneGame canvas and navigation
+        timeout-minutes: 8
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/one-game-web-browser-proof"
+          npm install --silent --no-fund --no-audit --prefix "$RUNNER_TEMP/vfx-browser-deps" playwright-core@1.56.1 pngjs@7.0.0
+          CHROME_EXECUTABLE="$(command -v google-chrome || command -v chromium || true)"
+          test -n "$CHROME_EXECUTABLE"
+          python3 -m http.server 8680 --bind 127.0.0.1 --directory "$GITHUB_WORKSPACE/_site" > "$RUNNER_TEMP/one-game-web-browser-proof/server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          sleep 2
+          NODE_PATH="$RUNNER_TEMP/vfx-browser-deps/node_modules" CHROME_EXECUTABLE="$CHROME_EXECUTABLE" ONEGAME_WEB_URL="http://127.0.0.1:8680/play/" ONEGAME_BROWSER_PROOF="$RUNNER_TEMP/one-game-web-browser-proof" node tools/ui/check_onegame_web.cjs
+      - name: Preserve main OneGame browser screenshots and metrics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: one-game-web-browser-${{ github.sha }}
+          path: ${{ runner.temp }}/one-game-web-browser-proof/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      # Internal playtest does not publish VFX or bypass any public release gate.
       - name: Assemble mobile native video review on same site
+        if: ${{ inputs.publish }}
         shell: bash
         run: |
           set -euo pipefail
@@ -193,6 +230,7 @@ jobs:
           test -s _site/vfx/videos/index.html
 
       - name: Export isolated VFX Web review into SAME canonical Pages site
+        if: ${{ inputs.publish }}
         shell: bash
         run: |
           set -euo pipefail
@@ -236,6 +274,7 @@ jobs:
           echo "VFX_WEB_REVIEW_EXPORT_PASS exact_sha=$GITHUB_SHA"
 
       - name: Browser visual smoke — actual AS48 + monster pixels, never just UI
+        if: ${{ inputs.publish }}
         shell: bash
         run: |
           set -euo pipefail
@@ -270,7 +309,7 @@ jobs:
           echo "VFX_WEB_4_PHASE_VISUAL_GATE=PASS"
 
       - name: Upload minimal VFX browser screenshot proof
-        if: always()
+        if: ${{ always() && inputs.publish }}
         uses: actions/upload-artifact@v4
         with:
           name: vfx-web-browser-${{ github.sha }}
@@ -279,16 +318,19 @@ jobs:
           path: ${{ runner.temp }}/vfx-web-browser-proof/
 
       - name: Configure GitHub Pages
+        if: ${{ inputs.publish }}
         uses: actions/configure-pages@v5
         with:
           enablement: true
 
       - name: Upload ONE combined Pages artifact
+        if: ${{ inputs.publish }}
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
   deploy:
+    if: ${{ inputs.publish }}
     name: Deploy ONE canonical Pages site after uploaded artifact is finalized
     runs-on: ubuntu-24.04
     timeout-minutes: 20

@@ -194,9 +194,18 @@ func _snapshot() -> Dictionary:
     var paid_enhancement_net := 0
     var paid_product_counts: Dictionary = {}
     var paid_product_amounts: Dictionary = {}
-    var trip_evidence := {"active":0,"completed":0,"interrupted":0,"formation_paid_trips":0,"formation_gross":0,"formation_tax":0,"formation_net":0,"fully_priced_members":0,"nonpositive_members":0,"talisman_cost_cents":0,"realized_sales":0}
+    var trip_evidence := {"active":0,"completed":0,"interrupted":0,"formation_paid_trips":0,"formation_gross":0,"formation_tax":0,"formation_net":0,"fully_priced_members":0,"nonpositive_members":0,"talisman_cost_cents":0,"realized_sales":0,"formation_solo_visits":0,"formation_solo_bounty":0}
+    var talisman_exports := 0
+    var talisman_export_gross := 0
+    var formation_mentor_paid := 0
+    for raw in state.sect.v63_learning_operation_receipts.values():
+        if raw is Dictionary and str(raw.get("operation","")) == "study_completed":
+            formation_mentor_paid += maxi(0,int(raw.get("formation_wage",0)))
     for raw_key in state.sect.economy_a_receipts:
         var transaction: Dictionary = state.sect.economy_a_receipts[raw_key]
+        if str(transaction.get("kind","")) == "market" and str(transaction.get("product_kind","")) == "talisman_export":
+            talisman_exports += int(transaction.get("quantity",0))
+            talisman_export_gross += int(transaction.get("earned",0))
         if str(transaction.get("kind","")) == "pve_autonomous_trip":
             var status := str(transaction.get("status",""))
             if status in ["active","completed"]:
@@ -208,6 +217,9 @@ func _snapshot() -> Dictionary:
                 for field in ["formation_gross","formation_tax","formation_net"]:
                     trip_evidence[field] = int(trip_evidence[field])+int(transaction.get(field,0))
             for row in transaction.get("members",{}).values():
+                if status == "completed" and bool(row.get("formation_loadout",false)) and int(row.get("formation_paid",0)) == 0 and int(row.get("formation_received",0)) == 0 and int(row.get("bounty",0)) > 0:
+                    trip_evidence["formation_solo_visits"] = int(trip_evidence["formation_solo_visits"])+1
+                    trip_evidence["formation_solo_bounty"] = int(trip_evidence["formation_solo_bounty"])+int(row["bounty"])
                 trip_evidence["talisman_cost_cents"] = int(trip_evidence["talisman_cost_cents"])+int(row.get("talisman_cost_cents",0))
                 trip_evidence["realized_sales"] = int(trip_evidence["realized_sales"])+int(row.get("sales",0))
                 if bool(row.get("complete",false)):
@@ -232,7 +244,7 @@ func _snapshot() -> Dictionary:
     var hall := BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_ALCHEMY_HALL)
     var stock := SX01PillPolicy.stock_plan(state,hall) if hall != null and SX01PillPolicy.active(state) else {}
     return {
-        "tick":state.tick,
+        "tick":state.tick,"talisman_exports":talisman_exports,"talisman_export_gross":talisman_export_gross,"formation_mentor_paid":formation_mentor_paid,
         "actor":str(selected),
         "cultivation_realm":int(p["realm"]),
         "cultivation_floor":int(p["floor"]),
@@ -1224,7 +1236,8 @@ func _run() -> void:
     var autonomous_attempts := 0
     # CI225 already proved two trips on this lineage. Spend this run on the
     # next actual trip and missing professions instead of repeating all three.
-    var trip_target := maxi(2,3-int(baseline.get("pve_auto_settlements",0)))
+    var playtest_first := resumed and OS.get_environment("R24_PLAYTEST_FIRST") == "1"
+    var trip_target := 1 if playtest_first else maxi(2,3-int(baseline.get("pve_auto_settlements",0)))
     if resumed and not state.sect.v63_learning_opt_in:
         if not V63FeatureGates.apply_player_preview_choice(state,true,true):
             _abort("player_transmission_choice_blocked")
@@ -1242,17 +1255,22 @@ func _run() -> void:
             _abort("player_pve_priority_rejected",priority)
             return
         print("R24_EARNED_PRIORITY_POLICY "+JSON.stringify({"tick":state.tick,"share":50,"target":WorkforceSystem.pve_priority_target(state),"player_choice":true}))
-    var budget := RESUME_WALL_BUDGET_MS if resumed else WALL_BUDGET_MS
+    var budget := 300000 if playtest_first else (RESUME_WALL_BUDGET_MS if resumed else WALL_BUDGET_MS)
+    var limit := 15 if playtest_first else MAX_SIM_MINUTES
+    if playtest_first:
+        status = "PLAYTEST_SMOKE_BOUNDED"
     var last_trip_wall_ms := 0
-    while simulated < MAX_SIM_MINUTES and Time.get_ticks_msec()-wall_start < budget:
-        _try_capital_recovery()
-        _try_earned_dispatch()
-        _try_earned_hunter_weapon()
-        _try_earned_workshop()
-        _try_earned_formation()
-        if resumed:
-            _try_earned_priority_spare()
-        var minutes := mini(CHUNK_MINUTES,MAX_SIM_MINUTES-simulated)
+    while simulated < limit and Time.get_ticks_msec()-wall_start < budget:
+        # Short uncoached player-state smoke. No forced economic progression.
+        if not playtest_first:
+            _try_capital_recovery()
+            _try_earned_dispatch()
+            _try_earned_hunter_weapon()
+            _try_earned_workshop()
+            _try_earned_formation()
+            if resumed:
+                _try_earned_priority_spare()
+        var minutes := mini(CHUNK_MINUTES,limit-simulated)
         # CI230 completed a real trip, then an unbounded 60-minute poll
         # consumed the remaining job deadline before artifact upload.
         # Keep every continuation poll bounded, including after a hunt.
@@ -1275,7 +1293,8 @@ func _run() -> void:
         var trip_headroom := FIRST_TRIP_WALL_RESERVE_MS if autonomous_cycles.is_empty() else last_trip_wall_ms+20000
         if resumed and autonomous_cycles.size() < trip_target and remaining_wall_ms > trip_headroom:
             autonomous_attempts += 1
-            _try_earned_hunter_intent()
+            if not playtest_first:
+                _try_earned_hunter_intent()
             var trip_started_ms := Time.get_ticks_msec()
             var cycle := _earned_autonomous_cycle(sim_wall)
             last_trip_wall_ms = int(Time.get_ticks_msec()-trip_started_ms)
@@ -1307,7 +1326,7 @@ func _run() -> void:
         if int(p["realm"]) == 30:
             status = "REALM_30_CULTIVATION_REACHED"
             break
-        if not _probe_gate():
+        if not playtest_first and not _probe_gate():
             if error_seen:
                 return
             status = "VERIFIED_GATE_BLOCKER"

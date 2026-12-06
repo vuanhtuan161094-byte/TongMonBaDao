@@ -1,0 +1,58 @@
+#!/usr/bin/env node
+// Canonical game, real browser canvas and actual input, never a Lab.
+const {chromium}=require('playwright-core');
+const {PNG}=require('pngjs');
+const fs=require('fs'),path=require('path');
+const url=process.env.ONEGAME_WEB_URL,out=process.env.ONEGAME_BROWSER_PROOF;
+if(!url||!out||!process.env.CHROME_EXECUTABLE)throw Error('browser smoke config missing');
+fs.mkdirSync(out,{recursive:true});
+function stats(buf){
+ const p=PNG.sync.read(buf),colors=new Set();let visible=0,n=0;
+ for(let y=Math.floor(p.height*.15);y<p.height*.85;y+=5)for(let x=Math.floor(p.width*.15);x<p.width*.85;x+=5){
+ const i=4*(y*p.width+x),r=p.data[i],g=p.data[i+1],b=p.data[i+2];n++;
+ if(p.data[i+3]>180&&Math.max(r,g,b)>35)visible++;
+ colors.add((r>>4)*256+(g>>4)*16+(b>>4));}
+ return {width:p.width,height:p.height,colors:colors.size,visible:visible/n};
+}
+function delta(a,b){
+ const p=PNG.sync.read(a),q=PNG.sync.read(b);
+ if(p.width!==q.width||p.height!==q.height)throw Error('canvas resized');
+ let diff=0,n=0;for(let y=Math.floor(p.height*.16);y<p.height*.83;y+=5)for(let x=Math.floor(p.width*.16);x<p.width*.84;x+=5){
+ const i=4*(y*p.width+x);n++;if(Math.abs(p.data[i]-q.data[i])+Math.abs(p.data[i+1]-q.data[i+1])+Math.abs(p.data[i+2]-q.data[i+2])>48)diff++;}
+ return diff/n;
+}
+(async()=>{
+ let browser;
+ const result={verdict:'PENDING',viewport:[1280,720],screens:[],faults:[],limits:'Web bootstrap and visible navigation only; not full combat or human acceptance'};
+ try{
+ browser=await chromium.launch({executablePath:process.env.CHROME_EXECUTABLE,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--ignore-gpu-blocklist']});
+ const page=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1});
+ page.on('pageerror',e=>result.faults.push(String(e)));
+ page.on('console',m=>{const t=m.text();if(/SCRIPT ERROR:|Compilation failed|Uncaught (RuntimeError|TypeError)|WebAssembly.*(failed|error)/i.test(t))result.faults.push(t);});
+ page.on('response',r=>{if(r.status()>=400&&/\.(wasm|pck|js)(\?|$)/.test(r.url()))result.faults.push('HTTP '+r.status()+' '+r.url());});
+ const canvas=page.locator('canvas').first();
+ async function ready(name){
+ await canvas.waitFor({state:'visible',timeout:90000});let shot;
+ for(let i=0;i<60;i++){await page.waitForTimeout(1000);shot=await canvas.screenshot({timeout:30000});const s=stats(shot);if(s.width===1280&&s.height===720&&s.colors>=90&&s.visible>.75)break;}
+ fs.writeFileSync(path.join(out,name+'.png'),shot);const s=stats(shot);result.screens.push({screen:name,...s});
+ if(s.width!==1280||s.height!==720||s.colors<90||s.visible<=.75)throw Error('canvas blank/loading/wrong dimensions: '+name);
+ return shot;
+ }
+ async function nav(before,x,name){
+ await canvas.click({position:{x,y:681}});let shot;
+ for(let i=0;i<8;i++){await page.waitForTimeout(350);shot=await canvas.screenshot();if(delta(before,shot)>.08)break;}
+ fs.writeFileSync(path.join(out,name+'.png'),shot);const changed=delta(before,shot);result.screens.push({screen:name,...stats(shot),changed});
+ if(changed<=.08)throw Error('no visible main content navigation: '+name);
+ }
+ await page.goto(url,{waitUntil:'domcontentloaded',timeout:90000});
+ const main=await ready('00-main');
+ // Coordinates of the actual CI248 1280x720 bottom bar.
+ await nav(main,470,'01-disciples');
+ await page.reload({waitUntil:'domcontentloaded',timeout:90000});
+ const reload=await ready('02-reload');
+ await nav(reload,650,'03-warehouse');
+ if(result.faults.length)throw Error(result.faults.join(' | '));
+ result.verdict='ONEGAME_MAIN_BROWSER_SMOKE_PASS';console.log(result.verdict);
+ }catch(e){result.verdict='FAIL';result.reason=String(e);console.error(e);process.exitCode=1;}
+ finally{fs.writeFileSync(path.join(out,'result.json'),JSON.stringify(result,null,2));if(browser)await browser.close();}
+})();

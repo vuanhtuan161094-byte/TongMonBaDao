@@ -784,7 +784,7 @@
     "id": "design.phu.02.r01",
     "inputs": {
       "linh_moc": 1,
-      "yeu_dan": 1
+      "thanh_thiet": 1
     },
     "fee_lt": 3,
     "minutes": 10,
@@ -794,14 +794,14 @@
     "mode": "consumable",
     "charges": 1,
     "icd": 30,
-    "facility": 20,
+    "facility": 1,
     "research_inputs": {
       "linh_moc": 2,
-      "yeu_dan": 4
+      "thanh_thiet": 4
     },
     "research_fee": 10,
-    "research_minutes": 65,
-    "learn_minutes": 12,
+    "research_minutes": 10,
+    "learn_minutes": 5,
     "attune_minutes": 32,
     "enabled": true
   },

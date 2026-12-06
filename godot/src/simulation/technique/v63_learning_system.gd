@@ -687,10 +687,8 @@ func _auto_paid_formation_study(state: SimulationState, overrides: Dictionary) -
             var result := start_study(state,learner,StringName(key),request,overrides,mentor_id,true)
             if bool(result.get("ok",false)):
                 return result
-    # Bootstrap a first legitimate teacher only where at least two actual
-    # willing learners can already purchase the same authored skill. No branch,
-    # skill, money, mastery or contribution is granted by the planner.
-    var eligible: Dictionary = {}
+    # A first willing apprentice may self-study the actual opening skill.
+    # Keep realm, ten distinct combat receipts, fee and occupation checks.
     for id in ids:
         var learner: DiscipleState = state.disciples[id]
         if not formation_auto_intent(state,learner) or not R24EarnedGear.worker_available_for_mentoring(state,learner) or workforce.command_kind(learner) != &"":
@@ -698,35 +696,17 @@ func _auto_paid_formation_study(state: SimulationState, overrides: Dictionary) -
         var branch := str(learner.v63_combat_branch_id)
         if branch not in ["tu_linh_tran","phong_toa_tran","sat_phat_tran"]:
             continue
-        for raw in routes:
-            var key := str(raw)
-            if not key.begins_with("tmb.skill.formation."+branch+".") or learner.v63_learned_skill_nodes.has(key):
-                continue
-            if _auto_direct_source_blocked(learner,key):
-                continue
-            var check := can_start_study(state,learner,StringName(key),overrides)
-            if not bool(check.get("ok",false)) or int(check.get("cost",{}).get("spirit_stones",0)) < 2:
-                continue
-            var previous: StringName = eligible.get(key,&"")
-            if previous == &"":
-                eligible[key] = learner.id
-                continue
-            var teacher: DiscipleState = state.disciples.get(previous)
-            if teacher == null or teacher == learner:
-                continue
-            # Existing or studying owner can become the mentor naturally.
-            var owned := false
-            for member in state.disciples.values():
-                if member.v63_learned_skill_nodes.has(key) or str(member.v63_study_job.get("technique_id","")) == key:
-                    owned = true
-                    break
-            if owned:
-                continue
-            var request := "auto-study:%d:%s"%[state.sect.v63_learning_event_count,str(teacher.id).sha256_text().substr(0,16)]
-            var result := start_study(state,teacher,StringName(key),request,overrides)
-            if bool(result.get("ok",false)):
-                return result
-    return _failure("auto_formation_no_qualified_paid_pair")
+        var key := "tmb.skill.formation."+branch+".active_01.human"
+        if learner.v63_learned_skill_nodes.has(key) or _auto_direct_source_blocked(learner,key):
+            continue
+        var check := can_start_study(state,learner,StringName(key),overrides)
+        if not bool(check.get("ok",false)):
+            continue
+        var request := "auto-study:%d:%s"%[state.sect.v63_learning_event_count,str(learner.id).sha256_text().substr(0,16)]
+        var result := start_study(state,learner,StringName(key),request,overrides)
+        if bool(result.get("ok",false)):
+            return result
+    return _failure("auto_formation_no_admitted_study")
 
 # Start the actual authored common basic skill before asking for ten
 # distinct practice receipts of that skill. No advanced skill, mastery,
@@ -909,9 +889,8 @@ func start_study(state: SimulationState, disciple: DiscipleState, technique_id: 
         var speed := ProfessionModifierSystem.new().total_work_speed_factor(state,formation_mentor,formation_level)*R24EarnedGear.profession_effect_factor(effects,"formation","profession_work_speed",true)
         var standard_xp := WorkforceSystem.r24_workload_base_xp(float(duration)*60.0)
         duration = maxi(1,ceili(float(duration)/speed))
-        formation_labor = EconomySystem.new().labor_snapshot(state,formation_mentor,WorkforceSystem.PROF_FORMATION,int(check.definition.get("study_ticks",0))*60)
-        if not formation_labor.is_empty():
-            formation_wage = 0
+        # Future teaching income is the already reserved learner fee split.
+        # Old in-flight labor snapshots remain valid at settlement.
         formation_xp = WorkforceSystem.new().expected_profession_xp_gain(state,formation_mentor,WorkforceSystem.PROF_FORMATION,standard_xp)*R24EarnedGear.profession_effect_factor(effects,"formation","profession_xp")
     var next_job_index := state.sect.v63_learning_job_index + 1
     var job_id := "study:%s:%06d" % [str(disciple.id), next_job_index]
