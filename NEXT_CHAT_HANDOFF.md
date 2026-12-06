@@ -1,7 +1,7 @@
 <!-- TMB_CURRENT_HANDOFF_BEGIN -->
-# NEXT CHAT — ONE GAME / WEB
-Đọc [CURRENT_CHECKPOINT](CURRENT_CHECKPOINT.md#tmb-current-status) và [AGENTS.md](AGENTS.md) trước mọi thao tác. Fetch live HEAD trên [Draft PR #72](https://github.com/vuanhtuan161094-byte/TongMonBaDao/pull/72); không quay về nhánh hay phiên bản cũ.
-Next: BLENDER MASTER COMPLETION theo queue hiện hành. CI252 kỹ thuật PASS; tiếp tục đúng earned Save CI252 tick5485 (đã pin trong workflow). Bổ sung đúng 34 ID base còn thiếu sau khi có original assembly manifest, giữ World T4 + Total Living làm chuẩn, chỉ thay lớp mỹ thuật MAP01 V4 sau source/rights/depth/footprint gate. Không lấy bản CI252 hoặc nguồn candidate làm premium acceptance. Không tạo nhánh, không hủy CI, không merge main, không reset Save, không sửa EXP/Core/Boss, VFX HOLD, economy design freeze.
+# NEXT CHAT — ONE GAME / MAP01 MASTER REPLACEMENT
+Read [CURRENT_CHECKPOINT](CURRENT_CHECKPOINT.md#tmb-current-status) and [AGENTS.md]. Fetch live HEAD on [Draft PR #72](https://github.com/vuanhtuan161094-byte/TongMonBaDao/pull/72).
+Owner provided all three originals; 53/53 required base source IDs verified, former 34-ID source gap CLOSED. Do not request these three ZIPs again. Master source package exact hash and selection ledger in CURRENT_CHECKPOINT. 232 aligned module pairs, 60 original evolving site pairs, 24 corrected landmark directions. Owner orders retirement of all old MAP01 building/environment art; no old visual product, no second runtime. Preserve protected non-map art. Next task is actual canonical V4 footprint/anchor/depth/work-slot reconciliation, authorized master-source binary transfer, replace live bindings, native/Web proof, then remove obsolete runtime dependencies. No flat map swap or premature deletion. Existing CI252 earned Save tick5485 and CI253 foundation PASS preserved; source staging is not runtime approval. EXP/Core/Boss LOCK, VFX HOLD, economy design freeze, no new branch, no CI cancellation, no merge main.
 <!-- TMB_CURRENT_HANDOFF_END -->
 
 ---
