@@ -24,6 +24,7 @@ on:
       - 'godot/art/**'
       - '!godot/tests/**'
       - 'godot/tests/simulation/r24_earned_gear_catalogue_test.gd'
+      - 'godot/tests/simulation/r24_profession_consumer_lifecycle_test.gd'
       - 'godot/tests/simulation/r24_enhancement_lifecycle_test.gd'
       - 'godot/tests/simulation/r24_earned_late_game_playthrough_test.gd'
       - 'godot/tests/simulation/r25_earned_labor_income_test.gd'
