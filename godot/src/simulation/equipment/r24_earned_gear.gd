@@ -601,6 +601,8 @@ static func priority_talisman_supply_plan(state: SimulationState) -> Dictionary:
         return {}
     var books: Dictionary = data.get("talisman_blueprints",{})
     var covered: Dictionary = {}
+    var stock_groups: Dictionary = {}
+    var learned: Dictionary = data.get("talisman_learned",{})
     for id in books:
         var known: Dictionary = talisman_catalogue().get(str(id),{})
         if not known.is_empty():
@@ -612,6 +614,7 @@ static func priority_talisman_supply_plan(state: SimulationState) -> Dictionary:
         if not row.is_empty() and str(item.get("owner_id","")).is_empty() and talisman_occupies_slot(item):
             var group := str(row["group"])
             covered[group] = mini(int(covered.get(group,31)),int(row["realm"]))
+            stock_groups[group] = true
     var variants: Array = talisman_catalogue().keys()
     variants.sort_custom(func(a,b):
         var ar: Dictionary = talisman_catalogue()[a]
@@ -626,11 +629,17 @@ static func priority_talisman_supply_plan(state: SimulationState) -> Dictionary:
     for raw_variant in variants:
         var variant := str(raw_variant)
         var row: Dictionary = talisman_catalogue()[variant]
-        if int(covered.get(str(row["group"]),31)) <= int(row["realm"]):
+        var known_recipe := books.has(variant)
+        if known_recipe:
+            # Existing stock or an in-flight job already covers this group.
+            # Only a personally learned recipe can demand real craft inputs.
+            if stock_groups.has(str(row["group"])) or has_jobs or site.level < int(row["facility"]):
+                continue
+        elif int(covered.get(str(row["group"]),31)) <= int(row["realm"]):
             continue
         var chosen: DiscipleState = null
         for worker in workers:
-            if int(worker.v2_realm_progress.get("cultivation",{}).get("realm",0)) >= int(row["realm"]):
+            if int(worker.v2_realm_progress.get("cultivation",{}).get("realm",0)) >= int(row["realm"]) and (not known_recipe or learned.get(str(worker.id),{}).has(variant)):
                 chosen = worker
                 if worker_available_for_mentoring(state,worker):
                     break
@@ -661,7 +670,16 @@ static func priority_talisman_supply_plan(state: SimulationState) -> Dictionary:
         var fee := int(row["research_fee"])
         var inputs: Dictionary = row["research_inputs"]
         var kind := "talisman_research"
-        if site.level < int(row["facility"]):
+        if known_recipe:
+            kind = "talisman_craft"
+            fee = int(row["fee_lt"])
+            inputs = row["inputs"]
+            var wage := economy.r24_service_wage_cents(state,chosen,WorkforceSystem.PROF_TALISMAN,fee*100)
+            if wage >= 0 and economy.live_labor_enabled(state,chosen):
+                wage = int(row["minutes"])*6000
+            if wage < 0 or not economy.r24_can_admit(state,wage,fee):
+                continue
+        elif site.level < int(row["facility"]):
             var upgrade: Dictionary = catalogue().get("forge_upgrades",{}).get(str(site.level),{})
             if upgrade.is_empty() or hall.level < int(upgrade["hall_min"]):
                 return {}
@@ -826,7 +844,8 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
             if not jobs.is_empty():
                 return {"ok":false,"reason":"auto_talisman_waiting_for_upgrade_slot"}
             return start_upgrade(state,crafter.id)
-        return start_talisman_order(state,crafter.id,"talisman_research",str(demand["variant"]))
+        # A learned, demanded craft can now drive the same finite supply mission.
+        return start_talisman_order(state,crafter.id,str(demand["kind"]),str(demand["variant"]))
     # The prior live planner could only consume a blueprint somebody
     # manually researched. An explicit talisman craft preference and a
     # separate affordable customer justify the next ordinary paid investment.

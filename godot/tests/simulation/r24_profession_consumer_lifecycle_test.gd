@@ -361,7 +361,7 @@ func _sect_specialist_cash() -> bool:
     var economy := EconomySystem.new()
     for profession in ["talisman","formation"]:
         var contract := {"version":2,"worker_id":str(worker.id),"profession":profession,"seconds":120,"tax_pct":30,"premium":false,"worker_realm":1,"premium_reference_lt":0,"treasury_funded":true}
-        var id := "qa-sect-specialist:"+profession
+        var id: String = "qa-sect-specialist:"+str(profession)
         var cash := state.sect.spirit_stones
         var wallet := worker.spirit_stones
         var paid := economy.settle_production_income(state,worker,id,0,{"profession":profession},contract)

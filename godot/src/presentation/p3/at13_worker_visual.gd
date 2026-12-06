@@ -15,7 +15,7 @@ var show_badge := false
 var show_cargo := false
 var t_ms := 0.0
 var frame := 0
-var hidden: Array[CanvasItem] = []
+var hidden_body_items: Array[CanvasItem] = []
 var old_visibility: Array[bool] = []
 
 static func enabled() -> bool:
@@ -64,18 +64,18 @@ func apply_row(actor: ModularDiscipleActor, row: Dictionary, badges: bool) -> vo
     show_badge = badges
     show_cargo = bool(row.get("cargo",false)) and mode == "carry"
     for item in [actor.visual_root,actor.baked_sprite,actor.fallback_visual]:
-        if is_instance_valid(item) and not hidden.has(item):
-            hidden.append(item)
+        if is_instance_valid(item) and not hidden_body_items.has(item):
+            hidden_body_items.append(item)
             old_visibility.append(item.visible)
         if is_instance_valid(item):
             item.hide()
     queue_redraw()
 
 func restore_body() -> void:
-    for i in range(hidden.size()):
-        if is_instance_valid(hidden[i]):
-            hidden[i].visible = old_visibility[i]
-    hidden.clear()
+    for i in range(hidden_body_items.size()):
+        if is_instance_valid(hidden_body_items[i]):
+            hidden_body_items[i].visible = old_visibility[i]
+    hidden_body_items.clear()
     old_visibility.clear()
 
 func _exit_tree() -> void:

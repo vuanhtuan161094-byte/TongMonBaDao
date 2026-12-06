@@ -1695,7 +1695,7 @@ static func pve_formation_supply_blocked(state: SimulationState, member: Discipl
     var customers := clampi(WorkforceSystem.pve_priority_target(state)-1,1,5)
     var minimum := ceili(float(PVE_ORDINARY_TRIP_SECONDS)/float(customers))
     var economy := EconomySystem.new()
-    return not available or (economy.r24_available_cash(state) < PVE_ORDINARY_TRIP_SECONDS and not economy.merchant_can_spend(state,member,minimum,"pve-formation-funding:"+str(member.id)))
+    return not available or not economy.merchant_can_spend(state,member,minimum,"pve-formation-funding:"+str(member.id))
 
 # One completed, fully priced, non-positive trip suspends commercial hunts
 # for the remainder of this game day. Unknown/unrealized income is not loss.

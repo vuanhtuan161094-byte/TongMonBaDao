@@ -3,21 +3,28 @@
 
 # TÔNG MÔN BÁ ĐẠO — TIẾN ĐỘ HỢP NHẤT
 
-**Cập nhật: 05/12/2026 (GMT+7). Một bảng tiến độ, một hàng đợi hoàn thiện.**
+**Cập nhật: 06/12/2026 (GMT+7). Một bảng tiến độ, một hàng đợi hoàn thiện.**
 
 Theo yêu cầu tiếp tục TOTAL AUTONOMOUS GAMEPLAY FINAL CLOSURE, trọng tâm lượt này là consumer nghề nghiệp, kinh tế và nghiệm thu Web; giữ nguyên backlog mỹ thuật đã khóa. Phần này là đầu mối **trạng thái hiện hành** của toàn dự án; các đoạn checkpoint cũ phía dưới là lịch sử. Tài liệu thiết kế vẫn giữ thẩm quyền theo miền. Không dùng số lượng tài liệu, asset, catalogue hoặc test để suy ra tỷ lệ hoàn thành game.
 
 | Mục | Trạng thái hiện hành |
 |---|---|
 | Repo / nhánh tích hợp | `vuanhtuan161094-byte/TongMonBaDao` / `integration/pve-p0-playable-ui-20261103`, [Draft PR #72](https://github.com/vuanhtuan161094-byte/TongMonBaDao/pull/72). |
-| Code gameplay hiện hành | `5879024f` runtime parent; acceleration/doc/CI commit follows on same integration. Fetch live HEAD for exact new SHA. |
+| Code gameplay hiện hành | `bc82d740` parent; combined compile and gameplay candidate follows on same integration. Fetch live HEAD for exact new SHA. |
 | Mục tiêu sản phẩm hiện tại | **Một game Web, một save, một pipeline.** Godot 4.7.2; chưa có nghiệm thu Web toàn vòng chơi. Các yêu cầu Windows/Android và merge trong mô tả release cũ không phải lệnh thực thi hiện hành. |
 | Checkpoint hình ảnh gần nhất | **AT03-R5 — Natural Modular Terrain**, theo cập nhật trực tiếp của Đại nhân; **chưa commit, chưa đối chiếu hiện vật, chưa nghiệm thu Godot/Web**. |
 | Backlog mỹ thuật đã khóa | **AT07 — TOTAL EVOLUTION ATLAS REBUILD**, owner A/C/C/B/A, 7 mốc Lv1/10/20/30/50/75/100; pilot Đại Điện → Đệ Tử Xá → Linh Điền → Luyện Khí Điện. **DESIGN LOCK / SIMPLE 2D FIXED 11×7**; seven appearances, no growing plots; existing live 7×5 unchanged; xem mục 4. |
-| CI hiện hành | [#236 SUCCESS](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/47546062767), durable Save tick5031; [#237 SUCCESS](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/47547122870) paid material contribution fixture. Earned 6/8, new source reinvest candidate CI pending. |
-| Kết quả lượt này | **CI236/237 PASS — VERIFIED SAVE — WORKSHOP SOURCE REINVESTMENT CANDIDATE.** Exact new CI pending, earned service, late game and Web open. |
+| CI hiện hành | [#240 SUCCESS](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/47553423144), verified durable Save tick5232; #243 and #245 FAIL, compile repairs and combined candidate pending. Earned 6/8. |
+| Kết quả lượt này | **CI240 VERIFIED SAVE — CI243/245 REPAIR AND PAID SUPPLY CANDIDATE.** Exact new CI pending; earned service, late game and Web open. |
 
 ## 0. TOTAL AUTONOMOUS GAMEPLAY FINAL CLOSURE — bằng chứng hiện hành
+
+### 2026-12-06 — TOTAL PROJECT FINAL CLOSURE: CI243/245 repairs, exact CI240 continuation (candidate)
+
+- Live parent `bc82d74030717258bb0ff857dfcdeee44ec0d7f7`; CI245 run47558981712 FAIL at Node2D native member collision `hidden`; CI243 run47557015743 FAIL at test line364 Variant string inference. Foundation parser and canonical Save/Warehouse previously PASS. Rename AT13 cached body array, explicitly type test ID; keep assertions and art unchanged. No competing active earned run observed.
+- Independently downloaded [CI240 artifact15947536973](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/47553423144/artifacts/15947536973), ZIP CRC clean, archive SHA256 25ad8bed90f3b65d2e53ef8eca1d6cc3429ac20a7c46eceebbe1690c96c4892e, Save SHA256 48618ad75ff532f058df7255b691b933032eece80126882d87bc38dcf29421f8, checkpoint SHA256 39335b542abc118b8d51a3816cdea2ed19ccc4fe90589f1cd295959a7f987644. Root47481991283, source47549854855, tick5232, 55 cold reloads. Pin exact CI240 artifact and digest for next push, keep earlier whitelist; no New Game. CI240 logs: 12 disciples, 1026 batches, gross labor82364 LT, treasury31426, 68 kills, 13 settlements, forge17, R1 floor9, six earned professions; no paid enhancement, talisman or formation service. Wood42/52, no NPC wood, two learners 7/10 practice, contribution0 (one other hunter contribution2). Two 120s trips realized226/181 LT before internal medicine quotes230/399. CI238/239 source/mission tests passed; candidate new source and economy gates pending.
+- Runtime candidate: commercial ordinary formation escort requires the actual buyers' wallets again, with the existing exact slot fee split and reserve checks. Remove automatic treasury bypass from offer and read-only eligibility; retain existing treasury-funded stock commissioning and pre-existing settlement compatibility. This follows owner's explicit paid preparation/no-money stop policy. Add known, personally learned talisman craft BOM to existing priority supply planner when willing customer exists and no unsold group stock or pending jobs; use actual fee, wage admission, stock locks and normal canonical craft command. No new price, reward, training credit, EXP/Core/Boss/+25, Save schema or new job authority. Source mission can now target real craft shortage after research; no claim of earned sale yet.
+- One combined existing CI requested with [map01-art] [paid-prep-qa] [earned-resume]. QA timeout envelope 35m to fit combined map/import/12m journey; no test weakened, no active CI cancelled, no main merge. Exact candidate runtime, MAP capture, paid lifecycle, earned source, 8/8, higher realms and Web OPEN; recheck live HEAD/run/artifact before next batch.
 
 ### 2026-12-06 — CI236/237 accepted; actual workshop source reinvestment
 
