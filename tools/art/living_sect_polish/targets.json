@@ -1,0 +1,155 @@
+[
+  {
+    "group": "supports",
+    "id": "column",
+    "source": "teahouse",
+    "kind": "extract_column",
+    "min": [
+      -0.22,
+      -0.15,
+      0
+    ],
+    "max": [
+      0.22,
+      0.15,
+      2.17
+    ],
+    "palette": "original"
+  },
+  {
+    "group": "supports",
+    "id": "beam_2m",
+    "source": "teahouse",
+    "kind": "extract_beam",
+    "min": [
+      0,
+      -0.125,
+      1.9
+    ],
+    "max": [
+      2,
+      0.125,
+      2.11
+    ],
+    "palette": "original"
+  },
+  {
+    "group": "supports",
+    "id": "wall_2m",
+    "source": "house",
+    "kind": "extract_wall",
+    "min": [
+      0,
+      -0.075,
+      0
+    ],
+    "max": [
+      2,
+      0.12,
+      1.96
+    ],
+    "palette": "original"
+  },
+  {
+    "group": "equipment",
+    "id": "guidance_beacon",
+    "source": "armillary",
+    "kind": "prop",
+    "min": [
+      -0.44,
+      -0.44,
+      0
+    ],
+    "max": [
+      0.44,
+      0.44,
+      1.51
+    ],
+    "palette": "original"
+  },
+  {
+    "group": "equipment",
+    "id": "ritual_censer",
+    "source": "censer",
+    "kind": "prop",
+    "min": [
+      -0.26,
+      -0.26,
+      0
+    ],
+    "max": [
+      0.26,
+      0.26,
+      1
+    ],
+    "palette": "original"
+  },
+  {
+    "group": "equipment",
+    "id": "desk_brush",
+    "source": "brush",
+    "kind": "prop",
+    "min": [
+      -0.31,
+      -0.17,
+      0.71
+    ],
+    "max": [
+      0.31,
+      0.17,
+      0.855
+    ],
+    "palette": "original"
+  },
+  {
+    "group": "detail",
+    "id": "bench_bellows",
+    "source": "bellows",
+    "kind": "prop",
+    "min": [
+      -0.35,
+      -0.21,
+      0.55
+    ],
+    "max": [
+      0.35,
+      0.21,
+      0.75
+    ],
+    "palette": "original"
+  },
+  {
+    "group": "detail",
+    "id": "herb_planter",
+    "source": "herb",
+    "kind": "prop",
+    "min": [
+      -0.39,
+      -0.36,
+      0.055
+    ],
+    "max": [
+      0.39,
+      0.36,
+      0.38
+    ],
+    "palette": "original"
+  },
+  {
+    "group": "detail",
+    "id": "pillar_crystal",
+    "source": "crystal",
+    "kind": "prop",
+    "min": [
+      -0.22,
+      -0.22,
+      1.08
+    ],
+    "max": [
+      0.22,
+      0.22,
+      1.5
+    ],
+    "palette": "original"
+  }
+]

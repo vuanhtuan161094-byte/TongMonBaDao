@@ -1,0 +1,1 @@
+Eight original art candidates built in Blender, four true orientations, editable .blend. See docs/art/WORLD_ART_BIBLE.md for cross-chat continuity. All art only, no gameplay or runtime acceptance.

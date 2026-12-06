@@ -1,4 +1,15 @@
 <!-- TMB_CURRENT_HANDOFF_BEGIN -->
+# NEXT CHAT — ONE GAME / WEB
+Đọc duy nhất phần hiện hành của [CURRENT_CHECKPOINT](CURRENT_CHECKPOINT.md#tmb-current-status), [AGENTS.md](AGENTS.md) và đúng spec miền đang sửa. Fetch live HEAD, CI mới nhất, Save thành công mới nhất; không khôi phục một nhánh hay phiên bản cũ. [Draft PR #72](https://github.com/vuanhtuan161094-byte/TongMonBaDao/pull/72) / [Issue #56](https://github.com/vuanhtuan161094-byte/TongMonBaDao/issues/56) là tuyến sản phẩm và cửa vào duy nhất.
+Next: xử lý blocker thật của paid-consumer tại CI250, bảo toàn Save lineage và native gate CI251; sau đó build Web playtest của cùng game. Hàng đợi, phạm vi, bằng chứng và các khóa ở CURRENT_CHECKPOINT; không sao chép sang handoff này.
+Không tạo asset mới, không thay đổi cân bằng kinh tế đã chốt, EXP/Core/Boss/VFX HOLD, không merge main hoặc hủy CI. Không mở thêm phiên bản hay nhánh sản phẩm.
+<!-- TMB_CURRENT_HANDOFF_END -->
+
+---
+
+# Lịch sử handoff — không dùng làm chỉ thị hiện hành
+
+<!-- HISTORICAL_HANDOFF_SNAPSHOT_BEGIN -->
 # NEXT CHAT — FINAL PLAYABLE PRODUCT / PLAYTEST FIRST
 
 ### 2026-12-06 — FINAL PLAYABLE PRODUCT / ECONOMY DESIGN FREEZE
@@ -136,7 +147,7 @@ Gói Web đã export và có bản tải về; chưa xác nhận canonical `/pla
 
 **Locks:** ONE GAME · Web only · VFX HOLD · +25 · EXP LOCK · BOSS LOCK · không sửa Core · không merge main · không Codex Cloud · không mở phiên bản/thiết kế mới. Cập nhật đúng marker checkpoint/handoff và unified execution; bảo toàn lịch sử. Cuối phản hồi luôn có options bấm chọn cho Đại nhân.
 
-<!-- TMB_CURRENT_HANDOFF_END -->
+<!-- HISTORICAL_HANDOFF_SNAPSHOT_END -->
 
 ---
 

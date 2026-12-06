@@ -1,0 +1,140 @@
+[
+  {
+    "artifact": 15930606261,
+    "sha256": "5965062f2bec7dc98d582734fedaa0570c8602aa5d8d46c63d50029df4b5e455",
+    "models": [
+      {
+        "name": "scripture_library",
+        "sha256": "633210ee2aefc7e2dcb51fcb99795bf65dbd12b6af7df28d8f73fcf7053459c4",
+        "x": -10,
+        "y": -13
+      },
+      {
+        "name": "celestial_gate",
+        "sha256": "632c68771f1683c7d1cbfd97b478caca8b646a31af68e1630bed29894e13cbc5",
+        "x": -10,
+        "y": 20
+      }
+    ]
+  },
+  {
+    "artifact": 15930001748,
+    "sha256": "52661a0b1f5d318176556b43f9e325ed0db241c9afe4de233038689a60e3700f",
+    "models": [
+      {
+        "name": "herbal_gallery",
+        "sha256": "302c162ae970787419473f560a372235b260cea0a52b122424b64e30583bc4e7",
+        "x": 2,
+        "y": -6
+      },
+      {
+        "name": "star_observatory",
+        "sha256": "c168c044bcf252ddab4741d0e7e427bb20dba27520323b85aa297b8d0ca0a4f7",
+        "x": 1,
+        "y": -16
+      }
+    ]
+  },
+  {
+    "artifact": 15929702842,
+    "sha256": "4c6df2eccd6b3bb655ff7d2298d1858479b2f71099492de089c09888992f843d",
+    "models": [
+      {
+        "name": "lotus_pavilion",
+        "sha256": "fd07ea77dd8bf5d6d70c4a0a3f688ea7cc8898a2f552855695fd01f2f0aadf65",
+        "x": -23,
+        "y": 0
+      },
+      {
+        "name": "spirit_spring",
+        "sha256": "9d5471971eab059828c8e762bd8a3ea6421de35b9d518fa648fb8f790a304936",
+        "x": -3,
+        "y": 6
+      }
+    ]
+  },
+  {
+    "artifact": 15930706326,
+    "sha256": "bc74500a71b8397469055cb517f75e2493d7f4d7639c00d1b30fba2031032324",
+    "models": [
+      {
+        "name": "cloudwatch_pagoda",
+        "sha256": "f4f2d5ae2f26e95fae1865ea67ea78b3cf5d491651a3b5de8ab26ec4b25160b8",
+        "x": -23,
+        "y": -13
+      },
+      {
+        "name": "jade_moon_gate",
+        "sha256": "fd7bcb4429274a03e1d5f2e93865ab5955f542a476c37982e015f6745dcedcf2",
+        "x": -10,
+        "y": 5
+      }
+    ]
+  },
+  {
+    "artifact": 15930775092,
+    "sha256": "328b5a3b7589fb2e5f5a8b7b8b5f7f0def0c0201e7a728e31395d6a84cff1b30",
+    "models": [
+      {
+        "name": "rain_bridge",
+        "sha256": "90286151f1a0078ee0666c199d97540a622255d9eaf2a251b8248bf5e7a5c0de",
+        "x": -24,
+        "y": 14
+      },
+      {
+        "name": "sword_trial_court",
+        "sha256": "084db136a52531be265294ea002986de23d3fe75ec000be1510db0783969d0d4",
+        "x": 2,
+        "y": 19
+      }
+    ]
+  },
+  {
+    "artifact": 15930284025,
+    "sha256": "48b588090340286fca2865b94c641b6f7505b0323301979f05ef59e03bee3284",
+    "models": [
+      {
+        "name": "bamboo_court",
+        "sha256": "d2528eeb22607665625ed59f14075757eda246ec057abe72105b90331ea698c4",
+        "x": -19,
+        "y": 20
+      },
+      {
+        "name": "moon_lotus_pond",
+        "sha256": "b112111bd43deb4510e7c982f4787f7fbacd81dd92e2352ac12a507113a001e2",
+        "x": -23,
+        "y": 7
+      }
+    ]
+  },
+  {
+    "artifact": 15929948063,
+    "sha256": "d53a007a9ee008e81c92bcda53ee624fe2795a7337bcbc187dd49d7a3a124ac3",
+    "models": [
+      {
+        "name": "cloud_rockery",
+        "sha256": "1b634f721448e06fea6f1e0704ca3ab3f9c99626b412b0132c8ee8764e1148ab",
+        "x": -30,
+        "y": -5
+      },
+      {
+        "name": "peach_blossom_grove",
+        "sha256": "2194ab2c502a29af27a54f2f55c798914efd023d0869d8a77590154d46bd44f4",
+        "x": -17,
+        "y": -5
+      }
+    ]
+  },
+  {
+    "artifact": 15936754978,
+    "sha256": "d83408f0092fec4dfeb2e6adf6896e98f23895fcc143d1413dbebd5000753dd1",
+    "models": [
+      {
+        "name": "sword_court_t4",
+        "sha256": "5ae1f8108c5b644ffac943236f1932ce5e4742edc69feaa412066be20f79ea7e",
+        "x": 18,
+        "y": 4
+      }
+    ]
+  }
+]

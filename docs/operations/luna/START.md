@@ -4,7 +4,7 @@
 
 Read [CURRENT_CHECKPOINT — current status](../../../CURRENT_CHECKPOINT.md#tmb-current-status) FIRST, only the section between `TMB_CURRENT_STATUS_BEGIN` and `TMB_CURRENT_STATUS_END`. It is the canonical project progress table, evidence ledger, debts and ordered completion queue. Then read the current header of [NEXT_CHAT_HANDOFF](../../../NEXT_CHAT_HANDOFF.md). Older ACTIVE/LATEST/NEXT headings are historical records, not competing current instructions.
 
-Current production checkpoint: owner-reported **AT03-R5 Natural Modular Terrain**, static and uncommitted; source/artifacts not yet located in this consolidation, Godot/Web acceptance pending. **NEXT: AT07**, four architecture samples, not started. Read [MAP01 MASTER DESIGN LOCK](../../P3_ASSET_MAP_ENVIRONMENT.md#map01--master-design-lock-2026-12-04) before work in map/building/environment/crowd. The old LS02/AT01-first wording does not reset the reported R5 progress or grant runtime activation.
+Current product checkpoint and ordered completion queue are exclusively in CURRENT_CHECKPOINT. MAP01 native technical evidence, recovered asset provenance and remaining Web/economy gates are recorded there. Read [MAP01 MASTER DESIGN LOCK](../../P3_ASSET_MAP_ENVIRONMENT.md#map01--master-design-lock-2026-12-04) for applicable design, not as an alternate product queue. Do not reset to historical AT03/AT07 instructions.
 
 Current owner scope: Web only, no merge main, no new branch, no rig, no Codex Cloud.
 Use integration/pve-p0-playable-ui-20261103 (Draft PR #72). Fetch live HEAD each session; never treat a historical SHA or this index as the latest gameplay state. Preserve saves/local work. Do not scan the other branches unless explicitly requested.

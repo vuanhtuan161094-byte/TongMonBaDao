@@ -1,5 +1,60 @@
 <!-- TMB_CURRENT_STATUS_BEGIN -->
 <a id="tmb-current-status"></a>
+# TÔNG MÔN BÁ ĐẠO — ONE GAME / WEB — trạng thái duy nhất
+Cập nhật 06/12/2026, GMT+7. Owner yêu cầu rà soát toàn game và hợp nhất một bản hợp lý nhất, mới nhất; không phát triển các phiên bản phân mảnh. Đây là đầu mối trạng thái duy nhất; NEXT_CHAT_HANDOFF, README, START, PR #72 và Issue #56 chỉ trỏ về đây. Thiết kế theo miền và chỉ đạo Owner vẫn có thẩm quyền riêng. Lịch sử phía dưới không phải lệnh thực thi.
+
+## 1. Baseline duy nhất
+| Mục | Giá trị |
+|---|---|
+| Product | Tông Môn Bá Đạo, ONE GAME; Web 1280×720, Godot 4.7.2 official, GL Compatibility |
+| Source | [Draft PR #72](https://github.com/vuanhtuan161094-byte/TongMonBaDao/pull/72), `integration/pve-p0-playable-ui-20261103`; fetch live HEAD trước mỗi batch |
+| Tested runtime SHA | `81e5b6603e67a8ec89db34136737c2bc67663a3d`; [CI #251 SUCCESS](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/47672971414) — focused native art + foundation/Save smoke; không chạy paid consumer, earned continuation hay Web |
+| Canonical launch | godot/project.godot → res://scenes/p3/p3_2_landscape_sect.tscn; one Web preset in godot/export_presets.cfg |
+| Current accepted earned Save | [CI248 artifact 15995114140](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/47667560491/artifacts/15995114140); source 576a0173ab48bce5374044cc2868838193b91c21, root 47481991283, source run 47618655909, tick5470, 63 cold reloads |
+| Save identity | ZIP SHA-256 f5e89947c2e6bd6766cd5a8d101e608f96741f622962587b6088b00fa668a003; Save e56a8e8a6a64176e71a17849903d3cb5a4939ea55183ebb162da94586defbe87; checkpoint c88efab8cc57669d05fbee3a258cc20005547bd52f14deb8f0ffff87f596e1fe; no newer earned artifact in CI249–251 |
+| Authority | one SimulationState / SimulationRuntimeOwnerV2 / LiveGameRuntimeV2 / SaveService / WarehouseSystem / WorkforceSystem; one active job; no new game/Save reset |
+| Main | c0c1382f119599497b52d8ee8abd9e830a883f1e; not product HEAD, no merge |
+| Owner locks | ECONOMY DESIGN FREEZE; EXP LOCK, Core LOCK, Boss LOCK, +25, original AS-CHAR; VFX HOLD; no new art unless separately approved; no force, CI cancellation, new product branch or main merge |
+
+## 2. Product-wide disposition, not invented completion scores
+| Area | Current implementation/evidence | Gate remaining |
+|---|---|---|
+| Runtime / Save / Warehouse | 24 simulation groups, 136 tracked simulation GDScripts at tested source; canonical smoke #251 PASS; earned lineage #248 PASS (12 disciples, forge18, 1084 batches, 81 kills, 17 settlements, one paid gear purchase113LT) | exact post-economy continuation and browser reload |
+| Đại Điện / Đệ Tử Xá / Dẫn Tiên / disciple / training | existing main scene and actual canonical state/commands; preserve Tam Căn/Tứ Tính, current residence coordinates and migration | real player journey from New Game, verify UI controls/feedback |
+| Eight professions / economy | exact candidate 8d74d782 production data/code (7 paths) and focused profession test present byte-for-byte; current longitudinal test intentionally newer; six of eight earned previously, independent starter talisman and optional formation support design frozen | #250 paid consumer failure: independent talisman_research returns auto_talisman_no_funded_priority_demand; resolve actual admission/fixture, no new balancing or bypass, keep correct receipts |
+| Production / equipment / resources | actual mine/forest/field/alchemy/forge/warehouse owners, R24 data and existing upgrade/market/receipt mechanisms; no design-only feature assumed implemented | real paid lifecycle and supply compatibility on same earned Save; do not fabricate completed 8/8 |
+| PvE / combat / Boss | existing PVE P0 + 20 zones, up to 30 hunters, 40 active mobs / 200 slots from product contract; historical and earned evidence retained | compatibility probe after economy fix; human Web combat readout, real rewards and persistence; no EXP/Core/Boss edits |
+| MAP01 | layout V4, six ART09 sprites, 16 existing accent slots; #251 source/layout/native capture/zoom gates PASS | technical landmark fix closed at tested SHA; art quality and further source-only integration are pending |
+| Character and eight activities | existing 24 AS-CHAR sets protected; AT13 eight work atlases retained, only verified walk/idle coverage, not all missing frame candidates | canonical runtime binding and animation review as seen in Web; no Ma Ton or AT10 prototype activation |
+| VFX / monsters / equipment icons | existing art/library/candidates indexed in catalogue; design nodes or lab PASS not production approval | VFX HOLD, use existing authorized rendering; verify icon/binding gaps only when player-facing |
+| Web / UI/UX | actual scene + one export preset + existing Web pipeline; 1280×720 native screenshots verified | no current exact-head playable Web acceptance; build/browser gate and human playtest required; no public binary export while source redistribution unverified |
+
+## 3. Verified native visual acceptance — CI251
+[Artifact 15998480140](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/47672971414/artifacts/15998480140); ZIP CRC clean, SHA-256 07d40909dd08734e5125711c1952f82ea7aa1b8a5518d3e3b1b4cb0f0d2a4a48. All nine PNGs decoded at 1280×720 and matched respective manifest SHA-256. All nine state_unchanged_by_capture=true, layout version4. Default camera 35%, focused gate/medicine/main_hall/forge exactly 100% and 180% (float tolerance). Gate and medicine framebuffer white fractions 0.0 in overview and both focus views; actual colored architecture visible. Inspected nine actual native images: #248 white rectangles corrected, hall/forge visible. Hall at 180% detail crop; sparse paved New Game estate and mismatch of simple gate/medicine vs ornate hall remain artistic debt, not owner premium acceptance. Do not reopen the lifetime/parser fix absent regression. Native screenshots do not prove Web.
+CI249 and CI250 had no new earned Save or native screenshot. CI250 #47672066278 failed both independent talisman research and old ART09 WeakRef inferred Variant warning; latter resolved by #251. Do not replay old failed code or suppress failure.
+
+## 4. Unification and art provenance
+Full untruncated Git tree at tested source: 9178 blobs, 181 workflows, 223 enumerated branches, 18 open draft/PRs. These are inventory counts, not quality. PR67, old one-game-v65 and PvE unified RC are ancestors; main differs by one independent AGENTS commit and is thousands of commits behind. Visual candidate 5bcd6e5a all four modified paths exact blobs on 81e5b660. Economy candidate 8d74d782 production paths exact, focused test exact; do not merge its stale checkpoint/handoff or overwrite newer longitudinal QA. Audit/handoff and AT09/AT10 branches provide offline sources, not parallel products. Branch inventory complete; detailed compares limited to current/relevant branches (not all 223 histories or all 18 PRs). Do not delete, close, force-push or indiscriminately merge legacy work. Existing PR67 base remains untouched.
+- [Master catalogue](docs/asset-catalogue/20261206/README.md), [visual review](docs/asset-catalogue/20261206/VISUAL_REVIEW.md), [exact recovery](docs/asset-catalogue/20261206/VISUAL_RECOVERY.md), [premium staging/provenance](docs/asset-catalogue/20261206/PREMIUM_WORLD_INTEGRATION.md), [world art standard](docs/WORLD_ART_PRODUCTION_STANDARD.md). Snapshot art counts refer to pinned source trees; source assets, runtime binds, owner approval, QA and rights are separate. Recovered three ZIPs SHA-256 recorded; 24 rotations/6 Blender sources/15 site-depth pairs staged; no blanket permission to publicly upload original ZIPs. Missing AT09_grand_evolving_sect.zip, AT09_modular_architecture_catalogue.zip and AT10_native_building_navigation_overlay.zip raw bytes unavailable without authorized reattachment.
+- Source tooling is consolidated outside godot/ from pinned environment abfdf007f6bd0cc4f9efd75bc88b76a3b97cc0d5 and character fb72a2b5044b523ac1a19e44877dc957b5b967ab, with catalogue from ccf8089f7d05b3c957c43fbe6595e78d4d81f40d; offline only, no old factory workflows brought into canonical CI. Historical artifact archive remains at [pinned handoff](https://github.com/vuanhtuan161094-byte/TongMonBaDao/tree/71991f874945140d8be51aec9cd2f47b10394cf3/docs/personal-handoff/archive), not runtime or current Save. No unapproved binary redistribution or new asset. For full World T4 integration, preserve MAP01 V4 saved footprints, 45/30/10/8/7 layout, actual anchor and depth; do not flatten offline site composites over live geometry. AT03/AT07 design and seven appearances remain backlog/history until source/owner and runtime gates, not a second product.
+- Canonical runtime paths: godot/src/simulation, godot/data, godot/src/presentation, godot/scenes, selected existing godot/art and godot/assets. source_art, tools/art, labs, outputs, tests and historic docs are source/evidence; no lab as game. Web export exclusions stay intact; actual dynamic dependency/license audit before release, never delete assets by name or counts.
+
+## 5. One prioritized product queue (no parallel version, no checklist inflation)
+1. Fix only actual CI250 paid preparation blocker on latest HEAD: inspect real starter talisman demand and fixture vs frozen owner decision. Preserve source IDs, price/receipt, optional hunt support, all gates and Save. Re-run focused paid consumer, exact CI248 restore, short real playtest-first continuation and original invariants. If a newer verified Save exists use it with exact provenance. Do not force 8/8 or speculative balance.
+2. Use existing canonical [web-playtest] on same coherent accepted source; actual browser canvas, disciple and warehouse navigation/reload then real New Game → recruitment → job/production → hunt → loot → save/reload. No public deployment or restricted binary upload without clearance; one Web product, not separate VFX lab or desktop target.
+3. Fix actual player-facing UI/UX/combat issues from that journey; make each facility usable and readable. Reuse existing art, animation and coherent MAP01. World T4 is visual benchmark, not alternate map. Do not delay playable build for optional Ma Ton, 3D, or 7-grade art experiments.
+4. Finish only essential premium world/actor/icon bindings and visual gaps with existing cleared assets. Re-check affected screenshot/Web gates once per coherent batch. Keep VFX HOLD unless separate explicit owner authorization.
+5. Single release acceptance: exact gameplay + native and browser + Save integrity + rights/export check + human playtest; one deliverable. No main merge or release tag by default. No release-ready claim yet.
+
+Status: ONE CANONICAL PRODUCT IDENTIFIED / SOURCE AND PROVENANCE CONSOLIDATED / NATIVE LANDMARK FIX TECHNICALLY ACCEPTED / ECONOMY AND WEB E2E OPEN. Docs/tool-only consolidation does not alter tested runtime or trigger another game CI.
+<!-- TMB_CURRENT_STATUS_END -->
+
+---
+
+# Lịch sử checkpoint — không dùng làm chỉ thị hiện hành
+
+<!-- HISTORICAL_STATUS_SNAPSHOT_BEGIN -->
+<a id="tmb-previous-status-20261206"></a>
 
 # TÔNG MÔN BÁ ĐẠO — TIẾN ĐỘ HỢP NHẤT
 
@@ -327,7 +382,7 @@ Các link source dưới đây pin `bb575f3`; hồ sơ thiết kế/authority đ
 [closure-economy]: https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/0aacece962e903d0f9989ff391867b760168c21f/godot/src/simulation/economy/economy_system.gd
 [closure-hunting]: https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/0aacece962e903d0f9989ff391867b760168c21f/godot/src/simulation/combat/hunting_map_v2.gd
 
-<!-- TMB_CURRENT_STATUS_END -->
+<!-- HISTORICAL_STATUS_SNAPSHOT_END -->
 
 ---
 

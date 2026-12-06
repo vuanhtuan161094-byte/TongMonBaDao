@@ -1,0 +1,32 @@
+[
+  {
+    "id": "jian",
+    "slug": "jian",
+    "author": "vinish.dev",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://vinish.dev/free-3d-models/katanas-and-asian-weapons",
+    "url": "https://vinish-models.pages.dev/katanas-and-asian-weapons/jian.glb",
+    "expected_sha256": "6b6699b26935f63323150237cbc47f18d957b987f3f296bb832ad3d161684d4b"
+  },
+  {
+    "id": "crystal",
+    "slug": "crystal-sword",
+    "author": "vinish.dev",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://vinish.dev/free-3d-models/fantasy-weapons",
+    "url": "https://vinish-models.pages.dev/fantasy-weapons/crystal-sword.glb",
+    "expected_sha256": "0fc3cd571aaa8289edaeb2fbb9f807274c504ff7f63cf28de7de986bf4e25860"
+  },
+  {
+    "id": "flame",
+    "slug": "flame-sword",
+    "author": "vinish.dev",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://vinish.dev/free-3d-models/fantasy-weapons",
+    "url": "https://vinish-models.pages.dev/fantasy-weapons/flame-sword.glb",
+    "expected_sha256": "fc4433fa4c502876152252c4fb80dcab3112e7882d251e8641eacee0862f173f"
+  }
+]

@@ -1,0 +1,6 @@
+# Isolated REAL MODEL BAKE PILOT
+No changes to game source, assets, main, Save or economy. This branch is a test only.
+Source: vinish.dev Chinese Buildings collection CC BY 4.0 (https://vinish.dev/free-3d-models/chinese-buildings), with a CC0 Godot Asset Store pavilion fallback (https://store.godotengine.org/asset/vvaytoyek/chinese-four-corner-pavilion-free/).
+Downloads are not presumed successful. Actual file type, size and hashes are recorded. No model creation fallback. CC BY credits and modifications (scaled, rendered, rotated) must travel with derived sprites; no redistribution of source archive required.
+Camera orthographic 45 deg azimuth, elevation asin(26/50), 50x26 projected tile. Same source mesh, 4 true Z rotations. Transparent RGBA and explicit ground anchor after crop. 2x bake resolution. 3 isolated previews at 34,100,180%. No navigation approval: ground envelope test only; actual wall/work-slot/depth maps require source geometry review. Keep existing AT09/AT10 until owner approves actual art and native integration. 
+Public repository standard Ubuntu runner, no paid service or larger runner. Artifact retained one day. A workflow run is not evidence of success until status and outputs are checked.
