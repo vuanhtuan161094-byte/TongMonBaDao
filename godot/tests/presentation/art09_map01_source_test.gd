@@ -23,7 +23,7 @@ func _run() -> void:
             quit(1)
             return
         # The production draw callback does not hold a local reference until render.
-        var retained := weakref(tex)
+        var retained: WeakRef = weakref(tex)
         var original_rid := tex.get_rid()
         tex = null
         if retained.get_ref() == null:
