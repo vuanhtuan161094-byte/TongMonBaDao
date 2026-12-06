@@ -23,8 +23,8 @@ func _run() -> void:
             quit(1)
             return
         # The production draw callback does not hold a local reference until render.
-        var retained := weakref(tex)
-        var original_rid := tex.get_rid()
+        var retained: WeakRef = weakref(tex) as WeakRef
+        var original_rid: RID = tex.get_rid()
         tex = null
         if retained.get_ref() == null:
             push_error("ART09 texture freed after draw scope: "+str(kind))
