@@ -19,6 +19,7 @@ const PVE_STREAM_HALF_WIDTH := 2.9 # navigation cells
 const PVE_STREAM_TEXTURE_PERIOD := 150.0
 const MAP01_MEADOW: Texture2D = preload("res://art/onegame_world_r2/map01_meadow.svg")
 const ART09_MAP01 = preload("res://src/presentation/p3/art09_map01_source.gd")
+const MASTER_ART = preload("res://src/presentation/p3/map01_master_art.gd")
 const MAP01_PAVING: Texture2D = preload("res://art/onegame_world_r2/map01_paving.svg")
 const SECT_FLAGSTONE: Texture2D = preload("res://art/onegame_world_r2/map01_sect_flagstone.svg")
 # Original visual candidates for existing navigable landmarks; no new buildings.
@@ -270,6 +271,7 @@ var residence_road_signature := ""
 var preview_routes: Dictionary = {}
 var lab_routes_ready := false
 var source_art: SectMap25SourceArt
+var master_art := MASTER_ART.new()
 var render_art: Dictionary = {}
 # Experimental visual-only artwork is separate from source_art.status().
 var candidate_site_art: Dictionary = {}
@@ -676,6 +678,25 @@ func _record_preview_route(route_id: String, from_cell: Vector2i, to_cell: Vecto
 
 # Exact-SHA gated, individually optional Source A images. Fail-closed:
 # no texture is drawn just because a file happens to have the correct name.
+func _master_active() -> bool:
+    return not pve_landscape and map_layout_version >= SectResidenceSiteV1.ISOMETRIC_LAYOUT and master_art.ready
+
+func _load_master_perimeter() -> void:
+    # Preserve existing V4 accent cells, including the gate opening.
+    var aliases := {"rock":"rock_cluster","bamboo":"bamboo","peach":"peach","pond":"pond"}
+    for tile: Vector2i in ART09_MAP01.ACCENTS:
+        var kind := str(aliases[ART09_MAP01.ACCENTS[tile]])
+        var row := master_art.entry_for_decor(kind)
+        var tex := row["texture"] as Texture2D
+        var chunk := Vector2i(tile.x/CHUNK,tile.y/CHUNK)
+        if not decoration_items_by_chunk.has(chunk):
+            decoration_items_by_chunk[chunk] = []
+        (decoration_items_by_chunk[chunk] as Array).append({
+            "world":project(Vector2(tile)),"texture":tex,
+            "scale":minf(0.5,minf(120.0/tex.get_width(),115.0/tex.get_height())),
+            "cell":tile,"anchor":row["anchor"]
+        })
+
 func _load_verified_source_art() -> void:
     source_art = SectMap25SourceArt.new()
     render_art.clear()
@@ -683,6 +704,19 @@ func _load_verified_source_art() -> void:
     vis07_mine_owner_art_loaded = false
     variant_v3_textures.clear()
     decoration_items_by_chunk.clear()
+    if not pve_landscape and map_layout_version >= SectResidenceSiteV1.ISOMETRIC_LAYOUT:
+        if master_art.load_all():
+            _load_master_perimeter()
+            terrain_overlays_by_chunk.clear()
+            road_overlays_by_chunk.clear()
+            art_source_status = {"master_ready":true,"accepted_count":47,"source":MASTER_ART.MASTER_SHA}
+            art_loaded_count = 47
+            fallback_art_count = 0
+            pve_static_queue_dirty = true
+            queue_redraw()
+            return
+        if master_art.status != "master_pack_absent":
+            push_warning("MAP01 MASTER rejected: "+master_art.status)
     # V3 is additive; if any PNG is absent the canonical worksite fallback stays visible.
     for path_v3 in V3_ART.all_paths():
         if not ResourceLoader.exists(path_v3, "Texture2D"):
@@ -1046,6 +1080,8 @@ func _draw_pve_breeze() -> void:
             draw_colored_polygon(PackedVector2Array([at-axis,at+normal,at+axis,at-normal]),Color(0.62,0.68,0.43,0.18))
  
 func _verified_house_art_count() -> int:
+    if _master_active():
+        return HOUSE_TEXTURES.size()
     var loaded := 0
     for value in HOUSE_TEXTURES.values():
         if render_art.has(str(value)):
@@ -1234,7 +1270,7 @@ func refresh_from_state(state: SimulationState) -> void:
         var pb: Vector2 = b["world"]
         return pa.y < pb.y)
     display_instances = rows
-    fallback_art_count = maxi(0,rows.size()-_verified_house_art_count())
+    fallback_art_count = 0 if _master_active() else maxi(0,rows.size()-_verified_house_art_count())
     pve_static_queue_dirty = true
     queue_redraw()
 
@@ -1785,6 +1821,13 @@ func _pve_ground_tone(cell: Vector2i) -> Color:
     return tone.lerp(Color(1.0,0.89,0.68),path_weight*0.68)
 
 
+func _sect_ground_tone(cell: Vector2i) -> Color:
+    if not _master_active():
+        return SectMapD2Landscape.ground_color(cell,STARTER,preview_roads,map_layout_version)
+    # World T4 meadow palette; smooth broad variation, not a new map model.
+    var drift := 0.035*sin(float(cell.x)*0.31+float(cell.y)*0.13)+0.025*cos(float(cell.x-cell.y)*0.19)
+    return Color(139.0/255.0+drift,164.0/255.0+drift,126.0/255.0+drift,1.0)
+
 func _ground_mesh_for_chunk(chunk_id: Vector2i) -> ArrayMesh:
     if ground_chunk_meshes.has(chunk_id):
         return ground_chunk_meshes[chunk_id] as ArrayMesh
@@ -1802,7 +1845,7 @@ func _ground_mesh_for_chunk(chunk_id: Vector2i) -> ArrayMesh:
             # the old repeated checkerboard; this remains VIEW ONLY.
             # PVE uses its hand-painted forest-ground candidate directly;
             # route and river readability come from their separate overlays.
-            var tone := _pve_ground_tone(cell) if pve_landscape else SectMapD2Landscape.ground_color(cell,STARTER,preview_roads,map_layout_version)
+            var tone := _pve_ground_tone(cell) if pve_landscape else _sect_ground_tone(cell)
             var base := vertices.size()
             vertices.append_array(PackedVector2Array([
                 center+Vector2(0,-HALF_H),center+Vector2(HALF_W,0),
@@ -1835,7 +1878,7 @@ func _ground_mesh_for_chunk(chunk_id: Vector2i) -> ArrayMesh:
                     var sum := tone
                     for offset in [Vector2i(d.x,0),Vector2i(0,d.y),d]:
                         var near_cell: Vector2i = cell+offset
-                        sum += SectMapD2Landscape.ground_color(near_cell,STARTER,preview_roads,map_layout_version)
+                        sum += _sect_ground_tone(near_cell)
                     colors.append(sum*0.25)
             indices.append_array(PackedInt32Array([
                 base,base+1,base+2,base,base+2,base+3
@@ -2197,16 +2240,32 @@ func _draw_masterplan_district_signs() -> void:
             draw_set_transform(Vector2.ZERO,0.0,Vector2.ONE)
         return
 
+func _draw_master_roads() -> void:
+    var paving := master_art.material_texture("paving")
+    for chunk_id: Vector2i in active_chunks:
+        var origin := chunk_id*CHUNK
+        for iy in range(origin.y,mini(origin.y+CHUNK,GRID.y)):
+            for ix in range(origin.x,mini(origin.x+CHUNK,GRID.x)):
+                var cell := Vector2i(ix,iy)
+                if preview_roads.has(cell):
+                    var center := project(Vector2(cell))
+                    draw_texture_rect(paving,Rect2(center-Vector2(HALF_W,HALF_H),Vector2(HALF_W*2.0,HALF_H*2.0)),false)
+
 func _draw() -> void:
     # Ground layer first: cached meshes remain valid for all camera positions.
     # Visibility still uses the original active_chunks and the existing camera.
     var stone_field := pve_landscape and is_pve_open_field()
     for chunk_id in active_chunks:
         var ground := PVE_STONE_CLEARING if stone_field else (pve_ground_texture if pve_landscape and pve_ground_texture != null else (R2_GROUND if pve_landscape else MAP01_MEADOW))
+        if _master_active():
+            ground = master_art.material_texture("meadow")
         draw_mesh(_ground_mesh_for_chunk(chunk_id),ground)
     if stone_field:
         _draw_pve_stone_details()
-    if not pve_landscape:
+    if _master_active():
+        _draw_master_roads()
+        _draw_sect_estate_border()
+    elif not pve_landscape:
         # Unified paved estate. Roads are still used by the simulation and
         # construction checks, but are no longer painted as separate strips.
         for chunk_id in active_chunks:
@@ -2816,6 +2875,10 @@ func _draw_placement_preview() -> void:
     var door_center := project(Vector2(door))
     draw_circle(door_center,8.0,Color(0.25,0.80,1.0,0.95))
     draw_circle(door_center,3.0,Color(0.94,0.98,0.91,1.0))
+    if _master_active():
+        var master_tint := Color(0.75,1.0,0.82,0.50) if valid else Color(1.0,0.65,0.60,0.46)
+        master_art.draw_site(self,project(Vector2(origin)),"residence","A",master_tint)
+        return
     var art_key := str(HOUSE_TEXTURES["residence"])
     if render_art.has(art_key):
         var texture: Texture2D = render_art[art_key]
@@ -2888,6 +2951,11 @@ func _draw_building(p: Vector2,kind: String, managed: bool, allow_detail: bool =
     var chosen_view := view_direction
     if vis10_b_preview_enabled and vis10_preview_directions.has(building_id):
         chosen_view = str(vis10_preview_directions[building_id])
+    if _master_active():
+        var master_view := "B" if chosen_view == "B" and kind != "gate" else "A"
+        if not master_art.draw_site(self,p,kind,master_view):
+            push_error("MAP01 MASTER missing live site: "+kind)
+        return
     # Always keep all 100 actual producers in display_instances, but do NOT
     # paint 100 huge candidate buildings in a far overview. This is view LOD,
     # not reducing valid BuildingState instances or workers.

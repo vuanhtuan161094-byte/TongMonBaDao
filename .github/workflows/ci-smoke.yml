@@ -391,6 +391,17 @@ jobs:
   # Explicitly requested one-off visual capture; ordinary pushes remain smoke-only.
       # Preserve the earned continuation before independent visual acceptance.
       # A failure in either domain still fails the job; no competing Save.
+      - name: MAP01 MASTER source activation gate
+        timeout-minutes: 5
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[map01-master]') }}
+        run: |
+          set -euo pipefail
+          if [[ -f godot/art/map01/master/manifest.json ]]; then
+            bash tools/qa/run_godot_strict.sh --headless --path godot --editor --import
+            bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/presentation/map01_master_source_test.gd -- --require-master
+          else
+            bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/presentation/map01_master_source_test.gd
+          fi
       - name: MAP01 ART09 source and canonical layout acceptance
         id: map01_art_acceptance
         timeout-minutes: 12
