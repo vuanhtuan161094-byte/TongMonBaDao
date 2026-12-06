@@ -39,6 +39,9 @@ func _run() -> void:
 		return
 	var state_before := state.to_dict().duplicate(true)
 	var mode := str(args[1]) if args.size() > 1 else "default"
+	var focus_kind: String = ""
+	var focus_zoom: float = 0.0
+	var focus_point: Vector2 = Vector2.ZERO
 	if mode == "benchmark":
 		await _run_benchmark(args[0],int(state_before.get("tick",0)))
 		return
@@ -81,6 +84,38 @@ func _run() -> void:
 		if StringName(scene.get("selected_production_instance_id")) != target.id:
 			_fail("P3.2 selected a different producer than %s" % str(target.id))
 			return
+	elif mode.begins_with("map01-focus:"):
+		# Exercise the actual production camera, never substitute a render.
+		var parts: PackedStringArray = mode.split(":")
+		if parts.size() != 3 or parts[1] not in ["gate","medicine","main_hall","forge"] or parts[2] not in ["100","180"]:
+			_fail("invalid MAP01 focus mode: "+mode)
+			return
+		focus_kind = parts[1]
+		focus_zoom = float(parts[2])/100.0
+		if iso.map_layout_version != SectResidenceSiteV1.ISOMETRIC_LAYOUT:
+			_fail("MAP01 focus requires actual layout V4")
+			return
+		var found: bool = false
+		for item in iso.display_instances:
+			if str(item["destination"]) != focus_kind:
+				continue
+			focus_point = Vector2(item["world"])
+			if focus_kind in ["gate","medicine"]:
+				var maximum: Vector2 = Vector2(iso.MAP01_LANDMARK_SIZES[focus_kind])*iso._map01_art_scale(focus_kind,str(item["building_id"]))
+				var art_scale: float = ART09_SOURCE.fit_scale(focus_kind,maximum)
+				focus_point += (Vector2(ART09_SOURCE.SOURCES[focus_kind]["size"])*0.5-ART09_SOURCE.anchor_for(focus_kind))*art_scale
+			else:
+				# At 180% the hall may exceed the viewport; capture its roof detail.
+				focus_point -= Vector2(0,45)
+			found = true
+			break
+		if not found:
+			_fail("no canonical MAP01 display destination: "+focus_kind)
+			return
+		var legacy_point: Vector2 = iso.LEGACY_ANCHOR+focus_point-iso.project(iso.CENTER_CELL)
+		var transform: Dictionary = SectMapCamera.focus_transform(legacy_point,focus_zoom)
+		scene.call("_apply_camera",float(transform["zoom"]),Vector2(transform["position"]),false)
+		await process_frame
 	elif mode == "panzoom":
 		scene.call("_pan_camera",Vector2(-82,42))
 		await process_frame
@@ -92,6 +127,10 @@ func _run() -> void:
 	for _redraw in range(2):
 		await process_frame
 		await RenderingServer.frame_post_draw
+	if not focus_kind.is_empty():
+		if not is_equal_approx(iso.camera.zoom.x,focus_zoom) or _screen_for_world(iso,focus_point).distance_to(SectMapCamera.VIEW_RECT.get_center()) > 2.0:
+			_fail("actual MAP01 camera did not reach requested focus/zoom: "+mode)
+			return
 	var image := viewport.get_texture().get_image()
 	if image == null or image.get_size() != EXPECTED_VIEWPORT:
 		_fail("root viewport image has unexpected size")
@@ -131,10 +170,16 @@ func _run() -> void:
 	var decoration_count := 0
 	for entries in iso.decoration_items_by_chunk.values():
 		decoration_count += (entries as Array).size()
-	var landmark_probe: Dictionary = _art09_landmark_probe(image,iso) if mode == "default" else {"checked":false,"pass":true}
+	var landmark_probe: Dictionary = {"checked":false,"pass":true,"reason":"non-landmark capture"}
+	if mode == "default":
+		landmark_probe = _art09_landmark_probe(image,iso)
+	elif focus_kind in ["gate","medicine"]:
+		landmark_probe = _art09_landmark_probe(image,iso,focus_kind)
 	var manifest := {
 		"label": args[1] if args.size() > 1 else "runtime",
 		"map_layout_version":iso.map_layout_version,
+		"focus_destination":focus_kind,
+		"requested_zoom":focus_zoom,
 		"art09_landmark_framebuffer":landmark_probe,
 		"scene": MAIN_SCENE,
 		"godot": Engine.get_version_info(),
@@ -180,7 +225,7 @@ func _run() -> void:
 # Exact projected landmark rectangles, not hardcoded screen coordinates.
 # Detect the specific opaque-white missing-texture regression seen in #248.
 # Nonwhite pixels alone do not establish artistic acceptance or exact identity.
-func _art09_landmark_probe(image: Image, iso: SectIsometricWorldV1) -> Dictionary:
+func _art09_landmark_probe(image: Image, iso: SectIsometricWorldV1, only_kind: String = "") -> Dictionary:
 	if iso.map_layout_version < SectResidenceSiteV1.ISOMETRIC_LAYOUT:
 		return {"checked":false,"pass":true,"reason":"legacy layout"}
 	var records: Dictionary = {}
@@ -189,7 +234,7 @@ func _art09_landmark_probe(image: Image, iso: SectIsometricWorldV1) -> Dictionar
 	var clip := Rect2i(Vector2i(iso.MAP_SCREEN_OFFSET),Vector2i(iso.VIEW_SIZE))
 	for item in iso.display_instances:
 		var kind := str(item["destination"])
-		if kind not in ["gate","medicine"]:
+		if kind not in ["gate","medicine"] or (not only_kind.is_empty() and kind != only_kind):
 			continue
 		var maximum := Vector2(iso.MAP01_LANDMARK_SIZES[kind])*iso._map01_art_scale(kind,str(item["building_id"]))
 		var scale := ART09_SOURCE.fit_scale(kind,maximum)*zoom
@@ -211,7 +256,8 @@ func _art09_landmark_probe(image: Image, iso: SectIsometricWorldV1) -> Dictionar
 		var passed := pixels >= 100 and region == full and fraction < 0.75
 		valid = valid and passed
 		records[kind] = {"rect":[region.position.x,region.position.y,region.size.x,region.size.y],"white_fraction":fraction,"pixels":pixels,"pass":passed}
-	return {"checked":true,"pass":valid and records.has("gate") and records.has("medicine"),"landmarks":records,"white_fraction_limit":0.75}
+	var complete: bool = records.has("gate") and records.has("medicine") if only_kind.is_empty() else records.has(only_kind)
+	return {"checked":true,"pass":valid and complete,"landmarks":records,"white_fraction_limit":0.75}
 
 func _screen_for_world(map_world: SectIsometricWorldV1, world: Vector2) -> Vector2:
 	return map_world.MAP_SCREEN_OFFSET+map_world.VIEW_SIZE*0.5+(world-map_world.camera.position)*map_world.camera.zoom.x
