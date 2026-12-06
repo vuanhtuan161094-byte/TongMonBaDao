@@ -174,13 +174,26 @@ func _run() -> void:
 				_fail("PV01 footprint overlap at %s: %s / %s" % [str(tile),str(occupied[tile]),kind])
 				return
 			occupied[tile] = kind
-	for art_key in [iso.HOUSE_TEXTURES["main_hall"],iso.HOUSE_TEXTURES["warehouse"],iso.HOUSE_TEXTURES["forge"]]:
-		if not iso.render_art.has(str(art_key)):
-			_fail("verified building texture did not load: %s" % str(art_key))
+	if layout_version >= SectResidenceSiteV1.ISOMETRIC_LAYOUT and FileAccess.file_exists(iso.MASTER_ART.MANIFEST):
+		if not iso._master_active() or not bool(iso.art_source_status.get("master_ready",false)) or iso.fallback_art_count != 0:
+			_fail("MAP01 V4 must activate the exact MASTER pack")
 			return
-	if not bool(iso.art_source_status.get("manifest_valid",false)) or int(iso.art_source_status.get("missing_count",0)) != 0 or int(iso.art_source_status.get("rejected_count",0)) != 0:
-		_fail("layout-used MAP25 textures failed their SHA gate: %s" % str(iso.art_source_status))
-		return
+		for kind: String in iso.MASTER_ART.REQUIRED_SITES:
+			for view: String in ["A","B"]:
+				if iso.master_art.entry_for_site(kind,view).is_empty():
+					_fail("MASTER missing site texture: "+kind+":"+view)
+					return
+		if iso.master_art.material_texture("paving") == null or iso.master_art.material_texture("meadow") == null:
+			_fail("MASTER terrain materials missing")
+			return
+	else:
+		for art_key in [iso.HOUSE_TEXTURES["main_hall"],iso.HOUSE_TEXTURES["warehouse"],iso.HOUSE_TEXTURES["forge"]]:
+			if not iso.render_art.has(str(art_key)):
+				_fail("verified building texture did not load: %s" % str(art_key))
+				return
+		if not bool(iso.art_source_status.get("manifest_valid",false)) or int(iso.art_source_status.get("missing_count",0)) != 0 or int(iso.art_source_status.get("rejected_count",0)) != 0:
+			_fail("layout-used MAP25 textures failed their SHA gate: %s" % str(iso.art_source_status))
+			return
 	# The sect now has one continuous flagstone material. Verify coverage
 	# independently from the protected route graph and original art registry.
 	var paving_bounds: Rect2i = SectResidenceSiteV1.construction_bounds(layout_version) if layout_version >= 4 else iso.STARTER
@@ -207,7 +220,7 @@ func _run() -> void:
 		var road_kind := iso._road_key(cell)
 		road_used[road_kind] = int(road_used.get(road_kind,0))+1
 		var texture_path := "env01_assets/roads/"+str(iso.ROAD_TEXTURES[road_kind])
-		if not iso.render_art.has(texture_path):
+		if not iso._master_active() and not iso.render_art.has(texture_path):
 			_fail("road tile %s has no verified texture %s" % [str(cell),texture_path])
 			return
 	for kind in iso.ROAD_TEXTURES.keys():

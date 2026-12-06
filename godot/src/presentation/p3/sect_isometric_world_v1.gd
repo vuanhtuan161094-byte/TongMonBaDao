@@ -272,6 +272,7 @@ var preview_routes: Dictionary = {}
 var lab_routes_ready := false
 var source_art: SectMap25SourceArt
 var master_art := MASTER_ART.new()
+var master_activation_logged := false
 var render_art: Dictionary = {}
 # Experimental visual-only artwork is separate from source_art.status().
 var candidate_site_art: Dictionary = {}
@@ -709,8 +710,11 @@ func _load_verified_source_art() -> void:
             _load_master_perimeter()
             terrain_overlays_by_chunk.clear()
             road_overlays_by_chunk.clear()
-            art_source_status = {"master_ready":true,"accepted_count":47,"source":MASTER_ART.MASTER_SHA}
-            art_loaded_count = 47
+            art_source_status = {"master_ready":true,"accepted_count":32,"source":MASTER_ART.MASTER_SHA,"manifest_sha256":MASTER_ART.MANIFEST_SHA}
+            art_loaded_count = 32
+            if not master_activation_logged:
+                master_activation_logged = true
+                print("MAP01 MASTER ACTIVE "+MASTER_ART.MANIFEST_SHA+" textures=32")
             fallback_art_count = 0
             pve_static_queue_dirty = true
             queue_redraw()

@@ -392,6 +392,7 @@ jobs:
       # Preserve the earned continuation before independent visual acceptance.
       # A failure in either domain still fails the job; no competing Save.
       - name: MAP01 MASTER source activation gate
+        id: map01_master_acceptance
         timeout-minutes: 12
         if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[map01-master]') }}
         env:
@@ -403,17 +404,14 @@ jobs:
             bash tools/ui/stage_facility_fonts.sh
             bash tools/qa/run_godot_strict.sh --headless --path godot --editor --import
           fi
-          if [[ -f godot/art/map01/master/manifest.json ]]; then
-            timeout --kill-after=10s 180s bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/presentation/map01_master_source_test.gd -- --require-master
-          else
-            timeout --kill-after=10s 180s bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/presentation/map01_master_source_test.gd
-          fi
+          test -s godot/art/map01/master/manifest.json
+          timeout --kill-after=10s 180s bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/presentation/map01_master_source_test.gd -- --require-master
       - name: MAP01 ART09 source and canonical layout acceptance
         id: map01_art_acceptance
         timeout-minutes: 12
-        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[map01-art]') }}
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && (!contains(github.event.head_commit.message, '[map01-master]') || steps.map01_master_acceptance.outcome == 'success') && github.event_name == 'push' && contains(github.event.head_commit.message, '[map01-art]') }}
         env:
-          EXACT_IMPORT_READY: ${{ steps.late_game_import.outcome == 'success' && '1' || '0' }}
+          EXACT_IMPORT_READY: ${{ (steps.late_game_import.outcome == 'success' || steps.map01_master_acceptance.outcome == 'success') && '1' || '0' }}
         run: |
           set -euo pipefail
           # Reuse only an already successful strict import in this exact-SHA job.

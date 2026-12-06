@@ -3,9 +3,10 @@ extends RefCounted
 ## No new layout, save fields, work slots, simulation or PvE data.
 const ROOT := "res://art/map01/master/"
 const MANIFEST := ROOT + "manifest.json"
+const MANIFEST_SHA := "64e96b415f0b8bb09c3c3881537de67c311c7cefef028857835930b66078822f"
 const MASTER_SHA := "c90256dc9b629f90cbfce01087662dbc52f06c5c66bbcfaa9f52fb2edebcb7cf"
 const REQUIRED_SITES := ["main_hall","warehouse","forge","residence","cultivation","ren_than_duong","medicine","alchemy_hall","mine","linh_forest","spirit_field","guidance","gate"]
-const REQUIRED_DECOR := ["pine","bamboo","green_tree","gold_tree","peach","white_blossom","rock_cluster","pond","willow","wisteria","fern","broadleaf","blue_shrub","white_shrub","pink_shrub","yellow_flowers","purple_flowers","reed","small_rocks"]
+const REQUIRED_DECOR := ["bamboo","pond","rock_cluster","peach"]
 const REQUIRED_MATERIALS := ["meadow","paving"]
 var ready := false
 var status := "not_checked"
@@ -24,6 +25,8 @@ func load_all() -> bool:
     _attempted = true
     if not FileAccess.file_exists(MANIFEST):
         return _reject("master_pack_absent")
+    if FileAccess.get_sha256(MANIFEST) != MANIFEST_SHA:
+        return _reject("manifest_digest_mismatch")
     var f := FileAccess.open(MANIFEST,FileAccess.READ)
     if f == null:
         return _reject("manifest_open_failed")
@@ -40,6 +43,8 @@ func load_all() -> bool:
     var all_materials: Variant = doc.get("materials")
     if not all_sites is Dictionary or not all_decor is Dictionary or not all_materials is Dictionary:
         return _reject("manifest_sections_missing")
+    if all_sites.size() != REQUIRED_SITES.size() or all_decor.size() != REQUIRED_DECOR.size() or all_materials.size() != REQUIRED_MATERIALS.size():
+        return _reject("manifest_scope_mismatch")
     var next_sites: Dictionary = {}
     var next_decor: Dictionary = {}
     var next_materials: Dictionary = {}

@@ -37,6 +37,9 @@ func _run() -> void:
 	if state == null or not bool(scene.get("runtime_ready")) or iso == null:
 		_fail("capture did not mount the real P3.2 runtime/map")
 		return
+	if iso.map_layout_version >= SectResidenceSiteV1.ISOMETRIC_LAYOUT and FileAccess.file_exists(iso.MASTER_ART.MANIFEST) and not iso._master_active():
+		_fail("MASTER pack present but live renderer inactive")
+		return
 	var state_before := state.to_dict().duplicate(true)
 	var mode := str(args[1]) if args.size() > 1 else "default"
 	var focus_kind: String = ""
@@ -100,7 +103,15 @@ func _run() -> void:
 			if str(item["destination"]) != focus_kind:
 				continue
 			focus_point = Vector2(item["world"])
-			if focus_kind in ["gate","medicine"]:
+			if iso._master_active():
+				var view: String = "B" if str(item.get("view_direction","A")) == "B" and focus_kind != "gate" else "A"
+				var entry: Dictionary = iso.master_art.entry_for_site(focus_kind,view)
+				if entry.is_empty():
+					_fail("MASTER missing focus texture: "+focus_kind)
+					return
+				var focus_texture: Texture2D = entry["texture"] as Texture2D
+				focus_point += (focus_texture.get_size()*0.5-Vector2(entry["anchor"]))*0.5
+			elif focus_kind in ["gate","medicine"]:
 				var maximum: Vector2 = Vector2(iso.MAP01_LANDMARK_SIZES[focus_kind])*iso._map01_art_scale(focus_kind,str(item["building_id"]))
 				var art_scale: float = ART09_SOURCE.fit_scale(focus_kind,maximum)
 				focus_point += (Vector2(ART09_SOURCE.SOURCES[focus_kind]["size"])*0.5-ART09_SOURCE.anchor_for(focus_kind))*art_scale
@@ -203,6 +214,7 @@ func _run() -> void:
 		"selected_building": str(scene.get("selected_building")),
 		"selected_production_instance_id": str(scene.get("selected_production_instance_id")),
 		"source_art": iso.art_source_status,
+		"master_active": iso._master_active(),
 		"png_path": output,
 		"png_sha256": FileAccess.get_sha256(output)
 	}
@@ -240,6 +252,14 @@ func _art09_landmark_probe(image: Image, iso: SectIsometricWorldV1, only_kind: S
 		var scale := ART09_SOURCE.fit_scale(kind,maximum)*zoom
 		var size := Vector2(ART09_SOURCE.SOURCES[kind]["size"])*scale
 		var top_left := _screen_for_world(iso,Vector2(item["world"]))-ART09_SOURCE.anchor_for(kind)*scale
+		if iso._master_active():
+			var entry: Dictionary = iso.master_art.entry_for_site(kind,"A")
+			if entry.is_empty():
+				return {"checked":true,"pass":false,"reason":"MASTER missing landmark:"+kind}
+			var master_texture: Texture2D = entry["texture"] as Texture2D
+			scale = 0.5*zoom
+			size = master_texture.get_size()*scale
+			top_left = _screen_for_world(iso,Vector2(item["world"]))-Vector2(entry["anchor"])*scale
 		var lo := Vector2i(top_left.ceil())
 		var hi := Vector2i((top_left+size).floor())
 		var full := Rect2i(lo,hi-lo)

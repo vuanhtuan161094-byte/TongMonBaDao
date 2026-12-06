@@ -40,5 +40,5 @@ func _initialize() -> void:
     world.pve_landscape = true
     assert(not world._master_active())
     world.free()
-    print("MAP01 MASTER RESOURCE GATE PASS: 26 sites, 19 decor, 2 materials; PvE excluded. Visual acceptance still required.")
+    print("MAP01 MASTER RESOURCE GATE PASS: 26 site views, 4 original Blender decor, 2 materials; PvE excluded. Visual acceptance still required.")
     quit(0)

@@ -1,0 +1,6048 @@
+{
+  "schema": "tmb.map01.master.runtime.v1",
+  "master_sha256": "c90256dc9b629f90cbfce01087662dbc52f06c5c66bbcfaa9f52fb2edebcb7cf",
+  "source_head": "6bc0d76c82c37318ea5ad0a3fe12172ad3fc5ee6",
+  "pixel_scale": 2,
+  "projection": [
+    50,
+    26
+  ],
+  "sites": {
+    "main_hall": {
+      "A": {
+        "file": "main_hall_0.png",
+        "size": [
+          565,
+          368
+        ],
+        "anchor": [
+          283.0,
+          217.0
+        ],
+        "sha256": "c667fc0a6c4cfd1bf33c5206fe53f41409df1c2c0185283f0e351ab634a8d951",
+        "footprint": [
+          7,
+          5
+        ],
+        "center_offset": [
+          0,
+          0
+        ],
+        "source": "master_module_composite",
+        "compact_reassembly": false,
+        "fit_scale": 0.6125,
+        "modules": 117,
+        "t4_core_additions": 0,
+        "source_bounds": [
+          0.0,
+          0.0,
+          0.0,
+          10.0,
+          8.0,
+          3.59
+        ],
+        "actual_bounds": [
+          -3.0625,
+          -2.45,
+          0.0,
+          3.0625,
+          2.45,
+          2.198875
+        ],
+        "instances": [
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -3.0625,
+              -2.45,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -3.0625,
+              -1.8375,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -3.0625,
+              -1.225,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -3.0625,
+              -0.6125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -3.0625,
+              0.0,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -3.0625,
+              0.6125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -3.0625,
+              1.225,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -3.0625,
+              1.8375,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -2.45,
+              -2.45,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -2.45,
+              -1.8375,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -2.45,
+              -1.225,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -2.45,
+              -0.6125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -2.45,
+              0.0,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -2.45,
+              0.6125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -2.45,
+              1.225,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -2.45,
+              1.8375,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -1.8375,
+              -2.45,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -1.8375,
+              -1.8375,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -1.8375,
+              -1.225,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -1.8375,
+              -0.6125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -1.8375,
+              0.0,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -1.8375,
+              0.6125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -1.8375,
+              1.225,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -1.8375,
+              1.8375,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -1.225,
+              -2.45,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -1.225,
+              -1.8375,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -1.225,
+              -1.225,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -1.225,
+              -0.6125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -1.225,
+              0.0,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -1.225,
+              0.6125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -1.225,
+              1.225,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -1.225,
+              1.8375,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -0.6125,
+              -2.45,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -0.6125,
+              -1.8375,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -0.6125,
+              -1.225,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -0.6125,
+              -0.6125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -0.6125,
+              0.0,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -0.6125,
+              0.6125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -0.6125,
+              1.225,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -0.6125,
+              1.8375,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              0.0,
+              -2.45,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              0.0,
+              -1.8375,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              0.0,
+              -1.225,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              0.0,
+              -0.6125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              0.0,
+              0.6125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              0.0,
+              1.225,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              0.0,
+              1.8375,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              0.6125,
+              -2.45,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              0.6125,
+              -1.8375,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              0.6125,
+              -1.225,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              0.6125,
+              -0.6125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              0.6125,
+              0.0,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              0.6125,
+              0.6125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              0.6125,
+              1.225,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              0.6125,
+              1.8375,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              1.225,
+              -2.45,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              1.225,
+              -1.8375,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              1.225,
+              -1.225,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              1.225,
+              -0.6125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              1.225,
+              0.0,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              1.225,
+              0.6125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              1.225,
+              1.225,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              1.225,
+              1.8375,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              1.8375,
+              -2.45,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              1.8375,
+              -1.8375,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              1.8375,
+              -1.225,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              1.8375,
+              -0.6125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              1.8375,
+              0.0,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              1.8375,
+              0.6125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              1.8375,
+              1.225,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              1.8375,
+              1.8375,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              2.45,
+              -2.45,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              2.45,
+              -1.8375,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              2.45,
+              -1.225,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              2.45,
+              -0.6125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              2.45,
+              0.0,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              2.45,
+              0.6125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              2.45,
+              1.225,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "paving",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              2.45,
+              1.8375,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "roof_hall_indigo",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -2.14375,
+              -1.745625,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -2.002875,
+              -2.113125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -2.14375,
+              -2.113125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -2.002875,
+              -1.378125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -2.14375,
+              -1.378125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "wall_2m",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -2.14375,
+              -2.113125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -0.777875,
+              -2.113125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -0.91875,
+              -2.113125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -0.777875,
+              -1.378125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -0.91875,
+              -1.378125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "wall_2m",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -0.91875,
+              -2.113125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              0.447125,
+              -2.113125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              0.30625,
+              -2.113125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              0.447125,
+              -1.378125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              0.30625,
+              -1.378125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "wall_2m",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              0.30625,
+              -2.113125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              1.672125,
+              -2.113125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              1.672125,
+              -1.378125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              2.002875,
+              -2.113125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              2.002875,
+              -1.378125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "roof_hip_indigo",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -2.0825,
+              -0.30625,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -2.713375,
+              -0.937125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -2.713375,
+              0.324625,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -1.451625,
+              -0.937125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -1.451625,
+              0.324625,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "roof_hip_indigo",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              2.0825,
+              -0.30625,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              1.451625,
+              -0.937125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              1.451625,
+              0.324625,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              2.713375,
+              -0.937125,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              2.713375,
+              0.324625,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "ground_court",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              0.0,
+              0.3675,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "hall_screen",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              0.0,
+              -2.051875,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "hall_table",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              0.0,
+              -1.255625,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "jade_lantern",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -2.26625,
+              1.1025,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "jade_lantern",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              2.26625,
+              1.1025,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "jade_lantern",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              -0.98,
+              -0.79625,
+              0.0
+            ],
+            "scale": 0.6125
+          },
+          {
+            "id": "jade_lantern",
+            "rotation": 0,
+            "source": "core",
+            "origin": [
+              0.98,
+              -0.79625,
+              0.0
+            ],
+            "scale": 0.6125
+          }
+        ]
+      },
+      "B": {
+        "file": "main_hall_1.png",
+        "size": [
+          453,
+          268
+        ],
+        "anchor": [
+          226.0,
+          148.0
+        ],
+        "sha256": "ff3d94c3545ff56bf96231e925f03482b33c4aaeccb9df0110d4ea4e2cc7e00e",
+        "footprint": [
+          7,
+          5
+        ],
+        "center_offset": [
+          0,
+          0
+        ],
+        "source": "master_module_composite",
+        "compact_reassembly": false,
+        "fit_scale": 0.49000000000000005,
+        "modules": 117,
+        "t4_core_additions": 0,
+        "source_bounds": [
+          -8.0,
+          0.0,
+          0.0,
+          -0.0,
+          10.0,
+          3.59
+        ],
+        "actual_bounds": [
+          -1.9600000000000002,
+          -2.45,
+          0.0,
+          1.9600000000000002,
+          2.45,
+          1.7591
+        ],
+        "instances": [
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.96,
+              -2.45,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.47,
+              -2.45,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.98,
+              -2.45,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.49,
+              -2.45,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.0,
+              -2.45,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -0.49,
+              -2.45,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -0.98,
+              -2.45,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -1.47,
+              -2.45,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.96,
+              -1.96,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.47,
+              -1.96,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.98,
+              -1.96,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.49,
+              -1.96,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.0,
+              -1.96,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -0.49,
+              -1.96,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -0.98,
+              -1.96,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -1.47,
+              -1.96,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.96,
+              -1.47,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.47,
+              -1.47,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.98,
+              -1.47,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.49,
+              -1.47,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.0,
+              -1.47,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -0.49,
+              -1.47,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -0.98,
+              -1.47,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -1.47,
+              -1.47,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.96,
+              -0.98,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.47,
+              -0.98,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.98,
+              -0.98,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.49,
+              -0.98,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.0,
+              -0.98,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -0.49,
+              -0.98,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -0.98,
+              -0.98,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -1.47,
+              -0.98,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.96,
+              -0.49,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.47,
+              -0.49,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.98,
+              -0.49,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.49,
+              -0.49,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.0,
+              -0.49,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -0.49,
+              -0.49,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -0.98,
+              -0.49,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -1.47,
+              -0.49,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.96,
+              0.0,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.47,
+              0.0,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.98,
+              0.0,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.49,
+              0.0,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -0.49,
+              0.0,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -0.98,
+              0.0,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -1.47,
+              0.0,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.96,
+              0.49,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.47,
+              0.49,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.98,
+              0.49,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.49,
+              0.49,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.0,
+              0.49,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -0.49,
+              0.49,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -0.98,
+              0.49,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -1.47,
+              0.49,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.96,
+              0.98,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.47,
+              0.98,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.98,
+              0.98,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.49,
+              0.98,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.0,
+              0.98,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -0.49,
+              0.98,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -0.98,
+              0.98,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -1.47,
+              0.98,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.96,
+              1.47,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.47,
+              1.47,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.98,
+              1.47,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.49,
+              1.47,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.0,
+              1.47,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -0.49,
+              1.47,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -0.98,
+              1.47,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -1.47,
+              1.47,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.96,
+              1.96,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.47,
+              1.96,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.98,
+              1.96,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.49,
+              1.96,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.0,
+              1.96,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -0.49,
+              1.96,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -0.98,
+              1.96,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "paving",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -1.47,
+              1.96,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "roof_hall_indigo",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.3965,
+              -1.715,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.6905,
+              -1.6023,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.6905,
+              -1.715,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.1025,
+              -1.6023,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.1025,
+              -1.715,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "wall_2m",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.6905,
+              -1.715,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.6905,
+              -0.6223,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.6905,
+              -0.735,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.1025,
+              -0.6223,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.1025,
+              -0.735,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "wall_2m",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.6905,
+              -0.735,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.6905,
+              0.3577,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.6905,
+              0.245,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.1025,
+              0.3577,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.1025,
+              0.245,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "wall_2m",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.6905,
+              0.245,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.6905,
+              1.3377,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.1025,
+              1.3377,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.6905,
+              1.6023,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.1025,
+              1.6023,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "roof_hip_indigo",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.245,
+              -1.666,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.7497,
+              -2.1707,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -0.2597,
+              -2.1707,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.7497,
+              -1.1613,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -0.2597,
+              -1.1613,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "roof_hip_indigo",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.245,
+              1.666,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.7497,
+              1.1613,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -0.2597,
+              1.1613,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.7497,
+              2.1707,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -0.2597,
+              2.1707,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "ground_court",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -0.294,
+              0.0,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "hall_screen",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.6415,
+              0.0,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "hall_table",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              1.0045,
+              0.0,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "jade_lantern",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -0.882,
+              -1.813,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "jade_lantern",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              -0.882,
+              1.813,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "jade_lantern",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.637,
+              -0.784,
+              0.0
+            ],
+            "scale": 0.49
+          },
+          {
+            "id": "jade_lantern",
+            "rotation": 1,
+            "source": "core",
+            "origin": [
+              0.637,
+              0.784,
+              0.0
+            ],
+            "scale": 0.49
+          }
+        ]
+      }
+    },
+    "warehouse": {
+      "A": {
+        "file": "warehouse_0.png",
+        "size": [
+          270,
+          226
+        ],
+        "anchor": [
+          135.0,
+          151.0
+        ],
+        "sha256": "f32a7d4b4400a06c427577bc9271cebd7ba7d1039244e5f32bdb96b945983a71",
+        "footprint": [
+          3,
+          2
+        ],
+        "center_offset": [
+          0,
+          0
+        ],
+        "source": "master_module_composite",
+        "compact_reassembly": true,
+        "fit_scale": 1.0,
+        "modules": 16,
+        "t4_core_additions": 0,
+        "source_bounds": [
+          -1.220206954248476,
+          -0.881,
+          0.0,
+          1.3399999999999999,
+          0.79,
+          1.89168
+        ],
+        "actual_bounds": [
+          -1.2801034771242379,
+          -0.8355,
+          0.0,
+          1.2801034771242379,
+          0.8355,
+          1.89168
+        ],
+        "instances": [
+          {
+            "id": "roof_4m",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -1.259897,
+              -0.2745,
+              0.0
+            ],
+            "scale": 0.6
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -1.121897,
+              -0.6345,
+              0.0
+            ],
+            "scale": 0.6
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -1.121897,
+              0.0855,
+              0.0
+            ],
+            "scale": 0.6
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              1.002103,
+              -0.6345,
+              0.0
+            ],
+            "scale": 0.6
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              1.002103,
+              0.0855,
+              0.0
+            ],
+            "scale": 0.6
+          },
+          {
+            "id": "wall_2m",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -1.259897,
+              -0.6345,
+              0.0
+            ],
+            "scale": 0.6
+          },
+          {
+            "id": "wall_2m",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.059897,
+              -0.6345,
+              0.0
+            ],
+            "scale": 0.6
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -1.259897,
+              -0.6345,
+              0.0
+            ],
+            "scale": 0.6
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -1.259897,
+              0.0855,
+              0.0
+            ],
+            "scale": 0.6
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.059897,
+              -0.6345,
+              0.0
+            ],
+            "scale": 0.6
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.059897,
+              0.0855,
+              0.0
+            ],
+            "scale": 0.6
+          },
+          {
+            "id": "shelf",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.879897,
+              -0.1545,
+              0.0
+            ],
+            "scale": 0.66
+          },
+          {
+            "id": "shelf",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              0.690103,
+              -0.1545,
+              0.0
+            ],
+            "scale": 0.66
+          },
+          {
+            "id": "ore_crate",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.859897,
+              0.6355,
+              0.0
+            ],
+            "scale": 0.72
+          },
+          {
+            "id": "ore_crate",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.039897,
+              0.6355,
+              0.0
+            ],
+            "scale": 0.72
+          },
+          {
+            "id": "handcart",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              0.800103,
+              0.5955,
+              0.0
+            ],
+            "scale": 0.64
+          }
+        ]
+      },
+      "B": {
+        "file": "warehouse_1.png",
+        "size": [
+          270,
+          177
+        ],
+        "anchor": [
+          135.0,
+          102.0
+        ],
+        "sha256": "f931d11824356fcfc22c92a62d9527a84861f4e193098834f3b505799278d092",
+        "footprint": [
+          3,
+          2
+        ],
+        "center_offset": [
+          0,
+          0
+        ],
+        "source": "master_module_composite",
+        "compact_reassembly": true,
+        "fit_scale": 0.7421275052968235,
+        "modules": 16,
+        "t4_core_additions": 0,
+        "source_bounds": [
+          -0.79,
+          -1.220206954248476,
+          0.0,
+          0.881,
+          1.3399999999999999,
+          1.89168
+        ],
+        "actual_bounds": [
+          -0.620047530675496,
+          -0.95,
+          0.0,
+          0.6200475306754961,
+          0.9500000000000001,
+          1.4038677592198952
+        ],
+        "instances": [
+          {
+            "id": "roof_4m",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.203714,
+              -0.935004,
+              0.0
+            ],
+            "scale": 0.445277
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.47088,
+              -0.83259,
+              0.0
+            ],
+            "scale": 0.445277
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.063452,
+              -0.83259,
+              0.0
+            ],
+            "scale": 0.445277
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.47088,
+              0.743689,
+              0.0
+            ],
+            "scale": 0.445277
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.063452,
+              0.743689,
+              0.0
+            ],
+            "scale": 0.445277
+          },
+          {
+            "id": "wall_2m",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.47088,
+              -0.935004,
+              0.0
+            ],
+            "scale": 0.445277
+          },
+          {
+            "id": "wall_2m",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.47088,
+              -0.044451,
+              0.0
+            ],
+            "scale": 0.445277
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.47088,
+              -0.935004,
+              0.0
+            ],
+            "scale": 0.445277
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.063452,
+              -0.935004,
+              0.0
+            ],
+            "scale": 0.445277
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.47088,
+              -0.044451,
+              0.0
+            ],
+            "scale": 0.445277
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.063452,
+              -0.044451,
+              0.0
+            ],
+            "scale": 0.445277
+          },
+          {
+            "id": "shelf",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.114659,
+              -0.652995,
+              0.0
+            ],
+            "scale": 0.489804
+          },
+          {
+            "id": "shelf",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.114659,
+              0.512145,
+              0.0
+            ],
+            "scale": 0.489804
+          },
+          {
+            "id": "ore_crate",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.471622,
+              -0.638153,
+              0.0
+            ],
+            "scale": 0.534332
+          },
+          {
+            "id": "ore_crate",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.471622,
+              -0.029608,
+              0.0
+            ],
+            "scale": 0.534332
+          },
+          {
+            "id": "handcart",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.441937,
+              0.593779,
+              0.0
+            ],
+            "scale": 0.474962
+          }
+        ]
+      }
+    },
+    "forge": {
+      "A": {
+        "file": "forge_0.png",
+        "size": [
+          320,
+          247
+        ],
+        "anchor": [
+          160.0,
+          159.0
+        ],
+        "sha256": "a053127320484f60b3271929d219ca54f0bd4fff0208699efd8262259ebd8043",
+        "footprint": [
+          3,
+          3
+        ],
+        "center_offset": [
+          0,
+          0
+        ],
+        "source": "master_module_composite",
+        "compact_reassembly": true,
+        "fit_scale": 1.0,
+        "modules": 16,
+        "t4_core_additions": 0,
+        "source_bounds": [
+          -1.2182,
+          -1.17165,
+          0.0,
+          1.3096,
+          1.26976,
+          1.860152
+        ],
+        "actual_bounds": [
+          -1.2639,
+          -1.2207050000000002,
+          0.0,
+          1.2639,
+          1.2207050000000002,
+          1.860152
+        ],
+        "instances": [
+          {
+            "id": "roof_4m",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -1.2257,
+              -0.669055,
+              0.0
+            ],
+            "scale": 0.59
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -1.09,
+              -1.023055,
+              0.0
+            ],
+            "scale": 0.59
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -1.09,
+              -0.315055,
+              0.0
+            ],
+            "scale": 0.59
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              0.9986,
+              -1.023055,
+              0.0
+            ],
+            "scale": 0.59
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              0.9986,
+              -0.315055,
+              0.0
+            ],
+            "scale": 0.59
+          },
+          {
+            "id": "wall_2m",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -1.2257,
+              -1.023055,
+              0.0
+            ],
+            "scale": 0.59
+          },
+          {
+            "id": "wall_2m",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.0457,
+              -1.023055,
+              0.0
+            ],
+            "scale": 0.59
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -1.2257,
+              -1.023055,
+              0.0
+            ],
+            "scale": 0.59
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -1.2257,
+              -0.315055,
+              0.0
+            ],
+            "scale": 0.59
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.0457,
+              -1.023055,
+              0.0
+            ],
+            "scale": 0.59
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.0457,
+              -0.315055,
+              0.0
+            ],
+            "scale": 0.59
+          },
+          {
+            "id": "furnace",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.9457,
+              0.430945,
+              0.0
+            ],
+            "scale": 0.86
+          },
+          {
+            "id": "anvil",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              0.0743,
+              0.500945,
+              0.0
+            ],
+            "scale": 0.92
+          },
+          {
+            "id": "bench_bellows",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              0.9043,
+              0.450945,
+              0.0
+            ],
+            "scale": 0.72
+          },
+          {
+            "id": "ore_crate",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.8457,
+              1.010945,
+              0.0
+            ],
+            "scale": 0.76
+          },
+          {
+            "id": "weapon_rack",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              0.9543,
+              -0.079055,
+              0.0
+            ],
+            "scale": 0.72
+          }
+        ]
+      },
+      "B": {
+        "file": "forge_1.png",
+        "size": [
+          320,
+          212
+        ],
+        "anchor": [
+          160.0,
+          124.0
+        ],
+        "sha256": "49dc3be94c3197590697d067545389cf68f9acb963f1a9df6f0bb93e1c7bc151",
+        "footprint": [
+          3,
+          3
+        ],
+        "center_offset": [
+          0,
+          0
+        ],
+        "source": "master_module_composite",
+        "compact_reassembly": true,
+        "fit_scale": 1.0,
+        "modules": 16,
+        "t4_core_additions": 0,
+        "source_bounds": [
+          -1.26976,
+          -1.2182,
+          0.0,
+          1.17165,
+          1.3096,
+          1.860152
+        ],
+        "actual_bounds": [
+          -1.2207050000000002,
+          -1.2639,
+          0.0,
+          1.2207050000000002,
+          1.2639,
+          1.860152
+        ],
+        "instances": [
+          {
+            "id": "roof_4m",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.669055,
+              -1.2257,
+              0.0
+            ],
+            "scale": 0.59
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              1.023055,
+              -1.09,
+              0.0
+            ],
+            "scale": 0.59
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.315055,
+              -1.09,
+              0.0
+            ],
+            "scale": 0.59
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              1.023055,
+              0.9986,
+              0.0
+            ],
+            "scale": 0.59
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.315055,
+              0.9986,
+              0.0
+            ],
+            "scale": 0.59
+          },
+          {
+            "id": "wall_2m",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              1.023055,
+              -1.2257,
+              0.0
+            ],
+            "scale": 0.59
+          },
+          {
+            "id": "wall_2m",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              1.023055,
+              -0.0457,
+              0.0
+            ],
+            "scale": 0.59
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              1.023055,
+              -1.2257,
+              0.0
+            ],
+            "scale": 0.59
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.315055,
+              -1.2257,
+              0.0
+            ],
+            "scale": 0.59
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              1.023055,
+              -0.0457,
+              0.0
+            ],
+            "scale": 0.59
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.315055,
+              -0.0457,
+              0.0
+            ],
+            "scale": 0.59
+          },
+          {
+            "id": "furnace",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.430945,
+              -0.9457,
+              0.0
+            ],
+            "scale": 0.86
+          },
+          {
+            "id": "anvil",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.500945,
+              0.0743,
+              0.0
+            ],
+            "scale": 0.92
+          },
+          {
+            "id": "bench_bellows",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.450945,
+              0.9043,
+              0.0
+            ],
+            "scale": 0.72
+          },
+          {
+            "id": "ore_crate",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -1.010945,
+              -0.8457,
+              0.0
+            ],
+            "scale": 0.76
+          },
+          {
+            "id": "weapon_rack",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.079055,
+              0.9543,
+              0.0
+            ],
+            "scale": 0.72
+          }
+        ]
+      }
+    },
+    "residence": {
+      "A": {
+        "file": "residence_0.png",
+        "size": [
+          320,
+          245
+        ],
+        "anchor": [
+          160.0,
+          105.0
+        ],
+        "sha256": "ceff489be87fdd4612693c81a09d79b9bd207b53cdff88af39238c6acce66a74",
+        "footprint": [
+          3,
+          3
+        ],
+        "center_offset": [
+          1,
+          1
+        ],
+        "source": "master_module_composite",
+        "compact_reassembly": true,
+        "fit_scale": 1.0,
+        "modules": 16,
+        "t4_core_additions": 0,
+        "source_bounds": [
+          -1.2608805193900918,
+          -1.1097000000000001,
+          0.0,
+          1.2608805193900918,
+          0.8207,
+          1.954736
+        ],
+        "actual_bounds": [
+          -0.2608805193900918,
+          0.03479999999999994,
+          0.0,
+          2.260880519390092,
+          1.9652,
+          1.954736
+        ],
+        "instances": [
+          {
+            "id": "roof_4m",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.24,
+              0.6145,
+              0.0
+            ],
+            "scale": 0.62
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.0974,
+              0.2425,
+              0.0
+            ],
+            "scale": 0.62
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.0974,
+              0.9865,
+              0.0
+            ],
+            "scale": 0.62
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              2.0974,
+              0.2425,
+              0.0
+            ],
+            "scale": 0.62
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              2.0974,
+              0.9865,
+              0.0
+            ],
+            "scale": 0.62
+          },
+          {
+            "id": "wall_2m",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.24,
+              0.2425,
+              0.0
+            ],
+            "scale": 0.62
+          },
+          {
+            "id": "wall_2m",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              1.0,
+              0.2425,
+              0.0
+            ],
+            "scale": 0.62
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.24,
+              0.2425,
+              0.0
+            ],
+            "scale": 0.62
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.24,
+              0.9865,
+              0.0
+            ],
+            "scale": 0.62
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              1.0,
+              0.2425,
+              0.0
+            ],
+            "scale": 0.62
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              1.0,
+              0.9865,
+              0.0
+            ],
+            "scale": 0.62
+          },
+          {
+            "id": "seat",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              0.27,
+              1.6945,
+              0.0
+            ],
+            "scale": 0.85
+          },
+          {
+            "id": "seat",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              1.75,
+              1.6945,
+              0.0
+            ],
+            "scale": 0.85
+          },
+          {
+            "id": "water_bowl",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              1.0,
+              1.7245,
+              0.0
+            ],
+            "scale": 0.83
+          },
+          {
+            "id": "jade_lantern",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              0.02,
+              1.2645,
+              0.0
+            ],
+            "scale": 0.65
+          },
+          {
+            "id": "jade_lantern",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              1.98,
+              1.2645,
+              0.0
+            ],
+            "scale": 0.65
+          }
+        ]
+      },
+      "B": {
+        "file": "residence_1.png",
+        "size": [
+          320,
+          225
+        ],
+        "anchor": [
+          160.0,
+          85.0
+        ],
+        "sha256": "c2bc92fb6b2380c1dbcae176e50a4b3f918288688d4da49eddd254ef47a427aa",
+        "footprint": [
+          3,
+          3
+        ],
+        "center_offset": [
+          1,
+          1
+        ],
+        "source": "master_module_composite",
+        "compact_reassembly": true,
+        "fit_scale": 1.0,
+        "modules": 16,
+        "t4_core_additions": 0,
+        "source_bounds": [
+          -0.8207,
+          -1.2608805193900918,
+          0.0,
+          1.1097000000000001,
+          1.2608805193900918,
+          1.954736
+        ],
+        "actual_bounds": [
+          0.03479999999999994,
+          -0.2608805193900918,
+          0.0,
+          1.9652,
+          2.260880519390092,
+          1.954736
+        ],
+        "instances": [
+          {
+            "id": "roof_4m",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              1.3855,
+              -0.24,
+              0.0
+            ],
+            "scale": 0.62
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              1.7575,
+              -0.0974,
+              0.0
+            ],
+            "scale": 0.62
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              1.0135,
+              -0.0974,
+              0.0
+            ],
+            "scale": 0.62
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              1.7575,
+              2.0974,
+              0.0
+            ],
+            "scale": 0.62
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              1.0135,
+              2.0974,
+              0.0
+            ],
+            "scale": 0.62
+          },
+          {
+            "id": "wall_2m",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              1.7575,
+              -0.24,
+              0.0
+            ],
+            "scale": 0.62
+          },
+          {
+            "id": "wall_2m",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              1.7575,
+              1.0,
+              0.0
+            ],
+            "scale": 0.62
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              1.7575,
+              -0.24,
+              0.0
+            ],
+            "scale": 0.62
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              1.0135,
+              -0.24,
+              0.0
+            ],
+            "scale": 0.62
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              1.7575,
+              1.0,
+              0.0
+            ],
+            "scale": 0.62
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              1.0135,
+              1.0,
+              0.0
+            ],
+            "scale": 0.62
+          },
+          {
+            "id": "seat",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.3055,
+              0.27,
+              0.0
+            ],
+            "scale": 0.85
+          },
+          {
+            "id": "seat",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.3055,
+              1.75,
+              0.0
+            ],
+            "scale": 0.85
+          },
+          {
+            "id": "water_bowl",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.2755,
+              1.0,
+              0.0
+            ],
+            "scale": 0.83
+          },
+          {
+            "id": "jade_lantern",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.7355,
+              0.02,
+              0.0
+            ],
+            "scale": 0.65
+          },
+          {
+            "id": "jade_lantern",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.7355,
+              1.98,
+              0.0
+            ],
+            "scale": 0.65
+          }
+        ]
+      }
+    },
+    "cultivation": {
+      "A": {
+        "file": "cultivation_0.png",
+        "size": [
+          220,
+          170
+        ],
+        "anchor": [
+          110.0,
+          134.0
+        ],
+        "sha256": "7c28f876310747b8a49f6042e954de5d0c79995196c349cb301301eb01c4f5ba",
+        "footprint": [
+          2,
+          2
+        ],
+        "center_offset": [
+          -0.5,
+          -0.5
+        ],
+        "source": "master_module_composite",
+        "compact_reassembly": true,
+        "fit_scale": 1.0,
+        "modules": 9,
+        "t4_core_additions": 0,
+        "source_bounds": [
+          -0.708,
+          -1.0055,
+          0.0,
+          0.843,
+          0.758,
+          1.6008
+        ],
+        "actual_bounds": [
+          -1.2755,
+          -1.38175,
+          0.0,
+          0.27549999999999997,
+          0.38175000000000003,
+          1.6008
+        ],
+        "instances": [
+          {
+            "id": "roof_hip_jade",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.5675,
+              -0.72625,
+              0.0
+            ],
+            "scale": 0.46
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -1.0275,
+              -1.18625,
+              0.0
+            ],
+            "scale": 0.46
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -1.0275,
+              -0.26625,
+              0.0
+            ],
+            "scale": 0.46
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.1075,
+              -1.18625,
+              0.0
+            ],
+            "scale": 0.46
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.1075,
+              -0.26625,
+              0.0
+            ],
+            "scale": 0.46
+          },
+          {
+            "id": "meditation_mat",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.5675,
+              -0.72625,
+              0.0
+            ],
+            "scale": 0.8
+          },
+          {
+            "id": "meditation_mat",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -1.0675,
+              0.17375,
+              0.0
+            ],
+            "scale": 0.65
+          },
+          {
+            "id": "meditation_mat",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.0675,
+              0.17375,
+              0.0
+            ],
+            "scale": 0.65
+          },
+          {
+            "id": "jade_lantern",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              0.1325,
+              -0.77625,
+              0.0
+            ],
+            "scale": 0.55
+          }
+        ]
+      },
+      "B": {
+        "file": "cultivation_1.png",
+        "size": [
+          220,
+          158
+        ],
+        "anchor": [
+          110.0,
+          122.0
+        ],
+        "sha256": "f9a85d242df24f5231b263ceec61b3769231fa447b3bfea5dff214347d79aaea",
+        "footprint": [
+          2,
+          2
+        ],
+        "center_offset": [
+          -0.5,
+          -0.5
+        ],
+        "source": "master_module_composite",
+        "compact_reassembly": true,
+        "fit_scale": 1.0,
+        "modules": 9,
+        "t4_core_additions": 0,
+        "source_bounds": [
+          -0.758,
+          -0.708,
+          0.0,
+          1.0055,
+          0.843,
+          1.6008
+        ],
+        "actual_bounds": [
+          -1.38175,
+          -1.2755,
+          0.0,
+          0.38175000000000003,
+          0.27549999999999997,
+          1.6008
+        ],
+        "instances": [
+          {
+            "id": "roof_hip_jade",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.27375,
+              -0.5675,
+              0.0
+            ],
+            "scale": 0.46
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.18625,
+              -1.0275,
+              0.0
+            ],
+            "scale": 0.46
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.73375,
+              -1.0275,
+              0.0
+            ],
+            "scale": 0.46
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.18625,
+              -0.1075,
+              0.0
+            ],
+            "scale": 0.46
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.73375,
+              -0.1075,
+              0.0
+            ],
+            "scale": 0.46
+          },
+          {
+            "id": "meditation_mat",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.27375,
+              -0.5675,
+              0.0
+            ],
+            "scale": 0.8
+          },
+          {
+            "id": "meditation_mat",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -1.17375,
+              -1.0675,
+              0.0
+            ],
+            "scale": 0.65
+          },
+          {
+            "id": "meditation_mat",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -1.17375,
+              -0.0675,
+              0.0
+            ],
+            "scale": 0.65
+          },
+          {
+            "id": "jade_lantern",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.22375,
+              0.1325,
+              0.0
+            ],
+            "scale": 0.55
+          }
+        ]
+      }
+    },
+    "ren_than_duong": {
+      "A": {
+        "file": "ren_than_duong_0.png",
+        "size": [
+          220,
+          153
+        ],
+        "anchor": [
+          110.0,
+          117.0
+        ],
+        "sha256": "55028b32469c55330a4949754b621e6381d3e6db4d6f16c03bc035f557a7c6a7",
+        "footprint": [
+          2,
+          2
+        ],
+        "center_offset": [
+          -0.5,
+          -0.5
+        ],
+        "source": "master_module_composite",
+        "compact_reassembly": true,
+        "fit_scale": 1.0,
+        "modules": 5,
+        "t4_core_additions": 0,
+        "source_bounds": [
+          -0.8999999999999999,
+          -0.8999999999999999,
+          0.0,
+          0.8999999999999999,
+          0.8999999999999999,
+          0.9605
+        ],
+        "actual_bounds": [
+          -1.4,
+          -1.4,
+          0.0,
+          0.3999999999999999,
+          0.3999999999999999,
+          0.9605
+        ],
+        "instances": [
+          {
+            "id": "ground_court",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.5,
+              -0.5,
+              0.0
+            ],
+            "scale": 0.6
+          },
+          {
+            "id": "training_post",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.98,
+              -0.78,
+              0.0
+            ],
+            "scale": 0.85
+          },
+          {
+            "id": "training_post",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.02,
+              -0.78,
+              0.0
+            ],
+            "scale": 0.85
+          },
+          {
+            "id": "weapon_rack",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.95,
+              0.07,
+              0.0
+            ],
+            "scale": 0.69
+          },
+          {
+            "id": "seat",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.05,
+              0.07,
+              0.0
+            ],
+            "scale": 0.66
+          }
+        ]
+      },
+      "B": {
+        "file": "ren_than_duong_1.png",
+        "size": [
+          220,
+          160
+        ],
+        "anchor": [
+          110.0,
+          124.0
+        ],
+        "sha256": "ab86e2041abeb6df4f84e57b9e356138cfe8fcf199c3ddea9cf6716a0b905717",
+        "footprint": [
+          2,
+          2
+        ],
+        "center_offset": [
+          -0.5,
+          -0.5
+        ],
+        "source": "master_module_composite",
+        "compact_reassembly": true,
+        "fit_scale": 1.0,
+        "modules": 5,
+        "t4_core_additions": 0,
+        "source_bounds": [
+          -0.8999999999999999,
+          -0.8999999999999999,
+          0.0,
+          0.8999999999999999,
+          0.8999999999999999,
+          0.9605
+        ],
+        "actual_bounds": [
+          -1.4,
+          -1.4,
+          0.0,
+          0.3999999999999999,
+          0.3999999999999999,
+          0.9605
+        ],
+        "instances": [
+          {
+            "id": "ground_court",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.5,
+              -0.5,
+              0.0
+            ],
+            "scale": 0.6
+          },
+          {
+            "id": "training_post",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.22,
+              -0.98,
+              0.0
+            ],
+            "scale": 0.85
+          },
+          {
+            "id": "training_post",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.22,
+              -0.02,
+              0.0
+            ],
+            "scale": 0.85
+          },
+          {
+            "id": "weapon_rack",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -1.07,
+              -0.95,
+              0.0
+            ],
+            "scale": 0.69
+          },
+          {
+            "id": "seat",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -1.07,
+              -0.05,
+              0.0
+            ],
+            "scale": 0.66
+          }
+        ]
+      }
+    },
+    "medicine": {
+      "A": {
+        "file": "medicine_0.png",
+        "size": [
+          144,
+          117
+        ],
+        "anchor": [
+          71.872359,
+          111.299178
+        ],
+        "sha256": "6e5d22ea304f04012bf06f9b947579774a66fa65fbe2c02628885ea678b4564d",
+        "footprint": [
+          2,
+          2
+        ],
+        "center_offset": [
+          -0.5,
+          -0.5
+        ],
+        "source": "corrected_original_landmark",
+        "source_asset": "landmarks/herbal_gallery_r0.png",
+        "source_sha256": "fd37f6c8c1815fcd4d4948b0266f0394cce6e559d8c9059037c749020cb51b17",
+        "fit_scale": 0.28296206876703717
+      },
+      "B": {
+        "file": "medicine_1.png",
+        "size": [
+          144,
+          117
+        ],
+        "anchor": [
+          71.872354,
+          111.299172
+        ],
+        "sha256": "e1d1ef893c318bd3bdf041d191577e006b9ae9e4ac009f6e177c2e0ad40fac84",
+        "footprint": [
+          2,
+          2
+        ],
+        "center_offset": [
+          -0.5,
+          -0.5
+        ],
+        "source": "corrected_original_landmark",
+        "source_asset": "landmarks/herbal_gallery_r1.png",
+        "source_sha256": "8594d0e803f27a044a4463a7b612f32fc670976646b8fdadb8953ef59d0d152e",
+        "fit_scale": 0.28296204845896705
+      }
+    },
+    "alchemy_hall": {
+      "A": {
+        "file": "alchemy_hall_0.png",
+        "size": [
+          320,
+          214
+        ],
+        "anchor": [
+          160.0,
+          126.0
+        ],
+        "sha256": "b93103819ac1af51816c9091afc9aa3f274750cddc6858933338b67147bb2b8e",
+        "footprint": [
+          3,
+          3
+        ],
+        "center_offset": [
+          0,
+          0
+        ],
+        "source": "master_module_composite",
+        "compact_reassembly": true,
+        "fit_scale": 1.0,
+        "modules": 19,
+        "t4_core_additions": 0,
+        "source_bounds": [
+          -1.3781345202615094,
+          -0.98465,
+          0.0,
+          1.3781345202615094,
+          1.174,
+          1.3800000000000001
+        ],
+        "actual_bounds": [
+          -1.3781345202615094,
+          -1.0793249999999999,
+          0.0,
+          1.3781345202615094,
+          1.0793249999999999,
+          1.3800000000000001
+        ],
+        "instances": [
+          {
+            "id": "roof_7m_amber",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -1.365,
+              -0.714675,
+              0.0
+            ],
+            "scale": 0.39
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -1.2753,
+              -0.948675,
+              0.0
+            ],
+            "scale": 0.39
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -1.2753,
+              -0.480675,
+              0.0
+            ],
+            "scale": 0.39
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              1.2753,
+              -0.948675,
+              0.0
+            ],
+            "scale": 0.39
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              1.2753,
+              -0.480675,
+              0.0
+            ],
+            "scale": 0.39
+          },
+          {
+            "id": "wall_2m",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -1.365,
+              -0.948675,
+              0.0
+            ],
+            "scale": 0.39
+          },
+          {
+            "id": "wall_2m",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.585,
+              -0.948675,
+              0.0
+            ],
+            "scale": 0.39
+          },
+          {
+            "id": "wall_2m",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              0.195,
+              -0.948675,
+              0.0
+            ],
+            "scale": 0.39
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -1.365,
+              -0.948675,
+              0.0
+            ],
+            "scale": 0.39
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -1.365,
+              -0.480675,
+              0.0
+            ],
+            "scale": 0.39
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.585,
+              -0.948675,
+              0.0
+            ],
+            "scale": 0.39
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.585,
+              -0.480675,
+              0.0
+            ],
+            "scale": 0.39
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              0.195,
+              -0.948675,
+              0.0
+            ],
+            "scale": 0.39
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              0.195,
+              -0.480675,
+              0.0
+            ],
+            "scale": 0.39
+          },
+          {
+            "id": "dan_cauldron",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              0.0,
+              0.185325,
+              0.0
+            ],
+            "scale": 0.92
+          },
+          {
+            "id": "herb_table",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.88,
+              0.185325,
+              0.0
+            ],
+            "scale": 0.7
+          },
+          {
+            "id": "herb_planter",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              0.88,
+              0.185325,
+              0.0
+            ],
+            "scale": 0.74
+          },
+          {
+            "id": "herb_tray",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.58,
+              0.855325,
+              0.0
+            ],
+            "scale": 0.8
+          },
+          {
+            "id": "ritual_censer",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              0.58,
+              0.855325,
+              0.0
+            ],
+            "scale": 0.8
+          }
+        ]
+      },
+      "B": {
+        "file": "alchemy_hall_1.png",
+        "size": [
+          320,
+          176
+        ],
+        "anchor": [
+          160.0,
+          88.0
+        ],
+        "sha256": "e7de8f1fea79689799639eec422d6aa366df1ade3819463149552a3e23232b58",
+        "footprint": [
+          3,
+          3
+        ],
+        "center_offset": [
+          0,
+          0
+        ],
+        "source": "master_module_composite",
+        "compact_reassembly": true,
+        "fit_scale": 1.0,
+        "modules": 19,
+        "t4_core_additions": 0,
+        "source_bounds": [
+          -1.174,
+          -1.3781345202615094,
+          0.0,
+          0.98465,
+          1.3781345202615094,
+          1.3800000000000001
+        ],
+        "actual_bounds": [
+          -1.0793249999999999,
+          -1.3781345202615094,
+          0.0,
+          1.0793249999999999,
+          1.3781345202615094,
+          1.3800000000000001
+        ],
+        "instances": [
+          {
+            "id": "roof_7m_amber",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.714675,
+              -1.365,
+              0.0
+            ],
+            "scale": 0.39
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.948675,
+              -1.2753,
+              0.0
+            ],
+            "scale": 0.39
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.480675,
+              -1.2753,
+              0.0
+            ],
+            "scale": 0.39
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.948675,
+              1.2753,
+              0.0
+            ],
+            "scale": 0.39
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.480675,
+              1.2753,
+              0.0
+            ],
+            "scale": 0.39
+          },
+          {
+            "id": "wall_2m",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.948675,
+              -1.365,
+              0.0
+            ],
+            "scale": 0.39
+          },
+          {
+            "id": "wall_2m",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.948675,
+              -0.585,
+              0.0
+            ],
+            "scale": 0.39
+          },
+          {
+            "id": "wall_2m",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.948675,
+              0.195,
+              0.0
+            ],
+            "scale": 0.39
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.948675,
+              -1.365,
+              0.0
+            ],
+            "scale": 0.39
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.480675,
+              -1.365,
+              0.0
+            ],
+            "scale": 0.39
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.948675,
+              -0.585,
+              0.0
+            ],
+            "scale": 0.39
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.480675,
+              -0.585,
+              0.0
+            ],
+            "scale": 0.39
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.948675,
+              0.195,
+              0.0
+            ],
+            "scale": 0.39
+          },
+          {
+            "id": "beam_2m",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.480675,
+              0.195,
+              0.0
+            ],
+            "scale": 0.39
+          },
+          {
+            "id": "dan_cauldron",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.185325,
+              0.0,
+              0.0
+            ],
+            "scale": 0.92
+          },
+          {
+            "id": "herb_table",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.185325,
+              -0.88,
+              0.0
+            ],
+            "scale": 0.7
+          },
+          {
+            "id": "herb_planter",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.185325,
+              0.88,
+              0.0
+            ],
+            "scale": 0.74
+          },
+          {
+            "id": "herb_tray",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.855325,
+              -0.58,
+              0.0
+            ],
+            "scale": 0.8
+          },
+          {
+            "id": "ritual_censer",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.855325,
+              0.58,
+              0.0
+            ],
+            "scale": 0.8
+          }
+        ]
+      }
+    },
+    "mine": {
+      "A": {
+        "file": "mine_0.png",
+        "size": [
+          320,
+          208
+        ],
+        "anchor": [
+          160.0,
+          120.0
+        ],
+        "sha256": "45f1fa4eca0563b05d7a4d96fae860d394e3b449c0d4c665c76d9dd032415669",
+        "footprint": [
+          3,
+          3
+        ],
+        "center_offset": [
+          0,
+          0
+        ],
+        "source": "master_module_composite",
+        "compact_reassembly": true,
+        "fit_scale": 1.0,
+        "modules": 6,
+        "t4_core_additions": 0,
+        "source_bounds": [
+          -1.2168130110622437,
+          -1.1132636016439434,
+          0.0,
+          1.3452515190655174,
+          1.315,
+          1.222
+        ],
+        "actual_bounds": [
+          -1.2810322650638806,
+          -1.2141318008219717,
+          0.0,
+          1.2810322650638806,
+          1.2141318008219717,
+          1.222
+        ],
+        "instances": [
+          {
+            "id": "mine_face",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.724219,
+              -0.620868,
+              0.0
+            ],
+            "scale": 0.94
+          },
+          {
+            "id": "mine_face",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              0.585781,
+              -0.620868,
+              0.0
+            ],
+            "scale": 0.94
+          },
+          {
+            "id": "ore_crystal",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.764219,
+              0.469132,
+              0.0
+            ],
+            "scale": 0.9
+          },
+          {
+            "id": "ore_boulder",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.044219,
+              0.319132,
+              0.0
+            ],
+            "scale": 0.82
+          },
+          {
+            "id": "ore_crate",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              0.785781,
+              0.349132,
+              0.0
+            ],
+            "scale": 0.8
+          },
+          {
+            "id": "handcart",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              0.335781,
+              0.959132,
+              0.0
+            ],
+            "scale": 0.68
+          }
+        ]
+      },
+      "B": {
+        "file": "mine_1.png",
+        "size": [
+          320,
+          176
+        ],
+        "anchor": [
+          160.0,
+          88.0
+        ],
+        "sha256": "0f786fdac616171adf11d20577d773b089bf26886c2021e4b4db1fa24125b644",
+        "footprint": [
+          3,
+          3
+        ],
+        "center_offset": [
+          0,
+          0
+        ],
+        "source": "master_module_composite",
+        "compact_reassembly": true,
+        "fit_scale": 1.0,
+        "modules": 6,
+        "t4_core_additions": 0,
+        "source_bounds": [
+          -1.315,
+          -1.2168130110622437,
+          0.0,
+          1.1132636016439434,
+          1.3452515190655174,
+          1.222
+        ],
+        "actual_bounds": [
+          -1.2141318008219717,
+          -1.2810322650638806,
+          0.0,
+          1.2141318008219717,
+          1.2810322650638806,
+          1.222
+        ],
+        "instances": [
+          {
+            "id": "mine_face",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.620868,
+              -0.724219,
+              0.0
+            ],
+            "scale": 0.94
+          },
+          {
+            "id": "mine_face",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.620868,
+              0.585781,
+              0.0
+            ],
+            "scale": 0.94
+          },
+          {
+            "id": "ore_crystal",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.469132,
+              -0.764219,
+              0.0
+            ],
+            "scale": 0.9
+          },
+          {
+            "id": "ore_boulder",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.319132,
+              -0.044219,
+              0.0
+            ],
+            "scale": 0.82
+          },
+          {
+            "id": "ore_crate",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.349132,
+              0.785781,
+              0.0
+            ],
+            "scale": 0.8
+          },
+          {
+            "id": "handcart",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.959132,
+              0.335781,
+              0.0
+            ],
+            "scale": 0.68
+          }
+        ]
+      }
+    },
+    "linh_forest": {
+      "A": {
+        "file": "linh_forest_0.png",
+        "size": [
+          220,
+          145
+        ],
+        "anchor": [
+          110.0,
+          109.0
+        ],
+        "sha256": "360b869259139ebd91f03476f8443b7c3df8bf08ab067e85543970a2d6cda48c",
+        "footprint": [
+          2,
+          2
+        ],
+        "center_offset": [
+          -0.5,
+          -0.5
+        ],
+        "source": "master_module_composite",
+        "compact_reassembly": true,
+        "fit_scale": 1.0,
+        "modules": 3,
+        "t4_core_additions": 0,
+        "source_bounds": [
+          -0.628,
+          -0.5722,
+          0.0,
+          0.9349999999999999,
+          0.8144,
+          0.38
+        ],
+        "actual_bounds": [
+          -1.2814999999999999,
+          -1.1933,
+          0.0,
+          0.2815,
+          0.19330000000000003,
+          0.38
+        ],
+        "instances": [
+          {
+            "id": "tree_stump",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -1.0735,
+              -0.1611,
+              0.0
+            ],
+            "scale": 0.8
+          },
+          {
+            "id": "log_stack",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.1635,
+              -0.1411,
+              0.0
+            ],
+            "scale": 0.76
+          },
+          {
+            "id": "handcart",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.1835,
+              -1.0011,
+              0.0
+            ],
+            "scale": 0.62
+          },
+          {
+            "id": "bamboo_court",
+            "rotation": 0,
+            "source": "original_blender_scenery",
+            "artifact_id": 15930284025,
+            "sha256": "3e9c8743ab136f37d24aae54b67f3db37ad7b7836cd4b3afd5bac84ce67ff7cd",
+            "origin": [
+              -0.5079901022915032,
+              -0.8438752458501299,
+              0.0
+            ],
+            "scale": 0.27106335585927294
+          }
+        ]
+      },
+      "B": {
+        "file": "linh_forest_1.png",
+        "size": [
+          220,
+          124
+        ],
+        "anchor": [
+          110.0,
+          88.0
+        ],
+        "sha256": "9e6503a7e718050a6839e447e612bc8530a8e21105b72a20323bacf19b5793d8",
+        "footprint": [
+          2,
+          2
+        ],
+        "center_offset": [
+          -0.5,
+          -0.5
+        ],
+        "source": "master_module_composite",
+        "compact_reassembly": true,
+        "fit_scale": 1.0,
+        "modules": 3,
+        "t4_core_additions": 0,
+        "source_bounds": [
+          -0.8144,
+          -0.628,
+          0.0,
+          0.5722,
+          0.9349999999999999,
+          0.38
+        ],
+        "actual_bounds": [
+          -1.1933,
+          -1.2814999999999999,
+          0.0,
+          0.19330000000000003,
+          0.2815,
+          0.38
+        ],
+        "instances": [
+          {
+            "id": "tree_stump",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.8389,
+              -1.0735,
+              0.0
+            ],
+            "scale": 0.8
+          },
+          {
+            "id": "log_stack",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.8589,
+              -0.1635,
+              0.0
+            ],
+            "scale": 0.76
+          },
+          {
+            "id": "handcart",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.0011,
+              -0.1835,
+              0.0
+            ],
+            "scale": 0.62
+          },
+          {
+            "id": "bamboo_court",
+            "rotation": 1,
+            "source": "original_blender_scenery",
+            "artifact_id": 15930284025,
+            "sha256": "fa2595eab753258f689c97223cb29e1abea7d55400e60ed052a048f58f1ae519",
+            "origin": [
+              -0.14497463863482385,
+              -0.4934441203063837,
+              0.0
+            ],
+            "scale": 0.2224075093820815
+          }
+        ]
+      }
+    },
+    "spirit_field": {
+      "A": {
+        "file": "spirit_field_0.png",
+        "size": [
+          220,
+          130
+        ],
+        "anchor": [
+          110.0,
+          94.0
+        ],
+        "sha256": "2d3d843d14dd66e709a8f2502b11d265999855e709928ed7c01c0b9e9100187b",
+        "footprint": [
+          2,
+          2
+        ],
+        "center_offset": [
+          -0.5,
+          -0.5
+        ],
+        "source": "master_module_composite",
+        "compact_reassembly": true,
+        "fit_scale": 1.0,
+        "modules": 5,
+        "t4_core_additions": 0,
+        "source_bounds": [
+          -0.8841999999999999,
+          -0.856,
+          0.0,
+          0.8841999999999999,
+          0.856,
+          0.35719999999999996
+        ],
+        "actual_bounds": [
+          -1.3841999999999999,
+          -1.3559999999999999,
+          0.0,
+          0.3841999999999999,
+          0.356,
+          0.35719999999999996
+        ],
+        "instances": [
+          {
+            "id": "herb_bed",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.98,
+              -0.98,
+              0.0
+            ],
+            "scale": 0.94
+          },
+          {
+            "id": "herb_bed",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.98,
+              -0.02,
+              0.0
+            ],
+            "scale": 0.94
+          },
+          {
+            "id": "herb_bed",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.02,
+              -0.98,
+              0.0
+            ],
+            "scale": 0.94
+          },
+          {
+            "id": "herb_bed",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.02,
+              -0.02,
+              0.0
+            ],
+            "scale": 0.94
+          },
+          {
+            "id": "water_bowl",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.5,
+              -0.5,
+              0.0
+            ],
+            "scale": 0.58
+          }
+        ]
+      },
+      "B": {
+        "file": "spirit_field_1.png",
+        "size": [
+          220,
+          136
+        ],
+        "anchor": [
+          110.0,
+          100.0
+        ],
+        "sha256": "2b54e75c84f493ec784837991be900a13ddce07545900681b36f3c4c9a3588bc",
+        "footprint": [
+          2,
+          2
+        ],
+        "center_offset": [
+          -0.5,
+          -0.5
+        ],
+        "source": "master_module_composite",
+        "compact_reassembly": true,
+        "fit_scale": 1.0,
+        "modules": 5,
+        "t4_core_additions": 0,
+        "source_bounds": [
+          -0.856,
+          -0.8841999999999999,
+          0.0,
+          0.856,
+          0.8841999999999999,
+          0.35719999999999996
+        ],
+        "actual_bounds": [
+          -1.3559999999999999,
+          -1.3841999999999999,
+          0.0,
+          0.356,
+          0.3841999999999999,
+          0.35719999999999996
+        ],
+        "instances": [
+          {
+            "id": "herb_bed",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.02,
+              -0.98,
+              0.0
+            ],
+            "scale": 0.94
+          },
+          {
+            "id": "herb_bed",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.98,
+              -0.98,
+              0.0
+            ],
+            "scale": 0.94
+          },
+          {
+            "id": "herb_bed",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.02,
+              -0.02,
+              0.0
+            ],
+            "scale": 0.94
+          },
+          {
+            "id": "herb_bed",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.98,
+              -0.02,
+              0.0
+            ],
+            "scale": 0.94
+          },
+          {
+            "id": "water_bowl",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.5,
+              -0.5,
+              0.0
+            ],
+            "scale": 0.58
+          }
+        ]
+      }
+    },
+    "guidance": {
+      "A": {
+        "file": "guidance_0.png",
+        "size": [
+          220,
+          176
+        ],
+        "anchor": [
+          110.0,
+          140.0
+        ],
+        "sha256": "1471e04a95f0781de94c8b693b7ebdad35201ca421443765087fcd00dac3eed6",
+        "footprint": [
+          2,
+          2
+        ],
+        "center_offset": [
+          -0.5,
+          -0.5
+        ],
+        "source": "master_module_composite",
+        "compact_reassembly": true,
+        "fit_scale": 1.0,
+        "modules": 8,
+        "t4_core_additions": 0,
+        "source_bounds": [
+          -0.8160000000000001,
+          -0.9667499999999999,
+          0.0,
+          0.7268000000000001,
+          0.7968,
+          1.7748
+        ],
+        "actual_bounds": [
+          -1.2714,
+          -1.381775,
+          0.0,
+          0.2714000000000001,
+          0.3817749999999999,
+          1.7748
+        ],
+        "instances": [
+          {
+            "id": "roof_hip_jade",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.4554,
+              -0.655025,
+              0.0
+            ],
+            "scale": 0.51
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.9654,
+              -1.165025,
+              0.0
+            ],
+            "scale": 0.51
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.9654,
+              -0.145025,
+              0.0
+            ],
+            "scale": 0.51
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              0.0546,
+              -1.165025,
+              0.0
+            ],
+            "scale": 0.51
+          },
+          {
+            "id": "column",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              0.0546,
+              -0.145025,
+              0.0
+            ],
+            "scale": 0.51
+          },
+          {
+            "id": "guidance_beacon",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -0.4554,
+              -0.655025,
+              0.0
+            ],
+            "scale": 0.75
+          },
+          {
+            "id": "notice_stand",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              -1.0054,
+              0.204975,
+              0.0
+            ],
+            "scale": 0.7
+          },
+          {
+            "id": "jade_lantern",
+            "rotation": 0,
+            "source": "compact_master",
+            "origin": [
+              0.0946,
+              0.204975,
+              0.0
+            ],
+            "scale": 0.68
+          }
+        ]
+      },
+      "B": {
+        "file": "guidance_1.png",
+        "size": [
+          220,
+          168
+        ],
+        "anchor": [
+          110.0,
+          132.0
+        ],
+        "sha256": "c2265b38b54ad18e1cbec5da7c623fa1814c962ab3549e1d3ed6fa0de095ee41",
+        "footprint": [
+          2,
+          2
+        ],
+        "center_offset": [
+          -0.5,
+          -0.5
+        ],
+        "source": "master_module_composite",
+        "compact_reassembly": true,
+        "fit_scale": 1.0,
+        "modules": 8,
+        "t4_core_additions": 0,
+        "source_bounds": [
+          -0.7968,
+          -0.8160000000000001,
+          0.0,
+          0.9667499999999999,
+          0.7268000000000001,
+          1.7748
+        ],
+        "actual_bounds": [
+          -1.381775,
+          -1.2714,
+          0.0,
+          0.38177499999999986,
+          0.2714000000000001,
+          1.7748
+        ],
+        "instances": [
+          {
+            "id": "roof_hip_jade",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.344975,
+              -0.4554,
+              0.0
+            ],
+            "scale": 0.51
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.165025,
+              -0.9654,
+              0.0
+            ],
+            "scale": 0.51
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.854975,
+              -0.9654,
+              0.0
+            ],
+            "scale": 0.51
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              0.165025,
+              0.0546,
+              0.0
+            ],
+            "scale": 0.51
+          },
+          {
+            "id": "column",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.854975,
+              0.0546,
+              0.0
+            ],
+            "scale": 0.51
+          },
+          {
+            "id": "guidance_beacon",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -0.344975,
+              -0.4554,
+              0.0
+            ],
+            "scale": 0.75
+          },
+          {
+            "id": "notice_stand",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -1.204975,
+              -1.0054,
+              0.0
+            ],
+            "scale": 0.7
+          },
+          {
+            "id": "jade_lantern",
+            "rotation": 1,
+            "source": "compact_master",
+            "origin": [
+              -1.204975,
+              0.0946,
+              0.0
+            ],
+            "scale": 0.68
+          }
+        ]
+      }
+    },
+    "gate": {
+      "A": {
+        "file": "gate_0.png",
+        "size": [
+          328,
+          296
+        ],
+        "anchor": [
+          164.097593,
+          243.494829
+        ],
+        "sha256": "9cadbd95510daddb7d52394f4dc5a1bc49b3e011c7dad93fe4de487abd38a912",
+        "footprint": [
+          2,
+          5
+        ],
+        "center_offset": [
+          0,
+          0
+        ],
+        "source": "corrected_original_landmark",
+        "source_asset": "landmarks/celestial_gate_r1.png",
+        "source_sha256": "b71e7565740966736a24d9bc71ea7d241acd8c3c306a3eae26acfc76f478b6c2",
+        "fit_scale": 0.6923949726968793
+      },
+      "B": {
+        "file": "gate_1.png",
+        "size": [
+          126,
+          114
+        ],
+        "anchor": [
+          63.217921,
+          94.072121
+        ],
+        "sha256": "abab17589f6368a1ebf691c9770f7de60f7ca045612078811c6dd57092f1082d",
+        "footprint": [
+          2,
+          5
+        ],
+        "center_offset": [
+          0,
+          0
+        ],
+        "source": "corrected_original_landmark",
+        "source_asset": "landmarks/celestial_gate_r2.png",
+        "source_sha256": "68370da2c9befd97adcae115df30918c25de322d4ad0c1a5b9b4768de5f7537d",
+        "fit_scale": 0.2667423075005299
+      }
+    }
+  },
+  "decor": {
+    "bamboo": {
+      "file": "decor_bamboo.png",
+      "size": [
+        370,
+        321
+      ],
+      "anchor": [
+        171.99998092651367,
+        264.20741271972656
+      ],
+      "sha256": "3e9c8743ab136f37d24aae54b67f3db37ad7b7836cd4b3afd5bac84ce67ff7cd",
+      "source": "original_blender_world_factory",
+      "artifact_id": 15930284025,
+      "source_asset": "bamboo_court",
+      "source_rotation": 0
+    },
+    "pond": {
+      "file": "decor_pond.png",
+      "size": [
+        406,
+        204
+      ],
+      "anchor": [
+        203.0,
+        110.00093078613281
+      ],
+      "sha256": "4435c8f6e103ea494246f539b74670a7e04e2123bfccb9993174a699eaae1403",
+      "source": "original_blender_world_factory",
+      "artifact_id": 15930284025,
+      "source_asset": "moon_lotus_pond",
+      "source_rotation": 0
+    },
+    "rock_cluster": {
+      "file": "decor_rock_cluster.png",
+      "size": [
+        343,
+        299
+      ],
+      "anchor": [
+        159.99998092651367,
+        232.5387725830078
+      ],
+      "sha256": "67f6f4dadb1a0a3205805f1593f3422d55800411ed10a71cd29af3b49acd6430",
+      "source": "original_blender_world_factory",
+      "artifact_id": 15929948063,
+      "source_asset": "cloud_rockery",
+      "source_rotation": 0
+    },
+    "peach": {
+      "file": "decor_peach.png",
+      "size": [
+        420,
+        302
+      ],
+      "anchor": [
+        177.9999771118164,
+        270.62445068359375
+      ],
+      "sha256": "9db2582fe47423c14c45136946289f32ea4c1feb4ed62495d9b7c04e3f29ec25",
+      "source": "original_blender_world_factory",
+      "artifact_id": 15929948063,
+      "source_asset": "peach_blossom_grove",
+      "source_rotation": 0
+    }
+  },
+  "materials": {
+    "paving": {
+      "file": "paving.png",
+      "size": [
+        100,
+        52
+      ],
+      "anchor": [
+        50.0,
+        26.0
+      ],
+      "sha256": "12116348e26aaed2a1273e69a4d0e5cbb504690c7e923d5fb154291b5ed1e5d7",
+      "source": "master_paving_crop"
+    },
+    "meadow": {
+      "file": "meadow.png",
+      "size": [
+        256,
+        256
+      ],
+      "anchor": [
+        128.0,
+        128.0
+      ],
+      "sha256": "508849db90bc21d10aec0816451ed3e90a020dc6b4a1abe323bbe91fb0b3ca52",
+      "source": "world_t4_palette_periodic_material"
+    }
+  },
+  "limits": [
+    "Compact source-module composition, not the original expanded World T4 layout.",
+    "A/B are independently reassembled from real module directions. The best current source style is fixed for all levels; no new upgrade rule.",
+    "No original preview workers, routes, stock, or production quantities imported.",
+    "Gate and medicine use corrected original landmark source; no per-pixel depth available for these two.",
+    "Offline source-art fit only; native actor occlusion, click targets, Save and Web acceptance remain required."
+  ],
+  "rights_scope": "Runtime only: no inherited AT02 billboard, terrain photo, preview characters or source archive. Original project geometry and CC BY/CC0-derived props; four original Blender landscapes. See CREDITS.txt."
+}
