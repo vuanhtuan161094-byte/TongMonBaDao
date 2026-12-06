@@ -1,6 +1,49 @@
 <!-- TMB_CURRENT_STATUS_BEGIN -->
 <a id="tmb-current-status"></a>
 # TÔNG MÔN BÁ ĐẠO — ONE GAME / WEB — trạng thái duy nhất
+Cập nhật 07/12/2026 ICT. Owner: BLENDER MASTER COMPLETION. Duy nhất Draft PR #72, integration/pve-p0-playable-ui-20261103. Không dùng phiên bản cũ, nhánh art hay lab làm sản phẩm. World T4 + Total Living là chuẩn mỹ thuật bắt buộc; MAP01 V4 là authority runtime/layout/Save. Không tạo nhánh, không merge main, không hủy CI, không force, EXP/Core/Boss/+25 LOCK, VFX HOLD, ECONOMY DESIGN FREEZE. Không đổi gameplay để làm đẹp.
+
+## 1. Baseline và Save duy nhất
+| Mục | Giá trị |
+|---|---|
+| Product | [Draft PR #72](https://github.com/vuanhtuan161094-byte/TongMonBaDao/pull/72), Web 1280×720, Godot 4.7.2 official, GL Compatibility |
+| Tested runtime | `1e499a336d31d596ccc89dfa4a634480e2aca955`, [CI252 SUCCESS](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/47676755338), smoke job146168216776, Web job146172172137 |
+| Continuation pin | [a2a82fe3](https://github.com/vuanhtuan161094-byte/TongMonBaDao/commit/a2a82fe3f31cd63a052c8de0b9a60e4c890acff4), only .github/workflows/ci-smoke.yml, defaults and exact verification updated to CI252, historical pins retained; no earned marker, runtime bytes unchanged. Fetch HEAD before writes. |
+| Canonical earned Save | [CI252 artifact15999731282](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/47676755338/artifacts/15999731282), root47481991283, source47667560491, run47676755338, tick5485, 66 cold reloads. ZIP CRC verified independently. |
+| Save SHA256 | ZIP 9dbe64f37cc3dd2e8ea1c69c7d86cc4e417cff71d461eff794eee75539d3c8c7; Save fa7c84a3b98217ae968ccbdc9163ee2542c85f69958c9294bd76cc2edf713ef2; checkpoint cc2691fbe8450efbe74e6b674b878e7642ff83865ac37221939adcb6dc254ee7 |
+| Canonical launch | godot/project.godot → res://scenes/p3/p3_2_landscape_sect.tscn; one Web export preset; one SimulationState / SimulationRuntimeOwnerV2 / LiveGameRuntimeV2 / SaveService / WarehouseSystem / WorkforceSystem; one active job |
+| Main | c0c1382f119599497b52d8ee8abd9e830a883f1e as previously verified; no merge |
+
+## 2. Exact CI252 acceptance
+- Source A import, foundation parser, SAFE-02, independent R1 talisman cycle without Hunter (paid craft, NPC sale, cold replay, reinvest), paid material contribution and profession consumer lifecycle PASS in actual logs. CI250 fixture blocker closed at tested SHA; no economy rule changes. Earned playtest-first resumed CI248 exact bytes, advanced +15 ticks, no new game.
+- Earned snapshot 12 disciples, forge18, 1086 batches (+2), 89 kills (+8), 18 settlements (+1), treasury31492, gross labor83310, one paid gear purchase113LT; 6/8 labor professions, no actual new paid talisman, enhancement or formation fee. Two formation disciples reached 11/10 practice; candidate_0019 admitted study, candidate_0020 reached10/10. Formation solo bounty48 from 2 visits, 12 closed trips, 28 fully priced members, 6 nonpositive cumulative. Heal stock depleted from 33 to 0, remaining gameplay debt to observe during real play; no speculative balance or forced grants.
+- [Native artifact15998989534](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/47676755338/artifacts/15998989534), SHA256 a4ebf0416a4222e8e6e54752b23c905c53812cc4534164fbe8838475ddeb2046. ZIP CRC clean; nine 1280×720 PNGs decoded, native layout/art/zoom steps PASS in job logs. Gate/medicine white_fraction 0.0, state_unchanged_by_capture recorded true. Native manifest art_complete=false; 13 routes, 188 road cells, 16 accents, layout V4. Existing New Game scene remains visually sparse, repetitive paving and inconsistent building style. Not premium art approval.
+- [Chromium artifact15999442362](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/47676755338/artifacts/15999442362), SHA256 8b290d2a469738a7337a7a5c36377f35e1f36161c24082521384180e24bb2039. ZIP CRC clean; four 1280×720 images decoded; result.json ONEGAME_MAIN_BROWSER_SMOKE_PASS, faults[], actual canvas/disciples/reload/warehouse. Inspected main runtime image. Browser test is bootstrap/navigation only, not verified migration of earned Save into browser, full gameplay journey or human visual acceptance. [Export proof15999049937](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/47676755338/artifacts/15999049937) SHA256 e084d564cff2b7a7130c9d4235795fad0f33dea7c233e733ab176046625c0529. Web build succeeded, binary upload/deploy skipped per rights gate, VFX lab skipped. No public release.
+
+## 3. Blender master source recovery — actual raw bytes
+- Prior [42a2fab6](https://github.com/vuanhtuan161094-byte/TongMonBaDao/commit/42a2fab6a55c7d5dd73ab78d90cb416b34fb0e90) records World T4 and Total Living staging: 24 rotations, 6 original blends, 15 site/depth pairs, 88 module/depth pairs (22 IDs), 53 required original base IDs / 34 missing. Prior local source pack inaccessible via Library authorization; no new raw upload of required ZIPs visible in this batch. Prior [PR comment](https://github.com/vuanhtuan161094-byte/TongMonBaDao/pull/72#issuecomment-7461306200) records actual recovery of 10 original/corrected world Actions ZIPs, 80 RGBA sprite records, 20 blends, 14 landmark/environment families. Do not add counts from overlapping libraries.
+- Re-downloaded exact original AT09_grand_premium_sect.zip from authorized private Drive copy, length18405663, SHA256 0a2e7513e70ca11d4cb2003fe07a60640d5971f8aac9e73a172303326df14939, CRC clean. Actual serialized world_layouts has 4 tiers ×15 site render records, but inherited site files are NOT in overlay. World T4 89a8acc2 mandatory overall style, corresponding corrected roof bake3235d1c1 preferred after visual/anchor comparison. Sword Court V3 bb9d7e35 / subsequent f9a1e69c readability candidates remain source only; don't replace by basic sword_trial_court or restore old gate/medicine.
+- Recovered 14 additional exact source Actions ZIPs from owner Drive provenance ledger, all CRC and SHA256 matched. Hybrid/Living: 26 exact component IDs, 104 four-direction sprite/NPZ pairs; independently verified all sprite+depth SHA256, RGBA alpha, finite depth/shape, transparent sentinel and zero opaque missing-depth pixels, projection25:13 and finite anchors. Premium: 27 source model IDs, 108 directional sprites, SHA256 and source/credit joins verified; no paired depth in these archives. 212 directional records total, not 212 unique approved assets. Full local receipt `TMB_Blender_Source_Receipt.json` SHA256 7b967ce0d8bb343b6eb2d7c34f866c2e30ac7e9d5193accd8221adaf8f713fde; actual 26-module R0 and 27-model R0 contact sheets delivered to owner.
+- Exact Hybrid source [47509551975](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/47509551975), 20434ab3: 15928211877,15928760275,15928890139,15928680522. Living [47510634064](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/47510634064), fef78a65: 15929005979,15928691596,15928432229. Premium [47508290981](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/47508290981), fabc586f: 15927054094,15927702855,15928066261,15927458465,15928050930,15927508282,15927318668. These IDs are exact source records, not runtime bindings. Pilot artifact15926393454 download 404; don't substitute other source.
+- Module IDs: anvil, beam_2m, bench_bellows, column, dan_cauldron, desk_brush, guidance_beacon, handcart, herb_planter, log_stack, ore_crystal, pillar_crystal, ritual_censer, roof_2m, roof_2m_rustic, roof_4m, roof_6m, roof_6m_ivory, roof_7m, roof_7m_amber, roof_7m_ivory, roof_gate_crown, roof_hall_indigo, roof_hip_indigo, roof_hip_jade, wall_2m. Visual R0 sheet confirms real roof, beam/post, furniture assets; some small details inherently low pixel coverage. Do not inflate coverage by adding overlapping prior 22 IDs or treating no-depth premium models as equivalent original modules. Without original at09_original_manifest.json cannot compute exact set difference or declare any of the previously missing 34 closed.
+- Required raw source inputs still: AT09_modular_architecture_catalogue.zip (32446412 bytes), AT09_grand_evolving_sect.zip (96642400), AT10_native_building_navigation_overlay.zip (27298139); staged TMB_blender_native_source.zip/Total Living original if needed to recover assembly manifest. Exact names located in earlier Library; raw authorization denied, current Drive exact-name search found no missing ZIP, owner message received but no new ZIP attachment visible. No public binary redistribution absent complete inherited credits/rights. No local Blender/Godot executable; no new geometry authored, no runtime art activation. Retain exact current V4 saved footprints, anchors, 45/30/10/8/7 land zoning, work slots and canonical IDs. Do not flatten full World T4 over live geometry. No secondary map, art branch, new game, new Save or new pipeline.
+
+## 4. One product queue
+1. Recover exact base assembly manifest and missing 34 IDs; use verified source artifacts first, then missing authorized originals or source-authored Blender components only with matching envelopes, four directions, depth/anchor and visual review. Preserve [world art standard](docs/WORLD_ART_PRODUCTION_STANDARD.md), [premium staging](docs/asset-catalogue/20261206/PREMIUM_WORLD_INTEGRATION.md), [catalogue](docs/asset-catalogue/20261206/README.md), [MAP01 master lock](docs/P3_ASSET_MAP_ENVIRONMENT.md#map01--master-design-lock-2026-12-04).
+2. Replace old presentation on existing V4 runtime after source rights, exact mapping and footprint/depth/occlusion/navigation proof. Four essential facilities first then all existing destinations; preserve all jobs and Save. Native 35/100/180 and actual Web capture on same coherent SHA. Do not count CI252 as replacement acceptance.
+3. Continue exact CI252 earned Save if actual art/economy compatibility warrants; pin a newer Save only after exact lineage verified. Observe healing supply, two formation learners, real paid talisman/formation lifecycle; no theoretical rebalance. Use existing smoke markers and existing Web pipeline. No duplicate earned journey, no cancellation.
+4. Remaining real Web gameplay/UI journey, actor/activity/icon/HP/combat readability, owner visual acceptance, full rights/export/human gate. Preserve original 24 AS-CHAR, AT13 work atlases, eight professions, 20 PvE zones, existing boss and skills; VFX HOLD. Public deploy not authorized.
+
+Status: CI252 TECHNICAL GODOT + PAID FIXTURE + EARNED CONTINUATION + INTERNAL WEB SMOKE PASS / NEW CANONICAL SAVE PINNED / BLENDER SOURCE PARTIAL / 34-ID GAP AND MAP01 PREMIUM REPLACEMENT OPEN. No release-ready claim.
+<!-- TMB_CURRENT_STATUS_END -->
+
+---
+
+<details>
+<summary>Historical 06/12/2026 checkpoint before CI252 acceptance (not current authority)</summary>
+
+<a id="tmb-current-status"></a>
+# TÔNG MÔN BÁ ĐẠO — ONE GAME / WEB — trạng thái duy nhất
 Cập nhật 06/12/2026, GMT+7. Owner yêu cầu rà soát toàn game và hợp nhất một bản hợp lý nhất, mới nhất; không phát triển các phiên bản phân mảnh. Đây là đầu mối trạng thái duy nhất; NEXT_CHAT_HANDOFF, README, START, PR #72 và Issue #56 chỉ trỏ về đây. Thiết kế theo miền và chỉ đạo Owner vẫn có thẩm quyền riêng. Lịch sử phía dưới không phải lệnh thực thi.
 
 ## 1. Baseline duy nhất
@@ -53,7 +96,8 @@ Owner explicitly rejects continuing to use old building art as the final standar
 5. Single release acceptance: exact gameplay + native and browser + Save integrity + rights/export check + human playtest; one deliverable. No main merge or release tag by default. No release-ready claim yet.
 
 Status: ONE CANONICAL PRODUCT IDENTIFIED / SOURCE AND PROVENANCE CONSOLIDATED / NATIVE LANDMARK FIX TECHNICALLY ACCEPTED / ECONOMY AND WEB E2E OPEN. Docs/tool-only consolidation does not alter tested runtime or trigger another game CI.
-<!-- TMB_CURRENT_STATUS_END -->
+
+</details>
 
 ---
 
