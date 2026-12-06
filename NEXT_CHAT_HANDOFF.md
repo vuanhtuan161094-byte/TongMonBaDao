@@ -1,8 +1,7 @@
 <!-- TMB_CURRENT_HANDOFF_BEGIN -->
 # NEXT CHAT — ONE GAME / WEB
-Đọc duy nhất phần hiện hành của [CURRENT_CHECKPOINT](CURRENT_CHECKPOINT.md#tmb-current-status), [AGENTS.md](AGENTS.md) và đúng spec miền đang sửa. Fetch live HEAD, CI mới nhất, Save thành công mới nhất; không khôi phục một nhánh hay phiên bản cũ. [Draft PR #72](https://github.com/vuanhtuan161094-byte/TongMonBaDao/pull/72) / [Issue #56](https://github.com/vuanhtuan161094-byte/TongMonBaDao/issues/56) là tuyến sản phẩm và cửa vào duy nhất.
-Next: xử lý blocker thật của paid-consumer tại CI250, bảo toàn Save lineage và native gate CI251; sau đó build Web playtest của cùng game. Hàng đợi, phạm vi, bằng chứng và các khóa ở CURRENT_CHECKPOINT; không sao chép sang handoff này.
-Không tạo asset mới, không thay đổi cân bằng kinh tế đã chốt, EXP/Core/Boss/VFX HOLD, không merge main hoặc hủy CI. Không mở thêm phiên bản hay nhánh sản phẩm.
+Đọc [CURRENT_CHECKPOINT](CURRENT_CHECKPOINT.md#tmb-current-status) và [AGENTS.md](AGENTS.md) trước mọi thao tác. Fetch live HEAD trên [Draft PR #72](https://github.com/vuanhtuan161094-byte/TongMonBaDao/pull/72); không quay về nhánh hay phiên bản cũ.
+Next: BLENDER MASTER COMPLETION theo queue hiện hành. CI252 kỹ thuật PASS; tiếp tục đúng earned Save CI252 tick5485 (đã pin trong workflow). Bổ sung đúng 34 ID base còn thiếu sau khi có original assembly manifest, giữ World T4 + Total Living làm chuẩn, chỉ thay lớp mỹ thuật MAP01 V4 sau source/rights/depth/footprint gate. Không lấy bản CI252 hoặc nguồn candidate làm premium acceptance. Không tạo nhánh, không hủy CI, không merge main, không reset Save, không sửa EXP/Core/Boss, VFX HOLD, economy design freeze.
 <!-- TMB_CURRENT_HANDOFF_END -->
 
 ---
