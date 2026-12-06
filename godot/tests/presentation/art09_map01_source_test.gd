@@ -22,6 +22,19 @@ func _run() -> void:
             push_error("ART09 source failed: "+str(kind))
             quit(1)
             return
+        # The production draw callback does not hold a local reference until render.
+        var retained := weakref(tex)
+        var original_rid := tex.get_rid()
+        tex = null
+        if retained.get_ref() == null:
+            push_error("ART09 texture freed after draw scope: "+str(kind))
+            quit(1)
+            return
+        tex = SOURCE.texture_for(kind)
+        if tex == null or tex.get_rid() != original_rid:
+            push_error("ART09 texture lifetime/RID changed: "+str(kind))
+            quit(1)
+            return
         var anchor := SOURCE.anchor_for(kind)
         if anchor.x < 0 or anchor.y < 0 or anchor.x > tex.get_width() or anchor.y > tex.get_height():
             push_error("ART09 ground anchor invalid: "+str(kind))
@@ -31,5 +44,5 @@ func _run() -> void:
         push_error("ART09 import scope changed")
         quit(1)
         return
-    print("ART09 MAP01 SOURCE PASS: 6 original sprites, 16 existing accent slots")
+    print("ART09 MAP01 SOURCE PASS: 6 original sprites, retained texture RIDs, 16 existing accent slots")
     quit(0)

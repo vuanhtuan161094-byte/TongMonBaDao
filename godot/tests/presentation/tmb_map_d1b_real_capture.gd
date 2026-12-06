@@ -3,6 +3,7 @@ extends SceneTree
 # Genuine P3.2 capture helper. Instantiates the production scene and captures
 # its root viewport; it never draws a substitute map or edits gameplay state.
 const MAIN_SCENE := "res://scenes/p3/p3_2_landscape_sect.tscn"
+const ART09_SOURCE = preload("res://src/presentation/p3/art09_map01_source.gd")
 const EXPECTED_VIEWPORT := Vector2i(1280,720)
 
 var scene: Control
@@ -130,8 +131,11 @@ func _run() -> void:
 	var decoration_count := 0
 	for entries in iso.decoration_items_by_chunk.values():
 		decoration_count += (entries as Array).size()
+	var landmark_probe: Dictionary = _art09_landmark_probe(image,iso) if mode == "default" else {"checked":false,"pass":true}
 	var manifest := {
 		"label": args[1] if args.size() > 1 else "runtime",
+		"map_layout_version":iso.map_layout_version,
+		"art09_landmark_framebuffer":landmark_probe,
 		"scene": MAIN_SCENE,
 		"godot": Engine.get_version_info(),
 		"viewport": [image.get_width(),image.get_height()],
@@ -167,8 +171,47 @@ func _run() -> void:
 	if not bool(manifest["state_unchanged_by_capture"]):
 		_fail("capture mode changed SimulationState")
 		return
+	if not bool(landmark_probe["pass"]):
+		_fail("ART09 landmark framebuffer blank/missing: %s" % JSON.stringify(landmark_probe))
+		return
 	print("MAP D1B REAL P3.2 CAPTURE PASS %s %dx%d sha256=%s" % [manifest["label"],image.get_width(),image.get_height(),manifest["png_sha256"]])
 	quit(0)
+
+# Exact projected landmark rectangles, not hardcoded screen coordinates.
+# Detect the specific opaque-white missing-texture regression seen in #248.
+# Nonwhite pixels alone do not establish artistic acceptance or exact identity.
+func _art09_landmark_probe(image: Image, iso: SectIsometricWorldV1) -> Dictionary:
+	if iso.map_layout_version < SectResidenceSiteV1.ISOMETRIC_LAYOUT:
+		return {"checked":false,"pass":true,"reason":"legacy layout"}
+	var records: Dictionary = {}
+	var valid := true
+	var zoom := iso.camera.zoom.x
+	var clip := Rect2i(Vector2i(iso.MAP_SCREEN_OFFSET),Vector2i(iso.VIEW_SIZE))
+	for item in iso.display_instances:
+		var kind := str(item["destination"])
+		if kind not in ["gate","medicine"]:
+			continue
+		var maximum := Vector2(iso.MAP01_LANDMARK_SIZES[kind])*iso._map01_art_scale(kind,str(item["building_id"]))
+		var scale := ART09_SOURCE.fit_scale(kind,maximum)*zoom
+		var size := Vector2(ART09_SOURCE.SOURCES[kind]["size"])*scale
+		var top_left := _screen_for_world(iso,Vector2(item["world"]))-ART09_SOURCE.anchor_for(kind)*scale
+		var lo := Vector2i(top_left.ceil())
+		var hi := Vector2i((top_left+size).floor())
+		var full := Rect2i(lo,hi-lo)
+		var region := full.intersection(clip)
+		var pixels := region.size.x*region.size.y
+		var white := 0
+		if pixels > 0:
+			for y in range(region.position.y,region.end.y):
+				for x in range(region.position.x,region.end.x):
+					var c := image.get_pixel(x,y)
+					if c.r >= 0.98 and c.g >= 0.98 and c.b >= 0.98:
+						white += 1
+		var fraction := float(white)/float(maxi(1,pixels))
+		var passed := pixels >= 100 and region == full and fraction < 0.75
+		valid = valid and passed
+		records[kind] = {"rect":[region.position.x,region.position.y,region.size.x,region.size.y],"white_fraction":fraction,"pixels":pixels,"pass":passed}
+	return {"checked":true,"pass":valid and records.has("gate") and records.has("medicine"),"landmarks":records,"white_fraction_limit":0.75}
 
 func _screen_for_world(map_world: SectIsometricWorldV1, world: Vector2) -> Vector2:
 	return map_world.MAP_SCREEN_OFFSET+map_world.VIEW_SIZE*0.5+(world-map_world.camera.position)*map_world.camera.zoom.x

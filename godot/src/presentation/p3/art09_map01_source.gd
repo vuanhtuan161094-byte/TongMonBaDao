@@ -21,9 +21,16 @@ const ACCENTS := {
     Vector2i(74,118):"peach",Vector2i(88,117):"pond",
     Vector2i(103,118):"rock",Vector2i(119,117):"bamboo"
 }
+# CanvasItem retains draw commands, not the GDScript Texture2D reference.
+# Keep the six immutable imported textures alive after _draw() returns.
+# In #248 the two landmark draws went white while cached vegetation rendered.
+static var _texture_cache: Dictionary = {}
+
 static func texture_for(kind: String) -> Texture2D:
     if not SOURCES.has(kind):
         return null
+    if _texture_cache.has(kind):
+        return _texture_cache[kind] as Texture2D
     var spec: Dictionary = SOURCES[kind]
     var path := ROOT + str(spec["file"])
     if not ResourceLoader.exists(path,"Texture2D"):
@@ -31,6 +38,7 @@ static func texture_for(kind: String) -> Texture2D:
     var tex := ResourceLoader.load(path) as Texture2D
     if tex == null or tex.get_size() != Vector2(spec["size"]):
         return null
+    _texture_cache[kind] = tex
     return tex
 
 static func anchor_for(kind: String) -> Vector2:
