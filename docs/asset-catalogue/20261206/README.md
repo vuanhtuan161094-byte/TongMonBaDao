@@ -5,7 +5,7 @@
 ## Mở catalogue
 
 - **[index.html](index.html)** — bấm Download raw file rồi mở HTML bằng trình duyệt (Chrome/Edge hiện đại); dữ liệu catalogue nhúng, ảnh/GIF lấy từ GitHub. ZIP preview tải theo yêu cầu hoặc mở ZIP cục bộ. Không cần website triển khai.
-- [catalogue.json](catalogue.json) · [catalogue.csv](catalogue.csv) · [vfx-audit.json](vfx-audit.json) · [presentation-audit.json](presentation-audit.json) · [zip-index-01](zip-index-01.json) / [02](zip-index-02.json) / [03](zip-index-03.json)
+- [catalogue.json](catalogue.json) · [catalogue.csv](catalogue.csv) · [vfx-audit.json](vfx-audit.json) · [presentation-audit.json](presentation-audit.json) · [zip-index-01](zip-index-01.json) / [02](zip-index-02.json) / [03](zip-index-03.json) · [Nested AT13 ZIP index](nested-zip-index.json)
 - [Kho 17 ZIP bàn giao](../../personal-handoff/archive) · [Handoff](../../../PERSONAL_HANDOFF.md)
 
 ## Source scope
@@ -17,7 +17,7 @@
 - handoff: [handoff/personal-20261205](https://github.com/vuanhtuan161094-byte/TongMonBaDao/tree/71991f874945140d8be51aec9cd2f47b10394cf3) `71991f874945140d8be51aec9cd2f47b10394cf3` — 4807 media/archive files.
 - main: [main](https://github.com/vuanhtuan161094-byte/TongMonBaDao/tree/c0c1382f119599497b52d8ee8abd9e830a883f1e) `c0c1382f119599497b52d8ee8abd9e830a883f1e` — 0 media/archive files.
 
-**4856 path × version** / **4438 distinct Git blobs** / **4839 gameplay media/archive paths** / **12 Git GIFs**. Same path+blob across branches collapsed; identical blobs in different paths preserved. Extension-based category, not a count of accepted art. All six trees untruncated. 28/28 ZIP central directories read: 827 members, 507 image entries, 12 GIF entries, 9 nested ZIPs (nested content not scanned). 356 exact paths from selected manifests, not runtime PASS.
+**4856 path × version** / **4438 distinct Git blobs** / **4839 gameplay media/archive paths** / **12 Git GIFs**. Same path+blob across branches collapsed; identical blobs in different paths preserved. Extension-based category, not a count of accepted art. All six trees untruncated. 28/28 ZIP central directories read: 827 members, 507 image entries, 12 GIF entries, 9 nested ZIPs (all nine read; parent member CRC verified). 356 exact paths from selected manifests, not runtime PASS.
 
 | Category | Path × version | Unique blob | Gameplay paths |
 |---|---:|---:|---:|
@@ -38,7 +38,7 @@
 - **VFX**: 12 schools, 36 branches, 420 families, 2196 design nodes; lab 91 entries. Factory 58, formation 16, external slash 16, element 32, auxiliary 19 manifest IDs. 141 unique IDs in these libraries. External accents do NOT establish independent skill art or owner approval. 0 missing exact paths in these VFX manifests. HOLD preserved.
 - **Monster**: 200 species data; 4 R2 atlas species; owner pending.
 - **Equipment**: 510 gear, 2800 set pieces, 275 artifacts, 330 talismans. 12 data grades; per-ID icon mapping remains unverified. Reuse icon families first.
-- **Recovery**: exact filename matches for world_t4_034.jpg / world_100.jpg / forge_180.jpg / MaTon_Premium_2D_Animation_R1.zip: 0 in scanned Git trees / first-level ZIP members. This is not proof of absence from other archives, Drive, chat or history. Do not replace original with generated lookalike.
+- **Recovery**: exact filename matches for world_t4_034.jpg / world_100.jpg / forge_180.jpg / MaTon_Premium_2D_Animation_R1.zip: 0 in scanned Git trees / all indexed ZIP member levels. This is not proof of absence from other archives, Drive, chat or history. Do not replace original with generated lookalike.
 - **Evidence limits**: 0 presentation manifest paths unmatched (none). ZIP members indexed by central directory, not newly SHA256/CRC validated in this audit. Existing ZIP receipts preserved. All media paths verified by tree metadata, not individually viewed or played. Rights not blanket-verified; link existing content only. No browser/native gameplay test performed. HTML browser preview behavior has not been executed in this environment.
 
 ## Gallery — selected source assets
@@ -92,6 +92,10 @@ Existing image/GIF files, pinned SHA. Click to open full original. Static atlase
 | <a href="https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/8c1c55ee6b0699cbe624a10841f1ea8757b9c1a6/godot/assets/p3/vfx/factory_r2/c4c56f4c2103_sword_09_24f.png"><img src="https://raw.githubusercontent.com/vuanhtuan161094-byte/TongMonBaDao/8c1c55ee6b0699cbe624a10841f1ea8757b9c1a6/godot/assets/p3/vfx/factory_r2/c4c56f4c2103_sword_09_24f.png" width="160" alt="c4c56f4c2103_sword_09_24f.png"></a> | <a href="https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/8c1c55ee6b0699cbe624a10841f1ea8757b9c1a6/godot/assets/p3/vfx/factory_r2/c5a769dec3f4_poison_basic_charge_06_rgba.png"><img src="https://raw.githubusercontent.com/vuanhtuan161094-byte/TongMonBaDao/8c1c55ee6b0699cbe624a10841f1ea8757b9c1a6/godot/assets/p3/vfx/factory_r2/c5a769dec3f4_poison_basic_charge_06_rgba.png" width="160" alt="c5a769dec3f4_poison_basic_charge_06_rgba.png"></a> |
 | :---: | :---: |
 | c4c56f4c2103_sword_09_24f.png | c5a769dec3f4_poison_basic_charge_06_rgba.png |
+
+## Nested ZIP completion
+
+The AT13 transfer contains 9 stored ZIPs. All 9 were extracted in memory from the exact parent blob and CRC-verified against parent member records; each central directory was parsed. **52 nested entries, 42 images, no further nested archives**. Combined count: 37 archive containers, 879 member entries including the 9 child containers, 549 image entries, 12 GIF entries in ZIPs. Duplicates with Git paths are not independent artwork. Nested file CRCs were not individually rechecked. [Exact nested index](nested-zip-index.json).
 
 ## Archive catalogue
 

@@ -1,0 +1,25 @@
+{
+  "schema": "tmb.catalogue.static.verification.v1",
+  "source_head": "8c1c55ee6b0699cbe624a10841f1ea8757b9c1a6",
+  "checked": {
+    "data_payload_parses": true,
+    "generated_browser_script_syntax": true,
+    "dom_id_references_present": true,
+    "unique_path_blob_keys": 4856,
+    "distinct_blob_hashes": 4438,
+    "branch_count": 36,
+    "outer_zips": 28,
+    "nested_zips": 9,
+    "member_entries": 879,
+    "manifest_paths": 356,
+    "missing_vfx_manifest_paths": 0,
+    "unmatched_presentation_paths": 0,
+    "selected_gallery_images": 35
+  },
+  "limitations": [
+    "No live browser test, no native Godot run, no per-file image decoding, no general owner approval inferred.",
+    "Direct Git thumbnails link existing assets. Archive viewer supports stored and deflate members with browser DecompressionStream; runtime compatibility untested.",
+    "All outer ZIP central directories read. Nine nested parent member CRCs verified. Individual nested/outer file members not all CRC-validated, ZIP SHA256 receipts not recomputed in this audit.",
+    "No full historical branch, external drive/library or chat attachment scan. No new artwork."
+  ]
+}
