@@ -343,7 +343,7 @@ static func _auto_roster_signature(ids: Array) -> String:
 # Leave the first group at the real entrance and route the rest only when
 # the path fits the unchanged trip time. Manual parties are not touched.
 static func _route_priority_batch(owner: SimulationRuntimeOwnerV2, ids: Array, topology: Dictionary) -> Dictionary:
-    if ids.size() < 3:
+    if ids.size() < 2:
         return {"ok":true,"routes":[]}
     var current := _active(owner)
     if not bool(current.get("ok",false)):
@@ -354,7 +354,10 @@ static func _route_priority_batch(owner: SimulationRuntimeOwnerV2, ids: Array, t
         return {"ok":true,"routes":[]}
     var ordered: Array = ids.duplicate()
     ordered.sort()
-    var group_size := maxi(2,ceili(float(ordered.size())/4.0))
+    # Independent hunters in a small batch should not compete for the same
+    # kills when a second walkable camp exists. Keep at most four groups for
+    # larger rosters and all existing distance, movement and Save checks.
+    var group_size := maxi(1,ceili(float(ordered.size())/4.0))
     var used: Dictionary = {0:true}
     var routes: Array = []
     for start in range(group_size,ordered.size(),group_size):

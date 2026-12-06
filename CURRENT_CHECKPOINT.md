@@ -10,14 +10,21 @@ Theo yêu cầu tiếp tục TOTAL AUTONOMOUS GAMEPLAY FINAL CLOSURE, trọng t�
 | Mục | Trạng thái hiện hành |
 |---|---|
 | Repo / nhánh tích hợp | `vuanhtuan161094-byte/TongMonBaDao` / `integration/pve-p0-playable-ui-20261103`, [Draft PR #72](https://github.com/vuanhtuan161094-byte/TongMonBaDao/pull/72). |
-| Code gameplay hiện hành | `bc82d740` parent; combined compile and gameplay candidate follows on same integration. Fetch live HEAD for exact new SHA. |
+| Code gameplay hiện hành | `8bc9368b` parent; map contract and small-party routing candidate follows on same integration. Fetch live HEAD for exact new SHA. |
 | Mục tiêu sản phẩm hiện tại | **Một game Web, một save, một pipeline.** Godot 4.7.2; chưa có nghiệm thu Web toàn vòng chơi. Các yêu cầu Windows/Android và merge trong mô tả release cũ không phải lệnh thực thi hiện hành. |
 | Checkpoint hình ảnh gần nhất | **AT03-R5 — Natural Modular Terrain**, theo cập nhật trực tiếp của Đại nhân; **chưa commit, chưa đối chiếu hiện vật, chưa nghiệm thu Godot/Web**. |
 | Backlog mỹ thuật đã khóa | **AT07 — TOTAL EVOLUTION ATLAS REBUILD**, owner A/C/C/B/A, 7 mốc Lv1/10/20/30/50/75/100; pilot Đại Điện → Đệ Tử Xá → Linh Điền → Luyện Khí Điện. **DESIGN LOCK / SIMPLE 2D FIXED 11×7**; seven appearances, no growing plots; existing live 7×5 unchanged; xem mục 4. |
-| CI hiện hành | [#240 SUCCESS](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/47553423144), verified durable Save tick5232; #243 and #245 FAIL, compile repairs and combined candidate pending. Earned 6/8. |
-| Kết quả lượt này | **CI240 VERIFIED SAVE — CI243/245 REPAIR AND PAID SUPPLY CANDIDATE.** Exact new CI pending; earned service, late game and Web open. |
+| CI hiện hành | [#240 SUCCESS](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/47553423144), verified durable Save tick5232; #246 timed out after parser/Save/ART09/AT13 PASS at stale MAP layout diagnostic; new candidate pending. Earned 6/8. |
+| Kết quả lượt này | **CI246 PARTIAL PASS — CI240 VERIFIED SAVE — SMALL-PARTY ROUTING / MAP CONTRACT FIX CANDIDATE.** Exact new CI pending; earned service, late game and Web open. |
 
 ## 0. TOTAL AUTONOMOUS GAMEPLAY FINAL CLOSURE — bằng chứng hiện hành
+
+### 2026-12-06 — CI246 diagnostic, independent closure gates and real small-party routing (candidate)
+
+- Exact parent `8bc9368be161b3026a031004765006d790b44111`: [CI246](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/47610646229) timed out at MAP-D1B line324, stale `decoration_items` property in final diagnostic. Three direct foundation parsers, SAFE-02, strict import, ART09 6 source sprites and AT13 asset/attachment (8 activities, 2 Walk, 6 direction idle) PASS in actual logs. No native screenshot, profession fixture or earned continuation executed; CI243 test fix still unverified. Correct final print by counting actual `decoration_items_by_chunk` arrays; preserve every previous layout assertion. No presentation/asset redesign.
+- Independent re-download verified CI240 artifact15947536973 ZIP CRC clean and SHA256 25ad8bed90f3b65d2e53ef8eca1d6cc3429ac20a7c46eceebbe1690c96c4892e, Save 48618ad75ff532f058df7255b691b933032eece80126882d87bc38dcf29421f8, checkpoint 39335b542abc118b8d51a3816cdea2ed19ccc4fe90589f1cd295959a7f987644. Tick5232, root47481991283, 55 cold reloads, 12 actors, 1026 batches, 82364 LT gross labor, 31426 treasury, 68 kills, 13 settlements, forge17; wood42/52, one forest worker has 2-unit job finish5235; two apprentices7/10 practice and zero contribution. Six earned professions, no paid special sale/escort/enhancement. No successful newer Save.
+- Runtime: R1 ordinary independent hunters in batches 2–4 now get individual camp routing if existing reachable unclaimed camp fits unchanged distance/time checks; larger rosters retain at most four groups. Leave first group at entrance, no movement teleport, damage, drop, reward, contribution rate, training gate, party escort, manual/Boss or EXP change. This addresses observed three-person batch sharing two camps and one apprentice with zero bounty; natural results require CI. Preserve previous paid escort and learned-craft source changes, no artificial income or retroactive points.
+- Move existing MAP01 acceptance and capture after earned Save upload within same smoke job; reuse strict import only when already successful on that SHA; retain all three visual checks and capture gate, bound each map test command to180s and map step12m, capture8m. No bypass or cancellation of an active run. Request [paid-prep-qa] [earned-resume] [map01-art] on this one commit. Save default and digest unchanged. CI exact candidate pending. Formation 40 contribution, true paid products, 8/8 professions, enhancement, late realms, Web and full visual proof OPEN.
 
 ### 2026-12-06 — TOTAL PROJECT FINAL CLOSURE: CI243/245 repairs, exact CI240 continuation (candidate)
 
