@@ -112,7 +112,7 @@ func _run() -> void:
 		if not found:
 			_fail("no canonical MAP01 display destination: "+focus_kind)
 			return
-		var legacy_point: Vector2 = iso.LEGACY_ANCHOR+focus_point-iso.project(iso.CENTER_CELL)
+		var legacy_point: Vector2 = SectIsometricWorldV1.LEGACY_ANCHOR+focus_point-SectIsometricWorldV1.project(SectIsometricWorldV1.CENTER_CELL)
 		var transform: Dictionary = SectMapCamera.focus_transform(legacy_point,focus_zoom)
 		scene.call("_apply_camera",float(transform["zoom"]),Vector2(transform["position"]),false)
 		await process_frame
