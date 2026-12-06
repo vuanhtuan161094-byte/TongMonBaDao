@@ -396,19 +396,37 @@ func _simple_talisman_cycle() -> bool:
         site = buildings.create_building(BuildingSystem.TYPE_R24_FORGE)
         state.buildings[str(site.id)] = site
     site.level = 1
+    # A real assigned group member is not necessarily one of the active
+    # worker slots. New Game already assigns two founders to the forge group.
+    # Select a real eligible occupant of this station, not the arbitrary first
+    # available actor in the roster. Never bypass production slot limits.
     var worker: DiscipleState = null
     for actor in state.disciples.values():
         actor.work_preferences["talisman"] = 0
-        if worker == null and R24EarnedGear.worker_available_for_mentoring(state,actor):
-            worker = actor
-    if not _check(worker != null and economy.live_business_enabled(state),"simple cycle live worker"): return false
-    if not _check(workforce.assign_group(state,worker.id,site.worker_group_id) and workforce.assign_worksite(state,worker.id,site.id),"simple cycle real forge assignment"): return false
+    var active_ids: Array[StringName] = buildings.active_worker_ids(state,site)
+    for id in active_ids:
+        var candidate: DiscipleState = state.disciples.get(id)
+        if R24EarnedGear.worker_available_for_mentoring(state,candidate) and workforce.command_kind(candidate) == &"":
+            worker = candidate
+            break
+    if worker == null and buildings.assigned_worker_ids(state,site).size() < buildings.worker_slots(site):
+        var roster: Array = state.disciples.keys()
+        roster.sort()
+        for id in roster:
+            var candidate: DiscipleState = state.disciples[id]
+            if R24EarnedGear.worker_available_for_mentoring(state,candidate) and workforce.command_kind(candidate) == &"":
+                worker = candidate
+                break
+    if not _check(worker != null and economy.live_business_enabled(state),"simple cycle eligible live worker; active="+str(active_ids)): return false
+    if not _check(workforce.assign_group(state,worker.id,site.worker_group_id) and workforce.assign_worksite(state,worker.id,site.id) and buildings.active_worker_ids(state,site).has(worker.id),"simple cycle real active forge assignment; worker="+str(worker.id)+" active="+str(buildings.active_worker_ids(state,site))): return false
     worker.current_action = &"EVALUATE"
     worker.work_preferences["talisman"] = 3
     var variant := EconomySystem.STARTER_TALISMAN_ID
     var row: Dictionary = R24EarnedGear.talisman_catalogue()[variant]
     if not _check(int(row["facility"]) == 1 and not row["inputs"].has("yeu_dan") and _add_inputs(state,row["research_inputs"]) and _add_inputs(state,row["inputs"]),"starter common-material recipe"): return false
     if not _check(economy.npc_starter_talisman_demand(state,row) and WorkforceSystem.pve_priority_share(state) == 0,"NPC demand without hunting"): return false
+    var research_plan: Dictionary = R24EarnedGear.priority_talisman_supply_plan(state)
+    if not _check(str(research_plan.get("kind","")) == "talisman_research" and str(research_plan.get("variant","")) == variant and str(research_plan.get("worker","")) == str(worker.id) and str(research_plan.get("buyer","")) == "npc","starter research actual plan="+str(research_plan)+" active="+str(buildings.active_worker_ids(state,site))+" realm="+str(worker.v2_realm_progress.get("cultivation",{}))+" priority="+str(workforce.effective_priority(state,worker,WorkforceSystem.PROF_TALISMAN))+" budget="+str(economy.r11_capital_budget(state))): return false
     for kind in ["talisman_research","talisman_learn","talisman_craft"]:
         var order := R24EarnedGear.auto_talisman_order(state)
         if not _check(bool(order.get("ok",false)) and not site.production_state.get("jobs",[]).is_empty() and str(site.production_state["jobs"][0]["kind"]) == kind and _finish(state,site,order),"independent "+str(kind)+": "+str(order)): return false

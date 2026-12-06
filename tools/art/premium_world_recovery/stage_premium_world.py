@@ -72,6 +72,28 @@ def main():
             selected['living'].add(name)
         sites.append({k:s[k] for k in ('id','origin','plot','sprite','depth','anchor_2x','sprite_sha256','depth_sha256','work_slots','storage_slots')})
     require(len(sites) == 15 and len({s['id'] for s in sites}) == 15, 'Expected 15 site pairs')
+    # Recover the actual modular Blender bake, not only flattened site previews.
+    assembly_path = lp+'qa/at09_original_manifest.json'
+    assembly = json.loads(l[assembly_path])
+    selected['living'].add(assembly_path)
+    modules = []
+    for rec in lr['replacement_manifest'] + lr['extra_manifest']:
+        row = {k: rec[k] for k in ('id','rotation','source','source_sha256','anchor_2x','projection','target_min','target_max','opaque_depth_coverage','sprite_sha256','depth_sha256')}
+        for key in ('sprite','depth'):
+            matches = [n for n in l if n.endswith('/'+rec[key]) and n.startswith((lp+'hybrid_assets/',lp+'polish_assets/'))]
+            require(len(matches) == 1, 'Ambiguous module member: '+rec[key])
+            path = matches[0]
+            require(digest(l[path]) == rec[key+'_sha256'], 'Module hash: '+path)
+            selected['living'].add(path)
+            selected['living'].add(path.rsplit('/',1)[0]+'/manifest.json')
+            row[key] = path
+        modules.append(row)
+    require(len(modules) == 88 and len({(x['id'],x['rotation']) for x in modules}) == 88, 'Expected 22 modules in four directions')
+    recovered_ids = {x['id'] for x in modules}
+    required_ids = {i['module'] for s in assembly['sites'] for i in s['instances']}
+    missing_modules = sorted(required_ids-recovered_ids)
+    require(len(required_ids) == 53 and len(missing_modules) == 34, 'Original module inventory changed')
+    # The original assembly includes source-space placements, not MAP01 collision authority.
     for group, prefix, names in [('grand',gp,('README.md','CREDITS_inherited.txt','compose_world.py','finalize_package.py','qa/report.json','qa/world_layouts.json')),('living',lp,('README.md','CREDITS.txt','qa/report.json','qa/source_credits.json','compose_living.py','living_motion.py','render_courier_cached.py','finalize_qa.py'))]:
         for n in names:
             selected[group].add(prefix+n)
@@ -81,7 +103,7 @@ def main():
     for n in g:
         if n.startswith(gp+'renders/') and n.endswith('.jpg'):
             selected['grand'].add(n)
-    receipt = {'schema':'tmb.premium-world.stage.v1','runtime_base':BASE,'activation':False,'public_binary_upload':False,'status':'STAGED_LOCAL_ONLY_RIGHTS_AND_RUNTIME_HOLD','archives':{k:{'filename':EXPECTED[k][0],'bytes':EXPECTED[k][1],'sha256':EXPECTED[k][2],'members':[{'path':n,'bytes':len(raw),'sha256':digest(raw)} for n,raw in sorted(fs.items())]} for k,fs in groups.items()},'landmarks':landmarks,'sites':sites,'staged':{k:sorted(v) for k,v in selected.items()}}
+    receipt = {'schema':'tmb.premium-world.stage.v1','runtime_base':BASE,'activation':False,'public_binary_upload':False,'status':'STAGED_LOCAL_ONLY_RIGHTS_AND_RUNTIME_HOLD','archives':{k:{'filename':EXPECTED[k][0],'bytes':EXPECTED[k][1],'sha256':EXPECTED[k][2],'members':[{'path':n,'bytes':len(raw),'sha256':digest(raw)} for n,raw in sorted(fs.items())]} for k,fs in groups.items()},'landmarks':landmarks,'sites':sites,'modules':modules,'original_assembly_path':assembly_path,'missing_base_modules':missing_modules,'staged':{k:sorted(v) for k,v in selected.items()}}
     # Stage only after every hash and path check succeeds. Never edit source archives.
     out.mkdir(parents=True)
     try:
@@ -95,7 +117,7 @@ def main():
     except Exception:
         shutil.rmtree(out)
         raise
-    print('PASS: 3 exact ZIPs,',sum(len(fs) for fs in groups.values()),'members, 24 landmark rotations, 6 blends, 15 site/depth pairs; runtime inactive')
+    print('PASS: 3 exact ZIPs,',sum(len(fs) for fs in groups.values()),'members, 24 landmark rotations, 6 blends, 15 site/depth pairs, 88 modular sprite/depth pairs; 34 base module IDs absent; runtime inactive')
 
 if __name__ == '__main__':
     main()
