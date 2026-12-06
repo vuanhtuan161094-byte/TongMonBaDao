@@ -212,10 +212,10 @@ jobs:
           INPUT_ARTIFACT: ${{ inputs.earned_resume_artifact }}
         run: |
           set -euo pipefail
-          run_id="${INPUT_RUN:-47667560491}"
+          run_id="${INPUT_RUN:-47676755338}"
           artifact="${INPUT_ARTIFACT:-}"
           if [[ "$GITHUB_EVENT_NAME" == push ]]; then
-            artifact="earned-late-game-one-save-576a0173ab48bce5374044cc2868838193b91c21-47667560491-1"
+            artifact="earned-late-game-one-save-1e499a336d31d596ccc89dfa4a634480e2aca955-47676755338-1"
           fi
           [[ "$run_id" =~ ^[0-9]+$ ]]
           [[ "$artifact" =~ ^earned-late-game-one-save-[0-9a-f]{40}(-[0-9]+-[0-9]+)?$ ]]
@@ -332,6 +332,10 @@ jobs:
             [[ "$source_sha" == 576a0173ab48bce5374044cc2868838193b91c21 ]]
             jq -e --arg name "$artifact" '.artifacts[] | select(.name == $name) | .id == 15995114140 and .digest == "sha256:f5e89947c2e6bd6766cd5a8d101e608f96741f622962587b6088b00fa668a003"' "$RUNNER_TEMP/earned-artifacts.json" >/dev/null
           fi
+          if [[ "$run_id" == 47676755338 ]]; then
+            [[ "$source_sha" == 1e499a336d31d596ccc89dfa4a634480e2aca955 ]]
+            jq -e --arg name "$artifact" '.artifacts[] | select(.name == $name) | .id == 15999731282 and .digest == "sha256:9dbe64f37cc3dd2e8ea1c69c7d86cc4e417cff71d461eff794eee75539d3c8c7"' "$RUNNER_TEMP/earned-artifacts.json" >/dev/null
+          fi
           printf 'run_id=%s\nartifact=%s\n' "$run_id" "$artifact" >> "$GITHUB_OUTPUT"
       - name: Download exact earned-only Save
         id: earned_restore
@@ -364,6 +368,10 @@ jobs:
             if [[ "$R24_EARNED_SOURCE_RUN_ID" == 47667560491 ]]; then
               (cd "$save_dir"; printf '%s\n' 'e56a8e8a6a64176e71a17849903d3cb5a4939ea55183ebb162da94586defbe87  qa_r24_earned_late_game_one_save.json' 'c88efab8cc57669d05fbee3a258cc20005547bd52f14deb8f0ffff87f596e1fe  qa_r24_earned_late_game_checkpoint.json' | sha256sum --check)
               jq -e '.tick == 5470 and .root_run == "47481991283" and .run_id == "47667560491" and .source_run == "47618655909" and .cold_reloads == 63' "$save_dir/qa_r24_earned_late_game_checkpoint.json" >/dev/null
+            fi
+            if [[ "$R24_EARNED_SOURCE_RUN_ID" == 47676755338 ]]; then
+              (cd "$save_dir"; printf '%s\n' 'fa7c84a3b98217ae968ccbdc9163ee2542c85f69958c9294bd76cc2edf713ef2  qa_r24_earned_late_game_one_save.json' 'cc2691fbe8450efbe74e6b674b878e7642ff83865ac37221939adcb6dc254ee7  qa_r24_earned_late_game_checkpoint.json' | sha256sum --check)
+              jq -e '.tick == 5485 and .root_run == "47481991283" and .run_id == "47676755338" and .source_run == "47667560491" and .cold_reloads == 66' "$save_dir/qa_r24_earned_late_game_checkpoint.json" >/dev/null
             fi
           fi
           bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/r24_earned_late_game_playthrough_test.gd
