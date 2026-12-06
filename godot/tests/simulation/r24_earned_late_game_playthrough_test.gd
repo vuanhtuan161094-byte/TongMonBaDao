@@ -831,6 +831,28 @@ func _try_paid_workshop_inputs(inputs: Dictionary,tag: String) -> void:
             if not bool(bought.get("ok",false)) or bool(bought.get("already_settled",false)):
                 break
 
+# Simulate the one explicit player weapon choice which production AI is
+# deliberately forbidden to make. Only issue an existing earned item to
+# an eligible dedicated Hunter's empty unlocked slot; never spawn equipment.
+func _try_earned_hunter_weapon() -> void:
+    var organization := OrganizationSystem.new()
+    var equipment := EquipmentSystem.new()
+    var ids: Array = state.disciples.keys()
+    ids.sort()
+    var items: Array = state.sect.equipment_items.keys()
+    items.sort()
+    for actor_id in ids:
+        var hunter: DiscipleState = state.disciples[actor_id]
+        if organization.combat_role_for_disciple(state,hunter.id) != OrganizationSystem.ROLE_HUNTER or not R24EarnedGear.worker_available_for_mentoring(state,hunter) or bool(hunter.locked_equipment_slots.get("weapon",false)) or not str(hunter.equipped_items.get("weapon","")).is_empty() or not hunter.direct_command.is_empty():
+            continue
+        for raw_item_id in items:
+            var item: Dictionary = state.sect.equipment_items[raw_item_id]
+            if str(item.get("slot","")) != "weapon" or str(item.get("location","")) != "storage" or not bool(item.get("r24_earned",false)) or not str(item.get("r24_source_kind","")) in ["craft","loot"] or str(item.get("r24_source_receipt","")).is_empty() or not R24EarnedGear.can_equip(hunter,item):
+                continue
+            if equipment.manual_equip(state,hunter.id,StringName(str(raw_item_id)),false):
+                print("R24_EARNED_PLAYER_WEAPON_ISSUE "+JSON.stringify({"tick":state.tick,"hunter":str(hunter.id),"item":str(raw_item_id),"source":str(item["r24_source_receipt"])}))
+                return
+
 func _try_earned_workshop() -> void:
     next_workshop_tick = -1
     if not R24EarnedGear.enabled(state):
@@ -1225,6 +1247,7 @@ func _run() -> void:
     while simulated < MAX_SIM_MINUTES and Time.get_ticks_msec()-wall_start < budget:
         _try_capital_recovery()
         _try_earned_dispatch()
+        _try_earned_hunter_weapon()
         _try_earned_workshop()
         _try_earned_formation()
         if resumed:

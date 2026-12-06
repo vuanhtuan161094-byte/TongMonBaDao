@@ -209,17 +209,27 @@ jobs:
           INPUT_ARTIFACT: ${{ inputs.earned_resume_artifact }}
         run: |
           set -euo pipefail
-          run_id="${INPUT_RUN:-47553423144}"
+          run_id="${INPUT_RUN:-47618655909}"
           artifact="${INPUT_ARTIFACT:-}"
           if [[ "$GITHUB_EVENT_NAME" == push ]]; then
-            artifact="earned-late-game-one-save-ed3ed79555c71553039ae7d8159f9d46772a0675-47553423144-1"
+            artifact="earned-late-game-one-save-8c1c55ee6b0699cbe624a10841f1ea8757b9c1a6-47618655909-1"
           fi
           [[ "$run_id" =~ ^[0-9]+$ ]]
           [[ "$artifact" =~ ^earned-late-game-one-save-[0-9a-f]{40}(-[0-9]+-[0-9]+)?$ ]]
           [[ "$run_id" != "$GITHUB_RUN_ID" ]]
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id" > "$RUNNER_TEMP/earned-source.json"
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts?per_page=100" > "$RUNNER_TEMP/earned-artifacts.json"
-          jq -e --arg branch "$GITHUB_REF_NAME" '.conclusion == "success" and .head_branch == $branch and .name == "PR72 OneGame Smoke"' "$RUNNER_TEMP/earned-source.json" >/dev/null
+          jq -e --arg branch "$GITHUB_REF_NAME" '.status == "completed" and .head_branch == $branch and .name == "PR72 OneGame Smoke"' "$RUNNER_TEMP/earned-source.json" >/dev/null
+          if [[ "$run_id" == 47618655909 ]]; then
+            # Exact verified CI247 gameplay artifact: only the independent
+            # post-upload native capture failed. Never accept arbitrary
+            # failed/cancelled runs or a different attempt.
+            jq -e '.conclusion == "failure" and .run_attempt == 1 and .head_sha == "8c1c55ee6b0699cbe624a10841f1ea8757b9c1a6"' "$RUNNER_TEMP/earned-source.json" >/dev/null
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/jobs?per_page=100" > "$RUNNER_TEMP/earned-source-jobs.json"
+            jq -e '[.jobs[] | select(.id == 145984489814 and .name == "smoke" and .conclusion == "failure")] as $j | ($j | length) == 1 and ([$j[0].steps[] | select(.conclusion == "failure") | .name] == ["MAP01 capture production Godot scene"]) and ((["Direct shared foundation parser preflight","Canonical save and warehouse smoke","Late-game QA — full Source A assets import","Late-game QA — Profession paid consumers and equipment lifecycle","Validate earned-only continuation source","Download exact earned-only Save","Late-game QA — one Save earned-only longitudinal playthrough","Upload earned-only QA Save for continuation","MAP01 ART09 source and canonical layout acceptance"] - [$j[0].steps[] | select(.conclusion == "success") | .name]) | length == 0)' "$RUNNER_TEMP/earned-source-jobs.json" >/dev/null
+          else
+            jq -e '.conclusion == "success"' "$RUNNER_TEMP/earned-source.json" >/dev/null
+          fi
           source_sha="$(jq -r '.head_sha' "$RUNNER_TEMP/earned-source.json")"
           [[ "$artifact" == "earned-late-game-one-save-$source_sha" || "$artifact" == "earned-late-game-one-save-$source_sha-$run_id-"* ]]
           jq -e --arg name "$artifact" '[.artifacts[] | select(.name == $name and .expired == false)] | length == 1' "$RUNNER_TEMP/earned-artifacts.json" >/dev/null
@@ -311,6 +321,10 @@ jobs:
             [[ "$source_sha" == ed3ed79555c71553039ae7d8159f9d46772a0675 ]]
             jq -e --arg name "$artifact" '.artifacts[] | select(.name == $name) | .id == 15947536973 and .digest == "sha256:25ad8bed90f3b65d2e53ef8eca1d6cc3429ac20a7c46eceebbe1690c96c4892e"' "$RUNNER_TEMP/earned-artifacts.json" >/dev/null
           fi
+          if [[ "$run_id" == 47618655909 ]]; then
+            [[ "$source_sha" == 8c1c55ee6b0699cbe624a10841f1ea8757b9c1a6 ]]
+            jq -e --arg name "$artifact" '.artifacts[] | select(.name == $name) | .id == 15975520111 and .digest == "sha256:d92e9f745d3d66c2b2d0162a381acc704ea171364e147c499f4b9f4425554865"' "$RUNNER_TEMP/earned-artifacts.json" >/dev/null
+          fi
           printf 'run_id=%s\nartifact=%s\n' "$run_id" "$artifact" >> "$GITHUB_OUTPUT"
       - name: Download exact earned-only Save
         id: earned_restore
@@ -335,6 +349,10 @@ jobs:
           save_dir="$XDG_DATA_HOME/godot/app_userdata/Tong Mon Ba Dao"
           if [[ "$R24_EARNED_RESUME" == 1 ]]; then
             test -s "$save_dir/qa_r24_earned_late_game_one_save.json"
+            if [[ "$R24_EARNED_SOURCE_RUN_ID" == 47618655909 ]]; then
+              (cd "$save_dir"; printf '%s\n' '594e6a88f53e17f12f71d744120de9ec40a5b8fcdb4364db6f256a57f09777f6  qa_r24_earned_late_game_one_save.json' 'babb7206a147bafbf003170766e17584f12881e8fb1ef9e261bc2d0c24bc3f0d  qa_r24_earned_late_game_checkpoint.json' | sha256sum --check)
+              jq -e '.tick == 5343 and .root_run == "47481991283" and .run_id == "47618655909" and .source_run == "47553423144" and .cold_reloads == 59' "$save_dir/qa_r24_earned_late_game_checkpoint.json" >/dev/null
+            fi
           fi
           bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/r24_earned_late_game_playthrough_test.gd
           test -s "$save_dir/qa_r24_earned_late_game_one_save.json"

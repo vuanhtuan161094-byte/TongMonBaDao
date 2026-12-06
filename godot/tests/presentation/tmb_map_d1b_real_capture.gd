@@ -126,6 +126,10 @@ func _run() -> void:
 	var candidates: Array = comparable_payload.get("recruitment_candidates", [])
 	candidates.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return str(a.get("id", "")) < str(b.get("id", "")))
 	comparable_payload["recruitment_candidates"] = candidates
+	# The real renderer stores decoration entries in chunk arrays.
+	var decoration_count := 0
+	for entries in iso.decoration_items_by_chunk.values():
+		decoration_count += (entries as Array).size()
 	var manifest := {
 		"label": args[1] if args.size() > 1 else "runtime",
 		"scene": MAIN_SCENE,
@@ -146,7 +150,7 @@ func _run() -> void:
 		"route_count": route_count,
 		"layout_anchors": layout_anchors,
 		"road_cells": iso.preview_roads.size(),
-		"decoration_count": iso.decoration_items.size(),
+		"decoration_count": decoration_count,
 		"selected_building": str(scene.get("selected_building")),
 		"selected_production_instance_id": str(scene.get("selected_production_instance_id")),
 		"source_art": iso.art_source_status,

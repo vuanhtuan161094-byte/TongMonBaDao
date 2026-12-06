@@ -681,11 +681,31 @@ static func priority_talisman_supply_plan(state: SimulationState) -> Dictionary:
                 continue
         elif site.level < int(row["facility"]):
             var upgrade: Dictionary = catalogue().get("forge_upgrades",{}).get(str(site.level),{})
-            if upgrade.is_empty() or hall.level < int(upgrade["hall_min"]):
+            if upgrade.is_empty():
                 return {}
             kind = "upgrade"
             fee = int(upgrade["fee"])
             inputs = upgrade["bom"]
+            if hall.level < int(upgrade["hall_min"]):
+                # Use the canonical governing Hall quote, including its
+                # actual material gate. A paid Hall already on its way to
+                # the required level permits supply for the next forge BOM.
+                if hall.status == BuildingSystem.STATUS_UPGRADING:
+                    if hall.upgrade_target_level < int(upgrade["hall_min"]):
+                        return {}
+                elif hall.status == BuildingSystem.STATUS_ACTIVE and not has_jobs:
+                    var hall_check := buildings.can_start_upgrade(state,hall.id)
+                    if not bool(hall_check.get("ok",false)) and str(hall_check.get("reason","")) != "missing_material":
+                        return {}
+                    var hall_cost := buildings.sx_v55_upgrade_cost(state,hall)
+                    if hall_cost.is_empty():
+                        return {}
+                    kind = "hall_upgrade"
+                    fee = int(hall_cost.get("spirit_stones",0))
+                    inputs = hall_cost.duplicate(true)
+                    inputs.erase("spirit_stones")
+                else:
+                    return {}
         if has_jobs and kind != "upgrade":
             continue
         if not economy.r11_can_invest(state,fee):
@@ -835,11 +855,16 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
         var demand := priority_talisman_supply_plan(state)
         if demand.is_empty():
             return {"ok":false,"reason":"auto_talisman_no_funded_priority_demand"}
+        if not warehouse.can_consume_requirements(state,demand["inputs"]):
+            return economy.auto_buy_workshop_shortfall(state,demand["inputs"],int(demand["fee"]),"talisman-invest:"+str(demand["variant"]))
+        if str(demand["kind"]) == "hall_upgrade":
+            var governing_hall := buildings.primary_building(state,BuildingSystem.TYPE_MAIN_HALL)
+            if governing_hall == null or governing_hall.status != BuildingSystem.STATUS_ACTIVE:
+                return {"ok":false,"reason":"auto_talisman_hall_unavailable"}
+            return buildings.start_upgrade(state,governing_hall.id,"auto-talisman-hall:%s:%d"%[str(governing_hall.id),governing_hall.level+1])
         var crafter: DiscipleState = state.disciples.get(StringName(demand["worker"]))
         if not worker_available_for_mentoring(state,crafter):
             return {"ok":false,"reason":"auto_talisman_priority_worker_busy"}
-        if not warehouse.can_consume_requirements(state,demand["inputs"]):
-            return economy.auto_buy_workshop_shortfall(state,demand["inputs"],int(demand["fee"]),"talisman-invest:"+str(demand["variant"]))
         if str(demand["kind"]) == "upgrade":
             if not jobs.is_empty():
                 return {"ok":false,"reason":"auto_talisman_waiting_for_upgrade_slot"}
@@ -3308,7 +3333,11 @@ static func auto_personal_enhancement(state: SimulationState) -> Dictionary:
     var site := buildings.primary_building(state,BuildingSystem.TYPE_R24_FORGE)
     if site == null or site.status != BuildingSystem.STATUS_ACTIVE or occupied_job_slots(site.production_state.get("jobs",[])) >= buildings.worker_slots(site):
         return {"ok":false,"reason":"personal_enhancement_site"}
+    for pending in site.production_state.get("jobs",[]):
+        if str(pending.get("kind","")) == "upgrade":
+            return {"ok":false,"reason":"personal_enhancement_upgrade_pending"}
     var workforce := WorkforceSystem.new()
+    var warehouse := WarehouseSystem.new()
     var ids: Array = state.sect.equipment_items.keys()
     ids.sort()
     if WorkforceSystem.pve_priority_share(state) > 0:
@@ -3341,10 +3370,19 @@ static func auto_personal_enhancement(state: SimulationState) -> Dictionary:
             # level. Manual commands retain their authored protection choice.
             var protected := int(item["r24_enhancement"]) >= 14
             var plan := enhancement_quote(template,int(item["r24_grade"]),int(item["r24_enhancement"]),1,protected,int(enhancement_progress(item)["xp"]),current_quality(item))
-            if not bool(plan.get("ok",false)) or not WarehouseSystem.new().can_consume_requirements(state,plan["bom"]):
+            if not bool(plan.get("ok",false)):
                 continue
-            var price := economy.merchant_enhancement_price(template,plan["bom"],int(plan["fee_lt"]),int(plan["wage_cents"][band]),state)
-            if price <= 0 or price > int(maxi(0,owner.spirit_stones-economy.merchant_reserved_personal_cash(state,owner))/4):
+            var fee := int(plan["fee_lt"])
+            var wage := int(plan["wage_cents"][band])
+            var price := economy.merchant_enhancement_price(template,plan["bom"],fee,wage,state)
+            if price <= 0 or price > int(maxi(0,owner.spirit_stones-economy.merchant_reserved_personal_cash(state,owner))/4) or not economy.merchant_can_spend(state,owner,price,"merchant-enhance-preview:"+id) or not economy.r24_can_admit(state,wage,fee):
+                continue
+            if not warehouse.can_consume_requirements(state,plan["bom"]):
+                # Only procure a real funded owner's missing input through
+                # the existing finite market. No stock or cash grant.
+                var purchased := economy.auto_buy_workshop_shortfall(state,plan["bom"],fee+ceili(float(wage)/100.0),"enhance:"+id)
+                if bool(purchased.get("ok",false)):
+                    return purchased
                 continue
             var result := start_order(state,worker.id,template,"enhance",id,"basic",&"",1,protected)
             if bool(result.get("ok",false)):
