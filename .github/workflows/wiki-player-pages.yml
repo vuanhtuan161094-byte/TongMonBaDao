@@ -154,10 +154,21 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y python3-pil
           if [[ ! -f "$PACK/manifest.json" ]]; then
-            sudo apt-get install -y blender
+            # R1 was authored with Blender 5.0.1; Ubuntu apt 4.0.2 cannot read its file format.
+            BLENDER_RELEASE=https://download.blender.org/release/Blender5.0
+            BLENDER_ARCHIVE=blender-5.0.1-linux-x64.tar.xz
+            BLENDER_DIR="$RUNNER_TEMP/tmb-blender-5.0.1"
+            mkdir -p "$BLENDER_DIR"
+            curl --fail --show-error --silent --location --retry 3 "$BLENDER_RELEASE/$BLENDER_ARCHIVE" -o "$BLENDER_DIR/$BLENDER_ARCHIVE"
+            curl --fail --show-error --silent --location --retry 3 "$BLENDER_RELEASE/blender-5.0.1.sha256" -o "$BLENDER_DIR/blender-5.0.1.sha256"
+            (cd "$BLENDER_DIR" && awk -v name="$BLENDER_ARCHIVE" '$2 == name || $2 == "*" name {print}' blender-5.0.1.sha256 | sha256sum -c -)
+            tar -xJf "$BLENDER_DIR/$BLENDER_ARCHIVE" -C "$BLENDER_DIR" --strip-components=1
+            BLENDER_BIN="$BLENDER_DIR/blender"
+            "$BLENDER_BIN" --version | tee "$BLENDER_DIR/version.txt"
+            grep -Fx "Blender 5.0.1" "$BLENDER_DIR/version.txt"
             echo "5dd2527f21684cc9a13e454bb34dc28e9e05990d23a1411290bd81fa5deea475  $RUNNER_TEMP/ci272-runtime-source/TMB_IMPERIAL_TOTAL_ART.blend" | sha256sum -c -
             python3 -m py_compile tools/art/original_world_factory/bake_imperial_runtime.py tools/art/original_world_factory/pack_imperial_runtime.py
-            blender -b "$RUNNER_TEMP/ci272-runtime-source/TMB_IMPERIAL_TOTAL_ART.blend" -t 4 --python-exit-code 1 --python tools/art/original_world_factory/bake_imperial_runtime.py -- "$RUNNER_TEMP/imperial-runtime-raw"
+            "$BLENDER_BIN" -b "$RUNNER_TEMP/ci272-runtime-source/TMB_IMPERIAL_TOTAL_ART.blend" -t 4 --python-exit-code 1 --python tools/art/original_world_factory/bake_imperial_runtime.py -- "$RUNNER_TEMP/imperial-runtime-raw"
             /usr/bin/python3 tools/art/original_world_factory/pack_imperial_runtime.py --raw "$RUNNER_TEMP/imperial-runtime-raw" --out "$PACK"
           fi
           /usr/bin/python3 tools/art/original_world_factory/pack_imperial_runtime.py --out "$PACK" --verify
