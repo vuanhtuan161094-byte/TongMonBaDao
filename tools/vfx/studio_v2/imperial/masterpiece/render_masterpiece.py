@@ -1,11 +1,11 @@
 """Blender-only original candidate. Preserve tracked source. Run from repo root."""
 import bpy, math, sys, json, hashlib, subprocess
 from pathlib import Path
-from mathutils import Vector
+from mathutils import Vector, Matrix
 from math import sin, cos, pi
-ROOT=Path(__file__).resolve().parents[5]
-# Find repository root robustly if copied.
-ROOT=next(p for p in Path(__file__).resolve().parents if (p/'godot').is_dir())
+# Git root, NOT the nearest folder named godot (tools/godot also exists).
+ROOT=Path(subprocess.check_output(['git','-C',str(Path(__file__).resolve().parent),'rev-parse','--show-toplevel'],text=True).strip())
+assert (ROOT/'godot/project.godot').is_file(), ROOT
 OUT=Path(sys.argv[sys.argv.index('--')+1]).resolve()
 OUT.mkdir(parents=True,exist_ok=True)
 (OUT/'rgba').mkdir(exist_ok=True)
@@ -23,6 +23,8 @@ sc.world=bpy.data.worlds.new('Neutral cool studio');sc.world.use_nodes=True
 sc.world.node_tree.nodes['Background'].inputs[0].default_value=(.22,.29,.37,1)
 sc.world.node_tree.nodes['Background'].inputs[1].default_value=.6
 sc.view_settings.view_transform='Standard'
+CAM_POS=Vector((0,-12.7,9.0))
+CAM_TARGET=Vector((0,0,1.0))
 def mesh(name,v,f,mat,parent=None):
     m=bpy.data.meshes.new(name);m.from_pydata(v,[],f);m.update()
     o=bpy.data.objects.new(name,m);sc.collection.objects.link(o)
@@ -118,14 +120,28 @@ def orbit(i,t):
 def lane(i,u):
     # Opposed, deterministic continuous paths. No random flight.
     d=radial(i,.90);a=orbit(i,1.10)
-    b=a+Vector((1.6,0,.65))+d*.28
-    e=T+Vector((0,0,.5))+d*.85
-    c=e-Vector((1.55,0,-.35))+d*.12
-    if u<=.70:return bez(a,b,c,e,u/.70)
-    v=(u-.70)/.30
-    return bez(e,e+d*.03+Vector((.12,0,0)),T+d*.18+Vector((0,0,.18)),T,v)
+    # One continuous cubic: no derivative discontinuity or target overshoot.
+    # Separate lanes in depth/height, not randomly in attack heading.
+    b=Vector((a.x+(T.x-a.x)*.32,a.y*1.12,2.25+.42*d.y))
+    c=Vector((T.x-(T.x-a.x)*.27,.66*d.y,1.50+.43*d.x))
+    return bez(a,b,c,T,u)
 def main_lane(u):
     return bez(C+Vector((0,0,.38)),C+Vector((1.3,0,1.05)),T+Vector((-1.45,0,1.30)),T,u)
+def progress(t,delay=0.):
+    # Ease-in through launch, accelerating on approach, then hold at receipt review contact.
+    q=clamp((t-1.1-delay)/(.90-delay))
+    return q*q*(2-q)
+def face_camera(axis):
+    # Local Z is tip direction. Local Y is the blade broad face, not the edge.
+    z=axis.normalized() if axis.length>1e-5 else Vector((0,0,1))
+    y=(CAM_POS-CAM_TARGET).normalized()
+    y=y-z*y.dot(z)
+    if y.length<1e-4:
+        y=Vector((0,1,0))-z*z.y
+    y.normalize()
+    x=y.cross(z).normalized()
+    y=z.cross(x).normalized()
+    return Matrix((x,y,z)).transposed().to_quaternion()
 # Tangent-locked motion. Animation is saved as editable keyframes, no frame handlers.
 def animate_obj(o,fn):
     prev=None
@@ -133,15 +149,16 @@ def animate_obj(o,fn):
         t=(frame-1)/24
         pos,axis,size=fn(t)
         o.location=pos
-        q=axis.normalized().to_track_quat('Z','Y') if axis.length>1e-5 else Vector((0,0,1)).to_track_quat('Z','Y')
+        q=face_camera(axis)
         if prev and q.dot(prev)<0:q.negate()
         prev=q.copy()
         o.rotation_quaternion=q;o.scale=(max(.0001,size),)*3
         for k in ('location','rotation_quaternion','scale'):o.keyframe_insert(data_path=k,frame=frame)
 def hero_pose(t):
     if t<1.1:
-        return C+Vector((0,0,.38)),Vector((ease(t,.98,1.1)*.8,0,1)),.68*ease(t,.02,.39)
-    u=clamp((t-1.1)/.9);p=main_lane(u);d=main_lane(min(1,u+.001))-main_lane(max(0,u-.001))
+        axis=Vector((0,0,1)).lerp((main_lane(.002)-main_lane(0)).normalized(),ease(t,.93,1.1))
+        return C+Vector((0,0,.38)),axis,.68*ease(t,.02,.39)
+    u=progress(t);p=main_lane(u);d=main_lane(min(1,u+.001))-main_lane(max(0,u-.001))
     return p,d,.68*(1-ease(t,1.85,2.0))
 animate_obj(hero,hero_pose)
 for i,o in enumerate(swords):
@@ -155,7 +172,7 @@ for i,o in enumerate(swords):
             final_axis=lane(i,.002)-lane(i,0)
             axis=axis.lerp(final_axis.normalized(),ease(t,1.02,1.10))
             return p,axis,.43*ease(t,appear,appear+.22)
-        delay=.018*(i%4);u=clamp((t-1.1-delay)/(.90-delay));p=lane(i,u)
+        delay=.018*(i%4);u=progress(t,delay);p=lane(i,u)
         d=lane(i,min(1,u+.001))-lane(i,max(0,u-.001))
         return p,d,.43*(1-ease(t,1.88,2.0))
     animate_obj(o,pose)
@@ -166,14 +183,14 @@ for i in range(9):
     for mat,width in [(halo,.024 if i==8 else .013),(core,.009 if i==8 else .005)]:
         tr=tube('Authored lane %02d'%i,pts,mat,width,radii=[.12+.88*sin(pi*k/96)**.48 for k in range(97)])
         for f in range(1,64):
-            t=(f-1)/24;delay=0 if i==8 else .018*(i%4);u=clamp((t-1.1-delay)/(.90-delay))
+            t=(f-1)/24;delay=0 if i==8 else .018*(i%4);u=progress(t,delay)
             tr.data.bevel_factor_end=u
             tr.data.bevel_factor_start=max(0,u-.22)
             tr.data.bevel_depth=width*(1-ease(t,2.0,2.16)) if t>=1.1 else 0.
             for k in ('bevel_factor_start','bevel_factor_end','bevel_depth'):tr.data.keyframe_insert(data_path=k,frame=f)
 # Camera and soft product lighting. Fixed framing, transparent background.
-bpy.ops.object.camera_add(location=(6.7,-12.7,9.6))
-cam=bpy.context.object;cam.rotation_euler=(Vector((0,0,1.0))-cam.location).to_track_quat('-Z','Y').to_euler()
+bpy.ops.object.camera_add(location=CAM_POS)
+cam=bpy.context.object;cam.rotation_euler=(CAM_TARGET-cam.location).to_track_quat('-Z','Y').to_euler()
 cam.data.type='ORTHO';cam.data.ortho_scale=10.5;sc.camera=cam
 for name,loc,power,size,col in [('Key',(1,-6,7),1200,5,(.79,.89,1)),('Warm rim',(-4,4,5),1050,4,(1,.80,.52)),('Cool fill',(5,3,2.8),850,4,(.35,.71,1))]:
     bpy.ops.object.light_add(type='AREA',location=loc);o=bpy.context.object;o.name=name
@@ -244,9 +261,27 @@ hide={}
 for ob in sc.objects:
     if ob.type in {'MESH','CURVE'} and ob not in hero.children:
         hide[ob.name]=ob.hide_render;ob.hide_render=True
-sc.frame_set(24);sc.render.filepath=str(OUT/'hero_review.png')
+sc.frame_set(20)
+# Separate portrait-quality inspection, not a tiny off-center sword in the scene.
+camera_loc=cam.location.copy(); camera_rot=cam.rotation_euler.copy()
+camera_scale=cam.data.ortho_scale
+hero_loc=hero.location.copy(); hero_rot=hero.rotation_quaternion.copy(); hero_scale=hero.scale.copy()
+hero.location=(0,0,0);hero.rotation_quaternion=face_camera(Vector((0,0,1)));hero.scale=(1,1,1)
+cam.location=(.55,-8,1.5);cam.rotation_euler=(Vector((0,0,.29))-cam.location).to_track_quat('-Z','Y').to_euler()
+cam.data.ortho_scale=3.6
+sc.render.resolution_x=720;sc.render.resolution_y=1200
+sc.render.filepath=str(OUT/'hero_review.png')
 bpy.ops.render.render(write_still=True)
+# Recover original scene and keyframed hero before animation.
+cam.location=camera_loc;cam.rotation_euler=camera_rot;cam.data.ortho_scale=camera_scale
+hero.location=hero_loc;hero.rotation_quaternion=hero_rot;hero.scale=hero_scale
+sc.render.resolution_x=960;sc.render.resolution_y=540
 for name,value in hide.items():bpy.data.objects[name].hide_render=value
+# Readability checkpoints BEFORE full animation; artifact upload retains them if a later step fails.
+for n,f in [('charge',10),('formation',25),('flight',36),('convergence',45),('contact',49),('fade',59)]:
+    sc.frame_set(f);sc.render.filepath=str(OUT/(n+'.png'))
+    bpy.ops.render.render(write_still=True)
+
 sc.frame_set(1);sc.render.filepath=str(OUT/'rgba'/'frame_')
 bpy.ops.render.render(animation=True)
 (OUT/'render.json').write_text(json.dumps({
