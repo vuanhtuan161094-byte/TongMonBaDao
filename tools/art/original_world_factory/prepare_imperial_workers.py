@@ -55,3 +55,39 @@ sheet.save(a.out/'AT13_EIGHT_PROFESSION_CONTACT.jpg',quality=94)
 assert Counter(v['profession'] for v in records)==Counter({k:5 for k in roles})
 (a.out/'worker_packet.json').write_text(json.dumps({'status':'VISUAL_FIXTURE_ONLY','source_manifest_sha256':sha(AT/'manifest.json'),'sources':sources,'records':records,'count':40,'canonical_professions':list(roles),'logistics_limit':'Representative forestry transport pose; no exact logistics uniform. Artifact is a craft activity, not a canonical standalone profession.','walk_limit':'Only mining and forestry have authored walk; still renders do not prove animation.'},indent=2))
 print('IMPERIAL_WORKER_PACKET',len(records),list(roles),flush=True)
+
+# Active review exports each existing animation cel verbatim. Use ONE uniform
+# registration factor per appearance, measured from its neutral front idle;
+# never resize individual work/walk poses by tool/aura bounds.
+active={}
+clipdir=a.out/'clips';clipdir.mkdir(exist_ok=True)
+def export_cel(folder,kind,frame,direction=0):
+    if kind=='work': im=tile(source(folder,'work'),frame%4,frame//4)
+    elif kind=='idle': im=tile(source(folder,'idle'),direction,0)
+    elif kind=='walk': im=tile(source(folder,'walk'),frame,direction)
+    elif kind=='carry':
+        body=tile(source(folder,'walk'),frame,direction);cargo=tile(source(folder,'cargo'),frame,direction)
+        im=Image.alpha_composite(body,cargo) if direction==2 else Image.alpha_composite(cargo,body)
+    else: raise ValueError(kind)
+    name=f'{folder}_{kind}_{direction}_{frame}.png';p=clipdir/name;im.save(p)
+    return {'file':'clips/'+name,'sha256':sha(p),'alpha_bbox':list(im.getchannel('A').getbbox()),'frame':frame,'direction':direction}
+for role,(folder,plot) in roles.items():
+    meta=manifest['jobs'][folder];neutral=tile(source(folder,'idle'),0,0)
+    box=neutral.getchannel('A').point(lambda p:255 if p>=128 else 0).getbbox()
+    assert box and 100<box[3]-box[1]<=256
+    scale=192/(box[3]-box[1])
+    assert .7<=scale<=1.6,(role,box,scale)
+    data={'folder':folder,'plot':plot,'body_scale':scale,'neutral_alpha_bbox':list(box),'pivot':[128,236],
+          'neutral_visible_height_target_px':192,'registration':'single neutral silhouette scale for entire role; shared source pivot candidate, not anatomy/foot-contact certified',
+          'work_ms':meta['work_ms'],'walk_ms':meta['walk_ms'],'representative_only':role=='logistics',
+          'idle':[export_cel(folder,'idle',0,d) for d in range(4)],'work':[],'walk':[],'carry':[]}
+    if role!='logistics':
+        data['work']=[export_cel(folder,'work',f) for f in range(meta['work'])]
+        assert len({q['sha256'] for q in data['work']})==meta['work']
+    if meta['walk']==16:
+        for kind in ('walk','carry'):
+            data[kind]=[[export_cel(folder,kind,f,d) for f in range(4)] for d in range(4)]
+            assert all(len({q['sha256'] for q in frames})>1 for frames in data[kind])
+    active[role]=data
+    print('ACTIVE_CLIP',role,'work',len(data['work']),'walk',sum(map(len,data['walk'])),'scale',round(scale,4),flush=True)
+(a.out/'active_clips.json').write_text(json.dumps({'roles':active,'source_hashes':sources,'limits':['Five canonical roles have no authored walk: stationary work loops only.','Logistics is representative forestry transport art only.','Mining walk differs from the master; forestry foot pivot is candidate.','Work has one authored direction and existing baked props/effects; no new VFX.']},indent=2))

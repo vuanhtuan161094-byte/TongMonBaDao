@@ -52,6 +52,7 @@ on:
       - 'tools/art/original_world_factory/render_imperial_total_art.py'
       - 'tools/art/original_world_factory/prepare_imperial_workers.py'
       - 'tools/art/original_world_factory/render_imperial_workers.py'
+      - 'tools/art/original_world_factory/compose_imperial_workers_gif.py'
       - 'tools/qa/check_lean_workflow_triggers.py'
       - 'tools/qa/install_godot_linux.sh'
       - 'tools/qa/seed_godot_global_class_registry.py'
@@ -899,14 +900,19 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           printf '%s  %s\n' '5dd2527f21684cc9a13e454bb34dc28e9e05990d23a1411290bd81fa5deea475' "$RUNNER_TEMP/ci272-original/TMB_IMPERIAL_TOTAL_ART.blend" 'c3c1a1b648367717887ae3ad0f0c789e8fe5b6f4fb0703ca52ebe7fe0bcefd99' "$RUNNER_TEMP/ci272-original/TMB_IMPERIAL_TOTAL_ART_ISOMETRIC.png" '876d65662519d221c925a8bce6972cbc0971ff21a129a42395746e205472177d' "$RUNNER_TEMP/ci272-original/TMB_IMPERIAL_TOTAL_ART_TOP.png" | sha256sum -c -
           sudo apt-get update -qq
-          sudo apt-get install -y blender python3-pil
+          sudo apt-get install -y blender python3-pil python3-numpy
+          blender -b --python-exit-code 1 --python-expr 'import numpy; print("BLENDER_NUMPY_OK", numpy.__version__)'
           blender --version
-          python3 -m py_compile tools/art/original_world_factory/prepare_imperial_workers.py tools/art/original_world_factory/render_imperial_workers.py
+          python3 -m py_compile tools/art/original_world_factory/prepare_imperial_workers.py tools/art/original_world_factory/render_imperial_workers.py tools/art/original_world_factory/compose_imperial_workers_gif.py
           /usr/bin/python3 tools/art/original_world_factory/prepare_imperial_workers.py --out "$RUNNER_TEMP/imperial-worker-packet"
       - name: Actual Blender worker visibility, support and unchanged exterior gate
         run: |
           set -euo pipefail
           blender -b "$RUNNER_TEMP/ci272-original/TMB_IMPERIAL_TOTAL_ART.blend" -t 4 --python-exit-code 1 --python tools/art/original_world_factory/render_imperial_workers.py -- "$RUNNER_TEMP/imperial-worker-packet" "$RUNNER_TEMP/imperial-workers"
+      - name: Compose original walk/work/carry cels onto exact Blender views
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 tools/art/original_world_factory/compose_imperial_workers_gif.py --packet "$RUNNER_TEMP/imperial-worker-packet" --out "$RUNNER_TEMP/imperial-workers"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -915,5 +921,6 @@ jobs:
             ${{ runner.temp }}/imperial-workers/
             ${{ runner.temp }}/imperial-worker-packet/worker_packet.json
             ${{ runner.temp }}/imperial-worker-packet/AT13_EIGHT_PROFESSION_CONTACT.jpg
+            ${{ runner.temp }}/imperial-worker-packet/active_clips.json
           if-no-files-found: warn
           retention-days: 14

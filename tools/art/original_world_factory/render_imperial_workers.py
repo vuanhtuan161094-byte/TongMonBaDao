@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Add exact existing sprite poses to frozen CI272 Blender scene, art review only."""
-import ast,bpy,bmesh,hashlib,json,math,sys
+import ast,bpy,bmesh,hashlib,json,math,sys,shutil
 import numpy as np
 from pathlib import Path
 from mathutils import Vector
@@ -77,52 +77,84 @@ for row in packet['records']:
         if any(v is None or abs(v-z)>.16 for v in probe) or not unobscured(x,y,z):continue
         result=(x,y,z);break
     assert result is not None,(role,i,'no clear exterior anchor')
-    chosen.append(result[:2]);placements.append({**row,'position':list(result),'foot_support_checked':True,'camera_clearance_checked':True})
+    chosen.append(result[:2]);placements.append({**row,'position':list(result),'foot_support_checked':True,'camera_clearance_checked':True});print('WORKER_ANCHOR',row['id'],result,flush=True)
 assert Counter(p['profession'] for p in placements)==Counter({k:5 for k in targets})
-col=bpy.data.collections.new('IMPERIAL_WORKER_VISUAL_FIXTURE_ONLY');scene.collection.children.link(col)
-def plane(name,vertices,mat):
-    m=bpy.data.meshes.new(name);m.from_pydata(vertices,[],[(0,1,2,3)]);m.update();o=bpy.data.objects.new(name,m);col.objects.link(o);m.materials.append(mat)
-    uv=m.uv_layers.new(name='UVMap')
-    for i,coord in enumerate(((0,0),(1,0),(1,1),(0,1))):uv.data[i].uv=coord
-    return o
-def material(name,img):
-    m=bpy.data.materials.new(name);m.use_nodes=True;n=m.node_tree.nodes;n.clear();l=m.node_tree.links
-    t=n.new('ShaderNodeTexImage');t.image=img;t.interpolation='Linear';e=n.new('ShaderNodeEmission');e.inputs['Strength'].default_value=.9;l.new(t.outputs['Color'],e.inputs['Color'])
-    tr=n.new('ShaderNodeBsdfTransparent');mix=n.new('ShaderNodeMixShader');l.new(t.outputs['Alpha'],mix.inputs[0]);l.new(tr.outputs[0],mix.inputs[1]);l.new(e.outputs[0],mix.inputs[2])
-    lp=n.new('ShaderNodeLightPath');m2=n.new('ShaderNodeMixShader');l.new(lp.outputs['Is Shadow Ray'],m2.inputs[0]);l.new(mix.outputs[0],m2.inputs[1]);l.new(tr.outputs[0],m2.inputs[2])
-    out=n.new('ShaderNodeOutputMaterial');l.new(m2.outputs[0],out.inputs['Surface']);return m
-def shadow_mat():
-    m=bpy.data.materials.new('Fixture soft contact');m.use_nodes=True;n=m.node_tree.nodes;n.clear();l=m.node_tree.links
-    uv=n.new('ShaderNodeTexCoord');d=n.new('ShaderNodeVectorMath');d.operation='DISTANCE';d.inputs[1].default_value=(.5,.5,0);l.new(uv.outputs['UV'],d.inputs[0])
-    r=n.new('ShaderNodeMapRange');r.inputs['From Min'].default_value=.05;r.inputs['From Max'].default_value=.5;r.inputs['To Min'].default_value=.34;r.inputs['To Max'].default_value=0;l.new(d.outputs['Value'],r.inputs['Value'])
-    mix=n.new('ShaderNodeMixShader');l.new(r.outputs['Result'],mix.inputs[0]);tr=n.new('ShaderNodeBsdfTransparent');dark=n.new('ShaderNodeEmission');dark.inputs['Color'].default_value=(.018,.025,.018,1);dark.inputs['Strength'].default_value=.4;l.new(tr.outputs[0],mix.inputs[1]);l.new(dark.outputs[0],mix.inputs[2]);out=n.new('ShaderNodeOutputMaterial');l.new(mix.outputs[0],out.inputs['Surface']);return m
-sm=shadow_mat()
+
+# Route evidence: same real scene raycasts as the anchor gate. Only actors
+# with authored directional walk/carry clips can translate. All others keep
+# their root fixed and animate their real work cels. Offline art fixture.
+active=json.loads((PACK/'active_clips.json').read_text())['roles']
+routes=[]
 for p in placements:
-    x,y,z=p['position'];foot=Vector((x,y,z+.014))+to_cam*.025;pth=PACK/p['asset'];assert sha(pth)==p['sha256']
-    img=bpy.data.images.load(str(pth),check_existing=False);assert tuple(img.size)==(256,256);img.pack();mat=material(p['id'],img)
-    left=-CANVAS/2;bottom=-(256-236)/256*CANVAS
-    corners=[foot+right*lx+up*ly for lx,ly in [(left,bottom),(left+CANVAS,bottom),(left+CANVAS,bottom+CANVAS),(left,bottom+CANVAS)]]
-    o=plane(p['id'],corners,mat);o['profession']=p['profession'];o['fixture_only']=True;o['source_png_sha256']=p['sha256']
-    h=z+.008;sx=.39;sy=.26;plane(p['id']+'_contact',[(x-sx,y-sy,h),(x+sx,y-sy,h),(x+sx,y+sy,h),(x-sx,y+sy,h)],sm)
-    p['image_foot_px']=[float(v) for v in proj((x,y,z))]
-bpy.context.view_layer.update()
+    role=p['profession'];x,y,z=p['position'];p['route']=None
+    if not active[role]['walk']:continue
+    plot=plan['plots'][p['plot']];ox,oy,pad=plot['placement']['origin']
+    lo,bot,hi,top=regions[role]
+    # Try a short axis-aligned approach/return segment near the worksite.
+    # Sample actual support, height continuity, other roots and camera LOS.
+    for length in (2.6,2.2,1.8,1.4):
+        if p['route']:break
+        for dx,dy,direction in ((0,-1,0),(0,1,2),(1,0,1),(-1,0,3)):
+            points=[];ok=True
+            for j in range(14):
+                xx=x+dx*length*j/13;yy=y+dy*length*j/13
+                if not lo<=xx-ox<=hi or not bot<=yy-oy<=top:ok=False;break
+                zz=ground(xx,yy,pad)
+                if zz is None or abs(zz-z)>.14 or not unobscured(xx,yy,zz):ok=False;break
+                probes=[ground(xx+a,yy+b,pad) for a,b in ((.22,0),(-.22,0),(0,.22),(0,-.22))]
+                if any(v is None or abs(v-zz)>.16 for v in probes):ok=False;break
+                if any(math.hypot(xx-q['position'][0],yy-q['position'][1])<1.2 for q in placements if q is not p):ok=False;break
+                if any(math.hypot(xx-v[0],yy-v[1])<1.0 for route in routes for v in route):ok=False;break
+                points.append([xx,yy,zz])
+            if ok:
+                p['route']={'points':points,'carry_direction':direction,'walk_direction':(direction+2)%4,'length':length}
+                routes.append(points);break
+    if not p['route']:print('WALK_HELD_NO_CLEAR_ROUTE',p['id'],flush=True)
+    else:print('WALK_ROUTE',p['id'],p['route']['length'],flush=True)
+# Do not falsely claim coverage if geometry blocks a role: output partial
+# proof, record the count; no static sprite slides to make the check pass.
+counts=Counter(p['profession'] for p in placements if p['route'])
+print('ACTIVE_ROUTE_COUNTS',dict(counts),flush=True)
 assert digest(arch)==before and digest(original_meshes)==scene_digest and len(scenery.objects)==825
-assert {o.name:tuple(v for row in o.matrix_world for v in row) for o in scenery.objects}==scenic_before and all(bpy.data.objects.get(name) is not None for name in original_names)
-receipt={'status':'OFFLINE_VISUAL_FIXTURE_NOT_GAMEPLAY','rendered':False,'base_blend_sha256':SOURCE_SHA,'base_architecture_digest':before,'original_scene_mesh_digest':scene_digest,'original_architecture_count':11956,'original_scene_meshes_unchanged':True,'scenery_count':825,'core_grid':[184,160],'camera_projection':[list(ax),list(ay)],'actor_canvas_world_units':CANVAS,'workers':placements,'counts':dict(Counter(p['profession'] for p in placements)),'source_manifest_sha256':packet['source_manifest_sha256'],'source_hashes':packet['sources'],'limits':[packet['logistics_limit'],packet['walk_limit'],'No real job IDs or Save; exterior visual staging only. No pathfinding or interior open proof.'],'images':{}}
-scene.render.image_settings.file_format='PNG';scene.render.image_settings.color_mode='RGB';scene.cycles.samples=16;scene.cycles.use_denoising=True;scene.cycles.transparent_max_bounces=12
-blend=OUT/'TMB_IMPERIAL_R1_WORKERS_REVIEW.blend';png=OUT/'TMB_IMPERIAL_R1_EIGHT_PROFESSIONS.png'
-scene.render.filepath=str(png);bpy.ops.wm.save_as_mainfile(filepath=str(blend));assert sha(SOURCE)==SOURCE_SHA
-receipt['blend_sha256']=sha(blend);(OUT/'worker_receipt.json').write_text(json.dumps(receipt,indent=2))
+assert {o.name:tuple(v for row in o.matrix_world for v in row) for o in scenery.objects}==scenic_before
+assert all(bpy.data.objects.get(name) is not None for name in original_names)
+receipt={'status':'OFFLINE_ACTIVE_ART_FIXTURE_NOT_GAMEPLAY','rendered':False,'base_blend_sha256':SOURCE_SHA,'architecture_digest':before,'original_scene_mesh_digest':scene_digest,'original_scene_meshes_unchanged':True,'original_architecture_count':11956,'scenery_count':825,'core_grid':[184,160],'camera_projection':[list(ax),list(ay)],'actor_canvas_world_units':CANVAS,'workers':placements,'counts':dict(Counter(p['profession'] for p in placements)),'walk_route_counts':dict(counts),'views':{},'limits':['Static exact Blender environment plus animated RGBA atlas composition; NOT a per-frame 3D render or Godot runtime.','No roof opening, Save, actual jobs, resource grants, pathfinding implementation or new VFX.','Route samples and root clearance only; no full per-pixel occlusion or anatomical foot socket proof.']}
+# Full view: byte-identical original R1 render. Five native Blender close-ups
+# use the same camera rotation, materials and lights. Only camera framing differs.
+def view(name,path,workers):
+    bpy.context.view_layer.update()
+    w=scene.render.resolution_x;h=scene.render.resolution_y
+    def pixel(pos):
+        v=Vector(pos);a=world_to_camera_view(scene,cam,v);return [float(a.x*w),float((1-a.y)*h),float(a.z)]
+    p0=pixel((0,0,0));p1=pixel(right)
+    unit=math.hypot(p1[0]-p0[0],p1[1]-p0[1])
+    entries=[]
+    for p in workers:
+        entry={**p,'screen_root':pixel(p['position']),'canvas_px':CANVAS*unit}
+        if p['route']:entry['screen_route']=[pixel(v) for v in p['route']['points']]
+        entries.append(entry)
+    receipt['views'][name]={'background':path.name,'sha256':sha(path),'size':[w,h],'actors':entries}
+    (OUT/'active_scene_receipt.json').write_text(json.dumps(receipt,indent=2))
+basepng=SOURCE.with_name('TMB_IMPERIAL_TOTAL_ART_ISOMETRIC.png')
+assert sha(basepng)==base['images'][basepng.name]
+full=OUT/'BLENDER_FULL.png';shutil.copyfile(basepng,full);view('FULL',full,placements)
+# Save no mutated original .blend. Sanitize transient meshes exactly as R1
+# did for offline close-up render. The immutable source remains untouched.
 f=(ROOT/'factory.py').read_bytes();assert hashlib.sha1(b'blob '+str(len(f)).encode()+b'\0'+f).hexdigest()=='9ce46f58daa4f89950585c97538e6d48e501e04c'
 node=next(n for n in ast.parse(f).body if isinstance(n,ast.FunctionDef) and n.name=='sanitize_render_geometry')
 exec(compile(ast.Module(body=[node],type_ignores=[]),str(ROOT/'factory.py'),'exec'),globals());sanitize_render_geometry(arch)
-def render(path):
-    scene.render.filepath=str(path);bpy.ops.render.render(write_still=True);receipt['images'][path.name]=sha(path);(OUT/'worker_receipt.json').write_text(json.dumps(receipt,indent=2))
-render(png)
-scene.render.resolution_x=1600;scene.render.resolution_y=1000
-for name,key,scale,local_center in [('NONG_LAM','agroforestry',62,(0,-2,1.2)),('CHE_TAO','manufacturing',58,(0,0,2)),('KHAI_KHOANG','mining',58,(0,-2,2.2)),('HAU_CAN','logistics',50,(0,-5,1.2)),('TRAN_PHAP','cultivation',43,(0,-9,2))]:
-    ox,oy,pad=plan['plots'][key]['placement']['origin'];cx,cy,cz=local_center
-    cam.location=Vector((ox+cx,oy+cy,pad+cz))+to_cam*300;cam.data.ortho_scale=scale;bpy.context.view_layer.update();render(OUT/f'TMB_WORKERS_{name}.png')
+scene.render.image_settings.file_format='PNG';scene.render.image_settings.color_mode='RGB';scene.cycles.samples=24;scene.cycles.use_denoising=True
+scene.render.resolution_x=1280;scene.render.resolution_y=800
+for name,key in [('NONG_LAM','agroforestry'),('CHE_TAO','manufacturing'),('KHAI_KHOANG','mining'),('HAU_CAN','logistics'),('TRAN_PHAP','cultivation')]:
+    workers=[p for p in placements if p['plot']==key];assert workers
+    points=[Vector(p['position']) for p in workers]+[Vector(v) for p in workers if p['route'] for v in p['route']['points']]
+    xx=[v.dot(right) for v in points];yy=[v.dot(up) for v in points]
+    center=right*((min(xx)+max(xx))/2)+up*((min(yy)+max(yy))/2+1.8)+to_cam*300
+    cam.location=center
+    cam.data.ortho_scale=max(25,max(xx)-min(xx)+12,(max(yy)-min(yy)+10)*1280/800)
+    bpy.context.view_layer.update()
+    path=OUT/f'BLENDER_{name}.png';scene.render.filepath=str(path);bpy.ops.render.render(write_still=True)
+    view(name,path,workers)
 assert sha(SOURCE)==SOURCE_SHA
-receipt['rendered']=True;(OUT/'worker_receipt.json').write_text(json.dumps(receipt,indent=2))
-print('IMPERIAL_WORKERS_COMPLETE',len(placements),flush=True)
+receipt['rendered']=True;(OUT/'active_scene_receipt.json').write_text(json.dumps(receipt,indent=2))
+print('IMPERIAL_ACTIVE_BLENDER_COMPLETE',len(placements),dict(counts),flush=True)

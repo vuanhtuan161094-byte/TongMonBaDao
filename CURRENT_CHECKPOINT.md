@@ -176,6 +176,10 @@ Status: MASTER NATIVE + WEB TECHNICAL PASS AT ea63ed82 / VISUAL SEAM AND ROAD FI
 - [Ecology and consumer audit](docs/qa/pve_closure_20261207/ecology_consumer_r01_r10.json): 70 existing R01–10 species, 140 candidate drops, 100 proposed zones/200 camps; 62 actual ordinary/source-relevant IDs, 61 matched selected authored BOMs. Design-only candidate assignments; no new rates/activation; R02 empty material table and intentional R30 R29 ordinary fallback preserved.
 - Corrected independent slot-generation RNG in distributed ordinary PvE, preserving original initial/equal-generation weighted sequence, live/dormant snapshots, finite mode, counts, rates, timers, EXP/Core/Boss, economy, skills/disciples and VFX. Focused source/lifecycle CI pending exact candidate. No video, new branch, merge or cancellation.
 
+## 26. IMPERIAL ACTIVE LIVING SECT — owner A (07/12/2026)
+- CI274 failed before geometry at missing numpy (job146452112845), smoke and 40-sample AT13 prep PASS; artifact16036247263 has no scene render. Added explicit numpy install and Blender import preflight; actual frozen CI272 .blend/PNG unchanged.
+- Offline active 40-worker candidate: original AT13 work/walk/carry cels, neutral-body common visual-height registration with fixed source pivot, real Blender root support and clearance on short routes. Five roles lack authored walk, stationary work only; mining/forestry walk candidate, logistics representative forestry carry only. No static sprite sliding or new frame generation. Actual Blender background full and five native closeups plus 100-frame/80ms sprite GIF composition; not per-frame Blender rendering or runtime. See docs/art/IMPERIAL_TOTAL_ART_DIRECTION.md and receipt; exact CI/GIF visual acceptance pending. R1 exterior LOCK, interiors deferred, no gameplay/Save/VFX changes, no cancellation/merge. Preserve all parallel scopes.
+
 <!-- TMB_CURRENT_STATUS_END -->
 
 ---

@@ -10,6 +10,10 @@ CI273 bc68079d FAIL tick5517, 2 natural completed trips/9 kills, 256LT realized 
 
 **Ordinary PvE scope (owner, 07/12/2026):** [PVE source closure](docs/qa/pve_closure_20261207/README.md), CURRENT_CHECKPOINT §24. R24 map overview 29-route defect fixed and ordinary material source lookup; read-only [pve-source-qa] checks 32×5 routes, 62 live material rows, 300 gear pools. R02 and R30 known source gaps retained without activating provisional loot or altering Boss. Check exact CI; no skills/disciples/EXP/Core/Save/economy/VFX edit, no video/merge/cancellation.
 **PVE01–06 scoped R01–R10 (owner A):** CI276 PASS 2207 checks; CI275 confirmed Tụ Linh Trận pending-cast values failure, skill-owner only. CURRENT_CHECKPOINT §25 and docs/qa/pve_closure_20261207/ecology_consumer_r01_r10.json. Ecology design 100 zones/200 camps, 70 exact species; 61/62 selected actual material BOM matches. Independent slot-life seed correction in existing distributed spawn, exact initial/legacy preservation; run [pve-source-qa] and inspect. No skill/disciples, EXP/Core/Boss, economy, VFX, video, merge/cancellation.
+
+### MAP01 active worker review (owner A, 07/12/2026)
+Owner A: exact R1 exterior lock; no roofs, gameplay/Save/VFX, merge or cancellation. CI274 failed import numpy (no render); corrected dependency/preflight, added active original-cel proof with 40 fixtures, support/visibility-tested short routes where real walk exists. Five roles missing walk stay stationary with animated work; logistics representative only. Actual Blender full/five closeup backgrounds + original sprite GIF composition; not native runtime or all-eight full-cycle acceptance. Verify live exact [imperial-workers] run, archive, GIFs and receipt before visual acceptance; no fake PASS. CURRENT_CHECKPOINT §26 / docs/art/IMPERIAL_TOTAL_ART_DIRECTION.md. Preserve parallel scopes.
+
 <!-- TMB_CURRENT_HANDOFF_END -->
 
 ---
