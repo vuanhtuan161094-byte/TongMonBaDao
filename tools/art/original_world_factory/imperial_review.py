@@ -242,6 +242,7 @@ s.render.filepath=str(raw.resolve());bpy.ops.render.render(write_still=True)
 manifest={"status":"DESIGN_CANDIDATE_ONLY","asset":kind,"parcel":list(parcel),"bounds_min":list(lo),"bounds_max":list(hi),"projection":projection,"anchor_px":origin,"pixels_per_source_cell":25,"render_size":[N,N],"source_factory_sha256":hashlib.sha256(factory.read_bytes()).hexdigest(),"mesh_objects":len(objs),"blender":bpy.app.version_string,"blend":blend.name,"image":raw.name,"image_sha256":hashlib.sha256(raw.read_bytes()).hexdigest(),"blend_sha256":hashlib.sha256(blend.read_bytes()).hexdigest(),"limits":"One true orthographic orientation, review only. No approved collision, navigation, tier mapping, runtime integration or Save migration."}
 (out/"manifest.json").write_text(json.dumps(manifest,indent=2))
 if kind not in ("hall","gate"):
+    manifest["polish_stage"]="IMPERIAL_MASTER_POLISH"
     manifest["zone_source_sha256"]=hashlib.sha256(zone_file.read_bytes()).hexdigest()
     manifest["scope"]="Local architectural study within recorded zone extent; not exact prior parcel placement or full masterplan composition."
     (out/"manifest.json").write_text(json.dumps(manifest,indent=2))
