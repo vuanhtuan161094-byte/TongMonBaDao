@@ -237,3 +237,5 @@ Static pilot only: AS48 Kiếm Tu nam and AS49 Kiếm Tu nữ, four separate vie
 | Total per direction | 28 |
 
 112 cels/actor, 2688 for 24 actors × four directions as planning target, not production quota or current completion count. Prefer readable anticipation, contact, recovery and unequal frame durations over artificial intermediate cels; existing runtime timing/60 FPS rendering and actual combat receipts are unchanged. No animation production in this packet. No new Studio, no runtime, gameplay, Save, VFX, CI cancellation, new branch or merge. Owner visual gate precedes independently registered RGBA masters and any separate animation pilot. No generated-image archive hash or production acceptance asserted by this document.
+
+> **Owner rejection 2026-12-07:** the AS48/49 generated contact sheet is rejected; no style master. See [reopened character art gate](art/IMPERIAL_CHARACTER_ART_REDESIGN.md#owner-rejection--2026-12-07-1418-ict). Do not progress to animation; offline rigid-weapon baking remains a proposal, not production evidence.
