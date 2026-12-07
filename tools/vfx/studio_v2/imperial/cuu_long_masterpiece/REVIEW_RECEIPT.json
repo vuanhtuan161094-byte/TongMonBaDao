@@ -1,0 +1,50 @@
+{
+  "status": "MOTION_LAB_PLACEHOLDER_ART_NOT_APPROVED",
+  "skill_id": "tmb.skill.spear.long_thuong.ultimate.human",
+  "catalog_ref": "c13ab95f295c276a03105c21bbe57171d03704c9",
+  "contract": {
+    "effect": "damage",
+    "shape": "line",
+    "range": 7,
+    "radius": 7,
+    "cast_time": 0.85,
+    "cooldown": 46,
+    "target_limit": 3,
+    "projectile_speed": 0,
+    "hit_count": 1,
+    "source_status": "CANDIDATE_GATED_SOURCE_PENDING"
+  },
+  "projection": "25:13; wider authoring stage only",
+  "duration": 8,
+  "renderer": {
+    "opengl": "4.5 (Compatibility Profile) Mesa 25.0.7-2",
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "glsl": "4.50"
+  },
+  "video": {
+    "width": 2560,
+    "height": 1440,
+    "fps": 60,
+    "decoded_frames": 480,
+    "duration": 8,
+    "full_decode": "PASS",
+    "sha256": "c45d7c34ac09dd9d8f4b7ac2925320c0df3a206c19777b6e91e8efeb47630c78"
+  },
+  "private_zip": {
+    "file": "TMB_CUU_LONG_CINEMATIC_MOTION_LAB.zip",
+    "bytes": 26342385,
+    "sha256": "95e1fd0e29e614270564458be644c407c6ccadc770d61c8ec24bacb73bd2e008",
+    "crc": "PASS",
+    "scope": "full renderer, source, placeholder textures, video, storyboard; not a repository upload"
+  },
+  "local_source_sha256": {
+    "motion.py": "d7bd3abf9be8416039795772d48bb2576ac8ef0679eb55989a930e2f1c81fe0c",
+    "render.py": "2b3e29ffa0234e4e91a4624191067e17eb64bb7b0e58215ffc0fb4cf4b90de2f",
+    "material.frag": "f3e06bacd484dc4081ac3f51ebc31f8d935f20c079ec6ed16d8822a0912058b6"
+  },
+  "native_runtime": false,
+  "vfx_hold": true,
+  "isolated_rgba": false,
+  "hero_source": "previous vector placeholder, not approved",
+  "next": "inspect new isolated hero art and attach to motion, refine body material; G3 and native receipts remain pending"
+}
