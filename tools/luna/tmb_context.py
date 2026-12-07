@@ -82,6 +82,10 @@ def main():
     priority = set(index["read_first"]) | {INDEX}
     if domain:
         priority.update(domain["documents"])
+    else:
+        priority.update(index.get("execution_documents", []))
+        for entry in domains.values():
+            priority.update(entry["documents"])
     out = []
     for name in paths:
         if not name or PurePosixPath(name).suffix.casefold() not in ALLOWED:
@@ -93,8 +97,11 @@ def main():
             continue
         if terms and not any(t in lower for t in terms):
             continue
-        if not args.history and not domain and name not in priority and not name.startswith(("godot/src/", "godot/data/", "godot/scenes/", "docs/design/", "tools/", ".github/workflows/", ".agents/skills/")):
-            continue
+        if not args.history and name not in priority:
+            if name.startswith(("docs/", "wiki/", ".agents/skills/")) or PurePosixPath(name).suffix.casefold() == ".md":
+                continue
+            if not domain and not name.startswith(("godot/src/", "godot/data/", "godot/scenes/", "tools/", ".github/workflows/")):
+                continue
         out.append(name)
     out.sort(key=lambda name: (name not in priority, not name.startswith("godot/src/simulation/"), name))
     print(json.dumps({"head": head, "branch": branch, "domain": args.domain,

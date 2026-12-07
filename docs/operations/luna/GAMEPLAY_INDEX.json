@@ -513,13 +513,14 @@
     "qa_evidence",
     "labs",
     "handoffs",
-    ".godot"
+    ".godot",
+    "qa"
   ],
   "historical_exact": [
     "CURRENT_CHECKPOINT.md",
     "NEXT_CHAT_HANDOFF.md"
   ],
-  "note": "One navigation/dependency graph, not a gameplay database, authorization or second queue. Direct dependencies are impact review links, not recursive mandatory full-repo reading. Historical files remain evidence.",
+  "note": "One navigation/dependency graph, not a gameplay database, authorization or second queue. Direct dependencies are impact review links, not recursive mandatory full-repo reading. Historical files remain evidence. Default discovery is an allowlist: read_first, scoped domain documents and named execution references. Other docs, wiki and old reports require explicit --history or exact paths. No age-based deletion.",
   "status_authority": {
     "progress": "CURRENT_CHECKPOINT.md#tmb-current-status",
     "handoff": "NEXT_CHAT_HANDOFF.md",
@@ -561,5 +562,13 @@
     "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json": "Read status/precedence/decisions/remaining and only affected rows; forecasts not runtime.",
     "docs/design/TMB_MASTER_CULTIVATION_SKILL_DECISIONS_20261207.json": "decisions=M01–14 locked design only; M17 Grandmaster damage envelope selected, other M15–22 details pending; see current register, no runtime approval.",
     "docs/P3_ASSET_MAP_ENVIRONMENT.md": "MAP01 MASTER DESIGN LOCK + applicable latest owner scope."
-  }
+  },
+  "execution_documents": [
+    "README.md",
+    "docs/operations/luna/ONE_GAME_UNIFIED_GAMEPLAY_EXECUTION.md",
+    "docs/operations/luna/final/PLAYBOOK.md",
+    "docs/operations/luna/final/RECOVERY_AND_EVAL.md",
+    "docs/operations/luna/final/HANDOFF_PROMPT.md",
+    ".agents/skills/tmb-luna-final/SKILL.md"
+  ]
 }

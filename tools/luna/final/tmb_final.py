@@ -24,13 +24,22 @@ def checkout():
     return root, [x for x in paths if x], git('-C', str(root), 'rev-parse', 'HEAD').decode().strip()
 
 
-def eligible(p, history):
-    parts = p.lower().split('/')
-    if not history and any(x in parts for x in ('archive', 'outputs', 'qa_evidence', 'labs')):
-        return False
-    if not history and ('legacy' in p.lower() or p in ('CURRENT_CHECKPOINT.md', 'NEXT_CHAT_HANDOFF.md')):
-        return False
-    return p.startswith(('docs/', 'godot/src/', 'godot/scenes/', 'wiki/', '.agents/skills/')) or p in ('AGENTS.md', 'README.md', 'CURRENT_CHECKPOINT.md', 'NEXT_CHAT_HANDOFF.md')
+def active_documents(root):
+    index = json.loads((root / 'docs/operations/luna/GAMEPLAY_INDEX.json').read_text(encoding='utf-8'))
+    docs = set(index['read_first']) | set(index.get('execution_documents', []))
+    for domain in index['domains'].values():
+        docs.update(domain['documents'])
+    return docs
+
+
+def eligible(p, history, active=None):
+    if history:
+        return p.startswith(('docs/', 'godot/src/', 'godot/scenes/', 'godot/data/', 'wiki/', '.agents/skills/')) or p in ('AGENTS.md', 'README.md', 'CURRENT_CHECKPOINT.md', 'NEXT_CHAT_HANDOFF.md')
+    if p in ('CURRENT_CHECKPOINT.md', 'NEXT_CHAT_HANDOFF.md'):
+        return False  # read these explicitly from START, not ranked excerpts
+    if p in (active or set()):
+        return True
+    return p.startswith(('godot/src/', 'godot/scenes/', 'godot/data/')) and not any(x in p.lower().split('/') for x in ('archive', 'outputs', 'qa_evidence', 'labs', 'qa', 'handoffs')) and 'legacy' not in p.lower() and Path(p).suffix.lower() != '.md'
 
 
 def read(root, p):
@@ -44,9 +53,10 @@ def knowledge(root, paths, query, limit, history=False):
     q = terms(query)
     if not q:
         raise ValueError('query must contain words')
+    active = None if history else active_documents(root)
     hits = []
     for p in paths:
-        if not eligible(p, history) or Path(p).suffix.lower() not in ('.md', '.gd', '.tscn', '.json', '.csv'):
+        if not eligible(p, history, active) or Path(p).suffix.lower() not in ('.md', '.gd', '.tscn', '.json', '.csv'):
             continue
         s = read(root, p)
         if s is None:
