@@ -12731,6 +12731,1646 @@
             "scriptSyntax": "PASS",
             "fullBrowser": "NOT RUN"
           }
+        },
+        "simplification": {
+          "steps": {
+            "damage_ratio": 0.05,
+            "cooldown": 0.5,
+            "cast_time": 0.05,
+            "range": 0.5,
+            "radius": 0.25,
+            "projectile_speed": 0.5,
+            "power": 0.005,
+            "duration": 0.5,
+            "mobilityDuration": 0.05,
+            "modifier": 0.005
+          },
+          "labels": {
+            "outgoing_factor": "Tăng sát thương gây ra",
+            "crit_bonus": "Tăng tỷ lệ bạo kích (điểm %)",
+            "cast_speed_factor": "Tăng tốc thi triển",
+            "cooldown_recovery_factor": "Tăng tốc hồi chiêu",
+            "attack_speed_factor": "Tăng tốc đánh thường",
+            "guard_factor": "Giảm sát thương nhận vào",
+            "absorbed_reflect_ratio": "Phản lại phần sát thương thực tế đã ngăn chặn"
+          },
+          "rules": {
+            "ngu_kiem_a/passive_01": [
+              "rescue",
+              "Cứu viện: Phi Kiếm nhắm kẻ đang báo đòn vào đồng đội còn sống; chốt ở lúc commit, chỉ hit hợp lệ được hưởng."
+            ],
+            "ngu_kiem_a/passive_04": [
+              "rescue",
+              "Truy cơ: chỉ hưởng tối đa tốc hồi chiêu khi commit cứu viện đúng kẻ địch; không reset hoặc hoàn CD."
+            ],
+            "ngu_kiem_b/passive_02": [
+              "mark",
+              "Tâm trận: chỉ đạt tối đa bạo kích khi cast vùng tiêu Ấn Trận đúng đích; một điều kiện cho cả root."
+            ],
+            "ngu_kiem_b/passive_03": [
+              "multi",
+              "Tụ trận: chỉ đạt tối đa tốc thi triển khi có ít nhất hai địch hợp lệ trong footprint tại commit."
+            ],
+            "sat_kiem_a/passive_02": [
+              "high",
+              "Khai phong: đòn đơn đích lên mục tiêu còn trên 50% HP tại commit; không gây sát thương theo %HP."
+            ],
+            "sat_kiem_a/passive_03": [
+              "low",
+              "Đoạn mệnh: trọng kích ultimate lên mục tiêu còn tối đa 50% HP tại commit; không kết liễu tự động."
+            ],
+            "sat_kiem_b/passive_01": [
+              "chain",
+              "Liên nhịp: ưu tiên root có ít nhất hai hit đã định trước; một xác suất bạo kích cho cả root, không thêm roll."
+            ],
+            "sat_kiem_b/passive_05": [
+              "delayed",
+              "Liên trảm: phần hit trễ còn hợp lệ trên cohort ban đầu mới hưởng tối đa tăng damage; không chuyển hit, không cấp hit."
+            ],
+            "ho_kiem_a/passive_01": [
+              "group",
+              "Hộ trận: khi nhận đòn thường, bản thân và ít nhất một ally sống cùng được bảo hộ bởi chính root guard đang thắng; modifier vẫn chỉ tác dụng lên bản thân."
+            ],
+            "ho_kiem_a/passive_03": [
+              "group",
+              "Giữ thành: tương tự khi nhận ultimate; không chuyển nội tại cá nhân sang đồng đội."
+            ],
+            "ho_kiem_b/passive_04": [
+              "counterGuard",
+              "Phản thế: phản chiếu đòn thường/active chỉ đạt tối đa khi guard thắng của chính caster đủ điều kiện tạo quyền phản thế; không phản từ reflect/DoT."
+            ],
+            "ho_kiem_b/passive_05": [
+              "counterGuard",
+              "Phản chiếu thiên cương: tương tự với ultimate; vẫn cap .30, không đệ quy."
+            ]
+          },
+          "policy": "Các nội tại điều kiện thay thế mức tối đa thường trực bằng 50% phần thưởng khi không đạt điều kiện và 100% khi đạt; giữ nguyên trần ứng viên đã chuẩn hóa, không thêm kênh, roll, root, quyền, hit hoặc reset. Innate giữ chính xác mức nguồn, không mastery.",
+          "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+          "inherits": "72eeedec827d0a0df93eb92ed34cb8dab26e9e7a",
+          "source_blobs": {
+            "atlas": "362948f14805fbb45de3ea0b003bf3fb0bb60bbb",
+            "register": "4e5fa0316d1eb66fc256fcca6d7cefd6bcb6046d"
+          },
+          "counts": {
+            "nodes": 183,
+            "passive": 81,
+            "innate": 15,
+            "conditional": 26,
+            "otherPassive": 55
+          },
+          "reviewed": {
+            "tmb.skill.sword.basic.human": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "SECT_TRAINING_REFERENCE"
+            },
+            "tmb.skill.sword.basic.immortal.base": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "DERIVED_COMMON"
+            },
+            "tmb.skill.sword.basic.divine.base": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "DERIVED_COMMON"
+            },
+            "tmb.skill.sword.mobility.human": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "SECT_TRAINING_REFERENCE"
+            },
+            "tmb.skill.sword.mobility.immortal.base": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "DERIVED_COMMON"
+            },
+            "tmb.skill.sword.mobility.divine.base": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "DERIVED_COMMON"
+            },
+            "tmb.skill.sword.ngu_kiem.active_01.human": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.active_01.immortal.a": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.active_01.immortal.b": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.active_01.divine.a": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.active_01.divine.b": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.active_02.human": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.active_02.immortal.a": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.active_02.immortal.b": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.active_02.divine.a": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.active_02.divine.b": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.active_03.human": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.active_03.immortal.a": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.active_03.immortal.b": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.active_03.divine.a": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.active_03.divine.b": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.active_04.human": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.active_04.immortal.a": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.active_04.immortal.b": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.active_04.divine.a": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.active_04.divine.b": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.ultimate.human": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.ultimate.immortal.a": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.ultimate.immortal.b": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.ultimate.divine.a": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.ultimate.divine.b": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.ultimate.rare.a": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.ultimate.rare.b": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.passive_01.human": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "basic",
+                "active_01",
+                "active_02",
+                "active_03",
+                "active_04"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.passive_01.immortal.a": {
+              "type": "CONDITIONAL_REFORGE",
+              "rule": "rescue",
+              "scope": [
+                "active_01"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.passive_01.immortal.b": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "active_02",
+                "active_03"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.passive_01.divine.a": {
+              "type": "CONDITIONAL_REFORGE",
+              "rule": "rescue",
+              "scope": [
+                "active_01"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.passive_01.divine.b": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "active_02",
+                "active_03"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.passive_02.human": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "active_01",
+                "active_04"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.passive_02.immortal.a": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "active_01",
+                "active_04"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.passive_02.immortal.b": {
+              "type": "CONDITIONAL_REFORGE",
+              "rule": "mark",
+              "scope": [
+                "active_02",
+                "active_03",
+                "ultimate"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.passive_02.divine.a": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "active_01",
+                "active_04"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.passive_02.divine.b": {
+              "type": "CONDITIONAL_REFORGE",
+              "rule": "mark",
+              "scope": [
+                "active_02",
+                "active_03",
+                "ultimate"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.passive_03.human": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "active_01",
+                "active_04"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.passive_03.immortal.a": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "active_01",
+                "active_04"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.passive_03.immortal.b": {
+              "type": "CONDITIONAL_REFORGE",
+              "rule": "multi",
+              "scope": [
+                "active_02",
+                "active_03"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.passive_03.divine.a": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "active_01",
+                "active_04"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.passive_03.divine.b": {
+              "type": "CONDITIONAL_REFORGE",
+              "rule": "multi",
+              "scope": [
+                "active_02",
+                "active_03"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.passive_04.human": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "active_01",
+                "active_04"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.passive_04.immortal.a": {
+              "type": "CONDITIONAL_REFORGE",
+              "rule": "rescue",
+              "scope": [
+                "active_01",
+                "active_04"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.passive_04.immortal.b": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "active_02",
+                "active_03"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.passive_04.divine.a": {
+              "type": "CONDITIONAL_REFORGE",
+              "rule": "rescue",
+              "scope": [
+                "active_01",
+                "active_04"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.passive_04.divine.b": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "active_02",
+                "active_03"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.passive_05.human": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "ultimate"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.passive_05.immortal.a": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "active_04",
+                "ultimate"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.passive_05.immortal.b": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "ultimate"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.passive_05.divine.a": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "active_04",
+                "ultimate"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.passive_05.divine.b": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "ultimate"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.passive_05.rare_passive.a": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "active_04",
+                "ultimate"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.passive_05.rare_passive.b": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "ultimate"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ngu_kiem.innate.human": {
+              "type": "DERIVED_KEEP",
+              "rule": null,
+              "scope": "ACTIVE_DERIVED_FORM_BASELINE",
+              "source": "DERIVED_INNATE"
+            },
+            "tmb.skill.sword.ngu_kiem.innate.immortal.a": {
+              "type": "DERIVED_KEEP",
+              "rule": null,
+              "scope": "ACTIVE_DERIVED_FORM_BASELINE",
+              "source": "DERIVED_INNATE"
+            },
+            "tmb.skill.sword.ngu_kiem.innate.immortal.b": {
+              "type": "DERIVED_KEEP",
+              "rule": null,
+              "scope": "ACTIVE_DERIVED_FORM_BASELINE",
+              "source": "DERIVED_INNATE"
+            },
+            "tmb.skill.sword.ngu_kiem.innate.divine.a": {
+              "type": "DERIVED_KEEP",
+              "rule": null,
+              "scope": "ACTIVE_DERIVED_FORM_BASELINE",
+              "source": "DERIVED_INNATE"
+            },
+            "tmb.skill.sword.ngu_kiem.innate.divine.b": {
+              "type": "DERIVED_KEEP",
+              "rule": null,
+              "scope": "ACTIVE_DERIVED_FORM_BASELINE",
+              "source": "DERIVED_INNATE"
+            },
+            "tmb.skill.sword.sat_kiem.active_01.human": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.active_01.immortal.a": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.active_01.immortal.b": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.active_01.divine.a": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.active_01.divine.b": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.active_02.human": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.active_02.immortal.a": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.active_02.immortal.b": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.active_02.divine.a": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.active_02.divine.b": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.active_03.human": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.active_03.immortal.a": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.active_03.immortal.b": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.active_03.divine.a": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.active_03.divine.b": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.active_04.human": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.active_04.immortal.a": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.active_04.immortal.b": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.active_04.divine.a": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.active_04.divine.b": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.ultimate.human": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.ultimate.immortal.a": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.ultimate.immortal.b": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.ultimate.divine.a": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.ultimate.divine.b": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.ultimate.rare.a": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.ultimate.rare.b": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.passive_01.human": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "basic",
+                "active_01",
+                "active_02"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.passive_01.immortal.a": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "active_01",
+                "active_03"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.passive_01.immortal.b": {
+              "type": "CONDITIONAL_REFORGE",
+              "rule": "chain",
+              "scope": [
+                "basic",
+                "active_01",
+                "active_02"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.passive_01.divine.a": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "active_01",
+                "active_03"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.passive_01.divine.b": {
+              "type": "CONDITIONAL_REFORGE",
+              "rule": "chain",
+              "scope": [
+                "basic",
+                "active_01",
+                "active_02"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.passive_02.human": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "active_01",
+                "active_02"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.passive_02.immortal.a": {
+              "type": "CONDITIONAL_REFORGE",
+              "rule": "high",
+              "scope": [
+                "active_01",
+                "active_03"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.passive_02.immortal.b": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "active_01",
+                "active_02"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.passive_02.divine.a": {
+              "type": "CONDITIONAL_REFORGE",
+              "rule": "high",
+              "scope": [
+                "active_01",
+                "active_03"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.passive_02.divine.b": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "active_01",
+                "active_02"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.passive_03.human": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "active_03",
+                "ultimate"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.passive_03.immortal.a": {
+              "type": "CONDITIONAL_REFORGE",
+              "rule": "low",
+              "scope": [
+                "ultimate"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.passive_03.immortal.b": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "active_03",
+                "ultimate"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.passive_03.divine.a": {
+              "type": "CONDITIONAL_REFORGE",
+              "rule": "low",
+              "scope": [
+                "ultimate"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.passive_03.divine.b": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "active_03",
+                "ultimate"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.passive_04.human": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "basic"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.passive_04.immortal.a": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "basic"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.passive_04.immortal.b": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "basic"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.passive_04.divine.a": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "basic"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.passive_04.divine.b": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "basic"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.passive_05.human": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "ultimate"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.passive_05.immortal.a": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "ultimate"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.passive_05.immortal.b": {
+              "type": "CONDITIONAL_REFORGE",
+              "rule": "delayed",
+              "scope": [
+                "active_03",
+                "ultimate"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.passive_05.divine.a": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "ultimate"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.passive_05.divine.b": {
+              "type": "CONDITIONAL_REFORGE",
+              "rule": "delayed",
+              "scope": [
+                "active_03",
+                "ultimate"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.passive_05.rare_passive.a": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "ultimate"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.passive_05.rare_passive.b": {
+              "type": "CONDITIONAL_REFORGE",
+              "rule": "delayed",
+              "scope": [
+                "active_03",
+                "ultimate"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.sat_kiem.innate.human": {
+              "type": "DERIVED_KEEP",
+              "rule": null,
+              "scope": "ACTIVE_DERIVED_FORM_BASELINE",
+              "source": "DERIVED_INNATE"
+            },
+            "tmb.skill.sword.sat_kiem.innate.immortal.a": {
+              "type": "DERIVED_KEEP",
+              "rule": null,
+              "scope": "ACTIVE_DERIVED_FORM_BASELINE",
+              "source": "DERIVED_INNATE"
+            },
+            "tmb.skill.sword.sat_kiem.innate.immortal.b": {
+              "type": "DERIVED_KEEP",
+              "rule": null,
+              "scope": "ACTIVE_DERIVED_FORM_BASELINE",
+              "source": "DERIVED_INNATE"
+            },
+            "tmb.skill.sword.sat_kiem.innate.divine.a": {
+              "type": "DERIVED_KEEP",
+              "rule": null,
+              "scope": "ACTIVE_DERIVED_FORM_BASELINE",
+              "source": "DERIVED_INNATE"
+            },
+            "tmb.skill.sword.sat_kiem.innate.divine.b": {
+              "type": "DERIVED_KEEP",
+              "rule": null,
+              "scope": "ACTIVE_DERIVED_FORM_BASELINE",
+              "source": "DERIVED_INNATE"
+            },
+            "tmb.skill.sword.ho_kiem.active_01.human": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.active_01.immortal.a": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.active_01.immortal.b": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.active_01.divine.a": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.active_01.divine.b": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.active_02.human": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.active_02.immortal.a": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.active_02.immortal.b": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.active_02.divine.a": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.active_02.divine.b": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.active_03.human": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.active_03.immortal.a": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.active_03.immortal.b": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.active_03.divine.a": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.active_03.divine.b": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.active_04.human": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.active_04.immortal.a": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.active_04.immortal.b": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.active_04.divine.a": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.active_04.divine.b": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.ultimate.human": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.ultimate.immortal.a": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.ultimate.immortal.b": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.ultimate.divine.a": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.ultimate.divine.b": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.ultimate.rare.a": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "HOLD_RARE_SOURCE"
+            },
+            "tmb.skill.sword.ho_kiem.ultimate.rare.b": {
+              "type": "NORMALIZED",
+              "rule": null,
+              "scope": null,
+              "source": "HOLD_RARE_SOURCE"
+            },
+            "tmb.skill.sword.ho_kiem.passive_01.human": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "incoming_basic_direct"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.passive_01.immortal.a": {
+              "type": "CONDITIONAL_REFORGE",
+              "rule": "group",
+              "scope": [
+                "incoming_basic_direct"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.passive_01.immortal.b": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "incoming_basic_direct"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.passive_01.divine.a": {
+              "type": "CONDITIONAL_REFORGE",
+              "rule": "group",
+              "scope": [
+                "incoming_basic_direct"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.passive_01.divine.b": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "incoming_basic_direct"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.passive_02.human": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "incoming_nonultimate_active_direct"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.passive_02.immortal.a": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "incoming_nonultimate_active_direct"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.passive_02.immortal.b": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "incoming_nonultimate_active_direct"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.passive_02.divine.a": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "incoming_nonultimate_active_direct"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.passive_02.divine.b": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "incoming_nonultimate_active_direct"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.passive_03.human": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "incoming_ultimate_direct"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.passive_03.immortal.a": {
+              "type": "CONDITIONAL_REFORGE",
+              "rule": "group",
+              "scope": [
+                "incoming_ultimate_direct"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.passive_03.immortal.b": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "incoming_ultimate_direct"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.passive_03.divine.a": {
+              "type": "CONDITIONAL_REFORGE",
+              "rule": "group",
+              "scope": [
+                "incoming_ultimate_direct"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.passive_03.divine.b": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "incoming_ultimate_direct"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.passive_04.human": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "incoming_basic_direct",
+                "incoming_nonultimate_active_direct"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.passive_04.immortal.a": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "incoming_basic_direct",
+                "incoming_nonultimate_active_direct"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.passive_04.immortal.b": {
+              "type": "CONDITIONAL_REFORGE",
+              "rule": "counterGuard",
+              "scope": [
+                "incoming_basic_direct",
+                "incoming_nonultimate_active_direct"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.passive_04.divine.a": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "incoming_basic_direct",
+                "incoming_nonultimate_active_direct"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.passive_04.divine.b": {
+              "type": "CONDITIONAL_REFORGE",
+              "rule": "counterGuard",
+              "scope": [
+                "incoming_basic_direct",
+                "incoming_nonultimate_active_direct"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.passive_05.human": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "incoming_ultimate_direct"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.passive_05.immortal.a": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "incoming_ultimate_direct"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.passive_05.immortal.b": {
+              "type": "CONDITIONAL_REFORGE",
+              "rule": "counterGuard",
+              "scope": [
+                "incoming_ultimate_direct"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.passive_05.divine.a": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "incoming_ultimate_direct"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.passive_05.divine.b": {
+              "type": "CONDITIONAL_REFORGE",
+              "rule": "counterGuard",
+              "scope": [
+                "incoming_ultimate_direct"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.passive_05.rare_passive.a": {
+              "type": "CONTEXT_RETAIN",
+              "rule": null,
+              "scope": [
+                "incoming_ultimate_direct"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.passive_05.rare_passive.b": {
+              "type": "CONDITIONAL_REFORGE",
+              "rule": "counterGuard",
+              "scope": [
+                "incoming_ultimate_direct"
+              ],
+              "source": "R24_DIRECT"
+            },
+            "tmb.skill.sword.ho_kiem.innate.human": {
+              "type": "DERIVED_KEEP",
+              "rule": null,
+              "scope": "ACTIVE_DERIVED_FORM_BASELINE",
+              "source": "DERIVED_INNATE"
+            },
+            "tmb.skill.sword.ho_kiem.innate.immortal.a": {
+              "type": "DERIVED_KEEP",
+              "rule": null,
+              "scope": "ACTIVE_DERIVED_FORM_BASELINE",
+              "source": "DERIVED_INNATE"
+            },
+            "tmb.skill.sword.ho_kiem.innate.immortal.b": {
+              "type": "DERIVED_KEEP",
+              "rule": null,
+              "scope": "ACTIVE_DERIVED_FORM_BASELINE",
+              "source": "DERIVED_INNATE"
+            },
+            "tmb.skill.sword.ho_kiem.innate.divine.a": {
+              "type": "DERIVED_KEEP",
+              "rule": null,
+              "scope": "ACTIVE_DERIVED_FORM_BASELINE",
+              "source": "DERIVED_INNATE"
+            },
+            "tmb.skill.sword.ho_kiem.innate.divine.b": {
+              "type": "DERIVED_KEEP",
+              "rule": null,
+              "scope": "ACTIVE_DERIVED_FORM_BASELINE",
+              "source": "DERIVED_INNATE"
+            }
+          },
+          "checks": {
+            "nodes": 183,
+            "unique": 183,
+            "passive": 81,
+            "innate": 15,
+            "conditional": 26,
+            "quantizedFields": 1545,
+            "projectionChecks": 18300,
+            "hitChecks": 6200,
+            "guardChecks": 1700,
+            "sourceChecks": 18300,
+            "conditionChecks": 5200,
+            "failures": [],
+            "matchedBeforeAfter": 576,
+            "simulations": 1152
+          },
+          "dimensions": {
+            "realms": [
+              11,
+              21
+            ],
+            "mastery": [
+              20,
+              100
+            ],
+            "layouts": [
+              "solo",
+              "dense6",
+              "sparse12"
+            ],
+            "parties": [
+              1,
+              6
+            ],
+            "seeds": [
+              1,
+              2
+            ],
+            "weapons": [
+              0,
+              1
+            ],
+            "waves": 3
+          },
+          "results": {
+            "ngu_kiem_a/prior": {
+              "n": 96,
+              "useful": 1137.53399,
+              "ally": 0,
+              "dead": 30,
+              "kills": 746,
+              "soloClearSeconds": 459,
+              "urgentAllyRescues": 100,
+              "delayedHits": 368,
+              "delayedMiss": 228,
+              "errors": 0
+            },
+            "ngu_kiem_a/normalized": {
+              "n": 96,
+              "useful": 1150.73252,
+              "ally": 0,
+              "dead": 28,
+              "kills": 781,
+              "soloClearSeconds": 465.5,
+              "urgentAllyRescues": 102,
+              "delayedHits": 370,
+              "delayedMiss": 234,
+              "errors": 0
+            },
+            "ngu_kiem_b/prior": {
+              "n": 96,
+              "useful": 1328.99373,
+              "ally": 0,
+              "dead": 16,
+              "kills": 1038,
+              "soloClearSeconds": 609.5,
+              "urgentAllyRescues": 117,
+              "delayedHits": 0,
+              "delayedMiss": 0,
+              "errors": 0
+            },
+            "ngu_kiem_b/normalized": {
+              "n": 96,
+              "useful": 1335.35489,
+              "ally": 0,
+              "dead": 17,
+              "kills": 1045,
+              "soloClearSeconds": 613.5,
+              "urgentAllyRescues": 126,
+              "delayedHits": 0,
+              "delayedMiss": 0,
+              "errors": 0
+            },
+            "sat_kiem_a/prior": {
+              "n": 96,
+              "useful": 904.69011,
+              "ally": 0,
+              "dead": 36,
+              "kills": 615,
+              "soloClearSeconds": 535.5,
+              "urgentAllyRescues": 103,
+              "delayedHits": 0,
+              "delayedMiss": 0,
+              "errors": 0
+            },
+            "sat_kiem_a/normalized": {
+              "n": 96,
+              "useful": 892.8736,
+              "ally": 0,
+              "dead": 32,
+              "kills": 605,
+              "soloClearSeconds": 538,
+              "urgentAllyRescues": 97,
+              "delayedHits": 0,
+              "delayedMiss": 0,
+              "errors": 0
+            },
+            "sat_kiem_b/prior": {
+              "n": 96,
+              "useful": 867.70806,
+              "ally": 0,
+              "dead": 34,
+              "kills": 569,
+              "soloClearSeconds": 627.5,
+              "urgentAllyRescues": 63,
+              "delayedHits": 1616,
+              "delayedMiss": 386,
+              "errors": 0
+            },
+            "sat_kiem_b/normalized": {
+              "n": 96,
+              "useful": 898.67962,
+              "ally": 0,
+              "dead": 32,
+              "kills": 618,
+              "soloClearSeconds": 617,
+              "urgentAllyRescues": 74,
+              "delayedHits": 1634,
+              "delayedMiss": 353,
+              "errors": 0
+            },
+            "ho_kiem_a/prior": {
+              "n": 96,
+              "useful": 809.21987,
+              "ally": 16.61832,
+              "dead": 0,
+              "kills": 498,
+              "soloClearSeconds": 950.75,
+              "urgentAllyRescues": 43,
+              "delayedHits": 0,
+              "delayedMiss": 0,
+              "errors": 0
+            },
+            "ho_kiem_a/normalized": {
+              "n": 96,
+              "useful": 821.17729,
+              "ally": 14.39894,
+              "dead": 0,
+              "kills": 544,
+              "soloClearSeconds": 939.5,
+              "urgentAllyRescues": 50,
+              "delayedHits": 0,
+              "delayedMiss": 0,
+              "errors": 0
+            },
+            "ho_kiem_b/prior": {
+              "n": 96,
+              "useful": 805.16544,
+              "ally": 11.09275,
+              "dead": 0,
+              "kills": 521,
+              "soloClearSeconds": 937.75,
+              "urgentAllyRescues": 80,
+              "delayedHits": 0,
+              "delayedMiss": 0,
+              "errors": 0
+            },
+            "ho_kiem_b/normalized": {
+              "n": 96,
+              "useful": 822.62421,
+              "ally": 11.00433,
+              "dead": 0,
+              "kills": 540,
+              "soloClearSeconds": 896.75,
+              "urgentAllyRescues": 83,
+              "delayedHits": 0,
+              "delayedMiss": 0,
+              "errors": 0
+            }
+          },
+          "summary": {
+            "ngu_kiem_a": {
+              "damageDeltaPct": 1.16,
+              "allyDelta": 0,
+              "deathsDelta": -2,
+              "soloDeltaPct": 1.42,
+              "rescueDelta": 2
+            },
+            "ngu_kiem_b": {
+              "damageDeltaPct": 0.48,
+              "allyDelta": 0,
+              "deathsDelta": 1,
+              "soloDeltaPct": 0.66,
+              "rescueDelta": 9
+            },
+            "sat_kiem_a": {
+              "damageDeltaPct": -1.31,
+              "allyDelta": 0,
+              "deathsDelta": -4,
+              "soloDeltaPct": 0.47,
+              "rescueDelta": -6
+            },
+            "sat_kiem_b": {
+              "damageDeltaPct": 3.57,
+              "allyDelta": 0,
+              "deathsDelta": -2,
+              "soloDeltaPct": -1.67,
+              "rescueDelta": 11
+            },
+            "ho_kiem_a": {
+              "damageDeltaPct": 1.48,
+              "allyDelta": -2.219380000000001,
+              "deathsDelta": 0,
+              "soloDeltaPct": -1.18,
+              "rescueDelta": 7
+            },
+            "ho_kiem_b": {
+              "damageDeltaPct": 2.17,
+              "allyDelta": -0.08842000000000105,
+              "deathsDelta": 0,
+              "soloDeltaPct": -4.37,
+              "rescueDelta": 3
+            }
+          },
+          "fixture_notes": [
+            "Reused finite moving design fixture from exact prior register. Compared matched prior vs normalized with corrected candidate scope lookup for both. Conditional flags set at commit; valid delayed hit checked before effect. Incoming guard checks exact cast key; no runtime event/schema edits.",
+            "The fixed model does not prove actual AI/telegraph knowledge, real PvE, rare forms, Boss, ALL, obstacle/mobility path, full gear, source/earned Save or Chromium. Expected crit in fixture, not observed proc.",
+            "Review is proposal; no approval inferred. Conditional maximum does not exceed normalized existing channel; half fallback, no stacking. M17 envelope unchanged. B1–B7 HOLD."
+          ],
+          "fixture_function": "function review(W,numeric,R,L,role,layout,party,seed,weapon,refined=false){\n const m=W.targets[R-1],E=layout===\"solo\"?1:layout===\"dense6\"?6:12,gen=R<=20?\"immortal\":\"divine\",br=role.slice(0,-2),line=role.slice(-1),core=1.65**(R-1)*1.03**(m.floor-1),A=23*core+(weapon?m.weapon:0),DEF=19*core,H=190*core;\n if(m.tier!==\"normal\")throw Error(\"no Boss fixture\");\n const kit=W.kit.filter(n=>n.gen===gen&&!n.rare&&!n.hold&&(n.branch===\"common\"||n.branch===br&&n.line===line)).map(n=>({n,p:numeric(W,n,R,L,role,40).candidate})),acts=kit.filter(a=>[\"damage\",\"guard\"].includes(a.n.effect)),pass=kit.filter(a=>[\"passive\",\"innate\"].includes(a.n.effect));\n function mod(key,ctx,event={}){const vals=pass.filter(a=>a.n.effect===\"passive\"&&Array.isArray(a.p.scope??a.n.scope?.scope)&&(a.p.scope??a.n.scope.scope).includes(ctx)&&key in a.p.mods).map(a=>{const v=a.p.mods[key],c=a.p.conditionKey;return !c||event[c]?v:key===\"guard_factor\"?1-(1-v)*.5:v*.5}),inn=pass.filter(a=>a.n.effect===\"innate\"&&key in a.p.mods).map(a=>a.p.mods[key]);return key===\"guard_factor\"?Math.min(1,...vals)*inn.reduce((a,b)=>a*b,1):Math.max(0,...vals)+inn.reduce((a,b)=>a+b,0)}\n const out={damage:0,reflect:0,kills:0,guard:0,ally:0,selfGuard:0,dead:0,partyDead:0,casts:0,damageCasts:0,miss:0,guardCasts:0,lock:0,walk:0,hitEvents:0,overkill:0,errors:0,markCreated:0,markUsed:0,markExpired:0,counterCreated:0,counterUsed:0,counterFallback:0,delayedHits:0,delayedMiss:0,soloClearSeconds:0,urgentAllyRescues:0,preventedAllyAttacks:0};\n const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),q=x=>Math.ceil(x/.25-1e-9)*.25,base=A*2*A/(2*A+m.def);\n for(let wave=0;wave<3;wave++){\n  let caster={x:0,y:0},enemy=Array(E).fill(m.hp),hp=Array(party).fill(H),guards=Array.from({length:party},()=>[]),cd={},pending=null,busy=0,mark=null,counter=null,clock=0,killAt=Array(E).fill(Infinity);\n  const phase=seed*1.13+wave*.83,ep=(i,t)=>({x:(layout===\"solo\"?2.75:layout===\"sparse12\"?2.4+Math.floor(i/3)*1.85:2.75+Math.floor(i/3)*.55)+1.05*Math.sin(t*.91+i*.61+phase),y:(layout===\"solo\"?0:(i%3-1)*(layout===\"sparse12\"?1.7:.6))+.65*Math.cos(t*.71+i*.93+phase)}),pp=(i,t)=>i===0?caster:{x:.35+((i-1)%2)*1.65+.45*Math.sin(t*.8+i+phase),y:(i%2?1:-1)*(.85+Math.floor((i-1)/2)*.9)+.35*Math.cos(t*.64+i+phase)};\n  const attacks=Array.from({length:11},(_,i)=>({at:1.75+i*1.5,enemy:(i+seed+wave)%E,recipient:(i+2*seed+wave)%party,kind:[\"incoming_basic_direct\",\"incoming_nonultimate_active_direct\",\"incoming_ultimate_direct\"][i%3],scale:[.7,1,1.7][i%3]}));\n  const alive=a=>a.map((v,i)=>v>0?i:-1).filter(i=>i>=0),gp=(i,t)=>guards[i].filter(g=>g.until>t+1e-9).map(g=>g.power).sort((a,b)=>b-a);\n  function cohort(a,c,t,uncapped=false){const p=a.p,s=a.n.effect===\"guard\",ids=alive(s?hp:enemy),at=s?pp:ep,dx=c.anchor.x-c.origin.x,dy=c.anchor.y-c.origin.y,len=Math.hypot(dx,dy)||1;if(p.shape===\"single_target\")return ids.includes(c.id)&&dist(at(c.id,t),c.origin)<=p.range+1e-9?[c.id]:[];return ids.filter(i=>{const z=at(i,t),x=z.x-c.origin.x,y=z.y-c.origin.y,dot=(x*dx+y*dy)/len,perp=Math.abs(x*dy-y*dx)/len;return p.shape===\"circle\"?dist(z,c.anchor)<=p.radius+1e-9:p.shape===\"fan\"?Math.hypot(x,y)<=p.range+1e-9&&dot>=.5*Math.hypot(x,y)-1e-9:dot>=0&&dot<=(p.radius||p.range)+1e-9&&perp<=p.halfWidth+1e-9}).sort((i,j)=>i===c.id?-1:j===c.id?1:dist(at(i,t),c.anchor)-dist(at(j,t),c.anchor)||i-j).slice(0,uncapped?ids.length:p.targetCap)}\n  function hit(i,x,refl){if(enemy[i]<=0)return;const v=Math.min(enemy[i],Math.max(0,x));enemy[i]-=v;out[refl?\"reflect\":\"damage\"]+=v/m.hp;out.overkill+=Math.max(0,x-v)/m.hp;if(enemy[i]<=1e-8){enemy[i]=0;killAt[i]=clock;out.kills++}}\n  for(let s=0;s<80;s++){const t=s*.25;clock=t;if(mark&&mark.until<=t){mark=null;out.markExpired++}if(counter&&counter.until<=t)counter=null;for(let i=0;i<party;i++)guards[i]=guards[i].filter(g=>g.until>t+1e-9);\n   if(pending&&pending.at<=t+1e-9){const x=pending,{a,c}=x,p=a.p,n=a.n;if(hp[0]>0){if(n.effect===\"damage\"){if(!x.original){x.original=cohort(a,c,t);x.first=t;x.index=0;if(!x.original.length)out.miss++}const schedule=p.schedule;while(x.index<schedule.length&&x.first+schedule[x.index][0]<=t+1e-9){const [delay,weight]=schedule[x.index++],event={...x.event,delayed:delay>0},k=base*(1+mod(\"outgoing_factor\",n.fs,event))*(1+.5*Math.min(1,.05+mod(\"crit_bonus\",n.fs,x.event)))*(x.counterFactor??1),valid=new Set(cohort(a,c,t,true));x.original.forEach((id,j)=>{if(enemy[id]<=0||!valid.has(id)){if(delay>0)out.delayedMiss++;return}const before=enemy[id];hit(id,p.ratio*weight*p.weights[j]*k,false);out.hitEvents++;if(delay>0)out.delayedHits++;if(p.mode===\"MARK_PRODUCER\"&&x.index===1&&id===c.id&&enemy[id]>0&&before>enemy[id]){mark={id,until:t+4};out.markCreated++}})}if(x.index<schedule.length)x.at=x.first+schedule[x.index][0];else pending=null}else{for(const i of cohort(a,c,t))guards[i].push({power:p.power,until:t+p.duration,mode:p.mode,root:n.id,castKey:n.id+\"@\"+t});pending=null}}else pending=null}\n   for(const e of attacks.filter(e=>Math.abs(e.at-t)<1e-9&&enemy[e.enemy]<=0&&e.recipient!==0&&hp[e.recipient]>0)){out.preventedAllyAttacks++;if(killAt[e.enemy]>=e.at-1.75-1e-9)out.urgentAllyRescues++}for(const e of attacks.filter(e=>Math.abs(e.at-t)<1e-9&&enemy[e.enemy]>0&&hp[e.recipient]>0)){const i=e.recipient,winning=guards[i].filter(g=>g.until>t+1e-9).sort((a,b)=>b.power-a.power||a.root.localeCompare(b.root))[0],ev={group:!!winning&&hp.some((h,j)=>j!==i&&h>0&&guards[j].some(g=>g.castKey===winning.castKey&&g.until>t+1e-9)),counterGuard:winning?.mode===\"SELF_GUARD_COUNTER_SOURCE\"},pre=m.atk*2*m.atk/(2*m.atk+DEF)*e.scale*(i===0?mod(\"guard_factor\",e.kind,ev):1),[g=0,g2=0]=gp(i,t),loss=Math.min(hp[i],pre*(1-g)),saved=Math.max(0,Math.min(hp[i],pre*(1-g2))-loss),reflectSaved=Math.max(0,Math.min(hp[i],pre)-loss);hp[i]-=loss;if(i===0&&role===\"ho_kiem_b\"&&reflectSaved>0&&guards[i].filter(g=>g.until>t+1e-9).sort((a,b)=>b.power-a.power||a.root.localeCompare(b.root))[0]?.mode===\"SELF_GUARD_COUNTER_SOURCE\"){counter={id:e.enemy,until:t+3};out.counterCreated++}out.guard+=saved/H;out[i===0?\"selfGuard\":\"ally\"]+=saved/H;if(i===0&&br===\"ho_kiem\"&&g>0&&reflectSaved>0)hit(e.enemy,reflectSaved*Math.min(.30,mod(\"absorbed_reflect_ratio\",e.kind,ev)),true);if(hp[i]<=1e-8){hp[i]=0;out.partyDead++;if(i===0){out.dead++;pending=null}}}\n   if(hp[0]<=0||!alive(enemy).length)continue;if(pending||t<busy-1e-9){out.lock+=.25;continue}\n   const choices=[];\n   for(const a of acts){const {n}=a,guard=n.effect===\"guard\";let p=a.p;if((cd[n.id]||0)>t+1e-9)continue;const ids=guard?(n.guard.target_policy===\"SELF_CENTER\"?[0]:alive(hp)):alive(enemy),at=guard?pp:ep;for(const id of ids){p=a.p;const useMark=p.mode===\"MARK_CONSUMER\"&&mark?.id===id&&mark.until>t,useCounter=p.mode===\"COUNTER_CONSUMER\"&&counter?.id===id&&counter.until>t;if(useMark){p={...p};if(p.shape===\"circle\")p.radius=Math.min(p.radius*1.15,n.source.radius*1.65);if(p.shape===\"line\")p.halfWidth=Math.min(p.halfWidth*1.15,.85*1.4)}const chosen={n,p};const anchor=at(id,t),d=dist(caster,anchor);if(d>p.range+1e-9)continue;const c={id,anchor:{...anchor},origin:{...caster}},event={mark:useMark,rescue:!guard&&attacks.some(e=>e.enemy===id&&e.recipient!==0&&hp[e.recipient]>0&&e.at>=t&&e.at<=t+1.75),high:!guard&&enemy[id]>m.hp*.5,low:!guard&&enemy[id]<=m.hp*.5,chain:(p.schedule?.length??0)>1,multi:cohort(chosen,c,t).length>=2},wind=n.slot===\"basic\"?.375:Math.max(.25,p.cast/(1+mod(\"cast_speed_factor\",n.fs,event)))*1.5,release=q(t+Math.max(wind,p.warning)+(p.projectile>0?d/p.projectile*1.5:0)),cool=q(t+Math.max(n.slot===\"basic\"?1.125:.375,p.cooldown/(1+mod(n.slot===\"basic\"?\"attack_speed_factor\":\"cooldown_recovery_factor\",n.fs,event))*1.5));const last=p.schedule?.length?p.schedule[p.schedule.length-1][0]:0;if(release+last>=20)continue;const selected=cohort(chosen,c,t);if(!selected.length)continue;let score;if(guard){score=attacks.filter(e=>e.at>=release-1e-9&&e.at<=t+1.75+1e-9&&e.at<release+p.duration&&enemy[e.enemy]>0&&selected.includes(e.recipient)).reduce((v,e)=>v+Math.max(0,p.power-(gp(e.recipient,e.at)[0]||0))*e.scale,0);if(score<=0)continue;score+=100}else{score=selected.reduce((v,i,j)=>v+Math.min(enemy[i],p.ratio*p.weights[j]*base*(p.mode===\"COUNTER_CONSUMER\"&&!useCounter?.75:1)),0)/m.hp/Math.max(.5,release-t+last+p.recovery);if(n.slot===\"basic\")score+=.02;if(role===\"ngu_kiem_b\"&&selected.length>1)score*=1.05;if(role===\"ngu_kiem_a\"){if(!refined&&n.fs===\"active_01\"&&attacks.some(e=>e.enemy===id&&e.recipient!==0&&e.at>=t&&e.at<=t+1.75))score*=1.15;if(refined){const k=base*(1+mod(\"outgoing_factor\",n.fs,event))*(1+.5*Math.min(1,.05+mod(\"crit_bonus\",n.fs,event)));for(const e of attacks){const j=selected.indexOf(e.enemy);if(j<0||e.recipient===0||hp[e.recipient]<=0||e.at<t||e.at>t+1.75||e.at<release)continue;const delivered=p.schedule.filter(h=>release+h[0]<=e.at).reduce((z,h)=>z+h[1],0);if(p.ratio*p.weights[j]*k*delivered>=enemy[e.enemy])score+=Math.min(hp[e.recipient],m.atk*2*m.atk/(2*m.atk+DEF)*e.scale)/H/Math.max(.5,release-t+last+p.recovery)}}}if(role===\"ho_kiem_a\"&&[\"active_02\",\"active_04\"].includes(n.fs)&&attacks.some(e=>selected.includes(e.enemy)&&e.recipient!==0&&e.at>=t&&e.at<=t+1.75))score*=1.15;if(role===\"ho_kiem_b\"&&n.fs===\"active_04\"&&attacks.some(e=>selected.includes(e.enemy)&&e.recipient===0&&e.at>=t&&e.at<=t+1.75))score*=1.15}choices.push({a:chosen,c,event,at:release,cool,score,last,useMark,useCounter,counterFactor:p.mode===\"COUNTER_CONSUMER\"&&!useCounter?.75:1})}}\n   choices.sort((a,b)=>b.score-a.score||a.a.n.id.localeCompare(b.a.n.id)||a.c.id-b.c.id);if(choices.length){const x=choices[0];pending=x;if(x.useMark){mark=null;out.markUsed++}if(x.a.p.mode===\"COUNTER_CONSUMER\"){if(x.useCounter){counter=null;out.counterUsed++}else out.counterFallback++}busy=q(x.at+x.last+x.a.p.recovery);cd[x.a.n.id]=x.cool;out.casts++;out[x.a.n.effect===\"damage\"?\"damageCasts\":\"guardCasts\"]++}else{const nearest=alive(enemy).map(i=>ep(i,t)).sort((a,b)=>dist(caster,a)-dist(caster,b))[0];if(nearest){let d=dist(caster,nearest);if(d>1.6){let v=Math.min(.5,d-1.6);caster={x:caster.x+(nearest.x-caster.x)*v/d,y:caster.y+(nearest.y-caster.y)*v/d};out.walk+=v}}}\n  }\n  if(layout===\"solo\")out.soloClearSeconds+=Math.min(20,killAt[0]);if([...enemy,...hp].some(x=>!Number.isFinite(x)||x< -1e-6))out.errors++;\n }\n out.useful=out.damage+out.reflect;return out;\n}",
+          "normalization_function": "function makeSimplified(W,D,oldNumeric,overlay,config){\n const steps=config.steps,round=(x,s)=>x===0?0:Number((Math.max(s,Math.round(x/s+1e-9)*s)).toFixed(8)),norm=(p,e)=>Object.fromEntries(Object.entries(p).map(([k,v])=>[k,typeof v===\"number\"&&k in steps?round(v,k===\"duration\"&&e===\"mobility\"?steps.mobilityDuration:steps[k]):v])),modNorm=(mods,e)=>Object.fromEntries(Object.entries(mods??{}).map(([k,v])=>[k,e===\"innate\"?v:k===\"guard_factor\"?Number((1-round(1-v,steps.modifier)).toFixed(8)):round(v,steps.modifier)]));\n const changed={};for(const n of W.kit){const d=D.changed[n.id];if(d)changed[n.id]={...d,proposal:norm(d.proposal,n.effect),raw_modifiers:modNorm(d.raw_modifiers,n.effect)}}\n const apply=overlay(changed,oldNumeric);\n const prior=overlay(D.changed,oldNumeric);\n function normalized(W,n,R,L,role,N){\n  const d=changed[n.id],p=norm(n.p,n.effect),raw=d?d.proposal:p,mods=d?d.raw_modifiers:modNorm(n.rawMods,n.effect);\n  let ar=n.areaRatio;if(typeof ar===\"number\"&&ar>0&&n.p.damage_ratio>0){if(d){const q=raw.damage_ratio/d.previous.damage_ratio;if(q>0)ar=round(ar*q,steps.damage_ratio)/q}else ar=round(ar,steps.damage_ratio)}\n  const k={...n,p,rawMods:mods,areaRatio:ar};\n  const z=apply(W,k,R,L,role,N),condition=n.effect===\"passive\"&&n.line!==\"base\"?config.rules[n.branch+\"_\"+n.line+\"/\"+n.fs]??null:null;\n  return {...z,source:prior(W,n,R,L,role,N).source,candidate:{...z.candidate,conditionKey:condition?.[0]??null,conditionText:condition?.[1]??null,scope:z.candidate.scope??n.scope?.scope??null,normalizedRaw:raw,normalizedModifiers:mods}};\n }\n return normalized;\n}"
         }
       }
     }
