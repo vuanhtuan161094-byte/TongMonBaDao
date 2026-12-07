@@ -20659,6 +20659,2582 @@
             "reflect": "function reflect(saved,ratio,valid,t,expiry,guardEnd){if(!valid||saved<=0||expiry<=t)return null;const deadline=Math.min(t+3,expiry);return {amount:saved*Math.min(.3,ratio),at:Math.min(deadline,Math.max(t,guardEnd))}}",
             "cancel": "function cancel(beforeHit,valid){return beforeHit&&!valid?{damage:0,refund:0,recovery:.75}:null}"
           }
+        },
+        "elemental_human_foundation": {
+          "status": "PROPOSED_ELEMENTAL_AND_HUMAN_FOUNDATION_OWNER_REVIEW_NOT_RUNTIME",
+          "inherits": "24a74fcf24ac3c64dbda8b0329b08fa659b307cf",
+          "source_blobs": {
+            "docs/design/TMB_TOTAL_SKILL_ATLAS.html": "d8f234570fb5c05c462206e743088cebbad91532",
+            "docs/design/TMB_MASTER_CULTIVATION_SKILL_DECISIONS_20261207.json": "371e7c737548040650e64c5ff7c44690971b1246",
+            "godot/data/combat/v63_sword_combat_catalog.json": "091a54335feb8ed2b6d328974c0540ef0357c189",
+            "docs/SPIRITUAL_ROOT_V2_SPEC.md": "e784cc5f640b342bb4959dc8da5435d548d403a7",
+            "godot/src/simulation/combat/v63_spiritual_root_evaluator.gd": "d6466cdcaf46996f193856c6c5cc9425e7450a5f",
+            "godot/src/simulation/combat/combat_stats_v2.gd": "ad35254b800372ab96a1fa328dec694a23b3841d"
+          },
+          "elementPolicy": {
+            "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+            "baseTags": "183/183 source W01 Kim; no source retag. Base tag drives matching root and five-element relation; advanced tag has explicit parent, own mutation channels. For an advanced damage packet propose one resistance lookup on actual advanced damage tag; base matchup from declared parent. Do not multiply both resistance maps absent owner-approved dual-layer rule; present as proposal because current primitive accepts one element.",
+            "matchup": {
+              "beats": {
+                "metal": "wood",
+                "wood": "earth",
+                "earth": "water",
+                "water": "fire",
+                "fire": "metal"
+              },
+              "favorable": 1.25,
+              "unfavorable": 0.85,
+              "other": 1
+            },
+            "generation": "Root mismatch is neutral for root bonus, not generic skill learning ban; only explicit source prerequisite. Mutation revealed but not awakened has no mutation power. Base roots/advanced stage remain independent of Tu Vi, Body, quality and mastery.",
+            "resonance": [
+              1,
+              1.1,
+              1.25,
+              1.45,
+              1.7,
+              2
+            ],
+            "baseFormula": {
+              "cultivation": 0.003,
+              "mastery": 0.0015,
+              "effect": 0.003,
+              "resistance": 0.0015
+            },
+            "permanent": {
+              "metal": "Xuyên phòng thủ 0,10%/purity×R",
+              "wood": "HP tối đa 0,12%/purity×R",
+              "water": "Tốc đánh và thi triển mỗi loại 0,08%/purity×R",
+              "fire": "All damage 0,10%/purity×R",
+              "earth": "DEF 0,12%/purity×R"
+            },
+            "mutationCommon": {
+              "cultivation": [
+                0.1,
+                0.2,
+                0.3
+              ],
+              "mastery": [
+                0.1,
+                0.2,
+                0.3
+              ],
+              "effect": [
+                0.2,
+                0.4,
+                0.6
+              ],
+              "resistance": [
+                0.1,
+                0.2,
+                0.3
+              ],
+              "allFiveEffect": 0.2,
+              "allFiveResistance": 0.1,
+              "resonanceMultipliesMutation": false
+            },
+            "mutation": {
+              "lightning": {
+                "base": "metal",
+                "passive": "Bạo kích +5/10/15 điểm %, damage bạo kích +15/30/50%",
+                "mechanic": "Thiên Lôi: direct Lôi hit hợp lệ, ICD 6/5/4s, 30/50/80% triggering hit, tối đa một lần/root; Thuế Biến chain1×70%, Viên Mãn chain2×70%/50%. Không crit/proc đệ quy; thường kỹ không kích hoạt trừ nội dung ghi rõ.",
+                "icd": [
+                  6,
+                  5,
+                  4
+                ],
+                "ratio": [
+                  0.3,
+                  0.5,
+                  0.8
+                ]
+              },
+              "wind": {
+                "base": "wood",
+                "passive": "Tốc chạy +10/20/30%, tốc thi triển +5/10/15%",
+                "mechanic": "Phong Thế 5s, một charge, kỹ năng khác tiếp theo giảm effective CD 15/25/35%, ICD 8/7/6s; không tác dụng timer công việc/hồi phục.",
+                "icd": [
+                  8,
+                  7,
+                  6
+                ],
+                "ratio": [
+                  0.15,
+                  0.25,
+                  0.35
+                ]
+              },
+              "ice": {
+                "base": "water",
+                "passive": "Chính xác hiệu ứng +10/20/30 điểm %, duration debuff/control +10/20/30%",
+                "mechanic": "Hàn Ấn 15s, tối đa 1/caster-target/root; 3 ấn → Băng Phong 1/1,5/2s, refractory toàn target 6s. Boss Hàn Trệ theo spec nhưng Boss LOCK, không mở.",
+                "duration": [
+                  1,
+                  1.5,
+                  2
+                ]
+              },
+              "yang": {
+                "base": "fire",
+                "passive": "All damage +8/16/25%, DoT potency +15/30/50%",
+                "mechanic": "Dương Bạo chuyển 25/40/60% DoT còn lại của CHÍNH caster, trừ đúng lượng khỏi DoT; ICD mỗi target 8/6/4s, một/root-target. Không DoT đủ điều kiện thì không phát sinh.",
+                "icd": [
+                  8,
+                  6,
+                  4
+                ],
+                "ratio": [
+                  0.25,
+                  0.4,
+                  0.6
+                ]
+              },
+              "nether": {
+                "base": "earth",
+                "passive": "Kháng hiệu ứng +15/30/45 điểm %, giảm damage 5/10/15%",
+                "mechanic": "Minh Mệnh một lần/encounter, HP 15/25/35% Max HP; Minh Hộ ×0,65/0,5/0,35 trong 2/3/4s. Không tự reset; AI đánh giá rút lui; Boss/Save LOCK.",
+                "duration": [
+                  2,
+                  3,
+                  4
+                ]
+              }
+            },
+            "synergy": "Tương sinh Kim→Thủy→Mộc→Hỏa→Thổ→Kim chỉ là hướng phối hợp công pháp/đội hình, không hệ số tự động hay proc chung. Mỗi buff phải có nguồn/consumer hợp lệ. Không đổi vòng tương khắc đã LOCK.",
+            "multi": "Công pháp nhiều hệ: phải có đủ căn yêu cầu, purity hiệu dụng 60% yếu nhất +40% trung bình. Kỹ năng thật nhiều hệ phải khai báo component weights tổng 100%; một root/crit roll/budget, không tự chọn hệ có lợi hoặc sao chép full packet. W01 không có multi-element packet được duyệt.",
+            "guard": "Only explicitly root-scalable magnitudes. For W01 proposal direct ratio scalable, guard magnitude subject to existing .55 candidate cap; no range, CD, cast, hit, cap, duration, passive/innate auto-scaling. No damage matchup multiplier for friendly guard or heal. No automatic DoT/CC when switching.",
+            "technique": "1 Chủ Tu +2 Phụ Tu. Only active compatible authored effects contribute; inactive known technique may satisfy source prerequisites only. No skill grant, no new cost/source/realm gate.",
+            "consumerConflict": "V63SpiritualRootEvaluator attached base-only skill effect guard accepts factors 1..1.6 and mastery 1..1.3; advanced combined locked-spec maximum 1+0.60+0.60+0.20=2.40 cannot be silently fed into that base-only channel. Consumer extension and mutation event ownership HOLD; no clamp bypass, no runtime or balance acceptance."
+          },
+          "alternateForms": [
+            {
+              "id": "tmb.skill.sword.ngu_kiem.active_01.divine.a",
+              "source": "metal",
+              "base": "metal",
+              "advanced": "lightning",
+              "requires": "Exact owned divine form, compatible active main, matching advanced stage Thức Tỉnh+, separately approved conversion and consumer",
+              "rule": "Explicit Lôi form + mutation Thức Tỉnh+, locked once-per-cast ICD",
+              "modeExclusive": true,
+              "status": "HOLD_SOURCE_CONSUMER_OWNER",
+              "extraEffect": "Only locked mutation mechanic after valid root; no proc from ordinary Kim"
+            },
+            {
+              "id": "tmb.skill.sword.ngu_kiem.active_03.divine.b",
+              "source": "metal",
+              "base": "water",
+              "advanced": null,
+              "requires": "Exact owned divine form, compatible active main and explicit matching base-root mode eligibility, approved conversion and consumer",
+              "rule": "Compatible learned Thủy mode; replace tag, no extra packet",
+              "modeExclusive": true,
+              "status": "HOLD_SOURCE_CONSUMER_OWNER",
+              "extraEffect": "None automatically"
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.active_03.divine.a",
+              "source": "metal",
+              "base": "fire",
+              "advanced": null,
+              "requires": "Exact owned divine form, compatible active main and explicit matching base-root mode eligibility, approved conversion and consumer",
+              "rule": "Compatible Hỏa mode; no automatic burn",
+              "modeExclusive": true,
+              "status": "HOLD_SOURCE_CONSUMER_OWNER",
+              "extraEffect": "None automatically"
+            },
+            {
+              "id": "tmb.skill.sword.ho_kiem.active_01.divine.a",
+              "source": "metal",
+              "base": "earth",
+              "advanced": null,
+              "requires": "Exact owned divine form, compatible active main and explicit matching base-root mode eligibility, approved conversion and consumer",
+              "rule": "Compatible Thổ mode; declared guard fields only",
+              "modeExclusive": true,
+              "status": "HOLD_SOURCE_CONSUMER_OWNER",
+              "extraEffect": "None automatically"
+            },
+            {
+              "id": "tmb.skill.sword.ho_kiem.ultimate.divine.a",
+              "source": "metal",
+              "base": "wood",
+              "advanced": null,
+              "requires": "Exact owned divine form, compatible active main and explicit matching base-root mode eligibility, approved conversion and consumer",
+              "rule": "Compatible Mộc mode; no automatic heal",
+              "modeExclusive": true,
+              "status": "HOLD_SOURCE_CONSUMER_OWNER",
+              "extraEffect": "None automatically"
+            }
+          ],
+          "human": [
+            {
+              "id": "tmb.skill.sword.basic.human",
+              "name": "Tâm Kiếm Nhập Môn",
+              "branch": "common",
+              "effect": "damage",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": null,
+              "base": {
+                "raw": {
+                  "damage_ratio": 1,
+                  "cast_time": 0,
+                  "cooldown": 2,
+                  "range": 2,
+                  "radius": 0,
+                  "target_limit": 1,
+                  "projectile_speed": 0,
+                  "power": 0,
+                  "duration": 0
+                },
+                "ratio": 1,
+                "cap": 1,
+                "hits": [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "guard": 0,
+                "duration": 0,
+                "mods": {},
+                "warning": 0
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Nhập môn đánh thường",
+              "mechanism": "Đòn đơn ngắn, chèn trong thời gian CD active.",
+              "counter": "Không dùng nếu ngoài tầm; không nhân hit theo hình ảnh.",
+              "combo": "Đòn thường nối nhịp mọi nhánh; không thêm tài nguyên.",
+              "delta": {}
+            },
+            {
+              "id": "tmb.skill.sword.mobility.human",
+              "name": "Đạp Kiếm Tầm Phong",
+              "branch": "common",
+              "effect": "mobility",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": null,
+              "base": {
+                "raw": {
+                  "damage_ratio": 0,
+                  "cast_time": 0.1,
+                  "cooldown": 10,
+                  "range": 6,
+                  "radius": 0,
+                  "target_limit": 1,
+                  "projectile_speed": 0,
+                  "power": 0,
+                  "duration": 0.35
+                },
+                "ratio": 0,
+                "cap": 0,
+                "hits": [],
+                "guard": 0,
+                "duration": 0.35,
+                "mods": {},
+                "warning": 0
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Giữ khoảng cách",
+              "mechanism": "Đạp Kiếm theo path hợp lệ để tiếp cận/rút lui, không gây damage.",
+              "counter": "Không xuyên tường hoặc sinh hit; khả năng né cần xác minh consumer.",
+              "combo": "Tạo vị trí hợp lệ cho kỹ năng tiếp theo.",
+              "delta": {}
+            },
+            {
+              "id": "tmb.skill.sword.ngu_kiem.active_01.human",
+              "name": "Phi Kiếm Truy Ảnh",
+              "branch": "ngu_kiem",
+              "effect": "damage",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": null,
+              "base": {
+                "raw": {
+                  "damage_ratio": 1.35,
+                  "cast_time": 0.3,
+                  "cooldown": 8,
+                  "range": 8,
+                  "radius": 0,
+                  "target_limit": 1,
+                  "projectile_speed": 10,
+                  "power": 0,
+                  "duration": 0
+                },
+                "ratio": 1.35,
+                "cap": 1,
+                "hits": [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "guard": 0,
+                "duration": 0,
+                "mods": {},
+                "warning": 0
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Ghim mục tiêu",
+              "mechanism": "Phi kiếm đơn mục tiêu, khi hit sống hợp lệ đặt một Dấu Kiếm 3s trên đúng địch, riêng caster.",
+              "counter": "Không cấp dấu nếu chết/hụt; một dấu, refresh/thay thế; không thêm damage.",
+              "combo": "A02/A03 có thể tiêu dấu để tăng radius/half-width 10% trong cap hình học.",
+              "delta": {
+                "mode": "MARK_CREATE",
+                "duration": 3
+              }
+            },
+            {
+              "id": "tmb.skill.sword.ngu_kiem.active_02.human",
+              "name": "Kiếm Vũ Hồi Phong",
+              "branch": "ngu_kiem",
+              "effect": "damage",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": null,
+              "base": {
+                "raw": {
+                  "damage_ratio": 0.8,
+                  "cast_time": 0.35,
+                  "cooldown": 10,
+                  "range": 7,
+                  "radius": 1.5,
+                  "target_limit": 3,
+                  "projectile_speed": 8,
+                  "power": 0,
+                  "duration": 0
+                },
+                "ratio": 0.8,
+                "cap": 3,
+                "hits": [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "guard": 0,
+                "duration": 0,
+                "mods": {},
+                "warning": 0
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Quét cụm",
+              "mechanism": "Vùng tròn cố định; nếu tiêu Dấu Kiếm đúng đích lúc commit, radius ×1.10 trong cap 1.65×source.",
+              "counter": "Địch tản/thoát vòng; dấu tiêu tại commit không refund.",
+              "combo": "Từ A01 tới A02 khi cụm địch thật.",
+              "delta": {
+                "mode": "MARK_CONSUMER",
+                "geometryFactor": 1.1
+              }
+            },
+            {
+              "id": "tmb.skill.sword.ngu_kiem.active_03.human",
+              "name": "Tứ Phương Phi Nhận",
+              "branch": "ngu_kiem",
+              "effect": "damage",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": null,
+              "base": {
+                "raw": {
+                  "damage_ratio": 1,
+                  "cast_time": 0.45,
+                  "cooldown": 11,
+                  "range": 8,
+                  "radius": 6,
+                  "target_limit": 3,
+                  "projectile_speed": 9,
+                  "power": 0,
+                  "duration": 0
+                },
+                "ratio": 1,
+                "cap": 3,
+                "hits": [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "guard": 0,
+                "duration": 0,
+                "mods": {},
+                "warning": 0
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Khóa tuyến",
+              "mechanism": "Đường thẳng; tiêu Dấu Kiếm đúng đích để half-width ×1.10 trong cap 0.85×1.4; giữ length/range/cap.",
+              "counter": "Địch bước ngang, không tự xoay sau commit.",
+              "combo": "A01 → A03 khi địch xếp tuyến.",
+              "delta": {
+                "mode": "MARK_CONSUMER",
+                "geometryFactor": 1.1
+              }
+            },
+            {
+              "id": "tmb.skill.sword.ngu_kiem.active_04.human",
+              "name": "Kiếm Quang Hồi Chủ",
+              "branch": "ngu_kiem",
+              "effect": "damage",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": null,
+              "base": {
+                "raw": {
+                  "damage_ratio": 1.45,
+                  "cast_time": 0.5,
+                  "cooldown": 13,
+                  "range": 7,
+                  "radius": 0,
+                  "target_limit": 1,
+                  "projectile_speed": 8,
+                  "power": 0,
+                  "duration": 0
+                },
+                "ratio": 1.45,
+                "cap": 1,
+                "hits": [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "guard": 0,
+                "duration": 0,
+                "mods": {},
+                "warning": 0
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Kiếm hồi",
+              "mechanism": "Một root, hai hit 65%/35% cách 0,25s vào đúng địch ban đầu.",
+              "counter": "Hit trễ hụt nếu địch không còn hợp lệ; không retarget, không refund.",
+              "combo": "Phi Kiếm đơn nhanh vs Kiếm Hồi có nhát trễ, khác nhịp.",
+              "delta": {
+                "schedule": [
+                  [
+                    0,
+                    0.65
+                  ],
+                  [
+                    0.25,
+                    0.35
+                  ]
+                ],
+                "lockThroughLastHit": true
+              }
+            },
+            {
+              "id": "tmb.skill.sword.ngu_kiem.ultimate.human",
+              "name": "Vạn Kiếm Quy Tông",
+              "branch": "ngu_kiem",
+              "effect": "damage",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": null,
+              "base": {
+                "raw": {
+                  "damage_ratio": 3,
+                  "cast_time": 1.1,
+                  "cooldown": 32,
+                  "range": 9,
+                  "radius": 2.75,
+                  "target_limit": 3,
+                  "projectile_speed": 10,
+                  "power": 0,
+                  "duration": 0
+                },
+                "ratio": 3,
+                "cap": 3,
+                "hits": [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "guard": 0,
+                "duration": 0,
+                "mods": {},
+                "warning": 3.5
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Bùng nổ cụm",
+              "mechanism": "Vạn Kiếm Quy Tông vùng tròn cap ứng viên, một pulse sau cảnh báo; không tiêu dấu.",
+              "counter": "Không gọi kiếm thật thành thêm hit; có thể bỏ lỡ cụm.",
+              "combo": "Dùng khi nhóm địch còn trong vùng; không phí lên địch sắp chết.",
+              "delta": {}
+            },
+            {
+              "id": "tmb.skill.sword.ngu_kiem.passive_01.human",
+              "name": "Kiếm Ý Dẫn Đường",
+              "branch": "ngu_kiem",
+              "effect": "passive",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": [
+                "basic",
+                "active_01",
+                "active_02",
+                "active_03",
+                "active_04"
+              ],
+              "base": {
+                "raw": {
+                  "damage_ratio": 0,
+                  "cast_time": 0,
+                  "cooldown": 0,
+                  "range": 0,
+                  "radius": 0,
+                  "target_limit": 1,
+                  "projectile_speed": 0,
+                  "power": 0,
+                  "duration": 0
+                },
+                "ratio": 0,
+                "cap": 0,
+                "hits": [],
+                "guard": 0,
+                "duration": 0,
+                "mods": {
+                  "outgoing_factor": 0.02
+                },
+                "warning": 0
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Nội tại theo tình huống",
+              "mechanism": "Đòn đầu lên địch chưa có hit hợp lệ từ caster trong encounter",
+              "counter": "Không đạt điều kiện: 50% bonus hiện hữu; đạt: 100%. Giữ scope và trần, không thêm kênh/hit/roll.",
+              "combo": "Liên kết thao tác Nhân Giai với nội tại; kế thừa thành A/B.",
+              "delta": {
+                "condition": "first",
+                "fallback": 0.5,
+                "scope": [
+                  "basic",
+                  "active_01",
+                  "active_02",
+                  "active_03",
+                  "active_04"
+                ]
+              }
+            },
+            {
+              "id": "tmb.skill.sword.ngu_kiem.passive_02.human",
+              "name": "Tâm Kiếm Đồng Minh",
+              "branch": "ngu_kiem",
+              "effect": "passive",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": [
+                "active_01",
+                "active_04"
+              ],
+              "base": {
+                "raw": {
+                  "damage_ratio": 0,
+                  "cast_time": 0,
+                  "cooldown": 0,
+                  "range": 0,
+                  "radius": 0,
+                  "target_limit": 1,
+                  "projectile_speed": 0,
+                  "power": 0,
+                  "duration": 0
+                },
+                "ratio": 0,
+                "cap": 0,
+                "hits": [],
+                "guard": 0,
+                "duration": 0,
+                "mods": {
+                  "crit_bonus": 0.02
+                },
+                "warning": 0
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Nội tại theo tình huống",
+              "mechanism": "Đánh đúng địch có Dấu Kiếm của mình tại commit",
+              "counter": "Không đạt điều kiện: 50% bonus hiện hữu; đạt: 100%. Giữ scope và trần, không thêm kênh/hit/roll.",
+              "combo": "Liên kết thao tác Nhân Giai với nội tại; kế thừa thành A/B.",
+              "delta": {
+                "condition": "marked",
+                "fallback": 0.5,
+                "scope": [
+                  "active_01",
+                  "active_04"
+                ]
+              }
+            },
+            {
+              "id": "tmb.skill.sword.ngu_kiem.passive_03.human",
+              "name": "Tụ Phong Ngự Nhận",
+              "branch": "ngu_kiem",
+              "effect": "passive",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": [
+                "active_01",
+                "active_04"
+              ],
+              "base": {
+                "raw": {
+                  "damage_ratio": 0,
+                  "cast_time": 0,
+                  "cooldown": 0,
+                  "range": 0,
+                  "radius": 0,
+                  "target_limit": 1,
+                  "projectile_speed": 0,
+                  "power": 0,
+                  "duration": 0
+                },
+                "ratio": 0,
+                "cap": 0,
+                "hits": [],
+                "guard": 0,
+                "duration": 0,
+                "mods": {
+                  "cast_speed_factor": 0.025
+                },
+                "warning": 0
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Nội tại theo tình huống",
+              "mechanism": "Đơn đích ở nửa ngoài tầm của skill tại commit",
+              "counter": "Không đạt điều kiện: 50% bonus hiện hữu; đạt: 100%. Giữ scope và trần, không thêm kênh/hit/roll.",
+              "combo": "Liên kết thao tác Nhân Giai với nội tại; kế thừa thành A/B.",
+              "delta": {
+                "condition": "range",
+                "fallback": 0.5,
+                "scope": [
+                  "active_01",
+                  "active_04"
+                ]
+              }
+            },
+            {
+              "id": "tmb.skill.sword.ngu_kiem.passive_04.human",
+              "name": "Ngự Kiếm Truy Cơ",
+              "branch": "ngu_kiem",
+              "effect": "passive",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": [
+                "active_01",
+                "active_04"
+              ],
+              "base": {
+                "raw": {
+                  "damage_ratio": 0,
+                  "cast_time": 0,
+                  "cooldown": 0,
+                  "range": 0,
+                  "radius": 0,
+                  "target_limit": 1,
+                  "projectile_speed": 0,
+                  "power": 0,
+                  "duration": 0
+                },
+                "ratio": 0,
+                "cap": 0,
+                "hits": [],
+                "guard": 0,
+                "duration": 0,
+                "mods": {
+                  "cooldown_recovery_factor": 0.025
+                },
+                "warning": 0
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Nội tại theo tình huống",
+              "mechanism": "Commit A04 sau A01 trúng cùng địch trong 3s; không hoàn CD",
+              "counter": "Không đạt điều kiện: 50% bonus hiện hữu; đạt: 100%. Giữ scope và trần, không thêm kênh/hit/roll.",
+              "combo": "Liên kết thao tác Nhân Giai với nội tại; kế thừa thành A/B.",
+              "delta": {
+                "condition": "follow",
+                "fallback": 0.5,
+                "scope": [
+                  "active_01",
+                  "active_04"
+                ]
+              }
+            },
+            {
+              "id": "tmb.skill.sword.ngu_kiem.passive_05.human",
+              "name": "Vạn Nhận Quy Nhất",
+              "branch": "ngu_kiem",
+              "effect": "passive",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": [
+                "ultimate"
+              ],
+              "base": {
+                "raw": {
+                  "damage_ratio": 0,
+                  "cast_time": 0,
+                  "cooldown": 0,
+                  "range": 0,
+                  "radius": 0,
+                  "target_limit": 1,
+                  "projectile_speed": 0,
+                  "power": 0,
+                  "duration": 0
+                },
+                "ratio": 0,
+                "cap": 0,
+                "hits": [],
+                "guard": 0,
+                "duration": 0,
+                "mods": {
+                  "outgoing_factor": 0.03
+                },
+                "warning": 0
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Nội tại theo tình huống",
+              "mechanism": "Ultimate có ít nhất 2 địch hợp lệ trong footprint tại commit",
+              "counter": "Không đạt điều kiện: 50% bonus hiện hữu; đạt: 100%. Giữ scope và trần, không thêm kênh/hit/roll.",
+              "combo": "Liên kết thao tác Nhân Giai với nội tại; kế thừa thành A/B.",
+              "delta": {
+                "condition": "cluster",
+                "fallback": 0.5,
+                "scope": [
+                  "ultimate"
+                ]
+              }
+            },
+            {
+              "id": "tmb.skill.sword.ngu_kiem.innate.human",
+              "name": "Ngự Kiếm Chân Ý",
+              "branch": "ngu_kiem",
+              "effect": "innate",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": "ACTIVE_DERIVED_FORM_BASELINE",
+              "base": {
+                "raw": {
+                  "damage_ratio": 0,
+                  "cast_time": 0,
+                  "cooldown": 0,
+                  "range": 0,
+                  "radius": 0,
+                  "target_limit": 1,
+                  "projectile_speed": 0,
+                  "power": 0,
+                  "duration": 0
+                },
+                "ratio": 0,
+                "cap": 0,
+                "hits": [],
+                "guard": 0,
+                "duration": 0,
+                "mods": {
+                  "outgoing_factor": 0.02
+                },
+                "warning": 0
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Chân Ý bẩm sinh",
+              "mechanism": "Dẫn xuất từ nhánh đang hoạt động; giữ đúng mức gốc và phạm vi nguồn.",
+              "counter": "Không học thêm, không mastery riêng, không ghép hai nhánh cùng lúc.",
+              "combo": "Nền tảng bản sắc nhánh.",
+              "delta": {}
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.active_01.human",
+              "name": "Trảm Ảnh Nhất Tuyến",
+              "branch": "sat_kiem",
+              "effect": "damage",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": null,
+              "base": {
+                "raw": {
+                  "damage_ratio": 1.4,
+                  "cast_time": 0.25,
+                  "cooldown": 7,
+                  "range": 2.5,
+                  "radius": 0,
+                  "target_limit": 1,
+                  "projectile_speed": 0,
+                  "power": 0,
+                  "duration": 0
+                },
+                "ratio": 1.4,
+                "cap": 1,
+                "hits": [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "guard": 0,
+                "duration": 0,
+                "mods": {},
+                "warning": 0
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Chém nhanh",
+              "mechanism": "Đòn đơn gần, thời gian ra chiêu ngắn; dùng khi không đủ cửa sổ trọng kích.",
+              "counter": "Ngoài tầm, không có execute tự động.",
+              "combo": "Đạp Kiếm/Tàng Phong tiếp cận rồi chém.",
+              "delta": {}
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.active_02.human",
+              "name": "Phá Vân Trực Trảm",
+              "branch": "sat_kiem",
+              "effect": "damage",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": null,
+              "base": {
+                "raw": {
+                  "damage_ratio": 0.95,
+                  "cast_time": 0.35,
+                  "cooldown": 9.5,
+                  "range": 4,
+                  "radius": 4.25,
+                  "target_limit": 3,
+                  "projectile_speed": 0,
+                  "power": 0,
+                  "duration": 0
+                },
+                "ratio": 0.95,
+                "cap": 3,
+                "hits": [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "guard": 0,
+                "duration": 0,
+                "mods": {},
+                "warning": 0
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Chém mở đường",
+              "mechanism": "Đường thẳng cận chiến, cap hiện hữu; ưu tiên tuyến có nhiều địch.",
+              "counter": "Lệch tuyến thì hụt; không xuyên DEF mặc định.",
+              "combo": "Tàng Phong chọn góc → Phá Vân.",
+              "delta": {}
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.active_03.human",
+              "name": "Đoạn Thủy Kiếm Mang",
+              "branch": "sat_kiem",
+              "effect": "damage",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": null,
+              "base": {
+                "raw": {
+                  "damage_ratio": 1.75,
+                  "cast_time": 0.75,
+                  "cooldown": 12,
+                  "range": 2.5,
+                  "radius": 0,
+                  "target_limit": 1,
+                  "projectile_speed": 0,
+                  "power": 0,
+                  "duration": 0
+                },
+                "ratio": 1.75,
+                "cap": 1,
+                "hits": [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "guard": 0,
+                "duration": 0,
+                "mods": {},
+                "warning": 0
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Trọng kích",
+              "mechanism": "Đòn đơn nặng với cảnh báo tối thiểu 1,5s world; một hit.",
+              "counter": "Địch né/guard đúng lúc; không true damage hoặc %HP.",
+              "combo": "Dùng khi địch còn cửa sổ cam kết.",
+              "delta": {
+                "warningWorld": 1.5
+              }
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.active_04.human",
+              "name": "Tàng Phong Đột Thứ",
+              "branch": "sat_kiem",
+              "effect": "mobility",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": null,
+              "base": {
+                "raw": {
+                  "damage_ratio": 0,
+                  "cast_time": 0.1,
+                  "cooldown": 11,
+                  "range": 5,
+                  "radius": 0,
+                  "target_limit": 1,
+                  "projectile_speed": 0,
+                  "power": 0,
+                  "duration": 0.45
+                },
+                "ratio": 0,
+                "cap": 0,
+                "hits": [],
+                "guard": 0,
+                "duration": 0.45,
+                "mods": {},
+                "warning": 0
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Đột tiến",
+              "mechanism": "Tàng Phong đổi vị trí hợp lệ bằng path, không damage.",
+              "counter": "Không invuln, không miễn khóa chiêu, không đè thân pháp gốc.",
+              "combo": "Mở góc cho Phá Vân hoặc trọng kích.",
+              "delta": {}
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.ultimate.human",
+              "name": "Nhất Kiếm Đoạn Thiên",
+              "branch": "sat_kiem",
+              "effect": "damage",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": null,
+              "base": {
+                "raw": {
+                  "damage_ratio": 3.6,
+                  "cast_time": 1.35,
+                  "cooldown": 34,
+                  "range": 3,
+                  "radius": 0,
+                  "target_limit": 1,
+                  "projectile_speed": 0,
+                  "power": 0,
+                  "duration": 0
+                },
+                "ratio": 3.6,
+                "cap": 1,
+                "hits": [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "guard": 0,
+                "duration": 0,
+                "mods": {},
+                "warning": 2.75
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Nhát quyết định",
+              "mechanism": "Một trọng kích đơn mục tiêu giữ cảnh báo, footprint, CD hiện hành.",
+              "counter": "Địch né hoặc guard; không tự kết liễu.",
+              "combo": "Chọn cửa sổ sau đòn cam kết hoặc đối phương yếu.",
+              "delta": {}
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.passive_01.human",
+              "name": "Tĩnh Tâm Định Nhận",
+              "branch": "sat_kiem",
+              "effect": "passive",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": [
+                "basic",
+                "active_01",
+                "active_02"
+              ],
+              "base": {
+                "raw": {
+                  "damage_ratio": 0,
+                  "cast_time": 0,
+                  "cooldown": 0,
+                  "range": 0,
+                  "radius": 0,
+                  "target_limit": 1,
+                  "projectile_speed": 0,
+                  "power": 0,
+                  "duration": 0
+                },
+                "ratio": 0,
+                "cap": 0,
+                "hits": [],
+                "guard": 0,
+                "duration": 0,
+                "mods": {
+                  "crit_bonus": 0.025
+                },
+                "warning": 0
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Nội tại theo tình huống",
+              "mechanism": "Đòn đầu sau đường đi thân pháp hợp lệ trong 2s; một root được hưởng",
+              "counter": "Không đạt điều kiện: 50% bonus hiện hữu; đạt: 100%. Giữ scope và trần, không thêm kênh/hit/roll.",
+              "combo": "Liên kết thao tác Nhân Giai với nội tại; kế thừa thành A/B.",
+              "delta": {
+                "condition": "approach",
+                "fallback": 0.5,
+                "scope": [
+                  "basic",
+                  "active_01",
+                  "active_02"
+                ]
+              }
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.passive_02.human",
+              "name": "Kiếm Ý Phá Ảnh",
+              "branch": "sat_kiem",
+              "effect": "passive",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": [
+                "active_01",
+                "active_02"
+              ],
+              "base": {
+                "raw": {
+                  "damage_ratio": 0,
+                  "cast_time": 0,
+                  "cooldown": 0,
+                  "range": 0,
+                  "radius": 0,
+                  "target_limit": 1,
+                  "projectile_speed": 0,
+                  "power": 0,
+                  "duration": 0
+                },
+                "ratio": 0,
+                "cap": 0,
+                "hits": [],
+                "guard": 0,
+                "duration": 0,
+                "mods": {
+                  "outgoing_factor": 0.025
+                },
+                "warning": 0
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Nội tại theo tình huống",
+              "mechanism": "Active02 có ít nhất 2 địch trong footprint hoặc A01 đánh cùng địch đã trúng thường kỹ trong 2s",
+              "counter": "Không đạt điều kiện: 50% bonus hiện hữu; đạt: 100%. Giữ scope và trần, không thêm kênh/hit/roll.",
+              "combo": "Liên kết thao tác Nhân Giai với nội tại; kế thừa thành A/B.",
+              "delta": {
+                "condition": "line",
+                "fallback": 0.5,
+                "scope": [
+                  "active_01",
+                  "active_02"
+                ]
+              }
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.passive_03.human",
+              "name": "Nhất Niệm Tập Trung",
+              "branch": "sat_kiem",
+              "effect": "passive",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": [
+                "active_03",
+                "ultimate"
+              ],
+              "base": {
+                "raw": {
+                  "damage_ratio": 0,
+                  "cast_time": 0,
+                  "cooldown": 0,
+                  "range": 0,
+                  "radius": 0,
+                  "target_limit": 1,
+                  "projectile_speed": 0,
+                  "power": 0,
+                  "duration": 0
+                },
+                "ratio": 0,
+                "cap": 0,
+                "hits": [],
+                "guard": 0,
+                "duration": 0,
+                "mods": {
+                  "crit_bonus": 0.03
+                },
+                "warning": 0
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Nội tại theo tình huống",
+              "mechanism": "Trọng kích/ultimate vào địch đang có hành động báo trước quan sát được",
+              "counter": "Không đạt điều kiện: 50% bonus hiện hữu; đạt: 100%. Giữ scope và trần, không thêm kênh/hit/roll.",
+              "combo": "Liên kết thao tác Nhân Giai với nội tại; kế thừa thành A/B.",
+              "delta": {
+                "condition": "steady",
+                "fallback": 0.5,
+                "scope": [
+                  "active_03",
+                  "ultimate"
+                ]
+              }
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.passive_04.human",
+              "name": "Thu Phong Tàng Thế",
+              "branch": "sat_kiem",
+              "effect": "passive",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": [
+                "basic"
+              ],
+              "base": {
+                "raw": {
+                  "damage_ratio": 0,
+                  "cast_time": 0,
+                  "cooldown": 0,
+                  "range": 0,
+                  "radius": 0,
+                  "target_limit": 1,
+                  "projectile_speed": 0,
+                  "power": 0,
+                  "duration": 0
+                },
+                "ratio": 0,
+                "cap": 0,
+                "hits": [],
+                "guard": 0,
+                "duration": 0,
+                "mods": {
+                  "attack_speed_factor": 0.02
+                },
+                "warning": 0
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Nội tại theo tình huống",
+              "mechanism": "Đòn thường trong lúc ít nhất một active sát thương đang CD",
+              "counter": "Không đạt điều kiện: 50% bonus hiện hữu; đạt: 100%. Giữ scope và trần, không thêm kênh/hit/roll.",
+              "combo": "Liên kết thao tác Nhân Giai với nội tại; kế thừa thành A/B.",
+              "delta": {
+                "condition": "between",
+                "fallback": 0.5,
+                "scope": [
+                  "basic"
+                ]
+              }
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.passive_05.human",
+              "name": "Một Kiếm Quy Tâm",
+              "branch": "sat_kiem",
+              "effect": "passive",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": [
+                "ultimate"
+              ],
+              "base": {
+                "raw": {
+                  "damage_ratio": 0,
+                  "cast_time": 0,
+                  "cooldown": 0,
+                  "range": 0,
+                  "radius": 0,
+                  "target_limit": 1,
+                  "projectile_speed": 0,
+                  "power": 0,
+                  "duration": 0
+                },
+                "ratio": 0,
+                "cap": 0,
+                "hits": [],
+                "guard": 0,
+                "duration": 0,
+                "mods": {
+                  "outgoing_factor": 0.035
+                },
+                "warning": 0
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Nội tại theo tình huống",
+              "mechanism": "Ultimate nhắm địch HP ≤50% tại commit; không damage theo %HP",
+              "counter": "Không đạt điều kiện: 50% bonus hiện hữu; đạt: 100%. Giữ scope và trần, không thêm kênh/hit/roll.",
+              "combo": "Liên kết thao tác Nhân Giai với nội tại; kế thừa thành A/B.",
+              "delta": {
+                "condition": "low",
+                "fallback": 0.5,
+                "scope": [
+                  "ultimate"
+                ]
+              }
+            },
+            {
+              "id": "tmb.skill.sword.sat_kiem.innate.human",
+              "name": "Sát Kiếm Chân Ý",
+              "branch": "sat_kiem",
+              "effect": "innate",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": "ACTIVE_DERIVED_FORM_BASELINE",
+              "base": {
+                "raw": {
+                  "damage_ratio": 0,
+                  "cast_time": 0,
+                  "cooldown": 0,
+                  "range": 0,
+                  "radius": 0,
+                  "target_limit": 1,
+                  "projectile_speed": 0,
+                  "power": 0,
+                  "duration": 0
+                },
+                "ratio": 0,
+                "cap": 0,
+                "hits": [],
+                "guard": 0,
+                "duration": 0,
+                "mods": {
+                  "crit_bonus": 0.02
+                },
+                "warning": 0
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Chân Ý bẩm sinh",
+              "mechanism": "Dẫn xuất từ nhánh đang hoạt động; giữ đúng mức gốc và phạm vi nguồn.",
+              "counter": "Không học thêm, không mastery riêng, không ghép hai nhánh cùng lúc.",
+              "combo": "Nền tảng bản sắc nhánh.",
+              "delta": {}
+            },
+            {
+              "id": "tmb.skill.sword.ho_kiem.active_01.human",
+              "name": "Kiếm Bích Hộ Thân",
+              "branch": "ho_kiem",
+              "effect": "guard",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": null,
+              "base": {
+                "raw": {
+                  "damage_ratio": 0,
+                  "cast_time": 0.1,
+                  "cooldown": 8,
+                  "range": 2,
+                  "radius": 0,
+                  "target_limit": 1,
+                  "projectile_speed": 0,
+                  "power": 0.16,
+                  "duration": 3
+                },
+                "ratio": 0,
+                "cap": 1,
+                "hits": [],
+                "guard": 0.16000000000000003,
+                "duration": 3,
+                "mods": {},
+                "warning": 0
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Tự hộ phản thế",
+              "mechanism": "Guard bản thân; khi chính root này thực sự bảo toàn HP trước đòn trực tiếp, ghi đúng attacker trong 3s, một quyền không cộng dồn.",
+              "counter": "Không cấp nếu né/hụt/0 HP saved; không nhận từ reflect/DoT.",
+              "combo": "A01 → A02 phản công đúng attacker.",
+              "delta": {
+                "mode": "SELF_GUARD_COUNTER_SOURCE",
+                "duration": 3
+              }
+            },
+            {
+              "id": "tmb.skill.sword.ho_kiem.active_02.human",
+              "name": "Hồi Kiếm Phản Thế",
+              "branch": "ho_kiem",
+              "effect": "damage",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": null,
+              "base": {
+                "raw": {
+                  "damage_ratio": 1.05,
+                  "cast_time": 0.3,
+                  "cooldown": 8.5,
+                  "range": 2.5,
+                  "radius": 0,
+                  "target_limit": 1,
+                  "projectile_speed": 0,
+                  "power": 0,
+                  "duration": 0
+                },
+                "ratio": 1.05,
+                "cap": 1,
+                "hits": [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "guard": 0,
+                "duration": 0,
+                "mods": {},
+                "warning": 0
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Đòn trả",
+              "mechanism": "Tiêu quyền phản thế đúng attacker lúc commit để dùng 100% packet; nếu không có quyền, 75% packet.",
+              "counter": "Không thêm hit miễn phí, không reset CD; sai đích/hụt không hoàn quyền.",
+              "combo": "Hộ trước, đánh sau; không có đòn địch vẫn dùng được.",
+              "delta": {
+                "mode": "COUNTER_CONSUMER",
+                "fallback": 0.75
+              }
+            },
+            {
+              "id": "tmb.skill.sword.ho_kiem.active_03.human",
+              "name": "Liên Tâm Kiếm Thuẫn",
+              "branch": "ho_kiem",
+              "effect": "guard",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": null,
+              "base": {
+                "raw": {
+                  "damage_ratio": 0,
+                  "cast_time": 0.2,
+                  "cooldown": 12,
+                  "range": 3,
+                  "radius": 2,
+                  "target_limit": 3,
+                  "projectile_speed": 0,
+                  "power": 0.13,
+                  "duration": 2.5
+                },
+                "ratio": 0,
+                "cap": 3,
+                "hits": [],
+                "guard": 0.13,
+                "duration": 2.5,
+                "mods": {},
+                "warning": 0
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Hộ nhóm nhỏ",
+              "mechanism": "Guard vùng quanh bản thân, cap nguồn/ứng viên, strongest guard theo expiry riêng.",
+              "counter": "Đồng đội ngoài vùng lúc áp dụng không nhận; không shield capacity.",
+              "combo": "Phối hợp giữ đội với ultimate.",
+              "delta": {}
+            },
+            {
+              "id": "tmb.skill.sword.ho_kiem.active_04.human",
+              "name": "Thiên Cương Hộ Mệnh",
+              "branch": "ho_kiem",
+              "effect": "damage",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": null,
+              "base": {
+                "raw": {
+                  "damage_ratio": 1.25,
+                  "cast_time": 0.4,
+                  "cooldown": 10.5,
+                  "range": 2.5,
+                  "radius": 2.25,
+                  "target_limit": 2,
+                  "projectile_speed": 0,
+                  "power": 0,
+                  "duration": 0
+                },
+                "ratio": 1.25,
+                "cap": 2,
+                "hits": [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "guard": 0,
+                "duration": 0,
+                "mods": {},
+                "warning": 0
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Phản công tuyến",
+              "mechanism": "Đòn đường thẳng ngắn lên địch áp sát nhóm.",
+              "counter": "Không chuyển damage nhận thay đồng đội, không proc phản đòn mới.",
+              "combo": "Đánh khi nguy cơ đã được hộ.",
+              "delta": {}
+            },
+            {
+              "id": "tmb.skill.sword.ho_kiem.ultimate.human",
+              "name": "Thiên Cương Kiếm Giới",
+              "branch": "ho_kiem",
+              "effect": "guard",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": null,
+              "base": {
+                "raw": {
+                  "damage_ratio": 0,
+                  "cast_time": 0.6,
+                  "cooldown": 36,
+                  "range": 2.5,
+                  "radius": 2.5,
+                  "target_limit": 3,
+                  "projectile_speed": 0,
+                  "power": 0.26,
+                  "duration": 5
+                },
+                "ratio": 0,
+                "cap": 3,
+                "hits": [],
+                "guard": 0.26,
+                "duration": 5,
+                "mods": {},
+                "warning": 0
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Giữ đội",
+              "mechanism": "Guard vùng, ưu tiên threat thật trước impact, giữ nguyên power/duration/cap.",
+              "counter": "Không heal/miễn tử; guard mạnh thắng, expiry độc lập.",
+              "combo": "Dùng khi nhiều đồng đội bị đe dọa.",
+              "delta": {}
+            },
+            {
+              "id": "tmb.skill.sword.ho_kiem.passive_01.human",
+              "name": "Kiếm Tâm Hộ Chủ",
+              "branch": "ho_kiem",
+              "effect": "passive",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": [
+                "incoming_basic_direct"
+              ],
+              "base": {
+                "raw": {
+                  "damage_ratio": 0,
+                  "cast_time": 0,
+                  "cooldown": 0,
+                  "range": 0,
+                  "radius": 0,
+                  "target_limit": 1,
+                  "projectile_speed": 0,
+                  "power": 0,
+                  "duration": 0
+                },
+                "ratio": 0,
+                "cap": 0,
+                "hits": [],
+                "guard": 0,
+                "duration": 0,
+                "mods": {
+                  "guard_factor": 0.97
+                },
+                "warning": 0
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Nội tại theo tình huống",
+              "mechanism": "Nhận đòn thường khi guard hợp lệ của chính mình đang thắng",
+              "counter": "Không đạt điều kiện: 50% bonus hiện hữu; đạt: 100%. Giữ scope và trần, không thêm kênh/hit/roll.",
+              "combo": "Liên kết thao tác Nhân Giai với nội tại; kế thừa thành A/B.",
+              "delta": {
+                "condition": "ownGuard",
+                "fallback": 0.5,
+                "scope": [
+                  "incoming_basic_direct"
+                ]
+              }
+            },
+            {
+              "id": "tmb.skill.sword.ho_kiem.passive_02.human",
+              "name": "Cương Khí Giữ Thành",
+              "branch": "ho_kiem",
+              "effect": "passive",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": [
+                "incoming_nonultimate_active_direct"
+              ],
+              "base": {
+                "raw": {
+                  "damage_ratio": 0,
+                  "cast_time": 0,
+                  "cooldown": 0,
+                  "range": 0,
+                  "radius": 0,
+                  "target_limit": 1,
+                  "projectile_speed": 0,
+                  "power": 0,
+                  "duration": 0
+                },
+                "ratio": 0,
+                "cap": 0,
+                "hits": [],
+                "guard": 0,
+                "duration": 0,
+                "mods": {
+                  "guard_factor": 0.965
+                },
+                "warning": 0
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Nội tại theo tình huống",
+              "mechanism": "Nhận active khi chính root guard đang bảo hộ mình và ít nhất một ally sống",
+              "counter": "Không đạt điều kiện: 50% bonus hiện hữu; đạt: 100%. Giữ scope và trần, không thêm kênh/hit/roll.",
+              "combo": "Liên kết thao tác Nhân Giai với nội tại; kế thừa thành A/B.",
+              "delta": {
+                "condition": "group",
+                "fallback": 0.5,
+                "scope": [
+                  "incoming_nonultimate_active_direct"
+                ]
+              }
+            },
+            {
+              "id": "tmb.skill.sword.ho_kiem.passive_03.human",
+              "name": "Thủ Thế Bất Loạn",
+              "branch": "ho_kiem",
+              "effect": "passive",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": [
+                "incoming_ultimate_direct"
+              ],
+              "base": {
+                "raw": {
+                  "damage_ratio": 0,
+                  "cast_time": 0,
+                  "cooldown": 0,
+                  "range": 0,
+                  "radius": 0,
+                  "target_limit": 1,
+                  "projectile_speed": 0,
+                  "power": 0,
+                  "duration": 0
+                },
+                "ratio": 0,
+                "cap": 0,
+                "hits": [],
+                "guard": 0,
+                "duration": 0,
+                "mods": {
+                  "guard_factor": 0.98
+                },
+                "warning": 0
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Nội tại theo tình huống",
+              "mechanism": "Nhận ultimate trong lúc có guard thắng; không miễn tử",
+              "counter": "Không đạt điều kiện: 50% bonus hiện hữu; đạt: 100%. Giữ scope và trần, không thêm kênh/hit/roll.",
+              "combo": "Liên kết thao tác Nhân Giai với nội tại; kế thừa thành A/B.",
+              "delta": {
+                "condition": "ultGuard",
+                "fallback": 0.5,
+                "scope": [
+                  "incoming_ultimate_direct"
+                ]
+              }
+            },
+            {
+              "id": "tmb.skill.sword.ho_kiem.passive_04.human",
+              "name": "Hồi Phong Phản Chiếu",
+              "branch": "ho_kiem",
+              "effect": "passive",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": [
+                "incoming_basic_direct",
+                "incoming_nonultimate_active_direct"
+              ],
+              "base": {
+                "raw": {
+                  "damage_ratio": 0,
+                  "cast_time": 0,
+                  "cooldown": 0,
+                  "range": 0,
+                  "radius": 0,
+                  "target_limit": 1,
+                  "projectile_speed": 0,
+                  "power": 0,
+                  "duration": 0
+                },
+                "ratio": 0,
+                "cap": 0,
+                "hits": [],
+                "guard": 0,
+                "duration": 0,
+                "mods": {
+                  "absorbed_reflect_ratio": 0.12
+                },
+                "warning": 0
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Nội tại theo tình huống",
+              "mechanism": "Phản đòn thường/active chỉ khi chính guard thắng bảo toàn HP thực sự",
+              "counter": "Không đạt điều kiện: 50% bonus hiện hữu; đạt: 100%. Giữ scope và trần, không thêm kênh/hit/roll.",
+              "combo": "Liên kết thao tác Nhân Giai với nội tại; kế thừa thành A/B.",
+              "delta": {
+                "condition": "counter",
+                "fallback": 0.5,
+                "scope": [
+                  "incoming_basic_direct",
+                  "incoming_nonultimate_active_direct"
+                ]
+              }
+            },
+            {
+              "id": "tmb.skill.sword.ho_kiem.passive_05.human",
+              "name": "Thiết Bích Lưu Quang",
+              "branch": "ho_kiem",
+              "effect": "passive",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": [
+                "incoming_ultimate_direct"
+              ],
+              "base": {
+                "raw": {
+                  "damage_ratio": 0,
+                  "cast_time": 0,
+                  "cooldown": 0,
+                  "range": 0,
+                  "radius": 0,
+                  "target_limit": 1,
+                  "projectile_speed": 0,
+                  "power": 0,
+                  "duration": 0
+                },
+                "ratio": 0,
+                "cap": 0,
+                "hits": [],
+                "guard": 0,
+                "duration": 0,
+                "mods": {
+                  "absorbed_reflect_ratio": 0.16
+                },
+                "warning": 0
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Nội tại theo tình huống",
+              "mechanism": "Phản ultimate khi guard của mình đang thắng và HP thực sự bảo toàn",
+              "counter": "Không đạt điều kiện: 50% bonus hiện hữu; đạt: 100%. Giữ scope và trần, không thêm kênh/hit/roll.",
+              "combo": "Liên kết thao tác Nhân Giai với nội tại; kế thừa thành A/B.",
+              "delta": {
+                "condition": "ultimateReflect",
+                "fallback": 0.5,
+                "scope": [
+                  "incoming_ultimate_direct"
+                ]
+              }
+            },
+            {
+              "id": "tmb.skill.sword.ho_kiem.innate.human",
+              "name": "Hộ Kiếm Chân Ý",
+              "branch": "ho_kiem",
+              "effect": "innate",
+              "sourceRealm": 1,
+              "sourceElement": "metal",
+              "scope": "ACTIVE_DERIVED_FORM_BASELINE",
+              "base": {
+                "raw": {
+                  "damage_ratio": 0,
+                  "cast_time": 0,
+                  "cooldown": 0,
+                  "range": 0,
+                  "radius": 0,
+                  "target_limit": 1,
+                  "projectile_speed": 0,
+                  "power": 0,
+                  "duration": 0
+                },
+                "ratio": 0,
+                "cap": 0,
+                "hits": [],
+                "guard": 0,
+                "duration": 0,
+                "mods": {
+                  "guard_factor": 0.98
+                },
+                "warning": 0
+              },
+              "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+              "identity": "Chân Ý bẩm sinh",
+              "mechanism": "Dẫn xuất từ nhánh đang hoạt động; giữ đúng mức gốc và phạm vi nguồn.",
+              "counter": "Không học thêm, không mastery riêng, không ghép hai nhánh cùng lúc.",
+              "combo": "Nền tảng bản sắc nhánh.",
+              "delta": {}
+            }
+          ],
+          "checks": {
+            "nodes": 183,
+            "human": 35,
+            "active": 17,
+            "conditional": 15,
+            "innate": 3,
+            "exactSource": 183,
+            "matchups": 36,
+            "rootCases": 11,
+            "modeCases": 46,
+            "humanCases": 26,
+            "failures": []
+          },
+          "tests": [
+            {
+              "group": "matchups",
+              "name": "metal/metal",
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "metal/wood",
+              "actual": 1.25,
+              "expected": 1.25,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "metal/earth",
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "metal/water",
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "metal/fire",
+              "actual": 0.85,
+              "expected": 0.85,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "metal/neutral",
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "wood/metal",
+              "actual": 0.85,
+              "expected": 0.85,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "wood/wood",
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "wood/earth",
+              "actual": 1.25,
+              "expected": 1.25,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "wood/water",
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "wood/fire",
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "wood/neutral",
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "earth/metal",
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "earth/wood",
+              "actual": 0.85,
+              "expected": 0.85,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "earth/earth",
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "earth/water",
+              "actual": 1.25,
+              "expected": 1.25,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "earth/fire",
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "earth/neutral",
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "water/metal",
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "water/wood",
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "water/earth",
+              "actual": 0.85,
+              "expected": 0.85,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "water/water",
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "water/fire",
+              "actual": 1.25,
+              "expected": 1.25,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "water/neutral",
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "fire/metal",
+              "actual": 1.25,
+              "expected": 1.25,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "fire/wood",
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "fire/earth",
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "fire/water",
+              "actual": 0.85,
+              "expected": 0.85,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "fire/fire",
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "fire/neutral",
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "neutral/metal",
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "neutral/wood",
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "neutral/earth",
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "neutral/water",
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "neutral/fire",
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "group": "matchups",
+              "name": "neutral/neutral",
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "group": "rootCases",
+              "name": "Kim100 solo",
+              "actual": 0.33,
+              "expected": 0.33,
+              "pass": true
+            },
+            {
+              "group": "rootCases",
+              "name": "Missing Kim",
+              "actual": 0,
+              "expected": 0,
+              "pass": true
+            },
+            {
+              "group": "rootCases",
+              "name": "Multi purity",
+              "actual": 52,
+              "expected": 52,
+              "pass": true
+            },
+            {
+              "group": "rootCases",
+              "name": "Multi missing",
+              "actual": 0,
+              "expected": 0,
+              "pass": true
+            },
+            {
+              "group": "rootCases",
+              "name": "Full five effect",
+              "actual": 0.6,
+              "expected": 0.6,
+              "pass": true
+            },
+            {
+              "group": "rootCases",
+              "name": "Full five mastery",
+              "actual": 0.3,
+              "expected": 0.3,
+              "pass": true
+            },
+            {
+              "group": "rootCases",
+              "name": "Mutation full additive preview",
+              "actual": 2.4000000000000004,
+              "expected": 2.4,
+              "pass": true
+            },
+            {
+              "group": "rootCases",
+              "name": "Independent resistance 30+20",
+              "actual": 0.44000000000000006,
+              "expected": 0.44,
+              "pass": true
+            },
+            {
+              "group": "rootCases",
+              "name": "Kim vs Mộc, resistance 20",
+              "actual": 1000,
+              "expected": 1000,
+              "pass": true
+            },
+            {
+              "group": "rootCases",
+              "name": "Lôi base Kim matchup",
+              "actual": 1.25,
+              "expected": 1.25,
+              "pass": true
+            },
+            {
+              "group": "rootCases",
+              "name": "No automatic synergy",
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ngu_kiem.active_01.divine.a hypothetical",
+              "actual": true,
+              "expected": true,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ngu_kiem.active_01.divine.a missing owned",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ngu_kiem.active_01.divine.a missing approved",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ngu_kiem.active_01.divine.a missing consumer",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ngu_kiem.active_01.divine.a missing main",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ngu_kiem.active_01.divine.a missing root",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ngu_kiem.active_01.divine.a R20",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ngu_kiem.active_01.divine.a mode collision",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ngu_kiem.active_01.divine.a Boss HOLD",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ngu_kiem.active_01.divine.a revealed only",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ngu_kiem.active_03.divine.b hypothetical",
+              "actual": true,
+              "expected": true,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ngu_kiem.active_03.divine.b missing owned",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ngu_kiem.active_03.divine.b missing approved",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ngu_kiem.active_03.divine.b missing consumer",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ngu_kiem.active_03.divine.b missing main",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ngu_kiem.active_03.divine.b missing root",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ngu_kiem.active_03.divine.b R20",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ngu_kiem.active_03.divine.b mode collision",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ngu_kiem.active_03.divine.b Boss HOLD",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.sat_kiem.active_03.divine.a hypothetical",
+              "actual": true,
+              "expected": true,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.sat_kiem.active_03.divine.a missing owned",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.sat_kiem.active_03.divine.a missing approved",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.sat_kiem.active_03.divine.a missing consumer",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.sat_kiem.active_03.divine.a missing main",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.sat_kiem.active_03.divine.a missing root",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.sat_kiem.active_03.divine.a R20",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.sat_kiem.active_03.divine.a mode collision",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.sat_kiem.active_03.divine.a Boss HOLD",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ho_kiem.active_01.divine.a hypothetical",
+              "actual": true,
+              "expected": true,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ho_kiem.active_01.divine.a missing owned",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ho_kiem.active_01.divine.a missing approved",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ho_kiem.active_01.divine.a missing consumer",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ho_kiem.active_01.divine.a missing main",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ho_kiem.active_01.divine.a missing root",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ho_kiem.active_01.divine.a R20",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ho_kiem.active_01.divine.a mode collision",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ho_kiem.active_01.divine.a Boss HOLD",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ho_kiem.ultimate.divine.a hypothetical",
+              "actual": true,
+              "expected": true,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ho_kiem.ultimate.divine.a missing owned",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ho_kiem.ultimate.divine.a missing approved",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ho_kiem.ultimate.divine.a missing consumer",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ho_kiem.ultimate.divine.a missing main",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ho_kiem.ultimate.divine.a missing root",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ho_kiem.ultimate.divine.a R20",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ho_kiem.ultimate.divine.a mode collision",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "modeCases",
+              "name": "tmb.skill.sword.ho_kiem.ultimate.divine.a Boss HOLD",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "humanCases",
+              "name": "mark correct",
+              "actual": {
+                "used": true,
+                "factor": 1.1,
+                "next": null
+              },
+              "expected": {
+                "used": true,
+                "factor": 1.1,
+                "next": null
+              },
+              "pass": true
+            },
+            {
+              "group": "humanCases",
+              "name": "mark wrong",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "humanCases",
+              "name": "mark expiry",
+              "actual": false,
+              "expected": false,
+              "pass": true
+            },
+            {
+              "group": "humanCases",
+              "name": "circle cap",
+              "actual": 2.2,
+              "expected": 2.2,
+              "pass": true
+            },
+            {
+              "group": "humanCases",
+              "name": "line cap",
+              "actual": 1.19,
+              "expected": 1.19,
+              "pass": true
+            },
+            {
+              "group": "humanCases",
+              "name": "hit conserved",
+              "actual": 1,
+              "expected": 1,
+              "pass": true
+            },
+            {
+              "group": "humanCases",
+              "name": "late miss no redistribution",
+              "actual": 0.65,
+              "expected": 0.65,
+              "pass": true
+            },
+            {
+              "group": "humanCases",
+              "name": "own actual guard",
+              "actual": {
+                "target": "a",
+                "until": 4
+              },
+              "expected": {
+                "target": "a",
+                "until": 4
+              },
+              "pass": true
+            },
+            {
+              "group": "humanCases",
+              "name": "no HP saved",
+              "actual": null,
+              "expected": null,
+              "pass": true
+            },
+            {
+              "group": "humanCases",
+              "name": "other guard",
+              "actual": null,
+              "expected": null,
+              "pass": true
+            },
+            {
+              "group": "humanCases",
+              "name": "no reflect/DoT",
+              "actual": null,
+              "expected": null,
+              "pass": true
+            },
+            {
+              "group": "humanCases",
+              "name": "tmb.skill.sword.ngu_kiem.passive_01.human bounded bonus",
+              "actual": true,
+              "expected": true,
+              "pass": true
+            },
+            {
+              "group": "humanCases",
+              "name": "tmb.skill.sword.ngu_kiem.passive_02.human bounded bonus",
+              "actual": true,
+              "expected": true,
+              "pass": true
+            },
+            {
+              "group": "humanCases",
+              "name": "tmb.skill.sword.ngu_kiem.passive_03.human bounded bonus",
+              "actual": true,
+              "expected": true,
+              "pass": true
+            },
+            {
+              "group": "humanCases",
+              "name": "tmb.skill.sword.ngu_kiem.passive_04.human bounded bonus",
+              "actual": true,
+              "expected": true,
+              "pass": true
+            },
+            {
+              "group": "humanCases",
+              "name": "tmb.skill.sword.ngu_kiem.passive_05.human bounded bonus",
+              "actual": true,
+              "expected": true,
+              "pass": true
+            },
+            {
+              "group": "humanCases",
+              "name": "tmb.skill.sword.sat_kiem.passive_01.human bounded bonus",
+              "actual": true,
+              "expected": true,
+              "pass": true
+            },
+            {
+              "group": "humanCases",
+              "name": "tmb.skill.sword.sat_kiem.passive_02.human bounded bonus",
+              "actual": true,
+              "expected": true,
+              "pass": true
+            },
+            {
+              "group": "humanCases",
+              "name": "tmb.skill.sword.sat_kiem.passive_03.human bounded bonus",
+              "actual": true,
+              "expected": true,
+              "pass": true
+            },
+            {
+              "group": "humanCases",
+              "name": "tmb.skill.sword.sat_kiem.passive_04.human bounded bonus",
+              "actual": true,
+              "expected": true,
+              "pass": true
+            },
+            {
+              "group": "humanCases",
+              "name": "tmb.skill.sword.sat_kiem.passive_05.human bounded bonus",
+              "actual": true,
+              "expected": true,
+              "pass": true
+            },
+            {
+              "group": "humanCases",
+              "name": "tmb.skill.sword.ho_kiem.passive_01.human bounded bonus",
+              "actual": true,
+              "expected": true,
+              "pass": true
+            },
+            {
+              "group": "humanCases",
+              "name": "tmb.skill.sword.ho_kiem.passive_02.human bounded bonus",
+              "actual": true,
+              "expected": true,
+              "pass": true
+            },
+            {
+              "group": "humanCases",
+              "name": "tmb.skill.sword.ho_kiem.passive_03.human bounded bonus",
+              "actual": true,
+              "expected": true,
+              "pass": true
+            },
+            {
+              "group": "humanCases",
+              "name": "tmb.skill.sword.ho_kiem.passive_04.human bounded bonus",
+              "actual": true,
+              "expected": true,
+              "pass": true
+            },
+            {
+              "group": "humanCases",
+              "name": "tmb.skill.sword.ho_kiem.passive_05.human bounded bonus",
+              "actual": true,
+              "expected": true,
+              "pass": true
+            }
+          ],
+          "continuity": [
+            "Nhân Giai A/B chưa được trang bị; Mark 3s học nền tảng Ngự, Kiếm Trận Tiên/Thần phát triển 4s/15%; Vân Du chuyển sang cứu viện và tập trung packet. Sát nền tảng góc tiếp cận/trọng kích, sau đó Đoạn Ảnh burst hoặc Tĩnh Phong chuỗi hit. Hộ phản thế 3s cơ sở, Thiết Bích chuyên ally guard, Hồi Kiếm phát triển phản công. Không cộng đồng thời mode Nhân với successor; điều kiện nội tại của form thay thế theo đúng ID.",
+            "15 mode realm_evolution giữ nguyên và loại trừ chuyển hệ trong cùng root ở ứng viên đầu tiên; không nhân damage/hit/slot. Không thêm ID hoặc đổi nguồn. Root V2 locked spec giữ nguyên."
+          ],
+          "limitations": [
+            "35 Nhân Giai là hợp đồng ứng viên, chưa cân bằng combat moving hoặc xác nhận actual AI/consumer; 148 node Tiên/Thần kế thừa closure, chưa audit đầy đủ từng bản sắc đối chiếu nền Nhân mới. Tests là predicate/định lượng thiết kế; no Godot/Chromium/Boss/Save, không xác nhận Root V2 live. B1–B7, năm chuyển hệ, 15 thần thông HOLD. Không nhân rộng."
+          ],
+          "functions": {
+            "match": "function match(a,b){return beats[a]===b?1.25:beats[b]===a?.85:1}",
+            "rootBonus": "function rootBonus(roots,required){const R=resonance[Object.values(roots).filter(v=>v===100).length];if(!required.length||required.some(k=>!roots[k]))return {effect:0,mastery:0,purity:0};const v=required.map(k=>roots[k]),p=v.length===1?v[0]:.6*Math.min(...v)+.4*v.reduce((a,b)=>a+b,0)/v.length;return {effect:.003*p*R,mastery:.0015*p*R,purity:p}}",
+            "eligible": "function eligible(m,x){return x.owned&&x.approved&&x.consumer&&x.main&&x.root&&x.realm>=21&&!x.otherMode&&!x.boss&&(!m.advanced||x.stage>=1)}",
+            "markConsume": "function markConsume(mark,target,t){return mark&&mark.target===target&&t<mark.until?{used:true,factor:1.1,next:null}:{used:false,factor:1,next:mark}}",
+            "counter": "function counter(guardSaved,own,direct,attacker,t){return guardSaved>0&&own&&direct?{target:attacker,until:t+3}:null}"
+          }
         }
       }
     }
