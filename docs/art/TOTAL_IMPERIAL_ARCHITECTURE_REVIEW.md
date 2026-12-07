@@ -47,3 +47,6 @@ CI266 actual two forge states and editable source exported; F04 OPEN head ray oc
 
 ## Exact CI267 camera-only review requested (owner B)
 Prior ImageGen approximation is not Blender evidence and must not be reused as a production asset. Open exact saved CI267 .blend from run47746271840 with pinned SHA256; render_ci267_isometric.py changes camera/framing only (25:13 axes, 4608x2688), asserts original counts, preserves non-camera scene object inventory and uses same transient sanitation as original CI267 render. No redesign, material/landscape changes, source .blend overwrite or runtime. Actual new job pending; inspect actual PNG and receipt first.
+
+## CI269 exact source camera review completed
+Actual [run 47749430770](https://github.com/vuanhtuan161094-byte/TongMonBaDao/actions/runs/47749430770) render and smoke SUCCESS. Verified artifact16029696642 archive digest and PNG hash, inspected true 4608x2688 isometric at 25:13, unchanged original CI267 .blend and camera-only noncamera inventory. No ImageGen accepted. Visual FINAL remains open: sparse miniature scenery, soft low hills, rigid roads/plazas, sharp shorelines and weak Hall emphasis. See checkpoint §19. Await owner selection for next art scope; no runtime or further render in this evidence-only review.
