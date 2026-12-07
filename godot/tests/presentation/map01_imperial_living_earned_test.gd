@@ -76,6 +76,22 @@ func _run() -> void:
     for item: Dictionary in terrain:
         assert((item["mesh"] as ArrayMesh).get_surface_count() == 1)
     print("IMPERIAL_RESIDENCE_EXTENSION_PASS actual legal plots=",chart["legal_new_plot_count"]," native coverage all; source untouched; native view registered, route holds retained")
+    # Focused mathematical registration of every existing legal producer
+    # ordinal, using the exact R1 module bounds. No BuildingState creation,
+    # fake job, earned credit or Save mutation. Actual paid IDs are separate.
+    var producer_rows: Array[Dictionary] = []
+    for kind: String in ["mine","linh_forest","spirit_field","alchemy_hall"]:
+        for ordinal in range(2,BuildingSystem.MAX_PRODUCER_INSTANCES+1):
+            producer_rows.append({"destination":kind,"instance_index":ordinal,"building_id":"%s_%03d"%[kind,ordinal],"managed":true})
+    assert(world.imperial_space.configure_producer_annex(producer_rows))
+    assert(world.imperial_space.producer_annex_bindings.size()==4*(BuildingSystem.MAX_PRODUCER_INSTANCES-1))
+    for id: String in world.imperial_space.producer_annex_bindings:
+        var expanded: Dictionary = world.imperial_space.producer_annex_bindings[id]
+        assert(world.imperial_space.residence_extension_bounds.encloses(expanded["parcel"]))
+        assert(not world.imperial_space.residence_extension_pad.intersects(expanded["parcel"]))
+        assert(expanded["status"]=="HOLD_EXPANDED_ROUTE")
+    assert(world.imperial_space.configure_producer_annex(world.display_instances))
+    print("IMPERIAL_EXPANDED_PRODUCER_REGISTRATION_PASS source geometry 188 existing ordinal candidates; no earned state changed; local/global route HOLD")
     assert(state.to_dict() == before)
     assert(FileAccess.get_sha256(save_path) == SAVE_SHA)
     print("IMPERIAL_LIVING_EARNED_SOURCE_BINDING_PASS tick5485 actual jobs=",jobs.size()," source targets=",targets.size()," held=",world.imperial_space.living_holds.size()," no mutation; native rows registered; browser visual acceptance separate")

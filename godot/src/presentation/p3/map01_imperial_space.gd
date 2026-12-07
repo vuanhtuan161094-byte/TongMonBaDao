@@ -51,6 +51,8 @@ var residence_chart_ready := false
 var residence_extension_ready := false
 var residence_extension_pad := Rect2()
 var residence_extension_bounds := Rect2()
+var residence_extension_base_bounds := Rect2()
+var producer_annex_bindings: Dictionary = {}
 var residence_extension_z := 0.0
 var residence_extension_ramp := 20.0
 var residence_extension_meshes: Dictionary = {}
@@ -487,7 +489,7 @@ func bind_live_jobs(state: SimulationState, jobs: Dictionary) -> Dictionary:
         if not building_id.is_empty():
             var building = state.buildings.get(StringName(building_id))
             if not building is BuildingState or building.instance_index != 1:
-                living_holds[str(key)] = "physical_instance_unbound"
+                living_holds[str(key)] = "expanded_producer_local_route_unverified" if producer_annex_bindings.has(building_id) else "physical_instance_unbound"
                 continue
         elif role != "formation":
             living_holds[str(key)] = "actual_site_missing"
@@ -663,7 +665,76 @@ func _configure_residence_extension() -> bool:
         return false
     if source.intersects(residence_extension_pad):
         return false
+    residence_extension_base_bounds = residence_extension_bounds
+    producer_annex_bindings.clear()
     residence_extension_ready = true
+    return true
+
+# Existing paid producer slots are presentation-only ordinals. Reuse the
+# unoccupied north strip of the same flat annex, never a residence plot or
+# the immutable R1 source. Footprints use the actual source mesh AABBs.
+# The land extends west only when a real additional instance needs it.
+func configure_producer_annex(rows: Array[Dictionary]) -> bool:
+    producer_annex_bindings.clear()
+    living_signature = ""
+    if not residence_extension_ready:
+        return false
+    var base := residence_extension_base_bounds
+    var left := base.position.x
+    var lane_y := base.position.y+2.0
+    var right := residence_extension_pad.end.x-2.0
+    var reserved: Array[Rect2] = []
+    for kind: String in ["mine","linh_forest","spirit_field","alchemy_hall"]:
+        var raw: Dictionary = native_sites.get(kind,{}).get("A",{})
+        var bounds: Array = raw.get("source_bounds",[])
+        var xyz: Array = raw.get("source_origin_xyz",[])
+        var template: Dictionary = native_feature_rows.get(kind,{})
+        if bounds.size()!=2 or xyz.size()!=3 or template.is_empty():
+            return false
+        var lo: Array = bounds[0]
+        var hi: Array = bounds[1]
+        var local_min := Vector2(float(lo[0]),-float(hi[1]))-_vec(xyz)
+        var extent := Vector2(float(hi[0])-float(lo[0]),float(hi[1])-float(lo[1]))
+        var pitch := extent+Vector2(4.0,4.0)
+        if extent.x<=0.0 or extent.y<=0.0 or lane_y+pitch.y>residence_extension_pad.position.y:
+            return false
+        for row: Dictionary in rows:
+            var ordinal := int(row.get("instance_index",1))
+            if str(row.get("destination",""))!=kind or ordinal<=1:
+                continue
+            var id := str(row.get("building_id",""))
+            if id.is_empty() or not bool(row.get("managed",false)) or ordinal>BuildingSystem.MAX_PRODUCER_INSTANCES or producer_annex_bindings.has(id):
+                return false
+            var parcel := Rect2(Vector2(right-float(ordinal-1)*pitch.x,lane_y),pitch)
+            var footprint := Rect2(parcel.position+Vector2(2,2),extent)
+            # Source and home-pad footprints are physically disjoint. Test
+            # interior overlap, allowing adjacent reservation boundaries.
+            if parcel.intersects(residence_extension_pad) or parcel.intersects(_residence_source_coverage()):
+                return false
+            for other: Rect2 in reserved:
+                if footprint.grow(1.9).intersects(other):
+                    return false
+            reserved.append(footprint.grow(1.9))
+            left=minf(left,parcel.position.x-2.0)
+            var origin := footprint.position-local_min
+            var at := project_native(origin,residence_extension_z)
+            var art := template.duplicate(true)
+            var source_rect: Rect2 = template["rect"]
+            art["rect"] = Rect2(at+(source_rect.position-Vector2(template["world"])),source_rect.size)
+            art["world"] = at
+            art["depth"] = origin.x+origin.y
+            var stage := Vector2(footprint.get_center().x,footprint.end.y+1.0)
+            producer_annex_bindings[id]={"art":art,"world":project_native(stage,residence_extension_z),"native_xy":origin,"footprint":footprint,"parcel":parcel,"status":"HOLD_EXPANDED_ROUTE"}
+        lane_y+=pitch.y
+    # Never pretend an unsupported duplicate site is a mapped building.
+    for row: Dictionary in rows:
+        if str(row.get("destination",""))!="residence" and int(row.get("instance_index",1))>1 and not producer_annex_bindings.has(str(row.get("building_id",""))):
+            return false
+    left=floorf(left/RESIDENCE_EXTENSION_CHUNK)*RESIDENCE_EXTENSION_CHUNK
+    var next_bounds := Rect2(Vector2(left,base.position.y),Vector2(base.end.x-left,base.size.y))
+    if next_bounds!=residence_extension_bounds:
+        residence_extension_bounds=next_bounds
+        residence_extension_meshes.clear()
     return true
 
 func residence_display_height(xy: Vector2) -> float:
@@ -672,6 +743,8 @@ func residence_display_height(xy: Vector2) -> float:
         return height_at(xy)
     if not residence_extension_ready or xy.x < residence_extension_bounds.position.x or xy.x > residence_extension_bounds.end.x or xy.y < residence_extension_bounds.position.y or xy.y > residence_extension_bounds.end.y:
         return NAN
+    if xy.x<=source.position.x-residence_extension_ramp:
+        return residence_extension_z
     var seam := height_at(Vector2(source.position.x,xy.y))
     var t := clampf((source.position.x-xy.x)/residence_extension_ramp,0.0,1.0)
     return lerpf(seam,residence_extension_z,t*t*(3.0-2.0*t))
@@ -701,8 +774,11 @@ func _residence_terrain_chunk(rect: Rect2) -> ArrayMesh:
             if not is_finite(z):
                 return null
             vertices.append(project_native(xy,z))
-            uv.append(xy/8.0)
-            colors.append(meadow_tint)
+            # Longer material period and coherent subtle vertex shading avoid
+            # the strong repeated checker pattern seen in CI292 overview.
+            uv.append(xy/32.0)
+            var tone := 1.0+0.035*sin(xy.x/23.0)*cos(xy.y/19.0)
+            colors.append(Color(meadow_tint.r*tone,meadow_tint.g*tone,meadow_tint.b*tone,1.0))
     for iy in range(ny):
         for ix in range(nx):
             var a := iy*(nx+1)+ix
@@ -719,29 +795,33 @@ func _residence_terrain_chunk(rect: Rect2) -> ArrayMesh:
     residence_extension_meshes[key] = mesh
     return mesh
 
+func _append_visible_annex_rect(rect: Rect2, camera_world_rect: Rect2, result: Array[Dictionary]) -> void:
+    if rect.size.x<=0.0 or rect.size.y<=0.0:
+        return
+    var projected := Rect2(project_native(rect.position,z_min),Vector2.ZERO)
+    for xy: Vector2 in [rect.position,Vector2(rect.end.x,rect.position.y),rect.end,Vector2(rect.position.x,rect.end.y)]:
+        projected = projected.expand(project_native(xy,z_min))
+        projected = projected.expand(project_native(xy,z_max))
+    if not projected.intersects(camera_world_rect):
+        return
+    var mesh := _residence_terrain_chunk(rect)
+    if mesh!=null:
+        result.append({"mesh":mesh,"native_rect":rect,"world_rect":projected})
+
 func visible_residence_terrain(camera_world_rect: Rect2) -> Array[Dictionary]:
     var result: Array[Dictionary] = []
     if not residence_extension_ready:
         return result
     var bound := residence_extension_bounds
-    var nx := ceili(bound.size.x/RESIDENCE_EXTENSION_CHUNK)
+    var seam_x := _residence_source_coverage().position.x-residence_extension_ramp
+    # Flat land needs one cached mesh, not hundreds of identical draw calls.
+    # Only the 20-unit source transition retains exact 0.5-cell seam sampling.
+    _append_visible_annex_rect(Rect2(bound.position,Vector2(seam_x-bound.position.x,bound.size.y)),camera_world_rect,result)
     var ny := ceili(bound.size.y/RESIDENCE_EXTENSION_CHUNK)
     for iy in range(ny):
-        for ix in range(nx):
-            var pos := bound.position+Vector2(ix,iy)*RESIDENCE_EXTENSION_CHUNK
-            var rect := Rect2(pos,Vector2(minf(RESIDENCE_EXTENSION_CHUNK,bound.end.x-pos.x),minf(RESIDENCE_EXTENSION_CHUNK,bound.end.y-pos.y)))
-            # Project both conservative height extremes for culling. Source
-            # boundary heights are included in z_min/z_max, so a hill cannot
-            # be clipped from the viewport while its base is out of view.
-            var projected := Rect2(project_native(rect.position,z_min),Vector2.ZERO)
-            for xy in [rect.position,Vector2(rect.end.x,rect.position.y),rect.end,Vector2(rect.position.x,rect.end.y)]:
-                projected = projected.expand(project_native(xy,z_min))
-                projected = projected.expand(project_native(xy,z_max))
-            if not projected.intersects(camera_world_rect):
-                continue
-            var mesh := _residence_terrain_chunk(rect)
-            if mesh != null:
-                result.append({"mesh":mesh,"native_rect":rect,"world_rect":projected})
+        var pos := Vector2(seam_x,bound.position.y+float(iy)*RESIDENCE_EXTENSION_CHUNK)
+        var rect := Rect2(pos,Vector2(bound.end.x-seam_x,minf(RESIDENCE_EXTENSION_CHUNK,bound.end.y-pos.y)))
+        _append_visible_annex_rect(rect,camera_world_rect,result)
     return result
 
 func residence_plot_from_world(world_point: Vector2) -> Vector2i:

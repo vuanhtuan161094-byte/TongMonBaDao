@@ -98,8 +98,13 @@ function delta(a,b){
  if(imperialMarker&&result.imperial_activations<=imperialBeforeReload)throw Error('IMPERIAL R1 modules not active after Web reload');
  await nav(reload,650,'03-warehouse');
  if(requireNative){
-   // Actual CI291 Warehouse back button and Hall roof in the core overview.
+   // CI292 proved Warehouse back preserves its local camera. Return to
+   // the real Home button (core overview) before testing the Hall roof.
    await canvas.click({position:{x:1154,y:40}});
+   await page.waitForTimeout(500);
+   fs.writeFileSync(path.join(out,'04-native-warehouse-back.png'),await canvas.screenshot());
+   await canvas.click({position:{x:297,y:681}});
+   await page.waitForTimeout(1200);
    const back=await ready('04-native-back');
    await canvas.click({position:{x:513,y:200}});
    let picked;

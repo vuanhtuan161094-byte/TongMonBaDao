@@ -280,7 +280,7 @@ var imperial_spatial_audit: Dictionary = {}
 var imperial_spatial_origins: Array[Dictionary] = []
 var imperial_living_bindings: Dictionary = {}
 var imperial_native_textures: Dictionary = {}
-const IMPERIAL_NATIVE_MIN_ZOOM := 0.05
+const IMPERIAL_NATIVE_MIN_ZOOM := 0.025
 var imperial_native_active := false
 var imperial_native_draw_logged := false
 var imperial_native_input_rows: Array[Dictionary] = []
@@ -3349,11 +3349,8 @@ func _refresh_native_view(state: SimulationState, rows: Array[Dictionary]) -> vo
         reason = "native_source_or_layout_unavailable"
     elif not imperial_space.residence_extension_ready:
         reason = "native_annex_unavailable"
-    if reason.is_empty():
-        for raw: Dictionary in rows:
-            if str(raw["destination"])!="residence" and int(raw.get("instance_index",1))>1:
-                reason = "expanded_producer_native_placement_unbound"
-                break
+    if reason.is_empty() and not imperial_space.configure_producer_annex(rows):
+        reason = "expanded_producer_native_placement_unbound"
     if not reason.is_empty():
         if not pve_landscape and imperial_space.ready and (previous or reason != imperial_native_last_reason):
             print("MAP01 IMPERIAL NATIVE VIEW HOLD reason=",reason)
@@ -3387,6 +3384,15 @@ func _refresh_native_view(state: SimulationState, rows: Array[Dictionary]) -> vo
                 "feature":"residence","depth":xy.x+xy.y,
                 "world":imperial_space.project_native(xy,float(binding["native_z"]))}
             row["native_door"] = imperial_space.project_native(door,imperial_space.residence_display_height(door))
+            draw_rows.append(art)
+        elif int(raw.get("instance_index",1))>1:
+            var producer: Dictionary = imperial_space.producer_annex_bindings.get(str(raw["building_id"]),{})
+            if producer.is_empty():
+                reason="expanded_producer_native_placement_unbound"
+                break
+            art=producer["art"]
+            row["native_door"]=producer["world"]
+            row["native_route_status"]=producer["status"]
             draw_rows.append(art)
         else:
             art = imperial_space.native_feature_rows.get(key,{})
@@ -3425,6 +3431,7 @@ func _refresh_native_view(state: SimulationState, rows: Array[Dictionary]) -> vo
     imperial_native_active=true
     imperial_native_last_reason="native_visual_active_route_holds_retained"
     art_source_status["imperial_native_view"]=imperial_native_last_reason
+    art_source_status["imperial_native_producer_bindings"]=imperial_space.producer_annex_bindings.size()
     _refresh_native_annex_road(state)
     if not previous:
         imperial_native_draw_logged=false

@@ -820,7 +820,7 @@ func _handle_screen_touch(touch: InputEventScreenTouch) -> void:
         touch_points[touch.index] = touch.position
         if touch.double_tap:
             screen_pointer_dragged = true
-            _zoom_at(touch.position, maxf(map_zoom, SectMapCamera.FOCUS_ZOOM), true)
+            _zoom_at(touch.position, maxf(map_zoom, _map_focus_zoom()), true)
             get_viewport().set_input_as_handled()
         _refresh_pinch_baseline()
         return
@@ -884,7 +884,7 @@ func _handle_mouse_button(mouse: InputEventMouseButton) -> void:
         mouse_pointer_dragged = false
         if mouse.double_click:
             mouse_pointer_dragged = true
-            _zoom_at(mouse.position, maxf(map_zoom, SectMapCamera.FOCUS_ZOOM), true)
+            _zoom_at(mouse.position, maxf(map_zoom, _map_focus_zoom()), true)
             get_viewport().set_input_as_handled()
             return
         mouse_panning = true
@@ -934,10 +934,15 @@ func _pan_camera(delta: Vector2) -> void:
     var next_position := SectMapCamera.pan_position(map_layer.position, delta, map_zoom)
     _apply_camera(map_zoom, next_position, false)
 
+func _map_focus_zoom() -> float:
+    # Native R1 artwork is registered at full source pixels, not V4 miniature
+    # units. CI292 legacy 1.35 focus filled the whole screen with one roof.
+    return 0.32 if _native_map_active() else SectMapCamera.FOCUS_ZOOM
+
 func _focus_world_point(world_point: Vector2, requested_zoom: float = SectMapCamera.FOCUS_ZOOM) -> void:
     var target_zoom := maxf(map_zoom, requested_zoom)
     if _native_map_active():
-        target_zoom=clampf(target_zoom,SectIsometricWorldV1.IMPERIAL_NATIVE_MIN_ZOOM,SectMapCamera.MAX_ZOOM)
+        target_zoom=clampf(maxf(map_zoom,requested_zoom*_map_focus_zoom()/SectMapCamera.FOCUS_ZOOM),SectIsometricWorldV1.IMPERIAL_NATIVE_MIN_ZOOM,SectMapCamera.MAX_ZOOM)
         _apply_camera(target_zoom,SectMapCamera.VIEW_RECT.get_center()-world_point*target_zoom,true)
         return
     var transform := SectMapCamera.focus_transform(world_point, target_zoom)
@@ -1419,6 +1424,8 @@ func _sect_production_destination(building_type: StringName) -> StringName:
             return SectMapPresentation.DEST_LINH_FOREST
         BuildingSystem.TYPE_SPIRIT_FIELD:
             return SectMapPresentation.DEST_SPIRIT_FIELD
+        BuildingSystem.TYPE_ALCHEMY_HALL:
+            return SectMapPresentation.DEST_ALCHEMY_HALL
         BuildingSystem.TYPE_RESIDENCE:
             return SectMapPresentation.DEST_RESIDENCE
     return &""
@@ -13992,5 +13999,12 @@ func _native_actor_foot(disciple: DiscipleState,job: Dictionary,destination: Str
     # No simulated travel or new location persistence. Real actions without
     # a clear route use their real facility's exterior interaction point.
     imperial_actor_valid[key]=false
-    var at:=_iso_actor_point(destination,site)
+    # A real expanded worksite has its own exterior staging point, even
+    # when an unverified haul row names Warehouse as its destination.
+    # Do not borrow the primary producer's evaluated motion.
+    var cycle_site := str(disciple.work_cycle_state.get("building_id",""))
+    var expanded: Dictionary = iso_world.imperial_space.producer_annex_bindings.get(str(site),{})
+    if expanded.is_empty() and not cycle_site.is_empty() and not job.is_empty():
+        expanded=iso_world.imperial_space.producer_annex_bindings.get(cycle_site,{})
+    var at: Vector2 = expanded.get("world",_iso_actor_point(destination,site))
     return at+Vector2(float(posmod(index,3)-1)*5.0,0)
