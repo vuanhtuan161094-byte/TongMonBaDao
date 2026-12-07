@@ -13,6 +13,8 @@ var dir := 0
 var has_walk := false
 var show_badge := false
 var show_cargo := false
+var cargo_only := false
+var moving := false
 var t_ms := 0.0
 var frame := 0
 var hidden_body_items: Array[CanvasItem] = []
@@ -32,10 +34,14 @@ static func sync_actor(actor: ModularDiscipleActor, binding: Dictionary, badges:
     var row := binding if enabled() else {}
     if not row.is_empty():
         var folder := str(row["job"])
-        for key in ["idle","work","cargo","job_icon"]:
-            if texture_for(folder,key) == null:
-                row = {}
-                break
+        if folder.is_empty():
+            row = {}
+        else:
+            var required: Array = ["cargo"] if bool(row.get("cargo_only",false)) else ["idle","work","cargo","job_icon"]
+            for key in required:
+                if texture_for(folder,str(key)) == null:
+                    row = {}
+                    break
     if row.is_empty():
         if node != null:
             node.restore_body()
@@ -60,9 +66,18 @@ func apply_row(actor: ModularDiscipleActor, row: Dictionary, badges: bool) -> vo
     job = next_job
     mode = next_mode
     dir = int(DIRECTIONS.get(str(actor.facing),0))
-    has_walk = texture_for(job,"walk") != null
-    show_badge = badges
+    cargo_only = bool(row.get("cargo_only",false))
+    moving = bool(row.get("moving",mode in ["move","carry"]))
+    has_walk = not cargo_only and texture_for(job,"walk") != null
+    show_badge = badges and not cargo_only
     show_cargo = bool(row.get("cargo",false)) and mode == "carry"
+    if cargo_only:
+        restore_body()
+        z_index = 2 if dir == 2 else 0
+        frame = 0
+        queue_redraw()
+        return
+    z_index = 2
     for item in [actor.visual_root,actor.baked_sprite,actor.fallback_visual]:
         if is_instance_valid(item) and not hidden_body_items.has(item):
             hidden_body_items.append(item)
@@ -90,7 +105,7 @@ func _process(delta: float) -> void:
     var next := 0
     if mode == "work":
         next = int(floor(t_ms / work_ms)) % 8
-    elif has_walk and mode in ["move","carry"]:
+    elif has_walk and moving and mode in ["move","carry"]:
         var u := fmod(t_ms,720.0)
         if job == "01_khai_khoang":
             next = 0 if u < 120 else (1 if u < 360 else (2 if u < 480 else 3))
@@ -104,7 +119,12 @@ func _draw() -> void:
     if job.is_empty():
         return
     var rect := Rect2(-PIVOT*(SIZE/float(CELL)),Vector2.ONE*SIZE)
-    var key := "work" if mode == "work" else ("walk" if has_walk and mode in ["move","carry"] else "idle")
+    if cargo_only:
+        var goods := texture_for(job,"cargo")
+        if show_cargo and goods != null:
+            draw_texture_rect_region(goods,rect,Rect2(Vector2(0,dir)*CELL,Vector2.ONE*CELL))
+        return
+    var key := "work" if mode == "work" else ("walk" if has_walk and moving and mode in ["move","carry"] else "idle")
     var source := Rect2(Vector2(frame%4,dir)*CELL,Vector2.ONE*CELL)
     if key == "work":
         source.position.y = floor(float(frame)/4.0)*CELL
@@ -112,7 +132,7 @@ func _draw() -> void:
         source.position = Vector2(dir*CELL,0)
     var body := texture_for(job,key)
     var cargo := texture_for(job,"cargo")
-    var cargo_source := Rect2(Vector2(frame if has_walk else 0,dir)*CELL,Vector2.ONE*CELL)
+    var cargo_source := Rect2(Vector2(frame if has_walk and moving else 0,dir)*CELL,Vector2.ONE*CELL)
     if show_cargo and cargo != null and dir != 2:
         draw_texture_rect_region(cargo,rect,cargo_source)
     if body != null:

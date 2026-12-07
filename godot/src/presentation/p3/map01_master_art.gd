@@ -8,6 +8,13 @@ const MASTER_SHA := "c90256dc9b629f90cbfce01087662dbc52f06c5c66bbcfaa9f52fb2edeb
 const REQUIRED_SITES := ["main_hall","warehouse","forge","residence","cultivation","ren_than_duong","medicine","alchemy_hall","mine","linh_forest","spirit_field","guidance","gate"]
 const REQUIRED_DECOR := ["bamboo","pond","rock_cluster","peach"]
 const REQUIRED_MATERIALS := ["meadow","paving"]
+const IMPERIAL_ROOT := "res://art/map01/imperial/"
+const IMPERIAL_MANIFEST := IMPERIAL_ROOT + "manifest.json"
+const IMPERIAL_SHA := "5dd2527f21684cc9a13e454bb34dc28e9e05990d23a1411290bd81fa5deea475"
+const IMPERIAL_SITES := ["main_hall","warehouse","forge","residence","cultivation","ren_than_duong","alchemy_hall","mine","linh_forest","spirit_field","guidance","gate"]
+const IMPERIAL_DECOR := ["bamboo","peach","rock_cluster"]
+var imperial_active := false
+var imperial_manifest_sha256 := ""
 var ready := false
 var status := "not_checked"
 var _attempted := false
@@ -81,6 +88,10 @@ func load_all() -> bool:
         if rec.is_empty():
             return _reject("material_invalid:" + kind)
         next_materials[kind] = rec
+    # Same V4 renderer and anchors: only replace corresponding source IDs.
+    if FileAccess.file_exists(IMPERIAL_MANIFEST):
+        if not _apply_imperial(next_sites,next_decor):
+            return _reject("imperial_runtime_pack_invalid")
     # Retain every texture; CanvasItem only retains draw commands.
     _sites = next_sites
     _decor = next_decor
@@ -89,7 +100,49 @@ func load_all() -> bool:
     status = "master_pack_complete"
     return true
 
-func _load_entry(raw: Variant, expected_file: String) -> Dictionary:
+func _apply_imperial(sites: Dictionary, decor: Dictionary) -> bool:
+    var f := FileAccess.open(IMPERIAL_MANIFEST,FileAccess.READ)
+    if f == null:
+        return false
+    var parsed: Variant = JSON.parse_string(f.get_as_text())
+    if not parsed is Dictionary:
+        return false
+    var doc: Dictionary = parsed
+    if doc.get("schema") != "tmb.map01.imperial.runtime.v1" or doc.get("source_blend_sha256") != IMPERIAL_SHA:
+        return false
+    if not projection_matches(doc.get("pixel_scale"),doc.get("projection")):
+        return false
+    var source_sites: Variant = doc.get("sites")
+    var source_decor: Variant = doc.get("decor")
+    if not source_sites is Dictionary or not source_decor is Dictionary:
+        return false
+    if source_sites.size() != IMPERIAL_SITES.size() or source_decor.size() != IMPERIAL_DECOR.size():
+        return false
+    var replacement_sites: Dictionary = {}
+    var replacement_decor: Dictionary = {}
+    for kind: String in IMPERIAL_SITES:
+        var views: Variant = source_sites.get(kind)
+        if not views is Dictionary:
+            return false
+        var pair: Dictionary = {}
+        for view: String in ["A","B"]:
+            var entry := _load_entry(views.get(view),kind + ("_0.png" if view == "A" else "_1.png"),IMPERIAL_ROOT)
+            if entry.is_empty():
+                return false
+            pair[view] = entry
+        replacement_sites[kind] = pair
+    for kind: String in IMPERIAL_DECOR:
+        var entry := _load_entry(source_decor.get(kind),"decor_" + kind + ".png",IMPERIAL_ROOT)
+        if entry.is_empty():
+            return false
+        replacement_decor[kind] = entry
+    sites.merge(replacement_sites,true)
+    decor.merge(replacement_decor,true)
+    imperial_manifest_sha256 = FileAccess.get_sha256(IMPERIAL_MANIFEST)
+    imperial_active = true
+    return true
+
+func _load_entry(raw: Variant, expected_file: String, root_path: String = ROOT) -> Dictionary:
     if not raw is Dictionary:
         return {}
     var row: Dictionary = raw
@@ -113,7 +166,7 @@ func _load_entry(raw: Variant, expected_file: String) -> Dictionary:
     var sha := str(row.get("sha256",""))
     if sha.length() != 64 or not sha.is_valid_hex_number():
         return {}
-    var path := ROOT + expected_file
+    var path := root_path + expected_file
     # Native checkout has PNG bytes. Exported Web has imported resources;
     # the build gate must hash the originals before export.
     if FileAccess.file_exists(path) and FileAccess.get_sha256(path) != sha:

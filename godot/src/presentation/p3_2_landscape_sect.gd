@@ -3318,7 +3318,8 @@ func _at13_sync_visual(key: String, actor: ModularDiscipleActor) -> void:
     var row: Dictionary = at13_active_jobs.get(key,{}).duplicate()
     if not row.is_empty():
         # Do not show stationary work while the existing actor tween is walking.
-        if actor_position_tweens.has(actor.get_instance_id()) and str(row.get("mode","")) == "work":
+        row["moving"] = actor_position_tweens.has(actor.get_instance_id())
+        if bool(row["moving"]) and str(row.get("mode","")) == "work":
             row["mode"] = "move"
     AT13_VISUAL.sync_actor(actor,row,true)
 

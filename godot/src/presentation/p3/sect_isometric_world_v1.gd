@@ -721,6 +721,10 @@ func _load_verified_source_art() -> void:
             if not master_activation_logged:
                 master_activation_logged = true
                 print("MAP01 MASTER ACTIVE "+MASTER_ART.MANIFEST_SHA+" textures=32")
+                if master_art.imperial_active:
+                    print("MAP01 IMPERIAL R1 ACTIVE "+MASTER_ART.IMPERIAL_SHA+" manifest="+master_art.imperial_manifest_sha256)
+            art_source_status["imperial_active"] = master_art.imperial_active
+            art_source_status["imperial_manifest_sha256"] = master_art.imperial_manifest_sha256
             fallback_art_count = 0
             pve_static_queue_dirty = true
             queue_redraw()

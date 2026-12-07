@@ -41,6 +41,12 @@ func _initialize() -> void:
     for kind: String in MASTER.REQUIRED_MATERIALS:
         assert(master.material_texture(kind) != null)
     assert(master.ready)
+    if "--require-imperial" in OS.get_cmdline_user_args():
+        if not master.imperial_active or master.imperial_manifest_sha256.length() != 64:
+            push_error("IMPERIAL R1 runtime pack required but inactive")
+            quit(1)
+            return
+        print("IMPERIAL R1 runtime resource gate PASS: 24 closed site views, 3 decor")
     assert(master.entry_for_site("invalid","A").is_empty())
     # Shared world UVs agree across both chunk axes, including periodic wraps.
     for cell: Vector2i in [Vector2i(7,7),Vector2i(15,15),Vector2i(16,16),Vector2i(96,94)]:

@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -133,6 +134,42 @@ jobs:
         shell: bash
         run: bash tools/ui/stage_facility_fonts.sh
 
+      # Missing original R1 runtime modules are baked inside this existing
+      # product export, never as a second demo. A reviewed checked-in pack
+      # bypasses the bake entirely.
+      - name: Download exact R1 source for missing runtime module pack
+        if: ${{ hashFiles('godot/art/map01/imperial/manifest.json') == '' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: imperial-total-art-296eea0a752d82dde0f325ae8e18e6011ca8114b
+          run-id: 47763750605
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/ci272-runtime-source
+
+      - name: Stage and verify R1 closed runtime modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          PACK=godot/art/map01/imperial
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-pil
+          if [[ ! -f "$PACK/manifest.json" ]]; then
+            sudo apt-get install -y blender
+            echo "5dd2527f21684cc9a13e454bb34dc28e9e05990d23a1411290bd81fa5deea475  $RUNNER_TEMP/ci272-runtime-source/TMB_IMPERIAL_TOTAL_ART.blend" | sha256sum -c -
+            python3 -m py_compile tools/art/original_world_factory/bake_imperial_runtime.py tools/art/original_world_factory/pack_imperial_runtime.py
+            blender -b "$RUNNER_TEMP/ci272-runtime-source/TMB_IMPERIAL_TOTAL_ART.blend" -t 4 --python-exit-code 1 --python tools/art/original_world_factory/bake_imperial_runtime.py -- "$RUNNER_TEMP/imperial-runtime-raw"
+            /usr/bin/python3 tools/art/original_world_factory/pack_imperial_runtime.py --raw "$RUNNER_TEMP/imperial-runtime-raw" --out "$PACK"
+          fi
+          /usr/bin/python3 tools/art/original_world_factory/pack_imperial_runtime.py --out "$PACK" --verify
+
+      - name: Preserve exact original R1 runtime modules for source integration
+        uses: actions/upload-artifact@v4
+        with:
+          name: map01-imperial-runtime-${{ github.sha }}
+          path: godot/art/map01/imperial/
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Import and export the CURRENT Godot main game to Web
         shell: bash
         run: |
@@ -147,8 +184,9 @@ jobs:
           "$GODOT" --headless --path godot --editor --import 2>&1 | tee "$RUNNER_TEMP/one-game-export-proof/premium-reimport.log"
           GODOT_BIN="$GODOT" bash tools/qa/run_godot_strict.sh --headless --path godot -s res://tests/presentation/pve_aschar_frame_renderer_anchor_test.gd 2>&1 | tee "$RUNNER_TEMP/one-game-export-proof/aschar-web-anchor-test.log"
           if [[ -f godot/art/map01/master/manifest.json ]]; then
-            GODOT_BIN="$GODOT" bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/presentation/map01_master_source_test.gd -- --require-master 2>&1 | tee "$RUNNER_TEMP/one-game-export-proof/map01-master-required.log"
+            GODOT_BIN="$GODOT" bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/presentation/map01_master_source_test.gd -- --require-master --require-imperial 2>&1 | tee "$RUNNER_TEMP/one-game-export-proof/map01-master-required.log"
           fi
+          GODOT_BIN="$GODOT" bash tools/qa/run_godot_strict.sh --headless --path godot -s res://tests/presentation/at13_map01_attachment_test.gd 2>&1 | tee "$RUNNER_TEMP/one-game-export-proof/at13-runtime-attachment.log"
           # Godot can exit 0 despite script parse errors. Do not publish a broken canonical game.
           "$GODOT" --headless --path godot --check-only --script res://src/presentation/art05_onegame_cinematic_ui.gd 2>&1 | tee "$RUNNER_TEMP/one-game-export-proof/main-strict-parse.log"
           if grep -E 'SCRIPT ERROR:|(^|[[:space:]])ERROR:|FATAL:|Compilation failed' "$RUNNER_TEMP/one-game-export-proof/main-strict-parse.log"; then

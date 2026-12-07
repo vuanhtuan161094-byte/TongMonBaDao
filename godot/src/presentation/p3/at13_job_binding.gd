@@ -10,7 +10,43 @@ static func ready_worker(worker: DiscipleState) -> bool:
 
 static func row(kind: String, mode: String, building_id: String, outside: bool, cargo: bool = false) -> Dictionary:
     var dest := "mine" if kind == "mining" else ("linh_forest" if kind == "forestry" else ("spirit_field" if kind == "herbalism" else ("alchemy_hall" if kind == "alchemy" else ("cultivation" if kind == "formation" else "forge"))))
-    return {"job":FOLDERS[kind],"mode":mode,"building_id":building_id,"outdoor":outside,"cargo":cargo,"destination":dest}
+    return {"job":FOLDERS[kind],"profession":kind,"mode":mode,"building_id":building_id,"outdoor":outside,"cargo":cargo,"destination":dest}
+
+# Keep the ordinary disciple body. Display existing commodity-specific cargo
+# only for a real job owning that exact supported resource.
+static func logistics_row(resource_id: String, carrying: bool, destination: String) -> Dictionary:
+    var folder := ""
+    if carrying:
+        match resource_id:
+            "thanh_thiet": folder = FOLDERS["mining"]
+            "linh_moc": folder = FOLDERS["forestry"]
+    return {"job":folder,"profession":"logistics","mode":"carry" if carrying else "move","building_id":"","destination":destination,"outdoor":true,"cargo":carrying and not folder.is_empty(),"cargo_only":true}
+
+static func bind_logistics(state: SimulationState, result: Dictionary) -> void:
+    if not state.sect.economy_a_enabled:
+        return
+    var economy := EconomySystem.new()
+    var dispatch := economy.r7_active_dispatch(state)
+    var id := str(dispatch.get("job_id",""))
+    var worker: DiscipleState = state.disciples.get(StringName(dispatch.get("worker_id","")))
+    if not id.is_empty() and ready_worker(worker) and str(worker.active_job_id) == id and not result.has(str(worker.id)):
+        if state.tick >= int(dispatch.get("started_tick",state.tick+1)) and state.tick < int(dispatch.get("finish_tick",-1)) and int(dispatch.get("quantity",0)) > 0:
+            if not state.sect.economy_a_receipts.has("market:"+id) and not state.sect.economy_a_receipts.has("cancel:"+id) and not state.sect.economy_a_receipts.has("wage:"+id):
+                result[str(worker.id)] = logistics_row(str(dispatch.get("resource_id","")),true,"gate")
+    var expedition := economy.r10_active_expedition(state)
+    id = str(expedition.get("job_id",""))
+    worker = state.disciples.get(StringName(expedition.get("haul_id","")))
+    var gather: DiscipleState = state.disciples.get(StringName(expedition.get("gather_id","")))
+    if id.is_empty() or not ready_worker(worker) or not ready_worker(gather) or result.has(str(worker.id)) or str(worker.active_job_id) != id or str(gather.active_job_id) != id:
+        return
+    if state.sect.economy_a_receipts.has("regional:"+id) or state.sect.economy_a_receipts.has("wage:"+id+":haul") or state.sect.economy_a_receipts.has("wage:"+id+":gather"):
+        return
+    if state.tick < int(expedition.get("started_tick",state.tick+1)) or state.tick >= int(expedition.get("finish_tick",-1)):
+        return
+    match str(expedition.get("phase","")):
+        "outbound": result[str(worker.id)] = logistics_row("",false,"gate")
+        "return": result[str(worker.id)] = logistics_row(str(expedition.get("resource","")),int(expedition.get("cargo",0)) > 0,"warehouse")
+        "recall": result[str(worker.id)] = logistics_row("",false,"warehouse")
 
 static func live_job(state: SimulationState, site: BuildingState, job: Dictionary) -> bool:
     var id := str(job.get("job_id",""))
@@ -36,6 +72,21 @@ static func build_index(state: SimulationState) -> Dictionary:
             continue
         var site: BuildingState = value
         if site.status != BuildingSystem.STATUS_ACTIVE:
+            continue
+        # Inspect actual field plot rows without a mutating normalization
+        # helper. A passive phased crop is not an active worker.
+        if site.building_type == BuildingSystem.TYPE_SPIRIT_FIELD:
+            for raw in site.production_state.get("plots",[]):
+                if not raw is Dictionary or str(raw.get("status","")) != "growing":
+                    continue
+                var phase := str(raw.get("r9_phase",""))
+                if phase not in ["","plant","harvest","propagate"] or state.tick < int(raw.get("started_tick",state.tick+1)) or state.tick >= int(raw.get("finish_tick",-1)):
+                    continue
+                var worker: DiscipleState = state.disciples.get(StringName(raw.get("assigned_worker_id","")))
+                var wage_id := str(raw.get("economy_a_wage_job_id",""))
+                if not ready_worker(worker) or (not wage_id.is_empty() and state.sect.economy_a_receipts.has("wage:"+wage_id)):
+                    continue
+                result[str(worker.id)] = row("herbalism","work",str(site.id),true)
             continue
         var bucket := "jobs"
         if site.building_type in [BuildingSystem.TYPE_MINE, BuildingSystem.TYPE_LINH_FOREST]:
@@ -79,7 +130,9 @@ static func build_index(state: SimulationState) -> Dictionary:
             "travel_out": result[id] = row(kind,"move",str(site.id),true)
             "haul_back":
                 var carrying := int(cycle.get("carried_units",0)) > 0
-                result[id] = row(kind,"carry" if carrying else "move",str(site.id),true,carrying)
+                var haul := row(kind,"carry" if carrying else "move","",true,carrying)
+                haul["destination"] = "warehouse"
+                result[id] = haul
             "mining", "harvesting", "tending": result[id] = row(kind,"work",str(site.id),true)
     # Paid formation mentorship has no persisted spatial worksite. Use existing
     # cultivation entrance as display-only study staging, not a new building.
@@ -103,4 +156,5 @@ static func build_index(state: SimulationState) -> Dictionary:
             if int(study.get("formation_wage",0)) <= 0 and study.get("formation_labor",{}).is_empty():
                 continue
             result[str(mentor_id)] = row("formation","work","",false)
+    bind_logistics(state,result)
     return result

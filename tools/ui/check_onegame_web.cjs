@@ -6,6 +6,9 @@ const fs=require('fs'),path=require('path'),crypto=require('crypto');
 const masterPath='godot/art/map01/master/manifest.json';
 const masterDigest=fs.existsSync(masterPath)?crypto.createHash('sha256').update(fs.readFileSync(masterPath)).digest('hex'):null;
 const masterMarker=masterDigest?'MAP01 MASTER ACTIVE '+masterDigest+' textures=32':null;
+const imperialPath='godot/art/map01/imperial/manifest.json';
+const imperialDigest=fs.existsSync(imperialPath)?crypto.createHash('sha256').update(fs.readFileSync(imperialPath)).digest('hex'):null;
+const imperialMarker=imperialDigest?'MAP01 IMPERIAL R1 ACTIVE 5dd2527f21684cc9a13e454bb34dc28e9e05990d23a1411290bd81fa5deea475 manifest='+imperialDigest:null;
 const url=process.env.ONEGAME_WEB_URL,out=process.env.ONEGAME_BROWSER_PROOF;
 if(!url||!out||!process.env.CHROME_EXECUTABLE)throw Error('browser smoke config missing');
 fs.mkdirSync(out,{recursive:true});
@@ -26,12 +29,12 @@ function delta(a,b){
 }
 (async()=>{
  let browser;
- const result={verdict:'PENDING',viewport:[1280,720],screens:[],faults:[],master_manifest_sha256:masterDigest,master_activations:0,limits:'Web bootstrap and visible navigation only; not full combat or human acceptance'};
+ const result={verdict:'PENDING',viewport:[1280,720],screens:[],faults:[],master_manifest_sha256:masterDigest,master_activations:0,imperial_manifest_sha256:imperialDigest,imperial_activations:0,limits:'Web bootstrap and visible navigation only; not full combat or human acceptance'};
  try{
  browser=await chromium.launch({executablePath:process.env.CHROME_EXECUTABLE,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--ignore-gpu-blocklist']});
  const page=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1});
  page.on('pageerror',e=>result.faults.push(String(e)));
- page.on('console',m=>{const t=m.text();if(masterMarker&&t.includes(masterMarker))result.master_activations++;if(/SCRIPT ERROR:|Compilation failed|Uncaught (RuntimeError|TypeError)|WebAssembly.*(failed|error)/i.test(t))result.faults.push(t);});
+ page.on('console',m=>{const t=m.text();if(masterMarker&&t.includes(masterMarker))result.master_activations++;if(imperialMarker&&t.includes(imperialMarker))result.imperial_activations++;if(/SCRIPT ERROR:|Compilation failed|Uncaught (RuntimeError|TypeError)|WebAssembly.*(failed|error)/i.test(t))result.faults.push(t);});
  page.on('response',r=>{if(r.status()>=400&&/\.(wasm|pck|js)(\?|$)/.test(r.url()))result.faults.push('HTTP '+r.status()+' '+r.url());});
  const canvas=page.locator('canvas').first();
  async function ready(name){
@@ -50,12 +53,15 @@ function delta(a,b){
  await page.goto(url,{waitUntil:'domcontentloaded',timeout:90000});
  const main=await ready('00-main');
  if(masterMarker&&result.master_activations<1)throw Error('MASTER not active on Web launch');
+ if(imperialMarker&&result.imperial_activations<1)throw Error('IMPERIAL R1 modules not active on Web launch');
+ const imperialBeforeReload=result.imperial_activations;
  const masterBeforeReload=result.master_activations;
  // Coordinates of the actual CI248 1280x720 bottom bar.
  await nav(main,470,'01-disciples');
  await page.reload({waitUntil:'domcontentloaded',timeout:90000});
  const reload=await ready('02-reload');
  if(masterMarker&&result.master_activations<=masterBeforeReload)throw Error('MASTER not active after Web reload');
+ if(imperialMarker&&result.imperial_activations<=imperialBeforeReload)throw Error('IMPERIAL R1 modules not active after Web reload');
  await nav(reload,650,'03-warehouse');
  if(result.faults.length)throw Error(result.faults.join(' | '));
  result.verdict='ONEGAME_MAIN_BROWSER_SMOKE_PASS';console.log(result.verdict);
