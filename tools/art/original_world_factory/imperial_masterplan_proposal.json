@@ -1,0 +1,904 @@
+{
+  "status": "PLAN_ONLY_OWNER_REVIEW_REQUIRED",
+  "grid": [
+    184,
+    160
+  ],
+  "previous_grid": [
+    144,
+    128
+  ],
+  "world_target_unchanged": [
+    512,
+    512
+  ],
+  "coordinate_system": "x east, y south, origin NW; design cells, not runtime coordinates",
+  "source_ci": {
+    "architecture": 261,
+    "guidance": 265
+  },
+  "primary_axis": {
+    "center_x": 106,
+    "width": 8,
+    "gate_passage": "symbolic only; match actual gate doors in later visual review",
+    "center_offset_from_map": 14
+  },
+  "design_choice": "Retain complete 7 compound compositions plus Hall/Gate at native 1:1; no grouping or uniform shrink. Expand plan before rendering. 9 functional areas; 16 reference functions inside compounds, not forced individual lots. Guidance stays in Gate district.",
+  "plots": {
+    "cultivation": {
+      "district_number": "04",
+      "label": "Tu Luyện",
+      "rect": [
+        6,
+        8,
+        45,
+        35
+      ],
+      "scale": 1,
+      "source": {
+        "ci": 261,
+        "original_scale": 1,
+        "bounds_min": [
+          -21.700000762939453,
+          -16.700000762939453,
+          -0.2800000011920929
+        ],
+        "bounds_max": [
+          21.700000762939453,
+          16.700000762939453,
+          12.710000038146973
+        ],
+        "bounds_size": [
+          43.400001525878906,
+          33.400001525878906
+        ],
+        "source_mesh_objects": 1043,
+        "image_sha256": "20f086f91acc2ec260d4da2ddec6b5ba416516e60d79627c7510cfed68f63476",
+        "blend_sha256": "c9d276cf9748e20d8c2e9e483f9c0cd677989712350dbf942a5c93be299c0be5",
+        "planned_bounds": [
+          6.799999237060547,
+          8.799999237060547,
+          43.400001525878906,
+          33.400001525878906
+        ]
+      }
+    },
+    "hall": {
+      "district_number": "01",
+      "label": "Đại Điện",
+      "rect": [
+        94,
+        14,
+        24,
+        20
+      ],
+      "scale": 1,
+      "source": {
+        "ci": 261,
+        "original_scale": 1,
+        "bounds_min": [
+          -10.675000190734863,
+          -9.670000076293945,
+          0.0
+        ],
+        "bounds_max": [
+          10.675000190734863,
+          8.600000381469727,
+          12.994425773620605
+        ],
+        "bounds_size": [
+          21.350000381469727,
+          18.270000457763672
+        ],
+        "source_mesh_objects": 2442,
+        "image_sha256": "862941ff3316532807467d7b659a4c5696909452bdd67475f60119ec2249175b",
+        "blend_sha256": "3f5b150ba623204146730f138abb21f8bf99b9fc1bd4cfaabc55287d261d6cd2",
+        "planned_bounds": [
+          95.32499980926514,
+          15.399999618530273,
+          21.350000381469727,
+          18.270000457763672
+        ]
+      }
+    },
+    "body_training": {
+      "district_number": "05",
+      "label": "Luyện Thể",
+      "rect": [
+        132,
+        8,
+        44,
+        35
+      ],
+      "scale": 1,
+      "source": {
+        "ci": 261,
+        "original_scale": 1,
+        "bounds_min": [
+          -21.200000762939453,
+          -16.700000762939453,
+          -0.2800000011920929
+        ],
+        "bounds_max": [
+          21.645999908447266,
+          16.700000762939453,
+          7.934426307678223
+        ],
+        "bounds_size": [
+          42.84600067138672,
+          33.400001525878906
+        ],
+        "source_mesh_objects": 1124,
+        "image_sha256": "5aa531c28bde2edebf7bdd9c56db43c382ea2dc5ff6cfedcc87976af4d0ce46f",
+        "blend_sha256": "ec76840cb07a984f72341ec7c9601878714632719878db2020f10a50bc9d2090",
+        "planned_bounds": [
+          132.79999923706055,
+          8.799999237060547,
+          42.84600067138672,
+          33.400001525878906
+        ]
+      }
+    },
+    "residence": {
+      "district_number": "03",
+      "label": "Đệ Tử Xá",
+      "rect": [
+        6,
+        51,
+        45,
+        37
+      ],
+      "scale": 1,
+      "source": {
+        "ci": 261,
+        "original_scale": 1,
+        "bounds_min": [
+          -21.700000762939453,
+          -17.700000762939453,
+          -0.2800000011920929
+        ],
+        "bounds_max": [
+          21.700000762939453,
+          17.700000762939453,
+          7.934426307678223
+        ],
+        "bounds_size": [
+          43.400001525878906,
+          35.400001525878906
+        ],
+        "source_mesh_objects": 1768,
+        "image_sha256": "a41437a9aa2cd329a5b0ce01b1398a6b1bca0e8f8fbc8249ef4ebb5efd14aa37",
+        "blend_sha256": "6ea3a7e2fce387daedc526ac396c891ae453a51c63a8c3d6549517fafd613df1",
+        "planned_bounds": [
+          6.799999237060547,
+          51.79999923706055,
+          43.400001525878906,
+          35.400001525878906
+        ]
+      }
+    },
+    "logistics": {
+      "district_number": "09",
+      "label": "Hậu Cần",
+      "rect": [
+        57,
+        51,
+        43,
+        37
+      ],
+      "scale": 1,
+      "source": {
+        "ci": 261,
+        "original_scale": 1,
+        "bounds_min": [
+          -20.700000762939453,
+          -17.700000762939453,
+          -0.2800000011920929
+        ],
+        "bounds_max": [
+          20.700000762939453,
+          17.700000762939453,
+          8.434426307678223
+        ],
+        "bounds_size": [
+          41.400001525878906,
+          35.400001525878906
+        ],
+        "source_mesh_objects": 1418,
+        "image_sha256": "03cb53ab7a3f545af473d324421e66e684f42d0c6b7c114f92379a998494a09d",
+        "blend_sha256": "1cdb480ad03d03035eb90b9fef57fa5b453f8461b0ed4f6e1bb01d3d53afcf07",
+        "planned_bounds": [
+          57.79999923706055,
+          51.79999923706055,
+          41.400001525878906,
+          35.400001525878906
+        ]
+      }
+    },
+    "manufacturing": {
+      "district_number": "07",
+      "label": "Chế Tạo",
+      "rect": [
+        132,
+        51,
+        44,
+        46
+      ],
+      "scale": 1,
+      "source": {
+        "ci": 261,
+        "original_scale": 1,
+        "bounds_min": [
+          -21.200000762939453,
+          -22.200000762939453,
+          -0.2800000011920929
+        ],
+        "bounds_max": [
+          21.29319953918457,
+          22.200000762939453,
+          7.934426307678223
+        ],
+        "bounds_size": [
+          42.49320030212402,
+          44.400001525878906
+        ],
+        "source_mesh_objects": 1343,
+        "image_sha256": "d70e19dddb3f6ae19711e866024ca6eaeda27673872b5d2b2bc647e4f798966e",
+        "blend_sha256": "63e978e00fba7b955baca2f7aa634957ce59dd92a2e822dec45c5f1497e0c5ef",
+        "planned_bounds": [
+          132.79999923706055,
+          51.79999923706055,
+          42.49320030212402,
+          44.400001525878906
+        ]
+      }
+    },
+    "agroforestry": {
+      "district_number": "06",
+      "label": "Nông Lâm",
+      "rect": [
+        6,
+        103,
+        45,
+        47
+      ],
+      "scale": 1,
+      "source": {
+        "ci": 261,
+        "original_scale": 1,
+        "bounds_min": [
+          -21.700000762939453,
+          -22.700000762939453,
+          -0.2800000011920929
+        ],
+        "bounds_max": [
+          21.700000762939453,
+          22.700000762939453,
+          4.944426536560059
+        ],
+        "bounds_size": [
+          43.400001525878906,
+          45.400001525878906
+        ],
+        "source_mesh_objects": 746,
+        "image_sha256": "cac15e67746352ff7e20db886f6a57e7b7c88c2886e3430316b762ae7b0e7721",
+        "blend_sha256": "8f6a84410e7a105bb7a337b4570a670f6318597340432e2c5b84653345312438",
+        "planned_bounds": [
+          6.799999237060547,
+          103.79999923706055,
+          43.400001525878906,
+          45.400001525878906
+        ]
+      }
+    },
+    "gate": {
+      "district_number": "02",
+      "label": "Sơn Môn",
+      "rect": [
+        98,
+        136,
+        16,
+        12
+      ],
+      "scale": 1,
+      "source": {
+        "ci": 261,
+        "original_scale": 1,
+        "bounds_min": [
+          -7.375,
+          -5.769999980926514,
+          0.0
+        ],
+        "bounds_max": [
+          7.375,
+          5.762499809265137,
+          9.56442642211914
+        ],
+        "bounds_size": [
+          14.75,
+          11.53249979019165
+        ],
+        "source_mesh_objects": 1126,
+        "image_sha256": "e6d640edd1abf8a16f0fe8dc969c3a2936155d57e4409f1ab1e9d693b5ab8d1e",
+        "blend_sha256": "f4298ab0ba54ab6b8b9711ebb872366a5518a0eb07d1af8d23edcc57bdefbf85",
+        "planned_bounds": [
+          98.625,
+          136.23750019073486,
+          14.75,
+          11.53249979019165
+        ]
+      }
+    },
+    "mining": {
+      "district_number": "08",
+      "label": "Khai Khoáng",
+      "rect": [
+        132,
+        111,
+        44,
+        38
+      ],
+      "scale": 1,
+      "source": {
+        "ci": 261,
+        "original_scale": 1,
+        "bounds_min": [
+          -21.200000762939453,
+          -18.200000762939453,
+          -0.2800000011920929
+        ],
+        "bounds_max": [
+          21.200000762939453,
+          18.200000762939453,
+          8.0
+        ],
+        "bounds_size": [
+          42.400001525878906,
+          36.400001525878906
+        ],
+        "source_mesh_objects": 621,
+        "image_sha256": "529f89f6092a56d8df0203c399216dcc18b5d070ec0a618a5cc930d7851a39ce",
+        "blend_sha256": "4372848fb511e65cbad5488a163a0d96cac91336c4f23dabca5b3b4b4ff38744",
+        "planned_bounds": [
+          132.79999923706055,
+          111.79999923706055,
+          42.400001525878906,
+          36.400001525878906
+        ]
+      }
+    },
+    "guidance": {
+      "district_number": "02b",
+      "label": "Dẫn Tiên Đài",
+      "rect": [
+        62,
+        107,
+        18,
+        18
+      ],
+      "scale": 1,
+      "source": {
+        "ci": 265,
+        "original_scale": 1.0,
+        "bounds_size": [
+          15.194000244140625,
+          15.36700439453125
+        ],
+        "basis": "CI265 new candidate; keep at existing 1:1 scale; actual anchor to verify",
+        "planned_bounds": [
+          63.40299987792969,
+          108.31649780273438,
+          15.194000244140625,
+          15.36700439453125
+        ]
+      }
+    }
+  },
+  "function_refs": [
+    {
+      "number": "01",
+      "id": "hall",
+      "label": "Đại Điện",
+      "indicative_anchor": [
+        106,
+        24
+      ],
+      "compound": "hall",
+      "status": "semantic reference; exact runtime asset assignment not approved"
+    },
+    {
+      "number": "02",
+      "id": "gate",
+      "label": "Sơn Môn",
+      "indicative_anchor": [
+        106,
+        142
+      ],
+      "compound": "gate",
+      "status": "semantic reference; exact runtime asset assignment not approved"
+    },
+    {
+      "number": "03",
+      "id": "guidance",
+      "label": "Dẫn Tiên Đài",
+      "indicative_anchor": [
+        71,
+        116
+      ],
+      "compound": "guidance",
+      "status": "semantic reference; exact runtime asset assignment not approved"
+    },
+    {
+      "number": "04",
+      "id": "residence_1",
+      "label": "Đệ Tử Xá I",
+      "indicative_anchor": [
+        16.5,
+        74.5
+      ],
+      "compound": "residence",
+      "status": "semantic reference; exact runtime asset assignment not approved"
+    },
+    {
+      "number": "05",
+      "id": "residence_2",
+      "label": "Đệ Tử Xá II",
+      "indicative_anchor": [
+        40.5,
+        74.5
+      ],
+      "compound": "residence",
+      "status": "semantic reference; exact runtime asset assignment not approved"
+    },
+    {
+      "number": "06",
+      "id": "cultivation",
+      "label": "Tu Luyện Đài",
+      "indicative_anchor": [
+        28.5,
+        21.7
+      ],
+      "compound": "cultivation",
+      "status": "semantic reference; exact runtime asset assignment not approved"
+    },
+    {
+      "number": "07",
+      "id": "body_training",
+      "label": "Rèn Thân Đường",
+      "indicative_anchor": [
+        154,
+        29
+      ],
+      "compound": "body_training",
+      "status": "semantic reference; exact runtime asset assignment not approved"
+    },
+    {
+      "number": "08",
+      "id": "spirit_field",
+      "label": "Linh Điền",
+      "indicative_anchor": [
+        18.5,
+        126.5
+      ],
+      "compound": "agroforestry",
+      "status": "semantic reference; exact runtime asset assignment not approved"
+    },
+    {
+      "number": "09",
+      "id": "spirit_forest",
+      "label": "Linh Lâm",
+      "indicative_anchor": [
+        39.5,
+        126.5
+      ],
+      "compound": "agroforestry",
+      "status": "semantic reference; exact runtime asset assignment not approved"
+    },
+    {
+      "number": "10",
+      "id": "forge",
+      "label": "Luyện Khí",
+      "indicative_anchor": [
+        143,
+        85.5
+      ],
+      "compound": "manufacturing",
+      "status": "semantic reference; exact runtime asset assignment not approved"
+    },
+    {
+      "number": "11",
+      "id": "alchemy",
+      "label": "Luyện Đan",
+      "indicative_anchor": [
+        165,
+        85.5
+      ],
+      "compound": "manufacturing",
+      "status": "semantic reference; exact runtime asset assignment not approved"
+    },
+    {
+      "number": "12",
+      "id": "talisman",
+      "label": "Phù Lục",
+      "indicative_anchor": [
+        143,
+        62
+      ],
+      "compound": "manufacturing",
+      "status": "semantic reference; exact runtime asset assignment not approved"
+    },
+    {
+      "number": "13",
+      "id": "formation",
+      "label": "Trận Pháp",
+      "indicative_anchor": [
+        165,
+        62
+      ],
+      "compound": "manufacturing",
+      "status": "semantic reference; exact runtime asset assignment not approved"
+    },
+    {
+      "number": "14",
+      "id": "mine",
+      "label": "Mỏ Linh Khoáng",
+      "indicative_anchor": [
+        154,
+        126
+      ],
+      "compound": "mining",
+      "status": "semantic reference; exact runtime asset assignment not approved"
+    },
+    {
+      "number": "15",
+      "id": "warehouse",
+      "label": "Kho",
+      "indicative_anchor": [
+        78.5,
+        59.5
+      ],
+      "compound": "logistics",
+      "status": "semantic reference; exact runtime asset assignment not approved"
+    },
+    {
+      "number": "16",
+      "id": "medicine",
+      "label": "Dược Phòng",
+      "indicative_anchor": [
+        91.5,
+        68
+      ],
+      "compound": "logistics",
+      "status": "semantic reference; exact runtime asset assignment not approved"
+    }
+  ],
+  "roads": [
+    {
+      "id": "axis_north",
+      "kind": "main",
+      "rect": [
+        102,
+        34,
+        8,
+        102
+      ]
+    },
+    {
+      "id": "axis_south",
+      "kind": "main",
+      "rect": [
+        102,
+        148,
+        8,
+        12
+      ]
+    },
+    {
+      "id": "hall_plaza",
+      "kind": "plaza",
+      "rect": [
+        88,
+        34,
+        36,
+        10
+      ]
+    },
+    {
+      "id": "gate_plaza",
+      "kind": "plaza",
+      "rect": [
+        90,
+        128,
+        32,
+        8
+      ]
+    },
+    {
+      "id": "north_cross",
+      "kind": "service",
+      "rect": [
+        6,
+        44,
+        170,
+        6
+      ]
+    },
+    {
+      "id": "west_spine",
+      "kind": "service",
+      "rect": [
+        51,
+        44,
+        6,
+        111
+      ]
+    },
+    {
+      "id": "east_spine",
+      "kind": "service",
+      "rect": [
+        126,
+        44,
+        6,
+        111
+      ]
+    },
+    {
+      "id": "mid_cross",
+      "kind": "service",
+      "rect": [
+        6,
+        97,
+        170,
+        6
+      ]
+    },
+    {
+      "id": "south_cross",
+      "kind": "service",
+      "rect": [
+        6,
+        150,
+        170,
+        5
+      ]
+    },
+    {
+      "id": "cultivation_entry",
+      "kind": "entry",
+      "rect": [
+        25,
+        43,
+        7,
+        1
+      ]
+    },
+    {
+      "id": "body_entry",
+      "kind": "entry",
+      "rect": [
+        150.5,
+        43,
+        7,
+        1
+      ]
+    },
+    {
+      "id": "residence_entry",
+      "kind": "entry",
+      "rect": [
+        25,
+        88,
+        7,
+        9
+      ]
+    },
+    {
+      "id": "logistics_entry",
+      "kind": "entry",
+      "rect": [
+        74.5,
+        88,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "manufacturing_entry",
+      "kind": "entry",
+      "rect": [
+        150.5,
+        97,
+        7,
+        1
+      ]
+    },
+    {
+      "id": "field_entry",
+      "kind": "entry",
+      "rect": [
+        26.5,
+        150,
+        4,
+        1
+      ]
+    },
+    {
+      "id": "mine_entry",
+      "kind": "entry",
+      "rect": [
+        150.5,
+        149,
+        7,
+        1
+      ]
+    },
+    {
+      "id": "guidance_entry",
+      "kind": "entry",
+      "rect": [
+        69,
+        125,
+        4,
+        7
+      ]
+    },
+    {
+      "id": "guidance_link",
+      "kind": "entry",
+      "rect": [
+        69,
+        128,
+        21,
+        4
+      ]
+    }
+  ],
+  "landscape_reservations": [
+    {
+      "name": "Ngự uyển / hồ sen",
+      "polygon": [
+        [
+          59,
+          8
+        ],
+        [
+          90,
+          8
+        ],
+        [
+          91,
+          15
+        ],
+        [
+          90,
+          31
+        ],
+        [
+          83,
+          40
+        ],
+        [
+          59,
+          40
+        ],
+        [
+          58,
+          25
+        ]
+      ],
+      "purpose": "palace garden and library reserve"
+    },
+    {
+      "name": "Trúc lâm ven đại lộ",
+      "polygon": [
+        [
+          112,
+          52
+        ],
+        [
+          124,
+          52
+        ],
+        [
+          124,
+          93
+        ],
+        [
+          112,
+          93
+        ]
+      ],
+      "purpose": "screen the ceremonial axis from service circulation"
+    },
+    {
+      "name": "Vườn tiếp dẫn",
+      "polygon": [
+        [
+          59,
+          105
+        ],
+        [
+          101,
+          105
+        ],
+        [
+          101,
+          127
+        ],
+        [
+          88,
+          127
+        ],
+        [
+          88,
+          135
+        ],
+        [
+          82,
+          143
+        ],
+        [
+          58,
+          146
+        ],
+        [
+          58,
+          129
+        ],
+        [
+          61,
+          129
+        ],
+        [
+          61,
+          106
+        ]
+      ],
+      "purpose": "garden around guidance; exclude its parcel and entry paths"
+    },
+    {
+      "name": "Hồ cảnh Sơn Môn",
+      "polygon": [
+        [
+          112,
+          105
+        ],
+        [
+          124,
+          106
+        ],
+        [
+          124,
+          127
+        ],
+        [
+          112,
+          127
+        ]
+      ],
+      "purpose": "lake / rocks and quiet southern approach"
+    },
+    {
+      "name": "Đai rừng / sườn núi",
+      "purpose": "outer 6-8 cell margin; nonrectangular hill and tree clusters, no mandatory built boundary"
+    },
+    {
+      "name": "Suối và cầu đá mái che",
+      "purpose": "outside south core y>=160; ceremonial access x106; detail to review separately"
+    }
+  ],
+  "validation": {
+    "reserved_rects": 10,
+    "all_source_footprints_fit_at_1_to_1": true,
+    "reserved_rects_overlap_area": 0,
+    "road_reserved_overlap_area": 0,
+    "road_components": 1,
+    "all_reserved_rects_touch_road": true,
+    "reference_functions": 16,
+    "ci265_groups_below_0_5": 8,
+    "ci265_groups_below_0_75": 15,
+    "ci265_min_scale": 0.2645143443639121
+  },
+  "limits": "Design-only proposed expansion; not previous JSON recovery, not approved map/land/unlock/door/pathfinding. Internal silhouettes approximate source construction calls; exact new terrain, path to each door, subfunction-specific asset binding and appearance await owner approval. No render of new perspective or runtime activation."
+}
