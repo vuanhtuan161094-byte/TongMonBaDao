@@ -1,0 +1,260 @@
+{
+  "source_pin": "b945bc04d0d9f18859239f46f8aa03f275468cf9",
+  "source_blobs": {
+    "godot/data/combat/v63_sword_combat_catalog.json": "091a54335feb8ed2b6d328974c0540ef0357c189",
+    "godot/data/combat/r24_direct_skill_study.json": "a6682220cf623698dbb7e5cf3fedbc8a00deae23",
+    "godot/data/combat/r24_earned_techniques.json": "cbd6c6162b46eca51ae83b2df265a2e7bf1ba790",
+    "godot/src/simulation/combat/v63_sword_skill_combat_system.gd": "75d856b40029fac545352ec401555eeb9fe9e2e7",
+    "godot/src/simulation/combat/v63_human_skill_combat_system.gd": "afa9ffce8f59d142eeb4ac58aa9034e57e46dbfd",
+    "godot/src/simulation/combat/map_battle_v2.gd": "9076223b7309a71d89981c64c36fb46d8bf3ab27",
+    "godot/src/simulation/technique/v63_learning_system.gd": "5a24df34a0e69d48f8d933f21a29148c4a1aaf6b",
+    "godot/src/simulation/combat/v63_pve_mastery_receipts.gd": "d64cd7c3ce9dd8d1b54188201ff8ebbb6ff73249"
+  },
+  "consumer_read_pin": "d8c729d3",
+  "owner_selected": {
+    "caps": {
+      "basic": 3.5,
+      "active": 6,
+      "ultimate": 8
+    },
+    "reward_exponent": 1.35,
+    "status": "OWNER_SELECTED_DAMAGE_ENVELOPE_ONLY"
+  },
+  "counts": {
+    "nodes": 183,
+    "families": 35,
+    "common": 6,
+    "direct_routes": 160,
+    "techniques": 28,
+    "effects": {
+      "damage": 62,
+      "guard": 17,
+      "mobility": 8,
+      "passive": 81,
+      "innate": 15
+    },
+    "assertions": 20
+  },
+  "tests": [
+    {
+      "name": "Exact 183 IDs, 35 families, six shared, three×59 branch rows",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "All raw source rows and 160 direct routes preserved",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Parents same family; 12 rare exact replacements",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Two missing guard rares; effect practice and no price approval",
+      "pass": true,
+      "detail": [
+        "tmb.skill.sword.ho_kiem.ultimate.rare.a",
+        "tmb.skill.sword.ho_kiem.ultimate.rare.b"
+      ]
+    },
+    {
+      "name": "Grandmaster exact Lv1/Lv100 damage endpoints",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Guard independent cap and mobility unchanged range",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "15 derived innate forms no personal mastery",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "15 full legal builds, each 12 distinct families",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "28 unique technique source rows, effects flags false",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Original timing/caps, single hit per target",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Ngự candidate threat vs geometry, valid distinct choices",
+      "pass": true,
+      "detail": {
+        "A": "b",
+        "B": "a",
+        "targets": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    },
+    {
+      "name": "Line excludes lateral and dead targets",
+      "pass": true,
+      "detail": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "name": "Single committed target outside range misses",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Sát hold ≤8s and legal fallback",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Hộ same-party cap3",
+      "pass": true,
+      "detail": [
+        "caster",
+        "a1",
+        "a2"
+      ]
+    },
+    {
+      "name": "Proposed weaker refresh cannot extend stronger guard",
+      "pass": true,
+      "detail": {
+        "early": 0.55,
+        "after": 0.2
+      }
+    },
+    {
+      "name": "Proposed strongest-only reflect budget",
+      "pass": true,
+      "detail": {
+        "reflect": 13.200000000000001,
+        "recursive": false
+      }
+    },
+    {
+      "name": "Candidate credit dedup and zero rejected credit",
+      "pass": true,
+      "detail": {
+        "qualified_seconds": 16
+      }
+    },
+    {
+      "name": "Rare hypothetical gate rejects insufficient or incomplete study",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "All native tests NOT_RUN and VFX HOLD",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "blockers": [
+    [
+      "S01",
+      "Basic receipt",
+      "MapBattleV2._deal_direct uses r24_basic_practice_recorded once per encounter. Legacy gate preserved; actual repeated basic family XP needs authorized new receipt stream."
+    ],
+    [
+      "S02",
+      "A/B selector",
+      "_is_p1_lineage_skill excludes Sword. Single Sword guard defaults self; circle same-party cap. All distinct A/B selector/context rules are proposals, not existing consumers."
+    ],
+    [
+      "S03",
+      "Guard expiry and credit",
+      "Shared guard resolver min remaining factor + max expiry can extend strong guard via weaker refresh. Current effect practice credits valid protection application, not necessarily actual mitigation. Future proposal per-source root/target/owner/power/start/end; strongest valid at hit, attribute actual reduction once. Preserve raw R24 gate."
+    ],
+    [
+      "S04",
+      "Reflect overlap",
+      "guard_reflection_profile strongest-only, defender-owned, .30 cap before gear; passive04 may be dominated by passive05. REWORK_PROPOSED; no additive reflect, group passive transfer, recursion or extra proc."
+    ],
+    [
+      "S05",
+      "Rare guard access",
+      "Two rare guard ultimates absent R24. Propose matching divine parent/effect practice; parity cost reference only, economy freeze prevents activation."
+    ],
+    [
+      "S06",
+      "Burst",
+      "Prior Grandmaster 15/15 mirrored equal Lv100 fixtures end ≤3s; human Vạn Kiếm 205.6% and Nhất Kiếm 246.7% of same-tier Core HP per packet. Geometry alone not proof of point-blank counterplay; per-node review before runtime."
+    ],
+    [
+      "S07",
+      "Mastery receipt and training",
+      "M15/16/18–22, normalized family ledger, migration, passive training/catch-up remain pending. Sword mentor consumer absent; no fake innate levels."
+    ],
+    [
+      "S08",
+      "Names",
+      "Catalogue Sát A/B Đoạn Ảnh/Tĩnh Phong, Hộ Thiết Bích/Hồi Kiếm differs from earlier prose. Use exact IDs and source labels, no rename; display approval pending."
+    ],
+    [
+      "S09",
+      "Implementation scope",
+      "Catalogue OFF and enabled false; existing actor/sect opt-in and earned acquisition separate. 160 source declarations not 160 learned; 28 technique source effects flags false. No Godot/Save/native/CI acceptance."
+    ],
+    [
+      "S10",
+      "Modifier budget",
+      "Prior utility candidate only: ordinary passive delta ×2, tempo/reflect delta ×1.5; aggregate mastery-only guard residual ≥85% pre-mastery residual. Need root/gear/công pháp/lifesteal/reflect/actual throughput review."
+    ]
+  ],
+  "rare_route_proposals": [
+    {
+      "status": "HOLD_ECONOMY_FREEZE",
+      "id": "tmb.skill.sword.ho_kiem.ultimate.rare.a",
+      "source_skill_id": "tmb.skill.sword.ho_kiem.ultimate.divine.a",
+      "required_parent_node": "tmb.skill.sword.ho_kiem.ultimate.divine.a",
+      "required_realm": 21,
+      "required_map": "hunt_r21",
+      "practice_kind": "effect",
+      "practice_receipts": 40,
+      "previous_mastery": 2500,
+      "compatible_main_mastery_stage": 3,
+      "personal_completed_paid_receipt": true,
+      "parity_reference_only": {
+        "study_ticks": 288,
+        "contribution": 480,
+        "spirit_stones": 192
+      },
+      "cost_status": "NO_NEW_PRICE_APPROVED"
+    },
+    {
+      "status": "HOLD_ECONOMY_FREEZE",
+      "id": "tmb.skill.sword.ho_kiem.ultimate.rare.b",
+      "source_skill_id": "tmb.skill.sword.ho_kiem.ultimate.divine.b",
+      "required_parent_node": "tmb.skill.sword.ho_kiem.ultimate.divine.b",
+      "required_realm": 21,
+      "required_map": "hunt_r21",
+      "practice_kind": "effect",
+      "practice_receipts": 40,
+      "previous_mastery": 2500,
+      "compatible_main_mastery_stage": 3,
+      "personal_completed_paid_receipt": true,
+      "parity_reference_only": {
+        "study_ticks": 288,
+        "contribution": 480,
+        "spirit_stones": 192
+      },
+      "cost_status": "NO_NEW_PRICE_APPROVED"
+    }
+  ],
+  "limitations": "Static/pure fixtures; no runtime, Godot/Save, owner branch acceptance (0/36)."
+}

@@ -1,0 +1,824 @@
+{
+  "status": "COMMON_REFERENCE_ONLY",
+  "source_pin": "b945bc04d0d9f18859239f46f8aa03f275468cf9",
+  "source_blobs": {
+    "godot/data/combat/v63_sword_combat_catalog.json": "091a54335feb8ed2b6d328974c0540ef0357c189",
+    "godot/data/combat/r24_direct_skill_study.json": "a6682220cf623698dbb7e5cf3fedbc8a00deae23",
+    "godot/data/combat/r24_earned_techniques.json": "cbd6c6162b46eca51ae83b2df265a2e7bf1ba790",
+    "godot/src/simulation/combat/v63_sword_skill_combat_system.gd": "75d856b40029fac545352ec401555eeb9fe9e2e7",
+    "godot/src/simulation/combat/v63_human_skill_combat_system.gd": "afa9ffce8f59d142eeb4ac58aa9034e57e46dbfd",
+    "godot/src/simulation/combat/map_battle_v2.gd": "9076223b7309a71d89981c64c36fb46d8bf3ab27",
+    "godot/src/simulation/technique/v63_learning_system.gd": "5a24df34a0e69d48f8d933f21a29148c4a1aaf6b",
+    "godot/src/simulation/combat/v63_pve_mastery_receipts.gd": "d64cd7c3ce9dd8d1b54188201ff8ebbb6ff73249"
+  },
+  "consumer_read_pin": "d8c729d3",
+  "records": [
+    {
+      "id": "tmb.skill.sword.basic.human",
+      "family_id": "tmb.skill.sword.basic",
+      "branch": "common",
+      "name": "Tâm Kiếm Nhập Môn",
+      "source": {
+        "id": "tmb.skill.sword.basic.human",
+        "family_id": "tmb.skill.sword.basic",
+        "node_id": "tmb.skill.sword.basic.human",
+        "name": "Tâm Kiếm Nhập Môn",
+        "school": "sword",
+        "branch": "",
+        "slot": "basic",
+        "tier": "human",
+        "family_slot": "basic",
+        "generation": "human",
+        "lineage": "base",
+        "source_codex_id": "",
+        "archivable": false,
+        "effect": "damage",
+        "damage_ratio": 1,
+        "range": 2.2,
+        "cast_time": 0,
+        "cooldown": 1.8,
+        "projectile_speed": 0,
+        "element": "metal",
+        "shape": "single_target",
+        "radius": 0,
+        "target_limit": 1,
+        "power": 0,
+        "duration": 0,
+        "poison_stacks": 0,
+        "passive_modifiers": {},
+        "animation_key": "v63_sword_common_basic_human_base",
+        "vfx_key": "v63_sword_original_common_basic",
+        "candidate_status": "CANDIDATE_GATED_SOURCE_PENDING",
+        "balance_status": "candidate_needs_qa",
+        "parent_skill_id": "",
+        "replaces_skill_id": "",
+        "rarity": "",
+        "variant_type": "base"
+      },
+      "source_route": null,
+      "learning": {
+        "status": "COMMON_SECT_TRAINING_NO_R24_ROW",
+        "required_sect_training_floor": 1,
+        "personal_form_required": true,
+        "predecessor": null,
+        "raw_previous_mastery": null,
+        "rare_personal_receipt": false,
+        "route_proposal": null
+      },
+      "design": {
+        "disposition": "REFINE_PROPOSED",
+        "status": "RESEARCH_CANDIDATE",
+        "basis": "HYBRID_COMBINED_ATK; existing Tu Vi learning gate, no equal Body gate",
+        "function": "Tâm Kiếm đơn đích, lấp nhịp giữa các chiêu.",
+        "lineage_behavior": "Tâm Kiếm đơn đích, lấp nhịp giữa các chiêu.",
+        "stage": "Human baseline",
+        "counterplay": "Ngoài tầm hoặc hủy windup không sinh hit. Không tăng tầm theo Ngự Kiếm.",
+        "mastery_evidence": "Actual HP damage; current R24 basic receipt once per encounter.",
+        "grandmaster_cap": 3.5,
+        "reward_exponent": 1.35,
+        "levels": {
+          "1": {
+            "damage_ratio": 1
+          },
+          "20": {
+            "damage_ratio": 1.269246
+          },
+          "40": {
+            "damage_ratio": 1.710836
+          },
+          "60": {
+            "damage_ratio": 2.243033
+          },
+          "80": {
+            "damage_ratio": 2.84344
+          },
+          "100": {
+            "damage_ratio": 3.5
+          }
+        },
+        "utility_status": null,
+        "target_geometry": "commit single target; recheck range at release",
+        "target_cap": 1,
+        "hit_budget": {
+          "per_target": 1,
+          "max": 1
+        },
+        "ai": {
+          "priority": "cadence filler",
+          "selector": "Tâm Kiếm đơn đích, lấp nhịp giữa các chiêu.",
+          "fallback": "valid target or no cast",
+          "commit": "one primary action; no retarget after commit or cooldown reset"
+        },
+        "timing": {
+          "source_cast": 0,
+          "source_cd": 1.8,
+          "world_factor": 1.5,
+          "step": 0.25,
+          "reference_windup": 0.5,
+          "reference_cd": 2.75,
+          "recovery": 0.375,
+          "source_duration": 0,
+          "projectile_speed": 0,
+          "travel": "distance/speed×1.5 once where applicable; actual mobility path timing separate"
+        },
+        "stack": "one root, no extra proc",
+        "advanced": "No advanced grant"
+      },
+      "consumer": {
+        "source": "MapBattleV2.world_basic_timing/_deal_direct; basic_ratio; R24 basic practice once/encounter",
+        "status": "SOURCE_CONSUMER_GATED",
+        "proposed_not_implemented": "Grandmaster/family receipts/AI scopes/guard lifecycle",
+        "native_test": "NOT_RUN"
+      },
+      "vfx": {
+        "status": "HOLD_SEMANTICS_ONLY",
+        "animation_key": "v63_sword_common_basic_human_base",
+        "vfx_key": "v63_sword_original_common_basic",
+        "projection": "25:13",
+        "anchor": "actual caster and target/center/heading",
+        "events": [
+          "cast_start",
+          "release",
+          "hit/status/miss",
+          "expiry if applicable"
+        ],
+        "geometry": "single_target",
+        "visual_count_not_hit_count": true
+      },
+      "acceptance": "NOT_OWNER_ACCEPTED_NOT_RUNTIME"
+    },
+    {
+      "id": "tmb.skill.sword.basic.immortal.base",
+      "family_id": "tmb.skill.sword.basic",
+      "branch": "common",
+      "name": "Tâm Kiếm Nhập Môn · Tiên Giai",
+      "source": {
+        "id": "tmb.skill.sword.basic.immortal.base",
+        "family_id": "tmb.skill.sword.basic",
+        "node_id": "tmb.skill.sword.basic.immortal.base",
+        "name": "Tâm Kiếm Nhập Môn · Tiên Giai",
+        "school": "sword",
+        "branch": "",
+        "slot": "basic",
+        "tier": "immortal",
+        "family_slot": "basic",
+        "generation": "immortal",
+        "lineage": "base",
+        "source_codex_id": "",
+        "archivable": false,
+        "effect": "damage",
+        "damage_ratio": 1.08,
+        "range": 2.376,
+        "cast_time": 0,
+        "cooldown": 1.6667,
+        "projectile_speed": 0,
+        "element": "metal",
+        "shape": "single_target",
+        "radius": 0,
+        "target_limit": 1,
+        "power": 0,
+        "duration": 0,
+        "poison_stacks": 0,
+        "passive_modifiers": {},
+        "animation_key": "v63_sword_common_basic_immortal_base",
+        "vfx_key": "v63_sword_original_common_basic",
+        "candidate_status": "CANDIDATE_GATED_SOURCE_PENDING",
+        "balance_status": "candidate_needs_qa",
+        "parent_skill_id": "tmb.skill.sword.basic.human",
+        "replaces_skill_id": "",
+        "rarity": "",
+        "variant_type": "successor"
+      },
+      "source_route": null,
+      "learning": {
+        "status": "COMMON_SECT_TRAINING_NO_R24_ROW",
+        "required_sect_training_floor": 101,
+        "personal_form_required": true,
+        "predecessor": "tmb.skill.sword.basic.human",
+        "raw_previous_mastery": null,
+        "rare_personal_receipt": false,
+        "route_proposal": null
+      },
+      "design": {
+        "disposition": "REFINE_PROPOSED",
+        "status": "RESEARCH_CANDIDATE",
+        "basis": "HYBRID_COMBINED_ATK; existing Tu Vi learning gate, no equal Body gate",
+        "function": "Tâm Kiếm đơn đích, lấp nhịp giữa các chiêu.",
+        "lineage_behavior": "Tâm Kiếm đơn đích, lấp nhịp giữa các chiêu.",
+        "stage": "Owned Tiên A/B form",
+        "counterplay": "Ngoài tầm hoặc hủy windup không sinh hit. Không tăng tầm theo Ngự Kiếm.",
+        "mastery_evidence": "Actual HP damage; current R24 basic receipt once per encounter.",
+        "grandmaster_cap": 3.5,
+        "reward_exponent": 1.35,
+        "levels": {
+          "1": {
+            "damage_ratio": 1.08
+          },
+          "20": {
+            "damage_ratio": 1.370786
+          },
+          "40": {
+            "damage_ratio": 1.847703
+          },
+          "60": {
+            "damage_ratio": 2.422476
+          },
+          "80": {
+            "damage_ratio": 3.070915
+          },
+          "100": {
+            "damage_ratio": 3.78
+          }
+        },
+        "utility_status": null,
+        "target_geometry": "commit single target; recheck range at release",
+        "target_cap": 1,
+        "hit_budget": {
+          "per_target": 1,
+          "max": 1
+        },
+        "ai": {
+          "priority": "cadence filler",
+          "selector": "Tâm Kiếm đơn đích, lấp nhịp giữa các chiêu.",
+          "fallback": "valid target or no cast",
+          "commit": "one primary action; no retarget after commit or cooldown reset"
+        },
+        "timing": {
+          "source_cast": 0,
+          "source_cd": 1.6667,
+          "world_factor": 1.5,
+          "step": 0.25,
+          "reference_windup": 0.5,
+          "reference_cd": 2.75,
+          "recovery": 0.375,
+          "source_duration": 0,
+          "projectile_speed": 0,
+          "travel": "distance/speed×1.5 once where applicable; actual mobility path timing separate"
+        },
+        "stack": "one root, no extra proc",
+        "advanced": "Tướng visual by default; real Vực/Tắc/state HOLD"
+      },
+      "consumer": {
+        "source": "MapBattleV2.world_basic_timing/_deal_direct; basic_ratio; R24 basic practice once/encounter",
+        "status": "SOURCE_CONSUMER_GATED",
+        "proposed_not_implemented": "Grandmaster/family receipts/AI scopes/guard lifecycle",
+        "native_test": "NOT_RUN"
+      },
+      "vfx": {
+        "status": "HOLD_SEMANTICS_ONLY",
+        "animation_key": "v63_sword_common_basic_immortal_base",
+        "vfx_key": "v63_sword_original_common_basic",
+        "projection": "25:13",
+        "anchor": "actual caster and target/center/heading",
+        "events": [
+          "cast_start",
+          "release",
+          "hit/status/miss",
+          "expiry if applicable"
+        ],
+        "geometry": "single_target",
+        "visual_count_not_hit_count": true
+      },
+      "acceptance": "NOT_OWNER_ACCEPTED_NOT_RUNTIME"
+    },
+    {
+      "id": "tmb.skill.sword.basic.divine.base",
+      "family_id": "tmb.skill.sword.basic",
+      "branch": "common",
+      "name": "Tâm Kiếm Nhập Môn · Thần Giai",
+      "source": {
+        "id": "tmb.skill.sword.basic.divine.base",
+        "family_id": "tmb.skill.sword.basic",
+        "node_id": "tmb.skill.sword.basic.divine.base",
+        "name": "Tâm Kiếm Nhập Môn · Thần Giai",
+        "school": "sword",
+        "branch": "",
+        "slot": "basic",
+        "tier": "divine",
+        "family_slot": "basic",
+        "generation": "divine",
+        "lineage": "base",
+        "source_codex_id": "",
+        "archivable": false,
+        "effect": "damage",
+        "damage_ratio": 1.16,
+        "range": 2.552,
+        "cast_time": 0,
+        "cooldown": 1.5517,
+        "projectile_speed": 0,
+        "element": "metal",
+        "shape": "single_target",
+        "radius": 0,
+        "target_limit": 1,
+        "power": 0,
+        "duration": 0,
+        "poison_stacks": 0,
+        "passive_modifiers": {},
+        "animation_key": "v63_sword_common_basic_divine_base",
+        "vfx_key": "v63_sword_original_common_basic",
+        "candidate_status": "CANDIDATE_GATED_SOURCE_PENDING",
+        "balance_status": "candidate_needs_qa",
+        "parent_skill_id": "tmb.skill.sword.basic.immortal.base",
+        "replaces_skill_id": "",
+        "rarity": "",
+        "variant_type": "successor"
+      },
+      "source_route": null,
+      "learning": {
+        "status": "COMMON_SECT_TRAINING_NO_R24_ROW",
+        "required_sect_training_floor": 201,
+        "personal_form_required": true,
+        "predecessor": "tmb.skill.sword.basic.immortal.base",
+        "raw_previous_mastery": null,
+        "rare_personal_receipt": false,
+        "route_proposal": null
+      },
+      "design": {
+        "disposition": "REFINE_PROPOSED",
+        "status": "RESEARCH_CANDIDATE",
+        "basis": "HYBRID_COMBINED_ATK; existing Tu Vi learning gate, no equal Body gate",
+        "function": "Tâm Kiếm đơn đích, lấp nhịp giữa các chiêu.",
+        "lineage_behavior": "Tâm Kiếm đơn đích, lấp nhịp giữa các chiêu.",
+        "stage": "Thần same lineage; no automatic advanced effect",
+        "counterplay": "Ngoài tầm hoặc hủy windup không sinh hit. Không tăng tầm theo Ngự Kiếm.",
+        "mastery_evidence": "Actual HP damage; current R24 basic receipt once per encounter.",
+        "grandmaster_cap": 3.5,
+        "reward_exponent": 1.35,
+        "levels": {
+          "1": {
+            "damage_ratio": 1.16
+          },
+          "20": {
+            "damage_ratio": 1.472326
+          },
+          "40": {
+            "damage_ratio": 1.98457
+          },
+          "60": {
+            "damage_ratio": 2.601918
+          },
+          "80": {
+            "damage_ratio": 3.298391
+          },
+          "100": {
+            "damage_ratio": 4.06
+          }
+        },
+        "utility_status": null,
+        "target_geometry": "commit single target; recheck range at release",
+        "target_cap": 1,
+        "hit_budget": {
+          "per_target": 1,
+          "max": 1
+        },
+        "ai": {
+          "priority": "cadence filler",
+          "selector": "Tâm Kiếm đơn đích, lấp nhịp giữa các chiêu.",
+          "fallback": "valid target or no cast",
+          "commit": "one primary action; no retarget after commit or cooldown reset"
+        },
+        "timing": {
+          "source_cast": 0,
+          "source_cd": 1.5517,
+          "world_factor": 1.5,
+          "step": 0.25,
+          "reference_windup": 0.5,
+          "reference_cd": 2.5,
+          "recovery": 0.375,
+          "source_duration": 0,
+          "projectile_speed": 0,
+          "travel": "distance/speed×1.5 once where applicable; actual mobility path timing separate"
+        },
+        "stack": "one root, no extra proc",
+        "advanced": "Tướng visual by default; real Vực/Tắc/state HOLD"
+      },
+      "consumer": {
+        "source": "MapBattleV2.world_basic_timing/_deal_direct; basic_ratio; R24 basic practice once/encounter",
+        "status": "SOURCE_CONSUMER_GATED",
+        "proposed_not_implemented": "Grandmaster/family receipts/AI scopes/guard lifecycle",
+        "native_test": "NOT_RUN"
+      },
+      "vfx": {
+        "status": "HOLD_SEMANTICS_ONLY",
+        "animation_key": "v63_sword_common_basic_divine_base",
+        "vfx_key": "v63_sword_original_common_basic",
+        "projection": "25:13",
+        "anchor": "actual caster and target/center/heading",
+        "events": [
+          "cast_start",
+          "release",
+          "hit/status/miss",
+          "expiry if applicable"
+        ],
+        "geometry": "single_target",
+        "visual_count_not_hit_count": true
+      },
+      "acceptance": "NOT_OWNER_ACCEPTED_NOT_RUNTIME"
+    },
+    {
+      "id": "tmb.skill.sword.mobility.human",
+      "family_id": "tmb.skill.sword.mobility",
+      "branch": "common",
+      "name": "Đạp Kiếm Tầm Phong",
+      "source": {
+        "id": "tmb.skill.sword.mobility.human",
+        "family_id": "tmb.skill.sword.mobility",
+        "node_id": "tmb.skill.sword.mobility.human",
+        "name": "Đạp Kiếm Tầm Phong",
+        "school": "sword",
+        "branch": "",
+        "slot": "mobility",
+        "tier": "human",
+        "family_slot": "mobility",
+        "generation": "human",
+        "lineage": "base",
+        "source_codex_id": "",
+        "archivable": false,
+        "effect": "mobility",
+        "damage_ratio": 0,
+        "range": 6,
+        "cast_time": 0.08,
+        "cooldown": 10,
+        "projectile_speed": 0,
+        "element": "metal",
+        "shape": "single_target",
+        "radius": 0,
+        "target_limit": 1,
+        "power": 0,
+        "duration": 0.35,
+        "poison_stacks": 0,
+        "passive_modifiers": {},
+        "animation_key": "v63_sword_common_mobility_human_base",
+        "vfx_key": "v63_sword_original_common_mobility",
+        "candidate_status": "CANDIDATE_GATED_SOURCE_PENDING",
+        "balance_status": "candidate_needs_qa",
+        "parent_skill_id": "",
+        "replaces_skill_id": "",
+        "rarity": "",
+        "variant_type": "base"
+      },
+      "source_route": null,
+      "learning": {
+        "status": "COMMON_SECT_TRAINING_NO_R24_ROW",
+        "required_sect_training_floor": 2,
+        "personal_form_required": true,
+        "predecessor": null,
+        "raw_previous_mastery": null,
+        "rare_personal_receipt": false,
+        "route_proposal": null
+      },
+      "design": {
+        "disposition": "REFINE_PROPOSED",
+        "status": "RESEARCH_CANDIDATE",
+        "basis": "SOURCE_CHANNEL_ONLY",
+        "function": "Đạp Kiếm theo đường hợp lệ để vào tầm.",
+        "lineage_behavior": "Đạp Kiếm theo đường hợp lệ để vào tầm.",
+        "stage": "Human baseline",
+        "counterplay": "Blocked path, vượt range hoặc đã đủ gần thì không cast; không teleport.",
+        "mastery_evidence": "Hoàn thành di chuyển có ích, không XP theo ô.",
+        "grandmaster_cap": null,
+        "reward_exponent": null,
+        "levels": {
+          "1": {
+            "duration_candidate": 0.35,
+            "range": 6
+          },
+          "20": {
+            "duration_candidate": 0.436044,
+            "range": 6
+          },
+          "40": {
+            "duration_candidate": 0.508556,
+            "range": 6
+          },
+          "60": {
+            "duration_candidate": 0.575425,
+            "range": 6
+          },
+          "80": {
+            "duration_candidate": 0.638909,
+            "range": 6
+          },
+          "100": {
+            "duration_candidate": 0.7,
+            "range": 6
+          }
+        },
+        "utility_status": "PRIOR_CANDIDATE_NOT_APPROVED",
+        "target_geometry": "legal world path",
+        "target_cap": 1,
+        "hit_budget": null,
+        "ai": {
+          "priority": "route need only",
+          "selector": "Đạp Kiếm theo đường hợp lệ để vào tầm.",
+          "fallback": "ordinary legal movement",
+          "commit": "one primary action; no retarget after commit or cooldown reset"
+        },
+        "timing": {
+          "source_cast": 0.08,
+          "source_cd": 10,
+          "world_factor": 1.5,
+          "step": 0.25,
+          "reference_windup": null,
+          "reference_cd": 15,
+          "recovery": 0.75,
+          "source_duration": 0.35,
+          "projectile_speed": 0,
+          "travel": "distance/speed×1.5 once where applicable; actual mobility path timing separate"
+        },
+        "stack": "one root, no extra proc",
+        "advanced": "No advanced grant"
+      },
+      "consumer": {
+        "source": "_try_world_mobility/complete_earned_mobility; actual path",
+        "status": "SOURCE_CONSUMER_GATED",
+        "proposed_not_implemented": "Grandmaster/family receipts/AI scopes/guard lifecycle",
+        "native_test": "NOT_RUN"
+      },
+      "vfx": {
+        "status": "HOLD_SEMANTICS_ONLY",
+        "animation_key": "v63_sword_common_mobility_human_base",
+        "vfx_key": "v63_sword_original_common_mobility",
+        "projection": "25:13",
+        "anchor": "actual route",
+        "events": [
+          "v63_mobility",
+          "actual completion"
+        ],
+        "geometry": "single_target",
+        "visual_count_not_hit_count": true
+      },
+      "acceptance": "NOT_OWNER_ACCEPTED_NOT_RUNTIME"
+    },
+    {
+      "id": "tmb.skill.sword.mobility.immortal.base",
+      "family_id": "tmb.skill.sword.mobility",
+      "branch": "common",
+      "name": "Đạp Kiếm Tầm Phong · Tiên Giai",
+      "source": {
+        "id": "tmb.skill.sword.mobility.immortal.base",
+        "family_id": "tmb.skill.sword.mobility",
+        "node_id": "tmb.skill.sword.mobility.immortal.base",
+        "name": "Đạp Kiếm Tầm Phong · Tiên Giai",
+        "school": "sword",
+        "branch": "",
+        "slot": "mobility",
+        "tier": "immortal",
+        "family_slot": "mobility",
+        "generation": "immortal",
+        "lineage": "base",
+        "source_codex_id": "",
+        "archivable": false,
+        "effect": "mobility",
+        "damage_ratio": 0,
+        "range": 6.48,
+        "cast_time": 0.0741,
+        "cooldown": 9.2593,
+        "projectile_speed": 0,
+        "element": "metal",
+        "shape": "single_target",
+        "radius": 0,
+        "target_limit": 1,
+        "power": 0,
+        "duration": 0.378,
+        "poison_stacks": 0,
+        "passive_modifiers": {},
+        "animation_key": "v63_sword_common_mobility_immortal_base",
+        "vfx_key": "v63_sword_original_common_mobility",
+        "candidate_status": "CANDIDATE_GATED_SOURCE_PENDING",
+        "balance_status": "candidate_needs_qa",
+        "parent_skill_id": "tmb.skill.sword.mobility.human",
+        "replaces_skill_id": "",
+        "rarity": "",
+        "variant_type": "successor"
+      },
+      "source_route": null,
+      "learning": {
+        "status": "COMMON_SECT_TRAINING_NO_R24_ROW",
+        "required_sect_training_floor": 101,
+        "personal_form_required": true,
+        "predecessor": "tmb.skill.sword.mobility.human",
+        "raw_previous_mastery": null,
+        "rare_personal_receipt": false,
+        "route_proposal": null
+      },
+      "design": {
+        "disposition": "REFINE_PROPOSED",
+        "status": "RESEARCH_CANDIDATE",
+        "basis": "SOURCE_CHANNEL_ONLY",
+        "function": "Đạp Kiếm theo đường hợp lệ để vào tầm.",
+        "lineage_behavior": "Đạp Kiếm theo đường hợp lệ để vào tầm.",
+        "stage": "Owned Tiên A/B form",
+        "counterplay": "Blocked path, vượt range hoặc đã đủ gần thì không cast; không teleport.",
+        "mastery_evidence": "Hoàn thành di chuyển có ích, không XP theo ô.",
+        "grandmaster_cap": null,
+        "reward_exponent": null,
+        "levels": {
+          "1": {
+            "duration_candidate": 0.378,
+            "range": 6.48
+          },
+          "20": {
+            "duration_candidate": 0.470927,
+            "range": 6.48
+          },
+          "40": {
+            "duration_candidate": 0.549241,
+            "range": 6.48
+          },
+          "60": {
+            "duration_candidate": 0.621459,
+            "range": 6.48
+          },
+          "80": {
+            "duration_candidate": 0.690022,
+            "range": 6.48
+          },
+          "100": {
+            "duration_candidate": 0.756,
+            "range": 6.48
+          }
+        },
+        "utility_status": "PRIOR_CANDIDATE_NOT_APPROVED",
+        "target_geometry": "legal world path",
+        "target_cap": 1,
+        "hit_budget": null,
+        "ai": {
+          "priority": "route need only",
+          "selector": "Đạp Kiếm theo đường hợp lệ để vào tầm.",
+          "fallback": "ordinary legal movement",
+          "commit": "one primary action; no retarget after commit or cooldown reset"
+        },
+        "timing": {
+          "source_cast": 0.0741,
+          "source_cd": 9.2593,
+          "world_factor": 1.5,
+          "step": 0.25,
+          "reference_windup": null,
+          "reference_cd": 14,
+          "recovery": 0.75,
+          "source_duration": 0.378,
+          "projectile_speed": 0,
+          "travel": "distance/speed×1.5 once where applicable; actual mobility path timing separate"
+        },
+        "stack": "one root, no extra proc",
+        "advanced": "Tướng visual by default; real Vực/Tắc/state HOLD"
+      },
+      "consumer": {
+        "source": "_try_world_mobility/complete_earned_mobility; actual path",
+        "status": "SOURCE_CONSUMER_GATED",
+        "proposed_not_implemented": "Grandmaster/family receipts/AI scopes/guard lifecycle",
+        "native_test": "NOT_RUN"
+      },
+      "vfx": {
+        "status": "HOLD_SEMANTICS_ONLY",
+        "animation_key": "v63_sword_common_mobility_immortal_base",
+        "vfx_key": "v63_sword_original_common_mobility",
+        "projection": "25:13",
+        "anchor": "actual route",
+        "events": [
+          "v63_mobility",
+          "actual completion"
+        ],
+        "geometry": "single_target",
+        "visual_count_not_hit_count": true
+      },
+      "acceptance": "NOT_OWNER_ACCEPTED_NOT_RUNTIME"
+    },
+    {
+      "id": "tmb.skill.sword.mobility.divine.base",
+      "family_id": "tmb.skill.sword.mobility",
+      "branch": "common",
+      "name": "Đạp Kiếm Tầm Phong · Thần Giai",
+      "source": {
+        "id": "tmb.skill.sword.mobility.divine.base",
+        "family_id": "tmb.skill.sword.mobility",
+        "node_id": "tmb.skill.sword.mobility.divine.base",
+        "name": "Đạp Kiếm Tầm Phong · Thần Giai",
+        "school": "sword",
+        "branch": "",
+        "slot": "mobility",
+        "tier": "divine",
+        "family_slot": "mobility",
+        "generation": "divine",
+        "lineage": "base",
+        "source_codex_id": "",
+        "archivable": false,
+        "effect": "mobility",
+        "damage_ratio": 0,
+        "range": 6.96,
+        "cast_time": 0.069,
+        "cooldown": 8.6207,
+        "projectile_speed": 0,
+        "element": "metal",
+        "shape": "single_target",
+        "radius": 0,
+        "target_limit": 1,
+        "power": 0,
+        "duration": 0.406,
+        "poison_stacks": 0,
+        "passive_modifiers": {},
+        "animation_key": "v63_sword_common_mobility_divine_base",
+        "vfx_key": "v63_sword_original_common_mobility",
+        "candidate_status": "CANDIDATE_GATED_SOURCE_PENDING",
+        "balance_status": "candidate_needs_qa",
+        "parent_skill_id": "tmb.skill.sword.mobility.immortal.base",
+        "replaces_skill_id": "",
+        "rarity": "",
+        "variant_type": "successor"
+      },
+      "source_route": null,
+      "learning": {
+        "status": "COMMON_SECT_TRAINING_NO_R24_ROW",
+        "required_sect_training_floor": 201,
+        "personal_form_required": true,
+        "predecessor": "tmb.skill.sword.mobility.immortal.base",
+        "raw_previous_mastery": null,
+        "rare_personal_receipt": false,
+        "route_proposal": null
+      },
+      "design": {
+        "disposition": "REFINE_PROPOSED",
+        "status": "RESEARCH_CANDIDATE",
+        "basis": "SOURCE_CHANNEL_ONLY",
+        "function": "Đạp Kiếm theo đường hợp lệ để vào tầm.",
+        "lineage_behavior": "Đạp Kiếm theo đường hợp lệ để vào tầm.",
+        "stage": "Thần same lineage; no automatic advanced effect",
+        "counterplay": "Blocked path, vượt range hoặc đã đủ gần thì không cast; không teleport.",
+        "mastery_evidence": "Hoàn thành di chuyển có ích, không XP theo ô.",
+        "grandmaster_cap": null,
+        "reward_exponent": null,
+        "levels": {
+          "1": {
+            "duration_candidate": 0.406,
+            "range": 6.96
+          },
+          "20": {
+            "duration_candidate": 0.505811,
+            "range": 6.96
+          },
+          "40": {
+            "duration_candidate": 0.589925,
+            "range": 6.96
+          },
+          "60": {
+            "duration_candidate": 0.667493,
+            "range": 6.96
+          },
+          "80": {
+            "duration_candidate": 0.741135,
+            "range": 6.96
+          },
+          "100": {
+            "duration_candidate": 0.812,
+            "range": 6.96
+          }
+        },
+        "utility_status": "PRIOR_CANDIDATE_NOT_APPROVED",
+        "target_geometry": "legal world path",
+        "target_cap": 1,
+        "hit_budget": null,
+        "ai": {
+          "priority": "route need only",
+          "selector": "Đạp Kiếm theo đường hợp lệ để vào tầm.",
+          "fallback": "ordinary legal movement",
+          "commit": "one primary action; no retarget after commit or cooldown reset"
+        },
+        "timing": {
+          "source_cast": 0.069,
+          "source_cd": 8.6207,
+          "world_factor": 1.5,
+          "step": 0.25,
+          "reference_windup": null,
+          "reference_cd": 13,
+          "recovery": 0.75,
+          "source_duration": 0.406,
+          "projectile_speed": 0,
+          "travel": "distance/speed×1.5 once where applicable; actual mobility path timing separate"
+        },
+        "stack": "one root, no extra proc",
+        "advanced": "Tướng visual by default; real Vực/Tắc/state HOLD"
+      },
+      "consumer": {
+        "source": "_try_world_mobility/complete_earned_mobility; actual path",
+        "status": "SOURCE_CONSUMER_GATED",
+        "proposed_not_implemented": "Grandmaster/family receipts/AI scopes/guard lifecycle",
+        "native_test": "NOT_RUN"
+      },
+      "vfx": {
+        "status": "HOLD_SEMANTICS_ONLY",
+        "animation_key": "v63_sword_common_mobility_divine_base",
+        "vfx_key": "v63_sword_original_common_mobility",
+        "projection": "25:13",
+        "anchor": "actual route",
+        "events": [
+          "v63_mobility",
+          "actual completion"
+        ],
+        "geometry": "single_target",
+        "visual_count_not_hit_count": true
+      },
+      "acceptance": "NOT_OWNER_ACCEPTED_NOT_RUNTIME"
+    }
+  ]
+}

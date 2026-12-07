@@ -204,7 +204,7 @@
     "VFX production",
     "release"
   ],
-  "research_state": "W01 ready; 0/36 branch research accepted",
+  "research_state": "W01 183-node coordinated research candidates delivered; 0/36 owner-accepted branches. Grandmaster damage envelope selected; shared mastery/AI/utility/gate decisions and native counterplay remain pending.",
   "pending_systems_review": {
     "status": "PROPOSED_OWNER_REVIEW",
     "audit_baseline": "b53c4fbc9c43ea7b0a7b346b01c9ad15f229011b",
@@ -232,7 +232,22 @@
         "status": "PENDING",
         "alternatives": "A: only damage; B: new ability every level; C: modest bounded numerical improvement + 5 competence bands + authored qualitative milestones.",
         "recommendation": "C",
-        "rule": "One effect budget per family, no generic multiplier on Core, no duplicated passive/mastery effects, no compulsory new mechanic every milestone. All thresholds and caps candidate."
+        "rule": "Owner selects Grandmaster damage envelope; other utility/competence/qualitative milestones remain pending. One effect budget per family; no Core multiplier, duplicated passive/mastery effects or new mechanic per milestone.",
+        "owner_selected_damage_envelope": {
+          "status": "OWNER_SELECTED_DAMAGE_ENVELOPE_ONLY",
+          "choice": "A — GRANDMASTER",
+          "date": "2026-12-07 ICT",
+          "caps": {
+            "basic": 3.5,
+            "active": 6,
+            "ultimate": 8
+          },
+          "reward_exponent": 1.35,
+          "rule": "M(L)=1+(K−1)*((L−1)/99)^1.35; damage ratio once, not Core/ATK/DEF, hit count, timing or other effects.",
+          "source_pin": "b945bc04d0d9f18859239f46f8aa03f275468cf9",
+          "previous_lab": "d8c729d3fb690007949d462d8994f3429c54e120",
+          "scope": "Design damage envelope only; not implementation, utility approval, 183-node acceptance or full M15–M22 approval."
+        }
       },
       {
         "id": "M18",
@@ -293,7 +308,7 @@
         "hit_count": 2
       }
     },
-    "research_state": "W01 source audit/identity permitted; shared mastery/gate/AI design pending; no branch acceptance",
+    "research_state": "W01 183-node coordinated research candidates delivered; 0/36 owner-accepted branches. Grandmaster damage envelope selected; shared mastery/AI/utility/gate decisions and native counterplay remain pending.",
     "lab": {
       "status": "PROPOSED_OWNER_REVIEW",
       "owner_rejected_example_cap_20_percent": true,
@@ -325,7 +340,8 @@
           "id": "M17",
           "choice": "C+",
           "status": "PENDING",
-          "proposal": "Từ bỏ 20%; basic ×2.5, active damage ×4, ultimate damage ×5; passive delta ×2, tempo/reflect ×1.5; guard saturation 55% ứng viên, không hạ nền cao hơn; utility riêng."
+          "proposal": "Từ bỏ 20%; basic ×2.5, active damage ×4, ultimate damage ×5; passive delta ×2, tempo/reflect ×1.5; guard saturation 55% ứng viên, không hạ nền cao hơn; utility riêng.",
+          "supersession": "Prior damage cap recommendation superseded by owner Grandmaster; remaining utility candidates still pending."
         },
         {
           "id": "M18",
@@ -415,7 +431,68 @@
       },
       "recommendation": "Ultra ceiling p1.35 with explicit per-node risk gate; Grandmaster fallback",
       "risk": "Same tier burst and short mirror fights; no full real PvE acceptance",
-      "locked_unchanged": true
+      "locked_unchanged": true,
+      "supersession": "Research retained historically; Ultra recommendation not selected. Owner chose Grandmaster 3.5/6/8 p1.35."
+    },
+    "grandmaster": {
+      "status": "OWNER_SELECTED_DAMAGE_ENVELOPE_ONLY",
+      "choice": "A — GRANDMASTER",
+      "date": "2026-12-07 ICT",
+      "caps": {
+        "basic": 3.5,
+        "active": 6,
+        "ultimate": 8
+      },
+      "reward_exponent": 1.35,
+      "rule": "M(L)=1+(K−1)*((L−1)/99)^1.35; damage ratio once, not Core/ATK/DEF, hit count, timing or other effects.",
+      "source_pin": "b945bc04d0d9f18859239f46f8aa03f275468cf9",
+      "previous_lab": "d8c729d3fb690007949d462d8994f3429c54e120",
+      "scope": "Design damage envelope only; not implementation, utility approval, 183-node acceptance or full M15–M22 approval.",
+      "report": "docs/design/TMB_GRANDMASTER_SWORD_DESIGN_20261207.md",
+      "qa": "docs/design/TMB_GRANDMASTER_SWORD_DESIGN_QA_20261207.json",
+      "model": "docs/design/TMB_GRANDMASTER_SWORD_DESIGN_QA_20261207.mjs",
+      "common": "docs/design/TMB_GRANDMASTER_SWORD_COMMON_NODES_20261207.json",
+      "branch_reports": {
+        "ngu_kiem": "docs/design/TMB_SKILL_RESEARCH_W01_NGU_KIEM_REPORT.md",
+        "sat_kiem": "docs/design/TMB_SKILL_RESEARCH_W01_SAT_KIEM_REPORT.md",
+        "ho_kiem": "docs/design/TMB_SKILL_RESEARCH_W01_HO_KIEM_REPORT.md"
+      },
+      "branch_nodes": {
+        "ngu_kiem": "docs/design/TMB_SKILL_RESEARCH_W01_NGU_KIEM_NODES.json",
+        "sat_kiem": "docs/design/TMB_SKILL_RESEARCH_W01_SAT_KIEM_NODES.json",
+        "ho_kiem": "docs/design/TMB_SKILL_RESEARCH_W01_HO_KIEM_NODES.json"
+      },
+      "counts": {
+        "nodes": 183,
+        "families": 35,
+        "common": 6,
+        "branch_nodes": 177,
+        "direct_routes": 160,
+        "techniques": 28,
+        "static_paper_assertions": 20
+      },
+      "remaining_pending": [
+        "M15",
+        "M16",
+        "M18",
+        "M19",
+        "M20",
+        "M21",
+        "M22",
+        "M17 utility and node acceptance"
+      ],
+      "open_blockers": [
+        "basic receipt once per encounter",
+        "Sword A/B selectors not implemented; guard default self",
+        "guard source expiry/actual mitigation attribution",
+        "reflect passive overlap",
+        "two rare guard R24 routes missing; fee not approved",
+        "same-tier burst counterplay unresolved",
+        "family ledger/migration/mentorship",
+        "source display name conflicts",
+        "actual gear/root/technique/native tests"
+      ],
+      "branches_owner_accepted": 0
     }
   }
 }
