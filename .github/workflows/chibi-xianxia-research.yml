@@ -54,6 +54,7 @@ jobs:
           set -euo pipefail
           BASE=$(find "$RUNNER_TEMP/at10-original" -name jade_cultivator.blend -type f -print -quit)
           test -n "$BASE"
+          echo "1f5057a3ae14da11cec9073d06386680e8a60e95affbf617cd63c56087c3a7c6  $BASE" | sha256sum -c -
           sha256sum "$BASE" > "$RUNNER_TEMP/chibi-lab/at10-source-sha256.txt"
           "$BLENDER_BIN" -b -t 4 --factory-startup --disable-autoexec --python-exit-code 1 --python tools/art/chibi_xianxia_research/render.py -- "$BASE" "$RUNNER_TEMP/chibi-lab/AT10" AT10
       - name: Acquire only free explicitly offered Xianxia models through public download UI

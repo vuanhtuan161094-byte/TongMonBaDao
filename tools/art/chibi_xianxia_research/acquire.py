@@ -12,6 +12,8 @@ SOURCES=[
  ("GOLD","https://xiuxian2025.itch.io/01-gold-cultivator","Xianxia rigged; confirm chibi visually"),
  ("WATER","https://xiuxian2025.itch.io/you-own-this-xianxia-cultivator","Xianxia rigged; confirm chibi visually"),
  ("EARTH","https://xiuxian2025.itch.io/low-poly-3d-xianxia-daoist-cultivator-model-rigged-and-animated-for-fantasy-rpgs","Xianxia rigged; confirm chibi visually"),
+ ("INK_FAN","https://www.meshy.ai/posts/01a1eee9-a601-77ed-b11c-78b10d05d6f5","Q-style Chinese hanfu scholar; guofeng silhouette reference only; confirm actual suitability"),
+ ("CN_QUAD_MAYA","https://www.aigei.com/item/q_ban_gu_dai_xi.html","Chinese Q-style swordsman quad topology; Maya MB format metadata-only, not Blender-compatible"),
 ]
 EXT={".glb",".gltf",".fbx",".blend",".bin",".png",".jpg",".jpeg",".webp",".tga",".bmp",".dds"}
 MODEL={".glb",".gltf",".fbx",".blend"}
@@ -65,7 +67,17 @@ try:
     row["title"]=page.title()
     body=page.locator("body").inner_text(timeout=8000)
     row["page_text_excerpt"]=body[:3500]
+    row["observed_url"]=page.url
+    row["license_status"]="UNVERIFIED_RESEARCH_ONLY"
+    row["observed_price"]="UNVERIFIED"
+    row["declared_metadata"]={}
+    for key,pattern in (("vertices",r"顶点数\s*([0-9,]+)"),("faces",r"面数\s*([0-9,]+)"),("materials",r"材质数\s*([0-9,]+)"),("textures",r"贴图数\s*([0-9,]+)")):
+     hit=re.search(pattern,body)
+     if hit:row["declared_metadata"][key]=int(hit.group(1).replace(",",""))
     if "itch.io" in url:
+     hit=re.search(r"\$\s*([0-9]+(?:\.[0-9]+)?)\s*USD",body,re.I)
+     if hit:row["observed_price"]="USD "+hit.group(1)
+     elif re.search(r"Name your own price|free download",body,re.I):row["observed_price"]="FREE_OR_PWYW_VISIBLE"
      if not re.search(r"Name your own price|free download",body,re.I):
       row["reason"]="No explicit free/PWYW route visible"
      else:
@@ -77,6 +89,7 @@ try:
       if not downloads:choose(page,r"^Download$")
       page.wait_for_timeout(3000)
     elif "cgmszj.com" in url:
+     if "免费" in body:row["observed_price"]="FREE_ADVERTISED"
      if "免费" not in body:row["reason"]="Free status not visible"
      else:
       choose(page,r"^立即下载$")
@@ -88,6 +101,23 @@ try:
       else:
        choose(page,r"^免费下载$|^下载文件$|^确认下载$")
        page.wait_for_timeout(2500)
+    elif "meshy.ai" in url:
+     # Only normal public UI. No preview-buffer extraction, account creation or hidden endpoints.
+     row["license_status"]="CC0_ADVERTISED_NOT_INDEPENDENTLY_VERIFIED" if "CC0" in body else "UNVERIFIED_RESEARCH_ONLY"
+     row["observed_price"]="FREE_ADVERTISED" if re.search(r"free|CC0",body,re.I) else "UNVERIFIED"
+     if row["license_status"].startswith("CC0") and choose(page,r"^Download(?: Free 3D Model| Model)?$"):
+      page.wait_for_timeout(1500)
+      if len(ctx.pages)>1:page=ctx.pages[-1]
+      current=page.locator("body").inner_text(timeout=6000)
+      if re.search(r"Sign in to download|Log in to download|Create an account to download|登录后下载",current,re.I):
+       row["reason"]="Requires account; not bypassed"
+      elif not downloads:
+       choose(page,r"^GLB$|^Download GLB$")
+       page.wait_for_timeout(3000)
+     else:row["reason"]="No explicit public CC0 download control visible"
+    elif "aigei.com" in url:
+     row["status"]="HOLD_FORMAT"
+     row["reason"]="Metadata-only Maya binary (.mb); no supported Blender source format verified"
     if downloads:
      dl=downloads[0];filename=pathlib.Path(dl.suggested_filename).name
      incoming=root/("_incoming_"+ident);incoming.mkdir(exist_ok=True)
