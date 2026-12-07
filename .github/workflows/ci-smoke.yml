@@ -528,19 +528,25 @@ jobs:
       - name: Focused R6 field topology and target geometry
         run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/pve_r6_map_target_test.gd
 
-      - name: Capture actual New Game open-world PvE movie
+      - name: Capture actual open-world PvE movie (New Game or isolated two-team review)
         shell: bash
+        env:
+          TMB_PVE_TWO_TEAM: ${{ contains(github.event.head_commit.message, '[pve-two-team]') && '1' || '0' }}
         run: |
           set -euo pipefail
           mkdir -p "$GITHUB_WORKSPACE/onegame-pve-evidence"
           export LIBGL_ALWAYS_SOFTWARE=1
-          bash tools/qa/run_godot_strict.sh --headless --path godot --check-only --script res://tests/presentation/onegame_pve_movie_capture.gd
+          capture_script=res://tests/presentation/onegame_pve_movie_capture.gd
+          if [[ "${TMB_PVE_TWO_TEAM:-0}" == 1 ]]; then
+            capture_script=res://tests/presentation/onegame_pve_two_team_movie_capture.gd
+          fi
+          bash tools/qa/run_godot_strict.sh --headless --path godot --check-only --script "$capture_script"
           # Retain raster evidence and movie on an organic-combat failure.
           set +e
           xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh \
             --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 \
             --fixed-fps 24 --write-movie "$RUNNER_TEMP/onegame_pve.avi" \
-            -s res://tests/presentation/onegame_pve_movie_capture.gd \
+            -s "$capture_script" \
             -- "$GITHUB_WORKSPACE/onegame-pve-evidence"
           capture_status=$?
           set -e
