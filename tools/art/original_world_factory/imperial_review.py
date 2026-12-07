@@ -14,7 +14,7 @@ source=factory.read_text(encoding="utf-8").split('\ngroups={',1)[0]
 assert "def sanitize_render_geometry(" in source
 exec(compile(source,str(factory),"exec"))
 kind=sys.argv[sys.argv.index("--")+1]
-assert kind in ("hall","gate")
+assert kind in ("hall","gate","residence","cultivation","body_training","agroforestry","manufacturing","mining","logistics")
 out=Path("imperial_review")/kind
 out.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -192,14 +192,23 @@ def imperial_gate():
     for z in (3.57,4.25):cube("gate plaque gilt frame",(0,-2.01,z),(3.35,.13,.09),"imperial_gold",.02)
     for x in (-2.25,2.25):lantern(x,-1.85,3.58)
 
-(imperial_hall if kind=="hall" else imperial_gate)()
+if kind in ("hall","gate"):
+    (imperial_hall if kind=="hall" else imperial_gate)()
+else:
+    zone_file=Path(__file__).with_name("imperial_zones.py")
+    exec(compile(zone_file.read_text(encoding="utf-8"),str(zone_file),"exec"))
+    ZONE_BUILDERS[kind]()
 objs=[o for o in bpy.context.scene.objects if o.type=="MESH"]
 lo,hi=bounds(objs)
-parcel=(24,20) if kind=="hall" else (16,12)
+parcel=(24,20) if kind=="hall" else (16,12) if kind=="gate" else ZONE_PARCELS[kind]
 assert lo.x>=-parcel[0]/2-.01 and hi.x<=parcel[0]/2+.01 and lo.y>=-parcel[1]/2-.01 and hi.y<=parcel[1]/2+.01,(lo[:],hi[:],parcel)
 # Save editable scene first. Crop a real RGBA render after actual camera setup.
-N=1280 if kind=="hall" else 1024
+N=1280 if kind=="hall" else 1024 if kind=="gate" else 2560
 s,c=scene_setup(lo,hi,N)
+if kind not in ("hall","gate"):
+    # More camera clearance for large zone compounds; identical orthographic axes.
+    c.location+=c.matrix_world.to_quaternion()@Vector((0,0,60))
+    c.data.clip_end=250
 c.data.ortho_scale=N/(25*math.sqrt(2))
 # Center true 3D projected bounds, keep the verified orthographic projection.
 bpy.context.view_layer.update()
@@ -210,7 +219,7 @@ shift=(mn+mx)/2-Vector((.5,.5))
 c.location += c.matrix_world.to_quaternion()@Vector((shift.x*c.data.ortho_scale,shift.y*c.data.ortho_scale,0))
 bpy.context.view_layer.update()
 uvs=[world_to_camera_view(s,c,o.matrix_world@Vector(v)) for o in objs for v in o.bound_box]
-assert all(.015<v.x<.985 and .015<v.y<.985 for v in uvs),"camera clipping"
+assert all(.015<v.x<.985 and .015<v.y<.985 and v.z>0 for v in uvs),"camera clipping"
 origin=screen(s,c,(0,0,0),N)
 a=screen(s,c,(1,0,0),N);b=screen(s,c,(0,-1,0),N)
 projection=[[a[i]-origin[i] for i in range(2)],[b[i]-origin[i] for i in range(2)]]
@@ -232,4 +241,8 @@ raw=out/(kind+"_imperial.png")
 s.render.filepath=str(raw.resolve());bpy.ops.render.render(write_still=True)
 manifest={"status":"DESIGN_CANDIDATE_ONLY","asset":kind,"parcel":list(parcel),"bounds_min":list(lo),"bounds_max":list(hi),"projection":projection,"anchor_px":origin,"pixels_per_source_cell":25,"render_size":[N,N],"source_factory_sha256":hashlib.sha256(factory.read_bytes()).hexdigest(),"mesh_objects":len(objs),"blender":bpy.app.version_string,"blend":blend.name,"image":raw.name,"image_sha256":hashlib.sha256(raw.read_bytes()).hexdigest(),"blend_sha256":hashlib.sha256(blend.read_bytes()).hexdigest(),"limits":"One true orthographic orientation, review only. No approved collision, navigation, tier mapping, runtime integration or Save migration."}
 (out/"manifest.json").write_text(json.dumps(manifest,indent=2))
+if kind not in ("hall","gate"):
+    manifest["zone_source_sha256"]=hashlib.sha256(zone_file.read_bytes()).hexdigest()
+    manifest["scope"]="Local architectural study within recorded zone extent; not exact prior parcel placement or full masterplan composition."
+    (out/"manifest.json").write_text(json.dumps(manifest,indent=2))
 print("IMPERIAL_BLENDER_REVIEW_COMPLETE",kind,manifest,flush=True)
