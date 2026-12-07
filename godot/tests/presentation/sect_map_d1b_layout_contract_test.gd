@@ -186,6 +186,17 @@ func _run() -> void:
 		if iso.master_art.material_texture("paving") == null or iso.master_art.material_texture("meadow") == null:
 			_fail("MASTER terrain materials missing")
 			return
+		# All 13 management identities resolve to the same runtime texture;
+		# no new data or mockup source. Construction catalog uses the A view.
+		for kind: String in iso.MASTER_ART.REQUIRED_SITES:
+			var texture: Texture2D = scene.call("_master_facility_texture",kind)
+			if texture != iso.master_art.entry_for_site(kind,"A").get("texture"):
+				_fail("MASTER facility source differs from map: "+kind)
+				return
+		var catalog_art := scene.find_child("BuildCatalogResidenceArt",true,false)
+		if catalog_art == null or catalog_art.get("master_texture") != iso.master_art.entry_for_site("residence","A").get("texture"):
+			_fail("construction catalog does not share MASTER residence texture")
+			return
 	else:
 		for art_key in [iso.HOUSE_TEXTURES["main_hall"],iso.HOUSE_TEXTURES["warehouse"],iso.HOUSE_TEXTURES["forge"]]:
 			if not iso.render_art.has(str(art_key)):
@@ -306,6 +317,17 @@ func _run() -> void:
 		if StringName(scene.get("selected_production_instance_id")) != live.id:
 			_fail("%s panel selected %s instead of %s" % [producer,str(scene.get("selected_production_instance_id")),str(live.id)])
 			return
+		if iso._master_active():
+			var operation_panel: Control = scene.get("building_operation_panel") as Control
+			var picture := operation_panel.get_node_or_null("BuildingOperationArtFrame/BuildingOperationArt/MasterFacilityArt") as TextureRect
+			var expected: Texture2D = scene.call("_master_facility_texture",producer,str(live.id))
+			if picture == null or not picture.visible or expected == null or picture.texture != expected:
+				_fail("actual producer panel not showing MASTER: "+producer)
+				return
+			for sibling in picture.get_parent().get_children():
+				if sibling is CanvasItem and sibling != picture and sibling.visible:
+					_fail("legacy illustration over MASTER: "+str(sibling.name))
+					return
 		scene.call("_close_building_operation_panel",true)
 		await process_frame
 	# Camera zoom, pan and pick are checked through P3.2's own controls; the

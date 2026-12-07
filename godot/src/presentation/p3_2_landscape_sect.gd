@@ -3844,10 +3844,8 @@ func _build_construction_ui() -> void:
     build_house.pressed.connect(_begin_residence_construction)
     build_mode_panel.add_child(build_house)
 
-    # This is the only player-placeable facility backed by a canonical paid
-    # map-placement transaction. Use the existing SHA-gated Source A art
-    # renderer so a missing/invalid PNG falls back honestly to the approved
-    # residence study artwork, never a raw or mislabeled atlas.
+    # Keep the paid placement transaction; the catalog now shares the live
+    # MASTER residence texture when active (legacy layouts retain their art).
     var build_art := TRI_FACILITY_ART.new() as Control
     build_art.name = "BuildCatalogResidenceArt"
     build_art.position = Vector2(20,156)
@@ -3855,7 +3853,12 @@ func _build_construction_ui() -> void:
     build_art.custom_minimum_size = Vector2(42,42)
     build_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
     build_art.set("facility_kind","residence")
-    build_art.tooltip_text = "Đệ Tử Xá · ảnh VIS-11 A (residence_A.png)."
+    var residence_master := _master_facility_texture("residence")
+    if residence_master != null:
+        build_art.set("master_texture",residence_master)
+        build_art.tooltip_text = "Đệ Tử Xá · World T4 MASTER"
+    else:
+        build_art.tooltip_text = "Đệ Tử Xá · ảnh VIS-11 A (residence_A.png)."
     build_mode_panel.add_child(build_art)
 
     var fixed_hint := _label(build_mode_panel,"",Vector2(18,202),Vector2(354,58),10)
@@ -4549,18 +4552,49 @@ func _selected_operation_building() -> BuildingState:
         return null
     return BuildingSystem.new().primary_building(state, building_type)
 
+# Both the live map and its management views read the same retained Texture2D.
+# This is presentation only; a facility's state, ID, level and commands stay canonical.
+func _master_facility_texture(kind: String, building_id: String = "") -> Texture2D:
+    if iso_world == null or not iso_world._master_active():
+        return null
+    var view := "A"
+    if not building_id.is_empty():
+        for row in iso_world.display_instances:
+            if str(row.get("destination","")) == kind and str(row.get("building_id","")) == building_id:
+                view = str(row.get("view_direction","A"))
+                break
+        if iso_world.vis10_b_preview_enabled and iso_world.vis10_preview_directions.has(building_id):
+            view = str(iso_world.vis10_preview_directions[building_id])
+    view = "B" if view == "B" and kind != "gate" else "A"
+    var entry: Dictionary = iso_world.master_art.entry_for_site(kind,view)
+    return entry.get("texture") as Texture2D
+
 func _refresh_building_operation_art() -> void:
     var frame := building_operation_panel.get_node_or_null("BuildingOperationArtFrame") as Panel
     var host := building_operation_panel.get_node_or_null("BuildingOperationArtFrame/BuildingOperationArt") as Control
     if frame == null or host == null:
         return
+    var master_texture := _master_facility_texture(str(selected_building),str(selected_production_instance_id))
     var art_key := str(selected_building)
+    if master_texture != null:
+        art_key += "|master|" + master_texture.resource_path
     if str(host.get_meta("art_key", "")) == art_key:
         return
     host.set_meta("art_key", art_key)
     for child in host.get_children():
         host.remove_child(child)
         child.queue_free()
+
+    if master_texture != null:
+        var picture := TextureRect.new()
+        picture.name = "MasterFacilityArt"
+        picture.texture = master_texture
+        picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+        picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+        picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        host.add_child(picture)
+        picture.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+        return
 
     var worksite_path := ""
     var worksite_caption := ""

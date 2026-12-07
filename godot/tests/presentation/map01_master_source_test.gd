@@ -3,6 +3,15 @@ const MASTER = preload("res://src/presentation/p3/map01_master_art.gd")
 const WORLD = preload("res://src/presentation/p3/sect_isometric_world_v1.gd")
 
 func _initialize() -> void:
+    # Regression for CI256: JSON numbers are float Variants, not literal ints.
+    var parsed_projection: Dictionary = JSON.parse_string('{"pixel_scale":2,"projection":[50,26]}')
+    assert(MASTER.projection_matches(parsed_projection["pixel_scale"],parsed_projection["projection"]))
+    assert(MASTER.projection_matches(2,[50,26]))
+    assert(not MASTER.projection_matches(2,[50.1,26]))
+    assert(not MASTER.projection_matches(2,[50,25]))
+    assert(not MASTER.projection_matches("2",[50,26]))
+    assert(not MASTER.projection_matches(2,["50",26]))
+    assert(not MASTER.projection_matches(2,[50]))
     var master := MASTER.new()
     var installed := FileAccess.file_exists(MASTER.MANIFEST)
     var require_master := "--require-master" in OS.get_cmdline_user_args()

@@ -18,6 +18,7 @@ const SOURCE_A_BUILDINGS := {
 }
 
 var facility_kind := "hall"
+var master_texture: Texture2D
 var _art: Texture2D
 var _original_source := false
 var _owner_approved := false
@@ -28,6 +29,11 @@ func _ready() -> void:
     clip_contents = true
     if custom_minimum_size == Vector2.ZERO:
         custom_minimum_size = Vector2(300, 155)
+    if master_texture != null:
+        _art = master_texture
+        tooltip_text = "World T4 MASTER · ảnh công trình từ bản đồ"
+        queue_redraw()
+        return
     # VIS-08 presents only independently authored art for the three real
     # TRI facility views; no fallback to historical Source A sprite bytes.
     _art = VIS11_AB.texture_for(StringName(facility_kind),&"A")
@@ -60,7 +66,7 @@ func _notification(what: int) -> void:
 func _draw() -> void:
     if _art == null or size.x < 2.0 or size.y < 2.0:
         return
-    if _art != null and (VIS11_AB.texture_for(StringName(facility_kind),&"A") != null or VIS08_ORIGINAL_BUILDINGS.texture_for(StringName(facility_kind)) != null):
+    if master_texture != null or VIS11_AB.texture_for(StringName(facility_kind),&"A") != null or VIS08_ORIGINAL_BUILDINGS.texture_for(StringName(facility_kind)) != null:
         # Native PNGs keep full alpha and aspect; no cropped architecture.
         # Transparent building art blends with the parent material;
         # do not draw a second contrasting rectangle inside the hero stage.

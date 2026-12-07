@@ -19,6 +19,18 @@ func _reject(reason: String) -> bool:
     status = reason
     return false
 
+# Godot JSON decodes numeric tokens to floats. Compare numeric values explicitly;
+# Array Variant equality can reject [50.0,26.0] against an integer literal array.
+static func projection_matches(pixel_scale: Variant, projection: Variant) -> bool:
+    if not (pixel_scale is int or pixel_scale is float) or float(pixel_scale) != 2.0:
+        return false
+    if not projection is Array or projection.size() != 2:
+        return false
+    for value: Variant in projection:
+        if not (value is int or value is float):
+            return false
+    return float(projection[0]) == 50.0 and float(projection[1]) == 26.0
+
 func load_all() -> bool:
     if _attempted:
         return ready
@@ -36,7 +48,7 @@ func load_all() -> bool:
     var doc: Dictionary = parsed
     if doc.get("schema") != "tmb.map01.master.runtime.v1" or doc.get("master_sha256") != MASTER_SHA:
         return _reject("source_identity_mismatch")
-    if doc.get("pixel_scale") != 2 or doc.get("projection") != [50,26]:
+    if not projection_matches(doc.get("pixel_scale"),doc.get("projection")):
         return _reject("projection_mismatch")
     var all_sites: Variant = doc.get("sites")
     var all_decor: Variant = doc.get("decor")

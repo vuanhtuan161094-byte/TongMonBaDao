@@ -33,6 +33,12 @@ func _refresh_building_operation_art() -> void:
     if host == null:
         return
     var room := host.get_node_or_null("Art02FacilityAmbient") as Control
+    if host.has_node("MasterFacilityArt"):
+        # Do not paint a second legacy room over the accepted architecture.
+        if room != null:
+            host.remove_child(room)
+            room.queue_free()
+        return
     if room == null:
         room = ROOM_ART.new()
         room.name = "Art02FacilityAmbient"

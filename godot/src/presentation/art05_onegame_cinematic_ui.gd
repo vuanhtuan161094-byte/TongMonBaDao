@@ -58,6 +58,11 @@ func _refresh_building_operation_art() -> void:
     super._refresh_building_operation_art()
     if building_operation_panel == null:
         return
+    var master_host := building_operation_panel.get_node_or_null("BuildingOperationArtFrame/BuildingOperationArt") as Control
+    if master_host != null and master_host.has_node("MasterFacilityArt"):
+        # The base view is already bound to the exact live renderer texture.
+        # Never replace it with a premium mockup, legacy VIS image or SVG.
+        return
     var premium := SECT_UI_THEME.facility_texture(str(selected_building))
     if premium != null:
         var stage := building_operation_panel.get_node_or_null("BuildingOperationArtFrame/BuildingOperationArt") as Control
@@ -483,7 +488,7 @@ func _facility_make_shell() -> void:
         return
     var scenery := TextureRect.new()
     scenery.name = "FacilityStandardScenery"
-    scenery.texture = FACILITY_SCENERY
+    scenery.texture = iso_world.master_art.material_texture("meadow") if iso_world != null and iso_world._master_active() else FACILITY_SCENERY
     scenery.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
     scenery.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
     scenery.modulate = Color(0.9,0.85,0.73,0.20)
@@ -598,9 +603,13 @@ func _facility_update() -> void:
         return
     var scenery := building_operation_panel.get_node_or_null("FacilityStandardScenery") as TextureRect
     if scenery != null:
-        var texture := SECT_UI_THEME.facility_texture(str(selected_building))
-        scenery.texture = texture if texture != null else FACILITY_SCENERY
-        scenery.modulate = Color(1,1,1,0.38)
+        if iso_world != null and iso_world._master_active():
+            scenery.texture = iso_world.master_art.material_texture("meadow")
+            scenery.modulate = Color(1,1,1,0.16)
+        else:
+            var texture := SECT_UI_THEME.facility_texture(str(selected_building))
+            scenery.texture = texture if texture != null else FACILITY_SCENERY
+            scenery.modulate = Color(1,1,1,0.38)
     var caption := building_operation_panel.get_node_or_null("FacilityArtworkCaption") as Label
     if caption != null:
         var building := _selected_operation_building()
@@ -1625,7 +1634,11 @@ func _art05_refresh_sect_master_dock() -> void:
     _art05_refresh_district_links(dest)
     _art05_dock_manage.text = str({"gate":"RA THẾ GIỚI","guidance":"CHIÊU MỘ","mine":"ĐIỀU PHỐI MỎ","linh_forest":"ĐIỀU PHỐI RỪNG","spirit_field":"ĐIỀU PHỐI RUỘNG","warehouse":"MỞ KHO","cultivation":"TU LUYỆN"}.get(dest,"QUẢN LÝ"))
     if _art05_dock_portrait != null:
-        var source: Texture2D = VIS11_AB.texture_for(_art05_dock_destination,&"A")
+        var source: Texture2D = _master_facility_texture(dest,str(live.id) if live != null else "")
+        if iso_world != null and iso_world._master_active():
+            _art05_dock_portrait.texture = source
+            return
+        source = VIS11_AB.texture_for(_art05_dock_destination,&"A")
         if source == null:
             source = VIS08_ORIGINAL_BUILDINGS.texture_for(_art05_dock_destination)
         if source == null and SectIsometricWorldV1.MAP01_LANDMARKS.has(dest):
