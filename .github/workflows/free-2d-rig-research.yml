@@ -1,0 +1,118 @@
+name: Free 2D Character Rig Lab (isolated research)
+on:
+  push:
+    branches: [art/original-character-prototype-20261205]
+    paths: ['.github/workflows/free-2d-rig-research.yml', 'tools/art/free_2d_rig_research/**']
+permissions:
+  contents: read
+concurrency:
+  group: free-2d-rig-research-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  official-tool:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Initialize isolated receipt directory
+        run: |
+          mkdir -p "$RUNNER_TEMP/free-rig" "$RUNNER_TEMP/vendor-tool" "$RUNNER_TEMP/rig-work"
+          printf 'sandbox_commit=%s\nrun=%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > "$RUNNER_TEMP/free-rig/run-context.txt"
+      - name: Download exact official Rigby2D v0.6.2 bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/free-rig"
+          curl --fail --show-error --silent --location --retry 3 --connect-timeout 20 --max-time 180 https://github.com/jaisurya-dev-art/rigby2d/releases/download/v0.6.2/Rigby2D-AI-0.6.2.mcpb -o Rigby2D-AI-0.6.2.mcpb
+          echo 'f879023bc0f6ae3750179a01e97c9e6eb7128bce2b1f36f9021dcbf60507e564  Rigby2D-AI-0.6.2.mcpb' | sha256sum -c -
+          unzip -t Rigby2D-AI-0.6.2.mcpb > bundle-integrity.txt
+          unzip -q Rigby2D-AI-0.6.2.mcpb -d "$RUNNER_TEMP/vendor-tool"
+          test -f "$RUNNER_TEMP/vendor-tool/LICENSE-MIT"
+          test -f "$RUNNER_TEMP/vendor-tool/LICENSE-APACHE"
+          node --version > node-version.txt
+          node "$RUNNER_TEMP/vendor-tool/server/src/mcp/server.js" --version | tee rigby-version.txt
+          grep -Fx 0.6.2 rigby-version.txt
+      - name: Retrieve vendor public demo at exact release source (research only)
+        uses: actions/checkout@v4
+        with:
+          repository: jaisurya-dev-art/rigby2d
+          ref: 5ff59363a6d85ee125d3dd7f94b84fcc2280ad45
+          path: _vendor/rigby2d
+          sparse-checkout: |
+            branding/rigbytron
+            branding/nila
+            LICENSE-MIT
+            LICENSE-APACHE
+            THIRD_PARTY_NOTICES.md
+            TRADEMARKS.md
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Evaluate actual demo with vendor MCP engine, no synthetic renderer
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp _vendor/rigby2d/branding/rigbytron/rigbytron.rigby "$RUNNER_TEMP/rig-work/"
+          cp _vendor/rigby2d/branding/nila/nila.rigby "$RUNNER_TEMP/rig-work/"
+          python - <<'PY'
+          import json, pathlib, subprocess, os, hashlib
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])
+          evidence=root/"free-rig"; work=root/"rig-work"
+          server=root/"vendor-tool/server/src/mcp/server.js"
+          p=subprocess.Popen(["node",str(server),"--root",str(work)],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=open(evidence/"mcp-stderr.txt","w"),text=True,bufsize=1)
+          n=0; receipt={}
+          def request(method,params):
+              global n
+              n+=1
+              p.stdin.write(json.dumps({"jsonrpc":"2.0","id":n,"method":method,"params":params})+"\n"); p.stdin.flush()
+              while True:
+                  line=p.stdout.readline()
+                  if not line: raise RuntimeError("vendor server exited")
+                  data=json.loads(line)
+                  if data.get("id")==n:
+                      if "error" in data: raise RuntimeError(str(data["error"]))
+                      return data["result"]
+          def call(name,args):
+              r=request("tools/call",{"name":name,"arguments":args})
+              if r.get("isError"): raise RuntimeError(str(r))
+              payload=r.get("structuredContent")
+              if payload is None:
+                  raw=[x["text"] for x in r.get("content",[]) if x.get("type")=="text"]
+                  try: payload=json.loads(raw[0])
+                  except Exception: payload=raw
+              return payload
+          try:
+              receipt["initialize"]=request("initialize",{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"TMB-isolated-rig-research","version":"1"}})
+              p.stdin.write(json.dumps({"jsonrpc":"2.0","method":"notifications/initialized"})+"\n");p.stdin.flush()
+              listing=request("tools/list",{})
+              receipt["tool_names"]=[x["name"] for x in listing["tools"]]
+              for name in ["inspect_project","describe_rig","sample_pose","validate_project","export_sprite_sheet","autorig"]:
+                  assert name in receipt["tool_names"],name
+              for model in ["rigbytron.rigby","nila.rigby"]:
+                  result={"source_sha256":hashlib.sha256((work/model).read_bytes()).hexdigest()}
+                  receipt[model]=result
+                  result["inspect"]=call("inspect_project",{"path":model})
+                  result["rig"]=call("describe_rig",{"path":model})
+                  result["validation"]=call("validate_project",{"path":model})
+                  result["setup_pose"]=call("sample_pose",{"path":model})
+                  anims=result["inspect"].get("animations",[]) if isinstance(result["inspect"],dict) else []
+                  if anims:
+                      anim=anims[0]
+                      if isinstance(anim,dict) and anim.get("name"):
+                          name=anim["name"]; t=float(anim.get("duration",1))/2
+                          result["animation"]=call("describe_animation",{"path":model,"animation":name})
+                          result["pose0"]=call("sample_pose",{"path":model,"animation":name,"time":0})
+                          result["pose_mid"]=call("sample_pose",{"path":model,"animation":name,"time":t})
+              receipt["status"]="OFFICIAL_MCP_SAMPLE_EXECUTED"
+          finally:
+              (evidence/"vendor-sample-receipt.json").write_text(json.dumps(receipt,indent=2,ensure_ascii=False))
+              p.terminate()
+              try:p.wait(timeout=5)
+              except subprocess.TimeoutExpired:p.kill()
+          PY
+      - name: Preserve original vendor bundle and text receipts only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: free-2d-rig-lab-${{ github.sha }}
+          retention-days: 30
+          if-no-files-found: error
+          path: ${{ runner.temp }}/free-rig/
