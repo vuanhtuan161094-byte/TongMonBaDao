@@ -545,3 +545,30 @@ jobs:
           path: onegame-pve-evidence/
           if-no-files-found: warn
           retention-days: 14
+
+  imperial_design_review:
+    name: Imperial Blender design review / ${{ matrix.parcel }}
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[imperial-design]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        parcel: [hall, gate]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install free Blender CPU renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y blender
+          blender --version
+      - name: Build actual editable original meshes and render MAP01 projection
+        run: |
+          blender -b -t 4 --python-exit-code 1 --python tools/art/original_world_factory/imperial_review.py -- ${{ matrix.parcel }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: imperial-review-${{ matrix.parcel }}-${{ github.sha }}
+          path: imperial_review/${{ matrix.parcel }}/
+          if-no-files-found: warn
+          retention-days: 14
