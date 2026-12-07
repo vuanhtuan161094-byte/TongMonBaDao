@@ -1,0 +1,2639 @@
+{
+  "schema": "ordinary_pve_admission_audit_v1",
+  "source_sha": "7e8ecbd2e42432b2df0ce54de58b74c8aebcb5b7",
+  "summary": {
+    "normal_species": 54,
+    "live": 14,
+    "held": 40,
+    "held_defined": [
+      "u_hon"
+    ],
+    "early_r1_r2": 18,
+    "early_r1_r2_live": 5
+  },
+  "notes": [
+    "No new runtime species activated by this packet. The 200-species catalogue itself declares proposed stats, weights, loot and respawn not approved; new species require exact source/stat/route/loot and art owner acceptance. Existing R1/R24 routes preserved. R2 materials remain missing; use existing earned gear and existing authored non-PvE supply, not added drops.",
+    "Candidate camp IDs reference existing prior ecology design only, not new runtime camps.",
+    "Source art status is from catalogue, not visual or runtime asset acceptance."
+  ],
+  "rows": [
+    {
+      "id": "truc_thu",
+      "name": "Trúc Thử",
+      "realm": 1,
+      "habitat": "rừng núi, hang động",
+      "floor": 1,
+      "definition_exists": true,
+      "spawn_status": "LIVE",
+      "existing_routes": [
+        "thanh_truc_lam",
+        "bach_thach_khe",
+        "hac_phong_coc"
+      ],
+      "candidate_camp_ids": [
+        "thanh_truc_lam:C01",
+        "thanh_truc_lam:C02",
+        "thanh_truc_lam:C11",
+        "thanh_truc_lam:C12"
+      ],
+      "catalogue_art_source": "source_art/monsters/r1_calibration/masters/truc_thu_master.png",
+      "catalogue_art_status": "existing_source_master_not_art_accepted",
+      "source_drop_rows": [
+        {
+          "id": "truc_thu#drop1",
+          "item_id": "linh_moc",
+          "proposed": [
+            0.25,
+            1,
+            1
+          ],
+          "status": "LIVE",
+          "runtime_rows": [
+            {
+              "map": "thanh_truc_lam",
+              "realm": 1,
+              "species": "truc_thu",
+              "item_id": "linh_moc",
+              "chance": 0.25,
+              "min": 1,
+              "max": 1,
+              "mode": "HP0"
+            }
+          ]
+        },
+        {
+          "id": "truc_thu#drop2",
+          "item_id": "thanh_linh_thao",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "LIVE",
+          "runtime_rows": [
+            {
+              "map": "thanh_truc_lam",
+              "realm": 1,
+              "species": "truc_thu",
+              "item_id": "thanh_linh_thao",
+              "chance": 0.05,
+              "min": 1,
+              "max": 1,
+              "mode": "HP0"
+            }
+          ]
+        }
+      ],
+      "admission": "EXISTING_ROUTE_QA",
+      "requires_owner_rates": false
+    },
+    {
+      "id": "thanh_lang",
+      "name": "Thanh Lang",
+      "realm": 1,
+      "habitat": "rừng núi, hang động",
+      "floor": 1,
+      "definition_exists": true,
+      "spawn_status": "LIVE",
+      "existing_routes": [
+        "thanh_truc_lam",
+        "bach_thach_khe",
+        "hac_phong_coc"
+      ],
+      "candidate_camp_ids": [
+        "thanh_truc_lam:C01",
+        "thanh_truc_lam:C02",
+        "thanh_truc_lam:C11",
+        "thanh_truc_lam:C12"
+      ],
+      "catalogue_art_source": "source_art/monsters/r1_calibration/masters/thanh_lang_master.png",
+      "catalogue_art_status": "existing_source_master_not_art_accepted",
+      "source_drop_rows": [
+        {
+          "id": "thanh_lang#drop1",
+          "item_id": "tinh_lang_bi",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "LIVE",
+          "runtime_rows": [
+            {
+              "map": "thanh_truc_lam",
+              "realm": 1,
+              "species": "thanh_lang",
+              "item_id": "tinh_lang_bi",
+              "chance": 0.35,
+              "min": 1,
+              "max": 1,
+              "mode": "HP0"
+            }
+          ]
+        },
+        {
+          "id": "thanh_lang#drop2",
+          "item_id": "yeu_dan",
+          "proposed": [
+            0.03,
+            1,
+            1
+          ],
+          "status": "LIVE",
+          "runtime_rows": [
+            {
+              "map": "thanh_truc_lam",
+              "realm": 1,
+              "species": "thanh_lang",
+              "item_id": "yeu_dan",
+              "chance": 0.03,
+              "min": 1,
+              "max": 1,
+              "mode": "HP0"
+            }
+          ]
+        }
+      ],
+      "admission": "EXISTING_ROUTE_QA",
+      "requires_owner_rates": false
+    },
+    {
+      "id": "hac_lang",
+      "name": "Hắc Lang",
+      "realm": 1,
+      "habitat": "rừng núi, hang động",
+      "floor": 1,
+      "definition_exists": true,
+      "spawn_status": "LIVE",
+      "existing_routes": [
+        "thanh_truc_lam",
+        "bach_thach_khe",
+        "hac_phong_coc"
+      ],
+      "candidate_camp_ids": [
+        "thanh_truc_lam:C01",
+        "thanh_truc_lam:C02",
+        "thanh_truc_lam:C11",
+        "thanh_truc_lam:C12"
+      ],
+      "catalogue_art_source": "source_art/monsters/r1_calibration/masters/hac_lang_master.png",
+      "catalogue_art_status": "existing_source_master_not_art_accepted",
+      "source_drop_rows": [
+        {
+          "id": "hac_lang#drop1",
+          "item_id": "tinh_lang_bi",
+          "proposed": [
+            0.3,
+            1,
+            1
+          ],
+          "status": "LIVE",
+          "runtime_rows": [
+            {
+              "map": "thanh_truc_lam",
+              "realm": 1,
+              "species": "hac_lang",
+              "item_id": "tinh_lang_bi",
+              "chance": 0.3,
+              "min": 1,
+              "max": 1,
+              "mode": "HP0"
+            }
+          ]
+        },
+        {
+          "id": "hac_lang#drop2",
+          "item_id": "yeu_dan",
+          "proposed": [
+            0.08,
+            1,
+            1
+          ],
+          "status": "LIVE",
+          "runtime_rows": [
+            {
+              "map": "thanh_truc_lam",
+              "realm": 1,
+              "species": "hac_lang",
+              "item_id": "yeu_dan",
+              "chance": 0.08,
+              "min": 1,
+              "max": 1,
+              "mode": "HP0"
+            }
+          ]
+        }
+      ],
+      "admission": "EXISTING_ROUTE_QA",
+      "requires_owner_rates": false
+    },
+    {
+      "id": "u_hon",
+      "name": "U Hồn",
+      "realm": 1,
+      "habitat": "nghĩa địa, âm giới",
+      "floor": 3,
+      "definition_exists": true,
+      "spawn_status": "PARTIAL",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "thanh_truc_lam:C07",
+        "thanh_truc_lam:C08",
+        "thanh_truc_lam:C17",
+        "thanh_truc_lam:C18"
+      ],
+      "catalogue_art_source": "source_art/monsters/r2_catalogue/masters/u_hon_master.png",
+      "catalogue_art_status": "existing_source_master_not_art_accepted",
+      "source_drop_rows": [
+        {
+          "id": "u_hon#drop1",
+          "item_id": "yeu_dan",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "u_hon#drop2",
+          "item_id": "linh_tuy",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_ROUTE_OR_DROP",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "thanh_nha_ho",
+      "name": "Thanh Nha Hổ",
+      "realm": 1,
+      "habitat": "rừng núi, hang động",
+      "floor": 8,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "thanh_truc_lam:C01",
+        "thanh_truc_lam:C02",
+        "thanh_truc_lam:C11",
+        "thanh_truc_lam:C12"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "thanh_nha_ho#drop1",
+          "item_id": "yeu_dan",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "thanh_nha_ho#drop2",
+          "item_id": "linh_tuy",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "thiet_boi_hung",
+      "name": "Thiết Bối Hùng",
+      "realm": 2,
+      "habitat": "rừng núi, hang động",
+      "floor": 1,
+      "definition_exists": true,
+      "spawn_status": "LIVE",
+      "existing_routes": [
+        "hunt_r02"
+      ],
+      "candidate_camp_ids": [
+        "hunt_r02:C01",
+        "hunt_r02:C02",
+        "hunt_r02:C19",
+        "hunt_r02:C20"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "thiet_boi_hung#drop1",
+          "item_id": "huyen_thiet",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "thiet_boi_hung#drop2",
+          "item_id": "linh_tuy",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "EXISTING_ROUTE_QA",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "xich_diem_bao",
+      "name": "Xích Diễm Báo",
+      "realm": 3,
+      "habitat": "rừng núi, hang động",
+      "floor": 4,
+      "definition_exists": true,
+      "spawn_status": "LIVE",
+      "existing_routes": [
+        "hunt_r03"
+      ],
+      "candidate_camp_ids": [
+        "hunt_r03:C01",
+        "hunt_r03:C02",
+        "hunt_r03:C05",
+        "hunt_r03:C06",
+        "hunt_r03:C09",
+        "hunt_r03:C10",
+        "hunt_r03:C13",
+        "hunt_r03:C14",
+        "hunt_r03:C17",
+        "hunt_r03:C18"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "xich_diem_bao#drop1",
+          "item_id": "tmb.monster.material.r03.bone",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "LIVE",
+          "runtime_rows": [
+            {
+              "map": "hunt_r03",
+              "realm": 3,
+              "species": "xich_diem_bao",
+              "item_id": "tmb.monster.material.r03.bone",
+              "chance": 0.35,
+              "min": 1,
+              "max": 1,
+              "mode": "finite_win"
+            }
+          ]
+        },
+        {
+          "id": "xich_diem_bao#drop2",
+          "item_id": "tmb.monster.material.r03.essence",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "PARTIAL",
+          "runtime_rows": [
+            {
+              "map": "hunt_r03",
+              "realm": 3,
+              "species": "xich_diem_bao",
+              "item_id": "tmb.monster.material.r03.essence",
+              "chance": 0.1,
+              "min": 1,
+              "max": 1,
+              "mode": "finite_win"
+            }
+          ]
+        }
+      ],
+      "admission": "EXISTING_ROUTE_QA",
+      "requires_owner_rates": false
+    },
+    {
+      "id": "phong_nha_sai",
+      "name": "Phong Nha Sài",
+      "realm": 4,
+      "habitat": "rừng núi, hang động",
+      "floor": 10,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r04:C13",
+        "hunt_r04:C14"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "phong_nha_sai#drop1",
+          "item_id": "tmb.monster.material.r04.bone",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "phong_nha_sai#drop2",
+          "item_id": "tmb.monster.material.r04.essence",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "loi_giac_te",
+      "name": "Lôi Giác Tê",
+      "realm": 5,
+      "habitat": "rừng núi, hang động",
+      "floor": 3,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r05:C07",
+        "hunt_r05:C08",
+        "hunt_r05:C19",
+        "hunt_r05:C20"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "loi_giac_te#drop1",
+          "item_id": "tmb.monster.material.r05.bone",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "loi_giac_te#drop2",
+          "item_id": "tmb.monster.material.r05.essence",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "doc_vi_hat_mieu",
+      "name": "Độc Vĩ Hạt Miêu",
+      "realm": 6,
+      "habitat": "rừng núi, hang động",
+      "floor": 6,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r06:C13",
+        "hunt_r06:C14"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "doc_vi_hat_mieu#drop1",
+          "item_id": "tmb.monster.material.r06.bone",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "doc_vi_hat_mieu#drop2",
+          "item_id": "tmb.monster.material.r06.essence",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "kim_vu_ung",
+      "name": "Kim Vũ Ưng",
+      "realm": 9,
+      "habitat": "rừng núi, hang động",
+      "floor": 5,
+      "definition_exists": true,
+      "spawn_status": "LIVE",
+      "existing_routes": [
+        "hunt_r09"
+      ],
+      "candidate_camp_ids": [
+        "hunt_r09:C01",
+        "hunt_r09:C02",
+        "hunt_r09:C07",
+        "hunt_r09:C08",
+        "hunt_r09:C13",
+        "hunt_r09:C14",
+        "hunt_r09:C19",
+        "hunt_r09:C20"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "kim_vu_ung#drop1",
+          "item_id": "tmb.monster.material.r09.bone",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "LIVE",
+          "runtime_rows": [
+            {
+              "map": "hunt_r09",
+              "realm": 9,
+              "species": "kim_vu_ung",
+              "item_id": "tmb.monster.material.r09.bone",
+              "chance": 0.35,
+              "min": 1,
+              "max": 1,
+              "mode": "finite_win"
+            }
+          ]
+        },
+        {
+          "id": "kim_vu_ung#drop2",
+          "item_id": "tmb.monster.material.r09.essence",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "PARTIAL",
+          "runtime_rows": [
+            {
+              "map": "hunt_r09",
+              "realm": 9,
+              "species": "kim_vu_ung",
+              "item_id": "tmb.monster.material.r09.essence",
+              "chance": 0.1,
+              "min": 1,
+              "max": 1,
+              "mode": "finite_win"
+            }
+          ]
+        }
+      ],
+      "admission": "EXISTING_ROUTE_QA",
+      "requires_owner_rates": false
+    },
+    {
+      "id": "thach_bi_ngac",
+      "name": "Thạch Bì Ngạc",
+      "realm": 10,
+      "habitat": "rừng núi, hang động",
+      "floor": 8,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r10:C13",
+        "hunt_r10:C14"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "thach_bi_ngac#drop1",
+          "item_id": "tmb.monster.material.r10.bone",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "thach_bi_ngac#drop2",
+          "item_id": "tmb.monster.material.r10.essence",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "lang_nhan_tham_ve",
+      "name": "Lang Nhân Thám Vệ",
+      "realm": 1,
+      "habitat": "sơn trại, yêu thành",
+      "floor": 9,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "thanh_truc_lam:C09",
+        "thanh_truc_lam:C10",
+        "thanh_truc_lam:C19",
+        "thanh_truc_lam:C20"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "lang_nhan_tham_ve#drop1",
+          "item_id": "yeu_dan",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "lang_nhan_tham_ve#drop2",
+          "item_id": "linh_tuy",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "ho_yeu_dao_khach",
+      "name": "Hổ Yêu Đao Khách",
+      "realm": 2,
+      "habitat": "sơn trại, yêu thành",
+      "floor": 2,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r02:C15",
+        "hunt_r02:C16"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "ho_yeu_dao_khach#drop1",
+          "item_id": "huyen_thiet",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "ho_yeu_dao_khach#drop2",
+          "item_id": "linh_tuy",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "nguu_yeu_trong_ve",
+      "name": "Ngưu Yêu Trọng Vệ",
+      "realm": 4,
+      "habitat": "sơn trại, yêu thành",
+      "floor": 5,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r04:C15",
+        "hunt_r04:C16"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "nguu_yeu_trong_ve#drop1",
+          "item_id": "tmb.monster.material.r04.bone",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "nguu_yeu_trong_ve#drop2",
+          "item_id": "tmb.monster.material.r04.essence",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "xa_yeu_thuong_khach",
+      "name": "Xà Yêu Thương Khách",
+      "realm": 6,
+      "habitat": "sơn trại, yêu thành",
+      "floor": 1,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r06:C15",
+        "hunt_r06:C16"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "xa_yeu_thuong_khach#drop1",
+          "item_id": "tmb.monster.material.r06.bone",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "xa_yeu_thuong_khach#drop2",
+          "item_id": "tmb.monster.material.r06.essence",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "vien_yeu_quyen_su",
+      "name": "Viên Yêu Quyền Sư",
+      "realm": 7,
+      "habitat": "sơn trại, yêu thành",
+      "floor": 4,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r07:C09",
+        "hunt_r07:C10",
+        "hunt_r07:C19",
+        "hunt_r07:C20"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "vien_yeu_quyen_su#drop1",
+          "item_id": "tmb.monster.material.r07.bone",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "vien_yeu_quyen_su#drop2",
+          "item_id": "huyet_thu_tinh_huyet",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "ung_yeu_tien_thu",
+      "name": "Ưng Yêu Tiễn Thủ",
+      "realm": 8,
+      "habitat": "sơn trại, yêu thành",
+      "floor": 7,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r08:C13",
+        "hunt_r08:C14"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "ung_yeu_tien_thu#drop1",
+          "item_id": "tmb.monster.material.r08.bone",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "ung_yeu_tien_thu#drop2",
+          "item_id": "tmb.monster.material.r08.essence",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "hac_khi_ma_binh",
+      "name": "Hắc Khí Ma Binh",
+      "realm": 1,
+      "habitat": "ma vực, khe nứt",
+      "floor": 7,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "thanh_truc_lam:C05",
+        "thanh_truc_lam:C06",
+        "thanh_truc_lam:C15",
+        "thanh_truc_lam:C16"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "hac_khi_ma_binh#drop1",
+          "item_id": "yeu_dan",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "hac_khi_ma_binh#drop2",
+          "item_id": "linh_tuy",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "xich_giac_ma_ve",
+      "name": "Xích Giác Ma Vệ",
+      "realm": 2,
+      "habitat": "ma vực, khe nứt",
+      "floor": 10,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r02:C11",
+        "hunt_r02:C12"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "xich_giac_ma_ve#drop1",
+          "item_id": "huyen_thiet",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "xich_giac_ma_ve#drop2",
+          "item_id": "linh_tuy",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "huyet_trao_ma",
+      "name": "Huyết Trảo Ma",
+      "realm": 4,
+      "habitat": "ma vực, khe nứt",
+      "floor": 3,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r04:C09",
+        "hunt_r04:C10"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "huyet_trao_ma#drop1",
+          "item_id": "tmb.monster.material.r04.bone",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "huyet_trao_ma#drop2",
+          "item_id": "tmb.monster.material.r04.essence",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "cot_giap_ma_tuong",
+      "name": "Cốt Giáp Ma Tướng",
+      "realm": 6,
+      "habitat": "ma vực, khe nứt",
+      "floor": 9,
+      "definition_exists": true,
+      "spawn_status": "LIVE",
+      "existing_routes": [
+        "hunt_r06"
+      ],
+      "candidate_camp_ids": [
+        "hunt_r06:C01",
+        "hunt_r06:C02",
+        "hunt_r06:C17",
+        "hunt_r06:C18"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "cot_giap_ma_tuong#drop1",
+          "item_id": "tmb.monster.material.r06.bone",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "LIVE",
+          "runtime_rows": [
+            {
+              "map": "hunt_r06",
+              "realm": 6,
+              "species": "cot_giap_ma_tuong",
+              "item_id": "tmb.monster.material.r06.bone",
+              "chance": 0.35,
+              "min": 1,
+              "max": 1,
+              "mode": "finite_win"
+            }
+          ]
+        },
+        {
+          "id": "cot_giap_ma_tuong#drop2",
+          "item_id": "tmb.monster.material.r06.essence",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "PARTIAL",
+          "runtime_rows": [
+            {
+              "map": "hunt_r06",
+              "realm": 6,
+              "species": "cot_giap_ma_tuong",
+              "item_id": "tmb.monster.material.r06.essence",
+              "chance": 0.1,
+              "min": 1,
+              "max": 1,
+              "mode": "finite_win"
+            }
+          ]
+        }
+      ],
+      "admission": "EXISTING_ROUTE_QA",
+      "requires_owner_rates": false
+    },
+    {
+      "id": "anh_duc_ma_sat",
+      "name": "Ảnh Dực Ma Sát",
+      "realm": 7,
+      "habitat": "ma vực, khe nứt",
+      "floor": 2,
+      "definition_exists": true,
+      "spawn_status": "LIVE",
+      "existing_routes": [
+        "hunt_r07"
+      ],
+      "candidate_camp_ids": [
+        "hunt_r07:C01",
+        "hunt_r07:C02",
+        "hunt_r07:C11",
+        "hunt_r07:C12"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "anh_duc_ma_sat#drop1",
+          "item_id": "tmb.monster.material.r07.bone",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "LIVE",
+          "runtime_rows": [
+            {
+              "map": "hunt_r07",
+              "realm": 7,
+              "species": "anh_duc_ma_sat",
+              "item_id": "tmb.monster.material.r07.bone",
+              "chance": 0.35,
+              "min": 1,
+              "max": 1,
+              "mode": "finite_win"
+            }
+          ]
+        },
+        {
+          "id": "anh_duc_ma_sat#drop2",
+          "item_id": "huyet_thu_tinh_huyet",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "EXISTING_ROUTE_QA",
+      "requires_owner_rates": false
+    },
+    {
+      "id": "thuc_tam_ma",
+      "name": "Thực Tâm Ma",
+      "realm": 8,
+      "habitat": "ma vực, khe nứt",
+      "floor": 5,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r08:C09",
+        "hunt_r08:C10"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "thuc_tam_ma#drop1",
+          "item_id": "tmb.monster.material.r08.bone",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "thuc_tam_ma#drop2",
+          "item_id": "tmb.monster.material.r08.essence",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "oan_linh",
+      "name": "Oán Linh",
+      "realm": 1,
+      "habitat": "nghĩa địa, âm giới",
+      "floor": 8,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "thanh_truc_lam:C07",
+        "thanh_truc_lam:C08",
+        "thanh_truc_lam:C17",
+        "thanh_truc_lam:C18"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "oan_linh#drop1",
+          "item_id": "yeu_dan",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "oan_linh#drop2",
+          "item_id": "linh_tuy",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "bach_cot_quy",
+      "name": "Bạch Cốt Quỷ",
+      "realm": 2,
+      "habitat": "nghĩa địa, âm giới",
+      "floor": 1,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r02:C13",
+        "hunt_r02:C14"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "bach_cot_quy#drop1",
+          "item_id": "huyen_thiet",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "bach_cot_quy#drop2",
+          "item_id": "linh_tuy",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "hac_y_thi_quy",
+      "name": "Hắc Y Thi Quỷ",
+      "realm": 4,
+      "habitat": "nghĩa địa, âm giới",
+      "floor": 4,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r04:C11",
+        "hunt_r04:C12"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "hac_y_thi_quy#drop1",
+          "item_id": "tmb.monster.material.r04.essence",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "hac_y_thi_quy#drop2",
+          "item_id": "tmb.monster.material.r04.shard",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "MISSING",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "huyet_thi",
+      "name": "Huyết Thi",
+      "realm": 6,
+      "habitat": "nghĩa địa, âm giới",
+      "floor": 10,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r06:C11",
+        "hunt_r06:C12"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "huyet_thi#drop1",
+          "item_id": "tmb.monster.material.r06.essence",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "huyet_thi#drop2",
+          "item_id": "tmb.monster.material.r06.shard",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "MISSING",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "vo_dau_quy_tuong",
+      "name": "Vô Đầu Quỷ Tướng",
+      "realm": 7,
+      "habitat": "nghĩa địa, âm giới",
+      "floor": 3,
+      "definition_exists": true,
+      "spawn_status": "LIVE",
+      "existing_routes": [
+        "hunt_r07"
+      ],
+      "candidate_camp_ids": [
+        "hunt_r07:C03",
+        "hunt_r07:C04",
+        "hunt_r07:C13",
+        "hunt_r07:C14"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "vo_dau_quy_tuong#drop1",
+          "item_id": "tmb.monster.material.r07.essence",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "LIVE",
+          "runtime_rows": [
+            {
+              "map": "hunt_r07",
+              "realm": 7,
+              "species": "vo_dau_quy_tuong",
+              "item_id": "tmb.monster.material.r07.essence",
+              "chance": 0.35,
+              "min": 1,
+              "max": 1,
+              "mode": "finite_win"
+            }
+          ]
+        },
+        {
+          "id": "vo_dau_quy_tuong#drop2",
+          "item_id": "huyet_thu_tinh_huyet",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "EXISTING_ROUTE_QA",
+      "requires_owner_rates": false
+    },
+    {
+      "id": "mo_dia_thi_ve",
+      "name": "Mộ Địa Thi Vệ",
+      "realm": 9,
+      "habitat": "nghĩa địa, âm giới",
+      "floor": 6,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r09:C05",
+        "hunt_r09:C06",
+        "hunt_r09:C11",
+        "hunt_r09:C12",
+        "hunt_r09:C17",
+        "hunt_r09:C18"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "mo_dia_thi_ve#drop1",
+          "item_id": "tmb.monster.material.r09.essence",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "mo_dia_thi_ve#drop2",
+          "item_id": "tmb.monster.material.r09.shard",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "MISSING",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "thach_khoi",
+      "name": "Thạch Khôi",
+      "realm": 1,
+      "habitat": "di tích, cơ quan điện",
+      "floor": 9,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "thanh_truc_lam:C03",
+        "thanh_truc_lam:C04",
+        "thanh_truc_lam:C13",
+        "thanh_truc_lam:C14"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "thach_khoi#drop1",
+          "item_id": "thanh_thiet",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "thach_khoi#drop2",
+          "item_id": "linh_tuy",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "moc_co_ve",
+      "name": "Mộc Cơ Vệ",
+      "realm": 3,
+      "habitat": "di tích, cơ quan điện",
+      "floor": 2,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r03:C03",
+        "hunt_r03:C04",
+        "hunt_r03:C07",
+        "hunt_r03:C08",
+        "hunt_r03:C11",
+        "hunt_r03:C12",
+        "hunt_r03:C15",
+        "hunt_r03:C16",
+        "hunt_r03:C19",
+        "hunt_r03:C20"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "moc_co_ve#drop1",
+          "item_id": "tmb.monster.material.r03.shard",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "MISSING",
+          "runtime_rows": []
+        },
+        {
+          "id": "moc_co_ve#drop2",
+          "item_id": "tmb.monster.material.r03.essence",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "dong_giap_khoi",
+      "name": "Đồng Giáp Khôi",
+      "realm": 4,
+      "habitat": "di tích, cơ quan điện",
+      "floor": 5,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r04:C03",
+        "hunt_r04:C04",
+        "hunt_r04:C19",
+        "hunt_r04:C20"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "dong_giap_khoi#drop1",
+          "item_id": "tmb.monster.material.r04.shard",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "MISSING",
+          "runtime_rows": []
+        },
+        {
+          "id": "dong_giap_khoi#drop2",
+          "item_id": "tmb.monster.material.r04.essence",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "hoa_lo_co_binh",
+      "name": "Hỏa Lô Cơ Binh",
+      "realm": 7,
+      "habitat": "di tích, cơ quan điện",
+      "floor": 1,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r07:C05",
+        "hunt_r07:C06",
+        "hunt_r07:C15",
+        "hunt_r07:C16"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "hoa_lo_co_binh#drop1",
+          "item_id": "tmb.monster.material.r07.shard",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "MISSING",
+          "runtime_rows": []
+        },
+        {
+          "id": "hoa_lo_co_binh#drop2",
+          "item_id": "huyet_thu_tinh_huyet",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "thiet_duc_co_ung",
+      "name": "Thiết Dực Cơ Ưng",
+      "realm": 9,
+      "habitat": "di tích, cơ quan điện",
+      "floor": 4,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r09:C03",
+        "hunt_r09:C04",
+        "hunt_r09:C09",
+        "hunt_r09:C10",
+        "hunt_r09:C15",
+        "hunt_r09:C16"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "thiet_duc_co_ung#drop1",
+          "item_id": "tmb.monster.material.r09.shard",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "MISSING",
+          "runtime_rows": []
+        },
+        {
+          "id": "thiet_duc_co_ung#drop2",
+          "item_id": "tmb.monster.material.r09.essence",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "han_ngoc_thach_ve",
+      "name": "Hàn Ngọc Thạch Vệ",
+      "realm": 10,
+      "habitat": "di tích, cơ quan điện",
+      "floor": 7,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r10:C03",
+        "hunt_r10:C04",
+        "hunt_r10:C19",
+        "hunt_r10:C20"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "han_ngoc_thach_ve#drop1",
+          "item_id": "tmb.monster.material.r10.shard",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "MISSING",
+          "runtime_rows": []
+        },
+        {
+          "id": "han_ngoc_thach_ve#drop2",
+          "item_id": "tmb.monster.material.r10.essence",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "doc_dang_yeu",
+      "name": "Độc Đằng Yêu",
+      "realm": 2,
+      "habitat": "linh lâm, độc đầm",
+      "floor": 8,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r02:C09",
+        "hunt_r02:C10"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "doc_dang_yeu#drop1",
+          "item_id": "tu_van_thao",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "doc_dang_yeu#drop2",
+          "item_id": "linh_tuy",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "huyet_hoa_yeu",
+      "name": "Huyết Hoa Yêu",
+      "realm": 4,
+      "habitat": "linh lâm, độc đầm",
+      "floor": 1,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r04:C07",
+        "hunt_r04:C08"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "huyet_hoa_yeu#drop1",
+          "item_id": "tmb.monster.material.r04.essence",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "huyet_hoa_yeu#drop2",
+          "item_id": "tmb.monster.material.r04.shard",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "MISSING",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "co_thu_yeu",
+      "name": "Cổ Thụ Yêu",
+      "realm": 6,
+      "habitat": "linh lâm, độc đầm",
+      "floor": 4,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r06:C09",
+        "hunt_r06:C10"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "co_thu_yeu#drop1",
+          "item_id": "tmb.monster.material.r06.essence",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "co_thu_yeu#drop2",
+          "item_id": "tmb.monster.material.r06.shard",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "MISSING",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "hac_can_thu_quai",
+      "name": "Hắc Căn Thụ Quái",
+      "realm": 10,
+      "habitat": "linh lâm, độc đầm",
+      "floor": 10,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r10:C07",
+        "hunt_r10:C08"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "hac_can_thu_quai#drop1",
+          "item_id": "tmb.monster.material.r10.essence",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "hac_can_thu_quai#drop2",
+          "item_id": "tmb.monster.material.r10.shard",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "MISSING",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "thiet_giap_doc_trung",
+      "name": "Thiết Giáp Độc Trùng",
+      "realm": 2,
+      "habitat": "địa huyệt, trùng tổ",
+      "floor": 10,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r02:C05",
+        "hunt_r02:C06"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "thiet_giap_doc_trung#drop1",
+          "item_id": "huyen_thiet",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "thiet_giap_doc_trung#drop2",
+          "item_id": "linh_tuy",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "huyet_to_yeu_chu",
+      "name": "Huyết Tơ Yêu Chu",
+      "realm": 4,
+      "habitat": "địa huyệt, trùng tổ",
+      "floor": 3,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r04:C05",
+        "hunt_r04:C06"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "huyet_to_yeu_chu#drop1",
+          "item_id": "tmb.monster.material.r04.bone",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "huyet_to_yeu_chu#drop2",
+          "item_id": "tmb.monster.material.r04.essence",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "xich_vi_doc_hat",
+      "name": "Xích Vĩ Độc Hạt",
+      "realm": 6,
+      "habitat": "địa huyệt, trùng tổ",
+      "floor": 6,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r06:C05",
+        "hunt_r06:C06"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "xich_vi_doc_hat#drop1",
+          "item_id": "tmb.monster.material.r06.bone",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "xich_vi_doc_hat#drop2",
+          "item_id": "tmb.monster.material.r06.essence",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "loi_cham_yeu_phong",
+      "name": "Lôi Châm Yêu Phong",
+      "realm": 10,
+      "habitat": "địa huyệt, trùng tổ",
+      "floor": 2,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r10:C05",
+        "hunt_r10:C06"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "loi_cham_yeu_phong#drop1",
+          "item_id": "tmb.monster.material.r10.bone",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "loi_cham_yeu_phong#drop2",
+          "item_id": "tmb.monster.material.r10.essence",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "bich_thuy_xa",
+      "name": "Bích Thủy Xà",
+      "realm": 2,
+      "habitat": "thủy vực, hàn đàm",
+      "floor": 9,
+      "definition_exists": true,
+      "spawn_status": "LIVE",
+      "existing_routes": [
+        "hunt_r02"
+      ],
+      "candidate_camp_ids": [
+        "hunt_r02:C03",
+        "hunt_r02:C04"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "bich_thuy_xa#drop1",
+          "item_id": "huyen_thiet",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "bich_thuy_xa#drop2",
+          "item_id": "linh_tuy",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "EXISTING_ROUTE_QA",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "han_dam_ngac",
+      "name": "Hàn Đàm Ngạc",
+      "realm": 5,
+      "habitat": "thủy vực, hàn đàm",
+      "floor": 2,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r05:C11",
+        "hunt_r05:C12"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "han_dam_ngac#drop1",
+          "item_id": "tmb.monster.material.r05.bone",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "han_dam_ngac#drop2",
+          "item_id": "tmb.monster.material.r05.essence",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "hac_lan_ngu_yeu",
+      "name": "Hắc Lân Ngư Yêu",
+      "realm": 8,
+      "habitat": "thủy vực, hàn đàm",
+      "floor": 5,
+      "definition_exists": true,
+      "spawn_status": "LIVE",
+      "existing_routes": [
+        "hunt_r08"
+      ],
+      "candidate_camp_ids": [
+        "hunt_r08:C01",
+        "hunt_r08:C02",
+        "hunt_r08:C17",
+        "hunt_r08:C18"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "hac_lan_ngu_yeu#drop1",
+          "item_id": "tmb.monster.material.r08.bone",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "LIVE",
+          "runtime_rows": [
+            {
+              "map": "hunt_r08",
+              "realm": 8,
+              "species": "hac_lan_ngu_yeu",
+              "item_id": "tmb.monster.material.r08.bone",
+              "chance": 0.35,
+              "min": 1,
+              "max": 1,
+              "mode": "finite_win"
+            }
+          ]
+        },
+        {
+          "id": "hac_lan_ngu_yeu#drop2",
+          "item_id": "tmb.monster.material.r08.essence",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "PARTIAL",
+          "runtime_rows": [
+            {
+              "map": "hunt_r08",
+              "realm": 8,
+              "species": "hac_lan_ngu_yeu",
+              "item_id": "tmb.monster.material.r08.essence",
+              "chance": 0.1,
+              "min": 1,
+              "max": 1,
+              "mode": "finite_win"
+            }
+          ]
+        }
+      ],
+      "admission": "EXISTING_ROUTE_QA",
+      "requires_owner_rates": false
+    },
+    {
+      "id": "xich_viem_tat_phuong",
+      "name": "Xích Viêm Tất Phương",
+      "realm": 2,
+      "habitat": "hoang vực, cổ chiến trường",
+      "floor": 7,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r02:C07",
+        "hunt_r02:C08"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "xich_viem_tat_phuong#drop1",
+          "item_id": "huyen_thiet",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "xich_viem_tat_phuong#drop2",
+          "item_id": "linh_tuy",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "bich_nhan_toan_nghe",
+      "name": "Bích Nhãn Toan Nghê",
+      "realm": 4,
+      "habitat": "hoang vực, cổ chiến trường",
+      "floor": 10,
+      "definition_exists": true,
+      "spawn_status": "LIVE",
+      "existing_routes": [
+        "hunt_r04"
+      ],
+      "candidate_camp_ids": [
+        "hunt_r04:C01",
+        "hunt_r04:C02",
+        "hunt_r04:C17",
+        "hunt_r04:C18"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "bich_nhan_toan_nghe#drop1",
+          "item_id": "tmb.monster.material.r04.bone",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "LIVE",
+          "runtime_rows": [
+            {
+              "map": "hunt_r04",
+              "realm": 4,
+              "species": "bich_nhan_toan_nghe",
+              "item_id": "tmb.monster.material.r04.bone",
+              "chance": 0.35,
+              "min": 1,
+              "max": 1,
+              "mode": "finite_win"
+            }
+          ]
+        },
+        {
+          "id": "bich_nhan_toan_nghe#drop2",
+          "item_id": "tmb.monster.material.r04.essence",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "PARTIAL",
+          "runtime_rows": [
+            {
+              "map": "hunt_r04",
+              "realm": 4,
+              "species": "bich_nhan_toan_nghe",
+              "item_id": "tmb.monster.material.r04.essence",
+              "chance": 0.1,
+              "min": 1,
+              "max": 1,
+              "mode": "finite_win"
+            }
+          ]
+        }
+      ],
+      "admission": "EXISTING_ROUTE_QA",
+      "requires_owner_rates": false
+    },
+    {
+      "id": "huyen_giap_ba_ha",
+      "name": "Huyền Giáp Bá Hạ",
+      "realm": 6,
+      "habitat": "hoang vực, cổ chiến trường",
+      "floor": 3,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r06:C07",
+        "hunt_r06:C08"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "huyen_giap_ba_ha#drop1",
+          "item_id": "tmb.monster.material.r06.bone",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "huyen_giap_ba_ha#drop2",
+          "item_id": "tmb.monster.material.r06.essence",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "bach_cot_cuu_anh",
+      "name": "Bạch Cốt Cửu Anh",
+      "realm": 10,
+      "habitat": "hoang vực, cổ chiến trường",
+      "floor": 9,
+      "definition_exists": true,
+      "spawn_status": "LIVE",
+      "existing_routes": [
+        "hunt_r10"
+      ],
+      "candidate_camp_ids": [
+        "hunt_r10:C01",
+        "hunt_r10:C02",
+        "hunt_r10:C17",
+        "hunt_r10:C18"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "bach_cot_cuu_anh#drop1",
+          "item_id": "tmb.monster.material.r10.bone",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "LIVE",
+          "runtime_rows": [
+            {
+              "map": "hunt_r10",
+              "realm": 10,
+              "species": "bach_cot_cuu_anh",
+              "item_id": "tmb.monster.material.r10.bone",
+              "chance": 0.35,
+              "min": 1,
+              "max": 1,
+              "mode": "finite_win"
+            }
+          ]
+        },
+        {
+          "id": "bach_cot_cuu_anh#drop2",
+          "item_id": "tmb.monster.material.r10.essence",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "PARTIAL",
+          "runtime_rows": [
+            {
+              "map": "hunt_r10",
+              "realm": 10,
+              "species": "bach_cot_cuu_anh",
+              "item_id": "tmb.monster.material.r10.essence",
+              "chance": 0.1,
+              "min": 1,
+              "max": 1,
+              "mode": "finite_win"
+            }
+          ]
+        }
+      ],
+      "admission": "EXISTING_ROUTE_QA",
+      "requires_owner_rates": false
+    },
+    {
+      "id": "thanh_loan_ho_son",
+      "name": "Thanh Loan Hộ Sơn",
+      "realm": 2,
+      "habitat": "thiên vực, thần điện",
+      "floor": 9,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r02:C17",
+        "hunt_r02:C18"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "thanh_loan_ho_son#drop1",
+          "item_id": "huyen_thiet",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "thanh_loan_ho_son#drop2",
+          "item_id": "linh_tuy",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    },
+    {
+      "id": "bach_ho_tran_vuc",
+      "name": "Bạch Hổ Trấn Vực",
+      "realm": 5,
+      "habitat": "thiên vực, thần điện",
+      "floor": 2,
+      "definition_exists": true,
+      "spawn_status": "LIVE",
+      "existing_routes": [
+        "hunt_r05"
+      ],
+      "candidate_camp_ids": [
+        "hunt_r05:C01",
+        "hunt_r05:C02",
+        "hunt_r05:C13",
+        "hunt_r05:C14"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "bach_ho_tran_vuc#drop1",
+          "item_id": "tmb.monster.material.r05.bone",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "LIVE",
+          "runtime_rows": [
+            {
+              "map": "hunt_r05",
+              "realm": 5,
+              "species": "bach_ho_tran_vuc",
+              "item_id": "tmb.monster.material.r05.bone",
+              "chance": 0.35,
+              "min": 1,
+              "max": 1,
+              "mode": "finite_win"
+            }
+          ]
+        },
+        {
+          "id": "bach_ho_tran_vuc#drop2",
+          "item_id": "tmb.monster.material.r05.essence",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "PARTIAL",
+          "runtime_rows": [
+            {
+              "map": "hunt_r05",
+              "realm": 5,
+              "species": "bach_ho_tran_vuc",
+              "item_id": "tmb.monster.material.r05.essence",
+              "chance": 0.1,
+              "min": 1,
+              "max": 1,
+              "mode": "finite_win"
+            }
+          ]
+        }
+      ],
+      "admission": "EXISTING_ROUTE_QA",
+      "requires_owner_rates": false
+    },
+    {
+      "id": "xich_viem_chu_tuoc",
+      "name": "Xích Viêm Chu Tước",
+      "realm": 8,
+      "habitat": "thiên vực, thần điện",
+      "floor": 5,
+      "definition_exists": false,
+      "spawn_status": "HOLD",
+      "existing_routes": [],
+      "candidate_camp_ids": [
+        "hunt_r08:C15",
+        "hunt_r08:C16"
+      ],
+      "catalogue_art_source": null,
+      "catalogue_art_status": "reserved_unassigned",
+      "source_drop_rows": [
+        {
+          "id": "xich_viem_chu_tuoc#drop1",
+          "item_id": "tmb.monster.material.r08.bone",
+          "proposed": [
+            0.35,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        },
+        {
+          "id": "xich_viem_chu_tuoc#drop2",
+          "item_id": "tmb.monster.material.r08.essence",
+          "proposed": [
+            0.05,
+            1,
+            1
+          ],
+          "status": "HOLD",
+          "runtime_rows": []
+        }
+      ],
+      "admission": "HOLD_NO_APPROVED_RUNTIME_DEFINITION_OR_ROUTE",
+      "requires_owner_rates": true
+    }
+  ]
+}

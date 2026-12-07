@@ -182,6 +182,10 @@ Status: MASTER NATIVE + WEB TECHNICAL PASS AT ea63ed82 / VISUAL SEAM AND ROAD FI
 - CI274 failed before geometry at missing numpy (job146452112845), smoke and 40-sample AT13 prep PASS; artifact16036247263 has no scene render. Added explicit numpy install and Blender import preflight; actual frozen CI272 .blend/PNG unchanged.
 - Offline active 40-worker candidate: original AT13 work/walk/carry cels, neutral-body common visual-height registration with fixed source pivot, real Blender root support and clearance on short routes. Five roles lack authored walk, stationary work only; mining/forestry walk candidate, logistics representative forestry carry only. No static sprite sliding or new frame generation. Actual Blender background full and five native closeups plus 100-frame/80ms sprite GIF composition; not per-frame Blender rendering or runtime. See docs/art/IMPERIAL_TOTAL_ART_DIRECTION.md and receipt; exact CI/GIF visual acceptance pending. R1 exterior LOCK, interiors deferred, no gameplay/Save/VFX changes, no cancellation/merge. Preserve all parallel scopes.
 
+## 27. R01–R10 PLAYABLE ORDINARY INTEGRATION — source-safe first batch (07/12/2026)
+- CI277 9cbfe47a SUCCESS, 2483 source/lifecycle checks. [Normal admission audit](docs/qa/pve_closure_20261207/normal_admission_r01_r10.json): 14/54 direct normal species routes, 40 HOLD, R1/R2 5/18 direct. Existing R2 anchors/gear and R3–10 material sources retained; additional provisional stats/loot/spawn remain unauthorized numeric inputs.
+- Corrected single finite ordinary R1 victory roster verification before loot settlement; canonical actual HP0 and admitted source, excluding continuous/multicamp and elite/Boss. Existing [pve-source-qa] now adds isolated real combat/claim/replay/Save fixtures across 12 current maps with over-level real recruits; exact new CI pending. No earned progression assertion, no changes to rates, character/skill/EXP/Core/Boss/Save schema/VFX or CI workflow. CI252 canonical player Save remains; skill-owned CI275 fault unchanged. No video, cancellation, merge or new branch.
+
 <!-- TMB_CURRENT_STATUS_END -->
 
 ---

@@ -474,6 +474,38 @@ static func merchant_regional_goods_plan(state: SimulationState, members: Array[
             common.erase(raw_id)
     return {"personal":personal,"warehouse":common}
 
+# Only single finite ordinary R1 encounters: the legacy multicamp and
+# any actual elite/Boss encounter keep their existing settlement paths.
+# Derive the roster from the admitted seed rather than caller reward flags.
+static func _ordinary_r1_victory_roster(state: SimulationState,spawn_data: Dictionary,battle: MapBattleV2) -> Dictionary:
+    var actual_count := 0
+    for actor in battle.actors.values():
+        if str(actor.get("side","")) != "monster":
+            continue
+        if str(actor.get("tier","")) != "normal" or not str(actor.get("v63_boss_id","")).is_empty() or bool(actor.get("v63_summon_no_reward",false)):
+            return {"ok":true,"ordinary":false}
+        actual_count += 1
+    var encounter := str(spawn_data.get("encounter_id",""))
+    var region := str(spawn_data.get("region_id",""))
+    var level := int(spawn_data.get("level",0))
+    var seed := int(spawn_data.get("reward_seed",0))
+    if not str(spawn_data.get("v63_boss_id","")).is_empty() or int(spawn_data.get("r24_named_boss_rank_version",0)) != 0:
+        return {"ok":false,"reason":"ordinary_r1_unexpected_boss_identity"}
+    var admitted: Dictionary = state.sect.v2_pve_active_runs.get(encounter,{})
+    if not admitted.is_empty():
+        if str(admitted.get("mode","encounter")) != "encounter":
+            return {"ok":true,"ordinary":false}
+        if str(admitted.get("region_id","")) != region or int(admitted.get("difficulty",0)) != level or int(admitted.get("reward_seed",0)) != seed:
+            return {"ok":false,"reason":"ordinary_r1_admitted_source_mismatch"}
+    var canonical := spawn(region,level,encounter,seed)
+    if not bool(canonical.get("ok",false)) or bool(canonical.get("has_boss",false)) or int(canonical.get("elite_count",0)) != 0 or canonical.get("monsters",[]).size() != actual_count:
+        return {"ok":false,"reason":"ordinary_r1_victory_roster_mismatch"}
+    for mob in canonical["monsters"]:
+        var actual: Dictionary = battle.actors.get(str(mob["id"]),{})
+        if str(actual.get("side","")) != "monster" or str(actual.get("tier","")) != "normal" or str(actual.get("species_id","")) != str(mob["species_id"]) or not is_finite(float(actual.get("hp",1.0))) or float(actual.get("hp",1.0)) != 0.0 or not is_equal_approx(float(actual.get("max_hp",0.0)),float(mob["stats"]["max_hp"])):
+            return {"ok":false,"reason":"ordinary_r1_victory_roster_mismatch"}
+    return {"ok":true,"ordinary":true,"spawn_data":canonical}
+
 static func claim_reward(state: SimulationState, spawn_data: Dictionary, battle: MapBattleV2,
         preview_overrides: Dictionary = {}) -> Dictionary:
     if not state.sect.p3_7_resources_enabled or battle == null or battle.active:
@@ -490,6 +522,12 @@ static func claim_reward(state: SimulationState, spawn_data: Dictionary, battle:
     if state.sect.v2_pve_reward_claims.has(encounter_id):
         return {"ok":false,"reason":"duplicate_claim"}
     var region := str(spawn_data.get("region_id",""))
+    if REGION_CONTENT.has(region) and not battle.continuous_mode:
+        var ordinary_check := _ordinary_r1_victory_roster(state,spawn_data,battle)
+        if not bool(ordinary_check.get("ok",false)):
+            return ordinary_check
+        if bool(ordinary_check.get("ordinary",false)):
+            spawn_data = ordinary_check["spawn_data"]
     var loot_identity := encounter_id
     if int(spawn_data.get("r24_named_boss_rank_version",0)) == 1:
         var terminal: Dictionary = state.sect.v2_pve_settlement_receipts.get(encounter_id,{})

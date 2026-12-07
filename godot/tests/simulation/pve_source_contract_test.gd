@@ -149,4 +149,184 @@ func _run() -> void:
             if not _check(session._build_camp_monsters("qa-life",seed,population,camp,10) == session._build_camp_monsters("qa-life",seed,legacy,camp,10),"equal generation historical roster changed"):
                 return
     print("PVE_SOURCE_CONTRACT_PASS "+JSON.stringify({"checks":checks,"maps":tested_regions,"difficulty_routes":tested_levels,"finite_material_rows":finite_rows,"finite_material_ids":unique_materials.size(),"hp0_rows":hp0_count,"gear_pools":pool_count,"gear_templates":gear_data.size(),"known_empty_regions":empty_regions,"known_realm_mismatch_regions":mismatch_regions,"save_used":false,"reward_granted":false}))
+    if not _ordinary_runtime_acceptance():
+        return
     quit(0)
+
+# Isolated fixture only: over-level real V2 recruits exercise actual finite
+# encounter admission, combat, loot and SaveService. This is NOT an earned
+# progression, difficulty-balance or drop-rate measurement.
+func _finite_loot_totals(state: SimulationState) -> Dictionary:
+    var totals: Dictionary = state.sect.warehouse_resources.duplicate(true)
+    for actor in state.disciples.values():
+        for item in actor.merchant_goods:
+            totals[str(item)] = int(totals.get(str(item),0))+int(actor.merchant_goods[item])
+    return totals
+
+func _finite_loot_delta(before: Dictionary,after: Dictionary) -> Dictionary:
+    var result: Dictionary = {}
+    var keys: Dictionary = before.duplicate()
+    keys.merge(after,true)
+    for item in keys:
+        var amount := int(after.get(item,0))-int(before.get(item,0))
+        if amount != 0:
+            result[str(item)] = amount
+    return result
+
+func _ordinary_runtime_acceptance() -> bool:
+    var state := P37Factory.create_state(3031251)
+    var economy := EconomySystem.new()
+    economy.enable_v1(state)
+    economy.configure_v1(state,"r24_funded_jobs",true)
+    state.sect.equipment_enabled = true
+    state.sect.v2_pve_enabled = true
+    state.sect.disciple_v2_birth_enabled = true
+    state.sect.v2_training_enabled = true
+    state.sect.v2_training_rules = DiscipleTrainingContentV2.canonical_rules()
+    state.sect.disciple_capacity = state.disciples.size()+2
+    if not _check(R24EarnedGear.enabled(state),"ordinary earned equipment gate"):
+        return false
+    var party: Array = []
+    for seed in [303811,303812]:
+        var candidate := DiscipleGeneratorOpenPoints.new().generate_candidate(state,DiscipleGeneratorV2.SOURCE_ORDINARY,seed)
+        state.recruitment_candidates[candidate.id] = candidate
+        var accepted := RecruitmentSystem.new().accept_candidate(state,candidate.id)
+        if not _check(bool(accepted.get("ok",false)),"ordinary fixture real recruit"):
+            return false
+        var actor: DiscipleState = state.disciples[candidate.id]
+        # Same isolated realm-fixture pattern as r24_economy_closure_test.
+        actor.v2_realm_progress["cultivation"]["realm"] = 15
+        actor.v2_realm_progress["body"]["realm"] = 15
+        DiscipleRealmProgressV2.sync_live_hp(actor)
+        actor.hp = actor.max_hp
+        actor.work_group_id = &""
+        actor.worksite_building_id = &""
+        actor.current_action = &"EVALUATE"
+        party.append({"disciple_id":str(actor.id),"party_id":"qa-ordinary","role":"frontline",
+            "position":Vector2(8.0+0.3*party.size(),9.0)})
+    state.sect.workforce_event_count += 1
+    var routes: Array[String] = ["thanh_truc_lam","bach_thach_khe","hac_phong_coc"]
+    for realm in range(2,11):
+        routes.append("hunt_r%02d"%realm)
+    var receipts: Array = []
+    var all_species: Dictionary = {}
+    var total_gear := 0
+    var r2_gear := 0
+    var material_routes := 0
+    var starting_items := _finite_loot_totals(state)
+    for region in routes:
+        if not _check(bool(HuntingMapV2.choose_level(state,region,1).get("ok",false)),region+" choose real route"):
+            return false
+        # Seed selection is solely a deterministic QA coverage fixture. Select
+        # one ordinary roster before admission; no production RNG retry.
+        var selected: Dictionary = {}
+        var battle_seed := 0
+        for seed in range(817,1817):
+            var probe := HuntingMapV2.spawn(region,1,"qa-preview",seed,true)
+            if not bool(probe.get("ok",false)) or bool(probe.get("has_boss",false)) or int(probe.get("elite_count",0)) != 0:
+                continue
+            if region.begins_with("hunt_r") and region != "hunt_r02" and HuntingMapV2.preview_reward(probe).is_empty():
+                continue
+            selected = probe
+            battle_seed = seed
+            break
+        if not _check(not selected.is_empty(),region+" ordinary coverage seed"):
+            return false
+        var encounter := "qa-ordinary-"+region
+        if region == "hunt_r02":
+            # Cover the existing 0.5% normal equipment branch without
+            # changing odds, granting an item, or rerolling a played fight.
+            var found := false
+            for attempt in range(4096):
+                var identity := "qa-ordinary-r02-%d"%attempt
+                var plan := R24EarnedGear.plan_equipment_loot(state,region,selected["monsters"],"finite:"+identity)
+                if bool(plan.get("ok",false)) and not plan.get("gear",{}).is_empty():
+                    encounter = identity
+                    found = true
+                    break
+            if not _check(found,"R02 existing ordinary gear coverage identity"):
+                return false
+        var session := HuntingPveRunV2.new()
+        var begun := session.begin(state,region,encounter,battle_seed,party)
+        if not _check(bool(begun.get("ok",false)),region+" actual begin "+str(begun)):
+            return false
+        for mob in session.spawn_data["monsters"]:
+            if not _check(str(mob["tier"]) == "normal",region+" no Boss/Elite fixture"):
+                return false
+            all_species[str(mob["species_id"])] = true
+        var before := _finite_loot_totals(state)
+        var before_gear := state.sect.equipment_items.duplicate(true)
+        var before_cash := state.sect.spirit_stones
+        var unfinished := session.claim()
+        if not _check(not bool(unfinished.get("ok",false)) and before == _finite_loot_totals(state),region+" reject unfinished"):
+            return false
+        # Negative-only fixture: a fake terminal flag is not proof of HP0.
+        var old_outcome := session.battle.outcome
+        session.battle.active = false
+        session.battle.outcome = "win"
+        var forged := HuntingMapV2.claim_reward(state,session.spawn_data,session.battle)
+        session.battle.active = true
+        session.battle.outcome = old_outcome
+        if not _check(not bool(forged.get("ok",false)) and before == _finite_loot_totals(state) and before_gear == state.sect.equipment_items and before_cash == state.sect.spirit_stones and not state.sect.v2_pve_reward_claims.has(encounter),region+" reject forged win "+str(forged)):
+            return false
+        var finished := session.finish(1200)
+        if not _check(bool(finished.get("ok",false)) and session.battle.outcome == "win",region+" actual combat not won "+str(finished)):
+            return false
+        var expected := HuntingMapV2.preview_reward(session.spawn_data)
+        var guaranteed := HuntingMapV2.preview_body_guarantee(state,session.spawn_data)
+        for item in guaranteed:
+            expected[item] = int(expected.get(item,0))+int(guaranteed[item])
+        var expected_gear := R24EarnedGear.plan_equipment_loot(state,region,session.spawn_data["monsters"],"finite:"+encounter)
+        if not _check(bool(expected_gear.get("ok",false)),region+" gear plan"):
+            return false
+        before = _finite_loot_totals(state)
+        before_gear = state.sect.equipment_items.duplicate(true)
+        var claimed := session.claim()
+        if not _check(bool(claimed.get("ok",false)) and claimed["items"] == expected and _finite_loot_delta(before,_finite_loot_totals(state)) == expected,region+" real material delivery "+str(claimed)):
+            return false
+        var gear_ids: Array = claimed.get("equipment_ids",[]).duplicate()
+        gear_ids.sort()
+        var expected_ids: Array = expected_gear.get("gear",{}).keys()
+        expected_ids.sort()
+        if not _check(gear_ids == expected_ids and state.sect.equipment_items.size() == before_gear.size()+gear_ids.size(),region+" real equipment delivery"):
+            return false
+        var source_realm := int(session.spawn_data["monsters"][0]["realm_index"])
+        for id in gear_ids:
+            var item: Dictionary = state.sect.equipment_items[id]
+            if not _check(R24EarnedGear.valid_item(item) and int(R24EarnedGear.definition(str(item["recipe_id"]))["realm"]) == source_realm and str(item.get("r24_source_kind","")) == "loot",region+" exact gear provenance"):
+                return false
+        if region == "hunt_r02":
+            r2_gear = gear_ids.size()
+            if not _check(r2_gear > 0 and expected.is_empty(),"R02 actual gear without invented materials"):
+                return false
+        if not expected.is_empty():
+            material_routes += 1
+        total_gear += gear_ids.size()
+        var after := _finite_loot_totals(state)
+        var gear_after := state.sect.equipment_items.duplicate(true)
+        var cash_after := state.sect.spirit_stones
+        var replay := session.claim()
+        if not _check(not bool(replay.get("ok",false)) and after == _finite_loot_totals(state) and gear_after == state.sect.equipment_items and cash_after == state.sect.spirit_stones and bool(state.sect.v2_pve_reward_claims.get(encounter,false)),region+" replay invariant"):
+            return false
+        var receipt: Dictionary = state.sect.v2_pve_settlement_receipts.get(encounter,{})
+        if not _check(bool(receipt.get("reward_claimed",false)) and receipt.get("items",{}) == expected,region+" terminal claim receipt"):
+            return false
+        receipts.append({"region":region,"encounter":encounter,"seed":battle_seed,"species":session.spawn_data["monsters"].map(func(m):return str(m["species_id"])),"items":expected,"equipment_ids":gear_ids})
+    var save_path := "user://qa_pve_ordinary_contract_%d.json"%OS.get_process_id()
+    var saves := SaveService.new()
+    var error := saves.save_to_path(state,save_path)
+    var loaded: SimulationState = saves.load_from_path(save_path) if error == OK else null
+    for suffix in ["",".bak",".tmp"]:
+        if FileAccess.file_exists(save_path+suffix):
+            DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path+suffix))
+    if not _check(loaded != null and R24EarnedGear.persisted_values_match(_finite_loot_totals(state),_finite_loot_totals(loaded)) and R24EarnedGear.persisted_values_match(state.sect.equipment_items,loaded.sect.equipment_items) and R24EarnedGear.persisted_values_match(state.sect.v2_pve_reward_claims,loaded.sect.v2_pve_reward_claims),"ordinary finite isolated Save roundtrip"):
+        return false
+    var body_gate_realms: Array = []
+    for realm in range(1,30):
+        var recipe := DiscipleBodyGateContentV2.recipe(realm)
+        if str(recipe.get("main_id","")) == "linh_tuy" or str(recipe.get("aux_id","")) == "linh_tuy" or str(recipe.get("seal_id","")) == "linh_tuy":
+            body_gate_realms.append(realm)
+    if not _check(not body_gate_realms.is_empty(),"Linh Tuy actual body gate consumer"):
+        return false
+    print("PVE_ORDINARY_RUNTIME_FIXTURE_PASS "+JSON.stringify({"checks":checks,"regions":receipts.size(),"actual_wins":receipts.size(),"material_routes":material_routes,"distinct_species":all_species.keys(),"r2_equipment":r2_gear,"equipment_count":total_gear,"material_delta":_finite_loot_delta(starting_items,_finite_loot_totals(loaded)),"linh_tuy_body_gate_realms":body_gate_realms,"isolated_save_reload":true,"earned_progression":false,"receipts":receipts}))
+    return true

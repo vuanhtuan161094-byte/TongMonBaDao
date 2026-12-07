@@ -17,6 +17,7 @@ Owner A: exact R1 exterior lock; no roofs, gameplay/Save/VFX, merge or cancellat
 
 **Skill systems-design review (07/12/2026):** M01C–M14C remain OWNER LOCKED. [Master §10](docs/design/TMB_MASTER_CULTIVATION_SKILL_DESIGN_20261207.md#10-systems-design-review--2026-12-07--proposed-not-owner-locked) documents comparative game research, source audit (2196 unique nodes; 776 cast successors, 751 preserve four raw semantics fields; not runtime equivalence), mastery cap12/3, family100 candidate, pacing/AI/sect integration and M15–M22 pending. W01 source audit/identity may proceed, but coordinator must resolve pending common rules before branch design acceptance; no extra work queues, no runtime/VFX/Save/economy changes. Existing PvE/MAP01/art work unaffected.
 
+**R01–R10 ordinary playable scope (owner A):** CI277 PASS 2483. CURRENT_CHECKPOINT §27; docs/qa/pve_closure_20261207/normal_admission_r01_r10.json: 14/54 current normal species routes, additional 40 HOLD pending approved source/stat/loot. Single ordinary finite R1 exact roster/HP0 guard and 12-map isolated real fight/claim/replay/Save fixture in [pve-source-qa]; inspect exact new CI, no full earned claim. R2 gear only existing odds; preserve all economy/skill/disciples/EXP/Core/Boss/VFX locks and CI252 Save; no merge/cancel/video.
 <!-- TMB_CURRENT_HANDOFF_END -->
 
 ---
