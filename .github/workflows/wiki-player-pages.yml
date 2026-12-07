@@ -164,6 +164,15 @@ jobs:
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/imperial-living-source
 
+      - name: Reuse exact CI289 evaluated route receipt
+        if: ${{ contains(github.event.head_commit.message, '[imperial-living-sect]') }}
+        uses: actions/download-artifact@v4
+        with:
+          name: one-game-export-proof-71ce4e32a7d7c45292d74a8cdb8894bc8389e8e0
+          run-id: 47850984771
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/ci289-route-proof
+
       - name: Reuse exact CI278 worker evidence
         if: ${{ contains(github.event.head_commit.message, '[imperial-living-sect]') }}
         uses: actions/download-artifact@v4
@@ -232,11 +241,13 @@ jobs:
               ROUTE_CHECK=tools/art/original_world_factory/verify_imperial_living_routes.py
               PROOF="$RUNNER_TEMP/one-game-export-proof"
               mkdir -p "$PROOF"
+              PRIOR="$RUNNER_TEMP/ci289-route-proof/imperial-evaluated-routes.json"
+              echo "253fb2cb87507416cd6771d74117debe61c5ae44a7c01685a9d32cade563c0cd  $PRIOR" | sha256sum -c -
               python3 -m py_compile "$ROUTE_CHECK"
-              /usr/bin/python3 "$ROUTE_CHECK" --inputs-only --base "$NATIVE" --complete "$COMPLETE" --routes "$ROUTE_INPUT" --out "$PROOF/imperial-evaluated-routes.json"
-              "$BLENDER_BIN" -b "$RUNNER_TEMP/ci272-runtime-source/TMB_IMPERIAL_TOTAL_ART.blend" -t 4 --python-exit-code 1 --python "$ROUTE_CHECK" -- --base "$NATIVE" --complete "$COMPLETE" --routes "$ROUTE_INPUT" --out "$PROOF/imperial-evaluated-routes.json" 2>&1 | tee "$PROOF/imperial-evaluated-routes.log"
+              /usr/bin/python3 "$ROUTE_CHECK" --inputs-only --previous "$PRIOR" --base "$NATIVE" --complete "$COMPLETE" --routes "$ROUTE_INPUT" --out "$PROOF/imperial-evaluated-routes.json"
+              "$BLENDER_BIN" -b "$RUNNER_TEMP/ci272-runtime-source/TMB_IMPERIAL_TOTAL_ART.blend" -t 4 --python-exit-code 1 --python "$ROUTE_CHECK" -- --previous "$PRIOR" --base "$NATIVE" --complete "$COMPLETE" --routes "$ROUTE_INPUT" --out "$PROOF/imperial-evaluated-routes.json" 2>&1 | tee "$PROOF/imperial-evaluated-routes.log"
               test -s "$PROOF/imperial-evaluated-routes.json"
-              /usr/bin/python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["complete"] and r["completed_records"] == r["expected_records"] == 57' "$PROOF/imperial-evaluated-routes.json"
+              /usr/bin/python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["complete"] and r["completed_records"] == r["expected_records"] == 58' "$PROOF/imperial-evaluated-routes.json"
               # Stage the exact source where the CURRENT game renderer
               # already resolves it. HOLD is not native visual activation.
               NATIVE_RUNTIME=godot/art/map01/imperial_native
@@ -301,7 +312,7 @@ jobs:
             SAVE="$RUNNER_TEMP/ci252-earned/qa_r24_earned_late_game_one_save.json"
             echo "fa7c84a3b98217ae968ccbdc9163ee2542c85f69958c9294bd76cc2edf713ef2  $SAVE" | sha256sum -c -
             GODOT_BIN="$GODOT" bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/presentation/map01_imperial_space_test.gd -- "--native-root=$RUNNER_TEMP/imperial-native-source" 2>&1 | tee "$RUNNER_TEMP/one-game-export-proof/imperial-native-spatial.log"
-            GODOT_BIN="$GODOT" bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/presentation/map01_imperial_living_earned_test.gd -- "$RUNNER_TEMP/imperial-native-source" "$RUNNER_TEMP/imperial-living-source" "$SAVE" 2>&1 | tee "$RUNNER_TEMP/one-game-export-proof/imperial-living-earned.log"
+            GODOT_BIN="$GODOT" bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/presentation/map01_imperial_living_earned_test.gd -- "res://art/map01/imperial_native" "res://art/map01/imperial_native/living" "$SAVE" 2>&1 | tee "$RUNNER_TEMP/one-game-export-proof/imperial-living-earned.log"
             echo "fa7c84a3b98217ae968ccbdc9163ee2542c85f69958c9294bd76cc2edf713ef2  $SAVE" | sha256sum -c -
           fi
           # Godot can exit 0 despite script parse errors. Do not publish a broken canonical game.

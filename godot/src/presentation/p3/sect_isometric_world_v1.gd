@@ -280,6 +280,13 @@ var imperial_spatial_audit: Dictionary = {}
 var imperial_spatial_origins: Array[Dictionary] = []
 var imperial_living_bindings: Dictionary = {}
 var imperial_native_textures: Dictionary = {}
+var imperial_native_active := false
+var imperial_native_rows: Array[Dictionary] = []
+var imperial_native_draw_rows: Array[Dictionary] = []
+var imperial_native_pick_masks: Dictionary = {}
+var imperial_annex_road: ArrayMesh
+var imperial_annex_signature := ""
+var imperial_native_last_reason := "source_absent"
 var master_activation_logged := false
 var render_art: Dictionary = {}
 # Experimental visual-only artwork is separate from source_art.status().
@@ -1349,6 +1356,7 @@ func refresh_from_state(state: SimulationState) -> void:
         var pb: Vector2 = b["world"]
         return pa.y < pb.y)
     display_instances = rows
+    _refresh_native_view(state,rows)
     fallback_art_count = 0 if _master_active() else maxi(0,rows.size()-_verified_house_art_count())
     pve_static_queue_dirty = true
     queue_redraw()
@@ -1403,6 +1411,7 @@ func _row(dest: StringName, instance_id: StringName, text_label: String, index: 
         "world":project(visual_anchor(dest,cell)),
         "cell":cell,
         "managed":managed,
+        "instance_index":index,
         "label":text_label,
         # Stable, display-only isometric camera view. No persisted rotation exists.
         "view_direction":"B" if managed and index % 2 == 0 else "A"
@@ -1447,10 +1456,10 @@ func set_selected_visual_site(id: StringName) -> void:
 func set_legacy_transform(zoom: float, legacy_position: Vector2) -> bool:
     if camera == null:
         return false
-    var z := SectMapCamera.clamp_zoom(zoom)
-    # Match the legacy Control actor overlay and the isometric camera.
+    var z := clampf(zoom,0.075,SectMapCamera.MAX_ZOOM) if imperial_native_active else SectMapCamera.clamp_zoom(zoom)
+    # Both the real actor Control overlay and native world share projection.
     var legacy_center := MAP_SCREEN_OFFSET+VIEW_SIZE*0.5
-    var next_position := project(CENTER_CELL)-(
+    var next_position := (legacy_center-legacy_position)/z if imperial_native_active else project(CENTER_CELL)-(
         legacy_position+LEGACY_ANCHOR*z-legacy_center
     )/z
     # Called every main-scene frame. A static camera does not need to
@@ -1743,6 +1752,15 @@ func _view_size() -> Vector2:
 func _update_chunks() -> void:
     if camera == null:
         return
+    if imperial_native_active:
+        var changed := not sect_draw_view_initialized or camera.position.distance_squared_to(sect_draw_view_position)>=SECT_REDRAW_WORLD_DISTANCE*SECT_REDRAW_WORLD_DISTANCE or absf(camera.zoom.x-sect_draw_view_zoom)>=SECT_REDRAW_ZOOM_DELTA
+        if changed:
+            sect_draw_view_initialized = true
+            sect_draw_view_position = camera.position
+            sect_draw_view_zoom = camera.zoom.x
+            draw_revision += 1
+            queue_redraw()
+        return
     var half_view := _view_size()*0.5/camera.zoom.x
     var low := Vector2i(99999,99999)
     var high := Vector2i(-99999,-99999)
@@ -1795,6 +1813,8 @@ func screen_to_world(screen: Vector2) -> Vector2:
 
 func pick_at_screen(screen: Vector2) -> Dictionary:
     var world := screen_to_world(screen)
+    if imperial_native_active:
+        return native_pick_world(world)
     # Closest-frontmost manually authored 2.5D silhouette, not the saved
     # placement geometry. Selection dispatches canonical building instance id.
     var result: Dictionary = {}
@@ -2399,6 +2419,9 @@ func _draw_master_roads() -> void:
             draw_mesh(mesh,paving)
 
 func _draw() -> void:
+    if imperial_native_active:
+        _draw_native_view()
+        return
     if _master_required() and not master_art.ready:
         # Fail closed rather than draw the retired V4 compatibility art.
         var font := ThemeDB.fallback_font
@@ -3017,6 +3040,22 @@ func _draw_placement_preview() -> void:
     var valid := bool(placement_preview.get("ok",false))
     var fill := Color(0.24,0.86,0.57,0.30) if valid else Color(0.96,0.24,0.22,0.30)
     var stroke := Color(0.39,1.0,0.69,0.92) if valid else Color(1.0,0.39,0.29,0.95)
+    if imperial_native_active:
+        var binding := imperial_space.residence_binding(origin,1)
+        if not bool(binding.get("visual_coverage",false)):
+            return
+        var a := imperial_space.residence_native_cell(Vector2(origin))
+        var b := imperial_space.residence_native_cell(Vector2(origin+SectResidenceSiteV1.HOUSE_FOOTPRINT))
+        var z := imperial_space.residence_extension_z
+        var outline := PackedVector2Array([imperial_space.project_native(a,z),imperial_space.project_native(Vector2(b.x,a.y),z),imperial_space.project_native(b,z),imperial_space.project_native(Vector2(a.x,b.y),z)])
+        draw_colored_polygon(outline,fill)
+        var closed := outline.duplicate()
+        closed.append(outline[0])
+        draw_polyline(closed,stroke,2.0,true)
+        var tex := _native_texture(str(binding["sprite_path"]))
+        if tex != null:
+            draw_texture_rect(tex,binding["sprite_rect"],false,Color(1,1,1,.55))
+        return
     for y in range(SectResidenceSiteV1.HOUSE_FOOTPRINT.y):
         for x in range(SectResidenceSiteV1.HOUSE_FOOTPRINT.x):
             var center := project(Vector2(origin+Vector2i(x,y)))
@@ -3276,3 +3315,260 @@ func draw_ellipse_shadow(p: Vector2) -> void:
         p+Vector2(-70,1),p+Vector2(-32,-10),p+Vector2(35,-10),
         p+Vector2(75,1),p+Vector2(30,13),p+Vector2(-35,13)
     ]),Color(0.12,0.20,0.16,0.32))
+
+# Production MAP01 activation. All normal transactions still use the old
+# canonical row IDs and logical coordinates. The source is staged only by
+# the existing internal living build; absence or unsupported layouts retain
+# the current renderer, not an invented set of native producer instances.
+func _refresh_native_view(state: SimulationState, rows: Array[Dictionary]) -> void:
+    var previous := imperial_native_active
+    imperial_native_active = false
+    imperial_native_rows.clear()
+    imperial_native_draw_rows.clear()
+    var reason := ""
+    if pve_landscape or map_layout_version!=SectResidenceSiteV1.ISOMETRIC_LAYOUT or not imperial_space.native_visual_ready:
+        reason = "native_source_or_layout_unavailable"
+    elif not imperial_space.residence_extension_ready:
+        reason = "native_annex_unavailable"
+    if reason.is_empty():
+        for raw: Dictionary in rows:
+            if str(raw["destination"])!="residence" and int(raw.get("instance_index",1))>1:
+                reason = "expanded_producer_native_placement_unbound"
+                break
+    if not reason.is_empty():
+        imperial_native_last_reason = reason
+        art_source_status["imperial_native_view"] = reason
+        if previous:
+            sect_draw_view_initialized = false
+            queue_redraw()
+        return
+    var draw_rows: Array[Dictionary] = []
+    for art: Dictionary in imperial_space.native_static_rows:
+        draw_rows.append(art.duplicate())
+    var used_features: Dictionary = {}
+    for raw: Dictionary in rows:
+        var key := str(raw["destination"])
+        var row := raw.duplicate(true)
+        var art: Dictionary = {}
+        if key=="residence":
+            if not bool(raw["managed"]):
+                reason="native_owned_residence_missing"
+                break
+            var binding := imperial_space.residence_binding(raw["cell"],int(raw["instance_index"]))
+            if not bool(binding.get("visual_coverage",false)) or not binding.has("sprite_rect"):
+                reason="native_house_uncovered"
+                break
+            var xy: Vector2 = binding["native_xy"]
+            var door: Vector2 = binding["mapped_door_xy"]
+            art = {"path":binding["sprite_path"],"rect":binding["sprite_rect"],"kind":"feature",
+                "feature":"residence","depth":xy.x+xy.y,
+                "world":imperial_space.project_native(xy,float(binding["native_z"]))}
+            row["native_door"] = imperial_space.project_native(door,imperial_space.residence_display_height(door))
+            draw_rows.append(art)
+        else:
+            art = imperial_space.native_feature_rows.get(key,{})
+            if art.is_empty() or used_features.has(key):
+                reason="native_feature_unbound:"+key
+                break
+            used_features[key]=true
+            row["native_door"] = imperial_space.native_approach_world(key)
+        row["world"]=art["world"]
+        row["native_rect"]=art["rect"]
+        row["native_path"]=art["path"]
+        row["native_depth"]=art["depth"]
+        if not (row["native_door"] as Vector2).is_finite():
+            reason="native_staging_unbound:"+key
+            break
+        imperial_native_rows.append(row)
+    if not reason.is_empty():
+        imperial_native_rows.clear()
+        imperial_native_last_reason=reason
+        art_source_status["imperial_native_view"]=reason
+        return
+    draw_rows.sort_custom(func(a: Dictionary,b: Dictionary) -> bool:
+        if is_equal_approx(float(a["depth"]),float(b["depth"])):
+            return str(a["path"])<str(b["path"])
+        return float(a["depth"])<float(b["depth"]))
+    imperial_native_rows.sort_custom(func(a: Dictionary,b: Dictionary) -> bool: return float(a["native_depth"])<float(b["native_depth"]))
+    imperial_native_draw_rows=draw_rows
+    imperial_native_active=true
+    imperial_native_last_reason="native_visual_active_route_holds_retained"
+    art_source_status["imperial_native_view"]=imperial_native_last_reason
+    _refresh_native_annex_road(state)
+    if not previous:
+        sect_draw_view_initialized=false
+        print("MAP01 IMPERIAL NATIVE VIEW ACTIVE rows=",imperial_native_rows.size()," source_groups=",imperial_native_draw_rows.size()," route_clear=",imperial_space.native_route_paths.size(),"/",imperial_space.native_route_rows.size(),"; internal visual activation, not release acceptance")
+
+func _native_texture(path: String) -> Texture2D:
+    if not imperial_native_textures.has(path):
+        imperial_native_textures[path]=ResourceLoader.load(path,"Texture2D") if ResourceLoader.exists(path,"Texture2D") else null
+    return imperial_native_textures[path] as Texture2D
+
+func native_facility_texture(kind: String, id: String = "") -> Texture2D:
+    for row: Dictionary in imperial_native_rows:
+        if str(row["destination"])==kind and (id.is_empty() or str(row["building_id"])==id):
+            return _native_texture(str(row["native_path"]))
+    return null
+
+func native_destination_world(destination: StringName, id: StringName = &"") -> Vector2:
+    for row: Dictionary in imperial_native_rows:
+        if row["destination"]==destination and (id==&"" or row["building_id"]==id):
+            return Vector2(row["native_door"])
+    var point := imperial_space.native_approach_world(str(destination))
+    return point if point.is_finite() else imperial_space.native_approach_world("main_hall")
+
+func native_pick_world(point: Vector2) -> Dictionary:
+    for i in range(imperial_native_rows.size()-1,-1,-1):
+        var row: Dictionary=imperial_native_rows[i]
+        var rect: Rect2=row["native_rect"]
+        if not rect.has_point(point):
+            continue
+        var path := str(row["native_path"])
+        if not imperial_native_pick_masks.has(path):
+            var tex := _native_texture(path)
+            if tex==null:
+                continue
+            var image := tex.get_image()
+            if image==null or image.is_empty():
+                continue
+            if image.is_compressed() and image.decompress()!=OK:
+                continue
+            image.resize(128,128,Image.INTERPOLATE_BILINEAR)
+            imperial_native_pick_masks[path]=image
+        var mask: Image=imperial_native_pick_masks[path]
+        var uv := (point-rect.position)/rect.size
+        var pixel := Vector2i((uv*128.0).clamp(Vector2.ZERO,Vector2(127,127)))
+        if mask.get_pixelv(pixel).a>=0.20:
+            return row.duplicate(true)
+    return {}
+
+# Existing paid house routes are the authority. Transform the final connected
+# portion of each canonical gate-to-door path onto the flat parcel, and link
+# the entry via a perimeter corridor OUTSIDE every legal house-safe rectangle.
+# No new build gate, path ownership, expense or simulation distance.
+func _refresh_native_annex_road(state: SimulationState) -> void:
+    var parts: PackedStringArray=[]
+    var houses := SectResidenceSystemV1.all_houses(state)
+    for house in houses:
+        parts.append(str(house.id)+":"+str(SectResidenceSiteV1.origin_of(house)))
+    var signature := "|".join(parts)
+    if signature==imperial_annex_signature and imperial_annex_road!=null:
+        return
+    imperial_annex_signature=signature
+    var pad: Rect2=imperial_space.residence_extension_pad
+    var ring := pad.grow(1.0)
+    var road_y := 152.5
+    var seam_x: float=imperial_space.grid_origin.x
+    var tiles: Dictionary={}
+    var polylines: Array[PackedVector2Array]=[]
+    polylines.append(PackedVector2Array([ring.end,Vector2(ring.end.x,road_y),Vector2(seam_x,road_y)]))
+    for house in houses:
+        var origin := SectResidenceSiteV1.origin_of(house)
+        var cells := SectResidenceSiteV1.path_to_door(state,origin,str(house.id))
+        var tail := PackedVector2Array()
+        var outside := Vector2.INF
+        for cell: Vector2i in cells:
+            var xy := imperial_space.residence_native_cell(Vector2(cell))
+            if pad.has_point(xy):
+                tail.append(xy)
+            else:
+                tail.clear()
+                outside=xy
+        if tail.is_empty():
+            continue
+        var start: Vector2=tail[0]
+        var entry := start
+        if outside.is_finite() and outside.x<pad.position.x:
+            entry.x=ring.position.x
+        elif outside.is_finite() and outside.x>=pad.end.x:
+            entry.x=ring.end.x
+        elif outside.is_finite() and outside.y<pad.position.y:
+            entry.y=ring.position.y
+        else:
+            entry.y=ring.end.y
+        var link := PackedVector2Array([ring.end])
+        if is_equal_approx(entry.y,ring.end.y):
+            link.append(entry)
+        elif is_equal_approx(entry.x,ring.end.x):
+            link.append(entry)
+        elif is_equal_approx(entry.x,ring.position.x):
+            link.append(Vector2(ring.position.x,ring.end.y))
+            link.append(entry)
+        else:
+            link.append(Vector2(ring.end.x,ring.position.y))
+            link.append(entry)
+        link.append_array(tail)
+        polylines.append(link)
+    for path: PackedVector2Array in polylines:
+        for i in range(path.size()-1):
+            var start: Vector2=path[i]
+            var end: Vector2=path[i+1]
+            var n := maxi(1,ceili(start.distance_to(end)/.8))
+            for j in range(n+1):
+                var xy := start.lerp(end,float(j)/float(n))
+                var z := imperial_space.residence_display_height(xy)
+                if is_finite(z):
+                    tiles[Vector2i(roundi(xy.x*2),roundi(xy.y*2))]=imperial_space.project_native(xy,z+.02)
+    # On original R1, use ONLY actual sampled clear seam points, not an
+    # invented straight shortcut across source geometry.
+    var seam_record: Dictionary=imperial_space.native_route_rows.get("annex:south_cross",{})
+    if seam_record.get("status")=="EVALUATED_SAMPLED_CLEAR":
+        var samples: Array=seam_record["samples_xyz"]
+        for i in range(0,samples.size(),8):
+            var xyz: Array=samples[i]
+            var xy:=Vector2(float(xyz[0]),float(xyz[1]))
+            tiles[Vector2i(roundi(xy.x*2),roundi(xy.y*2))]=imperial_space.project_native(xy,float(xyz[2])+.02)
+    var vertices:=PackedVector2Array()
+    var uv:=PackedVector2Array()
+    var indices:=PackedInt32Array()
+    for point: Vector2 in tiles.values():
+        var i:=vertices.size()
+        vertices.append_array(PackedVector2Array([point+Vector2(-25,-13),point+Vector2(25,-13),point+Vector2(25,13),point+Vector2(-25,13)]))
+        uv.append_array(PackedVector2Array([Vector2.ZERO,Vector2(1,0),Vector2.ONE,Vector2(0,1)]))
+        indices.append_array(PackedInt32Array([i,i+1,i+2,i,i+2,i+3]))
+    imperial_annex_road=ArrayMesh.new()
+    if not vertices.is_empty():
+        var arrays: Array=[]
+        arrays.resize(Mesh.ARRAY_MAX)
+        arrays[Mesh.ARRAY_VERTEX]=vertices
+        arrays[Mesh.ARRAY_TEX_UV]=uv
+        arrays[Mesh.ARRAY_INDEX]=indices
+        imperial_annex_road.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+
+func _draw_native_view() -> void:
+    if camera==null:
+        return
+    var half := _view_size()*.5/camera.zoom.x+Vector2(220,220)
+    var view := Rect2(camera.position-half,half*2.0)
+    if not draw_imperial_native_ground(view):
+        return
+    if imperial_annex_road!=null and imperial_annex_road.get_surface_count()>0:
+        draw_mesh(imperial_annex_road,master_art.material_texture("paving"))
+    for art: Dictionary in imperial_native_draw_rows:
+        var rect: Rect2=art["rect"]
+        if not rect.intersects(view):
+            continue
+        var tex := _native_texture(str(art["path"]))
+        if tex!=null:
+            draw_texture_rect(tex,rect,false)
+    for tile: Dictionary in imperial_space.visible_layer_tiles("bridge_occluders",view):
+        var tex := _native_texture(str(tile["path"]))
+        if tex!=null:
+            draw_texture_rect(tex,tile["rect"],false)
+    _draw_placement_preview()
+
+# Nearest position along the already evaluated polyline. Never replace a
+# verified curved route with an unverified straight tween.
+static func native_route_coordinate(path: PackedVector2Array,point: Vector2) -> float:
+    var best := INF
+    var at := -1.0
+    for i in range(path.size()-1):
+        var a: Vector2=path[i]
+        var b: Vector2=path[i+1]
+        var delta:=b-a
+        var t:=clampf((point-a).dot(delta)/maxf(delta.length_squared(),.000001),0.0,1.0)
+        var d:=point.distance_squared_to(a+delta*t)
+        if d<best:
+            best=d
+            at=float(i)+t
+    return at if best<=16.0 else -1.0

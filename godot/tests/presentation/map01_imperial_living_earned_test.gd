@@ -24,7 +24,11 @@ func _run() -> void:
     world.configure_map_layout_version(state.sect.world_layout_version)
     assert(world.prepare_imperial_space(source_root),world.imperial_space.status)
     assert(world.imperial_space.load_living_source(living_root))
+    assert(world.imperial_space.native_visual_ready)
     world.refresh_from_state(state)
+    assert(world.imperial_native_active)
+    assert(world.imperial_native_rows.size()>=13)
+    assert(world.imperial_annex_road!=null and world.imperial_annex_road.get_surface_count()==1)
     var jobs := BIND.build_index(state)
     world.update_imperial_living_bindings(state,jobs)
     var targets: Dictionary = world.imperial_living_bindings
@@ -71,9 +75,9 @@ func _run() -> void:
     assert(not terrain.is_empty())
     for item: Dictionary in terrain:
         assert((item["mesh"] as ArrayMesh).get_surface_count() == 1)
-    print("IMPERIAL_RESIDENCE_EXTENSION_PASS actual legal plots=",chart["legal_new_plot_count"]," native coverage all; source untouched; NOT door/activation proof")
+    print("IMPERIAL_RESIDENCE_EXTENSION_PASS actual legal plots=",chart["legal_new_plot_count"]," native coverage all; source untouched; native view registered, route holds retained")
     assert(state.to_dict() == before)
     assert(FileAccess.get_sha256(save_path) == SAVE_SHA)
-    print("IMPERIAL_LIVING_EARNED_SOURCE_BINDING_PASS tick5485 actual jobs=",jobs.size()," source targets=",targets.size()," held=",world.imperial_space.living_holds.size()," no mutation; NOT native world activation")
+    print("IMPERIAL_LIVING_EARNED_SOURCE_BINDING_PASS tick5485 actual jobs=",jobs.size()," source targets=",targets.size()," held=",world.imperial_space.living_holds.size()," no mutation; native rows registered; browser visual acceptance separate")
     world.free()
     quit(0)

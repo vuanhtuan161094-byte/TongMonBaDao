@@ -7,6 +7,8 @@ const SECT_UI_ICON = preload("res://src/presentation/uiux/sect_ui_icon_v1.gd")
 const AT13_BINDING = preload("res://src/presentation/p3/at13_job_binding.gd")
 const AT13_VISUAL = preload("res://src/presentation/p3/at13_worker_visual.gd")
 var at13_active_jobs: Dictionary = {}
+var imperial_actor_motion: Dictionary = {}
+var imperial_actor_valid: Dictionary = {}
 const ZOOM_STEP := 1.12
 const CAMERA_TWEEN_SECONDS := 0.22
 const FOCUS_MARKER_SIZE := Vector2(82.0, 82.0)
@@ -916,16 +918,28 @@ func _zoom_out() -> void:
     _zoom_at(_camera_center(), map_zoom / ZOOM_STEP, true)
 
 func _zoom_at(screen_point: Vector2, requested_zoom: float, animate: bool) -> void:
+    if _native_map_active():
+        var zoom := clampf(requested_zoom,.075,SectMapCamera.MAX_ZOOM)
+        var anchor := (screen_point-map_layer.position)/maxf(map_layer.scale.x,.0001)
+        _apply_camera(zoom,screen_point-anchor*zoom,animate)
+        return
     var transform := SectMapCamera.zoom_around_screen_point(map_layer.position, map_zoom, requested_zoom, screen_point)
     var target_position: Vector2 = transform["position"]
     _apply_camera(float(transform["zoom"]), target_position, animate)
 
 func _pan_camera(delta: Vector2) -> void:
+    if _native_map_active():
+        _apply_camera(map_zoom,map_layer.position+delta,false)
+        return
     var next_position := SectMapCamera.pan_position(map_layer.position, delta, map_zoom)
     _apply_camera(map_zoom, next_position, false)
 
 func _focus_world_point(world_point: Vector2, requested_zoom: float = SectMapCamera.FOCUS_ZOOM) -> void:
     var target_zoom := maxf(map_zoom, requested_zoom)
+    if _native_map_active():
+        target_zoom=clampf(target_zoom,.075,SectMapCamera.MAX_ZOOM)
+        _apply_camera(target_zoom,SectMapCamera.VIEW_RECT.get_center()-world_point*target_zoom,true)
+        return
     var transform := SectMapCamera.focus_transform(world_point, target_zoom)
     var target_position: Vector2 = transform["position"]
     _apply_camera(float(transform["zoom"]), target_position, true)
@@ -1000,6 +1014,12 @@ func _refresh_focus_readout() -> void:
         focus_readout.text = focused_label if has_focus_target else ""
 
 func _reset_camera(animate: bool = true) -> void:
+    if _native_map_active():
+        # Native asset dimensions are unchanged. Camera overview fits the
+        # original R1; users can pan to the full-size annex or zoom to workers.
+        var point := iso_world.imperial_space.project_native(Vector2(98,84),0.8)
+        _apply_camera(.12,SectMapCamera.VIEW_RECT.get_center()-point*.12,animate)
+        return
     if state != null and int(state.sect.world_layout_version) >= 2:
         var approved := int(state.sect.world_layout_version) >= SectResidenceSiteV1.APPROVED_LAYOUT
         var angled := int(state.sect.world_layout_version) >= SectResidenceSiteV1.ISOMETRIC_LAYOUT
@@ -1015,9 +1035,9 @@ func _reset_camera(animate: bool = true) -> void:
     _apply_camera(float(transform["zoom"]), target_position, animate)
 
 func _apply_camera(zoom: float, position: Vector2, animate: bool) -> void:
-    map_zoom = SectMapCamera.clamp_zoom(zoom)
+    map_zoom = clampf(zoom,.075,SectMapCamera.MAX_ZOOM) if _native_map_active() else SectMapCamera.clamp_zoom(zoom)
     var target_scale := Vector2.ONE * map_zoom
-    var target_position := SectMapCamera.clamp_position(position, map_zoom)
+    var target_position := _native_clamp_position(position,map_zoom) if _native_map_active() else SectMapCamera.clamp_position(position, map_zoom)
 
     if camera_tween != null and camera_tween.is_valid():
         camera_tween.kill()
@@ -1293,6 +1313,8 @@ func _disable_legacy_hit_input(parent: Node) -> void:
         _disable_legacy_hit_input(child)
 
 func _iso_actor_point(destination: StringName, building_id: StringName = &"") -> Vector2:
+    if _native_map_active():
+        return iso_world.native_destination_world(destination,building_id)
     if iso_world == null:
         return SectMapPresentation.position_for_destination(destination)
     var saved_origin := SectResidenceSiteV1.UNSELECTED
@@ -1346,6 +1368,8 @@ func _iso_two_direction_delta(delta: Vector2, old_facing: StringName) -> Vector2
     return Vector2(-1.0 if x < 0.0 else 1.0,0.0)
 
 func _cell_at_map_screen(screen_point: Vector2) -> Vector2i:
+    if _native_map_active():
+        return iso_world.imperial_space.residence_plot_from_world(iso_world.screen_to_world(screen_point))
     var fractional := SectIsometricWorldV1.inverse(iso_world.screen_to_world(screen_point))
     return Vector2i(roundi(fractional.x),roundi(fractional.y))
 
@@ -3316,6 +3340,10 @@ func _at13_site(row: Dictionary, fallback: StringName) -> StringName:
 
 func _at13_sync_visual(key: String, actor: ModularDiscipleActor) -> void:
     var row: Dictionary = at13_active_jobs.get(key,{}).duplicate()
+    if _native_map_active() and not bool(imperial_actor_valid.get(key,false)):
+        # The actual actor remains inspectable, but do not draw unproved work
+        # or carry animation at an unrelated or blocked native location.
+        row = {}
     if not row.is_empty():
         # Do not show stationary work while the existing actor tween is walking.
         row["moving"] = actor_position_tweens.has(actor.get_instance_id())
@@ -3329,6 +3357,8 @@ func _sync_actor_positions() -> void:
     at13_active_jobs = AT13_BINDING.build_index(state)
     if iso_world != null:
         iso_world.update_imperial_living_bindings(state,at13_active_jobs)
+    imperial_actor_motion.clear()
+    imperial_actor_valid.clear()
     var ids: Array = state.disciples.keys()
     ids.sort()
     var idle_slots := _idle_staging_ordinals(ids)
@@ -3355,7 +3385,7 @@ func _sync_actor_positions() -> void:
         var worksite_id := _at13_site(at13_row,_sect_door_worksite_id(disciple,destination))
         var actor_offset := _endgame_actor_offset(disciple,index,idle_slots) if _is_idle_wandering_actor(disciple) and at13_row.is_empty() \
             else _sect_actor_door_offset(disciple,index,idle_slots,destination)
-        var world_foot := _iso_actor_point(destination,worksite_id) + actor_offset
+        var world_foot := _native_actor_foot(disciple,at13_row,destination,worksite_id,index) if _native_map_active() else _iso_actor_point(destination,worksite_id)+actor_offset
         var target := world_foot - DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
         actor_virtual_positions[key] = target
         var actor := actor_nodes.get(key) as Control
@@ -3375,6 +3405,8 @@ func _sync_actor_positions() -> void:
         # Skip hidden walk VFX and per-actor tweens; snap the presentation
         # position so newly visible actors cannot drift from canonical jobs.
         var animate_actor := actor.visible and SectMapCamera.VIEW_RECT.encloses(actor.get_global_rect())
+        if _native_map_active():
+            animate_actor = animate_actor and imperial_actor_motion.has(key)
         var continuing_walk := _actor_tween_matches_target(actor,target)
         if actor is ModularDiscipleActor:
             var modular := actor as ModularDiscipleActor
@@ -3547,6 +3579,9 @@ func _destination_short_label(destination: StringName) -> String:
         _: return "CÔNG TRÌNH"
 
 func _advance_idle_disciple_walks() -> void:
+    if _native_map_active():
+        # Old ambient straight-line patrols have no native geometry proof.
+        return
     if state == null or map_layer == null:
         return
     var now_msec := Time.get_ticks_msec()
@@ -3650,6 +3685,19 @@ func _animate_actor_position(actor: Control, target: Vector2) -> void:
     _cancel_actor_position_tween(actor)
     var instance_id := actor.get_instance_id()
     var travel_distance := actor.position.distance_to(target)
+    var native_path := PackedVector2Array()
+    var route_from := -1.0
+    var route_to := -1.0
+    if _native_map_active():
+        var key := str(actor.name).trim_prefix("ModularDisciple_")
+        native_path = imperial_actor_motion.get(key,PackedVector2Array())
+        var foot := DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
+        route_from = SectIsometricWorldV1.native_route_coordinate(native_path,actor.position+foot)
+        route_to = SectIsometricWorldV1.native_route_coordinate(native_path,target+foot)
+        if route_from<0.0 or route_to<0.0:
+            # Canonical phase advanced without a verified visual join.
+            actor.position=target
+            return
     var tween := create_tween()
     actor_position_tweens[instance_id] = tween
     actor_position_tween_targets[instance_id] = target
@@ -3657,7 +3705,13 @@ func _animate_actor_position(actor: Control, target: Vector2) -> void:
     tween.set_trans(Tween.TRANS_LINEAR)
     tween.set_ease(Tween.EASE_IN_OUT)
     var duration := maxf(travel_distance / 125.0,0.65)
-    tween.tween_property(actor, "position", target, duration)
+    if _native_map_active():
+        tween.tween_method(func(at: float) -> void:
+            var i:=mini(floori(at),native_path.size()-2)
+            actor.position=native_path[i].lerp(native_path[i+1],at-float(i))-DiscipleActorVisualCatalog.ACTOR_FOOT_POINT,
+            route_from,route_to,duration)
+    else:
+        tween.tween_property(actor, "position", target, duration)
     tween.finished.connect(_finish_actor_position_tween.bind(actor,instance_id,tween))
 
 func _finish_actor_position_tween(actor: Control, instance_id: int, tween: Tween) -> void:
@@ -3716,7 +3770,7 @@ func _install_modular_live_actors() -> void:
         destination = _at13_destination(at13_row,destination)
         actor_destinations[key] = str(destination)
         var worksite_id := _at13_site(at13_row,_sect_door_worksite_id(disciple,destination))
-        var world_foot := _iso_actor_point(destination,worksite_id) + _sect_actor_door_offset(disciple,index,idle_slots,destination)
+        var world_foot := _native_actor_foot(disciple,at13_row,destination,worksite_id,index) if _native_map_active() else _iso_actor_point(destination,worksite_id)+_sect_actor_door_offset(disciple,index,idle_slots,destination)
         next_positions[key] = world_foot - DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
         modular_live_actor_ids[key] = true
     for raw_id in actor_nodes.keys().duplicate():
@@ -3752,7 +3806,9 @@ func _materialize_modular_actor(key: String) -> void:
     var spawn_position := target
     var travel_phase := StringName(disciple.work_cycle_state.get("phase","")) == &"travel_out"
     var show_transition := Time.get_ticks_msec() < int(actor_transition_deadline_msec.get(key,0))
-    if show_transition and actor_transition_origins.has(key):
+    if _native_map_active():
+        spawn_position=target
+    elif show_transition and actor_transition_origins.has(key):
         spawn_position = Vector2(actor_transition_origins[key])
         actor_transition_origins.erase(key)
     elif travel_phase:
@@ -3949,6 +4005,11 @@ func _focus_buildable_residence_area() -> void:
     center /= float(plots.size())
     # Keep legal lots in the unobstructed right-hand part of the map beside
     # the construction panel, at a zoom that shows the complete plot group.
+    if _native_map_active():
+        var xy := iso_world.imperial_space.residence_native_cell(center)
+        var point := iso_world.imperial_space.project_native(xy,iso_world.imperial_space.residence_extension_z)
+        _apply_camera(.18,SectMapCamera.VIEW_RECT.get_center()-point*.18,false)
+        return
     var focus_cell := center+Vector2(-5.0,5.0)
     var focus_world := SectIsometricWorldV1.LEGACY_ANCHOR \
         + SectIsometricWorldV1.project(focus_cell) \
@@ -4045,7 +4106,7 @@ func _residence_site_actor_conflict_reason(site: Vector2i) -> String:
         var isometric_point := actor_foot-SectIsometricWorldV1.LEGACY_ANCHOR \
             + SectIsometricWorldV1.project(Vector2(SectIsometricWorldV1.CENTER_CELL))
         var fractional_cell := SectIsometricWorldV1.inverse(isometric_point)
-        var actor_cell := Vector2i(roundi(fractional_cell.x),roundi(fractional_cell.y))
+        var actor_cell := iso_world.imperial_space.residence_plot_from_world(actor_foot) if _native_map_active() else Vector2i(roundi(fractional_cell.x),roundi(fractional_cell.y))
         if footprint.has_point(actor_cell) or doorway == actor_cell:
             return "house_plot_actor_occupied"
     return ""
@@ -4560,6 +4621,10 @@ func _selected_operation_building() -> BuildingState:
 # Both the live map and its management views read the same retained Texture2D.
 # This is presentation only; a facility's state, ID, level and commands stay canonical.
 func _master_facility_texture(kind: String, building_id: String = "") -> Texture2D:
+    if _native_map_active():
+        var texture := iso_world.native_facility_texture(kind,building_id)
+        if texture!=null:
+            return texture
     if iso_world == null or not iso_world._master_active():
         return null
     var view := "A"
@@ -9805,7 +9870,11 @@ func _refresh_all() -> void:
     _set_production_underlay_frozen(hunt_overlay_open)
     if iso_world != null and not hunt_overlay_open:
         var iso_refresh_started_usec := Time.get_ticks_usec() if performance_logging_enabled else 0
+        var was_native := _native_map_active()
         iso_world.refresh_from_state(state)
+        if was_native != _native_map_active():
+            _sync_actor_positions()
+            _reset_camera(false)
         if performance_logging_enabled:
             var iso_refresh_elapsed_usec := Time.get_ticks_usec()-iso_refresh_started_usec
             performance_iso_refresh_usec_total += iso_refresh_elapsed_usec
@@ -9975,7 +10044,7 @@ func _map_worksite_operation_detail(building: BuildingState) -> String:
 
 func _map_worksite_layout_for_anchor(anchor: Vector2, occupied: Array) -> Dictionary:
     var zoom := maxf(map_layer.scale.x,0.1)
-    var screen := SectMapCamera.world_to_screen(anchor,map_layer.position,zoom)
+    var screen := map_layer.position+anchor*map_layer.scale.x if _native_map_active() else SectMapCamera.world_to_screen(anchor,map_layer.position,zoom)
     var card := SectProductionWorksiteCue.CARD_SIZE
     var bounds := SectMapCamera.VIEW_RECT.grow(-6.0)
     var left := clampf(screen.x-card.x*0.5,bounds.position.x,bounds.end.x-card.x)
@@ -10011,9 +10080,9 @@ func _refresh_map_worksite_cues() -> void:
         var building: BuildingState = state.buildings[raw_id]
         if not _map_worksite_is_supported(building):
             continue
-        var anchor := SectIsometricWorldV1.virtual_legacy_point(building.building_type,building.id,
+        var anchor := _iso_actor_point(building.building_type,building.id) if _native_map_active() else SectIsometricWorldV1.virtual_legacy_point(building.building_type,building.id,
             SectResidenceSiteV1.UNSELECTED,int(state.sect.world_layout_version))
-        var screen := SectMapCamera.world_to_screen(anchor,map_layer.position,map_layer.scale.x)
+        var screen := map_layer.position+anchor*map_layer.scale.x if _native_map_active() else SectMapCamera.world_to_screen(anchor,map_layer.position,map_layer.scale.x)
         if not SectMapCamera.VIEW_RECT.grow(95.0).has_point(screen):
             continue
         var snapshot := _map_worksite_snapshot(building)
@@ -10121,7 +10190,7 @@ func _refresh_living_cues() -> void:
         var cue: Dictionary = cue_value
         var key := str(cue.get("stable_key", ""))
         var anchor := Vector2(candidate_anchors.get(key, Vector2.ZERO))
-        var screen_point := SectMapCamera.world_to_screen(anchor, map_layer.position, map_zoom)
+        var screen_point := map_layer.position+anchor*map_layer.scale.x if _native_map_active() else SectMapCamera.world_to_screen(anchor, map_layer.position, map_zoom)
         cue["in_view"] = SectMapCamera.VIEW_RECT.has_point(screen_point)
         cue["distance_to_camera"] = screen_point.distance_to(camera_center)
 
@@ -10149,10 +10218,10 @@ func _living_cue_anchor_positions(cues: Array[Dictionary]) -> Dictionary:
                 positions[key] = _disciple_map_point(StringName(target_id))
                 continue
         elif target_kind == LivingCueResolver.TARGET_BUILDING:
-            positions[key] = SectMapPresentation.position_for_destination(target_id)
+            positions[key] = _iso_actor_point(target_id) if _native_map_active() else SectMapPresentation.position_for_destination(target_id)
             continue
 
-        positions[key] = SectMapPresentation.position_for_destination(SectMapPresentation.DEST_COURTYARD)
+        positions[key] = _iso_actor_point(SectMapPresentation.DEST_COURTYARD) if _native_map_active() else SectMapPresentation.position_for_destination(SectMapPresentation.DEST_COURTYARD)
     return positions
 
 func _on_living_cue_pressed(cue: Dictionary) -> void:
@@ -13879,3 +13948,33 @@ func _equipment_slot_name(slot: StringName) -> String:
         &"pendant": return "Ngọc bội"
         &"ring": return "Nhẫn"
         _: return str(slot)
+
+func _native_map_active() -> bool:
+    return iso_world!=null and iso_world.imperial_native_active
+
+func _native_clamp_position(candidate: Vector2,zoom: float) -> Vector2:
+    var bounds := iso_world.imperial_space.native_bounds()
+    var view := SectMapCamera.VIEW_RECT
+    var lo:=view.end-bounds.end*zoom
+    var hi:=view.position-bounds.position*zoom
+    var result:=candidate
+    for i in range(2):
+        result[i]=(lo[i]+hi[i])*.5 if lo[i]>hi[i] else clampf(candidate[i],lo[i],hi[i])
+    return result
+
+func _native_actor_foot(disciple: DiscipleState,job: Dictionary,destination: StringName,site: StringName,index: int) -> Vector2:
+    var key:=str(disciple.id)
+    var target: Dictionary=iso_world.imperial_living_bindings.get(key,{})
+    if str(job.get("mode",""))=="work" and not target.is_empty():
+        imperial_actor_valid[key]=true
+        return Vector2(target["world"])
+    var motion:=iso_world.imperial_space.native_worker_motion(state,disciple,job)
+    if not motion.is_empty():
+        imperial_actor_valid[key]=true
+        imperial_actor_motion[key]=motion["path"]
+        return Vector2(motion["point"])
+    # No simulated travel or new location persistence. Real actions without
+    # a clear route use their real facility's exterior interaction point.
+    imperial_actor_valid[key]=false
+    var at:=_iso_actor_point(destination,site)
+    return at+Vector2(float(posmod(index,3)-1)*5.0,0)

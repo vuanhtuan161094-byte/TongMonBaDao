@@ -23,6 +23,7 @@ SLOTS = "7ddc71a3f8c847c3933e08efdf0972452f9edb61b34fa9aeafa1101c790de8aa"
 ROUTES = "56a18ea6d0106b0eb6078bac6d7e6c82a4956e47e3db0a7ead95266af695c062"
 SAVE = "fa7c84a3b98217ae968ccbdc9163ee2542c85f69958c9294bd76cc2edf713ef2"
 WORKER_SOURCE = "08b959060ffe48d1436ac01fbdea9378cd0ce25a78ed4e111556ebb569a5d4f4"
+PREVIOUS_RECEIPT = "253fb2cb87507416cd6771d74117debe61c5ae44a7c01685a9d32cade563c0cd"
 RADIUS, HEIGHT, STEP = .22, 1.6, .10
 MAX_STEP, MAX_SPREAD = .30, .28
 SUPPORT = ("Imperial stone paving union", "landscaped court",
@@ -101,7 +102,29 @@ def inputs(base, complete, routes):
         assert len(rec["path"]) >= 2
         assert all(len(v)==2 and all(math.isfinite(t) for t in v) for v in rec["path"])
     assert len({r["id"] for r in result}) == 57
+    # Required physical seam: annex ramp meets the existing south-cross road.
+    # Start inside the immutable heightfield by more than the .22 body radius.
+    south=next(r for r in geo["roads"] if r["id"]=="south_cross")["rect"]
+    seam=float(geo["context_bounds"][0])
+    y=float(south[1])+float(south[3])*.5
+    result.append({"id":"annex:south_cross","kind":"annex","path":[[seam+.30,y],[float(south[0])+.5,y]]})
     return result
+
+def prior_records(path,rows):
+    assert sha(path)==PREVIOUS_RECEIPT
+    r=load(path)
+    assert r["complete"] and r["completed_records"]==r["expected_records"]==57
+    assert r["source_blend_sha256"]==SOURCE and r["complete_manifest_sha256"]==COMPLETE and r["route_input_sha256"]==ROUTES
+    assert (r["step"],r["radius"],r["body_height"],r["max_step"],r["max_spread"])==(STEP,RADIUS,HEIGHT,MAX_STEP,MAX_SPREAD)
+    prior={v["id"]:v for v in r["records"]}
+    assert len(prior)==57 and sum(v["status"]=="EVALUATED_SAMPLED_CLEAR" for v in prior.values())==37
+    for row in rows:
+        if row["kind"]=="annex":
+            continue
+        old=prior[row["id"]]
+        assert math.dist(old["path_xy"][0],row["path"][0])<1e-5
+        assert math.dist(old["path_xy"][-1],row["path"][-1])<1e-5
+    return prior
 
 class EvaluatedRayIndex:
     """Cache actual evaluated triangle BVHs and instance transforms.
@@ -239,7 +262,7 @@ def surface_class(name,nz):
         return "water"
     return "support" if (name in INLAYS or name.startswith(SUPPORT)) and nz>=.80 else "solid"
 
-def evaluate(rows):
+def evaluate(rows,prior):
     import bpy
     from mathutils import Vector
     source = Path(bpy.data.filepath)
@@ -349,34 +372,50 @@ def evaluate(rows):
         _,_,holds,_ = scan([a,b])
         return not holds
     def detour(a,b,bad_points):
-        # Bounded local repair for proven interior blocks only. No endpoint
-        # relocation and no large search around an entire source compound.
-        step = .5
-        lo = [min(v[k] for v in [a,b]+bad_points)-2 for k in range(2)]
-        hi = [max(v[k] for v in [a,b]+bad_points)+2 for k in range(2)]
-        if max(hi[k]-lo[k] for k in range(2)) > 12:
+        # Exact collision probes remain unchanged. CI289 held several
+        # isolated floor/step points despite a free original endpoint.
+        # Try small lateral bypasses before a finer multi-entry local A*.
+        dx,dy=b[0]-a[0],b[1]-a[1]
+        length=math.hypot(dx,dy)
+        if length>1e-7:
+            for width in (.25,-.25,.5,-.5,.75,-.75,1.,-1.,1.5,-1.5,2.,-2.):
+                off=(-dy*width/length,dx*width/length)
+                patch=[a,(a[0]+off[0],a[1]+off[1]),(b[0]+off[0],b[1]+off[1]),b]
+                if not scan(patch)[2]:
+                    return patch
+        step=.25
+        lo=[min(v[k] for v in [a,b]+bad_points)-2.5 for k in range(2)]
+        hi=[max(v[k] for v in [a,b]+bad_points)+2.5 for k in range(2)]
+        if max(hi[k]-lo[k] for k in range(2))>20:
             return None
-        origin = tuple(math.floor(v/step)*step for v in lo)
+        origin=tuple(math.floor(v/step)*step for v in lo)
         def grid(k):
             return rounded(origin[0]+k[0]*step,origin[1]+k[1]*step)
         def key(v):
             return tuple(round((v[k]-origin[k])/step) for k in range(2))
-        start, goal = key(a),key(b)
-        if not edge(a,grid(start)) or not edge(grid(goal),b):
+        def neighbors(v):
+            base=key(v)
+            candidates=[(base[0]+i,base[1]+j) for i in range(-2,3) for j in range(-2,3)]
+            return sorted((k for k in candidates if all(lo[t]<=grid(k)[t]<=hi[t] for t in range(2))),key=lambda k:math.dist(grid(k),v))
+        starts=[k for k in neighbors(a) if edge(a,grid(k))]
+        goals={k for k in neighbors(b) if edge(grid(k),b)}
+        if not starts or not goals:
             return None
-        q = [(math.dist(grid(start),b),0.,start)]
-        dist = {start:0.}; parents = {}; visited = set()
-        while q and len(visited) < 650:
-            _,cost,k = heapq.heappop(q)
+        q=[];dist={};parents={};visited=set()
+        for k in starts:
+            dist[k]=math.dist(a,grid(k));parents[k]=None
+            heapq.heappush(q,(dist[k]+math.dist(grid(k),b),dist[k],k))
+        while q and len(visited)<2400:
+            _,cost,k=heapq.heappop(q)
             if k in visited:continue
             visited.add(k)
-            if k==goal:
+            if k in goals:
                 seq=[k]
-                while seq[-1]!=start:seq.append(parents[seq[-1]])
-                result=[a]+[grid(v) for v in reversed(seq)]+[b]
-                return result if not scan(result)[2] else None
+                while parents[seq[-1]] is not None:seq.append(parents[seq[-1]])
+                patch=[a]+[grid(v) for v in reversed(seq)]+[b]
+                if not scan(patch)[2]:return patch
             for dx,dy in ((1,0),(-1,0),(0,1),(0,-1),(1,1),(1,-1),(-1,1),(-1,-1)):
-                n=(k[0]+dx,k[1]+dy); v=grid(n)
+                n=(k[0]+dx,k[1]+dy);v=grid(n)
                 if n in visited or not all(lo[j]<=v[j]<=hi[j] for j in range(2)):continue
                 nc=cost+math.dist(grid(k),v)
                 if nc>=dist.get(n,math.inf) or not edge(grid(k),v):continue
@@ -384,7 +423,13 @@ def evaluate(rows):
                 heapq.heappush(q,(nc+math.dist(v,b),nc,n))
         return None
     for row in rows:
-        path=row["path"]
+        old=prior.get(row["id"])
+        if old is not None and old["status"]=="EVALUATED_SAMPLED_CLEAR":
+            print("IMPERIAL_ROUTE_REUSE_CI289",row["id"],flush=True)
+            yield old
+            continue
+        # Reuse the last partially repaired geometry for HOLD only.
+        path=old["path_xy"] if old is not None else row["path"]
         xy,values,holds,samples=scan(path,row.get("root_z"))
         initial=list(holds)
         repaired=False
@@ -431,14 +476,17 @@ def main():
     for name in ("base","complete","routes","out"):
         ap.add_argument("--"+name,type=Path,required=True)
     ap.add_argument("--inputs-only",action="store_true")
+    ap.add_argument("--previous",type=Path,required=True)
     a=ap.parse_args(argv)
     rows=inputs(a.base,a.complete,a.routes)
-    print("IMPERIAL_ROUTE_INPUT_PASS",len(rows),"39 connector + 2 haul + 16 approach",flush=True)
+    prior=prior_records(a.previous,rows)
+    print("IMPERIAL_ROUTE_INPUT_PASS",len(rows),"39 connector + 2 haul + 16 approach + annex seam; reuse 37 exact CI289 clear",flush=True)
     if a.inputs_only:return
     started=time.monotonic()
     records=[]
     receipt={"schema":"tmb.imperial.evaluated_routes.v1","verdict":"INCOMPLETE",
         "complete":False,"expected_records":len(rows),"ray_engine":"evaluated_instance_bvh_v1",
+        "prior_receipt_sha256":PREVIOUS_RECEIPT,"reused_clear_records":37,
         "source_blend_sha256":SOURCE,"complete_manifest_sha256":COMPLETE,
         "route_input_sha256":ROUTES,"step":STEP,"radius":RADIUS,"body_height":HEIGHT,
         "max_step":MAX_STEP,"max_spread":MAX_SPREAD,"records":records,
@@ -453,7 +501,7 @@ def main():
         tmp.write_text(json.dumps(receipt,ensure_ascii=False,separators=(",",":")))
         tmp.replace(a.out)
     checkpoint()
-    for record in evaluate(rows):
+    for record in evaluate(rows,prior):
         records.append(record)
         checkpoint()
     assert len(records)==len(rows) and len({r["id"] for r in records})==len(rows)

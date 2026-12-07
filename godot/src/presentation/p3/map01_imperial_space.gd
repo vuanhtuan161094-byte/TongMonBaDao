@@ -31,6 +31,13 @@ var living_approaches: Dictionary = {}
 var living_targets: Dictionary = {}
 var living_holds: Dictionary = {}
 var living_signature := ""
+var native_visual_ready := false
+var native_sites: Dictionary = {}
+var native_static_rows: Array[Dictionary] = []
+var native_feature_rows: Dictionary = {}
+var native_route_rows: Dictionary = {}
+var native_route_paths: Dictionary = {}
+const EVALUATED_INPUT_SHA := "56a18ea6d0106b0eb6078bac6d7e6c82a4956e47e3db0a7ead95266af695c062"
 const LIVING_RECEIPT_SHA := "08b959060ffe48d1436ac01fbdea9378cd0ce25a78ed4e111556ebb569a5d4f4"
 const LIVING_BASE_SHA := "c9f529f7c098330e525315cf4934fb7e1287236445b81716e6f5fdb11fac9552"
 const LIVING_COMPLETE_SHA := "84ac24f3b1f83dc3a88968b77f23b011b0d6baa823ba4c9abf12328171bc5901"
@@ -110,6 +117,8 @@ func configure_grid(origin: Vector2, shape: Vector2i, step: float, samples: Pack
 func load_source(root: String = ROOT) -> bool:
     ready = false
     living_source_ready = false
+    native_visual_ready = false
+    native_sites.clear()
     residence_chart_ready = false
     residence_extension_ready = false
     residence_extension_meshes.clear()
@@ -223,6 +232,7 @@ func load_source(root: String = ROOT) -> bool:
     approaches = next_approaches
     residence_extent = extent
     residence_base_view = view.duplicate(true)
+    native_sites = sites
     ready = true
     status = "source_ready_binding_hold"
     return true
@@ -434,6 +444,8 @@ func load_living_source(root: String) -> bool:
     living_slots = roles
     living_approaches = next_approaches
     living_source_ready = true
+    # An external source-only inspection need not contain a runtime receipt.
+    native_visual_ready = _register_native_art(root,complete) and load_evaluated_routes(root.path_join("evaluated_routes.json"))
     return true
 
 # Resolve only actual canonical AT13 rows. Local source slots prove support,
@@ -788,3 +800,150 @@ func audit_residence_chart(state: SimulationState, houses: Array[Dictionary]) ->
         "extension_bounds":residence_extension_bounds,"zone_origin_count":residence_zone_origin_count,
         "authority":"SectResidenceSiteV1 (unchanged)",
         "limits":"native module registration and extension terrain; physical doors, source connection, collision, occlusion and route acceptance pending"}
+
+# Actual source layers/feature sprites, at the native 25:13 registration.
+# Source-only residence structures become reusable owned-house sprites;
+# do not display four imaginary BuildingStates at their old authoring lots.
+func _native_texture_path(root: String, raw: Dictionary) -> String:
+    var file := str(raw.get("file",""))
+    if file.is_empty() or file != file.get_file() or file in [".",".."]:
+        return ""
+    var path := root.path_join(file)
+    if FileAccess.file_exists(path):
+        if _verified_file(root,raw).is_empty():
+            return ""
+    elif not ResourceLoader.exists(path,"Texture2D"):
+        return ""
+    return path
+
+func _register_native_art(root: String, complete: Dictionary) -> bool:
+    native_static_rows.clear()
+    native_feature_rows.clear()
+    for key: String in native_sites:
+        if key == "residence":
+            continue
+        var raw: Dictionary = native_sites[key]["A"]
+        var path := _native_texture_path(source_root,raw)
+        var xyz: Array = raw.get("source_origin_xyz",[])
+        var size: Array = raw.get("size",[])
+        var pivot: Array = raw.get("anchor",[])
+        if path.is_empty() or xyz.size()!=3 or size.size()!=2 or pivot.size()!=2 or float(raw.get("fit_scale",0))!=1.0:
+            return false
+        var xy := _vec(xyz)
+        var at := project_native(xy,float(xyz[2]))
+        var row := {"feature":key,"path":path,"rect":Rect2(at-_vec(pivot),_vec(size)),
+            "world":at,"depth":xy.x+xy.y,"kind":"feature"}
+        native_feature_rows[key] = row
+        native_static_rows.append(row)
+    var groups: Dictionary = complete.get("groups",{})
+    for key: String in groups:
+        if key in ["residence_east","residence_north_west","residence_north_east"]:
+            continue
+        var raw: Dictionary = groups[key]
+        var path := _native_texture_path(root,raw)
+        var pivot: Array = raw.get("world_zero_px",[])
+        var size: Array = raw.get("size",[])
+        var depth: Array = raw.get("depth_range",[])
+        if path.is_empty() or pivot.size()!=2 or size.size()!=2 or depth.size()!=2 or int(raw.get("pixel_scale",0))!=1:
+            return false
+        var rect := Rect2(-_vec(pivot),_vec(size))
+        var row := {"feature":key,"path":path,"rect":rect,
+            "world":rect.get_center(),"depth":(float(depth[0])+float(depth[1]))*.5,"kind":"scenery"}
+        if key == "medicine":
+            var bounds: Array = raw["bounds_world"]
+            var lo: Array = bounds[0]
+            var hi: Array = bounds[1]
+            var xy := Vector2((float(lo[0])+float(hi[0]))*.5,-(float(lo[1])+float(hi[1]))*.5)
+            row["world"] = project_native(xy,float(lo[2]))
+            row["kind"] = "feature"
+            native_feature_rows[key] = row
+        native_static_rows.append(row)
+    return native_feature_rows.size()==12 and native_static_rows.size()==43
+
+func load_evaluated_routes(path: String) -> bool:
+    native_route_rows.clear()
+    native_route_paths.clear()
+    var receipt := _json(path)
+    if receipt.get("schema")!="tmb.imperial.evaluated_routes.v1" or not bool(receipt.get("complete",false)):
+        return false
+    if receipt.get("source_blend_sha256")!=SOURCE_SHA or receipt.get("complete_manifest_sha256")!=LIVING_COMPLETE_SHA or receipt.get("route_input_sha256")!=EVALUATED_INPUT_SHA:
+        return false
+    var records: Array = receipt.get("records",[])
+    if records.size()!=int(receipt.get("expected_records",0)) or records.size()!=int(receipt.get("completed_records",0)) or records.size() not in [57,58]:
+        return false
+    for rec: Dictionary in records:
+        var id := str(rec.get("id",""))
+        var samples: Array = rec.get("samples_xyz",[])
+        if id.is_empty() or native_route_rows.has(id) or samples.size()<2:
+            return false
+        native_route_rows[id] = rec
+        if rec.get("status")!="EVALUATED_SAMPLED_CLEAR" or not (rec.get("holds",[]) as Array).is_empty():
+            continue
+        var points := PackedVector2Array()
+        for xyz: Array in samples:
+            if xyz.size()!=3 or xyz[2]==null or not _vec(xyz).is_finite() or not is_finite(float(xyz[2])):
+                return false
+            points.append(project_native(_vec(xyz),float(xyz[2])))
+        native_route_paths[id] = points
+    return native_route_rows.size()==records.size()
+
+func native_approach_world(key: String) -> Vector2:
+    var aliases := {"main_hall":"hall","ren_than_duong":"body_training","spirit_field":"spirit_field","linh_forest":"spirit_forest","alchemy_hall":"alchemy"}
+    var id := "approach:"+str(aliases.get(key,key))
+    var record: Dictionary = native_route_rows.get(id,{})
+    if record.is_empty():
+        record = native_route_rows.get("approach:hall",{})
+    var samples: Array = record.get("samples_xyz",[])
+    # A held door is NOT traversable. Keep its canonical operation panel,
+    # but stage on the already sampled road-side end, never on the roof.
+    if not samples.is_empty():
+        var xyz: Array = samples[-1] if record.get("status")=="EVALUATED_SAMPLED_CLEAR" else samples[0]
+        if xyz.size()==3 and xyz[2]!=null:
+            return project_native(_vec(xyz),float(xyz[2]))
+    return Vector2.INF
+
+func native_bounds() -> Rect2:
+    var ground: Dictionary = layers.get("ground",{})
+    var size: Array = ground.get("size",[])
+    if size.size()!=2:
+        return Rect2()
+    var result := Rect2(-image_origin*image_to_world,_vec(size)*image_to_world)
+    var r := residence_extension_bounds
+    for xy: Vector2 in [r.position,Vector2(r.end.x,r.position.y),r.end,Vector2(r.position.x,r.end.y)]:
+        result = result.expand(project_native(xy,z_min))
+        result = result.expand(project_native(xy,z_max))
+    return result.grow(64.0)
+
+# Route geometry is independent of the historical actor who earned the
+# receipt. Only the actual role, original worksite and source slot qualify.
+func native_worker_motion(state: SimulationState, disciple: DiscipleState, job: Dictionary) -> Dictionary:
+    var cycle: Dictionary = disciple.work_cycle_state
+    var phase := str(cycle.get("phase",""))
+    var role := str(job.get("profession",""))
+    if phase not in ["travel_out","haul_back"] or role not in ["mining","forestry"] or str(job.get("mode","")) not in ["move","carry"]:
+        return {}
+    var site = state.buildings.get(StringName(str(cycle.get("building_id",""))))
+    if not site is BuildingState or site.instance_index!=1:
+        return {}
+    var type := BuildingSystem.TYPE_MINE if role=="mining" else BuildingSystem.TYPE_LINH_FOREST
+    if site.building_type!=type or str(cycle.get("profession_id",cycle.get("profession","")))!=role:
+        return {}
+    var route_id := "lam_thanh_vu" if role=="mining" else "tran_mac"
+    var path: PackedVector2Array = native_route_paths.get(route_id,PackedVector2Array())
+    if path.size()<2:
+        return {}
+    # The exact haul route starts at source slot zero. Other simultaneous
+    # workers cannot borrow it or pretend a different source root is proven.
+    for id: String in living_targets:
+        if id!=str(disciple.id) and living_targets[id]["profession"]==role and int(living_targets[id]["source_slot"])==0:
+            return {}
+    var definition := BuildingSystem.new().definition_for(site)
+    var maximum := float(definition.get("work_distance" if phase=="travel_out" else "haul_distance",0.0))
+    if maximum<=0.0:
+        return {}
+    var fraction := clampf(float(cycle.get("progress",0.0))/maximum,0.0,1.0)
+    if phase=="travel_out":
+        fraction = 1.0-fraction
+    var at := fraction*float(path.size()-1)
+    var i := mini(floori(at),path.size()-2)
+    return {"point":path[i].lerp(path[i+1],at-float(i)),"path":path,"route_id":route_id}
