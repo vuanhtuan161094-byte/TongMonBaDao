@@ -1,7 +1,7 @@
 # Recovery, QA discipline and evaluation
 ## Diagnose first failure
 Read first failing job/step and exact SHA, not whole log history. Classify code, stale fixture, dependency/import, renderer/browser, environment, or owner-contract mismatch. Reproduce with existing minimal test; fix root cause or isolate blocker. Do not remove assertion, skip gates, silently relax caps or substitute lab scene. Distinguish test fixture repair from production mechanic change. Avoid unlimited reruns: after two equivalent failures switch diagnostic strategy; continue other authorized work. Required cumulative gate still applies at closure.
-Current research snapshot 20270bab: O1 warehouse and Web PASS on f3496dba; O9 multi-producer, DV2-03 and P3.7 PASS on ed65ebb7. These are scoped results, not final HEAD full game PASS. Verify live status before acting; do not treat old failures as current.
+Historical research snapshot 20270bab: O1 warehouse and Web PASS on f3496dba; O9 multi-producer, DV2-03 and P3.7 PASS on ed65ebb7. These are scoped results, not final HEAD full game PASS. Verify live status before acting; do not treat old failures as current.
 ## Web and assets
 Existing export optimizer, canonical Web and VFX review workflow first. Measure actual payload, browser boot, actor visibility and VFX phases. Cache by version/source identity where already supported. No blanket deletion of source art, no duplicated project, no disabling checks. Group CI only in a separately authorized infrastructure packet; maintain exact-SHA and evidence.
 ## Benchmark (defer until actual Luna execution)

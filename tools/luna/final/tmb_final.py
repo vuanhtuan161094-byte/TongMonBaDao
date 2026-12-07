@@ -4,8 +4,12 @@ import argparse
 import json
 import re
 import subprocess
+import sys
 import unicodedata
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from tmb_context import BRANCH, INDEX, routing_paths, routing_priority
 
 
 def norm(s):
@@ -24,31 +28,6 @@ def checkout():
     return root, [x for x in paths if x], git('-C', str(root), 'rev-parse', 'HEAD').decode().strip()
 
 
-def active_documents(root, domain=None):
-    index = json.loads((root / 'docs/operations/luna/GAMEPLAY_INDEX.json').read_text(encoding='utf-8'))
-    docs = set(index['read_first']) | {'docs/operations/luna/GAMEPLAY_INDEX.json'}
-    if domain is None:
-        docs.update(index.get('execution_documents', []))
-    else:
-        if domain not in index['domains']:
-            raise ValueError('domain must be one of: ' + ', '.join(index['domains']))
-        docs.update(index['domains'][domain]['documents'])
-    return docs
-
-
-def eligible(p, history, active=None, roots=None):
-    if history:
-        return p.startswith(('docs/', 'godot/src/', 'godot/scenes/', 'godot/data/', 'wiki/', '.agents/skills/')) or p in ('AGENTS.md', 'README.md', 'CURRENT_CHECKPOINT.md', 'NEXT_CHAT_HANDOFF.md')
-    if p in ('CURRENT_CHECKPOINT.md', 'NEXT_CHAT_HANDOFF.md'):
-        return False  # read these explicitly from START, not ranked excerpts
-    if p in (active or set()):
-        return True
-    historical = {'archive', 'outputs', 'qa_evidence', 'labs', 'qa', 'handoffs'}
-    if roots is not None and 'tools/qa/' in roots and p.startswith('tools/qa/'):
-        historical.remove('qa')
-    return p.startswith(roots if roots is not None else ('godot/src/', 'godot/scenes/', 'godot/data/')) and not historical.intersection(p.lower().split('/')) and 'legacy' not in p.lower() and Path(p).suffix.lower() != '.md'
-
-
 def read(root, p):
     f = root / p
     if f.is_symlink() or not f.is_file() or not f.resolve().is_relative_to(root) or f.stat().st_size > 2_000_000:
@@ -60,17 +39,11 @@ def knowledge(root, paths, query, limit, history=False, domain=None):
     q = terms(query)
     if not q:
         raise ValueError('query must contain words')
-    active = None if history and domain is None else active_documents(root, domain)
-    roots = None
-    if domain is not None:
-        index = json.loads((root / 'docs/operations/luna/GAMEPLAY_INDEX.json').read_text(encoding='utf-8'))
-        roots = tuple(index['domains'][domain]['roots'])
+    index = json.loads((root / INDEX).read_text(encoding='utf-8'))
     hits = []
-    for p in paths:
-        if roots is not None and p not in active and not p.startswith(roots):
-            continue
-        if not eligible(p, history, active, roots) or Path(p).suffix.lower() not in ('.md', '.gd', '.tscn', '.json', '.csv', '.py', '.yml', '.yaml', '.cfg', '.tres', '.gdshader', '.cjs', '.mjs'):
-            continue
+    for p in routing_paths(paths, index, domain, history):
+        if p == INDEX:
+            continue  # navigation metadata is not a design/implementation evidence excerpt
         s = read(root, p)
         if s is None:
             continue
@@ -176,7 +149,18 @@ def main():
     else:
         root, paths, head = checkout()
         if a.cmd == 'knowledge':
-            result = {'rows': knowledge(root, paths, a.query, a.limit, a.history, a.domain), 'domain': a.domain, 'note': 'lexical evidence leads; verify owner authority, current checkpoint and source'}
+            branch = subprocess.check_output(['git', '-C', str(root), 'rev-parse', '--abbrev-ref', 'HEAD'], text=True).strip()
+            if branch != BRANCH:
+                p.error(f'not the ONE GAME checkout ({branch}); sync the authorized branch first')
+            index = json.loads((root / INDEX).read_text(encoding='utf-8'))
+            try:
+                priority = routing_priority(index, a.domain)
+                rows = knowledge(root, paths, a.query, a.limit, a.history, a.domain)
+            except ValueError as exc:
+                p.error(str(exc))
+            result = {'rows': rows, 'domain': a.domain, 'read_first': priority,
+                      'section_hints': {name: index['section_hints'][name] for name in priority if name in index.get('section_hints', {})},
+                      'note': 'lexical evidence leads, not precedence; follow read_first and section_hints, current checkpoint and source'}
         elif a.cmd == 'graph':
             result = graph(root, paths, a.path)
         else:

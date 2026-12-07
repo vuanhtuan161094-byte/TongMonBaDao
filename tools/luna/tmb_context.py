@@ -10,7 +10,7 @@ from pathlib import Path, PurePosixPath
 
 BRANCH = "integration/pve-p0-playable-ui-20261103"
 INDEX = "docs/operations/luna/GAMEPLAY_INDEX.json"
-ALLOWED = {".gd", ".tscn", ".tres", ".godot", ".md", ".py", ".yml", ".yaml", ".json", ".csv", ".gdshader", ".cfg"}
+ALLOWED = {".gd", ".tscn", ".tres", ".godot", ".md", ".py", ".yml", ".yaml", ".json", ".csv", ".gdshader", ".cfg", ".js", ".cjs", ".mjs"}
 
 def git(*args, cwd=None):
     return subprocess.check_output(["git", *args], cwd=cwd, text=True, encoding="utf-8", errors="replace")
@@ -50,6 +50,41 @@ def asset_summary(root, head, limit):
                                          for v in duplicates[:limit]],
             "note": "SHA identity does not prove safe removal; glob estimate is not measured Web/PCK size. No files changed."}
 
+def routing_priority(index, domain=None):
+    """Preserve the approved read order; dependencies are not auto-expanded."""
+    domains = index["domains"]
+    if domain is not None and domain not in domains:
+        raise ValueError("domain must be one of: " + ", ".join(domains))
+    scoped = domains[domain]["documents"] if domain is not None else index.get("execution_documents", [])
+    return list(dict.fromkeys([*index["read_first"], INDEX, *scoped]))
+
+
+def routing_paths(paths, index, domain=None, history=False):
+    """One eligibility policy for path discovery and lexical knowledge search."""
+    priority = routing_priority(index, domain)
+    rank = {name: i for i, name in enumerate(priority)}
+    roots = tuple(index["domains"][domain]["roots"]) if domain is not None else ("godot/src/", "godot/data/", "godot/scenes/")
+    historical = set(index["historical_segments"])
+    excluded_exact = set(index["historical_exact"])
+    out = []
+    for name in paths:
+        suffix = PurePosixPath(name).suffix.casefold()
+        if not name or suffix not in ALLOWED:
+            continue
+        lower = name.casefold()
+        if domain is not None and name not in rank and not name.startswith(roots):
+            continue
+        if not history:
+            segments = historical - {"qa"} if domain == "ci" and name.startswith("tools/qa/") else historical
+            if segments.intersection(lower.split("/")) or name in excluded_exact or "legacy" in lower:
+                continue
+            if name not in rank and (suffix == ".md" or name.startswith(("docs/", "wiki/", ".agents/skills/")) or not name.startswith(roots)):
+                continue
+        out.append(name)
+    out.sort(key=lambda name: (rank.get(name, len(rank)), not name.startswith("godot/src/simulation/"), name))
+    return out
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("terms", nargs="*", help="Case-insensitive path keywords, any match")
@@ -77,36 +112,13 @@ def main():
     domain = domains.get(args.domain)
     paths = git("ls-files", "-z", cwd=root).split("\0")
     terms = [x.casefold() for x in args.terms]
-    historical = set(index["historical_segments"])
-    excluded_exact = set(index["historical_exact"])
-    priority = set(index["read_first"]) | {INDEX}
-    if domain:
-        priority.update(domain["documents"])
-    else:
-        priority.update(index.get("execution_documents", []))
-    out = []
-    for name in paths:
-        if not name or PurePosixPath(name).suffix.casefold() not in ALLOWED:
-            continue
-        lower = name.casefold()
-        history_segments = historical - {"qa"} if args.domain == "ci" and name.startswith("tools/qa/") else historical
-        if not args.history and (history_segments.intersection(lower.split("/")) or name in excluded_exact or "legacy" in lower):
-            continue
-        if domain and name not in priority and not name.startswith(tuple(domain["roots"])):
-            continue
-        if terms and not any(t in lower for t in terms):
-            continue
-        if not args.history and name not in priority:
-            if name.startswith(("docs/", "wiki/", ".agents/skills/")) or PurePosixPath(name).suffix.casefold() == ".md":
-                continue
-            if not domain and not name.startswith(("godot/src/", "godot/data/", "godot/scenes/", "tools/", ".github/workflows/")):
-                continue
-        out.append(name)
-    out.sort(key=lambda name: (name not in priority, not name.startswith("godot/src/simulation/"), name))
+    priority = routing_priority(index, args.domain)
+    out = [name for name in routing_paths(paths, index, args.domain, args.history)
+           if not terms or any(t in name.casefold() for t in terms)]
     print(json.dumps({"head": head, "branch": branch, "domain": args.domain,
                       "owner": domain["owner"] if domain else "select domain before writes",
                       "matched": len(out), "shown": min(len(out), args.limit),
-                      "read_first": sorted(priority), "paths": out[:args.limit]}, ensure_ascii=False, indent=2))
+                      "read_first": priority, "paths": out[:args.limit]}, ensure_ascii=False, indent=2))
 
 if __name__ == "__main__":
     main()

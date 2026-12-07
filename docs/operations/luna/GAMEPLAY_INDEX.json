@@ -537,7 +537,7 @@
     "CURRENT_CHECKPOINT.md",
     "NEXT_CHAT_HANDOFF.md"
   ],
-  "note": "One navigation/dependency graph, not a gameplay database, authorization or second queue. Select affected domains; dependencies are impact-review links, not recursive full-repo reading. Global retrieval includes core/explicit execution documents and source; scoped retrieval includes only that domain's documents and source roots. Historical evidence via --history or exact pins. No age-based deletion.",
+  "note": "One navigation/dependency graph, not a gameplay database, authorization or second queue. Both context commands share one filter and preserve ordered read_first. Select affected domains; dependencies are impact-review links, not recursive full-repo reading. Global retrieval includes common core/explicit execution documents and Godot runtime source/data/scenes; scoped retrieval includes that domain's documents and roots. Lexical results are evidence leads, not precedence. Historical evidence via --history or exact pins. No age-based deletion.",
   "status_authority": {
     "progress": "CURRENT_CHECKPOINT.md#tmb-current-status",
     "handoff": "NEXT_CHAT_HANDOFF.md",
@@ -720,7 +720,25 @@
           "original_blob": "c7a0554a94da0854cc625cd93ae51046a95dde17"
         }
       ],
-      "reference_policy": "Obsolete execution bodies removed from active checkout at existing compatibility paths; no full checkout grep available, so paths remain to avoid breaking external/historical references. Preserve unique owner rules, IDs and evidence via exact original pins. No blanket delete of unreviewed documents."
+      "reference_policy": "Obsolete execution bodies removed from active checkout at existing compatibility paths; no full checkout grep available, so paths remain to avoid breaking external/historical references. Preserve unique owner rules, IDs and evidence via exact original pins. No blanket delete of unreviewed documents.",
+      "acceptance": {
+        "source_pin": "f60e5d607f2cd3a5e85c9ced478195f4b5055213",
+        "domain_count": 19,
+        "routed_document_paths": 68,
+        "dependency_edges": 136,
+        "relative_markdown_links_checked": 437,
+        "missing_link_paths": 0,
+        "key_anchors_checked": 17,
+        "missing_key_anchors": 0,
+        "isolated_python_checks_passed": 202,
+        "isolated_python_checks_total": 202,
+        "verified_candidate_git_blobs": {
+          "tools/luna/tmb_context.py": "b483900b83eb95c3d36e5be046df7e3a8e14ef43",
+          "tools/luna/final/tmb_final.py": "b5edfff57736331b67c08436fc76be5bbcd350fa"
+        },
+        "scope": "Live Git tree and targeted Markdown/link check; local Python actual command main functions and real fixture file reads, projected exact 68 routed paths and 30 sample source paths, mocked Git metadata. Full checkout and subprocess fixture unavailable/timed out; no game/Save/assets/CI acceptance inferred.",
+        "fix": "Shared filter, ordered priority, scoped lexical hints, branch guard, index metadata excluded from lexical ranking; AGENTS aligned with AT13 rejection; dated research label historical."
+      }
     }
   }
 }
