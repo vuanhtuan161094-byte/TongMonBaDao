@@ -14371,6 +14371,499 @@
           ],
           "fixture_function": "function review(W,numeric,R,L,role,layout,party,seed,weapon,refined=false){\n const m=W.targets[R-1],E=layout===\"solo\"?1:layout===\"dense6\"?6:12,gen=R<=20?\"immortal\":\"divine\",br=role.slice(0,-2),line=role.slice(-1),core=1.65**(R-1)*1.03**(m.floor-1),A=23*core+(weapon?m.weapon:0),DEF=19*core,H=190*core;\n if(m.tier!==\"normal\")throw Error(\"no Boss fixture\");\n const kit=W.kit.filter(n=>n.gen===gen&&!n.rare&&!n.hold&&(n.branch===\"common\"||n.branch===br&&n.line===line)).map(n=>({n,p:numeric(W,n,R,L,role,40).candidate})),acts=kit.filter(a=>[\"damage\",\"guard\"].includes(a.n.effect)),pass=kit.filter(a=>[\"passive\",\"innate\"].includes(a.n.effect));\n function mod(key,ctx,event={}){const vals=pass.filter(a=>a.n.effect===\"passive\"&&Array.isArray(a.p.scope??a.n.scope?.scope)&&(a.p.scope??a.n.scope.scope).includes(ctx)&&key in a.p.mods).map(a=>{const v=a.p.mods[key],c=a.p.conditionKey;return !c||event[c]?v:key===\"guard_factor\"?1-(1-v)*.5:v*.5}),inn=pass.filter(a=>a.n.effect===\"innate\"&&key in a.p.mods).map(a=>a.p.mods[key]);return key===\"guard_factor\"?Math.min(1,...vals)*inn.reduce((a,b)=>a*b,1):Math.max(0,...vals)+inn.reduce((a,b)=>a+b,0)}\n const out={damage:0,reflect:0,kills:0,guard:0,ally:0,selfGuard:0,dead:0,partyDead:0,casts:0,damageCasts:0,miss:0,guardCasts:0,lock:0,walk:0,hitEvents:0,overkill:0,errors:0,markCreated:0,markUsed:0,markExpired:0,counterCreated:0,counterUsed:0,counterFallback:0,delayedHits:0,delayedMiss:0,soloClearSeconds:0,urgentAllyRescues:0,preventedAllyAttacks:0};\n const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),q=x=>Math.ceil(x/.25-1e-9)*.25,base=A*2*A/(2*A+m.def);\n for(let wave=0;wave<3;wave++){\n  let caster={x:0,y:0},enemy=Array(E).fill(m.hp),hp=Array(party).fill(H),guards=Array.from({length:party},()=>[]),cd={},pending=null,busy=0,mark=null,counter=null,clock=0,killAt=Array(E).fill(Infinity);\n  const phase=seed*1.13+wave*.83,ep=(i,t)=>({x:(layout===\"solo\"?2.75:layout===\"sparse12\"?2.4+Math.floor(i/3)*1.85:2.75+Math.floor(i/3)*.55)+1.05*Math.sin(t*.91+i*.61+phase),y:(layout===\"solo\"?0:(i%3-1)*(layout===\"sparse12\"?1.7:.6))+.65*Math.cos(t*.71+i*.93+phase)}),pp=(i,t)=>i===0?caster:{x:.35+((i-1)%2)*1.65+.45*Math.sin(t*.8+i+phase),y:(i%2?1:-1)*(.85+Math.floor((i-1)/2)*.9)+.35*Math.cos(t*.64+i+phase)};\n  const attacks=Array.from({length:11},(_,i)=>({at:1.75+i*1.5,enemy:(i+seed+wave)%E,recipient:(i+2*seed+wave)%party,kind:[\"incoming_basic_direct\",\"incoming_nonultimate_active_direct\",\"incoming_ultimate_direct\"][i%3],scale:[.7,1,1.7][i%3]}));\n  const alive=a=>a.map((v,i)=>v>0?i:-1).filter(i=>i>=0),gp=(i,t)=>guards[i].filter(g=>g.until>t+1e-9).map(g=>g.power).sort((a,b)=>b-a);\n  function cohort(a,c,t,uncapped=false){const p=a.p,s=a.n.effect===\"guard\",ids=alive(s?hp:enemy),at=s?pp:ep,dx=c.anchor.x-c.origin.x,dy=c.anchor.y-c.origin.y,len=Math.hypot(dx,dy)||1;if(p.shape===\"single_target\")return ids.includes(c.id)&&dist(at(c.id,t),c.origin)<=p.range+1e-9?[c.id]:[];return ids.filter(i=>{const z=at(i,t),x=z.x-c.origin.x,y=z.y-c.origin.y,dot=(x*dx+y*dy)/len,perp=Math.abs(x*dy-y*dx)/len;return p.shape===\"circle\"?dist(z,c.anchor)<=p.radius+1e-9:p.shape===\"fan\"?Math.hypot(x,y)<=p.range+1e-9&&dot>=.5*Math.hypot(x,y)-1e-9:dot>=0&&dot<=(p.radius||p.range)+1e-9&&perp<=p.halfWidth+1e-9}).sort((i,j)=>i===c.id?-1:j===c.id?1:dist(at(i,t),c.anchor)-dist(at(j,t),c.anchor)||i-j).slice(0,uncapped?ids.length:p.targetCap)}\n  function hit(i,x,refl){if(enemy[i]<=0)return;const v=Math.min(enemy[i],Math.max(0,x));enemy[i]-=v;out[refl?\"reflect\":\"damage\"]+=v/m.hp;out.overkill+=Math.max(0,x-v)/m.hp;if(enemy[i]<=1e-8){enemy[i]=0;killAt[i]=clock;out.kills++}}\n  for(let s=0;s<80;s++){const t=s*.25;clock=t;if(mark&&mark.until<=t){mark=null;out.markExpired++}if(counter&&counter.until<=t)counter=null;for(let i=0;i<party;i++)guards[i]=guards[i].filter(g=>g.until>t+1e-9);\n   if(pending&&pending.at<=t+1e-9){const x=pending,{a,c}=x,p=a.p,n=a.n;if(hp[0]>0){if(n.effect===\"damage\"){if(!x.original){x.original=cohort(a,c,t);x.first=t;x.index=0;if(!x.original.length)out.miss++}const schedule=p.schedule;while(x.index<schedule.length&&x.first+schedule[x.index][0]<=t+1e-9){const [delay,weight]=schedule[x.index++],event={...x.event,delayed:delay>0},k=base*(1+mod(\"outgoing_factor\",n.fs,event))*(1+.5*Math.min(1,.05+mod(\"crit_bonus\",n.fs,x.event)))*(x.counterFactor??1),valid=new Set(cohort(a,c,t,true));x.original.forEach((id,j)=>{if(enemy[id]<=0||!valid.has(id)){if(delay>0)out.delayedMiss++;return}const before=enemy[id];hit(id,p.ratio*weight*p.weights[j]*k,false);out.hitEvents++;if(delay>0)out.delayedHits++;if(p.mode===\"MARK_PRODUCER\"&&x.index===1&&id===c.id&&enemy[id]>0&&before>enemy[id]){mark={id,until:t+4};out.markCreated++}})}if(x.index<schedule.length)x.at=x.first+schedule[x.index][0];else pending=null}else{for(const i of cohort(a,c,t))guards[i].push({power:p.power,until:t+p.duration,mode:p.mode,root:n.id,castKey:n.id+\"@\"+t});pending=null}}else pending=null}\n   for(const e of attacks.filter(e=>Math.abs(e.at-t)<1e-9&&enemy[e.enemy]<=0&&e.recipient!==0&&hp[e.recipient]>0)){out.preventedAllyAttacks++;if(killAt[e.enemy]>=e.at-1.75-1e-9)out.urgentAllyRescues++}for(const e of attacks.filter(e=>Math.abs(e.at-t)<1e-9&&enemy[e.enemy]>0&&hp[e.recipient]>0)){const i=e.recipient,winning=guards[i].filter(g=>g.until>t+1e-9).sort((a,b)=>b.power-a.power||a.root.localeCompare(b.root))[0],ev={group:!!winning&&hp.some((h,j)=>j!==i&&h>0&&guards[j].some(g=>g.castKey===winning.castKey&&g.until>t+1e-9)),counterGuard:winning?.mode===\"SELF_GUARD_COUNTER_SOURCE\"},pre=m.atk*2*m.atk/(2*m.atk+DEF)*e.scale*(i===0?mod(\"guard_factor\",e.kind,ev):1),[g=0,g2=0]=gp(i,t),loss=Math.min(hp[i],pre*(1-g)),saved=Math.max(0,Math.min(hp[i],pre*(1-g2))-loss),reflectSaved=Math.max(0,Math.min(hp[i],pre)-loss);hp[i]-=loss;if(i===0&&role===\"ho_kiem_b\"&&reflectSaved>0&&guards[i].filter(g=>g.until>t+1e-9).sort((a,b)=>b.power-a.power||a.root.localeCompare(b.root))[0]?.mode===\"SELF_GUARD_COUNTER_SOURCE\"){counter={id:e.enemy,until:t+3};out.counterCreated++}out.guard+=saved/H;out[i===0?\"selfGuard\":\"ally\"]+=saved/H;if(i===0&&br===\"ho_kiem\"&&g>0&&reflectSaved>0)hit(e.enemy,reflectSaved*Math.min(.30,mod(\"absorbed_reflect_ratio\",e.kind,ev)),true);if(hp[i]<=1e-8){hp[i]=0;out.partyDead++;if(i===0){out.dead++;pending=null}}}\n   if(hp[0]<=0||!alive(enemy).length)continue;if(pending||t<busy-1e-9){out.lock+=.25;continue}\n   const choices=[];\n   for(const a of acts){const {n}=a,guard=n.effect===\"guard\";let p=a.p;if((cd[n.id]||0)>t+1e-9)continue;const ids=guard?(n.guard.target_policy===\"SELF_CENTER\"?[0]:alive(hp)):alive(enemy),at=guard?pp:ep;for(const id of ids){p=a.p;const useMark=p.mode===\"MARK_CONSUMER\"&&mark?.id===id&&mark.until>t,useCounter=p.mode===\"COUNTER_CONSUMER\"&&counter?.id===id&&counter.until>t;if(useMark){p={...p};if(p.shape===\"circle\")p.radius=Math.min(p.radius*1.15,n.source.radius*1.65);if(p.shape===\"line\")p.halfWidth=Math.min(p.halfWidth*1.15,.85*1.4)}const chosen={n,p};const anchor=at(id,t),d=dist(caster,anchor);if(d>p.range+1e-9)continue;const c={id,anchor:{...anchor},origin:{...caster}},event={mark:useMark,rescue:!guard&&attacks.some(e=>e.enemy===id&&e.recipient!==0&&hp[e.recipient]>0&&e.at>=t&&e.at<=t+1.75),high:!guard&&enemy[id]>m.hp*.5,low:!guard&&enemy[id]<=m.hp*.5,chain:(p.schedule?.length??0)>1,multi:cohort(chosen,c,t).length>=2},wind=n.slot===\"basic\"?.375:Math.max(.25,p.cast/(1+mod(\"cast_speed_factor\",n.fs,event)))*1.5,release=q(t+Math.max(wind,p.warning)+(p.projectile>0?d/p.projectile*1.5:0)),cool=q(t+Math.max(n.slot===\"basic\"?1.125:.375,p.cooldown/(1+mod(n.slot===\"basic\"?\"attack_speed_factor\":\"cooldown_recovery_factor\",n.fs,event))*1.5));const last=p.schedule?.length?p.schedule[p.schedule.length-1][0]:0;if(release+last>=20)continue;const selected=cohort(chosen,c,t);if(!selected.length)continue;let score;if(guard){score=attacks.filter(e=>e.at>=release-1e-9&&e.at<=t+1.75+1e-9&&e.at<release+p.duration&&enemy[e.enemy]>0&&selected.includes(e.recipient)).reduce((v,e)=>v+Math.max(0,p.power-(gp(e.recipient,e.at)[0]||0))*e.scale,0);if(score<=0)continue;score+=100}else{score=selected.reduce((v,i,j)=>v+Math.min(enemy[i],p.ratio*p.weights[j]*base*(p.mode===\"COUNTER_CONSUMER\"&&!useCounter?.75:1)),0)/m.hp/Math.max(.5,release-t+last+p.recovery);if(n.slot===\"basic\")score+=.02;if(role===\"ngu_kiem_b\"&&selected.length>1)score*=1.05;if(role===\"ngu_kiem_a\"){if(!refined&&n.fs===\"active_01\"&&attacks.some(e=>e.enemy===id&&e.recipient!==0&&e.at>=t&&e.at<=t+1.75))score*=1.15;if(refined){const k=base*(1+mod(\"outgoing_factor\",n.fs,event))*(1+.5*Math.min(1,.05+mod(\"crit_bonus\",n.fs,event)));for(const e of attacks){const j=selected.indexOf(e.enemy);if(j<0||e.recipient===0||hp[e.recipient]<=0||e.at<t||e.at>t+1.75||e.at<release)continue;const delivered=p.schedule.filter(h=>release+h[0]<=e.at).reduce((z,h)=>z+h[1],0);if(p.ratio*p.weights[j]*k*delivered>=enemy[e.enemy])score+=Math.min(hp[e.recipient],m.atk*2*m.atk/(2*m.atk+DEF)*e.scale)/H/Math.max(.5,release-t+last+p.recovery)}}}if(role===\"ho_kiem_a\"&&[\"active_02\",\"active_04\"].includes(n.fs)&&attacks.some(e=>selected.includes(e.enemy)&&e.recipient!==0&&e.at>=t&&e.at<=t+1.75))score*=1.15;if(role===\"ho_kiem_b\"&&n.fs===\"active_04\"&&attacks.some(e=>selected.includes(e.enemy)&&e.recipient===0&&e.at>=t&&e.at<=t+1.75))score*=1.15}choices.push({a:chosen,c,event,at:release,cool,score,last,useMark,useCounter,counterFactor:p.mode===\"COUNTER_CONSUMER\"&&!useCounter?.75:1})}}\n   choices.sort((a,b)=>b.score-a.score||a.a.n.id.localeCompare(b.a.n.id)||a.c.id-b.c.id);if(choices.length){const x=choices[0];pending=x;if(x.useMark){mark=null;out.markUsed++}if(x.a.p.mode===\"COUNTER_CONSUMER\"){if(x.useCounter){counter=null;out.counterUsed++}else out.counterFallback++}busy=q(x.at+x.last+x.a.p.recovery);cd[x.a.n.id]=x.cool;out.casts++;out[x.a.n.effect===\"damage\"?\"damageCasts\":\"guardCasts\"]++}else{const nearest=alive(enemy).map(i=>ep(i,t)).sort((a,b)=>dist(caster,a)-dist(caster,b))[0];if(nearest){let d=dist(caster,nearest);if(d>1.6){let v=Math.min(.5,d-1.6);caster={x:caster.x+(nearest.x-caster.x)*v/d,y:caster.y+(nearest.y-caster.y)*v/d};out.walk+=v}}}\n  }\n  if(layout===\"solo\")out.soloClearSeconds+=Math.min(20,killAt[0]);if([...enemy,...hp].some(x=>!Number.isFinite(x)||x< -1e-6))out.errors++;\n }\n out.useful=out.damage+out.reflect;return out;\n}",
           "normalization_function": "function makeSimplified(W,D,oldNumeric,overlay,config){\n const steps=config.steps,round=(x,s)=>x===0?0:Number((Math.max(s,Math.round(x/s+1e-9)*s)).toFixed(8)),norm=(p,e)=>Object.fromEntries(Object.entries(p).map(([k,v])=>[k,typeof v===\"number\"&&k in steps?round(v,k===\"duration\"&&e===\"mobility\"?steps.mobilityDuration:steps[k]):v])),modNorm=(mods,e)=>Object.fromEntries(Object.entries(mods??{}).map(([k,v])=>[k,e===\"innate\"?v:k===\"guard_factor\"?Number((1-round(1-v,steps.modifier)).toFixed(8)):round(v,steps.modifier)]));\n const changed={};for(const n of W.kit){const d=D.changed[n.id];if(d)changed[n.id]={...d,proposal:norm(d.proposal,n.effect),raw_modifiers:modNorm(d.raw_modifiers,n.effect)}}\n const apply=overlay(changed,oldNumeric);\n const prior=overlay(D.changed,oldNumeric);\n function normalized(W,n,R,L,role,N){\n  const d=changed[n.id],p=norm(n.p,n.effect),raw=d?d.proposal:p,mods=d?d.raw_modifiers:modNorm(n.rawMods,n.effect);\n  let ar=n.areaRatio;if(typeof ar===\"number\"&&ar>0&&n.p.damage_ratio>0){if(d){const q=raw.damage_ratio/d.previous.damage_ratio;if(q>0)ar=round(ar*q,steps.damage_ratio)/q}else ar=round(ar,steps.damage_ratio)}\n  const k={...n,p,rawMods:mods,areaRatio:ar};\n  const z=apply(W,k,R,L,role,N),condition=n.effect===\"passive\"&&n.line!==\"base\"?config.rules[n.branch+\"_\"+n.line+\"/\"+n.fs]??null:null;\n  return {...z,source:prior(W,n,R,L,role,N).source,candidate:{...z.candidate,conditionKey:condition?.[0]??null,conditionText:condition?.[1]??null,scope:z.candidate.scope??n.scope?.scope??null,normalizedRaw:raw,normalizedModifiers:mods}};\n }\n return normalized;\n}"
+        },
+        "lineage_closure": {
+          "status": "PROPOSED_FINAL_W01_OWNER_REVIEW_NOT_RUNTIME",
+          "inherits": "c005f52d12963ec5bf6b8e70891a74e1673299ba",
+          "integratedAgainst": "11d53e04eb59be9619481475ae6f9bc9a386bc7b",
+          "policy": {
+            "rescueWeight": 8,
+            "guardAllyWeight": 2,
+            "guardDurationAdd": 0.5,
+            "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+            "VAN_DU": "Cứu viện khi có đòn báo trước quan sát được nhắm đồng đội còn sống và dự kiến hạ đúng địch trước khi đòn đến. Trọng số x8 chỉ trong điểm ưu tiên HP bảo toàn/thời gian khóa chiêu, KHÔNG nhân damage. Không biết trước dữ liệu ẩn; nếu không có cơ hội hợp lệ dùng ưu tiên cũ.",
+            "THIET_BICH": "Dự đoán nhóm bảo hộ tại lúc hiệu lực từ vị trí/vận tốc quan sát được; chấm HP thực tế có thể bảo toàn, đồng đội trọng số 2, bản thân 1. Tăng 0,5s cho 7 dạng guard A hiện có, gồm tham chiếu hiếm đang HOLD. Không tăng hệ số giảm damage, cap hay cộng dồn.",
+            "selection": "1728 targeted variant evaluations R11/18/21/29; compared rescue weights 2/4/8 and guard forecast weights 1/2/4, weight2 with +0.5s. Chosen by rescue/protection and no extra party deaths; shortest tested duration extension."
+          },
+          "checks": {
+            "nodes": 183,
+            "sourceElementMatches": 183,
+            "realmRefs": 183,
+            "realmLineageRefs": 602,
+            "modeRefs": 39,
+            "realmProjections": 16470,
+            "sourcePreservation": 16470,
+            "onlyAllowedNumericDeltas": 16470,
+            "variantEvaluations": 1728,
+            "selectedEvaluations": 768,
+            "failures": []
+          },
+          "source_blobs": {
+            "docs/design/TMB_TOTAL_SKILL_ATLAS.html": "013a513aa82b97be77695c5547e8b5f350908f67",
+            "docs/design/TMB_MASTER_CULTIVATION_SKILL_DECISIONS_20261207.json": "0300ce6784d1bea1b00dfd23cbf6dfecb5cc62ef",
+            "docs/design/TMB_GRANDMASTER_SWORD_REALM_DEPTH_20261207.json": "f3b974ba0077733e95d63476d8d69088b86bef8f",
+            "godot/data/combat/v63_sword_combat_catalog.json": "091a54335feb8ed2b6d328974c0540ef0357c189"
+          },
+          "deltas": [
+            {
+              "id": "tmb.skill.sword.ho_kiem.active_01.immortal.a",
+              "name": "Kiếm Bích Hộ Thân · Thiết Bích",
+              "before": 4,
+              "after": 4.5,
+              "hold": false,
+              "route": "R24_DIRECT"
+            },
+            {
+              "id": "tmb.skill.sword.ho_kiem.active_01.divine.a",
+              "name": "Kiếm Bích Hộ Thân · Thiết Bích Thiên Ấn",
+              "before": 4,
+              "after": 4.5,
+              "hold": false,
+              "route": "R24_DIRECT"
+            },
+            {
+              "id": "tmb.skill.sword.ho_kiem.active_03.immortal.a",
+              "name": "Liên Tâm Kiếm Thuẫn · Thiết Bích",
+              "before": 3,
+              "after": 3.5,
+              "hold": false,
+              "route": "R24_DIRECT"
+            },
+            {
+              "id": "tmb.skill.sword.ho_kiem.active_03.divine.a",
+              "name": "Liên Tâm Kiếm Thuẫn · Thiết Bích Thiên Ấn",
+              "before": 3.5,
+              "after": 4,
+              "hold": false,
+              "route": "R24_DIRECT"
+            },
+            {
+              "id": "tmb.skill.sword.ho_kiem.ultimate.immortal.a",
+              "name": "Thiên Cương Kiếm Giới · Thiết Bích",
+              "before": 6.5,
+              "after": 7,
+              "hold": false,
+              "route": "R24_DIRECT"
+            },
+            {
+              "id": "tmb.skill.sword.ho_kiem.ultimate.divine.a",
+              "name": "Thiên Cương Kiếm Giới · Thiết Bích Thiên Ấn",
+              "before": 7,
+              "after": 7.5,
+              "hold": false,
+              "route": "R24_DIRECT"
+            },
+            {
+              "id": "tmb.skill.sword.ho_kiem.ultimate.rare.a",
+              "name": "Thiên Cương Kiếm Giới · Hồi Thiên Kiếm Tâm",
+              "before": 7.5,
+              "after": 8,
+              "hold": true,
+              "route": "HOLD_RARE_SOURCE"
+            }
+          ],
+          "dimensions": {
+            "realms": [
+              11,
+              18,
+              21,
+              29
+            ],
+            "mastery": [
+              20,
+              100
+            ],
+            "layouts": [
+              "solo",
+              "dense6",
+              "sparse12"
+            ],
+            "parties": [
+              1,
+              6
+            ],
+            "seeds": [
+              1,
+              2
+            ],
+            "weapons": [
+              0,
+              1
+            ],
+            "waves": 3
+          },
+          "results": {
+            "ngu_kiem_a/before": {
+              "sum": {
+                "n": 192,
+                "useful": 2367.022141,
+                "ally": 0,
+                "selfGuard": 0,
+                "dead": 79,
+                "partyDead": 79,
+                "kills": 1629,
+                "soloClearSeconds": 875.75,
+                "urgentAllyRescues": 212,
+                "preventedAllyAttacks": 1118,
+                "guardCasts": 0,
+                "errors": 0
+              },
+              "byRealm": {
+                "11": {
+                  "n": 48,
+                  "useful": 470.193957,
+                  "ally": 0,
+                  "selfGuard": 0,
+                  "dead": 0,
+                  "partyDead": 0,
+                  "kills": 298,
+                  "soloClearSeconds": 317.5,
+                  "urgentAllyRescues": 45,
+                  "preventedAllyAttacks": 192,
+                  "guardCasts": 0,
+                  "errors": 0
+                },
+                "18": {
+                  "n": 48,
+                  "useful": 516.606708,
+                  "ally": 0,
+                  "selfGuard": 0,
+                  "dead": 27,
+                  "partyDead": 27,
+                  "kills": 347,
+                  "soloClearSeconds": 254.25,
+                  "urgentAllyRescues": 54,
+                  "preventedAllyAttacks": 247,
+                  "guardCasts": 0,
+                  "errors": 0
+                },
+                "21": {
+                  "n": 48,
+                  "useful": 680.538559,
+                  "ally": 0,
+                  "selfGuard": 0,
+                  "dead": 28,
+                  "partyDead": 28,
+                  "kills": 483,
+                  "soloClearSeconds": 148,
+                  "urgentAllyRescues": 57,
+                  "preventedAllyAttacks": 336,
+                  "guardCasts": 0,
+                  "errors": 0
+                },
+                "29": {
+                  "n": 48,
+                  "useful": 699.682917,
+                  "ally": 0,
+                  "selfGuard": 0,
+                  "dead": 24,
+                  "partyDead": 24,
+                  "kills": 501,
+                  "soloClearSeconds": 156,
+                  "urgentAllyRescues": 56,
+                  "preventedAllyAttacks": 343,
+                  "guardCasts": 0,
+                  "errors": 0
+                }
+              }
+            },
+            "ngu_kiem_a/selected": {
+              "sum": {
+                "n": 192,
+                "useful": 2362.250219,
+                "ally": 0,
+                "selfGuard": 0,
+                "dead": 79,
+                "partyDead": 79,
+                "kills": 1653,
+                "soloClearSeconds": 871,
+                "urgentAllyRescues": 284,
+                "preventedAllyAttacks": 1202,
+                "guardCasts": 0,
+                "errors": 0
+              },
+              "byRealm": {
+                "11": {
+                  "n": 48,
+                  "useful": 468.34722,
+                  "ally": 0,
+                  "selfGuard": 0,
+                  "dead": 0,
+                  "partyDead": 0,
+                  "kills": 302,
+                  "soloClearSeconds": 313.25,
+                  "urgentAllyRescues": 66,
+                  "preventedAllyAttacks": 216,
+                  "guardCasts": 0,
+                  "errors": 0
+                },
+                "18": {
+                  "n": 48,
+                  "useful": 513.593268,
+                  "ally": 0,
+                  "selfGuard": 0,
+                  "dead": 27,
+                  "partyDead": 27,
+                  "kills": 325,
+                  "soloClearSeconds": 253.75,
+                  "urgentAllyRescues": 71,
+                  "preventedAllyAttacks": 263,
+                  "guardCasts": 0,
+                  "errors": 0
+                },
+                "21": {
+                  "n": 48,
+                  "useful": 679.112782,
+                  "ally": 0,
+                  "selfGuard": 0,
+                  "dead": 28,
+                  "partyDead": 28,
+                  "kills": 488,
+                  "soloClearSeconds": 148,
+                  "urgentAllyRescues": 70,
+                  "preventedAllyAttacks": 351,
+                  "guardCasts": 0,
+                  "errors": 0
+                },
+                "29": {
+                  "n": 48,
+                  "useful": 701.196949,
+                  "ally": 0,
+                  "selfGuard": 0,
+                  "dead": 24,
+                  "partyDead": 24,
+                  "kills": 538,
+                  "soloClearSeconds": 156,
+                  "urgentAllyRescues": 77,
+                  "preventedAllyAttacks": 372,
+                  "guardCasts": 0,
+                  "errors": 0
+                }
+              }
+            },
+            "ho_kiem_a/before": {
+              "sum": {
+                "n": 192,
+                "useful": 1721.803394,
+                "ally": 31.054711,
+                "selfGuard": 82.570942,
+                "dead": 0,
+                "partyDead": 0,
+                "kills": 1172,
+                "soloClearSeconds": 1848,
+                "urgentAllyRescues": 104,
+                "preventedAllyAttacks": 614,
+                "guardCasts": 1704,
+                "errors": 0
+              },
+              "byRealm": {
+                "11": {
+                  "n": 48,
+                  "useful": 332.015665,
+                  "ally": 5.325059,
+                  "selfGuard": 15.261329,
+                  "dead": 0,
+                  "partyDead": 0,
+                  "kills": 183,
+                  "soloClearSeconds": 627,
+                  "urgentAllyRescues": 17,
+                  "preventedAllyAttacks": 80,
+                  "guardCasts": 440,
+                  "errors": 0
+                },
+                "18": {
+                  "n": 48,
+                  "useful": 369.776827,
+                  "ally": 7.754303,
+                  "selfGuard": 21.518538,
+                  "dead": 0,
+                  "partyDead": 0,
+                  "kills": 257,
+                  "soloClearSeconds": 579.75,
+                  "urgentAllyRescues": 17,
+                  "preventedAllyAttacks": 101,
+                  "guardCasts": 426,
+                  "errors": 0
+                },
+                "21": {
+                  "n": 48,
+                  "useful": 489.161623,
+                  "ally": 9.073883,
+                  "selfGuard": 23.360368,
+                  "dead": 0,
+                  "partyDead": 0,
+                  "kills": 351,
+                  "soloClearSeconds": 312.5,
+                  "urgentAllyRescues": 33,
+                  "preventedAllyAttacks": 219,
+                  "guardCasts": 416,
+                  "errors": 0
+                },
+                "29": {
+                  "n": 48,
+                  "useful": 530.849279,
+                  "ally": 8.901466,
+                  "selfGuard": 22.430707,
+                  "dead": 0,
+                  "partyDead": 0,
+                  "kills": 381,
+                  "soloClearSeconds": 328.75,
+                  "urgentAllyRescues": 37,
+                  "preventedAllyAttacks": 214,
+                  "guardCasts": 422,
+                  "errors": 0
+                }
+              }
+            },
+            "ho_kiem_a/selected": {
+              "sum": {
+                "n": 192,
+                "useful": 1749.488068,
+                "ally": 39.512004,
+                "selfGuard": 92.325493,
+                "dead": 0,
+                "partyDead": 0,
+                "kills": 1214,
+                "soloClearSeconds": 1794.5,
+                "urgentAllyRescues": 107,
+                "preventedAllyAttacks": 621,
+                "guardCasts": 1650,
+                "errors": 0
+              },
+              "byRealm": {
+                "11": {
+                  "n": 48,
+                  "useful": 337.810115,
+                  "ally": 6.743389,
+                  "selfGuard": 17.265751,
+                  "dead": 0,
+                  "partyDead": 0,
+                  "kills": 191,
+                  "soloClearSeconds": 611.5,
+                  "urgentAllyRescues": 20,
+                  "preventedAllyAttacks": 85,
+                  "guardCasts": 424,
+                  "errors": 0
+                },
+                "18": {
+                  "n": 48,
+                  "useful": 374.144395,
+                  "ally": 9.813076,
+                  "selfGuard": 24.517797,
+                  "dead": 0,
+                  "partyDead": 0,
+                  "kills": 263,
+                  "soloClearSeconds": 562.25,
+                  "urgentAllyRescues": 17,
+                  "preventedAllyAttacks": 103,
+                  "guardCasts": 413,
+                  "errors": 0
+                },
+                "21": {
+                  "n": 48,
+                  "useful": 498.253072,
+                  "ally": 11.725814,
+                  "selfGuard": 25.83809,
+                  "dead": 0,
+                  "partyDead": 0,
+                  "kills": 369,
+                  "soloClearSeconds": 302.25,
+                  "urgentAllyRescues": 33,
+                  "preventedAllyAttacks": 219,
+                  "guardCasts": 403,
+                  "errors": 0
+                },
+                "29": {
+                  "n": 48,
+                  "useful": 539.280486,
+                  "ally": 11.229725,
+                  "selfGuard": 24.703855,
+                  "dead": 0,
+                  "partyDead": 0,
+                  "kills": 391,
+                  "soloClearSeconds": 318.5,
+                  "urgentAllyRescues": 37,
+                  "preventedAllyAttacks": 214,
+                  "guardCasts": 410,
+                  "errors": 0
+                }
+              }
+            }
+          },
+          "element": {
+            "source": "metal",
+            "count": 183,
+            "matchup": {
+              "favorable": 1.25,
+              "unfavorable": 0.85,
+              "other": 1
+            },
+            "alternates": [
+              {
+                "id": "tmb.skill.sword.ngu_kiem.active_01.divine.a",
+                "source": "metal",
+                "candidate": "lightning",
+                "condition": "Explicit Lôi form + mutation Thức Tỉnh+, locked once-per-cast ICD",
+                "status": "HOLD_SOURCE_CONSUMER_OWNER"
+              },
+              {
+                "id": "tmb.skill.sword.ngu_kiem.active_03.divine.b",
+                "source": "metal",
+                "candidate": "water",
+                "condition": "Compatible learned Thủy mode; replace tag, no extra packet",
+                "status": "HOLD_SOURCE_CONSUMER_OWNER"
+              },
+              {
+                "id": "tmb.skill.sword.sat_kiem.active_03.divine.a",
+                "source": "metal",
+                "candidate": "fire",
+                "condition": "Compatible Hỏa mode; no automatic burn",
+                "status": "HOLD_SOURCE_CONSUMER_OWNER"
+              },
+              {
+                "id": "tmb.skill.sword.ho_kiem.active_01.divine.a",
+                "source": "metal",
+                "candidate": "earth",
+                "condition": "Compatible Thổ mode; declared guard fields only",
+                "status": "HOLD_SOURCE_CONSUMER_OWNER"
+              },
+              {
+                "id": "tmb.skill.sword.ho_kiem.ultimate.divine.a",
+                "source": "metal",
+                "candidate": "wood",
+                "condition": "Compatible Mộc mode; no automatic heal",
+                "status": "HOLD_SOURCE_CONSUMER_OWNER"
+              }
+            ],
+            "root": "V63 Root V2 OFF/default preview; no new tag/reaction/consumer; no automatic mutation conversion.",
+            "source_catalogue_enabled": false,
+            "source_catalogue_release_gate": "OFF"
+          },
+          "realm": {
+            "tuvi": 30,
+            "body": 30,
+            "floorsPerTrack": 300,
+            "forms": [
+              1,
+              11,
+              21
+            ],
+            "technique": [
+              21,
+              25,
+              29
+            ],
+            "advancedModes": 15,
+            "allModes": "HOLD",
+            "refs": "TMB_GRANDMASTER_SWORD_REALM_DEPTH_20261207.json",
+            "gate": "Tu Vi required realm is reference only. Lawful study, parent, lineage, technique, practice, source, actual ownership and funding remain separate. Body independent; no free grant."
+          },
+          "limits": [
+            "Matched finite design fixtures; synthetic announced attacks and future positions are known to the fixture, not proof of runtime observability/prediction. No actual Godot, Chromium, Boss, rare, ALL, Root/elemental interactions, earned sources, obstacles, mobility consumer, full party offense or full gear/technique interactions.",
+            "Vân Du rescue score is not a damage multiplier. Seven guard A duration changes only; rare A remains HOLD. 183 SOURCE values/IDs, M17, B1–B7, EXP/Core/Boss/+25/ECONOMY FREEZE/VFX/Save/CI unchanged. No owner approval or aggregate Pareto dominance inferred."
+          ],
+          "fixture_function": "function review(W,numeric,R,L,role,layout,party,seed,weapon,refined=false){\n const m=W.targets[R-1],E=layout===\"solo\"?1:layout===\"dense6\"?6:12,gen=R<=20?\"immortal\":\"divine\",br=role.slice(0,-2),line=role.slice(-1),core=1.65**(R-1)*1.03**(m.floor-1),A=23*core+(weapon?m.weapon:0),DEF=19*core,H=190*core;\n if(m.tier!==\"normal\")throw Error(\"no Boss fixture\");\n const kit=W.kit.filter(n=>n.gen===gen&&!n.rare&&!n.hold&&(n.branch===\"common\"||n.branch===br&&n.line===line)).map(n=>({n,p:numeric(W,n,R,L,role,40).candidate})),acts=kit.filter(a=>[\"damage\",\"guard\"].includes(a.n.effect)),pass=kit.filter(a=>[\"passive\",\"innate\"].includes(a.n.effect));\n function mod(key,ctx,event={}){const vals=pass.filter(a=>a.n.effect===\"passive\"&&Array.isArray(a.p.scope??a.n.scope?.scope)&&(a.p.scope??a.n.scope.scope).includes(ctx)&&key in a.p.mods).map(a=>{const v=a.p.mods[key],c=a.p.conditionKey;return !c||event[c]?v:key===\"guard_factor\"?1-(1-v)*.5:v*.5}),inn=pass.filter(a=>a.n.effect===\"innate\"&&key in a.p.mods).map(a=>a.p.mods[key]);return key===\"guard_factor\"?Math.min(1,...vals)*inn.reduce((a,b)=>a*b,1):Math.max(0,...vals)+inn.reduce((a,b)=>a+b,0)}\n const out={damage:0,reflect:0,kills:0,guard:0,ally:0,selfGuard:0,dead:0,partyDead:0,casts:0,damageCasts:0,miss:0,guardCasts:0,lock:0,walk:0,hitEvents:0,overkill:0,errors:0,markCreated:0,markUsed:0,markExpired:0,counterCreated:0,counterUsed:0,counterFallback:0,delayedHits:0,delayedMiss:0,soloClearSeconds:0,urgentAllyRescues:0,preventedAllyAttacks:0};\n const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),q=x=>Math.ceil(x/.25-1e-9)*.25,base=A*2*A/(2*A+m.def);\n for(let wave=0;wave<3;wave++){\n  let caster={x:0,y:0},enemy=Array(E).fill(m.hp),hp=Array(party).fill(H),guards=Array.from({length:party},()=>[]),cd={},pending=null,busy=0,mark=null,counter=null,clock=0,killAt=Array(E).fill(Infinity);\n  const phase=seed*1.13+wave*.83,ep=(i,t)=>({x:(layout===\"solo\"?2.75:layout===\"sparse12\"?2.4+Math.floor(i/3)*1.85:2.75+Math.floor(i/3)*.55)+1.05*Math.sin(t*.91+i*.61+phase),y:(layout===\"solo\"?0:(i%3-1)*(layout===\"sparse12\"?1.7:.6))+.65*Math.cos(t*.71+i*.93+phase)}),pp=(i,t)=>i===0?caster:{x:.35+((i-1)%2)*1.65+.45*Math.sin(t*.8+i+phase),y:(i%2?1:-1)*(.85+Math.floor((i-1)/2)*.9)+.35*Math.cos(t*.64+i+phase)};\n  const attacks=Array.from({length:11},(_,i)=>({at:1.75+i*1.5,enemy:(i+seed+wave)%E,recipient:(i+2*seed+wave)%party,kind:[\"incoming_basic_direct\",\"incoming_nonultimate_active_direct\",\"incoming_ultimate_direct\"][i%3],scale:[.7,1,1.7][i%3]}));\n  const alive=a=>a.map((v,i)=>v>0?i:-1).filter(i=>i>=0),gp=(i,t)=>guards[i].filter(g=>g.until>t+1e-9).map(g=>g.power).sort((a,b)=>b-a);\n  function cohort(a,c,t,uncapped=false){const p=a.p,s=a.n.effect===\"guard\",ids=alive(s?hp:enemy),at=s?pp:ep,dx=c.anchor.x-c.origin.x,dy=c.anchor.y-c.origin.y,len=Math.hypot(dx,dy)||1;if(p.shape===\"single_target\")return ids.includes(c.id)&&dist(at(c.id,t),c.origin)<=p.range+1e-9?[c.id]:[];return ids.filter(i=>{const z=at(i,t),x=z.x-c.origin.x,y=z.y-c.origin.y,dot=(x*dx+y*dy)/len,perp=Math.abs(x*dy-y*dx)/len;return p.shape===\"circle\"?dist(z,c.anchor)<=p.radius+1e-9:p.shape===\"fan\"?Math.hypot(x,y)<=p.range+1e-9&&dot>=.5*Math.hypot(x,y)-1e-9:dot>=0&&dot<=(p.radius||p.range)+1e-9&&perp<=p.halfWidth+1e-9}).sort((i,j)=>i===c.id?-1:j===c.id?1:dist(at(i,t),c.anchor)-dist(at(j,t),c.anchor)||i-j).slice(0,uncapped?ids.length:p.targetCap)}\n  function hit(i,x,refl){if(enemy[i]<=0)return;const v=Math.min(enemy[i],Math.max(0,x));enemy[i]-=v;out[refl?\"reflect\":\"damage\"]+=v/m.hp;out.overkill+=Math.max(0,x-v)/m.hp;if(enemy[i]<=1e-8){enemy[i]=0;killAt[i]=clock;out.kills++}}\n  for(let s=0;s<80;s++){const t=s*.25;clock=t;if(mark&&mark.until<=t){mark=null;out.markExpired++}if(counter&&counter.until<=t)counter=null;for(let i=0;i<party;i++)guards[i]=guards[i].filter(g=>g.until>t+1e-9);\n   if(pending&&pending.at<=t+1e-9){const x=pending,{a,c}=x,p=a.p,n=a.n;if(hp[0]>0){if(n.effect===\"damage\"){if(!x.original){x.original=cohort(a,c,t);x.first=t;x.index=0;if(!x.original.length)out.miss++}const schedule=p.schedule;while(x.index<schedule.length&&x.first+schedule[x.index][0]<=t+1e-9){const [delay,weight]=schedule[x.index++],event={...x.event,delayed:delay>0},k=base*(1+mod(\"outgoing_factor\",n.fs,event))*(1+.5*Math.min(1,.05+mod(\"crit_bonus\",n.fs,x.event)))*(x.counterFactor??1),valid=new Set(cohort(a,c,t,true));x.original.forEach((id,j)=>{if(enemy[id]<=0||!valid.has(id)){if(delay>0)out.delayedMiss++;return}const before=enemy[id];hit(id,p.ratio*weight*p.weights[j]*k,false);out.hitEvents++;if(delay>0)out.delayedHits++;if(p.mode===\"MARK_PRODUCER\"&&x.index===1&&id===c.id&&enemy[id]>0&&before>enemy[id]){mark={id,until:t+4};out.markCreated++}})}if(x.index<schedule.length)x.at=x.first+schedule[x.index][0];else pending=null}else{for(const i of cohort(a,c,t))guards[i].push({power:p.power,until:t+p.duration,mode:p.mode,root:n.id,castKey:n.id+\"@\"+t});pending=null}}else pending=null}\n   for(const e of attacks.filter(e=>Math.abs(e.at-t)<1e-9&&enemy[e.enemy]<=0&&e.recipient!==0&&hp[e.recipient]>0)){out.preventedAllyAttacks++;if(killAt[e.enemy]>=e.at-1.75-1e-9)out.urgentAllyRescues++}for(const e of attacks.filter(e=>Math.abs(e.at-t)<1e-9&&enemy[e.enemy]>0&&hp[e.recipient]>0)){const i=e.recipient,winning=guards[i].filter(g=>g.until>t+1e-9).sort((a,b)=>b.power-a.power||a.root.localeCompare(b.root))[0],ev={group:!!winning&&hp.some((h,j)=>j!==i&&h>0&&guards[j].some(g=>g.castKey===winning.castKey&&g.until>t+1e-9)),counterGuard:winning?.mode===\"SELF_GUARD_COUNTER_SOURCE\"},pre=m.atk*2*m.atk/(2*m.atk+DEF)*e.scale*(i===0?mod(\"guard_factor\",e.kind,ev):1),[g=0,g2=0]=gp(i,t),loss=Math.min(hp[i],pre*(1-g)),saved=Math.max(0,Math.min(hp[i],pre*(1-g2))-loss),reflectSaved=Math.max(0,Math.min(hp[i],pre)-loss);hp[i]-=loss;if(i===0&&role===\"ho_kiem_b\"&&reflectSaved>0&&guards[i].filter(g=>g.until>t+1e-9).sort((a,b)=>b.power-a.power||a.root.localeCompare(b.root))[0]?.mode===\"SELF_GUARD_COUNTER_SOURCE\"){counter={id:e.enemy,until:t+3};out.counterCreated++}out.guard+=saved/H;out[i===0?\"selfGuard\":\"ally\"]+=saved/H;if(i===0&&br===\"ho_kiem\"&&g>0&&reflectSaved>0)hit(e.enemy,reflectSaved*Math.min(.30,mod(\"absorbed_reflect_ratio\",e.kind,ev)),true);if(hp[i]<=1e-8){hp[i]=0;out.partyDead++;if(i===0){out.dead++;pending=null}}}\n   if(hp[0]<=0||!alive(enemy).length)continue;if(pending||t<busy-1e-9){out.lock+=.25;continue}\n   const choices=[];\n   for(const a of acts){const {n}=a,guard=n.effect===\"guard\";let p=a.p;if((cd[n.id]||0)>t+1e-9)continue;const ids=guard?(n.guard.target_policy===\"SELF_CENTER\"?[0]:alive(hp)):alive(enemy),at=guard?pp:ep;for(const id of ids){p=a.p;const useMark=p.mode===\"MARK_CONSUMER\"&&mark?.id===id&&mark.until>t,useCounter=p.mode===\"COUNTER_CONSUMER\"&&counter?.id===id&&counter.until>t;if(useMark){p={...p};if(p.shape===\"circle\")p.radius=Math.min(p.radius*1.15,n.source.radius*1.65);if(p.shape===\"line\")p.halfWidth=Math.min(p.halfWidth*1.15,.85*1.4)}const chosen={n,p};const anchor=at(id,t),d=dist(caster,anchor);if(d>p.range+1e-9)continue;const c={id,anchor:{...anchor},origin:{...caster}},event={mark:useMark,rescue:!guard&&attacks.some(e=>e.enemy===id&&e.recipient!==0&&hp[e.recipient]>0&&e.at>=t&&e.at<=t+1.75),high:!guard&&enemy[id]>m.hp*.5,low:!guard&&enemy[id]<=m.hp*.5,chain:(p.schedule?.length??0)>1,multi:cohort(chosen,c,t).length>=2},wind=n.slot===\"basic\"?.375:Math.max(.25,p.cast/(1+mod(\"cast_speed_factor\",n.fs,event)))*1.5,release=q(t+Math.max(wind,p.warning)+(p.projectile>0?d/p.projectile*1.5:0)),cool=q(t+Math.max(n.slot===\"basic\"?1.125:.375,p.cooldown/(1+mod(n.slot===\"basic\"?\"attack_speed_factor\":\"cooldown_recovery_factor\",n.fs,event))*1.5));const last=p.schedule?.length?p.schedule[p.schedule.length-1][0]:0;if(release+last>=20)continue;const selected=cohort(chosen,c,t);if(!selected.length)continue;let score;if(guard){score=role===\"ho_kiem_a\"?attacks.filter(e=>e.at>=release-1e-9&&e.at<=t+1.75+1e-9&&e.at<release+p.duration&&enemy[e.enemy]>0&&hp[e.recipient]>0&&cohort(chosen,c,release).includes(e.recipient)).reduce((v,e)=>{const z=m.atk*2*m.atk/(2*m.atk+DEF)*e.scale,old=gp(e.recipient,e.at)[0]||0,delta=Math.max(0,Math.min(hp[e.recipient],z*(1-old))-Math.min(hp[e.recipient],z*(1-Math.max(old,p.power))));return v+delta/H*(e.recipient===0?1:2)},0):attacks.filter(e=>e.at>=release-1e-9&&e.at<=t+1.75+1e-9&&e.at<release+p.duration&&enemy[e.enemy]>0&&selected.includes(e.recipient)).reduce((v,e)=>v+Math.max(0,p.power-(gp(e.recipient,e.at)[0]||0))*e.scale,0);if(score<=0)continue;score+=100}else{score=selected.reduce((v,i,j)=>v+Math.min(enemy[i],p.ratio*p.weights[j]*base*(p.mode===\"COUNTER_CONSUMER\"&&!useCounter?.75:1)),0)/m.hp/Math.max(.5,release-t+last+p.recovery);if(n.slot===\"basic\")score+=.02;if(role===\"ngu_kiem_b\"&&selected.length>1)score*=1.05;if(role===\"ngu_kiem_a\"){if(!refined&&n.fs===\"active_01\"&&attacks.some(e=>e.enemy===id&&e.recipient!==0&&e.at>=t&&e.at<=t+1.75))score*=1.15;if(refined){const k=base*(1+mod(\"outgoing_factor\",n.fs,event))*(1+.5*Math.min(1,.05+mod(\"crit_bonus\",n.fs,event)));for(const e of attacks){const j=selected.indexOf(e.enemy);if(j<0||e.recipient===0||hp[e.recipient]<=0||e.at<t||e.at>t+1.75||e.at<release)continue;const delivered=p.schedule.filter(h=>release+h[0]<=e.at).reduce((z,h)=>z+h[1],0);if(p.ratio*p.weights[j]*k*delivered>=enemy[e.enemy])score+=8*Math.min(hp[e.recipient],m.atk*2*m.atk/(2*m.atk+DEF)*e.scale)/H/Math.max(.5,release-t+last+p.recovery)}}}if(role===\"ho_kiem_a\"&&[\"active_02\",\"active_04\"].includes(n.fs)&&attacks.some(e=>selected.includes(e.enemy)&&e.recipient!==0&&e.at>=t&&e.at<=t+1.75))score*=1.15;if(role===\"ho_kiem_b\"&&n.fs===\"active_04\"&&attacks.some(e=>selected.includes(e.enemy)&&e.recipient===0&&e.at>=t&&e.at<=t+1.75))score*=1.15}choices.push({a:chosen,c,event,at:release,cool,score,last,useMark,useCounter,counterFactor:p.mode===\"COUNTER_CONSUMER\"&&!useCounter?.75:1})}}\n   choices.sort((a,b)=>b.score-a.score||a.a.n.id.localeCompare(b.a.n.id)||a.c.id-b.c.id);if(choices.length){const x=choices[0];pending=x;if(x.useMark){mark=null;out.markUsed++}if(x.a.p.mode===\"COUNTER_CONSUMER\"){if(x.useCounter){counter=null;out.counterUsed++}else out.counterFallback++}busy=q(x.at+x.last+x.a.p.recovery);cd[x.a.n.id]=x.cool;out.casts++;out[x.a.n.effect===\"damage\"?\"damageCasts\":\"guardCasts\"]++}else{const nearest=alive(enemy).map(i=>ep(i,t)).sort((a,b)=>dist(caster,a)-dist(caster,b))[0];if(nearest){let d=dist(caster,nearest);if(d>1.6){let v=Math.min(.5,d-1.6);caster={x:caster.x+(nearest.x-caster.x)*v/d,y:caster.y+(nearest.y-caster.y)*v/d};out.walk+=v}}}\n  }\n  if(layout===\"solo\")out.soloClearSeconds+=Math.min(20,killAt[0]);if([...enemy,...hp].some(x=>!Number.isFinite(x)||x< -1e-6))out.errors++;\n }\n out.useful=out.damage+out.reflect;return out;\n}",
+          "final_numeric_function": "function finalNumeric(W,n,R,L,role,N){const z=numeric(W,n,R,L,role,N);if(role===\"ho_kiem_a\"&&n.branch===\"ho_kiem\"&&n.line===\"a\"&&n.effect===\"guard\"){const p=z.candidate;return {...z,candidate:{...p,duration:p.duration+.5,normalizedRaw:{...p.normalizedRaw,duration:p.normalizedRaw.duration+.5}}}}return z}"
         }
       }
     }
