@@ -24,6 +24,7 @@ on:
       - 'godot/art/**'
       - '!godot/tests/**'
       - 'godot/tests/simulation/r24_earned_gear_catalogue_test.gd'
+      - 'godot/tests/simulation/pve_source_contract_test.gd'
       - 'godot/tests/simulation/r24_profession_consumer_lifecycle_test.gd'
       - 'godot/tests/simulation/r24_enhancement_lifecycle_test.gd'
       - 'godot/tests/simulation/r24_earned_late_game_playthrough_test.gd'
@@ -131,6 +132,9 @@ jobs:
       - name: Canonical save and warehouse smoke
         id: foundation_save
         run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/safe_02_warehouse_migration_test.gd
+      - name: PVE ordinary source and loot pool contract
+        if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[pve-source-qa]') }}
+        run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/pve_source_contract_test.gd
       - name: Explicit economy workload acceptance
         if: ${{ !cancelled() && steps.foundation_parser.outcome == 'success' && steps.foundation_save.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[economy-qa]') }}
         run: |

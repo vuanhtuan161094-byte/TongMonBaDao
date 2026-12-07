@@ -57,6 +57,8 @@ static func selected_level(state: SimulationState, region_id: String) -> int:
     return int(state.sect.v2_pve_selected_levels.get(region_id,1))
 
 static func overview(region_id: String) -> Dictionary:
+    if R24_REGIONS.has(region_id):
+        return _r24_overview(region_id)
     if not REGION_CONTENT.has(region_id):
         return {"ok":false,"reason":"unknown_map"}
     var data: Dictionary = REGION_CONTENT[region_id]
@@ -76,6 +78,92 @@ static func overview(region_id: String) -> Dictionary:
         })
     return {"ok":true,"region_id":region_id,"name":str(data["name"]),"levels":levels,
         "normal_resources":data["resources"].duplicate(true),"rare_resource":data["rare"]}
+
+# Read-only description of the real finite region, derived from the same
+# normal anchors and drop rows consumed by _spawn_r24 / _r24_preview_drops.
+# Do not reuse R1 encounter yield or imply that the R24 material is guaranteed.
+static func _r24_overview(region_id: String) -> Dictionary:
+    var data: Dictionary = R24_REGIONS[region_id]
+    var region_realm := int(data["realm"])
+    var species_rows: Array = []
+    var levels: Array = []
+    var mismatched_species: Array[String] = []
+    var leader := local_leader(region_id)
+    for raw_species in data["normal"]:
+        var species_id := str(raw_species)
+        var anchor: Dictionary = MonsterCatalogueV2.R24_ANCHORS.get(species_id,{})
+        if anchor.is_empty() or str(anchor.get("tier","")) != "normal" or anchor.get("difficulties",[]).size() != 5:
+            return {"ok":false,"reason":"invalid_r24_overview_anchor","species_id":species_id}
+        var source_realm := int(anchor["realm"])
+        if source_realm != region_realm:
+            mismatched_species.append(species_id)
+        species_rows.append({"species_id":species_id,"name":str(anchor["name"]),
+            "race_id":str(anchor["race_id"]),"element":str(anchor["element"]),
+            "tier":"normal","realm":source_realm,"floor":int(anchor["floor"]),
+            "ordinary_equipment_realm":source_realm})
+    for level_index in range(1,6):
+        var level: Dictionary = LEVELS[level_index]
+        var stats: Dictionary = {}
+        for species in species_rows:
+            var species_id := str(species["species_id"])
+            var anchor: Dictionary = MonsterCatalogueV2.R24_ANCHORS[species_id]
+            var difficulty: Dictionary = anchor["difficulties"][level_index-1]
+            stats[species_id] = {"max_hp":float(difficulty["max_hp"]),
+                "attack":float(difficulty["attack"]),"defense":float(difficulty["defense"])}
+        levels.append({"level":level_index,"name":str(level["name"]),
+            "monster_count":int(level["count"]),"normal_stats":stats,
+            "resource_yield_factor":1.0,"rare_drop_chance":0.0,
+            "elite_encounter_chance":0.0,"min_elite_monsters":0,
+            "boss_encounter_chance":float(level["boss_chance"]) if not leader.is_empty() else 0.0,
+            "boss_chance_requires_local_leader_gate":not leader.is_empty()})
+    var material_drops: Array = data["drops"].duplicate(true)
+    var registry := ResourceRegistry.new()
+    for drop in material_drops:
+        if not data["normal"].has(str(drop.get("species",""))) or not registry.has(StringName(str(drop.get("id","")))) or not is_finite(float(drop.get("chance",-1.0))) or float(drop.get("chance",-1.0)) < 0.0 or float(drop.get("chance",-1.0)) > 1.0 or int(drop.get("qty",0)) <= 0:
+            return {"ok":false,"reason":"invalid_r24_overview_drop","drop":drop}
+    return {"ok":true,"region_id":region_id,"name":str(data["name"]),
+        "realm":region_realm,"levels":levels,"normal_species":species_rows,
+        "normal_resources":{},"rare_resource":"","material_drops":material_drops,
+        "material_source_status":"NO_AUTHORED_ROWS" if material_drops.is_empty() else "CONFIGURED",
+        "settlement_mode":"finite_win","material_roll_scope":"per_spawned_species_on_victory",
+        "ordinary_equipment_drop_chance":float(R24EarnedGear.LOOT_CHANCES[0]),
+        "equipment_requires_r24_gate_and_budget":true,
+        "local_leader_id":str(leader.get("id","")),
+        "source_realm_mismatch_species":mismatched_species}
+
+# Ordinary loot source lookup is a read-only projection, not a second loot
+# authority. Keep legacy finite clear and live P0 HP0 routes distinct.
+# Does not include boss-specific manuals/blueprints, guaranteed body supplies
+# or other non-ordinary reward paths.
+static func ordinary_material_sources(item_id: String) -> Array:
+    var result: Array = []
+    if item_id.is_empty() or not ResourceRegistry.new().has(StringName(item_id)):
+        return result
+    for raw_species in PvePerKillRewardV1.DROP_TABLES:
+        for drop in PvePerKillRewardV1.DROP_TABLES[raw_species]:
+            if str(drop["id"]) == item_id:
+                result.append({"region_id":"thanh_truc_lam","species_id":str(raw_species),
+                    "mode":"HP0","chance":float(drop["chance"]),"qty":int(drop["amount"])})
+    for raw_region in REGION_CONTENT:
+        var legacy: Dictionary = REGION_CONTENT[raw_region]
+        if legacy["resources"].has(item_id):
+            var quantities: Array = []
+            for level in range(1,6):
+                quantities.append(maxi(1,int(round(float(legacy["resources"][item_id])*float(LEVELS[level]["yield"])))))
+            result.append({"region_id":str(raw_region),"mode":"legacy_finite_win",
+                "chance":1.0,"qty_by_level":quantities})
+        if str(legacy["rare"]) == item_id:
+            var chances: Array = []
+            for level in range(1,6):
+                chances.append(float(LEVELS[level]["rare"]))
+            result.append({"region_id":str(raw_region),"mode":"legacy_finite_win",
+                "chance_by_level":chances,"qty":1})
+    for raw_region in R24_REGIONS:
+        for drop in R24_REGIONS[raw_region]["drops"]:
+            if str(drop["id"]) == item_id:
+                result.append({"region_id":str(raw_region),"species_id":str(drop["species"]),
+                    "mode":"finite_win","chance":float(drop["chance"]),"qty":int(drop["qty"])})
+    return result
 
 static func spawn(region_id: String, level: int, encounter_id: String, seed: int, local_leaders: bool = false) -> Dictionary:
     if not valid_choice(region_id,level) or encounter_id.is_empty():

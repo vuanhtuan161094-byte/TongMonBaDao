@@ -8,6 +8,7 @@ CI273 bc68079d FAIL tick5517, 2 natural completed trips/9 kills, 256LT realized 
 
 **Skill research scope (owner M01C–M14C, 07/12/2026):** [MASTER CULTIVATION & SKILL DESIGN](docs/design/TMB_MASTER_CULTIVATION_SKILL_DESIGN_20261207.md) + [decision register](docs/design/TMB_MASTER_CULTIVATION_SKILL_DECISIONS_20261207.json). Baseline `0ecc0c55723c52f49346fe332ab8485e9c1fad16`, 14/14 owner-locked directions, static source check 420 families/2196 nodes, 36 branches; 30 paired realm rows. W01 three exclusive research prompts in docs/design, each 59 branch nodes +6 shared read-only references; 0/36 branch research accepted. Coordinator consolidates common skills/decision requests. Design only, no runtime/Save/VFX/CI changes; keep PvE and Imperial MAP01/character art queues unchanged. Next skill-only scope: Ngự Kiếm / Sát Kiếm / Hộ Kiếm research, no automatic implementation.
 
+**Ordinary PvE scope (owner, 07/12/2026):** [PVE source closure](docs/qa/pve_closure_20261207/README.md), CURRENT_CHECKPOINT §24. R24 map overview 29-route defect fixed and ordinary material source lookup; read-only [pve-source-qa] checks 32×5 routes, 62 live material rows, 300 gear pools. R02 and R30 known source gaps retained without activating provisional loot or altering Boss. Check exact CI; no skills/disciples/EXP/Core/Save/economy/VFX edit, no video/merge/cancellation.
 <!-- TMB_CURRENT_HANDOFF_END -->
 
 ---
