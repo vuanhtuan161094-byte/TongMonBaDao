@@ -754,7 +754,7 @@ func draw_imperial_native_ground(view: Rect2) -> bool:
         imperial_native_repeat_overridden = true
     texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
     for row: Dictionary in imperial_space.visible_residence_terrain(view):
-        draw_mesh(row["mesh"] as ArrayMesh,meadow)
+        draw_mesh(row["mesh"] as ArrayMesh,null)
     for row: Dictionary in imperial_space.visible_layer_tiles("ground",view):
         var path := str(row["path"])
         if not imperial_native_textures.has(path):
@@ -3364,6 +3364,9 @@ func _refresh_native_view(state: SimulationState, rows: Array[Dictionary]) -> vo
     var draw_rows: Array[Dictionary] = []
     for art: Dictionary in imperial_space.native_static_rows:
         draw_rows.append(art.duplicate())
+    var annex_scenery := imperial_space.native_annex_scenery_rows()
+    draw_rows.append_array(annex_scenery)
+    art_source_status["imperial_annex_scenery_count"]=annex_scenery.size()
     var used_features: Dictionary = {}
     for raw: Dictionary in rows:
         var key := str(raw["destination"])
@@ -3589,12 +3592,15 @@ func _draw_native_view() -> void:
     var visible_art := 0
     var missing_art := 0
     for art: Dictionary in imperial_native_draw_rows:
-        var rect: Rect2=art["rect"]
+        var rect: Rect2=art.get("draw_rect",art["rect"])
         if not rect.intersects(view):
             continue
         var tex := _native_texture(str(art["path"]))
         if tex!=null:
-            draw_texture_rect(tex,rect,false)
+            if art.has("draw_region"):
+                draw_texture_rect_region(tex,rect,art["draw_region"],Color.WHITE,false,true)
+            else:
+                draw_texture_rect(tex,rect,false)
             visible_art+=1
         else:
             missing_art+=1

@@ -106,7 +106,8 @@ function delta(a,b){
    await canvas.click({position:{x:297,y:681}});
    await page.waitForTimeout(1200);
    const back=await ready('04-native-back');
-   await canvas.click({position:{x:513,y:200}});
+   // CI293 core 12%: verified Hall screen rect [812.11,220.38,73.68,60.84].
+   await canvas.click({position:{x:846,y:237}});
    let picked;
    for(let i=0;i<8;i++){await page.waitForTimeout(350);picked=await canvas.screenshot();if(result.native_picks.some(t=>/destination=\s*main_hall\s+building_id=\s*\S+/.test(t))&&delta(back,picked)>.08)break;}
    fs.writeFileSync(path.join(out,'05-native-hall-pick.png'),picked);

@@ -53,11 +53,59 @@ var residence_extension_pad := Rect2()
 var residence_extension_bounds := Rect2()
 var residence_extension_base_bounds := Rect2()
 var producer_annex_bindings: Dictionary = {}
+var producer_annex_lane_end := 0.0
+var living_motion_slots: Dictionary = {}
 var residence_extension_z := 0.0
 var residence_extension_ramp := 20.0
 var residence_extension_meshes: Dictionary = {}
 var residence_zone_origin_count := 0
 const RESIDENCE_EXTENSION_CHUNK := 16.0
+# Exact CI285 nonzero-alpha bounds + one transparent pixel.
+# Original texture and hit rectangles are unchanged.
+const GROUP_DRAW_REGIONS := {
+    "medicine":Rect2(60,151,520,357),
+    "talisman":Rect2(57,141,590,439),
+    "formation":Rect2(64,205,704,439),
+    "common_cultivation":Rect2(63,528,1923,1038),
+    "common_hall":Rect2(41,205,942,619),
+    "common_body_training":Rect2(43,498,1898,1026),
+    "common_residence":Rect2(70,557,1972,1040),
+    "common_logistics":Rect2(63,527,1922,1033),
+    "common_manufacturing":Rect2(66,581,2172,1175),
+    "common_agroforestry":Rect2(41,570,2223,1164),
+    "common_gate":Rect2(63,115,577,479),
+    "common_mining":Rect2(70,552,1972,1046),
+    "scenery_0_0":Rect2(94,730,2004,728),
+    "scenery_0_1":Rect2(75,301,1471,1031),
+    "scenery_0_2":Rect2(68,180,1275,1063),
+    "scenery_0_3":Rect2(64,132,1345,1218),
+    "scenery_1_0":Rect2(76,227,1628,1343),
+    "scenery_1_1":Rect2(83,243,745,439),
+    "scenery_1_2":Rect2(60,323,1157,646),
+    "scenery_1_3":Rect2(58,660,2108,930),
+    "scenery_2_0":Rect2(72,624,2107,994),
+    "scenery_2_1":Rect2(56,93,1290,1242),
+    "scenery_2_2":Rect2(79,622,2039,955),
+    "scenery_2_3":Rect2(50,439,1946,1187),
+    "scenery_3_0":Rect2(68,55,1126,1181),
+    "scenery_3_1":Rect2(74,138,417,317),
+    "scenery_3_2":Rect2(75,362,1198,621),
+    "scenery_3_3":Rect2(45,626,2016,664),
+    "scenery_4_0":Rect2(52,248,851,480),
+    "scenery_4_1":Rect2(70,434,1475,759),
+    "scenery_4_2":Rect2(44,362,1325,703),
+    "scenery_4_3":Rect2(551,174,611,334)
+}
+# Seven isolated existing regions with source roots and reserved radii.
+const ANNEX_SCENERY_REGIONS := [
+    {"group":"scenery_3_1","id":"art_0148","region":Rect2(365,137,127,180),"pivot":Vector2(58.93,157.15),"radius":2.35},
+    {"group":"scenery_4_0","id":"art_0183","region":Rect2(365,296,137,189),"pivot":Vector2(62.18,166.98),"radius":2.5},
+    {"group":"scenery_1_1","id":"art_0198","region":Rect2(82,242,108,157),"pivot":Vector2(56.07,133.13),"radius":2.0},
+    {"group":"scenery_1_2","id":"art_0267","region":Rect2(503,322,112,162),"pivot":Vector2(51.09,137.96),"radius":2.0},
+    {"group":"scenery_2_0","id":"art_0215","region":Rect2(798,1037,120,192),"pivot":Vector2(55.45,168.96),"radius":2.25},
+    {"group":"scenery_4_0","id":"art_0166","region":Rect2(848,405,56,64),"pivot":Vector2(27.36,43.64),"radius":1.3},
+    {"group":"scenery_3_1","id":"art_0734","region":Rect2(73,422,42,34),"pivot":Vector2(21.26,25.36),"radius":0.85}
+]
 
 func _reject(reason: String) -> bool:
     ready = false
@@ -404,6 +452,7 @@ func load_living_source(root: String) -> bool:
     living_approaches.clear()
     living_targets.clear()
     living_holds.clear()
+    living_motion_slots.clear()
     living_signature = ""
     if not ready:
         return false
@@ -462,13 +511,16 @@ func bind_live_jobs(state: SimulationState, jobs: Dictionary) -> Dictionary:
     var parts: PackedStringArray = []
     for key in ids:
         var row: Dictionary = jobs[key]
-        parts.append(str(key)+":"+str(row.get("job_id",""))+":"+str(row.get("profession",""))+":"+str(row.get("mode",""))+":"+str(row.get("building_id",""))+":"+str(row.get("destination","")))
+        var worker: DiscipleState = state.disciples.get(StringName(str(key)))
+        var cycle_site := str(worker.work_cycle_state.get("building_id","")) if worker!=null else ""
+        parts.append(str(key)+":"+str(row.get("job_id",""))+":"+str(row.get("profession",""))+":"+str(row.get("mode",""))+":"+str(row.get("building_id",""))+":"+str(row.get("destination",""))+":"+cycle_site)
     var signature := "|".join(parts)
     if signature == living_signature:
         return living_targets
     living_signature = signature
     living_targets.clear()
     living_holds.clear()
+    living_motion_slots.clear()
     var counts: Dictionary = {}
     for key in ids:
         var id := StringName(str(key))
@@ -479,6 +531,19 @@ func bind_live_jobs(state: SimulationState, jobs: Dictionary) -> Dictionary:
         var role := str(row.get("profession",""))
         var mode := str(row.get("mode",""))
         var building_id := str(row.get("building_id",""))
+        # Reserve source ordinals for all real phases, not just stationary work.
+        if role in ["mining","forestry"] and mode in ["work","move","carry"]:
+            var worker: DiscipleState = state.disciples[id]
+            var actual_site := building_id if not building_id.is_empty() else str(worker.work_cycle_state.get("building_id",""))
+            var primary = state.buildings.get(StringName(actual_site))
+            var expected_type := BuildingSystem.TYPE_MINE if role=="mining" else BuildingSystem.TYPE_LINH_FOREST
+            if primary is BuildingState and primary.building_type==expected_type and primary.instance_index==1:
+                var reserved_slot := int(counts.get(role,0))
+                counts[role]=reserved_slot+1
+                living_motion_slots[str(key)]=reserved_slot
+                var route_id := "lam_thanh_vu" if role=="mining" else "tran_mac"
+                if mode!="work" and reserved_slot==0 and native_route_paths.has(route_id):
+                    continue
         if mode != "work" or role == "logistics":
             living_holds[str(key)] = "global_native_route_unverified"
             continue
@@ -494,12 +559,13 @@ func bind_live_jobs(state: SimulationState, jobs: Dictionary) -> Dictionary:
         elif role != "formation":
             living_holds[str(key)] = "actual_site_missing"
             continue
-        var ordinal := int(counts.get(slot_role,0))
+        var ordinal := int(living_motion_slots.get(str(key),counts.get(slot_role,0)))
         var rows: Array = living_slots[slot_role]
         if ordinal >= rows.size():
             living_holds[str(key)] = "verified_source_slots_exhausted"
             continue
-        counts[slot_role] = ordinal+1
+        if not living_motion_slots.has(str(key)):
+            counts[slot_role] = ordinal+1
         var slot: Dictionary = rows[ordinal]
         var xyz: Array = slot["xyz"]
         living_targets[str(key)] = {"disciple_id":str(key),"job_id":str(row.get("job_id","")),
@@ -726,6 +792,7 @@ func configure_producer_annex(rows: Array[Dictionary]) -> bool:
             var stage := Vector2(footprint.get_center().x,footprint.end.y+1.0)
             producer_annex_bindings[id]={"art":art,"world":project_native(stage,residence_extension_z),"native_xy":origin,"footprint":footprint,"parcel":parcel,"status":"HOLD_EXPANDED_ROUTE"}
         lane_y+=pitch.y
+    producer_annex_lane_end=lane_y
     # Never pretend an unsupported duplicate site is a mapped building.
     for row: Dictionary in rows:
         if str(row.get("destination",""))!="residence" and int(row.get("instance_index",1))>1 and not producer_annex_bindings.has(str(row.get("building_id",""))):
@@ -766,7 +833,7 @@ func _residence_terrain_chunk(rect: Rect2) -> ArrayMesh:
     var indices := PackedInt32Array()
     # CI291: exact master meadow is a grayscale material, not colored ground.
     # R1 source green ground median RGB 130/155/108; tint compensates its light texture.
-    var meadow_tint := Color(0.57,0.68,0.47)
+    var meadow_tint := Color(0.510,0.608,0.424)
     for iy in range(ny+1):
         for ix in range(nx+1):
             var xy := rect.position+Vector2(rect.size.x*float(ix)/float(nx),rect.size.y*float(iy)/float(ny))
@@ -774,10 +841,9 @@ func _residence_terrain_chunk(rect: Rect2) -> ArrayMesh:
             if not is_finite(z):
                 return null
             vertices.append(project_native(xy,z))
-            # Longer material period and coherent subtle vertex shading avoid
-            # the strong repeated checker pattern seen in CI292 overview.
+            # Continuous R1 palette shading instead of the repeated gray checker.
             uv.append(xy/32.0)
-            var tone := 1.0+0.035*sin(xy.x/23.0)*cos(xy.y/19.0)
+            var tone := 1.0+0.075*sin(xy.x/27.0+0.8*sin(xy.y/32.0))*cos(xy.y/23.0)+0.035*sin((xy.x+xy.y)/11.0)
             colors.append(Color(meadow_tint.r*tone,meadow_tint.g*tone,meadow_tint.b*tone,1.0))
     for iy in range(ny):
         for ix in range(nx):
@@ -935,6 +1001,12 @@ func _register_native_art(root: String, complete: Dictionary) -> bool:
         var rect := Rect2(-_vec(pivot),_vec(size))
         var row := {"feature":key,"path":path,"rect":rect,
             "world":rect.get_center(),"depth":(float(depth[0])+float(depth[1]))*.5,"kind":"scenery"}
+        if GROUP_DRAW_REGIONS.has(key):
+            var region: Rect2=GROUP_DRAW_REGIONS[key]
+            if not Rect2(Vector2.ZERO,rect.size).encloses(region):
+                return false
+            row["draw_region"]=region
+            row["draw_rect"]=Rect2(rect.position+region.position,region.size)
         if key == "medicine":
             var bounds: Array = raw["bounds_world"]
             var lo: Array = bounds[0]
@@ -945,6 +1017,48 @@ func _register_native_art(root: String, complete: Dictionary) -> bool:
             native_feature_rows[key] = row
         native_static_rows.append(row)
     return native_feature_rows.size()==12 and native_static_rows.size()==43
+
+# Decoration in the free annex belts only. No collision or land changes.
+func native_annex_scenery_rows() -> Array[Dictionary]:
+    var result: Array[Dictionary]=[]
+    if not residence_extension_ready:
+        return result
+    var groups: Dictionary={}
+    for art: Dictionary in native_static_rows:
+        groups[str(art["feature"])]=art
+    var reserved: Array[Rect2]=[]
+    var bound:=residence_extension_bounds
+    var pad:=residence_extension_pad
+    var north_y: float=(producer_annex_lane_end+pad.position.y)*.5
+    var bands: Array[Vector2]=[Vector2(north_y,0.65),Vector2(165.0,3.5),Vector2(170.8,0.7)]
+    for band_index in range(bands.size()):
+        var band: Vector2=bands[band_index]
+        var x: float=bound.position.x+5.0+float(band_index)*2.5
+        var index:=0
+        while x<minf(bound.end.x-residence_extension_ramp-4.0,pad.end.x-3.0):
+            var template_index:=5+posmod(index,2) if band_index==2 else posmod(index*3+band_index*2,5)
+            var template: Dictionary=ANNEX_SCENERY_REGIONS[template_index]
+            var xy:=Vector2(x,band.x+band.y*sin(float(index)*2.17))
+            var radius: float=float(template["radius"])+0.5
+            var safe:=Rect2(xy-Vector2.ONE*radius,Vector2.ONE*radius*2.0)
+            var allowed:=bound.encloses(safe) and not pad.grow(2.0).intersects(safe) and not _residence_source_coverage().intersects(safe)
+            if band_index==0 and safe.position.y<producer_annex_lane_end+0.5:
+                allowed=false
+            if band_index>0 and safe.position.y<156.0:
+                allowed=false
+            for old: Rect2 in reserved:
+                if old.intersects(safe):
+                    allowed=false
+                    break
+            if allowed and groups.has(str(template["group"])):
+                var at:=project_native(xy,residence_display_height(xy))
+                var region: Rect2=template["region"]
+                var dest:=Rect2(at-Vector2(template["pivot"]),region.size)
+                result.append({"feature":"annex_scenery","kind":"scenery","path":groups[str(template["group"])]["path"],"rect":dest,"draw_rect":dest,"draw_region":region,"world":at,"depth":xy.x+xy.y})
+                reserved.append(safe)
+            x+=11.0+4.0*(0.5+0.5*sin(float(index)*1.63+float(band_index)))
+            index+=1
+    return result
 
 func load_evaluated_routes(path: String) -> bool:
     native_route_rows.clear()
@@ -1031,11 +1145,9 @@ func native_worker_motion(state: SimulationState, disciple: DiscipleState, job: 
     var path: PackedVector2Array = native_route_paths.get(route_id,PackedVector2Array())
     if path.size()<2:
         return {}
-    # The exact haul route starts at source slot zero. Other simultaneous
-    # workers cannot borrow it or pretend a different source root is proven.
-    for id: String in living_targets:
-        if id!=str(disciple.id) and living_targets[id]["profession"]==role and int(living_targets[id]["source_slot"])==0:
-            return {}
+    # Only the actual source slot zero owner may use the evaluated route.
+    if int(living_motion_slots.get(str(disciple.id),-1))!=0:
+        return {}
     var definition := BuildingSystem.new().definition_for(site)
     var maximum := float(definition.get("work_distance" if phase=="travel_out" else "haul_distance",0.0))
     if maximum<=0.0:
