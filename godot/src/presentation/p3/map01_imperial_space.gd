@@ -37,6 +37,8 @@ var native_static_rows: Array[Dictionary] = []
 var native_feature_rows: Dictionary = {}
 var native_route_rows: Dictionary = {}
 var native_route_paths: Dictionary = {}
+var native_motion_routes: Dictionary = {}
+var living_motion_roles: Dictionary = {}
 const EVALUATED_INPUT_SHA := "56a18ea6d0106b0eb6078bac6d7e6c82a4956e47e3db0a7ead95266af695c062"
 const LIVING_RECEIPT_SHA := "08b959060ffe48d1436ac01fbdea9378cd0ce25a78ed4e111556ebb569a5d4f4"
 const LIVING_BASE_SHA := "c9f529f7c098330e525315cf4934fb7e1287236445b81716e6f5fdb11fac9552"
@@ -453,6 +455,8 @@ func load_living_source(root: String) -> bool:
     living_targets.clear()
     living_holds.clear()
     living_motion_slots.clear()
+    living_motion_roles.clear()
+    native_motion_routes.clear()
     living_signature = ""
     if not ready:
         return false
@@ -520,7 +524,7 @@ func bind_live_jobs(state: SimulationState, jobs: Dictionary) -> Dictionary:
     living_signature = signature
     living_targets.clear()
     living_holds.clear()
-    living_motion_slots.clear()
+    _reserve_native_motion_slots(state,jobs,ids)
     var counts: Dictionary = {}
     for key in ids:
         var id := StringName(str(key))
@@ -531,19 +535,12 @@ func bind_live_jobs(state: SimulationState, jobs: Dictionary) -> Dictionary:
         var role := str(row.get("profession",""))
         var mode := str(row.get("mode",""))
         var building_id := str(row.get("building_id",""))
-        # Reserve source ordinals for all real phases, not just stationary work.
-        if role in ["mining","forestry"] and mode in ["work","move","carry"]:
-            var worker: DiscipleState = state.disciples[id]
-            var actual_site := building_id if not building_id.is_empty() else str(worker.work_cycle_state.get("building_id",""))
-            var primary = state.buildings.get(StringName(actual_site))
-            var expected_type := BuildingSystem.TYPE_MINE if role=="mining" else BuildingSystem.TYPE_LINH_FOREST
-            if primary is BuildingState and primary.building_type==expected_type and primary.instance_index==1:
-                var reserved_slot := int(counts.get(role,0))
-                counts[role]=reserved_slot+1
-                living_motion_slots[str(key)]=reserved_slot
-                var route_id := "lam_thanh_vu" if role=="mining" else "tran_mac"
-                if mode!="work" and reserved_slot==0 and native_route_paths.has(route_id):
-                    continue
+        # Only actual canonical travel or haul phases may move a worker.
+        if role in ["mining","forestry"] and living_motion_slots.has(str(key)) and mode in ["move","carry"]:
+            if not native_worker_motion(state,state.disciples[id],row).is_empty():
+                continue
+            living_holds[str(key)] = "actual_native_travel_phase_missing"
+            continue
         if mode != "work" or role == "logistics":
             living_holds[str(key)] = "global_native_route_unverified"
             continue
@@ -559,6 +556,9 @@ func bind_live_jobs(state: SimulationState, jobs: Dictionary) -> Dictionary:
         elif role != "formation":
             living_holds[str(key)] = "actual_site_missing"
             continue
+        if role in ["mining","forestry"] and not living_motion_slots.has(str(key)):
+            living_holds[str(key)] = "verified_source_slots_exhausted"
+            continue
         var ordinal := int(living_motion_slots.get(str(key),counts.get(slot_role,0)))
         var rows: Array = living_slots[slot_role]
         if ordinal >= rows.size():
@@ -573,6 +573,51 @@ func bind_live_jobs(state: SimulationState, jobs: Dictionary) -> Dictionary:
             "xy":_vec(xyz),"height":float(xyz[2]),"world":project_native(_vec(xyz),float(xyz[2])),
             "binding":"SOURCE_SLOT_CANDIDATE","shared_forge":role == "artifact"}
     return living_targets
+
+# Preserve occupied source slots through real phase transitions. Allocate
+# only slots whose complete route is a union of CI291 CLEAR sample chains.
+func _reserve_native_motion_slots(state: SimulationState,jobs: Dictionary,ids: Array) -> void:
+    var old_slots:=living_motion_slots.duplicate()
+    var old_roles:=living_motion_roles.duplicate()
+    living_motion_slots.clear()
+    living_motion_roles.clear()
+    var used: Dictionary={"mining":{},"forestry":{}}
+    var pending: Dictionary={}
+    for key in ids:
+        var worker: DiscipleState=state.disciples.get(StringName(str(key)))
+        if worker==null:
+            continue
+        var row: Dictionary=jobs[key]
+        var role:=str(row.get("profession",""))
+        if role not in ["mining","forestry"] or str(row.get("mode","")) not in ["work","move","carry"]:
+            continue
+        var site_id:=str(row.get("building_id",""))
+        if site_id.is_empty():
+            site_id=str(worker.work_cycle_state.get("building_id",""))
+        var site=state.buildings.get(StringName(site_id))
+        var kind:=BuildingSystem.TYPE_MINE if role=="mining" else BuildingSystem.TYPE_LINH_FOREST
+        if not site is BuildingState or site.building_type!=kind or site.instance_index!=1:
+            continue
+        var slot:=int(old_slots.get(str(key),-1))
+        var occupied: Dictionary=used[role]
+        if old_roles.get(str(key),"")==role and native_motion_routes.has("%s:%d"%[role,slot]) and not occupied.has(slot):
+            occupied[slot]=true
+            living_motion_slots[str(key)]=slot
+            living_motion_roles[str(key)]=role
+        else:
+            pending[str(key)]=role
+    for key in ids:
+        if not pending.has(str(key)):
+            continue
+        var role: String=pending[str(key)]
+        var occupied: Dictionary=used[role]
+        var slots: Array=living_slots.get(role,[])
+        for slot in range(slots.size()):
+            if not occupied.has(slot) and native_motion_routes.has("%s:%d"%[role,slot]):
+                occupied[slot]=true
+                living_motion_slots[str(key)]=slot
+                living_motion_roles[str(key)]=role
+                break
 
 # Exact R1 residence variants are independent images. Their original source
 # anchors and pixel sizes remain unchanged when reused for other real houses.
@@ -1029,40 +1074,55 @@ func native_annex_scenery_rows() -> Array[Dictionary]:
     var reserved: Array[Rect2]=[]
     var bound:=residence_extension_bounds
     var pad:=residence_extension_pad
-    var north_y: float=(producer_annex_lane_end+pad.position.y)*.5
-    var bands: Array[Vector2]=[Vector2(north_y,0.65),Vector2(165.0,3.5),Vector2(170.8,0.7)]
-    for band_index in range(bands.size()):
-        var band: Vector2=bands[band_index]
-        var x: float=bound.position.x+5.0+float(band_index)*2.5
-        var index:=0
-        while x<minf(bound.end.x-residence_extension_ramp-4.0,pad.end.x-3.0):
-            var template_index:=5+posmod(index,2) if band_index==2 else posmod(index*3+band_index*2,5)
-            var template: Dictionary=ANNEX_SCENERY_REGIONS[template_index]
-            var xy:=Vector2(x,band.x+band.y*sin(float(index)*2.17))
-            var radius: float=float(template["radius"])+0.5
-            var safe:=Rect2(xy-Vector2.ONE*radius,Vector2.ONE*radius*2.0)
-            var allowed:=bound.encloses(safe) and not pad.grow(2.0).intersects(safe) and not _residence_source_coverage().intersects(safe)
-            if band_index==0 and safe.position.y<producer_annex_lane_end+0.5:
-                allowed=false
-            if band_index>0 and safe.position.y<156.0:
-                allowed=false
-            for old: Rect2 in reserved:
-                if old.intersects(safe):
+    var source:=_residence_source_coverage()
+    var x_limit:=minf(bound.end.x-residence_extension_ramp-4.0,pad.end.x-3.0)
+    # Irregular groves instead of the rows seen in CI295. Transient
+    # decoration is removed by actual paid parcel registration; legal house
+    # pad, seam and south road stay free, with no placement-rule change.
+    var north_height:=maxf(0.0,pad.position.y-bound.position.y-12.0)
+    var north_count:=clampi(ceili((x_limit-bound.position.x)/26.0),1,24)
+    for belt in range(2):
+        var count:=north_count if belt==0 else maxi(1,ceili(float(north_count)*0.65))
+        for i in range(count):
+            var f:=(float(i)+0.5)/float(count)
+            var center:=Vector2(lerpf(bound.position.x+7.0,x_limit-4.0,f)+3.5*sin(float(i)*2.39996),bound.position.y+6.0+north_height*(0.48+0.29*sin(float(i)*1.71)))
+            if belt==1:
+                center.y=163.5+3.0*sin(float(i)*2.17)
+            for j in range(3):
+                var template: Dictionary=ANNEX_SCENERY_REGIONS[posmod(i*3+j+belt*2,5) if j<2 else 5+posmod(i+belt,2)]
+                var angle:=float(i)*2.39996+float(j)*2.0944
+                var xy:=center+Vector2(cos(angle),sin(angle))*float(3+j*2)
+                var radius:=float(template["radius"])+0.5
+                var safe:=Rect2(xy-Vector2.ONE*radius,Vector2.ONE*radius*2.0)
+                var allowed:=bound.encloses(safe) and safe.end.x<=source.position.x-residence_extension_ramp-2.0 and not pad.grow(2.0).intersects(safe)
+                if belt==0 and safe.end.y>=pad.position.y-2.0:
                     allowed=false
-                    break
-            if allowed and groups.has(str(template["group"])):
-                var at:=project_native(xy,residence_display_height(xy))
+                if belt==1 and safe.position.y<156.0:
+                    allowed=false
+                for producer: Dictionary in producer_annex_bindings.values():
+                    if (producer["parcel"] as Rect2).grow(1.0).intersects(safe):
+                        allowed=false
+                        break
+                for old: Rect2 in reserved:
+                    if old.intersects(safe):
+                        allowed=false
+                        break
+                if not allowed or not groups.has(str(template["group"])):
+                    continue
+                var z:=residence_display_height(xy)
+                if not is_finite(z):
+                    continue
+                var at:=project_native(xy,z)
                 var region: Rect2=template["region"]
                 var dest:=Rect2(at-Vector2(template["pivot"]),region.size)
                 result.append({"feature":"annex_scenery","kind":"scenery","path":groups[str(template["group"])]["path"],"rect":dest,"draw_rect":dest,"draw_region":region,"world":at,"depth":xy.x+xy.y})
                 reserved.append(safe)
-            x+=11.0+4.0*(0.5+0.5*sin(float(index)*1.63+float(band_index)))
-            index+=1
     return result
 
 func load_evaluated_routes(path: String) -> bool:
     native_route_rows.clear()
     native_route_paths.clear()
+    native_motion_routes.clear()
     var receipt := _json(path)
     if receipt.get("schema")!="tmb.imperial.evaluated_routes.v1" or not bool(receipt.get("complete",false)):
         return false
@@ -1085,6 +1145,7 @@ func load_evaluated_routes(path: String) -> bool:
                 return false
             points.append(project_native(_vec(xyz),float(xyz[2])))
         native_route_paths[id] = points
+    _register_native_motion_routes()
     return native_route_rows.size()==records.size()
 
 func native_approach_world(key: String) -> Vector2:
@@ -1127,34 +1188,98 @@ func native_bounds() -> Rect2:
         result = result.expand(project_native(xy,z_max))
     return result.grow(64.0)
 
+# Derived arc lengths remove sample-density dependent speed. Never bridge
+# a gap or a HOLD using interpolation; preserve the receipt's exact bytes.
+func _cache_native_motion_route(id: String,points: PackedVector2Array) -> void:
+    if points.size()<2:
+        return
+    var distances:=PackedFloat64Array([0.0])
+    var total:=0.0
+    for i in range(1,points.size()):
+        total+=points[i-1].distance_to(points[i])
+        distances.append(total)
+    if total>0.0:
+        native_motion_routes[id]={"route_id":id,"path":points,"distances":distances,"length":total}
+
+func _register_native_motion_routes() -> void:
+    for role: String in ["mining","forestry"]:
+        var haul_id: String="lam_thanh_vu" if role=="mining" else "tran_mac"
+        if not native_route_paths.has(haul_id):
+            continue
+        var haul: PackedVector2Array=native_route_paths[haul_id]
+        var haul_xyz: Array=native_route_rows[haul_id]["samples_xyz"]
+        var slots: Array=living_slots.get(role,[])
+        for i in range(slots.size()):
+            var connector_id: String="%s:%d"%[role,i]
+            if not native_route_paths.has(connector_id):
+                continue
+            var connector: PackedVector2Array=native_route_paths[connector_id]
+            var samples: Array=native_route_rows[connector_id]["samples_xyz"]
+            var root: Array=slots[i]["xyz"]
+            var first: Array=samples[0]
+            if _vec(root).distance_to(_vec(first))>0.001 or absf(float(root[2])-float(first[2]))>0.001:
+                continue
+            # Require exact XYZ join, not proximity after 2D projection.
+            var join: int=haul_xyz.find(samples[-1])
+            if join<0 or join>=haul.size()-1:
+                continue
+            var points:=connector.duplicate()
+            for j in range(join+1,haul.size()):
+                points.append(haul[j])
+            _cache_native_motion_route(connector_id,points)
+    for id: String in ["approach:guidance","approach:body_training","approach:medicine"]:
+        if native_route_paths.has(id):
+            _cache_native_motion_route(id,native_route_paths[id])
+
+func native_motion_sample(route: Dictionary,distance: float) -> Dictionary:
+    var points: PackedVector2Array=route["path"]
+    var lengths: PackedFloat64Array=route["distances"]
+    var d:=clampf(distance,0.0,float(lengths[-1]))
+    var lo:=0
+    var hi:=lengths.size()-1
+    while hi-lo>1:
+        var mid: int=(lo+hi)>>1
+        if float(lengths[mid])<=d:
+            lo=mid
+        else:
+            hi=mid
+    var ratio:=clampf((d-float(lengths[lo]))/maxf(float(lengths[hi])-float(lengths[lo]),0.000001),0.0,1.0)
+    return {"point":points[lo].lerp(points[hi],ratio),"index":lo,"distance":d}
+
+func native_motion_at_fraction(id: String,fraction: float) -> Dictionary:
+    var route: Dictionary=native_motion_routes.get(id,{})
+    if route.is_empty():
+        return {}
+    var motion:=route.duplicate()
+    motion.merge(native_motion_sample(route,float(route["length"])*clampf(fraction,0.0,1.0)),true)
+    return motion
+
 # Route geometry is independent of the historical actor who earned the
 # receipt. Only the actual role, original worksite and source slot qualify.
 func native_worker_motion(state: SimulationState, disciple: DiscipleState, job: Dictionary) -> Dictionary:
-    var cycle: Dictionary = disciple.work_cycle_state
-    var phase := str(cycle.get("phase",""))
-    var role := str(job.get("profession",""))
+    var cycle: Dictionary=disciple.work_cycle_state
+    var phase:=str(cycle.get("phase",""))
+    var role:=str(job.get("profession",""))
     if phase not in ["travel_out","haul_back"] or role not in ["mining","forestry"] or str(job.get("mode","")) not in ["move","carry"]:
         return {}
-    var site = state.buildings.get(StringName(str(cycle.get("building_id",""))))
+    var site=state.buildings.get(StringName(str(cycle.get("building_id",""))))
     if not site is BuildingState or site.instance_index!=1:
         return {}
-    var type := BuildingSystem.TYPE_MINE if role=="mining" else BuildingSystem.TYPE_LINH_FOREST
-    if site.building_type!=type or str(cycle.get("profession_id",cycle.get("profession","")))!=role:
+    var kind:=BuildingSystem.TYPE_MINE if role=="mining" else BuildingSystem.TYPE_LINH_FOREST
+    if site.building_type!=kind or str(cycle.get("profession_id",cycle.get("profession","")))!=role:
         return {}
-    var route_id := "lam_thanh_vu" if role=="mining" else "tran_mac"
-    var path: PackedVector2Array = native_route_paths.get(route_id,PackedVector2Array())
-    if path.size()<2:
+    if living_motion_roles.get(str(disciple.id),"")!=role:
         return {}
-    # Only the actual source slot zero owner may use the evaluated route.
-    if int(living_motion_slots.get(str(disciple.id),-1))!=0:
-        return {}
-    var definition := BuildingSystem.new().definition_for(site)
-    var maximum := float(definition.get("work_distance" if phase=="travel_out" else "haul_distance",0.0))
+    var slot:=int(living_motion_slots.get(str(disciple.id),-1))
+    var route_id: String="%s:%d"%[role,slot]
+    var definition:=BuildingSystem.new().definition_for(site)
+    var maximum:=float(definition.get("work_distance" if phase=="travel_out" else "haul_distance",0.0))
     if maximum<=0.0:
         return {}
-    var fraction := clampf(float(cycle.get("progress",0.0))/maximum,0.0,1.0)
+    var fraction:=clampf(float(cycle.get("progress",0.0))/maximum,0.0,1.0)
     if phase=="travel_out":
-        fraction = 1.0-fraction
-    var at := fraction*float(path.size()-1)
-    var i := mini(floori(at),path.size()-2)
-    return {"point":path[i].lerp(path[i+1],at-float(i)),"path":path,"route_id":route_id}
+        fraction=1.0-fraction
+    var motion:=native_motion_at_fraction(route_id,fraction)
+    if not motion.is_empty():
+        motion["phase"]=phase
+    return motion

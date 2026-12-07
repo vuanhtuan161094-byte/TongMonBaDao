@@ -25,6 +25,28 @@ func _run() -> void:
     assert(world.prepare_imperial_space(source_root),world.imperial_space.status)
     assert(world.imperial_space.load_living_source(living_root))
     assert(world.imperial_space.native_visual_ready)
+    # Derived union only; no new evaluated route or simulated phase.
+    var route_count:=0
+    for role: String in ["mining","forestry"]:
+        for slot in range(5):
+            var id: String="%s:%d"%[role,slot]
+            if role=="forestry" and slot==2:
+                assert(not world.imperial_space.native_motion_routes.has(id))
+                continue
+            var motion: Dictionary=world.imperial_space.native_motion_routes.get(id,{})
+            assert(not motion.is_empty())
+            var path: PackedVector2Array=motion["path"]
+            var connector: PackedVector2Array=world.imperial_space.native_route_paths[id]
+            var haul_id: String="lam_thanh_vu" if role=="mining" else "tran_mac"
+            var haul: PackedVector2Array=world.imperial_space.native_route_paths[haul_id]
+            var join:=haul.find(connector[-1])
+            assert(join>=0 and path.size()==connector.size()+haul.size()-join-1)
+            assert(path[0]==connector[0] and path[-1]==haul[-1])
+            var sample:=world.imperial_space.native_motion_at_fraction(id,0.5)
+            assert(Vector2(sample["point"]).is_finite())
+            route_count+=1
+    assert(route_count==9)
+    print("IMPERIAL_NATIVE_MOTION_ROUTE_UNION_PASS derived=",route_count," immutable receipt remains ",world.imperial_space.native_route_rows.size())
     world.refresh_from_state(state)
     assert(world.imperial_native_active)
     assert(world.imperial_native_rows.size()>=13)

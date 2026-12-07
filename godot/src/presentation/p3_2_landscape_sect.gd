@@ -9,6 +9,9 @@ const AT13_VISUAL = preload("res://src/presentation/p3/at13_worker_visual.gd")
 var at13_active_jobs: Dictionary = {}
 var imperial_actor_motion: Dictionary = {}
 var imperial_actor_valid: Dictionary = {}
+var imperial_actor_cursor: Dictionary = {}
+var imperial_idle_positions: Dictionary = {}
+const IMPERIAL_IDLE_ROUTES := ["approach:guidance","approach:body_training","approach:medicine"]
 const ZOOM_STEP := 1.12
 const CAMERA_TWEEN_SECONDS := 0.22
 const FOCUS_MARKER_SIZE := Vector2(82.0, 82.0)
@@ -3406,7 +3409,7 @@ func _sync_actor_positions() -> void:
         var worksite_id := _at13_site(at13_row,_sect_door_worksite_id(disciple,destination))
         var actor_offset := _endgame_actor_offset(disciple,index,idle_slots) if _is_idle_wandering_actor(disciple) and at13_row.is_empty() \
             else _sect_actor_door_offset(disciple,index,idle_slots,destination)
-        var world_foot := _native_actor_foot(disciple,at13_row,destination,worksite_id,index) if _native_map_active() else _iso_actor_point(destination,worksite_id)+actor_offset
+        var world_foot := _native_actor_foot(disciple,at13_row,destination,worksite_id,index,int(idle_slots.get(key,-1))) if _native_map_active() else _iso_actor_point(destination,worksite_id)+actor_offset
         var target := world_foot - DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
         actor_virtual_positions[key] = target
         var actor := actor_nodes.get(key) as Control
@@ -3441,7 +3444,7 @@ func _sync_actor_positions() -> void:
                 ):
                     FemaleStageAAssetLoader.apply_public_direction(modular, direction)
                 modular.play_walk_for_delta(delta)
-            else:
+            elif not continuing_walk:
                 modular.sync_action(disciple.current_action)
 
         if delta.length() > 1.0:
@@ -3601,7 +3604,7 @@ func _destination_short_label(destination: StringName) -> String:
 
 func _advance_idle_disciple_walks() -> void:
     if _native_map_active():
-        # Old ambient straight-line patrols have no native geometry proof.
+        _advance_native_idle_walks()
         return
     if state == null or map_layer == null:
         return
@@ -3642,6 +3645,42 @@ func _advance_idle_disciple_walks() -> void:
             continue
         actor.play_walk_for_delta(delta)
         _animate_actor_position(actor,target)
+
+# Actual idle disciples only, on existing CLEAR public approaches. No
+# production, cargo, new actor, route or simulation phase is fabricated.
+func _advance_native_idle_walks() -> void:
+    if state==null or iso_world==null:
+        return
+    var now:=Time.get_ticks_msec()
+    var changed:=false
+    for key: String in imperial_idle_positions.keys():
+        var disciple: DiscipleState=state.disciples.get(StringName(key))
+        if not _is_idle_wandering_actor(disciple) or disciple.active_job_id!=&"" or at13_active_jobs.has(key):
+            imperial_idle_positions.erase(key)
+            continue
+        var plan: Dictionary=imperial_idle_positions[key]
+        if now<int(plan["due"]):
+            continue
+        var actor:=actor_nodes.get(key) as ModularDiscipleActor
+        if actor!=null and is_instance_valid(actor) and actor_position_tweens.has(actor.get_instance_id()):
+            continue
+        var fraction:=0.75 if float(plan["fraction"])<0.5 else 0.2
+        var motion:=iso_world.imperial_space.native_motion_at_fraction(str(plan["route_id"]),fraction)
+        if motion.is_empty():
+            continue
+        motion["phase"]="idle"
+        plan["fraction"]=fraction
+        plan["due"]=now+6500
+        var point: Vector2=motion["point"]
+        var target:=point-DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
+        actor_virtual_positions[key]=target
+        imperial_actor_motion[key]=motion
+        changed=true
+        if actor!=null and is_instance_valid(actor) and actor.visible:
+            actor.play_walk_for_delta(target-actor.position)
+            _animate_actor_position(actor,target)
+    if changed:
+        _refresh_world_actor_visibility()
 
 func _show_next_idle_ambient_line() -> void:
     if state == null or actor_nodes.is_empty():
@@ -3704,35 +3743,61 @@ func _animate_actor_position(actor: Control, target: Vector2) -> void:
     if _actor_tween_matches_target(actor,target):
         return
     _cancel_actor_position_tween(actor)
-    var instance_id := actor.get_instance_id()
-    var travel_distance := actor.position.distance_to(target)
-    var native_path := PackedVector2Array()
-    var route_from := -1.0
-    var route_to := -1.0
+    var instance_id:=actor.get_instance_id()
+    var travel_distance:=actor.position.distance_to(target)
+    var motion: Dictionary={}
+    var route_from:=-1.0
+    var route_to:=-1.0
+    var key:=str(actor.name).trim_prefix("ModularDisciple_")
     if _native_map_active():
-        var key := str(actor.name).trim_prefix("ModularDisciple_")
-        native_path = imperial_actor_motion.get(key,PackedVector2Array())
-        var foot := DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
-        route_from = SectIsometricWorldV1.native_route_coordinate(native_path,actor.position+foot)
-        route_to = SectIsometricWorldV1.native_route_coordinate(native_path,target+foot)
+        motion=imperial_actor_motion.get(key,{})
+        if not motion.is_empty():
+            var path: PackedVector2Array=motion["path"]
+            var lengths: PackedFloat64Array=motion["distances"]
+            var foot:=DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
+            var cursor: Dictionary=imperial_actor_cursor.get(key,{})
+            if cursor.get("route_id","")==motion["route_id"] and Vector2(cursor.get("point",Vector2.INF)).distance_to(actor.position+foot)<0.1:
+                route_from=float(cursor["distance"])
+            else:
+                var at:=SectIsometricWorldV1.native_route_coordinate(path,actor.position+foot)
+                if at>=0.0:
+                    var i:=mini(floori(at),path.size()-2)
+                    route_from=lerpf(float(lengths[i]),float(lengths[i+1]),at-float(i))
+            route_to=float(motion["distance"])
         if route_from<0.0 or route_to<0.0:
-            # Canonical phase advanced without a verified visual join.
+            # No verified join: retain real staging, never pretend to walk.
+            imperial_actor_cursor.erase(key)
             actor.position=target
+            if actor is ModularDiscipleActor and state.disciples.has(StringName(key)):
+                (actor as ModularDiscipleActor).sync_action((state.disciples[StringName(key)] as DiscipleState).current_action)
             return
-    var tween := create_tween()
-    actor_position_tweens[instance_id] = tween
-    actor_position_tween_targets[instance_id] = target
-    # Presentation walking only. Real jobs, map targets and simulation ticks unchanged.
+    var tween:=create_tween()
+    actor_position_tweens[instance_id]=tween
+    actor_position_tween_targets[instance_id]=target
     tween.set_trans(Tween.TRANS_LINEAR)
     tween.set_ease(Tween.EASE_IN_OUT)
-    var duration := maxf(travel_distance / 125.0,0.65)
+    var duration:=maxf(travel_distance/125.0,0.65)
     if _native_map_active():
-        tween.tween_method(func(at: float) -> void:
-            var i:=mini(floori(at),native_path.size()-2)
-            actor.position=native_path[i].lerp(native_path[i+1],at-float(i))-DiscipleActorVisualCatalog.ACTOR_FOOT_POINT,
+        duration=maxf(absf(route_to-route_from)/125.0,0.65)
+        var route_id: String=motion["route_id"]
+        var phase:=str(motion.get("phase",""))
+        print("MAP01 IMPERIAL NATIVE WALK disciple=",key," phase=",phase," route=",route_id," distance=",absf(route_to-route_from))
+        tween.tween_method(func(distance: float) -> void:
+            var sample: Dictionary=iso_world.imperial_space.native_motion_sample(motion,distance)
+            var point: Vector2=sample["point"]
+            var next_position:=point-DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
+            var delta:=next_position-actor.position
+            if actor is ModularDiscipleActor and delta.length_squared()>0.01:
+                var modular:=actor as ModularDiscipleActor
+                var facing:=DiscipleActorVisualCatalog.direction_for_delta(delta,modular.facing)
+                if facing!=modular.facing:
+                    modular.play_walk_for_delta(delta)
+                    _at13_sync_visual(key,modular)
+            actor.position=next_position
+            imperial_actor_cursor[key]={"route_id":route_id,"distance":distance,"point":point,"phase":phase},
             route_from,route_to,duration)
     else:
-        tween.tween_property(actor, "position", target, duration)
+        tween.tween_property(actor,"position",target,duration)
     tween.finished.connect(_finish_actor_position_tween.bind(actor,instance_id,tween))
 
 func _finish_actor_position_tween(actor: Control, instance_id: int, tween: Tween) -> void:
@@ -3791,7 +3856,7 @@ func _install_modular_live_actors() -> void:
         destination = _at13_destination(at13_row,destination)
         actor_destinations[key] = str(destination)
         var worksite_id := _at13_site(at13_row,_sect_door_worksite_id(disciple,destination))
-        var world_foot := _native_actor_foot(disciple,at13_row,destination,worksite_id,index) if _native_map_active() else _iso_actor_point(destination,worksite_id)+_sect_actor_door_offset(disciple,index,idle_slots,destination)
+        var world_foot := _native_actor_foot(disciple,at13_row,destination,worksite_id,index,int(idle_slots.get(key,-1))) if _native_map_active() else _iso_actor_point(destination,worksite_id)+_sect_actor_door_offset(disciple,index,idle_slots,destination)
         next_positions[key] = world_foot - DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
         modular_live_actor_ids[key] = true
     for raw_id in actor_nodes.keys().duplicate():
@@ -3864,6 +3929,7 @@ func _recycle_modular_actor(key: String) -> void:
     actor_nodes.erase(key)
     actor_status_labels.erase(key)
     actor_ambient_bubbles.erase(key)
+    imperial_actor_cursor.erase(key)
     if actor == null or not is_instance_valid(actor):
         return
     _cancel_actor_position_tween(actor)
@@ -13985,26 +14051,44 @@ func _native_clamp_position(candidate: Vector2,zoom: float) -> Vector2:
         result[i]=(lo[i]+hi[i])*.5 if lo[i]>hi[i] else clampf(candidate[i],lo[i],hi[i])
     return result
 
-func _native_actor_foot(disciple: DiscipleState,job: Dictionary,destination: StringName,site: StringName,index: int) -> Vector2:
+func _native_actor_foot(disciple: DiscipleState,job: Dictionary,destination: StringName,site: StringName,index: int,idle_ordinal: int=-1) -> Vector2:
     var key:=str(disciple.id)
+    if job.is_empty() and idle_ordinal>=0 and idle_ordinal<IMPERIAL_IDLE_ROUTES.size() and _is_idle_wandering_actor(disciple) and disciple.active_job_id==&"":
+        var route_id: String=IMPERIAL_IDLE_ROUTES[idle_ordinal]
+        var plan: Dictionary=imperial_idle_positions.get(key,{})
+        if plan.get("route_id","")!=route_id:
+            plan={"route_id":route_id,"fraction":0.2,"due":Time.get_ticks_msec()+2500+idle_ordinal*350}
+            imperial_idle_positions[key]=plan
+        var idle_motion:=iso_world.imperial_space.native_motion_at_fraction(route_id,float(plan["fraction"]))
+        if not idle_motion.is_empty():
+            idle_motion["phase"]="idle"
+            imperial_actor_valid[key]=false
+            imperial_actor_motion[key]=idle_motion
+            return Vector2(idle_motion["point"])
+    imperial_idle_positions.erase(key)
     var target: Dictionary=iso_world.imperial_living_bindings.get(key,{})
     if str(job.get("mode",""))=="work" and not target.is_empty():
         imperial_actor_valid[key]=true
+        var cursor: Dictionary=imperial_actor_cursor.get(key,{})
+        var role:=str(target.get("profession",""))
+        var route_id: String="%s:%d"%[role,int(target.get("source_slot",-1))]
+        # Complete the final segment of an actual preceding travel phase,
+        # never invent travel for paid work-only timer rows.
+        if cursor.get("route_id","")==route_id and cursor.get("phase","")=="travel_out":
+            var arrival:=iso_world.imperial_space.native_motion_at_fraction(route_id,0.0)
+            if not arrival.is_empty():
+                arrival["phase"]="travel_out"
+                imperial_actor_motion[key]=arrival
         return Vector2(target["world"])
     var motion:=iso_world.imperial_space.native_worker_motion(state,disciple,job)
     if not motion.is_empty():
         imperial_actor_valid[key]=true
-        imperial_actor_motion[key]=motion["path"]
+        imperial_actor_motion[key]=motion
         return Vector2(motion["point"])
-    # No simulated travel or new location persistence. Real actions without
-    # a clear route use their real facility's exterior interaction point.
     imperial_actor_valid[key]=false
-    # A real expanded worksite has its own exterior staging point, even
-    # when an unverified haul row names Warehouse as its destination.
-    # Do not borrow the primary producer's evaluated motion.
-    var cycle_site := str(disciple.work_cycle_state.get("building_id",""))
-    var expanded: Dictionary = iso_world.imperial_space.producer_annex_bindings.get(str(site),{})
+    var cycle_site:=str(disciple.work_cycle_state.get("building_id",""))
+    var expanded: Dictionary=iso_world.imperial_space.producer_annex_bindings.get(str(site),{})
     if expanded.is_empty() and not cycle_site.is_empty() and not job.is_empty():
         expanded=iso_world.imperial_space.producer_annex_bindings.get(cycle_site,{})
-    var at: Vector2 = expanded.get("world",_iso_actor_point(destination,site))
+    var at: Vector2=expanded.get("world",_iso_actor_point(destination,site))
     return at+Vector2(float(posmod(index,3)-1)*5.0,0)
