@@ -281,6 +281,7 @@ var imperial_spatial_origins: Array[Dictionary] = []
 var imperial_living_bindings: Dictionary = {}
 var imperial_native_textures: Dictionary = {}
 var imperial_native_active := false
+var imperial_native_draw_logged := false
 var imperial_native_rows: Array[Dictionary] = []
 var imperial_native_draw_rows: Array[Dictionary] = []
 var imperial_native_pick_masks: Dictionary = {}
@@ -3336,9 +3337,12 @@ func _refresh_native_view(state: SimulationState, rows: Array[Dictionary]) -> vo
                 reason = "expanded_producer_native_placement_unbound"
                 break
     if not reason.is_empty():
+        if not pve_landscape and imperial_space.ready and (previous or reason != imperial_native_last_reason):
+            print("MAP01 IMPERIAL NATIVE VIEW HOLD reason=",reason)
         imperial_native_last_reason = reason
         art_source_status["imperial_native_view"] = reason
         if previous:
+            imperial_native_draw_logged = false
             sect_draw_view_initialized = false
             queue_redraw()
         return
@@ -3352,8 +3356,9 @@ func _refresh_native_view(state: SimulationState, rows: Array[Dictionary]) -> vo
         var art: Dictionary = {}
         if key=="residence":
             if not bool(raw["managed"]):
-                reason="native_owned_residence_missing"
-                break
+                # Legacy empty-residence landmark is not a paid BuildingState.
+                # Native construction remains accessible through XAY DUNG; no phantom lodge.
+                continue
             var binding := imperial_space.residence_binding(raw["cell"],int(raw["instance_index"]))
             if not bool(binding.get("visual_coverage",false)) or not binding.has("sprite_rect"):
                 reason="native_house_uncovered"
@@ -3382,8 +3387,14 @@ func _refresh_native_view(state: SimulationState, rows: Array[Dictionary]) -> vo
         imperial_native_rows.append(row)
     if not reason.is_empty():
         imperial_native_rows.clear()
+        if previous or reason != imperial_native_last_reason:
+            print("MAP01 IMPERIAL NATIVE VIEW HOLD reason=",reason)
         imperial_native_last_reason=reason
         art_source_status["imperial_native_view"]=reason
+        if previous:
+            imperial_native_draw_logged=false
+            sect_draw_view_initialized=false
+            queue_redraw()
         return
     draw_rows.sort_custom(func(a: Dictionary,b: Dictionary) -> bool:
         if is_equal_approx(float(a["depth"]),float(b["depth"])):
@@ -3396,6 +3407,7 @@ func _refresh_native_view(state: SimulationState, rows: Array[Dictionary]) -> vo
     art_source_status["imperial_native_view"]=imperial_native_last_reason
     _refresh_native_annex_road(state)
     if not previous:
+        imperial_native_draw_logged=false
         sect_draw_view_initialized=false
         print("MAP01 IMPERIAL NATIVE VIEW ACTIVE rows=",imperial_native_rows.size()," source_groups=",imperial_native_draw_rows.size()," route_clear=",imperial_space.native_route_paths.size(),"/",imperial_space.native_route_rows.size(),"; internal visual activation, not release acceptance")
 
@@ -3544,6 +3556,8 @@ func _draw_native_view() -> void:
         return
     if imperial_annex_road!=null and imperial_annex_road.get_surface_count()>0:
         draw_mesh(imperial_annex_road,master_art.material_texture("paving"))
+    var visible_art := 0
+    var missing_art := 0
     for art: Dictionary in imperial_native_draw_rows:
         var rect: Rect2=art["rect"]
         if not rect.intersects(view):
@@ -3551,11 +3565,20 @@ func _draw_native_view() -> void:
         var tex := _native_texture(str(art["path"]))
         if tex!=null:
             draw_texture_rect(tex,rect,false)
+            visible_art+=1
+        else:
+            missing_art+=1
     for tile: Dictionary in imperial_space.visible_layer_tiles("bridge_occluders",view):
         var tex := _native_texture(str(tile["path"]))
         if tex!=null:
             draw_texture_rect(tex,tile["rect"],false)
+        else:
+            missing_art+=1
     _draw_placement_preview()
+    # Distinguish actual native CanvasItem draw from source-pack registration.
+    if not imperial_native_draw_logged and visible_art>0 and missing_art==0:
+        imperial_native_draw_logged=true
+        print("MAP01 IMPERIAL NATIVE DRAWN visible_art=",visible_art," route_records=",imperial_space.native_route_rows.size())
 
 # Nearest position along the already evaluated polyline. Never replace a
 # verified curved route with an unverified straight tween.

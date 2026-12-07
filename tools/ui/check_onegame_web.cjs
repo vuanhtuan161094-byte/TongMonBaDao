@@ -11,6 +11,8 @@ const imperialDigest=fs.existsSync(imperialPath)?crypto.createHash('sha256').upd
 const imperialMarker=imperialDigest?'MAP01 IMPERIAL R1 ACTIVE 5dd2527f21684cc9a13e454bb34dc28e9e05990d23a1411290bd81fa5deea475 manifest='+imperialDigest:null;
 const url=process.env.ONEGAME_WEB_URL,out=process.env.ONEGAME_BROWSER_PROOF;
 const measurePerf=process.env.ONEGAME_PERF==='1';
+// The existing internal Imperial living build requires the actual native canvas.
+const requireNative=measurePerf;
 if(!url||!out||!process.env.CHROME_EXECUTABLE)throw Error('browser smoke config missing');
 fs.mkdirSync(out,{recursive:true});
 function stats(buf){
@@ -30,12 +32,12 @@ function delta(a,b){
 }
 (async()=>{
  let browser;
- const result={verdict:'PENDING',viewport:[1280,720],screens:[],faults:[],master_manifest_sha256:masterDigest,master_activations:0,imperial_manifest_sha256:imperialDigest,imperial_activations:0,perf_samples:[],limits:'Web bootstrap and visible navigation only; not full combat or human acceptance'};
+ const result={verdict:'PENDING',viewport:[1280,720],screens:[],faults:[],master_manifest_sha256:masterDigest,master_activations:0,imperial_manifest_sha256:imperialDigest,imperial_activations:0,native_draws:0,native_view_state:'unobserved',native_holds:[],perf_samples:[],limits:'Web bootstrap and visible navigation only; not full combat or human acceptance'};
  try{
  browser=await chromium.launch({executablePath:process.env.CHROME_EXECUTABLE,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--ignore-gpu-blocklist']});
  const page=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1});
  page.on('pageerror',e=>result.faults.push(String(e)));
- page.on('console',m=>{const t=m.text();if(measurePerf&&t.startsWith('SECT_RUNTIME_PERF ')){try{result.perf_samples.push(JSON.parse(t.slice('SECT_RUNTIME_PERF '.length)));}catch(e){result.faults.push('invalid runtime performance record');}}if(masterMarker&&t.includes(masterMarker))result.master_activations++;if(imperialMarker&&t.includes(imperialMarker))result.imperial_activations++;if(/SCRIPT ERROR:|Compilation failed|Uncaught (RuntimeError|TypeError)|WebAssembly.*(failed|error)/i.test(t))result.faults.push(t);});
+ page.on('console',m=>{const t=m.text();if(measurePerf&&t.startsWith('SECT_RUNTIME_PERF ')){try{result.perf_samples.push(JSON.parse(t.slice('SECT_RUNTIME_PERF '.length)));}catch(e){result.faults.push('invalid runtime performance record');}}if(masterMarker&&t.includes(masterMarker))result.master_activations++;if(imperialMarker&&t.includes(imperialMarker))result.imperial_activations++;if(t.includes('MAP01 IMPERIAL NATIVE DRAWN ')){result.native_draws++;result.native_view_state='drawn';}if(t.includes('MAP01 IMPERIAL NATIVE VIEW HOLD ')){result.native_view_state='hold';result.native_holds.push(t);}if(/SCRIPT ERROR:|Compilation failed|Uncaught (RuntimeError|TypeError)|WebAssembly.*(failed|error)/i.test(t))result.faults.push(t);});
  page.on('response',r=>{if(r.status()>=400&&/\.(wasm|pck|js)(\?|$)/.test(r.url()))result.faults.push('HTTP '+r.status()+' '+r.url());});
  const canvas=page.locator('canvas').first();
  async function ready(name){
@@ -53,6 +55,7 @@ function delta(a,b){
  }
  await page.goto(url,{waitUntil:'domcontentloaded',timeout:90000});
  const main=await ready('00-main');
+ if(requireNative&&(result.native_draws<1||result.native_view_state!=='drawn'))throw Error('Imperial native canvas not drawn at launch: '+JSON.stringify(result.native_holds));
  if(masterMarker&&result.master_activations<1)throw Error('MASTER not active on Web launch');
  if(imperialMarker&&result.imperial_activations<1)throw Error('IMPERIAL R1 modules not active on Web launch');
  if(measurePerf){
@@ -67,14 +70,18 @@ function delta(a,b){
    fs.writeFileSync(path.join(out,'00-perf-hud.png'),await canvas.screenshot());
    await page.keyboard.press('F8');
    if(result.perf_samples.length===0)throw Error('F8 actual Godot performance sampler missing');
-   result.perf_scope='Current V4 baseline, actual Godot process delta and Chromium wall rAF; NOT native R1 or hardware GPU acceptance';
+   if(requireNative&&result.native_view_state!=='drawn')throw Error('Imperial native view lost during performance sampling: '+JSON.stringify(result.native_holds));
+   result.perf_scope='Imperial native canvas, actual Godot process delta and Chromium SwiftShader wall rAF; NOT hardware GPU acceptance';
  }
  const imperialBeforeReload=result.imperial_activations;
+ const nativeBeforeReload=result.native_draws;
  const masterBeforeReload=result.master_activations;
  // Coordinates of the actual CI248 1280x720 bottom bar.
  await nav(main,470,'01-disciples');
+ result.native_view_state='unobserved';
  await page.reload({waitUntil:'domcontentloaded',timeout:90000});
  const reload=await ready('02-reload');
+ if(requireNative&&(result.native_draws<=nativeBeforeReload||result.native_view_state!=='drawn'))throw Error('Imperial native canvas not drawn after reload: '+JSON.stringify(result.native_holds));
  if(masterMarker&&result.master_activations<=masterBeforeReload)throw Error('MASTER not active after Web reload');
  if(imperialMarker&&result.imperial_activations<=imperialBeforeReload)throw Error('IMPERIAL R1 modules not active after Web reload');
  await nav(reload,650,'03-warehouse');
