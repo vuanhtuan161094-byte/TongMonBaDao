@@ -3,6 +3,8 @@
 # TÔNG MÔN BÁ ĐẠO — ONE GAME / WEB — trạng thái duy nhất
 Cập nhật 07/12/2026 ICT. Owner: BLENDER MASTER COMPLETION. Duy nhất Draft PR #72, integration/pve-p0-playable-ui-20261103. Không dùng phiên bản cũ, nhánh art hay lab làm sản phẩm. World T4 + Total Living là chuẩn mỹ thuật bắt buộc; MAP01 V4 là authority runtime/layout/Save. Không tạo nhánh, không merge main, không hủy CI, không force, EXP/Core/Boss/+25 LOCK, VFX HOLD, ECONOMY DESIGN FREEZE. Không đổi gameplay để làm đẹp.
 
+**Character art scope (owner C, 07/12/2026):** [IMPERIAL CHARACTER ART REDESIGN](docs/art/IMPERIAL_CHARACTER_ART_REDESIGN.md). 24 original front PNGs AS48–71 at 6049d38d visually inspected and pinned, 24 static redesign briefs. Design-only proposal; no new images rendered, animation, runtime/gameplay/Save/VFX changes or owner art acceptance. Existing AS-CHAR protected. Next character-only packet: approve/refine static criteria and select AS48/49 directional master pilot. Preserve current PvE and Imperial MAP01/eight-profession queues.
+
 ## 1. Baseline và Save duy nhất
 | Mục | Giá trị |
 |---|---|

@@ -214,3 +214,7 @@ Current delivery: Web only at 1280×720, ONE GAME; no rig, no paid services, no 
 
 ### Owner exception — MAP01 freeform rebuild (2026-12-04)
 The owner explicitly authorizes rebuilding sect map/architecture art from scratch if the existing combined result is poor. For MAP01 only, quality and freeform modular consistency supersede mandatory preservation of old approved visual families; retain old source bytes and existing live routes until replacement acceptance. Nine districts are optional categories, not mandatory placement zones. Follow [LS01 freeform correction](P3_ASSET_MAP_ENVIRONMENT.md#ls01-owner-correction--2026-12-04-freeform-sect-rebuild). All other art locks (24 AS-CHAR, combat VFX, monster direction, PvE, UI/equipment) and gameplay/Save ownership remain unchanged. No destructive deletion, forced save relocation or new mechanics authorized.
+
+## Owner C — Imperial Character Art Redesign (2026-12-07)
+
+Owner authorizes static character design candidates for all 24 AS-CHAR; historical no-redesign lock superseded ONLY for candidate design. [Scoped design and actual original-image review](art/IMPERIAL_CHARACTER_ART_REDESIGN.md). Preserve source/live sets and IDs; no animation, rig, mass rendering, gameplay, Save, VFX or runtime activation without separate gate. Candidate criteria and illustrations require owner visual review.
