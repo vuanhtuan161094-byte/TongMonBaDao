@@ -1,0 +1,48 @@
+{
+  "schema": "tmb.studio_v2.offline_2d_review_receipt.v1",
+  "skill_id": "tmb.skill.sword.ngu_kiem.ultimate.human",
+  "head_at_audit": "afd11cc6fae7c4afdc6c0c6d675a1ac1fa7f3596",
+  "old_ci264": {
+    "run": 47737319439,
+    "artifact": 16023897633,
+    "status": "failure",
+    "reason": "last frame nontransparent; visible black residual"
+  },
+  "local_execution": {
+    "renderer": "Python/NumPy/Pillow source-derived 2D material, FFmpeg",
+    "runtime_warning_free": true,
+    "source_sha256": "23a5906585fdc973b35c740c4a1aa2feb339ebdb19ce871cf2d131885024ff35",
+    "rendered_frames": 63,
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "first_last_alpha_pixels": [
+      0,
+      0
+    ],
+    "six_phase_alpha_ge_64": [
+      6382,
+      9681,
+      15702,
+      2476,
+      24967,
+      3430
+    ],
+    "mp4s_decoded": [
+      63,
+      63
+    ],
+    "source_script_git": "bb347387c2928f823aa921276dcb1d92357b1153",
+    "shader_git": "cbc85a4595414167cb9b70da1d4aaadbb57f3fc8",
+    "manifest_sha256": "b690a77ac805c7c6e3f0d0012bce62e5617a5875725b0142e14205e969f70847",
+    "zip_sha256": "944c9af67cf73575083a9e70394e1a1be81a28fb1e1c449b4ba539d8d29be027",
+    "zip_files": 129,
+    "zip_crc": "PASS",
+    "binary_zip_location": "private conversation deliverable, not pushed",
+    "shader_compiled": false,
+    "native_runtime": false
+  },
+  "art_status": "SOURCE_DERIVED_2D_REVIEW_CANDIDATE",
+  "owner_art_approved": false,
+  "runtime_hold": true
+}
