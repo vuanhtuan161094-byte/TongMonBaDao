@@ -18,7 +18,7 @@
   render=async function(){
     let g=++generation; await oldRender(); if(g!==generation)return;
     $('v3Pose').value=reviewMeta(frame()).pose;
-    if(reference){const project=P,key='idle_'+$('dir').value,painted=project.art_profile==='as48-painted-112-v1';const ref=painted?project.master_poses?.[key]:R4_PROJECT.clips[key]?.[0];if(ref?.images?.body){let im=await load(ref.images.body.src);if(g!==generation||P!==project)return;let c=$('editor'),x=ctx(c);x.save();x.globalAlpha=.28;x.drawImage(im,0,0,c.width,c.height);x.restore();}}
+    if(reference){const project=P,key='idle_'+$('dir').value,painted=paintedProfile(project);const ref=painted?project.master_poses?.[key]:R4_PROJECT.clips[key]?.[0];if(ref?.images?.body){let im=await load(ref.images.body.src);if(g!==generation||P!==project)return;let c=$('editor'),x=ctx(c);x.save();x.globalAlpha=.28;x.drawImage(im,0,0,c.width,c.height);x.restore();}}
   };
   $('v3Ref').onclick=()=>{reference=!reference;$('v3Ref').classList.toggle('active',reference);render();};
   $('v3Pose').onchange=()=>{let f=frame();if(f){pushUndo();f.review={...reviewMeta(f),pose:$('v3Pose').value};refresh();}};
