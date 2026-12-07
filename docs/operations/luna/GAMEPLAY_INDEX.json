@@ -329,7 +329,7 @@
         "vfx",
         "save"
       ],
-      "contract": "SKILL:M01–M14 design directions locked; M15–M22 pending, W01 research only; runtime activation separate."
+      "contract": "SKILL:M01–M14 design directions locked; owner selected M17 Grandmaster damage envelope only; M15/16/18–22 and M17 utility/nodes pending; W01 research only; runtime activation separate."
     },
     "combat": {
       "owner": "gameplay",
@@ -559,7 +559,7 @@
     "docs/decisions/README.md": "Active decision source routing; original IDs namespaced.",
     "docs/design/TMB_MONSTER_BOSS_V2_DESIGN_LOG.md": "M01–M08, latest M09–M13, D13; D16.5 candidate rates gated.",
     "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json": "Read status/precedence/decisions/remaining and only affected rows; forecasts not runtime.",
-    "docs/design/TMB_MASTER_CULTIVATION_SKILL_DECISIONS_20261207.json": "decisions=M01–14 locked design only; pending_systems_review=M15–22; no approval of lab values.",
+    "docs/design/TMB_MASTER_CULTIVATION_SKILL_DECISIONS_20261207.json": "decisions=M01–14 locked design only; M17 Grandmaster damage envelope selected, other M15–22 details pending; see current register, no runtime approval.",
     "docs/P3_ASSET_MAP_ENVIRONMENT.md": "MAP01 MASTER DESIGN LOCK + applicable latest owner scope."
   }
 }
