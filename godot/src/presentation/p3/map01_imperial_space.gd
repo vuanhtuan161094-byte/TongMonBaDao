@@ -33,6 +33,14 @@ var living_holds: Dictionary = {}
 var living_signature := ""
 const LIVING_RECEIPT_SHA := "08b959060ffe48d1436ac01fbdea9378cd0ce25a78ed4e111556ebb569a5d4f4"
 const LIVING_BASE_SHA := "c9f529f7c098330e525315cf4934fb7e1287236445b81716e6f5fdb11fac9552"
+const LIVING_COMPLETE_SHA := "84ac24f3b1f83dc3a88968b77f23b011b0d6baa823ba4c9abf12328171bc5901"
+# A presentation chart, not a second building ledger or plot authority.
+var residence_base_view: Dictionary = {}
+var residence_templates: Array[Dictionary] = []
+var residence_chart := Transform2D.IDENTITY
+var residence_chart_inverse := Transform2D.IDENTITY
+var residence_chart_scale := 0.0
+var residence_chart_ready := false
 
 func _reject(reason: String) -> bool:
     ready = false
@@ -93,6 +101,10 @@ func configure_grid(origin: Vector2, shape: Vector2i, step: float, samples: Pack
 
 func load_source(root: String = ROOT) -> bool:
     ready = false
+    living_source_ready = false
+    residence_chart_ready = false
+    residence_base_view.clear()
+    residence_templates.clear()
     status = "source_absent"
     var m := _json(root.path_join("manifest.json"))
     if m.is_empty():
@@ -200,6 +212,7 @@ func load_source(root: String = ROOT) -> bool:
     bridges = next_bridges
     approaches = next_approaches
     residence_extent = extent
+    residence_base_view = view.duplicate(true)
     ready = true
     status = "source_ready_binding_hold"
     return true
@@ -361,6 +374,8 @@ func audit_translation(houses: Array[Dictionary]) -> Dictionary:
 # CI278 source slots, not forty runtime actors or a second scheduler.
 func load_living_source(root: String) -> bool:
     living_source_ready = false
+    residence_chart_ready = false
+    residence_templates.clear()
     living_slots.clear()
     living_approaches.clear()
     living_targets.clear()
@@ -400,6 +415,10 @@ func load_living_source(root: String) -> bool:
         if id.is_empty() or next_approaches.has(id) or str(row.get("status","")) not in ["SOURCE_CLEAR","SOURCE_BLOCKED"]:
             return false
         next_approaches[id] = row
+    # Chart registration consumes the exact CI285 source, not a baked city
+    # background or a restricted list of four buildable locations.
+    if not _load_residence_chart(root,complete):
+        return false
     living_slots = roles
     living_approaches = next_approaches
     living_source_ready = true
@@ -462,3 +481,156 @@ func bind_live_jobs(state: SimulationState, jobs: Dictionary) -> Dictionary:
             "xy":_vec(xyz),"height":float(xyz[2]),"world":project_native(_vec(xyz),float(xyz[2])),
             "binding":"SOURCE_SLOT_CANDIDATE","shared_forge":role == "artifact"}
     return living_targets
+
+# Exact R1 residence variants are independent images. Their original source
+# anchors and pixel sizes remain unchanged when reused for other real houses.
+# The logical chart uses a uniform scale and 180-degree axis orientation
+# calibrated from CI252's two existing origins: (76,97) west, (71,97) east.
+# No site is assigned by a fixed lot, and no state field is rewritten.
+# This solves logical round-trip and pair separation only. It does NOT
+# establish terrain coverage, physical doors, navigation or occlusion.
+func configure_residence_chart(west: Vector2, east: Vector2, extent: Vector2) -> bool:
+    residence_chart_ready = false
+    if not west.is_finite() or not east.is_finite() or not extent.is_finite():
+        return false
+    if absf(west.y-east.y) > 0.001 or east.x <= west.x or extent.x <= 0 or extent.y <= 0:
+        return false
+    var scale := (east.x-west.x)/5.0
+    var footprint := Vector2(SectResidenceSiteV1.HOUSE_FOOTPRINT)*scale
+    if footprint.x < extent.x or footprint.y < extent.y:
+        return false
+    var logical_center := Vector2(SectResidenceSiteV1.LEGACY_STARTER)+Vector2(SectResidenceSiteV1.HOUSE_FOOTPRINT)*0.5
+    var basis := Transform2D(Vector2(-scale,0),Vector2(0,-scale),Vector2.ZERO)
+    residence_chart = Transform2D(basis.x,basis.y,west-basis*logical_center)
+    residence_chart_inverse = residence_chart.affine_inverse()
+    residence_chart_scale = scale
+    residence_chart_ready = true
+    return true
+
+func residence_native_cell(cell: Vector2) -> Vector2:
+    return residence_chart*cell
+
+func residence_logical_cell(xy: Vector2) -> Vector2:
+    return residence_chart_inverse*xy
+
+# Return native draw registration, not loaded textures: this keeps the 35
+# existing images from being eagerly decoded for a non-active source map.
+func _residence_template(root: String, key: String, raw: Dictionary, base: bool) -> Dictionary:
+    var file := str(raw.get("file",""))
+    if file.is_empty() or file != file.get_file() or file in [".",".."]:
+        return {}
+    var path := root.path_join(file)
+    if FileAccess.file_exists(path):
+        if _verified_file(root,raw).is_empty():
+            return {}
+    elif not ResourceLoader.exists(path,"Texture2D"):
+        return {}
+    var bounds: Array = raw.get("source_bounds" if base else "bounds_world",[])
+    var size: Array = raw.get("size",[])
+    var anchor_raw: Array = raw.get("anchor" if base else "world_zero_px",[])
+    if bounds.size() != 2 or not bounds[0] is Array or not bounds[1] is Array or bounds[0].size() != 3 or bounds[1].size() != 3 or size.size() != 2 or anchor_raw.size() != 2:
+        return {}
+    var lo: Array = bounds[0]
+    var hi: Array = bounds[1]
+    var extent := Vector2(float(hi[0])-float(lo[0]),float(hi[1])-float(lo[1]))
+    var center := Vector2((float(lo[0])+float(hi[0]))*0.5,-(float(lo[1])+float(hi[1]))*0.5)
+    var z := float(lo[2])
+    if base:
+        var src: Array = raw.get("source_origin_xyz",[])
+        if src.size() != 3 or float(raw.get("fit_scale",0)) != 1.0 or int(raw.get("rotation_quarters",-1)) != 0:
+            return {}
+        center = _vec(src)
+        z = float(src[2])
+    elif int(raw.get("pixel_scale",0)) != 1 or raw.get("projection") != [25,13]:
+        return {}
+    var pixels := _vec(size)
+    var pivot := _vec(anchor_raw)
+    if not base:
+        pivot += project_native(center,z)
+    var terrain_z := height_at(center)
+    if not center.is_finite() or not extent.is_finite() or not pixels.is_finite() or not pivot.is_finite() or not is_finite(terrain_z) or not is_finite(z) or extent.x <= 0 or extent.y <= 0 or pixels.x <= 0 or pixels.y <= 0:
+        return {}
+    return {"key":key,"path":path,"sha256":str(raw.get("sha256","")),
+        "size_px":pixels,"pivot_px":pivot,"source_xy":center,"source_z":z,
+        "base_offset_z":z-terrain_z,"extent":extent,"fit_scale":1.0}
+
+func _load_residence_chart(root: String, complete: Dictionary) -> bool:
+    if FileAccess.get_sha256(source_root.path_join("manifest.json")) != LIVING_BASE_SHA or FileAccess.get_sha256(root.path_join("complete_manifest.json")) != LIVING_COMPLETE_SHA:
+        return false
+    var templates: Array[Dictionary] = []
+    templates.append(_residence_template(source_root,"residence",residence_base_view,true))
+    var groups: Dictionary = complete.get("groups",{})
+    for key: String in ["residence_east","residence_north_west","residence_north_east"]:
+        templates.append(_residence_template(root,key,groups.get(key,{}),false))
+    var largest := Vector2.ZERO
+    for row: Dictionary in templates:
+        if row.is_empty():
+            return false
+        var extent: Vector2 = row["extent"]
+        largest = Vector2(maxf(largest.x,extent.x),maxf(largest.y,extent.y))
+    if not configure_residence_chart(templates[0]["source_xy"],templates[1]["source_xy"],largest):
+        return false
+    residence_templates = templates
+    return true
+
+func residence_safe_native_rect(origin: Vector2i) -> Rect2:
+    # Exactly the existing 3x3 logical footprint with its existing clearance.
+    # The negative chart axes merely reverse rectangle corners.
+    var logical := Rect2i(origin,SectResidenceSiteV1.HOUSE_FOOTPRINT).grow(SectResidenceSiteV1.HOUSE_CLEARANCE)
+    var a := residence_native_cell(Vector2(logical.position))
+    var b := residence_native_cell(Vector2(logical.end))
+    return Rect2(Vector2(minf(a.x,b.x),minf(a.y,b.y)),(a-b).abs())
+
+func _residence_source_coverage() -> Rect2:
+    return Rect2(grid_origin,Vector2(grid_size-Vector2i.ONE)*grid_step)
+
+func residence_binding(origin: Vector2i, instance_index: int) -> Dictionary:
+    if not residence_chart_ready or residence_templates.size() != 4 or instance_index < 1:
+        return {}
+    # Use the real instance ordinal only for the art variant, never for site.
+    # All future legal origins are still selectable by canonical coordinates.
+    var template: Dictionary = residence_templates[(instance_index-1)%residence_templates.size()]
+    var center := residence_native_cell(Vector2(origin)+Vector2(SectResidenceSiteV1.HOUSE_FOOTPRINT)*0.5)
+    var safe := residence_safe_native_rect(origin)
+    var covered := _residence_source_coverage().encloses(safe)
+    var row := {"logical_origin":origin,"logical_door":SectResidenceSiteV1.doorway(origin),
+        "native_xy":center,"mapped_door_xy":residence_native_cell(Vector2(SectResidenceSiteV1.doorway(origin))),
+        "native_safe_rect":safe,"source_coverage":covered,"source_module":template["key"],
+        "sprite_path":template["path"],"sprite_sha256":template["sha256"],"fit_scale":1.0,
+        "status":"HOLD_PHYSICAL_PLACEMENT" if covered else "HOLD_SOURCE_TERRAIN_EXTENSION"}
+    if covered:
+        var z := height_at(center)+float(template["base_offset_z"])
+        if is_finite(z):
+            row["native_z"] = z
+            row["sprite_rect"] = Rect2(project_native(center,z)-Vector2(template["pivot_px"]),Vector2(template["size_px"]))
+    # The mapped logical doorway is NOT an evaluated source entrance; never
+    # dispatch an actor along it until the physical route has been resolved.
+    return row
+
+func audit_residence_chart(state: SimulationState, houses: Array[Dictionary]) -> Dictionary:
+    if state == null or state.sect.world_layout_version != SectResidenceSiteV1.ISOMETRIC_LAYOUT or not residence_chart_ready:
+        return {"status":"chart_unavailable"}
+    var bindings: Dictionary = {}
+    var outside: Array[String] = []
+    for house: Dictionary in houses:
+        var id := str(house["id"])
+        var origin := Vector2i(house["origin"])
+        var row := residence_binding(origin,int(house["instance_index"]))
+        if row.is_empty():
+            return {"status":"template_unavailable","building_id":id}
+        bindings[id] = row
+        if not bool(row["source_coverage"]):
+            outside.append(id)
+    # Same canonical freeform authority, queried once per layout change by
+    # the renderer. Do not filter legal plots to the source image bounds.
+    var legal := SectResidenceSiteV1.available_plots(state)
+    var uncovered := 0
+    var coverage := _residence_source_coverage()
+    for origin: Vector2i in legal:
+        if not coverage.encloses(residence_safe_native_rect(origin)):
+            uncovered += 1
+    return {"status":"HOLD_PHYSICAL_PLACEMENT" if outside.is_empty() and uncovered == 0 else "HOLD_SOURCE_TERRAIN_EXTENSION",
+        "scale":residence_chart_scale,"bindings":bindings,"outside_source_coverage":outside,
+        "legal_new_plot_count":legal.size(),"legal_new_plots_outside_source":uncovered,
+        "source_coverage_rect":coverage,"authority":"SectResidenceSiteV1 (unchanged)",
+        "limits":"coordinate roundtrip and native sprite registration only; physical doors, terrain, collision, occlusion and route acceptance pending"}

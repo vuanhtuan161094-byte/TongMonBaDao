@@ -1268,15 +1268,17 @@ func refresh_from_state(state: SimulationState) -> void:
             continue
         var origin := SectResidenceSiteV1.origin_of(record)
         if imperial_space.ready and not pve_landscape:
-            native_houses.append({"id":str(record.id),"origin":Vector2(origin)})
+            native_houses.append({"id":str(record.id),"origin":Vector2(origin),"instance_index":record.instance_index})
         var footprint := Rect2i(origin,SectResidenceSiteV1.HOUSE_FOOTPRINT)
         for yy in range(footprint.position.y,footprint.end.y):
             for xx in range(footprint.position.x,footprint.end.x):
                 house_reserved_tiles[Vector2i(xx,yy)] = true
         house_reserved_tiles[SectResidenceSiteV1.doorway(origin)] = true
-    if imperial_space.ready and not pve_landscape and native_houses != imperial_spatial_origins:
+    if imperial_space.ready and not pve_landscape and (native_houses != imperial_spatial_origins or (imperial_space.residence_chart_ready and not imperial_spatial_audit.has("residence_chart"))):
         imperial_spatial_origins = native_houses
         imperial_spatial_audit = imperial_space.audit_translation(native_houses)
+        if imperial_space.residence_chart_ready:
+            imperial_spatial_audit["residence_chart"] = imperial_space.audit_residence_chart(state,native_houses)
         art_source_status["imperial_native_binding"] = imperial_spatial_audit
     _refresh_residence_road_paths(state)
     var rows: Array[Dictionary] = []

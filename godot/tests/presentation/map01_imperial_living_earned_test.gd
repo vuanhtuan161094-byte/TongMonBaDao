@@ -41,6 +41,18 @@ func _run() -> void:
         var target: Dictionary = targets[id]
         assert(world.imperial_space.unproject_at_height(target["world"],target["height"]).distance_to(target["xy"]) < 0.001)
     assert(world.imperial_spatial_audit.get("status") == "translation_overlap")
+    var chart: Dictionary = world.imperial_spatial_audit.get("residence_chart",{})
+    assert(not chart.is_empty() and world.imperial_space.residence_chart_ready)
+    var house_bindings: Dictionary = chart["bindings"]
+    assert(house_bindings.size() == 2)
+    assert(house_bindings["residence_001"]["logical_origin"] == Vector2i(76,97))
+    assert(house_bindings["residence_002"]["logical_origin"] == Vector2i(71,97))
+    for house_id in house_bindings:
+        var row: Dictionary = house_bindings[house_id]
+        assert(row["source_coverage"] and row["fit_scale"] == 1.0 and row.has("sprite_rect"))
+        assert(row["status"] == "HOLD_PHYSICAL_PLACEMENT")
+    assert(chart["legal_new_plot_count"] == SectResidenceSiteV1.available_plots(state).size())
+    assert(chart["status"] in ["HOLD_PHYSICAL_PLACEMENT","HOLD_SOURCE_TERRAIN_EXTENSION"])
     assert(state.to_dict() == before)
     assert(FileAccess.get_sha256(save_path) == SAVE_SHA)
     print("IMPERIAL_LIVING_EARNED_SOURCE_BINDING_PASS tick5485 actual jobs=",jobs.size()," source targets=",targets.size()," held=",world.imperial_space.living_holds.size()," no mutation; NOT native world activation")

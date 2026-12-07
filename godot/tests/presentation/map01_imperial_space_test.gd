@@ -25,7 +25,18 @@ func _initialize() -> void:
         assert(Vector2(hit["xy"]).distance_to(point) < 0.0001)
         assert(absf(float(hit["z"])-z) < 0.0001)
     assert(not space.configure_grid(Vector2.ZERO,Vector2i(3,3),1.0,PackedFloat32Array([0]),ax,ay,az))
-    print("IMPERIAL_SPATIAL_MATH_PASS projection, bilinear ray, bounds; fixture only")
+    # Same mathematical contract, using measured source lodge anchors.
+    # A reversible coordinate chart is not evidence of available terrain.
+    var west := Vector2(16.328481674194336,75.10400390625)
+    var east := Vector2(40.704458236694336,75.10400390625)
+    assert(space.configure_residence_chart(west,east,Vector2(10.99691390991211,9.96600341796875)))
+    var half := Vector2(SectResidenceSiteV1.HOUSE_FOOTPRINT)*0.5
+    assert(space.residence_native_cell(Vector2(76,97)+half).distance_to(west) < 0.001)
+    assert(space.residence_native_cell(Vector2(71,97)+half).distance_to(east) < 0.001)
+    for origin: Vector2i in [Vector2i(71,97),Vector2i(76,97),Vector2i(123,109)]:
+        assert(space.residence_logical_cell(space.residence_native_cell(Vector2(origin))).distance_to(Vector2(origin)) < 0.001)
+    assert(not space.residence_safe_native_rect(Vector2i(71,97)).intersects(space.residence_safe_native_rect(Vector2i(76,97))))
+    print("IMPERIAL_SPATIAL_MATH_PASS projection, bilinear ray, bounds, reversible residence chart; math only")
     var root_path := ""
     for arg: String in OS.get_cmdline_user_args():
         if arg.begins_with("--native-root="):
