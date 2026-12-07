@@ -204,5 +204,95 @@
     "VFX production",
     "release"
   ],
-  "research_state": "W01 ready; 0/36 branch research accepted"
+  "research_state": "W01 ready; 0/36 branch research accepted",
+  "pending_systems_review": {
+    "status": "PROPOSED_OWNER_REVIEW",
+    "audit_baseline": "b53c4fbc9c43ea7b0a7b346b01c9ad15f229011b",
+    "scope": "Design only; do not reinterpret M01-M14",
+    "decisions": [
+      {
+        "id": "M15",
+        "title": "Mastery scope",
+        "status": "PENDING",
+        "alternatives": "A: keep node 12/3 caps; B: each node 100 independent levels; C: 100 family mastery levels shared across generations; retain node learning and branch practice gates.",
+        "recommendation": "C",
+        "rule": "Research a family display level from one authoritative progression ledger; no double XP or automatic successor ownership; preserve legacy raw XP and existing gate units pending approved migration."
+      },
+      {
+        "id": "M16",
+        "title": "Practice and progression pace",
+        "status": "PENDING",
+        "alternatives": "A: constant XP/cast only; B: time only; C: meaningful practice receipts normalized by eligible opportunity/cadence, limited training/mentoring options.",
+        "recommendation": "C",
+        "rule": "No penalty for long-CD support/ultimates, no idle or overheal XP; measure accepted event rate, wall-clock time, job tradeoff, 4096 history and bounded storage."
+      },
+      {
+        "id": "M17",
+        "title": "Mastery rewards",
+        "status": "PENDING",
+        "alternatives": "A: only damage; B: new ability every level; C: modest bounded numerical improvement + 5 competence bands + authored qualitative milestones.",
+        "recommendation": "C",
+        "rule": "One effect budget per family, no generic multiplier on Core, no duplicated passive/mastery effects, no compulsory new mechanic every milestone. All thresholds and caps candidate."
+      },
+      {
+        "id": "M18",
+        "title": "Build agency and AI",
+        "status": "PENDING",
+        "alternatives": "A: auto use all whenever ready; B: add more skill slots/trees; C: retain M10 and branch lineage, meaningful priorities, tactics, technique/gear synergy, opportunity cost of mastery.",
+        "recommendation": "C",
+        "rule": "No manual micro or new slots; propose 2-3 role policies with actual observable effects; same-realm A/B choices and fallback, no mandatory one-of-each school."
+      },
+      {
+        "id": "M19",
+        "title": "Realm milestones",
+        "status": "PENDING",
+        "alternatives": "A: every realm unlock new effect; B: only raw stats except wave boundaries; C: coherent capability tiers with consolidation realms, existing lower forms preserved.",
+        "recommendation": "C",
+        "rule": "Use approved 30x2 map, visible milestone, actual eligibility and source, qualitative effects only where fit, avoid automatic buffs or a third realm track."
+      },
+      {
+        "id": "M20",
+        "title": "Sect progression and inheritance",
+        "status": "PENDING",
+        "alternatives": "A: manual study independent of sect economy; B: new mandatory currency and facility chain; C: link existing archive, study, practice, mentor, Tông chủ choices and funded time/stock.",
+        "recommendation": "C",
+        "rule": "One main job, D10/R24, no price/rate change, legal new recruit catch-up proposal via existing mentoring/qualified training; avoid mandatory grind loop."
+      },
+      {
+        "id": "M21",
+        "title": "Advanced power and readability",
+        "status": "PENDING",
+        "alternatives": "A: new systems and bars for each; B: decorative only; C: limited advanced behavior attached to existing node/technique, shared primitive catalogue and concise UI.",
+        "recommendation": "C",
+        "rule": "Pháp Thân same actor; Tướng visual/state/true summon explicit, Vực finite, Tắc bounded, Đại Đạo completion identity. Explain one source, one state, one resolution channel, no hit inflation."
+      },
+      {
+        "id": "M22",
+        "title": "Validation before scale",
+        "status": "PENDING",
+        "alternatives": "A: author all 36 immediately; B: start art from names; C: vertical-slice design and quantitative paper tests of one complete school first, then owner approves research standard for remaining waves.",
+        "recommendation": "C",
+        "rule": "W01 source audit may proceed; no branch design acceptance until shared mastery/AI/gates locked; no runtime/VFX until authorization."
+      }
+    ],
+    "audit": {
+      "unique_nodes": 2196,
+      "cast_nodes": 1044,
+      "cast_nodes_with_parent": 776,
+      "unchanged_effect_shape_target_limit_hit_count": 751,
+      "field_changes": {
+        "damage_ratio": 529,
+        "cooldown": 518,
+        "cast_time": 381,
+        "range": 334,
+        "duration": 207,
+        "projectile_speed": 67,
+        "shape": 13,
+        "target_limit": 13,
+        "effect": 10,
+        "hit_count": 2
+      }
+    },
+    "research_state": "W01 source audit/identity permitted; shared mastery/gate/AI design pending; no branch acceptance"
+  }
 }

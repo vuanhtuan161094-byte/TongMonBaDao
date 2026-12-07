@@ -14,6 +14,9 @@ CI273 bc68079d FAIL tick5517, 2 natural completed trips/9 kills, 256LT realized 
 ### MAP01 active worker review (owner A, 07/12/2026)
 Owner A: exact R1 exterior lock; no roofs, gameplay/Save/VFX, merge or cancellation. CI274 failed import numpy (no render); corrected dependency/preflight, added active original-cel proof with 40 fixtures, support/visibility-tested short routes where real walk exists. Five roles missing walk stay stationary with animated work; logistics representative only. Actual Blender full/five closeup backgrounds + original sprite GIF composition; not native runtime or all-eight full-cycle acceptance. Verify live exact [imperial-workers] run, archive, GIFs and receipt before visual acceptance; no fake PASS. CURRENT_CHECKPOINT §26 / docs/art/IMPERIAL_TOTAL_ART_DIRECTION.md. Preserve parallel scopes.
 
+
+**Skill systems-design review (07/12/2026):** M01C–M14C remain OWNER LOCKED. [Master §10](docs/design/TMB_MASTER_CULTIVATION_SKILL_DESIGN_20261207.md#10-systems-design-review--2026-12-07--proposed-not-owner-locked) documents comparative game research, source audit (2196 unique nodes; 776 cast successors, 751 preserve four raw semantics fields; not runtime equivalence), mastery cap12/3, family100 candidate, pacing/AI/sect integration and M15–M22 pending. W01 source audit/identity may proceed, but coordinator must resolve pending common rules before branch design acceptance; no extra work queues, no runtime/VFX/Save/economy changes. Existing PvE/MAP01/art work unaffected.
+
 <!-- TMB_CURRENT_HANDOFF_END -->
 
 ---

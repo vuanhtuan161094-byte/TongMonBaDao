@@ -7,6 +7,8 @@ Cập nhật 07/12/2026 ICT. Owner: BLENDER MASTER COMPLETION. Duy nhất Draft 
 
 **Skill research scope (owner M01C–M14C, 07/12/2026):** [MASTER CULTIVATION & SKILL DESIGN](docs/design/TMB_MASTER_CULTIVATION_SKILL_DESIGN_20261207.md) + [decision register](docs/design/TMB_MASTER_CULTIVATION_SKILL_DECISIONS_20261207.json). Baseline `0ecc0c55723c52f49346fe332ab8485e9c1fad16`, 14/14 owner-locked directions, static source check 420 families/2196 nodes, 36 branches; 30 paired realm rows. W01 three exclusive research prompts in docs/design, each 59 branch nodes +6 shared read-only references; 0/36 branch research accepted. Coordinator consolidates common skills/decision requests. Design only, no runtime/Save/VFX/CI changes; keep PvE and Imperial MAP01/character art queues unchanged. Next skill-only scope: Ngự Kiếm / Sát Kiếm / Hộ Kiếm research, no automatic implementation.
 
+**Skill systems-design review (07/12/2026):** M01C–M14C remain OWNER LOCKED. [Master §10](docs/design/TMB_MASTER_CULTIVATION_SKILL_DESIGN_20261207.md#10-systems-design-review--2026-12-07--proposed-not-owner-locked) documents comparative game research, source audit (2196 unique nodes; 776 cast successors, 751 preserve four raw semantics fields; not runtime equivalence), mastery cap12/3, family100 candidate, pacing/AI/sect integration and M15–M22 pending. W01 source audit/identity may proceed, but coordinator must resolve pending common rules before branch design acceptance; no extra work queues, no runtime/VFX/Save/economy changes. Existing PvE/MAP01/art work unaffected.
+
 ## 1. Baseline và Save duy nhất
 | Mục | Giá trị |
 |---|---|
