@@ -46,6 +46,7 @@ on:
       - 'tools/art/original_world_factory/prepare_native_masterplan.py'
       - 'tools/art/original_world_factory/render_native_masterplan.py'
       - 'tools/art/original_world_factory/imperial_technical_plan.json'
+      - 'tools/art/original_world_factory/render_ci267_isometric.py'
       - 'tools/qa/check_lean_workflow_triggers.py'
       - 'tools/qa/install_godot_linux.sh'
       - 'tools/qa/seed_godot_global_class_registry.py'
@@ -710,5 +711,46 @@ jobs:
         with:
           name: imperial-native-plan-${{ github.sha }}
           path: ${{ runner.temp }}/imperial-native-plan/
+          if-no-files-found: warn
+          retention-days: 14
+
+  imperial_ci267_isometric:
+    name: Imperial CI267 exact saved scene / 25:13 camera review
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[imperial-ci267-isometric]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Download exact original CI267 saved Blender scene
+        uses: actions/download-artifact@v4
+        with:
+          name: imperial-native-plan-87e1612aa31574a656bcba59d562e2e425ec36a4
+          run-id: 47746271840
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/ci267-original
+      - name: Verify source bytes and install original Blender toolchain
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/ci267-original"
+          printf '%s  %s\n' 'c81297c6ca67ca9fcee7a640119314aef2f9ea97fd5ef151401a685fce69d071' 'TMB_IMPERIAL_NATIVE_MASTERPLAN.blend' '16c51f4e28dec530671ed36aeecfc56959e1cb4d9cce49109ffea6cf5939e939' 'native_plan_receipt.json' '1a73226900a3aa7aa41d55648a9c1931fc7d86ba65c7f9d874eb31c5a757aaf5' 'TMB_IMPERIAL_NATIVE_MASTERPLAN_TOP.png' | sha256sum -c -
+          sudo apt-get update -qq
+          sudo apt-get install -y blender
+          blender --version
+      - name: Render only the camera change in exact saved scene
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -m py_compile tools/art/original_world_factory/render_ci267_isometric.py
+          blender -b "$RUNNER_TEMP/ci267-original/TMB_IMPERIAL_NATIVE_MASTERPLAN.blend" -t 4 --python-exit-code 1 --python tools/art/original_world_factory/render_ci267_isometric.py -- "$RUNNER_TEMP/ci267-isometric"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: imperial-ci267-isometric-${{ github.sha }}
+          path: ${{ runner.temp }}/ci267-isometric/
           if-no-files-found: warn
           retention-days: 14
