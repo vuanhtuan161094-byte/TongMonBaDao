@@ -134,11 +134,10 @@ jobs:
         shell: bash
         run: bash tools/ui/stage_facility_fonts.sh
 
-      # Missing original R1 runtime modules are baked inside this existing
-      # product export, never as a second demo. A reviewed checked-in pack
-      # bypasses the bake entirely.
-      - name: Reuse exact CI282 closed runtime modules (internal living integration)
-        if: ${{ contains(github.event.head_commit.message, '[imperial-living-sect]') }}
+      # CI294 actual native Web PASS. Every canonical Web build reuses the
+      # exact pinned R1 sources; commit labels no longer select an old map.
+      # Missing/expired artifacts fail closed, never fall back or rebake.
+      - name: Reuse exact CI282 closed runtime modules
         uses: actions/download-artifact@v4
         with:
           name: map01-imperial-runtime-f52123b6ca9313260bf5c389b9694a7c13b88c76
@@ -147,7 +146,6 @@ jobs:
           path: godot/art/map01/imperial
 
       - name: Reuse exact CI282 native source
-        if: ${{ contains(github.event.head_commit.message, '[imperial-living-sect]') }}
         uses: actions/download-artifact@v4
         with:
           name: map01-imperial-native-source-f52123b6ca9313260bf5c389b9694a7c13b88c76
@@ -156,7 +154,6 @@ jobs:
           path: ${{ runner.temp }}/imperial-native-source
 
       - name: Reuse exact CI285 completed R1 source (no rebake)
-        if: ${{ contains(github.event.head_commit.message, '[imperial-living-sect]') }}
         uses: actions/download-artifact@v4
         with:
           name: map01-imperial-living-source-2c750f2957bdd20327082b521d1e088eaa4b24fc
@@ -165,7 +162,6 @@ jobs:
           path: ${{ runner.temp }}/imperial-living-source
 
       - name: Reuse exact CI291 evaluated 58-route receipt (no repeat evaluation)
-        if: ${{ contains(github.event.head_commit.message, '[imperial-living-sect]') }}
         uses: actions/download-artifact@v4
         with:
           name: one-game-export-proof-429b9154b6b0fa614bebe92fc7048083ac57bc7f
@@ -174,7 +170,6 @@ jobs:
           path: ${{ runner.temp }}/ci291-route-proof
 
       - name: Reuse exact CI278 worker evidence
-        if: ${{ contains(github.event.head_commit.message, '[imperial-living-sect]') }}
         uses: actions/download-artifact@v4
         with:
           name: imperial-workers-b53c4fbc9c43ea7b0a7b346b01c9ad15f229011b
@@ -183,7 +178,6 @@ jobs:
           path: ${{ runner.temp }}/ci278-workers
 
       - name: Read-only exact CI252 earned Save for source binding
-        if: ${{ contains(github.event.head_commit.message, '[imperial-living-sect]') }}
         uses: actions/download-artifact@v4
         with:
           name: earned-late-game-one-save-1e499a336d31d596ccc89dfa4a634480e2aca955-47676755338-1
@@ -191,8 +185,7 @@ jobs:
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/ci252-earned
 
-      - name: Download exact R1 source for missing runtime module pack
-        if: ${{ hashFiles('godot/art/map01/imperial/manifest.json') == '' || contains(github.event.head_commit.message, '[imperial-living-sect]') }}
+      - name: Verify immutable CI272 R1 source
         uses: actions/download-artifact@v4
         with:
           name: imperial-total-art-296eea0a752d82dde0f325ae8e18e6011ca8114b
@@ -207,81 +200,29 @@ jobs:
           PACK=godot/art/map01/imperial
           sudo apt-get update -qq
           sudo apt-get install -y python3-pil
-          LIVING="${{ contains(github.event.head_commit.message, '[imperial-living-sect]') }}"
-          if [[ "$LIVING" == "true" ]]; then
-            # CI291 proved these exact immutable inputs. Reuse the complete receipt
-            # including five HOLDs; no Blender startup, bake or repeated route evaluation.
-            test -s "$PACK/manifest.json"
-            NATIVE="$RUNNER_TEMP/imperial-native-source"
-            WORKERS="$RUNNER_TEMP/ci278-workers/imperial-workers/active_scene_receipt.json"
-            COMPLETE="$RUNNER_TEMP/imperial-living-source"
-            PROOF="$RUNNER_TEMP/one-game-export-proof"
-            PRIOR="$RUNNER_TEMP/ci291-route-proof/imperial-evaluated-routes.json"
-            ROUTE_INPUT=tools/art/original_world_factory/imperial_living_route_source.json
-            mkdir -p "$PROOF"
-            echo "5dd2527f21684cc9a13e454bb34dc28e9e05990d23a1411290bd81fa5deea475  $RUNNER_TEMP/ci272-runtime-source/TMB_IMPERIAL_TOTAL_ART.blend" | sha256sum -c -
-            echo "56a18ea6d0106b0eb6078bac6d7e6c82a4956e47e3db0a7ead95266af695c062  $ROUTE_INPUT" | sha256sum -c -
-            echo "5b0d357d80937c183cd11e14a57d6c8784f6f15d5d689c274843f40052bccec1  $PRIOR" | sha256sum -c -
-            /usr/bin/python3 tools/art/original_world_factory/pack_imperial_runtime.py --out "$NATIVE" --verify --native-world
-            /usr/bin/python3 tools/art/original_world_factory/complete_imperial_native_source.py --verify --base "$NATIVE" --workers "$WORKERS" --out "$COMPLETE"
-            /usr/bin/python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["complete"] and r["completed_records"] == r["expected_records"] == len(r["records"]) == 58; assert r["route_input_sha256"]=="56a18ea6d0106b0eb6078bac6d7e6c82a4956e47e3db0a7ead95266af695c062"; assert r["source_blend_sha256"]=="5dd2527f21684cc9a13e454bb34dc28e9e05990d23a1411290bd81fa5deea475"; assert r["complete_manifest_sha256"]=="84ac24f3b1f83dc3a88968b77f23b011b0d6baa823ba4c9abf12328171bc5901"' "$PRIOR"
-            cp "$PRIOR" "$PROOF/imperial-evaluated-routes.json"
-            echo "IMPERIAL_EVALUATED_ROUTE_REUSE CI291 exact 53 clear / 5 HOLD of 58"
-            NATIVE_RUNTIME=godot/art/map01/imperial_native
-            mkdir -p "$NATIVE_RUNTIME/living"
-            cp -a "$NATIVE/." "$NATIVE_RUNTIME/"
-            cp -a "$COMPLETE/." "$NATIVE_RUNTIME/living/"
-            cp "$PROOF/imperial-evaluated-routes.json" "$NATIVE_RUNTIME/living/evaluated_routes.json"
-          elif [[ ! -f "$PACK/manifest.json" ]]; then
-            # R1 was authored with Blender 5.0.1; Ubuntu apt 4.0.2 cannot read its file format.
-            # CI290 attempts 1/2: download.blender.org HTTP 403 before source evaluation.
-            # blender.org/download/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz/ points to mirror.blender.org.
-            BLENDER_RELEASES=(https://mirror.blender.org/release/Blender5.0 https://download.blender.org/release/Blender5.0)
-            BLENDER_ARCHIVE=blender-5.0.1-linux-x64.tar.xz
-            BLENDER_DIR="$RUNNER_TEMP/tmb-blender-5.0.1"
-            mkdir -p "$BLENDER_DIR"
-            checksum_ready=false
-            for release in "${BLENDER_RELEASES[@]}"; do
-              echo "Fetch official Blender checksum: $release"
-              if curl --fail --show-error --silent --location --retry 2 --connect-timeout 15 --max-time 60 "$release/blender-5.0.1.sha256" -o "$BLENDER_DIR/blender-5.0.1.sha256"; then
-                digest="$(awk -v name="$BLENDER_ARCHIVE" '$2 == name || $2 == "*" name {print $1}' "$BLENDER_DIR/blender-5.0.1.sha256")"
-                if [[ "$digest" =~ ^[[:xdigit:]]{64}$ ]]; then
-                  printf '%s  %s\n' "$digest" "$BLENDER_ARCHIVE" > "$BLENDER_DIR/archive.sha256"
-                  checksum_ready=true
-                  echo "Official Blender 5.0.1 checksum: $digest"
-                  break
-                fi
-              fi
-            done
-            test "$checksum_ready" == true
-            archive_ready=false
-            for release in "${BLENDER_RELEASES[@]}"; do
-              echo "Fetch Blender 5.0.1 archive: $release"
-              if curl --fail --show-error --silent --location --retry 2 --connect-timeout 15 --max-time 600 "$release/$BLENDER_ARCHIVE" -o "$BLENDER_DIR/$BLENDER_ARCHIVE" &&
-                 (cd "$BLENDER_DIR" && sha256sum --strict --check archive.sha256); then
-                archive_ready=true
-                break
-              fi
-              rm -f "$BLENDER_DIR/$BLENDER_ARCHIVE"
-            done
-            test "$archive_ready" == true
-            tar -xJf "$BLENDER_DIR/$BLENDER_ARCHIVE" -C "$BLENDER_DIR" --strip-components=1
-            BLENDER_BIN="$BLENDER_DIR/blender"
-            "$BLENDER_BIN" --version | tee "$BLENDER_DIR/version.txt"
-            grep -Fx "Blender 5.0.1" "$BLENDER_DIR/version.txt"
-            echo "5dd2527f21684cc9a13e454bb34dc28e9e05990d23a1411290bd81fa5deea475  $RUNNER_TEMP/ci272-runtime-source/TMB_IMPERIAL_TOTAL_ART.blend" | sha256sum -c -
-            python3 -m py_compile tools/art/original_world_factory/bake_imperial_runtime.py tools/art/original_world_factory/pack_imperial_runtime.py
-            if [[ ! -f "$PACK/manifest.json" ]]; then
-              "$BLENDER_BIN" -b "$RUNNER_TEMP/ci272-runtime-source/TMB_IMPERIAL_TOTAL_ART.blend" -t 4 --python-exit-code 1 --python tools/art/original_world_factory/bake_imperial_runtime.py -- "$RUNNER_TEMP/imperial-runtime-raw"
-              /usr/bin/python3 tools/art/original_world_factory/pack_imperial_runtime.py --raw "$RUNNER_TEMP/imperial-runtime-raw" --out "$PACK"
-            fi
-            # Source transfer, not a new runtime or visual review. Never install
-            # the unbound native pack in the current V4 renderer.
-            if [[ "${{ contains(github.event.head_commit.message, '[imperial-world-source]') }}" == "true" ]]; then
-              "$BLENDER_BIN" -b "$RUNNER_TEMP/ci272-runtime-source/TMB_IMPERIAL_TOTAL_ART.blend" -t 4 --python-exit-code 1 --python tools/art/original_world_factory/bake_imperial_runtime.py -- "$RUNNER_TEMP/imperial-native-raw" --native-world
-              /usr/bin/python3 tools/art/original_world_factory/pack_imperial_runtime.py --raw "$RUNNER_TEMP/imperial-native-raw" --out "$RUNNER_TEMP/imperial-native-source" --native-world
-            fi
-          fi
+          # CI291 proved these exact immutable inputs. Reuse the complete receipt
+          # including five HOLDs; no Blender startup, bake or repeated route evaluation.
+          test -s "$PACK/manifest.json"
+          NATIVE="$RUNNER_TEMP/imperial-native-source"
+          WORKERS="$RUNNER_TEMP/ci278-workers/imperial-workers/active_scene_receipt.json"
+          COMPLETE="$RUNNER_TEMP/imperial-living-source"
+          PROOF="$RUNNER_TEMP/one-game-export-proof"
+          PRIOR="$RUNNER_TEMP/ci291-route-proof/imperial-evaluated-routes.json"
+          ROUTE_INPUT=tools/art/original_world_factory/imperial_living_route_source.json
+          mkdir -p "$PROOF"
+          echo "5dd2527f21684cc9a13e454bb34dc28e9e05990d23a1411290bd81fa5deea475  $RUNNER_TEMP/ci272-runtime-source/TMB_IMPERIAL_TOTAL_ART.blend" | sha256sum -c -
+          echo "56a18ea6d0106b0eb6078bac6d7e6c82a4956e47e3db0a7ead95266af695c062  $ROUTE_INPUT" | sha256sum -c -
+          echo "5b0d357d80937c183cd11e14a57d6c8784f6f15d5d689c274843f40052bccec1  $PRIOR" | sha256sum -c -
+          /usr/bin/python3 tools/art/original_world_factory/pack_imperial_runtime.py --out "$NATIVE" --verify --native-world
+          /usr/bin/python3 tools/art/original_world_factory/complete_imperial_native_source.py --verify --base "$NATIVE" --workers "$WORKERS" --out "$COMPLETE"
+          /usr/bin/python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["complete"] and r["completed_records"] == r["expected_records"] == len(r["records"]) == 58; assert r["route_input_sha256"]=="56a18ea6d0106b0eb6078bac6d7e6c82a4956e47e3db0a7ead95266af695c062"; assert r["source_blend_sha256"]=="5dd2527f21684cc9a13e454bb34dc28e9e05990d23a1411290bd81fa5deea475"; assert r["complete_manifest_sha256"]=="84ac24f3b1f83dc3a88968b77f23b011b0d6baa823ba4c9abf12328171bc5901"' "$PRIOR"
+          cp "$PRIOR" "$PROOF/imperial-evaluated-routes.json"
+          echo "IMPERIAL_EVALUATED_ROUTE_REUSE CI291 exact 53 clear / 5 HOLD of 58"
+          NATIVE_RUNTIME=godot/art/map01/imperial_native
+          mkdir -p "$NATIVE_RUNTIME/living"
+          cp -a "$NATIVE/." "$NATIVE_RUNTIME/"
+          cp -a "$COMPLETE/." "$NATIVE_RUNTIME/living/"
+          cp "$PROOF/imperial-evaluated-routes.json" "$NATIVE_RUNTIME/living/evaluated_routes.json"
           /usr/bin/python3 tools/art/original_world_factory/pack_imperial_runtime.py --out "$PACK" --verify
 
       - name: Preserve exact original R1 runtime modules for source integration
@@ -292,7 +233,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Preserve native R1 source transfer (not activated in V4)
+      - name: Preserve exact reused native R1 source transfer
         if: ${{ contains(github.event.head_commit.message, '[imperial-world-source]') }}
         uses: actions/upload-artifact@v4
         with:
@@ -302,7 +243,6 @@ jobs:
           retention-days: 14
 
       - name: Preserve completed native R1 source groups
-        if: ${{ contains(github.event.head_commit.message, '[imperial-living-sect]') }}
         uses: actions/upload-artifact@v4
         with:
           name: map01-imperial-living-source-${{ github.sha }}
@@ -327,13 +267,11 @@ jobs:
             GODOT_BIN="$GODOT" bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/presentation/map01_master_source_test.gd -- --require-master --require-imperial 2>&1 | tee "$RUNNER_TEMP/one-game-export-proof/map01-master-required.log"
           fi
           GODOT_BIN="$GODOT" bash tools/qa/run_godot_strict.sh --headless --path godot -s res://tests/presentation/at13_map01_attachment_test.gd 2>&1 | tee "$RUNNER_TEMP/one-game-export-proof/at13-runtime-attachment.log"
-          if [[ "${{ contains(github.event.head_commit.message, '[imperial-living-sect]') }}" == "true" ]]; then
-            SAVE="$RUNNER_TEMP/ci252-earned/qa_r24_earned_late_game_one_save.json"
-            echo "fa7c84a3b98217ae968ccbdc9163ee2542c85f69958c9294bd76cc2edf713ef2  $SAVE" | sha256sum -c -
-            GODOT_BIN="$GODOT" bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/presentation/map01_imperial_space_test.gd -- "--native-root=$RUNNER_TEMP/imperial-native-source" 2>&1 | tee "$RUNNER_TEMP/one-game-export-proof/imperial-native-spatial.log"
-            GODOT_BIN="$GODOT" bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/presentation/map01_imperial_living_earned_test.gd -- "res://art/map01/imperial_native" "res://art/map01/imperial_native/living" "$SAVE" 2>&1 | tee "$RUNNER_TEMP/one-game-export-proof/imperial-living-earned.log"
-            echo "fa7c84a3b98217ae968ccbdc9163ee2542c85f69958c9294bd76cc2edf713ef2  $SAVE" | sha256sum -c -
-          fi
+          SAVE="$RUNNER_TEMP/ci252-earned/qa_r24_earned_late_game_one_save.json"
+          echo "fa7c84a3b98217ae968ccbdc9163ee2542c85f69958c9294bd76cc2edf713ef2  $SAVE" | sha256sum -c -
+          GODOT_BIN="$GODOT" bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/presentation/map01_imperial_space_test.gd -- "--native-root=$RUNNER_TEMP/imperial-native-source" 2>&1 | tee "$RUNNER_TEMP/one-game-export-proof/imperial-native-spatial.log"
+          GODOT_BIN="$GODOT" bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/presentation/map01_imperial_living_earned_test.gd -- "res://art/map01/imperial_native" "res://art/map01/imperial_native/living" "$SAVE" 2>&1 | tee "$RUNNER_TEMP/one-game-export-proof/imperial-living-earned.log"
+          echo "fa7c84a3b98217ae968ccbdc9163ee2542c85f69958c9294bd76cc2edf713ef2  $SAVE" | sha256sum -c -
           # Godot can exit 0 despite script parse errors. Do not publish a broken canonical game.
           "$GODOT" --headless --path godot --check-only --script res://src/presentation/art05_onegame_cinematic_ui.gd 2>&1 | tee "$RUNNER_TEMP/one-game-export-proof/main-strict-parse.log"
           if grep -E 'SCRIPT ERROR:|(^|[[:space:]])ERROR:|FATAL:|Compilation failed' "$RUNNER_TEMP/one-game-export-proof/main-strict-parse.log"; then
@@ -398,7 +336,7 @@ jobs:
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           sleep 2
-          ONEGAME_PERF="$([[ '${{ contains(github.event.head_commit.message, '[imperial-living-sect]') }}' == true ]] && echo 1 || echo 0)" NODE_PATH="$RUNNER_TEMP/vfx-browser-deps/node_modules" CHROME_EXECUTABLE="$CHROME_EXECUTABLE" ONEGAME_WEB_URL="http://127.0.0.1:8680/play/" ONEGAME_BROWSER_PROOF="$RUNNER_TEMP/one-game-web-browser-proof" node tools/ui/check_onegame_web.cjs
+          ONEGAME_PERF=1 NODE_PATH="$RUNNER_TEMP/vfx-browser-deps/node_modules" CHROME_EXECUTABLE="$CHROME_EXECUTABLE" ONEGAME_WEB_URL="http://127.0.0.1:8680/play/" ONEGAME_BROWSER_PROOF="$RUNNER_TEMP/one-game-web-browser-proof" node tools/ui/check_onegame_web.cjs
       - name: Preserve main OneGame browser screenshots and metrics
         if: always()
         uses: actions/upload-artifact@v4
