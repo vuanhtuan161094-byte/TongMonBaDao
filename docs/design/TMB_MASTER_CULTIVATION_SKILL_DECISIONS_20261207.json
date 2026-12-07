@@ -204,7 +204,7 @@
     "VFX production",
     "release"
   ],
-  "research_state": "W01 realm-first research candidate delivered, FINAL held. Existing 183 node proposals retained; 30+30 depth and six paths plus 15 advanced alternatives pending RD01–09; M17 selected damage caps only; remaining M15–22 pending. 0/36 accepted.",
+  "research_state": "Total quantitative atlas 2196 IDs/420 families delivered; AT01–AT05 review candidates, earlier M15–22/RD01–09 pending. No runtime change or FINAL.",
   "pending_systems_review": {
     "status": "PROPOSED_OWNER_REVIEW",
     "audit_baseline": "b53c4fbc9c43ea7b0a7b346b01c9ad15f229011b",
@@ -364,7 +364,7 @@
         "hit_count": 2
       }
     },
-    "research_state": "W01 realm-first research candidate delivered, FINAL held. Existing 183 node proposals retained; 30+30 depth and six paths plus 15 advanced alternatives pending RD01–09; M17 selected damage caps only; remaining M15–22 pending. 0/36 accepted.",
+    "research_state": "Total quantitative atlas 2196 IDs/420 families delivered; AT01–AT05 review candidates, earlier M15–22/RD01–09 pending. No runtime change or FINAL.",
     "lab": {
       "status": "PROPOSED_OWNER_REVIEW",
       "owner_rejected_example_cap_20_percent": true,
@@ -729,6 +729,83 @@
         ],
         "not_runtime": true
       }
+    },
+    "total_skill_atlas": {
+      "status": "TOTAL_SKILL_ATLAS_QUANTITATIVE_REDESIGN_CANDIDATE_NOT_RUNTIME",
+      "owner_scope": "Build full quantitative atlas, independently audit target counts/attributes and propose coherent redesign; no new skill IDs, no gameplay, Save, LOCK, CI or main merge.",
+      "inherits": "15040021",
+      "source_pin": "f60e5d607f2cd3a5e85c9ced478195f4b5055213",
+      "atlas": "docs/design/TMB_TOTAL_SKILL_ATLAS.html",
+      "artifact_blob": "15d1742611ed4c4eb1982e2573597b5b00ac0661",
+      "counts": {
+        "nodes": 2196,
+        "families": 420,
+        "schools": 12,
+        "branches": 36,
+        "realms": 30,
+        "level_projections": 201600,
+        "innate_nodes": 180,
+        "derived_common": 48,
+        "r24_routes": 1408,
+        "techniques_total": 336,
+        "r24_techniques": 252,
+        "legacy_techniques": 84,
+        "legacy_codices": 159,
+        "matched_codex_references": 492,
+        "offline_anchor_level_scenarios": 1976400,
+        "offline_assertions": 17,
+        "exact_signature_groups": 190,
+        "exact_signature_nodes": 507,
+        "same_effect_shape_cap_hits": 1615,
+        "area_successors_cap_flat": 259,
+        "a_b_dominance_pairs": 141,
+        "proposed_area_ratio_deltas": 74,
+        "rare_source_hold": 50,
+        "live_verified_nodes": 0
+      },
+      "grandmaster_owner_selected": {
+        "caps": {
+          "basic": 3.5,
+          "active": 6,
+          "ultimate": 8
+        },
+        "reward_exponent": 1.35
+      },
+      "candidate_decisions": [
+        {
+          "id": "AT01",
+          "status": "PENDING_OWNER_REVIEW",
+          "proposal": "Role-specific target cap progress at R1/5/11/15/18/21/25/29/30; source single target unchanged; specialist line1? existing AoE cap>1 grows 3–10; area active3–12; wide ultimate3–18; support≤6; control≤6; summon count unchanged. Source form generation ceiling; mastery unlocks cap−2, cap−1, cap at Lv1/40/80 respectively, never below source cap."
+        },
+        {
+          "id": "AT02",
+          "status": "PENDING_OWNER_REVIEW",
+          "proposal": "Secondary extra targets ×.65/.45/.25 damage; area primary direct cap relative to same-school single source (.93 line/.82 wide/.90 ordinary) 74 proposed deltas, not raw edits; same budget divided by hit count; source geometry, actual target positions, source cap and separate root provenance."
+        },
+        {
+          "id": "AT03",
+          "status": "PENDING_OWNER_REVIEW",
+          "proposal": "Grandmaster selected damage caps retained, normalized 100 family levels and XP curve M15/M16 pending; source Lv1–12 Human and Lv1–3 advanced displayed separately; conditional effects and utility channels retain explicit scope."
+        },
+        {
+          "id": "AT04",
+          "status": "PENDING_OWNER_REVIEW",
+          "proposal": "Existing Kim/Moc/Thuy/Hoa/Tho matchup exact ×1.25/.85; 10 source resistance types, 8 used by current catalogue; root gate default OFF, no full-live claim. Four exact palm ultimate/rare conditional Băng/Dương candidates require legitimate awakened mutation and existing consumer, otherwise HOLD. No auto tag conversion or universal reaction."
+        },
+        {
+          "id": "AT05",
+          "status": "PENDING_OWNER_REVIEW",
+          "proposal": "Review 190 exact signature groups/507 rows, 141 A/B raw packet+CD dominance pairs, 259 area successors unchanged; context and mechanics first, no deletes/new IDs. 50 rare source HOLD, source-specific study and existing economy only."
+        }
+      ],
+      "limits": [
+        "17 offline assertions and JS syntax/DOM stub smoke, not actual browser visual acceptance, native combat, performance, AI, exact Save or receipt acceptance",
+        "All 2196 source node identities PARTIAL in prior static PvE audit; no per-ID live cast claim",
+        "Target cap above3 requires explicit separate runtime/validator/Save-consumer authorization; Boss/legacy remain locked",
+        "All new target/geometry/base/utility/mastery/advanced candidates pending; previous M15–22/RD01–09 remain pending; no automatic acceptance or wave",
+        "Actual earned sources, mutation proc consumer and Root V2 player activation remain open"
+      ],
+      "no_runtime": true
     }
   }
 }

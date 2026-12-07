@@ -328,7 +328,8 @@
         "docs/TECHNIQUE_V2_SPEC.md",
         "docs/COMBAT_SKILLS_V2_SPEC.md",
         "docs/design/D16_SKILL_EARNED_TRANSMISSION_R2_20261203.json",
-        "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json"
+        "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json",
+        "docs/design/TMB_TOTAL_SKILL_ATLAS.html"
       ],
       "depends": [
         "disciples",
@@ -341,7 +342,7 @@
         "vfx",
         "save"
       ],
-      "contract": "SKILL:M01–M14 design directions locked; owner selected M17 Grandmaster damage envelope only; M15/16/18–22 and M17 utility/nodes pending; W01 research only; runtime activation separate. M17 selected damage envelope only; W01 realm-depth/RD01–09 and remaining M15–22 pending. Do not treat superseded lab envelopes or research as approved runtime."
+      "contract": "SKILL:M01–M14 design directions locked; M17 Grandmaster damage envelope only owner selected. Total Skill Atlas source/quantitative candidate AT01–05, M15–22 utility/learning/AI/mastery and W01 RD01–09 pending; runtime activation separately approved. No actual cap/element/Save changes; no research candidate treated as runtime acceptance."
     },
     "combat": {
       "owner": "gameplay",
