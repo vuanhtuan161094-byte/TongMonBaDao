@@ -5,6 +5,8 @@ Cập nhật 07/12/2026 ICT. Owner: BLENDER MASTER COMPLETION. Duy nhất Draft 
 
 **Character art scope (owner C, 07/12/2026):** [IMPERIAL CHARACTER ART REDESIGN](docs/art/IMPERIAL_CHARACTER_ART_REDESIGN.md). 24 original front PNGs AS48–71 at 6049d38d visually inspected and pinned, 24 static redesign briefs. Design-only proposal; no new images rendered, animation, runtime/gameplay/Save/VFX changes or owner art acceptance. Existing AS-CHAR protected. Next character-only packet: approve/refine static criteria and select AS48/49 directional master pilot. Preserve current PvE and Imperial MAP01/eight-profession queues.
 
+**Skill research scope (owner M01C–M14C, 07/12/2026):** [MASTER CULTIVATION & SKILL DESIGN](docs/design/TMB_MASTER_CULTIVATION_SKILL_DESIGN_20261207.md) + [decision register](docs/design/TMB_MASTER_CULTIVATION_SKILL_DECISIONS_20261207.json). Baseline `0ecc0c55723c52f49346fe332ab8485e9c1fad16`, 14/14 owner-locked directions, static source check 420 families/2196 nodes, 36 branches; 30 paired realm rows. W01 three exclusive research prompts in docs/design, each 59 branch nodes +6 shared read-only references; 0/36 branch research accepted. Coordinator consolidates common skills/decision requests. Design only, no runtime/Save/VFX/CI changes; keep PvE and Imperial MAP01/character art queues unchanged. Next skill-only scope: Ngự Kiếm / Sát Kiếm / Hộ Kiếm research, no automatic implementation.
+
 ## 1. Baseline và Save duy nhất
 | Mục | Giá trị |
 |---|---|

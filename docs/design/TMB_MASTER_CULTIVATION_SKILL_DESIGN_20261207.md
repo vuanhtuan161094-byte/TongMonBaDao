@@ -1,0 +1,180 @@
+# TÔNG MÔN BÁ ĐẠO — MASTER CULTIVATION & SKILL DESIGN
+Date 2026-12-07 ICT | OWNER LOCK M01C–M14C | Design authority for skill research only
+Baseline `0ecc0c55723c52f49346fe332ab8485e9c1fad16` | Draft PR #72 | ONE GAME | Web only
+
+Owner explicitly approved all fourteen C choices. [Decision register](TMB_MASTER_CULTIVATION_SKILL_DECISIONS_20261207.json) is the machine-readable record. This document is the scoped authoritative research contract referenced by existing [D16 master index](TMB_DESIGN_COMPLETION_MASTER_20261118.md), not a replacement product, branch, runtime schema, or second progress ledger. Latest explicit owner locks prevail; preserve D01–D15, D16/R24 and exact runtime evidence. **EXP/Core/Boss/+25 LOCK, ECONOMY FREEZE, VFX HOLD. No gameplay, Save, code/data, CI cancellation, main merge, Codex Cloud, art creation or gate activation.** Detailed mechanisms, coefficients and content acceptance remain pending.
+
+## 1. Decisions and conflict resolution
+| ID | Approved C direction |
+|---|---|
+| M01C | Tiến hóa họ kỹ năng xuyên suốt 30 đại cảnh, không thiết kế 30 bộ skill. |
+| M02C | Giữ quyền học và sở hữu skill cơ sở; mở năng lực nâng cao theo mốc, không áp gate mới ngầm. |
+| M03C | Khai báo cơ sở Tu Vi / Luyện Thể / Hybrid theo từng năng lực; hai tiến trình độc lập. |
+| M04C | Pháp Thân là trạng thái thân thể; Pháp Tướng là hình thái biểu hiện, cơ chế riêng theo nhánh, không mặc định summon. |
+| M05C | Pháp Vực chuyên biệt theo nhánh; Trận Tu có ưu thế bố trí, duy trì, tương tác trận pháp. |
+| M06C | Đại Đạo là sự hoàn thiện công pháp, thần thông, Pháp Tắc và Đạo Lịch; không EXP mới. |
+| M07C | Pháp Tắc chỉ đổi quy tắc hữu hạn có điều kiện, giới hạn, đối sách, giữ Core/Boss. |
+| M08C | Giữ 12 trường phái / 36 nhánh; mỗi nhánh có vòng lặp, vai trò, điểm yếu thực sự. |
+| M09C | Giữ họ/ID/tiền nhiệm Nhân–Tiên–Thần và A/B; tiến hóa có khác biệt cơ chế, không chỉ chỉ số. |
+| M10C | Giữ tối đa 12 ô: 1 thường,1 thân pháp,4 chủ động,1 đại chiêu,5 nội tại; thiên phú dẫn xuất; 1 Chủ Tu+2 Phụ Tu. |
+| M11C | Học qua nguồn hợp lệ, truyền thừa, thực chiến, tự ngộ, nghiên cứu; giữ kinh tế, thời gian, ownership/receipt. |
+| M12C | Một danh mục cơ chế chung; mở rộng có tổng điều phối duyệt, không code riêng trái luật. |
+| M13C | AI tự chiến đấu; không universal Mana/Nộ Khí/Kiếm Ý; trạng thái/bộ đếm hữu hạn nếu cần. |
+| M14C | Chốt cơ chế, tiến hóa và runtime contract trước VFX; Studio V2, VFX HOLD. |
+
+| ID | Conflict | Authority | Resolution |
+|---|---|---|---|
+| C01 | 3 hệ Kiếm–Thể–Pháp lịch sử vs 12 school/36 branch | M08C | 12 school là chuẩn nghiên cứu; không xóa hoặc tự map legacy. Giữ mọi source ID và lịch sử. |
+| C02 | 11 ô cũ và mô hình D16 4 active incl mobility/ultimate vs runtime 12 | M10C | Runtime 1 basic+1 mobility+4 active+1 ultimate+5 passive; innate dẫn xuất, 3 ô công pháp riêng. Mô hình cũ là bằng chứng lịch sử, benchmark lại khi có thiết kế mới. |
+| C03 | 30 đại cảnh vs 3 thế hệ skill | M01C,M02C | 30 mốc năng lực mang tính định hướng, không thêm node theo mỗi cảnh. Giữ đường học hiện hữu; không tước quyền hoặc grant tự động. |
+| C04 | Mốc 1/11/21 R24 vs 21/25/29 công pháp và rare | M02C,M09C,M11C | 1/11/21 là required_realm trên 1408 route, không phải điều kiện duy nhất; 21/25/29 là công pháp stage. Rare có route/parent/receipt riêng; Vạn Kiếm rare A hiện r21, 40 practice, 2500 mastery, 480 contribution+192 LT, 288 ticks. Không tự chuyển r29. |
+| C05 | Pháp Thân là đại cảnh Body 12 vs trạng thái combat | M03C,M04C | Pháp Thân cảnh giới là nền tảng; trạng thái cần nội dung/điều kiện rõ. Không thêm HP/summon tự động. Pháp Tướng có thể chỉ VFX, trạng thái hoặc summon thật theo hợp đồng. |
+| C06 | A/B từng family vs runtime lineage toàn nhánh | M09C | Cùng family một node; runtime equip loại successor khác lineage trong cùng branch. Không tự cho mix A/B; bảo toàn học/mastery/history và switching ngoài combat. |
+| C07 | D16 cũ rare r29+ benchmark vs source R24 | M09C,M11C | Benchmark lịch sử có giả định; runtime gate và earned receipt mới là quyền học; không diễn giải benchmark thành grant. |
+| C08 | Khống chế/displacement/Pháp Tắc trong spec vs engine support chưa đủ | M07C,M12C | Phân loại SOURCE_CONSUMER / LEGACY_DESIGN_ONLY / PROPOSED / DEFERRED; không coi mô tả là live. Không sửa Boss hoặc Core. |
+| C09 | Tài nguyên chiến đấu, hiệu ứng và kinh tế | M06C,M11C,M13C | Không tạo đường EXP Đại Đạo, Mana chung, phí mới hoặc tiêu Phù vật phẩm chỉ vì tên môn phái. Giữ R24 ECONOMY FREEZE. |
+| C10 | VFX Human-first SOP vs năng lực mới | M14C | Không bãi bỏ SOP; thiết kế contract trước; native/art acceptance vẫn riêng, VFX HOLD. Không mở sản xuất Cửu Long. |
+
+## 2. Ontology and progression laws
+Kỹ → Khí → Ý → Tâm → Tướng → Vực → Tắc → Đạo is a design vocabulary, not eight extra levels, mandatory bars or a new stat tree. Raw power remains existing realm/body, Core, gear, roots, traits, bloodline, physique, skills and eligible techniques. Chủ Đạo is active school/branch, soft switching outside combat under existing lawful rules; no generic class level. Công Pháp is not a skill; a technique guides compatible learning and effects, not a free full kit. Đạo Lịch is meaningful history (valid practice, milestones, mastery, feats), not a generic multiplier. Grade/rarity, generation, realm and mastery are distinct. Five mastery milestones, six technique grades, 1 main+2 aux, permanent archive rights versus personal knowledge versus equipped effects preserved per D10. No new XP, cash, material, reward or fake receipt.
+
+Both independent tracks have 30 major realms ×10 floors, 300 each. Global floor=(realm-1)*10+floor; no equality gate, no 31st realm, no Luyện Tâm track. Tu Vi/Body/Hybrid basis must be explicit per ability; do not silently gate a body-only character by matching Tu Vi. Existing Core G(r,f)=1.65^(r-1)*1.03^(f-1) untouched, minor floors automatic and major Tu Vi attempt explicit owner, body deterministic own conditions. No new mandatory boss or changed XP/rates. Ascension 10→11 and Thần Kiếp 20→21 are existing transition content directions, not new realms.
+
+## 3. 30×2 realm ability map
+Names and order are locked in Realm Ladder V2. Capability labels below are the approved **research direction**, not automatic buffs, actual runtime unlock, numerical balancing or grant. Branch reports explain meaningful differences, including consolidation-only realms; propose exact unlock/conditions separately. Existing ownership is protected.
+| # | Tu Vi | Direction | Luyện Thể | Direction |
+|---:|---|---|---|---|
+| 1 | Phàm Nhân | Võ kỹ, binh khí, kiến thức nhập môn | Phàm Thân | Thân thể thông thường |
+| 2 | Luyện Khí | Dẫn khí, phát linh lực ra ngoài | Luyện Bì | Chịu va chạm, bảo vệ thân thể |
+| 3 | Trúc Cơ | Linh lực ổn định, hình thành ý thức chiến đấu đặc trưng | Luyện Nhục | Phát lực chủ động, hiệu quả võ kỹ |
+| 4 | Tử Phủ | Điều khiển nhiều luồng linh lực | Dịch Cân | Chuyển lực, linh hoạt, thân pháp |
+| 5 | Kim Đan | Ngưng tụ bản mệnh, tích lực và bộc phát | Đoán Cốt | Chịu trọng kích, phát lực mạnh |
+| 6 | Nguyên Anh | Điều khiển linh lực từ xa bằng thần thức | Thông Mạch | Vận hành lực toàn thân |
+| 7 | Hóa Thần | Thần niệm, dị tượng, phối hợp nhiều thành phần | Tôi Tạng | Chịu tổn thương, duy trì chiến đấu |
+| 8 | Luyện Hư | Hư thực, biến hóa quỹ đạo và hình thái | Luyện Huyết | Huyết khí, sức bền, bộc phát |
+| 9 | Hợp Thể | Cộng hưởng công pháp và kỹ năng | Khai Khiếu | Phát huy thể chất theo chuyên môn |
+| 10 | Đại Thừa | Cực hạn Nhân thuật; chuẩn bị Độ Kiếp | Linh Thân | Thích nghi linh lực cao cấp |
+| 11 | Nhân Tiên | Tiên thuật, chuyên hóa A/B | Kim Thân | Thân thể Tiên hóa |
+| 12 | Địa Tiên | Cộng hưởng môi trường, địa mạch | Pháp Thân | Nền tảng đủ để lĩnh ngộ trạng thái Pháp Thân |
+| 13 | Thiên Tiên | Dẫn thiên địa chi lực | Huyền Thân | Vận dụng thể lực tinh tế |
+| 14 | Chân Tiên | Thần thông ổn định | Thánh Khu | Chịu tải thần thông |
+| 15 | Huyền Tiên | Mốc Pháp Tướng chuyên biệt | Tiên Khu | Thích ứng Tiên thuật cao cấp |
+| 16 | Kim Tiên | Củng cố bản mệnh thần thông | Chân Thân | Thống nhất thân thể và bản mệnh |
+| 17 | Thái Ất Kim Tiên | Phối hợp nhiều hiệu ứng thần thông | Bất Hoại | Duy trì trạng thái hộ thể |
+| 18 | Đại La Kim Tiên | Mốc Pháp Vực chuyên biệt | Thái Ất Kim Thân | Chịu tải nhiều tầng sức mạnh |
+| 19 | Tiên Vương | Quy luật sơ khai | Đại La Kim Thân | Thích ứng áp lực Pháp Vực |
+| 20 | Tiên Đế | Cực hạn Tiên thuật; chuẩn bị Thần Kiếp | Đế Thân | Cực hạn thể chất Tiên Giới |
+| 21 | Thần Nhân | Pháp Tắc sơ khai, công pháp Thần bước 1 | Thần Khu | Thân thể cấp Thần |
+| 22 | Chân Thần | Ổn định Pháp Tắc | Thần Cốt | Chịu tải thần lực |
+| 23 | Thiên Thần | Kết hợp Pháp Tắc và thần thông | Thần Mạch | Vận hành thần lực toàn thân |
+| 24 | Thần Quân | Tương tác/phá giải hiệu ứng quy luật | Thần Tạng | Duy trì thần lực |
+| 25 | Thần Vương | Công pháp Thần bước 2 | Thần Tủy | Chiều sâu sức mạnh thân thể |
+| 26 | Thần Hoàng | Thống nhất thần thông cùng hệ | Thần Khiếu | Vận dụng thần lực chính xác |
+| 27 | Thần Đế | Hoàn thiện Pháp Tướng, Pháp Vực | Thần Thể | Thần thể hoàn chỉnh |
+| 28 | Thần Tôn | Vượt giới hạn thông thường có điều kiện | Bất Diệt Thần Thể | Nền tảng bảo mệnh hữu hạn, không bất tử |
+| 29 | Hỗn Độn Thần | Công pháp Thần bước 3 | Hỗn Độn Thần Thể | Thích ứng sức mạnh Hỗn Độn |
+| 30 | Sáng Thế Chủ | Chứng Đạo, cực hạn Đại Đạo bản mệnh | Sáng Thế Thần Thể | Cực hạn Luyện Thể |
+
+Nhân: foundational language, gradually deeper use. Tiên: successor A/B, divine manifestations and local domain where suitable. Thần: bounded rules, 21/25/29 technique stage, 30 Chứng Đạo. Luyện Khí phát khí; Trúc Cơ điều khiển; Kim Đan ngưng tụ; Hóa Thần phối hợp bằng thần niệm. Do not create 30 skill copies or conflate visual quantity with hits. 12 Body Pháp Thân, 15 Tu Vi Pháp Tướng, 18 Tu Vi Pháp Vực are anchor directions; exact admission (including Body-only alternative if appropriate) is open, no automatic unlock. Lower tier skills retain legitimate basic motifs: a Nhân skill named Vạn Kiếm or Cửu Long is not automatically a high-tier rule or summon.
+
+## 4. Advanced power contract
+- **Pháp Thân**: state on original actor, normally not summon. Body 12 foundation, eligible authored state only; clear start/end, source, condition, duration, tradeoff, HP ratio/absorption/mitigation distinction. No free healing from form toggles. No automatic immortal/invulnerable body. E.g. Bá Thể, Kim Cang, Huyết Chiến, Kiếm Cốt, Hộ Quân are proposed identities, not new registered IDs.
+- **Pháp Tướng**: external manifestation of strength, candidate high-Tiên motif. Each declares CAST_VISUAL (no mechanics), OWNER_STATE (same actor), or TRUE_SUMMON (separate finite actor only with actual consumer). Sword, blade soul, moon/shadow, dragon/spear, celestial bow, vajra, solar/lunar, Gu spirit, talisman, constellation, soul seal, spirit beast are motifs only; no compulsory giant human avatar.
+- **Pháp Vực**: caster's specialized finite zone; formation is authored placement/anchor/array. Formation remains superior in arrangement/maintenance/team interactions, not every branch owns a domain. Specify geometry world cells, owner, anchor/moving policy, duration, tick, target cap, entry/exit, stacking, break/end, source attribution. Early existing zones/arrays may remain; no new realm gate imposed on them. No infinite XP aura.
+- **Pháp Tắc**: candidate primitive families Phá/Ngự/Trấn/Sinh/Diệt/Hư/Lực/Khế, NOT new registered global taxonomy. Specify exactly which authorized event/consumer step is affected, preconditions, max, duration, tier, ICD, counterplay, boss downgrade or hold. Never ignore all armor/control/phase rules or create infinite loops. Raw damage not hard-disabled just because effect tier lower.
+- **Đại Đạo**: Định Đạo → Tu Đạo → Ngộ Đạo → Diễn Đạo → Hợp Đạo → Chứng Đạo; use actual Đạo Lịch, technique and learned skill history. One active branch/lineage according to existing ownership; no thirteenth school, universal new stat, EXP bar or automatic grants. 21 first bounded law /25 coordination /29 advanced /30 complete identity are design anchors. No four new loadout slots.
+
+## 5. 12-school identity and 36-branch register
+| School ID | Trường phái | Nhân | Tiên | Thần | Strength/tradeoff |
+|---|---|---|---|---|---|
+| sword | Kiếm Tu | kiếm khí, phi kiếm | kiếm trận, Kiếm Tướng | Kiếm Vực, Kiếm Đạo | linh hoạt; không vượt mọi chuyên môn |
+| blade | Đao Tu | đao kình, trọng trảm | đao hồn, Thiên Đao | Phá Pháp Đao Đạo | bộc phát; cam kết thời gian ra đòn |
+| dual_blade | Song Đao | tốc độ, liên thức | huyễn ảnh, liên trảm | Ảnh Đạo, Sát Đạo | cơ động; phụ thuộc vị trí và nhịp |
+| spear | Thương Tu | đâm, quét, xuyên tuyến | thương hồn, Long Thương | Xuyên Pháp Thương Đạo | cận–trung, xuyên tuyến; cần hướng/đội hình |
+| bow | Cung Tu | tiễn thuật, tầm xa | linh tiễn, Thiên Tiễn | Thiên Mệnh Tiễn Đạo | tầm xa; bất lợi khi bị áp sát; không thêm stat accuracy |
+| fist | Quyền Tu | quyền kình, hộ thể | Pháp Thân, Kim Cang | Lực Chi Đạo | thể chất; hạn chế tiếp cận tầm xa |
+| palm | Chưởng Tu | chưởng lực, nguyên tố | nhật luân, hàn nguyệt, sinh cơ | Hỏa/Hàn/Sinh Cơ Pháp Tắc | công thủ đa dạng; tùy nhánh |
+| poison | Độc Tu | độc châm, tích độc | độc vực, cổ linh | Vạn Độc Pháp Tắc | tích lũy; cần thời gian |
+| talisman | Phù Tu | phù thuật, phù ấn | phù trận, lôi/hỏa | Thiên Phù Pháp Tắc | bộc phát, hiệu ứng; phụ thuộc nhịp; không tự tiêu vật phẩm Phù |
+| formation | Trận Tu | trận bàn, vùng hỗ trợ | liên trận, đại trận | Thiên Địa Trận Đạo | kiểm soát, hỗ trợ; phụ thuộc vùng |
+| curse | Chú Tu | chú ấn, thanh tẩy | hồn chú, phong ấn | Nhân Quả, Hồn Đạo | suy yếu, hỗ trợ; phụ thuộc trạng thái và kháng |
+| summon | Triệu Hoán | linh thể, khôi lỗi | linh khế, thần thú/hộ pháp | Vạn Linh Đạo | đa thực thể; vòng đời/cap hữu hạn |
+
+Source branch names and A/B labels below are preserved. Loop descriptions are approved design directions to be developed, not proof of live consumers.
+| Branch key | Nhánh | A | B | Candidate loop |
+|---|---|---|---|---|
+| sword/ngu_kiem | Ngự Kiếm | Vân Du | Kiếm Trận | điều khiển kiếm → bố trí → công kích |
+| sword/sat_kiem | Sát Kiếm | Vô Ảnh | Đoạn Thiên | tìm sơ hở → dồn lực → kết liễu |
+| sword/ho_kiem | Hộ Kiếm | Hộ Tâm | Thiên Cương | hộ vệ → đón đòn → phản kích |
+| blade/cuong_dao | Cuồng Đao | Cuồng Tâm | Cửu Trùng | tích thế → trọng trảm |
+| blade/tram_phach_dao | Trảm Phách Đao | Phách Ấn | Đoạn Thiên | đặt dấu → phá giải → bộc phát |
+| blade/tran_dao | Trấn Đao | Thiết Quan | Thiên Sơn | trấn thủ → chịu áp lực → phản công |
+| dual_blade/anh_nhan | Ảnh Nhẫn | Vô Tung | Thiên Ảnh | tiếp cận → đổi vị trí → truy sát |
+| dual_blade/lien_hoan | Liên Hoàn | Nối Thức | Thập Nhị | nối thức → duy trì nhịp → kết chuỗi |
+| dual_blade/huyet_nguyet | Huyết Nguyệt | Tàn Nguyệt | Táng Thiên | tích huyết thế → tiêu thụ → hồi phục |
+| spear/pha_tran_thuong | Phá Trận Thương | Thiết Mạch | Vạn Quân | chọn hướng → xuyên tuyến |
+| spear/long_thuong | Long Thương | Vân Long | Cửu Long | dẫn thương khí → hội tụ → xuyên phá |
+| spear/ho_quan_thuong | Hộ Quân Thương | Đồng Tâm | Thương Bích | giữ đội hình → bảo vệ → ngăn địch |
+| bow/liep_anh | Liệp Ảnh | Truy Hồn | Phá Tinh | đánh dấu → truy đuổi → kết liễu |
+| bow/linh_tien | Linh Tiễn | Dưỡng Linh | Phá Không | vận dụng linh tiễn → công thủ linh hoạt |
+| bow/thien_vu | Thiên Vũ | Liên Châu | Phúc Thiên | bố trí góc bắn → áp chế khu vực |
+| fist/ba_quyen | Bá Quyền | Khai Sơn | Chấn Thiên | áp sát → trọng quyền → phá thế |
+| fist/kim_cang | Kim Cang | Kim Thân | Bất Động | hộ thể → bảo vệ → phản chấn |
+| fist/huyet_quyen | Huyết Quyền | Huyết Mạch | Huyết Hải | chịu tổn thương → chuyển hóa → phản công |
+| palm/liet_duong_chuong | Liệt Dương Chưởng | Kim Ô | Phần Thiên | tích nhiệt → bộc phát |
+| palm/han_ngoc_chuong | Hàn Ngọc Chưởng | Băng Tâm | Cửu Hàn | tích hàn → hạn chế hoạt động |
+| palm/hoi_phong_chuong | Hồi Phong Chưởng | Dưỡng Mạch | Hồi Thiên | dưỡng mạch → hồi phục → cứu nguy |
+| poison/doc_cham | Độc Châm | Thấu Cốt | Vạn Độc | tích độc đơn mục tiêu → tiêu thụ |
+| poison/co_doc | Cổ Độc | Cổ Ấn | Phệ Giới | đặt cổ → duy trì → kích hoạt |
+| poison/duoc_doc | Dược Độc | Thanh Mạch | Giải Ách | nhận diện độc → thanh tẩy → hỗ trợ |
+| talisman/loi_phu | Lôi Phù | Dẫn Lôi | Cửu Thiên | dẫn lôi → tập trung → bộc phát |
+| talisman/hoa_phu | Hỏa Phù | Hỏa Tâm | Phần Thiên | đặt phù → tạo vùng → kích nổ |
+| talisman/phong_an_phu | Phong Ấn Phù | Thái Huyền | Phong Giới | đặt ấn → suy yếu → khóa hiệu ứng hợp lệ |
+| formation/tu_linh_tran | Tụ Linh Trận | Tinh Bàn | Vạn Linh | bố trí → cộng hưởng → hỗ trợ |
+| formation/phong_toa_tran | Phong Tỏa Trận | Bát Môn | Phong Tuyệt | định vùng → hạn chế → duy trì |
+| formation/sat_phat_tran | Sát Phạt Trận | Địa Mạch | Tru Tiên | xây trận → dẫn địch → kích sát |
+| curse/tran_hon_chu | Trấn Hồn Chú | Huyền Văn | Cửu U | khắc chú → hạn chế → trấn áp |
+| curse/phe_linh_chu | Phệ Linh Chú | Dẫn Chú | Vạn Hồn | đặt nguyền → tích lũy → tiêu thụ |
+| curse/ho_menh_chu | Hộ Mệnh Chú | Chính Ngôn | Thái Thượng | bảo hộ → thanh tẩy → cứu nguy |
+| summon/kiem_linh | Kiếm Linh | Kiếm Khế | Hợp Nhất | liên kết → phối hợp → hợp nhất |
+| summon/linh_thu | Linh Thú | Thú Khế | Vạn Thú | triệu hoán → chỉ huy → cộng hưởng |
+| summon/khoi_loi_ho_phap | Khôi Lỗi Hộ Pháp | Thiên Cơ | Hộ Pháp | triển khai → hộ vệ → duy trì |
+
+Use branch differences (role, distance, timing, risk, target geometry, setup/payoff, counterplay), not one common formula recolored. A/B differ tactically, neither strictly dominates by default. Do not equate Kiếm Tu Ngự Kiếm with Triệu Hoán Kiếm Linh, Hộ Kiếm with Trận Tu, Sát Kiếm with Sát Phạt Trận, or Hàn Ngọc with all control. The common 1–5 role scores shown in owner discussion are qualitative targets only, not balance coefficients; branch reports supply concrete scenarios.
+
+## 6. Skill family and ownership contract
+Current source 420 families, 2196 nodes, 36 branches, 12 schools; 204 cast master families, 216 passive/innate families (historical presentation taxonomy, recheck at branch intake). Per school 35 families (2 shared + 3×11), 183 nodes; sword verified separately. Preserve exact primary ID, family, parent/replacement, generation and lineage. 1 basic, 1 mobility, 4 active, 1 ultimate, 5 passive = 12 equipped; innate derived according to actual consumer, not free extra slot. Common slots unlock through existing rules; current sect training floors basic1/mobility2/active 1,3,5,7/passive 2,4,6,8,10/ultimate10 and immortal101/divine201 apply only relevant source path. Current R24 route required_realm distribution 270 r1,540 r11,598 r21; actual admission also opt-in, availability, source ownership, practice, costs and applicable mastery/parent conditions. 252 R24 techniques at r1/11/21/25/29; do not conflate with 84 original techniques or node count. Rare replacement must have completed personal durable study where required. No blanket rare r29 restriction, no free rare. One family active; A/B exclusivity at branch level per runtime; no new simultaneous lineages. Preserve learned history, valid source receipts, one main job, funded transactions, prior ownership. Existing Save compatibility proposal required if later gate changes approved. D16 historical reference runs not owner/runtime pass. Keep raw source values alongside proposals; do not overwrite.
+
+## 7. Shared combat design contract
+Use canonical Combat V2 stat registry/element matchup, one simulation authority and real cast events. World step .25s, world action factor1.5 applied once (not all timers), recovery .75s; team up to6, current combat 30 disciples/40 monsters/6 summon actors, default AoE cap3. These are current runtime limits, not global population or automatic limits for hypothetical new effects; any requested expansion is explicit decision, not authorization.
+Each skill defines: actual primary ID/family/parent/lineage, basis, generation and grade, weapon/element, prerequisites/earned source, cast/start/commit/release/impact/recovery/CD, target selector/geometry in world units, projectile travel vs instant line, hit count and total/per-hit coefficient, duration/tick/ICD, stack cap/refresh, source-owner lifecycle, effect hit/resist/tier, boss behavior, AI priority/reselect/cancel, VFX contract, negative tests, cost/slot and provenance.
+- Damage uses locked Core and existing order. No independent raw stat or extra XP. Separate true/fixed only if already explicitly authorized. Multi-hit proc budget and exact event IDs, no recursive reflection or follow-up.
+- Guard vs absorb shield vs interception distinct. Actual HP damage/heal only; no overheal income, self-cost triggering enemy loss, repeated lethal protection, indefinite immunity or implicit resurrection.
+- DoT/poison/burn owner, stack cap, interval, expiry/consume, actual damage; current poison owner cap5, Boss cap30 and tick1s where consumer applies. No infinite stacking.
+- Control/cleanse/dispel: source tier Nhân/Tiên/Thần, accuracy/resist via existing channels, authored stack/ICD and lower-tier degradation, no permanent stun lock. Legacy spec envisages slow/root/stagger/interrupt/displacement; verify consumer before claiming available. Boss locks unchanged. Distinguish current engine support vs proposed geometry/conditions.
+- Zones and summons finite, cleanup on expiry/death/cancel as authored, targetability and victory participation explicit. No fake target or loot/XP; decorative dragons/swords not actors.
+- AI uses real role, distance, valid target, state, setup/payoff, timing and cost; no universal mana/rage. A branch-specific finite counter allowed only with meaningful benefit and explicit counterplay, UI and save/offline implications. No player microcontrol required. Preserve one committed primary action, secondary effect only when authorized.
+- VFX contracts: 2D world isometric 25:13, actual cast/release/hit/status events, world anchor/target socket, facing, duration, scope, render layering and budget; no artistic hit invention. Material research not runtime. Existing SOP/native/owner gates remain; freeze VFX production until skill contract acceptance.
+
+## 8. Research organization and acceptance
+12 waves in this order: Kiếm, Đao, Song Đao, Thương, Cung, Quyền, Chưởng, Độc, Phù, Trận, Chú, Triệu Hoán. Three parallel chats, each owns one branch per wave; coordinator owns common skills and cross-branch arbitration. Same PR72 same branch, not three release branches or three code streams. Each branch result uses disjoint docs/design paths specified in its prompt. Fetch live HEAD each write; pin source read baseline; expected-SHA non-force commit; do not overwrite other's file. If lease fails re-read and rebase scoped files only. Coordinator updates shared master, D16 index and checkpoint/handoff; workers record handoff in their own research report; no competing shared status ledger. New branches start only after owner/coordinator accepts prior wave. Chat context is not automatic coordination. No implementation permission.
+Research levels: R0 exact source manifest; R1 identity and 30×2 conditional progression (30 paired rows with independent gates); R2 every family and every node with exact original values, proposed mechanics and tradeoffs; R3 advanced power and A/B, build, AI, counterplay, ownership and source; R4 design validation and VFX semantics; R5 handoff and owner review. Use statuses VERIFIED_SOURCE, LEGACY_DESIGN_ONLY, PROPOSED, HOLD plus separate evidence/runtime test field; never use source inspection as LIVE/PASS. KEEP/REFINE/REWORK/HOLD per node with reasons. No deletion/ID renames, no new mechanics deployed. External lore/game reference if researched is citation and inspiration only, no asset copying, no unsupported claimed mechanics. Detailed numbers/gates/consumer additions need coordinator/owner approval.
+Minimum acceptance each sword report: exact 59 branch nodes/11 families + reference 6 shared nodes/2 families; source coverage check (zero missing/duplicate/unexplained ID), 30 realm rows and 30 body directions, all 5 human casts, 5 passive and innate, A/B and rare wherever present, separate source coefficients vs proposal, non-overlap with other branches, 12-slot build, valid acquired inputs, independent Tu Vi and Body examples, same-tier and cross-tier scenarios, boss/anti-loop/AI/party tests as design scenarios (not native execution). VFX semantic manifest no asset production. Record blockers and proposed owner decisions, no approval by agent. After all three, coordinator reconciles 183 unique sword nodes = 177 branch+6 shared, performs school-wide review, asks owner to lock; 0/36 branch designs accepted at initial master commit.
+
+## 9. Source pins and audit limits
+Source baseline `0ecc0c55723c52f49346fe332ab8485e9c1fad16`. Blob SHA snapshot:
+| File | Git blob |
+|---|---|
+| `docs/REALM_LADDER_V2_SPEC.md` | `a7a6f0744c8d4f5b5a950f094a315e511006d557` |
+| `docs/BODY_CULTIVATION_V2_SPEC.md` | `6ac7fdf4654c45e35c061ebc97393e87030af894` |
+| `docs/COMBAT_SKILLS_V2_SPEC.md` | `1975205ef4ce8387ec3a471a5c11f14f22e4dfb8` |
+| `docs/CULTIVATION_PATH_V2_SPEC.md` | `0464e94cefd8d941c6d989a1dec2ced7cc674c95` |
+| `docs/TECHNIQUE_V2_SPEC.md` | `aedd26ebc5894b97de419d70b35c79611a929aa9` |
+| `docs/design/TMB_DESIGN_COMPLETION_MASTER_20261118.md` | `36538b613798c7416020e02f53ae3eed25c4252c` |
+| `godot/data/presentation/pixel_fantasy_skill_atlas_v1.json` | `e595cf4e4dba932c7caaa17a0d50219a356ed9f8` |
+| `godot/data/combat/r24_direct_skill_study.json` | `a6682220cf623698dbb7e5cf3fedbc8a00deae23` |
+| `godot/data/combat/r24_earned_techniques.json` | `cbd6c6162b46eca51ae83b2df265a2e7bf1ba790` |
+| `godot/data/combat/v63_sword_combat_catalog.json` | `091a54335feb8ed2b6d328974c0540ef0357c189` |
+| `godot/src/simulation/combat/v63_human_skill_combat_system.gd` | `afa9ffce8f59d142eeb4ac58aa9034e57e46dbfd` |
+| `godot/src/simulation/combat/map_battle_v2.gd` | `9076223b7309a71d89981c64c36fb46d8bf3ab27` |
+Static source verification only, no Godot test or runtime/Save/asset/CI alteration. Source data must be re-read at each branch intake, not assume historical spec implements features. Prior D16 per-node audit A/B/C, coefficients, transmission and reference benchmark files remain valuable; do not redo bulk simulations just for count. This contract resolves design precedence; exact per-node semantics, unlocks, coefficients and runtime feasibility remain open. No full D16 closure claim.

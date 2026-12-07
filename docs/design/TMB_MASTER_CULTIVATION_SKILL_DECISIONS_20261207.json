@@ -1,0 +1,208 @@
+{
+  "schema": "tmb.master_cultivation_skill_decisions.v1",
+  "date": "2026-12-07",
+  "status": "OWNER_LOCKED_DESIGN_DIRECTION_ONLY",
+  "owner_confirmation": "M01C, M02C, M03C, M04C, M05C, M06C, M07C, M08C, M09C, M10C, M11C, M12C, M13C, M14C",
+  "baseline": "0ecc0c55723c52f49346fe332ab8485e9c1fad16",
+  "pr": 72,
+  "branch": "integration/pve-p0-playable-ui-20261103",
+  "master": "docs/design/TMB_MASTER_CULTIVATION_SKILL_DESIGN_20261207.md",
+  "decisions": [
+    {
+      "id": "M01",
+      "choice": "C",
+      "status": "OWNER_LOCKED",
+      "rule": "Tiến hóa họ kỹ năng xuyên suốt 30 đại cảnh, không thiết kế 30 bộ skill."
+    },
+    {
+      "id": "M02",
+      "choice": "C",
+      "status": "OWNER_LOCKED",
+      "rule": "Giữ quyền học và sở hữu skill cơ sở; mở năng lực nâng cao theo mốc, không áp gate mới ngầm."
+    },
+    {
+      "id": "M03",
+      "choice": "C",
+      "status": "OWNER_LOCKED",
+      "rule": "Khai báo cơ sở Tu Vi / Luyện Thể / Hybrid theo từng năng lực; hai tiến trình độc lập."
+    },
+    {
+      "id": "M04",
+      "choice": "C",
+      "status": "OWNER_LOCKED",
+      "rule": "Pháp Thân là trạng thái thân thể; Pháp Tướng là hình thái biểu hiện, cơ chế riêng theo nhánh, không mặc định summon."
+    },
+    {
+      "id": "M05",
+      "choice": "C",
+      "status": "OWNER_LOCKED",
+      "rule": "Pháp Vực chuyên biệt theo nhánh; Trận Tu có ưu thế bố trí, duy trì, tương tác trận pháp."
+    },
+    {
+      "id": "M06",
+      "choice": "C",
+      "status": "OWNER_LOCKED",
+      "rule": "Đại Đạo là sự hoàn thiện công pháp, thần thông, Pháp Tắc và Đạo Lịch; không EXP mới."
+    },
+    {
+      "id": "M07",
+      "choice": "C",
+      "status": "OWNER_LOCKED",
+      "rule": "Pháp Tắc chỉ đổi quy tắc hữu hạn có điều kiện, giới hạn, đối sách, giữ Core/Boss."
+    },
+    {
+      "id": "M08",
+      "choice": "C",
+      "status": "OWNER_LOCKED",
+      "rule": "Giữ 12 trường phái / 36 nhánh; mỗi nhánh có vòng lặp, vai trò, điểm yếu thực sự."
+    },
+    {
+      "id": "M09",
+      "choice": "C",
+      "status": "OWNER_LOCKED",
+      "rule": "Giữ họ/ID/tiền nhiệm Nhân–Tiên–Thần và A/B; tiến hóa có khác biệt cơ chế, không chỉ chỉ số."
+    },
+    {
+      "id": "M10",
+      "choice": "C",
+      "status": "OWNER_LOCKED",
+      "rule": "Giữ tối đa 12 ô: 1 thường,1 thân pháp,4 chủ động,1 đại chiêu,5 nội tại; thiên phú dẫn xuất; 1 Chủ Tu+2 Phụ Tu."
+    },
+    {
+      "id": "M11",
+      "choice": "C",
+      "status": "OWNER_LOCKED",
+      "rule": "Học qua nguồn hợp lệ, truyền thừa, thực chiến, tự ngộ, nghiên cứu; giữ kinh tế, thời gian, ownership/receipt."
+    },
+    {
+      "id": "M12",
+      "choice": "C",
+      "status": "OWNER_LOCKED",
+      "rule": "Một danh mục cơ chế chung; mở rộng có tổng điều phối duyệt, không code riêng trái luật."
+    },
+    {
+      "id": "M13",
+      "choice": "C",
+      "status": "OWNER_LOCKED",
+      "rule": "AI tự chiến đấu; không universal Mana/Nộ Khí/Kiếm Ý; trạng thái/bộ đếm hữu hạn nếu cần."
+    },
+    {
+      "id": "M14",
+      "choice": "C",
+      "status": "OWNER_LOCKED",
+      "rule": "Chốt cơ chế, tiến hóa và runtime contract trước VFX; Studio V2, VFX HOLD."
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "C01",
+      "conflict": "3 hệ Kiếm–Thể–Pháp lịch sử vs 12 school/36 branch",
+      "authority": "M08C",
+      "resolution": "12 school là chuẩn nghiên cứu; không xóa hoặc tự map legacy. Giữ mọi source ID và lịch sử."
+    },
+    {
+      "id": "C02",
+      "conflict": "11 ô cũ và mô hình D16 4 active incl mobility/ultimate vs runtime 12",
+      "authority": "M10C",
+      "resolution": "Runtime 1 basic+1 mobility+4 active+1 ultimate+5 passive; innate dẫn xuất, 3 ô công pháp riêng. Mô hình cũ là bằng chứng lịch sử, benchmark lại khi có thiết kế mới."
+    },
+    {
+      "id": "C03",
+      "conflict": "30 đại cảnh vs 3 thế hệ skill",
+      "authority": "M01C,M02C",
+      "resolution": "30 mốc năng lực mang tính định hướng, không thêm node theo mỗi cảnh. Giữ đường học hiện hữu; không tước quyền hoặc grant tự động."
+    },
+    {
+      "id": "C04",
+      "conflict": "Mốc 1/11/21 R24 vs 21/25/29 công pháp và rare",
+      "authority": "M02C,M09C,M11C",
+      "resolution": "1/11/21 là required_realm trên 1408 route, không phải điều kiện duy nhất; 21/25/29 là công pháp stage. Rare có route/parent/receipt riêng; Vạn Kiếm rare A hiện r21, 40 practice, 2500 mastery, 480 contribution+192 LT, 288 ticks. Không tự chuyển r29."
+    },
+    {
+      "id": "C05",
+      "conflict": "Pháp Thân là đại cảnh Body 12 vs trạng thái combat",
+      "authority": "M03C,M04C",
+      "resolution": "Pháp Thân cảnh giới là nền tảng; trạng thái cần nội dung/điều kiện rõ. Không thêm HP/summon tự động. Pháp Tướng có thể chỉ VFX, trạng thái hoặc summon thật theo hợp đồng."
+    },
+    {
+      "id": "C06",
+      "conflict": "A/B từng family vs runtime lineage toàn nhánh",
+      "authority": "M09C",
+      "resolution": "Cùng family một node; runtime equip loại successor khác lineage trong cùng branch. Không tự cho mix A/B; bảo toàn học/mastery/history và switching ngoài combat."
+    },
+    {
+      "id": "C07",
+      "conflict": "D16 cũ rare r29+ benchmark vs source R24",
+      "authority": "M09C,M11C",
+      "resolution": "Benchmark lịch sử có giả định; runtime gate và earned receipt mới là quyền học; không diễn giải benchmark thành grant."
+    },
+    {
+      "id": "C08",
+      "conflict": "Khống chế/displacement/Pháp Tắc trong spec vs engine support chưa đủ",
+      "authority": "M07C,M12C",
+      "resolution": "Phân loại SOURCE_CONSUMER / LEGACY_DESIGN_ONLY / PROPOSED / DEFERRED; không coi mô tả là live. Không sửa Boss hoặc Core."
+    },
+    {
+      "id": "C09",
+      "conflict": "Tài nguyên chiến đấu, hiệu ứng và kinh tế",
+      "authority": "M06C,M11C,M13C",
+      "resolution": "Không tạo đường EXP Đại Đạo, Mana chung, phí mới hoặc tiêu Phù vật phẩm chỉ vì tên môn phái. Giữ R24 ECONOMY FREEZE."
+    },
+    {
+      "id": "C10",
+      "conflict": "VFX Human-first SOP vs năng lực mới",
+      "authority": "M14C",
+      "resolution": "Không bãi bỏ SOP; thiết kế contract trước; native/art acceptance vẫn riêng, VFX HOLD. Không mở sản xuất Cửu Long."
+    }
+  ],
+  "locked": [
+    "EXP",
+    "Core",
+    "Boss",
+    "+25",
+    "ECONOMY FREEZE",
+    "VFX HOLD",
+    "ONE GAME",
+    "Web only",
+    "Save unchanged",
+    "no CI cancellation",
+    "no merge main"
+  ],
+  "counts": {
+    "schools": 12,
+    "branches": 36,
+    "families": 420,
+    "nodes": 2196,
+    "r24_direct_skill_routes": 1408,
+    "r24_techniques": 252,
+    "sword": {
+      "shared_nodes": 6,
+      "branch_nodes": 59,
+      "school_total": 183
+    }
+  },
+  "sources": {
+    "docs/REALM_LADDER_V2_SPEC.md": "a7a6f0744c8d4f5b5a950f094a315e511006d557",
+    "docs/BODY_CULTIVATION_V2_SPEC.md": "6ac7fdf4654c45e35c061ebc97393e87030af894",
+    "docs/COMBAT_SKILLS_V2_SPEC.md": "1975205ef4ce8387ec3a471a5c11f14f22e4dfb8",
+    "docs/CULTIVATION_PATH_V2_SPEC.md": "0464e94cefd8d941c6d989a1dec2ced7cc674c95",
+    "docs/TECHNIQUE_V2_SPEC.md": "aedd26ebc5894b97de419d70b35c79611a929aa9",
+    "docs/design/TMB_DESIGN_COMPLETION_MASTER_20261118.md": "36538b613798c7416020e02f53ae3eed25c4252c",
+    "godot/data/presentation/pixel_fantasy_skill_atlas_v1.json": "e595cf4e4dba932c7caaa17a0d50219a356ed9f8",
+    "godot/data/combat/r24_direct_skill_study.json": "a6682220cf623698dbb7e5cf3fedbc8a00deae23",
+    "godot/data/combat/r24_earned_techniques.json": "cbd6c6162b46eca51ae83b2df265a2e7bf1ba790",
+    "godot/data/combat/v63_sword_combat_catalog.json": "091a54335feb8ed2b6d328974c0540ef0357c189",
+    "godot/src/simulation/combat/v63_human_skill_combat_system.gd": "afa9ffce8f59d142eeb4ac58aa9034e57e46dbfd",
+    "godot/src/simulation/combat/map_battle_v2.gd": "9076223b7309a71d89981c64c36fb46d8bf3ab27"
+  },
+  "not_approved": [
+    "per-node coefficients",
+    "new capability exact gate and migration",
+    "new effect consumers",
+    "new economics",
+    "runtime activation",
+    "VFX production",
+    "release"
+  ],
+  "research_state": "W01 ready; 0/36 branch research accepted"
+}
