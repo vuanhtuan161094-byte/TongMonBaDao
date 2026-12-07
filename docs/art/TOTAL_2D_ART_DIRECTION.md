@@ -1,4 +1,7 @@
 # TÔNG MÔN BÁ ĐẠO — TOTAL 2D ART DIRECTION
+
+> **Character-only override (2026-12-07):** [Final Character Master Pipeline](../P3_ART_BIBLE.md#final-character-master-pipeline-owner-acb-2026-12-07) is current. Older character style/sample observations below are retained historical evidence, not permission for new pixel or semi-chibi candidates. The 2D world/VFX contracts and VFX HOLD are unchanged.
+
 2026-12-07 ICT. Owner correction: this is a 2D game. Single product Draft PR72. This is a visual sample audit, **not exhaustive per-asset acceptance or a new Art-First SOP**. Preserve AGENTS, source art, World T4/Total Living/Imperial MAP01 source authority, 24 AS-CHAR, existing owner gates, VFX HOLD and all gameplay/Save/EXP/Core/Boss locks. No 3D game, no new branch, no merge, no CI cancellation.
 
 ## Evidence directly inspected in this task

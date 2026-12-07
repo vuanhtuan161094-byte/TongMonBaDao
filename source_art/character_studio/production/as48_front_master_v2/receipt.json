@@ -1,0 +1,89 @@
+{
+  "status": "STATIC_CANDIDATE_OWNER_REVIEW_OPEN",
+  "source_size": [
+    1214,
+    1295
+  ],
+  "canvas_size": [
+    1536,
+    1536
+  ],
+  "weapon_asset": "original vector blade/guard inspired by AS48 source jian; original illustrated grip retained",
+  "weapon_placement_xy": [
+    232,
+    216
+  ],
+  "axis_source_x": 322,
+  "axis_canvas_x": 481,
+  "blade_sample_rows": 355,
+  "blade_mask_midpoint_minmax": [
+    89.5,
+    89.5
+  ],
+  "blade_mask_midpoint_max_abs_dev_from_raster_axis": 0.0,
+  "grip_region_unchanged_after_cleanup": true,
+  "body_transform": "translation only; alpha <16 zero and >=250 opaque",
+  "canvas_offset": [
+    159,
+    132
+  ],
+  "provisional_ground_pivot": [
+    756,
+    1420
+  ],
+  "runtime_acceptance": false,
+  "owner_art_approval": false,
+  "files": {
+    "AS48_FRONT_V2_illustration.png": {
+      "bytes": 1779153,
+      "sha256": "1018f74df25c39aca8203cbd35d49f00b5d5535048124e1f202fc51ee78e75d6",
+      "git_blob_sha1": "7cba65a337e18cdbd3ce32cbdec54857183f11ee"
+    },
+    "jian_front_rigid.svg": {
+      "bytes": 2501,
+      "sha256": "7adbe7cf6d5e0dfc16fed0f63a3b1efda327cbc03908e0c5fa72b482238ab367",
+      "git_blob_sha1": "0de5d37ac8ad48b61b2d24c00d2da6f32aecede4"
+    },
+    "AS48_JIAN_RIGID.png": {
+      "bytes": 36993,
+      "sha256": "341eefe90b034375b30affbf550486c663fa7661f1a02fe7ddc97f979dd5abb4",
+      "git_blob_sha1": "24cca92fa34529b093f0c0387eae8949607b0b21"
+    },
+    "AS48_FRONT_MASTER_V2.png": {
+      "bytes": 1652287,
+      "sha256": "ad310758838bdbe02571b900e6e1708edae449595a9a8dd731b7f7bbd573d0a9",
+      "git_blob_sha1": "9c43a278e036580b70cd9338ffe0fdea64ca24bb"
+    },
+    "AS48_SCALE_REVIEW.png": {
+      "bytes": 55065,
+      "sha256": "183af7ac5a87a1e62107151d271f37ce1a7e40edb71a36d6fe6616cff887287e",
+      "git_blob_sha1": "74fb55e972b5b1437ad51cb8ee76c7ae927a9803"
+    },
+    "bake_front.py": {
+      "bytes": 3248,
+      "sha256": "9c8a186a222302e7923337dcfd246e371890032270c897552fd5e99386ef1eb9",
+      "git_blob_sha1": "dde38708fe2033d989895d5267a8f3f1f7e1dc16"
+    }
+  },
+  "alpha_review": {
+    "fully_transparent": 1613171,
+    "partial": 34249,
+    "opaque": 711876,
+    "bounds_alpha128": [
+      380,
+      135,
+      1276,
+      1422
+    ],
+    "nonzero_boundary_pixels": 0
+  },
+  "source_gen_id": "2ea88a2e-e31a-45f7-902a-762e7d4a05ee",
+  "source_brief": "AS48 original identity: silver ponytail, violet eyes, navy/teal/gold; oversized head and eyes, wide grumpy mischievous mouth, tiny compact body, vivid non-gloomy painted 2D; front view; isolated RGBA, grip held vertically, no blade in source, no VFX; final rigid blade and guard composited offline.",
+  "limitations": [
+    "No measured anatomical ratio or native/gameplay acceptance.",
+    "Blade/guard created as new vector geometry, not original jian binary. Painted grip retained and manually aligned; no full weapon 3D rotation/occlusion validation.",
+    "Some original illustration edge fringe may remain; alpha threshold cleanup not exhaustive matting.",
+    "Source generator exact expanded prompt unavailable; owner brief and generation ID recorded.",
+    "Provisional authoring pivot only."
+  ]
+}

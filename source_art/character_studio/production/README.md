@@ -1,4 +1,7 @@
 # Kiếm Tu — R5-R3 consolidated production
+
+> **LEGACY character authoring instructions / retained evidence.** New owner A+C+B pipeline: [P3 Art Bible](../../../docs/P3_ART_BIBLE.md#final-character-master-pipeline-owner-acb-2026-12-07). Existing Studio R4 engine and V3 review extension retained; no pixel-only alpha/sampling, old frame-count mandate or mandatory runtime weapon overlay for new candidates. AS48 Front V2 only, no animation/runtime before separate approval. All historical clips, source and tests below preserved.
+
 One canonical directory for the current character. Studio R4 engine unchanged. No new version, no rig, no merge, no Codex Cloud. Preserve approved front pose. All 24 embedded source PNG layers are in project.studio.json and Studio_R4.html. directions_comparison.png is the exact prior four-direction comparison (top original, bottom accessory, front/right/back/left).
 
 ## Complete as one batch

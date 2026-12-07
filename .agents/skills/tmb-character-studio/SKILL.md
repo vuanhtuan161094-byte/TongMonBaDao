@@ -3,6 +3,9 @@ name: tmb-character-studio
 description: Author and review isolated TMB character animation candidates using locked illustrated master art, Studio and pixel inspection. Use for R5 and later modular character work.
 ---
 # Character Studio V3 — owner R5-R1, 2026-12-02
+
+> **LEGACY character authoring instructions / retained evidence.** New owner A+C+B pipeline: [P3 Art Bible](../../../docs/P3_ART_BIBLE.md#final-character-master-pipeline-owner-acb-2026-12-07). Existing Studio R4 engine and V3 review extension retained; no pixel-only alpha/sampling, old frame-count mandate or mandatory runtime weapon overlay for new candidates. AS48 Front V2 only, no animation/runtime before separate approval. All historical clips, source and tests below preserved.
+
 Read root AGENTS and game-production-toolchain. Work on an isolated candidate; keep existing 24 AS-CHAR runtime sets and all gameplay unchanged. No rig, no Codex Cloud, no merge. R4 art is the candidate identity reference, not permission to replace production art.
 1. Lock approved candidate master PNGs, identity sheet, source SHA256, palette, canvas and root. ImageGen is for source illustration/key poses, never for blind production or automatic PASS. Reject art with wrong character, distorted face, missing limbs, changing costume, or incomplete action. Do not draw body/face using crude procedural geometry. Do not stretch the head or paste arbitrary eyes over the face.
 2. First authorize and complete one action and one direction only. For run: contact/support/airborne/reach, repeat with opposite leg. Six to eight authored poses are a reasonable start; preserve genuine poses, never duplicate to meet quota. Use one uniform scale and manually reviewed root/contact alignment; don't force airborne feet onto ground. No independent bbox autoscale.

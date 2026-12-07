@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="540" viewBox="0 0 180 540">
+<defs>
+ <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#384866"/><stop offset=".13" stop-color="#e3faff"/><stop offset=".28" stop-color="#96b9d2"/><stop offset=".49" stop-color="#edfaff"/><stop offset=".5" stop-color="#56758f"/><stop offset=".7" stop-color="#b6d5e1"/><stop offset=".88" stop-color="#f6fbff"/><stop offset="1" stop-color="#34465d"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#fff6b8"/><stop offset=".23" stop-color="#e7b957"/><stop offset=".47" stop-color="#a25a23"/><stop offset=".65" stop-color="#ffe98b"/><stop offset="1" stop-color="#7e3c19"/></linearGradient>
+ <linearGradient id="jade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6ffff"/><stop offset=".32" stop-color="#45e6ef"/><stop offset=".62" stop-color="#0098ac"/><stop offset="1" stop-color="#035067"/></linearGradient>
+</defs>
+<!-- exact straight longitudinal x=90 axis; symmetric outline, no freehand deformation -->
+<path d="M90 8 L110 63 L116 453 L109 479 L90 497 L71 479 L64 453 L70 63 Z" fill="url(#steel)" stroke="#192334" stroke-width="4" stroke-linejoin="round"/>
+<path d="M90 13 L73 65 L67 451 L73 474 L90 488 Z" fill="#f0fbff" opacity=".42"/>
+<path d="M90 13 L107 65 L113 451 L107 474 L90 488 Z" fill="#8fa9c2" opacity=".33"/>
+<path d="M90 62 L90 465" stroke="#e8fbff" stroke-width="2.2"/>
+<path d="M90 330 L95 385 L90 466 L85 385 Z" fill="url(#jade)" stroke="#42657c" stroke-width="1.2"/>
+<path d="M90 425 L107 451 L103 479 L90 493 L77 479 L73 451 Z" fill="#506781" stroke="#d8ebf2" stroke-width="2.5"/>
+<!-- mirrored gold guard, centered on the same blade/handle axis -->
+<path d="M90 468 C71 486 56 484 23 462 L36 490 L11 484 Q18 511 48 520 L70 514 L90 537 L110 514 L132 520 Q162 511 169 484 L144 490 L157 462 C124 484 109 486 90 468 Z" fill="url(#gold)" stroke="#46271d" stroke-width="4" stroke-linejoin="round"/>
+<path d="M90 477 C66 492 50 491 27 479 L44 500 L28 497 Q38 510 50 512 L71 503 L90 526 L109 503 L130 512 Q142 510 152 497 L136 500 L153 479 C130 491 114 492 90 477 Z" fill="#224563" stroke="#fff0b1" stroke-width="2.6"/>
+<path d="M90 473 L111 500 L90 527 L69 500 Z" fill="url(#gold)" stroke="#693d23" stroke-width="2"/>
+<path d="M90 480 L104 500 L90 519 L76 500 Z" fill="url(#jade)" stroke="#dcffff" stroke-width="1.6"/>
+<path d="M90 482 L90 500 L77 500 Z" fill="#c9ffff" opacity=".8"/>
+</svg>
