@@ -1627,6 +1627,1123 @@
           ]
         ],
         "next_validation": "Use W01 for shared hit/target/proc/guard semantics; percent HP optional, not forced into Sword. For school-specific validation use source Huyet Quyen and Huyet Nguyet override as negative tests before future wave. Check 1/3/6/12/18 targets and 1–4 hits, low/high HP and ATK, misses/death/shields, 1/6/30 actors, root dedup, actual ticks and independent cooldowns. Existing B2/B3/B4/B6/B7 cover activation gates. No runtime or node acceptance."
+      },
+      "total_mechanics_closure": {
+        "status": "PROPOSED_TOTAL_MECHANICS_OWNER_REVIEW_NOT_RUNTIME",
+        "source_head": "ff96329a10da40a5a96c4bda574ea1b4432a0519",
+        "inherits": "aa3e63b646121fdf14d9a8f7f1fa36415316a6fe",
+        "owner_scope": "Owner selected TOTAL SKILL MECHANICS CLOSURE and explicitly asked for all occupants in zone. This approves review only, not lock, source or runtime change.",
+        "precedence": "M01–14, Grandmaster envelope, prior M/AT/RD proposals and B1–B7 unchanged; new ALL alternatives must be explicitly approved, not silently replace capped source/W01 modes.",
+        "source_audit": {
+          "atlas_blob": "3cf2595ebee7a31ad28504ec68b627b4c193cff0",
+          "source_blobs_match": "14/14 checked at aa3e63b6; intervening changes only checkpoint/art/Studio docs",
+          "nodes": 2196,
+          "families": 420,
+          "schools": 12,
+          "branches": 36,
+          "source_shapes": {
+            "single_target": 1798,
+            "circle": 288,
+            "line": 110
+          },
+          "formation_zones": [
+            {
+              "id": "tmb.skill.formation.sat_phat_tran.active_01.human",
+              "raw_cap": 3,
+              "ratio_per_tick": 0.28,
+              "radius": 1.1,
+              "duration": 3.2,
+              "interval": 1,
+              "pulses": 3,
+              "source_full_exposure_ratio": 0.84
+            },
+            {
+              "id": "tmb.skill.formation.sat_phat_tran.active_01.immortal.a",
+              "raw_cap": 3,
+              "ratio_per_tick": 0.355,
+              "radius": 1.18,
+              "duration": 3.45,
+              "interval": 1,
+              "pulses": 3,
+              "source_full_exposure_ratio": 1.065
+            },
+            {
+              "id": "tmb.skill.formation.sat_phat_tran.active_01.immortal.b",
+              "raw_cap": 3,
+              "ratio_per_tick": 0.365,
+              "radius": 1.18,
+              "duration": 3.45,
+              "interval": 1,
+              "pulses": 3,
+              "source_full_exposure_ratio": 1.095
+            },
+            {
+              "id": "tmb.skill.formation.sat_phat_tran.active_01.divine.a",
+              "raw_cap": 3,
+              "ratio_per_tick": 0.43,
+              "radius": 1.26,
+              "duration": 3.7,
+              "interval": 1,
+              "pulses": 3,
+              "source_full_exposure_ratio": 1.29
+            },
+            {
+              "id": "tmb.skill.formation.sat_phat_tran.active_01.divine.b",
+              "raw_cap": 3,
+              "ratio_per_tick": 0.44,
+              "radius": 1.26,
+              "duration": 3.7,
+              "interval": 1,
+              "pulses": 3,
+              "source_full_exposure_ratio": 1.32
+            },
+            {
+              "id": "tmb.skill.formation.sat_phat_tran.active_02.human",
+              "raw_cap": 3,
+              "ratio_per_tick": 0.23,
+              "radius": 1.5,
+              "duration": 4.2,
+              "interval": 1,
+              "pulses": 4,
+              "source_full_exposure_ratio": 0.92
+            },
+            {
+              "id": "tmb.skill.formation.sat_phat_tran.active_02.immortal.a",
+              "raw_cap": 3,
+              "ratio_per_tick": 0.305,
+              "radius": 1.58,
+              "duration": 4.45,
+              "interval": 1,
+              "pulses": 4,
+              "source_full_exposure_ratio": 1.22
+            },
+            {
+              "id": "tmb.skill.formation.sat_phat_tran.active_02.immortal.b",
+              "raw_cap": 3,
+              "ratio_per_tick": 0.315,
+              "radius": 1.58,
+              "duration": 4.45,
+              "interval": 1,
+              "pulses": 4,
+              "source_full_exposure_ratio": 1.26
+            },
+            {
+              "id": "tmb.skill.formation.sat_phat_tran.active_02.divine.a",
+              "raw_cap": 3,
+              "ratio_per_tick": 0.38,
+              "radius": 1.66,
+              "duration": 4.7,
+              "interval": 1,
+              "pulses": 4,
+              "source_full_exposure_ratio": 1.52
+            },
+            {
+              "id": "tmb.skill.formation.sat_phat_tran.active_02.divine.b",
+              "raw_cap": 3,
+              "ratio_per_tick": 0.39,
+              "radius": 1.66,
+              "duration": 4.7,
+              "interval": 1,
+              "pulses": 4,
+              "source_full_exposure_ratio": 1.56
+            },
+            {
+              "id": "tmb.skill.formation.sat_phat_tran.active_04.human",
+              "raw_cap": 3,
+              "ratio_per_tick": 0.31,
+              "radius": 1.25,
+              "duration": 3,
+              "interval": 1,
+              "pulses": 2,
+              "source_full_exposure_ratio": 0.62
+            },
+            {
+              "id": "tmb.skill.formation.sat_phat_tran.active_04.immortal.a",
+              "raw_cap": 3,
+              "ratio_per_tick": 0.385,
+              "radius": 1.33,
+              "duration": 3.25,
+              "interval": 1,
+              "pulses": 3,
+              "source_full_exposure_ratio": 1.155
+            },
+            {
+              "id": "tmb.skill.formation.sat_phat_tran.active_04.immortal.b",
+              "raw_cap": 3,
+              "ratio_per_tick": 0.395,
+              "radius": 1.33,
+              "duration": 3.25,
+              "interval": 1,
+              "pulses": 3,
+              "source_full_exposure_ratio": 1.185
+            },
+            {
+              "id": "tmb.skill.formation.sat_phat_tran.active_04.divine.a",
+              "raw_cap": 3,
+              "ratio_per_tick": 0.46,
+              "radius": 1.41,
+              "duration": 3.5,
+              "interval": 1,
+              "pulses": 3,
+              "source_full_exposure_ratio": 1.38
+            },
+            {
+              "id": "tmb.skill.formation.sat_phat_tran.active_04.divine.b",
+              "raw_cap": 3,
+              "ratio_per_tick": 0.47,
+              "radius": 1.41,
+              "duration": 3.5,
+              "interval": 1,
+              "pulses": 3,
+              "source_full_exposure_ratio": 1.41
+            },
+            {
+              "id": "tmb.skill.formation.sat_phat_tran.ultimate.human",
+              "raw_cap": 3,
+              "ratio_per_tick": 0.35,
+              "radius": 1.9,
+              "duration": 4.2,
+              "interval": 1,
+              "pulses": 4,
+              "source_full_exposure_ratio": 1.4
+            },
+            {
+              "id": "tmb.skill.formation.sat_phat_tran.ultimate.immortal.a",
+              "raw_cap": 3,
+              "ratio_per_tick": 0.425,
+              "radius": 1.98,
+              "duration": 4.45,
+              "interval": 1,
+              "pulses": 4,
+              "source_full_exposure_ratio": 1.7
+            },
+            {
+              "id": "tmb.skill.formation.sat_phat_tran.ultimate.immortal.b",
+              "raw_cap": 3,
+              "ratio_per_tick": 0.435,
+              "radius": 1.98,
+              "duration": 4.45,
+              "interval": 1,
+              "pulses": 4,
+              "source_full_exposure_ratio": 1.74
+            },
+            {
+              "id": "tmb.skill.formation.sat_phat_tran.ultimate.divine.a",
+              "raw_cap": 3,
+              "ratio_per_tick": 0.5,
+              "radius": 2.06,
+              "duration": 4.7,
+              "interval": 1,
+              "pulses": 4,
+              "source_full_exposure_ratio": 2
+            },
+            {
+              "id": "tmb.skill.formation.sat_phat_tran.ultimate.divine.b",
+              "raw_cap": 3,
+              "ratio_per_tick": 0.51,
+              "radius": 2.06,
+              "duration": 4.7,
+              "interval": 1,
+              "pulses": 4,
+              "source_full_exposure_ratio": 2.04
+            },
+            {
+              "id": "tmb.skill.formation.sat_phat_tran.ultimate.rare.a",
+              "raw_cap": 3,
+              "ratio_per_tick": 0.52,
+              "radius": 2.1,
+              "duration": 4.9,
+              "interval": 1,
+              "pulses": 4,
+              "source_full_exposure_ratio": 2.08
+            },
+            {
+              "id": "tmb.skill.formation.sat_phat_tran.ultimate.rare.b",
+              "raw_cap": 3,
+              "ratio_per_tick": 0.53,
+              "radius": 2.1,
+              "duration": 4.9,
+              "interval": 1,
+              "pulses": 4,
+              "source_full_exposure_ratio": 2.12
+            }
+          ],
+          "consumer": {
+            "path": "godot/src/simulation/combat/v63_formation_skill_combat_system.gd",
+            "blob": "f4997aaebaa66811345527387d81bdb4124f240d",
+            "lines": "7–9,107–110,189–350",
+            "rule": "22 Sát Phạt Trận zone rows, cap3/tick, 1 active owner, radius1.1–2.1, duration3–4.9s, interval1s. Source technical bounds radius12/duration30/interval.25–5. Dynamic eligible opponents nearest then ID, first tick after interval, expire t>=end; crit eligible true and lifesteal false, practice once root. Owner death/gate/invalid ownership clears; no all-area current consumer."
+          },
+          "ordinary": "v63_human_skill_combat_system.gd L1853–1942 cap3 circle/line; party guard/heal/cleanse filter, no automatic aura.",
+          "summons": "v63_summon_skill_combat_system.gd MAX_ACTIVE_SUMMONS6/MAX_PER_OWNER1/duration60 technical maximum; actual owner/summon expiration and capped attack. Keep existing."
+        },
+        "targeting_modes": [
+          {
+            "id": "TARGET_CAPPED",
+            "status": "KEEP",
+            "rule": "Existing authored single/circle/line cap, real position/side/party, stable order; no source rewrite."
+          },
+          {
+            "id": "AREA_ALL_BURST",
+            "status": "PROPOSED",
+            "rule": "All unique eligible actors within committed finite shape at release; one snapshot/root; no refill or extra pulse."
+          },
+          {
+            "id": "AREA_ALL_PULSE",
+            "status": "PROPOSED",
+            "rule": "All unique eligible actors within zone each scheduled pulse; finite duration/interval/radius and source-equivalent packet budget."
+          },
+          {
+            "id": "AURA_ALL_PARTY",
+            "status": "PROPOSED",
+            "rule": "All eligible party members physically inside; existing party cap6; fixed lower authored per-recipient effect; no reentry reset."
+          },
+          {
+            "id": "AURA_ALL_ENEMY_SOFT",
+            "status": "PROPOSED",
+            "rule": "All eligible enemies inside finite modest debuff/slow field, actual resistance/immunity; no new hard CC or Boss effect."
+          }
+        ],
+        "all_area": {
+          "eligibility": "Unique alive legal encounter actors, explicit side/party/summon scope, valid position/geometry at sample. Not whole map; immunity/resistance still applies. Snapshot cohort before settling, no redistribution when miss/dead/resist/absorb. Deterministic tie and root attribution.",
+          "damage": "For N>0: each raw packet R*min(1,B/N), B authored equivalent full packet budget (initial B=source cap3 for 22 existing zones); total <=R*B. N=0 no target event. All occupants resolved, not full-strength damage to unlimited targets. Existing capped AoE and selected Grandmaster unchanged; this is alternative mode. No percent-HP per target or tick.",
+          "examples": [
+            {
+              "N": 1,
+              "source_hits": 1,
+              "all_hits": 1,
+              "each_fraction": 1,
+              "total_equivalent": 1
+            },
+            {
+              "N": 3,
+              "source_hits": 3,
+              "all_hits": 3,
+              "each_fraction": 1,
+              "total_equivalent": 3
+            },
+            {
+              "N": 6,
+              "source_hits": 3,
+              "all_hits": 6,
+              "each_fraction": 0.5,
+              "total_equivalent": 3
+            },
+            {
+              "N": 12,
+              "source_hits": 3,
+              "all_hits": 12,
+              "each_fraction": 0.25,
+              "total_equivalent": 3
+            },
+            {
+              "N": 18,
+              "source_hits": 3,
+              "all_hits": 18,
+              "each_fraction": 0.16666666666666666,
+              "total_equivalent": 3
+            },
+            {
+              "N": 40,
+              "source_hits": 3,
+              "all_hits": 40,
+              "each_fraction": 0.075,
+              "total_equivalent": 3
+            }
+          ],
+          "timing": "Source radius/duration/CD/1s interval retained for initial zone candidate; first tick +interval, expire t>=end. Enter before tick eligible, exit no new tick; reentry no new timer/hit. Independently applied DoT retains own expiry; remove only field-owned aura status on exit. One event per root/tick/target/channel; no catch-up bursts, free hits, or VFX-triggered damage.",
+          "overlap": "One zone per owner source. New same-channel aura strongest active with independent expiry, stable tie; do not extend strong via weak. New damage-zone same-family overlap needs explicit owner rule: recommend strongest same-family simultaneous pulse per target as alternative, not deleting valid existing independent roots. Distinct channels only explicit, no duplicate mastery/reward.",
+          "party": "New alternate full-party aura, fixed each power=g(L)*3/6 for example from existing max3 guard; applies up to six same-party inside, no dynamically increased power when ally leaves. Existing V18-TB stays cap3 until owner selects. Healing analogous bounded actual useful amount; no free cleanse spam. New all-enemy soft debuff only proposal, magnitude and resistance/ICD need approval; no hard CC/Boss rule change.",
+          "performance": "Hypothetical simultaneous 30 owners ×40 monsters ×1 pulse/s =1200 target resolutions/s before filters, not measured. Source cap3 gives max90/pulse across 30 owners. Gate full area on encounter scope, spatial query/clock, Web profile and exact replay; no hidden target drops, no cap changes now."
+        },
+        "classification": [
+          {
+            "status": "KEEP",
+            "rule": "Existing identity/12 slots/1+2 techniques/30×2, source IDs, ownership, GM envelope, Core/EXP/Boss/+25 and economy/VFX laws"
+          },
+          {
+            "status": "KEEP",
+            "rule": "Ordinary direct/crit/penetration/element/lifesteal/tier/race and existing source DoT/mark/guard/heal/cleanse/slow/summon/zone; preserve source, not live approval"
+          },
+          {
+            "status": "PROPOSED",
+            "rule": "Family mastery, qualified XP, role-based hits/targets, capped AoE spill, warning windows, guard root expiry, legal AI; existing M15–22/AT/RD"
+          },
+          {
+            "status": "PROPOSED",
+            "rule": "Optional five targeting policies, all-area finite budget, root/target/tick attribution, exit/expiry, independent aura channels"
+          },
+          {
+            "status": "PROPOSED",
+            "rule": "Optional bounded %HP or conditional low-HP alternative from special_damage_review; never each hit, each pulse or all targets; no Boss"
+          },
+          {
+            "status": "HOLD",
+            "rule": "Consumer for cap>3, all-area/auras, fan, Sword multihit, per-root guard/party, persistent zones beyond existing source; B2/B4/B6/B7"
+          },
+          {
+            "status": "HOLD",
+            "rule": "Root V2 OFF, advanced element and 15 W01 modes, rare/mentor, family Save migration, full A/B and earned/performance validation"
+          },
+          {
+            "status": "HOLD",
+            "rule": "Huyết Quyền override and Huyết Nguyệt self-cost before mastery or geometry changes; no new formula or rate"
+          },
+          {
+            "status": "REJECT",
+            "rule": "Generic instant kill, unlimited HP%/true damage/recursive proc, permanent immunity/stun, cooldown loops, unlimited summons, all-map hits, universal mana, VFX-driven damage/reward"
+          }
+        ],
+        "branch_review": [
+          {
+            "id": "bow.liep_anh",
+            "name": "Liệp Ảnh",
+            "lineages": [
+              "Truy Hồn",
+              "Xuyên Thành"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "damage": 23,
+              "passive": 27,
+              "innate": 5,
+              "mark": 4
+            },
+            "proposed_targeting": "CAPPED",
+            "tradeoff": "Precision/mark vs line pierce; no universal field",
+            "status": "KEEP_SOURCE_OTHER_PROPOSALS_PENDING"
+          },
+          {
+            "id": "bow.linh_tien",
+            "name": "Linh Tiễn",
+            "lineages": [
+              "Tụ Nguyên",
+              "Thiên Tượng"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "damage": 22,
+              "heal": 1,
+              "passive": 27,
+              "innate": 5,
+              "mark": 4
+            },
+            "proposed_targeting": "CAPPED",
+            "tradeoff": "Charge/focus vs area placement",
+            "status": "KEEP_SOURCE_OTHER_PROPOSALS_PENDING"
+          },
+          {
+            "id": "bow.thien_vu",
+            "name": "Thiên Vũ",
+            "lineages": [
+              "Tiễn Hải",
+              "Quy Nhất"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "damage": 25,
+              "passive": 27,
+              "innate": 5,
+              "mark": 2
+            },
+            "proposed_targeting": "AREA_ALL_BURST",
+            "tradeoff": "Tiễn Hải rain snapshot vs Quy Nhất focus",
+            "status": "PROPOSED_OWNER_REVIEW_CONSUMER_HOLD"
+          },
+          {
+            "id": "fist.ba_quyen",
+            "name": "Bá Quyền",
+            "lineages": [
+              "Phá Quân",
+              "Địa Liệt"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "damage": 24,
+              "guard": 1,
+              "passive": 27,
+              "innate": 5,
+              "mark": 2
+            },
+            "proposed_targeting": "AREA_ALL_BURST",
+            "tradeoff": "Địa Liệt close shockwave vs Phá Quân focus",
+            "status": "PROPOSED_OWNER_REVIEW_CONSUMER_HOLD"
+          },
+          {
+            "id": "fist.kim_cang",
+            "name": "Kim Cang",
+            "lineages": [
+              "Hộ Pháp",
+              "Phản Chấn"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "damage": 12,
+              "guard": 15,
+              "passive": 27,
+              "innate": 5
+            },
+            "proposed_targeting": "CAPPED",
+            "tradeoff": "Hộ Pháp protection vs actual Phản Chấn",
+            "status": "KEEP_SOURCE_OTHER_PROPOSALS_PENDING"
+          },
+          {
+            "id": "fist.huyet_quyen",
+            "name": "Huyết Quyền",
+            "lineages": [
+              "Huyết Ma",
+              "Huyết Sinh"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "damage": 19,
+              "mark": 5,
+              "consume_poison": 1,
+              "passive": 27,
+              "innate": 5,
+              "poison": 2
+            },
+            "proposed_targeting": "CAPPED",
+            "tradeoff": "Self HP sacrifice/override vs sustain; no blind GM multiplier",
+            "status": "KEEP_SOURCE_OTHER_PROPOSALS_PENDING"
+          },
+          {
+            "id": "poison.doc_cham",
+            "name": "Độc Châm",
+            "lineages": [
+              "Thực Cốt",
+              "Bạo Phệ"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "damage": 7,
+              "poison": 15,
+              "passive": 27,
+              "innate": 5,
+              "consume_poison": 5
+            },
+            "proposed_targeting": "CAPPED",
+            "tradeoff": "Owned stacks/consume; optional capped %HP separate",
+            "status": "KEEP_SOURCE_OTHER_PROPOSALS_PENDING"
+          },
+          {
+            "id": "poison.co_doc",
+            "name": "Cổ Độc",
+            "lineages": [
+              "Liên Tâm",
+              "Phệ Cổ"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "mark": 7,
+              "poison": 15,
+              "passive": 27,
+              "innate": 5,
+              "consume_poison": 5
+            },
+            "proposed_targeting": "AREA_ALL_PULSE",
+            "tradeoff": "Liên Tâm area application vs Phệ Cổ consume; one owner stack opportunity/root/target, no recursive spread",
+            "status": "PROPOSED_OWNER_REVIEW_CONSUMER_HOLD"
+          },
+          {
+            "id": "poison.duoc_doc",
+            "name": "Dược Độc",
+            "lineages": [
+              "Hồi Thiên",
+              "Dĩ Độc"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "damage": 3,
+              "heal": 9,
+              "cleanse": 5,
+              "poison": 7,
+              "passive": 27,
+              "innate": 5,
+              "consume_poison": 3
+            },
+            "proposed_targeting": "AURA_ALL_PARTY",
+            "tradeoff": "Useful heal vs conditional poison control",
+            "status": "PROPOSED_OWNER_REVIEW_CONSUMER_HOLD"
+          },
+          {
+            "id": "sword.ngu_kiem",
+            "name": "Ngự Kiếm",
+            "lineages": [
+              "Vân Du",
+              "Kiếm Trận"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "damage": 27,
+              "passive": 27,
+              "innate": 5
+            },
+            "proposed_targeting": "AREA_ALL_BURST",
+            "tradeoff": "V18-KT one pulse alternative; Vân Du rescue cap1",
+            "status": "PROPOSED_OWNER_REVIEW_CONSUMER_HOLD"
+          },
+          {
+            "id": "sword.sat_kiem",
+            "name": "Sát Kiếm",
+            "lineages": [
+              "Đoạn Ảnh",
+              "Tĩnh Phong"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "damage": 22,
+              "mobility": 5,
+              "passive": 27,
+              "innate": 5
+            },
+            "proposed_targeting": "CAPPED",
+            "tradeoff": "Heavy single commitment vs cadence/escape",
+            "status": "KEEP_SOURCE_OTHER_PROPOSALS_PENDING"
+          },
+          {
+            "id": "sword.ho_kiem",
+            "name": "Hộ Kiếm",
+            "lineages": [
+              "Thiết Bích",
+              "Hồi Kiếm"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "guard": 17,
+              "damage": 10,
+              "passive": 27,
+              "innate": 5
+            },
+            "proposed_targeting": "AURA_ALL_PARTY",
+            "tradeoff": "V18-TB alternative lower group power vs Hồi Kiếm self reflect",
+            "status": "PROPOSED_OWNER_REVIEW_CONSUMER_HOLD"
+          },
+          {
+            "id": "blade.cuong_dao",
+            "name": "Cuồng Đao",
+            "lineages": [
+              "Liên Trảm",
+              "Cuồng Thế"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "damage": 27,
+              "passive": 27,
+              "innate": 5
+            },
+            "proposed_targeting": "AREA_ALL_BURST",
+            "tradeoff": "Cuồng Thế sweep vs Liên Trảm split multihit",
+            "status": "PROPOSED_OWNER_REVIEW_CONSUMER_HOLD"
+          },
+          {
+            "id": "blade.tram_phach_dao",
+            "name": "Trảm Phách Đao",
+            "lineages": [
+              "Mạch Trảm",
+              "Định Phách"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "damage": 12,
+              "mark": 10,
+              "mobility": 5,
+              "passive": 27,
+              "innate": 5
+            },
+            "proposed_targeting": "CAPPED",
+            "tradeoff": "Mark/heavy payoff vs timing; no instant execute",
+            "status": "KEEP_SOURCE_OTHER_PROPOSALS_PENDING"
+          },
+          {
+            "id": "blade.tran_dao",
+            "name": "Trấn Đao",
+            "lineages": [
+              "Thiết Quan",
+              "Hồi Sơn"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "guard": 17,
+              "damage": 10,
+              "passive": 27,
+              "innate": 5
+            },
+            "proposed_targeting": "CAPPED",
+            "tradeoff": "Source guard/control vs retaliation",
+            "status": "KEEP_SOURCE_OTHER_PROPOSALS_PENDING"
+          },
+          {
+            "id": "dual_blade.anh_nhan",
+            "name": "Ảnh Nhẫn",
+            "lineages": [
+              "Vô Tung",
+              "Hư Ảnh"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "mobility": 5,
+              "damage": 22,
+              "passive": 27,
+              "innate": 5
+            },
+            "proposed_targeting": "CAPPED",
+            "tradeoff": "Mobility/single multihit",
+            "status": "KEEP_SOURCE_OTHER_PROPOSALS_PENDING"
+          },
+          {
+            "id": "dual_blade.lien_hoan",
+            "name": "Liên Hoàn",
+            "lineages": [
+              "Nối Thức",
+              "Đoạn Thức"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "damage": 27,
+              "passive": 27,
+              "innate": 5
+            },
+            "proposed_targeting": "CAPPED",
+            "tradeoff": "Combo/cadence vs focus",
+            "status": "KEEP_SOURCE_OTHER_PROPOSALS_PENDING"
+          },
+          {
+            "id": "dual_blade.huyet_nguyet",
+            "name": "Huyết Nguyệt",
+            "lineages": [
+              "Tàn Nguyệt",
+              "Viên Nguyệt"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "damage": 27,
+              "passive": 27,
+              "innate": 5
+            },
+            "proposed_targeting": "CAPPED",
+            "tradeoff": "17 HP-cost cap1 rows; new geometry requires once-root cost proof",
+            "status": "KEEP_SOURCE_OTHER_PROPOSALS_PENDING"
+          },
+          {
+            "id": "spear.pha_tran_thuong",
+            "name": "Phá Trận Thương",
+            "lineages": [
+              "Khai Lộ",
+              "Phá Giáp"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "damage": 27,
+              "passive": 27,
+              "innate": 5
+            },
+            "proposed_targeting": "CAPPED",
+            "tradeoff": "Line pierce vs remaining-DEF pressure",
+            "status": "KEEP_SOURCE_OTHER_PROPOSALS_PENDING"
+          },
+          {
+            "id": "spear.long_thuong",
+            "name": "Long Thương",
+            "lineages": [
+              "Vân Long",
+              "Lưu Thủy"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "damage": 27,
+              "passive": 27,
+              "innate": 5
+            },
+            "proposed_targeting": "AREA_ALL_BURST",
+            "tradeoff": "Finite line sweep as alternative; length/width tradeoff",
+            "status": "PROPOSED_OWNER_REVIEW_CONSUMER_HOLD"
+          },
+          {
+            "id": "spear.ho_quan_thuong",
+            "name": "Hộ Quân Thương",
+            "lineages": [
+              "Liên Trận",
+              "Trấn Tuyến"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "guard": 17,
+              "damage": 10,
+              "passive": 27,
+              "innate": 5
+            },
+            "proposed_targeting": "AURA_ALL_PARTY",
+            "tradeoff": "Finite party protection vs positional control",
+            "status": "PROPOSED_OWNER_REVIEW_CONSUMER_HOLD"
+          },
+          {
+            "id": "palm.liet_duong_chuong",
+            "name": "Liệt Dương",
+            "lineages": [
+              "Dương Ấn",
+              "Kim Ô"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "damage": 27,
+              "passive": 27,
+              "innate": 5
+            },
+            "proposed_targeting": "AREA_ALL_BURST",
+            "tradeoff": "Kim Ô fire snapshot vs conditional payoff",
+            "status": "PROPOSED_OWNER_REVIEW_CONSUMER_HOLD"
+          },
+          {
+            "id": "palm.han_ngoc_chuong",
+            "name": "Hàn Ngọc",
+            "lineages": [
+              "Băng Tâm",
+              "Hàn Nguyệt"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "damage": 5,
+              "slow": 22,
+              "passive": 27,
+              "innate": 5
+            },
+            "proposed_targeting": "AURA_ALL_ENEMY_SOFT",
+            "tradeoff": "Finite slow zone vs targeted control; no hard freeze expansion",
+            "status": "PROPOSED_OWNER_REVIEW_CONSUMER_HOLD"
+          },
+          {
+            "id": "palm.hoi_phong_chuong",
+            "name": "Hồi Phong",
+            "lineages": [
+              "Thanh Phong",
+              "Từ Huyền"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "heal": 17,
+              "cleanse": 5,
+              "guard": 5,
+              "passive": 27,
+              "innate": 5
+            },
+            "proposed_targeting": "AURA_ALL_PARTY",
+            "tradeoff": "Useful heal/guard vs immediate cleanse",
+            "status": "PROPOSED_OWNER_REVIEW_CONSUMER_HOLD"
+          },
+          {
+            "id": "formation.tu_linh_tran",
+            "name": "Tụ Linh Trận",
+            "lineages": [
+              "An Mạch",
+              "Hồi Nguyên"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "guard": 17,
+              "damage": 10,
+              "passive": 27,
+              "innate": 5
+            },
+            "proposed_targeting": "AURA_ALL_PARTY",
+            "tradeoff": "Finite placed party ward vs direct utility",
+            "status": "PROPOSED_OWNER_REVIEW_CONSUMER_HOLD"
+          },
+          {
+            "id": "formation.phong_toa_tran",
+            "name": "Phong Tỏa Trận",
+            "lineages": [
+              "Cửu Cung",
+              "Thập Phương"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "slow": 27,
+              "passive": 27,
+              "innate": 5
+            },
+            "proposed_targeting": "AURA_ALL_ENEMY_SOFT",
+            "tradeoff": "Finite soft denial vs stronger targeted slow",
+            "status": "PROPOSED_OWNER_REVIEW_CONSUMER_HOLD"
+          },
+          {
+            "id": "formation.sat_phat_tran",
+            "name": "Sát Phạt Trận",
+            "lineages": [
+              "Liệt Địa",
+              "Thiên Cơ"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "formation_zone": 22,
+              "damage": 5,
+              "passive": 27,
+              "innate": 5
+            },
+            "proposed_targeting": "AREA_ALL_PULSE",
+            "tradeoff": "22 source rows first candidate; coverage vs focused damage",
+            "status": "PROPOSED_OWNER_REVIEW_CONSUMER_HOLD"
+          },
+          {
+            "id": "summon.kiem_linh",
+            "name": "Kiếm Linh",
+            "lineages": [
+              "Kiếm Tâm",
+              "Cổ Khế"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "summon": 12,
+              "damage": 10,
+              "guard": 5,
+              "passive": 27,
+              "innate": 5
+            },
+            "proposed_targeting": "CAPPED",
+            "tradeoff": "One actual actor/owner, no visual sword hit",
+            "status": "KEEP_SOURCE_OTHER_PROPOSALS_PENDING"
+          },
+          {
+            "id": "summon.linh_thu",
+            "name": "Linh Thú",
+            "lineages": [
+              "Hữu Tín",
+              "Sơn Linh"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "summon": 12,
+              "damage": 10,
+              "guard": 5,
+              "passive": 27,
+              "innate": 5
+            },
+            "proposed_targeting": "CAPPED",
+            "tradeoff": "Actual summon area vs focus, no unproved field",
+            "status": "KEEP_SOURCE_OTHER_PROPOSALS_PENDING"
+          },
+          {
+            "id": "summon.khoi_loi_ho_phap",
+            "name": "Khôi Lỗi Hộ Pháp",
+            "lineages": [
+              "Hộ Mạch",
+              "Thiên Cơ"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "summon": 12,
+              "damage": 10,
+              "guard": 5,
+              "passive": 27,
+              "innate": 5
+            },
+            "proposed_targeting": "AURA_ALL_PARTY",
+            "tradeoff": "Future actual living protector anchor vs fixed position",
+            "status": "PROPOSED_OWNER_REVIEW_CONSUMER_HOLD"
+          },
+          {
+            "id": "curse.tran_hon_chu",
+            "name": "Trấn Hồn Chú",
+            "lineages": [
+              "Khắc Ấn",
+              "Trì Tụng"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "slow": 17,
+              "mark": 5,
+              "damage": 5,
+              "passive": 27,
+              "innate": 5
+            },
+            "proposed_targeting": "AURA_ALL_ENEMY_SOFT",
+            "tradeoff": "Finite weak suppression vs targeted seal; no silence without consumer",
+            "status": "PROPOSED_OWNER_REVIEW_CONSUMER_HOLD"
+          },
+          {
+            "id": "curse.phe_linh_chu",
+            "name": "Phệ Linh Chú",
+            "lineages": [
+              "Thu Phóng",
+              "Dẫn Quy"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "mark": 22,
+              "damage": 5,
+              "passive": 27,
+              "innate": 5
+            },
+            "proposed_targeting": "CAPPED",
+            "tradeoff": "Owned marks and payoff vs setup",
+            "status": "KEEP_SOURCE_OTHER_PROPOSALS_PENDING"
+          },
+          {
+            "id": "curse.ho_menh_chu",
+            "name": "Hộ Mệnh Chú",
+            "lineages": [
+              "Đồng Tâm",
+              "Tĩnh Mệnh"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "guard": 12,
+              "heal": 5,
+              "cleanse": 5,
+              "damage": 5,
+              "passive": 27,
+              "innate": 5
+            },
+            "proposed_targeting": "AURA_ALL_PARTY",
+            "tradeoff": "Finite ward vs separate cleanse",
+            "status": "PROPOSED_OWNER_REVIEW_CONSUMER_HOLD"
+          },
+          {
+            "id": "talisman.loi_phu",
+            "name": "Lôi Phù",
+            "lineages": [
+              "Dẫn Lôi",
+              "Tàng Lôi"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "damage": 22,
+              "mark": 5,
+              "passive": 27,
+              "innate": 5
+            },
+            "proposed_targeting": "CAPPED",
+            "tradeoff": "Line/focus with existing Lôi once-root ICD",
+            "status": "KEEP_SOURCE_OTHER_PROPOSALS_PENDING"
+          },
+          {
+            "id": "talisman.hoa_phu",
+            "name": "Hỏa Phù",
+            "lineages": [
+              "Liên Diệm",
+              "Tụ Diệm"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "damage": 27,
+              "passive": 27,
+              "innate": 5
+            },
+            "proposed_targeting": "AREA_ALL_BURST",
+            "tradeoff": "Liên Diệm wide fire vs focused ignition; no auto Dương",
+            "status": "PROPOSED_OWNER_REVIEW_CONSUMER_HOLD"
+          },
+          {
+            "id": "talisman.phong_an_phu",
+            "name": "Phong Ấn Phù",
+            "lineages": [
+              "Khép Giới",
+              "Lưu Phù"
+            ],
+            "source_rows": 59,
+            "source_effects": {
+              "mark": 17,
+              "cleanse": 5,
+              "guard": 5,
+              "passive": 27,
+              "innate": 5
+            },
+            "proposed_targeting": "AURA_ALL_ENEMY_SOFT",
+            "tradeoff": "Finite soft suppression vs targeted mark/cleanse",
+            "status": "PROPOSED_OWNER_REVIEW_CONSUMER_HOLD"
+          }
+        ],
+        "w01": {
+          "area_ids": [
+            "tmb.skill.sword.ngu_kiem.active_02.human",
+            "tmb.skill.sword.ngu_kiem.active_02.immortal.a",
+            "tmb.skill.sword.ngu_kiem.active_02.immortal.b",
+            "tmb.skill.sword.ngu_kiem.active_02.divine.a",
+            "tmb.skill.sword.ngu_kiem.active_02.divine.b",
+            "tmb.skill.sword.ngu_kiem.active_03.human",
+            "tmb.skill.sword.ngu_kiem.active_03.immortal.a",
+            "tmb.skill.sword.ngu_kiem.active_03.immortal.b",
+            "tmb.skill.sword.ngu_kiem.active_03.divine.a",
+            "tmb.skill.sword.ngu_kiem.active_03.divine.b",
+            "tmb.skill.sword.ngu_kiem.ultimate.human",
+            "tmb.skill.sword.ngu_kiem.ultimate.immortal.a",
+            "tmb.skill.sword.ngu_kiem.ultimate.immortal.b",
+            "tmb.skill.sword.ngu_kiem.ultimate.divine.a",
+            "tmb.skill.sword.ngu_kiem.ultimate.divine.b",
+            "tmb.skill.sword.ngu_kiem.ultimate.rare.a",
+            "tmb.skill.sword.ngu_kiem.ultimate.rare.b",
+            "tmb.skill.sword.sat_kiem.active_02.human",
+            "tmb.skill.sword.sat_kiem.active_02.immortal.a",
+            "tmb.skill.sword.sat_kiem.active_02.immortal.b",
+            "tmb.skill.sword.sat_kiem.active_02.divine.a",
+            "tmb.skill.sword.sat_kiem.active_02.divine.b",
+            "tmb.skill.sword.ho_kiem.active_03.human",
+            "tmb.skill.sword.ho_kiem.active_03.immortal.a",
+            "tmb.skill.sword.ho_kiem.active_03.immortal.b",
+            "tmb.skill.sword.ho_kiem.active_03.divine.a",
+            "tmb.skill.sword.ho_kiem.active_03.divine.b",
+            "tmb.skill.sword.ho_kiem.active_04.human",
+            "tmb.skill.sword.ho_kiem.active_04.immortal.a",
+            "tmb.skill.sword.ho_kiem.active_04.immortal.b",
+            "tmb.skill.sword.ho_kiem.active_04.divine.a",
+            "tmb.skill.sword.ho_kiem.active_04.divine.b",
+            "tmb.skill.sword.ho_kiem.ultimate.human",
+            "tmb.skill.sword.ho_kiem.ultimate.immortal.a",
+            "tmb.skill.sword.ho_kiem.ultimate.immortal.b",
+            "tmb.skill.sword.ho_kiem.ultimate.divine.a",
+            "tmb.skill.sword.ho_kiem.ultimate.divine.b",
+            "tmb.skill.sword.ho_kiem.ultimate.rare.a",
+            "tmb.skill.sword.ho_kiem.ultimate.rare.b"
+          ],
+          "exact_area_rows": 39,
+          "advanced_modes": 15,
+          "rule": "Existing T15-VA rescue cap1, V18-KT one pulse 6s if earliest release<=6, L21-KT early one pulse after warning if >=2 or 6s, V18-TB max3 in-zone protection, L21-TB bounded swap unchanged. ALL_BURST and ALL_PARTY mutually exclusive alternatives on exact root only; no extra layered modes, no persistent Kiếm Trận by default; Sát focused, Trận Tu zone specialist.",
+          "pulseExamples": [
+            {
+              "id": "tmb.skill.sword.ngu_kiem.ultimate.immortal.b",
+              "earliest": 5.5,
+              "pulse": 6,
+              "targets": 6,
+              "each_raw": 1.6848
+            },
+            {
+              "id": "tmb.skill.sword.ngu_kiem.ultimate.divine.b",
+              "earliest": 5.5,
+              "pulse": 6,
+              "targets": 6,
+              "each_raw": 1.8096
+            },
+            {
+              "id": "tmb.skill.sword.ngu_kiem.ultimate.rare.b",
+              "earliest": 5.5,
+              "pulse": 6,
+              "targets": 6,
+              "each_raw": 1.9344
+            }
+          ],
+          "guard_example": {
+            "id": "tmb.skill.sword.ho_kiem.ultimate.divine.a",
+            "source_power": 0.3016,
+            "level100_proposed_guard": 0.55,
+            "all_party_each_alternative": 0.275,
+            "existing_cap": 3
+          },
+          "limits": "Not full combat, live selector, native AI, full counterplay, crit/reflect/gear/Root, actual sources, Save or A/B approval. Prior B wins17/18 damage pairs still open."
+        },
+        "checks": {
+          "zone_cases": 462,
+          "zone_pulses": 1617,
+          "crowded_pulses": 1045,
+          "entry_exit_expiry": 240,
+          "w01_area_cases": 2106,
+          "w01_one_pulse": 108,
+          "late_pulse_denied": 0,
+          "party_aura": 540,
+          "guard_overlap": 35,
+          "fail": 0,
+          "method": "New independent deterministic arithmetic/geometry checks using 22 exact zone rows and 39 exact W01 area forms. Counts are separate; no claim live QA or complete A/B balance. 9000 HP caps, 300900 stress and 14400 static rotations inherited not rerun."
+        },
+        "next": "Owner review shared contract plus all-area budget, per-root alternatives and branch roles. Keep B1–B7 HOLD and no mass authoring, no runtime/Save/CI/VFX activation or merge. W01 actual moving geometry, complete effect and role opportunity/guard tradeoffs remain open."
       }
     }
   }
