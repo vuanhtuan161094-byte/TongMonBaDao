@@ -1,0 +1,26 @@
+{
+  "status": "RECONSTRUCTED_FROM_ORIGINAL_PLAN_IMAGE_DESIGN_ONLY",
+  "source_reference": "TMB_GRAND_LIVING_SECT_MASTERPLAN.png (original Library image; 144x128, 16-cell ruler)",
+  "source_zip": "TMB_GRAND_LIVING_SECT_DESIGN_REVIEW.zip (located, raw-byte access unavailable)",
+  "grid": [144, 128],
+  "projection": [[25, 13], [-25, 13]],
+  "coordinate_system": "x east, y south, zero at upper-left of original top-down plan; rectangles x,y,width,depth; visually transcribed to nearest source cell, not byte-identical original JSON",
+  "zones": {
+    "cultivation": [4, 3, 45, 35], "hall": [51, 3, 43, 35], "body_training": [96, 3, 44, 35],
+    "residence": [4, 40, 45, 37], "logistics": [51, 40, 43, 37], "manufacturing": [96, 40, 44, 46],
+    "agroforestry": [4, 79, 45, 47], "gate": [51, 79, 43, 47], "mining": [96, 88, 44, 38]
+  },
+  "reference_parcels": {
+    "cultivation": [12, 10, 18, 18], "hall": [60, 10, 24, 20], "body_training": [100, 12, 18, 14],
+    "residence_1": [6, 48, 20, 16], "residence_2": [28, 48, 20, 16],
+    "warehouse": [52, 46, 16, 12], "medicine": [76, 61, 16, 14],
+    "forge": [97, 41, 18, 14], "alchemy": [119, 41, 18, 14], "talisman": [97, 62, 16, 14], "formation": [118, 62, 20, 20],
+    "spirit_field": [7, 82, 24, 20], "spirit_forest": [24, 105, 24, 20],
+    "guidance": [52, 82, 18, 18], "gate": [64, 109, 16, 12], "mine": [104, 99, 20, 18]
+  },
+  "roads": [[48.8, 5, 2.5, 120], [93.8, 5, 2.5, 120], [5, 37.6, 134, 2.8], [5, 76.6, 89, 2.8], [96, 85.6, 43, 2.8], [69.75, 30, 4.5, 79], [69.75, 121, 4.5, 10], [60.3, 100, 2.5, 4], [61.5, 102.75, 10.5, 2.5]],
+  "composition": {"hall": "reference parcel center", "gate": "reference parcel center", "other_seven": "zone center; standalone CI261 zone studies, not exact per-building parcel alignment", "guidance": "reserved footprint only, exact old source not recovered", "scenery": "verified original World Factory sprites, design-only approximate placements in hall/gate and peripheral landscape; not the original 470 placements", "bridge": "original rain_bridge visual candidate outside core, aligned with southern gate axis; not navigation"},
+  "source_ci": {"run": 47734747286, "number": 261, "sha": "6da8d09ad7cc09bbffb6c2f618c85c82cf78a266"},
+  "scenery_artifacts": {"courts": 15941236872, "nature": 15940653077, "gardens": 15940159965, "landmarks": 15940737770, "hall": 15930606261},
+  "limits": "Reference layout visually reconstructed from prior plan image; no original JSON byte identity, no exact 16 parcel binding or original vegetation restore. Composite of actual Blender RGBA sprites, not a single new .blend, no runtime, Save or gameplay change."
+}

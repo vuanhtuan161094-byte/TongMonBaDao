@@ -1,0 +1,934 @@
+{
+  "placements": [
+    {
+      "asset": "cultivation",
+      "tile": [
+        26.5,
+        20.5
+      ],
+      "source": "imperial_cultivation_CI261.zip",
+      "sha256": "20f086f91acc2ec260d4da2ddec6b5ba416516e60d79627c7510cfed68f63476",
+      "anchor_px": [
+        1280.0,
+        1313.2154846191406
+      ],
+      "size": [
+        2560,
+        2560
+      ]
+    },
+    {
+      "asset": "hall",
+      "tile": [
+        72.0,
+        20.0
+      ],
+      "source": "imperial_hall_CI261.zip",
+      "sha256": "862941ff3316532807467d7b659a4c5696909452bdd67475f60119ec2249175b",
+      "anchor_px": [
+        627.5,
+        753.0803298950195
+      ],
+      "size": [
+        1280,
+        1280
+      ]
+    },
+    {
+      "asset": "body_training",
+      "tile": [
+        118.0,
+        20.5
+      ],
+      "source": "imperial_body_training_CI261.zip",
+      "sha256": "5aa531c28bde2edebf7bdd9c56db43c382ea2dc5ff6cfedcc87976af4d0ce46f",
+      "anchor_px": [
+        1280.0,
+        1310.7913970947266
+      ],
+      "size": [
+        2560,
+        2560
+      ]
+    },
+    {
+      "asset": "residence",
+      "tile": [
+        26.5,
+        58.5
+      ],
+      "source": "imperial_residence_CI261.zip",
+      "sha256": "a41437a9aa2cd329a5b0ce01b1398a6b1bca0e8f8fbc8249ef4ebb5efd14aa37",
+      "anchor_px": [
+        1280.0,
+        1299.4110870361328
+      ],
+      "size": [
+        2560,
+        2560
+      ]
+    },
+    {
+      "asset": "logistics",
+      "tile": [
+        72.5,
+        58.5
+      ],
+      "source": "imperial_logistics_CI261.zip",
+      "sha256": "03cb53ab7a3f545af473d324421e66e684f42d0c6b7c114f92379a998494a09d",
+      "anchor_px": [
+        1279.9999237060547,
+        1307.5414276123047
+      ],
+      "size": [
+        2560,
+        2560
+      ]
+    },
+    {
+      "asset": "manufacturing",
+      "tile": [
+        118.0,
+        63.0
+      ],
+      "source": "imperial_manufacturing_CI261.zip",
+      "sha256": "d70e19dddb3f6ae19711e866024ca6eaeda27673872b5d2b2bc647e4f798966e",
+      "anchor_px": [
+        1280.0,
+        1310.802230834961
+      ],
+      "size": [
+        2560,
+        2560
+      ]
+    },
+    {
+      "asset": "agroforestry",
+      "tile": [
+        26.5,
+        102.5
+      ],
+      "source": "imperial_agroforestry_CI261.zip",
+      "sha256": "cac15e67746352ff7e20db886f6a57e7b7c88c2886e3430316b762ae7b0e7721",
+      "anchor_px": [
+        1280.0,
+        1275.7720947265625
+      ],
+      "size": [
+        2560,
+        2560
+      ]
+    },
+    {
+      "asset": "gate",
+      "tile": [
+        72.0,
+        115.0
+      ],
+      "source": "imperial_gate_CI261.zip",
+      "sha256": "e6d640edd1abf8a16f0fe8dc969c3a2936155d57e4409f1ab1e9d693b5ab8d1e",
+      "anchor_px": [
+        512.0000610351562,
+        607.631103515625
+      ],
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "asset": "mining",
+      "tile": [
+        118.0,
+        107.0
+      ],
+      "source": "imperial_mining_CI261.zip",
+      "sha256": "529f89f6092a56d8df0203c399216dcc18b5d070ec0a618a5cc930d7851a39ce",
+      "anchor_px": [
+        1280.0,
+        1301.0415649414062
+      ],
+      "size": [
+        2560,
+        2560
+      ]
+    },
+    {
+      "asset": "scripture_library",
+      "tile": [
+        72,
+        5
+      ],
+      "source": "imperial_inherited_hall.zip",
+      "sha256": "9c1d4eb4e466278231c1b9625934d6624a8351dcb0fa7a37136a48f8e547de90",
+      "anchor_px": [
+        272.99997329711914,
+        372.8385124206543
+      ],
+      "size": [
+        546,
+        494
+      ]
+    },
+    {
+      "asset": "cloudwatch_pagoda",
+      "tile": [
+        55,
+        12
+      ],
+      "source": "imperial_inherited_landmarks.zip",
+      "sha256": "8c45f15ef0b62b734491930404a02d015efbef09659f93647dfb46a14d33df9f",
+      "anchor_px": [
+        189.99997329711914,
+        448.6521644592285
+      ],
+      "size": [
+        380,
+        536
+      ]
+    },
+    {
+      "asset": "cloudwatch_pagoda",
+      "tile": [
+        89,
+        12
+      ],
+      "source": "imperial_inherited_landmarks.zip",
+      "sha256": "8c45f15ef0b62b734491930404a02d015efbef09659f93647dfb46a14d33df9f",
+      "anchor_px": [
+        189.99997329711914,
+        448.6521644592285
+      ],
+      "size": [
+        380,
+        536
+      ]
+    },
+    {
+      "asset": "peach_blossom_grove",
+      "tile": [
+        89,
+        28
+      ],
+      "source": "imperial_inherited_gardens.zip",
+      "sha256": "aab19155028539a673c7fc11542d8f5170cdaf9ddd4a1e0bba301a8ea1f1d86a",
+      "anchor_px": [
+        189.9999771118164,
+        247.62445068359375
+      ],
+      "size": [
+        386,
+        307
+      ]
+    },
+    {
+      "asset": "moon_lotus_pond",
+      "tile": [
+        89,
+        91
+      ],
+      "source": "imperial_inherited_nature.zip",
+      "sha256": "4435c8f6e103ea494246f539b74670a7e04e2123bfccb9993174a699eaae1403",
+      "anchor_px": [
+        203.0,
+        110.00093078613281
+      ],
+      "size": [
+        406,
+        204
+      ]
+    },
+    {
+      "asset": "rain_bridge",
+      "tile": [
+        72,
+        130.8
+      ],
+      "source": "imperial_inherited_courts.zip",
+      "sha256": "a30dd76d8493489cbeac729686e4bdd2253b9e05e9f0ca901b7729572bb48502",
+      "anchor_px": [
+        227.9999771118164,
+        301.88865661621094
+      ],
+      "size": [
+        456,
+        419
+      ]
+    },
+    {
+      "asset": "peach_blossom_grove",
+      "tile": [
+        56,
+        7
+      ],
+      "source": "imperial_inherited_gardens.zip",
+      "sha256": "fc64a140a4c95efe5fc31c7f1957c7ecc4c512f42325429570974906e0116217",
+      "anchor_px": [
+        195.9999771118164,
+        333.62445068359375
+      ],
+      "size": [
+        386,
+        371
+      ]
+    },
+    {
+      "asset": "peach_blossom_grove",
+      "tile": [
+        60,
+        6
+      ],
+      "source": "imperial_inherited_gardens.zip",
+      "sha256": "e9a1c3895a0fd475c67e6f7faa7769ba942dcaa7ce72277dd0c11317e826df3f",
+      "anchor_px": [
+        241.9999771118164,
+        296.62445068359375
+      ],
+      "size": [
+        420,
+        344
+      ]
+    },
+    {
+      "asset": "peach_blossom_grove",
+      "tile": [
+        84,
+        6
+      ],
+      "source": "imperial_inherited_gardens.zip",
+      "sha256": "e9a1c3895a0fd475c67e6f7faa7769ba942dcaa7ce72277dd0c11317e826df3f",
+      "anchor_px": [
+        241.9999771118164,
+        296.62445068359375
+      ],
+      "size": [
+        420,
+        344
+      ]
+    },
+    {
+      "asset": "bamboo_court",
+      "tile": [
+        88,
+        7
+      ],
+      "source": "imperial_inherited_nature.zip",
+      "sha256": "a16f0561be082e43049547e4bf34129a078df92427edf8560c832651fd85f145",
+      "anchor_px": [
+        181.99998092651367,
+        285.20741271972656
+      ],
+      "size": [
+        337,
+        345
+      ]
+    },
+    {
+      "asset": "bamboo_court",
+      "tile": [
+        54,
+        23
+      ],
+      "source": "imperial_inherited_nature.zip",
+      "sha256": "fa2595eab753258f689c97223cb29e1abea7d55400e60ed052a048f58f1ae519",
+      "anchor_px": [
+        154.99998092651367,
+        254.20741271972656
+      ],
+      "size": [
+        338,
+        327
+      ]
+    },
+    {
+      "asset": "peach_blossom_grove",
+      "tile": [
+        57,
+        30
+      ],
+      "source": "imperial_inherited_gardens.zip",
+      "sha256": "fc64a140a4c95efe5fc31c7f1957c7ecc4c512f42325429570974906e0116217",
+      "anchor_px": [
+        195.9999771118164,
+        333.62445068359375
+      ],
+      "size": [
+        386,
+        371
+      ]
+    },
+    {
+      "asset": "bamboo_court",
+      "tile": [
+        86,
+        33
+      ],
+      "source": "imperial_inherited_nature.zip",
+      "sha256": "a16f0561be082e43049547e4bf34129a078df92427edf8560c832651fd85f145",
+      "anchor_px": [
+        181.99998092651367,
+        285.20741271972656
+      ],
+      "size": [
+        337,
+        345
+      ]
+    },
+    {
+      "asset": "peach_blossom_grove",
+      "tile": [
+        90,
+        33
+      ],
+      "source": "imperial_inherited_gardens.zip",
+      "sha256": "fc64a140a4c95efe5fc31c7f1957c7ecc4c512f42325429570974906e0116217",
+      "anchor_px": [
+        195.9999771118164,
+        333.62445068359375
+      ],
+      "size": [
+        386,
+        371
+      ]
+    },
+    {
+      "asset": "bamboo_court",
+      "tile": [
+        55,
+        105
+      ],
+      "source": "imperial_inherited_nature.zip",
+      "sha256": "3e9c8743ab136f37d24aae54b67f3db37ad7b7836cd4b3afd5bac84ce67ff7cd",
+      "anchor_px": [
+        171.99998092651367,
+        264.20741271972656
+      ],
+      "size": [
+        370,
+        321
+      ]
+    },
+    {
+      "asset": "bamboo_court",
+      "tile": [
+        59,
+        111
+      ],
+      "source": "imperial_inherited_nature.zip",
+      "sha256": "fb6243cd389db88b9de3c1fef23a8e333f2e74d8f541aa180db1328749e799e7",
+      "anchor_px": [
+        198.99998092651367,
+        271.20741271972656
+      ],
+      "size": [
+        370,
+        333
+      ]
+    },
+    {
+      "asset": "bamboo_court",
+      "tile": [
+        86,
+        111
+      ],
+      "source": "imperial_inherited_nature.zip",
+      "sha256": "fa2595eab753258f689c97223cb29e1abea7d55400e60ed052a048f58f1ae519",
+      "anchor_px": [
+        154.99998092651367,
+        254.20741271972656
+      ],
+      "size": [
+        338,
+        327
+      ]
+    },
+    {
+      "asset": "peach_blossom_grove",
+      "tile": [
+        90,
+        105
+      ],
+      "source": "imperial_inherited_gardens.zip",
+      "sha256": "fc64a140a4c95efe5fc31c7f1957c7ecc4c512f42325429570974906e0116217",
+      "anchor_px": [
+        195.9999771118164,
+        333.62445068359375
+      ],
+      "size": [
+        386,
+        371
+      ]
+    },
+    {
+      "asset": "bamboo_court",
+      "tile": [
+        56,
+        122
+      ],
+      "source": "imperial_inherited_nature.zip",
+      "sha256": "fb6243cd389db88b9de3c1fef23a8e333f2e74d8f541aa180db1328749e799e7",
+      "anchor_px": [
+        198.99998092651367,
+        271.20741271972656
+      ],
+      "size": [
+        370,
+        333
+      ]
+    },
+    {
+      "asset": "bamboo_court",
+      "tile": [
+        86,
+        122
+      ],
+      "source": "imperial_inherited_nature.zip",
+      "sha256": "3e9c8743ab136f37d24aae54b67f3db37ad7b7836cd4b3afd5bac84ce67ff7cd",
+      "anchor_px": [
+        171.99998092651367,
+        264.20741271972656
+      ],
+      "size": [
+        370,
+        321
+      ]
+    },
+    {
+      "asset": "cloud_rockery",
+      "tile": [
+        8,
+        1
+      ],
+      "source": "imperial_inherited_gardens.zip",
+      "sha256": "67f6f4dadb1a0a3205805f1593f3422d55800411ed10a71cd29af3b49acd6430",
+      "anchor_px": [
+        159.99998092651367,
+        232.5387725830078
+      ],
+      "size": [
+        343,
+        299
+      ]
+    },
+    {
+      "asset": "peach_blossom_grove",
+      "tile": [
+        23,
+        1
+      ],
+      "source": "imperial_inherited_gardens.zip",
+      "sha256": "fc64a140a4c95efe5fc31c7f1957c7ecc4c512f42325429570974906e0116217",
+      "anchor_px": [
+        195.9999771118164,
+        333.62445068359375
+      ],
+      "size": [
+        386,
+        371
+      ]
+    },
+    {
+      "asset": "cloud_rockery",
+      "tile": [
+        38,
+        1
+      ],
+      "source": "imperial_inherited_gardens.zip",
+      "sha256": "a255f67ba4e7c9b3a82660ab60ccd1afe94da9f4e0f5a9a904a672e666f815dc",
+      "anchor_px": [
+        182.99998092651367,
+        172.5387725830078
+      ],
+      "size": [
+        343,
+        240
+      ]
+    },
+    {
+      "asset": "cloud_rockery",
+      "tile": [
+        56,
+        1
+      ],
+      "source": "imperial_inherited_gardens.zip",
+      "sha256": "67f6f4dadb1a0a3205805f1593f3422d55800411ed10a71cd29af3b49acd6430",
+      "anchor_px": [
+        159.99998092651367,
+        232.5387725830078
+      ],
+      "size": [
+        343,
+        299
+      ]
+    },
+    {
+      "asset": "peach_blossom_grove",
+      "tile": [
+        87,
+        1
+      ],
+      "source": "imperial_inherited_gardens.zip",
+      "sha256": "fc64a140a4c95efe5fc31c7f1957c7ecc4c512f42325429570974906e0116217",
+      "anchor_px": [
+        195.9999771118164,
+        333.62445068359375
+      ],
+      "size": [
+        386,
+        371
+      ]
+    },
+    {
+      "asset": "peach_blossom_grove",
+      "tile": [
+        105,
+        1
+      ],
+      "source": "imperial_inherited_gardens.zip",
+      "sha256": "aab19155028539a673c7fc11542d8f5170cdaf9ddd4a1e0bba301a8ea1f1d86a",
+      "anchor_px": [
+        189.9999771118164,
+        247.62445068359375
+      ],
+      "size": [
+        386,
+        307
+      ]
+    },
+    {
+      "asset": "peach_blossom_grove",
+      "tile": [
+        121,
+        1
+      ],
+      "source": "imperial_inherited_gardens.zip",
+      "sha256": "aab19155028539a673c7fc11542d8f5170cdaf9ddd4a1e0bba301a8ea1f1d86a",
+      "anchor_px": [
+        189.9999771118164,
+        247.62445068359375
+      ],
+      "size": [
+        386,
+        307
+      ]
+    },
+    {
+      "asset": "cloud_rockery",
+      "tile": [
+        136,
+        1
+      ],
+      "source": "imperial_inherited_gardens.zip",
+      "sha256": "67f6f4dadb1a0a3205805f1593f3422d55800411ed10a71cd29af3b49acd6430",
+      "anchor_px": [
+        159.99998092651367,
+        232.5387725830078
+      ],
+      "size": [
+        343,
+        299
+      ]
+    },
+    {
+      "asset": "bamboo_court",
+      "tile": [
+        1.5,
+        15
+      ],
+      "source": "imperial_inherited_nature.zip",
+      "sha256": "a16f0561be082e43049547e4bf34129a078df92427edf8560c832651fd85f145",
+      "anchor_px": [
+        181.99998092651367,
+        285.20741271972656
+      ],
+      "size": [
+        337,
+        345
+      ]
+    },
+    {
+      "asset": "cloud_rockery",
+      "tile": [
+        142.5,
+        15
+      ],
+      "source": "imperial_inherited_gardens.zip",
+      "sha256": "a3173ee6074baba89eab37125004bb9b6b49a7b0c888e5b4b2c089a6d82a6332",
+      "anchor_px": [
+        214.99998092651367,
+        186.5387725830078
+      ],
+      "size": [
+        346,
+        253
+      ]
+    },
+    {
+      "asset": "bamboo_court",
+      "tile": [
+        1.5,
+        34
+      ],
+      "source": "imperial_inherited_nature.zip",
+      "sha256": "fb6243cd389db88b9de3c1fef23a8e333f2e74d8f541aa180db1328749e799e7",
+      "anchor_px": [
+        198.99998092651367,
+        271.20741271972656
+      ],
+      "size": [
+        370,
+        333
+      ]
+    },
+    {
+      "asset": "peach_blossom_grove",
+      "tile": [
+        142.5,
+        34
+      ],
+      "source": "imperial_inherited_gardens.zip",
+      "sha256": "e9a1c3895a0fd475c67e6f7faa7769ba942dcaa7ce72277dd0c11317e826df3f",
+      "anchor_px": [
+        241.9999771118164,
+        296.62445068359375
+      ],
+      "size": [
+        420,
+        344
+      ]
+    },
+    {
+      "asset": "bamboo_court",
+      "tile": [
+        1.5,
+        51
+      ],
+      "source": "imperial_inherited_nature.zip",
+      "sha256": "a16f0561be082e43049547e4bf34129a078df92427edf8560c832651fd85f145",
+      "anchor_px": [
+        181.99998092651367,
+        285.20741271972656
+      ],
+      "size": [
+        337,
+        345
+      ]
+    },
+    {
+      "asset": "cloud_rockery",
+      "tile": [
+        142.5,
+        51
+      ],
+      "source": "imperial_inherited_gardens.zip",
+      "sha256": "a3173ee6074baba89eab37125004bb9b6b49a7b0c888e5b4b2c089a6d82a6332",
+      "anchor_px": [
+        214.99998092651367,
+        186.5387725830078
+      ],
+      "size": [
+        346,
+        253
+      ]
+    },
+    {
+      "asset": "bamboo_court",
+      "tile": [
+        1.5,
+        69
+      ],
+      "source": "imperial_inherited_nature.zip",
+      "sha256": "fa2595eab753258f689c97223cb29e1abea7d55400e60ed052a048f58f1ae519",
+      "anchor_px": [
+        154.99998092651367,
+        254.20741271972656
+      ],
+      "size": [
+        338,
+        327
+      ]
+    },
+    {
+      "asset": "cloud_rockery",
+      "tile": [
+        142.5,
+        69
+      ],
+      "source": "imperial_inherited_gardens.zip",
+      "sha256": "1199f31f46737f2ca8425827aed1e3990e8772e32823338634e1148f16b105af",
+      "anchor_px": [
+        131.99998092651367,
+        219.5387725830078
+      ],
+      "size": [
+        347,
+        292
+      ]
+    },
+    {
+      "asset": "bamboo_court",
+      "tile": [
+        1.5,
+        90
+      ],
+      "source": "imperial_inherited_nature.zip",
+      "sha256": "fb6243cd389db88b9de3c1fef23a8e333f2e74d8f541aa180db1328749e799e7",
+      "anchor_px": [
+        198.99998092651367,
+        271.20741271972656
+      ],
+      "size": [
+        370,
+        333
+      ]
+    },
+    {
+      "asset": "peach_blossom_grove",
+      "tile": [
+        142.5,
+        90
+      ],
+      "source": "imperial_inherited_gardens.zip",
+      "sha256": "e9a1c3895a0fd475c67e6f7faa7769ba942dcaa7ce72277dd0c11317e826df3f",
+      "anchor_px": [
+        241.9999771118164,
+        296.62445068359375
+      ],
+      "size": [
+        420,
+        344
+      ]
+    },
+    {
+      "asset": "bamboo_court",
+      "tile": [
+        1.5,
+        111
+      ],
+      "source": "imperial_inherited_nature.zip",
+      "sha256": "a16f0561be082e43049547e4bf34129a078df92427edf8560c832651fd85f145",
+      "anchor_px": [
+        181.99998092651367,
+        285.20741271972656
+      ],
+      "size": [
+        337,
+        345
+      ]
+    },
+    {
+      "asset": "cloud_rockery",
+      "tile": [
+        142.5,
+        111
+      ],
+      "source": "imperial_inherited_gardens.zip",
+      "sha256": "a3173ee6074baba89eab37125004bb9b6b49a7b0c888e5b4b2c089a6d82a6332",
+      "anchor_px": [
+        214.99998092651367,
+        186.5387725830078
+      ],
+      "size": [
+        346,
+        253
+      ]
+    },
+    {
+      "asset": "bamboo_court",
+      "tile": [
+        1.5,
+        123
+      ],
+      "source": "imperial_inherited_nature.zip",
+      "sha256": "a16f0561be082e43049547e4bf34129a078df92427edf8560c832651fd85f145",
+      "anchor_px": [
+        181.99998092651367,
+        285.20741271972656
+      ],
+      "size": [
+        337,
+        345
+      ]
+    },
+    {
+      "asset": "cloud_rockery",
+      "tile": [
+        142.5,
+        123
+      ],
+      "source": "imperial_inherited_gardens.zip",
+      "sha256": "a3173ee6074baba89eab37125004bb9b6b49a7b0c888e5b4b2c089a6d82a6332",
+      "anchor_px": [
+        214.99998092651367,
+        186.5387725830078
+      ],
+      "size": [
+        346,
+        253
+      ]
+    }
+  ],
+  "ci261": {
+    "cultivation": {
+      "zip_sha256": "1713de6ff5178bd82cb66f4ba9ce139097582ef382b4f8b3158cc67b976917fd",
+      "image_sha256": "20f086f91acc2ec260d4da2ddec6b5ba416516e60d79627c7510cfed68f63476",
+      "blend_sha256": "c9d276cf9748e20d8c2e9e483f9c0cd677989712350dbf942a5c93be299c0be5",
+      "mesh_objects": 1043
+    },
+    "hall": {
+      "zip_sha256": "ef66663db0044bbe0dfc881f6eeb7b47dc06618fef6f46761c17769c39b0da7c",
+      "image_sha256": "862941ff3316532807467d7b659a4c5696909452bdd67475f60119ec2249175b",
+      "blend_sha256": "3f5b150ba623204146730f138abb21f8bf99b9fc1bd4cfaabc55287d261d6cd2",
+      "mesh_objects": 2442
+    },
+    "body_training": {
+      "zip_sha256": "d14de1c2f73670c6a0d0ec22e417487d61ba27e54aa58bf8ebe243f798341b6f",
+      "image_sha256": "5aa531c28bde2edebf7bdd9c56db43c382ea2dc5ff6cfedcc87976af4d0ce46f",
+      "blend_sha256": "ec76840cb07a984f72341ec7c9601878714632719878db2020f10a50bc9d2090",
+      "mesh_objects": 1124
+    },
+    "residence": {
+      "zip_sha256": "5f4bbbeec17661404b6768974f35dc813e0ced0934c5f5141e7bdc9b89e92d73",
+      "image_sha256": "a41437a9aa2cd329a5b0ce01b1398a6b1bca0e8f8fbc8249ef4ebb5efd14aa37",
+      "blend_sha256": "6ea3a7e2fce387daedc526ac396c891ae453a51c63a8c3d6549517fafd613df1",
+      "mesh_objects": 1768
+    },
+    "logistics": {
+      "zip_sha256": "f02119172d122c397794c0103f151599df43e2a3b047f87c7f070964a76d11f2",
+      "image_sha256": "03cb53ab7a3f545af473d324421e66e684f42d0c6b7c114f92379a998494a09d",
+      "blend_sha256": "1cdb480ad03d03035eb90b9fef57fa5b453f8461b0ed4f6e1bb01d3d53afcf07",
+      "mesh_objects": 1418
+    },
+    "manufacturing": {
+      "zip_sha256": "65aa454a1ba9b21790cdcfba10ca0f8eb37077e1c238dca133d3a569bc4343ed",
+      "image_sha256": "d70e19dddb3f6ae19711e866024ca6eaeda27673872b5d2b2bc647e4f798966e",
+      "blend_sha256": "63e978e00fba7b955baca2f7aa634957ce59dd92a2e822dec45c5f1497e0c5ef",
+      "mesh_objects": 1343
+    },
+    "agroforestry": {
+      "zip_sha256": "3a101a837748058e87d844e502a49acbaa27bb7b9d6432412aa6ea37bb38f07e",
+      "image_sha256": "cac15e67746352ff7e20db886f6a57e7b7c88c2886e3430316b762ae7b0e7721",
+      "blend_sha256": "8f6a84410e7a105bb7a337b4570a670f6318597340432e2c5b84653345312438",
+      "mesh_objects": 746
+    },
+    "gate": {
+      "zip_sha256": "e4615f824a7e1abeee3bb162659d22eafe06d02efaaf362fb6f9f9e7f1e6c96b",
+      "image_sha256": "e6d640edd1abf8a16f0fe8dc969c3a2936155d57e4409f1ab1e9d693b5ab8d1e",
+      "blend_sha256": "f4298ab0ba54ab6b8b9711ebb872366a5518a0eb07d1af8d23edcc57bdefbf85",
+      "mesh_objects": 1126
+    },
+    "mining": {
+      "zip_sha256": "7a67381b0ea70632b3e6fdfcd49524dcf7774456d080ad0020adf60eec82ec61",
+      "image_sha256": "529f89f6092a56d8df0203c399216dcc18b5d070ec0a618a5cc930d7851a39ce",
+      "blend_sha256": "4372848fb511e65cbad5488a163a0d96cac91336c4f23dabca5b3b4b4ff38744",
+      "mesh_objects": 621
+    }
+  },
+  "status": "RECONSTRUCTED_FROM_ORIGINAL_PLAN_IMAGE_DESIGN_ONLY",
+  "source_ci": {
+    "run": 47734747286,
+    "number": 261,
+    "sha": "6da8d09ad7cc09bbffb6c2f618c85c82cf78a266"
+  },
+  "limits": "Reference layout visually reconstructed from prior plan image; no original JSON byte identity, no exact 16 parcel binding or original vegetation restore. Composite of actual Blender RGBA sprites, not a single new .blend, no runtime, Save or gameplay change."
+}
