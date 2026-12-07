@@ -98,12 +98,40 @@ def build_jian():
     tube('Spiral wrapped grip',[(.061*cos(2*pi*8*u),.046*sin(2*pi*8*u),-1.01+.42*u) for u in [i/192 for i in range(193)]],gold,.007,r)
     turned('Pommel',[(-1.17,.028),(-1.14,.05),(-1.10,.074),(-1.05,.078),(-1.01,.048)],gold,r)
     return r
-hero=build_jian()
+# Preserve the procedural model for an honest side-by-side portrait, not the live candidate.
+procedural_hero=build_jian()
+for ob in procedural_hero.children:ob.hide_render=True;ob.hide_set(True)
+jian_path=ROOT/'godot/assets/p3/baked_candidates/aschar48/AS48_KIEMTU_JIAN_CANDIDATE.png'
+jian_hash=hashlib.sha256(jian_path.read_bytes()).hexdigest()
+assert jian_hash=='8c9869ba06e39799c5eb3b6b2e3060284c04197abc034993b1831f1572c60285'
+jian_img=bpy.data.images.load(str(jian_path),check_existing=True);jian_img.pack()
+assert tuple(jian_img.size)==(887,1774)
+def jian_material():
+    m=bpy.data.materials.new('Preserved illustrated Jian | source color and alpha');m.use_nodes=True
+    nd=m.node_tree.nodes;nd.clear();lk=m.node_tree.links
+    tex=nd.new('ShaderNodeTexImage');tex.image=jian_img;tex.interpolation='Linear';tex.extension='CLIP'
+    em=nd.new('ShaderNodeEmission');em.inputs[1].default_value=1.0
+    trans=nd.new('ShaderNodeBsdfTransparent');mix=nd.new('ShaderNodeMixShader')
+    fade=nd.new('ShaderNodeMath');fade.operation='MULTIPLY';fade.label='Dissolve solid blade before convergence'
+    fade.inputs[1].default_value=1
+    out=nd.new('ShaderNodeOutputMaterial')
+    lk.new(tex.outputs['Color'],em.inputs[0]);lk.new(tex.outputs['Alpha'],fade.inputs[0])
+    lk.new(fade.outputs[0],mix.inputs[0]);lk.new(trans.outputs[0],mix.inputs[1]);lk.new(em.outputs[0],mix.inputs[2]);lk.new(mix.outputs[0],out.inputs[0])
+    return m,fade
+jian_mat,jian_fade=jian_material()
+hero=root('Hero Jian | preserved illustration, 3D transform')
+# Original tip points down in the PNG. A 180-degree UV rotation places tip along local +Z.
+zlo,zhi=-1.17,1.76;half=(zhi-zlo)*887/1774/2
+blade=mesh('Textured Jian | 2.5D card, not a sculpted mesh',
+           [(-half,0,zlo),(-half,0,zhi),(half,0,zhi),(half,0,zlo)],[(0,1,2,3)],jian_mat,hero)
+uv=blade.data.uv_layers.new()
+for loop,xy in zip(uv.data,[(1,1),(1,0),(0,0),(0,1)]):loop.uv=xy
 def duplicate(parent,i):
     r=root('Formation sword %02d'%i)
     for child in parent.children:
         o=child.copy();o.data=child.data;sc.collection.objects.link(o);o.parent=r
         o.matrix_local=child.matrix_local.copy()
+        o.hide_render=False;o.hide_set(False)
     return r
 swords=[duplicate(hero,i+1) for i in range(8)]
 def clamp(x):return max(0.,min(1.,x))
@@ -157,9 +185,9 @@ def animate_obj(o,fn):
 def hero_pose(t):
     if t<1.1:
         axis=Vector((0,0,1)).lerp((main_lane(.002)-main_lane(0)).normalized(),ease(t,.93,1.1))
-        return C+Vector((0,0,.38)),axis,.68*ease(t,.02,.39)
+        return C+Vector((0,0,.38)),axis,.76*ease(t,.02,.39)
     u=progress(t);p=main_lane(u);d=main_lane(min(1,u+.001))-main_lane(max(0,u-.001))
-    return p,d,.68*(1-ease(t,1.85,2.0))
+    return p,d,.76
 animate_obj(hero,hero_pose)
 for i,o in enumerate(swords):
     def pose(t,i=i):
@@ -171,27 +199,83 @@ for i,o in enumerate(swords):
             axis=Vector((0,0,1))-.28*a
             final_axis=lane(i,.002)-lane(i,0)
             axis=axis.lerp(final_axis.normalized(),ease(t,1.02,1.10))
-            return p,axis,.43*ease(t,appear,appear+.22)
+            return p,axis,.48*ease(t,appear,appear+.22)
         delay=.018*(i%4);u=progress(t,delay);p=lane(i,u)
         d=lane(i,min(1,u+.001))-lane(i,max(0,u-.001))
-        return p,d,.43*(1-ease(t,1.88,2.0))
+        return p,d,.48
     animate_obj(o,pose)
-# Trail follows the same authored curve, never separately randomized.
+# The solid illustrations dissolve into energy before overlapping at the focal center.
+for f in range(1,64):
+    t=(f-1)/24
+    jian_fade.inputs[1].default_value=1-ease(t,1.72,1.96)
+    jian_fade.inputs[1].keyframe_insert(data_path='default_value',frame=f)
+# Soft, tapered energy ribbons: actual mesh in 3D, UV-controlled transparent emissive body.
+# Each ribbon follows its sword's same cubic and launch clock. No independently randomized travel.
+def ribbon_material():
+    m=bpy.data.materials.new('Sword energy | layered blue-white ribbon');m.use_nodes=True
+    nd=m.node_tree.nodes;nd.clear();lk=m.node_tree.links
+    uv=nd.new('ShaderNodeTexCoord');sep=nd.new('ShaderNodeSeparateXYZ');lk.new(uv.outputs['UV'],sep.inputs[0])
+    def op(kind,socket,other=None):
+        n=nd.new('ShaderNodeMath');n.operation=kind;lk.new(socket,n.inputs[0])
+        if other is not None:
+            if isinstance(other,(int,float)):n.inputs[1].default_value=other
+            else:lk.new(other,n.inputs[1])
+        return n.outputs[0]
+    # Cross section: colored body, narrower bright center, zero alpha at either edge.
+    sym=op('ABSOLUTE',op('SUBTRACT',op('MULTIPLY',sep.outputs['Y'],2),1))
+    # 1-abs() using a Math node with constant first operand.
+    inv=nd.new('ShaderNodeMath');inv.operation='SUBTRACT';inv.inputs[0].default_value=1;lk.new(sym,inv.inputs[1])
+    body=op('POWER',inv.outputs[0],1.7);tail=op('POWER',sep.outputs['X'],.6)
+    opacity=op('MULTIPLY',body,tail)
+    fade=nd.new('ShaderNodeMath');fade.operation='MULTIPLY';lk.new(opacity,fade.inputs[0]);fade.inputs[1].default_value=.82
+    ramp=nd.new('ShaderNodeValToRGB');lk.new(inv.outputs[0],ramp.inputs[0])
+    ramp.color_ramp.elements[0].position=0;ramp.color_ramp.elements[0].color=(.015,.16,.62,1)
+    ramp.color_ramp.elements[1].position=1;ramp.color_ramp.elements[1].color=(.85,.98,1,1)
+    e=ramp.color_ramp.elements.new(.62);e.color=(.06,.68,1,1)
+    em=nd.new('ShaderNodeEmission');lk.new(ramp.outputs[0],em.inputs[0]);em.inputs[1].default_value=1.4
+    tr=nd.new('ShaderNodeBsdfTransparent');mix=nd.new('ShaderNodeMixShader');out=nd.new('ShaderNodeOutputMaterial')
+    lk.new(fade.outputs[0],mix.inputs[0]);lk.new(tr.outputs[0],mix.inputs[1]);lk.new(em.outputs[0],mix.inputs[2]);lk.new(mix.outputs[0],out.inputs[0])
+    for f in range(1,64):
+        t=(f-1)/24;fade.inputs[1].default_value=.86*ease(t,1.10,1.22)*(1-ease(t,2.0,2.13))
+        fade.inputs[1].keyframe_insert(data_path='default_value',frame=f)
+    return m
+ribbon_mat=ribbon_material()
+def build_ribbon(i,path,delay):
+    n=28;cross=5
+    # One editable mesh with time-sampled shape keys, not per-frame generated sprite art.
+    verts=[(0,0,0)]*(n*cross);faces=[(j*cross+k,(j+1)*cross+k,(j+1)*cross+k+1,j*cross+k+1) for j in range(n-1) for k in range(cross-1)]
+    o=mesh('Sword energy ribbon %02d'%i,verts,faces,ribbon_mat);uv=o.data.uv_layers.new()
+    for poly in o.data.polygons:
+        for li in poly.loop_indices:
+            j,k=divmod(o.data.loops[li].vertex_index,cross)
+            uv.data[li].uv=(j/(n-1),k/(cross-1))
+    o.shape_key_add(name='Basis')
+    view=(CAM_POS-CAM_TARGET).normalized()
+    for f in range(27,53):
+        t=(f-1)/24;u1=progress(t,delay);u0=progress(t-.27,delay)
+        key=o.shape_key_add(name='Flight %03d'%f)
+        for j in range(n):
+            v=j/(n-1);u=u0+(u1-u0)*v
+            p=path(u);tan=path(min(1,u+.003))-path(max(0,u-.003))
+            tan=tan.normalized() if tan.length>1e-6 else Vector((1,0,0))
+            side=tan.cross(view)
+            side=side.normalized() if side.length>1e-6 else Vector((0,0,1))
+            # Slightly behind the grip; never a wire extending through the blade tip.
+            p=p-tan*(.30 if i==8 else .23)*(1-ease(t,1.72,1.96))
+            width=(.125 if i==8 else .083)*max(.001,sin(pi*v)**.6)*ease(u1-u0,0,.06)
+            width*=1-ease(t,2.0,2.14)
+            for k in range(cross):
+                key.data[j*cross+k].co=p+side*width*(2*k/(cross-1)-1)
+        for q,value in [(f-1,0),(f,1),(f+1,0)]:
+            key.value=value;key.keyframe_insert(data_path='value',frame=q)
+    return o
 for i in range(9):
     path=main_lane if i==8 else lambda u,i=i:lane(i,u)
-    pts=[path(k/96) for k in range(97)]
-    for mat,width in [(halo,.024 if i==8 else .013),(core,.009 if i==8 else .005)]:
-        tr=tube('Authored lane %02d'%i,pts,mat,width,radii=[.12+.88*sin(pi*k/96)**.48 for k in range(97)])
-        for f in range(1,64):
-            t=(f-1)/24;delay=0 if i==8 else .018*(i%4);u=progress(t,delay)
-            tr.data.bevel_factor_end=u
-            tr.data.bevel_factor_start=max(0,u-.22)
-            tr.data.bevel_depth=width*(1-ease(t,2.0,2.16)) if t>=1.1 else 0.
-            for k in ('bevel_factor_start','bevel_factor_end','bevel_depth'):tr.data.keyframe_insert(data_path=k,frame=f)
+    build_ribbon(i,path,0 if i==8 else .018*(i%4))
 # Camera and soft product lighting. Fixed framing, transparent background.
 bpy.ops.object.camera_add(location=CAM_POS)
 cam=bpy.context.object;cam.rotation_euler=(CAM_TARGET-cam.location).to_track_quat('-Z','Y').to_euler()
-cam.data.type='ORTHO';cam.data.ortho_scale=10.5;sc.camera=cam
+cam.data.type='ORTHO';cam.data.ortho_scale=9.65;sc.camera=cam
 for name,loc,power,size,col in [('Key',(1,-6,7),1200,5,(.79,.89,1)),('Warm rim',(-4,4,5),1050,4,(1,.80,.52)),('Cool fill',(5,3,2.8),850,4,(.35,.71,1))]:
     bpy.ops.object.light_add(type='AREA',location=loc);o=bpy.context.object;o.name=name
     o.data.energy=power;o.data.shape='DISK';o.data.size=size;o.data.color=col
@@ -222,7 +306,10 @@ def source_card(name,loc,size,kind):
     for f in range(1,64):
         t=(f-1)/24
         if kind=='charge':
-            k=min(4,int(ease(t,0,.45)*4.999));a=ease(t,0,.12)*(1-ease(t,.78,1.10))
+            k=min(4,int(ease(t,0,.45)*4.999));a=ease(t,0,.12)*(1-ease(t,.90,1.10))
+        elif kind=='convergence':
+            k=min(17,12+int(clamp((t-1.73)/.27)*5.999))
+            a=.80*ease(t,1.73,1.82)*(1-ease(t,1.97,2.04))
         else:
             k=min(23,18+int(clamp((t-2)/.58)*5.999));a=1. if 2.0<=t<2.58 else 0.
             a*=1-ease(t,2.45,2.58)
@@ -230,8 +317,9 @@ def source_card(name,loc,size,kind):
         off.inputs[1].keyframe_insert(data_path='default_value',frame=f)
         alpha.inputs[1].default_value=a;alpha.inputs[1].keyframe_insert(data_path='default_value',frame=f)
     return o
-source_card('Approved source charge cels 0–4',C+Vector((0,.16,-.35)),3.25,'charge')
-source_card('Approved source contact and decay cels 18–23',T+Vector((0,.05,.16)),3.45,'impact')
+source_card('Approved source charge cels 0–4',C+Vector((0,.16,-.35)),3.65,'charge')
+source_card('Approved source diamond convergence cels 12–17',T+Vector((0,.05,.20)),3.40,'convergence')
+source_card('Approved source contact and decay cels 18–23',T+Vector((0,.05,.16)),3.85,'impact')
 # Geometry Nodes instancing: sparse symmetric glints, subordinate to impact.
 points=[(r*cos(i*pi/8),r*sin(i*pi/8),.10+.32*(i%3)) for r in (.46,.82) for i in range(16)]
 glints=mesh('32 symmetric impact glints',points,[],None);glints.location=T
@@ -255,26 +343,29 @@ for f in range(1,64):
 # No compositor white-out; transparent RGBA source, glows can be reviewed separately.
 sc.frame_set(25);sc.render.filepath=str(OUT/'rgba'/'frame_')
 bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'van_kiem_quy_tong.blend'))
-# Render the original single blade on transparent background without bloom, same material.
-# Select only the hero assembly for standalone art evaluation.
-hide={}
-for ob in sc.objects:
-    if ob.type in {'MESH','CURVE'} and ob not in hero.children:
-        hide[ob.name]=ob.hide_render;ob.hide_render=True
+# Independent unanimated portrait copies: no moving hero transform can be overwritten
+# by frame evaluation. Both portraits use the same camera, scale, and inspection background.
 sc.frame_set(20)
-# Separate portrait-quality inspection, not a tiny off-center sword in the scene.
-camera_loc=cam.location.copy(); camera_rot=cam.rotation_euler.copy()
-camera_scale=cam.data.ortho_scale
-hero_loc=hero.location.copy(); hero_rot=hero.rotation_quaternion.copy(); hero_scale=hero.scale.copy()
-hero.location=(0,0,0);hero.rotation_quaternion=face_camera(Vector((0,0,1)));hero.scale=(1,1,1)
-cam.location=(.55,-8,1.5);cam.rotation_euler=(Vector((0,0,.29))-cam.location).to_track_quat('-Z','Y').to_euler()
-cam.data.ortho_scale=3.6
+hide={ob.name:ob.hide_render for ob in sc.objects if ob.type in {'MESH','CURVE'}}
+for name in hide:bpy.data.objects[name].hide_render=True
+bpy.ops.object.camera_add(location=(0,-8,.295))
+portrait_cam=bpy.context.object;portrait_cam.name='Temporary independent portrait camera'
+portrait_cam.rotation_euler=(Vector((0,0,.295))-portrait_cam.location).to_track_quat('-Z','Y').to_euler()
+portrait_cam.data.type='ORTHO';portrait_cam.data.ortho_scale=3.5
+sc.camera=portrait_cam
 sc.render.resolution_x=720;sc.render.resolution_y=1200
-sc.render.filepath=str(OUT/'hero_review.png')
-bpy.ops.render.render(write_still=True)
-# Recover original scene and keyframed hero before animation.
-cam.location=camera_loc;cam.rotation_euler=camera_rot;cam.data.ortho_scale=camera_scale
-hero.location=hero_loc;hero.rotation_quaternion=hero_rot;hero.scale=hero_scale
+for source,name in [(procedural_hero,'hero_procedural_review.png'),(hero,'hero_review.png')]:
+    portrait=duplicate(source,99);portrait.name='Independent portrait'
+    portrait.animation_data_clear();portrait.location=(0,0,0);portrait.scale=(1,1,1)
+    portrait.rotation_quaternion=face_camera(Vector((0,0,1)))
+    for ob in portrait.children:
+        ob.animation_data_clear();ob.hide_render=False;ob.hide_set(False)
+    bpy.context.view_layer.update()
+    sc.render.filepath=str(OUT/name)
+    bpy.ops.render.render(write_still=True)
+    for ob in list(portrait.children):bpy.data.objects.remove(ob,do_unlink=True)
+    bpy.data.objects.remove(portrait,do_unlink=True)
+sc.camera=cam;bpy.data.objects.remove(portrait_cam,do_unlink=True)
 sc.render.resolution_x=960;sc.render.resolution_y=540
 for name,value in hide.items():bpy.data.objects[name].hide_render=value
 # Readability checkpoints BEFORE full animation; artifact upload retains them if a later step fails.
@@ -289,5 +380,8 @@ bpy.ops.render.render(animation=True)
     'source_git_blob':'dc2d24afe23b14cc3df4289a42d526b5ebaa3f68',
     'source_sha256':hashlib.sha256(src.read_bytes()).hexdigest(),
     'geometry_nodes':'deterministic glint instancing','texture_animation':'original RGBA UV cels',
+    'jian_source_sha256':jian_hash,'jian_source_path':str(jian_path.relative_to(ROOT)),
+    'hero_route':'preserved illustrated Jian texture on 2.5D cards with real Blender 3D transforms',
+    'trail_route':'animated transparent emissive mesh ribbons with shape keys',
     'glsl_integrated':False,'frame_count':63,'fps':24,'owner_art_approved':False,'runtime_hold':True
 },indent=2))

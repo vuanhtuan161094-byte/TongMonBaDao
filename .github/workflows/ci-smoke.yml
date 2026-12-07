@@ -601,8 +601,8 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           python3 -m py_compile tools/vfx/studio_v2/imperial/masterpiece/render_masterpiece.py tools/vfx/studio_v2/imperial/masterpiece/package_review.py
           blender -b -t 4 --python-exit-code 1 --python tools/vfx/studio_v2/imperial/masterpiece/render_masterpiece.py -- "$RUNNER_TEMP/imperial-vfx-masterpiece"
-          /usr/bin/python3 tools/vfx/studio_v2/imperial/masterpiece/package_review.py "$RUNNER_TEMP/imperial-vfx-masterpiece"
           cp tools/vfx/studio_v2/imperial/masterpiece/ART_DIRECTION.md tools/vfx/studio_v2/imperial/masterpiece/storyboard.json tools/vfx/studio_v2/imperial/masterpiece/render_masterpiece.py tools/vfx/studio_v2/imperial/masterpiece/package_review.py "$RUNNER_TEMP/imperial-vfx-masterpiece/"
+          /usr/bin/python3 tools/vfx/studio_v2/imperial/masterpiece/package_review.py "$RUNNER_TEMP/imperial-vfx-masterpiece"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

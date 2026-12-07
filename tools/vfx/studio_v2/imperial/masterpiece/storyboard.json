@@ -1,6 +1,6 @@
 {
   "schema": "tmb.studio.v2.skill_storyboard.v1",
-  "status": "ART_DIRECTION_CANDIDATE_NOT_APPROVED",
+  "status": "R3_HYBRID_ART_CANDIDATE_NOT_APPROVED",
   "id": "tmb.skill.sword.ngu_kiem.ultimate.human",
   "baseline": "c229e4ff10abea99de5b95d7c43396571030a6d9",
   "source": {
@@ -64,7 +64,8 @@
       "t": [
         1.73,
         2
-      ]
+      ],
+      "material": "source atlas diamond cels 12-17, solid blades dissolve into tapered energy ribbons"
     },
     {
       "name": "Kiếm quang phá trận",
@@ -83,5 +84,16 @@
   ],
   "visual_counts_not_damage": true,
   "runtime_hold": true,
-  "owner_gate": "PENDING"
+  "owner_gate": "PENDING",
+  "hero": {
+    "route": "illustrated source texture on 2.5D cards, Blender 3D transform",
+    "path": "godot/assets/p3/baked_candidates/aschar48/AS48_KIEMTU_JIAN_CANDIDATE.png",
+    "sha256": "8c9869ba06e39799c5eb3b6b2e3060284c04197abc034993b1831f1572c60285",
+    "source_status": "existing candidate preserved",
+    "procedural_model": "retained for independent portrait comparison",
+    "solid_blade_dissolve_seconds": [
+      1.72,
+      1.96
+    ]
+  }
 }

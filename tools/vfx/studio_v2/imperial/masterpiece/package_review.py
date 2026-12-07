@@ -25,15 +25,25 @@ for mode,bg in [('dark',(13,25,32,255)),('light',(168,178,174,255))]:
 # A comparison is evidence for owner review, never an automatic art PASS.
 ref=Path('godot/assets/p3/baked_candidates/aschar48/AS48_KIEMTU_JIAN_CANDIDATE.png')
 assert hashlib.sha256(ref.read_bytes()).hexdigest()=='8c9869ba06e39799c5eb3b6b2e3060284c04197abc034993b1831f1572c60285'
-panel=Image.new('RGB',(1120,1050),(16,26,35));draw=ImageDraw.Draw(panel)
-for i,(p,label) in enumerate([(ref,'Existing illustrated Jian (preserved)'),(out/'hero_review.png','New Blender geometry (review candidate)')]):
-    im=Image.open(p).convert('RGBA');box=im.getchannel('A').getbbox();assert box
+panel=Image.new('RGB',(1440,1050),(16,26,35));draw=ImageDraw.Draw(panel)
+for i,(p,label) in enumerate([(ref,'Original illustrated Jian'),(out/'hero_procedural_review.png','Procedural Blender candidate'),(out/'hero_review.png','Hybrid source-textured Blender')]):
+    im=Image.open(p).convert('RGBA');box=im.getchannel('A').getbbox();assert box, f'EMPTY_PORTRAIT: {p}'
     im=im.crop(box)
     if i==0:im=im.rotate(180)
-    im.thumbnail((490,940),Image.Resampling.LANCZOS)
-    panel.paste(im,(i*560+(560-im.width)//2,60+(940-im.height)//2),im)
-    draw.text((i*560+24,20),label,fill=(225,239,247))
+    im.thumbnail((430,940),Image.Resampling.LANCZOS)
+    panel.paste(im,(i*480+(480-im.width)//2,60+(940-im.height)//2),im)
+    draw.text((i*480+24,20),label,fill=(225,239,247))
 panel.save(out/'hero_comparison.png')
+# Alpha integrity is a technical gate only.
+checks={}
+for name in ['hero_review','hero_procedural_review','charge','formation','flight','convergence','contact','fade']:
+    im=Image.open(out/(name+'.png'));assert im.mode=='RGBA'
+    alpha=im.getchannel('A');bounds=alpha.getbbox()
+    assert bounds, f'EMPTY_REVIEW_IMAGE: {name}'
+    checks[name]={'size':list(im.size),'alpha_bounds':list(bounds),'nonzero_alpha':sum(alpha.histogram()[1:])}
+assert Image.open(frames[0]).getchannel('A').getbbox() is None
+assert Image.open(frames[-1]).getchannel('A').getbbox() is None
+meta['review_image_checks']=checks
 meta.update({'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
              'owner_art_gate':'PENDING','native_runtime':'NOT_EXECUTED','art_status':'REVIEW_CANDIDATE_ONLY',
              'sha256':{str(p.relative_to(out)):hashlib.sha256(p.read_bytes()).hexdigest() for p in out.rglob('*') if p.is_file()}})
