@@ -1237,7 +1237,8 @@ func _run() -> void:
     # CI225 already proved two trips on this lineage. Spend this run on the
     # next actual trip and missing professions instead of repeating all three.
     var playtest_first := resumed and OS.get_environment("R24_PLAYTEST_FIRST") == "1"
-    var trip_target := 1 if playtest_first else maxi(2,3-int(baseline.get("pve_auto_settlements",0)))
+    var pve_closure := playtest_first and OS.get_environment("R24_PVE_CLOSURE") == "1"
+    var trip_target := (3 if pve_closure else 1) if playtest_first else maxi(2,3-int(baseline.get("pve_auto_settlements",0)))
     if resumed and not state.sect.v63_learning_opt_in:
         if not V63FeatureGates.apply_player_preview_choice(state,true,true):
             _abort("player_transmission_choice_blocked")
@@ -1255,10 +1256,11 @@ func _run() -> void:
             _abort("player_pve_priority_rejected",priority)
             return
         print("R24_EARNED_PRIORITY_POLICY "+JSON.stringify({"tick":state.tick,"share":50,"target":WorkforceSystem.pve_priority_target(state),"player_choice":true}))
-    var budget := 300000 if playtest_first else (RESUME_WALL_BUDGET_MS if resumed else WALL_BUDGET_MS)
-    var limit := 15 if playtest_first else MAX_SIM_MINUTES
+    # Extended bounded observation, no economy coaching or grants.
+    var budget := (RESUME_WALL_BUDGET_MS if pve_closure else 300000) if playtest_first else (RESUME_WALL_BUDGET_MS if resumed else WALL_BUDGET_MS)
+    var limit := (45 if pve_closure else 15) if playtest_first else MAX_SIM_MINUTES
     if playtest_first:
-        status = "PLAYTEST_SMOKE_BOUNDED"
+        status = "PVE_CLOSURE_BOUNDED" if pve_closure else "PLAYTEST_SMOKE_BOUNDED"
     var last_trip_wall_ms := 0
     while simulated < limit and Time.get_ticks_msec()-wall_start < budget:
         # Short uncoached player-state smoke. No forced economic progression.

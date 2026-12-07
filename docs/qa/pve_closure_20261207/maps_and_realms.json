@@ -1,0 +1,946 @@
+{
+  "maps": [
+    {
+      "id": "thanh_truc_lam",
+      "name": "Thanh Trúc Lâm",
+      "realm": 1,
+      "status": "LIVE",
+      "exact_route": "thanh_truc_lam",
+      "runtime_same_realm_candidates": [],
+      "reason": "exact source map ID"
+    },
+    {
+      "id": "monster_map_r02_linh_vu_son",
+      "name": "Linh Vụ Sơn",
+      "realm": 2,
+      "status": "PARTIAL",
+      "exact_route": null,
+      "runtime_same_realm_candidates": [
+        "hunt_r02"
+      ],
+      "reason": "no exact ID alias; same realm is not automatic equivalence"
+    },
+    {
+      "id": "monster_map_r03_bich_thuy_dam",
+      "name": "Bích Thủy Đàm",
+      "realm": 3,
+      "status": "PARTIAL",
+      "exact_route": null,
+      "runtime_same_realm_candidates": [
+        "hunt_r03"
+      ],
+      "reason": "no exact ID alias; same realm is not automatic equivalence"
+    },
+    {
+      "id": "monster_map_r04_hac_thach_co_dong",
+      "name": "Hắc Thạch Cổ Động",
+      "realm": 4,
+      "status": "PARTIAL",
+      "exact_route": null,
+      "runtime_same_realm_candidates": [
+        "hunt_r04"
+      ],
+      "reason": "no exact ID alias; same realm is not automatic equivalence"
+    },
+    {
+      "id": "monster_map_r05_xich_diem_coc",
+      "name": "Xích Diễm Cốc",
+      "realm": 5,
+      "status": "PARTIAL",
+      "exact_route": null,
+      "runtime_same_realm_candidates": [
+        "hunt_r05"
+      ],
+      "reason": "no exact ID alias; same realm is not automatic equivalence"
+    },
+    {
+      "id": "monster_map_r06_u_minh_hoang_nguyen",
+      "name": "U Minh Hoang Nguyên",
+      "realm": 6,
+      "status": "PARTIAL",
+      "exact_route": null,
+      "runtime_same_realm_candidates": [
+        "hunt_r06"
+      ],
+      "reason": "no exact ID alias; same realm is not automatic equivalence"
+    },
+    {
+      "id": "monster_map_r07_huyet_linh_uyen",
+      "name": "Huyết Linh Uyên",
+      "realm": 7,
+      "status": "PARTIAL",
+      "exact_route": null,
+      "runtime_same_realm_candidates": [
+        "hunt_r07"
+      ],
+      "reason": "no exact ID alias; same realm is not automatic equivalence"
+    },
+    {
+      "id": "monster_map_r08_hu_phong_vuc",
+      "name": "Hư Phong Vực",
+      "realm": 8,
+      "status": "PARTIAL",
+      "exact_route": null,
+      "runtime_same_realm_candidates": [
+        "hunt_r08"
+      ],
+      "reason": "no exact ID alias; same realm is not automatic equivalence"
+    },
+    {
+      "id": "monster_map_r09_van_yeu_thanh",
+      "name": "Vạn Yêu Thành",
+      "realm": 9,
+      "status": "PARTIAL",
+      "exact_route": null,
+      "runtime_same_realm_candidates": [
+        "hunt_r09"
+      ],
+      "reason": "no exact ID alias; same realm is not automatic equivalence"
+    },
+    {
+      "id": "monster_map_r10_thien_kiep_hoang_dia",
+      "name": "Thiên Kiếp Hoang Địa",
+      "realm": 10,
+      "status": "PARTIAL",
+      "exact_route": null,
+      "runtime_same_realm_candidates": [
+        "hunt_r10"
+      ],
+      "reason": "no exact ID alias; same realm is not automatic equivalence"
+    },
+    {
+      "id": "monster_map_r11_tien_linh_son",
+      "name": "Tiên Linh Sơn",
+      "realm": 11,
+      "status": "PARTIAL",
+      "exact_route": null,
+      "runtime_same_realm_candidates": [
+        "hunt_r11"
+      ],
+      "reason": "no exact ID alias; same realm is not automatic equivalence"
+    },
+    {
+      "id": "monster_map_r12_dia_tien_co_dien",
+      "name": "Địa Tiên Cổ Điện",
+      "realm": 12,
+      "status": "PARTIAL",
+      "exact_route": null,
+      "runtime_same_realm_candidates": [
+        "hunt_r12"
+      ],
+      "reason": "no exact ID alias; same realm is not automatic equivalence"
+    },
+    {
+      "id": "monster_map_r13_thien_vu_dai",
+      "name": "Thiên Vũ Đài",
+      "realm": 13,
+      "status": "PARTIAL",
+      "exact_route": null,
+      "runtime_same_realm_candidates": [
+        "hunt_r13"
+      ],
+      "reason": "no exact ID alias; same realm is not automatic equivalence"
+    },
+    {
+      "id": "monster_map_r14_huyen_bang_thien_ho",
+      "name": "Huyền Băng Thiên Hồ",
+      "realm": 14,
+      "status": "PARTIAL",
+      "exact_route": null,
+      "runtime_same_realm_candidates": [
+        "hunt_r14"
+      ],
+      "reason": "no exact ID alias; same realm is not automatic equivalence"
+    },
+    {
+      "id": "monster_map_r15_tien_tuy_hai",
+      "name": "Tiên Tủy Hải",
+      "realm": 15,
+      "status": "PARTIAL",
+      "exact_route": null,
+      "runtime_same_realm_candidates": [
+        "hunt_r15"
+      ],
+      "reason": "no exact ID alias; same realm is not automatic equivalence"
+    },
+    {
+      "id": "monster_map_r16_kim_tien_cam_dia",
+      "name": "Kim Tiên Cấm Địa",
+      "realm": 16,
+      "status": "PARTIAL",
+      "exact_route": null,
+      "runtime_same_realm_candidates": [
+        "hunt_r16"
+      ],
+      "reason": "no exact ID alias; same realm is not automatic equivalence"
+    },
+    {
+      "id": "monster_map_r17_thai_at_loi_tri",
+      "name": "Thái Ất Lôi Trì",
+      "realm": 17,
+      "status": "PARTIAL",
+      "exact_route": null,
+      "runtime_same_realm_candidates": [
+        "hunt_r17"
+      ],
+      "reason": "no exact ID alias; same realm is not automatic equivalence"
+    },
+    {
+      "id": "monster_map_r18_dai_la_cot_hai",
+      "name": "Đại La Cốt Hải",
+      "realm": 18,
+      "status": "PARTIAL",
+      "exact_route": null,
+      "runtime_same_realm_candidates": [
+        "hunt_r18"
+      ],
+      "reason": "no exact ID alias; same realm is not automatic equivalence"
+    },
+    {
+      "id": "monster_map_r19_van_tien_chien_truong",
+      "name": "Vạn Tiên Chiến Trường",
+      "realm": 19,
+      "status": "PARTIAL",
+      "exact_route": null,
+      "runtime_same_realm_candidates": [
+        "hunt_r19"
+      ],
+      "reason": "no exact ID alias; same realm is not automatic equivalence"
+    },
+    {
+      "id": "monster_map_r20_tien_de_di_cung",
+      "name": "Tiên Đế Di Cung",
+      "realm": 20,
+      "status": "PARTIAL",
+      "exact_route": null,
+      "runtime_same_realm_candidates": [
+        "hunt_r20"
+      ],
+      "reason": "no exact ID alias; same realm is not automatic equivalence"
+    },
+    {
+      "id": "monster_map_r21_than_mach_son",
+      "name": "Thần Mạch Sơn",
+      "realm": 21,
+      "status": "PARTIAL",
+      "exact_route": null,
+      "runtime_same_realm_candidates": [
+        "hunt_r21"
+      ],
+      "reason": "no exact ID alias; same realm is not automatic equivalence"
+    },
+    {
+      "id": "monster_map_r22_chan_than_co_thanh",
+      "name": "Chân Thần Cổ Thành",
+      "realm": 22,
+      "status": "PARTIAL",
+      "exact_route": null,
+      "runtime_same_realm_candidates": [
+        "hunt_r22"
+      ],
+      "reason": "no exact ID alias; same realm is not automatic equivalence"
+    },
+    {
+      "id": "monster_map_r23_tinh_ha_than_vuc",
+      "name": "Tinh Hà Thần Vực",
+      "realm": 23,
+      "status": "PARTIAL",
+      "exact_route": null,
+      "runtime_same_realm_candidates": [
+        "hunt_r23"
+      ],
+      "reason": "no exact ID alias; same realm is not automatic equivalence"
+    },
+    {
+      "id": "monster_map_r24_thien_quan_cam_uyen",
+      "name": "Thiên Quân Cấm Uyên",
+      "realm": 24,
+      "status": "PARTIAL",
+      "exact_route": null,
+      "runtime_same_realm_candidates": [
+        "hunt_r24"
+      ],
+      "reason": "no exact ID alias; same realm is not automatic equivalence"
+    },
+    {
+      "id": "monster_map_r25_than_vuong_chien_dia",
+      "name": "Thần Vương Chiến Địa",
+      "realm": 25,
+      "status": "PARTIAL",
+      "exact_route": null,
+      "runtime_same_realm_candidates": [
+        "hunt_r25"
+      ],
+      "reason": "no exact ID alias; same realm is not automatic equivalence"
+    },
+    {
+      "id": "monster_map_r26_hon_nguyen_than_hai",
+      "name": "Hỗn Nguyên Thần Hải",
+      "realm": 26,
+      "status": "PARTIAL",
+      "exact_route": null,
+      "runtime_same_realm_candidates": [
+        "hunt_r26"
+      ],
+      "reason": "no exact ID alias; same realm is not automatic equivalence"
+    },
+    {
+      "id": "monster_map_r27_than_de_co_mo",
+      "name": "Thần Đế Cổ Mộ",
+      "realm": 27,
+      "status": "PARTIAL",
+      "exact_route": null,
+      "runtime_same_realm_candidates": [
+        "hunt_r27"
+      ],
+      "reason": "no exact ID alias; same realm is not automatic equivalence"
+    },
+    {
+      "id": "monster_map_r28_vo_tuong_than_vuc",
+      "name": "Vô Tướng Thần Vực",
+      "realm": 28,
+      "status": "PARTIAL",
+      "exact_route": null,
+      "runtime_same_realm_candidates": [
+        "hunt_r28"
+      ],
+      "reason": "no exact ID alias; same realm is not automatic equivalence"
+    },
+    {
+      "id": "monster_map_r29_hon_don_bien_hoang",
+      "name": "Hỗn Độn Biên Hoang",
+      "realm": 29,
+      "status": "PARTIAL",
+      "exact_route": null,
+      "runtime_same_realm_candidates": [
+        "hunt_r29"
+      ],
+      "reason": "no exact ID alias; same realm is not automatic equivalence"
+    },
+    {
+      "id": "monster_map_r30_sang_the_thien_khuyet",
+      "name": "Sáng Thế Thiên Khuyết",
+      "realm": 30,
+      "status": "PARTIAL",
+      "exact_route": null,
+      "runtime_same_realm_candidates": [
+        "hunt_r30"
+      ],
+      "reason": "no exact ID alias; same realm is not automatic equivalence"
+    },
+    {
+      "id": "bach_thach_khe",
+      "name": "Bạch Thạch Khê",
+      "realm": 1,
+      "status": "LIVE",
+      "exact_route": "bach_thach_khe",
+      "runtime_same_realm_candidates": [],
+      "reason": "exact source map ID"
+    },
+    {
+      "id": "hac_phong_coc",
+      "name": "Hắc Phong Cốc",
+      "realm": 1,
+      "status": "LIVE",
+      "exact_route": "hac_phong_coc",
+      "runtime_same_realm_candidates": [],
+      "reason": "exact source map ID"
+    }
+  ],
+  "realms": [
+    {
+      "id": "R01",
+      "realm": 1,
+      "status": "LIVE",
+      "runtime_routes": [
+        "thanh_truc_lam",
+        "bach_thach_khe",
+        "hac_phong_coc"
+      ],
+      "catalogue_species": 12,
+      "exact_route_species": [
+        "truc_thu",
+        "thanh_lang",
+        "hac_lang",
+        "nham_giap_thu",
+        "huyet_lang_dau_dan",
+        "hac_lang_vuong"
+      ],
+      "runtime_material_rows": 6,
+      "earned_acceptance": "CI252 reached R1 floor9, 89 autonomous kills"
+    },
+    {
+      "id": "R02",
+      "realm": 2,
+      "status": "PARTIAL",
+      "runtime_routes": [
+        "hunt_r02"
+      ],
+      "catalogue_species": 9,
+      "exact_route_species": [
+        "thiet_boi_hung",
+        "bich_thuy_xa"
+      ],
+      "runtime_material_rows": 0,
+      "earned_acceptance": "not reached on CI252 earned Save"
+    },
+    {
+      "id": "R03",
+      "realm": 3,
+      "status": "PARTIAL",
+      "runtime_routes": [
+        "hunt_r03"
+      ],
+      "catalogue_species": 2,
+      "exact_route_species": [
+        "xich_diem_bao"
+      ],
+      "runtime_material_rows": 2,
+      "earned_acceptance": "not reached on CI252 earned Save"
+    },
+    {
+      "id": "R04",
+      "realm": 4,
+      "status": "PARTIAL",
+      "runtime_routes": [
+        "hunt_r04"
+      ],
+      "catalogue_species": 9,
+      "exact_route_species": [
+        "bich_nhan_toan_nghe"
+      ],
+      "runtime_material_rows": 2,
+      "earned_acceptance": "not reached on CI252 earned Save"
+    },
+    {
+      "id": "R05",
+      "realm": 5,
+      "status": "PARTIAL",
+      "runtime_routes": [
+        "hunt_r05"
+      ],
+      "catalogue_species": 6,
+      "exact_route_species": [
+        "bach_ho_tran_vuc"
+      ],
+      "runtime_material_rows": 2,
+      "earned_acceptance": "not reached on CI252 earned Save"
+    },
+    {
+      "id": "R06",
+      "realm": 6,
+      "status": "PARTIAL",
+      "runtime_routes": [
+        "hunt_r06"
+      ],
+      "catalogue_species": 8,
+      "exact_route_species": [
+        "cot_giap_ma_tuong"
+      ],
+      "runtime_material_rows": 2,
+      "earned_acceptance": "not reached on CI252 earned Save"
+    },
+    {
+      "id": "R07",
+      "realm": 7,
+      "status": "PARTIAL",
+      "runtime_routes": [
+        "hunt_r07"
+      ],
+      "catalogue_species": 5,
+      "exact_route_species": [
+        "anh_duc_ma_sat",
+        "vo_dau_quy_tuong"
+      ],
+      "runtime_material_rows": 2,
+      "earned_acceptance": "not reached on CI252 earned Save"
+    },
+    {
+      "id": "R08",
+      "realm": 8,
+      "status": "PARTIAL",
+      "runtime_routes": [
+        "hunt_r08"
+      ],
+      "catalogue_species": 8,
+      "exact_route_species": [
+        "hac_lan_ngu_yeu"
+      ],
+      "runtime_material_rows": 2,
+      "earned_acceptance": "not reached on CI252 earned Save"
+    },
+    {
+      "id": "R09",
+      "realm": 9,
+      "status": "PARTIAL",
+      "runtime_routes": [
+        "hunt_r09"
+      ],
+      "catalogue_species": 3,
+      "exact_route_species": [
+        "kim_vu_ung"
+      ],
+      "runtime_material_rows": 2,
+      "earned_acceptance": "not reached on CI252 earned Save"
+    },
+    {
+      "id": "R10",
+      "realm": 10,
+      "status": "PARTIAL",
+      "runtime_routes": [
+        "hunt_r10"
+      ],
+      "catalogue_species": 8,
+      "exact_route_species": [
+        "bach_cot_cuu_anh"
+      ],
+      "runtime_material_rows": 2,
+      "earned_acceptance": "not reached on CI252 earned Save"
+    },
+    {
+      "id": "R11",
+      "realm": 11,
+      "status": "PARTIAL",
+      "runtime_routes": [
+        "hunt_r11"
+      ],
+      "catalogue_species": 6,
+      "exact_route_species": [
+        "u_minh_mieu"
+      ],
+      "runtime_material_rows": 2,
+      "earned_acceptance": "not reached on CI252 earned Save"
+    },
+    {
+      "id": "R12",
+      "realm": 12,
+      "status": "PARTIAL",
+      "runtime_routes": [
+        "hunt_r12"
+      ],
+      "catalogue_species": 9,
+      "exact_route_species": [
+        "liet_hoa_su"
+      ],
+      "runtime_material_rows": 2,
+      "earned_acceptance": "not reached on CI252 earned Save"
+    },
+    {
+      "id": "R13",
+      "realm": 13,
+      "status": "PARTIAL",
+      "runtime_routes": [
+        "hunt_r13"
+      ],
+      "catalogue_species": 4,
+      "exact_route_species": [
+        "hac_vu_yeu_tuong"
+      ],
+      "runtime_material_rows": 2,
+      "earned_acceptance": "not reached on CI252 earned Save"
+    },
+    {
+      "id": "R14",
+      "realm": 14,
+      "status": "PARTIAL",
+      "runtime_routes": [
+        "hunt_r14"
+      ],
+      "catalogue_species": 9,
+      "exact_route_species": [
+        "bach_cot_yeu_nhan"
+      ],
+      "runtime_material_rows": 2,
+      "earned_acceptance": "not reached on CI252 earned Save"
+    },
+    {
+      "id": "R15",
+      "realm": 15,
+      "status": "PARTIAL",
+      "runtime_routes": [
+        "hunt_r15"
+      ],
+      "catalogue_species": 3,
+      "exact_route_species": [
+        "hac_giac_yeu_vien",
+        "quy_hoa_phap_su"
+      ],
+      "runtime_material_rows": 2,
+      "earned_acceptance": "not reached on CI252 earned Save"
+    },
+    {
+      "id": "R16",
+      "realm": 16,
+      "status": "PARTIAL",
+      "runtime_routes": [
+        "hunt_r16"
+      ],
+      "catalogue_species": 8,
+      "exact_route_species": [
+        "dia_nguc_ma_soai"
+      ],
+      "runtime_material_rows": 2,
+      "earned_acceptance": "not reached on CI252 earned Save"
+    },
+    {
+      "id": "R17",
+      "realm": 17,
+      "status": "PARTIAL",
+      "runtime_routes": [
+        "hunt_r17"
+      ],
+      "catalogue_species": 6,
+      "exact_route_species": [
+        "bang_phach_giao"
+      ],
+      "runtime_material_rows": 2,
+      "earned_acceptance": "not reached on CI252 earned Save"
+    },
+    {
+      "id": "R18",
+      "realm": 18,
+      "status": "PARTIAL",
+      "runtime_routes": [
+        "hunt_r18"
+      ],
+      "catalogue_species": 7,
+      "exact_route_species": [
+        "huyen_uyen_ma_quan"
+      ],
+      "runtime_material_rows": 2,
+      "earned_acceptance": "not reached on CI252 earned Save"
+    },
+    {
+      "id": "R19",
+      "realm": 19,
+      "status": "PARTIAL",
+      "runtime_routes": [
+        "hunt_r19"
+      ],
+      "catalogue_species": 6,
+      "exact_route_species": [
+        "bat_tu_huyet_ma"
+      ],
+      "runtime_material_rows": 2,
+      "earned_acceptance": "not reached on CI252 earned Save"
+    },
+    {
+      "id": "R20",
+      "realm": 20,
+      "status": "PARTIAL",
+      "runtime_routes": [
+        "hunt_r20"
+      ],
+      "catalogue_species": 9,
+      "exact_route_species": [
+        "cuu_thien_phuong_hoang"
+      ],
+      "runtime_material_rows": 2,
+      "earned_acceptance": "not reached on CI252 earned Save"
+    },
+    {
+      "id": "R21",
+      "realm": 21,
+      "status": "PARTIAL",
+      "runtime_routes": [
+        "hunt_r21"
+      ],
+      "catalogue_species": 3,
+      "exact_route_species": [
+        "huyet_nguyet_quy_vuong"
+      ],
+      "runtime_material_rows": 2,
+      "earned_acceptance": "not reached on CI252 earned Save"
+    },
+    {
+      "id": "R22",
+      "realm": 22,
+      "status": "PARTIAL",
+      "runtime_routes": [
+        "hunt_r22"
+      ],
+      "catalogue_species": 8,
+      "exact_route_species": [
+        "hu_khong_thien_chu"
+      ],
+      "runtime_material_rows": 2,
+      "earned_acceptance": "not reached on CI252 earned Save"
+    },
+    {
+      "id": "R23",
+      "realm": 23,
+      "status": "PARTIAL",
+      "runtime_routes": [
+        "hunt_r23"
+      ],
+      "catalogue_species": 5,
+      "exact_route_species": [
+        "hu_khong_linh_mieu"
+      ],
+      "runtime_material_rows": 2,
+      "earned_acceptance": "not reached on CI252 earned Save"
+    },
+    {
+      "id": "R24",
+      "realm": 24,
+      "status": "PARTIAL",
+      "runtime_routes": [
+        "hunt_r24"
+      ],
+      "catalogue_species": 8,
+      "exact_route_species": [
+        "hon_don_hung_thu"
+      ],
+      "runtime_material_rows": 2,
+      "earned_acceptance": "not reached on CI252 earned Save"
+    },
+    {
+      "id": "R25",
+      "realm": 25,
+      "status": "PARTIAL",
+      "runtime_routes": [
+        "hunt_r25"
+      ],
+      "catalogue_species": 5,
+      "exact_route_species": [
+        "cuu_u_yeu_ton"
+      ],
+      "runtime_material_rows": 2,
+      "earned_acceptance": "not reached on CI252 earned Save"
+    },
+    {
+      "id": "R26",
+      "realm": 26,
+      "status": "PARTIAL",
+      "runtime_routes": [
+        "hunt_r26"
+      ],
+      "catalogue_species": 9,
+      "exact_route_species": [
+        "hu_khong_yeu_lien",
+        "cuu_u_huyet_hat"
+      ],
+      "runtime_material_rows": 2,
+      "earned_acceptance": "not reached on CI252 earned Save"
+    },
+    {
+      "id": "R27",
+      "realm": 27,
+      "status": "PARTIAL",
+      "runtime_routes": [
+        "hunt_r27"
+      ],
+      "catalogue_species": 4,
+      "exact_route_species": [
+        "diet_gioi_ma_su"
+      ],
+      "runtime_material_rows": 2,
+      "earned_acceptance": "not reached on CI252 earned Save"
+    },
+    {
+      "id": "R28",
+      "realm": 28,
+      "status": "PARTIAL",
+      "runtime_routes": [
+        "hunt_r28"
+      ],
+      "catalogue_species": 7,
+      "exact_route_species": [
+        "hon_nguyen_lan_thu"
+      ],
+      "runtime_material_rows": 2,
+      "earned_acceptance": "not reached on CI252 earned Save"
+    },
+    {
+      "id": "R29",
+      "realm": 29,
+      "status": "PARTIAL",
+      "runtime_routes": [
+        "hunt_r29"
+      ],
+      "catalogue_species": 6,
+      "exact_route_species": [
+        "vo_tuong_yeu_long"
+      ],
+      "runtime_material_rows": 2,
+      "earned_acceptance": "not reached on CI252 earned Save"
+    },
+    {
+      "id": "R30",
+      "realm": 30,
+      "status": "PARTIAL",
+      "runtime_routes": [
+        "hunt_r30"
+      ],
+      "catalogue_species": 8,
+      "exact_route_species": [],
+      "runtime_material_rows": 2,
+      "earned_acceptance": "not reached on CI252 earned Save"
+    }
+  ],
+  "leaders": [
+    {
+      "region": "hunt_r02",
+      "id": "hunt_r02/c10/leader/thiet_boi_hung",
+      "species_id": "thiet_boi_hung",
+      "signature": "tmb.monster.skill.thiet_boi_hung.signature",
+      "status": "PARTIAL"
+    },
+    {
+      "region": "hunt_r03",
+      "id": "hunt_r03/c10/leader/xich_diem_bao",
+      "species_id": "xich_diem_bao",
+      "signature": "tmb.monster.skill.xich_diem_bao.signature",
+      "status": "PARTIAL"
+    },
+    {
+      "region": "hunt_r04",
+      "id": "hunt_r04/c10/leader/han_suong_ho",
+      "species_id": "han_suong_ho",
+      "signature": "tmb.monster.skill.han_suong_ho.signature",
+      "status": "PARTIAL"
+    },
+    {
+      "region": "hunt_r05",
+      "id": "hunt_r05/c10/leader/ho_yeu_mi_su",
+      "species_id": "ho_yeu_mi_su",
+      "status": "PARTIAL"
+    },
+    {
+      "region": "hunt_r06",
+      "id": "hunt_r06/c10/leader/phu_van_thach_linh",
+      "species_id": "phu_van_thach_linh",
+      "status": "PARTIAL"
+    },
+    {
+      "region": "hunt_r07",
+      "id": "hunt_r07/c10/leader/anh_duc_ma_sat",
+      "species_id": "anh_duc_ma_sat",
+      "signature": "tmb.monster.skill.anh_duc_ma_sat.signature",
+      "status": "PARTIAL"
+    },
+    {
+      "region": "hunt_r08",
+      "id": "hunt_r08/c10/leader/han_duc_yeu_nga",
+      "species_id": "han_duc_yeu_nga",
+      "signature": "tmb.monster.skill.han_duc_yeu_nga.signature",
+      "status": "PARTIAL"
+    },
+    {
+      "region": "hunt_r09",
+      "id": "hunt_r09/c10/leader/kim_vu_ung",
+      "species_id": "kim_vu_ung",
+      "status": "PARTIAL"
+    },
+    {
+      "region": "hunt_r10",
+      "id": "hunt_r10/c10/leader/hac_lien_ma_nu",
+      "species_id": "hac_lien_ma_nu",
+      "signature": "tmb.monster.skill.hac_lien_ma_nu.signature",
+      "status": "PARTIAL"
+    },
+    {
+      "region": "hunt_r12",
+      "id": "hunt_r12/c10/leader/bang_phach_loc",
+      "species_id": "bang_phach_loc",
+      "signature": "tmb.monster.skill.bang_phach_loc.signature",
+      "status": "PARTIAL"
+    },
+    {
+      "region": "hunt_r13",
+      "id": "hunt_r13/c10/leader/hac_vu_yeu_tuong",
+      "species_id": "hac_vu_yeu_tuong",
+      "status": "PARTIAL"
+    },
+    {
+      "region": "hunt_r14",
+      "id": "hunt_r14/c10/leader/bach_cot_yeu_nhan",
+      "species_id": "bach_cot_yeu_nhan",
+      "signature": "tmb.monster.skill.bach_cot_yeu_nhan.signature",
+      "status": "PARTIAL"
+    },
+    {
+      "region": "hunt_r16",
+      "id": "hunt_r16/c10/leader/hac_phong_cung_ky",
+      "species_id": "hac_phong_cung_ky",
+      "status": "PARTIAL"
+    },
+    {
+      "region": "hunt_r17",
+      "id": "hunt_r17/c10/leader/bich_lan_yeu_co",
+      "species_id": "bich_lan_yeu_co",
+      "status": "PARTIAL"
+    },
+    {
+      "region": "hunt_r18",
+      "id": "hunt_r18/c10/leader/huyen_uyen_ma_quan",
+      "species_id": "huyen_uyen_ma_quan",
+      "status": "PARTIAL"
+    },
+    {
+      "region": "hunt_r19",
+      "id": "hunt_r19/c10/leader/bat_tu_huyet_ma",
+      "species_id": "bat_tu_huyet_ma",
+      "signature": "tmb.monster.skill.bat_tu_huyet_ma.signature",
+      "status": "PARTIAL"
+    },
+    {
+      "region": "hunt_r21",
+      "id": "hunt_r21/c10/leader/van_kiem_co_ve",
+      "species_id": "van_kiem_co_ve",
+      "status": "PARTIAL"
+    },
+    {
+      "region": "hunt_r22",
+      "id": "hunt_r22/c10/leader/hac_nhat_ma_vuong",
+      "species_id": "hac_nhat_ma_vuong",
+      "signature": "tmb.monster.skill.hac_nhat_ma_vuong.signature",
+      "status": "PARTIAL"
+    },
+    {
+      "region": "hunt_r23",
+      "id": "hunt_r23/c10/leader/thai_duong_kim_o",
+      "species_id": "thai_duong_kim_o",
+      "signature": "tmb.monster.skill.thai_duong_kim_o.signature",
+      "status": "PARTIAL"
+    },
+    {
+      "region": "hunt_r24",
+      "id": "hunt_r24/c10/leader/hon_don_hung_thu",
+      "species_id": "hon_don_hung_thu",
+      "status": "PARTIAL"
+    },
+    {
+      "region": "hunt_r25",
+      "id": "hunt_r25/c10/leader/van_cot_huyet_ho",
+      "species_id": "van_cot_huyet_ho",
+      "signature": "tmb.monster.skill.van_cot_huyet_ho.signature",
+      "status": "PARTIAL"
+    },
+    {
+      "region": "hunt_r26",
+      "id": "hunt_r26/c10/leader/hu_khong_yeu_lien",
+      "species_id": "hu_khong_yeu_lien",
+      "status": "PARTIAL"
+    },
+    {
+      "region": "hunt_r27",
+      "id": "hunt_r27/c10/leader/thai_co_co_hoang",
+      "species_id": "thai_co_co_hoang",
+      "status": "PARTIAL"
+    },
+    {
+      "region": "hunt_r28",
+      "id": "hunt_r28/c10/leader/hon_don_co_thu",
+      "species_id": "hon_don_co_thu",
+      "signature": "tmb.monster.skill.hon_don_co_thu.signature",
+      "status": "PARTIAL"
+    },
+    {
+      "region": "hunt_r29",
+      "id": "hunt_r29/c10/leader/hon_don_yeu_thanh",
+      "species_id": "hon_don_yeu_thanh",
+      "status": "PARTIAL"
+    }
+  ]
+}

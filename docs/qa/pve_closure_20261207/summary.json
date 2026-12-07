@@ -1,0 +1,97 @@
+{
+  "source_sha": "296eea0a752d82dde0f325ae8e18e6011ca8114b",
+  "definitions": {
+    "LIVE": "exact current source route or table; not full runtime acceptance",
+    "PARTIAL": "base route/data exists, full catalogue integration or earned closure unproven",
+    "HOLD": "authored or locked; no activation",
+    "MISSING": "exact ID not found in audited static registry; proposed gaps are not permission to create"
+  },
+  "counts": {
+    "monsters": {
+      "LIVE": 0,
+      "PARTIAL": 39,
+      "HOLD": 161,
+      "MISSING": 0
+    },
+    "spawn": {
+      "LIVE": 38,
+      "PARTIAL": 1,
+      "HOLD": 161,
+      "MISSING": 0
+    },
+    "drops": {
+      "LIVE": 36,
+      "PARTIAL": 24,
+      "HOLD": 276,
+      "MISSING": 64
+    },
+    "monster_skills": {
+      "LIVE": 0,
+      "PARTIAL": 52,
+      "HOLD": 441,
+      "MISSING": 0
+    },
+    "maps": {
+      "LIVE": 3,
+      "PARTIAL": 29,
+      "HOLD": 0,
+      "MISSING": 0
+    },
+    "realms": {
+      "LIVE": 1,
+      "PARTIAL": 29,
+      "HOLD": 0,
+      "MISSING": 0
+    },
+    "gear_templates": {
+      "LIVE": 0,
+      "PARTIAL": 510,
+      "HOLD": 0,
+      "MISSING": 0
+    },
+    "player_branches": 36,
+    "player_skill_nodes": 2196,
+    "local_leaders": 25,
+    "named_bosses": 9,
+    "runtime_material_rows": 62,
+    "runtime_unregistered_rows": 0,
+    "registered_proposed_materials": 51,
+    "proposed_materials": 90
+  },
+  "baseline": {
+    "run": 47676755338,
+    "artifact": 15999731282,
+    "root": 47481991283,
+    "tick": 5485,
+    "cold_reloads": 66,
+    "zip_sha256": "9dbe64f37cc3dd2e8ea1c69c7d86cc4e417cff71d461eff794eee75539d3c8c7",
+    "save_sha256": "fa7c84a3b98217ae968ccbdc9163ee2542c85f69958c9294bd76cc2edf713ef2",
+    "checkpoint_sha256": "cc2691fbe8450efbe74e6b674b878e7642ff83865ac37221939adcb6dc254ee7",
+    "autonomous_kills": 89,
+    "autonomous_settlements": 18,
+    "completed_trip_journals": 12,
+    "heal_stock": 0,
+    "loot_equipped": "design.gear.r01.bracers, co_truong_phong, 113LT, DEF1.235",
+    "craft_equipped": "design.gear.r01.weapon, candidate_0016, ATK4.968",
+    "paid_formation_trips": 0,
+    "paid_enhancement": 0,
+    "regional_claims": 0,
+    "latest_trip": {
+      "tick": 5475,
+      "settled": 5477,
+      "kills": 8,
+      "bounty": 228,
+      "sales": 4,
+      "medicine_internal_quote": 320,
+      "net_after_quote": -88
+    },
+    "fully_priced_member_cases": 28,
+    "nonpositive_cases": 6
+  },
+  "limitations": [
+    "Static registry checks DEFINITIONS and R24_MONSTER_MATERIALS only; do not infer dynamic codex/medicine registration or art correctness.",
+    "LIVE not equivalent to verified earned gameplay. All 200 catalogue-specific AI and VFX not accepted.",
+    "R02 two anchors, zero species-specific material rows; R30 reuses R29 vo_tuong_yeu_long. Do not adjust without approval.",
+    "CI270 shutdown and runtime performance remain open; no video in this task."
+  ]
+}

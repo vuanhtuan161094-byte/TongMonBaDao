@@ -1,0 +1,493 @@
+{"id":"tmb.monster.skill.truc_thu.basic","species":"truc_thu","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.truc_thu.signature","species":"truc_thu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thanh_lang.basic","species":"thanh_lang","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.thanh_lang.signature","species":"thanh_lang","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hac_lang.basic","species":"hac_lang","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.hac_lang.signature","species":"hac_lang","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.nham_giap_thu.basic","species":"nham_giap_thu","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.nham_giap_thu.signature","species":"nham_giap_thu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.nham_giap_thu.enrage","species":"nham_giap_thu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.u_hon.basic","species":"u_hon","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.u_hon.signature","species":"u_hon","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.huyet_lang_dau_dan.basic","species":"huyet_lang_dau_dan","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.huyet_lang_dau_dan.signature","species":"huyet_lang_dau_dan","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.huyet_lang_dau_dan.enrage","species":"huyet_lang_dau_dan","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hac_lang_vuong.basic","species":"hac_lang_vuong","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.hac_lang_vuong.signature","species":"hac_lang_vuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hac_lang_vuong.enrage","species":"hac_lang_vuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hac_lang_vuong.domain","species":"hac_lang_vuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thanh_nha_ho.basic","species":"thanh_nha_ho","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.thanh_nha_ho.signature","species":"thanh_nha_ho","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thiet_boi_hung.basic","species":"thiet_boi_hung","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.thiet_boi_hung.signature","species":"thiet_boi_hung","kind":"active","status":"PARTIAL","local_leader_binding":{"region":"hunt_r02","id":"hunt_r02/c10/leader/thiet_boi_hung"},"reason":"exact local leader signature; gated, not ordinary monster"}
+{"id":"tmb.monster.skill.xich_diem_bao.basic","species":"xich_diem_bao","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.xich_diem_bao.signature","species":"xich_diem_bao","kind":"active","status":"PARTIAL","local_leader_binding":{"region":"hunt_r03","id":"hunt_r03/c10/leader/xich_diem_bao"},"reason":"exact local leader signature; gated, not ordinary monster"}
+{"id":"tmb.monster.skill.han_suong_ho.basic","species":"han_suong_ho","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.han_suong_ho.signature","species":"han_suong_ho","kind":"active","status":"PARTIAL","local_leader_binding":{"region":"hunt_r04","id":"hunt_r04/c10/leader/han_suong_ho"},"reason":"exact local leader signature; gated, not ordinary monster"}
+{"id":"tmb.monster.skill.han_suong_ho.enrage","species":"han_suong_ho","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.phong_nha_sai.basic","species":"phong_nha_sai","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.phong_nha_sai.signature","species":"phong_nha_sai","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.loi_giac_te.basic","species":"loi_giac_te","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.loi_giac_te.signature","species":"loi_giac_te","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.doc_vi_hat_mieu.basic","species":"doc_vi_hat_mieu","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.doc_vi_hat_mieu.signature","species":"doc_vi_hat_mieu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.huyet_nha_tru.basic","species":"huyet_nha_tru","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.huyet_nha_tru.signature","species":"huyet_nha_tru","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.huyet_nha_tru.enrage","species":"huyet_nha_tru","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.huyen_lan_mang.basic","species":"huyen_lan_mang","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.huyen_lan_mang.signature","species":"huyen_lan_mang","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.huyen_lan_mang.enrage","species":"huyen_lan_mang","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.huyen_lan_mang.domain","species":"huyen_lan_mang","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.kim_vu_ung.basic","species":"kim_vu_ung","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.kim_vu_ung.signature","species":"kim_vu_ung","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thach_bi_ngac.basic","species":"thach_bi_ngac","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.thach_bi_ngac.signature","species":"thach_bi_ngac","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.u_minh_mieu.basic","species":"u_minh_mieu","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.u_minh_mieu.signature","species":"u_minh_mieu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.liet_hoa_su.basic","species":"liet_hoa_su","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.liet_hoa_su.signature","species":"liet_hoa_su","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.bang_phach_loc.basic","species":"bang_phach_loc","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.bang_phach_loc.signature","species":"bang_phach_loc","kind":"active","status":"PARTIAL","local_leader_binding":{"region":"hunt_r12","id":"hunt_r12/c10/leader/bang_phach_loc"},"reason":"exact local leader signature; gated, not ordinary monster"}
+{"id":"tmb.monster.skill.bang_phach_loc.enrage","species":"bang_phach_loc","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.tu_loi_dieu.basic","species":"tu_loi_dieu","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.tu_loi_dieu.signature","species":"tu_loi_dieu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.dia_hanh_long.basic","species":"dia_hanh_long","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.dia_hanh_long.signature","species":"dia_hanh_long","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hac_giac_yeu_vien.basic","species":"hac_giac_yeu_vien","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.hac_giac_yeu_vien.signature","species":"hac_giac_yeu_vien","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thon_linh_ho.basic","species":"thon_linh_ho","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.thon_linh_ho.signature","species":"thon_linh_ho","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thon_linh_ho.enrage","species":"thon_linh_ho","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.cuu_vi_huyen_ho.basic","species":"cuu_vi_huyen_ho","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.cuu_vi_huyen_ho.signature","species":"cuu_vi_huyen_ho","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.cuu_vi_huyen_ho.enrage","species":"cuu_vi_huyen_ho","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.cuu_vi_huyen_ho.domain","species":"cuu_vi_huyen_ho","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.kim_cuong_ma_vien.basic","species":"kim_cuong_ma_vien","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.kim_cuong_ma_vien.signature","species":"kim_cuong_ma_vien","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thien_duc_bach_ho.basic","species":"thien_duc_bach_ho","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.thien_duc_bach_ho.signature","species":"thien_duc_bach_ho","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.bich_hai_giao.basic","species":"bich_hai_giao","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.bich_hai_giao.signature","species":"bich_hai_giao","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.phe_hon_yeu_lang.basic","species":"phe_hon_yeu_lang","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.phe_hon_yeu_lang.signature","species":"phe_hon_yeu_lang","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.xich_kim_long_su.basic","species":"xich_kim_long_su","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.xich_kim_long_su.signature","species":"xich_kim_long_su","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.xich_kim_long_su.enrage","species":"xich_kim_long_su","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.tu_dien_ky_lan_thu.basic","species":"tu_dien_ky_lan_thu","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.tu_dien_ky_lan_thu.signature","species":"tu_dien_ky_lan_thu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hu_khong_linh_mieu.basic","species":"hu_khong_linh_mieu","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.hu_khong_linh_mieu.signature","species":"hu_khong_linh_mieu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.huyen_bang_long_mang.basic","species":"huyen_bang_long_mang","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.huyen_bang_long_mang.signature","species":"huyen_bang_long_mang","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.van_cot_huyet_ho.basic","species":"van_cot_huyet_ho","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.van_cot_huyet_ho.signature","species":"van_cot_huyet_ho","kind":"active","status":"PARTIAL","local_leader_binding":{"region":"hunt_r25","id":"hunt_r25/c10/leader/van_cot_huyet_ho"},"reason":"exact local leader signature; gated, not ordinary monster"}
+{"id":"tmb.monster.skill.van_cot_huyet_ho.enrage","species":"van_cot_huyet_ho","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.tinh_ha_thien_ung.basic","species":"tinh_ha_thien_ung","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.tinh_ha_thien_ung.signature","species":"tinh_ha_thien_ung","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.tinh_ha_thien_ung.enrage","species":"tinh_ha_thien_ung","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.tinh_ha_thien_ung.domain","species":"tinh_ha_thien_ung","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thon_nhat_cu_vien.basic","species":"thon_nhat_cu_vien","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.thon_nhat_cu_vien.signature","species":"thon_nhat_cu_vien","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.diet_gioi_ma_su.basic","species":"diet_gioi_ma_su","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.diet_gioi_ma_su.signature","species":"diet_gioi_ma_su","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hon_nguyen_lan_thu.basic","species":"hon_nguyen_lan_thu","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.hon_nguyen_lan_thu.signature","species":"hon_nguyen_lan_thu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.vo_tuong_yeu_long.basic","species":"vo_tuong_yeu_long","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.vo_tuong_yeu_long.signature","species":"vo_tuong_yeu_long","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thai_so_hoang_thu.basic","species":"thai_so_hoang_thu","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.thai_so_hoang_thu.signature","species":"thai_so_hoang_thu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thai_so_hoang_thu.enrage","species":"thai_so_hoang_thu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thai_so_hoang_thu.domain","species":"thai_so_hoang_thu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.lang_nhan_tham_ve.basic","species":"lang_nhan_tham_ve","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.lang_nhan_tham_ve.signature","species":"lang_nhan_tham_ve","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.ho_yeu_dao_khach.basic","species":"ho_yeu_dao_khach","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.ho_yeu_dao_khach.signature","species":"ho_yeu_dao_khach","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.nguu_yeu_trong_ve.basic","species":"nguu_yeu_trong_ve","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.nguu_yeu_trong_ve.signature","species":"nguu_yeu_trong_ve","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.ho_yeu_mi_su.basic","species":"ho_yeu_mi_su","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.ho_yeu_mi_su.signature","species":"ho_yeu_mi_su","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.ho_yeu_mi_su.enrage","species":"ho_yeu_mi_su","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.xa_yeu_thuong_khach.basic","species":"xa_yeu_thuong_khach","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.xa_yeu_thuong_khach.signature","species":"xa_yeu_thuong_khach","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.vien_yeu_quyen_su.basic","species":"vien_yeu_quyen_su","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.vien_yeu_quyen_su.signature","species":"vien_yeu_quyen_su","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.ung_yeu_tien_thu.basic","species":"ung_yeu_tien_thu","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.ung_yeu_tien_thu.signature","species":"ung_yeu_tien_thu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.mieu_yeu_anh_sat.basic","species":"mieu_yeu_anh_sat","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.mieu_yeu_anh_sat.signature","species":"mieu_yeu_anh_sat","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.mieu_yeu_anh_sat.enrage","species":"mieu_yeu_anh_sat","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.tru_yeu_chien_tuong.basic","species":"tru_yeu_chien_tuong","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.tru_yeu_chien_tuong.signature","species":"tru_yeu_chien_tuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.tru_yeu_chien_tuong.enrage","species":"tru_yeu_chien_tuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.tru_yeu_chien_tuong.domain","species":"tru_yeu_chien_tuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.loc_yeu_linh_su.basic","species":"loc_yeu_linh_su","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.loc_yeu_linh_su.signature","species":"loc_yeu_linh_su","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hac_vu_yeu_tuong.basic","species":"hac_vu_yeu_tuong","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.hac_vu_yeu_tuong.signature","species":"hac_vu_yeu_tuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.bach_cot_yeu_nhan.basic","species":"bach_cot_yeu_nhan","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.bach_cot_yeu_nhan.signature","species":"bach_cot_yeu_nhan","kind":"active","status":"PARTIAL","local_leader_binding":{"region":"hunt_r14","id":"hunt_r14/c10/leader/bach_cot_yeu_nhan"},"reason":"exact local leader signature; gated, not ordinary monster"}
+{"id":"tmb.monster.skill.hoa_nha_yeu_soai.basic","species":"hoa_nha_yeu_soai","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.hoa_nha_yeu_soai.signature","species":"hoa_nha_yeu_soai","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.bich_lan_yeu_co.basic","species":"bich_lan_yeu_co","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.bich_lan_yeu_co.signature","species":"bich_lan_yeu_co","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.bich_lan_yeu_co.enrage","species":"bich_lan_yeu_co","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.kim_giac_yeu_ve.basic","species":"kim_giac_yeu_ve","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.kim_giac_yeu_ve.signature","species":"kim_giac_yeu_ve","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.loi_duc_yeu_tuong.basic","species":"loi_duc_yeu_tuong","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.loi_duc_yeu_tuong.signature","species":"loi_duc_yeu_tuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.han_nguyet_ho_quan.basic","species":"han_nguyet_ho_quan","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.han_nguyet_ho_quan.signature","species":"han_nguyet_ho_quan","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.huyet_nguu_yeu_vuong.basic","species":"huyet_nguu_yeu_vuong","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.huyet_nguu_yeu_vuong.signature","species":"huyet_nguu_yeu_vuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.huyet_nguu_yeu_vuong.enrage","species":"huyet_nguu_yeu_vuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thien_lang_ho_phap.basic","species":"thien_lang_ho_phap","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.thien_lang_ho_phap.signature","species":"thien_lang_ho_phap","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thien_lang_ho_phap.enrage","species":"thien_lang_ho_phap","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thien_lang_ho_phap.domain","species":"thien_lang_ho_phap","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.van_yeu_tran_su.basic","species":"van_yeu_tran_su","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.van_yeu_tran_su.signature","species":"van_yeu_tran_su","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.cuu_u_yeu_ton.basic","species":"cuu_u_yeu_ton","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.cuu_u_yeu_ton.signature","species":"cuu_u_yeu_ton","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.tinh_hoa_yeu_hoang.basic","species":"tinh_hoa_yeu_hoang","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.tinh_hoa_yeu_hoang.signature","species":"tinh_hoa_yeu_hoang","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hu_khong_yeu_su.basic","species":"hu_khong_yeu_su","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.hu_khong_yeu_su.signature","species":"hu_khong_yeu_su","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hon_don_yeu_thanh.basic","species":"hon_don_yeu_thanh","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.hon_don_yeu_thanh.signature","species":"hon_don_yeu_thanh","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hon_don_yeu_thanh.enrage","species":"hon_don_yeu_thanh","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.vo_cuc_yeu_chu.basic","species":"vo_cuc_yeu_chu","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.vo_cuc_yeu_chu.signature","species":"vo_cuc_yeu_chu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.vo_cuc_yeu_chu.enrage","species":"vo_cuc_yeu_chu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.vo_cuc_yeu_chu.domain","species":"vo_cuc_yeu_chu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hac_khi_ma_binh.basic","species":"hac_khi_ma_binh","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.hac_khi_ma_binh.signature","species":"hac_khi_ma_binh","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.xich_giac_ma_ve.basic","species":"xich_giac_ma_ve","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.xich_giac_ma_ve.signature","species":"xich_giac_ma_ve","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.huyet_trao_ma.basic","species":"huyet_trao_ma","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.huyet_trao_ma.signature","species":"huyet_trao_ma","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.ma_diem_thuat_si.basic","species":"ma_diem_thuat_si","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.ma_diem_thuat_si.signature","species":"ma_diem_thuat_si","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.ma_diem_thuat_si.enrage","species":"ma_diem_thuat_si","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.cot_giap_ma_tuong.basic","species":"cot_giap_ma_tuong","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.cot_giap_ma_tuong.signature","species":"cot_giap_ma_tuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.anh_duc_ma_sat.basic","species":"anh_duc_ma_sat","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.anh_duc_ma_sat.signature","species":"anh_duc_ma_sat","kind":"active","status":"PARTIAL","local_leader_binding":{"region":"hunt_r07","id":"hunt_r07/c10/leader/anh_duc_ma_sat"},"reason":"exact local leader signature; gated, not ordinary monster"}
+{"id":"tmb.monster.skill.thuc_tam_ma.basic","species":"thuc_tam_ma","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.thuc_tam_ma.signature","species":"thuc_tam_ma","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hac_lien_ma_nu.basic","species":"hac_lien_ma_nu","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.hac_lien_ma_nu.signature","species":"hac_lien_ma_nu","kind":"active","status":"PARTIAL","local_leader_binding":{"region":"hunt_r10","id":"hunt_r10/c10/leader/hac_lien_ma_nu"},"reason":"exact local leader signature; gated, not ordinary monster"}
+{"id":"tmb.monster.skill.hac_lien_ma_nu.enrage","species":"hac_lien_ma_nu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.loi_nguc_ma_tuong.basic","species":"loi_nguc_ma_tuong","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.loi_nguc_ma_tuong.signature","species":"loi_nguc_ma_tuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.loi_nguc_ma_tuong.enrage","species":"loi_nguc_ma_tuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.loi_nguc_ma_tuong.domain","species":"loi_nguc_ma_tuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.phe_linh_ma_su.basic","species":"phe_linh_ma_su","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.phe_linh_ma_su.signature","species":"phe_linh_ma_su","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.huyet_ha_ma_ve.basic","species":"huyet_ha_ma_ve","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.huyet_ha_ma_ve.signature","species":"huyet_ha_ma_ve","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.vo_dien_ma_khach.basic","species":"vo_dien_ma_khach","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.vo_dien_ma_khach.signature","species":"vo_dien_ma_khach","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.dia_nguc_ma_soai.basic","species":"dia_nguc_ma_soai","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.dia_nguc_ma_soai.signature","species":"dia_nguc_ma_soai","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thien_ma_kiem_su.basic","species":"thien_ma_kiem_su","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.thien_ma_kiem_su.signature","species":"thien_ma_kiem_su","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thien_ma_kiem_su.enrage","species":"thien_ma_kiem_su","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.huyen_uyen_ma_quan.basic","species":"huyen_uyen_ma_quan","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.huyen_uyen_ma_quan.signature","species":"huyen_uyen_ma_quan","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.bat_tu_huyet_ma.basic","species":"bat_tu_huyet_ma","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.bat_tu_huyet_ma.signature","species":"bat_tu_huyet_ma","kind":"active","status":"PARTIAL","local_leader_binding":{"region":"hunt_r19","id":"hunt_r19/c10/leader/bat_tu_huyet_ma"},"reason":"exact local leader signature; gated, not ordinary monster"}
+{"id":"tmb.monster.skill.cuu_u_ma_tuong.basic","species":"cuu_u_ma_tuong","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.cuu_u_ma_tuong.signature","species":"cuu_u_ma_tuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hac_nhat_ma_vuong.basic","species":"hac_nhat_ma_vuong","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.hac_nhat_ma_vuong.signature","species":"hac_nhat_ma_vuong","kind":"active","status":"PARTIAL","local_leader_binding":{"region":"hunt_r22","id":"hunt_r22/c10/leader/hac_nhat_ma_vuong"},"reason":"exact local leader signature; gated, not ordinary monster"}
+{"id":"tmb.monster.skill.hac_nhat_ma_vuong.enrage","species":"hac_nhat_ma_vuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.huyen_mong_ma_su.basic","species":"huyen_mong_ma_su","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.huyen_mong_ma_su.signature","species":"huyen_mong_ma_su","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.huyen_mong_ma_su.enrage","species":"huyen_mong_ma_su","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.huyen_mong_ma_su.domain","species":"huyen_mong_ma_su","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.pha_gioi_ma_ton.basic","species":"pha_gioi_ma_ton","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.pha_gioi_ma_ton.signature","species":"pha_gioi_ma_ton","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.van_ma_ho_phap.basic","species":"van_ma_ho_phap","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.van_ma_ho_phap.signature","species":"van_ma_ho_phap","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.tinh_diet_ma_hoang.basic","species":"tinh_diet_ma_hoang","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.tinh_diet_ma_hoang.signature","species":"tinh_diet_ma_hoang","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hu_vo_ma_de.basic","species":"hu_vo_ma_de","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.hu_vo_ma_de.signature","species":"hu_vo_ma_de","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hon_nguyen_ma_than.basic","species":"hon_nguyen_ma_than","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.hon_nguyen_ma_than.signature","species":"hon_nguyen_ma_than","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hon_nguyen_ma_than.enrage","species":"hon_nguyen_ma_than","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thai_so_ma_chu.basic","species":"thai_so_ma_chu","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.thai_so_ma_chu.signature","species":"thai_so_ma_chu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thai_so_ma_chu.enrage","species":"thai_so_ma_chu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thai_so_ma_chu.domain","species":"thai_so_ma_chu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.oan_linh.basic","species":"oan_linh","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.oan_linh.signature","species":"oan_linh","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.bach_cot_quy.basic","species":"bach_cot_quy","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.bach_cot_quy.signature","species":"bach_cot_quy","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hac_y_thi_quy.basic","species":"hac_y_thi_quy","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.hac_y_thi_quy.signature","species":"hac_y_thi_quy","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.dang_hon_quy.basic","species":"dang_hon_quy","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.dang_hon_quy.signature","species":"dang_hon_quy","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.dang_hon_quy.enrage","species":"dang_hon_quy","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.huyet_thi.basic","species":"huyet_thi","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.huyet_thi.signature","species":"huyet_thi","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.vo_dau_quy_tuong.basic","species":"vo_dau_quy_tuong","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.vo_dau_quy_tuong.signature","species":"vo_dau_quy_tuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.mo_dia_thi_ve.basic","species":"mo_dia_thi_ve","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.mo_dia_thi_ve.signature","species":"mo_dia_thi_ve","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.da_du_quy.basic","species":"da_du_quy","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.da_du_quy.signature","species":"da_du_quy","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.da_du_quy.enrage","species":"da_du_quy","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.toa_hon_quy_su.basic","species":"toa_hon_quy_su","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.toa_hon_quy_su.signature","species":"toa_hon_quy_su","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.toa_hon_quy_su.enrage","species":"toa_hon_quy_su","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.toa_hon_quy_su.domain","species":"toa_hon_quy_su","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.han_am_quy_nu.basic","species":"han_am_quy_nu","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.han_am_quy_nu.signature","species":"han_am_quy_nu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thiet_cot_thi_vuong.basic","species":"thiet_cot_thi_vuong","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.thiet_cot_thi_vuong.signature","species":"thiet_cot_thi_vuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.quy_hoa_phap_su.basic","species":"quy_hoa_phap_su","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.quy_hoa_phap_su.signature","species":"quy_hoa_phap_su","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.van_oan_quy_soai.basic","species":"van_oan_quy_soai","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.van_oan_quy_soai.signature","species":"van_oan_quy_soai","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.am_ha_quy_tuong.basic","species":"am_ha_quy_tuong","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.am_ha_quy_tuong.signature","species":"am_ha_quy_tuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.am_ha_quy_tuong.enrage","species":"am_ha_quy_tuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.bach_cot_ho_phap.basic","species":"bach_cot_ho_phap","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.bach_cot_ho_phap.signature","species":"bach_cot_ho_phap","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hoang_tuyen_dan_hon_su.basic","species":"hoang_tuyen_dan_hon_su","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.hoang_tuyen_dan_hon_su.signature","species":"hoang_tuyen_dan_hon_su","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.huyet_nguyet_quy_vuong.basic","species":"huyet_nguyet_quy_vuong","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.huyet_nguyet_quy_vuong.signature","species":"huyet_nguyet_quy_vuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.cuu_u_thi_hoang.basic","species":"cuu_u_thi_hoang","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.cuu_u_thi_hoang.signature","species":"cuu_u_thi_hoang","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.cuu_u_thi_hoang.enrage","species":"cuu_u_thi_hoang","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.u_do_quy_quan.basic","species":"u_do_quy_quan","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.u_do_quy_quan.signature","species":"u_do_quy_quan","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.u_do_quy_quan.enrage","species":"u_do_quy_quan","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.u_do_quy_quan.domain","species":"u_do_quy_quan","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.vong_xuyen_quy_su.basic","species":"vong_xuyen_quy_su","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.vong_xuyen_quy_su.signature","species":"vong_xuyen_quy_su","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.vo_sinh_quy_ton.basic","species":"vo_sinh_quy_ton","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.vo_sinh_quy_ton.signature","species":"vo_sinh_quy_ton","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.that_phach_quy_de.basic","species":"that_phach_quy_de","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.that_phach_quy_de.signature","species":"that_phach_quy_de","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.tich_diet_thi_than.basic","species":"tich_diet_thi_than","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.tich_diet_thi_than.signature","species":"tich_diet_thi_than","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.luan_hoi_quy_chu.basic","species":"luan_hoi_quy_chu","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.luan_hoi_quy_chu.signature","species":"luan_hoi_quy_chu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.luan_hoi_quy_chu.enrage","species":"luan_hoi_quy_chu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.luan_hoi_quy_chu.domain","species":"luan_hoi_quy_chu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thach_khoi.basic","species":"thach_khoi","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.thach_khoi.signature","species":"thach_khoi","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.moc_co_ve.basic","species":"moc_co_ve","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.moc_co_ve.signature","species":"moc_co_ve","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.dong_giap_khoi.basic","species":"dong_giap_khoi","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.dong_giap_khoi.signature","species":"dong_giap_khoi","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.phu_van_thach_linh.basic","species":"phu_van_thach_linh","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.phu_van_thach_linh.signature","species":"phu_van_thach_linh","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.phu_van_thach_linh.enrage","species":"phu_van_thach_linh","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hoa_lo_co_binh.basic","species":"hoa_lo_co_binh","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.hoa_lo_co_binh.signature","species":"hoa_lo_co_binh","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thiet_duc_co_ung.basic","species":"thiet_duc_co_ung","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.thiet_duc_co_ung.signature","species":"thiet_duc_co_ung","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.han_ngoc_thach_ve.basic","species":"han_ngoc_thach_ve","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.han_ngoc_thach_ve.signature","species":"han_ngoc_thach_ve","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.loi_hach_khoi_loi.basic","species":"loi_hach_khoi_loi","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.loi_hach_khoi_loi.signature","species":"loi_hach_khoi_loi","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.loi_hach_khoi_loi.enrage","species":"loi_hach_khoi_loi","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hac_kim_co_tuong.basic","species":"hac_kim_co_tuong","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.hac_kim_co_tuong.signature","species":"hac_kim_co_tuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hac_kim_co_tuong.enrage","species":"hac_kim_co_tuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hac_kim_co_tuong.domain","species":"hac_kim_co_tuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.tran_dien_thach_tuong.basic","species":"tran_dien_thach_tuong","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.tran_dien_thach_tuong.signature","species":"tran_dien_thach_tuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.cuu_cung_co_quan.basic","species":"cuu_cung_co_quan","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.cuu_cung_co_quan.signature","species":"cuu_cung_co_quan","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.huyen_ngoc_phap_khoi.basic","species":"huyen_ngoc_phap_khoi","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.huyen_ngoc_phap_khoi.signature","species":"huyen_ngoc_phap_khoi","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thien_cong_chien_khoi.basic","species":"thien_cong_chien_khoi","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.thien_cong_chien_khoi.signature","species":"thien_cong_chien_khoi","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.van_kiem_co_ve.basic","species":"van_kiem_co_ve","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.van_kiem_co_ve.signature","species":"van_kiem_co_ve","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.van_kiem_co_ve.enrage","species":"van_kiem_co_ve","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.tinh_thach_cu_linh.basic","species":"tinh_thach_cu_linh","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.tinh_thach_cu_linh.signature","species":"tinh_thach_cu_linh","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hu_khong_co_binh.basic","species":"hu_khong_co_binh","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.hu_khong_co_binh.signature","species":"hu_khong_co_binh","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.bat_hoai_than_khoi.basic","species":"bat_hoai_than_khoi","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.bat_hoai_than_khoi.signature","species":"bat_hoai_than_khoi","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thai_co_co_hoang.basic","species":"thai_co_co_hoang","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.thai_co_co_hoang.signature","species":"thai_co_co_hoang","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thai_co_co_hoang.enrage","species":"thai_co_co_hoang","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hon_don_thach_linh.basic","species":"hon_don_thach_linh","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.hon_don_thach_linh.signature","species":"hon_don_thach_linh","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hon_don_thach_linh.enrage","species":"hon_don_thach_linh","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hon_don_thach_linh.domain","species":"hon_don_thach_linh","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.sang_gioi_co_than.basic","species":"sang_gioi_co_than","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.sang_gioi_co_than.signature","species":"sang_gioi_co_than","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.sang_gioi_co_than.enrage","species":"sang_gioi_co_than","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.sang_gioi_co_than.domain","species":"sang_gioi_co_than","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.doc_dang_yeu.basic","species":"doc_dang_yeu","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.doc_dang_yeu.signature","species":"doc_dang_yeu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.huyet_hoa_yeu.basic","species":"huyet_hoa_yeu","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.huyet_hoa_yeu.signature","species":"huyet_hoa_yeu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.co_thu_yeu.basic","species":"co_thu_yeu","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.co_thu_yeu.signature","species":"co_thu_yeu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.mong_phan_hoa_linh.basic","species":"mong_phan_hoa_linh","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.mong_phan_hoa_linh.signature","species":"mong_phan_hoa_linh","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.mong_phan_hoa_linh.enrage","species":"mong_phan_hoa_linh","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hac_can_thu_quai.basic","species":"hac_can_thu_quai","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.hac_can_thu_quai.signature","species":"hac_can_thu_quai","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hoa_diep_yeu.basic","species":"hoa_diep_yeu","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.hoa_diep_yeu.signature","species":"hoa_diep_yeu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.bang_lien_hoa_yeu.basic","species":"bang_lien_hoa_yeu","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.bang_lien_hoa_yeu.signature","species":"bang_lien_hoa_yeu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thon_linh_co_dang.basic","species":"thon_linh_co_dang","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.thon_linh_co_dang.signature","species":"thon_linh_co_dang","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thon_linh_co_dang.enrage","species":"thon_linh_co_dang","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.ngan_mat_moc_yeu.basic","species":"ngan_mat_moc_yeu","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.ngan_mat_moc_yeu.signature","species":"ngan_mat_moc_yeu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.ngan_mat_moc_yeu.enrage","species":"ngan_mat_moc_yeu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.ngan_mat_moc_yeu.domain","species":"ngan_mat_moc_yeu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.van_nien_thu_vuong.basic","species":"van_nien_thu_vuong","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.van_nien_thu_vuong.signature","species":"van_nien_thu_vuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thien_tam_moc_linh.basic","species":"thien_tam_moc_linh","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.thien_tam_moc_linh.signature","species":"thien_tam_moc_linh","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.tinh_ha_linh_dang.basic","species":"tinh_ha_linh_dang","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.tinh_ha_linh_dang.signature","species":"tinh_ha_linh_dang","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hu_khong_yeu_lien.basic","species":"hu_khong_yeu_lien","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.hu_khong_yeu_lien.signature","species":"hu_khong_yeu_lien","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hon_don_co_thu.basic","species":"hon_don_co_thu","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.hon_don_co_thu.signature","species":"hon_don_co_thu","kind":"active","status":"PARTIAL","local_leader_binding":{"region":"hunt_r28","id":"hunt_r28/c10/leader/hon_don_co_thu"},"reason":"exact local leader signature; gated, not ordinary monster"}
+{"id":"tmb.monster.skill.hon_don_co_thu.enrage","species":"hon_don_co_thu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.the_gioi_thu_linh.basic","species":"the_gioi_thu_linh","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.the_gioi_thu_linh.signature","species":"the_gioi_thu_linh","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.the_gioi_thu_linh.enrage","species":"the_gioi_thu_linh","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.the_gioi_thu_linh.domain","species":"the_gioi_thu_linh","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thiet_giap_doc_trung.basic","species":"thiet_giap_doc_trung","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.thiet_giap_doc_trung.signature","species":"thiet_giap_doc_trung","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.huyet_to_yeu_chu.basic","species":"huyet_to_yeu_chu","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.huyet_to_yeu_chu.signature","species":"huyet_to_yeu_chu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.xich_vi_doc_hat.basic","species":"xich_vi_doc_hat","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.xich_vi_doc_hat.signature","species":"xich_vi_doc_hat","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.han_duc_yeu_nga.basic","species":"han_duc_yeu_nga","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.han_duc_yeu_nga.signature","species":"han_duc_yeu_nga","kind":"active","status":"PARTIAL","local_leader_binding":{"region":"hunt_r08","id":"hunt_r08/c10/leader/han_duc_yeu_nga"},"reason":"exact local leader signature; gated, not ordinary monster"}
+{"id":"tmb.monster.skill.han_duc_yeu_nga.enrage","species":"han_duc_yeu_nga","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.loi_cham_yeu_phong.basic","species":"loi_cham_yeu_phong","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.loi_cham_yeu_phong.signature","species":"loi_cham_yeu_phong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thien_tuc_ngo_cong.basic","species":"thien_tuc_ngo_cong","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.thien_tuc_ngo_cong.signature","species":"thien_tuc_ngo_cong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hac_kim_trung_ve.basic","species":"hac_kim_trung_ve","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.hac_kim_trung_ve.signature","species":"hac_kim_trung_ve","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.phe_linh_trung.basic","species":"phe_linh_trung","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.phe_linh_trung.signature","species":"phe_linh_trung","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.phe_linh_trung.enrage","species":"phe_linh_trung","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.cot_duc_trung_tuong.basic","species":"cot_duc_trung_tuong","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.cot_duc_trung_tuong.signature","species":"cot_duc_trung_tuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.cot_duc_trung_tuong.enrage","species":"cot_duc_trung_tuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.cot_duc_trung_tuong.domain","species":"cot_duc_trung_tuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.van_doc_trung_mau.basic","species":"van_doc_trung_mau","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.van_doc_trung_mau.signature","species":"van_doc_trung_mau","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hu_khong_thien_chu.basic","species":"hu_khong_thien_chu","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.hu_khong_thien_chu.signature","species":"hu_khong_thien_chu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.tinh_hoa_trung_vuong.basic","species":"tinh_hoa_trung_vuong","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.tinh_hoa_trung_vuong.signature","species":"tinh_hoa_trung_vuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.cuu_u_huyet_hat.basic","species":"cuu_u_huyet_hat","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.cuu_u_huyet_hat.signature","species":"cuu_u_huyet_hat","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hon_nguyen_trung_hoang.basic","species":"hon_nguyen_trung_hoang","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.hon_nguyen_trung_hoang.signature","species":"hon_nguyen_trung_hoang","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hon_nguyen_trung_hoang.enrage","species":"hon_nguyen_trung_hoang","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thai_so_thien_trung.basic","species":"thai_so_thien_trung","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.thai_so_thien_trung.signature","species":"thai_so_thien_trung","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thai_so_thien_trung.enrage","species":"thai_so_thien_trung","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thai_so_thien_trung.domain","species":"thai_so_thien_trung","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.bich_thuy_xa.basic","species":"bich_thuy_xa","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.bich_thuy_xa.signature","species":"bich_thuy_xa","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.han_dam_ngac.basic","species":"han_dam_ngac","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.han_dam_ngac.signature","species":"han_dam_ngac","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hac_lan_ngu_yeu.basic","species":"hac_lan_ngu_yeu","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.hac_lan_ngu_yeu.signature","species":"hac_lan_ngu_yeu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thuy_giap_giai.basic","species":"thuy_giap_giai","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.thuy_giap_giai.signature","species":"thuy_giap_giai","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thuy_giap_giai.enrage","species":"thuy_giap_giai","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.huyen_uyen_bach_tuoc_yeu.basic","species":"huyen_uyen_bach_tuoc_yeu","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.huyen_uyen_bach_tuoc_yeu.signature","species":"huyen_uyen_bach_tuoc_yeu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.bang_phach_giao.basic","species":"bang_phach_giao","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.bang_phach_giao.signature","species":"bang_phach_giao","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.xich_hai_long_kinh.basic","species":"xich_hai_long_kinh","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.xich_hai_long_kinh.signature","species":"xich_hai_long_kinh","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.vo_tan_hai_yeu.basic","species":"vo_tan_hai_yeu","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.vo_tan_hai_yeu.signature","species":"vo_tan_hai_yeu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.vo_tan_hai_yeu.enrage","species":"vo_tan_hai_yeu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.tinh_hai_giao_vuong.basic","species":"tinh_hai_giao_vuong","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.tinh_hai_giao_vuong.signature","species":"tinh_hai_giao_vuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.tinh_hai_giao_vuong.enrage","species":"tinh_hai_giao_vuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.tinh_hai_giao_vuong.domain","species":"tinh_hai_giao_vuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thai_so_hai_than.basic","species":"thai_so_hai_than","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.thai_so_hai_than.signature","species":"thai_so_hai_than","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thai_so_hai_than.enrage","species":"thai_so_hai_than","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thai_so_hai_than.domain","species":"thai_so_hai_than","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.xich_viem_tat_phuong.basic","species":"xich_viem_tat_phuong","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.xich_viem_tat_phuong.signature","species":"xich_viem_tat_phuong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.bich_nhan_toan_nghe.basic","species":"bich_nhan_toan_nghe","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.bich_nhan_toan_nghe.signature","species":"bich_nhan_toan_nghe","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.huyen_giap_ba_ha.basic","species":"huyen_giap_ba_ha","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.huyen_giap_ba_ha.signature","species":"huyen_giap_ba_ha","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.kim_duc_dai_bang.basic","species":"kim_duc_dai_bang","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.kim_duc_dai_bang.signature","species":"kim_duc_dai_bang","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.kim_duc_dai_bang.enrage","species":"kim_duc_dai_bang","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.bach_cot_cuu_anh.basic","species":"bach_cot_cuu_anh","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.bach_cot_cuu_anh.signature","species":"bach_cot_cuu_anh","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thanh_lan_ung_long.basic","species":"thanh_lan_ung_long","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.thanh_lan_ung_long.signature","species":"thanh_lan_ung_long","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.huyet_giac_dao_ngot.basic","species":"huyet_giac_dao_ngot","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.huyet_giac_dao_ngot.signature","species":"huyet_giac_dao_ngot","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hac_phong_cung_ky.basic","species":"hac_phong_cung_ky","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.hac_phong_cung_ky.signature","species":"hac_phong_cung_ky","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hac_phong_cung_ky.enrage","species":"hac_phong_cung_ky","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.dong_dien_thao_thiet.basic","species":"dong_dien_thao_thiet","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.dong_dien_thao_thiet.signature","species":"dong_dien_thao_thiet","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.dong_dien_thao_thiet.enrage","species":"dong_dien_thao_thiet","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.dong_dien_thao_thiet.domain","species":"dong_dien_thao_thiet","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.van_giap_huyen_vu.basic","species":"van_giap_huyen_vu","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.van_giap_huyen_vu.signature","species":"van_giap_huyen_vu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.kim_giac_ty_huu.basic","species":"kim_giac_ty_huu","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.kim_giac_ty_huu.signature","species":"kim_giac_ty_huu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hon_don_hung_thu.basic","species":"hon_don_hung_thu","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.hon_don_hung_thu.signature","species":"hon_don_hung_thu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.tinh_ha_chuc_long.basic","species":"tinh_ha_chuc_long","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.tinh_ha_chuc_long.signature","species":"tinh_ha_chuc_long","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thai_co_con_bang.basic","species":"thai_co_con_bang","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.thai_co_con_bang.signature","species":"thai_co_con_bang","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thai_co_con_bang.enrage","species":"thai_co_con_bang","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.vo_cuc_thien_hong.basic","species":"vo_cuc_thien_hong","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.vo_cuc_thien_hong.signature","species":"vo_cuc_thien_hong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.vo_cuc_thien_hong.enrage","species":"vo_cuc_thien_hong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.vo_cuc_thien_hong.domain","species":"vo_cuc_thien_hong","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thanh_loan_ho_son.basic","species":"thanh_loan_ho_son","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.thanh_loan_ho_son.signature","species":"thanh_loan_ho_son","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.bach_ho_tran_vuc.basic","species":"bach_ho_tran_vuc","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.bach_ho_tran_vuc.signature","species":"bach_ho_tran_vuc","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.xich_viem_chu_tuoc.basic","species":"xich_viem_chu_tuoc","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.xich_viem_chu_tuoc.signature","species":"xich_viem_chu_tuoc","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.huyen_vu_tran_hai.basic","species":"huyen_vu_tran_hai","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.huyen_vu_tran_hai.signature","species":"huyen_vu_tran_hai","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.huyen_vu_tran_hai.enrage","species":"huyen_vu_tran_hai","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thanh_long_ho_gioi.basic","species":"thanh_long_ho_gioi","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.thanh_long_ho_gioi.signature","species":"thanh_long_ho_gioi","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thanh_quang_ky_lan.basic","species":"thanh_quang_ky_lan","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.thanh_quang_ky_lan.signature","species":"thanh_quang_ky_lan","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.cuu_thien_phuong_hoang.basic","species":"cuu_thien_phuong_hoang","kind":"basic","status":"PARTIAL","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.cuu_thien_phuong_hoang.signature","species":"cuu_thien_phuong_hoang","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thai_duong_kim_o.basic","species":"thai_duong_kim_o","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.thai_duong_kim_o.signature","species":"thai_duong_kim_o","kind":"active","status":"PARTIAL","local_leader_binding":{"region":"hunt_r23","id":"hunt_r23/c10/leader/thai_duong_kim_o"},"reason":"exact local leader signature; gated, not ordinary monster"}
+{"id":"tmb.monster.skill.thai_duong_kim_o.enrage","species":"thai_duong_kim_o","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hon_nguyen_than_long.basic","species":"hon_nguyen_than_long","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.hon_nguyen_than_long.signature","species":"hon_nguyen_than_long","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hon_nguyen_than_long.enrage","species":"hon_nguyen_than_long","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.hon_nguyen_than_long.domain","species":"hon_nguyen_than_long","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thai_so_than_thu.basic","species":"thai_so_than_thu","kind":"basic","status":"HOLD","reason":"generic basic attack is not proof of this proposed skill ID"}
+{"id":"tmb.monster.skill.thai_so_than_thu.signature","species":"thai_so_than_thu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thai_so_than_thu.enrage","species":"thai_so_than_thu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}
+{"id":"tmb.monster.skill.thai_so_than_thu.domain","species":"thai_so_than_thu","kind":"active","status":"HOLD","local_leader_binding":null,"reason":"exact ordinary event binding not established"}

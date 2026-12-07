@@ -369,6 +369,7 @@ jobs:
         env:
           R24_EARNED_RESUME: ${{ steps.earned_restore.outcome == 'success' && '1' || '0' }}
           R24_PLAYTEST_FIRST: ${{ contains(github.event.head_commit.message, '[playtest-first]') && '1' || '0' }}
+          R24_PVE_CLOSURE: ${{ contains(github.event.head_commit.message, '[pve-closure]') && '1' || '0' }}
           R24_EARNED_SOURCE_RUN_ID: ${{ steps.earned_source.outputs.run_id }}
           R24_EARNED_SOURCE_ARTIFACT: ${{ steps.earned_source.outputs.artifact }}
           R24_EARNED_OUTPUT_ARTIFACT: earned-late-game-one-save-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -390,6 +391,11 @@ jobs:
               jq -e '.tick == 5485 and .root_run == "47481991283" and .run_id == "47676755338" and .source_run == "47667560491" and .cold_reloads == 66' "$save_dir/qa_r24_earned_late_game_checkpoint.json" >/dev/null
             fi
           fi
+          if [[ "$R24_PVE_CLOSURE" == 1 ]]; then
+            test "$R24_EARNED_RESUME" = 1
+            test "$R24_EARNED_SOURCE_RUN_ID" = 47676755338
+            cp "$save_dir/qa_r24_earned_late_game_checkpoint.json" "$RUNNER_TEMP/pve-closure-before.json"
+          fi
           bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/r24_earned_late_game_playthrough_test.gd
           test -s "$save_dir/qa_r24_earned_late_game_one_save.json"
           test -s "$save_dir/qa_r24_earned_late_game_checkpoint.json"
@@ -402,6 +408,22 @@ jobs:
             /tmp/tmb-godot-data/godot/app_userdata/Tong Mon Ba Dao/qa_r24_earned_late_game_one_save.json
             /tmp/tmb-godot-data/godot/app_userdata/Tong Mon Ba Dao/qa_r24_earned_late_game_checkpoint.json
           if-no-files-found: error
+          retention-days: 14
+
+      - name: PVE closure — verify lineage and earned receipts without capture
+        if: ${{ !cancelled() && steps.earned_journey.outcome == 'success' && contains(github.event.head_commit.message, '[pve-closure]') }}
+        run: |
+          set -euo pipefail
+          mkdir -p pve-closure-evidence
+          python3 tools/qa/pve_earned_closure_receipt.py "$RUNNER_TEMP/pve-closure-before.json" "$XDG_DATA_HOME/godot/app_userdata/Tong Mon Ba Dao/qa_r24_earned_late_game_checkpoint.json" "$XDG_DATA_HOME/godot/app_userdata/Tong Mon Ba Dao/qa_r24_earned_late_game_one_save.json" > pve-closure-evidence/earned_delta.json
+          cat pve-closure-evidence/earned_delta.json
+      - name: Upload earned PVE closure evidence
+        if: ${{ always() && contains(github.event.head_commit.message, '[pve-closure]') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: pve-closure-evidence-${{ github.sha }}
+          path: pve-closure-evidence/
+          if-no-files-found: warn
           retention-days: 14
 
   # Explicitly requested one-off visual capture; ordinary pushes remain smoke-only.
