@@ -155,6 +155,15 @@ jobs:
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/imperial-native-source
 
+      - name: Reuse exact CI285 completed R1 source (no rebake)
+        if: ${{ contains(github.event.head_commit.message, '[imperial-living-sect]') }}
+        uses: actions/download-artifact@v4
+        with:
+          name: map01-imperial-living-source-2c750f2957bdd20327082b521d1e088eaa4b24fc
+          run-id: 47791142987
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/imperial-living-source
+
       - name: Reuse exact CI278 worker evidence
         if: ${{ contains(github.event.head_commit.message, '[imperial-living-sect]') }}
         uses: actions/download-artifact@v4
@@ -215,8 +224,18 @@ jobs:
               COMPLETE="$RUNNER_TEMP/imperial-living-source"
               /usr/bin/python3 tools/art/original_world_factory/pack_imperial_runtime.py --out "$NATIVE" --verify --native-world
               python3 -m py_compile tools/art/original_world_factory/complete_imperial_native_source.py
-              "$BLENDER_BIN" -b "$RUNNER_TEMP/ci272-runtime-source/TMB_IMPERIAL_TOTAL_ART.blend" -t 4 --python-exit-code 1 --python tools/art/original_world_factory/complete_imperial_native_source.py -- --base "$NATIVE" --workers "$WORKERS" --out "$COMPLETE"
+              # CI285 already exported all 35 supplemental PNGs. Verify
+              # exact artifact bytes; never render them again for route QA.
+              test -s "$COMPLETE/complete_manifest.json"
               /usr/bin/python3 tools/art/original_world_factory/complete_imperial_native_source.py --verify --base "$NATIVE" --workers "$WORKERS" --out "$COMPLETE"
+              ROUTE_INPUT=tools/art/original_world_factory/imperial_living_route_source.json
+              ROUTE_CHECK=tools/art/original_world_factory/verify_imperial_living_routes.py
+              PROOF="$RUNNER_TEMP/one-game-export-proof"
+              mkdir -p "$PROOF"
+              python3 -m py_compile "$ROUTE_CHECK"
+              /usr/bin/python3 "$ROUTE_CHECK" --inputs-only --base "$NATIVE" --complete "$COMPLETE" --routes "$ROUTE_INPUT" --out "$PROOF/imperial-evaluated-routes.json"
+              "$BLENDER_BIN" -b "$RUNNER_TEMP/ci272-runtime-source/TMB_IMPERIAL_TOTAL_ART.blend" -t 4 --python-exit-code 1 --python "$ROUTE_CHECK" -- --base "$NATIVE" --complete "$COMPLETE" --routes "$ROUTE_INPUT" --out "$PROOF/imperial-evaluated-routes.json" 2>&1 | tee "$PROOF/imperial-evaluated-routes.log"
+              test -s "$PROOF/imperial-evaluated-routes.json"
             fi
             # Source transfer, not a new runtime or visual review. Never install
             # the unbound native pack in the current V4 renderer.
