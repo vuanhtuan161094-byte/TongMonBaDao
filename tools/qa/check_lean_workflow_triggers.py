@@ -82,7 +82,7 @@ def main() -> int:
         errors.append("ci-smoke.yml: automatic smoke must stay scoped to product code and scenes")
     if "'!godot/tests/**'" not in smoke_text or "'!godot/outputs/**'" not in smoke_text:
         errors.append("ci-smoke.yml: automatic smoke must exclude standalone test and evidence changes")
-    for art_input in ("imperial_review.py", "imperial_zones.py", "factory.py", "compose_living_world.py", "living_layout.json", "render_forge_interior.py", "package_forge_review.py", "prepare_native_masterplan.py", "render_native_masterplan.py", "imperial_technical_plan.json", "render_ci267_isometric.py"):
+    for art_input in ("imperial_review.py", "imperial_zones.py", "factory.py", "compose_living_world.py", "living_layout.json", "render_forge_interior.py", "package_forge_review.py", "prepare_native_masterplan.py", "render_native_masterplan.py", "imperial_technical_plan.json", "render_ci267_isometric.py", "prepare_imperial_art.py", "render_imperial_total_art.py"):
         if f"'tools/art/original_world_factory/{art_input}'" not in smoke_text:
             errors.append(f"ci-smoke.yml: missing Imperial generator push path: {art_input}")
     if "'godot/labs/**'" in smoke_text:

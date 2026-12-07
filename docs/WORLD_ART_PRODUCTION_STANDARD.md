@@ -42,3 +42,6 @@ Local output byte SHA-256 (not binary uploads; images/manifest remain conversati
 - manifest.json: 3d0134b48d1ba51fc81a5048fa61986241d294425b6a72fa539c4d91a73c4bd6
 
 Next recommended: review actual composition versus the master concept, identify which environment texture and architecture material improvements are needed; keep original geometry. Owner review pending. Latest owner concept-generation permission supersedes the old no-ImageGen restriction solely for approved concept/art scope.
+
+## Imperial Total Art Direction (owner C, 2026-12-07)
+The original World T4 overview/100%/forge180% references were directly inspected. For the approved 184x160 Imperial candidate, [the dedicated art direction and visual acceptance standard](art/IMPERIAL_TOTAL_ART_DIRECTION.md) supersedes earlier scenery-fit proposals only. Use exact CI267 saved .blend, preserve original 11631+325 architecture and approved core terrain/road/water/bridge coordinates, native-sized individual foliage modules, varied jade/gold/white/pink palette, intentional shore/garden composition, warm daylight and actual same-axis comparison. Local coordinate prep 790 placements PASS; actual Blender CI pending. Never use ImageGen instead of actual source render or claim that CI success equals visual quality. Roof states, progression, gameplay and Save remain separate.
