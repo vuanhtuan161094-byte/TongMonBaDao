@@ -41,6 +41,14 @@ var residence_chart := Transform2D.IDENTITY
 var residence_chart_inverse := Transform2D.IDENTITY
 var residence_chart_scale := 0.0
 var residence_chart_ready := false
+var residence_extension_ready := false
+var residence_extension_pad := Rect2()
+var residence_extension_bounds := Rect2()
+var residence_extension_z := 0.0
+var residence_extension_ramp := 20.0
+var residence_extension_meshes: Dictionary = {}
+var residence_zone_origin_count := 0
+const RESIDENCE_EXTENSION_CHUNK := 16.0
 
 func _reject(reason: String) -> bool:
     ready = false
@@ -103,6 +111,8 @@ func load_source(root: String = ROOT) -> bool:
     ready = false
     living_source_ready = false
     residence_chart_ready = false
+    residence_extension_ready = false
+    residence_extension_meshes.clear()
     residence_base_view.clear()
     residence_templates.clear()
     status = "source_absent"
@@ -375,6 +385,8 @@ func audit_translation(houses: Array[Dictionary]) -> Dictionary:
 func load_living_source(root: String) -> bool:
     living_source_ready = false
     residence_chart_ready = false
+    residence_extension_ready = false
+    residence_extension_meshes.clear()
     residence_templates.clear()
     living_slots.clear()
     living_approaches.clear()
@@ -541,8 +553,10 @@ func _residence_template(root: String, key: String, raw: Dictionary, base: bool)
             return {}
         center = _vec(src)
         z = float(src[2])
-    elif int(raw.get("pixel_scale",0)) != 1 or raw.get("projection") != [25,13]:
-        return {}
+    else:
+        var axes: Array = raw.get("projection",[])
+        if int(raw.get("pixel_scale",0)) != 1 or axes.size() != 2 or float(axes[0]) != 25.0 or float(axes[1]) != 13.0:
+            return {}
     var pixels := _vec(size)
     var pivot := _vec(anchor_raw)
     if not base:
@@ -571,7 +585,7 @@ func _load_residence_chart(root: String, complete: Dictionary) -> bool:
     if not configure_residence_chart(templates[0]["source_xy"],templates[1]["source_xy"],largest):
         return false
     residence_templates = templates
-    return true
+    return _configure_residence_extension()
 
 func residence_safe_native_rect(origin: Vector2i) -> Rect2:
     # Exactly the existing 3x3 logical footprint with its existing clearance.
@@ -584,6 +598,143 @@ func residence_safe_native_rect(origin: Vector2i) -> Rect2:
 func _residence_source_coverage() -> Rect2:
     return Rect2(grid_origin,Vector2(grid_size-Vector2i.ONE)*grid_step)
 
+
+# Native expansion uses the existing reversible chart, translated as a
+# whole outside the locked R1 source context. It is a presentation parcel,
+# not extra land, capacity, forced lots or another simulation map.
+func _configure_residence_extension() -> bool:
+    residence_extension_ready = false
+    residence_extension_meshes.clear()
+    var version := SectResidenceSiteV1.ISOMETRIC_LAYOUT
+    var logical_bounds := SectResidenceSiteV1.construction_bounds(version)
+    var envelope := Rect2()
+    residence_zone_origin_count = 0
+    for y in range(logical_bounds.position.y,logical_bounds.end.y-SectResidenceSiteV1.HOUSE_FOOTPRINT.y+1):
+        for x in range(logical_bounds.position.x,logical_bounds.end.x-SectResidenceSiteV1.HOUSE_FOOTPRINT.x+1):
+            var origin := Vector2i(x,y)
+            var safe := Rect2i(origin,SectResidenceSiteV1.HOUSE_FOOTPRINT).grow(SectResidenceSiteV1.HOUSE_CLEARANCE)
+            var in_zone := logical_bounds.has_point(SectResidenceSiteV1.doorway(origin))
+            for yy in range(safe.position.y,safe.end.y):
+                for xx in range(safe.position.x,safe.end.x):
+                    if SectResidenceSiteV1.cell_zone(Vector2i(xx,yy),version) != "residence":
+                        in_zone = false
+            if not in_zone:
+                continue
+            var rect := residence_safe_native_rect(origin)
+            envelope = rect if residence_zone_origin_count == 0 else envelope.merge(rect)
+            residence_zone_origin_count += 1
+    if residence_zone_origin_count == 0:
+        return false
+    var source := _residence_source_coverage()
+    var south_road := Rect2()
+    for road: Dictionary in roads:
+        if str(road.get("id","")) == "south_cross":
+            south_road = _rect(road["rect"])
+            break
+    if south_road.size.x <= 0:
+        return false
+    # Maintain the 53be055a scale/orientation and all logical coordinates.
+    # Only translate the visual chart away from occupied source compounds.
+    # The existing source road bounds define the south-side reference;
+    # this is NOT an evaluated connecting route yet.
+    var pad := envelope.grow(2.0)
+    var delta := Vector2(source.position.x-residence_extension_ramp-pad.end.x,
+        south_road.get_center().y-4.0-pad.end.y)
+    residence_chart.origin += delta
+    residence_chart_inverse = residence_chart.affine_inverse()
+    residence_extension_pad = Rect2(pad.position+delta,pad.size)
+    var left := floorf((residence_extension_pad.position.x-4.0)/RESIDENCE_EXTENSION_CHUNK)*RESIDENCE_EXTENSION_CHUNK
+    residence_extension_bounds = Rect2(Vector2(left,source.position.y),
+        Vector2(source.position.x-left,source.size.y))
+    residence_extension_z = height_at(Vector2(residence_templates[0]["source_xy"]))
+    if not is_finite(residence_extension_z) or not residence_extension_bounds.encloses(residence_extension_pad):
+        return false
+    if source.intersects(residence_extension_pad):
+        return false
+    residence_extension_ready = true
+    return true
+
+func residence_display_height(xy: Vector2) -> float:
+    var source := _residence_source_coverage()
+    if xy.x >= source.position.x and xy.x <= source.end.x and xy.y >= source.position.y and xy.y <= source.end.y:
+        return height_at(xy)
+    if not residence_extension_ready or xy.x < residence_extension_bounds.position.x or xy.x > residence_extension_bounds.end.x or xy.y < residence_extension_bounds.position.y or xy.y > residence_extension_bounds.end.y:
+        return NAN
+    var seam := height_at(Vector2(source.position.x,xy.y))
+    var t := clampf((source.position.x-xy.x)/residence_extension_ramp,0.0,1.0)
+    return lerpf(seam,residence_extension_z,t*t*(3.0-2.0*t))
+
+# Exact seam sampling uses the existing 0.5-cell heightfield spacing.
+# Far flat chunks are coarse meshes; texture UVs retain the existing meadow
+# period and world registration. No PNG generation or native source edits.
+func _residence_terrain_chunk(rect: Rect2) -> ArrayMesh:
+    var key := Vector2i(roundi(rect.position.x),roundi(rect.position.y))
+    if residence_extension_meshes.has(key):
+        return residence_extension_meshes[key] as ArrayMesh
+    var seam_x := _residence_source_coverage().position.x-residence_extension_ramp
+    var step := grid_step if rect.end.x > seam_x else 4.0
+    var nx := maxi(1,ceili(rect.size.x/step))
+    var ny := maxi(1,ceili(rect.size.y/step))
+    var vertices := PackedVector2Array()
+    var uv := PackedVector2Array()
+    var indices := PackedInt32Array()
+    for iy in range(ny+1):
+        for ix in range(nx+1):
+            var xy := rect.position+Vector2(rect.size.x*float(ix)/float(nx),rect.size.y*float(iy)/float(ny))
+            var z := residence_display_height(xy)
+            if not is_finite(z):
+                return null
+            vertices.append(project_native(xy,z))
+            uv.append(xy/8.0)
+    for iy in range(ny):
+        for ix in range(nx):
+            var a := iy*(nx+1)+ix
+            var b := a+nx+1
+            indices.append_array(PackedInt32Array([a,a+1,b+1,a,b+1,b]))
+    var arrays := []
+    arrays.resize(Mesh.ARRAY_MAX)
+    arrays[Mesh.ARRAY_VERTEX] = vertices
+    arrays[Mesh.ARRAY_TEX_UV] = uv
+    arrays[Mesh.ARRAY_INDEX] = indices
+    var mesh := ArrayMesh.new()
+    mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+    residence_extension_meshes[key] = mesh
+    return mesh
+
+func visible_residence_terrain(camera_world_rect: Rect2) -> Array[Dictionary]:
+    var result: Array[Dictionary] = []
+    if not residence_extension_ready:
+        return result
+    var bound := residence_extension_bounds
+    var nx := ceili(bound.size.x/RESIDENCE_EXTENSION_CHUNK)
+    var ny := ceili(bound.size.y/RESIDENCE_EXTENSION_CHUNK)
+    for iy in range(ny):
+        for ix in range(nx):
+            var pos := bound.position+Vector2(ix,iy)*RESIDENCE_EXTENSION_CHUNK
+            var rect := Rect2(pos,Vector2(minf(RESIDENCE_EXTENSION_CHUNK,bound.end.x-pos.x),minf(RESIDENCE_EXTENSION_CHUNK,bound.end.y-pos.y)))
+            # Project both conservative height extremes for culling. Source
+            # boundary heights are included in z_min/z_max, so a hill cannot
+            # be clipped from the viewport while its base is out of view.
+            var projected := Rect2(project_native(rect.position,z_min),Vector2.ZERO)
+            for xy in [rect.position,Vector2(rect.end.x,rect.position.y),rect.end,Vector2(rect.position.x,rect.end.y)]:
+                projected = projected.expand(project_native(xy,z_min))
+                projected = projected.expand(project_native(xy,z_max))
+            if not projected.intersects(camera_world_rect):
+                continue
+            var mesh := _residence_terrain_chunk(rect)
+            if mesh != null:
+                result.append({"mesh":mesh,"native_rect":rect,"world_rect":projected})
+    return result
+
+func residence_plot_from_world(world_point: Vector2) -> Vector2i:
+    if not residence_extension_ready:
+        return SectResidenceSiteV1.UNSELECTED
+    var xy := unproject_at_height(world_point,residence_extension_z)
+    if not residence_extension_pad.has_point(xy):
+        return SectResidenceSiteV1.UNSELECTED
+    var logical := residence_logical_cell(xy)
+    return Vector2i(roundi(logical.x),roundi(logical.y))
+
 func residence_binding(origin: Vector2i, instance_index: int) -> Dictionary:
     if not residence_chart_ready or residence_templates.size() != 4 or instance_index < 1:
         return {}
@@ -592,14 +743,15 @@ func residence_binding(origin: Vector2i, instance_index: int) -> Dictionary:
     var template: Dictionary = residence_templates[(instance_index-1)%residence_templates.size()]
     var center := residence_native_cell(Vector2(origin)+Vector2(SectResidenceSiteV1.HOUSE_FOOTPRINT)*0.5)
     var safe := residence_safe_native_rect(origin)
-    var covered := _residence_source_coverage().encloses(safe)
+    var covered := residence_extension_ready and residence_extension_pad.encloses(safe)
     var row := {"logical_origin":origin,"logical_door":SectResidenceSiteV1.doorway(origin),
         "native_xy":center,"mapped_door_xy":residence_native_cell(Vector2(SectResidenceSiteV1.doorway(origin))),
-        "native_safe_rect":safe,"source_coverage":covered,"source_module":template["key"],
+        "native_safe_rect":safe,"source_coverage":_residence_source_coverage().encloses(safe),
+        "visual_coverage":covered,"source_module":template["key"],
         "sprite_path":template["path"],"sprite_sha256":template["sha256"],"fit_scale":1.0,
         "status":"HOLD_PHYSICAL_PLACEMENT" if covered else "HOLD_SOURCE_TERRAIN_EXTENSION"}
     if covered:
-        var z := height_at(center)+float(template["base_offset_z"])
+        var z := residence_display_height(center)+float(template["base_offset_z"])
         if is_finite(z):
             row["native_z"] = z
             row["sprite_rect"] = Rect2(project_native(center,z)-Vector2(template["pivot_px"]),Vector2(template["size_px"]))
@@ -619,18 +771,20 @@ func audit_residence_chart(state: SimulationState, houses: Array[Dictionary]) ->
         if row.is_empty():
             return {"status":"template_unavailable","building_id":id}
         bindings[id] = row
-        if not bool(row["source_coverage"]):
+        if not bool(row["visual_coverage"]):
             outside.append(id)
     # Same canonical freeform authority, queried once per layout change by
     # the renderer. Do not filter legal plots to the source image bounds.
     var legal := SectResidenceSiteV1.available_plots(state)
     var uncovered := 0
-    var coverage := _residence_source_coverage()
+    var coverage := residence_extension_pad
     for origin: Vector2i in legal:
         if not coverage.encloses(residence_safe_native_rect(origin)):
             uncovered += 1
-    return {"status":"HOLD_PHYSICAL_PLACEMENT" if outside.is_empty() and uncovered == 0 else "HOLD_SOURCE_TERRAIN_EXTENSION",
-        "scale":residence_chart_scale,"bindings":bindings,"outside_source_coverage":outside,
-        "legal_new_plot_count":legal.size(),"legal_new_plots_outside_source":uncovered,
-        "source_coverage_rect":coverage,"authority":"SectResidenceSiteV1 (unchanged)",
-        "limits":"coordinate roundtrip and native sprite registration only; physical doors, terrain, collision, occlusion and route acceptance pending"}
+    return {"status":"HOLD_PHYSICAL_PLACEMENT" if residence_extension_ready and outside.is_empty() and uncovered == 0 else "HOLD_SOURCE_TERRAIN_EXTENSION",
+        "scale":residence_chart_scale,"bindings":bindings,"outside_visual_coverage":outside,
+        "legal_new_plot_count":legal.size(),"legal_new_plots_outside_visual":uncovered,
+        "source_coverage_rect":_residence_source_coverage(),"extension_pad":coverage,
+        "extension_bounds":residence_extension_bounds,"zone_origin_count":residence_zone_origin_count,
+        "authority":"SectResidenceSiteV1 (unchanged)",
+        "limits":"native module registration and extension terrain; physical doors, source connection, collision, occlusion and route acceptance pending"}

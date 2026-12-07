@@ -279,6 +279,7 @@ var imperial_space := IMPERIAL_SPACE.new()
 var imperial_spatial_audit: Dictionary = {}
 var imperial_spatial_origins: Array[Dictionary] = []
 var imperial_living_bindings: Dictionary = {}
+var imperial_native_textures: Dictionary = {}
 var master_activation_logged := false
 var render_art: Dictionary = {}
 # Experimental visual-only artwork is separate from source_art.status().
@@ -724,6 +725,30 @@ func update_imperial_living_bindings(state: SimulationState, jobs: Dictionary) -
     imperial_living_bindings = imperial_space.bind_live_jobs(state,jobs)
     art_source_status["imperial_living_candidates"] = imperial_living_bindings.size()
     art_source_status["imperial_living_holds"] = imperial_space.living_holds.duplicate()
+
+# One native ground draw consumer on the production renderer, not a scene
+# or a second map. Call only as part of the eventual native activation pass.
+# Keep the current V4 draw intact until its replacement is physically bound.
+func draw_imperial_native_ground(view: Rect2) -> bool:
+    if pve_landscape or not imperial_space.ready or not imperial_space.residence_extension_ready or not master_art.ready:
+        return false
+    var meadow := master_art.material_texture("meadow")
+    if meadow == null:
+        return false
+    var previous_repeat := texture_repeat
+    texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+    for row: Dictionary in imperial_space.visible_residence_terrain(view):
+        draw_mesh(row["mesh"] as ArrayMesh,meadow)
+    texture_repeat = previous_repeat
+    for row: Dictionary in imperial_space.visible_layer_tiles("ground",view):
+        var path := str(row["path"])
+        if not imperial_native_textures.has(path):
+            var texture := ResourceLoader.load(path,"Texture2D") as Texture2D
+            if texture == null:
+                return false
+            imperial_native_textures[path] = texture
+        draw_texture_rect(imperial_native_textures[path] as Texture2D,row["rect"],false)
+    return true
 
 func _load_verified_source_art() -> void:
     source_art = SectMap25SourceArt.new()

@@ -12,6 +12,8 @@ import heapq
 import json
 import math
 import sys
+import time
+from collections import defaultdict
 from pathlib import Path
 
 SOURCE = "5dd2527f21684cc9a13e454bb34dc28e9e05990d23a1411290bd81fa5deea475"
@@ -101,6 +103,142 @@ def inputs(base, complete, routes):
     assert len({r["id"] for r in result}) == 57
     return result
 
+class EvaluatedRayIndex:
+    """Cache actual evaluated triangle BVHs and instance transforms.
+
+    CI287 used Scene.ray_cast for every foot/body probe and timed out.
+    The index changes only acceleration, not geometry, radii or thresholds.
+    All visible evaluated mesh instances are included, including collection
+    scenery. A parity check against Scene.ray_cast guards the replacement.
+    """
+    CELL = 4.0
+    EPS = 0.00002
+
+    def __init__(self, dg):
+        from mathutils import Vector
+        from mathutils.bvhtree import BVHTree
+        self.Vector = Vector
+        self.rows = []
+        self.bins = defaultdict(list)
+        cache = {}
+        faces = 0
+        started = time.monotonic()
+        for inst in dg.object_instances:
+            ob = inst.object
+            if not inst.show_self or ob.type not in {"MESH","CURVE","SURFACE","FONT","META"}:
+                continue
+            matrix = inst.matrix_world.copy()
+            # The depsgraph iterator is transient. Never retain an iterator
+            # item or an evaluated mesh after a temporary to_mesh_clear().
+            key = ("mesh",ob.data.as_pointer()) if ob.type=="MESH" else ("converted",ob.as_pointer())
+            if key not in cache:
+                temporary = ob.type!="MESH"
+                mesh = ob.to_mesh() if temporary else ob.data
+                try:
+                    if mesh is None or not mesh.polygons:
+                        cache[key] = None
+                    else:
+                        mesh.calc_loop_triangles()
+                        verts = [v.co.copy() for v in mesh.vertices]
+                        triangles = [tuple(t.vertices) for t in mesh.loop_triangles]
+                        if not triangles:
+                            cache[key] = None
+                        else:
+                            lo = tuple(min(v[k] for v in verts) for k in range(3))
+                            hi = tuple(max(v[k] for v in verts) for k in range(3))
+                            tree = BVHTree.FromPolygons(verts,triangles,all_triangles=True,epsilon=0.0)
+                            cache[key] = (tree,lo,hi,len(triangles))
+                finally:
+                    if temporary:
+                        ob.to_mesh_clear()
+            entry = cache[key]
+            if entry is None:
+                continue
+            tree,lo,hi,count = entry
+            corners = [matrix @ Vector((x,y,z)) for x in (lo[0],hi[0])
+                       for y in (lo[1],hi[1]) for z in (lo[2],hi[2])]
+            lower = tuple(min(v[k] for v in corners)-self.EPS for k in range(3))
+            upper = tuple(max(v[k] for v in corners)+self.EPS for k in range(3))
+            # A degenerate transform is not silently ignored.
+            inv = matrix.inverted()
+            normal_matrix = inv.to_3x3().transposed()
+            name = ob.original.name
+            index = len(self.rows)
+            self.rows.append((name,tree,inv,normal_matrix,lower,upper))
+            faces += count
+            for ix in range(math.floor(lower[0]/self.CELL),math.floor(upper[0]/self.CELL)+1):
+                for iy in range(math.floor(lower[1]/self.CELL),math.floor(upper[1]/self.CELL)+1):
+                    self.bins[(ix,iy)].append(index)
+        assert self.rows, "no evaluated geometry"
+        for ids in self.bins.values():
+            ids.sort(key=lambda i:self.rows[i][5][2],reverse=True)
+        self.stats = {"instances":len(self.rows),"unique_meshes":sum(x is not None for x in cache.values()),
+                      "instance_triangles":faces,"bins":len(self.bins),
+                      "build_seconds":round(time.monotonic()-started,3)}
+        print("IMPERIAL_EVALUATED_BVH_READY",json.dumps(self.stats,separators=(",",":")),flush=True)
+
+    @staticmethod
+    def _intersects(origin,direction,lo,hi,distance):
+        near,far = 0.,distance
+        for k in range(3):
+            d = direction[k]
+            if abs(d)<1e-12:
+                if origin[k]<lo[k] or origin[k]>hi[k]:
+                    return False
+            else:
+                a,b = (lo[k]-origin[k])/d,(hi[k]-origin[k])/d
+                if a>b:
+                    a,b=b,a
+                near,far=max(near,a),min(far,b)
+                if near>far:
+                    return False
+        return True
+
+    def cast(self,origin,direction,distance):
+        end = origin+direction*distance
+        xs = range(math.floor((min(origin.x,end.x)-self.EPS)/self.CELL),
+                   math.floor((max(origin.x,end.x)+self.EPS)/self.CELL)+1)
+        ys = range(math.floor((min(origin.y,end.y)-self.EPS)/self.CELL),
+                   math.floor((max(origin.y,end.y)+self.EPS)/self.CELL)+1)
+        if len(xs)==1 and len(ys)==1:
+            ids = self.bins.get((xs.start,ys.start),())
+        else:
+            ids = set()
+            for ix in xs:
+                for iy in ys:
+                    ids.update(self.bins.get((ix,iy),()))
+        best = distance
+        result = None
+        ambiguous = False
+        o,d=tuple(origin),tuple(direction)
+        for i in ids:
+            name,tree,inv,normal_matrix,lo,hi=self.rows[i]
+            if not self._intersects(o,d,lo,hi,best+self.EPS):
+                continue
+            local_dir=inv.to_3x3() @ direction
+            scale=local_dir.length
+            assert scale>0 and math.isfinite(scale),name
+            pos,norm,_,local_distance=tree.ray_cast(inv @ origin,local_dir/scale,(best+self.EPS)*scale)
+            if pos is None:
+                continue
+            actual=float(local_distance)/scale
+            if actual>distance+self.EPS or actual>best+self.EPS:
+                continue
+            nz=float((normal_matrix @ norm).normalized().z)
+            hit=(actual,float(origin.z+direction.z*actual),nz,name)
+            if result is None or actual<best-self.EPS:
+                best,result,ambiguous=actual,hit,False
+            elif surface_class(name,nz)!=surface_class(result[3],result[2]):
+                # Preserve Blender's choice where coplanar surfaces of
+                # different walkability compete. Rare tie-only slow path.
+                ambiguous=True
+        return result,ambiguous
+
+def surface_class(name,nz):
+    if name in WATER:
+        return "water"
+    return "support" if (name in INLAYS or name.startswith(SUPPORT)) and nz>=.80 else "solid"
+
 def evaluate(rows):
     import bpy
     from mathutils import Vector
@@ -114,9 +252,36 @@ def evaluate(rows):
     down, up = Vector((0,0,-1)),Vector((0,0,1))
     def walkable(name):
         return name in INLAYS or name.startswith(SUPPORT)
+    index=EvaluatedRayIndex(dg)
+    def reference(origin,direction,distance):
+        hit,pos,norm,_,ob,_=scene.ray_cast(dg,origin,direction,distance=distance)
+        return (float((pos-origin).length),float(pos.z),float(norm.z),ob.name if ob else "") if hit else None
+    def indexed(origin,direction,distance):
+        hit,tie=index.cast(origin,direction,distance)
+        return reference(origin,direction,distance) if tie else hit
+    # A handful of the actual source endpoints guard parity with the old
+    # engine. No fixture, changed body thresholds or additional QA suite.
+    probes=[]
+    roles=set()
+    for row in rows:
+        role=row.get("role","")
+        if row["kind"]!="connector" or role in roles:
+            continue
+        roles.add(role)
+        for xy in (row["path"][0],row["path"][-1]):
+            probes.append((Vector((xy[0],-xy[1],45.)),down,55.))
+        x,y=row["path"][0]
+        probes.append((Vector((x,-y,row["root_z"]+.35)),Vector((1,0,0)),RADIUS))
+    for origin,direction,distance in probes:
+        old=reference(origin,direction,distance)
+        new=indexed(origin,direction,distance)
+        assert (old is None)==(new is None),("evaluated BVH hit parity",tuple(origin),old,new)
+        if old is not None:
+            assert abs(old[0]-new[0])<.002 and surface_class(old[3],old[2])==surface_class(new[3],new[2]),("evaluated BVH surface parity",tuple(origin),old,new)
+    print("IMPERIAL_EVALUATED_BVH_PARITY_PASS",len(probes),flush=True)
     def ray(x,y,z,direction,distance):
-        hit,pos,norm,_,ob,_ = scene.ray_cast(dg,Vector((x,-y,z)),direction,distance=distance)
-        return (float(pos.z),float(norm.z),ob.name if ob else "") if hit else None
+        hit=indexed(Vector((x,-y,z)),direction,distance)
+        return hit[1:] if hit else None
     @functools.lru_cache(maxsize=180000)
     def floor(x,y):
         # Under an actual high roof, continue down to a recognized floor.
@@ -218,34 +383,47 @@ def evaluate(rows):
                 dist[n]=nc;parents[n]=k
                 heapq.heappush(q,(nc+math.dist(v,b),nc,n))
         return None
-    results=[]
     for row in rows:
         path=row["path"]
         xy,values,holds,samples=scan(path,row.get("root_z"))
         initial=list(holds)
         repaired=False
-        if holds and holds[0]["i"]>0 and holds[-1]["i"]<len(xy)-1:
-            # Repair only the measured blocked interval; do not change either
-            # original end, including a real work anchor or door threshold.
-            l=max(0,holds[0]["i"]-4);r=min(len(xy)-1,holds[-1]["i"]+4)
-            if values[l][0] is not None and values[r][0] is not None:
-                patch=detour(xy[l],xy[r],[h["xy"] for h in holds])
+        if holds:
+            # Separate proven local blocks. CI287's first-to-last interval
+            # could span several distant failures and exceed the 12-unit
+            # repair box even though each local obstruction was small.
+            clusters=[]
+            for h in holds:
+                if not clusters or h["i"]-clusters[-1][-1]["i"]>8:
+                    clusters.append([h])
+                else:
+                    clusters[-1].append(h)
+            blocked={h["i"] for h in holds}
+            candidate=list(xy)
+            for cluster in reversed(clusters):
+                if cluster[0]["i"]==0 or cluster[-1]["i"]==len(xy)-1:
+                    continue
+                l=max(0,cluster[0]["i"]-4);r=min(len(xy)-1,cluster[-1]["i"]+4)
+                if l in blocked or r in blocked or values[l][0] is None or values[r][0] is None:
+                    continue
+                patch=detour(xy[l],xy[r],[h["xy"] for h in cluster])
                 if patch is not None:
-                    candidate=list(xy[:l])+patch+list(xy[r+1:])
-                    _,_,after,new_samples=scan(candidate,row.get("root_z"))
-                    if not after:
-                        path=candidate;holds=after;samples=new_samples;repaired=True
+                    candidate=candidate[:l]+patch+candidate[r+1:]
+            if candidate!=xy:
+                _,_,after,new_samples=scan(candidate,row.get("root_z"))
+                if len(after)<len(holds):
+                    path=candidate;holds=after;samples=new_samples;repaired=True
         assert math.dist(path[0],row["path"][0]) < 1e-5 and math.dist(path[-1],row["path"][-1]) < 1e-5
         result={k:v for k,v in row.items() if k!="path"}
         result.update({"status":"EVALUATED_SAMPLED_CLEAR" if not holds else "HOLD",
                        "repaired":repaired,"initial_hold_count":len(initial),
                        "initial_hold_examples":initial[:12],"holds":holds,
                        "path_xy":path,"samples_xyz":samples})
-        results.append(result)
+        result["ray_engine"]="evaluated_instance_bvh_v1"
         print("IMPERIAL_EVALUATED_ROUTE",row["id"],result["status"],len(samples),
               "initial_holds",len(initial),"repaired",repaired,flush=True)
+        yield result
     assert sha(source)==SOURCE
-    return results
 
 def main():
     argv=sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else sys.argv[1:]
@@ -257,9 +435,10 @@ def main():
     rows=inputs(a.base,a.complete,a.routes)
     print("IMPERIAL_ROUTE_INPUT_PASS",len(rows),"39 connector + 2 haul + 16 approach",flush=True)
     if a.inputs_only:return
-    records=evaluate(rows)
-    verdict="EVALUATED_SAMPLED_CLEAR" if all(r["status"]=="EVALUATED_SAMPLED_CLEAR" for r in records) else "HOLD"
-    receipt={"schema":"tmb.imperial.evaluated_routes.v1","verdict":verdict,
+    started=time.monotonic()
+    records=[]
+    receipt={"schema":"tmb.imperial.evaluated_routes.v1","verdict":"INCOMPLETE",
+        "complete":False,"expected_records":len(rows),"ray_engine":"evaluated_instance_bvh_v1",
         "source_blend_sha256":SOURCE,"complete_manifest_sha256":COMPLETE,
         "route_input_sha256":ROUTES,"step":STEP,"radius":RADIUS,"body_height":HEIGHT,
         "max_step":MAX_STEP,"max_spread":MAX_SPREAD,"records":records,
@@ -267,9 +446,24 @@ def main():
         "limits":"Evaluated mesh sampled support/body rays. Not continuous collision sweep, full camera LOS, canonical placement, Godot movement, or runtime activation.",
         "activation":"HOLD_CANONICAL_SPATIAL_BINDING"}
     a.out.parent.mkdir(parents=True,exist_ok=True)
-    a.out.write_text(json.dumps(receipt,ensure_ascii=False,separators=(",",":")))
+    def checkpoint():
+        receipt["completed_records"]=len(records)
+        receipt["elapsed_seconds"]=round(time.monotonic()-started,3)
+        tmp=a.out.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(receipt,ensure_ascii=False,separators=(",",":")))
+        tmp.replace(a.out)
+    checkpoint()
+    for record in evaluate(rows):
+        records.append(record)
+        checkpoint()
+    assert len(records)==len(rows) and len({r["id"] for r in records})==len(rows)
+    verdict="EVALUATED_SAMPLED_CLEAR" if all(r["status"]=="EVALUATED_SAMPLED_CLEAR" for r in records) else "HOLD"
+    receipt["complete"]=True
+    receipt["verdict"]=verdict
+    checkpoint()
     print("IMPERIAL_EVALUATED_ROUTE_RESULT",verdict,
-          sum(r["status"]=="EVALUATED_SAMPLED_CLEAR" for r in records),"/",len(records),flush=True)
+          sum(r["status"]=="EVALUATED_SAMPLED_CLEAR" for r in records),"/",len(records),
+          "seconds",receipt["elapsed_seconds"],flush=True)
     # Preserve precise held evidence without pretending this is a native
     # release gate. The existing V4 regression may still run; native is HOLD.
 if __name__=="__main__":

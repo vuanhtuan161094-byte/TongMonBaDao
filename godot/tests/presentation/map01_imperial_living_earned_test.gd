@@ -49,10 +49,29 @@ func _run() -> void:
     assert(house_bindings["residence_002"]["logical_origin"] == Vector2i(71,97))
     for house_id in house_bindings:
         var row: Dictionary = house_bindings[house_id]
-        assert(row["source_coverage"] and row["fit_scale"] == 1.0 and row.has("sprite_rect"))
+        assert(not row["source_coverage"] and row["visual_coverage"] and row["fit_scale"] == 1.0 and row.has("sprite_rect"))
         assert(row["status"] == "HOLD_PHYSICAL_PLACEMENT")
+        var rect: Rect2 = row["native_safe_rect"]
+        assert(world.imperial_space.residence_extension_pad.encloses(rect))
+        var xy: Vector2 = row["native_xy"]
+        assert(is_equal_approx(world.imperial_space.residence_display_height(xy),world.imperial_space.residence_extension_z))
     assert(chart["legal_new_plot_count"] == SectResidenceSiteV1.available_plots(state).size())
-    assert(chart["status"] in ["HOLD_PHYSICAL_PLACEMENT","HOLD_SOURCE_TERRAIN_EXTENSION"])
+    assert(chart["legal_new_plots_outside_visual"] == 0 and chart["status"] == "HOLD_PHYSICAL_PLACEMENT")
+    var source_rect: Rect2 = chart["source_coverage_rect"]
+    assert(not source_rect.intersects(chart["extension_pad"]))
+    assert(world.imperial_space.residence_zone_origin_count == 689)
+    var first: Dictionary = house_bindings["residence_001"]
+    var logical := Vector2(first["logical_origin"])
+    var origin_xy := world.imperial_space.residence_native_cell(logical)
+    assert(world.imperial_space.residence_plot_from_world(world.imperial_space.project_native(origin_xy,world.imperial_space.residence_extension_z)) == Vector2i(logical))
+    var seam_xy := Vector2(source_rect.position.x,100)
+    assert(absf(world.imperial_space.residence_display_height(seam_xy)-world.imperial_space.height_at(seam_xy)) < .001)
+    var extension_view := Rect2(world.imperial_space.project_native(first["native_xy"],world.imperial_space.residence_extension_z)-Vector2(640,360),Vector2(1280,720))
+    var terrain := world.imperial_space.visible_residence_terrain(extension_view)
+    assert(not terrain.is_empty())
+    for item: Dictionary in terrain:
+        assert((item["mesh"] as ArrayMesh).get_surface_count() == 1)
+    print("IMPERIAL_RESIDENCE_EXTENSION_PASS actual legal plots=",chart["legal_new_plot_count"]," native coverage all; source untouched; NOT door/activation proof")
     assert(state.to_dict() == before)
     assert(FileAccess.get_sha256(save_path) == SAVE_SHA)
     print("IMPERIAL_LIVING_EARNED_SOURCE_BINDING_PASS tick5485 actual jobs=",jobs.size()," source targets=",targets.size()," held=",world.imperial_space.living_holds.size()," no mutation; NOT native world activation")

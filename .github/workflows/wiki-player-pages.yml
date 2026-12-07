@@ -236,6 +236,14 @@ jobs:
               /usr/bin/python3 "$ROUTE_CHECK" --inputs-only --base "$NATIVE" --complete "$COMPLETE" --routes "$ROUTE_INPUT" --out "$PROOF/imperial-evaluated-routes.json"
               "$BLENDER_BIN" -b "$RUNNER_TEMP/ci272-runtime-source/TMB_IMPERIAL_TOTAL_ART.blend" -t 4 --python-exit-code 1 --python "$ROUTE_CHECK" -- --base "$NATIVE" --complete "$COMPLETE" --routes "$ROUTE_INPUT" --out "$PROOF/imperial-evaluated-routes.json" 2>&1 | tee "$PROOF/imperial-evaluated-routes.log"
               test -s "$PROOF/imperial-evaluated-routes.json"
+              /usr/bin/python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["complete"] and r["completed_records"] == r["expected_records"] == 57' "$PROOF/imperial-evaluated-routes.json"
+              # Stage the exact source where the CURRENT game renderer
+              # already resolves it. HOLD is not native visual activation.
+              NATIVE_RUNTIME=godot/art/map01/imperial_native
+              mkdir -p "$NATIVE_RUNTIME/living"
+              cp -a "$NATIVE/." "$NATIVE_RUNTIME/"
+              cp -a "$COMPLETE/." "$NATIVE_RUNTIME/living/"
+              cp "$PROOF/imperial-evaluated-routes.json" "$NATIVE_RUNTIME/living/evaluated_routes.json"
             fi
             # Source transfer, not a new runtime or visual review. Never install
             # the unbound native pack in the current V4 renderer.
