@@ -567,7 +567,7 @@ func _advance_simulation() -> void:
     # The shipped Web preset is single-threaded. Keep its persistence path on
     # the synchronous runtime API instead of waiting for a worker thread that
     # the browser build cannot run.
-    var result := runtime_session.poll() if OS.has_feature("web") else runtime_session.poll_async()
+    var result := runtime_session.poll(-1,-1,runtime_session.multicamp_battle_frame_budget) if OS.has_feature("web") else runtime_session.poll_async()
     if profile:
         performance_last_runtime_update_usec = Time.get_ticks_usec()-poll_started_usec
     if not bool(result.get("ok", false)):

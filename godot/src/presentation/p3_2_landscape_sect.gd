@@ -10,8 +10,7 @@ var at13_active_jobs: Dictionary = {}
 const ZOOM_STEP := 1.12
 const CAMERA_TWEEN_SECONDS := 0.22
 const FOCUS_MARKER_SIZE := Vector2(82.0, 82.0)
-# Runtime authority polls once per second; avoid decoding the same saved battle
-# snapshot four times between authoritative updates.
+# Full HUD stays at 1 Hz; motion refreshes at actual quarter-step boundaries.
 const B3_HUNT_REFRESH_SECONDS := 1.0
 const MAP_WORKSITE_MAX_CUES := 4
 const MAP_WORKSITE_REFRESH_SECONDS := 0.25
@@ -271,6 +270,7 @@ var p0_withdraw_hunter_button: Button
 var p0_close_map_button: Button
 var b3_hunt_disciple_id: StringName = &""
 var b3_hunt_refresh_elapsed := 0.0
+var pve_visible_next_step_usec := 0
 var production_underlay_frozen := false
 var production_underlay_mode_before_freeze := -1
 var active_hunt_mode := "care"
@@ -9434,7 +9434,8 @@ func _process(_delta: float) -> void:
         if (runtime_ready and runtime_session != null and state != null
                 and not runtime_poll_pending
                 and not HuntingPveRunV2.active_multicamp_id(state).is_empty()
-                and state.runtime_unconsumed_wall_seconds >= MapBattleV2.STEP_SECONDS):
+                and (state.runtime_unconsumed_wall_seconds >= MapBattleV2.STEP_SECONDS
+                    or int(Time.get_unix_time_from_system()) > state.runtime_last_wall_unix)):
             await _advance_simulation()
             if not is_inside_tree():
                 return
@@ -9680,21 +9681,40 @@ func _sample_frame_performance(delta: float) -> void:
     performance_checkpoint_usec_max = 0
 
 func _advance_simulation() -> void:
+    if runtime_poll_pending:
+        return
     var limit_battle_frame := (
         runtime_ready and runtime_session != null and state != null
         and not HuntingPveRunV2.active_multicamp_id(state).is_empty()
     )
+    var visible_pve := limit_battle_frame and active_hunt_mode == "multicamp" and b3_hunt_panel != null and b3_hunt_panel.is_visible_in_tree()
+    var now_usec := Time.get_ticks_usec()
+    # Pace only small visible debt, preserving authoritative elapsed time,
+    # offline catch-up, explicit Save and all combat rules.
+    if visible_pve and state.runtime_unconsumed_wall_seconds < 2.0 and now_usec < pve_visible_next_step_usec:
+        return
+    if not visible_pve:
+        pve_visible_next_step_usec = 0
+    var before_session: HuntingPveRunV2 = runtime_session.owner.get_active_multicamp_session() if visible_pve else null
+    var before_time := before_session.battle.now if before_session != null and before_session.battle != null else -1.0
     if limit_battle_frame:
         runtime_session.multicamp_battle_frame_budget = 1
-    if not performance_logging_enabled:
-        await super._advance_simulation()
-        if limit_battle_frame and runtime_session != null:
-            runtime_session.multicamp_battle_frame_budget = -1
-        return
-    var started_usec := Time.get_ticks_usec()
+    var started_usec := Time.get_ticks_usec() if performance_logging_enabled else 0
     await super._advance_simulation()
     if limit_battle_frame and runtime_session != null:
         runtime_session.multicamp_battle_frame_budget = -1
+    if visible_pve and is_inside_tree() and runtime_session != null and b3_pve_world_view != null:
+        var after_session := runtime_session.owner.get_active_multicamp_session()
+        if after_session != null and after_session.battle != null and not is_equal_approx(after_session.battle.now,before_time):
+            var interval_usec := int(MapBattleV2.STEP_SECONDS*1000000.0)
+            var previous_due := pve_visible_next_step_usec
+            pve_visible_next_step_usec = (now_usec if previous_due == 0 or now_usec-previous_due > 2*interval_usec else previous_due)+interval_usec
+            var visual_started := Time.get_ticks_usec() if performance_logging_enabled else 0
+            b3_pve_world_view.refresh_live_motion(after_session.battle,after_session.camp_population,_b3_hunt_visual_rows(after_session.battle))
+            if performance_logging_enabled:
+                _record_hunt_refresh_stage("world_view_update",Time.get_ticks_usec()-visual_started)
+    if not performance_logging_enabled:
+        return
     var elapsed_usec := Time.get_ticks_usec()-started_usec
     performance_runtime_poll_count += 1
     performance_runtime_poll_usec_total += elapsed_usec
@@ -10626,6 +10646,7 @@ func _open_multicamp_panel(disciple_id: StringName, encounter_id: String) -> voi
     b3_hunt_panel.visible = true
     _set_production_underlay_frozen(true)
     b3_hunt_refresh_elapsed = B3_HUNT_REFRESH_SECONDS
+    pve_visible_next_step_usec = 0
     _refresh_b3_hunt_panel()
     if v63_combat_hud != null:
         v63_combat_hud.inspect_actor(str(disciple_id))

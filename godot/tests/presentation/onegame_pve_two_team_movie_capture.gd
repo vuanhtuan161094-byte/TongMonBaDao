@@ -4,7 +4,11 @@ extends SceneTree
 # No actor/stat/damage/loot injection, no teleport, no production feature activation.
 const SEED_SAVE := "res://outputs/endgame_qa_20261026/gameplay/roster_130/endgame_capture_save_1792953798.json"
 const PREFIX := "user://qa_pve_two_team_movie_"
-const FRAMES_PER_SIM_SECOND := 6 # 4x review speed at 24 fps
+const CAPTURE_FPS := 60
+const FRAMES_PER_STEP := 15 # 0.25 seconds at 60 FPS
+const PERF_PROBE := preload("res://tools/qa/pve_playable_perf_probe.gd")
+var profile_count := 0
+var captured_combat_steps := 0
 var ui: Control
 var runtime: LiveGameRuntimeV2
 var state: SimulationState
@@ -33,7 +37,8 @@ func _write_report(status: String) -> void:
             "status":status,"reason":error_reason,"seed_save":SEED_SAVE,
             "isolated_qa":true,"team_a":team_a,"team_b":team_b,
             "roster":roster,"requested_camps":5,"routes":route_rows,
-            "simulated_seconds":simulated_seconds,"video_speed":4,
+            "simulated_seconds":simulated_seconds,"video_speed":1,"capture_fps":CAPTURE_FPS,
+            "combat_steps":captured_combat_steps,"frames_per_combat_step":FRAMES_PER_STEP,"profile_count":profile_count,
             "unique_observed_kills":seen_kills.size(),"kill_receipts":seen_kills,
             "no_stat_spoofing":true,"no_teleport":true,"no_damage_injection":true,
             "production_save_untouched":true
@@ -111,57 +116,123 @@ func _camera(session: HuntingPveRunV2) -> void:
     var living := _living(session,ids)
     if living.is_empty():
         return
-    var first: Vector2 = session.battle.actors[living[0]]["position"]
-    var lo := first
-    var hi := first
+    var first: Vector2 = view.world.pve_render_positions.get(living[0],session.battle.actors[living[0]]["position"])
+    var lo := SectIsometricWorldV1.project(first)
+    var hi := lo
     for id in living:
-        var at: Vector2 = session.battle.actors[id]["position"]
-        lo = lo.min(at)
-        hi = hi.max(at)
-    var span := maxf(hi.x-lo.x,hi.y-lo.y)
-    var zoom := clampf(20.0/maxf(span,14.0),0.55,1.35)
-    if absf(view.camera_zoom-zoom) > 0.08:
-        view.camera_zoom = zoom
-    view.camera_center = view.camera_center.lerp((lo+hi)*0.5,0.65)
+        var at: Vector2 = view.world.pve_render_positions.get(id,session.battle.actors[id]["position"])
+        var projected := SectIsometricWorldV1.project(at)
+        lo = lo.min(projected)
+        hi = hi.max(projected)
+    var extent := hi-lo+Vector2(180.0,180.0)
+    var zoom := clampf(minf(view.size.x/maxf(1.0,extent.x),view.size.y/maxf(1.0,extent.y)),PveSectWorldViewV1.MIN_ZOOM,1.25)
+    var next_zoom := lerpf(view.camera_zoom,zoom,0.055)
+    if absf(view.camera_zoom-next_zoom) > 0.001:
+        view.camera_zoom = next_zoom
+    var goal := SectIsometricWorldV1.inverse((lo+hi)*0.5)
+    if view.camera_center.distance_to(goal) > 0.015:
+        view.camera_center = view.camera_center.lerp(goal,0.08)
 
 func _step_second() -> bool:
     var target := int(state.runtime_last_wall_unix)+1
-    var step := runtime.poll(target)
-    var drains := 0
-    while true:
+    # Four existing authority steps, each displayed at the real cadence.
+    for quarter in range(4):
+        var before := _session()
+        if before == null:
+            error_reason = "hunt_ended_before_route_complete"
+            return false
+        var previous_time := before.battle.now
+        var step := runtime.poll(target,-1,1)
         if not bool(step.get("ok",false)):
             error_reason = "runtime_poll_failed "+str(step)
             return false
-        if bool(step.get("barrier",false)):
-            var saved: Dictionary = await runtime.owner.saves.wait_for_async_save(self)
+        if bool(step.get("runtime_save_pending",false)):
+            var saved: Dictionary = await runtime.wait_for_pending_save(self)
             if not bool(saved.get("ok",false)) or bool(saved.get("pending",false)):
                 error_reason = "save_barrier_failed "+str(saved)
                 return false
-        if not bool(step.get("backlog_pending",false)):
-            break
-        drains += 1
-        if drains > 64:
-            error_reason = "runtime_backlog_limit"
+        var session := _session()
+        if session == null:
+            ui.call("_refresh_multicamp_hunt_panel")
+            error_reason = "hunt_ended_before_route_complete"
+            for frame in range(120):
+                await process_frame
             return false
-        step = runtime.poll(target)
-    simulated_seconds += 1
-    var session := _session()
-    if session == null:
-        ui.call("_refresh_multicamp_hunt_panel")
-        error_reason = "hunt_ended_before_route_complete"
-        for i in range(48):
+        if int(step.get("frames_run",0)) != 1 or not is_equal_approx(session.battle.now-previous_time,MapBattleV2.STEP_SECONDS):
+            error_reason = "unexpected_authority_step "+str(step)
+            return false
+        captured_combat_steps += 1
+        _observe(session)
+        if quarter == 3:
+            ui.call("_refresh_multicamp_hunt_panel")
+        else:
+            view.refresh_live_motion(session.battle,session.camp_population,ui.call("_b3_hunt_visual_rows",session.battle))
+        for frame in range(FRAMES_PER_STEP):
+            _camera(session)
             await process_frame
-        return false
-    _observe(session)
-    ui.call("_refresh_multicamp_hunt_panel")
-    _camera(session)
-    for i in range(FRAMES_PER_SIM_SECOND):
-        await process_frame
+    simulated_seconds += 1
     return true
+
+func _profile_live(options: Dictionary) -> void:
+    # Real wall-clock GUI, with production timers; no MovieWriter.
+    Engine.max_fps = CAPTURE_FPS
+    var centers: Array = options["camp_positions"]
+    var destination: Vector2 = centers[1]
+    var started := Time.get_ticks_usec()
+    var moved := PveP0CommandsV1.move(runtime.owner,ids,destination,"auto")
+    var move_ms := float(Time.get_ticks_usec()-started)/1000.0
+    started = Time.get_ticks_usec()
+    var saved := HuntingPveRunV2.commit_owner(runtime.owner)
+    var save_ms := float(Time.get_ticks_usec()-started)/1000.0
+    print("TWO_TEAM_PROFILE_COMMAND ",JSON.stringify({"hunters":profile_count,"move_ms":move_ms,"save_ms":save_ms,"move_ok":bool(moved.get("ok",false)),"save_ok":bool(saved.get("ok",false))}))
+    if not bool(moved.get("ok",false)) or not bool(saved.get("ok",false)):
+        _finish("PROFILE_FAIL",1,"profile_command_or_save_failed")
+        return
+    state.runtime_last_wall_unix = int(Time.get_unix_time_from_system())
+    state.runtime_unconsumed_wall_seconds = 0.0
+    var probe: Node = PERF_PROBE.new()
+    probe.call("configure",ui,out.path_join("runtime_frame_gaps.jsonl"),"hunters_%d"%profile_count,true)
+    ui.add_child(probe)
+    ui.set_process(true)
+    view.follow_squad = true
+    for key in ["runtime_poll_timer","autosave_timer"]:
+        var timer := ui.get(key) as Timer
+        if timer != null:
+            timer.start()
+    var profile_start := Time.get_ticks_usec()
+    while Time.get_ticks_usec()-profile_start < 30000000:
+        await process_frame
+        var session := _session()
+        if session == null:
+            break
+        _observe(session)
+    for key in ["runtime_poll_timer","autosave_timer"]:
+        var timer := ui.get(key) as Timer
+        if timer != null:
+            timer.stop()
+    var deadline := Time.get_ticks_usec()+15000000
+    while bool(ui.get("runtime_poll_pending")) and Time.get_ticks_usec() < deadline:
+        await process_frame
+    var completed := not bool(ui.get("runtime_poll_pending")) and not runtime.owner.runtime_write_blocked
+    var live_seconds := float(Time.get_ticks_usec()-profile_start)/1000000.0
+    var session := _session()
+    var report := {"hunters":profile_count,"live_seconds":live_seconds,"command_move_ms":move_ms,"command_save_ms":save_ms,"renderer":RenderingServer.get_video_adapter_name(),"save_clear":completed,"battle_seconds":session.battle.now if session != null else -1.0}
+    var f := FileAccess.open(out.path_join("profile_summary.json"),FileAccess.WRITE)
+    if f != null:
+        f.store_string(JSON.stringify(report,"  "))
+        f.close()
+    print("TWO_TEAM_PROFILE_SUMMARY ",JSON.stringify(report))
+    probe.queue_free()
+    await process_frame
+    _finish("PROFILE_COMPLETE" if completed else "PROFILE_FAIL",0 if completed else 1,"" if completed else "runtime_save_still_pending")
 
 func _run() -> void:
     if DisplayServer.get_name() == "headless" or OS.get_cmdline_user_args().is_empty():
         _finish("FAIL",1,"real_display_and_evidence_directory_required")
+        return
+    profile_count = OS.get_environment("TMB_PVE_PROFILE_HUNTERS").to_int()
+    if not [0,12,30].has(profile_count):
+        _finish("FAIL",1,"invalid_profile_count")
         return
     out = str(OS.get_cmdline_user_args()[0])
     DirAccess.make_dir_recursive_absolute(out)
@@ -211,22 +282,23 @@ func _run() -> void:
             ranked.append({"id":id,"rating":rating})
     ranked.sort_custom(func(a: Dictionary,b: Dictionary) -> bool:
         return str(a["id"]) < str(b["id"]) if is_equal_approx(float(a["rating"]),float(b["rating"])) else float(a["rating"]) > float(b["rating"]))
-    if ranked.size() < 12:
-        _finish("FAIL",1,"fewer_than_12_eligible_R1_QA_disciples: "+str(ranked.size()))
+    var hunter_count := profile_count if profile_count > 0 else 12
+    if ranked.size() < hunter_count:
+        _finish("FAIL",1,"insufficient_eligible_R1_QA_disciples: "+str(ranked.size()))
         return
     var parties: Dictionary = {}
     var roles: Dictionary = {}
     var role_order := ["frontline","frontline","mage","healer","ranged","ranged"]
-    for i in range(12):
+    for i in range(hunter_count):
         var id := str(ranked[i]["id"])
-        var team := "team_a" if i%2 == 0 else "team_b"
+        var team := ("team_a" if i%2 == 0 else "team_b") if i < 12 else "team_%d"%int(i/6)
         ids.append(id)
         if team == "team_a":
             team_a.append(id)
-        else:
+        elif team == "team_b":
             team_b.append(id)
         parties[id] = team
-        roles[id] = role_order[int(i/2)]
+        roles[id] = role_order[int(i/2) if i < 12 else i%6]
         var member: DiscipleState = state.disciples[StringName(id)]
         roster.append({"id":id,"name":member.display_name,"team":team,"role":roles[id],"rating":ranked[i]["rating"]})
     view = ui.get("b3_pve_world_view") as PveSectWorldViewV1
@@ -259,11 +331,16 @@ func _run() -> void:
         if str(session.battle.actors.get(id,{}).get("party_id","")) != str(parties[id]):
             _finish("FAIL",1,"party_identity_mismatch "+id)
             return
+    if profile_count > 0:
+        await _profile_live(options)
+        return
+    # Exactly one camera owner in review; keep the normal follow mode in game.
+    view.follow_squad = false
     var centers: Array = options["camp_positions"]
     view.camera_center = centers[0]
     view.camera_zoom = 1.0
     ui.call("_refresh_multicamp_hunt_panel")
-    for i in range(36):
+    for i in range(90):
         await process_frame
     var all_ok := true
     for camp in range(5):
@@ -320,6 +397,6 @@ func _run() -> void:
         var shot := root.get_texture().get_image()
         if shot != null:
             shot.save_png(out.path_join("camp_%02d.png" % (camp+1)))
-    for i in range(48):
+    for i in range(120):
         await process_frame
     _finish("PASS" if all_ok else "PARTIAL",0 if all_ok else 1,"" if all_ok else "one_or_more_camps_lacked_confirmed_arrival_or_kill")

@@ -326,7 +326,21 @@ func focus_living_hunters(weight: float = 1.0) -> void:
 		if point.distance_to(anchor) <= 12.0:
 			points.append(point)
 	if points.is_empty():
-		return
+		# Long travel may leave the old camera's entire local radius empty.
+		var nearest := INF
+		var fallback := anchor
+		for raw_id in battle.actors:
+			var actor: Dictionary = battle.actors[raw_id]
+			if str(actor.get("side","")) != "disciple" or float(actor.get("hp",0.0)) <= 0.0:
+				continue
+			var at: Vector2 = world.pve_render_positions.get(str(raw_id),actor.get("position",Vector2.ZERO))
+			var distance := at.distance_squared_to(anchor)
+			if distance < nearest:
+				nearest = distance
+				fallback = at
+		if not is_finite(nearest):
+			return
+		points.append(fallback)
 	var low := points[0]
 	var high := points[0]
 	for point in points:
@@ -494,6 +508,21 @@ func get_open_world_options() -> Dictionary:
 	options["respawn_delay_sim_seconds"] = 30.0
 	options["auto_hunt"] = true
 	return options
+
+# Fast motion refresh for the already validated same-world authority.
+# Full panel continues to own selection, topology, roster, and HUD.
+func refresh_live_motion(snapshot: MapBattleV2, world_population: Dictionary,
+		view_rows: Dictionary) -> bool:
+	if snapshot == null or world == null or battle == null or not snapshot.world_mode:
+		return false
+	if snapshot.encounter_id != _selection_encounter_id or str(snapshot.world_navigation.get("source_blob_sha","")) != _cached_source_blob_sha:
+		return false
+	battle = snapshot
+	population = world_population.duplicate(false)
+	_view_rows = view_rows.duplicate(true)
+	world.set_pve_snapshot(snapshot,_view_rows,selected_actor_ids,topology.get("camp_positions",[]))
+	_queue_overlay_redraw()
+	return true
 
 func show_authority_snapshot(snapshot: MapBattleV2, world_population: Dictionary = {},
 		current_camp_index: int = 0, disciples: Dictionary = {}, view_rows: Dictionary = {}) -> void:

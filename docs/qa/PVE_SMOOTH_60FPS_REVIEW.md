@@ -1,0 +1,3 @@
+# PVE smooth 60 FPS review
+
+Baseline CI268 af6b5129: 947 frames, 24 FPS, 143 simulated seconds, 4x, 24 kills, 6/12 surviving. Candidate: 60 FPS 1x, 15 rendered frames per existing 0.25 s authority step, single capture camera follows render-space bounds. Live UI separates motion snapshots from 1 Hz full HUD and paces small visible debt; large debt and canonical Save retain existing authority. Web uses same bounded poll. Real GUI profiles without MovieWriter, 12/30 hunters, monotonic frame gaps, p50/p95/p99, 1% low, Save, pathfinding, HUD metrics. Software runner is not target hardware; output FPS does not prove realtime FPS. Historical isolated QA seed, no earned Save modification, no balance changes or VFX activation. Pending CI and visual acceptance.

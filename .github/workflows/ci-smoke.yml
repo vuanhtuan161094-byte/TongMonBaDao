@@ -485,7 +485,7 @@ jobs:
   pve_video:
     if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[pve-video]') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -529,6 +529,33 @@ jobs:
       - name: Focused R6 field topology and target geometry
         run: bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/pve_r6_map_target_test.gd
 
+      - name: Profile real GUI at 12 and 30 hunters (no MovieWriter)
+        id: pve_profile
+        if: ${{ contains(github.event.head_commit.message, '[pve-two-team]') }}
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p onegame-pve-evidence
+          capture_script=res://tests/presentation/onegame_pve_two_team_movie_capture.gd
+          bash tools/qa/run_godot_strict.sh --headless --path godot --check-only --script "$capture_script"
+          status=0
+          for count in 12 30; do
+            out="$GITHUB_WORKSPACE/onegame-pve-evidence/profile_$count"
+            mkdir -p "$out"
+            set +e
+            TMB_PVE_PROFILE_HUNTERS="$count" TMB_PVE_PERF_LOG=1 LIBGL_ALWAYS_SOFTWARE=1 \
+              timeout --kill-after=10s 240s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh \
+              --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 \
+              -s "$capture_script" -- "$out" > "$out/runtime.log" 2>&1
+            rc=$?
+            set -e
+            printf '%s\n' "$rc" > "$out/exit_code.txt"
+            grep -E 'TWO_TEAM_PROFILE|TMB_P3_2_FRAME_METRIC|TMB_PVE_RUNTIME_BATCH_METRIC|ERROR:' "$out/runtime.log" | tail -n 45 || true
+            if [[ "$rc" != 0 ]]; then status=1; fi
+          done
+          exit "$status"
+
       - name: Capture actual open-world PvE movie (New Game or isolated two-team review)
         shell: bash
         env:
@@ -538,15 +565,17 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/onegame-pve-evidence"
           export LIBGL_ALWAYS_SOFTWARE=1
           capture_script=res://tests/presentation/onegame_pve_movie_capture.gd
+          capture_fps=24
           if [[ "${TMB_PVE_TWO_TEAM:-0}" == 1 ]]; then
             capture_script=res://tests/presentation/onegame_pve_two_team_movie_capture.gd
+            capture_fps=60
           fi
           bash tools/qa/run_godot_strict.sh --headless --path godot --check-only --script "$capture_script"
           # Retain raster evidence and movie on an organic-combat failure.
           set +e
           xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh \
             --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 \
-            --fixed-fps 24 --write-movie "$RUNNER_TEMP/onegame_pve.avi" \
+            --fixed-fps "$capture_fps" --write-movie "$RUNNER_TEMP/onegame_pve.avi" \
             -s "$capture_script" \
             -- "$GITHUB_WORKSPACE/onegame-pve-evidence"
           capture_status=$?
@@ -565,6 +594,9 @@ jobs:
           path: onegame-pve-evidence/
           if-no-files-found: warn
           retention-days: 14
+      - name: Enforce real GUI profiling completion
+        if: ${{ always() && steps.pve_profile.outcome == 'failure' }}
+        run: exit 1
 
   imperial_design_review:
     name: Imperial Blender design review / ${{ matrix.parcel }}
