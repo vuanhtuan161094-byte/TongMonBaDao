@@ -2744,6 +2744,70 @@
           "method": "New independent deterministic arithmetic/geometry checks using 22 exact zone rows and 39 exact W01 area forms. Counts are separate; no claim live QA or complete A/B balance. 9000 HP caps, 300900 stress and 14400 static rotations inherited not rerun."
         },
         "next": "Owner review shared contract plus all-area budget, per-root alternatives and branch roles. Keep B1–B7 HOLD and no mass authoring, no runtime/Save/CI/VFX activation or merge. W01 actual moving geometry, complete effect and role opportunity/guard tradeoffs remain open."
+      },
+      "final_numeric_catalogue": {
+        "status": "PROPOSED_FINAL_NUMERIC_CATALOGUE_OWNER_REVIEW_NOT_RUNTIME",
+        "inherits": "46b6f7158c26d57f266dc5d3ae566ee1b3e0582d",
+        "read_head": "3b2cc38192b64b03371232f0cf861c7ccab0c4fc",
+        "atlas_previous_blob": "31017043f5c43fcf120ac52ad37ad6af5588a23f",
+        "source_blobs": {
+          "docs/design/TMB_GRANDMASTER_SWORD_COMMON_NODES_20261207.json": "4f3d00662bfd4e0bc650461567967975f5e934fd",
+          "docs/design/TMB_SKILL_RESEARCH_W01_NGU_KIEM_NODES.json": "b3e4dd9bf6f90e991697bc0ea9284733b11d206b",
+          "docs/design/TMB_SKILL_RESEARCH_W01_SAT_KIEM_NODES.json": "a5d5d9e935d6849c6629d91b8bbad81377df7483",
+          "docs/design/TMB_SKILL_RESEARCH_W01_HO_KIEM_NODES.json": "74269c20d245c6083af1713f06819511a069bcba",
+          "docs/design/TMB_GRANDMASTER_SWORD_REALM_DEPTH_20261207.json": "f3b974ba0077733e95d63476d8d69088b86bef8f"
+        },
+        "scope": {
+          "nodes": 183,
+          "families": 35,
+          "learned_families": 32,
+          "innate_families": 3,
+          "branches": 3,
+          "lineages": 6,
+          "tuvi_realms": 30,
+          "body_realms": 30,
+          "learned_nodes": 168,
+          "derived_innate_nodes": 15,
+          "rare_replacements": 12,
+          "area_rows": 39,
+          "advanced_modes": 15,
+          "techniques": 28
+        },
+        "view": "docs/design/TMB_TOTAL_SKILL_ATLAS.html#final-skill-numeric-catalogue",
+        "method": "Same exact Atlas SOURCE and W01 kit payload; numeric view and export generated on demand by exact node ID × selected level × realm; six contextual basic role projections; independent Body reference. Source raw values separate from owner-selected GM envelope and unapproved LAB deltas.",
+        "reconciliation": [
+          "Source hit and target counts immutable; per-target total divided by hits. No full coefficient per hit. Source declared target cap distinguished from proposal.",
+          "Capped W01 damage profiles retained, including generation ceilings and bounded spill. Guard root-specific cap preserved; prior generic support expansion up to6 displayed as separate alternative, not silently adopted.",
+          "ALL_BURST and AURA_ALL_PARTY are optional not assigned. No W01 periodic damage ticks; V18-KT/L21-KT one pulse only. Sát remains focused; area alternatives not approved. Source-equivalent budget with no redistribution.",
+          "W01 opponent-HP extra packets=0 assigned; special alternatives remain unassigned; Boss excluded; no new proc.",
+          "Lv1–100 candidate family XP and utility, innate derived not leveled, exact learning/source/consumer and independent Body/Tu Vi references. Source 12/3 remains unchanged.",
+          "Existing static B damage dominance 17/18 inherited; no moving/party/full-effect or runtime closure. W01 guard capacity and root/technique/rare activation remain HOLD."
+        ],
+        "checks": {
+          "exactIds": 183,
+          "sourceFieldsCompared": 3294,
+          "realmLevelRows": 504450,
+          "roleExpandedRows": 549450,
+          "geometryOccupancyChecks": 16380,
+          "damageSplitChecks": 231000,
+          "guardChecks": 51000,
+          "passiveEndpointChecks": 4860,
+          "areaChecks": 13440,
+          "innateRows": 450,
+          "fail": 0
+        },
+        "blockers": [
+          "B1",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B6",
+          "B7"
+        ],
+        "runtime": "NOT_RUN_NOT_AUTHORIZED",
+        "owner_approval": "PENDING",
+        "limits": "Arithmetic/metadata checks only, no Chromium, native, integrated AI, actual earned source, Save or CI. No new source IDs, game data or LOCK changes."
       }
     }
   }
