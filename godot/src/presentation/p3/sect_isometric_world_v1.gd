@@ -278,6 +278,7 @@ var master_art := MASTER_ART.new()
 var imperial_space := IMPERIAL_SPACE.new()
 var imperial_spatial_audit: Dictionary = {}
 var imperial_spatial_origins: Array[Dictionary] = []
+var imperial_living_bindings: Dictionary = {}
 var master_activation_logged := false
 var render_art: Dictionary = {}
 # Experimental visual-only artwork is separate from source_art.status().
@@ -714,6 +715,16 @@ func prepare_imperial_space(source_root: String = IMPERIAL_SPACE.ROOT) -> bool:
         return false
     return imperial_space.load_source(source_root)
 
+# The real MAP01 scene updates the exact same native job binding index
+# from its existing AT13 resolver. No scene duplicates, fabricated actors
+# or native activation while canonical placement is unresolved.
+func update_imperial_living_bindings(state: SimulationState, jobs: Dictionary) -> void:
+    if pve_landscape or not imperial_space.living_source_ready:
+        return
+    imperial_living_bindings = imperial_space.bind_live_jobs(state,jobs)
+    art_source_status["imperial_living_candidates"] = imperial_living_bindings.size()
+    art_source_status["imperial_living_holds"] = imperial_space.living_holds.duplicate()
+
 func _load_verified_source_art() -> void:
     source_art = SectMap25SourceArt.new()
     render_art.clear()
@@ -737,7 +748,8 @@ func _load_verified_source_art() -> void:
             art_source_status["imperial_active"] = master_art.imperial_active
             art_source_status["imperial_manifest_sha256"] = master_art.imperial_manifest_sha256
             if FileAccess.file_exists(IMPERIAL_SPACE.ROOT.path_join("manifest.json")):
-                prepare_imperial_space()
+                if prepare_imperial_space():
+                    imperial_space.load_living_source(IMPERIAL_SPACE.ROOT.path_join("living"))
             art_source_status["imperial_native_space"] = imperial_space.status
             fallback_art_count = 0
             pve_static_queue_dirty = true

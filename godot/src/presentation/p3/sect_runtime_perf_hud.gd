@@ -87,3 +87,4 @@ func _process(delta: float) -> void:
             1000.0/maxf(0.01,mean_ms),low_fps,
             sorted[p95_index],sorted[sorted.size()-1],
             Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0]
+    print("SECT_RUNTIME_PERF "+JSON.stringify({"samples":_samples_ms.size(),"fps":1000.0/maxf(0.01,mean_ms),"p95_ms":sorted[p95_index],"one_percent_low_fps":low_fps,"max_ms":sorted[sorted.size()-1],"cpu_ms":Performance.get_monitor(Performance.TIME_PROCESS)*1000.0}))

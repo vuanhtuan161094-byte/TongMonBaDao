@@ -25,6 +25,14 @@ var water: Array = []
 var bridges: Array = []
 var approaches: Array = []
 var residence_extent := Vector2.ZERO
+var living_source_ready := false
+var living_slots: Dictionary = {}
+var living_approaches: Dictionary = {}
+var living_targets: Dictionary = {}
+var living_holds: Dictionary = {}
+var living_signature := ""
+const LIVING_RECEIPT_SHA := "08b959060ffe48d1436ac01fbdea9378cd0ce25a78ed4e111556ebb569a5d4f4"
+const LIVING_BASE_SHA := "c9f529f7c098330e525315cf4934fb7e1287236445b81716e6f5fdb11fac9552"
 
 func _reject(reason: String) -> bool:
     ready = false
@@ -348,3 +356,109 @@ func audit_translation(houses: Array[Dictionary]) -> Dictionary:
                 collisions.append([str(houses[i]["id"]),str(houses[j]["id"])])
     return {"status":"translation_overlap" if not collisions.is_empty() else "binding_unverified",
             "collisions":collisions,"count":houses.size()}
+
+# The existing native-space core owns source coordinates. These are exact
+# CI278 source slots, not forty runtime actors or a second scheduler.
+func load_living_source(root: String) -> bool:
+    living_source_ready = false
+    living_slots.clear()
+    living_approaches.clear()
+    living_targets.clear()
+    living_holds.clear()
+    living_signature = ""
+    if not ready:
+        return false
+    var complete := _json(root.path_join("complete_manifest.json"))
+    if complete.get("schema") != "tmb.imperial.living_source.v1" or complete.get("source_blend_sha256") != SOURCE_SHA or complete.get("base_manifest_sha256") != LIVING_BASE_SHA or not bool(complete.get("source_unchanged",false)) or complete.get("activation") != "HOLD_CANONICAL_SPATIAL_BINDING":
+        return false
+    var slot_path := _verified_file(root,complete.get("worker_slots",{}))
+    if slot_path.is_empty():
+        return false
+    var packet := _json(slot_path)
+    if packet.get("schema") != "tmb.imperial.work_slots.v1" or packet.get("source_blend_sha256") != SOURCE_SHA or packet.get("source_receipt_sha256") != LIVING_RECEIPT_SHA:
+        return false
+    var roles: Dictionary = packet.get("roles",{})
+    var expected := ["mining","forestry","herbalism","forging","alchemy","talisman","formation","logistics"]
+    if roles.size() != expected.size():
+        return false
+    for role: String in expected:
+        var rows: Array = roles.get(role,[])
+        if rows.size() != 5:
+            return false
+        for row: Dictionary in rows:
+            var xyz: Array = row.get("xyz",[])
+            if xyz.size() != 3 or not bool(row.get("foot_support_checked",false)) or not bool(row.get("camera_clearance_checked",false)):
+                return false
+            if not _vec(xyz).is_finite() or not is_finite(float(xyz[2])) or not is_finite(height_at(_vec(xyz))):
+                return false
+    var candidate_approaches: Array = complete.get("approaches",[])
+    if candidate_approaches.size() != 16:
+        return false
+    var next_approaches: Dictionary = {}
+    for row: Dictionary in candidate_approaches:
+        var id := str(row.get("id",""))
+        if id.is_empty() or next_approaches.has(id) or str(row.get("status","")) not in ["SOURCE_CLEAR","SOURCE_BLOCKED"]:
+            return false
+        next_approaches[id] = row
+    living_slots = roles
+    living_approaches = next_approaches
+    living_source_ready = true
+    return true
+
+# Resolve only actual canonical AT13 rows. Local source slots prove support,
+# not travel to the worksite. Do not turn them into fake routes or occupancy.
+# Missing/extra instances and transfer jobs remain held until physical
+# site/route binding is proven; existing runtime and receipts stay unchanged.
+func bind_live_jobs(state: SimulationState, jobs: Dictionary) -> Dictionary:
+    if not living_source_ready or state == null:
+        return {}
+    var ids: Array = jobs.keys()
+    ids.sort()
+    var parts: PackedStringArray = []
+    for key in ids:
+        var row: Dictionary = jobs[key]
+        parts.append(str(key)+":"+str(row.get("job_id",""))+":"+str(row.get("profession",""))+":"+str(row.get("mode",""))+":"+str(row.get("building_id",""))+":"+str(row.get("destination","")))
+    var signature := "|".join(parts)
+    if signature == living_signature:
+        return living_targets
+    living_signature = signature
+    living_targets.clear()
+    living_holds.clear()
+    var counts: Dictionary = {}
+    for key in ids:
+        var id := StringName(str(key))
+        if not state.disciples.has(id):
+            living_holds[str(key)] = "missing_canonical_disciple"
+            continue
+        var row: Dictionary = jobs[key]
+        var role := str(row.get("profession",""))
+        var mode := str(row.get("mode",""))
+        var building_id := str(row.get("building_id",""))
+        if mode != "work" or role == "logistics":
+            living_holds[str(key)] = "global_native_route_unverified"
+            continue
+        var slot_role := "forging" if role == "artifact" else role
+        if not living_slots.has(slot_role):
+            living_holds[str(key)] = "source_role_missing"
+            continue
+        if not building_id.is_empty():
+            var building = state.buildings.get(StringName(building_id))
+            if not building is BuildingState or building.instance_index != 1:
+                living_holds[str(key)] = "physical_instance_unbound"
+                continue
+        elif role != "formation":
+            living_holds[str(key)] = "actual_site_missing"
+            continue
+        var ordinal := int(counts.get(slot_role,0))
+        var rows: Array = living_slots[slot_role]
+        if ordinal >= rows.size():
+            living_holds[str(key)] = "verified_source_slots_exhausted"
+            continue
+        counts[slot_role] = ordinal+1
+        var slot: Dictionary = rows[ordinal]
+        var xyz: Array = slot["xyz"]
+        living_targets[str(key)] = {"disciple_id":str(key),"job_id":str(row.get("job_id","")),
+            "building_id":building_id,"profession":role,"mode":mode,"source_slot":ordinal,
+            "xy":_vec(xyz),"height":float(xyz[2]),"world":project_native(_vec(xyz),float(xyz[2])),
+            "binding":"SOURCE_SLOT_CANDIDATE","shared_forge":role == "artifact"}
+    return living_targets

@@ -137,8 +137,44 @@ jobs:
       # Missing original R1 runtime modules are baked inside this existing
       # product export, never as a second demo. A reviewed checked-in pack
       # bypasses the bake entirely.
+      - name: Reuse exact CI282 closed runtime modules (internal living integration)
+        if: ${{ contains(github.event.head_commit.message, '[imperial-living-sect]') }}
+        uses: actions/download-artifact@v4
+        with:
+          name: map01-imperial-runtime-f52123b6ca9313260bf5c389b9694a7c13b88c76
+          run-id: 47784733352
+          github-token: ${{ github.token }}
+          path: godot/art/map01/imperial
+
+      - name: Reuse exact CI282 native source
+        if: ${{ contains(github.event.head_commit.message, '[imperial-living-sect]') }}
+        uses: actions/download-artifact@v4
+        with:
+          name: map01-imperial-native-source-f52123b6ca9313260bf5c389b9694a7c13b88c76
+          run-id: 47784733352
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/imperial-native-source
+
+      - name: Reuse exact CI278 worker evidence
+        if: ${{ contains(github.event.head_commit.message, '[imperial-living-sect]') }}
+        uses: actions/download-artifact@v4
+        with:
+          name: imperial-workers-b53c4fbc9c43ea7b0a7b346b01c9ad15f229011b
+          run-id: 47769976771
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/ci278-workers
+
+      - name: Read-only exact CI252 earned Save for source binding
+        if: ${{ contains(github.event.head_commit.message, '[imperial-living-sect]') }}
+        uses: actions/download-artifact@v4
+        with:
+          name: earned-late-game-one-save-1e499a336d31d596ccc89dfa4a634480e2aca955-47676755338-1
+          run-id: 47676755338
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/ci252-earned
+
       - name: Download exact R1 source for missing runtime module pack
-        if: ${{ hashFiles('godot/art/map01/imperial/manifest.json') == '' }}
+        if: ${{ hashFiles('godot/art/map01/imperial/manifest.json') == '' || contains(github.event.head_commit.message, '[imperial-living-sect]') }}
         uses: actions/download-artifact@v4
         with:
           name: imperial-total-art-296eea0a752d82dde0f325ae8e18e6011ca8114b
@@ -153,7 +189,8 @@ jobs:
           PACK=godot/art/map01/imperial
           sudo apt-get update -qq
           sudo apt-get install -y python3-pil
-          if [[ ! -f "$PACK/manifest.json" ]]; then
+          LIVING="${{ contains(github.event.head_commit.message, '[imperial-living-sect]') }}"
+          if [[ ! -f "$PACK/manifest.json" || "$LIVING" == "true" ]]; then
             # R1 was authored with Blender 5.0.1; Ubuntu apt 4.0.2 cannot read its file format.
             BLENDER_RELEASE=https://download.blender.org/release/Blender5.0
             BLENDER_ARCHIVE=blender-5.0.1-linux-x64.tar.xz
@@ -168,8 +205,19 @@ jobs:
             grep -Fx "Blender 5.0.1" "$BLENDER_DIR/version.txt"
             echo "5dd2527f21684cc9a13e454bb34dc28e9e05990d23a1411290bd81fa5deea475  $RUNNER_TEMP/ci272-runtime-source/TMB_IMPERIAL_TOTAL_ART.blend" | sha256sum -c -
             python3 -m py_compile tools/art/original_world_factory/bake_imperial_runtime.py tools/art/original_world_factory/pack_imperial_runtime.py
-            "$BLENDER_BIN" -b "$RUNNER_TEMP/ci272-runtime-source/TMB_IMPERIAL_TOTAL_ART.blend" -t 4 --python-exit-code 1 --python tools/art/original_world_factory/bake_imperial_runtime.py -- "$RUNNER_TEMP/imperial-runtime-raw"
-            /usr/bin/python3 tools/art/original_world_factory/pack_imperial_runtime.py --raw "$RUNNER_TEMP/imperial-runtime-raw" --out "$PACK"
+            if [[ ! -f "$PACK/manifest.json" ]]; then
+              "$BLENDER_BIN" -b "$RUNNER_TEMP/ci272-runtime-source/TMB_IMPERIAL_TOTAL_ART.blend" -t 4 --python-exit-code 1 --python tools/art/original_world_factory/bake_imperial_runtime.py -- "$RUNNER_TEMP/imperial-runtime-raw"
+              /usr/bin/python3 tools/art/original_world_factory/pack_imperial_runtime.py --raw "$RUNNER_TEMP/imperial-runtime-raw" --out "$PACK"
+            fi
+            if [[ "$LIVING" == "true" ]]; then
+              NATIVE="$RUNNER_TEMP/imperial-native-source"
+              WORKERS="$RUNNER_TEMP/ci278-workers/imperial-workers/active_scene_receipt.json"
+              COMPLETE="$RUNNER_TEMP/imperial-living-source"
+              /usr/bin/python3 tools/art/original_world_factory/pack_imperial_runtime.py --out "$NATIVE" --verify --native-world
+              python3 -m py_compile tools/art/original_world_factory/complete_imperial_native_source.py
+              "$BLENDER_BIN" -b "$RUNNER_TEMP/ci272-runtime-source/TMB_IMPERIAL_TOTAL_ART.blend" -t 4 --python-exit-code 1 --python tools/art/original_world_factory/complete_imperial_native_source.py -- --base "$NATIVE" --workers "$WORKERS" --out "$COMPLETE"
+              /usr/bin/python3 tools/art/original_world_factory/complete_imperial_native_source.py --verify --base "$NATIVE" --workers "$WORKERS" --out "$COMPLETE"
+            fi
             # Source transfer, not a new runtime or visual review. Never install
             # the unbound native pack in the current V4 renderer.
             if [[ "${{ contains(github.event.head_commit.message, '[imperial-world-source]') }}" == "true" ]]; then
@@ -196,6 +244,15 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+      - name: Preserve completed native R1 source groups
+        if: ${{ contains(github.event.head_commit.message, '[imperial-living-sect]') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: map01-imperial-living-source-${{ github.sha }}
+          path: ${{ runner.temp }}/imperial-living-source/
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Import and export the CURRENT Godot main game to Web
         shell: bash
         run: |
@@ -213,6 +270,13 @@ jobs:
             GODOT_BIN="$GODOT" bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/presentation/map01_master_source_test.gd -- --require-master --require-imperial 2>&1 | tee "$RUNNER_TEMP/one-game-export-proof/map01-master-required.log"
           fi
           GODOT_BIN="$GODOT" bash tools/qa/run_godot_strict.sh --headless --path godot -s res://tests/presentation/at13_map01_attachment_test.gd 2>&1 | tee "$RUNNER_TEMP/one-game-export-proof/at13-runtime-attachment.log"
+          if [[ "${{ contains(github.event.head_commit.message, '[imperial-living-sect]') }}" == "true" ]]; then
+            SAVE="$RUNNER_TEMP/ci252-earned/qa_r24_earned_late_game_one_save.json"
+            echo "fa7c84a3b98217ae968ccbdc9163ee2542c85f69958c9294bd76cc2edf713ef2  $SAVE" | sha256sum -c -
+            GODOT_BIN="$GODOT" bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/presentation/map01_imperial_space_test.gd -- "--native-root=$RUNNER_TEMP/imperial-native-source" 2>&1 | tee "$RUNNER_TEMP/one-game-export-proof/imperial-native-spatial.log"
+            GODOT_BIN="$GODOT" bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/presentation/map01_imperial_living_earned_test.gd -- "$RUNNER_TEMP/imperial-native-source" "$RUNNER_TEMP/imperial-living-source" "$SAVE" 2>&1 | tee "$RUNNER_TEMP/one-game-export-proof/imperial-living-earned.log"
+            echo "fa7c84a3b98217ae968ccbdc9163ee2542c85f69958c9294bd76cc2edf713ef2  $SAVE" | sha256sum -c -
+          fi
           # Godot can exit 0 despite script parse errors. Do not publish a broken canonical game.
           "$GODOT" --headless --path godot --check-only --script res://src/presentation/art05_onegame_cinematic_ui.gd 2>&1 | tee "$RUNNER_TEMP/one-game-export-proof/main-strict-parse.log"
           if grep -E 'SCRIPT ERROR:|(^|[[:space:]])ERROR:|FATAL:|Compilation failed' "$RUNNER_TEMP/one-game-export-proof/main-strict-parse.log"; then
@@ -277,7 +341,7 @@ jobs:
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           sleep 2
-          NODE_PATH="$RUNNER_TEMP/vfx-browser-deps/node_modules" CHROME_EXECUTABLE="$CHROME_EXECUTABLE" ONEGAME_WEB_URL="http://127.0.0.1:8680/play/" ONEGAME_BROWSER_PROOF="$RUNNER_TEMP/one-game-web-browser-proof" node tools/ui/check_onegame_web.cjs
+          ONEGAME_PERF="$([[ '${{ contains(github.event.head_commit.message, '[imperial-living-sect]') }}' == true ]] && echo 1 || echo 0)" NODE_PATH="$RUNNER_TEMP/vfx-browser-deps/node_modules" CHROME_EXECUTABLE="$CHROME_EXECUTABLE" ONEGAME_WEB_URL="http://127.0.0.1:8680/play/" ONEGAME_BROWSER_PROOF="$RUNNER_TEMP/one-game-web-browser-proof" node tools/ui/check_onegame_web.cjs
       - name: Preserve main OneGame browser screenshots and metrics
         if: always()
         uses: actions/upload-artifact@v4

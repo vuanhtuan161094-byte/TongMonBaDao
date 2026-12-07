@@ -3327,6 +3327,8 @@ func _sync_actor_positions() -> void:
     var performance_started_usec := Time.get_ticks_usec() if performance_logging_enabled else 0
     _reconcile_live_actors()
     at13_active_jobs = AT13_BINDING.build_index(state)
+    if iso_world != null:
+        iso_world.update_imperial_living_bindings(state,at13_active_jobs)
     var ids: Array = state.disciples.keys()
     ids.sort()
     var idle_slots := _idle_staging_ordinals(ids)
@@ -3694,6 +3696,8 @@ func _install_modular_live_actors() -> void:
                 old_actor.free()
     modular_live_actor_ids.clear()
     at13_active_jobs = AT13_BINDING.build_index(state)
+    if iso_world != null:
+        iso_world.update_imperial_living_bindings(state,at13_active_jobs)
     if female_motion_library == null:
         return
 

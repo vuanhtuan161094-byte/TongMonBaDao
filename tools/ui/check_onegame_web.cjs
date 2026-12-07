@@ -10,6 +10,7 @@ const imperialPath='godot/art/map01/imperial/manifest.json';
 const imperialDigest=fs.existsSync(imperialPath)?crypto.createHash('sha256').update(fs.readFileSync(imperialPath)).digest('hex'):null;
 const imperialMarker=imperialDigest?'MAP01 IMPERIAL R1 ACTIVE 5dd2527f21684cc9a13e454bb34dc28e9e05990d23a1411290bd81fa5deea475 manifest='+imperialDigest:null;
 const url=process.env.ONEGAME_WEB_URL,out=process.env.ONEGAME_BROWSER_PROOF;
+const measurePerf=process.env.ONEGAME_PERF==='1';
 if(!url||!out||!process.env.CHROME_EXECUTABLE)throw Error('browser smoke config missing');
 fs.mkdirSync(out,{recursive:true});
 function stats(buf){
@@ -29,12 +30,12 @@ function delta(a,b){
 }
 (async()=>{
  let browser;
- const result={verdict:'PENDING',viewport:[1280,720],screens:[],faults:[],master_manifest_sha256:masterDigest,master_activations:0,imperial_manifest_sha256:imperialDigest,imperial_activations:0,limits:'Web bootstrap and visible navigation only; not full combat or human acceptance'};
+ const result={verdict:'PENDING',viewport:[1280,720],screens:[],faults:[],master_manifest_sha256:masterDigest,master_activations:0,imperial_manifest_sha256:imperialDigest,imperial_activations:0,perf_samples:[],limits:'Web bootstrap and visible navigation only; not full combat or human acceptance'};
  try{
  browser=await chromium.launch({executablePath:process.env.CHROME_EXECUTABLE,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--ignore-gpu-blocklist']});
  const page=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1});
  page.on('pageerror',e=>result.faults.push(String(e)));
- page.on('console',m=>{const t=m.text();if(masterMarker&&t.includes(masterMarker))result.master_activations++;if(imperialMarker&&t.includes(imperialMarker))result.imperial_activations++;if(/SCRIPT ERROR:|Compilation failed|Uncaught (RuntimeError|TypeError)|WebAssembly.*(failed|error)/i.test(t))result.faults.push(t);});
+ page.on('console',m=>{const t=m.text();if(measurePerf&&t.startsWith('SECT_RUNTIME_PERF ')){try{result.perf_samples.push(JSON.parse(t.slice('SECT_RUNTIME_PERF '.length)));}catch(e){result.faults.push('invalid runtime performance record');}}if(masterMarker&&t.includes(masterMarker))result.master_activations++;if(imperialMarker&&t.includes(imperialMarker))result.imperial_activations++;if(/SCRIPT ERROR:|Compilation failed|Uncaught (RuntimeError|TypeError)|WebAssembly.*(failed|error)/i.test(t))result.faults.push(t);});
  page.on('response',r=>{if(r.status()>=400&&/\.(wasm|pck|js)(\?|$)/.test(r.url()))result.faults.push('HTTP '+r.status()+' '+r.url());});
  const canvas=page.locator('canvas').first();
  async function ready(name){
@@ -54,6 +55,20 @@ function delta(a,b){
  const main=await ready('00-main');
  if(masterMarker&&result.master_activations<1)throw Error('MASTER not active on Web launch');
  if(imperialMarker&&result.imperial_activations<1)throw Error('IMPERIAL R1 modules not active on Web launch');
+ if(measurePerf){
+   await canvas.focus();
+   await page.keyboard.press('F8');
+   const wall=await page.evaluate(()=>new Promise(resolve=>{
+     const ds=[];let last=performance.now(),start=last;
+     function step(t){ds.push(t-last);last=t;if(t-start>=5000||ds.length>=300){const sorted=ds.slice(1).sort((a,b)=>a-b);resolve({frames:sorted.length,mean_ms:sorted.reduce((s,v)=>s+v,0)/Math.max(1,sorted.length),p95_ms:sorted[Math.max(0,Math.ceil(sorted.length*.95)-1)],max_ms:sorted[sorted.length-1]});}else requestAnimationFrame(step);}
+     requestAnimationFrame(step);
+   }));
+   result.browser_raf_wall=wall;
+   fs.writeFileSync(path.join(out,'00-perf-hud.png'),await canvas.screenshot());
+   await page.keyboard.press('F8');
+   if(result.perf_samples.length===0)throw Error('F8 actual Godot performance sampler missing');
+   result.perf_scope='Current V4 baseline, actual Godot process delta and Chromium wall rAF; NOT native R1 or hardware GPU acceptance';
+ }
  const imperialBeforeReload=result.imperial_activations;
  const masterBeforeReload=result.master_activations;
  // Coordinates of the actual CI248 1280x720 bottom bar.

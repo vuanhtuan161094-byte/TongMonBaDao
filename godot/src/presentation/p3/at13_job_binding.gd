@@ -33,6 +33,7 @@ static func bind_logistics(state: SimulationState, result: Dictionary) -> void:
         if state.tick >= int(dispatch.get("started_tick",state.tick+1)) and state.tick < int(dispatch.get("finish_tick",-1)) and int(dispatch.get("quantity",0)) > 0:
             if not state.sect.economy_a_receipts.has("market:"+id) and not state.sect.economy_a_receipts.has("cancel:"+id) and not state.sect.economy_a_receipts.has("wage:"+id):
                 result[str(worker.id)] = logistics_row(str(dispatch.get("resource_id","")),true,"gate")
+                result[str(worker.id)]["job_id"] = id
     var expedition := economy.r10_active_expedition(state)
     id = str(expedition.get("job_id",""))
     worker = state.disciples.get(StringName(expedition.get("haul_id","")))
@@ -47,6 +48,8 @@ static func bind_logistics(state: SimulationState, result: Dictionary) -> void:
         "outbound": result[str(worker.id)] = logistics_row("",false,"gate")
         "return": result[str(worker.id)] = logistics_row(str(expedition.get("resource","")),int(expedition.get("cargo",0)) > 0,"warehouse")
         "recall": result[str(worker.id)] = logistics_row("",false,"warehouse")
+    if result.has(str(worker.id)):
+        result[str(worker.id)]["job_id"] = id
 
 static func live_job(state: SimulationState, site: BuildingState, job: Dictionary) -> bool:
     var id := str(job.get("job_id",""))
@@ -87,6 +90,7 @@ static func build_index(state: SimulationState) -> Dictionary:
                 if not ready_worker(worker) or (not wage_id.is_empty() and state.sect.economy_a_receipts.has("wage:"+wage_id)):
                     continue
                 result[str(worker.id)] = row("herbalism","work",str(site.id),true)
+                result[str(worker.id)]["job_id"] = wage_id
             continue
         var bucket := "jobs"
         if site.building_type in [BuildingSystem.TYPE_MINE, BuildingSystem.TYPE_LINH_FOREST]:
@@ -113,6 +117,7 @@ static func build_index(state: SimulationState) -> Dictionary:
                     "craft", "enhance", "enhance_crystal", "enhance_ward", "promote", "ascend", "transfer", "reroll", "refine", "inscribe": kind = "forging"
             if not kind.is_empty():
                 result[str(raw.get("worker_id",""))] = row(kind,"work",str(site.id),outside)
+                result[str(raw.get("worker_id",""))]["job_id"] = str(raw.get("job_id",""))
     for worker in state.disciples.values():
         if not (worker is DiscipleState) or not ready_worker(worker):
             continue
@@ -134,6 +139,8 @@ static func build_index(state: SimulationState) -> Dictionary:
                 haul["destination"] = "warehouse"
                 result[id] = haul
             "mining", "harvesting", "tending": result[id] = row(kind,"work",str(site.id),true)
+        if result.has(id) and cycle.has("job_id"):
+            result[id]["job_id"] = str(cycle["job_id"])
     # Paid formation mentorship has no persisted spatial worksite. Use existing
     # cultivation entrance as display-only study staging, not a new building.
     if V63LearningSystem.is_enabled(state):
@@ -156,5 +163,6 @@ static func build_index(state: SimulationState) -> Dictionary:
             if int(study.get("formation_wage",0)) <= 0 and study.get("formation_labor",{}).is_empty():
                 continue
             result[str(mentor_id)] = row("formation","work","",false)
+            result[str(mentor_id)]["job_id"] = job_id
     bind_logistics(state,result)
     return result
