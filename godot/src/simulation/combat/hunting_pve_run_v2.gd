@@ -376,14 +376,32 @@ func _build_camp_monsters(encounter_id: String, seed: int, registry: Dictionary,
         camp: int, count: int) -> Array:
     var rows: Array = []
     var content: Dictionary = HuntingMapV2.REGION_CONTENT[PveMultiCampPopulationV1.ZONE]
-    var wave_seed := seed ^ 0x41C64E6D ^ (camp*0x1F123BB5)
+    var base_seed := seed ^ 0x41C64E6D ^ (camp*0x1F123BB5)
+    var wave_seed := base_seed
     if registry.get("world_camp_positions",[]) is Array:
         wave_seed ^= int(registry["slots"].get(PveMultiCampPopulationV1.slot_id(camp,0),{}).get("generation",1))-1
     var rng := GameRng.new(wave_seed)
+    var distributed := PveDistributedWorldV1.enabled(registry)
+    var species_by_generation: Dictionary = {}
     for i in range(count):
         var slot_id := PveMultiCampPopulationV1.slot_id(camp,i)
         var slot: Dictionary = registry["slots"][slot_id]
-        var species := str(rng.weighted_pick(content["normal"]))
+        var species := ""
+        if distributed:
+            # One slot's respawn must never reroll another READY life.
+            # At equal generations this is exactly the historical wave RNG
+            # sequence, including all generation-1 initial spawns. Active and
+            # dormant actor snapshots remain authoritative and are not rebuilt.
+            var generation := int(slot["generation"])
+            if not species_by_generation.has(generation):
+                var life_rng := GameRng.new(base_seed ^ (generation-1))
+                var picks: Array[String] = []
+                for ordinal in range(count):
+                    picks.append(str(life_rng.weighted_pick(content["normal"])))
+                species_by_generation[generation] = picks
+            species = str(species_by_generation[generation][i])
+        else:
+            species = str(rng.weighted_pick(content["normal"]))
         var actor_id := "%s/%s/g%d" % [encounter_id,slot_id,int(slot["generation"])]
         var created := MonsterCatalogueV2.create_actor(species,1,1,actor_id)
         if not bool(created.get("ok",false)):

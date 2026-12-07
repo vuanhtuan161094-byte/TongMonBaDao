@@ -171,6 +171,11 @@ Status: MASTER NATIVE + WEB TECHNICAL PASS AT ea63ed82 / VISUAL SEAM AND ROAD FI
 - Owner restricts PvE packet to monsters, loot and related gameplay. [PVE source closure](docs/qa/pve_closure_20261207/README.md). Reconciled 32 maps, 56 finite/6 HP0 material rows, 54 unique finite IDs, 510 templates/300 realm-slot combinations. R02 empty live table and R30 R29 fallback explicitly retained pending approved reward/normal anchor authority; provisional catalogue remains HOLD.
 - Fixed existing R24 map overview rejecting 29 valid routes; canonical anchor/difficulty stats, actual material rows and source realm/gear realm exposed, ordinary material source lookup distinguishes HP0 from finite-win. No new rates, resource grants, economic changes, Boss/EXP/Core/skill/disciples/Save or VFX edits. New focused [pve-source-qa] gate on existing smoke workflow, read-only 160 route previews and 300 gear pools. Exact CI acceptance pending; CI275 remains separate and no cancellation. No video, new branch or merge.
 
+## 25. PVE01–06 MONSTER ECOLOGY & LOOT CHAIN — R01–R10 scoped candidate (07/12/2026)
+- CI276 e203ade1 SUCCESS / source contract 2207 checks; 32 maps, 160 routes, 62 ordinary material rows, 300 gear pools. CI275 exact validator rejects Tụ Linh Trận active_01.human values at tick5517; transfer to skill owner, no change to skill/Save. CI252 remains sole accepted Save.
+- [Ecology and consumer audit](docs/qa/pve_closure_20261207/ecology_consumer_r01_r10.json): 70 existing R01–10 species, 140 candidate drops, 100 proposed zones/200 camps; 62 actual ordinary/source-relevant IDs, 61 matched selected authored BOMs. Design-only candidate assignments; no new rates/activation; R02 empty material table and intentional R30 R29 ordinary fallback preserved.
+- Corrected independent slot-generation RNG in distributed ordinary PvE, preserving original initial/equal-generation weighted sequence, live/dormant snapshots, finite mode, counts, rates, timers, EXP/Core/Boss, economy, skills/disciples and VFX. Focused source/lifecycle CI pending exact candidate. No video, new branch, merge or cancellation.
+
 <!-- TMB_CURRENT_STATUS_END -->
 
 ---

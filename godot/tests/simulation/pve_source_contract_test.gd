@@ -106,5 +106,47 @@ func _run() -> void:
             pool_count += 1
     if not _check(gear_data.size() == 510 and pool_count == 300,"R24 ordinary pool count"):
         return
+    # Same initial/whole-wave seed results, independent per-slot lives after
+    # staggered respawn; pure fixture, never a second player Save.
+    var session := HuntingPveRunV2.new()
+    for camp in [0,9,19]:
+        for seed in [817,1024,20261207,31337]:
+            var population := PveMultiCampPopulationV1.new_registry(10)
+            population["p0_distributed_world"] = true
+            var initial := session._build_camp_monsters("qa-life",seed,population,camp,10)
+            var legacy: Dictionary = population.duplicate(true)
+            legacy["p0_distributed_world"] = false
+            var old_initial := session._build_camp_monsters("qa-life",seed,legacy,camp,10)
+            if not _check(initial.size() == 10 and initial == old_initial,"generation one must preserve exact historical roster"):
+                return
+            var first_id := PveMultiCampPopulationV1.slot_id(camp,0)
+            var other_id := PveMultiCampPopulationV1.slot_id(camp,4)
+            var dead := PveMultiCampPopulationV1.record_hp0(population,first_id,1,"qa-kill",true,1.0,30.0)
+            var blocked := PveMultiCampPopulationV1.advance_respawns(population,31.0)
+            if not _check(bool(dead.get("ok",false)) and int(blocked.get("respawned",-1)) == 0,"unpaid life must not respawn"):
+                return
+            var ack := PveMultiCampPopulationV1.acknowledge_paid_receipt(population,first_id,"qa-kill")
+            var respawn := PveMultiCampPopulationV1.advance_respawns(population,31.0)
+            if not _check(bool(ack.get("ok",false)) and int(respawn.get("respawned",-1)) == 1 and int(population["slots"][first_id]["generation"]) == 2 and int(population["slots"][other_id]["generation"]) == 1,"one paid life must advance only its generation"):
+                return
+            var next := session._build_camp_monsters("qa-life",seed,population,camp,10)
+            if not _check(next.size() == 10 and str(next[0]["id"]).ends_with("/g2"),"new life identity"):
+                return
+            for ordinal in range(1,10):
+                if not _check(next[ordinal] == initial[ordinal],"unrelated slot rerolled by first respawn"):
+                    return
+            # Advance a different slot; the first slot's second life stays fixed.
+            population["slots"][other_id]["generation"] = 2
+            var mixed := session._build_camp_monsters("qa-life",seed,population,camp,10)
+            for ordinal in range(10):
+                if ordinal != 4 and not _check(mixed[ordinal] == next[ordinal],"unrelated slot rerolled by another respawn"):
+                    return
+            # A uniform generation uses the same historical RNG sequence.
+            for ordinal in range(10):
+                var slot_id := PveMultiCampPopulationV1.slot_id(camp,ordinal)
+                population["slots"][slot_id]["generation"] = 2
+                legacy["slots"][slot_id]["generation"] = 2
+            if not _check(session._build_camp_monsters("qa-life",seed,population,camp,10) == session._build_camp_monsters("qa-life",seed,legacy,camp,10),"equal generation historical roster changed"):
+                return
     print("PVE_SOURCE_CONTRACT_PASS "+JSON.stringify({"checks":checks,"maps":tested_regions,"difficulty_routes":tested_levels,"finite_material_rows":finite_rows,"finite_material_ids":unique_materials.size(),"hp0_rows":hp0_count,"gear_pools":pool_count,"gear_templates":gear_data.size(),"known_empty_regions":empty_regions,"known_realm_mismatch_regions":mismatch_regions,"save_used":false,"reward_granted":false}))
     quit(0)
