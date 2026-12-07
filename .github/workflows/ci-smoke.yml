@@ -422,6 +422,11 @@ jobs:
           timeout --kill-after=10s 180s bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/presentation/art09_map01_source_test.gd
           timeout --kill-after=10s 180s bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/presentation/at13_map01_attachment_test.gd
           timeout --kill-after=10s 180s bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/presentation/sect_map_d1b_layout_contract_test.gd
+      - name: MAP01 legacy dependency inventory (exact tracked checkout)
+        if: ${{ !cancelled() && steps.map01_art_acceptance.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[map01-master]') }}
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/map01-art-evidence"
+          python3 tools/qa/map01_legacy_dependency_inventory.py > "$GITHUB_WORKSPACE/map01-art-evidence/legacy_dependencies.json"
       - name: MAP01 capture production Godot scene
         timeout-minutes: 8
         if: ${{ !cancelled() && steps.map01_art_acceptance.outcome == 'success' && github.event_name == 'push' && contains(github.event.head_commit.message, '[map01-art]') }}
@@ -446,6 +451,13 @@ jobs:
                 failed=1
               fi
             done
+          done
+          for mode in mine forest field; do
+            capture_data="$(mktemp -d "$RUNNER_TEMP/map01-panel.XXXXXX")"
+            if ! XDG_DATA_HOME="$capture_data" LIBGL_ALWAYS_SOFTWARE=1 timeout --kill-after=5s 45s xvfb-run -a -s "-screen 0 1280x720x24" bash tools/qa/run_godot_strict.sh --path godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 -s res://tests/presentation/tmb_map_d1b_real_capture.gd -- "$GITHUB_WORKSPACE/map01-art-evidence/panel_${mode}.png" "$mode"; then
+              echo "::error::MAP01 actual panel capture failed: ${mode}"
+              failed=1
+            fi
           done
           exit "$failed"
       - uses: actions/upload-artifact@v4

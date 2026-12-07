@@ -254,6 +254,8 @@ var sect_draw_view_zoom := 1.0
 # Chunk-local immutable ArrayMesh, cached in memory; purely visual, no save data.
 var ground_chunk_meshes: Dictionary = {}
 var sect_paving_meshes: Dictionary = {}
+# Cached only for the V4 MASTER presentation, never part of road authority.
+var master_road_meshes: Dictionary = {}
 # View overlays are static once road topology and verified art are loaded.
 # Build them once rather than rescanning all 16x16 cells on every draw.
 var terrain_overlays_by_chunk: Dictionary = {}
@@ -679,8 +681,11 @@ func _record_preview_route(route_id: String, from_cell: Vector2i, to_cell: Vecto
 
 # Exact-SHA gated, individually optional Source A images. Fail-closed:
 # no texture is drawn just because a file happens to have the correct name.
+func _master_required() -> bool:
+    return not pve_landscape and map_layout_version >= SectResidenceSiteV1.ISOMETRIC_LAYOUT
+
 func _master_active() -> bool:
-    return not pve_landscape and map_layout_version >= SectResidenceSiteV1.ISOMETRIC_LAYOUT and master_art.ready
+    return _master_required() and master_art.ready
 
 func _load_master_perimeter() -> void:
     # Preserve existing V4 accent cells, including the gate opening.
@@ -705,7 +710,8 @@ func _load_verified_source_art() -> void:
     vis07_mine_owner_art_loaded = false
     variant_v3_textures.clear()
     decoration_items_by_chunk.clear()
-    if not pve_landscape and map_layout_version >= SectResidenceSiteV1.ISOMETRIC_LAYOUT:
+    master_road_meshes.clear()
+    if _master_required():
         if master_art.load_all():
             _load_master_perimeter()
             terrain_overlays_by_chunk.clear()
@@ -719,8 +725,13 @@ func _load_verified_source_art() -> void:
             pve_static_queue_dirty = true
             queue_redraw()
             return
-        if master_art.status != "master_pack_absent":
-            push_warning("MAP01 MASTER rejected: "+master_art.status)
+        # V4 is now committed with the entire required pack. Never quietly
+        # resurrect the rejected art on this production layout.
+        art_source_status = {"master_ready":false,"error":master_art.status}
+        art_loaded_count = 0
+        push_error("MAP01 MASTER REQUIRED: "+master_art.status)
+        queue_redraw()
+        return
     # V3 is additive; if any PNG is absent the canonical worksite fallback stays visible.
     for path_v3 in V3_ART.all_paths():
         if not ResourceLoader.exists(path_v3, "Texture2D"):
@@ -1832,6 +1843,15 @@ func _sect_ground_tone(cell: Vector2i) -> Color:
     var drift := 0.035*sin(float(cell.x)*0.31+float(cell.y)*0.13)+0.025*cos(float(cell.x-cell.y)*0.19)
     return Color(139.0/255.0+drift,164.0/255.0+drift,126.0/255.0+drift,1.0)
 
+# The MASTER material was baked with periodic boundaries. Use cell-global
+# phases instead of normalizing the projected bounding rectangle per chunk.
+# All interior edges agree; wrap edges meet at the periodic 0/1 texels.
+const MASTER_MEADOW_PERIOD := 8
+static func master_meadow_uvs(cell: Vector2i) -> PackedVector2Array:
+    var uv0 := Vector2(posmod(cell.x,MASTER_MEADOW_PERIOD),posmod(cell.y,MASTER_MEADOW_PERIOD))/float(MASTER_MEADOW_PERIOD)
+    var step_uv := 1.0/float(MASTER_MEADOW_PERIOD)
+    return PackedVector2Array([uv0,uv0+Vector2(step_uv,0),uv0+Vector2(step_uv,step_uv),uv0+Vector2(0,step_uv)])
+
 func _ground_mesh_for_chunk(chunk_id: Vector2i) -> ArrayMesh:
     if ground_chunk_meshes.has(chunk_id):
         return ground_chunk_meshes[chunk_id] as ArrayMesh
@@ -1855,7 +1875,9 @@ func _ground_mesh_for_chunk(chunk_id: Vector2i) -> ArrayMesh:
                 center+Vector2(0,-HALF_H),center+Vector2(HALF_W,0),
                 center+Vector2(0,HALF_H),center+Vector2(-HALF_W,0)
             ]))
-            if pve_landscape and is_pve_open_field():
+            if _master_active():
+                uvs.append_array(master_meadow_uvs(cell))
+            elif pve_landscape and is_pve_open_field():
                 # Bound every UV to the repeating eight-cell material domain.
                 # Shared edges sample the same texels; no dependency on a
                 # mutable CanvasItem repeat state, no clamping to edge color.
@@ -2244,18 +2266,83 @@ func _draw_masterplan_district_signs() -> void:
             draw_set_transform(Vector2.ZERO,0.0,Vector2.ONE)
         return
 
+# Connect real four-neighbor road cells through bevelled paving strips.
+# Every polygon is contained in its original tile, so the visual surface
+# does not acquire land or change road/door/path/collision semantics.
+const MASTER_ROAD_HALF_WIDTH := 0.36
+const MASTER_ROAD_NEIGHBORS := [Vector2i(1,0),Vector2i(-1,0),Vector2i(0,1),Vector2i(0,-1)]
+
+static func master_road_local_polygon(mask: int) -> PackedVector2Array:
+    var r := MASTER_ROAD_HALF_WIDTH
+    var points := PackedVector2Array([Vector2(-r,-r),Vector2(r,-r),Vector2(r,r),Vector2(-r,r)])
+    if (mask & 1) != 0:
+        points.append_array(PackedVector2Array([Vector2(0.5,-r),Vector2(0.5,r)]))
+    if (mask & 2) != 0:
+        points.append_array(PackedVector2Array([Vector2(-0.5,-r),Vector2(-0.5,r)]))
+    if (mask & 4) != 0:
+        points.append_array(PackedVector2Array([Vector2(-r,0.5),Vector2(r,0.5)]))
+    if (mask & 8) != 0:
+        points.append_array(PackedVector2Array([Vector2(-r,-0.5),Vector2(r,-0.5)]))
+    var hull := Geometry2D.convex_hull(points)
+    if hull.size() > 1 and hull[0] == hull[hull.size()-1]:
+        hull.remove_at(hull.size()-1)
+    return hull
+
+func _master_road_mesh(chunk_id: Vector2i) -> ArrayMesh:
+    if master_road_meshes.has(chunk_id):
+        return master_road_meshes[chunk_id] as ArrayMesh
+    var vertices := PackedVector2Array()
+    var colors := PackedColorArray()
+    var uvs := PackedVector2Array()
+    var indices := PackedInt32Array()
+    var origin := chunk_id*CHUNK
+    for iy in range(origin.y,mini(origin.y+CHUNK,GRID.y)):
+        for ix in range(origin.x,mini(origin.x+CHUNK,GRID.x)):
+            var cell := Vector2i(ix,iy)
+            if not preview_roads.has(cell):
+                continue
+            var mask := 0
+            for side in range(MASTER_ROAD_NEIGHBORS.size()):
+                if preview_roads.has(cell+MASTER_ROAD_NEIGHBORS[side]):
+                    mask |= 1 << side
+            var poly := master_road_local_polygon(mask)
+            var center := project(Vector2(cell))
+            var base := vertices.size()
+            for local_point in poly:
+                var offset := project(local_point)
+                vertices.append(center+offset)
+                uvs.append(Vector2(0.5+offset.x/(2.0*HALF_W),0.5+offset.y/(2.0*HALF_H)))
+                colors.append(Color.WHITE)
+            for i in range(1,poly.size()-1):
+                indices.append_array(PackedInt32Array([base,base+i,base+i+1]))
+    var mesh := ArrayMesh.new()
+    if not vertices.is_empty():
+        var arrays := []
+        arrays.resize(Mesh.ARRAY_MAX)
+        arrays[Mesh.ARRAY_VERTEX] = vertices
+        arrays[Mesh.ARRAY_COLOR] = colors
+        arrays[Mesh.ARRAY_TEX_UV] = uvs
+        arrays[Mesh.ARRAY_INDEX] = indices
+        mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays,[],{},Mesh.ARRAY_FLAG_USE_2D_VERTICES)
+    master_road_meshes[chunk_id] = mesh
+    return mesh
+
 func _draw_master_roads() -> void:
     var paving := master_art.material_texture("paving")
     for chunk_id: Vector2i in active_chunks:
-        var origin := chunk_id*CHUNK
-        for iy in range(origin.y,mini(origin.y+CHUNK,GRID.y)):
-            for ix in range(origin.x,mini(origin.x+CHUNK,GRID.x)):
-                var cell := Vector2i(ix,iy)
-                if preview_roads.has(cell):
-                    var center := project(Vector2(cell))
-                    draw_texture_rect(paving,Rect2(center-Vector2(HALF_W,HALF_H),Vector2(HALF_W*2.0,HALF_H*2.0)),false)
+        var mesh := _master_road_mesh(chunk_id)
+        if mesh.get_surface_count() > 0:
+            draw_mesh(mesh,paving)
 
 func _draw() -> void:
+    if _master_required() and not master_art.ready:
+        # Fail closed rather than draw the retired V4 compatibility art.
+        var font := ThemeDB.fallback_font
+        if font != null and camera != null:
+            var at := camera.position
+            draw_rect(Rect2(at-Vector2(300,40),Vector2(600,80)),Color("17342f"))
+            draw_string(font,at-Vector2(290,-4),"MAP01 MASTER: "+master_art.status,HORIZONTAL_ALIGNMENT_CENTER,580,18,Color("e7c879"))
+        return
     # Ground layer first: cached meshes remain valid for all camera positions.
     # Visibility still uses the original active_chunks and the existing camera.
     var stone_field := pve_landscape and is_pve_open_field()
