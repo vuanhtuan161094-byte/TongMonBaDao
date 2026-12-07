@@ -223,6 +223,11 @@
           "proposal": "100 shared family levels, 32 trainable families +3 derived innate families, four higher common forms derived from highest legal equipped lineage, exact personal ownership/rare receipt separate.",
           "hold": "Save schema/migration and implementation",
           "source": "docs/design/TMB_GRANDMASTER_SWORD_DESIGN_20261207.md#10-final-review-candidate--owner-gate"
+        },
+        "lab_recommendation": {
+          "status": "PROPOSED_OWNER_REVIEW",
+          "proposal": "C — family mastery Lv1–100, 32 trained/3 innate W01; exact ownership, rare receipt and raw legacy gates retained; migration HOLD.",
+          "atlas": "TMB_TOTAL_SKILL_ATLAS.html#ultimate-skill-lab"
         }
       },
       {
@@ -238,6 +243,11 @@
           "proposal": "Normalized cumulative XP 100000u^1.65; qualified reference hours basic120/mobility120/active160/ultimate180/passive140; actual distinct roots, opportunity time bounded, context-qualified passives, raw gates separate.",
           "hold": "Actual trace calibration, storage and migration; not a rate change in runtime",
           "source": "docs/design/TMB_GRANDMASTER_SWORD_DESIGN_20261207.md#10-final-review-candidate--owner-gate"
+        },
+        "lab_recommendation": {
+          "status": "PROPOSED_OWNER_REVIEW",
+          "proposal": "C — XP=round(100000*((L−1)/99)^1.65); qualified hours120 basic/mobility,160 active,180 ultimate,140 passive. Count unique real root/time; actual calibration HOLD.",
+          "atlas": "TMB_TOTAL_SKILL_ATLAS.html#ultimate-skill-lab"
         }
       },
       {
@@ -268,6 +278,11 @@
           "proposal": "Already selected damage caps ×3.5/×6/×8 and p1.35 preserved. Pending guard .55 candidate, passive delta ×2, tempo/reflect ×1.5, mobility duration ×2/+≤1s; explicit 10 Sát A/B base/CD pairs, seven Thiết Bích duration candidates, 14 offensive ultimate commitment floors and two A heavy-active warning floors, contextual passive channels.",
           "hold": "Owner approval of explicit base/timing/utility deltas, no gameplay or global stats edits",
           "source": "docs/design/TMB_GRANDMASTER_SWORD_DESIGN_20261207.md#10-final-review-candidate--owner-gate"
+        },
+        "lab_recommendation": {
+          "status": "PROPOSED_OWNER_REVIEW",
+          "proposal": "C-GM — unchanged 3.5/6/8 p1.35 damage. Prior W01 explicit timing/base candidates retained; basic packet split and bounded extra targets; mitigation guard max(base,.55), capacity unchanged; no Boss/Core change.",
+          "atlas": "TMB_TOTAL_SKILL_ATLAS.html#ultimate-skill-lab"
         }
       },
       {
@@ -283,6 +298,11 @@
           "proposal": "Observable legal action/geometry, distinct six lineages, 8s opportunity hold with fallback, guard before impact and legal escape, no forced waste, no free cancel, no omniscience.",
           "hold": "Actual selectors and AI/runtime validation; no Monster/Boss change",
           "source": "docs/design/TMB_GRANDMASTER_SWORD_DESIGN_20261207.md#10-final-review-candidate--owner-gate"
+        },
+        "lab_recommendation": {
+          "status": "PROPOSED_OWNER_REVIEW",
+          "proposal": "C — one action, legality first, deterministic geometry, 8s finite optional hold/fallback only on observable payoff; actual AI acceptance HOLD.",
+          "atlas": "TMB_TOTAL_SKILL_ATLAS.html#ultimate-skill-lab"
         }
       },
       {
@@ -298,6 +318,11 @@
           "proposal": "Existing paired 30×2 progression, distinct body/tu vi, 1/11/21 forms, 21/25/29 techniques, no automatic skill grant or mastery barrier to major breakthrough.",
           "hold": "New real advanced mechanics outside approved consumer",
           "source": "docs/design/TMB_GRANDMASTER_SWORD_DESIGN_20261207.md#10-final-review-candidate--owner-gate"
+        },
+        "lab_recommendation": {
+          "status": "PROPOSED_OWNER_REVIEW",
+          "proposal": "C — independent 30×2 progression, legal forms at 1/11/21, technique gates21/25/29; basic milestones conditional on owned attached form and mastery.",
+          "atlas": "TMB_TOTAL_SKILL_ATLAS.html#ultimate-skill-lab"
         }
       },
       {
@@ -313,6 +338,11 @@
           "proposal": "Actual paid source and personal receipt, no automatic inheritance. Proposed catch-up ×2 only to min(60,mentor−20); two missing Hộ rare effect routes exact parent, R21, 40 receipts, raw2500, main mastery≥3.",
           "hold": "Sword mentor and rare acquisition routes/quotes remain HOLD under ECONOMY FREEZE",
           "source": "docs/design/TMB_GRANDMASTER_SWORD_DESIGN_20261207.md#10-final-review-candidate--owner-gate"
+        },
+        "lab_recommendation": {
+          "status": "PROPOSED_OWNER_REVIEW",
+          "proposal": "C — archive not ownership; receipt, prerequisites, funding/time and one job. Catch-up ×2 to min(60,mentor−20) only lawful mentor. Missing rare/mentor HOLD; no economy change.",
+          "atlas": "TMB_TOTAL_SKILL_ATLAS.html#ultimate-skill-lab"
         }
       },
       {
@@ -328,6 +358,11 @@
           "proposal": "Body12 same actor/Pháp Thân basis, R15 Tướng visual semantics, R18 committed finite geometry or protection first slice, R21 bounded action rule, R30 history. No persistent aura or new universal state implied.",
           "hold": "Real persistent Vực/Tắc/actor or VFX activation separately authorized",
           "source": "docs/design/TMB_GRANDMASTER_SWORD_DESIGN_20261207.md#10-final-review-candidate--owner-gate"
+        },
+        "lab_recommendation": {
+          "status": "PROPOSED_OWNER_REVIEW",
+          "proposal": "C — preserve 15 exact same-root modes, one/root; no automatic realm grant, state or actor.",
+          "atlas": "TMB_TOTAL_SKILL_ATLAS.html#ultimate-skill-lab"
         }
       },
       {
@@ -343,6 +378,11 @@
           "proposal": "Review 183 exact final_review node proposals and shared rules before other schools; separate design acceptance from native/earned/Save validation.",
           "hold": "No automatic wave2, runtime or branch acceptance",
           "source": "docs/design/TMB_GRANDMASTER_SWORD_DESIGN_20261207.md#10-final-review-candidate--owner-gate"
+        },
+        "lab_recommendation": {
+          "status": "PROPOSED_OWNER_REVIEW",
+          "proposal": "C — W01 first; structural/rotation checks run; moving geometry, party defense, complete effects, legal source/Save and owner approval open; no wave2.",
+          "atlas": "TMB_TOTAL_SKILL_ATLAS.html#ultimate-skill-lab"
         }
       }
     ],
@@ -674,47 +714,92 @@
           {
             "id": "RD01",
             "proposal": "30+30 independent realm progression; six lineage trajectories; preserve lower owned forms and existing gate sources.",
-            "status": "PENDING_OWNER_REVIEW"
+            "status": "PENDING_OWNER_REVIEW",
+            "lab_recommendation": {
+              "status": "PROPOSED_OWNER_REVIEW",
+              "proposal": "Independent 30+30 tracks and six trajectories; only legal attached form and mastery; no new realm/grant.",
+              "atlas": "TMB_TOTAL_SKILL_ATLAS.html#ultimate-skill-lab"
+            }
           },
           {
             "id": "RD02",
             "proposal": "Bản mệnh uses actual sword/artifact/technique; Thần Thức/Kiếm Ý are roles/targeting/competence/history, not additional stats.",
-            "status": "PENDING_OWNER_REVIEW"
+            "status": "PENDING_OWNER_REVIEW",
+            "lab_recommendation": {
+              "status": "PROPOSED_OWNER_REVIEW",
+              "proposal": "Bản Mệnh uses actual gear/technique; Kiếm Ý/Thần Thức role/history, no extra stat.",
+              "atlas": "TMB_TOTAL_SKILL_ATLAS.html#ultimate-skill-lab"
+            }
           },
           {
             "id": "RD03",
             "proposal": "Body12 Kiếm Thân alternate: exchange own mobility evasion for mitigation20%×2s; actual learning and legal move required, no Tu Vi equality.",
-            "status": "PENDING_OWNER_REVIEW"
+            "status": "PENDING_OWNER_REVIEW",
+            "lab_recommendation": {
+              "status": "PROPOSED_OWNER_REVIEW",
+              "proposal": "Body12 same-actor alternative mitigation20%/2s vs own evasion; legal move only; HOLD.",
+              "atlas": "TMB_TOTAL_SKILL_ATLAS.html#ultimate-skill-lab"
+            }
           },
           {
             "id": "RD04",
             "proposal": "Six R15 Tướng alternatives on existing ultimate root: rescue anchor cap1, ground center, planned short delay, invalid-target cancellation no refund, single ally or self longer guard.",
-            "status": "PENDING_OWNER_REVIEW"
+            "status": "PENDING_OWNER_REVIEW",
+            "lab_recommendation": {
+              "status": "PROPOSED_OWNER_REVIEW",
+              "proposal": "Six R15 Tướng alternatives, existing ultimate root, one mode, geometry/commitment/counterplay; HOLD.",
+              "atlas": "TMB_TOTAL_SKILL_ATLAS.html#ultimate-skill-lab"
+            }
           },
           {
             "id": "RD05",
             "proposal": "Only Kiếm Trận and Thiết Bích have finite R18 Vực candidate; one pulse/conditional same-party protection, no autonomous zone or Formation replacement.",
-            "status": "PENDING_OWNER_REVIEW"
+            "status": "PENDING_OWNER_REVIEW",
+            "lab_recommendation": {
+              "status": "PROPOSED_OWNER_REVIEW",
+              "proposal": "R18 finite Kiếm Trận/Thiết Bích area/protection, not persistent aura; preserve Trận advantage; HOLD.",
+              "atlas": "TMB_TOTAL_SKILL_ATLAS.html#ultimate-skill-lab"
+            }
           },
           {
             "id": "RD06",
             "proposal": "Six R21 Tắc modes; one reanchor, early pulse, limited learned-guard interaction with explicit ratio tradeoff, one footprint update, unused guard transfer, same-root delayed reflect; no new Boss behavior.",
-            "status": "PENDING_OWNER_REVIEW"
+            "status": "PENDING_OWNER_REVIEW",
+            "lab_recommendation": {
+              "status": "PROPOSED_OWNER_REVIEW",
+              "proposal": "Six R21 bounded Tắc alternatives, exact recipient/ratio/expiry and counterplay; no Boss effect; HOLD.",
+              "atlas": "TMB_TOTAL_SKILL_ATLAS.html#ultimate-skill-lab"
+            }
           },
           {
             "id": "RD07",
             "proposal": "Historical variable breakthrough chance table conflicts with current VERSION2 25%×29; use source for paper estimate and preserve all locks. Ascension/Thần Kiếp authentic trial precondition order candidate, no activation or changed rate.",
-            "status": "PENDING_OWNER_REVIEW"
+            "status": "PENDING_OWNER_REVIEW",
+            "lab_recommendation": {
+              "status": "PROPOSED_OWNER_REVIEW",
+              "proposal": "Use current source for paper breakthrough; history discrepancy not resolved by lab; no rates or XP change.",
+              "atlas": "TMB_TOTAL_SKILL_ATLAS.html#ultimate-skill-lab"
+            }
           },
           {
             "id": "RD08",
             "proposal": "Optional R30 recognition through earned main III, signature family100 and real role contribution/history; no realm gate, new EXP, stat, reward or reset.",
-            "status": "PENDING_OWNER_REVIEW"
+            "status": "PENDING_OWNER_REVIEW",
+            "lab_recommendation": {
+              "status": "PROPOSED_OWNER_REVIEW",
+              "proposal": "R30 earned recognition only: main III/signature mastery/history; no reward/EXP/gate.",
+              "atlas": "TMB_TOTAL_SKILL_ATLAS.html#ultimate-skill-lab"
+            }
           },
           {
             "id": "RD09",
             "proposal": "After realm/advanced owner review, reconcile prior 183 node final_review contracts and M15–22 without duplicate catalogue or automatic wave2.",
-            "status": "PENDING_OWNER_REVIEW"
+            "status": "PENDING_OWNER_REVIEW",
+            "lab_recommendation": {
+              "status": "PROPOSED_OWNER_REVIEW",
+              "proposal": "Reconcile W01 final_review, AT/RD in existing Atlas; no duplicate catalogue or branch approval.",
+              "atlas": "TMB_TOTAL_SKILL_ATLAS.html#ultimate-skill-lab"
+            }
           }
         ],
         "selected_damage_caps_unchanged": true,
@@ -775,27 +860,52 @@
         {
           "id": "AT01",
           "status": "PENDING_OWNER_REVIEW",
-          "proposal": "Role-specific target cap progress at R1/5/11/15/18/21/25/29/30; source single target unchanged; specialist line1? existing AoE cap>1 grows 3–10; area active3–12; wide ultimate3–18; support≤6; control≤6; summon count unchanged. Source form generation ceiling; mastery unlocks cap−2, cap−1, cap at Lv1/40/80 respectively, never below source cap."
+          "proposal": "Role-specific target cap progress at R1/5/11/15/18/21/25/29/30; source single target unchanged; specialist line1? existing AoE cap>1 grows 3–10; area active3–12; wide ultimate3–18; support≤6; control≤6; summon count unchanged. Source form generation ceiling; mastery unlocks cap−2, cap−1, cap at Lv1/40/80 respectively, never below source cap.",
+          "lab_recommendation": {
+            "status": "PROPOSED_OWNER_REVIEW",
+            "proposal": "W01 basic geometry evolution candidate explicitly supersedes earlier single-basic proposal only if owner approves. Other source single nonbasic unchanged; support≤6, consumer cap>3 HOLD.",
+            "atlas": "TMB_TOTAL_SKILL_ATLAS.html#ultimate-skill-lab"
+          }
         },
         {
           "id": "AT02",
           "status": "PENDING_OWNER_REVIEW",
-          "proposal": "Secondary extra targets ×.65/.45/.25 damage; area primary direct cap relative to same-school single source (.93 line/.82 wide/.90 ordinary) 74 proposed deltas, not raw edits; same budget divided by hit count; source geometry, actual target positions, source cap and separate root provenance."
+          "proposal": "Secondary extra targets ×.65/.45/.25 damage; area primary direct cap relative to same-school single source (.93 line/.82 wide/.90 ordinary) 74 proposed deltas, not raw edits; same budget divided by hit count; source geometry, actual target positions, source cap and separate root provenance.",
+          "lab_recommendation": {
+            "status": "PROPOSED_OWNER_REVIEW",
+            "proposal": "Primary packet split across hits. Basic role pool .0–1.5 extra primary units, secondary≤.65, no absent-target redistribution. Other AoE source targets retain packet, extras .65/.45/.25 with sum≤2. Existing area coefficient min(W01,Atlas).",
+            "atlas": "TMB_TOTAL_SKILL_ATLAS.html#ultimate-skill-lab"
+          }
         },
         {
           "id": "AT03",
           "status": "PENDING_OWNER_REVIEW",
-          "proposal": "Grandmaster selected damage caps retained, normalized 100 family levels and XP curve M15/M16 pending; source Lv1–12 Human and Lv1–3 advanced displayed separately; conditional effects and utility channels retain explicit scope."
+          "proposal": "Grandmaster selected damage caps retained, normalized 100 family levels and XP curve M15/M16 pending; source Lv1–12 Human and Lv1–3 advanced displayed separately; conditional effects and utility channels retain explicit scope.",
+          "lab_recommendation": {
+            "status": "PROPOSED_OWNER_REVIEW",
+            "proposal": "SOURCE immutable; GM_CONTROL not live; LAB distinct. Family XP, innate no levels, utility and conditional effects separate.",
+            "atlas": "TMB_TOTAL_SKILL_ATLAS.html#ultimate-skill-lab"
+          }
         },
         {
           "id": "AT04",
           "status": "PENDING_OWNER_REVIEW",
-          "proposal": "Existing Kim/Moc/Thuy/Hoa/Tho matchup exact ×1.25/.85; 10 source resistance types, 8 used by current catalogue; root gate default OFF, no full-live claim. Four exact palm ultimate/rare conditional Băng/Dương candidates require legitimate awakened mutation and existing consumer, otherwise HOLD. No auto tag conversion or universal reaction."
+          "proposal": "Existing Kim/Moc/Thuy/Hoa/Tho matchup exact ×1.25/.85; 10 source resistance types, 8 used by current catalogue; root gate default OFF, no full-live claim. Four exact palm ultimate/rare conditional Băng/Dương candidates require legitimate awakened mutation and existing consumer, otherwise HOLD. No auto tag conversion or universal reaction.",
+          "lab_recommendation": {
+            "status": "PROPOSED_OWNER_REVIEW",
+            "proposal": "Five-element ×1.25/.85 and Root OFF unchanged. Five exact W01 optional same-ID attribute modes HOLD; no auto conversion. Existing Băng/Dương proposals retained; no global Tương Sinh multiplier.",
+            "atlas": "TMB_TOTAL_SKILL_ATLAS.html#ultimate-skill-lab"
+          }
         },
         {
           "id": "AT05",
           "status": "PENDING_OWNER_REVIEW",
-          "proposal": "Review 190 exact signature groups/507 rows, 141 A/B raw packet+CD dominance pairs, 259 area successors unchanged; context and mechanics first, no deletes/new IDs. 50 rare source HOLD, source-specific study and existing economy only."
+          "proposal": "Review 190 exact signature groups/507 rows, 141 A/B raw packet+CD dominance pairs, 259 area successors unchanged; context and mechanics first, no deletes/new IDs. 50 rare source HOLD, source-specific study and existing economy only.",
+          "lab_recommendation": {
+            "status": "PROPOSED_OWNER_REVIEW",
+            "proposal": "All 183 W01 forms exact. B damage wins 6/6 Ngự,5/6 Sát,6/6 Hộ sampled pairs. Full tradeoff unproven; no mass acceptance.",
+            "atlas": "TMB_TOTAL_SKILL_ATLAS.html#ultimate-skill-lab"
+          }
         }
       ],
       "limits": [
@@ -805,7 +915,68 @@
         "All new target/geometry/base/utility/mastery/advanced candidates pending; previous M15–22/RD01–09 remain pending; no automatic acceptance or wave",
         "Actual earned sources, mutation proc consumer and Root V2 player activation remain open"
       ],
-      "no_runtime": true
+      "no_runtime": true,
+      "lab_review": {
+        "status": "PROPOSED_OWNER_REVIEW_NOT_RUNTIME",
+        "baseline": "0baa2b0a09b3a23c75026ab61db669be3197a14e",
+        "verified_ref": "b0bc9a38002869a39e73596c8bfe0fc05a4cd51f",
+        "anchor": "TMB_TOTAL_SKILL_ATLAS.html#ultimate-skill-lab",
+        "checks": [
+          {
+            "name": "183 exact forms, all trainable levels, finite packet, same Grandmaster, guard limit",
+            "cases": 16815,
+            "guardCases": 1700,
+            "fail": 0
+          },
+          {
+            "name": "Basic mastery monotonic, primary and spill budget",
+            "cases": 18000,
+            "fail": 0
+          },
+          {
+            "name": "Element matchup and five exact same-ID candidates",
+            "cases": 30,
+            "fail": 0
+          },
+          {
+            "name": "15 inherited modes, exact IDs",
+            "cases": 15,
+            "fail": 0
+          },
+          {
+            "name": "60s static rotations, finite output/one action/guard",
+            "cases": 14400,
+            "pairs": 7200,
+            "better": 3660,
+            "fail": 0
+          }
+        ],
+        "dominance": {
+          "ngu_kiem": {
+            "A": 0,
+            "B": 6,
+            "tie": 0
+          },
+          "sat_kiem": {
+            "A": 1,
+            "B": 5,
+            "tie": 0
+          },
+          "ho_kiem": {
+            "A": 0,
+            "B": 6,
+            "tie": 0
+          }
+        },
+        "limits": [
+          "Static non-killable target fixture; damage divided by representative authored monster HP, not kills/loot or live combat. 30 normal-or-first authored species; prior 200-monster packet stress inherited.",
+          "GM_CONTROL = raw params and same selected Grandmaster, not SOURCE runtime. LAB = W01 final-review parameters plus basic/area proposals. Complete nonrare learned kits hypothetical; actual acquisition not verified.",
+          "Excludes passive/innate numerical contributions, crit, Root V2, gear affixes, techniques, movement, actual party guard, reflect, Boss effects and enemy AI. Guard proxy: scripted incoming every4s, strongest unexpired self protection, not survival.",
+          "All 183 forms structurally checked, 15 advanced modes referenced only. No Godot/browser/Save acceptance. A/B tradeoff not closed; mass production HOLD."
+        ],
+        "source_immutable": true,
+        "owner_accepted_branches": 0
+      }
     }
   }
 }
