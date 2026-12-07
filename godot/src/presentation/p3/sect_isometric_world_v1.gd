@@ -20,6 +20,7 @@ const PVE_STREAM_TEXTURE_PERIOD := 150.0
 const MAP01_MEADOW: Texture2D = preload("res://art/onegame_world_r2/map01_meadow.svg")
 const ART09_MAP01 = preload("res://src/presentation/p3/art09_map01_source.gd")
 const MASTER_ART = preload("res://src/presentation/p3/map01_master_art.gd")
+const IMPERIAL_SPACE = preload("res://src/presentation/p3/map01_imperial_space.gd")
 const MAP01_PAVING: Texture2D = preload("res://art/onegame_world_r2/map01_paving.svg")
 const SECT_FLAGSTONE: Texture2D = preload("res://art/onegame_world_r2/map01_sect_flagstone.svg")
 # Original visual candidates for existing navigable landmarks; no new buildings.
@@ -274,6 +275,9 @@ var preview_routes: Dictionary = {}
 var lab_routes_ready := false
 var source_art: SectMap25SourceArt
 var master_art := MASTER_ART.new()
+var imperial_space := IMPERIAL_SPACE.new()
+var imperial_spatial_audit: Dictionary = {}
+var imperial_spatial_origins: Array[Dictionary] = []
 var master_activation_logged := false
 var render_art: Dictionary = {}
 # Experimental visual-only artwork is separate from source_art.status().
@@ -703,6 +707,13 @@ func _load_master_perimeter() -> void:
             "cell":tile,"anchor":row["anchor"]
         })
 
+# Native source preparation belongs to the same MAP01 renderer. Never
+# switch coordinates or draw layers before canonical binding is verified.
+func prepare_imperial_space(source_root: String = IMPERIAL_SPACE.ROOT) -> bool:
+    if pve_landscape:
+        return false
+    return imperial_space.load_source(source_root)
+
 func _load_verified_source_art() -> void:
     source_art = SectMap25SourceArt.new()
     render_art.clear()
@@ -725,6 +736,9 @@ func _load_verified_source_art() -> void:
                     print("MAP01 IMPERIAL R1 ACTIVE "+MASTER_ART.IMPERIAL_SHA+" manifest="+master_art.imperial_manifest_sha256)
             art_source_status["imperial_active"] = master_art.imperial_active
             art_source_status["imperial_manifest_sha256"] = master_art.imperial_manifest_sha256
+            if FileAccess.file_exists(IMPERIAL_SPACE.ROOT.path_join("manifest.json")):
+                prepare_imperial_space()
+            art_source_status["imperial_native_space"] = imperial_space.status
             fallback_art_count = 0
             pve_static_queue_dirty = true
             queue_redraw()
@@ -1234,17 +1248,24 @@ func refresh_from_state(state: SimulationState) -> void:
         if V3_ART.is_canonical_working(site_v3,state.tick):
             variant_v3_running_ids[str(site_v3.id)] = true
     house_reserved_tiles.clear()
+    var native_houses: Array[Dictionary] = []
     # Draw a paid construction site/House cleanly: decorative trees cannot
     # stand on the roof, footprint, or its exterior door interaction cell.
     for record in state.buildings.values():
         if not (record is BuildingState) or record.building_type != BuildingSystem.TYPE_RESIDENCE:
             continue
         var origin := SectResidenceSiteV1.origin_of(record)
+        if imperial_space.ready and not pve_landscape:
+            native_houses.append({"id":str(record.id),"origin":Vector2(origin)})
         var footprint := Rect2i(origin,SectResidenceSiteV1.HOUSE_FOOTPRINT)
         for yy in range(footprint.position.y,footprint.end.y):
             for xx in range(footprint.position.x,footprint.end.x):
                 house_reserved_tiles[Vector2i(xx,yy)] = true
         house_reserved_tiles[SectResidenceSiteV1.doorway(origin)] = true
+    if imperial_space.ready and not pve_landscape and native_houses != imperial_spatial_origins:
+        imperial_spatial_origins = native_houses
+        imperial_spatial_audit = imperial_space.audit_translation(native_houses)
+        art_source_status["imperial_native_binding"] = imperial_spatial_audit
     _refresh_residence_road_paths(state)
     var rows: Array[Dictionary] = []
     # One indexed pass over canonical buildings. Prior implementation scanned

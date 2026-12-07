@@ -1,0 +1,350 @@
+extends RefCounted
+## Native R1 source coordinates, NOT a new gameplay/placement authority.
+## No V4 conversion, Save mutation, scene/demo or renderer activation here.
+## Source ground samples use bilinear interpolation; bridge top/roof geometry
+## and actual actor/door/placement bindings require a separate verified proof.
+const ROOT := "res://art/map01/imperial_native"
+const SOURCE_SHA := "5dd2527f21684cc9a13e454bb34dc28e9e05990d23a1411290bd81fa5deea475"
+var ready := false
+var status := "source_absent"
+var grid_origin := Vector2.ZERO
+var grid_size := Vector2i.ZERO
+var grid_step := 0.5
+var heights := PackedFloat32Array()
+var z_min := 0.0
+var z_max := 0.0
+var plane := Transform2D.IDENTITY
+var plane_inverse := Transform2D.IDENTITY
+var height_axis := Vector2.ZERO
+var image_origin := Vector2.ZERO
+var image_to_world := 1.0
+var source_root := ""
+var layers: Dictionary = {}
+var roads: Array = []
+var water: Array = []
+var bridges: Array = []
+var approaches: Array = []
+var residence_extent := Vector2.ZERO
+
+func _reject(reason: String) -> bool:
+    ready = false
+    status = reason
+    return false
+
+static func _vec(raw: Array) -> Vector2:
+    return Vector2(float(raw[0]),float(raw[1]))
+
+static func _rect(raw: Array) -> Rect2:
+    return Rect2(Vector2(float(raw[0]),float(raw[1])),Vector2(float(raw[2]),float(raw[3])))
+
+static func _json(path: String) -> Dictionary:
+    var file := FileAccess.open(path,FileAccess.READ)
+    if file == null:
+        return {}
+    var decoded: Variant = JSON.parse_string(file.get_as_text())
+    return decoded if decoded is Dictionary else {}
+
+static func _verified_file(root: String, record: Dictionary) -> String:
+    var name := str(record.get("file",""))
+    if name.is_empty() or name != name.get_file() or name in [".",".."]:
+        return ""
+    var path := root.path_join(name)
+    var digest := str(record.get("sha256",""))
+    if digest.length() != 64 or not FileAccess.file_exists(path) or FileAccess.get_sha256(path) != digest:
+        return ""
+    return path
+
+# Public for the focused numerical test; source loading imposes exact R1 grid,
+# manifest and camera checks on top of these generic mathematical invariants.
+func configure_grid(origin: Vector2, shape: Vector2i, step: float, samples: PackedFloat32Array,
+        axis_x: Vector2, axis_y: Vector2, axis_z: Vector2) -> bool:
+    if shape.x < 2 or shape.y < 2 or not is_finite(step) or step <= 0.0 or samples.size() != shape.x*shape.y:
+        return _reject("invalid_heightfield")
+    if not origin.is_finite() or not axis_x.is_finite() or not axis_y.is_finite() or not axis_z.is_finite():
+        return _reject("invalid_projection")
+    var basis := Transform2D(axis_x,axis_y,Vector2.ZERO)
+    if absf(basis.determinant()) < 0.0001 or axis_z.y >= 0.0:
+        return _reject("invalid_projection")
+    var lo := INF
+    var hi := -INF
+    for sample: float in samples:
+        if not is_finite(sample):
+            return _reject("nonfinite_height")
+        lo = minf(lo,sample)
+        hi = maxf(hi,sample)
+    grid_origin = origin
+    grid_size = shape
+    grid_step = step
+    heights = samples
+    z_min = lo
+    z_max = hi
+    plane = basis
+    plane_inverse = basis.affine_inverse()
+    height_axis = axis_z
+    return true
+
+func load_source(root: String = ROOT) -> bool:
+    ready = false
+    status = "source_absent"
+    var m := _json(root.path_join("manifest.json"))
+    if m.is_empty():
+        return false
+    if m.get("schema") != "tmb.map01.imperial.native_source.v1" or m.get("source_blend_sha256") != SOURCE_SHA:
+        return _reject("wrong_source")
+    var native: Dictionary = m.get("world",{})
+    if native.get("activation") != "HOLD_SPATIAL_BINDING":
+        return _reject("unrecognized_binding_gate")
+    var core: Array = native.get("core_grid",[])
+    if core.size() != 2 or int(core[0]) != 184 or int(core[1]) != 160:
+        return _reject("wrong_core")
+    var geometry_path := _verified_file(root,native.get("geometry",{}))
+    var height_path := _verified_file(root,native.get("heightfield",{}))
+    if geometry_path.is_empty() or height_path.is_empty():
+        return _reject("source_digest_mismatch")
+    var geo := _json(geometry_path)
+    if geo.get("schema") != "tmb.imperial.native.geometry.v1" or geo.get("source_blend_sha256") != SOURCE_SHA:
+        return _reject("wrong_geometry")
+    var arch: Dictionary = geo.get("architecture",{})
+    var count := 0
+    for key: String in arch:
+        var records: Array = arch[key]
+        count += records.size()
+    var scenery: Array = geo.get("scenery_placements",[])
+    var templates: Dictionary = geo.get("scenery_templates",{})
+    var next_roads: Array = geo.get("roads",[])
+    var next_water: Array = geo.get("water",[])
+    var next_bridges: Array = geo.get("bridges",[])
+    var next_approaches: Array = geo.get("approaches",[])
+    if count != 11956 or scenery.size() != 825 or templates.size() != 33 or next_roads.size() != 20 or next_water.size() != 7 or next_bridges.size() != 4 or next_approaches.size() != 16:
+        return _reject("source_inventory_mismatch")
+    var hf: Dictionary = native.get("heightfield",{})
+    var shape: Array = hf.get("shape",[])
+    var origin: Array = hf.get("origin_xy",[])
+    if shape.size() != 2 or int(shape[0]) != 381 or int(shape[1]) != 417 or origin.size() != 2 or _vec(origin) != Vector2(-12,-14) or float(hf.get("step",0)) != 0.5 or hf.get("encoding") != "row-major float32 little-endian":
+        return _reject("heightfield_metadata")
+    var bytes := FileAccess.get_file_as_bytes(height_path)
+    if bytes.size() != 381*417*4:
+        return _reject("heightfield_byte_count")
+    var next_layers: Dictionary = native.get("layers",{})
+    if next_layers.size() != 2 or not next_layers.has("ground") or not next_layers.has("bridge_occluders"):
+        return _reject("layer_inventory")
+    var ground: Dictionary = next_layers["ground"]
+    var axes: Array = ground.get("axes_px",[])
+    var pivot: Array = ground.get("origin_px",[])
+    if axes.size() != 3 or pivot.size() != 2:
+        return _reject("camera_metadata")
+    for axis: Variant in axes:
+        if not axis is Array or axis.size() != 2:
+            return _reject("camera_axis")
+    var ax := _vec(axes[0])
+    var ay := _vec(axes[1])
+    var az := _vec(axes[2])
+    if not ax.is_finite() or not ay.is_finite() or not az.is_finite() or ax.x <= 0 or absf(ax.x+ay.x) > 0.02 or absf(ax.y-ay.y) > 0.02 or absf(ax.y/ax.x-13.0/25.0) > 0.001 or absf(az.x) > 0.02:
+        return _reject("camera_not_r1")
+    var factor := 25.0/ax.x
+    for name: String in next_layers:
+        var layer: Dictionary = next_layers[name]
+        if layer.get("axes_px") != axes or layer.get("origin_px") != pivot:
+            return _reject("layer_registration")
+        var tiles: Array = layer.get("tiles",[])
+        var size: Array = layer.get("size",[])
+        if size.size() != 2 or int(size[0]) != 4608 or int(size[1]) != 2688 or tiles.size() != 15:
+            return _reject("layer_tile_count")
+        var seen: Dictionary = {}
+        for raw: Dictionary in tiles:
+            var rect_data: Array = raw.get("rect",[])
+            if rect_data.size() != 4:
+                return _reject("tile_rect")
+            var rect := _rect(rect_data)
+            var x := int(rect.position.x)
+            var y := int(rect.position.y)
+            if x < 0 or y < 0 or x >= 4608 or y >= 2688 or x%1024 != 0 or y%1024 != 0 or rect.position != Vector2(x,y) or rect.size != Vector2(mini(1024,4608-x),mini(1024,2688-y)) or seen.has(Vector2i(x,y)):
+                return _reject("tile_coverage")
+            seen[Vector2i(x,y)] = true
+            var file := str(raw.get("file",""))
+            var path := root.path_join(file)
+            if file.is_empty() or file != file.get_file() or file in [".",".."]:
+                return _reject("tile_name")
+            # Native input has PNG bytes. Future imported Web textures retain
+            # the build-time SHA verification, like the existing master loader.
+            if FileAccess.file_exists(path):
+                if _verified_file(root,raw).is_empty():
+                    return _reject("tile_digest")
+            elif not ResourceLoader.exists(path,"Texture2D"):
+                return _reject("tile_missing")
+    var sites: Dictionary = m.get("sites",{})
+    var residence: Dictionary = sites.get("residence",{})
+    var view: Dictionary = residence.get("A",{})
+    var bounds: Array = view.get("source_bounds",[])
+    if float(view.get("fit_scale",0)) != 1.0 or bounds.size() != 2 or not bounds[0] is Array or not bounds[1] is Array or bounds[0].size() != 3 or bounds[1].size() != 3:
+        return _reject("native_residence_bounds")
+    var extent := _vec(bounds[1])-_vec(bounds[0])
+    if not extent.is_finite() or extent.x <= 0 or extent.y <= 0:
+        return _reject("native_residence_extent")
+    if not configure_grid(_vec(origin),Vector2i(417,381),0.5,bytes.to_float32_array(),ax*factor,ay*factor,az*factor):
+        return false
+    image_origin = _vec(pivot)
+    image_to_world = factor
+    source_root = root
+    layers = next_layers
+    roads = next_roads
+    water = next_water
+    bridges = next_bridges
+    approaches = next_approaches
+    residence_extent = extent
+    ready = true
+    status = "source_ready_binding_hold"
+    return true
+
+func project_native(xy: Vector2, z: float) -> Vector2:
+    return plane*xy + height_axis*z
+
+func unproject_at_height(point: Vector2, z: float) -> Vector2:
+    return plane_inverse*(point-height_axis*z)
+
+func height_at(xy: Vector2) -> float:
+    if heights.is_empty():
+        return NAN
+    var uv := (xy-grid_origin)/grid_step
+    var limit := Vector2(grid_size-Vector2i.ONE)
+    if uv.x < -0.0001 or uv.y < -0.0001 or uv.x > limit.x+0.0001 or uv.y > limit.y+0.0001:
+        return NAN
+    uv = uv.clamp(Vector2.ZERO,limit)
+    var x := mini(floori(uv.x),grid_size.x-2)
+    var y := mini(floori(uv.y),grid_size.y-2)
+    var index := y*grid_size.x+x
+    var top := lerpf(heights[index],heights[index+1],uv.x-x)
+    var bottom := lerpf(heights[index+grid_size.x],heights[index+grid_size.x+1],uv.x-x)
+    return lerpf(top,bottom,uv.y-y)
+
+func _ray_value(base: Vector2, direction: Vector2, z: float) -> float:
+    return height_at(base+direction*z)-z
+
+# Intersect the source sample surface along the camera ray. Split at every
+# crossed grid line; inside a bilinear cell f(z) is quadratic. Select the
+# highest valid root (frontmost along this overhead camera ray).
+func pick_ground(point: Vector2) -> Dictionary:
+    if heights.is_empty() or not point.is_finite():
+        return {}
+    var base := plane_inverse*point
+    var direction := -(plane_inverse*height_axis)
+    var low := z_min
+    var high := z_max
+    var end := grid_origin+Vector2(grid_size-Vector2i.ONE)*grid_step
+    for axis: int in range(2):
+        if absf(direction[axis]) < 0.0000001:
+            if base[axis] < grid_origin[axis] or base[axis] > end[axis]:
+                return {}
+        else:
+            var first := (grid_origin[axis]-base[axis])/direction[axis]
+            var last := (end[axis]-base[axis])/direction[axis]
+            low = maxf(low,minf(first,last))
+            high = minf(high,maxf(first,last))
+    if low > high:
+        return {}
+    if absf(high-low) < 0.000001:
+        if absf(_ray_value(base,direction,high)) < 0.0001:
+            return {"xy":base+direction*high,"z":high}
+        return {}
+    var cuts: Array[float] = [low,high]
+    for axis: int in range(2):
+        if absf(direction[axis]) < 0.0000001:
+            continue
+        var p0 := (base[axis]+direction[axis]*low-grid_origin[axis])/grid_step
+        var p1 := (base[axis]+direction[axis]*high-grid_origin[axis])/grid_step
+        var start := maxi(1,ceili(minf(p0,p1)))
+        var finish := mini(grid_size[axis]-2,floori(maxf(p0,p1)))
+        for index: int in range(start,finish+1):
+            var z := (grid_origin[axis]+index*grid_step-base[axis])/direction[axis]
+            if z > low and z < high:
+                cuts.append(z)
+    cuts.sort()
+    for index: int in range(cuts.size()-2,-1,-1):
+        var a: float = cuts[index]
+        var b: float = cuts[index+1]
+        if b-a < 0.00000001:
+            continue
+        var f0 := _ray_value(base,direction,a)
+        var f1 := _ray_value(base,direction,b)
+        var fm := _ray_value(base,direction,(a+b)*0.5)
+        if not is_finite(f0) or not is_finite(f1) or not is_finite(fm):
+            continue
+        var qa := 2.0*(f0+f1-2.0*fm)
+        var qb := f1-f0-qa
+        var roots: Array[float] = []
+        if absf(qa) < 0.00000001:
+            if absf(qb) > 0.00000001:
+                roots.append(-f0/qb)
+            elif absf(f0) < 0.000001:
+                roots.append(1.0)
+        else:
+            var disc := qb*qb-4.0*qa*f0
+            if disc >= -0.00000001:
+                var sq := sqrt(maxf(0.0,disc))
+                roots.append((-qb+sq)/(2.0*qa))
+                roots.append((-qb-sq)/(2.0*qa))
+        if absf(f1) < 0.000001:
+            roots.append(1.0)
+        if absf(f0) < 0.000001:
+            roots.append(0.0)
+        roots.sort()
+        roots.reverse()
+        for t: float in roots:
+            if t < -0.000001 or t > 1.000001:
+                continue
+            var z := lerpf(a,b,clampf(t,0.0,1.0))
+            var xy := base+direction*z
+            if absf(height_at(xy)-z) < 0.0001:
+                return {"xy":xy,"z":z}
+    return {}
+
+# Classification is read-only SOURCE design metadata. It must never be used
+# to relax the existing canonical plot/road/AStar validation.
+func source_surface(xy: Vector2) -> String:
+    for row: Dictionary in bridges:
+        if _rect(row["rect"]).has_point(xy):
+            return "bridge"
+    for row: Dictionary in water:
+        if row.has("polygon"):
+            var polygon := PackedVector2Array()
+            for point: Array in row["polygon"]:
+                polygon.append(_vec(point))
+            if Geometry2D.is_point_in_polygon(xy,polygon):
+                return "water"
+        elif row.has("line"):
+            var line: Array = row["line"]
+            var radius := float(row["width"])*0.5
+            for i: int in range(line.size()-1):
+                if xy.distance_to(Geometry2D.get_closest_point_to_segment(xy,_vec(line[i]),_vec(line[i+1]))) <= radius:
+                    return "water"
+    for row: Dictionary in roads:
+        if _rect(row["rect"]).has_point(xy):
+            return "road"
+    return "terrain" if is_finite(height_at(xy)) else "outside"
+
+func visible_layer_tiles(name: String, camera_world_rect: Rect2) -> Array[Dictionary]:
+    var result: Array[Dictionary] = []
+    if not ready or not layers.has(name):
+        return result
+    var layer: Dictionary = layers[name]
+    for raw: Dictionary in layer["tiles"]:
+        var source_rect := _rect(raw["rect"])
+        var projected := Rect2((source_rect.position-image_origin)*image_to_world,source_rect.size*image_to_world)
+        if projected.intersects(camera_world_rect):
+            result.append({"path":source_root.path_join(str(raw["file"])),"rect":projected})
+    return result
+
+# This proves failure of direct native-size translation, not impossibility
+# of a separately validated reversible mapping or future spatial migration.
+func audit_translation(houses: Array[Dictionary]) -> Dictionary:
+    var collisions: Array = []
+    if not ready:
+        return {"status":"source_unavailable","collisions":collisions}
+    for i: int in range(houses.size()):
+        var a := Rect2(houses[i]["origin"],residence_extent)
+        for j: int in range(i+1,houses.size()):
+            var b := Rect2(houses[j]["origin"],residence_extent)
+            if a.intersects(b):
+                collisions.append([str(houses[i]["id"]),str(houses[j]["id"])])
+    return {"status":"translation_overlap" if not collisions.is_empty() else "binding_unverified",
+            "collisions":collisions,"count":houses.size()}
