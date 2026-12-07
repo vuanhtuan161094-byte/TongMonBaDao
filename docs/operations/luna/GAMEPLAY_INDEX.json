@@ -3,8 +3,10 @@
   "branch": "integration/pve-p0-playable-ui-20261103",
   "read_first": [
     "AGENTS.md",
-    "docs/operations/luna/PRODUCT_CONTRACT.md",
-    "docs/operations/luna/START.md"
+    "docs/operations/luna/START.md",
+    "docs/GAME_SYSTEM_ARCHITECTURE.md",
+    "docs/decisions/README.md",
+    "docs/operations/luna/PRODUCT_CONTRACT.md"
   ],
   "domains": {
     "gameplay": {
@@ -19,8 +21,25 @@
         "docs/GAME_SYSTEM_ARCHITECTURE.md",
         "docs/DISCIPLE_MASTER_SCHEMA.md",
         "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json",
-        "docs/design/TMB_MONSTER_BOSS_V2_DESIGN_LOG.md"
-      ]
+        "docs/design/TMB_MONSTER_BOSS_V2_DESIGN_LOG.md",
+        "docs/decisions/README.md",
+        "docs/operations/luna/ONE_GAME_CROSS_SYSTEM_TRANSACTION_CONTRACT_R4.md"
+      ],
+      "depends": [
+        "governance",
+        "disciples",
+        "progression",
+        "skills",
+        "combat",
+        "equipment",
+        "pve",
+        "resources",
+        "professions",
+        "economy",
+        "buildings",
+        "save"
+      ],
+      "contract": "Umbrella route only; choose actual affected domains, not a second task queue."
     },
     "economy": {
       "owner": "gameplay",
@@ -35,8 +54,21 @@
       "documents": [
         "docs/P3_7_LONG_TERM_SECT_ECONOMY_HUNTING_SPEC.md",
         "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json",
-        "docs/design/D16_R23_TIME_LABOR_VALUE_POWER_CONTRACT_20261203.json"
-      ]
+        "docs/design/D16_R23_TIME_LABOR_VALUE_POWER_CONTRACT_20261203.json",
+        "docs/P3_7_RESOURCE_STORAGE_GROWTH_DATA_MODEL_SPEC.md",
+        "docs/operations/luna/ONE_GAME_CROSS_SYSTEM_TRANSACTION_CONTRACT_R4.md",
+        "docs/operations/luna/ONE_GAME_GAMEPLAY_OWNERSHIP.md"
+      ],
+      "depends": [
+        "resources",
+        "professions",
+        "buildings",
+        "equipment",
+        "progression",
+        "pve",
+        "save"
+      ],
+      "contract": "ECONOMY FREEZE; existing lawful receipts and physical supply override prospective R24 models."
     },
     "build": {
       "owner": "gameplay",
@@ -50,8 +82,22 @@
       "documents": [
         "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json",
         "docs/design/D16_SKILL_EARNED_TRANSMISSION_R2_20261203.json",
-        "docs/DISCIPLE_MASTER_SCHEMA.md"
-      ]
+        "docs/DISCIPLE_MASTER_SCHEMA.md",
+        "docs/design/TMB_MASTER_CULTIVATION_SKILL_DESIGN_20261207.md",
+        "docs/design/TMB_MASTER_CULTIVATION_SKILL_DECISIONS_20261207.json",
+        "docs/design/R24_ENHANCEMENT_CAP25_20261204.md"
+      ],
+      "depends": [
+        "disciples",
+        "progression",
+        "skills",
+        "equipment",
+        "combat",
+        "economy",
+        "pve",
+        "save"
+      ],
+      "contract": "Legacy build/loadout route name, not building construction."
     },
     "pve": {
       "owner": "gameplay",
@@ -64,9 +110,25 @@
         "docs/COMBAT_STATS_V2_SPEC.md",
         "docs/COMBAT_SKILLS_V2_SPEC.md",
         "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json",
-        "docs/P3_7_LONG_TERM_SECT_ECONOMY_HUNTING_SPEC.md"
+        "docs/P3_7_LONG_TERM_SECT_ECONOMY_HUNTING_SPEC.md",
+        "docs/P3_7_DISCIPLE_LOADOUT_HUNTING_PROGRESSION_SPEC.md",
+        "docs/P3_7_RESOURCE_STORAGE_GROWTH_DATA_MODEL_SPEC.md",
+        "docs/operations/luna/ONE_GAME_CROSS_SYSTEM_TRANSACTION_CONTRACT_R4.md"
       ],
-      "note": "Before proposing any loot/source/spawn-throughput change, reconcile existing economy/source locks and actual producer-consumer routes; an empty drop table alone is not proof of a missing economic source. Catalogue candidates are not authorization."
+      "note": "Before proposing any loot/source/spawn-throughput change, reconcile existing economy/source locks and actual producer-consumer routes; an empty drop table alone is not proof of a missing economic source. Catalogue candidates are not authorization.",
+      "depends": [
+        "combat",
+        "disciples",
+        "progression",
+        "skills",
+        "equipment",
+        "resources",
+        "economy",
+        "save",
+        "uiux",
+        "art"
+      ],
+      "contract": "PVE:M01–13/D13. Existing HP0 versus finite victory receipt; R2 empty materials not proven deficit. No automatic 200 species/600 camps activation."
     },
     "save": {
       "owner": "shared-coordinate-before-write",
@@ -78,8 +140,20 @@
       ],
       "documents": [
         "docs/GAME_SYSTEM_ARCHITECTURE.md",
-        "docs/DISCIPLE_MASTER_SCHEMA.md"
-      ]
+        "docs/DISCIPLE_MASTER_SCHEMA.md",
+        "docs/operations/luna/ONE_GAME_CROSS_SYSTEM_TRANSACTION_CONTRACT_R4.md"
+      ],
+      "depends": [
+        "disciples",
+        "progression",
+        "resources",
+        "buildings",
+        "economy",
+        "equipment",
+        "pve",
+        "ci"
+      ],
+      "contract": "One SimulationState/SaveService/RuntimeOwner; exact old receipt compatibility, no reset or migration without permission."
     },
     "uiux": {
       "owner": "separate-uiux-agent",
@@ -90,8 +164,26 @@
         "godot/data/presentation/"
       ],
       "documents": [
-        "docs/operations/luna/PRODUCT_CONTRACT.md"
-      ]
+        "docs/operations/luna/PRODUCT_CONTRACT.md",
+        "docs/P3_PRESENTATION_MASTER.md",
+        "docs/P3_UX_FLOW_V3.md",
+        "docs/P3_UX_BUILDING_INTERACTION.md",
+        "docs/P3_UX_DISCIPLE_SCREEN.md"
+      ],
+      "depends": [
+        "sect_map",
+        "disciples",
+        "buildings",
+        "resources",
+        "professions",
+        "economy",
+        "equipment",
+        "skills",
+        "pve",
+        "save",
+        "art"
+      ],
+      "contract": "Read actual authoritative state, send existing commands; Web 1280×720, no UI-owned gameplay."
     },
     "art": {
       "owner": "art-owner-coordinate-with-uiux",
@@ -104,8 +196,21 @@
       ],
       "documents": [
         "docs/operations/TMB_VFX_ART_FIRST_SINGLE_SKILL_SOP_V3_20261114.md",
-        "docs/operations/TMB_VFX_SPIRIT_PIXEL_TRANSFER_20261202.md"
-      ]
+        "docs/operations/TMB_VFX_SPIRIT_PIXEL_TRANSFER_20261202.md",
+        "docs/art/IMPERIAL_CHARACTER_ART_REDESIGN.md",
+        "docs/art/IMPERIAL_TOTAL_ART_DIRECTION.md",
+        "docs/art/TOTAL_2D_ART_DIRECTION.md",
+        "docs/WORLD_ART_PRODUCTION_STANDARD.md",
+        "docs/P3_ART_BIBLE.md",
+        "docs/asset-catalogue/20261206/README.md"
+      ],
+      "depends": [
+        "sect_map",
+        "uiux",
+        "vfx",
+        "combat"
+      ],
+      "contract": "Approved asset IDs/provenance and separate candidate/owner/native/runtime gates; no rig or automatic replacement."
     },
     "ci": {
       "owner": "shared-coordinate-before-write",
@@ -118,7 +223,288 @@
       "documents": [
         "docs/operations/luna/PRODUCT_CONTRACT.md",
         "docs/operations/luna/v2/QA_AND_WEB.md"
-      ]
+      ],
+      "depends": [
+        "save",
+        "gameplay",
+        "uiux",
+        "art",
+        "vfx"
+      ],
+      "contract": "Existing exact-SHA CI only; no cancellation, workflow edits, release inference or fake PASS."
+    },
+    "governance": {
+      "owner": "gameplay",
+      "roots": [
+        "godot/src/simulation/governance/",
+        "godot/src/simulation/recruitment/"
+      ],
+      "documents": [
+        "docs/P3_7C1_FOUNDATION_DAN_TIEN_SPEC.md",
+        "docs/P3_7_BUILDING_TREE_SPEC.md",
+        "docs/design/TMB_DESIGN_COMPLETION_MASTER_20261118.md",
+        "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json"
+      ],
+      "depends": [
+        "disciples",
+        "buildings",
+        "economy",
+        "save"
+      ],
+      "contract": "Actual Hall, recruitment, capacity, actor/job admission; no invented recruitment probabilities."
+    },
+    "disciples": {
+      "owner": "gameplay",
+      "roots": [
+        "godot/src/simulation/",
+        "godot/data/combat/"
+      ],
+      "documents": [
+        "docs/DISCIPLE_MASTER_SCHEMA.md",
+        "docs/DISCIPLE_V2_STAT_CAUSAL_CONTRACT.md",
+        "docs/DISCIPLE_V2_EFFECT_SOURCE_MATRIX.md",
+        "docs/P3_7C1_FOUNDATION_DAN_TIEN_SPEC.md",
+        "docs/design/TMB_DESIGN_COMPLETION_MASTER_20261118.md"
+      ],
+      "depends": [
+        "governance",
+        "progression",
+        "skills",
+        "equipment",
+        "professions",
+        "economy",
+        "pve",
+        "save"
+      ],
+      "contract": "One identity, immutable and learned tracks; D03 latest owner choices, no Core/EXP or candidate mutation."
+    },
+    "progression": {
+      "owner": "gameplay",
+      "roots": [
+        "godot/src/simulation/",
+        "godot/data/combat/"
+      ],
+      "documents": [
+        "docs/REALM_LADDER_V2_SPEC.md",
+        "docs/DV2_03_TWO_TRACK_PROGRESS_EXECUTION.md",
+        "docs/BODY_CULTIVATION_V2_SPEC.md",
+        "docs/CULTIVATION_BREAKTHROUGH_V2_SPEC.md",
+        "docs/design/TMB_NUMERIC_SYSTEMS_MASTER_V1_20261105.md",
+        "docs/design/TMB_DESIGN_COMPLETION_MASTER_20261118.md",
+        "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json"
+      ],
+      "depends": [
+        "disciples",
+        "skills",
+        "resources",
+        "economy",
+        "pve",
+        "save"
+      ],
+      "contract": "Independent Tu Vi/Body, D03 owner-only major attempts and D15 EXP LOCK; existing body gate inputs."
+    },
+    "skills": {
+      "owner": "gameplay",
+      "roots": [
+        "godot/src/simulation/technique/",
+        "godot/src/simulation/combat/",
+        "godot/data/combat/"
+      ],
+      "documents": [
+        "docs/design/TMB_MASTER_CULTIVATION_SKILL_DESIGN_20261207.md",
+        "docs/design/TMB_MASTER_CULTIVATION_SKILL_DECISIONS_20261207.json",
+        "docs/TECHNIQUE_V2_SPEC.md",
+        "docs/COMBAT_SKILLS_V2_SPEC.md",
+        "docs/design/D16_SKILL_EARNED_TRANSMISSION_R2_20261203.json",
+        "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json"
+      ],
+      "depends": [
+        "disciples",
+        "progression",
+        "combat",
+        "equipment",
+        "economy",
+        "professions",
+        "pve",
+        "vfx",
+        "save"
+      ],
+      "contract": "SKILL:M01–M14 design directions locked; M15–M22 pending, W01 research only; runtime activation separate."
+    },
+    "combat": {
+      "owner": "gameplay",
+      "roots": [
+        "godot/src/simulation/combat/",
+        "godot/data/combat/"
+      ],
+      "documents": [
+        "docs/COMBAT_STATS_V2_SPEC.md",
+        "docs/COMBAT_SKILLS_V2_SPEC.md",
+        "docs/DV2_02_GROUP_MAP_COMBAT_CONTRACT.md",
+        "docs/design/TMB_MONSTER_BOSS_V2_DESIGN_LOG.md",
+        "docs/design/TMB_MASTER_CULTIVATION_SKILL_DESIGN_20261207.md",
+        "docs/design/TMB_DESIGN_COMPLETION_MASTER_20261118.md"
+      ],
+      "depends": [
+        "disciples",
+        "progression",
+        "skills",
+        "equipment",
+        "pve",
+        "save",
+        "vfx"
+      ],
+      "contract": "Combat V2 owns math/events, fixed pace, EXP/Core/Boss LOCK; no VFX-origin damage."
+    },
+    "equipment": {
+      "owner": "gameplay",
+      "roots": [
+        "godot/src/simulation/equipment/",
+        "godot/data/equipment/"
+      ],
+      "documents": [
+        "docs/WEAPON_EQUIPMENT_V2_SPEC.md",
+        "docs/EQUIPMENT_SETS_V2_SPEC.md",
+        "docs/EQUIPMENT_FORGING_UPGRADE_V2_ROADMAP.md",
+        "docs/design/R24_ENHANCEMENT_CAP25_20261204.md",
+        "docs/operations/luna/ONE_GAME_GAMEPLAY_OWNERSHIP.md",
+        "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json",
+        "docs/operations/luna/ONE_GAME_CROSS_SYSTEM_TRANSACTION_CONTRACT_R4.md"
+      ],
+      "depends": [
+        "resources",
+        "professions",
+        "economy",
+        "pve",
+        "combat",
+        "disciples",
+        "save"
+      ],
+      "contract": "R24 gear identity, +25 LOCK, exact earned/paid ownership; no duplicate craft/loot authority."
+    },
+    "buildings": {
+      "owner": "gameplay",
+      "roots": [
+        "godot/src/simulation/building/",
+        "godot/src/simulation/governance/"
+      ],
+      "documents": [
+        "docs/P3_7_BUILDING_TREE_SPEC.md",
+        "docs/P3_4_BUILDING_MANAGEMENT_SPEC.md",
+        "docs/P3_7_RESOURCE_STORAGE_GROWTH_DATA_MODEL_SPEC.md",
+        "docs/P3_7_LONG_TERM_SECT_ECONOMY_HUNTING_SPEC.md",
+        "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json"
+      ],
+      "depends": [
+        "resources",
+        "professions",
+        "governance",
+        "economy",
+        "sect_map",
+        "save"
+      ],
+      "contract": "Actual instances, timed paid upgrade, valid placement and capacity; art cannot change gameplay slots."
+    },
+    "resources": {
+      "owner": "gameplay",
+      "roots": [
+        "godot/src/simulation/resource/",
+        "godot/src/simulation/building/",
+        "godot/src/simulation/economy/"
+      ],
+      "documents": [
+        "docs/P3_7_RESOURCE_STORAGE_GROWTH_DATA_MODEL_SPEC.md",
+        "docs/P3_7_SPIRIT_FIELD_SPEC.md",
+        "docs/P3_7_LONG_TERM_SECT_ECONOMY_HUNTING_SPEC.md",
+        "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json",
+        "docs/operations/luna/ONE_GAME_CROSS_SYSTEM_TRANSACTION_CONTRACT_R4.md"
+      ],
+      "depends": [
+        "professions",
+        "buildings",
+        "economy",
+        "pve",
+        "equipment",
+        "progression",
+        "save"
+      ],
+      "contract": "One registry and Warehouse; producer→delivery→available/reserved stock→consumer; no duplicate or remote grants."
+    },
+    "professions": {
+      "owner": "gameplay",
+      "roots": [
+        "godot/src/simulation/workforce/",
+        "godot/src/simulation/building/",
+        "godot/src/simulation/economy/"
+      ],
+      "documents": [
+        "docs/P3_7_PROFESSION_WORK_MODIFIER_SPEC.md",
+        "docs/P3_7_TIME_SPEED_COOLDOWN_SPEC.md",
+        "docs/P3_7_SPIRIT_FIELD_SPEC.md",
+        "docs/P3_7_LONG_TERM_SECT_ECONOMY_HUNTING_SPEC.md",
+        "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json",
+        "docs/design/D16_R23_TIME_LABOR_VALUE_POWER_CONTRACT_20261203.json",
+        "docs/operations/luna/ONE_GAME_CROSS_SYSTEM_TRANSACTION_CONTRACT_R4.md"
+      ],
+      "depends": [
+        "disciples",
+        "resources",
+        "buildings",
+        "economy",
+        "equipment",
+        "skills",
+        "save"
+      ],
+      "contract": "Eight canonical professions, one active job, physical occupancy, paid work and real productive time once."
+    },
+    "sect_map": {
+      "owner": "art-owner-coordinate-with-uiux",
+      "roots": [
+        "godot/src/presentation/",
+        "godot/scenes/",
+        "godot/data/presentation/",
+        "source_art/",
+        "tools/art/"
+      ],
+      "documents": [
+        "docs/P3_ASSET_MAP_ENVIRONMENT.md",
+        "docs/art/IMPERIAL_TOTAL_ART_DIRECTION.md",
+        "docs/P3_7_BUILDING_TREE_SPEC.md",
+        "docs/P3_PRESENTATION_MASTER.md",
+        "docs/WORLD_ART_PRODUCTION_STANDARD.md"
+      ],
+      "depends": [
+        "buildings",
+        "resources",
+        "professions",
+        "uiux",
+        "art",
+        "save"
+      ],
+      "contract": "MAP01 freeform lock and scoped R1 exterior; existing live layout remains authority. No silent activation."
+    },
+    "vfx": {
+      "owner": "art-owner-coordinate-with-uiux",
+      "roots": [
+        "tools/vfx/",
+        "godot/assets/",
+        "godot/data/presentation/",
+        "source_art/"
+      ],
+      "documents": [
+        "docs/art/TOTAL_2D_ART_DIRECTION.md",
+        "docs/operations/TMB_VFX_ART_FIRST_SINGLE_SKILL_SOP_V3_20261114.md",
+        "docs/operations/TMB_VFX_SPIRIT_PIXEL_TRANSFER_20261202.md",
+        "docs/operations/TMB_VFX_CROSS_SCHOOL_LESSONS_AND_EFFICIENT_WORKFLOW_20261118.md",
+        "docs/design/TMB_MASTER_CULTIVATION_SKILL_DESIGN_20261207.md"
+      ],
+      "depends": [
+        "combat",
+        "skills",
+        "art",
+        "uiux"
+      ],
+      "contract": "2D source-first authoring only under VFX HOLD; actual visual/native/owner/runtime gates."
     }
   },
   "historical_segments": [
@@ -133,5 +519,47 @@
     "CURRENT_CHECKPOINT.md",
     "NEXT_CHAT_HANDOFF.md"
   ],
-  "note": "Navigation only, not authorization or a second source of gameplay truth. Fetch live HEAD; current owner instructions and code prevail. History opt-in on this branch only."
+  "note": "One navigation/dependency graph, not a gameplay database, authorization or second queue. Direct dependencies are impact review links, not recursive mandatory full-repo reading. Historical files remain evidence.",
+  "status_authority": {
+    "progress": "CURRENT_CHECKPOINT.md#tmb-current-status",
+    "handoff": "NEXT_CHAT_HANDOFF.md",
+    "design_decisions": "docs/decisions/README.md",
+    "architecture": "docs/GAME_SYSTEM_ARCHITECTURE.md",
+    "read_route": "docs/operations/luna/GAMEPLAY_INDEX.json"
+  },
+  "read_contract": {
+    "order": [
+      "Fetch live PR72 HEAD and identify explicit owner scope",
+      "Read current checkpoint and handoff, AGENTS/START, active Master and decision register",
+      "Choose affected modules and read their documents, relevant direct dependencies and cross-system contract",
+      "Compare locked decision and actual code/data/consumer with exact evidence before proposing or writing",
+      "Update only affected checkpoint row and canonical evidence"
+    ],
+    "design_status": [
+      "OWNER_LOCKED",
+      "PROPOSED",
+      "PENDING",
+      "HOLD",
+      "REJECTED",
+      "SUPERSEDED",
+      "UNKNOWN"
+    ],
+    "implementation_status": [
+      "LIVE",
+      "PARTIAL",
+      "HOLD",
+      "MISSING",
+      "UNKNOWN"
+    ],
+    "evidence": "Separate source, focused fixture, integrated earned, native, owner visual, Web. No inference of approval from CI or existence of data.",
+    "no_inference": "Missing table or candidate number is not an established defect or authorization."
+  },
+  "section_hints": {
+    "docs/GAME_SYSTEM_ARCHITECTURE.md": "Active Master section first; original detailed design retained below.",
+    "docs/decisions/README.md": "Active decision source routing; original IDs namespaced.",
+    "docs/design/TMB_MONSTER_BOSS_V2_DESIGN_LOG.md": "M01–M08, latest M09–M13, D13; D16.5 candidate rates gated.",
+    "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json": "Read status/precedence/decisions/remaining and only affected rows; forecasts not runtime.",
+    "docs/design/TMB_MASTER_CULTIVATION_SKILL_DECISIONS_20261207.json": "decisions=M01–14 locked design only; pending_systems_review=M15–22; no approval of lab values.",
+    "docs/P3_ASSET_MAP_ENVIRONMENT.md": "MAP01 MASTER DESIGN LOCK + applicable latest owner scope."
+  }
 }

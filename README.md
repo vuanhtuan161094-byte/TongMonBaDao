@@ -1,7 +1,7 @@
 # TÔNG MÔN BÁ ĐẠO — ONE GAME / WEB
 Game quản lý tông môn, đệ tử, sản xuất, tu luyện và chiến đấu PvE. Một game, một SaveService, một tuyến tích hợp. Godot 4.7.2 official, landscape 1280×720.
 
-**[BẮT ĐẦU TẠI CURRENT_CHECKPOINT](CURRENT_CHECKPOINT.md#tmb-current-status)** — trạng thái hiện hành, bằng chứng, blocker và thứ tự hoàn thiện duy nhất. Không dùng số lượng test, asset, nhánh hoặc tài liệu để suy ra đã phát hành.
+**[BẮT ĐẦU TẠI CURRENT_CHECKPOINT](CURRENT_CHECKPOINT.md#tmb-current-status)** — trạng thái hiện hành, bằng chứng, blocker và thứ tự hoàn thiện duy nhất. [Master](docs/GAME_SYSTEM_ARCHITECTURE.md) · [Decision Register](docs/decisions/README.md) · [Dependency index](docs/operations/luna/GAMEPLAY_INDEX.json) · [START](docs/operations/luna/START.md). Không dùng số lượng test, asset, nhánh hoặc tài liệu để suy ra đã phát hành.
 
 | Mục | Nguồn |
 |---|---|

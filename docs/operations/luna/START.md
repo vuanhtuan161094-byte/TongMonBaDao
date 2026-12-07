@@ -1,30 +1,13 @@
 # Start ONE GAME — TMB
+## Mandatory read route
+1. Fetch live PR72 HEAD on `integration/pve-p0-playable-ui-20261103`. [CURRENT_CHECKPOINT](../../../CURRENT_CHECKPOINT.md#tmb-current-status) current markers + [NEXT_CHAT_HANDOFF](../../../NEXT_CHAT_HANDOFF.md) + [AGENTS](../../../AGENTS.md). Historical SHAs are not latest runtime.
+2. [Master](../../GAME_SYSTEM_ARCHITECTURE.md#master-game-design--active-integration-map) and [Decision register](../../decisions/README.md): check exact design scope/namespace, supersession and HOLD; design approval is not implementation.
+3. [GAMEPLAY_INDEX.json](GAMEPLAY_INDEX.json): choose affected domains; read their actual required docs and direct affected dependency contracts. Inspect canonical code/data, source and consumer; economy proposals require D16/R24 decisions and affected source rows, not wholesale numeric table ingestion.
+4. Relevant existing exact-SHA evidence; separate focused fixture, earned, native, owner visual and Web. No fake acceptance, redundant QA, speculative redesign or activation.
+5. Implement authorized scope only; coordinate shared writer paths and expected-HEAD update. Update relevant checkpoint row/original source evidence, not a duplicate progress log. Historical exact snapshot only when needed.
 
-## Current progress: one entry point
-
-Read [CURRENT_CHECKPOINT — current status](../../../CURRENT_CHECKPOINT.md#tmb-current-status) FIRST, only the section between `TMB_CURRENT_STATUS_BEGIN` and `TMB_CURRENT_STATUS_END`. It is the canonical project progress table, evidence ledger, debts and ordered completion queue. Then read the current header of [NEXT_CHAT_HANDOFF](../../../NEXT_CHAT_HANDOFF.md). Older ACTIVE/LATEST/NEXT headings are historical records, not competing current instructions.
-
-Current product checkpoint and ordered completion queue are exclusively in CURRENT_CHECKPOINT. MAP01 native technical evidence, recovered asset provenance and remaining Web/economy gates are recorded there. Read [MAP01 MASTER DESIGN LOCK](../../P3_ASSET_MAP_ENVIRONMENT.md#map01--master-design-lock-2026-12-04) for applicable design, not as an alternate product queue. Do not reset to historical AT03/AT07 instructions.
-
-Current owner scope: Web only, no merge main, no new branch, no rig, no Codex Cloud.
-Use integration/pve-p0-playable-ui-20261103 (Draft PR #72). Fetch live HEAD each session; never treat a historical SHA or this index as the latest gameplay state. Preserve saves/local work. Do not scan the other branches unless explicitly requested.
-
-## Read sequence
-
-1. Current checkpoint/header and next handoff above; AGENTS.md, PRODUCT_CONTRACT.md and the currently authorized owner packet. Current status records do not replace domain design authority.
-2. GAMEPLAY_INDEX.json — choose only the relevant domain; inspect actual current code/data. Read required legacy policy sections by topic when applicable.
-3. [Unified gameplay execution](ONE_GAME_UNIFIED_GAMEPLAY_EXECUTION.md) for gameplay: one delivery stream; former A/B labels retain module/history boundaries, not separate approval queues. UI/UX and art gates remain separate.
-4. Existing focused CI evidence at exact SHA; distinguish code, focused tests, static self review, owner approval and Web acceptance. Open checkpoint/handoff history only for a specific trace; preserve it intact.
-
-## Scope and commands
-
-- Gameplay: simulation, gameplay data, progression, economy, PvE, equipment and learning. No UI/UX redesign from gameplay scope.
-- UI/UX: presentation, scenes and UI assets. Shared RuntimeOwner, Save, Warehouse, resource contracts, CI and asset activation need one writer per path and coordination. Art approvals remain separate.
-- Context: `python tools/luna/tmb_context.py --domain pve boss` or `--domain economy`. Use `--history` only to find an explicitly needed historical file on the current checkout. Use `--asset-summary` for committed asset SHA duplicates and Web exclusion candidates (read-only).
-- Existing large-batch skill: .agents/skills/tmb-luna-final/SKILL.md. No duplicate tooling or broad repository scans.
-- Web export: godot/export_presets.cfg. Preserve dynamic asset references and existing source art; use existing tools/ui/check_aschar_web_assets.py and tools/ui/optimize_premium_web_imports.py only in the authorized Web pipeline. No changes to UI asset imports in gameplay scope.
-
-## Handoff
-
-Update the current checkpoint section in place with actual changed paths, exact baseline/tested SHA, artifact location/hash, CI/native/owner/Web evidence, real blockers and next work packet. NEXT_CHAT_HANDOFF, PR #72 and Issue #56 point to that table instead of duplicating project state. Preserve canonical data, stable IDs, earned receipts and owner gates. No claim of runtime or visual PASS from static inspection; uncommitted owner work remains visible with its source and evidence limits.
-
+## Ownership / tools
+- [Product contract](PRODUCT_CONTRACT.md), [Unified gameplay](ONE_GAME_UNIFIED_GAMEPLAY_EXECUTION.md), [Cross-system transaction contract](ONE_GAME_CROSS_SYSTEM_TRANSACTION_CONTRACT_R4.md). UI/UX owns presentation; art owner owns source/visual gate; shared state/CI coordinated.
+- `python tools/luna/tmb_context.py --domain pve boss` (or economy/skills/equipment/etc) bounded discovery; `--history` only for trace. Existing keys kept; dependency graph is read guidance, not automatic broad scan. Use `.agents/skills/tmb-luna-final/SKILL.md` and applicable legacy policy for scoped execution/gates.
+- ONE GAME, Web only, EXP/Core/Boss/+25 LOCK, ECONOMY FREEZE, VFX HOLD. No new branch, force, cancellation, merge, rig, Codex Cloud, public release inference or personal Save access.
+- CURRENT_CHECKPOINT is sole active status; NEXT_CHAT_HANDOFF is pointer. Archive exact original before compaction, keep existing source files/IDs and links.

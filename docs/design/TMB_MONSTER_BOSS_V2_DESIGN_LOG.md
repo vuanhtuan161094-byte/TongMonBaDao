@@ -3,6 +3,8 @@ Date: 2026-12-02 (Asia/Bangkok). Scope: DESIGN ONLY; no gameplay, data registry,
 Baseline reviewed: c171ea13eb22d8efb3de881aa5543368c97a386a.
 Authority: explicit owner decisions below supersede conflicting map topology proposals; other canonical combat, equipment, economy, cultivation and save rules remain unchanged.
 
+> **Active read route 07/12/2026:** PVE:M01–M08 + latest M09–M13 and D13 are scoped owner choices. M09 OPEN is historical; D16.5 numerical/source candidates are not automatic activation. PVE:M IDs differ from SKILL:M IDs. Before loot proposals read [D16/R24](D16_R24_ECONOMY_FINAL_LOCK_20261203.json) status/precedence/decisions/affected rows and [CI279 economy correction](../qa/pve_closure_20261207/README.md). R2 empty ordinary drops not demonstrated deficit; 35%/5% suggestions withdrawn. Actual state only in [CURRENT_CHECKPOINT](../../CURRENT_CHECKPOINT.md#tmb-current-status).
+
 ## M01 — WORLD ARCHITECTURE — OWNER LOCKED 2026-12-02
 | ID | Decision |
 |---|---|

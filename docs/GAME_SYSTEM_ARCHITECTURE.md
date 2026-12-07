@@ -1,4 +1,27 @@
 # GAME SYSTEM ARCHITECTURE — TÔNG MÔN BÁ ĐẠO
+<!-- TMB_MASTER_DESIGN_BEGIN -->
+## MASTER GAME DESIGN — active integration map
+07/12/2026 | ONE GAME / Draft PR72 / Web 1280×720. Existing architecture master; not a new gameplay design or progress queue. [Decision register](decisions/README.md) routes exact owner decisions, [GAMEPLAY_INDEX](operations/luna/GAMEPLAY_INDEX.json) holds direct module dependencies, [CURRENT_CHECKPOINT](../CURRENT_CHECKPOINT.md#tmb-current-status) owns implementation/evidence.
+
+**Player fantasy:** Tông chủ manages one living sect, recruits, develops disciples, builds and assigns jobs, sets policies and strategic hunting goals. Autonomous disciples cultivate, work, learn, hunt, recover, equip and progress under one authoritative game state.
+
+**Core loop:** recruit/organize → real jobs and facilities → gather/produce/deliver → cultivate/learn/equip → eligible expedition → actual combat → earned loot and return/settlement → consume/reinvest → continue same Save. No preview/viewing/reload/offscreen/unsupported offline invented rewards.
+
+| System | Authority and interface |
+|---|---|
+| Governance and disciples | Actual recruitment, capacity, identity, independent tracks; consumes facilities/funds/resources |
+| Buildings and professions | Instances, jobs, occupancy, production, physical logistics, paid time; supplies canonical stock |
+| Economy and resources | ResourceRegistry, Warehouse, EconomySystem, actual source/consumer/receipts; internal transfers not external inflow |
+| Progression, skill, equipment | Existing learning/progression/gear gates and ownership; consumes stock/time/funding and supplies combat effects |
+| Combat / PvE | Combat V2 events/math, HuntingMapV2/HuntingPveRunV2, HP0 vs finite claim, source and eligibility; EXP/Core/Boss LOCK |
+| Presentation/art/VFX | Read actual state and send commands, render event receipts, source/owner gates; no gameplay ownership |
+| Save/CI/Web | Single SimulationState, RuntimeOwner, SaveService, scheduler, exact evidence and canonical Web pipeline |
+
+Review directly affected dependencies before any proposal/write: producer→consumer, stock/ownership, actor/receipt, Save/replay, UI and affected tests. Cycles in dependency graph reflect real seams; not recursive mandatory whole-repo reading. Original scoped detail below remains preserved and binding where applicable, but latest explicit owner decisions routed by register supersede conflicts. Historical platform/FE-phase references are not current Web/release gates. EXP/Core/Boss/+25 LOCK, ECONOMY FREEZE, VFX HOLD. Design acceptance ≠ implemented ≠ verified earned or owner/Web.
+<!-- TMB_MASTER_DESIGN_END -->
+
+---
+
 
 Status: CANONICAL STRUCTURE AUTHORITY  
 Updated: 2026-10-15 (governance section 4 only; gameplay specs unchanged)
