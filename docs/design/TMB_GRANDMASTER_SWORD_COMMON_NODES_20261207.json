@@ -145,7 +145,94 @@
         "geometry": "single_target",
         "visual_count_not_hit_count": true
       },
-      "acceptance": "NOT_OWNER_ACCEPTED_NOT_RUNTIME"
+      "acceptance": "NOT_OWNER_ACCEPTED_NOT_RUNTIME",
+      "final_review": {
+        "status": "OWNER_REVIEW_CANDIDATE_NOT_RUNTIME",
+        "authority": "TMB_GRANDMASTER_SWORD_DESIGN_20261207.md#10-final-review-candidate--owner-gate",
+        "source_pin": "d13f5520f3e7a446dce2aee742983cfe52d3efc0",
+        "source_immutable": true,
+        "learning": {
+          "kind": "PERSONAL_OWNERSHIP",
+          "family_ledger": "tmb.skill.sword.basic",
+          "personal_form_required": true,
+          "learned_record_required": true,
+          "form_grants_mastery": false,
+          "rare_requires_completed_study": false,
+          "raw_legacy_gate_unchanged": true,
+          "source_route_status": "COMMON_SECT_TRAINING_NO_DIRECT_R24_ROW",
+          "derived_basis": null
+        },
+        "stage": "Nhân: base learned/derived rule",
+        "parameters": {
+          "damage_ratio": 1,
+          "cast_time": 0,
+          "cooldown": 1.8,
+          "range": 2.2,
+          "radius": 0,
+          "target_limit": 1,
+          "projectile_speed": 0,
+          "power": 0,
+          "duration": 0
+        },
+        "explicit_candidate_deltas": [],
+        "mastery": {
+          "levels": {
+            "1": {
+              "damage_ratio": 1
+            },
+            "10": {
+              "damage_ratio": 1.098188
+            },
+            "20": {
+              "damage_ratio": 1.269246
+            },
+            "40": {
+              "damage_ratio": 1.710836
+            },
+            "60": {
+              "damage_ratio": 2.243033
+            },
+            "80": {
+              "damage_ratio": 2.84344
+            },
+            "100": {
+              "damage_ratio": 3.5
+            }
+          },
+          "cap": 3.5,
+          "reward_exponent": 1.35,
+          "utility_provisional": false,
+          "reference_hours": 120,
+          "credit": "actual HP damage root, no credit per target/hit"
+        },
+        "timing": {
+          "warning_floor_world_seconds": null,
+          "warning_status": "SOURCE_TIMING_REFERENCE",
+          "step_seconds": 0.25,
+          "world_factor": 1.5,
+          "release": "ceil whole (max(existing windup, authored warning) + actual projectile seconds) to step; release before movement at same step",
+          "cooldown": "candidate authored CD / actual legal rate ×1.5; committed once, no cancellation refund",
+          "recovery": 0.375
+        },
+        "counterplay": {
+          "kind": "source_geometry_and_valid_target"
+        },
+        "passive_scope": null,
+        "guard_contract": null,
+        "ai": {
+          "selector": "FILL_SAFE_CADENCE",
+          "policy": "COMMON",
+          "priority": "safe filler; prefer basic lethal over wasted ultimate",
+          "fallback": "If invalid/occupied/unsafe skip; legal lower action or movement; one action; stable tie actor id; no future knowledge",
+          "no_runtime": true
+        },
+        "advanced": {
+          "status": "BOUNDARY_CANDIDATE",
+          "rule": "No advanced automatic effect"
+        },
+        "runtime": "NOT_RUN",
+        "vfx": "HOLD_SEMANTICS_ONLY"
+      }
     },
     {
       "id": "tmb.skill.sword.basic.immortal.base",
@@ -279,7 +366,94 @@
         "geometry": "single_target",
         "visual_count_not_hit_count": true
       },
-      "acceptance": "NOT_OWNER_ACCEPTED_NOT_RUNTIME"
+      "acceptance": "NOT_OWNER_ACCEPTED_NOT_RUNTIME",
+      "final_review": {
+        "status": "OWNER_REVIEW_CANDIDATE_NOT_RUNTIME",
+        "authority": "TMB_GRANDMASTER_SWORD_DESIGN_20261207.md#10-final-review-candidate--owner-gate",
+        "source_pin": "d13f5520f3e7a446dce2aee742983cfe52d3efc0",
+        "source_immutable": true,
+        "learning": {
+          "kind": "DERIVED_COMMON_FROM_HIGHEST_LEGALLY_EQUIPPED_LINEAGE",
+          "family_ledger": "tmb.skill.sword.basic",
+          "personal_form_required": false,
+          "learned_record_required": false,
+          "form_grants_mastery": false,
+          "rare_requires_completed_study": false,
+          "raw_legacy_gate_unchanged": true,
+          "source_route_status": "DERIVED_NO_R24_ROW",
+          "derived_basis": "attach_disciple_loadout/is_derived_equipped_move; highest eligible equipped Tiên/Thần branch; no personal record fabricated"
+        },
+        "stage": "Tiên: exact A/B choice after legal acquisition",
+        "parameters": {
+          "damage_ratio": 1.08,
+          "cast_time": 0,
+          "cooldown": 1.6667,
+          "range": 2.376,
+          "radius": 0,
+          "target_limit": 1,
+          "projectile_speed": 0,
+          "power": 0,
+          "duration": 0
+        },
+        "explicit_candidate_deltas": [],
+        "mastery": {
+          "levels": {
+            "1": {
+              "damage_ratio": 1.08
+            },
+            "10": {
+              "damage_ratio": 1.186043
+            },
+            "20": {
+              "damage_ratio": 1.370786
+            },
+            "40": {
+              "damage_ratio": 1.847703
+            },
+            "60": {
+              "damage_ratio": 2.422476
+            },
+            "80": {
+              "damage_ratio": 3.070915
+            },
+            "100": {
+              "damage_ratio": 3.78
+            }
+          },
+          "cap": 3.5,
+          "reward_exponent": 1.35,
+          "utility_provisional": false,
+          "reference_hours": 120,
+          "credit": "actual HP damage root, no credit per target/hit"
+        },
+        "timing": {
+          "warning_floor_world_seconds": null,
+          "warning_status": "SOURCE_TIMING_REFERENCE",
+          "step_seconds": 0.25,
+          "world_factor": 1.5,
+          "release": "ceil whole (max(existing windup, authored warning) + actual projectile seconds) to step; release before movement at same step",
+          "cooldown": "candidate authored CD / actual legal rate ×1.5; committed once, no cancellation refund",
+          "recovery": 0.375
+        },
+        "counterplay": {
+          "kind": "source_geometry_and_valid_target"
+        },
+        "passive_scope": null,
+        "guard_contract": null,
+        "ai": {
+          "selector": "FILL_SAFE_CADENCE",
+          "policy": "COMMON",
+          "priority": "safe filler; prefer basic lethal over wasted ultimate",
+          "fallback": "If invalid/occupied/unsafe skip; legal lower action or movement; one action; stable tie actor id; no future knowledge",
+          "no_runtime": true
+        },
+        "advanced": {
+          "status": "BOUNDARY_CANDIDATE",
+          "rule": "Role and committed geometry; actual Body12/realm gates independent; no free new stats"
+        },
+        "runtime": "NOT_RUN",
+        "vfx": "HOLD_SEMANTICS_ONLY"
+      }
     },
     {
       "id": "tmb.skill.sword.basic.divine.base",
@@ -413,7 +587,94 @@
         "geometry": "single_target",
         "visual_count_not_hit_count": true
       },
-      "acceptance": "NOT_OWNER_ACCEPTED_NOT_RUNTIME"
+      "acceptance": "NOT_OWNER_ACCEPTED_NOT_RUNTIME",
+      "final_review": {
+        "status": "OWNER_REVIEW_CANDIDATE_NOT_RUNTIME",
+        "authority": "TMB_GRANDMASTER_SWORD_DESIGN_20261207.md#10-final-review-candidate--owner-gate",
+        "source_pin": "d13f5520f3e7a446dce2aee742983cfe52d3efc0",
+        "source_immutable": true,
+        "learning": {
+          "kind": "DERIVED_COMMON_FROM_HIGHEST_LEGALLY_EQUIPPED_LINEAGE",
+          "family_ledger": "tmb.skill.sword.basic",
+          "personal_form_required": false,
+          "learned_record_required": false,
+          "form_grants_mastery": false,
+          "rare_requires_completed_study": false,
+          "raw_legacy_gate_unchanged": true,
+          "source_route_status": "DERIVED_NO_R24_ROW",
+          "derived_basis": "attach_disciple_loadout/is_derived_equipped_move; highest eligible equipped Tiên/Thần branch; no personal record fabricated"
+        },
+        "stage": "Thần: exact same-lineage successor",
+        "parameters": {
+          "damage_ratio": 1.16,
+          "cast_time": 0,
+          "cooldown": 1.5517,
+          "range": 2.552,
+          "radius": 0,
+          "target_limit": 1,
+          "projectile_speed": 0,
+          "power": 0,
+          "duration": 0
+        },
+        "explicit_candidate_deltas": [],
+        "mastery": {
+          "levels": {
+            "1": {
+              "damage_ratio": 1.16
+            },
+            "10": {
+              "damage_ratio": 1.273898
+            },
+            "20": {
+              "damage_ratio": 1.472326
+            },
+            "40": {
+              "damage_ratio": 1.98457
+            },
+            "60": {
+              "damage_ratio": 2.601918
+            },
+            "80": {
+              "damage_ratio": 3.298391
+            },
+            "100": {
+              "damage_ratio": 4.06
+            }
+          },
+          "cap": 3.5,
+          "reward_exponent": 1.35,
+          "utility_provisional": false,
+          "reference_hours": 120,
+          "credit": "actual HP damage root, no credit per target/hit"
+        },
+        "timing": {
+          "warning_floor_world_seconds": null,
+          "warning_status": "SOURCE_TIMING_REFERENCE",
+          "step_seconds": 0.25,
+          "world_factor": 1.5,
+          "release": "ceil whole (max(existing windup, authored warning) + actual projectile seconds) to step; release before movement at same step",
+          "cooldown": "candidate authored CD / actual legal rate ×1.5; committed once, no cancellation refund",
+          "recovery": 0.375
+        },
+        "counterplay": {
+          "kind": "source_geometry_and_valid_target"
+        },
+        "passive_scope": null,
+        "guard_contract": null,
+        "ai": {
+          "selector": "FILL_SAFE_CADENCE",
+          "policy": "COMMON",
+          "priority": "safe filler; prefer basic lethal over wasted ultimate",
+          "fallback": "If invalid/occupied/unsafe skip; legal lower action or movement; one action; stable tie actor id; no future knowledge",
+          "no_runtime": true
+        },
+        "advanced": {
+          "status": "BOUNDARY_CANDIDATE",
+          "rule": "Finite existing action/guard only; real persistent Vực/Tắc or actor remains HOLD without separately authorized consumer"
+        },
+        "runtime": "NOT_RUN",
+        "vfx": "HOLD_SEMANTICS_ONLY"
+      }
     },
     {
       "id": "tmb.skill.sword.mobility.human",
@@ -548,7 +809,101 @@
         "geometry": "single_target",
         "visual_count_not_hit_count": true
       },
-      "acceptance": "NOT_OWNER_ACCEPTED_NOT_RUNTIME"
+      "acceptance": "NOT_OWNER_ACCEPTED_NOT_RUNTIME",
+      "final_review": {
+        "status": "OWNER_REVIEW_CANDIDATE_NOT_RUNTIME",
+        "authority": "TMB_GRANDMASTER_SWORD_DESIGN_20261207.md#10-final-review-candidate--owner-gate",
+        "source_pin": "d13f5520f3e7a446dce2aee742983cfe52d3efc0",
+        "source_immutable": true,
+        "learning": {
+          "kind": "PERSONAL_OWNERSHIP",
+          "family_ledger": "tmb.skill.sword.mobility",
+          "personal_form_required": true,
+          "learned_record_required": true,
+          "form_grants_mastery": false,
+          "rare_requires_completed_study": false,
+          "raw_legacy_gate_unchanged": true,
+          "source_route_status": "COMMON_SECT_TRAINING_NO_DIRECT_R24_ROW",
+          "derived_basis": null
+        },
+        "stage": "Nhân: base learned/derived rule",
+        "parameters": {
+          "damage_ratio": 0,
+          "cast_time": 0.08,
+          "cooldown": 10,
+          "range": 6,
+          "radius": 0,
+          "target_limit": 1,
+          "projectile_speed": 0,
+          "power": 0,
+          "duration": 0.35
+        },
+        "explicit_candidate_deltas": [],
+        "mastery": {
+          "levels": {
+            "1": {
+              "duration": 0.35,
+              "range": 6
+            },
+            "10": {
+              "duration": 0.395592,
+              "range": 6
+            },
+            "20": {
+              "duration": 0.436044,
+              "range": 6
+            },
+            "40": {
+              "duration": 0.508556,
+              "range": 6
+            },
+            "60": {
+              "duration": 0.575425,
+              "range": 6
+            },
+            "80": {
+              "duration": 0.638909,
+              "range": 6
+            },
+            "100": {
+              "duration": 0.7,
+              "range": 6
+            }
+          },
+          "cap": null,
+          "reward_exponent": null,
+          "utility_provisional": true,
+          "reference_hours": 120,
+          "credit": "actual legal beneficial path completion, no XP per cell"
+        },
+        "timing": {
+          "warning_floor_world_seconds": null,
+          "warning_status": "SOURCE_TIMING_REFERENCE",
+          "step_seconds": 0.25,
+          "world_factor": 1.5,
+          "release": "ceil whole (max(existing windup, authored warning) + actual projectile seconds) to step; release before movement at same step",
+          "cooldown": "candidate authored CD / actual legal rate ×1.5; committed once, no cancellation refund",
+          "recovery": 0.75
+        },
+        "counterplay": {
+          "kind": "blocked_path_or_no_need"
+        },
+        "passive_scope": null,
+        "guard_contract": null,
+        "ai": {
+          "selector": "LEGAL_APPROACH",
+          "policy": "COMMON",
+          "priority": "legal movement for escape/approach only when useful",
+          "fallback": "If invalid/occupied/unsafe skip; legal lower action or movement; one action; stable tie actor id; no future knowledge",
+          "no_runtime": true
+        },
+        "advanced": {
+          "status": "BOUNDARY_CANDIDATE",
+          "rule": "No advanced automatic effect"
+        },
+        "runtime": "NOT_RUN",
+        "vfx": "HOLD_SEMANTICS_ONLY"
+      }
     },
     {
       "id": "tmb.skill.sword.mobility.immortal.base",
@@ -683,7 +1038,101 @@
         "geometry": "single_target",
         "visual_count_not_hit_count": true
       },
-      "acceptance": "NOT_OWNER_ACCEPTED_NOT_RUNTIME"
+      "acceptance": "NOT_OWNER_ACCEPTED_NOT_RUNTIME",
+      "final_review": {
+        "status": "OWNER_REVIEW_CANDIDATE_NOT_RUNTIME",
+        "authority": "TMB_GRANDMASTER_SWORD_DESIGN_20261207.md#10-final-review-candidate--owner-gate",
+        "source_pin": "d13f5520f3e7a446dce2aee742983cfe52d3efc0",
+        "source_immutable": true,
+        "learning": {
+          "kind": "DERIVED_COMMON_FROM_HIGHEST_LEGALLY_EQUIPPED_LINEAGE",
+          "family_ledger": "tmb.skill.sword.mobility",
+          "personal_form_required": false,
+          "learned_record_required": false,
+          "form_grants_mastery": false,
+          "rare_requires_completed_study": false,
+          "raw_legacy_gate_unchanged": true,
+          "source_route_status": "DERIVED_NO_R24_ROW",
+          "derived_basis": "attach_disciple_loadout/is_derived_equipped_move; highest eligible equipped Tiên/Thần branch; no personal record fabricated"
+        },
+        "stage": "Tiên: exact A/B choice after legal acquisition",
+        "parameters": {
+          "damage_ratio": 0,
+          "cast_time": 0.0741,
+          "cooldown": 9.2593,
+          "range": 6.48,
+          "radius": 0,
+          "target_limit": 1,
+          "projectile_speed": 0,
+          "power": 0,
+          "duration": 0.378
+        },
+        "explicit_candidate_deltas": [],
+        "mastery": {
+          "levels": {
+            "1": {
+              "duration": 0.378,
+              "range": 6.48
+            },
+            "10": {
+              "duration": 0.427239,
+              "range": 6.48
+            },
+            "20": {
+              "duration": 0.470927,
+              "range": 6.48
+            },
+            "40": {
+              "duration": 0.549241,
+              "range": 6.48
+            },
+            "60": {
+              "duration": 0.621459,
+              "range": 6.48
+            },
+            "80": {
+              "duration": 0.690022,
+              "range": 6.48
+            },
+            "100": {
+              "duration": 0.756,
+              "range": 6.48
+            }
+          },
+          "cap": null,
+          "reward_exponent": null,
+          "utility_provisional": true,
+          "reference_hours": 120,
+          "credit": "actual legal beneficial path completion, no XP per cell"
+        },
+        "timing": {
+          "warning_floor_world_seconds": null,
+          "warning_status": "SOURCE_TIMING_REFERENCE",
+          "step_seconds": 0.25,
+          "world_factor": 1.5,
+          "release": "ceil whole (max(existing windup, authored warning) + actual projectile seconds) to step; release before movement at same step",
+          "cooldown": "candidate authored CD / actual legal rate ×1.5; committed once, no cancellation refund",
+          "recovery": 0.75
+        },
+        "counterplay": {
+          "kind": "blocked_path_or_no_need"
+        },
+        "passive_scope": null,
+        "guard_contract": null,
+        "ai": {
+          "selector": "LEGAL_APPROACH",
+          "policy": "COMMON",
+          "priority": "legal movement for escape/approach only when useful",
+          "fallback": "If invalid/occupied/unsafe skip; legal lower action or movement; one action; stable tie actor id; no future knowledge",
+          "no_runtime": true
+        },
+        "advanced": {
+          "status": "BOUNDARY_CANDIDATE",
+          "rule": "Role and committed geometry; actual Body12/realm gates independent; no free new stats"
+        },
+        "runtime": "NOT_RUN",
+        "vfx": "HOLD_SEMANTICS_ONLY"
+      }
     },
     {
       "id": "tmb.skill.sword.mobility.divine.base",
@@ -818,7 +1267,120 @@
         "geometry": "single_target",
         "visual_count_not_hit_count": true
       },
-      "acceptance": "NOT_OWNER_ACCEPTED_NOT_RUNTIME"
+      "acceptance": "NOT_OWNER_ACCEPTED_NOT_RUNTIME",
+      "final_review": {
+        "status": "OWNER_REVIEW_CANDIDATE_NOT_RUNTIME",
+        "authority": "TMB_GRANDMASTER_SWORD_DESIGN_20261207.md#10-final-review-candidate--owner-gate",
+        "source_pin": "d13f5520f3e7a446dce2aee742983cfe52d3efc0",
+        "source_immutable": true,
+        "learning": {
+          "kind": "DERIVED_COMMON_FROM_HIGHEST_LEGALLY_EQUIPPED_LINEAGE",
+          "family_ledger": "tmb.skill.sword.mobility",
+          "personal_form_required": false,
+          "learned_record_required": false,
+          "form_grants_mastery": false,
+          "rare_requires_completed_study": false,
+          "raw_legacy_gate_unchanged": true,
+          "source_route_status": "DERIVED_NO_R24_ROW",
+          "derived_basis": "attach_disciple_loadout/is_derived_equipped_move; highest eligible equipped Tiên/Thần branch; no personal record fabricated"
+        },
+        "stage": "Thần: exact same-lineage successor",
+        "parameters": {
+          "damage_ratio": 0,
+          "cast_time": 0.069,
+          "cooldown": 8.6207,
+          "range": 6.96,
+          "radius": 0,
+          "target_limit": 1,
+          "projectile_speed": 0,
+          "power": 0,
+          "duration": 0.406
+        },
+        "explicit_candidate_deltas": [],
+        "mastery": {
+          "levels": {
+            "1": {
+              "duration": 0.406,
+              "range": 6.96
+            },
+            "10": {
+              "duration": 0.458886,
+              "range": 6.96
+            },
+            "20": {
+              "duration": 0.505811,
+              "range": 6.96
+            },
+            "40": {
+              "duration": 0.589925,
+              "range": 6.96
+            },
+            "60": {
+              "duration": 0.667493,
+              "range": 6.96
+            },
+            "80": {
+              "duration": 0.741135,
+              "range": 6.96
+            },
+            "100": {
+              "duration": 0.812,
+              "range": 6.96
+            }
+          },
+          "cap": null,
+          "reward_exponent": null,
+          "utility_provisional": true,
+          "reference_hours": 120,
+          "credit": "actual legal beneficial path completion, no XP per cell"
+        },
+        "timing": {
+          "warning_floor_world_seconds": null,
+          "warning_status": "SOURCE_TIMING_REFERENCE",
+          "step_seconds": 0.25,
+          "world_factor": 1.5,
+          "release": "ceil whole (max(existing windup, authored warning) + actual projectile seconds) to step; release before movement at same step",
+          "cooldown": "candidate authored CD / actual legal rate ×1.5; committed once, no cancellation refund",
+          "recovery": 0.75
+        },
+        "counterplay": {
+          "kind": "blocked_path_or_no_need"
+        },
+        "passive_scope": null,
+        "guard_contract": null,
+        "ai": {
+          "selector": "LEGAL_APPROACH",
+          "policy": "COMMON",
+          "priority": "legal movement for escape/approach only when useful",
+          "fallback": "If invalid/occupied/unsafe skip; legal lower action or movement; one action; stable tie actor id; no future knowledge",
+          "no_runtime": true
+        },
+        "advanced": {
+          "status": "BOUNDARY_CANDIDATE",
+          "rule": "Finite existing action/guard only; real persistent Vực/Tắc or actor remains HOLD without separately authorized consumer"
+        },
+        "runtime": "NOT_RUN",
+        "vfx": "HOLD_SEMANTICS_ONLY"
+      }
     }
-  ]
+  ],
+  "final_review": {
+    "status": "FINAL_REVIEW_CANDIDATE_OWNER_DECISION_REQUIRED",
+    "source_pin": "d13f5520f3e7a446dce2aee742983cfe52d3efc0",
+    "source_blobs": {
+      "catalog": "091a54335feb8ed2b6d328974c0540ef0357c189",
+      "routes": "a6682220cf623698dbb7e5cf3fedbc8a00deae23",
+      "techniques": "cbd6c6162b46eca51ae83b2df265a2e7bf1ba790",
+      "combat": "9076223b7309a71d89981c64c36fb46d8bf3ab27",
+      "resolver": "afa9ffce8f59d142eeb4ac58aa9034e57e46dbfd",
+      "sword": "75d856b40029fac545352ec401555eeb9fe9e2e7",
+      "learning": "5a24df34a0e69d48f8d933f21a29148c4a1aaf6b",
+      "receipts": "d64cd7c3ce9dd8d1b54188201ff8ebbb6ff73249"
+    },
+    "supersedes": "52b1cd59 design candidate for final-review fields only; preserve exact source and historical evidence",
+    "scope": "Design only, no runtime/Save/economy/CI/VFX changes",
+    "assertions_pass": 22,
+    "packet_pairs": 6048,
+    "owner_acceptance": 0
+  }
 }

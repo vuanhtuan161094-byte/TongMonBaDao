@@ -256,5 +256,1803 @@
       "cost_status": "NO_NEW_PRICE_APPROVED"
     }
   ],
-  "limitations": "Static/pure fixtures; no runtime, Godot/Save, owner branch acceptance (0/36)."
+  "limitations": "Static/pure fixtures; no runtime, Godot/Save, owner branch acceptance (0/36).",
+  "final_review": {
+    "status": "FINAL_REVIEW_CANDIDATE_OWNER_DECISION_REQUIRED",
+    "source_pin": "d13f5520f3e7a446dce2aee742983cfe52d3efc0",
+    "source_blobs": {
+      "catalog": "091a54335feb8ed2b6d328974c0540ef0357c189",
+      "routes": "a6682220cf623698dbb7e5cf3fedbc8a00deae23",
+      "techniques": "cbd6c6162b46eca51ae83b2df265a2e7bf1ba790",
+      "combat": "9076223b7309a71d89981c64c36fb46d8bf3ab27",
+      "resolver": "afa9ffce8f59d142eeb4ac58aa9034e57e46dbfd",
+      "sword": "75d856b40029fac545352ec401555eeb9fe9e2e7",
+      "learning": "5a24df34a0e69d48f8d933f21a29148c4a1aaf6b",
+      "receipts": "d64cd7c3ce9dd8d1b54188201ff8ebbb6ff73249"
+    },
+    "supersedes": "52b1cd59 design candidate for final-review fields only; preserve exact source and historical evidence",
+    "scope": "Design only, no runtime/Save/economy/CI/VFX changes",
+    "assertions_pass": 22,
+    "packet_pairs": 6048,
+    "owner_acceptance": 0,
+    "tests": [
+      {
+        "name": "Complete exact 183 IDs and 160 unchanged source routes",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "32 trainable families and three derived innate families; four derived common nodes",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "Every damage node preserves selected Grandmaster endpoint relative to explicit candidate base",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "All target cap/range/radius/projectile and hit-budget source unchanged",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "Only explicit ten Sát A/B node base/CD rebalances, no Human change",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "A/B packet/CD pair sum conserved; A stronger hit, B better coefficient/CD",
+        "pass": true,
+        "detail": [
+          {
+            "a": "tmb.skill.sword.sat_kiem.active_03.immortal.a",
+            "b": "tmb.skill.sword.sat_kiem.active_03.immortal.b",
+            "raw_pair": 3.8556,
+            "new_pair": 3.8556,
+            "raw_cd_pair": 21.7949,
+            "new_cd_pair": 21.7949,
+            "a_ratio": 2.1206,
+            "b_ratio": 1.735,
+            "a_cd": 12.2051,
+            "b_cd": 9.5898,
+            "a_packet_vs_b": 1.2222,
+            "b_sustained_vs_a": 1.0413
+          },
+          {
+            "a": "tmb.skill.sword.sat_kiem.active_03.divine.a",
+            "b": "tmb.skill.sword.sat_kiem.active_03.divine.b",
+            "raw_pair": 4.1411999999999995,
+            "new_pair": 4.1412,
+            "raw_cd_pair": 20.2917,
+            "new_cd_pair": 20.2917,
+            "a_ratio": 2.2777,
+            "b_ratio": 1.8635,
+            "a_cd": 11.3634,
+            "b_cd": 8.9283,
+            "a_packet_vs_b": 1.2223,
+            "b_sustained_vs_a": 1.0413
+          },
+          {
+            "a": "tmb.skill.sword.sat_kiem.ultimate.immortal.a",
+            "b": "tmb.skill.sword.sat_kiem.ultimate.immortal.b",
+            "raw_pair": 7.9315,
+            "new_pair": 7.9315,
+            "raw_cd_pair": 61.7522,
+            "new_cd_pair": 61.7522,
+            "a_ratio": 4.3623,
+            "b_ratio": 3.5692,
+            "a_cd": 34.5812,
+            "b_cd": 27.171,
+            "a_packet_vs_b": 1.2222,
+            "b_sustained_vs_a": 1.0413
+          },
+          {
+            "a": "tmb.skill.sword.sat_kiem.ultimate.divine.a",
+            "b": "tmb.skill.sword.sat_kiem.ultimate.divine.b",
+            "raw_pair": 8.519,
+            "new_pair": 8.519,
+            "raw_cd_pair": 57.493300000000005,
+            "new_cd_pair": 57.4933,
+            "a_ratio": 4.6855,
+            "b_ratio": 3.8335,
+            "a_cd": 32.1962,
+            "b_cd": 25.2971,
+            "a_packet_vs_b": 1.2223,
+            "b_sustained_vs_a": 1.0413
+          },
+          {
+            "a": "tmb.skill.sword.sat_kiem.ultimate.rare.a",
+            "b": "tmb.skill.sword.sat_kiem.ultimate.rare.b",
+            "raw_pair": 9.1066,
+            "new_pair": 9.1066,
+            "raw_cd_pair": 53.7842,
+            "new_cd_pair": 53.7842,
+            "a_ratio": 5.0086,
+            "b_ratio": 4.098,
+            "a_cd": 30.1192,
+            "b_cd": 23.665,
+            "a_packet_vs_b": 1.2222,
+            "b_sustained_vs_a": 1.0413
+          }
+        ]
+      },
+      {
+        "name": "Only seven Thiết Bích guard forms duration ×1.2, no mastery duration stack",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "All guard and mobility utility bounded independently",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "14 offensive ult forms checked; no impossible escape from blocked path",
+        "pass": true,
+        "detail": {
+          "pairs": 6048,
+          "source_evade": 580,
+          "candidate_evade": 2280,
+          "open_pairs": 3024,
+          "source_open_evade": 580,
+          "candidate_open_evade": 2280,
+          "default_open_pairs": 672,
+          "source_default_open_evade": 236,
+          "candidate_default_open_evade": 672,
+          "blocked_pairs": 3024,
+          "blocked_evade": 0,
+          "source_lethal_connected": 3214,
+          "candidate_lethal_connected": 2154
+        }
+      },
+      {
+        "name": "All candidate default-speed open cases can evade even at max modeled haste with ≤0.75s existing commitment",
+        "pass": true,
+        "detail": 672
+      },
+      {
+        "name": "Candidate improves open-path counterplay; blocked cases retain danger",
+        "pass": true,
+        "detail": {
+          "old": 580,
+          "new": 2280,
+          "lethal_connected": 2154
+        }
+      },
+      {
+        "name": "Guard per-source expiry, marginal attribution, lethal overkill and unrelated shield",
+        "pass": true,
+        "detail": [
+          {
+            "name": "strong overlap",
+            "root": "strong",
+            "loss": 45,
+            "actual_marginal": 35,
+            "full_guard_reduction": 55
+          },
+          {
+            "name": "weak after expiry",
+            "root": "weak",
+            "loss": 80,
+            "actual_marginal": 20,
+            "full_guard_reduction": 20
+          },
+          {
+            "name": "all expired",
+            "root": null,
+            "loss": 100,
+            "actual_marginal": 0,
+            "full_guard_reduction": 0
+          },
+          {
+            "name": "lethal even guarded",
+            "root": "g",
+            "loss": 100,
+            "actual_marginal": 0,
+            "full_guard_reduction": 0
+          },
+          {
+            "name": "with unrelated shield",
+            "root": "g",
+            "loss": 15,
+            "actual_marginal": 55,
+            "full_guard_reduction": 55
+          },
+          {
+            "name": "identical overlap not double credit",
+            "root": "a",
+            "loss": 45,
+            "actual_marginal": 0,
+            "full_guard_reduction": 55
+          }
+        ]
+      },
+      {
+        "name": "Hộ reflect passive04 ordinary, passive05 ultimate, never both, no proc/dot/unknown reflection",
+        "pass": true,
+        "detail": [
+          {
+            "generation": "human",
+            "lineage": "base",
+            "contexts": [
+              {
+                "kind": "incoming_basic_direct",
+                "profiles": 1,
+                "ratio": 0.18,
+                "raw_reflect_for_55_saved": 9.9
+              },
+              {
+                "kind": "incoming_nonultimate_active_direct",
+                "profiles": 1,
+                "ratio": 0.18,
+                "raw_reflect_for_55_saved": 9.9
+              },
+              {
+                "kind": "incoming_ultimate_direct",
+                "profiles": 1,
+                "ratio": 0.24,
+                "raw_reflect_for_55_saved": 13.2
+              },
+              {
+                "kind": "dot",
+                "profiles": 0,
+                "ratio": 0,
+                "raw_reflect_for_55_saved": 0
+              },
+              {
+                "kind": "reflect",
+                "profiles": 0,
+                "ratio": 0,
+                "raw_reflect_for_55_saved": 0
+              },
+              {
+                "kind": "unknown",
+                "profiles": 0,
+                "ratio": 0,
+                "raw_reflect_for_55_saved": 0
+              }
+            ]
+          },
+          {
+            "generation": "immortal",
+            "lineage": "a",
+            "contexts": [
+              {
+                "kind": "incoming_basic_direct",
+                "profiles": 1,
+                "ratio": 0.1944,
+                "raw_reflect_for_55_saved": 10.692
+              },
+              {
+                "kind": "incoming_nonultimate_active_direct",
+                "profiles": 1,
+                "ratio": 0.1944,
+                "raw_reflect_for_55_saved": 10.692
+              },
+              {
+                "kind": "incoming_ultimate_direct",
+                "profiles": 1,
+                "ratio": 0.2592,
+                "raw_reflect_for_55_saved": 14.256
+              },
+              {
+                "kind": "dot",
+                "profiles": 0,
+                "ratio": 0,
+                "raw_reflect_for_55_saved": 0
+              },
+              {
+                "kind": "reflect",
+                "profiles": 0,
+                "ratio": 0,
+                "raw_reflect_for_55_saved": 0
+              },
+              {
+                "kind": "unknown",
+                "profiles": 0,
+                "ratio": 0,
+                "raw_reflect_for_55_saved": 0
+              }
+            ]
+          },
+          {
+            "generation": "immortal",
+            "lineage": "b",
+            "contexts": [
+              {
+                "kind": "incoming_basic_direct",
+                "profiles": 1,
+                "ratio": 0.2022,
+                "raw_reflect_for_55_saved": 11.121
+              },
+              {
+                "kind": "incoming_nonultimate_active_direct",
+                "profiles": 1,
+                "ratio": 0.2022,
+                "raw_reflect_for_55_saved": 11.121
+              },
+              {
+                "kind": "incoming_ultimate_direct",
+                "profiles": 1,
+                "ratio": 0.26955,
+                "raw_reflect_for_55_saved": 14.8253
+              },
+              {
+                "kind": "dot",
+                "profiles": 0,
+                "ratio": 0,
+                "raw_reflect_for_55_saved": 0
+              },
+              {
+                "kind": "reflect",
+                "profiles": 0,
+                "ratio": 0,
+                "raw_reflect_for_55_saved": 0
+              },
+              {
+                "kind": "unknown",
+                "profiles": 0,
+                "ratio": 0,
+                "raw_reflect_for_55_saved": 0
+              }
+            ]
+          },
+          {
+            "generation": "divine",
+            "lineage": "a",
+            "contexts": [
+              {
+                "kind": "incoming_basic_direct",
+                "profiles": 1,
+                "ratio": 0.2088,
+                "raw_reflect_for_55_saved": 11.484
+              },
+              {
+                "kind": "incoming_nonultimate_active_direct",
+                "profiles": 1,
+                "ratio": 0.2088,
+                "raw_reflect_for_55_saved": 11.484
+              },
+              {
+                "kind": "incoming_ultimate_direct",
+                "profiles": 1,
+                "ratio": 0.2784,
+                "raw_reflect_for_55_saved": 15.312
+              },
+              {
+                "kind": "dot",
+                "profiles": 0,
+                "ratio": 0,
+                "raw_reflect_for_55_saved": 0
+              },
+              {
+                "kind": "reflect",
+                "profiles": 0,
+                "ratio": 0,
+                "raw_reflect_for_55_saved": 0
+              },
+              {
+                "kind": "unknown",
+                "profiles": 0,
+                "ratio": 0,
+                "raw_reflect_for_55_saved": 0
+              }
+            ]
+          },
+          {
+            "generation": "divine",
+            "lineage": "b",
+            "contexts": [
+              {
+                "kind": "incoming_basic_direct",
+                "profiles": 1,
+                "ratio": 0.2172,
+                "raw_reflect_for_55_saved": 11.946
+              },
+              {
+                "kind": "incoming_nonultimate_active_direct",
+                "profiles": 1,
+                "ratio": 0.2172,
+                "raw_reflect_for_55_saved": 11.946
+              },
+              {
+                "kind": "incoming_ultimate_direct",
+                "profiles": 1,
+                "ratio": 0.2895,
+                "raw_reflect_for_55_saved": 15.9225
+              },
+              {
+                "kind": "dot",
+                "profiles": 0,
+                "ratio": 0,
+                "raw_reflect_for_55_saved": 0
+              },
+              {
+                "kind": "reflect",
+                "profiles": 0,
+                "ratio": 0,
+                "raw_reflect_for_55_saved": 0
+              },
+              {
+                "kind": "unknown",
+                "profiles": 0,
+                "ratio": 0,
+                "raw_reflect_for_55_saved": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Every 15-form build has no overlapping learned passive family on same channel/context",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "Contextual guard passive residual ≥85% pre-mastery contribution",
+        "pass": true,
+        "detail": {
+          "minimum": 0.9559
+        }
+      },
+      {
+        "name": "AI priority fixtures: no double action, no late guard, no overkill, no forced waste after 8s",
+        "pass": true,
+        "detail": [
+          {
+            "expected": "KEEP_COMMITMENT",
+            "actual": "KEEP_COMMITMENT"
+          },
+          {
+            "expected": "GUARD",
+            "actual": "GUARD"
+          },
+          {
+            "expected": "MOVE",
+            "actual": "MOVE"
+          },
+          {
+            "expected": "HOLD_USE_OTHER_ACTION",
+            "actual": "HOLD_USE_OTHER_ACTION"
+          },
+          {
+            "expected": "BASIC",
+            "actual": "BASIC"
+          },
+          {
+            "expected": "FALLBACK",
+            "actual": "FALLBACK"
+          },
+          {
+            "expected": "ULT",
+            "actual": "ULT"
+          },
+          {
+            "expected": "ULT",
+            "actual": "ULT"
+          },
+          {
+            "expected": "HOLD_USE_OTHER_ACTION",
+            "actual": "HOLD_USE_OTHER_ACTION"
+          },
+          {
+            "expected": "FALLBACK_REEVALUATE",
+            "actual": "FALLBACK_REEVALUATE"
+          }
+        ]
+      },
+      {
+        "name": "183 form eligibility fixtures reject unowned/wrong derived form and cross-owner rare receipt",
+        "pass": true,
+        "detail": 183
+      },
+      {
+        "name": "Two proposed guard rare routes remain HOLD; exact same parent, effect, 40, raw2500, no price approval",
+        "pass": true,
+        "detail": [
+          "tmb.skill.sword.ho_kiem.ultimate.rare.a",
+          "tmb.skill.sword.ho_kiem.ultimate.rare.b"
+        ]
+      },
+      {
+        "name": "Credit first cast not full cadence; repeated root/replay idempotent; late elapsed capped",
+        "pass": true,
+        "detail": {
+          "cr": {
+            "spent": 19,
+            "seen": [
+              "1",
+              "3",
+              "4",
+              "5"
+            ]
+          },
+          "again": {
+            "spent": 19,
+            "seen": [
+              "1",
+              "3",
+              "4",
+              "5"
+            ]
+          }
+        }
+      },
+      {
+        "name": "XP curve monotonic, exact 1–100; raw gate 2500 not family XP",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "Every non-innate successor shares exact family ledger; no XP reset or duplicate grant",
+        "pass": true,
+        "detail": 136
+      },
+      {
+        "name": "All source and candidate separated; no runtime or VFX approval",
+        "pass": true,
+        "detail": null
+      }
+    ],
+    "summary": {
+      "nodes": 183,
+      "trainable_families": 32,
+      "innate_families": 3,
+      "derived_common": 4,
+      "source_routes": 160,
+      "rare_guard_hold": 2,
+      "damage_rebalances": 10,
+      "guard_duration_rebalances": 7,
+      "offensive_ult_forms": 14,
+      "transition_cases": 136,
+      "packet_fixture_pairs": 6048,
+      "packet_fixture_evaluations": 12096,
+      "max_family_buckets_per_minute_reference": 360
+    },
+    "packet_stats": {
+      "pairs": 6048,
+      "source_evade": 580,
+      "candidate_evade": 2280,
+      "open_pairs": 3024,
+      "source_open_evade": 580,
+      "candidate_open_evade": 2280,
+      "default_open_pairs": 672,
+      "source_default_open_evade": 236,
+      "candidate_default_open_evade": 672,
+      "blocked_pairs": 3024,
+      "blocked_evade": 0,
+      "source_lethal_connected": 3214,
+      "candidate_lethal_connected": 2154
+    },
+    "packet_by_node": [
+      {
+        "id": "tmb.skill.sword.ngu_kiem.ultimate.human",
+        "branch": "ngu_kiem",
+        "form": "human/base",
+        "source_ratio": 3,
+        "candidate_ratio": 3,
+        "warning": 3.5,
+        "source_evade": 44,
+        "candidate_evade": 176,
+        "pairs": 432,
+        "default_open": 48,
+        "default_candidate_evade": 48,
+        "source_default_evade": 20,
+        "source_full_packet_hp": 2.056,
+        "candidate_full_packet_hp": 2.056,
+        "guard55_full_packet_hp": 0.9252
+      },
+      {
+        "id": "tmb.skill.sword.ngu_kiem.ultimate.immortal.a",
+        "branch": "ngu_kiem",
+        "form": "immortal/a",
+        "source_ratio": 3.24,
+        "candidate_ratio": 3.24,
+        "warning": 3.5,
+        "source_evade": 40,
+        "candidate_evade": 168,
+        "pairs": 432,
+        "default_open": 48,
+        "default_candidate_evade": 48,
+        "source_default_evade": 16,
+        "source_full_packet_hp": 2.2205,
+        "candidate_full_packet_hp": 2.2205,
+        "guard55_full_packet_hp": 0.9992
+      },
+      {
+        "id": "tmb.skill.sword.ngu_kiem.ultimate.immortal.b",
+        "branch": "ngu_kiem",
+        "form": "immortal/b",
+        "source_ratio": 3.3696,
+        "candidate_ratio": 3.3696,
+        "warning": 4,
+        "source_evade": 36,
+        "candidate_evade": 192,
+        "pairs": 432,
+        "default_open": 48,
+        "default_candidate_evade": 48,
+        "source_default_evade": 12,
+        "source_full_packet_hp": 2.3093,
+        "candidate_full_packet_hp": 2.3093,
+        "guard55_full_packet_hp": 1.0392
+      },
+      {
+        "id": "tmb.skill.sword.ngu_kiem.ultimate.divine.a",
+        "branch": "ngu_kiem",
+        "form": "divine/a",
+        "source_ratio": 3.48,
+        "candidate_ratio": 3.48,
+        "warning": 3.5,
+        "source_evade": 24,
+        "candidate_evade": 160,
+        "pairs": 432,
+        "default_open": 48,
+        "default_candidate_evade": 48,
+        "source_default_evade": 12,
+        "source_full_packet_hp": 2.385,
+        "candidate_full_packet_hp": 2.385,
+        "guard55_full_packet_hp": 1.0732
+      },
+      {
+        "id": "tmb.skill.sword.ngu_kiem.ultimate.divine.b",
+        "branch": "ngu_kiem",
+        "form": "divine/b",
+        "source_ratio": 3.6192,
+        "candidate_ratio": 3.6192,
+        "warning": 4,
+        "source_evade": 24,
+        "candidate_evade": 184,
+        "pairs": 432,
+        "default_open": 48,
+        "default_candidate_evade": 48,
+        "source_default_evade": 12,
+        "source_full_packet_hp": 2.4804,
+        "candidate_full_packet_hp": 2.4804,
+        "guard55_full_packet_hp": 1.1162
+      },
+      {
+        "id": "tmb.skill.sword.ngu_kiem.ultimate.rare.a",
+        "branch": "ngu_kiem",
+        "form": "divine/a",
+        "source_ratio": 3.72,
+        "candidate_ratio": 3.72,
+        "warning": 3.5,
+        "source_evade": 24,
+        "candidate_evade": 144,
+        "pairs": 432,
+        "default_open": 48,
+        "default_candidate_evade": 48,
+        "source_default_evade": 12,
+        "source_full_packet_hp": 2.5495,
+        "candidate_full_packet_hp": 2.5495,
+        "guard55_full_packet_hp": 1.1473
+      },
+      {
+        "id": "tmb.skill.sword.ngu_kiem.ultimate.rare.b",
+        "branch": "ngu_kiem",
+        "form": "divine/b",
+        "source_ratio": 3.8688,
+        "candidate_ratio": 3.8688,
+        "warning": 4,
+        "source_evade": 24,
+        "candidate_evade": 176,
+        "pairs": 432,
+        "default_open": 48,
+        "default_candidate_evade": 48,
+        "source_default_evade": 12,
+        "source_full_packet_hp": 2.6515,
+        "candidate_full_packet_hp": 2.6515,
+        "guard55_full_packet_hp": 1.1932
+      },
+      {
+        "id": "tmb.skill.sword.sat_kiem.ultimate.human",
+        "branch": "sat_kiem",
+        "form": "human/base",
+        "source_ratio": 3.6,
+        "candidate_ratio": 3.6,
+        "warning": 2.75,
+        "source_evade": 68,
+        "candidate_evade": 144,
+        "pairs": 432,
+        "default_open": 48,
+        "default_candidate_evade": 48,
+        "source_default_evade": 28,
+        "source_full_packet_hp": 2.4672,
+        "candidate_full_packet_hp": 2.4672,
+        "guard55_full_packet_hp": 1.1103
+      },
+      {
+        "id": "tmb.skill.sword.sat_kiem.ultimate.immortal.a",
+        "branch": "sat_kiem",
+        "form": "immortal/a",
+        "source_ratio": 3.888,
+        "candidate_ratio": 4.3623,
+        "warning": 3.25,
+        "source_evade": 56,
+        "candidate_evade": 168,
+        "pairs": 432,
+        "default_open": 48,
+        "default_candidate_evade": 48,
+        "source_default_evade": 24,
+        "source_full_packet_hp": 2.6646,
+        "candidate_full_packet_hp": 2.9897,
+        "guard55_full_packet_hp": 1.3454
+      },
+      {
+        "id": "tmb.skill.sword.sat_kiem.ultimate.immortal.b",
+        "branch": "sat_kiem",
+        "form": "immortal/b",
+        "source_ratio": 4.0435,
+        "candidate_ratio": 3.5692,
+        "warning": 2.5,
+        "source_evade": 56,
+        "candidate_evade": 144,
+        "pairs": 432,
+        "default_open": 48,
+        "default_candidate_evade": 48,
+        "source_default_evade": 24,
+        "source_full_packet_hp": 2.7712,
+        "candidate_full_packet_hp": 2.4461,
+        "guard55_full_packet_hp": 1.1008
+      },
+      {
+        "id": "tmb.skill.sword.sat_kiem.ultimate.divine.a",
+        "branch": "sat_kiem",
+        "form": "divine/a",
+        "source_ratio": 4.176,
+        "candidate_ratio": 4.6855,
+        "warning": 3.25,
+        "source_evade": 48,
+        "candidate_evade": 168,
+        "pairs": 432,
+        "default_open": 48,
+        "default_candidate_evade": 48,
+        "source_default_evade": 16,
+        "source_full_packet_hp": 2.862,
+        "candidate_full_packet_hp": 3.2112,
+        "guard55_full_packet_hp": 1.445
+      },
+      {
+        "id": "tmb.skill.sword.sat_kiem.ultimate.divine.b",
+        "branch": "sat_kiem",
+        "form": "divine/b",
+        "source_ratio": 4.343,
+        "candidate_ratio": 3.8335,
+        "warning": 2.5,
+        "source_evade": 48,
+        "candidate_evade": 144,
+        "pairs": 432,
+        "default_open": 48,
+        "default_candidate_evade": 48,
+        "source_default_evade": 16,
+        "source_full_packet_hp": 2.9764,
+        "candidate_full_packet_hp": 2.6273,
+        "guard55_full_packet_hp": 1.1823
+      },
+      {
+        "id": "tmb.skill.sword.sat_kiem.ultimate.rare.a",
+        "branch": "sat_kiem",
+        "form": "divine/a",
+        "source_ratio": 4.464,
+        "candidate_ratio": 5.0086,
+        "warning": 3.25,
+        "source_evade": 44,
+        "candidate_evade": 168,
+        "pairs": 432,
+        "default_open": 48,
+        "default_candidate_evade": 48,
+        "source_default_evade": 16,
+        "source_full_packet_hp": 3.0594,
+        "candidate_full_packet_hp": 3.4326,
+        "guard55_full_packet_hp": 1.5447
+      },
+      {
+        "id": "tmb.skill.sword.sat_kiem.ultimate.rare.b",
+        "branch": "sat_kiem",
+        "form": "divine/b",
+        "source_ratio": 4.6426,
+        "candidate_ratio": 4.098,
+        "warning": 2.5,
+        "source_evade": 44,
+        "candidate_evade": 144,
+        "pairs": 432,
+        "default_open": 48,
+        "default_candidate_evade": 48,
+        "source_default_evade": 16,
+        "source_full_packet_hp": 3.1818,
+        "candidate_full_packet_hp": 2.8085,
+        "guard55_full_packet_hp": 1.2638
+      }
+    ],
+    "examples": [
+      {
+        "id": "tmb.skill.sword.ngu_kiem.ultimate.human",
+        "blocked": false,
+        "source": {
+          "impact": 0.75,
+          "move": 0,
+          "threshold": 2.7,
+          "evaded": false,
+          "packet_hp": 2.056,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 0.9252
+        },
+        "candidate": {
+          "impact": 3.75,
+          "move": 5.6375,
+          "threshold": 2.7,
+          "evaded": true,
+          "packet_hp": 2.056,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 0.9252
+        }
+      },
+      {
+        "id": "tmb.skill.sword.ngu_kiem.ultimate.human",
+        "blocked": true,
+        "source": {
+          "impact": 0.75,
+          "move": 0,
+          "threshold": 2.7,
+          "evaded": false,
+          "packet_hp": 2.056,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 0.9252
+        },
+        "candidate": {
+          "impact": 3.75,
+          "move": 0,
+          "threshold": 2.7,
+          "evaded": false,
+          "packet_hp": 2.056,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 0.9252
+        }
+      },
+      {
+        "id": "tmb.skill.sword.ngu_kiem.ultimate.immortal.a",
+        "blocked": false,
+        "source": {
+          "impact": 0.75,
+          "move": 0,
+          "threshold": 2.916,
+          "evaded": false,
+          "packet_hp": 2.2205,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 0.9992
+        },
+        "candidate": {
+          "impact": 3.75,
+          "move": 5.6375,
+          "threshold": 2.916,
+          "evaded": true,
+          "packet_hp": 2.2205,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 0.9992
+        }
+      },
+      {
+        "id": "tmb.skill.sword.ngu_kiem.ultimate.immortal.a",
+        "blocked": true,
+        "source": {
+          "impact": 0.75,
+          "move": 0,
+          "threshold": 2.916,
+          "evaded": false,
+          "packet_hp": 2.2205,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 0.9992
+        },
+        "candidate": {
+          "impact": 3.75,
+          "move": 0,
+          "threshold": 2.916,
+          "evaded": false,
+          "packet_hp": 2.2205,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 0.9992
+        }
+      },
+      {
+        "id": "tmb.skill.sword.ngu_kiem.ultimate.immortal.b",
+        "blocked": false,
+        "source": {
+          "impact": 0.75,
+          "move": 0,
+          "threshold": 2.916,
+          "evaded": false,
+          "packet_hp": 2.3093,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.0392
+        },
+        "candidate": {
+          "impact": 4.25,
+          "move": 6.6625,
+          "threshold": 2.916,
+          "evaded": true,
+          "packet_hp": 2.3093,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.0392
+        }
+      },
+      {
+        "id": "tmb.skill.sword.ngu_kiem.ultimate.immortal.b",
+        "blocked": true,
+        "source": {
+          "impact": 0.75,
+          "move": 0,
+          "threshold": 2.916,
+          "evaded": false,
+          "packet_hp": 2.3093,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.0392
+        },
+        "candidate": {
+          "impact": 4.25,
+          "move": 0,
+          "threshold": 2.916,
+          "evaded": false,
+          "packet_hp": 2.3093,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.0392
+        }
+      },
+      {
+        "id": "tmb.skill.sword.ngu_kiem.ultimate.divine.a",
+        "blocked": false,
+        "source": {
+          "impact": 0.75,
+          "move": 0,
+          "threshold": 3.132,
+          "evaded": false,
+          "packet_hp": 2.385,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.0732
+        },
+        "candidate": {
+          "impact": 3.75,
+          "move": 5.6375,
+          "threshold": 3.132,
+          "evaded": true,
+          "packet_hp": 2.385,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.0732
+        }
+      },
+      {
+        "id": "tmb.skill.sword.ngu_kiem.ultimate.divine.a",
+        "blocked": true,
+        "source": {
+          "impact": 0.75,
+          "move": 0,
+          "threshold": 3.132,
+          "evaded": false,
+          "packet_hp": 2.385,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.0732
+        },
+        "candidate": {
+          "impact": 3.75,
+          "move": 0,
+          "threshold": 3.132,
+          "evaded": false,
+          "packet_hp": 2.385,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.0732
+        }
+      },
+      {
+        "id": "tmb.skill.sword.ngu_kiem.ultimate.divine.b",
+        "blocked": false,
+        "source": {
+          "impact": 0.75,
+          "move": 0,
+          "threshold": 3.132,
+          "evaded": false,
+          "packet_hp": 2.4804,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.1162
+        },
+        "candidate": {
+          "impact": 4.25,
+          "move": 6.6625,
+          "threshold": 3.132,
+          "evaded": true,
+          "packet_hp": 2.4804,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.1162
+        }
+      },
+      {
+        "id": "tmb.skill.sword.ngu_kiem.ultimate.divine.b",
+        "blocked": true,
+        "source": {
+          "impact": 0.75,
+          "move": 0,
+          "threshold": 3.132,
+          "evaded": false,
+          "packet_hp": 2.4804,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.1162
+        },
+        "candidate": {
+          "impact": 4.25,
+          "move": 0,
+          "threshold": 3.132,
+          "evaded": false,
+          "packet_hp": 2.4804,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.1162
+        }
+      },
+      {
+        "id": "tmb.skill.sword.ngu_kiem.ultimate.rare.a",
+        "blocked": false,
+        "source": {
+          "impact": 0.75,
+          "move": 0,
+          "threshold": 3.348,
+          "evaded": false,
+          "packet_hp": 2.5495,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.1473
+        },
+        "candidate": {
+          "impact": 3.75,
+          "move": 5.6375,
+          "threshold": 3.348,
+          "evaded": true,
+          "packet_hp": 2.5495,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.1473
+        }
+      },
+      {
+        "id": "tmb.skill.sword.ngu_kiem.ultimate.rare.a",
+        "blocked": true,
+        "source": {
+          "impact": 0.75,
+          "move": 0,
+          "threshold": 3.348,
+          "evaded": false,
+          "packet_hp": 2.5495,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.1473
+        },
+        "candidate": {
+          "impact": 3.75,
+          "move": 0,
+          "threshold": 3.348,
+          "evaded": false,
+          "packet_hp": 2.5495,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.1473
+        }
+      },
+      {
+        "id": "tmb.skill.sword.ngu_kiem.ultimate.rare.b",
+        "blocked": false,
+        "source": {
+          "impact": 0.75,
+          "move": 0,
+          "threshold": 3.348,
+          "evaded": false,
+          "packet_hp": 2.6515,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.1932
+        },
+        "candidate": {
+          "impact": 4.25,
+          "move": 6.6625,
+          "threshold": 3.348,
+          "evaded": true,
+          "packet_hp": 2.6515,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.1932
+        }
+      },
+      {
+        "id": "tmb.skill.sword.ngu_kiem.ultimate.rare.b",
+        "blocked": true,
+        "source": {
+          "impact": 0.75,
+          "move": 0,
+          "threshold": 3.348,
+          "evaded": false,
+          "packet_hp": 2.6515,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.1932
+        },
+        "candidate": {
+          "impact": 4.25,
+          "move": 0,
+          "threshold": 3.348,
+          "evaded": false,
+          "packet_hp": 2.6515,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.1932
+        }
+      },
+      {
+        "id": "tmb.skill.sword.sat_kiem.ultimate.human",
+        "blocked": false,
+        "source": {
+          "impact": 0.75,
+          "move": 0,
+          "threshold": 2.2,
+          "evaded": false,
+          "packet_hp": 2.4672,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.1103
+        },
+        "candidate": {
+          "impact": 2.75,
+          "move": 3.5875,
+          "threshold": 1.1,
+          "evaded": true,
+          "packet_hp": 2.4672,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.1103
+        }
+      },
+      {
+        "id": "tmb.skill.sword.sat_kiem.ultimate.human",
+        "blocked": true,
+        "source": {
+          "impact": 0.75,
+          "move": 0,
+          "threshold": 2.2,
+          "evaded": false,
+          "packet_hp": 2.4672,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.1103
+        },
+        "candidate": {
+          "impact": 2.75,
+          "move": 0,
+          "threshold": 1.1,
+          "evaded": false,
+          "packet_hp": 2.4672,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.1103
+        }
+      },
+      {
+        "id": "tmb.skill.sword.sat_kiem.ultimate.immortal.a",
+        "blocked": false,
+        "source": {
+          "impact": 0.75,
+          "move": 0,
+          "threshold": 2.44,
+          "evaded": false,
+          "packet_hp": 2.6646,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.1991
+        },
+        "candidate": {
+          "impact": 3.25,
+          "move": 4.6125,
+          "threshold": 1.25,
+          "evaded": true,
+          "packet_hp": 2.9897,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.3454
+        }
+      },
+      {
+        "id": "tmb.skill.sword.sat_kiem.ultimate.immortal.a",
+        "blocked": true,
+        "source": {
+          "impact": 0.75,
+          "move": 0,
+          "threshold": 2.44,
+          "evaded": false,
+          "packet_hp": 2.6646,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.1991
+        },
+        "candidate": {
+          "impact": 3.25,
+          "move": 0,
+          "threshold": 1.25,
+          "evaded": false,
+          "packet_hp": 2.9897,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.3454
+        }
+      },
+      {
+        "id": "tmb.skill.sword.sat_kiem.ultimate.immortal.b",
+        "blocked": false,
+        "source": {
+          "impact": 0.75,
+          "move": 0,
+          "threshold": 2.44,
+          "evaded": false,
+          "packet_hp": 2.7712,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.247
+        },
+        "candidate": {
+          "impact": 2.5,
+          "move": 3.075,
+          "threshold": 1.1,
+          "evaded": true,
+          "packet_hp": 2.4461,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.1008
+        }
+      },
+      {
+        "id": "tmb.skill.sword.sat_kiem.ultimate.immortal.b",
+        "blocked": true,
+        "source": {
+          "impact": 0.75,
+          "move": 0,
+          "threshold": 2.44,
+          "evaded": false,
+          "packet_hp": 2.7712,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.247
+        },
+        "candidate": {
+          "impact": 2.5,
+          "move": 0,
+          "threshold": 1.1,
+          "evaded": false,
+          "packet_hp": 2.4461,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.1008
+        }
+      },
+      {
+        "id": "tmb.skill.sword.sat_kiem.ultimate.divine.a",
+        "blocked": false,
+        "source": {
+          "impact": 0.75,
+          "move": 0,
+          "threshold": 2.68,
+          "evaded": false,
+          "packet_hp": 2.862,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.2879
+        },
+        "candidate": {
+          "impact": 3.25,
+          "move": 4.6125,
+          "threshold": 1.25,
+          "evaded": true,
+          "packet_hp": 3.2112,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.445
+        }
+      },
+      {
+        "id": "tmb.skill.sword.sat_kiem.ultimate.divine.a",
+        "blocked": true,
+        "source": {
+          "impact": 0.75,
+          "move": 0,
+          "threshold": 2.68,
+          "evaded": false,
+          "packet_hp": 2.862,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.2879
+        },
+        "candidate": {
+          "impact": 3.25,
+          "move": 0,
+          "threshold": 1.25,
+          "evaded": false,
+          "packet_hp": 3.2112,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.445
+        }
+      },
+      {
+        "id": "tmb.skill.sword.sat_kiem.ultimate.divine.b",
+        "blocked": false,
+        "source": {
+          "impact": 0.75,
+          "move": 0,
+          "threshold": 2.68,
+          "evaded": false,
+          "packet_hp": 2.9764,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.3394
+        },
+        "candidate": {
+          "impact": 2.5,
+          "move": 3.075,
+          "threshold": 1.1,
+          "evaded": true,
+          "packet_hp": 2.6273,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.1823
+        }
+      },
+      {
+        "id": "tmb.skill.sword.sat_kiem.ultimate.divine.b",
+        "blocked": true,
+        "source": {
+          "impact": 0.75,
+          "move": 0,
+          "threshold": 2.68,
+          "evaded": false,
+          "packet_hp": 2.9764,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.3394
+        },
+        "candidate": {
+          "impact": 2.5,
+          "move": 0,
+          "threshold": 1.1,
+          "evaded": false,
+          "packet_hp": 2.6273,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.1823
+        }
+      },
+      {
+        "id": "tmb.skill.sword.sat_kiem.ultimate.rare.a",
+        "blocked": false,
+        "source": {
+          "impact": 0.75,
+          "move": 0,
+          "threshold": 2.92,
+          "evaded": false,
+          "packet_hp": 3.0594,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.3767
+        },
+        "candidate": {
+          "impact": 3.25,
+          "move": 4.6125,
+          "threshold": 1.25,
+          "evaded": true,
+          "packet_hp": 3.4326,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.5447
+        }
+      },
+      {
+        "id": "tmb.skill.sword.sat_kiem.ultimate.rare.a",
+        "blocked": true,
+        "source": {
+          "impact": 0.75,
+          "move": 0,
+          "threshold": 2.92,
+          "evaded": false,
+          "packet_hp": 3.0594,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.3767
+        },
+        "candidate": {
+          "impact": 3.25,
+          "move": 0,
+          "threshold": 1.25,
+          "evaded": false,
+          "packet_hp": 3.4326,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.5447
+        }
+      },
+      {
+        "id": "tmb.skill.sword.sat_kiem.ultimate.rare.b",
+        "blocked": false,
+        "source": {
+          "impact": 0.75,
+          "move": 0,
+          "threshold": 2.92,
+          "evaded": false,
+          "packet_hp": 3.1818,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.4318
+        },
+        "candidate": {
+          "impact": 2.5,
+          "move": 3.075,
+          "threshold": 1.1,
+          "evaded": true,
+          "packet_hp": 2.8085,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.2638
+        }
+      },
+      {
+        "id": "tmb.skill.sword.sat_kiem.ultimate.rare.b",
+        "blocked": true,
+        "source": {
+          "impact": 0.75,
+          "move": 0,
+          "threshold": 2.92,
+          "evaded": false,
+          "packet_hp": 3.1818,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.4318
+        },
+        "candidate": {
+          "impact": 2.5,
+          "move": 0,
+          "threshold": 1.1,
+          "evaded": false,
+          "packet_hp": 2.8085,
+          "lethal_if_hit": true,
+          "guard55_packet_hp": 1.2638
+        }
+      }
+    ],
+    "pairTests": [
+      {
+        "a": "tmb.skill.sword.sat_kiem.active_03.immortal.a",
+        "b": "tmb.skill.sword.sat_kiem.active_03.immortal.b",
+        "raw_pair": 3.8556,
+        "new_pair": 3.8556,
+        "raw_cd_pair": 21.7949,
+        "new_cd_pair": 21.7949,
+        "a_ratio": 2.1206,
+        "b_ratio": 1.735,
+        "a_cd": 12.2051,
+        "b_cd": 9.5898,
+        "a_packet_vs_b": 1.2222,
+        "b_sustained_vs_a": 1.0413
+      },
+      {
+        "a": "tmb.skill.sword.sat_kiem.active_03.divine.a",
+        "b": "tmb.skill.sword.sat_kiem.active_03.divine.b",
+        "raw_pair": 4.1411999999999995,
+        "new_pair": 4.1412,
+        "raw_cd_pair": 20.2917,
+        "new_cd_pair": 20.2917,
+        "a_ratio": 2.2777,
+        "b_ratio": 1.8635,
+        "a_cd": 11.3634,
+        "b_cd": 8.9283,
+        "a_packet_vs_b": 1.2223,
+        "b_sustained_vs_a": 1.0413
+      },
+      {
+        "a": "tmb.skill.sword.sat_kiem.ultimate.immortal.a",
+        "b": "tmb.skill.sword.sat_kiem.ultimate.immortal.b",
+        "raw_pair": 7.9315,
+        "new_pair": 7.9315,
+        "raw_cd_pair": 61.7522,
+        "new_cd_pair": 61.7522,
+        "a_ratio": 4.3623,
+        "b_ratio": 3.5692,
+        "a_cd": 34.5812,
+        "b_cd": 27.171,
+        "a_packet_vs_b": 1.2222,
+        "b_sustained_vs_a": 1.0413
+      },
+      {
+        "a": "tmb.skill.sword.sat_kiem.ultimate.divine.a",
+        "b": "tmb.skill.sword.sat_kiem.ultimate.divine.b",
+        "raw_pair": 8.519,
+        "new_pair": 8.519,
+        "raw_cd_pair": 57.493300000000005,
+        "new_cd_pair": 57.4933,
+        "a_ratio": 4.6855,
+        "b_ratio": 3.8335,
+        "a_cd": 32.1962,
+        "b_cd": 25.2971,
+        "a_packet_vs_b": 1.2223,
+        "b_sustained_vs_a": 1.0413
+      },
+      {
+        "a": "tmb.skill.sword.sat_kiem.ultimate.rare.a",
+        "b": "tmb.skill.sword.sat_kiem.ultimate.rare.b",
+        "raw_pair": 9.1066,
+        "new_pair": 9.1066,
+        "raw_cd_pair": 53.7842,
+        "new_cd_pair": 53.7842,
+        "a_ratio": 5.0086,
+        "b_ratio": 4.098,
+        "a_cd": 30.1192,
+        "b_cd": 23.665,
+        "a_packet_vs_b": 1.2222,
+        "b_sustained_vs_a": 1.0413
+      }
+    ],
+    "guardCases": [
+      {
+        "name": "strong overlap",
+        "root": "strong",
+        "loss": 45,
+        "actual_marginal": 35,
+        "full_guard_reduction": 55
+      },
+      {
+        "name": "weak after expiry",
+        "root": "weak",
+        "loss": 80,
+        "actual_marginal": 20,
+        "full_guard_reduction": 20
+      },
+      {
+        "name": "all expired",
+        "root": null,
+        "loss": 100,
+        "actual_marginal": 0,
+        "full_guard_reduction": 0
+      },
+      {
+        "name": "lethal even guarded",
+        "root": "g",
+        "loss": 100,
+        "actual_marginal": 0,
+        "full_guard_reduction": 0
+      },
+      {
+        "name": "with unrelated shield",
+        "root": "g",
+        "loss": 15,
+        "actual_marginal": 55,
+        "full_guard_reduction": 55
+      },
+      {
+        "name": "identical overlap not double credit",
+        "root": "a",
+        "loss": 45,
+        "actual_marginal": 0,
+        "full_guard_reduction": 55
+      }
+    ],
+    "reflect_profiles": [
+      {
+        "generation": "human",
+        "lineage": "base",
+        "contexts": [
+          {
+            "kind": "incoming_basic_direct",
+            "profiles": 1,
+            "ratio": 0.18,
+            "raw_reflect_for_55_saved": 9.9
+          },
+          {
+            "kind": "incoming_nonultimate_active_direct",
+            "profiles": 1,
+            "ratio": 0.18,
+            "raw_reflect_for_55_saved": 9.9
+          },
+          {
+            "kind": "incoming_ultimate_direct",
+            "profiles": 1,
+            "ratio": 0.24,
+            "raw_reflect_for_55_saved": 13.2
+          },
+          {
+            "kind": "dot",
+            "profiles": 0,
+            "ratio": 0,
+            "raw_reflect_for_55_saved": 0
+          },
+          {
+            "kind": "reflect",
+            "profiles": 0,
+            "ratio": 0,
+            "raw_reflect_for_55_saved": 0
+          },
+          {
+            "kind": "unknown",
+            "profiles": 0,
+            "ratio": 0,
+            "raw_reflect_for_55_saved": 0
+          }
+        ]
+      },
+      {
+        "generation": "immortal",
+        "lineage": "a",
+        "contexts": [
+          {
+            "kind": "incoming_basic_direct",
+            "profiles": 1,
+            "ratio": 0.1944,
+            "raw_reflect_for_55_saved": 10.692
+          },
+          {
+            "kind": "incoming_nonultimate_active_direct",
+            "profiles": 1,
+            "ratio": 0.1944,
+            "raw_reflect_for_55_saved": 10.692
+          },
+          {
+            "kind": "incoming_ultimate_direct",
+            "profiles": 1,
+            "ratio": 0.2592,
+            "raw_reflect_for_55_saved": 14.256
+          },
+          {
+            "kind": "dot",
+            "profiles": 0,
+            "ratio": 0,
+            "raw_reflect_for_55_saved": 0
+          },
+          {
+            "kind": "reflect",
+            "profiles": 0,
+            "ratio": 0,
+            "raw_reflect_for_55_saved": 0
+          },
+          {
+            "kind": "unknown",
+            "profiles": 0,
+            "ratio": 0,
+            "raw_reflect_for_55_saved": 0
+          }
+        ]
+      },
+      {
+        "generation": "immortal",
+        "lineage": "b",
+        "contexts": [
+          {
+            "kind": "incoming_basic_direct",
+            "profiles": 1,
+            "ratio": 0.2022,
+            "raw_reflect_for_55_saved": 11.121
+          },
+          {
+            "kind": "incoming_nonultimate_active_direct",
+            "profiles": 1,
+            "ratio": 0.2022,
+            "raw_reflect_for_55_saved": 11.121
+          },
+          {
+            "kind": "incoming_ultimate_direct",
+            "profiles": 1,
+            "ratio": 0.26955,
+            "raw_reflect_for_55_saved": 14.8253
+          },
+          {
+            "kind": "dot",
+            "profiles": 0,
+            "ratio": 0,
+            "raw_reflect_for_55_saved": 0
+          },
+          {
+            "kind": "reflect",
+            "profiles": 0,
+            "ratio": 0,
+            "raw_reflect_for_55_saved": 0
+          },
+          {
+            "kind": "unknown",
+            "profiles": 0,
+            "ratio": 0,
+            "raw_reflect_for_55_saved": 0
+          }
+        ]
+      },
+      {
+        "generation": "divine",
+        "lineage": "a",
+        "contexts": [
+          {
+            "kind": "incoming_basic_direct",
+            "profiles": 1,
+            "ratio": 0.2088,
+            "raw_reflect_for_55_saved": 11.484
+          },
+          {
+            "kind": "incoming_nonultimate_active_direct",
+            "profiles": 1,
+            "ratio": 0.2088,
+            "raw_reflect_for_55_saved": 11.484
+          },
+          {
+            "kind": "incoming_ultimate_direct",
+            "profiles": 1,
+            "ratio": 0.2784,
+            "raw_reflect_for_55_saved": 15.312
+          },
+          {
+            "kind": "dot",
+            "profiles": 0,
+            "ratio": 0,
+            "raw_reflect_for_55_saved": 0
+          },
+          {
+            "kind": "reflect",
+            "profiles": 0,
+            "ratio": 0,
+            "raw_reflect_for_55_saved": 0
+          },
+          {
+            "kind": "unknown",
+            "profiles": 0,
+            "ratio": 0,
+            "raw_reflect_for_55_saved": 0
+          }
+        ]
+      },
+      {
+        "generation": "divine",
+        "lineage": "b",
+        "contexts": [
+          {
+            "kind": "incoming_basic_direct",
+            "profiles": 1,
+            "ratio": 0.2172,
+            "raw_reflect_for_55_saved": 11.946
+          },
+          {
+            "kind": "incoming_nonultimate_active_direct",
+            "profiles": 1,
+            "ratio": 0.2172,
+            "raw_reflect_for_55_saved": 11.946
+          },
+          {
+            "kind": "incoming_ultimate_direct",
+            "profiles": 1,
+            "ratio": 0.2895,
+            "raw_reflect_for_55_saved": 15.9225
+          },
+          {
+            "kind": "dot",
+            "profiles": 0,
+            "ratio": 0,
+            "raw_reflect_for_55_saved": 0
+          },
+          {
+            "kind": "reflect",
+            "profiles": 0,
+            "ratio": 0,
+            "raw_reflect_for_55_saved": 0
+          },
+          {
+            "kind": "unknown",
+            "profiles": 0,
+            "ratio": 0,
+            "raw_reflect_for_55_saved": 0
+          }
+        ]
+      }
+    ],
+    "pace": [
+      {
+        "class": "basic",
+        "H": 120,
+        "lv20": 7.88,
+        "lv60": 51.08,
+        "lv80": 82.69,
+        "calendar_duty35_opportunity70": 489.8
+      },
+      {
+        "class": "mobility",
+        "H": 120,
+        "lv20": 7.88,
+        "lv60": 51.08,
+        "lv80": 82.69,
+        "calendar_duty35_opportunity70": 489.8
+      },
+      {
+        "class": "active",
+        "H": 160,
+        "lv20": 10.5,
+        "lv60": 68.11,
+        "lv80": 110.26,
+        "calendar_duty35_opportunity70": 653.06
+      },
+      {
+        "class": "ultimate",
+        "H": 180,
+        "lv20": 11.82,
+        "lv60": 76.63,
+        "lv80": 124.04,
+        "calendar_duty35_opportunity70": 734.69
+      },
+      {
+        "class": "passive",
+        "H": 140,
+        "lv20": 9.19,
+        "lv60": 59.6,
+        "lv80": 96.48,
+        "calendar_duty35_opportunity70": 571.43
+      }
+    ],
+    "limitations": "Pure paper model, straight radial escape or blocked path; not actual A*, actual monster AI, combat, Boss, gear/roots/technique, Save migration or Godot. Source vs candidate response assumes same hypothetical defender policy, not current AI. Prior 20 checks retained."
+  }
 }

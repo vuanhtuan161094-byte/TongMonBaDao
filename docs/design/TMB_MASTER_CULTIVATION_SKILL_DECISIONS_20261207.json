@@ -204,7 +204,7 @@
     "VFX production",
     "release"
   ],
-  "research_state": "W01 183-node coordinated research candidates delivered; 0/36 owner-accepted branches. Grandmaster damage envelope selected; shared mastery/AI/utility/gate decisions and native counterplay remain pending.",
+  "research_state": "W01 final review candidates on existing 183 records. M17 damage envelope owner-selected, other M15–M22 choices and explicit node deltas pending. 0/36 owner accepted. No gameplay authorization.",
   "pending_systems_review": {
     "status": "PROPOSED_OWNER_REVIEW",
     "audit_baseline": "b53c4fbc9c43ea7b0a7b346b01c9ad15f229011b",
@@ -216,7 +216,14 @@
         "status": "PENDING",
         "alternatives": "A: keep node 12/3 caps; B: each node 100 independent levels; C: 100 family mastery levels shared across generations; retain node learning and branch practice gates.",
         "recommendation": "C",
-        "rule": "Research a family display level from one authoritative progression ledger; no double XP or automatic successor ownership; preserve legacy raw XP and existing gate units pending approved migration."
+        "rule": "Research a family display level from one authoritative progression ledger; no double XP or automatic successor ownership; preserve legacy raw XP and existing gate units pending approved migration.",
+        "final_review_recommendation": {
+          "choice": "C",
+          "status": "PENDING_OWNER_REVIEW",
+          "proposal": "100 shared family levels, 32 trainable families +3 derived innate families, four higher common forms derived from highest legal equipped lineage, exact personal ownership/rare receipt separate.",
+          "hold": "Save schema/migration and implementation",
+          "source": "docs/design/TMB_GRANDMASTER_SWORD_DESIGN_20261207.md#10-final-review-candidate--owner-gate"
+        }
       },
       {
         "id": "M16",
@@ -224,7 +231,14 @@
         "status": "PENDING",
         "alternatives": "A: constant XP/cast only; B: time only; C: meaningful practice receipts normalized by eligible opportunity/cadence, limited training/mentoring options.",
         "recommendation": "C",
-        "rule": "No penalty for long-CD support/ultimates, no idle or overheal XP; measure accepted event rate, wall-clock time, job tradeoff, 4096 history and bounded storage."
+        "rule": "No penalty for long-CD support/ultimates, no idle or overheal XP; measure accepted event rate, wall-clock time, job tradeoff, 4096 history and bounded storage.",
+        "final_review_recommendation": {
+          "choice": "C",
+          "status": "PENDING_OWNER_REVIEW",
+          "proposal": "Normalized cumulative XP 100000u^1.65; qualified reference hours basic120/mobility120/active160/ultimate180/passive140; actual distinct roots, opportunity time bounded, context-qualified passives, raw gates separate.",
+          "hold": "Actual trace calibration, storage and migration; not a rate change in runtime",
+          "source": "docs/design/TMB_GRANDMASTER_SWORD_DESIGN_20261207.md#10-final-review-candidate--owner-gate"
+        }
       },
       {
         "id": "M17",
@@ -247,6 +261,13 @@
           "source_pin": "b945bc04d0d9f18859239f46f8aa03f275468cf9",
           "previous_lab": "d8c729d3fb690007949d462d8994f3429c54e120",
           "scope": "Design damage envelope only; not implementation, utility approval, 183-node acceptance or full M15–M22 approval."
+        },
+        "final_review_recommendation": {
+          "choice": "C-GM",
+          "status": "PENDING_OWNER_REVIEW",
+          "proposal": "Already selected damage caps ×3.5/×6/×8 and p1.35 preserved. Pending guard .55 candidate, passive delta ×2, tempo/reflect ×1.5, mobility duration ×2/+≤1s; explicit 10 Sát A/B base/CD pairs, seven Thiết Bích duration candidates, 14 offensive ultimate commitment floors and two A heavy-active warning floors, contextual passive channels.",
+          "hold": "Owner approval of explicit base/timing/utility deltas, no gameplay or global stats edits",
+          "source": "docs/design/TMB_GRANDMASTER_SWORD_DESIGN_20261207.md#10-final-review-candidate--owner-gate"
         }
       },
       {
@@ -255,7 +276,14 @@
         "status": "PENDING",
         "alternatives": "A: auto use all whenever ready; B: add more skill slots/trees; C: retain M10 and branch lineage, meaningful priorities, tactics, technique/gear synergy, opportunity cost of mastery.",
         "recommendation": "C",
-        "rule": "No manual micro or new slots; propose 2-3 role policies with actual observable effects; same-realm A/B choices and fallback, no mandatory one-of-each school."
+        "rule": "No manual micro or new slots; propose 2-3 role policies with actual observable effects; same-realm A/B choices and fallback, no mandatory one-of-each school.",
+        "final_review_recommendation": {
+          "choice": "C",
+          "status": "PENDING_OWNER_REVIEW",
+          "proposal": "Observable legal action/geometry, distinct six lineages, 8s opportunity hold with fallback, guard before impact and legal escape, no forced waste, no free cancel, no omniscience.",
+          "hold": "Actual selectors and AI/runtime validation; no Monster/Boss change",
+          "source": "docs/design/TMB_GRANDMASTER_SWORD_DESIGN_20261207.md#10-final-review-candidate--owner-gate"
+        }
       },
       {
         "id": "M19",
@@ -263,7 +291,14 @@
         "status": "PENDING",
         "alternatives": "A: every realm unlock new effect; B: only raw stats except wave boundaries; C: coherent capability tiers with consolidation realms, existing lower forms preserved.",
         "recommendation": "C",
-        "rule": "Use approved 30x2 map, visible milestone, actual eligibility and source, qualitative effects only where fit, avoid automatic buffs or a third realm track."
+        "rule": "Use approved 30x2 map, visible milestone, actual eligibility and source, qualitative effects only where fit, avoid automatic buffs or a third realm track.",
+        "final_review_recommendation": {
+          "choice": "C",
+          "status": "PENDING_OWNER_REVIEW",
+          "proposal": "Existing paired 30×2 progression, distinct body/tu vi, 1/11/21 forms, 21/25/29 techniques, no automatic skill grant or mastery barrier to major breakthrough.",
+          "hold": "New real advanced mechanics outside approved consumer",
+          "source": "docs/design/TMB_GRANDMASTER_SWORD_DESIGN_20261207.md#10-final-review-candidate--owner-gate"
+        }
       },
       {
         "id": "M20",
@@ -271,7 +306,14 @@
         "status": "PENDING",
         "alternatives": "A: manual study independent of sect economy; B: new mandatory currency and facility chain; C: link existing archive, study, practice, mentor, Tông chủ choices and funded time/stock.",
         "recommendation": "C",
-        "rule": "One main job, D10/R24, no price/rate change, legal new recruit catch-up proposal via existing mentoring/qualified training; avoid mandatory grind loop."
+        "rule": "One main job, D10/R24, no price/rate change, legal new recruit catch-up proposal via existing mentoring/qualified training; avoid mandatory grind loop.",
+        "final_review_recommendation": {
+          "choice": "C",
+          "status": "PENDING_OWNER_REVIEW",
+          "proposal": "Actual paid source and personal receipt, no automatic inheritance. Proposed catch-up ×2 only to min(60,mentor−20); two missing Hộ rare effect routes exact parent, R21, 40 receipts, raw2500, main mastery≥3.",
+          "hold": "Sword mentor and rare acquisition routes/quotes remain HOLD under ECONOMY FREEZE",
+          "source": "docs/design/TMB_GRANDMASTER_SWORD_DESIGN_20261207.md#10-final-review-candidate--owner-gate"
+        }
       },
       {
         "id": "M21",
@@ -279,7 +321,14 @@
         "status": "PENDING",
         "alternatives": "A: new systems and bars for each; B: decorative only; C: limited advanced behavior attached to existing node/technique, shared primitive catalogue and concise UI.",
         "recommendation": "C",
-        "rule": "Pháp Thân same actor; Tướng visual/state/true summon explicit, Vực finite, Tắc bounded, Đại Đạo completion identity. Explain one source, one state, one resolution channel, no hit inflation."
+        "rule": "Pháp Thân same actor; Tướng visual/state/true summon explicit, Vực finite, Tắc bounded, Đại Đạo completion identity. Explain one source, one state, one resolution channel, no hit inflation.",
+        "final_review_recommendation": {
+          "choice": "C",
+          "status": "PENDING_OWNER_REVIEW",
+          "proposal": "Body12 same actor/Pháp Thân basis, R15 Tướng visual semantics, R18 committed finite geometry or protection first slice, R21 bounded action rule, R30 history. No persistent aura or new universal state implied.",
+          "hold": "Real persistent Vực/Tắc/actor or VFX activation separately authorized",
+          "source": "docs/design/TMB_GRANDMASTER_SWORD_DESIGN_20261207.md#10-final-review-candidate--owner-gate"
+        }
       },
       {
         "id": "M22",
@@ -287,7 +336,14 @@
         "status": "PENDING",
         "alternatives": "A: author all 36 immediately; B: start art from names; C: vertical-slice design and quantitative paper tests of one complete school first, then owner approves research standard for remaining waves.",
         "recommendation": "C",
-        "rule": "W01 source audit may proceed; no branch design acceptance until shared mastery/AI/gates locked; no runtime/VFX until authorization."
+        "rule": "W01 source audit may proceed; no branch design acceptance until shared mastery/AI/gates locked; no runtime/VFX until authorization.",
+        "final_review_recommendation": {
+          "choice": "C",
+          "status": "PENDING_OWNER_REVIEW",
+          "proposal": "Review 183 exact final_review node proposals and shared rules before other schools; separate design acceptance from native/earned/Save validation.",
+          "hold": "No automatic wave2, runtime or branch acceptance",
+          "source": "docs/design/TMB_GRANDMASTER_SWORD_DESIGN_20261207.md#10-final-review-candidate--owner-gate"
+        }
       }
     ],
     "audit": {
@@ -308,7 +364,7 @@
         "hit_count": 2
       }
     },
-    "research_state": "W01 183-node coordinated research candidates delivered; 0/36 owner-accepted branches. Grandmaster damage envelope selected; shared mastery/AI/utility/gate decisions and native counterplay remain pending.",
+    "research_state": "W01 final review candidates on existing 183 records. M17 damage envelope owner-selected, other M15–M22 choices and explicit node deltas pending. 0/36 owner accepted. No gameplay authorization.",
     "lab": {
       "status": "PROPOSED_OWNER_REVIEW",
       "owner_rejected_example_cap_20_percent": true,
@@ -482,17 +538,116 @@
         "M17 utility and node acceptance"
       ],
       "open_blockers": [
-        "basic receipt once per encounter",
-        "Sword A/B selectors not implemented; guard default self",
-        "guard source expiry/actual mitigation attribution",
-        "reflect passive overlap",
-        "two rare guard R24 routes missing; fee not approved",
-        "same-tier burst counterplay unresolved",
-        "family ledger/migration/mentorship",
-        "source display name conflicts",
-        "actual gear/root/technique/native tests"
+        "Owner review of final candidate node deltas/utility/context scopes and M15–M22 ballot",
+        "Actual AI/guard/passive/derived-mastery consumer integration and exact native/earned counterplay",
+        "Sword mentoring and two missing guard rare R24 routes/fees HOLD",
+        "family ledger migration/storage approval and actual qualified-time calibration",
+        "actual gear/root/technique/Save continuity and 30-hunter throughput"
       ],
-      "branches_owner_accepted": 0
+      "branches_owner_accepted": 0,
+      "final_review": {
+        "status": "FINAL_REVIEW_CANDIDATE_OWNER_DECISION_REQUIRED",
+        "source_pin": "d13f5520f3e7a446dce2aee742983cfe52d3efc0",
+        "previous": "52b1cd596062677bd4fec0421198f8ae82b36a16",
+        "report": "docs/design/TMB_GRANDMASTER_SWORD_DESIGN_20261207.md#10-final-review-candidate--owner-gate",
+        "qa": "docs/design/TMB_GRANDMASTER_SWORD_DESIGN_QA_20261207.json",
+        "model": "docs/design/TMB_GRANDMASTER_SWORD_DESIGN_QA_20261207.mjs",
+        "counts": {
+          "nodes": 183,
+          "families": 35,
+          "trainable_families": 32,
+          "innate_families": 3,
+          "derived_common": 4,
+          "declared_routes": 160,
+          "techniques": 28,
+          "new_assertions_pass": 22,
+          "prior_assertions": 20,
+          "paired_counterplay_fixtures": 6048,
+          "packet_evaluations": 12096,
+          "successor_checks": 136,
+          "damage_base_cd_candidate_nodes": 10,
+          "guard_duration_candidate_nodes": 7,
+          "offensive_ult_forms": 14
+        },
+        "packet_evidence": {
+          "open_pairs": 3024,
+          "source_open_evaded": 580,
+          "candidate_open_evaded": 2280,
+          "normal_speed_open_pairs": 672,
+          "source_normal_speed_evaded": 236,
+          "candidate_normal_speed_evaded": 672,
+          "blocked_pairs": 3024,
+          "blocked_evaded": 0
+        },
+        "ballot": [
+          {
+            "id": "M15",
+            "choice": "C",
+            "proposal": "100 shared family levels, 32 trainable families +3 derived innate families, four higher common forms derived from highest legal equipped lineage, exact personal ownership/rare receipt separate.",
+            "hold": "Save schema/migration and implementation",
+            "status": "PENDING_OWNER_REVIEW"
+          },
+          {
+            "id": "M16",
+            "choice": "C",
+            "proposal": "Normalized cumulative XP 100000u^1.65; qualified reference hours basic120/mobility120/active160/ultimate180/passive140; actual distinct roots, opportunity time bounded, context-qualified passives, raw gates separate.",
+            "hold": "Actual trace calibration, storage and migration; not a rate change in runtime",
+            "status": "PENDING_OWNER_REVIEW"
+          },
+          {
+            "id": "M17",
+            "choice": "C-GM",
+            "proposal": "Already selected damage caps ×3.5/×6/×8 and p1.35 preserved. Pending guard .55 candidate, passive delta ×2, tempo/reflect ×1.5, mobility duration ×2/+≤1s; explicit 10 Sát A/B base/CD pairs, seven Thiết Bích duration candidates, 14 offensive ultimate commitment floors and two A heavy-active warning floors, contextual passive channels.",
+            "hold": "Owner approval of explicit base/timing/utility deltas, no gameplay or global stats edits",
+            "status": "PENDING_OWNER_REVIEW"
+          },
+          {
+            "id": "M18",
+            "choice": "C",
+            "proposal": "Observable legal action/geometry, distinct six lineages, 8s opportunity hold with fallback, guard before impact and legal escape, no forced waste, no free cancel, no omniscience.",
+            "hold": "Actual selectors and AI/runtime validation; no Monster/Boss change",
+            "status": "PENDING_OWNER_REVIEW"
+          },
+          {
+            "id": "M19",
+            "choice": "C",
+            "proposal": "Existing paired 30×2 progression, distinct body/tu vi, 1/11/21 forms, 21/25/29 techniques, no automatic skill grant or mastery barrier to major breakthrough.",
+            "hold": "New real advanced mechanics outside approved consumer",
+            "status": "PENDING_OWNER_REVIEW"
+          },
+          {
+            "id": "M20",
+            "choice": "C",
+            "proposal": "Actual paid source and personal receipt, no automatic inheritance. Proposed catch-up ×2 only to min(60,mentor−20); two missing Hộ rare effect routes exact parent, R21, 40 receipts, raw2500, main mastery≥3.",
+            "hold": "Sword mentor and rare acquisition routes/quotes remain HOLD under ECONOMY FREEZE",
+            "status": "PENDING_OWNER_REVIEW"
+          },
+          {
+            "id": "M21",
+            "choice": "C",
+            "proposal": "Body12 same actor/Pháp Thân basis, R15 Tướng visual semantics, R18 committed finite geometry or protection first slice, R21 bounded action rule, R30 history. No persistent aura or new universal state implied.",
+            "hold": "Real persistent Vực/Tắc/actor or VFX activation separately authorized",
+            "status": "PENDING_OWNER_REVIEW"
+          },
+          {
+            "id": "M22",
+            "choice": "C",
+            "proposal": "Review 183 exact final_review node proposals and shared rules before other schools; separate design acceptance from native/earned/Save validation.",
+            "hold": "No automatic wave2, runtime or branch acceptance",
+            "status": "PENDING_OWNER_REVIEW"
+          }
+        ],
+        "selected_damage_caps_unchanged": true,
+        "owner_accepted_branches": 0,
+        "not_runtime": true,
+        "limitations": [
+          "synthetic radial escape and blocked-path fixture only, not actual AI, A*, PvE win rate or integrated fight balance",
+          "actual root/equipment/technique and downstream receipts unverified",
+          "proposed Sword rare routes and mentoring not active; no price approval",
+          "Save migration/storage design HOLD",
+          "persistent advanced state and VFX HOLD"
+        ]
+      }
     }
   }
 }

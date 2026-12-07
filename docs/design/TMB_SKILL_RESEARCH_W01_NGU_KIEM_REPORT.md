@@ -117,3 +117,8 @@ Use actual observable threat, target geometry, legal action and stable fallback.
 ## R5 — VFX / handoff
 
 Source keys unchanged, actual caster/target/path anchor, projection25:13, real cast/release/hit/status/expiry only. Visual copies not hit count. VFX HOLD. 20/20 combined static/paper checks. Owner review remaining shared decisions, names, rare, burst and consumer before wave2. RESEARCH_CANDIDATE.
+
+
+## Final-review reconciliation (2026-12-07)
+Read [coordinator §10](TMB_GRANDMASTER_SWORD_DESIGN_20261207.md#10-final-review-candidate--owner-gate) and `final_review` in the existing node manifest for the current proposal. Original `source`, `source_route` and earlier `design` values are retained as historical baseline; explicit final-review candidate parameters supersede only earlier candidate suggestions, not gameplay. Shared Grandmaster caps selected, other M15–M22 and node deltas pending approval. The 6048 paired fixtures and 22 new assertions are offline contract checks, not Godot/Save/AI acceptance. Common higher basic/mobility forms are derived; innate has no personal mastery. No actual route, game data, runtime or VFX changes.
+Vân Du prioritizes actual threatened targets and retains the source range advantage; Kiếm Trận prioritizes cluster geometry. Offensive ultimate minimum world warning Human/A 3.5s, B 4s, fixed source circle center and unchanged hit budget. Context scopes distinguish ordinary damage vs ultimate, crit/tempo on authored families. No source ratio, radius or target-cap changes proposed for Ngự Kiếm. Persistent Vực/Tắc remains HOLD.
