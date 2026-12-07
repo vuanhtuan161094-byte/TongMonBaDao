@@ -89,7 +89,8 @@ def main():
         if not name or PurePosixPath(name).suffix.casefold() not in ALLOWED:
             continue
         lower = name.casefold()
-        if not args.history and (historical.intersection(lower.split("/")) or name in excluded_exact or "legacy" in lower):
+        history_segments = historical - {"qa"} if args.domain == "ci" and name.startswith("tools/qa/") else historical
+        if not args.history and (history_segments.intersection(lower.split("/")) or name in excluded_exact or "legacy" in lower):
             continue
         if domain and name not in priority and not name.startswith(tuple(domain["roots"])):
             continue

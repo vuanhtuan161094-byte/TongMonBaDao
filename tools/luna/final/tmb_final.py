@@ -43,7 +43,10 @@ def eligible(p, history, active=None, roots=None):
         return False  # read these explicitly from START, not ranked excerpts
     if p in (active or set()):
         return True
-    return p.startswith(roots if roots is not None else ('godot/src/', 'godot/scenes/', 'godot/data/')) and not any(x in p.lower().split('/') for x in ('archive', 'outputs', 'qa_evidence', 'labs', 'qa', 'handoffs')) and 'legacy' not in p.lower() and Path(p).suffix.lower() != '.md'
+    historical = {'archive', 'outputs', 'qa_evidence', 'labs', 'qa', 'handoffs'}
+    if roots is not None and 'tools/qa/' in roots and p.startswith('tools/qa/'):
+        historical.remove('qa')
+    return p.startswith(roots if roots is not None else ('godot/src/', 'godot/scenes/', 'godot/data/')) and not historical.intersection(p.lower().split('/')) and 'legacy' not in p.lower() and Path(p).suffix.lower() != '.md'
 
 
 def read(root, p):
