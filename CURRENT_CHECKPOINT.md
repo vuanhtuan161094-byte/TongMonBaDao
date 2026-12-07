@@ -11,6 +11,9 @@ Cập nhật 07/12/2026 ICT. Owner: BLENDER MASTER COMPLETION. Duy nhất Draft 
 
 **MASTER GAME DESIGN LAB (owner research scope, 07/12/2026):** [M15–M22 lab](docs/design/TMB_MASTER_GAME_DESIGN_LAB_20261207.md) + [results](docs/design/TMB_MASTER_GAME_DESIGN_LAB_RESULTS_20261207.json). Read pin `c62a4e9a3286a94820ceef545333b1218535472f`; 183 nodes/35 families/160 direct routes, 30×2 capability rows, 360 paper scenarios, 12/12 paper/static assertions. Owner rejects +20% cap; ×2.5 basic/×4 active/×5 ultimate, bounded utility/passives, family100 and reference time candidates pending explicit approval. Sword mentor consumer absent; catch-up HOLD. Sát/Hộ lineage label conflict documented, no rename. M01–M14 locked; M15–M22 pending; W01 0/36 accepted. No gameplay, Save, EXP/Core/Boss, ECONOMY, VFX, CI/workflow or main merge change. Parallel queues preserved.
 
+**ULTRA MASTERY LAB (owner B research, 07/12/2026):** [report](docs/design/TMB_ULTRA_MASTERY_LAB_20261207.md) + [summary](docs/design/TMB_ULTRA_MASTERY_RESULTS_20261207.json). Inherits c161a6dd; 5730 synthetic timeline cases, 350 packet checks, 12/12 offline assertions. Compared 2.5/4/5, 3.5/6/8, 5/8/10 with locked Core/DEF; propose Ultra ceiling and reward p1.35, not approved; same-tier burst/tempo risk explicitly open. Grandmaster fallback. No actual PvE/AI/gear/boss validation; M15–M22 pending, W01 acceptance unchanged; no gameplay, Save, EXP/Core/Boss, ECONOMY/VFX/CI/main changes. Parallel queues preserved.
+
+
 
 ## 1. Baseline và Save duy nhất
 | Mục | Giá trị |
