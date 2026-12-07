@@ -49,6 +49,8 @@ on:
       - 'tools/art/original_world_factory/render_ci267_isometric.py'
       - 'tools/art/original_world_factory/prepare_imperial_art.py'
       - 'tools/art/original_world_factory/render_imperial_total_art.py'
+      - 'tools/art/original_world_factory/prepare_imperial_workers.py'
+      - 'tools/art/original_world_factory/render_imperial_workers.py'
       - 'tools/qa/check_lean_workflow_triggers.py'
       - 'tools/qa/install_godot_linux.sh'
       - 'tools/qa/seed_godot_global_class_registry.py'
@@ -859,5 +861,49 @@ jobs:
         with:
           name: imperial-total-art-${{ github.sha }}
           path: ${{ runner.temp }}/imperial-total-art/
+          if-no-files-found: warn
+          retention-days: 14
+
+  imperial_workers:
+    name: Imperial R1 / eight canonical profession exterior visual fixture
+    if: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[imperial-workers]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Download exact frozen CI272 R1 Blender exterior
+        uses: actions/download-artifact@v4
+        with:
+          name: imperial-total-art-296eea0a752d82dde0f325ae8e18e6011ca8114b
+          run-id: 47763750605
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/ci272-original
+      - name: Verify frozen exterior and prepare exact AT13 frames
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          printf '%s  %s\n' '5dd2527f21684cc9a13e454bb34dc28e9e05990d23a1411290bd81fa5deea475' "$RUNNER_TEMP/ci272-original/TMB_IMPERIAL_TOTAL_ART.blend" 'c3c1a1b648367717887ae3ad0f0c789e8fe5b6f4fb0703ca52ebe7fe0bcefd99' "$RUNNER_TEMP/ci272-original/TMB_IMPERIAL_TOTAL_ART_ISOMETRIC.png" '876d65662519d221c925a8bce6972cbc0971ff21a129a42395746e205472177d' "$RUNNER_TEMP/ci272-original/TMB_IMPERIAL_TOTAL_ART_TOP.png" | sha256sum -c -
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-pil
+          blender --version
+          python3 -m py_compile tools/art/original_world_factory/prepare_imperial_workers.py tools/art/original_world_factory/render_imperial_workers.py
+          /usr/bin/python3 tools/art/original_world_factory/prepare_imperial_workers.py --out "$RUNNER_TEMP/imperial-worker-packet"
+      - name: Actual Blender worker visibility, support and unchanged exterior gate
+        run: |
+          set -euo pipefail
+          blender -b "$RUNNER_TEMP/ci272-original/TMB_IMPERIAL_TOTAL_ART.blend" -t 4 --python-exit-code 1 --python tools/art/original_world_factory/render_imperial_workers.py -- "$RUNNER_TEMP/imperial-worker-packet" "$RUNNER_TEMP/imperial-workers"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: imperial-workers-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/imperial-workers/
+            ${{ runner.temp }}/imperial-worker-packet/worker_packet.json
+            ${{ runner.temp }}/imperial-worker-packet/AT13_EIGHT_PROFESSION_CONTACT.jpg
           if-no-files-found: warn
           retention-days: 14
