@@ -238,6 +238,7 @@ def render(base,workers,out):
 if __name__=="__main__":
     args=sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else sys.argv[1:]
     ap=argparse.ArgumentParser();ap.add_argument("--base",type=Path,required=True);ap.add_argument("--workers",type=Path,required=True);ap.add_argument("--out",type=Path,required=True);ap.add_argument("--verify",action="store_true")
-    a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+    # CI284: parse only the script arguments, not Blender host flags.
+    a=ap.parse_args(args);a.out.mkdir(parents=True,exist_ok=True)
     if a.verify:verify(a.base,a.workers,a.out)
     else:render(a.base,a.workers,a.out)
