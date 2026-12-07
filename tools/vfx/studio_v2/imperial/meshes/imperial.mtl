@@ -1,0 +1,40 @@
+newmtl jade
+Kd 0.18 0.72 0.62
+Ks .35 .35 .35
+Ns 80
+newmtl gold
+Kd 0.76 0.55 0.2
+Ks .35 .35 .35
+Ns 80
+newmtl steel
+Kd 0.65 0.92 0.86
+Ks .35 .35 .35
+Ns 80
+newmtl paper
+Kd 0.92 0.68 0.32
+Ks .35 .35 .35
+Ns 80
+newmtl violet
+Kd 0.4 0.28 0.82
+Ks .35 .35 .35
+Ns 80
+newmtl flame
+Kd 0.97 0.3 0.045
+Ks .35 .35 .35
+Ns 80
+newmtl ice
+Kd 0.48 0.81 0.95
+Ks .35 .35 .35
+Ns 80
+newmtl deepice
+Kd 0.12 0.37 0.65
+Ks .35 .35 .35
+Ns 80
+newmtl stone
+Kd 0.18 0.23 0.34
+Ks .35 .35 .35
+Ns 80
+newmtl soul
+Kd 0.22 0.45 0.31
+Ks .35 .35 .35
+Ns 80

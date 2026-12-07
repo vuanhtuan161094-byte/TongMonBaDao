@@ -21,3 +21,6 @@ python tools/vfx/studio_v2/import_master.py --source /path/master.png --out /tmp
 # Optional --emissive /path/aligned-core.png; use actual source dimensions and reviewed anchor.
 ```
 The helper imports actual source pixels, records SHA/anchor, outputs transparent normalized PNG and dark/light review. Pixel default is NEAREST. It does not generate poses, register a new material, or bake arbitrary new skills into the existing fixed pilot automatically. For authored pose atlases use pixel_fantasy.py --source --grid and existing G3 review. Existing studio.py/compose.py and pinned receipt CI remain unchanged. See [transfer contract](../../../docs/operations/TMB_VFX_SPIRIT_PIXEL_TRANSFER_20261202.md); no new pipeline or release permission.
+
+## Imperial motion/material review (owner request 2026-12-07)
+See [Imperial review module](imperial/README.md) and [exact Git inventory](imperial/AUDIT_20261207.json). Six procedural motion/material studies, offline EGL GLSL and editable OBJ source; no Blender/Godot proof, no new Studio, no registration or activation, G3 and owner gates remain pending. Preserve all original source and G8/PvE HOLD.

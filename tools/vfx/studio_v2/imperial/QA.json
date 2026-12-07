@@ -1,0 +1,118 @@
+{
+  "result": "MEDIA_DECODE_AND_SOURCE_HASH_PASS_ONLY",
+  "skills": [
+    {
+      "id": "tmb.skill.sword.ngu_kiem.ultimate.human",
+      "video": {
+        "width": 768,
+        "height": 432,
+        "avg_frame_rate": "16/1",
+        "duration": "3.000000",
+        "nb_read_frames": "48"
+      },
+      "gif_frames": 36,
+      "rgba_count": 48,
+      "rgba_sha256_verified": true,
+      "peak_nontransparent_pixels": 158295,
+      "peak_alpha_ge_64_pixels": 24161
+    },
+    {
+      "id": "tmb.skill.talisman.loi_phu.ultimate.human",
+      "video": {
+        "width": 768,
+        "height": 432,
+        "avg_frame_rate": "16/1",
+        "duration": "3.000000",
+        "nb_read_frames": "48"
+      },
+      "gif_frames": 36,
+      "rgba_count": 48,
+      "rgba_sha256_verified": true,
+      "peak_nontransparent_pixels": 191575,
+      "peak_alpha_ge_64_pixels": 42175
+    },
+    {
+      "id": "tmb.skill.talisman.hoa_phu.ultimate.human",
+      "video": {
+        "width": 768,
+        "height": 432,
+        "avg_frame_rate": "16/1",
+        "duration": "3.000000",
+        "nb_read_frames": "48"
+      },
+      "gif_frames": 36,
+      "rgba_count": 48,
+      "rgba_sha256_verified": true,
+      "peak_nontransparent_pixels": 132004,
+      "peak_alpha_ge_64_pixels": 22882
+    },
+    {
+      "id": "tmb.skill.palm.han_ngoc_chuong.ultimate.human",
+      "video": {
+        "width": 768,
+        "height": 432,
+        "avg_frame_rate": "16/1",
+        "duration": "3.000000",
+        "nb_read_frames": "48"
+      },
+      "gif_frames": 36,
+      "rgba_count": 48,
+      "rgba_sha256_verified": true,
+      "peak_nontransparent_pixels": 74508,
+      "peak_alpha_ge_64_pixels": 15115
+    },
+    {
+      "id": "tmb.skill.formation.phong_toa_tran.ultimate.human",
+      "video": {
+        "width": 768,
+        "height": 432,
+        "avg_frame_rate": "16/1",
+        "duration": "3.000000",
+        "nb_read_frames": "48"
+      },
+      "gif_frames": 36,
+      "rgba_count": 48,
+      "rgba_sha256_verified": true,
+      "peak_nontransparent_pixels": 74972,
+      "peak_alpha_ge_64_pixels": 18001
+    },
+    {
+      "id": "tmb.skill.curse.phe_linh_chu.ultimate.human",
+      "video": {
+        "width": 768,
+        "height": 432,
+        "avg_frame_rate": "16/1",
+        "duration": "3.000000",
+        "nb_read_frames": "48"
+      },
+      "gif_frames": 36,
+      "rgba_count": 48,
+      "rgba_sha256_verified": true,
+      "peak_nontransparent_pixels": 97612,
+      "peak_alpha_ge_64_pixels": 12662
+    }
+  ],
+  "blender_executed": false,
+  "godot_executed": false,
+  "art_pass": false,
+  "reel_sha256": "a30a1c2e22c0530e47b82da8cb5ae6c17cf3495d0e38d5b4da1ecd228666e801",
+  "contact_sheet_sha256": "d7cec53719f8d8ff4f09fd910fd86bee2940d322960e63c8213a7e21abab9809",
+  "source_sha256": {
+    "audit_existing.py": "d32d509e1ad9e0c2e93e8b65a9e8400ed621838ea4745f0acfc898705c2fe924",
+    "blender_import.py": "81be9866129d500c447ca5de43910cd339ba538c9518aa8606a934b078c39a02",
+    "render_imperial.py": "01043ce9fcabb04ec07c71005252b14f2a8a49a21d8ddbe2eb2017323348b3c6",
+    "egl_shader.py": "49c47984e1875479d6d83d6d060d9703cf3c8913d3e13c0ad9e93d5b1e8adffb",
+    "build_hero_meshes.py": "4fafd44b2f44fe91bf0983f0f42f449069adf461b6ae6dec745c57a2717ad9f7",
+    "imperial_volume.frag": "e6827868649c4a2e661d2168dd2cea778804f4a03689b547e23a546977d9644b",
+    "README.md": "5a75fd89fb5d5ef299afbba8f00b1ee84c0c2498233914aa589b9ba0f3d4171a"
+  },
+  "meshes_sha256": {
+    "ice_cluster.obj": "c446d855023408866f413fe13d0f5c8b7765c971676faf1ff245c6068490a4f5",
+    "fire_ribbon.obj": "f01b5994101c296bc77d16867c68326fbaa232e65a32c41a11f3f2c75428ea2c",
+    "talisman.obj": "9e5ec13946afe8ab05252b0bec79b4ab406d94d6cea3b91bf3bd42c504db5f94",
+    "soul_ribbon.obj": "4292f978c2a22e1b074a5cda8238d7997599a654574626cb258e5510c45d3606",
+    "formation_pillar.obj": "a0ded7f8c5bbe43c8d11f50e76201a27d716df0a427d5d6ae0fc946c81be8a89",
+    "sword.obj": "8bd9656ee0c8d91a133dc1fc04ce8cc25ca097e9c5c732bc8d7a43beb68f34b1",
+    "imperial.mtl": "85f773dbd122db56a8db4d688ff151913fb3ea66edb77e5b6931f6e9700590ba"
+  }
+}
