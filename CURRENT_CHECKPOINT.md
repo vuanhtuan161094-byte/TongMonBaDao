@@ -189,6 +189,11 @@ Status: MASTER NATIVE + WEB TECHNICAL PASS AT ea63ed82 / VISUAL SEAM AND ROAD FI
 - CI277 9cbfe47a SUCCESS, 2483 source/lifecycle checks. [Normal admission audit](docs/qa/pve_closure_20261207/normal_admission_r01_r10.json): 14/54 direct normal species routes, 40 HOLD, R1/R2 5/18 direct. Existing R2 anchors/gear and R3–10 material sources retained; additional provisional stats/loot/spawn remain unauthorized numeric inputs.
 - Corrected single finite ordinary R1 victory roster verification before loot settlement; canonical actual HP0 and admitted source, excluding continuous/multicamp and elite/Boss. Existing [pve-source-qa] now adds isolated real combat/claim/replay/Save fixtures across 12 current maps with over-level real recruits; exact new CI pending. No earned progression assertion, no changes to rates, character/skill/EXP/Core/Boss/Save schema/VFX or CI workflow. CI252 canonical player Save remains; skill-owned CI275 fault unchanged. No video, cancellation, merge or new branch.
 
+## 28. PVE CI279 ACCEPTANCE / ECONOMY LOCK RECONCILIATION (07/12/2026)
+- CI279 c62a4e9a SUCCESS, smoke146468095027: 2659 checks, 12 finite fixture wins, 14 normal species, 11 material routes, 1 R2 gear, isolated Save/replay PASS. Not earned progression or calibrated balance. CI252 player Save unchanged. Linh Tuy Body gate consumer confirmed R4–6.
+- Correction to prior PvE gap descriptions: R2 no ordinary material drops is existing configuration, NOT demonstrated economic blocker; Huyen Thiet mine Lv10/NPC, Linh Tuy R1 finite/4-win guarantee/NPC, existing R2 gear and verified regional commission. Do not implement provisional 35%/5% loot suggestion; withdrawn. Keep ECONOMY FREEZE and R30 intentional fallback. [Existing PvE receipt](docs/qa/pve_closure_20261207/README.md#ci279-acceptance-and-economic-authority-correction-2026-12-07).
+- Before any new PvE packet, cross-check latest HEAD/current checkpoint/handoff, relevant locked D16/R24 and P3.7 producer-consumer authority, actual runtime/CI and parallel scopes. Added these existing docs to PvE route in GAMEPLAY_INDEX; no separate design or workflow. Only concrete playability blockers and compatible monster/encounter work; no speculative economy reopening, skill/disciples/EXP/Core/Boss/Save/VFX changes, merge/cancel/video.
+
 <!-- TMB_CURRENT_STATUS_END -->
 
 ---

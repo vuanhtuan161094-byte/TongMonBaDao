@@ -21,6 +21,7 @@ Owner A: exact R1 exterior lock; no roofs, gameplay/Save/VFX, merge or cancellat
 
 
 **R01–R10 ordinary playable scope (owner A):** CI277 PASS 2483. CURRENT_CHECKPOINT §27; docs/qa/pve_closure_20261207/normal_admission_r01_r10.json: 14/54 current normal species routes, additional 40 HOLD pending approved source/stat/loot. Single ordinary finite R1 exact roster/HP0 guard and 12-map isolated real fight/claim/replay/Save fixture in [pve-source-qa]; inspect exact new CI, no full earned claim. R2 gear only existing odds; preserve all economy/skill/disciples/EXP/Core/Boss/VFX locks and CI252 Save; no merge/cancel/video.
+**PvE correction / CI279 acceptance:** CURRENT_CHECKPOINT §28, CI279 c62a4e9a PASS 2659 (12 real finite fixture wins, 1 R2 gear, isolated Save). R02 empty ordinary loot is not proven economic deficit; retain mine/NPC Huyen Thiet and R1/NPC Linh Tuy; proposed 35%/5% additions withdrawn. Existing GAMEPLAY_INDEX PvE route now includes D16/R24/P3.7 economy lock. Review those before proposals or writes; keep existing approved sources, no speculative redesign or economy activation. Skill/disciples, EXP/Core/Boss/Save/VFX, no merge/cancel/video.
 <!-- TMB_CURRENT_HANDOFF_END -->
 
 ---

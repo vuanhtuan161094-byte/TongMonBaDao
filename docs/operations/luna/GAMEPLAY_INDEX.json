@@ -62,8 +62,11 @@
       "documents": [
         "docs/design/TMB_MONSTER_BOSS_V2_DESIGN_LOG.md",
         "docs/COMBAT_STATS_V2_SPEC.md",
-        "docs/COMBAT_SKILLS_V2_SPEC.md"
-      ]
+        "docs/COMBAT_SKILLS_V2_SPEC.md",
+        "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json",
+        "docs/P3_7_LONG_TERM_SECT_ECONOMY_HUNTING_SPEC.md"
+      ],
+      "note": "Before proposing any loot/source/spawn-throughput change, reconcile existing economy/source locks and actual producer-consumer routes; an empty drop table alone is not proof of a missing economic source. Catalogue candidates are not authorization."
     },
     "save": {
       "owner": "shared-coordinate-before-write",
