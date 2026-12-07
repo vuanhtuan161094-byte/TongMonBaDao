@@ -9,6 +9,9 @@ Cập nhật 07/12/2026 ICT. Owner: BLENDER MASTER COMPLETION. Duy nhất Draft 
 
 **Skill systems-design review (07/12/2026):** M01C–M14C remain OWNER LOCKED. [Master §10](docs/design/TMB_MASTER_CULTIVATION_SKILL_DESIGN_20261207.md#10-systems-design-review--2026-12-07--proposed-not-owner-locked) documents comparative game research, source audit (2196 unique nodes; 776 cast successors, 751 preserve four raw semantics fields; not runtime equivalence), mastery cap12/3, family100 candidate, pacing/AI/sect integration and M15–M22 pending. W01 source audit/identity may proceed, but coordinator must resolve pending common rules before branch design acceptance; no extra work queues, no runtime/VFX/Save/economy changes. Existing PvE/MAP01/art work unaffected.
 
+**MASTER GAME DESIGN LAB (owner research scope, 07/12/2026):** [M15–M22 lab](docs/design/TMB_MASTER_GAME_DESIGN_LAB_20261207.md) + [results](docs/design/TMB_MASTER_GAME_DESIGN_LAB_RESULTS_20261207.json). Read pin `c62a4e9a3286a94820ceef545333b1218535472f`; 183 nodes/35 families/160 direct routes, 30×2 capability rows, 360 paper scenarios, 12/12 paper/static assertions. Owner rejects +20% cap; ×2.5 basic/×4 active/×5 ultimate, bounded utility/passives, family100 and reference time candidates pending explicit approval. Sword mentor consumer absent; catch-up HOLD. Sát/Hộ lineage label conflict documented, no rename. M01–M14 locked; M15–M22 pending; W01 0/36 accepted. No gameplay, Save, EXP/Core/Boss, ECONOMY, VFX, CI/workflow or main merge change. Parallel queues preserved.
+
+
 ## 1. Baseline và Save duy nhất
 | Mục | Giá trị |
 |---|---|

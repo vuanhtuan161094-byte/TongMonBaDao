@@ -293,6 +293,82 @@
         "hit_count": 2
       }
     },
-    "research_state": "W01 source audit/identity permitted; shared mastery/gate/AI design pending; no branch acceptance"
+    "research_state": "W01 source audit/identity permitted; shared mastery/gate/AI design pending; no branch acceptance",
+    "lab": {
+      "status": "PROPOSED_OWNER_REVIEW",
+      "owner_rejected_example_cap_20_percent": true,
+      "source_pin": "c62a4e9a3286a94820ceef545333b1218535472f",
+      "report": "docs/design/TMB_MASTER_GAME_DESIGN_LAB_20261207.md",
+      "model": "docs/design/TMB_MASTER_GAME_DESIGN_LAB_MODEL_20261207.mjs",
+      "results": "docs/design/TMB_MASTER_GAME_DESIGN_LAB_RESULTS_20261207.json",
+      "counts": {
+        "nodes": 183,
+        "families": 35,
+        "routes": 160,
+        "paper_cases": 360,
+        "static_model_assertions_pass": 12
+      },
+      "candidates": [
+        {
+          "id": "M15",
+          "choice": "C",
+          "status": "PENDING",
+          "proposal": "100 cấp mỗi họ, chia sẻ thế hệ, node ownership/lineage riêng. Derived innate không cấp học."
+        },
+        {
+          "id": "M16",
+          "choice": "C",
+          "status": "PENDING",
+          "proposal": "XP theo cơ hội hợp lệ có chuẩn cadence; curve 100000 × ((L−1)/99)^1.65; 120/120/160/180/140 qualified giờ ứng viên."
+        },
+        {
+          "id": "M17",
+          "choice": "C+",
+          "status": "PENDING",
+          "proposal": "Từ bỏ 20%; basic ×2.5, active damage ×4, ultimate damage ×5; passive delta ×2, tempo/reflect ×1.5; guard saturation 55% ứng viên, không hạ nền cao hơn; utility riêng."
+        },
+        {
+          "id": "M18",
+          "choice": "C",
+          "status": "PENDING",
+          "proposal": "12 ô M10, 1+2 công pháp; lựa chọn Chủ Đạo/lineage, focus, ưu tiên AI có lý do, finite hold; không thêm slot."
+        },
+        {
+          "id": "M19",
+          "choice": "C",
+          "status": "PENDING",
+          "proposal": "30 cặp cảnh giới, tiến hóa 1/11/21, công pháp 21/25/29, nâng năng lực có nguồn; không hard-gate mastery theo cảnh giới."
+        },
+        {
+          "id": "M20",
+          "choice": "C",
+          "status": "PENDING",
+          "proposal": "Archive không phải mastery cá nhân; catch-up 2× chỉ thực hành đủ điều kiện, ≤min(60, mentor−20), giữ một job và kinh tế; mentor Kiếm chưa có consumer, HOLD."
+        },
+        {
+          "id": "M21",
+          "choice": "C",
+          "status": "PENDING",
+          "proposal": "Pháp Thân actor-state; Tướng visual/state/actor; Vực finite; Tắc bounded; Chứng Đạo history; không sửa Boss/Core."
+        },
+        {
+          "id": "M22",
+          "choice": "C",
+          "status": "PENDING",
+          "proposal": "Một school 183 node/35 family static audit, paper model test, review từng W01 report trước lock; không runtime acceptance."
+        }
+      ],
+      "source_label_conflict": [
+        "sat_kiem source A Đoạn Ảnh/B Tĩnh Phong",
+        "ho_kiem source A Thiết Bích/B Hồi Kiếm"
+      ],
+      "blocked": [
+        "owner numbers/pace approval",
+        "actual Sword mentoring consumer",
+        "183 per-node consumer acceptance",
+        "migration and runtime tests"
+      ],
+      "locked_unchanged": true
+    }
   }
 }
