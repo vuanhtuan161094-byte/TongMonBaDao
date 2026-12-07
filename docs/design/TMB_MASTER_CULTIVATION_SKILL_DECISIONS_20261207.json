@@ -1503,7 +1503,131 @@
         }
       ],
       "acceptance": "Owner may accept shared design directions/numeric proposals while keeping blockers HOLD. W01 183-node acceptance requires exact coefficient/timing/utility deltas and meaningful A/B tradeoffs; then authorize a separate W01 consumer work packet only. No wave2 or 36-branch production, runtime, art, release or LOCK changes by implication.",
-      "limitations": "Static read and arithmetic reconciliation only. No new runtime, browser, CI, full model rerun, Save edit or test claim. W01 static rotations and prior stress results inherited; proposed rule clarifications are not owner-approved."
+      "limitations": "Static read and arithmetic reconciliation only. No new runtime, browser, CI, full model rerun, Save edit or test claim. W01 static rotations and prior stress results inherited; proposed rule clarifications are not owner-approved.",
+      "special_damage_review": {
+        "status": "PROPOSED_OPTIONAL_MECHANICS_OWNER_REVIEW_NOT_RUNTIME",
+        "source_head": "15b2706f69b5f11139951901478e1396937c807c",
+        "scope": "Clarify within existing 23-axis shared contract, especially damage, hits, targets, AoE, DoT, proc and utility. Do not create new master or skill ID. Owner question about %HP is not approval to activate or amend LOCK. Original M/AT/RD decisions and B1–B7 preserved.",
+        "source_audit": {
+          "atlas": {
+            "path": "docs/design/TMB_TOTAL_SKILL_ATLAS.html",
+            "blob": "3cf2595ebee7a31ad28504ec68b627b4c193cff0",
+            "rows": 2196,
+            "raw_target_counts": {
+              "1": 1830,
+              "2": 20,
+              "3": 346
+            },
+            "direct_hit_counts": {
+              "0": 1434,
+              "1": 698,
+              "2": 42,
+              "3": 22
+            },
+            "multi_hit_by_school": {
+              "blade": 15,
+              "dual_blade": 49
+            },
+            "nonzero_explicit_self_hp_cost_rows": 17,
+            "all_explicit_nonzero_self_hp_cost_rows_single_target": true,
+            "notes": "Atlas contains no generic declared opposing max/current/missing-HP damage field in its normalized rows/extra keys. Bounded audit, not proof of global absence or every separate special consumer."
+          },
+          "stat_kernel": {
+            "path": "godot/src/simulation/combat/combat_stats_v2.gd",
+            "blob": "ad35254b800372ab96a1fa328dec694a23b3841d",
+            "evidence": "L170–212 ATK*ratio, eligible crit, DEF after percentage penetration, matchup/resistance/reduction; L219–249 actual HP cap and lifesteal limited by missing HP. No generic opponent HP-percent channel in this kernel."
+          },
+          "resolver": {
+            "path": "godot/src/simulation/combat/v63_human_skill_combat_system.gd",
+            "blob": "1db5ec7931d50aed8cbe8a47e156a3b77008b8e0",
+            "evidence": "MAX_TARGETS3, repeated hit only blade/dual_blade damage clamp1–3, each ratio/hit_count. Huyet Nguyet health_cost_ratio=own maxHP (17 authored positive rows at 2.5/3.5/4.5%, all cap1), code clamps .08; bonus ratio<=1.2 and leaves HP>=1. Debit presently inside per-target damage path; future AoE requires explicit once-root cost contract, no current source bug inferred. Guard capacity base ratio<=.8, heal power<=.5 before modifiers; actual heal<=missing HP."
+          },
+          "blood": {
+            "paths": [
+              "godot/src/simulation/combat/v63_immortal_skill_combat_system.gd",
+              "godot/src/simulation/combat/v63_divine_skill_combat_system.gd"
+            ],
+            "evidence": "Huyet Quyen A source sacrifices current HP 10% active /12% ultimate, min HP1, special self maxHP/healing restrictions. Divine A ultimate overrides ratio=min(82.32,42*(1+1.2*min(.8,own missing base-HP fraction))); stage multipliers1/1.12/1.24 otherwise. Explicit override must be reconciled before applying GM, never blindly x8; do not edit blood contracts or infer live activation."
+          },
+          "existing_context": "COMBAT_STATS_V2_SPEC §22 existing tier/race damage and one basic followup, execute_low_hp/damage_vs_shield/monster_break registered future directions not enabled. Ordinary penetration follows existing order, crit/lifesteal/status and Boss laws unchanged."
+        },
+        "packet_contract": {
+          "required_per_node": [
+            "base damage source + exact special formula/owner",
+            "primary and secondary packet budget",
+            "visual projectiles vs actual hit count vs distinct targets vs ticks",
+            "hit weights sum1 for each eligible target",
+            "release/impact eligibility and aim geometry",
+            "effect application policy once/root or once/target/root with ICD",
+            "crit/lifesteal/reflect/proc flags and recursion depth",
+            "snapshot basis, target HP before root impact, expiry",
+            "per-hit, per-target, per-cast and per-owner caps as applicable",
+            "exact source/consumer/replay/tooltip and counterplay"
+          ],
+          "hit": "Ordinary primary total ratio fixed for root/target, split over authored weights sum1 (equal by default); no lost-hit/absent-target redistribution, dead target stops. Source 1–3 hit unchanged; W01 proposed Sát A<=3/B<=4 and other late<=2 only under B2 HOLD. Multi-hit crit probability vs proc probability differs; retain existing eligible direct crit law, do not roll new root-level effect each hit or target by default. Exact proc policy source overrides; no speculative global cap on locked direct damage.",
+          "targets": "Preserve W01 basic role budgets, 120-degree fan candidate, AT01/02 nonbasic profiles and secondary weights; support<=6 and wide ult<=18 only candidate. Distinct alive targets and actual geometry, no duplicate IDs or repeated full packet. Total extra ordinary AoE coefficient budget <=2 for additional targets; source primary and existing source targets not renormalized.",
+          "special": "One optional HP-based auxiliary packet per eligible root on nominated primary only, no AoE/each-hit/each-DoT-tick duplication. Existing source-specific special packets remain as-is. Each new optional effect has named ICD, precedence and shared limits; no new global stat. Do not multiply percent HP, fixed damage, healing, guard, proc, or own HP cost by Grandmaster; exact existing attack-scaled overrides need owner review."
+        },
+        "numeric_options": {
+          "status": "PROPOSED_BENCHMARK_ONLY_NOT_NODE_ASSIGNMENT",
+          "max_hp": {
+            "recommendation": "Optionally test a narrow anti-high-HP specialty as alternative effect budget, not universal additive buff.",
+            "targets": "normal/elite only; Boss excluded from any new channel until separate approval; existing Boss effects unchanged",
+            "formula": "u=(L-1)/99; p=.01+.02*u; k=.5+u; raw_bonus=min(p*target_max_hp_at_root_impact,k*attacker_resolved_ATK); then authorized normal DEF/resistance/reduction/shield/HP settlement, no GM/crit/lifesteal/proc/reflect by default. Mitigation pipeline must be proved; no raw HP subtraction or bypass. New percent packet not live.",
+            "icd_s_candidate": 8,
+            "scope": "one caster/family root, primary target only; single bonus per ICD, no tick or hit multiplication; source/owner and exact per-node tradeoff required"
+          },
+          "current_hp": {
+            "status": "ALTERNATIVE_HOLD",
+            "formula": "Illustrative min(.05*target_current_HP_before_root,1.5*attacker_ATK); alternative to max-HP effect, not cumulative. Same ordinary mitigation and eligibility; no Boss."
+          },
+          "missing_hp_execute": {
+            "status": "ALTERNATIVE_HOLD",
+            "formula": "Instead of an unbounded missing-HP packet or instant kill, test conditional ordinary damage multiplier<=1.30 when target HP/maxHP<=.25, only eligible normal/elite; no automatic execution, no Boss threshold edit, no separate percent packet. Exact root snapshot/target and cost required."
+          },
+          "fixed_true_damage": {
+            "status": "RECOMMEND_HOLD",
+            "rule": "No generic unconditional true/fixed damage channel, bypass shield/DEF or instant execute. Kim/Phá Giáp use existing remaining-DEF penetration. Exceptional rule-changing power must be explicit owner-reviewed finite effect."
+          },
+          "examples_at_L100_ATK1000": [
+            {
+              "target_hp": 10000,
+              "unbounded_percent": 300,
+              "capped_raw": 300
+            },
+            {
+              "target_hp": 100000,
+              "unbounded_percent": 3000,
+              "capped_raw": 1500
+            },
+            {
+              "target_hp": 1000000,
+              "unbounded_percent": 30000,
+              "capped_raw": 1500
+            }
+          ],
+          "paper_check": {
+            "cases": 9000,
+            "fail": 0,
+            "rule": "Pure arithmetic across 5 ATK x5 HP x3 tiers x6 levels x4 hit counts x5 target counts, validates finite bounded bonus and hit/target count independence; excludes combat, per-owner time, shield, DEF, economy, AI, Save, Boss and live balance. No new QA CI."
+          }
+        },
+        "other_mechanic_families": [
+          [
+            "Retain source",
+            "Eligible direct crit and anti-crit; penetration after DEF debuff; target tier/race bonus; actual HP lifesteal/anti-lifesteal; current element/ICD; actual shields, heal, cleanse, control, DoT, mark, owner summons and formations."
+          ],
+          [
+            "Specialty candidates only",
+            "Max/current HP pressure; conditional low-HP bonus; own HP trade; armor-break; shield pressure; delayed burst, charge, finite combo, owner marks, threshold defense, actual reposition, guard, reflect, synergy by eligible school. Existing owner-authorized effects are not reopened."
+          ],
+          [
+            "HOLD or reject generic",
+            "Instant kill / defense or shield bypass / permanent immunity / permanent stun / unconditional HP% per hit or every DoT tick / automatic recursion or reset / all-school universal status or resource / free summons / extra boss modifiers. Any bounded exception requires specific owner and consumer review."
+          ]
+        ],
+        "next_validation": "Use W01 for shared hit/target/proc/guard semantics; percent HP optional, not forced into Sword. For school-specific validation use source Huyet Quyen and Huyet Nguyet override as negative tests before future wave. Check 1/3/6/12/18 targets and 1–4 hits, low/high HP and ATK, misses/death/shields, 1/6/30 actors, root dedup, actual ticks and independent cooldowns. Existing B2/B3/B4/B6/B7 cover activation gates. No runtime or node acceptance."
+      }
     }
   }
 }
