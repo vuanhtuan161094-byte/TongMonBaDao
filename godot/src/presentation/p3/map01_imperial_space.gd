@@ -689,7 +689,11 @@ func _residence_terrain_chunk(rect: Rect2) -> ArrayMesh:
     var ny := maxi(1,ceili(rect.size.y/step))
     var vertices := PackedVector2Array()
     var uv := PackedVector2Array()
+    var colors := PackedColorArray()
     var indices := PackedInt32Array()
+    # CI291: exact master meadow is a grayscale material, not colored ground.
+    # R1 source green ground median RGB 130/155/108; tint compensates its light texture.
+    var meadow_tint := Color(0.57,0.68,0.47)
     for iy in range(ny+1):
         for ix in range(nx+1):
             var xy := rect.position+Vector2(rect.size.x*float(ix)/float(nx),rect.size.y*float(iy)/float(ny))
@@ -698,6 +702,7 @@ func _residence_terrain_chunk(rect: Rect2) -> ArrayMesh:
                 return null
             vertices.append(project_native(xy,z))
             uv.append(xy/8.0)
+            colors.append(meadow_tint)
     for iy in range(ny):
         for ix in range(nx):
             var a := iy*(nx+1)+ix
@@ -706,10 +711,11 @@ func _residence_terrain_chunk(rect: Rect2) -> ArrayMesh:
     var arrays := []
     arrays.resize(Mesh.ARRAY_MAX)
     arrays[Mesh.ARRAY_VERTEX] = vertices
+    arrays[Mesh.ARRAY_COLOR] = colors
     arrays[Mesh.ARRAY_TEX_UV] = uv
     arrays[Mesh.ARRAY_INDEX] = indices
     var mesh := ArrayMesh.new()
-    mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+    mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays,[],{},Mesh.ARRAY_FLAG_USE_2D_VERTICES)
     residence_extension_meshes[key] = mesh
     return mesh
 
@@ -894,12 +900,25 @@ func native_approach_world(key: String) -> Vector2:
     if record.is_empty():
         record = native_route_rows.get("approach:hall",{})
     var samples: Array = record.get("samples_xyz",[])
-    # A held door is NOT traversable. Keep its canonical operation panel,
-    # but stage on the already sampled road-side end, never on the roof.
+    # A held door is NOT traversable. Stage at the last contiguous verified
+    # sample before the first obstruction, never on an isolated far-side point.
+    # This is a presentation anchor, not approval of a held travel path.
     if not samples.is_empty():
-        var xyz: Array = samples[-1] if record.get("status")=="EVALUATED_SAMPLED_CLEAR" else samples[0]
-        if xyz.size()==3 and xyz[2]!=null:
-            return project_native(_vec(xyz),float(xyz[2]))
+        var last_safe := samples.size()-1
+        if record.get("status")!="EVALUATED_SAMPLED_CLEAR":
+            last_safe = -1
+            var blocked: Dictionary = {}
+            for hold: Dictionary in record.get("holds",[]):
+                blocked[int(hold.get("i",-1))] = true
+            for i in range(samples.size()):
+                var sample: Array = samples[i]
+                if blocked.has(i) or sample.size()!=3 or sample[2]==null:
+                    break
+                last_safe = i
+        if last_safe>=0:
+            var xyz: Array = samples[last_safe]
+            if xyz.size()==3 and xyz[2]!=null:
+                return project_native(_vec(xyz),float(xyz[2]))
     return Vector2.INF
 
 func native_bounds() -> Rect2:

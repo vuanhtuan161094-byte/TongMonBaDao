@@ -773,7 +773,7 @@ func _build_camera_controls() -> void:
     reset.size = Vector2(44, 44)
     reset.add_theme_font_size_override("font_size", 12)
     reset.tooltip_text = "Về toàn cảnh"
-    reset.pressed.connect(_reset_camera.bind(true))
+    reset.pressed.connect(_show_full_map)
     panel.add_child(reset)
 
     focus_readout = Label.new()
@@ -919,7 +919,7 @@ func _zoom_out() -> void:
 
 func _zoom_at(screen_point: Vector2, requested_zoom: float, animate: bool) -> void:
     if _native_map_active():
-        var zoom := clampf(requested_zoom,.075,SectMapCamera.MAX_ZOOM)
+        var zoom := clampf(requested_zoom,SectIsometricWorldV1.IMPERIAL_NATIVE_MIN_ZOOM,SectMapCamera.MAX_ZOOM)
         var anchor := (screen_point-map_layer.position)/maxf(map_layer.scale.x,.0001)
         _apply_camera(zoom,screen_point-anchor*zoom,animate)
         return
@@ -937,7 +937,7 @@ func _pan_camera(delta: Vector2) -> void:
 func _focus_world_point(world_point: Vector2, requested_zoom: float = SectMapCamera.FOCUS_ZOOM) -> void:
     var target_zoom := maxf(map_zoom, requested_zoom)
     if _native_map_active():
-        target_zoom=clampf(target_zoom,.075,SectMapCamera.MAX_ZOOM)
+        target_zoom=clampf(target_zoom,SectIsometricWorldV1.IMPERIAL_NATIVE_MIN_ZOOM,SectMapCamera.MAX_ZOOM)
         _apply_camera(target_zoom,SectMapCamera.VIEW_RECT.get_center()-world_point*target_zoom,true)
         return
     var transform := SectMapCamera.focus_transform(world_point, target_zoom)
@@ -1013,6 +1013,18 @@ func _refresh_focus_readout() -> void:
     if focus_readout != null:
         focus_readout.text = focused_label if has_focus_target else ""
 
+func _show_full_map() -> void:
+    if not _native_map_active():
+        _reset_camera(true)
+        return
+    var bounds := iso_world.imperial_space.native_bounds()
+    var view := SectMapCamera.VIEW_RECT
+    if bounds.size.x<=0.0 or bounds.size.y<=0.0:
+        return
+    var zoom := minf((view.size.x-32.0)/bounds.size.x,(view.size.y-32.0)/bounds.size.y)
+    zoom=clampf(zoom,SectIsometricWorldV1.IMPERIAL_NATIVE_MIN_ZOOM,SectMapCamera.MAX_ZOOM)
+    _apply_camera(zoom,view.get_center()-bounds.get_center()*zoom,true)
+
 func _reset_camera(animate: bool = true) -> void:
     if _native_map_active():
         # Native asset dimensions are unchanged. Camera overview fits the
@@ -1035,7 +1047,7 @@ func _reset_camera(animate: bool = true) -> void:
     _apply_camera(float(transform["zoom"]), target_position, animate)
 
 func _apply_camera(zoom: float, position: Vector2, animate: bool) -> void:
-    map_zoom = clampf(zoom,.075,SectMapCamera.MAX_ZOOM) if _native_map_active() else SectMapCamera.clamp_zoom(zoom)
+    map_zoom = clampf(zoom,SectIsometricWorldV1.IMPERIAL_NATIVE_MIN_ZOOM,SectMapCamera.MAX_ZOOM) if _native_map_active() else SectMapCamera.clamp_zoom(zoom)
     var target_scale := Vector2.ONE * map_zoom
     var target_position := _native_clamp_position(position,map_zoom) if _native_map_active() else SectMapCamera.clamp_position(position, map_zoom)
 
@@ -1391,6 +1403,8 @@ func _try_iso_map_pick(screen_point: Vector2) -> bool:
     if destination == &"":
         return false
     var building_id := StringName(picked.get("building_id",""))
+    if _native_map_active():
+        print("MAP01 IMPERIAL NATIVE PICK destination=",destination," building_id=",building_id)
     _open_player_building(destination,building_id)
     get_viewport().set_input_as_handled()
     return true
@@ -9871,6 +9885,7 @@ func _refresh_all() -> void:
     if iso_world != null and not hunt_overlay_open:
         var iso_refresh_started_usec := Time.get_ticks_usec() if performance_logging_enabled else 0
         var was_native := _native_map_active()
+        var native_revision_before := iso_world.draw_revision
         iso_world.refresh_from_state(state)
         if was_native != _native_map_active():
             _sync_actor_positions()
@@ -9879,7 +9894,8 @@ func _refresh_all() -> void:
             var iso_refresh_elapsed_usec := Time.get_ticks_usec()-iso_refresh_started_usec
             performance_iso_refresh_usec_total += iso_refresh_elapsed_usec
             performance_iso_refresh_usec_max = maxi(performance_iso_refresh_usec_max,iso_refresh_elapsed_usec)
-        iso_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+        if not _native_map_active() or iso_world.draw_revision != native_revision_before:
+            iso_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
         _refresh_map_worksite_cues()
         map_worksite_cues_dirty = false
         map_worksite_refresh_elapsed = 0.0

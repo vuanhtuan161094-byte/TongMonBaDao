@@ -32,12 +32,12 @@ function delta(a,b){
 }
 (async()=>{
  let browser;
- const result={verdict:'PENDING',viewport:[1280,720],screens:[],faults:[],master_manifest_sha256:masterDigest,master_activations:0,imperial_manifest_sha256:imperialDigest,imperial_activations:0,native_draws:0,native_view_state:'unobserved',native_holds:[],perf_samples:[],limits:'Web bootstrap and visible navigation only; not full combat or human acceptance'};
+ const result={verdict:'PENDING',viewport:[1280,720],screens:[],faults:[],master_manifest_sha256:masterDigest,master_activations:0,imperial_manifest_sha256:imperialDigest,imperial_activations:0,native_draws:0,native_view_state:'unobserved',native_holds:[],native_picks:[],perf_samples:[],limits:'Web bootstrap and visible navigation only; not full combat or human acceptance'};
  try{
  browser=await chromium.launch({executablePath:process.env.CHROME_EXECUTABLE,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--ignore-gpu-blocklist']});
  const page=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1});
  page.on('pageerror',e=>result.faults.push(String(e)));
- page.on('console',m=>{const t=m.text();if(measurePerf&&t.startsWith('SECT_RUNTIME_PERF ')){try{result.perf_samples.push(JSON.parse(t.slice('SECT_RUNTIME_PERF '.length)));}catch(e){result.faults.push('invalid runtime performance record');}}if(masterMarker&&t.includes(masterMarker))result.master_activations++;if(imperialMarker&&t.includes(imperialMarker))result.imperial_activations++;if(t.includes('MAP01 IMPERIAL NATIVE DRAWN ')){result.native_draws++;result.native_view_state='drawn';}if(t.includes('MAP01 IMPERIAL NATIVE VIEW HOLD ')){result.native_view_state='hold';result.native_holds.push(t);}if(/SCRIPT ERROR:|Compilation failed|Uncaught (RuntimeError|TypeError)|WebAssembly.*(failed|error)/i.test(t))result.faults.push(t);});
+ page.on('console',m=>{const t=m.text();if(measurePerf&&t.startsWith('SECT_RUNTIME_PERF ')){try{result.perf_samples.push(JSON.parse(t.slice('SECT_RUNTIME_PERF '.length)));}catch(e){result.faults.push('invalid runtime performance record');}}if(masterMarker&&t.includes(masterMarker))result.master_activations++;if(imperialMarker&&t.includes(imperialMarker))result.imperial_activations++;if(t.includes('MAP01 IMPERIAL NATIVE DRAWN ')){result.native_draws++;result.native_view_state='drawn';}if(t.includes('MAP01 IMPERIAL NATIVE VIEW HOLD ')){result.native_view_state='hold';result.native_holds.push(t);}if(t.includes('MAP01 IMPERIAL NATIVE PICK '))result.native_picks.push(t);if(/SCRIPT ERROR:|Compilation failed|Uncaught (RuntimeError|TypeError)|WebAssembly.*(failed|error)/i.test(t))result.faults.push(t);});
  page.on('response',r=>{if(r.status()>=400&&/\.(wasm|pck|js)(\?|$)/.test(r.url()))result.faults.push('HTTP '+r.status()+' '+r.url());});
  const canvas=page.locator('canvas').first();
  async function ready(name){
@@ -76,8 +76,20 @@ function delta(a,b){
  const imperialBeforeReload=result.imperial_activations;
  const nativeBeforeReload=result.native_draws;
  const masterBeforeReload=result.master_activations;
+ // Use the existing real map controls, not a lab or simulated transaction.
+ let beforeNav=main;
+ if(requireNative){
+   await canvas.click({position:{x:48,y:570}});
+   await page.waitForTimeout(1000);
+   const whole=await canvas.screenshot();
+   fs.writeFileSync(path.join(out,'00-full-map.png'),whole);
+   const changed=delta(main,whole);
+   result.screens.push({screen:'00-full-map',...stats(whole),changed});
+   if(changed<=.08||result.native_view_state!=='drawn')throw Error('Native full-map camera did not visibly respond');
+   beforeNav=whole;
+ }
  // Coordinates of the actual CI248 1280x720 bottom bar.
- await nav(main,470,'01-disciples');
+ await nav(beforeNav,470,'01-disciples');
  result.native_view_state='unobserved';
  await page.reload({waitUntil:'domcontentloaded',timeout:90000});
  const reload=await ready('02-reload');
@@ -85,6 +97,18 @@ function delta(a,b){
  if(masterMarker&&result.master_activations<=masterBeforeReload)throw Error('MASTER not active after Web reload');
  if(imperialMarker&&result.imperial_activations<=imperialBeforeReload)throw Error('IMPERIAL R1 modules not active after Web reload');
  await nav(reload,650,'03-warehouse');
+ if(requireNative){
+   // Actual CI291 Warehouse back button and Hall roof in the core overview.
+   await canvas.click({position:{x:1154,y:40}});
+   const back=await ready('04-native-back');
+   await canvas.click({position:{x:513,y:200}});
+   let picked;
+   for(let i=0;i<8;i++){await page.waitForTimeout(350);picked=await canvas.screenshot();if(result.native_picks.some(t=>/destination=\s*main_hall\s+building_id=\s*\S+/.test(t))&&delta(back,picked)>.08)break;}
+   fs.writeFileSync(path.join(out,'05-native-hall-pick.png'),picked);
+   const changed=delta(back,picked);
+   result.screens.push({screen:'05-native-hall-pick',...stats(picked),changed});
+   if(changed<=.08||!result.native_picks.some(t=>/destination=\s*main_hall\s+building_id=\s*\S+/.test(t)))throw Error('Native Hall roof picking not proven: '+JSON.stringify(result.native_picks));
+ }
  if(result.faults.length)throw Error(result.faults.join(' | '));
  result.verdict='ONEGAME_MAIN_BROWSER_SMOKE_PASS';console.log(result.verdict);
  }catch(e){result.verdict='FAIL';result.reason=String(e);console.error(e);process.exitCode=1;}

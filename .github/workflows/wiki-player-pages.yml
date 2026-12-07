@@ -164,14 +164,14 @@ jobs:
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/imperial-living-source
 
-      - name: Reuse exact CI289 evaluated route receipt
+      - name: Reuse exact CI291 evaluated 58-route receipt (no repeat evaluation)
         if: ${{ contains(github.event.head_commit.message, '[imperial-living-sect]') }}
         uses: actions/download-artifact@v4
         with:
-          name: one-game-export-proof-71ce4e32a7d7c45292d74a8cdb8894bc8389e8e0
-          run-id: 47850984771
+          name: one-game-export-proof-429b9154b6b0fa614bebe92fc7048083ac57bc7f
+          run-id: 47868804332
           github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/ci289-route-proof
+          path: ${{ runner.temp }}/ci291-route-proof
 
       - name: Reuse exact CI278 worker evidence
         if: ${{ contains(github.event.head_commit.message, '[imperial-living-sect]') }}
@@ -209,10 +209,30 @@ jobs:
           sudo apt-get install -y python3-pil
           LIVING="${{ contains(github.event.head_commit.message, '[imperial-living-sect]') }}"
           if [[ "$LIVING" == "true" ]]; then
-            # Living integration reuses the exact CI282 pack; absence is a blocker, not a bake request.
+            # CI291 proved these exact immutable inputs. Reuse the complete receipt
+            # including five HOLDs; no Blender startup, bake or repeated route evaluation.
             test -s "$PACK/manifest.json"
-          fi
-          if [[ ! -f "$PACK/manifest.json" || "$LIVING" == "true" ]]; then
+            NATIVE="$RUNNER_TEMP/imperial-native-source"
+            WORKERS="$RUNNER_TEMP/ci278-workers/imperial-workers/active_scene_receipt.json"
+            COMPLETE="$RUNNER_TEMP/imperial-living-source"
+            PROOF="$RUNNER_TEMP/one-game-export-proof"
+            PRIOR="$RUNNER_TEMP/ci291-route-proof/imperial-evaluated-routes.json"
+            ROUTE_INPUT=tools/art/original_world_factory/imperial_living_route_source.json
+            mkdir -p "$PROOF"
+            echo "5dd2527f21684cc9a13e454bb34dc28e9e05990d23a1411290bd81fa5deea475  $RUNNER_TEMP/ci272-runtime-source/TMB_IMPERIAL_TOTAL_ART.blend" | sha256sum -c -
+            echo "56a18ea6d0106b0eb6078bac6d7e6c82a4956e47e3db0a7ead95266af695c062  $ROUTE_INPUT" | sha256sum -c -
+            echo "5b0d357d80937c183cd11e14a57d6c8784f6f15d5d689c274843f40052bccec1  $PRIOR" | sha256sum -c -
+            /usr/bin/python3 tools/art/original_world_factory/pack_imperial_runtime.py --out "$NATIVE" --verify --native-world
+            /usr/bin/python3 tools/art/original_world_factory/complete_imperial_native_source.py --verify --base "$NATIVE" --workers "$WORKERS" --out "$COMPLETE"
+            /usr/bin/python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["complete"] and r["completed_records"] == r["expected_records"] == len(r["records"]) == 58; assert r["route_input_sha256"]=="56a18ea6d0106b0eb6078bac6d7e6c82a4956e47e3db0a7ead95266af695c062"; assert r["source_blend_sha256"]=="5dd2527f21684cc9a13e454bb34dc28e9e05990d23a1411290bd81fa5deea475"; assert r["complete_manifest_sha256"]=="84ac24f3b1f83dc3a88968b77f23b011b0d6baa823ba4c9abf12328171bc5901"' "$PRIOR"
+            cp "$PRIOR" "$PROOF/imperial-evaluated-routes.json"
+            echo "IMPERIAL_EVALUATED_ROUTE_REUSE CI291 exact 53 clear / 5 HOLD of 58"
+            NATIVE_RUNTIME=godot/art/map01/imperial_native
+            mkdir -p "$NATIVE_RUNTIME/living"
+            cp -a "$NATIVE/." "$NATIVE_RUNTIME/"
+            cp -a "$COMPLETE/." "$NATIVE_RUNTIME/living/"
+            cp "$PROOF/imperial-evaluated-routes.json" "$NATIVE_RUNTIME/living/evaluated_routes.json"
+          elif [[ ! -f "$PACK/manifest.json" ]]; then
             # R1 was authored with Blender 5.0.1; Ubuntu apt 4.0.2 cannot read its file format.
             # CI290 attempts 1/2: download.blender.org HTTP 403 before source evaluation.
             # blender.org/download/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz/ points to mirror.blender.org.
@@ -254,35 +274,6 @@ jobs:
             if [[ ! -f "$PACK/manifest.json" ]]; then
               "$BLENDER_BIN" -b "$RUNNER_TEMP/ci272-runtime-source/TMB_IMPERIAL_TOTAL_ART.blend" -t 4 --python-exit-code 1 --python tools/art/original_world_factory/bake_imperial_runtime.py -- "$RUNNER_TEMP/imperial-runtime-raw"
               /usr/bin/python3 tools/art/original_world_factory/pack_imperial_runtime.py --raw "$RUNNER_TEMP/imperial-runtime-raw" --out "$PACK"
-            fi
-            if [[ "$LIVING" == "true" ]]; then
-              NATIVE="$RUNNER_TEMP/imperial-native-source"
-              WORKERS="$RUNNER_TEMP/ci278-workers/imperial-workers/active_scene_receipt.json"
-              COMPLETE="$RUNNER_TEMP/imperial-living-source"
-              /usr/bin/python3 tools/art/original_world_factory/pack_imperial_runtime.py --out "$NATIVE" --verify --native-world
-              python3 -m py_compile tools/art/original_world_factory/complete_imperial_native_source.py
-              # CI285 already exported all 35 supplemental PNGs. Verify
-              # exact artifact bytes; never render them again for route QA.
-              test -s "$COMPLETE/complete_manifest.json"
-              /usr/bin/python3 tools/art/original_world_factory/complete_imperial_native_source.py --verify --base "$NATIVE" --workers "$WORKERS" --out "$COMPLETE"
-              ROUTE_INPUT=tools/art/original_world_factory/imperial_living_route_source.json
-              ROUTE_CHECK=tools/art/original_world_factory/verify_imperial_living_routes.py
-              PROOF="$RUNNER_TEMP/one-game-export-proof"
-              mkdir -p "$PROOF"
-              PRIOR="$RUNNER_TEMP/ci289-route-proof/imperial-evaluated-routes.json"
-              echo "253fb2cb87507416cd6771d74117debe61c5ae44a7c01685a9d32cade563c0cd  $PRIOR" | sha256sum -c -
-              python3 -m py_compile "$ROUTE_CHECK"
-              /usr/bin/python3 "$ROUTE_CHECK" --inputs-only --previous "$PRIOR" --base "$NATIVE" --complete "$COMPLETE" --routes "$ROUTE_INPUT" --out "$PROOF/imperial-evaluated-routes.json"
-              "$BLENDER_BIN" -b "$RUNNER_TEMP/ci272-runtime-source/TMB_IMPERIAL_TOTAL_ART.blend" -t 4 --python-exit-code 1 --python "$ROUTE_CHECK" -- --previous "$PRIOR" --base "$NATIVE" --complete "$COMPLETE" --routes "$ROUTE_INPUT" --out "$PROOF/imperial-evaluated-routes.json" 2>&1 | tee "$PROOF/imperial-evaluated-routes.log"
-              test -s "$PROOF/imperial-evaluated-routes.json"
-              /usr/bin/python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["complete"] and r["completed_records"] == r["expected_records"] == 58' "$PROOF/imperial-evaluated-routes.json"
-              # Stage the exact source where the CURRENT game renderer
-              # already resolves it. HOLD is not native visual activation.
-              NATIVE_RUNTIME=godot/art/map01/imperial_native
-              mkdir -p "$NATIVE_RUNTIME/living"
-              cp -a "$NATIVE/." "$NATIVE_RUNTIME/"
-              cp -a "$COMPLETE/." "$NATIVE_RUNTIME/living/"
-              cp "$PROOF/imperial-evaluated-routes.json" "$NATIVE_RUNTIME/living/evaluated_routes.json"
             fi
             # Source transfer, not a new runtime or visual review. Never install
             # the unbound native pack in the current V4 renderer.

@@ -280,8 +280,12 @@ var imperial_spatial_audit: Dictionary = {}
 var imperial_spatial_origins: Array[Dictionary] = []
 var imperial_living_bindings: Dictionary = {}
 var imperial_native_textures: Dictionary = {}
+const IMPERIAL_NATIVE_MIN_ZOOM := 0.05
 var imperial_native_active := false
 var imperial_native_draw_logged := false
+var imperial_native_input_rows: Array[Dictionary] = []
+var imperial_native_repeat_overridden := false
+var imperial_native_repeat_before := CanvasItem.TEXTURE_REPEAT_PARENT_NODE
 var imperial_native_rows: Array[Dictionary] = []
 var imperial_native_draw_rows: Array[Dictionary] = []
 var imperial_native_pick_masks: Dictionary = {}
@@ -743,11 +747,14 @@ func draw_imperial_native_ground(view: Rect2) -> bool:
     var meadow := master_art.material_texture("meadow")
     if meadow == null:
         return false
-    var previous_repeat := texture_repeat
+    # Texture repeat is a CanvasItem state, not a per-draw snapshot. Keep it
+    # enabled throughout the native view so world-space meadow UVs repeat.
+    if not imperial_native_repeat_overridden:
+        imperial_native_repeat_before = texture_repeat
+        imperial_native_repeat_overridden = true
     texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
     for row: Dictionary in imperial_space.visible_residence_terrain(view):
         draw_mesh(row["mesh"] as ArrayMesh,meadow)
-    texture_repeat = previous_repeat
     for row: Dictionary in imperial_space.visible_layer_tiles("ground",view):
         var path := str(row["path"])
         if not imperial_native_textures.has(path):
@@ -759,6 +766,7 @@ func draw_imperial_native_ground(view: Rect2) -> bool:
     return true
 
 func _load_verified_source_art() -> void:
+    imperial_native_input_rows.clear()
     source_art = SectMap25SourceArt.new()
     render_art.clear()
     candidate_site_art.clear()
@@ -1357,10 +1365,12 @@ func refresh_from_state(state: SimulationState) -> void:
         var pb: Vector2 = b["world"]
         return pa.y < pb.y)
     display_instances = rows
+    var native_revision_before := draw_revision
     _refresh_native_view(state,rows)
     fallback_art_count = 0 if _master_active() else maxi(0,rows.size()-_verified_house_art_count())
     pve_static_queue_dirty = true
-    queue_redraw()
+    if not imperial_native_active or draw_revision != native_revision_before:
+        queue_redraw()
 
 func _refresh_residence_road_paths(state: SimulationState) -> void:
     if pve_landscape or static_preview_roads.is_empty():
@@ -1457,7 +1467,7 @@ func set_selected_visual_site(id: StringName) -> void:
 func set_legacy_transform(zoom: float, legacy_position: Vector2) -> bool:
     if camera == null:
         return false
-    var z := clampf(zoom,0.075,SectMapCamera.MAX_ZOOM) if imperial_native_active else SectMapCamera.clamp_zoom(zoom)
+    var z := clampf(zoom,IMPERIAL_NATIVE_MIN_ZOOM,SectMapCamera.MAX_ZOOM) if imperial_native_active else SectMapCamera.clamp_zoom(zoom)
     # Both the real actor Control overlay and native world share projection.
     var legacy_center := MAP_SCREEN_OFFSET+VIEW_SIZE*0.5
     var next_position := (legacy_center-legacy_position)/z if imperial_native_active else project(CENTER_CELL)-(
@@ -2423,6 +2433,9 @@ func _draw() -> void:
     if imperial_native_active:
         _draw_native_view()
         return
+    if imperial_native_repeat_overridden:
+        texture_repeat = imperial_native_repeat_before
+        imperial_native_repeat_overridden = false
     if _master_required() and not master_art.ready:
         # Fail closed rather than draw the retired V4 compatibility art.
         var font := ThemeDB.fallback_font
@@ -3323,6 +3336,11 @@ func draw_ellipse_shadow(p: Vector2) -> void:
 # the current renderer, not an invented set of native producer instances.
 func _refresh_native_view(state: SimulationState, rows: Array[Dictionary]) -> void:
     var previous := imperial_native_active
+    # Static native art is independent of jobs and simulation clocks; unchanged
+    # canonical placement rows reuse the exact existing registered draw data.
+    if previous and not pve_landscape and map_layout_version==SectResidenceSiteV1.ISOMETRIC_LAYOUT and imperial_space.native_visual_ready and imperial_space.residence_extension_ready and rows==imperial_native_input_rows:
+        return
+    imperial_native_input_rows.clear()
     imperial_native_active = false
     imperial_native_rows.clear()
     imperial_native_draw_rows.clear()
@@ -3402,6 +3420,8 @@ func _refresh_native_view(state: SimulationState, rows: Array[Dictionary]) -> vo
         return float(a["depth"])<float(b["depth"]))
     imperial_native_rows.sort_custom(func(a: Dictionary,b: Dictionary) -> bool: return float(a["native_depth"])<float(b["native_depth"]))
     imperial_native_draw_rows=draw_rows
+    imperial_native_input_rows=rows.duplicate(true)
+    draw_revision += 1
     imperial_native_active=true
     imperial_native_last_reason="native_visual_active_route_holds_retained"
     art_source_status["imperial_native_view"]=imperial_native_last_reason
@@ -3552,6 +3572,9 @@ func _draw_native_view() -> void:
         return
     var half := _view_size()*.5/camera.zoom.x+Vector2(220,220)
     var view := Rect2(camera.position-half,half*2.0)
+    # The approved alpha terrain has a real edge. Use a quiet UI matte for
+    # outside-world pixels instead of the engine default gray; no fake land.
+    draw_rect(view,Color("233b31"))
     if not draw_imperial_native_ground(view):
         return
     if imperial_annex_road!=null and imperial_annex_road.get_surface_count()>0:
