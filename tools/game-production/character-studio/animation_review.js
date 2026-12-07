@@ -2,10 +2,10 @@
 // Reference and locks are editor-only; never enter composite() or the exported atlas.
 (() => {
   const panel=document.createElement('div'); panel.className='section';
-  panel.innerHTML='<h2>04 · Motion review V3</h2><div class="row"><button id="v3Ref">Overlay R4</button><button id="v3Audit">Review clip</button></div><label><input type="checkbox" id="v3Lock" checked> Khóa vùng nhận diện</label><label>Pose <input id="v3Pose" style="width:140px"></label><div id="v3Report" class="status"></div>';
+  panel.innerHTML='<h2>04 · Motion review V3</h2><div class="row"><button id="v3Ref">Overlay master</button><button id="v3Audit">Review clip</button></div><label><input type="checkbox" id="v3Lock" checked> Khóa vùng nhận diện</label><label>Pose <input id="v3Pose" style="width:140px"></label><div id="v3Report" class="status"></div>';
   document.querySelector('main').append(panel);
   let reference=false, generation=0;
-  function reviewMeta(f){return f?.review || {identity_rects:[],pose:'unreviewed'};}
+  function reviewMeta(f){const m=f?.review??{};return {...m,identity_rects:Array.isArray(m.identity_rects)?m.identity_rects:[],pose:m.pose??'unreviewed'};}
   const originalEdit=$('editor').onpointerdown;
   $('editor').onpointerdown=async e=>{
     if($('v3Lock').checked && (tool==='pencil'||tool==='eraser')){
@@ -18,7 +18,7 @@
   render=async function(){
     let g=++generation; await oldRender(); if(g!==generation)return;
     $('v3Pose').value=reviewMeta(frame()).pose;
-    if(reference){const ref=R4_PROJECT.clips['idle_'+$('dir').value]?.[0];if(ref?.images.body){let im=await load(ref.images.body.src);if(g!==generation)return;let c=$('editor'),x=ctx(c);x.save();x.globalAlpha=.28;x.drawImage(im,0,0,c.width,c.height);x.restore();}}
+    if(reference){const project=P,key='idle_'+$('dir').value,painted=project.art_profile==='as48-painted-112-v1';const ref=painted?project.master_poses?.[key]:R4_PROJECT.clips[key]?.[0];if(ref?.images?.body){let im=await load(ref.images.body.src);if(g!==generation||P!==project)return;let c=$('editor'),x=ctx(c);x.save();x.globalAlpha=.28;x.drawImage(im,0,0,c.width,c.height);x.restore();}}
   };
   $('v3Ref').onclick=()=>{reference=!reference;$('v3Ref').classList.toggle('active',reference);render();};
   $('v3Pose').onchange=()=>{let f=frame();if(f){pushUndo();f.review={...reviewMeta(f),pose:$('v3Pose').value};refresh();}};
@@ -33,5 +33,5 @@
     $('v3Report').textContent=out.map(r=>`#${r.index+1} ${r.pose} · ${r.duration_ms}ms · alpha ${r.semi} · root ${r.root_drift} · diff ${r.changed_pixels}${r.edge_touch?' · EDGE':''}`).join('\n');
     return out;
   };
-  $('v3Audit').onclick=guard(window.motionReview);refresh();
+  $('v3Audit').onclick=guard(window.motionReview);if(P)refresh();
 })();
