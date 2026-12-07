@@ -1,0 +1,45 @@
+// Offline design only, run repo root at 435f31294bcc36755d8fc9fb0c15d573d6036332
+import fs from 'node:fs';
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+function qa(d,cat,routes,tech){
+ const tests=[],add=(name,ok,detail=null)=>tests.push({name,pass:!!ok,detail}),R=(x,n=4)=>+x.toFixed(n),ids=new Set(cat.skills.map(n=>n.id)),src=Object.fromEntries(cat.skills.map(n=>[n.id,n]));
+ add("30+30 exact ordered rows and 600 floors",d.tuvi.length===30&&d.body.length===30&&d.tuvi.every((x,i)=>x.realm===i+1&&x.global_floors[0]===i*10+1&&x.global_floors[1]===(i+1)*10)&&d.body.every((x,i)=>x.realm===i+1&&x.no_tuvi_equality_gate));
+ add("180 lineage trajectory rows exact source refs; Human prospective only",d.tuvi.every(x=>x.roles.length===6&&x.roles.every(y=>y.refs.every(id=>ids.has(id)&&src[id].generation===x.generation)&&(x.realm<=10?y.status==="FUTURE_PREFERENCE_ONLY":y.status==="IF_LEGALLY_OWNED"))));
+ add("90 Body role scenarios, no Tu Vi equality",d.body.every(x=>x.ngu&&x.sat&&x.ho&&x.proof&&x.no_tuvi_equality_gate));
+ add("183 existing IDs, 35 families, 160 direct declarations, two missing guard rares",d.node_refs.length===183&&new Set(d.node_refs.map(x=>x.id)).size===183&&d.node_refs.every(x=>ids.has(x.id)&&x.family===src[x.id].family_id&&(!!routes[x.id]===!!x.route))&&new Set(d.node_refs.map(x=>x.family)).size===35&&d.node_refs.filter(x=>x.route).length===160&&d.node_refs.filter(x=>x.ownership==="HOLD_MISSING_R24").length===2);
+ add("15 derived innate, four derived common forms",d.node_refs.filter(x=>x.ownership==="DERIVED_INNATE").length===15&&d.node_refs.filter(x=>x.ownership==="DERIVED_COMMON").length===4);
+ add("28 exact techniques and flags false; per-realm references not earlier than source",d.techniques.length===28&&tech.every(t=>d.techniques.includes(t.id)&&!t.combat_effects_enabled)&&d.tuvi.every(r=>r.roles.every(x=>x.compatible_technique_refs.every(id=>tech.some(t=>t.id===id&&t.required_realm<=r.realm)))));
+ const floors=d.raw_xp.map(x=>{let f=d.weights.slice(0,9).map(w=>Math.round(x*w/10000/10)*10);return [...f,x-f.reduce((a,b)=>a+b,0)]});
+ add("Locked XP total and exact per-realm floor totals",d.raw_xp.reduce((a,b)=>a+b,0)===48130600000&&floors.every((a,i)=>a.length===10&&a.reduce((x,y)=>x+y,0)===d.raw_xp[i]));
+ const gates=d.body.filter(x=>x.gate),sum=gates.reduce((a,x)=>[a[0]+x.gate.main_qty,a[1]+x.gate.aux_qty,a[2]+x.gate.seal_qty],[0,0,0]);
+ add("29 Body recipes exact totals 562/143/3, seals at10/20/29",gates.length===29&&sum.join(",")==="562,143,3"&&gates.filter(x=>x.gate.seal_id).map(x=>x.realm).join(",")==="10,20,29",sum);
+ add("Actual source 29×25% unchanged",d.chance.length===29&&d.chance.every(x=>x===25));
+ const G=(r,f)=>1.65**(r-1)*1.03**(f-1),core=(t,tf,b,bf)=>[100*G(t,tf)+90*G(b,bf),20*G(t,tf)+3*G(b,bf),12*G(t,tf)+7*G(b,bf)];
+ let count=0,ok=true;for(let t=1;t<=300;t++)for(let b=1;b<=300;b++){let c=core(Math.ceil(t/10),(t-1)%10+1,Math.ceil(b/10),(b-1)%10+1);count++;if(!c.every(x=>x>0&&Number.isFinite(x)))ok=false;if(t<300&&!core(Math.ceil((t+1)/10),t%10+1,Math.ceil(b/10),(b-1)%10+1).every((x,i)=>x>c[i]))ok=false;if(b<300&&!core(Math.ceil(t/10),(t-1)%10+1,Math.ceil((b+1)/10),b%10+1).every((x,i)=>x>c[i]))ok=false;}
+ add("90,000 independent track combinations positive, finite, monotonic",count===90000&&ok,count);
+ const hours=gap=>Math.min(22,18*1.2**(gap/10));add("Endurance 18h aligned, 22h body cap, gap−30≈10.42h",hours(0)===18&&hours(100)===22&&hours(-30)>10.4&&hours(-30)<10.5);
+ const profiles=[];for(const r of [1,5,10,11,12,15,18,20,21,25,29,30]){let lo=Math.max(1,r-3),base=core(r,1,r,1);for(const [profile,t,b] of [["aligned",r,r],["tuvi_focus",r,lo],["body_focus",lo,r]]){let c=core(t,1,b,1);profiles.push({r,profile,tuvi:t,body:b,hp_ratio:R(c[0]/base[0]),atk_ratio:R(c[1]/base[1]),def_ratio:R(c[2]/base[2]),body_hours:R(hours((b-r)*10),2)});}}
+ let s=1,attempts=0;for(let i=0;i<16;i++){attempts+=s;s*=1-Math.min(1,.25+.05*i);}
+ const extra=floors.slice(0,29).reduce((a,f)=>a+.1*f[9]*(attempts-1),0);
+ add("Pity expected default attempts and loss finite",attempts>2&&attempts<4&&extra>0,{attempts:R(attempts,5),retry_xp:R(extra,1)});
+ let acc=0;const pacing=d.raw_xp.map((v,i)=>{let start=acc;acc+=v;return {realm:i+1,enter_xp:start,complete_xp:acc,days_at_assumed100k_enter:R(start/144000000,2),days_at_assumed100k_end:R(acc/144000000,2),body_dedicated_ref_days:R(v/2160000,2),body_cost_lt_reference:Math.ceil(v/1500),default_expected_retry_xp:i<29?R(.1*floors[i][9]*(attempts-1),1):0};});
+ add("15 mode proposals, six Tướng, two finite Vực, six Tắc, one independent B12; exact refs",d.modes.length===15&&d.modes.filter(m=>m.key.startsWith("T15")).length===6&&d.modes.filter(m=>m.key.startsWith("V18")).length===2&&d.modes.filter(m=>m.key.startsWith("L21")).length===6&&d.modes.every(m=>m.refs.length&&m.refs.every(id=>ids.has(id))&&m.status==="HOLD_OWNER_REVIEW_NOT_RUNTIME"));
+ const eligible=(m,c)=>c.owned&&c.earned&&c.approved&&!c.boss&&(m.track==="body"?c.body>=m.realm:c.tuvi>=m.realm&&c.main&&c.lineage);
+ let c={owned:true,earned:true,approved:true,boss:false,body:12,tuvi:5,main:false,lineage:false};add("B12 independent of Tu Vi and actual earning; high Tu Vi alone not sufficient",eligible(d.modes[0],c)&&!eligible(d.modes[0],{...c,body:11,tuvi:30})&&!eligible(d.modes[0],{...c,earned:false}));
+ add("T15/V18/L21 independent of Body and not auto granted",d.modes.slice(1).every(m=>{let a={...c,body:1,tuvi:m.realm,main:true,lineage:true};return eligible(m,a)&&!eligible(m,{...a,tuvi:m.realm-1})&&!eligible(m,{...a,owned:false})&&!eligible(m,{...a,boss:true});}));
+ const loss=(es,alt)=>es.reduce((n,[t,x])=>n+(alt?x*(t<2?.8:1):t<.35?0:x),0),early=[[.2,100],[1.2,100]],late=[[.2,10],[.6,70],[1,70],[1.5,70]];
+ add("B12 exchanges old evasion for mitigation, real tradeoff",loss(early,true)>loss(early,false)&&loss(late,true)<loss(late,false),{early:[loss(early,false),loss(early,true)],late:[loss(late,false),loss(late,true)]});
+ const re=(used,shift,same,range,remain,ext)=>used===0&&shift<=1&&same&&range&&ext<=1&&ext>=0&&remain+ext>=1.5;add("Reanchor once, same target/range, ≤1 cell, ≥1.5s warning",re(0,.8,true,true,.75,.75)&&!re(1,.8,true,true,.75,.75)&&!re(0,1.1,true,true,.75,.75)&&!re(0,.8,false,true,.75,.75)&&!re(0,.8,true,true,.75,.5));
+ const pulse=(a,earliest,law)=>{let t=6;if(law)for(let i=earliest;i<6;i+=.25)if((a[i]||0)>=2){t=i;break;}return {time:t,targets:Math.min(3,a[t]||0),pulses:1};};
+ const fixed=pulse({4.5:2,6:3},4.5,false),trigger=pulse({4.5:2,6:3},4.5,true),miss=pulse({4.5:1,6:0},4.5,true);add("Finite Vực/Trấn single pulse, early after full warning, can miss",fixed.time===6&&fixed.targets===3&&trigger.time===4.5&&trigger.targets===2&&miss.targets===0);
+ const seen=new Set(),active=new Set();for(const [t,id,enter,party] of [[0,"A",1,"P"],[.25,"X",1,"Q"],[.5,"B",1,"P"],[1,"A",0,"P"],[1.25,"A",1,"P"],[1.5,"C",1,"P"],[2,"D",1,"P"]]){if(enter){if(party==="P"&&!seen.has(id)&&seen.size<3){seen.add(id);active.add(id);}}else active.delete(id);}
+ add("Hộ Vực same party, max3 distinct, no reentry refresh",Array.from(seen).join(",")==="A,B,C"&&!active.has("A")&&!active.has("D"));
+ const pha=(g,o=0,same=true)=>[1-Math.max(g,o),.9*(1-Math.max(g-(same?Math.min(.10,.2*g):0),o))],p0=pha(0),p2=pha(.2),p55=pha(.55),pOther=pha(.55,.6),changed=pha(.55,0,false);
+ add("Phá tradeoff: weaker weak/none, limited gain .55, cannot bypass other stronger guard",p0[1]<p0[0]&&p2[1]<p2[0]&&p55[1]>p55[0]&&pOther[1]<pOther[0]&&changed[1]<changed[0],{none:p0,weak:p2,strong:p55,other:pOther,changed});
+ const transfer=(used,n,saved,party,now,end)=>!used&&n<3&&saved===0&&party&&now<end;add("Khế transfer cap/unused/expiry",transfer(0,2,0,true,2,5)&&!transfer(1,2,0,true,2,5)&&!transfer(0,3,0,true,2,5)&&!transfer(0,2,1,true,2,5)&&!transfer(0,2,0,true,5,5));
+ const reflect=(used,prevented,ratio,kind,valid)=>used||kind!=="direct"||!valid?0:prevented*Math.min(.3,ratio);
+ add("Hồi Tắc one same-root reflect budget, no replay/recursive/dead target",Math.abs(reflect(false,55,.4,"direct",true)-16.5)<1e-8&&reflect(true,55,.4,"direct",true)===0&&reflect(false,55,.4,"reflect",true)===0&&reflect(false,55,.4,"direct",false)===0);
+ add("All advanced modes HOLD, no new skill or price, no automatic grant",d.rules.all_modes_hold&&d.rules.no_new_skill_ids&&d.rules.no_auto_grant&&d.modes.every(m=>m.one_mode_per_root&&m.vfx==="HOLD"));
+ return {tests,counts:{tuvi:30,body:30,lineage_stage_records:180,body_role_records:90,nodes:183,techniques:28,body_gates:29,tuvi_gates:29,cross_track_pairs:count,modes:15,assertions:tests.length},default_gate:{expected_attempts:attempts,expected_retry_xp:extra},profiles,pacing};
+}
+const q=qa(read("docs/design/TMB_GRANDMASTER_SWORD_REALM_DEPTH_20261207.json"),read("godot/data/combat/v63_sword_combat_catalog.json"),read("godot/data/combat/r24_direct_skill_study.json"),read("godot/data/combat/r24_earned_techniques.json").techniques.filter(t=>t.school==='sword'));console.log(JSON.stringify(q,null,2));if(q.tests.some(t=>!t.pass))process.exitCode=1;

@@ -204,7 +204,7 @@
     "VFX production",
     "release"
   ],
-  "research_state": "W01 final review candidates on existing 183 records. M17 damage envelope owner-selected, other M15–M22 choices and explicit node deltas pending. 0/36 owner accepted. No gameplay authorization.",
+  "research_state": "W01 realm-first research candidate delivered, FINAL held. Existing 183 node proposals retained; 30+30 depth and six paths plus 15 advanced alternatives pending RD01–09; M17 selected damage caps only; remaining M15–22 pending. 0/36 accepted.",
   "pending_systems_review": {
     "status": "PROPOSED_OWNER_REVIEW",
     "audit_baseline": "b53c4fbc9c43ea7b0a7b346b01c9ad15f229011b",
@@ -364,7 +364,7 @@
         "hit_count": 2
       }
     },
-    "research_state": "W01 final review candidates on existing 183 records. M17 damage envelope owner-selected, other M15–M22 choices and explicit node deltas pending. 0/36 owner accepted. No gameplay authorization.",
+    "research_state": "W01 realm-first research candidate delivered, FINAL held. Existing 183 node proposals retained; 30+30 depth and six paths plus 15 advanced alternatives pending RD01–09; M17 selected damage caps only; remaining M15–22 pending. 0/36 accepted.",
     "lab": {
       "status": "PROPOSED_OWNER_REVIEW",
       "owner_rejected_example_cap_20_percent": true,
@@ -647,6 +647,87 @@
           "Save migration/storage design HOLD",
           "persistent advanced state and VFX HOLD"
         ]
+      },
+      "realm_depth": {
+        "status": "REALM_DEPTH_RESEARCH_CANDIDATE_NOT_FINAL",
+        "source_pin": "435f31294bcc36755d8fc9fb0c15d573d6036332",
+        "inherits": "af3f063f350316c26c413e84f7ea9396346afabc",
+        "report": "docs/design/TMB_GRANDMASTER_SWORD_DESIGN_20261207.md#11-total-realm-cultivation-deep-design--realm-first-research",
+        "crosswalk": "docs/design/TMB_GRANDMASTER_SWORD_REALM_DEPTH_20261207.json",
+        "model": "docs/design/TMB_GRANDMASTER_SWORD_REALM_DEPTH_20261207.mjs",
+        "counts": {
+          "tuvi": 30,
+          "body": 30,
+          "lineage_stage_records": 180,
+          "body_role_records": 90,
+          "existing_node_refs": 183,
+          "families": 35,
+          "declared_routes": 160,
+          "techniques": 28,
+          "body_gates": 29,
+          "tuvi_gates": 29,
+          "cross_track_floor_pairs": 90000,
+          "advanced_modes": 15,
+          "offline_assertions": 23
+        },
+        "ballot": [
+          {
+            "id": "RD01",
+            "proposal": "30+30 independent realm progression; six lineage trajectories; preserve lower owned forms and existing gate sources.",
+            "status": "PENDING_OWNER_REVIEW"
+          },
+          {
+            "id": "RD02",
+            "proposal": "Bản mệnh uses actual sword/artifact/technique; Thần Thức/Kiếm Ý are roles/targeting/competence/history, not additional stats.",
+            "status": "PENDING_OWNER_REVIEW"
+          },
+          {
+            "id": "RD03",
+            "proposal": "Body12 Kiếm Thân alternate: exchange own mobility evasion for mitigation20%×2s; actual learning and legal move required, no Tu Vi equality.",
+            "status": "PENDING_OWNER_REVIEW"
+          },
+          {
+            "id": "RD04",
+            "proposal": "Six R15 Tướng alternatives on existing ultimate root: rescue anchor cap1, ground center, planned short delay, invalid-target cancellation no refund, single ally or self longer guard.",
+            "status": "PENDING_OWNER_REVIEW"
+          },
+          {
+            "id": "RD05",
+            "proposal": "Only Kiếm Trận and Thiết Bích have finite R18 Vực candidate; one pulse/conditional same-party protection, no autonomous zone or Formation replacement.",
+            "status": "PENDING_OWNER_REVIEW"
+          },
+          {
+            "id": "RD06",
+            "proposal": "Six R21 Tắc modes; one reanchor, early pulse, limited learned-guard interaction with explicit ratio tradeoff, one footprint update, unused guard transfer, same-root delayed reflect; no new Boss behavior.",
+            "status": "PENDING_OWNER_REVIEW"
+          },
+          {
+            "id": "RD07",
+            "proposal": "Historical variable breakthrough chance table conflicts with current VERSION2 25%×29; use source for paper estimate and preserve all locks. Ascension/Thần Kiếp authentic trial precondition order candidate, no activation or changed rate.",
+            "status": "PENDING_OWNER_REVIEW"
+          },
+          {
+            "id": "RD08",
+            "proposal": "Optional R30 recognition through earned main III, signature family100 and real role contribution/history; no realm gate, new EXP, stat, reward or reset.",
+            "status": "PENDING_OWNER_REVIEW"
+          },
+          {
+            "id": "RD09",
+            "proposal": "After realm/advanced owner review, reconcile prior 183 node final_review contracts and M15–22 without duplicate catalogue or automatic wave2.",
+            "status": "PENDING_OWNER_REVIEW"
+          }
+        ],
+        "selected_damage_caps_unchanged": true,
+        "owner_accepted_branches": 0,
+        "hold": [
+          "All proposed advanced mechanics, exact earning source/consumer and Save/AI/VFX",
+          "M15/16/18–22, M17 utility and §10 explicit candidate deltas",
+          "Sword mentoring and two Hộ rare routes",
+          "Actual high-tier Body/material/technique funding and supply",
+          "Lifespan/game-year pacing and exact trial design",
+          "Source chance documentation reconciliation"
+        ],
+        "not_runtime": true
       }
     }
   }
