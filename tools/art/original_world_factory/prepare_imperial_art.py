@@ -35,10 +35,17 @@ np.savez_compressed(a.out/'polished_terrain.npz',x=xs,y=ys,z=newz)
 # Individual native-sized modules. No fit-to-small-reservation rescaling.
 spec={'pine':2.5,'gold':2.35,'blossom':2.0,'white':2.0,'willow':2.25,'bamboo':1.5,'rock':1.3,'shrub':.85,'reed':.45,'lotus':.42,'lantern':.42}
 rng=random.Random(261269184);placed=[];occupied=[]
+slope_grid=np.hypot(*np.gradient(newz,ys,xs))
+tall_species={'pine','gold','blossom','white','willow','bamboo'}
+# Native tree roots cannot sit on exposed cliffs; leave those slopes for stone.
+def slope_at(x,y):
+    i=int(np.clip(np.searchsorted(xs,x),0,len(xs)-1));j=int(np.clip(np.searchsorted(ys,y),0,len(ys)-1))
+    return float(slope_grid[j,i])
 def add(kind,x,y,cluster,mode='land'):
     r=spec[kind];pt=Point(x,y);disk=pt.buffer(r)
     if not ctx.covers(disk):return False
     if mode=='land' and protected.distance(pt)<r+.16:return False
+    if mode=='land' and kind in tall_species and slope_at(x,y)>.65:return False
     if mode=='bank' and (hard.distance(pt)<r+.18 or wet.covers(pt) or wet.distance(pt)>r*.9):return False
     if mode=='water' and (not wet.covers(disk) or hard.distance(pt)<r+.3):return False
     if any(math.hypot(x-X,y-Y)<r+R+.10 for X,Y,R in occupied):return False
@@ -48,13 +55,27 @@ def add(kind,x,y,cluster,mode='land'):
 for y in range(38,130,8):
     for x in (100.95,111.05):add('lantern',x,y,'ceremonial_axis')
 # Designed regional groves and ornamental gardens. Retain the eight approved scenic regions.
-choices={'north_woods':['pine','pine','gold','rock'],'west_woods':['pine','gold','white','rock'],'east_woods':['pine','pine','gold','rock'],'palace_garden':['blossom','white','gold','willow','pine'],'bamboo_spine':['bamboo','willow','rock'],'guidance_garden':['blossom','white','gold','pine'],'south_garden':['pine','gold','white','rock'],'water_garden':['willow','bamboo','rock']}
+choices={'north_woods':['pine','pine','pine','rock'],'west_woods':['pine','pine','gold','rock'],'east_woods':['pine','pine','pine','rock'],'palace_garden':['blossom','white','willow','gold','willow'],'bamboo_spine':['bamboo','willow','rock'],'guidance_garden':['blossom','blossom','white','gold','pine'],'south_garden':['pine','gold','white','rock'],'water_garden':['willow','bamboo','rock']}
+# Composition, not uniform random scatter. Preserve existing region envelopes;
+# leave natural glades between conifer groups and concentrate gold foliage.
+groves={
+ 'north_woods':[(17,-2),(43,-5),(84,0),(119,-4),(154,-3),(174,1)],
+ 'west_woods':[(-5,15),(-3,47),(-5,79),(-4,111),(-2,143)],
+ 'east_woods':[(185,17),(187,48),(185,80),(188,112),(184,144)],
+}
+def regional_sample(cid,lo,ly,hi,hy):
+    if cid not in groves or rng.random()<.18:
+        return rng.uniform(lo,hi),rng.uniform(ly,hy),rng.choice(choices[cid])
+    group=rng.randrange(len(groves[cid]));cx,cy=groves[cid][group]
+    sx,sy=(7.5,3.1) if cid=='north_woods' else (3.0,8.0)
+    kind=rng.choice(['gold','gold','pine','rock'] if group%4==1 else ['pine','pine','pine','rock'])
+    return rng.gauss(cx,sx),rng.gauss(cy,sy),kind
 targets={'north_woods':56,'west_woods':56,'east_woods':56,'palace_garden':35,'bamboo_spine':29,'guidance_garden':48,'south_garden':22,'water_garden':28}
 for c in p['scenery']['clusters']:
     area=Polygon(c['polygon']);lo,ly,hi,hy=area.bounds;n=0
     for i in range(6500):
         if n>=targets[c['id']]:break
-        x,y=rng.uniform(lo,hi),rng.uniform(ly,hy);kind=rng.choice(choices[c['id']]);pt=Point(x,y)
+        x,y,kind=regional_sample(c['id'],lo,ly,hi,hy);pt=Point(x,y)
         if area.covers(pt) and add(kind,x,y,c['id']):n+=1
 # Visible banks instead of perfectly flat polygon water borders. Bank points on dry side only.
 for name,g in water.items():
@@ -89,8 +110,8 @@ medal=Point(106,39).buffer(3.0,quad_segs=48).difference(Point(106,39).buffer(2.7
 for i in range(8):
     ang=i*math.pi/4;v=(math.cos(ang),math.sin(ang));u=(-v[1],v[0]);medal=medal.union(Polygon([(106+.45*u[0],39+.45*u[1]),(106+2.55*v[0],39+2.55*v[1]),(106-.45*u[0],39-.45*u[1]),(106-.32*v[0],39-.32*v[1])]))
 medal=medal.intersection(main)
-main_edge=main.difference(main.buffer(-.28)).difference(medal)
-service_edge=service.difference(service.buffer(-.19))
+main_edge=main.difference(main.buffer(-.45)).difference(medal)
+service_edge=service.difference(service.buffer(-.30))
 def polys(g):
     if g.geom_type=='Polygon' and not g.is_empty:yield g
     elif hasattr(g,'geoms'):
@@ -110,7 +131,9 @@ inlays={'main_edge':main_edge,'service_edge':service_edge,'imperial_medallion':m
 # Recheck rounded output coordinates, pair spacing, and actual planned envelope exclusions.
 for i,v in enumerate(placed):
     x,y=v['xy'];r=v['radius'];pt=Point(x,y);assert hard.distance(pt)>=r+.09
-    if v['mode']=='land':assert wet.distance(pt)>=r+.15
+    if v['mode']=='land':
+        assert wet.distance(pt)>=r+.15
+        if v['kind'] in tall_species:assert slope_at(x,y)<=.65
     if v['mode']=='water':assert wet.buffer(1e-5).covers(pt.buffer(r))
     for z in placed[:i]:assert math.dist(v['xy'],z['xy'])>=r+z['radius']+.09998
 from collections import Counter

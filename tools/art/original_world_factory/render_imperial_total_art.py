@@ -41,19 +41,44 @@ core=(X>=0)&(X<=184)&(Y>=0)&(Y<=160);assert np.max(abs(old[:,2].reshape(Z.shape)
 old[:,2]=Z.ravel();terrain.data.vertices.foreach_set('co',old.ravel());terrain.data.update()
 def height_at(x,y):
     i=int(np.clip(np.searchsorted(xs,x)-1,0,len(xs)-2));j=int(np.clip(np.searchsorted(ys,y)-1,0,len(ys)-2));u=(x-xs[i])/(xs[i+1]-xs[i]);v=(y-ys[j])/(ys[j+1]-ys[j]);return float((1-u)*(1-v)*Z[j,i]+u*(1-v)*Z[j,i+1]+(1-u)*v*Z[j+1,i]+u*v*Z[j+1,i+1])
-mat('imperial_meadow',(.19,.29,.13),.95,0,0);mm=M['imperial_meadow'];n=mm.node_tree.nodes;l=mm.node_tree.links;p=n.get('Principled BSDF');tc=n.new('ShaderNodeTexCoord');noise=n.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=.17;noise.inputs['Detail'].default_value=4;l.new(tc.outputs['Object'],noise.inputs['Vector']);r=n.new('ShaderNodeValToRGB');r.color_ramp.elements[0].position=.15;r.color_ramp.elements[0].color=(.095,.20,.075,1);r.color_ramp.elements[1].position=.85;r.color_ramp.elements[1].color=(.31,.42,.19,1);l.new(noise.outputs['Fac'],r.inputs[0]);geo=n.new('ShaderNodeNewGeometry');sep=n.new('ShaderNodeSeparateXYZ');l.new(geo.outputs['Normal'],sep.inputs[0]);steep=n.new('ShaderNodeMapRange');steep.inputs['From Min'].default_value=.43;steep.inputs['From Max'].default_value=.88;steep.inputs['To Min'].default_value=.91;steep.inputs['To Max'].default_value=0;l.new(sep.outputs['Z'],steep.inputs['Value']);mix=n.new('ShaderNodeMixRGB');mix.inputs[2].default_value=(.24,.29,.25,1);l.new(r.outputs['Color'],mix.inputs[1]);l.new(steep.outputs['Result'],mix.inputs[0]);l.new(mix.outputs[0],p.inputs['Base Color']);recolor(terrain,mm)
+# Explicit world-space slope attribute, independent of the original mesh winding.
+# Keep exactly the CI271 exterior height solution; improve only its surface character.
+slope=np.hypot(*np.gradient(Z,ys,xs))
+outer=np.maximum.reduce([np.zeros_like(X),-X,X-184,-Y,Y-160])
+rockmask=np.clip((slope-.28)/.74,0,1)*np.clip(outer/2.4,0,1)
+rockmask=rockmask*rockmask*(3-2*rockmask)
+attr=terrain.data.attributes.new(name='imperial_exposed_rock',type='FLOAT',domain='POINT')
+attr.data.foreach_set('value',rockmask.astype(np.float32).ravel())
+mat('imperial_meadow',(.19,.29,.13),.95,0,0);mm=M['imperial_meadow'];n=mm.node_tree.nodes;l=mm.node_tree.links;p=n.get('Principled BSDF')
+tc=n.new('ShaderNodeTexCoord')
+noise=n.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=.14;noise.inputs['Detail'].default_value=4;l.new(tc.outputs['Object'],noise.inputs['Vector'])
+r=n.new('ShaderNodeValToRGB');r.color_ramp.elements[0].position=.17;r.color_ramp.elements[0].color=(.075,.18,.065,1);r.color_ramp.elements[1].position=.83;r.color_ramp.elements[1].color=(.23,.36,.15,1);l.new(noise.outputs['Fac'],r.inputs[0])
+# Anisotropic, irregular horizontal stone seams rather than a uniform green hill.
+stretch=n.new('ShaderNodeVectorMath');stretch.operation='MULTIPLY';stretch.inputs[1].default_value=(.65,.65,3.1);l.new(tc.outputs['Object'],stretch.inputs[0])
+strata=n.new('ShaderNodeTexNoise');strata.inputs['Scale'].default_value=.72;strata.inputs['Detail'].default_value=4;strata.inputs['Roughness'].default_value=.72;l.new(stretch.outputs['Vector'],strata.inputs['Vector'])
+rr=n.new('ShaderNodeValToRGB');rr.color_ramp.elements[0].position=.22;rr.color_ramp.elements[0].color=(.105,.135,.12,1);rr.color_ramp.elements[1].position=.82;rr.color_ramp.elements[1].color=(.35,.37,.31,1);l.new(strata.outputs['Fac'],rr.inputs[0])
+a=n.new('ShaderNodeAttribute');a.attribute_name='imperial_exposed_rock'
+mix=n.new('ShaderNodeMixRGB');l.new(a.outputs['Fac'],mix.inputs[0]);l.new(r.outputs['Color'],mix.inputs[1]);l.new(rr.outputs['Color'],mix.inputs[2]);l.new(mix.outputs[0],p.inputs['Base Color'])
+fine=n.new('ShaderNodeTexNoise');fine.inputs['Scale'].default_value=2.6;fine.inputs['Detail'].default_value=3;l.new(tc.outputs['Object'],fine.inputs['Vector'])
+grain=n.new('ShaderNodeMixRGB');l.new(a.outputs['Fac'],grain.inputs[0]);l.new(fine.outputs['Fac'],grain.inputs[1]);l.new(strata.outputs['Fac'],grain.inputs[2])
+bump=n.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.28;bump.inputs['Distance'].default_value=.14;l.new(grain.outputs[0],bump.inputs['Height']);l.new(bump.outputs['Normal'],p.inputs['Normal']);recolor(terrain,mm)
 # Upgrade water and paving only in common environment; never reuse shared architecture material slots.
-mat('imperial_water',(.024,.18,.19),.22,.13,0);mm=M['imperial_water'];n=mm.node_tree.nodes;l=mm.node_tree.links;p=n.get('Principled BSDF');tex=n.new('ShaderNodeTexNoise');tex.inputs['Scale'].default_value=1.2;tex.inputs['Detail'].default_value=3;tc=n.new('ShaderNodeTexCoord');l.new(tc.outputs['Object'],tex.inputs['Vector']);r=n.new('ShaderNodeValToRGB');r.color_ramp.elements[0].color=(.014,.105,.135,1);r.color_ramp.elements[1].color=(.055,.28,.26,1);l.new(tex.outputs['Fac'],r.inputs[0]);l.new(r.outputs['Color'],p.inputs['Base Color']);bump=n.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.21;bump.inputs['Distance'].default_value=.055;l.new(tex.outputs['Fac'],bump.inputs['Height']);l.new(bump.outputs['Normal'],p.inputs['Normal'])
+# Calm deep jade palette; long ripples, not uniform coarse noise.
+mat('imperial_water',(.018,.12,.11),.18,.14,0);mm=M['imperial_water'];n=mm.node_tree.nodes;l=mm.node_tree.links;p=n.get('Principled BSDF');tc=n.new('ShaderNodeTexCoord')
+tex=n.new('ShaderNodeTexNoise');tex.inputs['Scale'].default_value=.19;tex.inputs['Detail'].default_value=3;l.new(tc.outputs['Object'],tex.inputs['Vector'])
+r=n.new('ShaderNodeValToRGB');r.color_ramp.elements[0].position=.18;r.color_ramp.elements[0].color=(.008,.065,.078,1);r.color_ramp.elements[1].position=.82;r.color_ramp.elements[1].color=(.028,.21,.17,1);l.new(tex.outputs['Fac'],r.inputs[0]);l.new(r.outputs['Color'],p.inputs['Base Color'])
+wave=n.new('ShaderNodeTexWave');wave.wave_type='BANDS';wave.bands_direction='Y';wave.inputs['Scale'].default_value=.88;wave.inputs['Distortion'].default_value=4.2;wave.inputs['Detail Scale'].default_value=1.2;l.new(tc.outputs['Object'],wave.inputs['Vector'])
+bump=n.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.19;bump.inputs['Distance'].default_value=.043;l.new(wave.outputs['Fac'],bump.inputs['Height']);l.new(bump.outputs['Normal'],p.inputs['Normal'])
 for w in plan['water']:recolor(bpy.data.objects['PLAN_'+w['id']],mm)
 def stone_mat(name,c1,c2,mortar,scale):
     mat(name,c1,.77,0,0);m=M[name];n=m.node_tree.nodes;l=m.node_tree.links;tc=n.new('ShaderNodeTexCoord');t=n.new('ShaderNodeTexBrick');t.inputs['Scale'].default_value=scale;t.inputs['Mortar Size'].default_value=.014;t.inputs['Brick Width'].default_value=1.15;t.inputs['Row Height'].default_value=.70;t.inputs['Color1'].default_value=(*c1,1);t.inputs['Color2'].default_value=(*c2,1);t.inputs['Mortar'].default_value=(*mortar,1);l.new(tc.outputs['Object'],t.inputs['Vector']);p=n.get('Principled BSDF');l.new(t.outputs['Color'],p.inputs['Base Color']);b=n.new('ShaderNodeBump');b.inputs['Strength'].default_value=.22;b.inputs['Distance'].default_value=.025;b.invert=True;l.new(t.outputs['Fac'],b.inputs['Height']);l.new(b.outputs['Normal'],p.inputs['Normal'])
-stone_mat('imperial_axis_stone',(.63,.57,.41),(.49,.45,.33),(.32,.31,.24),.85);stone_mat('imperial_lane_stone',(.46,.47,.39),(.36,.39,.32),(.24,.26,.21),1.15);stone_mat('imperial_bridge_stone',(.61,.62,.54),(.49,.50,.43),(.32,.35,.30),.95)
+stone_mat('imperial_axis_stone',(.69,.58,.38),(.53,.43,.28),(.31,.25,.16),.85);stone_mat('imperial_lane_stone',(.32,.38,.34),(.24,.29,.26),(.17,.22,.19),1.15);stone_mat('imperial_bridge_stone',(.59,.61,.52),(.47,.49,.41),(.31,.34,.29),.95)
 for name,key in [('main','imperial_axis_stone'),('service','imperial_lane_stone'),('external_entries','imperial_lane_stone')]+[(b['id'],'imperial_bridge_stone') for b in plan['bridges']]:
     ob=bpy.data.objects.get('PLAN_'+name)
     if ob:recolor(ob,M[key])
 # Road inlays are flush decoration inside approved paved network, no new obstacle.
-collection('IMPERIAL_FLUSH_ROAD_INLAYS');mat('axis_border',(.29,.34,.29),.72,0,.12);mat('lane_border',(.33,.36,.29),.79,0,.12);mat('imperial_compass',(.56,.35,.105),.49,.28,.09)
-for (name,s),key in zip(packet['surfaces'].items(),('axis_border','lane_border','imperial_compass')):mesh('INLAY_'+name,s['vertices'],s['faces'],key)
+collection('IMPERIAL_FLUSH_ROAD_INLAYS');mat('axis_border',(.22,.145,.065),.72,0,.12);mat('lane_border',(.16,.23,.19),.79,0,.12);mat('imperial_compass',(.66,.38,.085),.49,.28,.09)
+for name,s in packet['surfaces'].items():mesh('INLAY_'+name,s['vertices'],s['faces'],{'main_edge':'axis_border','service_edge':'lane_border','imperial_medallion':'imperial_compass'}[name])
 # Preserve original bridge deck and rail geometry; finials alone get a distinct warm metal finish.
 mat('bridge_finial_bronze',(.50,.32,.09),.43,.55,.07)
 for o in bpy.data.collections['BRIDGE_DETAILS'].objects:
@@ -66,16 +91,17 @@ for name,c in colors.items():mat(name,c,.77 if name!='lantern_gold' else .44,.32
 def foliage(kind,k):
     rng=random.Random(1009+int(hashlib.sha256(kind.encode()).hexdigest()[:8],16)+k);sign=-1 if k%2 else 1
     if kind in ('pine','gold','blossom','white','willow'):
-        h={'pine':4.9,'gold':4.3,'blossom':3.65,'white':3.65,'willow':4.45}[kind]*(.94+.055*k);tr=[(0,0,-.10),(.25*sign,.02,h*.35),(-.17*sign,.10,h*.70),(.07*sign,.03,h*.98)]
+        h={'pine':4.9,'gold':4.3,'blossom':3.65,'white':3.65,'willow':4.45}[kind]*(.88+.115*k);bend=.44 if kind=='pine' else .27;tr=[(0,0,-.18),(bend*sign,-.12,h*.32),(-.75*bend*sign,.19,h*.69),(.27*sign,.05,h*.98)]
         for i,(a,b) in enumerate(zip(tr,tr[1:])):rod(a,b,(.17-.035*i)*(h/4),'bark',n=12)
         for i in range(5):
-            a=i*2*pi/5;rod((.03,0,.48),(cos(a)*.49,sin(a)*.49,-.07),.075,'bark',n=8)
+            a=i*2*pi/5;rod((.03,0,.43),(cos(a)*.49,sin(a)*.49,-.38),.075,'bark',n=8)
         dark,lit={'pine':('pine_dark','pine_lit'),'gold':('gold_dark','gold_lit'),'blossom':('pink_dark','pink_lit'),'white':('white_dark','white_lit'),'willow':('willow_dark','willow_lit')}[kind];lobes=[];lights=[];droops=[]
         for i in range(10 if kind=='pine' else 9):
-            a=i*2.399+k*.6;f=i/10;rad=(1.25-.60*f) if kind=='pine' else (1.08 if kind in ('blossom','white') else 1.28)*(1-.40*f);z=h*(.48+.045*i) if kind=='pine' else h*(.67+.025*i);x=rad*cos(a);y=rad*sin(a)
-            rod((-.06*sign,.06,z-h*.19),(x,y,z),.055 if i<5 else .035,'bark',n=8)
+            a=i*2.399+k*.6+rng.uniform(-.20,.20);f=i/10;rad=(1.43-.83*f) if kind=='pine' else (1.08 if kind in ('blossom','white') else 1.28)*(1-.40*f);z=h*(.43+.051*i) if kind=='pine' else h*(.64+.030*i);x=rad*cos(a);y=rad*sin(a)
+            bz=z-h*.20;tx=float(np.interp(bz,[q[2] for q in tr],[q[0] for q in tr]));ty=float(np.interp(bz,[q[2] for q in tr],[q[1] for q in tr]));mid=(tx*.4+x*.6,ty*.4+y*.6,z-h*.09)
+            rod((tx,ty,bz),mid,.070 if i<5 else .045,'bark',n=8);rod(mid,(x,y,z),.040 if i<5 else .027,'bark',n=8)
             for j in range(6):
-                t=2*pi*j/6;rr=.25 if kind=='pine' else .28;xx=x+rr*cos(t);yy=y+rr*sin(t);zz=z+rng.uniform(-.11,.13);rx=.38 if kind=='pine' else .36;rz=.18 if kind=='pine' else .33
+                t=2*pi*j/6;rr=(.31 if kind=='pine' else .28)*rng.uniform(.80,1.15);xx=x+rr*cos(t);yy=y+rr*sin(t);zz=z+rng.uniform(-.14,.15);rx=.40 if kind=='pine' else .34;rz=.15 if kind=='pine' else .30
                 lobes.append((xx,yy,zz,rx,.31,rz));lights.append((xx-.03,yy,zz+rz*.56,rx*.70,.22,rz*.63))
             if kind=='willow':
                 for j in range(7):
@@ -121,8 +147,8 @@ for p in packet['placements']:
     ob=bpy.data.objects.new(p['id']+'_'+kind,None);ob.instance_type='COLLECTION';ob.instance_collection=temp;col.objects.link(ob);ob.location=(x,-y,z-(base_z if p['mode']=='water' else 0));ob.rotation_euler[2]=p['angle'];ob.scale=(1,1,1);records.append({**p,'actual_bound_radius':rad,'height':top-base_z,'scale':1})
 assert len(records)==packet['validation']['placements'];bpy.context.view_layer.update();assert digest(arch)==before,'original architecture changed'
 # World T4 clean warm daylight with richer environment palette. Same exact CI269 camera and top camera.
-sun=next(o for o in scene.objects if o.type=='LIGHT' and o.data.type=='SUN');sun.data.energy=2.75;sun.data.angle=math.radians(10);sun.data.color=(1,.90,.77);scene.world.node_tree.nodes.get('Background').inputs['Strength'].default_value=.68
-scene.view_settings.exposure=.15;scene.cycles.samples=24;scene.cycles.use_denoising=True;scene.cycles.adaptive_threshold=.085
+sun=next(o for o in scene.objects if o.type=='LIGHT' and o.data.type=='SUN');sun.data.energy=3.05;sun.data.angle=math.radians(6);sun.data.color=(1,.92,.81);scene.world.node_tree.nodes.get('Background').inputs['Strength'].default_value=.48
+scene.view_settings.exposure=.05;scene.cycles.samples=24;scene.cycles.use_denoising=True;scene.cycles.adaptive_threshold=.085
 oldcam=scene.camera;cd=bpy.data.cameras.new('IMPERIAL_25_13');cd.type='ORTHO';cd.ortho_scale=camera_ref['orthographic_scale'];cd.clip_end=1000;cam=bpy.data.objects.new('IMPERIAL_25_13',cd);scene.collection.objects.link(cam);cam.location=camera_ref['camera_location'];cam.rotation_euler=camera_ref['camera_rotation'];scene.camera=cam
 scene.render.resolution_x=4608;scene.render.resolution_y=2688;scene.render.resolution_percentage=100;scene.render.image_settings.file_format='PNG';scene.render.image_settings.color_mode='RGB';bpy.context.view_layer.update()
 # Test visible evaluated bounds. Preserve camera framing if possible; enlarge only to avoid clipping.
@@ -135,5 +161,5 @@ def frame():
 a,b,c,d=frame();factor=max(1,(.5-a)/.48,(b-.5)/.48,(.5-c)/.48,(d-.5)/.48);cd.ortho_scale*=factor;bpy.context.view_layer.update();a,b,c,d=frame();assert a>=.015 and b<=.985 and c>=.015 and d<=.985,(a,b,c,d)
 def px(v):p=world_to_camera_view(scene,cam,Vector(v));return Vector((p.x*4608,(1-p.y)*2688))
 p0=px((0,0,0));a=px((1,0,0))-p0;b=px((0,-1,0))-p0;assert abs(a.y/a.x-13/25)<.0002 and abs(b.y/b.x+13/25)<.0002
-receipt={'status':'ART_CANDIDATE_REVIEW_ONLY','base_ci267_blend_sha256':source_hash,'base_ci269_image_sha256':camera_ref['image_sha256'],'architecture_digest_before_after':before,'original_meshes':11631,'guidance_meshes':325,'architecture_unchanged':True,'core_grid':[184,160],'placement_checks':packet['validation'],'modules':len(templates),'scenery':records,'camera_projection':[list(a),list(b)],'camera_scale_factor':factor,'blender':bpy.app.version_string,'images':{},'limits':['New individual original landscape modules adapted from World Factory primitives; not exact old T4 tree mesh recovery.','Exact original architecture and plan preserved. Exterior heightfield polish only; no navigation or runtime/Save validation.','Visual review required; no automatic art approval.']}
+receipt={'status':'ART_CANDIDATE_REVIEW_ONLY','base_ci267_blend_sha256':source_hash,'base_ci269_image_sha256':camera_ref['image_sha256'],'architecture_digest_before_after':before,'original_meshes':11631,'guidance_meshes':325,'architecture_unchanged':True,'visual_revision':'CI271_R1_TARGETED_SURFACE_AND_GROVE_POLISH','core_grid':[184,160],'placement_checks':packet['validation'],'modules':len(templates),'scenery':records,'camera_projection':[list(a),list(b)],'camera_scale_factor':factor,'blender':bpy.app.version_string,'images':{},'limits':['New individual original landscape modules adapted from World Factory primitives; not exact old T4 tree mesh recovery.','Exact original architecture and plan preserved. Exterior heightfield polish only; no navigation or runtime/Save validation.','Visual review required; no automatic art approval.']}
 blend=OUT/'TMB_IMPERIAL_TOTAL_ART.blend';png=OUT/'TMB_IMPERIAL_TOTAL_ART_ISOMETRIC.png';top=OUT/'TMB_IMPERIAL_TOTAL_ART_TOP.png';scene.render.filepath=str(png);bpy.ops.wm.save_as_mainfile(filepath=str(blend));assert sha(SOURCE)==source_hash;receipt['blend_sha256']=sha(blend);(OUT/'art_receipt.json').write_text(json.dumps(receipt,indent=2));sanitize_render_geometry(arch);bpy.ops.render.render(write_still=True);receipt['images'][png.name]=sha(png);(OUT/'art_receipt.json').write_text(json.dumps(receipt,indent=2));scene.camera=oldcam;scene.render.resolution_x=3584;scene.render.resolution_y=3328;scene.render.filepath=str(top);bpy.ops.render.render(write_still=True);receipt['images'][top.name]=sha(top);assert sha(SOURCE)==source_hash;receipt['rendered']=True;(OUT/'art_receipt.json').write_text(json.dumps(receipt,indent=2));print('IMPERIAL_TOTAL_ART_COMPLETE',len(records),flush=True)
