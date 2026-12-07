@@ -977,6 +977,533 @@
         "source_immutable": true,
         "owner_accepted_branches": 0
       }
+    },
+    "final_shared_contract": {
+      "status": "PROPOSED_OWNER_REVIEW_NOT_LOCKED_NOT_RUNTIME",
+      "source_head": "d9a52035881d479c990a06545abe898140f5c2b2",
+      "inherits": "479e5a25619463acb66c409dfccdf91213a39b0b",
+      "authority": "M01–14 owner directions and M17 damage envelope retained verbatim. This field is the consolidated owner-review packet in the existing register, not another master, new decision ID or authority to implement. Resolve disagreements only after explicit owner acceptance. SOURCE immutable; GM_CONTROL is paper model, not live; LAB is candidate.",
+      "references": {
+        "atlas": "TMB_TOTAL_SKILL_ATLAS.html#preproduction-review",
+        "w01": "TMB_TOTAL_SKILL_ATLAS.html#ultimate-skill-lab",
+        "exact_w01": "TMB_GRANDMASTER_SWORD_DESIGN_20261207.md#10-final-review-candidate--owner-gate",
+        "realm": "TMB_GRANDMASTER_SWORD_DESIGN_20261207.md#11-total-realm-cultivation-deep-design--realm-first-research",
+        "source_policy": "D16_SKILL_EARNED_TRANSMISSION_R2_20261203.json",
+        "economy": "D16_R24_ECONOMY_FINAL_LOCK_20261203.json"
+      },
+      "main_decisions": {
+        "locked": [
+          "M01C",
+          "M02C",
+          "M03C",
+          "M04C",
+          "M05C",
+          "M06C",
+          "M07C",
+          "M08C",
+          "M09C",
+          "M10C",
+          "M11C",
+          "M12C",
+          "M13C",
+          "M14C"
+        ],
+        "pending": [
+          {
+            "id": "M15",
+            "choice": "C",
+            "status": "PENDING_OWNER_REVIEW"
+          },
+          {
+            "id": "M16",
+            "choice": "C",
+            "status": "PENDING_OWNER_REVIEW"
+          },
+          {
+            "id": "M17",
+            "choice": "C-GM (utility/base/timing only)",
+            "status": "PENDING_OWNER_REVIEW"
+          },
+          {
+            "id": "M18",
+            "choice": "C",
+            "status": "PENDING_OWNER_REVIEW"
+          },
+          {
+            "id": "M19",
+            "choice": "C",
+            "status": "PENDING_OWNER_REVIEW"
+          },
+          {
+            "id": "M20",
+            "choice": "C",
+            "status": "PENDING_OWNER_REVIEW"
+          },
+          {
+            "id": "M21",
+            "choice": "C",
+            "status": "PENDING_OWNER_REVIEW"
+          },
+          {
+            "id": "M22",
+            "choice": "C",
+            "status": "PENDING_OWNER_REVIEW"
+          }
+        ],
+        "grandmaster": "OWNER_SELECTED_DAMAGE_ENVELOPE_ONLY"
+      },
+      "pending_reconciliation": {
+        "M15_M22": [
+          "M15",
+          "M16",
+          "M17",
+          "M18",
+          "M19",
+          "M20",
+          "M21",
+          "M22"
+        ],
+        "AT01_AT05": [
+          "AT01",
+          "AT02",
+          "AT03",
+          "AT04",
+          "AT05"
+        ],
+        "RD01_RD09": [
+          "RD01",
+          "RD02",
+          "RD03",
+          "RD04",
+          "RD05",
+          "RD06",
+          "RD07",
+          "RD08",
+          "RD09"
+        ],
+        "count": 22,
+        "rule": "Review the 8+5+9 existing pending IDs as one packet; 14+8 are the original 22 M decisions. No new approval."
+      },
+      "matrix_23": [
+        {
+          "axis": "Identity",
+          "ids": "M01,M02,M08,M09",
+          "rule": "Stable family/node/parent/lineage; one primary role and fallback; preserve all 2196 identities, 420 families; no duplicate grants."
+        },
+        {
+          "axis": "Basic / combo",
+          "ids": "AT01,AT02,M17",
+          "rule": "W01 Atlas basic role caps and 120-degree fan only as proposal; source legal range/interval and form ceiling; packet split, no damage from missing target; no generic fan across other schools."
+        },
+        {
+          "axis": "Target selector",
+          "ids": "AT01,M12",
+          "rule": "Distinct targets, hit index, projectile and event budget separately; deterministic geometry/side/party filter and release validity; actual MAX_TARGETS=3 unchanged."
+        },
+        {
+          "axis": "Geometry",
+          "ids": "AT01,AT02,RD04–06",
+          "rule": "Range/radius/width/origin/release and target priority explicit; W01 finite fan/circle/line candidate; unsupported shapes HOLD."
+        },
+        {
+          "axis": "Damage",
+          "ids": "M17,AT02",
+          "rule": "Selected Grandmaster once on authored damage ratio; separate primary/secondary/DoT/reflect/proc/summon; divide total target packet among hits, no repeated full-packet."
+        },
+        {
+          "axis": "Timing",
+          "ids": "M17,M18",
+          "rule": "World factor1.5 and .25s step preserved; R8.1 locks. W01 14 ultimate and two heavy-active warning floors only explicit candidates; no free cancel/refund."
+        },
+        {
+          "axis": "AoE",
+          "ids": "AT01,AT02",
+          "rule": "Original nonbasic single remains single; existing AoE role profiles and legal form ceilings; extras .65/.45/.25, total extra damage weights <=2; support<=6 candidate, runtime cap3 HOLD."
+        },
+        {
+          "axis": "Mastery",
+          "ids": "M15,M16,M17,AT03",
+          "rule": "Family Lv1–100 proposed, innate derived; raw node12/3 and receipts retained; no hidden bonus or auto successor; one eligible root credit."
+        },
+        {
+          "axis": "Evolution / rarity",
+          "ids": "M01,M02,M09,M19,M20,RD01",
+          "rule": "Legal 1/11/21 generations; 21/25/29 technique gates; grade independent; 50 rare source HOLD, exact parent/earned study."
+        },
+        {
+          "axis": "A/B",
+          "ids": "M09,M18,M22,AT05",
+          "rule": "One lineage per branch, one active family; switching only legal out of combat; evaluate useful damage, survival, timing, geometry and paid cost before acceptance."
+        },
+        {
+          "axis": "Elements / roots",
+          "ids": "AT04",
+          "rule": "Source tag retained, conditional replacement not additive packet; 5-element x1.25/.85 existing rule; 5 W01 optional modes and Băng/Dương candidates HOLD; Root V2 OFF."
+        },
+        {
+          "axis": "Synergy",
+          "ids": "M12,M13,AT04",
+          "rule": "Explicit owner/target/producer/consumer/expiry/consumption; no universal Tương Sinh multiplier, cross-owner last-element borrowing or recursive proc."
+        },
+        {
+          "axis": "Dị Căn",
+          "ids": "AT04",
+          "rule": "Existing mutation gates and exact ICD/ownership/tier effects from 23-axis Atlas and Root V2; no mutation by tag; no Boss changes, activation HOLD."
+        },
+        {
+          "axis": "DoT / mark",
+          "ids": "M12,M17",
+          "rule": "Conserve remaining packet, specify cadence, expiry, owner, stack, refresh, cleanse/consume and snapshot; no fresh mastery root per tick."
+        },
+        {
+          "axis": "Heal / guard / cleanse",
+          "ids": "M17,M18",
+          "rule": "Effective heal or actual marginal mitigation/absorption/cleanse, not visual/apply only; mitigation and capacity distinct; per-root expiry and attribution candidate."
+        },
+        {
+          "axis": "Buff / passive / innate",
+          "ids": "M10,M15,M17",
+          "rule": "One canonical stat channel; delta x2, tempo/reflect delta x1.5 candidate; innate derived/no levels; no repeated mastery/gear/technique channel."
+        },
+        {
+          "axis": "Control",
+          "ids": "M07,M12,M21",
+          "rule": "Effect hit, strength, duration, immunity, cleanse, refractory, escape and replacement; useful denied time; Boss lock."
+        },
+        {
+          "axis": "Formation / summon",
+          "ids": "M04,M05,M07,M21,RD03–06",
+          "rule": "Finite owner, anchor, pulse, expiry, cleanup and selection; existing one-owner policy/MAX_SUMMON_ACTORS6; no new persistent state or actor grant."
+        },
+        {
+          "axis": "Build / AI",
+          "ids": "M10,M13,M18",
+          "rule": "12 slots plus 1+2 techniques, legality then role priorities, finite optional hold<=8s and fallback, stable tie. 420 missing explicit ai_profile is not proof of absent fallback."
+        },
+        {
+          "axis": "Stats / gear / techniques",
+          "ids": "M03,M10,M11,M17,M19,RD02",
+          "rule": "Core, EXP, +25 and existing R24 modifiers/ownership unchanged; independent tracks, one resolved stat channel; synergy via exact active technique and eligible consumer."
+        },
+        {
+          "axis": "Learning / economy",
+          "ids": "M11,M16,M20",
+          "rule": "Personal completed paid receipt plus source prerequisites, archive != ownership; actual funded time and one job; R24 frozen, no quote/source/rate invention; mentor and 2 Hộ rare HOLD."
+        },
+        {
+          "axis": "Save / replay / performance",
+          "ids": "M15,M16,M22,RD09",
+          "rule": "No migration now. Exact root/target/hit/owner identity, dedup and existing barrier; retain raw ledgers; audit mid-cast/status reload and 30 hunters, no relaxed validator."
+        },
+        {
+          "axis": "VFX / UI",
+          "ids": "M14,M21,M22",
+          "rule": "One real event and clock; UI exposes SOURCE/GM_CONTROL/PROPOSED/HOLD and packet/hits/targets/effect; VFX HOLD and existing studio only."
+        }
+      ],
+      "quantitative": {
+        "damage": {
+          "status": "OWNER_SELECTED_ENVELOPE_ONLY",
+          "formula": "u=(L-1)/99; M=1+(K-1)*u^1.35; K=[3.5,6,8] for basic/active/ultimate damage. Apply once to skill damage ratio, not ATK, Core, hit count, cooldown, utility or gear."
+        },
+        "family_mastery": {
+          "status": "PROPOSED",
+          "xp": "round(100000*u^1.65)",
+          "reference_hours": {
+            "basic": 120,
+            "mobility": 120,
+            "active": 160,
+            "ultimate": 180,
+            "passive": 140
+          },
+          "levels": [
+            {
+              "L": 1,
+              "xp": 0,
+              "gm": [
+                1,
+                1,
+                1
+              ],
+              "reference_qualified_hours": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "L": 20,
+              "xp": 6564,
+              "gm": [
+                1.2692,
+                1.5385,
+                1.7539
+              ],
+              "reference_qualified_hours": [
+                7.9,
+                7.9,
+                10.5,
+                11.8,
+                9.2
+              ]
+            },
+            {
+              "L": 40,
+              "xp": 21501,
+              "gm": [
+                1.7108,
+                2.4217,
+                2.9903
+              ],
+              "reference_qualified_hours": [
+                25.8,
+                25.8,
+                34.4,
+                38.7,
+                30.1
+              ]
+            },
+            {
+              "L": 60,
+              "xp": 42570,
+              "gm": [
+                2.243,
+                3.4861,
+                4.4805
+              ],
+              "reference_qualified_hours": [
+                51.1,
+                51.1,
+                68.1,
+                76.6,
+                59.6
+              ]
+            },
+            {
+              "L": 80,
+              "xp": 68911,
+              "gm": [
+                2.8434,
+                4.6869,
+                6.1616
+              ],
+              "reference_qualified_hours": [
+                82.7,
+                82.7,
+                110.3,
+                124,
+                96.5
+              ]
+            },
+            {
+              "L": 100,
+              "xp": 100000,
+              "gm": [
+                3.5,
+                6,
+                8
+              ],
+              "reference_qualified_hours": [
+                120,
+                120,
+                160,
+                180,
+                140
+              ]
+            }
+          ],
+          "practice": "Qualified elapsed credit <= min(authored reference cadence, uncredited eligible seconds); one accepted actual root, no initial/idle/rejected time, no per-hit/target grant. Reference progression at multiplier1: 100000*credited_seconds/(3600*H); real trace calibration and bonuses/aggregation HOLD. Mobility effect uses mobility H. Legacy raw XP and node12/3 unchanged. Family levels do not grant any form, breakthrough or rare.",
+          "mentoring": "Catch-up x2 only to min(60,mentor level-20) on lawful funded mentor receipt, HOLD."
+        },
+        "basic": {
+          "status": "PROPOSED_W01_ONLY",
+          "atlas": "Use exact W01 wlab-data.basicCaps, anchors, pools and params; no mass generalization.",
+          "anchors": [
+            1,
+            5,
+            10,
+            11,
+            15,
+            18,
+            20,
+            21,
+            25,
+            29,
+            30
+          ],
+          "maximum_at_R30_L80": {
+            "common": 8,
+            "ngu_kiem_a": 9,
+            "ngu_kiem_b": 12,
+            "sat_kiem_a": 1,
+            "sat_kiem_b": 3,
+            "ho_kiem_a": 6,
+            "ho_kiem_b": 5
+          },
+          "pool": {
+            "common": 0.7,
+            "ngu_kiem_a": 0.9,
+            "ngu_kiem_b": 1.5,
+            "sat_kiem_a": 0,
+            "sat_kiem_b": 0.5,
+            "ho_kiem_a": 0.85,
+            "ho_kiem_b": 0.65
+          },
+          "rule": "Legal attached Human/Tiên/Thần caps use min(realm,10/20/30); Human common; cap=max(1,table-cap minus2 Lv1–39/minus1 Lv40–79/full Lv80+). 120° fan within source range; primary weight1; each secondary min(.65,pool/(cap−1)), no redistribution. Human 1 hit; Sát A≤3, B≤4, other roles late≤2 per W01 params, total per-target packet divided by hits. Common reference R30 only when attached legal Divine form. Multi-target basic/multi-hit Sword not live."
+        },
+        "nonbasic": {
+          "status": "PROPOSED",
+          "atlas": "Exact W01 wlab-data.profiles/areaAnchors and existing AT01–02; preserve all source cap/shape/ratio records.",
+          "anchors": [
+            1,
+            5,
+            11,
+            15,
+            18,
+            21,
+            25,
+            29,
+            30
+          ],
+          "R30_max": {
+            "support": 6,
+            "control": 6,
+            "line": 8,
+            "line_specialist": 10,
+            "area_active": 10,
+            "wide_active": 12,
+            "area_ultimate": 12,
+            "wide_ultimate": 18,
+            "zone": 12,
+            "summon": 1
+          },
+          "rule": "Source single nonbasic stays single; cap=max(raw,profile-full minus2/1/0); source generation ceiling; actual geometry and deterministic targets, current cap3 HOLD. Source targets retain weight1; additional weights .65 for first3/.45 next4/.25 remaining then proportionally cap added damage sum at2. Area direct coefficient min(W01 final_review,Atlas proposal) where both present; authored ratio tradeoff only owner-approved. Radius growth <=1.65x; line length<=1.5x, half-width<=1.4x per W01 model. Support extra-recipient weighting/party implementation not accepted; do not infer real coverage from self guard proxy."
+        },
+        "utility": {
+          "status": "PROPOSED",
+          "guard": "Resolve ambiguous M17 lab shorthand max(base,.55): mitigation g(b,u)=max(b,min(.55,1-(1-b)^(1+2*u^.85))); at Lv1=b, existing b>.55 never reduced; NOT a flat .55 at Lv1. capacity_shield never uses this mastery formula; source capacity untouched. Per-root guard expiry, strongest active, marginal saved HP; no strong power carried by weak long guard.",
+          "passive": "Delta x2 maximum, tempo/reflect delta x1.5; reflect strongest/context only, .30 before gear; aggregate mastery-only residual floor 85% pre-mastery passive residual per W01; actual combined channels unverified.",
+          "mobility": "duration=min(base+1s,base*(1+u^.85)); no range increase; legal movement.",
+          "timing": "Retain WORLD_COMBAT_TIME_FACTOR 1.5, .25s step and existing timing consumers. 14 offensive ultimate floors: Ngự Human/A3.5s B4s; Sát Human2.75s A3.25s B2.5s; two Sát A heavy active floors1.5s. Apply only proposed exact W01 rows; no global timing edit."
+        },
+        "realms": {
+          "status": "PROPOSED_RD01–09",
+          "rule": "30+30 independent, source gates 1/11/21 forms, 21/25/29 techniques. Body12 alternate 20%/2s same actor vs evasion, R15 six Tướng alternatives, R18 two finite Vực, R21 six bounded Tắc, 15 total modes; R30 recognition only. Exact realm-depth IDs retained; no new ability grant, HP, reward, actor or permanent aura."
+        },
+        "economy": {
+          "status": "SOURCE_LOCKED_NEW_ROUTES_HOLD",
+          "rule": "1408 R24 direct rows, 160 W01 declared; two exact Hộ rare ultimate IDs absent. Proposed R21/hunt_r21, 40 effect receipts, raw parent2500, compatible main mastery>=3, exact paid receipt; offensive Ngự example cost480 contribution/192 LT/288 ticks is comparator only, not approved new quote."
+        },
+        "ai": {
+          "status": "PROPOSED",
+          "rule": "Legal one action; observable role priority, <=8s finite optional hold/fallback, no omniscience. One basic/one mobility/four active/one ultimate/five passive, 1 main+2 aux, no new bars or slots."
+        }
+      },
+      "exact_head_evidence": {
+        "catalogue": {
+          "path": "godot/data/combat/v63_sword_combat_catalog.json",
+          "count": 183,
+          "enabled": false,
+          "guard_rows": 17,
+          "guard_mode_unspecified": 17
+        },
+        "resolver": {
+          "path": "godot/src/simulation/combat/v63_human_skill_combat_system.gd",
+          "blob": "1db5ec7931d50aed8cbe8a47e156a3b77008b8e0",
+          "proof": [
+            "L5–7: 12 slots and MAX_TARGETS=3",
+            "L788–813: Sword excluded from P1 lineage selector",
+            "L1447–1464: cast snapshot cap3/hit_count1–3",
+            "L1628–1638: repeated hits only blade/dual_blade damage, packet split",
+            "L1694–1726: guard capacity separate; mitigation min factor/max expiry",
+            "L1831–1851: current node XP+multiplier, level12/3 and detached receipt queue",
+            "L1853–1940: deterministic circle/line targets with MAX_TARGETS",
+            "L2560–2573: Q01 narrow zero-ratio exception only Formation guard; no general support acceptance"
+          ]
+        },
+        "map": {
+          "path": "godot/src/simulation/combat/map_battle_v2.gd",
+          "blob": "9076223b7309a71d89981c64c36fb46d8bf3ab27",
+          "proof": [
+            "L15/29–32: summon cap6, world tempo1.5",
+            "L690–721: source timing",
+            "L1608–1612: basic earned practice once per encounter"
+          ]
+        },
+        "routes": {
+          "path": "godot/data/combat/r24_direct_skill_study.json",
+          "count": 1408,
+          "w01": 160,
+          "missing": [
+            "tmb.skill.sword.ho_kiem.ultimate.rare.a",
+            "tmb.skill.sword.ho_kiem.ultimate.rare.b"
+          ]
+        },
+        "atlas_blob": "3cf2595ebee7a31ad28504ec68b627b4c193cff0",
+        "prior_evidence_only": {
+          "stress_packets": 300900,
+          "equal_Core": 80040,
+          "nominal_boss_lethal_at_L100_base_weapon": "606/2148",
+          "w01_node_level_cases": 16815,
+          "w01_basic_cases": 18000,
+          "w01_rotations": 14400,
+          "pairs": 7200,
+          "sampled_B_damage_wins": {
+            "ngu_kiem": "6/6",
+            "sat_kiem": "5/6",
+            "ho_kiem": "6/6"
+          },
+          "note": "Inherited checks, not rerun. Static nonkillable targets, damage/HP not kills; no native/browser/Save, moving enemy, full passives/gear/roots/techniques/party/reflect or Boss evidence."
+        }
+      },
+      "blockers": [
+        {
+          "id": "B1",
+          "scope": "M15–16",
+          "proof": "Per-node raw mastery and one basic receipt/encounter, no verified family ledger/qualified-time calibration.",
+          "gate": "Approve specification only; storage/dedup/migration/earned actual time separate HOLD."
+        },
+        {
+          "id": "B2",
+          "scope": "AT01–02",
+          "proof": "MAX_TARGETS3, existing shapes single/circle/line; repeated Sword hits not consumed; hit_count clamp3.",
+          "gate": "No cap>3, fan or Sword multihit runtime without separately authorized consumer/cast/Save/UI/performance validation."
+        },
+        {
+          "id": "B3",
+          "scope": "M17–18,AT05",
+          "proof": "W01 B damage wins17/18 sampled pairs; 141 raw dominance pairs, 259 flat AoE successors; 606/2148 nominal lethal Boss packets; neither strict Pareto nor actual Boss outcome established.",
+          "gate": "Moving geometry and role-specific useful damage, survival, party, timing, full effect/gear opportunity tests; no hidden damage nerf or Boss edit."
+        },
+        {
+          "id": "B4",
+          "scope": "M17,M18",
+          "proof": "Guard min factor/max expiry can extend stronger guard; Sword excluded from P1 selectors; static guard proxy not party/reflect evidence.",
+          "gate": "Per-root protection provenance and contextual selectors; no capacity growth/reflect recursion; native/earned validation separately."
+        },
+        {
+          "id": "B5",
+          "scope": "M20",
+          "proof": "2 Hộ rare ultimate IDs absent in exact 1408 direct rows, 50 held rare Atlas, Sword mentor route unverified.",
+          "gate": "Lawful actual source, receipt, funding and price owner/economy review; no automatic grant."
+        },
+        {
+          "id": "B6",
+          "scope": "AT04,RD03–06",
+          "proof": "Root OFF and advanced modes source/consumer pending; no global synergy or persistent state.",
+          "gate": "Exact activation and effect proof before runtime; preserve Boss/Root laws."
+        },
+        {
+          "id": "B7",
+          "scope": "M22,Q01",
+          "proof": "CI275 failed previously; latest resolver has only narrow Formation zero-ratio exception. No new accepted earned Save; 0 accepted branches.",
+          "gate": "Q01 independent. Preserve CI252; no general validator relaxation, Save migration, mass authoring or VFX."
+        }
+      ],
+      "acceptance": "Owner may accept shared design directions/numeric proposals while keeping blockers HOLD. W01 183-node acceptance requires exact coefficient/timing/utility deltas and meaningful A/B tradeoffs; then authorize a separate W01 consumer work packet only. No wave2 or 36-branch production, runtime, art, release or LOCK changes by implication.",
+      "limitations": "Static read and arithmetic reconciliation only. No new runtime, browser, CI, full model rerun, Save edit or test claim. W01 static rotations and prior stress results inherited; proposed rule clarifications are not owner-approved."
     }
   }
 }
