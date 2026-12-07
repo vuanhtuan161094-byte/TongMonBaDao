@@ -1,5 +1,5 @@
 # LIVING SECT MASTER PLAN — AT08–AT14
-Owner direction locked 2026-12-05 (Vietnam). Scope: modular architecture, living workspaces and eventually quantity/time-correct logistics. This is a roadmap, not approval to alter economic or gameplay authority now.
+Owner direction locked 2026-12-05 (Vietnam). Scope: modular architecture, living workspaces and eventually quantity/time-correct logistics. This preserves modular architecture and quantity/time design only. Prior AT08–AT14 execution sequence is historical; latest owner-scoped Imperial world art governs, not old flat-ground candidate art. No approval to alter economic or gameplay authority.
 
 ## Locks and baseline
 - ONE GAME, Godot Web only, MAP01 orthographic 50:26, camera 34%/100%/180%; flat ground z=0, no diorama pedestals.
@@ -12,15 +12,7 @@ Owner direction locked 2026-12-05 (Vietnam). Scope: modular architecture, living
 One reusable module registry with ID, revision, geometry, material, orientation, exact projection, anchor, transparent sprite, bounds, depth anchors and source/hash. Build presets contain footprint, module instances, walkable/blocked cells, entry cells, work slots, input/output slots and layout version. 4 directions are world rotations, not flat image rotations. Ground pavement shares terrain plane. Use open U/L layouts, visible courtyards, roof placement that leaves workers visible. Keep characters and transient VFX separate. Render from exact geometry with high-quality materials. Reuse roofs, beams, stone, wood, apparatus and decor; vary silhouette and layout by profession. Expansion only where land permits, preserve IDs and investment. 216-module target is aspirational, not prerequisite.
 
 ## Roadmap and gates
-| ID | Scope | Exit evidence |
-|---|---|---|
-| AT08-R2 | Premium Modular Material Factory, forge only; no gameplay change | Reproducible material library; unchanged camera/layout/paths; before/after at 34/100/180%; owner art review |
-| AT09 | Catalogue mapped to actual source kinds and eight professions | Unique recognizable working layouts; modules reused; no fictional live building IDs; art review |
-| AT10 | Native Godot architecture and navigation | Correct placement, external/interior paths and depth ordering; entry/work/storage reachability; no overlapping footprints; legacy Save compatibility |
-| AT11 | Production and logistics integration with Gameplay A/B | Batch quantities, partial delivery, capacity, times, receipt/ownership invariants; no duplicate economy |
-| AT12 | Autonomous sect workflow | Canonical workers coordinate input, jobs, output, hauling; all eight professions on one Save |
-| AT13 | Large sect/endgame | 30/100/300-building Web stress tests; 30-realm supply/throughput; stable visual budget, no economic regressions |
-| AT14 | Final Web acceptance | Exact HEAD, CI + real Web runtime, save/load and offline catch-up, old gameplay regression, owner approval |
+The AT08–AT14 sequence was the 05/12 historical production plan, not a current queue. [Exact original roadmap](https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/5d08025ccfb30ced32fd759a7ec963c9055e6a27/docs/LIVING_SECT_MASTER_PLAN.md). The architecture/quantity contract below remains relevant only within authorized scope, with D05/D07/D08 and the latest [Imperial TRUE WORLD](art/IMPERIAL_TOTAL_ART_DIRECTION.md) scope taking precedence. No implied activation, plot migration or new economics.
 
 ## Catalogue targets
 Read actual registry and map kind aliases before creating assets. Eight profession layouts: forging (r24_forge / forge), alchemy (alchemy_hall), herbalism (spirit_field), mining (mine), forestry (linh_forest), logistics (warehouse / hauling), talisman and formation. Dedicated talisman/formation buildings are proposals until confirmed and authorized, not new live IDs. Other map destinations: main_hall, residence, cultivation, ren_than_duong, medicine, guidance / dan_tien_dai, gate. Layouts should expose process equipment and working spaces. Re-use approved prior designs; do not duplicate completed art without reason.
@@ -34,4 +26,4 @@ Mandatory AT11 cases: 1000/10, 1003/10, multiple carriers, empty and full buffer
 Use common graph for outdoor roads and building entry; local walk grid with blocked equipment and work reservations. AStarGrid2D or equivalent deterministic path; don't treat all occupied building footprints as inaccessible. Start with coarse cells; no elaborate physics. Keep reachable work slots and sufficient access. Geometry/depth and character overlays remain separate; cull offscreen, existing visual budget 24/40/72 actors. Culling/zoom/FPS must never change authoritative simulation. Only expand render budget with evidence. Keep terrain/road transition flush.
 
 ## Checkpoint discipline
-Each stage records base HEAD, changed paths, manifest/asset hashes, exact tests and their actual results, visual evidence and blockers; label ART CANDIDATE vs OWNER APPROVED vs RUNTIME PASS separately. Store outputs separately until approved integration. AT08-R2 currently authorized; AT09–AT14 are pending. Do not silently alter protected gameplay code or existing Save. Update this single plan instead of inventing new phases.
+Each stage records base HEAD, changed paths, manifest/asset hashes, exact tests and their actual results, visual evidence and blockers; label ART CANDIDATE vs OWNER APPROVED vs RUNTIME PASS separately. Store outputs separately until approved integration. AT08-R2 and AT09–AT14 packet statuses were historical; current authorization/status is in CURRENT_CHECKPOINT. Do not silently alter protected gameplay code or existing Save. Update this single plan instead of inventing new phases.

@@ -596,7 +596,10 @@
     "docs/art/IMPERIAL_TOTAL_ART_DIRECTION.md": "CI272 R1 exterior freeze + latest IMPERIAL TRUE WORLD INTEGRATION; CI281 technical PASS / visual REWORK; no source substitution or live inference.",
     "docs/P3_ART_BIBLE.md": "Final Character Master Pipeline + latest AT13 Idle correction; other art domains independent.",
     "docs/LIVING_SECT_MASTER_PLAN.md": "AT11 logistics/architecture design clauses only; old AT08–14 execution queue and candidate progress historical.",
-    "docs/P3_PRESENTATION_MASTER.md": "UX contract/router only; old FE/Windows release statuses historical."
+    "docs/P3_PRESENTATION_MASTER.md": "UX contract/router only; old FE/Windows release statuses historical.",
+    "docs/DV2_03_TWO_TRACK_PROGRESS_EXECUTION.md": "Two-track and clock contract only; old DV2-03 ACTIVE/next/evidence labels historical; current status in checkpoint.",
+    "docs/CULTIVATION_BREAKTHROUGH_V2_SPEC.md": "D03/D15 owner-only major gates, EXP LOCK. Old variable chance vs VERSION2 25%×29 discrepancy PENDING; no numeric selection.",
+    "docs/operations/luna/v2/QA_AND_WEB.md": "Existing QA/Web methods only; historical snapshot/proposals not workflow changes or CI authority."
   },
   "execution_documents": [
     "README.md",
@@ -678,7 +681,46 @@
         "vfx"
       ],
       "scope": "Targeted content/precedence reconciliation of module contracts and current decision sources; not full semantic or source/runtime acceptance. Existing domain routes updated, no separate master/queue.",
-      "historical_rule": "Superseded design portions remain traceable by original file/anchor or exact Git pin; old status/queues are not actionable."
+      "historical_rule": "Superseded design portions remain traceable by original file/anchor or exact Git pin; old status/queues are not actionable.",
+      "compacted": [
+        {
+          "path": "docs/EQUIPMENT_FORGING_UPGRADE_V2_ROADMAP.md",
+          "disposition": "ARCHIVE_IN_GIT_RETAIN_COMPATIBILITY_PATH",
+          "original": "https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/5d08025ccfb30ced32fd759a7ec963c9055e6a27/docs/EQUIPMENT_FORGING_UPGRADE_V2_ROADMAP.md",
+          "original_blob": "e8602cde27eb71b4a3cba5a3a42926bb32605f82"
+        },
+        {
+          "path": "docs/DV2_02_CORE_CLOSEOUT_AND_NEXT_ORDER.md",
+          "disposition": "ARCHIVE_IN_GIT_RETAIN_COMPATIBILITY_PATH",
+          "original": "https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/5d08025ccfb30ced32fd759a7ec963c9055e6a27/docs/DV2_02_CORE_CLOSEOUT_AND_NEXT_ORDER.md",
+          "original_blob": "ee933837815120b813bb98d0fefcd7531b710f84"
+        },
+        {
+          "path": "docs/OPENING_SLICE_EXECUTION_AND_ACCEPTANCE_PLAN.md",
+          "disposition": "ARCHIVE_IN_GIT_RETAIN_COMPATIBILITY_PATH",
+          "original": "https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/5d08025ccfb30ced32fd759a7ec963c9055e6a27/docs/OPENING_SLICE_EXECUTION_AND_ACCEPTANCE_PLAN.md",
+          "original_blob": "b8246fdea3635043e0b58e25758255754a5699b9"
+        },
+        {
+          "path": "docs/architecture/TMB_CURRENT_IMPLEMENTATION_AUTHORITY_PROVISIONAL.md",
+          "disposition": "ARCHIVE_IN_GIT_RETAIN_COMPATIBILITY_PATH",
+          "original": "https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/5d08025ccfb30ced32fd759a7ec963c9055e6a27/docs/architecture/TMB_CURRENT_IMPLEMENTATION_AUTHORITY_PROVISIONAL.md",
+          "original_blob": "603850c75e5f8092dce87dd28d808801f895e440"
+        },
+        {
+          "path": "docs/equipment/R24_EQ_CONSOLIDATED_CLOSURE_BACKLOG_20261204.md",
+          "disposition": "CONSOLIDATE_RETAIN_ID_TRACE",
+          "original": "https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/5d08025ccfb30ced32fd759a7ec963c9055e6a27/docs/equipment/R24_EQ_CONSOLIDATED_CLOSURE_BACKLOG_20261204.md",
+          "original_blob": "4a022cb0a674a2cda4912512df4ffc1aa5332e3c"
+        },
+        {
+          "path": "docs/LIVING_SECT_MASTER_PLAN.md",
+          "disposition": "CONSOLIDATE_RETAIN_ACTIVE_CONTRACT",
+          "original": "https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/5d08025ccfb30ced32fd759a7ec963c9055e6a27/docs/LIVING_SECT_MASTER_PLAN.md",
+          "original_blob": "c7a0554a94da0854cc625cd93ae51046a95dde17"
+        }
+      ],
+      "reference_policy": "Obsolete execution bodies removed from active checkout at existing compatibility paths; no full checkout grep available, so paths remain to avoid breaking external/historical references. Preserve unique owner rules, IDs and evidence via exact original pins. No blanket delete of unreviewed documents."
     }
   }
 }

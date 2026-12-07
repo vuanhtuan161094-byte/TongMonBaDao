@@ -1,5 +1,7 @@
 # CULTIVATION + BREAKTHROUGH V2 — TÔNG MÔN BÁ ĐẠO
 
+> **Current read scope — 2026-12-07.** D03 34A and D15, EXP LOCK, natural progression and existing live source govern within authorized scope. W01 realm-first audit records a discrepancy between the historical variable major-chance table below and current VERSION2 25%×29 source. This remains PENDING owner/source reconciliation; the document cleanup chooses neither new rate nor migration. [Decision register](decisions/README.md) · [W01 research §11](design/TMB_GRANDMASTER_SWORD_DESIGN_20261207.md#11-total-realm-cultivation-deep-design--realm-first-research). No automatic breakthrough, code or Save change.
+
 Date: 2026-10-08  
 Status: **DESIGN LOCKED — NOT IMPLEMENTED**
 

@@ -1,5 +1,7 @@
 # DV2-03 — Hai tiến độ Tu Vi và Luyện Thể V2 trên đệ tử THẬT
 
+> **Current read scope — 2026-12-07.** Original DV2-03 ACTIVE/PASS/next-packet labels and old SHA evidence are historical. Retain the two-track, receipt and clock contracts where not superseded by D03/D15 and EXP/Core LOCK. [CURRENT_CHECKPOINT](../CURRENT_CHECKPOINT.md#tmb-current-status) is the sole implementation ledger; do not reopen phases or use old test gates as current permission.
+
 Ngày: 2026-10-09
 Giai đoạn: **DV2-03 ACTIVE — mã lõi/hoạt động theo tick đã PASS focused Linux Godot 4.7.2; production realtime/UI/balance và cumulative trên SHA code mới nhất vẫn chưa đóng.**
 
