@@ -1,0 +1,40 @@
+{
+  "architecture_compounds": 10,
+  "architecture_ci261_preserved": 9,
+  "source_archive_checks": [
+    "cultivation",
+    "hall",
+    "body_training",
+    "residence",
+    "logistics",
+    "manufacturing",
+    "agroforestry",
+    "gate",
+    "mining"
+  ],
+  "all_source_scales": 1,
+  "functions_with_approach": 16,
+  "road_components": 1,
+  "road_rectangles": 20,
+  "road_plot_overlap_area": 0.0,
+  "water_plot_overlap_area": 0.0,
+  "uncovered_road_water_area": 0.0,
+  "bridge_reservations": 4,
+  "sampled_water_join_max_z_error": 0.0,
+  "sampled_min_bridge_deck_clearance": 0.527,
+  "max_road_design_grade_pct": 8.0,
+  "sampled_pad_max_z_error": 0.0,
+  "sampled_road_max_z_error": 0.0,
+  "scenic_reservations": 254,
+  "terrain_sample_shape": [
+    381,
+    417
+  ],
+  "terrain_step": 0.5,
+  "terrain_z_range": [
+    -1.15,
+    13.44
+  ],
+  "navigation_verified": false,
+  "blender_rendered": false
+}

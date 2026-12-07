@@ -1,0 +1,2738 @@
+{
+  "status": "TECHNICAL_DESIGN_CANDIDATE_OWNER_REVIEW",
+  "base_sha256": "7e82c3b792fce8d798e7952f3a122c6d347cb8fa1986dc3fcc404051b5fbdb49",
+  "base_git_commit": "7bf6c5cf0dc77475d7642822580901eab149481d",
+  "grid": [
+    184,
+    160
+  ],
+  "context_bounds": [
+    -12,
+    -14,
+    196,
+    176
+  ],
+  "world_target_unchanged": [
+    512,
+    512
+  ],
+  "coordinate_system": "x east, y south; Blender (x,-y,z); relative design units, not meters; no runtime mapping",
+  "plots": {
+    "cultivation": {
+      "district_number": "04",
+      "label": "Tu Luyện",
+      "rect": [
+        6,
+        8,
+        45,
+        35
+      ],
+      "scale": 1,
+      "source": {
+        "ci": 261,
+        "original_scale": 1,
+        "bounds_min": [
+          -21.700000762939453,
+          -16.700000762939453,
+          -0.2800000011920929
+        ],
+        "bounds_max": [
+          21.700000762939453,
+          16.700000762939453,
+          12.710000038146973
+        ],
+        "bounds_size": [
+          43.400001525878906,
+          33.400001525878906
+        ],
+        "source_mesh_objects": 1043,
+        "image_sha256": "20f086f91acc2ec260d4da2ddec6b5ba416516e60d79627c7510cfed68f63476",
+        "blend_sha256": "c9d276cf9748e20d8c2e9e483f9c0cd677989712350dbf942a5c93be299c0be5",
+        "planned_bounds": [
+          6.799999237060547,
+          8.799999237060547,
+          43.400001525878906,
+          33.400001525878906
+        ]
+      },
+      "pad_z": 1.44,
+      "placement": {
+        "origin": [
+          28.5,
+          -25.5,
+          1.44
+        ],
+        "rotation_degrees": 0,
+        "scale": 1,
+        "preserve_compound": true,
+        "guidance_center_note": null
+      }
+    },
+    "hall": {
+      "district_number": "01",
+      "label": "Đại Điện",
+      "rect": [
+        94,
+        14,
+        24,
+        20
+      ],
+      "scale": 1,
+      "source": {
+        "ci": 261,
+        "original_scale": 1,
+        "bounds_min": [
+          -10.675000190734863,
+          -9.670000076293945,
+          0.0
+        ],
+        "bounds_max": [
+          10.675000190734863,
+          8.600000381469727,
+          12.994425773620605
+        ],
+        "bounds_size": [
+          21.350000381469727,
+          18.270000457763672
+        ],
+        "source_mesh_objects": 2442,
+        "image_sha256": "862941ff3316532807467d7b659a4c5696909452bdd67475f60119ec2249175b",
+        "blend_sha256": "3f5b150ba623204146730f138abb21f8bf99b9fc1bd4cfaabc55287d261d6cd2",
+        "planned_bounds": [
+          95.32499980926514,
+          15.399999618530273,
+          21.350000381469727,
+          18.270000457763672
+        ]
+      },
+      "pad_z": 1.44,
+      "placement": {
+        "origin": [
+          106.0,
+          -24.0,
+          1.44
+        ],
+        "rotation_degrees": 0,
+        "scale": 1,
+        "preserve_compound": true,
+        "guidance_center_note": null
+      }
+    },
+    "body_training": {
+      "district_number": "05",
+      "label": "Luyện Thể",
+      "rect": [
+        132,
+        8,
+        44,
+        35
+      ],
+      "scale": 1,
+      "source": {
+        "ci": 261,
+        "original_scale": 1,
+        "bounds_min": [
+          -21.200000762939453,
+          -16.700000762939453,
+          -0.2800000011920929
+        ],
+        "bounds_max": [
+          21.645999908447266,
+          16.700000762939453,
+          7.934426307678223
+        ],
+        "bounds_size": [
+          42.84600067138672,
+          33.400001525878906
+        ],
+        "source_mesh_objects": 1124,
+        "image_sha256": "5aa531c28bde2edebf7bdd9c56db43c382ea2dc5ff6cfedcc87976af4d0ce46f",
+        "blend_sha256": "ec76840cb07a984f72341ec7c9601878714632719878db2020f10a50bc9d2090",
+        "planned_bounds": [
+          132.79999923706055,
+          8.799999237060547,
+          42.84600067138672,
+          33.400001525878906
+        ]
+      },
+      "pad_z": 1.44,
+      "placement": {
+        "origin": [
+          154.0,
+          -25.5,
+          1.44
+        ],
+        "rotation_degrees": 0,
+        "scale": 1,
+        "preserve_compound": true,
+        "guidance_center_note": null
+      }
+    },
+    "residence": {
+      "district_number": "03",
+      "label": "Đệ Tử Xá",
+      "rect": [
+        6,
+        51,
+        45,
+        37
+      ],
+      "scale": 1,
+      "source": {
+        "ci": 261,
+        "original_scale": 1,
+        "bounds_min": [
+          -21.700000762939453,
+          -17.700000762939453,
+          -0.2800000011920929
+        ],
+        "bounds_max": [
+          21.700000762939453,
+          17.700000762939453,
+          7.934426307678223
+        ],
+        "bounds_size": [
+          43.400001525878906,
+          35.400001525878906
+        ],
+        "source_mesh_objects": 1768,
+        "image_sha256": "a41437a9aa2cd329a5b0ce01b1398a6b1bca0e8f8fbc8249ef4ebb5efd14aa37",
+        "blend_sha256": "6ea3a7e2fce387daedc526ac396c891ae453a51c63a8c3d6549517fafd613df1",
+        "planned_bounds": [
+          6.799999237060547,
+          51.79999923706055,
+          43.400001525878906,
+          35.400001525878906
+        ]
+      },
+      "pad_z": 0.8,
+      "placement": {
+        "origin": [
+          28.5,
+          -69.5,
+          0.8
+        ],
+        "rotation_degrees": 0,
+        "scale": 1,
+        "preserve_compound": true,
+        "guidance_center_note": null
+      }
+    },
+    "logistics": {
+      "district_number": "09",
+      "label": "Hậu Cần",
+      "rect": [
+        57,
+        51,
+        43,
+        37
+      ],
+      "scale": 1,
+      "source": {
+        "ci": 261,
+        "original_scale": 1,
+        "bounds_min": [
+          -20.700000762939453,
+          -17.700000762939453,
+          -0.2800000011920929
+        ],
+        "bounds_max": [
+          20.700000762939453,
+          17.700000762939453,
+          8.434426307678223
+        ],
+        "bounds_size": [
+          41.400001525878906,
+          35.400001525878906
+        ],
+        "source_mesh_objects": 1418,
+        "image_sha256": "03cb53ab7a3f545af473d324421e66e684f42d0c6b7c114f92379a998494a09d",
+        "blend_sha256": "1cdb480ad03d03035eb90b9fef57fa5b453f8461b0ed4f6e1bb01d3d53afcf07",
+        "planned_bounds": [
+          57.79999923706055,
+          51.79999923706055,
+          41.400001525878906,
+          35.400001525878906
+        ]
+      },
+      "pad_z": 0.8,
+      "placement": {
+        "origin": [
+          78.5,
+          -69.5,
+          0.8
+        ],
+        "rotation_degrees": 0,
+        "scale": 1,
+        "preserve_compound": true,
+        "guidance_center_note": null
+      }
+    },
+    "manufacturing": {
+      "district_number": "07",
+      "label": "Chế Tạo",
+      "rect": [
+        132,
+        51,
+        44,
+        46
+      ],
+      "scale": 1,
+      "source": {
+        "ci": 261,
+        "original_scale": 1,
+        "bounds_min": [
+          -21.200000762939453,
+          -22.200000762939453,
+          -0.2800000011920929
+        ],
+        "bounds_max": [
+          21.29319953918457,
+          22.200000762939453,
+          7.934426307678223
+        ],
+        "bounds_size": [
+          42.49320030212402,
+          44.400001525878906
+        ],
+        "source_mesh_objects": 1343,
+        "image_sha256": "d70e19dddb3f6ae19711e866024ca6eaeda27673872b5d2b2bc647e4f798966e",
+        "blend_sha256": "63e978e00fba7b955baca2f7aa634957ce59dd92a2e822dec45c5f1497e0c5ef",
+        "planned_bounds": [
+          132.79999923706055,
+          51.79999923706055,
+          42.49320030212402,
+          44.400001525878906
+        ]
+      },
+      "pad_z": 0.8,
+      "placement": {
+        "origin": [
+          154.0,
+          -74.0,
+          0.8
+        ],
+        "rotation_degrees": 0,
+        "scale": 1,
+        "preserve_compound": true,
+        "guidance_center_note": null
+      }
+    },
+    "agroforestry": {
+      "district_number": "06",
+      "label": "Nông Lâm",
+      "rect": [
+        6,
+        103,
+        45,
+        47
+      ],
+      "scale": 1,
+      "source": {
+        "ci": 261,
+        "original_scale": 1,
+        "bounds_min": [
+          -21.700000762939453,
+          -22.700000762939453,
+          -0.2800000011920929
+        ],
+        "bounds_max": [
+          21.700000762939453,
+          22.700000762939453,
+          4.944426536560059
+        ],
+        "bounds_size": [
+          43.400001525878906,
+          45.400001525878906
+        ],
+        "source_mesh_objects": 746,
+        "image_sha256": "cac15e67746352ff7e20db886f6a57e7b7c88c2886e3430316b762ae7b0e7721",
+        "blend_sha256": "8f6a84410e7a105bb7a337b4570a670f6318597340432e2c5b84653345312438",
+        "planned_bounds": [
+          6.799999237060547,
+          103.79999923706055,
+          43.400001525878906,
+          45.400001525878906
+        ]
+      },
+      "pad_z": 0.32,
+      "placement": {
+        "origin": [
+          28.5,
+          -126.5,
+          0.32
+        ],
+        "rotation_degrees": 0,
+        "scale": 1,
+        "preserve_compound": true,
+        "guidance_center_note": null
+      }
+    },
+    "gate": {
+      "district_number": "02",
+      "label": "Sơn Môn",
+      "rect": [
+        98,
+        136,
+        16,
+        12
+      ],
+      "scale": 1,
+      "source": {
+        "ci": 261,
+        "original_scale": 1,
+        "bounds_min": [
+          -7.375,
+          -5.769999980926514,
+          0.0
+        ],
+        "bounds_max": [
+          7.375,
+          5.762499809265137,
+          9.56442642211914
+        ],
+        "bounds_size": [
+          14.75,
+          11.53249979019165
+        ],
+        "source_mesh_objects": 1126,
+        "image_sha256": "e6d640edd1abf8a16f0fe8dc969c3a2936155d57e4409f1ab1e9d693b5ab8d1e",
+        "blend_sha256": "f4298ab0ba54ab6b8b9711ebb872366a5518a0eb07d1af8d23edcc57bdefbf85",
+        "planned_bounds": [
+          98.625,
+          136.23750019073486,
+          14.75,
+          11.53249979019165
+        ]
+      },
+      "pad_z": 0.32,
+      "placement": {
+        "origin": [
+          106.0,
+          -142.0,
+          0.32
+        ],
+        "rotation_degrees": 0,
+        "scale": 1,
+        "preserve_compound": true,
+        "guidance_center_note": null
+      }
+    },
+    "mining": {
+      "district_number": "08",
+      "label": "Khai Khoáng",
+      "rect": [
+        132,
+        111,
+        44,
+        38
+      ],
+      "scale": 1,
+      "source": {
+        "ci": 261,
+        "original_scale": 1,
+        "bounds_min": [
+          -21.200000762939453,
+          -18.200000762939453,
+          -0.2800000011920929
+        ],
+        "bounds_max": [
+          21.200000762939453,
+          18.200000762939453,
+          8.0
+        ],
+        "bounds_size": [
+          42.400001525878906,
+          36.400001525878906
+        ],
+        "source_mesh_objects": 621,
+        "image_sha256": "529f89f6092a56d8df0203c399216dcc18b5d070ec0a618a5cc930d7851a39ce",
+        "blend_sha256": "4372848fb511e65cbad5488a163a0d96cac91336c4f23dabca5b3b4b4ff38744",
+        "planned_bounds": [
+          132.79999923706055,
+          111.79999923706055,
+          42.400001525878906,
+          36.400001525878906
+        ]
+      },
+      "pad_z": 0.32,
+      "placement": {
+        "origin": [
+          154.0,
+          -130.0,
+          0.32
+        ],
+        "rotation_degrees": 0,
+        "scale": 1,
+        "preserve_compound": true,
+        "guidance_center_note": null
+      }
+    },
+    "guidance": {
+      "district_number": "02b",
+      "label": "Dẫn Tiên Đài",
+      "rect": [
+        62,
+        107,
+        18,
+        18
+      ],
+      "scale": 1,
+      "source": {
+        "ci": 265,
+        "original_scale": 1.0,
+        "bounds_size": [
+          15.194000244140625,
+          15.36700439453125
+        ],
+        "basis": "CI265 new candidate; keep at existing 1:1 scale; actual anchor to verify",
+        "planned_bounds": [
+          63.40299987792969,
+          108.31649780273438,
+          15.194000244140625,
+          15.36700439453125
+        ]
+      },
+      "pad_z": 0.32,
+      "placement": {
+        "origin": [
+          71.0,
+          -116.0,
+          0.32
+        ],
+        "rotation_degrees": 0,
+        "scale": 1,
+        "preserve_compound": true,
+        "guidance_center_note": "Verify original CI265 anchor when assembling"
+      }
+    }
+  },
+  "function_refs": [
+    {
+      "number": "01",
+      "id": "hall",
+      "label": "Đại Điện",
+      "indicative_anchor": [
+        106,
+        24
+      ],
+      "compound": "hall",
+      "status": "semantic reference; exact runtime asset assignment not approved"
+    },
+    {
+      "number": "02",
+      "id": "gate",
+      "label": "Sơn Môn",
+      "indicative_anchor": [
+        106,
+        142
+      ],
+      "compound": "gate",
+      "status": "semantic reference; exact runtime asset assignment not approved"
+    },
+    {
+      "number": "03",
+      "id": "guidance",
+      "label": "Dẫn Tiên Đài",
+      "indicative_anchor": [
+        71,
+        116
+      ],
+      "compound": "guidance",
+      "status": "semantic reference; exact runtime asset assignment not approved"
+    },
+    {
+      "number": "04",
+      "id": "residence_1",
+      "label": "Đệ Tử Xá I",
+      "indicative_anchor": [
+        16.5,
+        74.5
+      ],
+      "compound": "residence",
+      "status": "semantic reference; exact runtime asset assignment not approved"
+    },
+    {
+      "number": "05",
+      "id": "residence_2",
+      "label": "Đệ Tử Xá II",
+      "indicative_anchor": [
+        40.5,
+        74.5
+      ],
+      "compound": "residence",
+      "status": "semantic reference; exact runtime asset assignment not approved"
+    },
+    {
+      "number": "06",
+      "id": "cultivation",
+      "label": "Tu Luyện Đài",
+      "indicative_anchor": [
+        28.5,
+        21.7
+      ],
+      "compound": "cultivation",
+      "status": "semantic reference; exact runtime asset assignment not approved"
+    },
+    {
+      "number": "07",
+      "id": "body_training",
+      "label": "Rèn Thân Đường",
+      "indicative_anchor": [
+        154,
+        29
+      ],
+      "compound": "body_training",
+      "status": "semantic reference; exact runtime asset assignment not approved"
+    },
+    {
+      "number": "08",
+      "id": "spirit_field",
+      "label": "Linh Điền",
+      "indicative_anchor": [
+        18.5,
+        126.5
+      ],
+      "compound": "agroforestry",
+      "status": "semantic reference; exact runtime asset assignment not approved"
+    },
+    {
+      "number": "09",
+      "id": "spirit_forest",
+      "label": "Linh Lâm",
+      "indicative_anchor": [
+        39.5,
+        126.5
+      ],
+      "compound": "agroforestry",
+      "status": "semantic reference; exact runtime asset assignment not approved"
+    },
+    {
+      "number": "10",
+      "id": "forge",
+      "label": "Luyện Khí",
+      "indicative_anchor": [
+        143,
+        85.5
+      ],
+      "compound": "manufacturing",
+      "status": "semantic reference; exact runtime asset assignment not approved"
+    },
+    {
+      "number": "11",
+      "id": "alchemy",
+      "label": "Luyện Đan",
+      "indicative_anchor": [
+        165,
+        85.5
+      ],
+      "compound": "manufacturing",
+      "status": "semantic reference; exact runtime asset assignment not approved"
+    },
+    {
+      "number": "12",
+      "id": "talisman",
+      "label": "Phù Lục",
+      "indicative_anchor": [
+        143,
+        62
+      ],
+      "compound": "manufacturing",
+      "status": "semantic reference; exact runtime asset assignment not approved"
+    },
+    {
+      "number": "13",
+      "id": "formation",
+      "label": "Trận Pháp",
+      "indicative_anchor": [
+        165,
+        62
+      ],
+      "compound": "manufacturing",
+      "status": "semantic reference; exact runtime asset assignment not approved"
+    },
+    {
+      "number": "14",
+      "id": "mine",
+      "label": "Mỏ Linh Khoáng",
+      "indicative_anchor": [
+        154,
+        126
+      ],
+      "compound": "mining",
+      "status": "semantic reference; exact runtime asset assignment not approved"
+    },
+    {
+      "number": "15",
+      "id": "warehouse",
+      "label": "Kho",
+      "indicative_anchor": [
+        78.5,
+        59.5
+      ],
+      "compound": "logistics",
+      "status": "semantic reference; exact runtime asset assignment not approved"
+    },
+    {
+      "number": "16",
+      "id": "medicine",
+      "label": "Dược Phòng",
+      "indicative_anchor": [
+        91.5,
+        68
+      ],
+      "compound": "logistics",
+      "status": "semantic reference; exact runtime asset assignment not approved"
+    }
+  ],
+  "roads": [
+    {
+      "id": "axis_north",
+      "kind": "main",
+      "rect": [
+        102,
+        34,
+        8,
+        102
+      ]
+    },
+    {
+      "id": "axis_south",
+      "kind": "main",
+      "rect": [
+        102,
+        148,
+        8,
+        12
+      ]
+    },
+    {
+      "id": "hall_plaza",
+      "kind": "plaza",
+      "rect": [
+        88,
+        34,
+        36,
+        10
+      ]
+    },
+    {
+      "id": "gate_plaza",
+      "kind": "plaza",
+      "rect": [
+        90,
+        128,
+        32,
+        8
+      ]
+    },
+    {
+      "id": "north_cross",
+      "kind": "service",
+      "rect": [
+        6,
+        44,
+        170,
+        6
+      ]
+    },
+    {
+      "id": "west_spine",
+      "kind": "service",
+      "rect": [
+        51,
+        44,
+        6,
+        111
+      ]
+    },
+    {
+      "id": "east_spine",
+      "kind": "service",
+      "rect": [
+        126,
+        44,
+        6,
+        111
+      ]
+    },
+    {
+      "id": "mid_cross",
+      "kind": "service",
+      "rect": [
+        6,
+        97,
+        170,
+        6
+      ]
+    },
+    {
+      "id": "south_cross",
+      "kind": "service",
+      "rect": [
+        6,
+        150,
+        170,
+        5
+      ]
+    },
+    {
+      "id": "cultivation_entry",
+      "kind": "entry",
+      "rect": [
+        25,
+        43,
+        7,
+        1
+      ]
+    },
+    {
+      "id": "body_entry",
+      "kind": "entry",
+      "rect": [
+        150.5,
+        43,
+        7,
+        1
+      ]
+    },
+    {
+      "id": "residence_entry",
+      "kind": "entry",
+      "rect": [
+        25,
+        88,
+        7,
+        9
+      ]
+    },
+    {
+      "id": "logistics_entry",
+      "kind": "entry",
+      "rect": [
+        74.5,
+        88,
+        8,
+        9
+      ]
+    },
+    {
+      "id": "manufacturing_entry",
+      "kind": "entry",
+      "rect": [
+        150.5,
+        97,
+        7,
+        1
+      ]
+    },
+    {
+      "id": "field_entry",
+      "kind": "entry",
+      "rect": [
+        26.5,
+        150,
+        4,
+        1
+      ]
+    },
+    {
+      "id": "mine_entry",
+      "kind": "entry",
+      "rect": [
+        150.5,
+        149,
+        7,
+        1
+      ]
+    },
+    {
+      "id": "guidance_entry",
+      "kind": "entry",
+      "rect": [
+        69,
+        125,
+        4,
+        7
+      ]
+    },
+    {
+      "id": "guidance_link",
+      "kind": "entry",
+      "rect": [
+        69,
+        128,
+        21,
+        4
+      ]
+    },
+    {
+      "id": "medicine_east_entry",
+      "kind": "entry",
+      "rect": [
+        100,
+        72,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "bridge_approach_south",
+      "kind": "main",
+      "rect": [
+        102,
+        160,
+        8,
+        14
+      ]
+    }
+  ],
+  "terrain": {
+    "profile_y_z": [
+      [
+        -14,
+        1.44
+      ],
+      [
+        43,
+        1.44
+      ],
+      [
+        51,
+        0.8
+      ],
+      [
+        97,
+        0.8
+      ],
+      [
+        103,
+        0.32
+      ],
+      [
+        150,
+        0.32
+      ],
+      [
+        160,
+        0.0
+      ],
+      [
+        176,
+        0.0
+      ]
+    ],
+    "hills": [
+      {
+        "center": [
+          25,
+          -8
+        ],
+        "rise": 7.5,
+        "sigma": [
+          15,
+          7
+        ]
+      },
+      {
+        "center": [
+          98,
+          -9
+        ],
+        "rise": 12.0,
+        "sigma": [
+          19,
+          9
+        ]
+      },
+      {
+        "center": [
+          164,
+          -8
+        ],
+        "rise": 8.5,
+        "sigma": [
+          13,
+          8
+        ]
+      },
+      {
+        "center": [
+          -8,
+          42
+        ],
+        "rise": 6.5,
+        "sigma": [
+          6,
+          15
+        ]
+      },
+      {
+        "center": [
+          -8,
+          105
+        ],
+        "rise": 5.5,
+        "sigma": [
+          7,
+          18
+        ]
+      },
+      {
+        "center": [
+          191,
+          36
+        ],
+        "rise": 7.0,
+        "sigma": [
+          6,
+          18
+        ]
+      },
+      {
+        "center": [
+          191,
+          121
+        ],
+        "rise": 8.0,
+        "sigma": [
+          8,
+          18
+        ]
+      }
+    ],
+    "blend_clearance": 5,
+    "water_bank_blend": 1.3,
+    "water_bed_depth": 0.45,
+    "sampling_step": 0.5,
+    "formula": "Build with this exact script; plot pads and roads retain the analytic profile; water bed cut beneath bridge decks; hill gaussian additive smoothstep distance blend"
+  },
+  "water": [
+    {
+      "id": "north_stream",
+      "label": "Suối thượng nguồn",
+      "line": [
+        [
+          71,
+          -14
+        ],
+        [
+          69,
+          -8
+        ],
+        [
+          73,
+          -2
+        ],
+        [
+          72,
+          5
+        ],
+        [
+          74,
+          11
+        ],
+        [
+          73,
+          19
+        ]
+      ],
+      "width": 1.6,
+      "levels": [
+        [
+          -14,
+          3.2
+        ],
+        [
+          14,
+          0.6
+        ],
+        [
+          19,
+          0.6
+        ]
+      ]
+    },
+    {
+      "id": "lotus_lake",
+      "label": "Hồ sen ngự uyển",
+      "polygon": [
+        [
+          65,
+          17
+        ],
+        [
+          70,
+          15
+        ],
+        [
+          77,
+          15.6
+        ],
+        [
+          82,
+          19
+        ],
+        [
+          84,
+          24
+        ],
+        [
+          81.2,
+          29.6
+        ],
+        [
+          76,
+          32.8
+        ],
+        [
+          69,
+          33.5
+        ],
+        [
+          63,
+          30
+        ],
+        [
+          62,
+          24
+        ],
+        [
+          63,
+          20
+        ]
+      ],
+      "levels": [
+        [
+          0,
+          0.6
+        ],
+        [
+          160,
+          0.6
+        ]
+      ]
+    },
+    {
+      "id": "east_lake",
+      "label": "Hồ trúc lâm",
+      "polygon": [
+        [
+          117,
+          53
+        ],
+        [
+          120.5,
+          55
+        ],
+        [
+          122.5,
+          61
+        ],
+        [
+          122.1,
+          71
+        ],
+        [
+          123,
+          78
+        ],
+        [
+          120.3,
+          87
+        ],
+        [
+          117.4,
+          93
+        ],
+        [
+          114.6,
+          87.8
+        ],
+        [
+          113,
+          80
+        ],
+        [
+          113.8,
+          73
+        ],
+        [
+          112.8,
+          65
+        ],
+        [
+          114.2,
+          57
+        ]
+      ],
+      "levels": [
+        [
+          0,
+          0.12
+        ],
+        [
+          160,
+          0.12
+        ]
+      ]
+    },
+    {
+      "id": "east_connector",
+      "label": "Suối liên hồ",
+      "line": [
+        [
+          117.4,
+          90
+        ],
+        [
+          118,
+          96
+        ],
+        [
+          118.6,
+          100
+        ],
+        [
+          119,
+          106
+        ],
+        [
+          118,
+          111
+        ]
+      ],
+      "width": 1.7,
+      "levels": [
+        [
+          90,
+          0.12
+        ],
+        [
+          94,
+          0.12
+        ],
+        [
+          105,
+          -0.28
+        ],
+        [
+          111,
+          -0.28
+        ]
+      ]
+    },
+    {
+      "id": "south_lake",
+      "label": "Hồ Sơn Môn",
+      "polygon": [
+        [
+          117,
+          106
+        ],
+        [
+          121.3,
+          108
+        ],
+        [
+          123,
+          113
+        ],
+        [
+          121.7,
+          120
+        ],
+        [
+          120.2,
+          125
+        ],
+        [
+          116,
+          126
+        ],
+        [
+          113.4,
+          122
+        ],
+        [
+          113,
+          114
+        ],
+        [
+          114.7,
+          109
+        ]
+      ],
+      "levels": [
+        [
+          0,
+          -0.28
+        ],
+        [
+          160,
+          -0.28
+        ]
+      ]
+    },
+    {
+      "id": "south_outlet",
+      "label": "Suối thoát nước",
+      "line": [
+        [
+          119,
+          123
+        ],
+        [
+          120.2,
+          129
+        ],
+        [
+          120.8,
+          137
+        ],
+        [
+          119.4,
+          144
+        ],
+        [
+          120,
+          151
+        ],
+        [
+          119.1,
+          157
+        ],
+        [
+          120,
+          166
+        ]
+      ],
+      "width": 1.5,
+      "levels": [
+        [
+          123,
+          -0.28
+        ],
+        [
+          127,
+          -0.28
+        ],
+        [
+          160.5,
+          -0.7
+        ],
+        [
+          166,
+          -0.7
+        ]
+      ]
+    },
+    {
+      "id": "south_river",
+      "label": "Sông tiền môn",
+      "line": [
+        [
+          -12,
+          164.01218736781462
+        ],
+        [
+          -10,
+          164.218117457654
+        ],
+        [
+          -8,
+          164.46497449887232
+        ],
+        [
+          -6,
+          164.72684750280922
+        ],
+        [
+          -4,
+          164.9765314371523
+        ],
+        [
+          -2,
+          165.18994698648962
+        ],
+        [
+          0,
+          165.35
+        ],
+        [
+          2,
+          165.449215271729
+        ],
+        [
+          4,
+          165.4906925409366
+        ],
+        [
+          6,
+          165.48722433305556
+        ],
+        [
+          8,
+          165.4587347745598
+        ],
+        [
+          10,
+          165.4284902691261
+        ],
+        [
+          12,
+          165.41874620621545
+        ],
+        [
+          14,
+          165.44659161644373
+        ],
+        [
+          16,
+          165.52071890575797
+        ],
+        [
+          18,
+          165.63968454475173
+        ],
+        [
+          20,
+          165.79196689794793
+        ],
+        [
+          22,
+          165.95781439963736
+        ],
+        [
+          24,
+          166.11256543046738
+        ],
+        [
+          26,
+          166.23086474026337
+        ],
+        [
+          28,
+          166.2910446961333
+        ],
+        [
+          30,
+          166.27891023773805
+        ],
+        [
+          32,
+          166.1902693161849
+        ],
+        [
+          34,
+          166.0317679066951
+        ],
+        [
+          36,
+          165.8198826567276
+        ],
+        [
+          38,
+          165.57824377418424
+        ],
+        [
+          40,
+          165.33375034288062
+        ],
+        [
+          42,
+          165.11214954989495
+        ],
+        [
+          44,
+          164.93384395140527
+        ],
+        [
+          46,
+          164.81065079610747
+        ],
+        [
+          48,
+          164.74407154776975
+        ],
+        [
+          50,
+          164.72536694067128
+        ],
+        [
+          52,
+          164.7374188504952
+        ],
+        [
+          54,
+          164.75804956128044
+        ],
+        [
+          56,
+          164.76421566507835
+        ],
+        [
+          58,
+          164.73634188206566
+        ],
+        [
+          60,
+          164.66203594574137
+        ],
+        [
+          62,
+          164.53853355407813
+        ],
+        [
+          64,
+          164.37344349072814
+        ],
+        [
+          66,
+          164.18365893187948
+        ],
+        [
+          68,
+          163.99262023067365
+        ],
+        [
+          70,
+          163.82640160619056
+        ],
+        [
+          72,
+          163.70929923756728
+        ],
+        [
+          74,
+          163.65968561868996
+        ],
+        [
+          76,
+          163.68684946925754
+        ],
+        [
+          78,
+          163.78936993094763
+        ],
+        [
+          80,
+          163.95530783868585
+        ],
+        [
+          82,
+          164.1641817599355
+        ],
+        [
+          84,
+          164.39038699766328
+        ],
+        [
+          86,
+          164.60746564026186
+        ],
+        [
+          88,
+          164.79248847736167
+        ],
+        [
+          90,
+          164.92979077069535
+        ],
+        [
+          92,
+          165.0134167366425
+        ],
+        [
+          94,
+          165.04785253357846
+        ],
+        [
+          96,
+          165.04692544560967
+        ],
+        [
+          98,
+          165.03106602655984
+        ],
+        [
+          100,
+          165.02341474700933
+        ],
+        [
+          102,
+          165.04545566811132
+        ],
+        [
+          104,
+          165.1129419116816
+        ],
+        [
+          106,
+          165.2328269100061
+        ],
+        [
+          108,
+          165.40174042977176
+        ],
+        [
+          110,
+          165.60627959220588
+        ],
+        [
+          112,
+          165.82506927881062
+        ],
+        [
+          114,
+          166.03223832355127
+        ],
+        [
+          116,
+          166.20171129048148
+        ],
+        [
+          118,
+          166.31157329397675
+        ],
+        [
+          120,
+          166.3477519888615
+        ],
+        [
+          122,
+          166.30637886747382
+        ],
+        [
+          124,
+          166.19442084890431
+        ],
+        [
+          126,
+          166.02847306550342
+        ],
+        [
+          128,
+          165.83192262308506
+        ],
+        [
+          130,
+          165.63097551988358
+        ],
+        [
+          132,
+          165.4502357790749
+        ],
+        [
+          134,
+          165.30860297269314
+        ],
+        [
+          136,
+          165.21619829739544
+        ],
+        [
+          138,
+          165.17284995317743
+        ],
+        [
+          140,
+          165.16839697067755
+        ],
+        [
+          142,
+          165.18475405167692
+        ],
+        [
+          144,
+          165.19937346794467
+        ],
+        [
+          146,
+          165.18949689257317
+        ],
+        [
+          148,
+          165.1364524894988
+        ],
+        [
+          150,
+          165.0292445740227
+        ],
+        [
+          152,
+          164.86680607512514
+        ],
+        [
+          154,
+          164.65851651415724
+        ],
+        [
+          156,
+          164.42288985244735
+        ],
+        [
+          158,
+          164.18465491865283
+        ],
+        [
+          160,
+          163.97073086354388
+        ],
+        [
+          162,
+          163.8057925752736
+        ],
+        [
+          164,
+          163.70819275681873
+        ],
+        [
+          166,
+          163.68694593584735
+        ],
+        [
+          168,
+          163.74029571439866
+        ],
+        [
+          170,
+          163.85611203772334
+        ],
+        [
+          172,
+          164.0140478761007
+        ],
+        [
+          174,
+          164.18907962702633
+        ],
+        [
+          176,
+          164.3558157761566
+        ],
+        [
+          178,
+          164.49282556826833
+        ],
+        [
+          180,
+          164.586236702869
+        ],
+        [
+          182,
+          164.6319788461481
+        ],
+        [
+          184,
+          164.6362858191083
+        ],
+        [
+          186,
+          164.61437263559537
+        ],
+        [
+          188,
+          164.58752139020825
+        ],
+        [
+          190,
+          164.57908707978493
+        ],
+        [
+          192,
+          164.6101226114914
+        ],
+        [
+          194,
+          164.69538879024643
+        ],
+        [
+          196,
+          164.84044841638462
+        ]
+      ],
+      "width": 7.0,
+      "levels": [
+        [
+          0,
+          -0.7
+        ],
+        [
+          176,
+          -0.7
+        ]
+      ]
+    }
+  ],
+  "culvert": {
+    "id": "C01",
+    "label": "Cống tràn ngầm (thiết kế)",
+    "path": [
+      [
+        82,
+        29
+      ],
+      [
+        86,
+        34
+      ],
+      [
+        86,
+        39
+      ],
+      [
+        118,
+        39
+      ],
+      [
+        118,
+        53
+      ]
+    ],
+    "diameter": 0.65,
+    "invert_start": 0.3,
+    "invert_end": -0.12,
+    "status": "Proposed buried drainage; hydraulic capacity and construction not simulated"
+  },
+  "bridges": [
+    {
+      "id": "B01",
+      "label": "Cầu tiền môn",
+      "rect": [
+        102,
+        159.5,
+        8,
+        14.5
+      ],
+      "kind": "ceremonial bridge",
+      "deck_z_north": 0.016000000000000014,
+      "deck_z_south": 0.0,
+      "crossing_area": 56.1563
+    },
+    {
+      "id": "B02",
+      "label": "Cầu liên hồ",
+      "rect": [
+        116,
+        97,
+        5,
+        6
+      ],
+      "kind": "service bridge",
+      "deck_z_north": 0.8,
+      "deck_z_south": 0.32,
+      "crossing_area": 10.2683
+    },
+    {
+      "id": "B03",
+      "label": "Cầu vườn Sơn Môn",
+      "rect": [
+        118.3,
+        128,
+        3.7,
+        8
+      ],
+      "kind": "integrated plaza bridge",
+      "deck_z_north": 0.32,
+      "deck_z_south": 0.32,
+      "crossing_area": 12.0591
+    },
+    {
+      "id": "B04",
+      "label": "Cầu đường Nam",
+      "rect": [
+        117.5,
+        150,
+        5,
+        5
+      ],
+      "kind": "service bridge",
+      "deck_z_north": 0.32,
+      "deck_z_south": 0.16,
+      "crossing_area": 7.5722
+    }
+  ],
+  "approaches": [
+    {
+      "number": "01",
+      "id": "hall",
+      "compound": "hall",
+      "path": [
+        [
+          106,
+          38
+        ],
+        [
+          106,
+          33.65
+        ]
+      ],
+      "proposed_width": 2.8,
+      "length_cells": 4.35,
+      "source_basis": "Imperial Hall stair starts local y=-9.65; exterior threshold",
+      "status": "Exterior approach candidate; actual mesh clearance, door and runtime path pending"
+    },
+    {
+      "number": "02",
+      "id": "gate",
+      "compound": "gate",
+      "path": [
+        [
+          106,
+          149.5
+        ],
+        [
+          106,
+          147.75
+        ],
+        [
+          106,
+          136.25
+        ],
+        [
+          106,
+          134.5
+        ]
+      ],
+      "proposed_width": 2.6,
+      "length_cells": 15.0,
+      "source_basis": "Front/rear 5.2-wide stairs; central column passage proposed 2.6 wide",
+      "status": "Exterior approach candidate; actual mesh clearance, door and runtime path pending"
+    },
+    {
+      "number": "03",
+      "id": "guidance",
+      "compound": "guidance",
+      "path": [
+        [
+          71,
+          130
+        ],
+        [
+          71,
+          125
+        ],
+        [
+          71,
+          124.5
+        ]
+      ],
+      "proposed_width": 1.4,
+      "length_cells": 5.5,
+      "source_basis": "CI265 Guidance stair envelope; center/anchor still needs Blender measurement",
+      "status": "Exterior approach candidate; actual mesh clearance, door and runtime path pending"
+    },
+    {
+      "number": "04",
+      "id": "residence_1",
+      "compound": "residence",
+      "path": [
+        [
+          28.5,
+          90
+        ],
+        [
+          28.5,
+          85
+        ],
+        [
+          16.5,
+          85
+        ],
+        [
+          16.5,
+          79.525
+        ]
+      ],
+      "proposed_width": 1.2,
+      "length_cells": 22.475,
+      "source_basis": "South lodge (-12,-5), depth 7.0; front stair approach",
+      "status": "Exterior approach candidate; actual mesh clearance, door and runtime path pending"
+    },
+    {
+      "number": "05",
+      "id": "residence_2",
+      "compound": "residence",
+      "path": [
+        [
+          28.5,
+          90
+        ],
+        [
+          28.5,
+          85
+        ],
+        [
+          40.5,
+          85
+        ],
+        [
+          40.5,
+          79.525
+        ]
+      ],
+      "proposed_width": 1.2,
+      "length_cells": 22.475,
+      "source_basis": "South lodge (+12,-5), depth 7.0; front stair approach",
+      "status": "Exterior approach candidate; actual mesh clearance, door and runtime path pending"
+    },
+    {
+      "number": "06",
+      "id": "cultivation",
+      "compound": "cultivation",
+      "path": [
+        [
+          28.5,
+          44.5
+        ],
+        [
+          28.5,
+          33.9
+        ]
+      ],
+      "proposed_width": 2.0,
+      "length_cells": 10.6,
+      "source_basis": "Source central stair starts local y=-8.4",
+      "status": "Exterior approach candidate; actual mesh clearance, door and runtime path pending"
+    },
+    {
+      "number": "07",
+      "id": "body_training",
+      "compound": "body_training",
+      "path": [
+        [
+          154,
+          44.5
+        ],
+        [
+          154,
+          37.775
+        ]
+      ],
+      "proposed_width": 2.0,
+      "length_cells": 6.725,
+      "source_basis": "Source martial platform front stair outer edge; not building interior",
+      "status": "Exterior approach candidate; actual mesh clearance, door and runtime path pending"
+    },
+    {
+      "number": "08",
+      "id": "spirit_field",
+      "compound": "agroforestry",
+      "path": [
+        [
+          28.5,
+          152
+        ],
+        [
+          28.5,
+          146
+        ],
+        [
+          26.8,
+          146
+        ]
+      ],
+      "proposed_width": 1.2,
+      "length_cells": 7.7,
+      "source_basis": "Southern cultivation-row service edge; do not cross crops",
+      "status": "Exterior approach candidate; actual mesh clearance, door and runtime path pending"
+    },
+    {
+      "number": "09",
+      "id": "spirit_forest",
+      "compound": "agroforestry",
+      "path": [
+        [
+          28.5,
+          152
+        ],
+        [
+          28.5,
+          146
+        ],
+        [
+          31.5,
+          146
+        ]
+      ],
+      "proposed_width": 1.2,
+      "length_cells": 9.0,
+      "source_basis": "Southern forest path edge; no new worker slot",
+      "status": "Exterior approach candidate; actual mesh clearance, door and runtime path pending"
+    },
+    {
+      "number": "10",
+      "id": "forge",
+      "compound": "manufacturing",
+      "path": [
+        [
+          154,
+          99
+        ],
+        [
+          154,
+          94
+        ],
+        [
+          143,
+          94
+        ],
+        [
+          143,
+          90.825
+        ]
+      ],
+      "proposed_width": 1.2,
+      "length_cells": 19.175,
+      "source_basis": "Source hall (-11,-11.5), depth 7.6; furnace props retained",
+      "status": "Exterior approach candidate; actual mesh clearance, door and runtime path pending"
+    },
+    {
+      "number": "11",
+      "id": "alchemy",
+      "compound": "manufacturing",
+      "path": [
+        [
+          154,
+          99
+        ],
+        [
+          154,
+          94
+        ],
+        [
+          165,
+          94
+        ],
+        [
+          165,
+          90.825
+        ]
+      ],
+      "proposed_width": 1.2,
+      "length_cells": 19.175,
+      "source_basis": "Source hall (+11,-11.5), depth 7.6",
+      "status": "Exterior approach candidate; actual mesh clearance, door and runtime path pending"
+    },
+    {
+      "number": "12",
+      "id": "talisman",
+      "compound": "manufacturing",
+      "path": [
+        [
+          154,
+          99
+        ],
+        [
+          154,
+          67.8
+        ],
+        [
+          143,
+          67.8
+        ],
+        [
+          143,
+          67.325
+        ]
+      ],
+      "proposed_width": 1.0,
+      "length_cells": 42.675,
+      "source_basis": "Source hall (-11,+12), depth 7.6; approach before front steps",
+      "status": "Exterior approach candidate; actual mesh clearance, door and runtime path pending"
+    },
+    {
+      "number": "13",
+      "id": "formation",
+      "compound": "manufacturing",
+      "path": [
+        [
+          154,
+          99
+        ],
+        [
+          154,
+          67.8
+        ],
+        [
+          165,
+          67.8
+        ],
+        [
+          165,
+          67.325
+        ]
+      ],
+      "proposed_width": 1.0,
+      "length_cells": 42.675,
+      "source_basis": "Source hall (+11,+12), depth 7.6",
+      "status": "Exterior approach candidate; actual mesh clearance, door and runtime path pending"
+    },
+    {
+      "number": "14",
+      "id": "mine",
+      "compound": "mining",
+      "path": [
+        [
+          154,
+          152
+        ],
+        [
+          154,
+          132
+        ],
+        [
+          154,
+          127.8
+        ]
+      ],
+      "proposed_width": 2.0,
+      "length_cells": 24.2,
+      "source_basis": "Approach to mine portal, which is visual solid proxy, not a walkable tunnel",
+      "status": "Exterior approach candidate; actual mesh clearance, door and runtime path pending"
+    },
+    {
+      "number": "15",
+      "id": "warehouse",
+      "compound": "logistics",
+      "path": [
+        [
+          78.5,
+          98
+        ],
+        [
+          78.5,
+          64.925
+        ]
+      ],
+      "proposed_width": 1.6,
+      "length_cells": 33.075,
+      "source_basis": "Source main hall (0,+10), depth 7.8, exterior stair",
+      "status": "Exterior approach candidate; actual mesh clearance, door and runtime path pending"
+    },
+    {
+      "number": "16",
+      "id": "medicine",
+      "compound": "logistics",
+      "path": [
+        [
+          106,
+          73
+        ],
+        [
+          100,
+          73
+        ],
+        [
+          95.5,
+          73
+        ],
+        [
+          91.5,
+          73
+        ],
+        [
+          91.5,
+          72.925
+        ]
+      ],
+      "proposed_width": 1.0,
+      "length_cells": 14.575,
+      "source_basis": "Source east hall (+13,+1.5), depth 6.8; avoid cargo court via east entrance",
+      "status": "Exterior approach candidate; actual mesh clearance, door and runtime path pending"
+    }
+  ],
+  "scenery": {
+    "seed": 261184160,
+    "placement_status": "Scenic reservation; check actual asset dimensions before placement",
+    "clusters": [
+      {
+        "id": "north_woods",
+        "asset_family": "pine",
+        "polygon": [
+          [
+            5,
+            -12
+          ],
+          [
+            178,
+            -12
+          ],
+          [
+            182,
+            5
+          ],
+          [
+            1,
+            6
+          ]
+        ],
+        "requested": 54
+      },
+      {
+        "id": "west_woods",
+        "asset_family": "pine",
+        "polygon": [
+          [
+            -11,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            157
+          ],
+          [
+            -11,
+            160
+          ]
+        ],
+        "requested": 45
+      },
+      {
+        "id": "east_woods",
+        "asset_family": "pine",
+        "polygon": [
+          [
+            177,
+            0
+          ],
+          [
+            195,
+            0
+          ],
+          [
+            195,
+            157
+          ],
+          [
+            177,
+            157
+          ]
+        ],
+        "requested": 45
+      },
+      {
+        "id": "palace_garden",
+        "asset_family": "peach_blossom_grove",
+        "polygon": [
+          [
+            58,
+            7
+          ],
+          [
+            92,
+            7
+          ],
+          [
+            92,
+            40
+          ],
+          [
+            58,
+            40
+          ]
+        ],
+        "requested": 28
+      },
+      {
+        "id": "bamboo_spine",
+        "asset_family": "bamboo_court",
+        "polygon": [
+          [
+            110,
+            51
+          ],
+          [
+            126,
+            51
+          ],
+          [
+            126,
+            96
+          ],
+          [
+            110,
+            96
+          ]
+        ],
+        "requested": 18
+      },
+      {
+        "id": "guidance_garden",
+        "asset_family": "peach_blossom_grove",
+        "polygon": [
+          [
+            57,
+            103
+          ],
+          [
+            101,
+            103
+          ],
+          [
+            101,
+            147
+          ],
+          [
+            57,
+            147
+          ]
+        ],
+        "requested": 30
+      },
+      {
+        "id": "south_garden",
+        "asset_family": "pine",
+        "polygon": [
+          [
+            0,
+            155
+          ],
+          [
+            184,
+            155
+          ],
+          [
+            184,
+            160
+          ],
+          [
+            0,
+            160
+          ]
+        ],
+        "requested": 24
+      },
+      {
+        "id": "water_garden",
+        "asset_family": "cloud_rockery",
+        "polygon": [
+          [
+            110,
+            104
+          ],
+          [
+            126,
+            104
+          ],
+          [
+            126,
+            149
+          ],
+          [
+            110,
+            149
+          ]
+        ],
+        "requested": 10
+      }
+    ],
+    "placements": [
+      {"id":"north_woods_001","cluster":"north_woods","asset_family":"pine","xy":[179.9428,2.5539],"clearance_radius":1.1346},
+      {"id":"north_woods_002","cluster":"north_woods","asset_family":"pine","xy":[135.214,2.6569],"clearance_radius":1.0662},
+      {"id":"north_woods_003","cluster":"north_woods","asset_family":"pine","xy":[86.6769,0.4835],"clearance_radius":1.1063},
+      {"id":"north_woods_004","cluster":"north_woods","asset_family":"pine","xy":[25.3201,-8.7226],"clearance_radius":0.9956},
+      {"id":"north_woods_005","cluster":"north_woods","asset_family":"pine","xy":[147.4255,3.7356],"clearance_radius":1.0038},
+      {"id":"north_woods_006","cluster":"north_woods","asset_family":"pine","xy":[125.4149,-9.9779],"clearance_radius":1.2343},
+      {"id":"north_woods_007","cluster":"north_woods","asset_family":"pine","xy":[160.8012,-3.1252],"clearance_radius":1.1824},
+      {"id":"north_woods_008","cluster":"north_woods","asset_family":"pine","xy":[145.6406,-5.8858],"clearance_radius":1.1652},
+      {"id":"north_woods_009","cluster":"north_woods","asset_family":"pine","xy":[139.6593,-6.8915],"clearance_radius":0.9915},
+      {"id":"north_woods_010","cluster":"north_woods","asset_family":"pine","xy":[152.043,1.6125],"clearance_radius":1.0401},
+      {"id":"north_woods_011","cluster":"north_woods","asset_family":"pine","xy":[173.8378,3.7139],"clearance_radius":0.7306},
+      {"id":"north_woods_012","cluster":"north_woods","asset_family":"pine","xy":[46.3506,1.6455],"clearance_radius":1.1112},
+      {"id":"north_woods_013","cluster":"north_woods","asset_family":"pine","xy":[81.1175,2.402],"clearance_radius":0.9019},
+      {"id":"north_woods_014","cluster":"north_woods","asset_family":"pine","xy":[40.9931,-9.6146],"clearance_radius":1.0103},
+      {"id":"north_woods_015","cluster":"north_woods","asset_family":"pine","xy":[48.4361,-1.5736],"clearance_radius":1.0769},
+      {"id":"north_woods_016","cluster":"north_woods","asset_family":"pine","xy":[101.207,-10.5001],"clearance_radius":1.145},
+      {"id":"north_woods_017","cluster":"north_woods","asset_family":"pine","xy":[23.2717,-6.0597],"clearance_radius":1.0838},
+      {"id":"north_woods_018","cluster":"north_woods","asset_family":"pine","xy":[96.1608,-10.5786],"clearance_radius":0.9968},
+      {"id":"north_woods_019","cluster":"north_woods","asset_family":"pine","xy":[169.9651,-7.2369],"clearance_radius":0.7251},
+      {"id":"north_woods_020","cluster":"north_woods","asset_family":"pine","xy":[55.3097,4.4767],"clearance_radius":1.1082},
+      {"id":"north_woods_021","cluster":"north_woods","asset_family":"pine","xy":[57.3849,-2.9426],"clearance_radius":0.9688},
+      {"id":"north_woods_022","cluster":"north_woods","asset_family":"pine","xy":[77.2746,-0.0706],"clearance_radius":1.0234},
+      {"id":"north_woods_023","cluster":"north_woods","asset_family":"pine","xy":[141.1774,-3.0974],"clearance_radius":1.1102},
+      {"id":"north_woods_024","cluster":"north_woods","asset_family":"pine","xy":[84.3016,-7.8105],"clearance_radius":1.1138},
+      {"id":"north_woods_025","cluster":"north_woods","asset_family":"pine","xy":[12.3675,-10.4618],"clearance_radius":1.1778},
+      {"id":"north_woods_026","cluster":"north_woods","asset_family":"pine","xy":[67.5117,-5.7089],"clearance_radius":1.0878},
+      {"id":"north_woods_027","cluster":"north_woods","asset_family":"pine","xy":[14.0857,-7.2309],"clearance_radius":0.7018},
+      {"id":"north_woods_028","cluster":"north_woods","asset_family":"pine","xy":[102.2277,-3.5199],"clearance_radius":0.7209},
+      {"id":"north_woods_029","cluster":"north_woods","asset_family":"pine","xy":[7.7145,-1.4847],"clearance_radius":1.1821},
+      {"id":"north_woods_030","cluster":"north_woods","asset_family":"pine","xy":[101.3286,-8.0897],"clearance_radius":0.691},
+      {"id":"north_woods_031","cluster":"north_woods","asset_family":"pine","xy":[19.2813,1.4677],"clearance_radius":0.8655},
+      {"id":"north_woods_032","cluster":"north_woods","asset_family":"pine","xy":[16.855,-0.5517],"clearance_radius":1.1051},
+      {"id":"north_woods_033","cluster":"north_woods","asset_family":"pine","xy":[168.7801,-10.1894],"clearance_radius":0.829},
+      {"id":"north_woods_034","cluster":"north_woods","asset_family":"pine","xy":[6.9773,-8.0593],"clearance_radius":0.868},
+      {"id":"north_woods_035","cluster":"north_woods","asset_family":"pine","xy":[30.3605,-3.361],"clearance_radius":1.175},
+      {"id":"north_woods_036","cluster":"north_woods","asset_family":"pine","xy":[132.1512,-3.0905],"clearance_radius":0.8634},
+      {"id":"north_woods_037","cluster":"north_woods","asset_family":"pine","xy":[120.6825,-5.8805],"clearance_radius":1.1167},
+      {"id":"north_woods_038","cluster":"north_woods","asset_family":"pine","xy":[79.487,3.8554],"clearance_radius":0.8611},
+      {"id":"north_woods_039","cluster":"north_woods","asset_family":"pine","xy":[22.46,3.4065],"clearance_radius":0.678},
+      {"id":"north_woods_040","cluster":"north_woods","asset_family":"pine","xy":[42.3321,0.5514],"clearance_radius":0.69},
+      {"id":"north_woods_041","cluster":"north_woods","asset_family":"pine","xy":[82.5366,-1.8679],"clearance_radius":0.7478},
+      {"id":"north_woods_042","cluster":"north_woods","asset_family":"pine","xy":[40.6267,-1.2586],"clearance_radius":1.2378},
+      {"id":"north_woods_043","cluster":"north_woods","asset_family":"pine","xy":[55.356,-0.1437],"clearance_radius":0.7119},
+      {"id":"north_woods_044","cluster":"north_woods","asset_family":"pine","xy":[19.337,-5.3616],"clearance_radius":0.9617},
+      {"id":"north_woods_045","cluster":"north_woods","asset_family":"pine","xy":[44.1104,0.1],"clearance_radius":0.6675},
+      {"id":"north_woods_046","cluster":"north_woods","asset_family":"pine","xy":[28.6134,1.2234],"clearance_radius":1.0158},
+      {"id":"north_woods_047","cluster":"north_woods","asset_family":"pine","xy":[177.639,-7.2666],"clearance_radius":0.6802},
+      {"id":"north_woods_048","cluster":"north_woods","asset_family":"pine","xy":[13.5179,-1.55],"clearance_radius":0.7573},
+      {"id":"north_woods_049","cluster":"north_woods","asset_family":"pine","xy":[128.6048,-8.2684],"clearance_radius":0.8555},
+      {"id":"north_woods_050","cluster":"north_woods","asset_family":"pine","xy":[121.16,-2.6621],"clearance_radius":0.7225},
+      {"id":"north_woods_051","cluster":"north_woods","asset_family":"pine","xy":[167.3534,-0.3438],"clearance_radius":0.7501},
+      {"id":"north_woods_052","cluster":"north_woods","asset_family":"pine","xy":[45.0174,3.5494],"clearance_radius":0.6646},
+      {"id":"north_woods_053","cluster":"north_woods","asset_family":"pine","xy":[89.2442,-2.5236],"clearance_radius":1.2031},
+      {"id":"north_woods_054","cluster":"north_woods","asset_family":"pine","xy":[83.8364,-5.0573],"clearance_radius":1.2498},
+      {"id":"west_woods_001","cluster":"west_woods","asset_family":"pine","xy":[-6.57,156.2165],"clearance_radius":0.7083},
+      {"id":"west_woods_002","cluster":"west_woods","asset_family":"pine","xy":[-8.2801,60.1884],"clearance_radius":0.832},
+      {"id":"west_woods_003","cluster":"west_woods","asset_family":"pine","xy":[-0.2727,144.5528],"clearance_radius":1.2368},
+      {"id":"west_woods_004","cluster":"west_woods","asset_family":"pine","xy":[-5.0461,48.9677],"clearance_radius":0.9898},
+      {"id":"west_woods_005","cluster":"west_woods","asset_family":"pine","xy":[2.9088,36.0334],"clearance_radius":0.7353},
+      {"id":"west_woods_006","cluster":"west_woods","asset_family":"pine","xy":[-1.6163,111.5163],"clearance_radius":0.7594},
+      {"id":"west_woods_007","cluster":"west_woods","asset_family":"pine","xy":[-9.1196,154.0505],"clearance_radius":0.9181},
+      {"id":"west_woods_008","cluster":"west_woods","asset_family":"pine","xy":[-5.688,3.9781],"clearance_radius":0.7037},
+      {"id":"west_woods_009","cluster":"west_woods","asset_family":"pine","xy":[-4.7025,80.2747],"clearance_radius":0.9253},
+      {"id":"west_woods_010","cluster":"west_woods","asset_family":"pine","xy":[-10.21,67.0246],"clearance_radius":0.7702},
+      {"id":"west_woods_011","cluster":"west_woods","asset_family":"pine","xy":[-7.1051,63.7131],"clearance_radius":0.9809},
+      {"id":"west_woods_012","cluster":"west_woods","asset_family":"pine","xy":[-0.2386,69.7349],"clearance_radius":1.0438},
+      {"id":"west_woods_013","cluster":"west_woods","asset_family":"pine","xy":[-7.1894,55.028],"clearance_radius":1.0386},
+      {"id":"west_woods_014","cluster":"west_woods","asset_family":"pine","xy":[1.8913,107.5257],"clearance_radius":0.8523},
+      {"id":"west_woods_015","cluster":"west_woods","asset_family":"pine","xy":[3.5391,68.8263],"clearance_radius":1.2172},
+      {"id":"west_woods_016","cluster":"west_woods","asset_family":"pine","xy":[-6.8653,9.538],"clearance_radius":1.1097},
+      {"id":"west_woods_017","cluster":"west_woods","asset_family":"pine","xy":[1.9944,128.8103],"clearance_radius":0.9395},
+      {"id":"west_woods_018","cluster":"west_woods","asset_family":"pine","xy":[-6.6158,128.2405],"clearance_radius":1.0908},
+      {"id":"west_woods_019","cluster":"west_woods","asset_family":"pine","xy":[3.6508,138.7892],"clearance_radius":1.0686},
+      {"id":"west_woods_020","cluster":"west_woods","asset_family":"pine","xy":[-8.1238,48.7731],"clearance_radius":0.8797},
+      {"id":"west_woods_021","cluster":"west_woods","asset_family":"pine","xy":[-2.3292,75.2615],"clearance_radius":0.9928},
+      {"id":"west_woods_022","cluster":"west_woods","asset_family":"pine","xy":[1.5596,27.3681],"clearance_radius":1.0555},
+      {"id":"west_woods_023","cluster":"west_woods","asset_family":"pine","xy":[-1.3699,129.3245],"clearance_radius":0.7334},
+      {"id":"west_woods_024","cluster":"west_woods","asset_family":"pine","xy":[-3.5852,135.6677],"clearance_radius":0.8322},
+      {"id":"west_woods_025","cluster":"west_woods","asset_family":"pine","xy":[0.6656,96.8689],"clearance_radius":1.0817},
+      {"id":"west_woods_026","cluster":"west_woods","asset_family":"pine","xy":[-0.8307,22.7632],"clearance_radius":0.9088},
+      {"id":"west_woods_027","cluster":"west_woods","asset_family":"pine","xy":[-7.8282,98.5989],"clearance_radius":0.7003},
+      {"id":"west_woods_028","cluster":"west_woods","asset_family":"pine","xy":[0.8325,73.8352],"clearance_radius":0.9617},
+      {"id":"west_woods_029","cluster":"west_woods","asset_family":"pine","xy":[-1.3991,91.244],"clearance_radius":1.0451},
+      {"id":"west_woods_030","cluster":"west_woods","asset_family":"pine","xy":[-4.1519,57.5965],"clearance_radius":1.044},
+      {"id":"west_woods_031","cluster":"west_woods","asset_family":"pine","xy":[-7.2009,77.2937],"clearance_radius":1.2011},
+      {"id":"west_woods_032","cluster":"west_woods","asset_family":"pine","xy":[-8.9673,146.0477],"clearance_radius":0.942},
+      {"id":"west_woods_033","cluster":"west_woods","asset_family":"pine","xy":[-0.2989,52.3444],"clearance_radius":0.9546},
+      {"id":"west_woods_034","cluster":"west_woods","asset_family":"pine","xy":[-9.4366,105.0376],"clearance_radius":0.6526},
+      {"id":"west_woods_035","cluster":"west_woods","asset_family":"pine","xy":[-4.565,139.9441],"clearance_radius":1.1061},
+      {"id":"west_woods_036","cluster":"west_woods","asset_family":"pine","xy":[-1.5264,125.8385],"clearance_radius":1.0401},
+      {"id":"west_woods_037","cluster":"west_woods","asset_family":"pine","xy":[-4.8931,42.8281],"clearance_radius":0.7005},
+      {"id":"west_woods_038","cluster":"west_woods","asset_family":"pine","xy":[-9.6975,125.6909],"clearance_radius":0.9152},
+      {"id":"west_woods_039","cluster":"west_woods","asset_family":"pine","xy":[-4.7188,34.3775],"clearance_radius":0.7589},
+      {"id":"west_woods_040","cluster":"west_woods","asset_family":"pine","xy":[-1.4286,7.3799],"clearance_radius":1.1156},
+      {"id":"west_woods_041","cluster":"west_woods","asset_family":"pine","xy":[-9.169,74.9203],"clearance_radius":0.7336},
+      {"id":"west_woods_042","cluster":"west_woods","asset_family":"pine","xy":[-8.8293,57.2487],"clearance_radius":0.9312},
+      {"id":"west_woods_043","cluster":"west_woods","asset_family":"pine","xy":[-9.0783,117.9504],"clearance_radius":0.7002},
+      {"id":"west_woods_044","cluster":"west_woods","asset_family":"pine","xy":[-5.5379,85.4465],"clearance_radius":1.1092},
+      {"id":"west_woods_045","cluster":"west_woods","asset_family":"pine","xy":[-2.3378,4.2854],"clearance_radius":1.1968},
+      {"id":"east_woods_001","cluster":"east_woods","asset_family":"pine","xy":[188.1772,84.7828],"clearance_radius":1.0554},
+      {"id":"east_woods_002","cluster":"east_woods","asset_family":"pine","xy":[192.7692,59.789],"clearance_radius":0.9808},
+      {"id":"east_woods_003","cluster":"east_woods","asset_family":"pine","xy":[181.6527,38.4918],"clearance_radius":1.225},
+      {"id":"east_woods_004","cluster":"east_woods","asset_family":"pine","xy":[181.5764,55.3625],"clearance_radius":0.7982},
+      {"id":"east_woods_005","cluster":"east_woods","asset_family":"pine","xy":[186.3949,27.1724],"clearance_radius":0.7351},
+      {"id":"east_woods_006","cluster":"east_woods","asset_family":"pine","xy":[180.3431,100.5305],"clearance_radius":0.7891},
+      {"id":"east_woods_007","cluster":"east_woods","asset_family":"pine","xy":[180.9983,156.0755],"clearance_radius":0.82},
+      {"id":"east_woods_008","cluster":"east_woods","asset_family":"pine","xy":[193.6181,123.2194],"clearance_radius":1.024},
+      {"id":"east_woods_009","cluster":"east_woods","asset_family":"pine","xy":[191.8916,154.0673],"clearance_radius":0.9871},
+      {"id":"east_woods_010","cluster":"east_woods","asset_family":"pine","xy":[191.0012,42.3617],"clearance_radius":0.7979},
+      {"id":"east_woods_011","cluster":"east_woods","asset_family":"pine","xy":[183.1472,59.2795],"clearance_radius":0.9535},
+      {"id":"east_woods_012","cluster":"east_woods","asset_family":"pine","xy":[183.4589,120.6423],"clearance_radius":1.1242},
+      {"id":"east_woods_013","cluster":"east_woods","asset_family":"pine","xy":[183.5816,16.7381],"clearance_radius":0.7367},
+      {"id":"east_woods_014","cluster":"east_woods","asset_family":"pine","xy":[180.3383,128.7497],"clearance_radius":0.6743},
+      {"id":"east_woods_015","cluster":"east_woods","asset_family":"pine","xy":[178.8987,19.1129],"clearance_radius":0.8285},
+      {"id":"east_woods_016","cluster":"east_woods","asset_family":"pine","xy":[181.6026,12.0137],"clearance_radius":0.9957},
+      {"id":"east_woods_017","cluster":"east_woods","asset_family":"pine","xy":[188.7256,3.6197],"clearance_radius":1.0731},
+      {"id":"east_woods_018","cluster":"east_woods","asset_family":"pine","xy":[187.5557,64.3727],"clearance_radius":0.811},
+      {"id":"east_woods_019","cluster":"east_woods","asset_family":"pine","xy":[185.4565,143.9082],"clearance_radius":0.9137},
+      {"id":"east_woods_020","cluster":"east_woods","asset_family":"pine","xy":[193.0678,37.2567],"clearance_radius":1.12},
+      {"id":"east_woods_021","cluster":"east_woods","asset_family":"pine","xy":[179.7988,27.0144],"clearance_radius":1.1121},
+      {"id":"east_woods_022","cluster":"east_woods","asset_family":"pine","xy":[183.2679,128.2836],"clearance_radius":1.2301},
+      {"id":"east_woods_023","cluster":"east_woods","asset_family":"pine","xy":[190.6022,116.8759],"clearance_radius":1.1029},
+      {"id":"east_woods_024","cluster":"east_woods","asset_family":"pine","xy":[192.8799,128.85],"clearance_radius":1.0516},
+      {"id":"east_woods_025","cluster":"east_woods","asset_family":"pine","xy":[180.7017,86.363],"clearance_radius":1.099},
+      {"id":"east_woods_026","cluster":"east_woods","asset_family":"pine","xy":[184.1636,64.7539],"clearance_radius":0.8548},
+      {"id":"east_woods_027","cluster":"east_woods","asset_family":"pine","xy":[187.3329,117.7151],"clearance_radius":1.1054},
+      {"id":"east_woods_028","cluster":"east_woods","asset_family":"pine","xy":[185.5418,109.6301],"clearance_radius":0.8749},
+      {"id":"east_woods_029","cluster":"east_woods","asset_family":"pine","xy":[184.3677,106.2811],"clearance_radius":0.8506},
+      {"id":"east_woods_030","cluster":"east_woods","asset_family":"pine","xy":[179.3186,108.4769],"clearance_radius":0.8824},
+      {"id":"east_woods_031","cluster":"east_woods","asset_family":"pine","xy":[192.8235,4.363],"clearance_radius":0.7715},
+      {"id":"east_woods_032","cluster":"east_woods","asset_family":"pine","xy":[183.0644,140.6032],"clearance_radius":0.9461},
+      {"id":"east_woods_033","cluster":"east_woods","asset_family":"pine","xy":[181.2762,50.5186],"clearance_radius":0.8969},
+      {"id":"east_woods_034","cluster":"east_woods","asset_family":"pine","xy":[187.7425,90.2336],"clearance_radius":0.8681},
+      {"id":"east_woods_035","cluster":"east_woods","asset_family":"pine","xy":[183.9012,51.6561],"clearance_radius":1.1371},
+      {"id":"east_woods_036","cluster":"east_woods","asset_family":"pine","xy":[181.1549,14.4882],"clearance_radius":0.8597},
+      {"id":"east_woods_037","cluster":"east_woods","asset_family":"pine","xy":[189.3046,54.0088],"clearance_radius":0.9242},
+      {"id":"east_woods_038","cluster":"east_woods","asset_family":"pine","xy":[179.8742,151.9448],"clearance_radius":0.6762},
+      {"id":"east_woods_039","cluster":"east_woods","asset_family":"pine","xy":[185.9594,38.4328],"clearance_radius":0.667},
+      {"id":"east_woods_040","cluster":"east_woods","asset_family":"pine","xy":[177.9928,45.5882],"clearance_radius":0.752},
+      {"id":"east_woods_041","cluster":"east_woods","asset_family":"pine","xy":[191.9759,107.2177],"clearance_radius":1.023},
+      {"id":"east_woods_042","cluster":"east_woods","asset_family":"pine","xy":[193.7672,69.5627],"clearance_radius":0.9349},
+      {"id":"east_woods_043","cluster":"east_woods","asset_family":"pine","xy":[186.5935,133.1655],"clearance_radius":1.2381},
+      {"id":"east_woods_044","cluster":"east_woods","asset_family":"pine","xy":[189.9205,32.2875],"clearance_radius":1.2138},
+      {"id":"east_woods_045","cluster":"east_woods","asset_family":"pine","xy":[178.5724,132.3491],"clearance_radius":0.7259},
+      {"id":"palace_garden_001","cluster":"palace_garden","asset_family":"peach_blossom_grove","xy":[62.2135,16.9489],"clearance_radius":0.7842},
+      {"id":"palace_garden_002","cluster":"palace_garden","asset_family":"peach_blossom_grove","xy":[60.7575,25.8122],"clearance_radius":1.0188},
+      {"id":"palace_garden_003","cluster":"palace_garden","asset_family":"peach_blossom_grove","xy":[82.6694,16.9192],"clearance_radius":1.1348},
+      {"id":"palace_garden_004","cluster":"palace_garden","asset_family":"peach_blossom_grove","xy":[75.6493,33.8626],"clearance_radius":0.7941},
+      {"id":"palace_garden_005","cluster":"palace_garden","asset_family":"peach_blossom_grove","xy":[76.5117,10.7564],"clearance_radius":0.9975},
+      {"id":"palace_garden_006","cluster":"palace_garden","asset_family":"peach_blossom_grove","xy":[86.4836,21.1498],"clearance_radius":0.6958},
+      {"id":"palace_garden_007","cluster":"palace_garden","asset_family":"peach_blossom_grove","xy":[79.5414,33.2766],"clearance_radius":0.8804},
+      {"id":"palace_garden_008","cluster":"palace_garden","asset_family":"peach_blossom_grove","xy":[85.1303,33.8163],"clearance_radius":1.2036},
+      {"id":"palace_garden_009","cluster":"palace_garden","asset_family":"peach_blossom_grove","xy":[63.2056,8.5252],"clearance_radius":0.6611},
+      {"id":"palace_garden_010","cluster":"palace_garden","asset_family":"peach_blossom_grove","xy":[73.9282,36.434],"clearance_radius":0.8025},
+      {"id":"palace_garden_011","cluster":"palace_garden","asset_family":"peach_blossom_grove","xy":[71.841,38.6081],"clearance_radius":0.9852},
+      {"id":"palace_garden_012","cluster":"palace_garden","asset_family":"peach_blossom_grove","xy":[69.0484,12.0592],"clearance_radius":0.8288},
+      {"id":"palace_garden_013","cluster":"palace_garden","asset_family":"peach_blossom_grove","xy":[84.9373,15.8802],"clearance_radius":0.8555},
+      {"id":"palace_garden_014","cluster":"palace_garden","asset_family":"peach_blossom_grove","xy":[76.3487,37.1446],"clearance_radius":1.0705},
+      {"id":"palace_garden_015","cluster":"palace_garden","asset_family":"peach_blossom_grove","xy":[62.1813,12.826],"clearance_radius":1.0055},
+      {"id":"palace_garden_016","cluster":"palace_garden","asset_family":"peach_blossom_grove","xy":[66.6701,13.8064],"clearance_radius":0.6557},
+      {"id":"palace_garden_017","cluster":"palace_garden","asset_family":"peach_blossom_grove","xy":[88.9022,15.2859],"clearance_radius":1.248},
+      {"id":"palace_garden_018","cluster":"palace_garden","asset_family":"peach_blossom_grove","xy":[59.1695,18.6207],"clearance_radius":0.9707},
+      {"id":"palace_garden_019","cluster":"palace_garden","asset_family":"peach_blossom_grove","xy":[83.457,8.8424],"clearance_radius":1.1766},
+      {"id":"palace_garden_020","cluster":"palace_garden","asset_family":"peach_blossom_grove","xy":[79.7827,37.5541],"clearance_radius":0.7463},
+      {"id":"palace_garden_021","cluster":"palace_garden","asset_family":"peach_blossom_grove","xy":[90.7783,22.4485],"clearance_radius":0.7054},
+      {"id":"palace_garden_022","cluster":"palace_garden","asset_family":"peach_blossom_grove","xy":[83.2365,37.3635],"clearance_radius":0.6721},
+      {"id":"palace_garden_023","cluster":"palace_garden","asset_family":"peach_blossom_grove","xy":[85.5642,11.1473],"clearance_radius":1.2362},
+      {"id":"palace_garden_024","cluster":"palace_garden","asset_family":"peach_blossom_grove","xy":[67.8541,38.8458],"clearance_radius":1.0522},
+      {"id":"palace_garden_025","cluster":"palace_garden","asset_family":"peach_blossom_grove","xy":[85.1887,26.9162],"clearance_radius":1.2061},
+      {"id":"palace_garden_026","cluster":"palace_garden","asset_family":"peach_blossom_grove","xy":[64.6337,35.2465],"clearance_radius":0.9719},
+      {"id":"palace_garden_027","cluster":"palace_garden","asset_family":"peach_blossom_grove","xy":[60.1601,31.647],"clearance_radius":0.6525},
+      {"id":"palace_garden_028","cluster":"palace_garden","asset_family":"peach_blossom_grove","xy":[88.3146,22.9277],"clearance_radius":0.9756},
+      {"id":"bamboo_spine_001","cluster":"bamboo_spine","asset_family":"bamboo_court","xy":[124.7306,70.9372],"clearance_radius":0.7709},
+      {"id":"bamboo_spine_002","cluster":"bamboo_spine","asset_family":"bamboo_court","xy":[120.5821,91.8579],"clearance_radius":0.9891},
+      {"id":"bamboo_spine_003","cluster":"bamboo_spine","asset_family":"bamboo_court","xy":[111.2643,81.3989],"clearance_radius":0.8077},
+      {"id":"bamboo_spine_004","cluster":"bamboo_spine","asset_family":"bamboo_court","xy":[111.7862,74.0612],"clearance_radius":0.9361},
+      {"id":"bamboo_spine_005","cluster":"bamboo_spine","asset_family":"bamboo_court","xy":[113.2272,91.7149],"clearance_radius":0.8463},
+      {"id":"bamboo_spine_006","cluster":"bamboo_spine","asset_family":"bamboo_court","xy":[123.8301,58.802],"clearance_radius":1.2223},
+      {"id":"bamboo_spine_007","cluster":"bamboo_spine","asset_family":"bamboo_court","xy":[120.7801,52.6875],"clearance_radius":1.0355},
+      {"id":"bamboo_spine_008","cluster":"bamboo_spine","asset_family":"bamboo_court","xy":[113.8004,53.6839],"clearance_radius":1.1606},
+      {"id":"bamboo_spine_009","cluster":"bamboo_spine","asset_family":"bamboo_court","xy":[115.8593,94.1193],"clearance_radius":0.8572},
+      {"id":"bamboo_spine_010","cluster":"bamboo_spine","asset_family":"bamboo_court","xy":[111.3564,94.0481],"clearance_radius":0.9969},
+      {"id":"bamboo_spine_011","cluster":"bamboo_spine","asset_family":"bamboo_court","xy":[122.2469,55.2024],"clearance_radius":0.7322},
+      {"id":"bamboo_spine_012","cluster":"bamboo_spine","asset_family":"bamboo_court","xy":[111.4617,77.4964],"clearance_radius":1.0417},
+      {"id":"bamboo_spine_013","cluster":"bamboo_spine","asset_family":"bamboo_court","xy":[112.4367,56.5977],"clearance_radius":1.2248},
+      {"id":"bamboo_spine_014","cluster":"bamboo_spine","asset_family":"bamboo_court","xy":[111.435,90.4115],"clearance_radius":0.7326},
+      {"id":"bamboo_spine_015","cluster":"bamboo_spine","asset_family":"bamboo_court","xy":[124.3926,81.3654],"clearance_radius":0.7705},
+      {"id":"bamboo_spine_016","cluster":"bamboo_spine","asset_family":"bamboo_court","xy":[111.9564,63.6944],"clearance_radius":0.7446},
+      {"id":"bamboo_spine_017","cluster":"bamboo_spine","asset_family":"bamboo_court","xy":[124.0261,52.0141],"clearance_radius":0.8041},
+      {"id":"bamboo_spine_018","cluster":"bamboo_spine","asset_family":"bamboo_court","xy":[123.5779,66.9222],"clearance_radius":0.8494},
+      {"id":"guidance_garden_001","cluster":"guidance_garden","asset_family":"peach_blossom_grove","xy":[95.8373,119.0798],"clearance_radius":0.7998},
+      {"id":"guidance_garden_002","cluster":"guidance_garden","asset_family":"peach_blossom_grove","xy":[63.6393,140.8241],"clearance_radius":0.8711},
+      {"id":"guidance_garden_003","cluster":"guidance_garden","asset_family":"peach_blossom_grove","xy":[94.6132,139.5152],"clearance_radius":1.2425},
+      {"id":"guidance_garden_004","cluster":"guidance_garden","asset_family":"peach_blossom_grove","xy":[58.8165,116.1073],"clearance_radius":0.9603},
+      {"id":"guidance_garden_005","cluster":"guidance_garden","asset_family":"peach_blossom_grove","xy":[78.4168,134.5778],"clearance_radius":1.0302},
+      {"id":"guidance_garden_006","cluster":"guidance_garden","asset_family":"peach_blossom_grove","xy":[59.3608,141.1326],"clearance_radius":0.7882},
+      {"id":"guidance_garden_007","cluster":"guidance_garden","asset_family":"peach_blossom_grove","xy":[90.7107,113.507],"clearance_radius":0.778},
+      {"id":"guidance_garden_008","cluster":"guidance_garden","asset_family":"peach_blossom_grove","xy":[94.8524,110.198],"clearance_radius":1.0149},
+      {"id":"guidance_garden_009","cluster":"guidance_garden","asset_family":"peach_blossom_grove","xy":[78.8856,137.9204],"clearance_radius":0.8209},
+      {"id":"guidance_garden_010","cluster":"guidance_garden","asset_family":"peach_blossom_grove","xy":[84.5456,117.2628],"clearance_radius":1.0045},
+      {"id":"guidance_garden_011","cluster":"guidance_garden","asset_family":"peach_blossom_grove","xy":[81.24,145.6517],"clearance_radius":1.2388},
+      {"id":"guidance_garden_012","cluster":"guidance_garden","asset_family":"peach_blossom_grove","xy":[72.9164,138.3252],"clearance_radius":1.1772},
+      {"id":"guidance_garden_013","cluster":"guidance_garden","asset_family":"peach_blossom_grove","xy":[65.7147,144.5478],"clearance_radius":1.0628},
+      {"id":"guidance_garden_014","cluster":"guidance_garden","asset_family":"peach_blossom_grove","xy":[71.5143,143.324],"clearance_radius":0.849},
+      {"id":"guidance_garden_015","cluster":"guidance_garden","asset_family":"peach_blossom_grove","xy":[90.233,105.4225],"clearance_radius":0.7968},
+      {"id":"guidance_garden_016","cluster":"guidance_garden","asset_family":"peach_blossom_grove","xy":[62.0545,132.1621],"clearance_radius":0.9278},
+      {"id":"guidance_garden_017","cluster":"guidance_garden","asset_family":"peach_blossom_grove","xy":[83.1545,110.5988],"clearance_radius":0.7782},
+      {"id":"guidance_garden_018","cluster":"guidance_garden","asset_family":"peach_blossom_grove","xy":[86.2416,115.0444],"clearance_radius":1.1062},
+      {"id":"guidance_garden_019","cluster":"guidance_garden","asset_family":"peach_blossom_grove","xy":[99.3036,117.4644],"clearance_radius":0.8732},
+      {"id":"guidance_garden_020","cluster":"guidance_garden","asset_family":"peach_blossom_grove","xy":[76.8334,144.139],"clearance_radius":0.814},
+      {"id":"guidance_garden_021","cluster":"guidance_garden","asset_family":"peach_blossom_grove","xy":[94.74,116.8369],"clearance_radius":0.9018},
+      {"id":"guidance_garden_022","cluster":"guidance_garden","asset_family":"peach_blossom_grove","xy":[58.5135,127.1222],"clearance_radius":0.8089},
+      {"id":"guidance_garden_023","cluster":"guidance_garden","asset_family":"peach_blossom_grove","xy":[92.4717,137.2931],"clearance_radius":0.8096},
+      {"id":"guidance_garden_024","cluster":"guidance_garden","asset_family":"peach_blossom_grove","xy":[66.2665,139.7303],"clearance_radius":1.0887},
+      {"id":"guidance_garden_025","cluster":"guidance_garden","asset_family":"peach_blossom_grove","xy":[91.4615,115.9563],"clearance_radius":1.2199},
+      {"id":"guidance_garden_026","cluster":"guidance_garden","asset_family":"peach_blossom_grove","xy":[92.0106,142.6861],"clearance_radius":0.8985},
+      {"id":"guidance_garden_027","cluster":"guidance_garden","asset_family":"peach_blossom_grove","xy":[70.7654,140.0072],"clearance_radius":1.1466},
+      {"id":"guidance_garden_028","cluster":"guidance_garden","asset_family":"peach_blossom_grove","xy":[69.5951,133.8391],"clearance_radius":0.6644},
+      {"id":"guidance_garden_029","cluster":"guidance_garden","asset_family":"peach_blossom_grove","xy":[99.5516,122.7351],"clearance_radius":0.9489},
+      {"id":"guidance_garden_030","cluster":"guidance_garden","asset_family":"peach_blossom_grove","xy":[86.734,124.3819],"clearance_radius":1.0365},
+      {"id":"south_garden_001","cluster":"south_garden","asset_family":"pine","xy":[60.0987,158.1407],"clearance_radius":0.7978},
+      {"id":"south_garden_002","cluster":"south_garden","asset_family":"pine","xy":[58.0941,158.7851],"clearance_radius":0.7489},
+      {"id":"south_garden_003","cluster":"south_garden","asset_family":"pine","xy":[140.4286,158.22],"clearance_radius":1.1026},
+      {"id":"south_garden_004","cluster":"south_garden","asset_family":"pine","xy":[36.7295,157.3611],"clearance_radius":0.747},
+      {"id":"south_garden_005","cluster":"south_garden","asset_family":"pine","xy":[65.6648,157.3688],"clearance_radius":0.7696},
+      {"id":"south_garden_006","cluster":"south_garden","asset_family":"pine","xy":[164.8887,157.995],"clearance_radius":1.1115},
+      {"id":"south_garden_007","cluster":"south_garden","asset_family":"pine","xy":[150.609,157.6332],"clearance_radius":1.002},
+      {"id":"south_garden_008","cluster":"south_garden","asset_family":"pine","xy":[175.5186,156.3519],"clearance_radius":1.0704},
+      {"id":"south_garden_009","cluster":"south_garden","asset_family":"pine","xy":[26.9191,157.0888],"clearance_radius":1.2094},
+      {"id":"south_garden_010","cluster":"south_garden","asset_family":"pine","xy":[43.3007,158.7237],"clearance_radius":1.0502},
+      {"id":"south_garden_011","cluster":"south_garden","asset_family":"pine","xy":[18.4601,156.9907],"clearance_radius":0.6529},
+      {"id":"south_garden_012","cluster":"south_garden","asset_family":"pine","xy":[56.0841,156.5067],"clearance_radius":0.7553},
+      {"id":"south_garden_013","cluster":"south_garden","asset_family":"pine","xy":[98.5071,156.9957],"clearance_radius":0.6653},
+      {"id":"south_garden_014","cluster":"south_garden","asset_family":"pine","xy":[169.6078,157.8933],"clearance_radius":0.7455},
+      {"id":"south_garden_015","cluster":"south_garden","asset_family":"pine","xy":[177.9672,158.669],"clearance_radius":1.0014},
+      {"id":"south_garden_016","cluster":"south_garden","asset_family":"pine","xy":[116.7115,158.281],"clearance_radius":1.0764},
+      {"id":"south_garden_017","cluster":"south_garden","asset_family":"pine","xy":[12.2624,157.9548],"clearance_radius":1.0879},
+      {"id":"south_garden_018","cluster":"south_garden","asset_family":"pine","xy":[146.3063,156.3587],"clearance_radius":0.888},
+      {"id":"south_garden_019","cluster":"south_garden","asset_family":"pine","xy":[72.4871,158.6369],"clearance_radius":0.9235},
+      {"id":"south_garden_020","cluster":"south_garden","asset_family":"pine","xy":[89.3702,157.6221],"clearance_radius":0.6891},
+      {"id":"south_garden_021","cluster":"south_garden","asset_family":"pine","xy":[53.8141,157.4172],"clearance_radius":0.926},
+      {"id":"south_garden_022","cluster":"south_garden","asset_family":"pine","xy":[182.661,158.9225],"clearance_radius":0.8408},
+      {"id":"south_garden_023","cluster":"south_garden","asset_family":"pine","xy":[8.3222,158.2691],"clearance_radius":1.2056},
+      {"id":"south_garden_024","cluster":"south_garden","asset_family":"pine","xy":[46.3759,156.783],"clearance_radius":1.0104},
+      {"id":"water_garden_001","cluster":"water_garden","asset_family":"cloud_rockery","xy":[114.7187,106.5313],"clearance_radius":0.9779},
+      {"id":"water_garden_002","cluster":"water_garden","asset_family":"cloud_rockery","xy":[111.4953,120.0547],"clearance_radius":1.2612},
+      {"id":"water_garden_003","cluster":"water_garden","asset_family":"cloud_rockery","xy":[122.0094,145.5056],"clearance_radius":0.8063},
+      {"id":"water_garden_004","cluster":"water_garden","asset_family":"cloud_rockery","xy":[124.5386,106.7367],"clearance_radius":1.2005},
+      {"id":"water_garden_005","cluster":"water_garden","asset_family":"cloud_rockery","xy":[112.0055,108.4558],"clearance_radius":0.9118},
+      {"id":"water_garden_006","cluster":"water_garden","asset_family":"cloud_rockery","xy":[124.89,138.8028],"clearance_radius":0.8089},
+      {"id":"water_garden_007","cluster":"water_garden","asset_family":"cloud_rockery","xy":[123.1158,120.6921],"clearance_radius":0.7691},
+      {"id":"water_garden_008","cluster":"water_garden","asset_family":"cloud_rockery","xy":[124.4157,144.1845],"clearance_radius":0.8953},
+      {"id":"water_garden_009","cluster":"water_garden","asset_family":"cloud_rockery","xy":[111.0945,113.3835],"clearance_radius":0.8551},
+      {"id":"water_garden_010","cluster":"water_garden","asset_family":"cloud_rockery","xy":[122.1416,126.76],"clearance_radius":0.7917}
+    ]
+  },
+  "validation": {
+    "architecture_compounds": 10,
+    "architecture_ci261_preserved": 9,
+    "source_archive_checks": [
+      "cultivation",
+      "hall",
+      "body_training",
+      "residence",
+      "logistics",
+      "manufacturing",
+      "agroforestry",
+      "gate",
+      "mining"
+    ],
+    "all_source_scales": 1,
+    "functions_with_approach": 16,
+    "road_components": 1,
+    "road_rectangles": 20,
+    "road_plot_overlap_area": 0.0,
+    "water_plot_overlap_area": 0.0,
+    "uncovered_road_water_area": 0.0,
+    "bridge_reservations": 4,
+    "sampled_water_join_max_z_error": 0.0,
+    "sampled_min_bridge_deck_clearance": 0.527,
+    "max_road_design_grade_pct": 8.0,
+    "sampled_pad_max_z_error": 0.0,
+    "sampled_road_max_z_error": 0.0,
+    "scenic_reservations": 254,
+    "terrain_sample_shape": [
+      381,
+      417
+    ],
+    "terrain_step": 0.5,
+    "terrain_z_range": [
+      -1.15,
+      13.44
+    ],
+    "navigation_verified": false,
+    "blender_rendered": false
+  },
+  "limitations": [
+    "Concept heights, drainage, bridge and scenery reservations, not engineering construction survey",
+    "Routes are external design centerlines; actual doors, stair clearance, indoor walkability, roof-off activity anchors, runtime nav and worker ownership not verified",
+    "Guidance anchor must be checked from CI265 source before placement",
+    "No gameplay change, no fixed lots imposed, no new 3D render or perspective"
+  ]
+}
