@@ -2556,7 +2556,20 @@ static func validate_battle(battle: MapBattleV2, expected_boss_id: String = "") 
                 errors.append("invalid_v63_pending_cast:"+cast_id)
             if not (deadline is int or deadline is float) or is_nan(float(deadline)) or is_inf(float(deadline)) or float(deadline) < battle.now or float(deadline) > battle.now+90.0:
                 errors.append("invalid_v63_pending_cast_deadline:"+cast_id)
-            if float(pending.get("ratio",-1.0)) <= 0.0 or not CombatStatsV2.ELEMENTS.has(str(pending.get("element",""))):
+            var ratio = pending.get("ratio",null)
+            var valid_ratio: bool = (ratio is int or ratio is float) and is_finite(float(ratio)) and float(ratio) > 0.0
+            # CI275: a non-damaging Formation guard legitimately snapshots zero damage.
+            # Bind the exception to its existing definition; never accept a zero damage cast.
+            if (ratio is int or ratio is float) and float(ratio) == 0.0 and valid and not custom_boss and cast_boss.is_empty():
+                var power = pending.get("power",null)
+                var duration = pending.get("duration",null)
+                valid_ratio = str(actor.get("side","")) == "disciple" and str(definition.get("school","")) == "formation" \
+                    and effect == "guard" and str(definition.get("effect","")) == "guard" \
+                    and float(definition.get("damage_ratio",-1.0)) == 0.0 \
+                    and str(pending.get("element","")) == str(definition.get("element","")) \
+                    and (power is int or power is float) and is_finite(float(power)) and float(power) > 0.0 \
+                    and (duration is int or duration is float) and is_finite(float(duration)) and float(duration) > 0.0
+            if not valid_ratio or not CombatStatsV2.ELEMENTS.has(str(pending.get("element",""))):
                 errors.append("invalid_v63_pending_cast_values:"+cast_id)
     if expected_boss_id.is_empty() and not observed_boss.is_empty():
         errors.append("unexpected_v63_boss")

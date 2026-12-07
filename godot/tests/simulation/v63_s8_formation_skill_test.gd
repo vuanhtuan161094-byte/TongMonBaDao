@@ -136,7 +136,10 @@ func _exercise_guard_and_slow() -> void:
     _enable_preview(guardian, guard_id)
     for actor in [guardian, ally, foe]:
         guard_battle.actors[str(actor.id)] = actor
-    _expect(_cast_and_settle(guard_battle, guardian, foe, "Tụ Linh guard"),
+    guard_battle.encounter_id = "formation_guard_pending_save"
+    guard_battle.active = true
+    guard_battle.outcome = "fighting"
+    _expect(_cast_and_settle(guard_battle, guardian, foe, "Tụ Linh guard", true),
         "Tụ Linh guard uses the shared Combat V2 cast path")
     _expect(float(ally.get("learned_guard_until", -1.0)) > guard_battle.now
         and float(ally.get("learned_guard_factor", 1.0)) < 1.0
@@ -256,7 +259,7 @@ func _exercise_mapbattle_gate_copy() -> void:
         _expect(not Gates.is_enabled("formation_skill_combat"),
             "copying a preview fixture cannot activate production default")
 
-func _cast_and_settle(battle: MapBattleV2, caster: Dictionary, target: Dictionary, label: String) -> bool:
+func _cast_and_settle(battle: MapBattleV2, caster: Dictionary, target: Dictionary, label: String, check_pending_guard: bool = false) -> bool:
     var started := HSC.try_cast(battle, caster, target)
     _expect(started, label + " starts")
     if not started:
@@ -265,9 +268,41 @@ func _cast_and_settle(battle: MapBattleV2, caster: Dictionary, target: Dictionar
     _expect(not pending.is_empty(), label + " owns a Combat V2 cast deadline")
     if pending.is_empty():
         return false
+    if check_pending_guard:
+        _check_pending_guard_roundtrip(battle, caster, pending)
     battle.now = float(pending.get("ready", battle.now))
     battle._release_casts()
     return true
+
+func _check_pending_guard_roundtrip(battle: MapBattleV2, caster: Dictionary, pending: Dictionary) -> void:
+    var skill_id := str(pending.get("v63_skill_id",""))
+    _expect(float(pending.get("ratio",-1.0)) == 0.0 and str(pending.get("effect","")) == "guard",
+        "Q01: actual Tụ Linh guard produces a zero-damage pending cast")
+    _expect(HSC.validate_battle(battle).is_empty(), "Q01: legal in-flight guard passes strict combat validation")
+    var restored := Snapshot.load(Snapshot.save(battle))
+    _expect(bool(restored.get("ok",false)), "Q01: in-flight guard round-trip: " + str(restored.get("reason","")))
+    if not bool(restored.get("ok",false)):
+        return
+    var copy: MapBattleV2 = restored.get("battle")
+    var restored_caster: Dictionary = copy.actors.get(str(caster.id),{})
+    var original: Dictionary = restored_caster.get("v63_pending_cast",{}).duplicate(true)
+    _expect(original == pending and HSC.validate_battle(copy).is_empty(),
+        "Q01: exact saved guard identity, deadline and values survive validation")
+    for mutation in [{"ratio":-0.01},{"ratio":"0"},{"ratio":NAN},{"effect":"damage"},{"element":"fire"},{"power":0.0},{"duration":0.0}]:
+        var invalid := original.duplicate(true)
+        invalid.merge(mutation,true)
+        restored_caster["v63_pending_cast"] = invalid
+        _expect(HSC.validate_battle(copy).has("invalid_v63_pending_cast_values:"+skill_id),
+            "Q01: reject malformed zero-damage pending cast: " + str(mutation))
+    restored_caster["v63_pending_cast"] = original
+    copy.now = float(original.get("ready",copy.now))
+    copy._release_casts()
+    var count := _events(copy,"status_applied",skill_id).size()
+    _expect(count > 0 and not restored_caster.has("v63_pending_cast"),
+        "Q01: restored cast releases actual guard status")
+    copy._release_casts()
+    _expect(_events(copy,"status_applied",skill_id).size() == count,
+        "Q01: restored cast cannot release twice")
 
 func _enable_preview(actor: Dictionary, skill_id: String) -> void:
     actor["v63_combat_enabled"] = true
