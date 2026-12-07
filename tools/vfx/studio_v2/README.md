@@ -37,3 +37,6 @@ Evidence reviewed: existing sword Factory native contact sheet godot/labs/combat
 
 ## TOTAL 2D ART DIRECTION — source-first continuation
 [2D visual audit and art bible](../../../docs/art/TOTAL_2D_ART_DIRECTION.md) · [Vạn Kiếm Quy Tông source-derived 2D review](imperial/spirit_2d/README.md). Isolated authoring only; keep old original source and all gates. Blender R3 experimental output is not production visual standard.
+
+## Owner-endorsed projectile material / camera contract (07 Dec)
+[2D material and projection standard](MATERIAL_AND_PROJECTION_STANDARD.md). Preserve the exact offline review ZIPs; no runtime acceptance or skill binding. Ground-plane 25:13 projection and real receipt path are authoritative; distinguish path from internal energy motion.
