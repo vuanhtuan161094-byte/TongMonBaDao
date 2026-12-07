@@ -1,11 +1,10 @@
 # P3 — MAP / TERRAIN / ENVIRONMENT VISUAL AUTHORITY
 
-> **Current architecture/footprint authority:** [AT07 — SIMPLE 2D FIXED FOOTPRINT LOCK](#at07--simple-2d-fixed-footprint-lock-owner-selection-a-2026-12-05). Fixed 11×7 design for all seven grades; live 7×5 unchanged. Prior growing plots are superseded.
+> **Active read route (2026-12-07):** [MAP01 MASTER DESIGN LOCK](#map01--master-design-lock-2026-12-04) + latest [IMPERIAL TRUE WORLD INTEGRATION](art/IMPERIAL_TOTAL_ART_DIRECTION.md#imperial-true-world-integration--native-source-transfer-owner-07-december-2026). CI272 R1 is preserved; rejected CI281 V4 miniature substitution is not final art. Existing live layout/Save remains runtime authority until separately authorized mapping or migration.
 
-> **Historical hall footprint authority:** [AT07 — GRAND SECT FOOTPRINT LOCK](#at07--grand-sect-footprint-lock-owner-selection-b-2026-12-05). Design-only; supersedes the fixed hall footprint at future milestone upgrades, not live geometry.
+> **AT07 historical design:** [fixed 11×7 proposal](#at07--simple-2d-fixed-footprint-lock-owner-selection-a-2026-12-05) superseded the earlier [growing hall proposal](#at07--grand-sect-footprint-lock-owner-selection-b-2026-12-05) within that historical design scope. Neither changes live 7×5 nor authorizes a new R1 occupancy geometry.
 
-> **Progress pointer — 2026-12-05:** [CURRENT_CHECKPOINT](../CURRENT_CHECKPOINT.md#tmb-current-status) tracks production. R5 static/uncommitted; old AT07 art rejected. Current owner-selected production method: [AT07 EVOLUTION ATLAS LOCK](#at07--evolution-atlas-lock-owner-selection-accba-2026-12-05).
-
+> **Progress only:** [CURRENT_CHECKPOINT](../CURRENT_CHECKPOINT.md#tmb-current-status). Old AT07 art/production sequence below is reference, not a competing queue.
 ## MAP01 — MASTER DESIGN LOCK (2026-12-04)
 
 **Status: OWNER DIRECTION LOCKED / ENGINEERING BASELINE / ART AND IMPLEMENTATION PENDING.** This section is the single current decision index for the freeform Living Sect City Builder. Read it before any MAP01 work. Older sections below remain evidence/detail only where compatible; conflicting fixed-position, mandatory district, small-estate, mobile, mandatory old-art reuse and LS01 mockup instructions are superseded for MAP01. This does not alter non-MAP01 authorities. No new versioned design documents or parallel map engines.

@@ -1,5 +1,7 @@
 # P3.7C1 — LỤC DUY MỞ + DẪN TIÊN ĐÀI
 
+> **Active scope / precedence — 2026-12-07.** The original C1 six-foundation backend/design evidence is historical. D03 31B–33B in [Master Schema](DISCIPLE_MASTER_SCHEMA.md#d03--disciple-growth--owner-locked-2026-12-03) supersedes six-only derived Quality inputs and approves the two Mind Nature slopes; the updated seven-axis thresholds, distributions and migration remain OPEN. Preserve existing recruitment and exact birth identities, no runtime/Save change.
+
 Status: BACKEND LOCKED — official Godot 4.7.2 fast + full cumulative CI green  
 Date: 2026-10-06
 

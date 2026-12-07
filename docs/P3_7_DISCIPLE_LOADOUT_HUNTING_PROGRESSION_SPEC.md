@@ -1,5 +1,7 @@
 # P3.7 — DISCIPLE LOADOUT, OWNERSHIP & HUNTING PROGRESSION SPEC
 
+> **Active scope / precedence — 2026-12-07.** Read D13 234C and M09–M13 in [PvE log](design/TMB_MONSTER_BOSS_V2_DESIGN_LOG.md), and [EQ08](equipment/R24_EQ08_LOOT_AND_CROSS_SYSTEM_INTEGRATION_20261204.md) before source/loot proposals. They supersede the old blanket ban on direct kill Tu Vi and direct-Warehouse/no-temporary-cargo rules where conflicting. Separate direct reward and absorbed essence, no generic Body XP or duplicate payment; existing earned rates/EXP/Boss LOCK remain unchanged.
+
 Status: CANONICAL DESIGN AUTHORITY  
 Date: 2026-10-05  
 Parents:

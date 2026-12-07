@@ -1,5 +1,7 @@
 # P3.7 — LINH ĐIỀN / SPIRIT FIELD SPEC
 
+> **Active scope / precedence — 2026-12-07.** Read [Resource D07](P3_7_RESOURCE_STORAGE_GROWTH_DATA_MODEL_SPEC.md#d07--resource-system--owner-locked-2026-12-03) and [Building D08](P3_7_BUILDING_TREE_SPEC.md#d08--building--production-system--owner-locked-2026-12-03), plus D08 current lifecycle below, before changing Linh Điền. Historical no-seed/single countdown/continuous worker/instant delivery clauses are superseded in design; no invented seed ID, no migration of admitted jobs, ECONOMY FREEZE.
+
 Status: CANONICAL DESIGN AUTHORITY  
 Updated: 2026-10-06
 

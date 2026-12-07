@@ -1,4 +1,6 @@
 # GAME SYSTEM ARCHITECTURE — TÔNG MÔN BÁ ĐẠO
+
+> **Active scope / precedence — 2026-12-07.** Master integration map below is current; original scoped structural contracts remain binding only where not superseded by the Decision register. Historical phase names, Windows/Android targets, fixed FE layout and evidence are not new authorization. Current status exclusively in CURRENT_CHECKPOINT.
 <!-- TMB_MASTER_DESIGN_BEGIN -->
 ## MASTER GAME DESIGN — active integration map
 07/12/2026 | ONE GAME / Draft PR72 / Web 1280×720. Existing architecture master; not a new gameplay design or progress queue. [Decision register](decisions/README.md) routes exact owner decisions, [GAMEPLAY_INDEX](operations/luna/GAMEPLAY_INDEX.json) holds direct module dependencies, [CURRENT_CHECKPOINT](../CURRENT_CHECKPOINT.md#tmb-current-status) owns implementation/evidence.
@@ -192,8 +194,7 @@ Owns:
 - work/profession consumers of the canonical lục-duy authority;
 - no separate generic work-Tu-Vi award for authentic V2 disciples. V2 passive Tu Vi belongs to cultivation/time authority and continues during ordinary work.
 
-Canonical open-point six-foundation rules, quality derivation, Cơ Duyên checks and Dẫn Tiên recruitment are owned by:
-`docs/P3_7C1_FOUNDATION_DAN_TIEN_SPEC.md`.
+Canonical open-point foundation and Dẫn Tiên rules are in `docs/P3_7C1_FOUNDATION_DAN_TIEN_SPEC.md`; D03 31B–33B in `docs/DISCIPLE_MASTER_SCHEMA.md` supersedes six-only Quality inputs and the old pending Tâm Tính slopes. New Quality thresholds and migration remain OPEN.
 
 Căn Cốt belongs to body-training/development authority and is not a generic profession stamina or hauling multiplier.
 
@@ -228,8 +229,7 @@ Canonical spec:
 `docs/P3_7_DISCIPLE_LOADOUT_HUNTING_PROGRESSION_SPEC.md`
 
 Hunting is the primary outward progression loop.
-Ordinary material/item rewards go directly to the main Sect Warehouse.
-There is no reward Loot Warehouse and no persistent Team Loot Bag.
+D05/M09/D13 design supersedes instant direct deposit: temporary physical cargo stays under one Sect ownership authority and is not spendable until lawful delivery/receipt. No second reward Warehouse or persistent independent team inventory. Existing direct-deposit compatibility must be handled only in authorized migration.
 
 ### Long-term economy authority
 Canonical parent:
@@ -255,7 +255,7 @@ The former repository-wide **one-active-phase barrier is replaced**. Unclosed QA
 - **Evidence discipline:** no phase/piece is CLOSED without (1) explicit contract/ownership, (2) completed code for that contract, (3) official Godot 4.7.2 focused PASS, (4) cumulative regression PASS or clearly scoped, owner-accepted pre-existing exceptions that are proven unrelated, and (5) an updated `CURRENT_CHECKPOINT.md` naming the next work and debt. A documented exception is not a PASS and cannot waive a failing regression in a subsystem changed by the packet.
 - **Physical/device evidence stays separately labeled:** Windows GUI, Android device, crash/storage-failure and large-population acceptance are never inferred from Linux headless CI. Only make such tests release-blocking for a packet when they are stated in its explicit acceptance contract; otherwise carry them as PENDING USER/release-gate debt.
 - **Authority remains unchanged:** one canonical Warehouse, one scheduler/time source, one active disciple job, canonical V2 HP/Injury/EXP/realm, Sect-owned equipment, deterministic save/offline. New UI may only reflect genuine backend state.
-- **Current priority:** owner chose Economy-A as the next **candidate** CODE packet while GP-02C1 is QA OPEN and DV2-03 PAUSED NOT CLOSED. Economy-A is DESIGN/PREP ONLY until a separate CODE allowlist authorization. Injury redesign inspired by 最强祖师 is DESIGN ONLY and must not silently replace verified GP-02C1 runtime.
+- **Historical priority (2026-10-15):** Economy-A was a design/prep candidate, GP-02C1 QA OPEN and DV2-03 paused at that date. Not a live queue or implementation permission. Use CURRENT_CHECKPOINT Q01–Q07 and explicit owner scope. Historical Injury redesign remains design-only unless separately approved.
 
 This section supersedes historical single-phase instructions elsewhere in older checkpoints/specs; do not rewrite their historical evidence. A truly blocking overlapping dependency must be handled within the expressly approved scope or returned to the owner for a revised allowlist.
 
@@ -321,7 +321,7 @@ Implementation evidence and exact gate status live in `CURRENT_CHECKPOINT.md`.
 At any moment:
 
 - `CURRENT_CHECKPOINT.md` lists current CODE packets, QA-only OPEN debt, PAUSED work and independently approved design; status never changes merely because another packet starts.
-- `NEXT_CHAT_HANDOFF.md` records the immediate authorized next action, file ownership, explicit exclusions and evidence obligations.
+- `NEXT_CHAT_HANDOFF.md` points to CURRENT_CHECKPOINT and current owner scope; it is not a second next-action or progress ledger.
 - Design specs describe intended mechanics and decisions, not proof of production/runtime readiness.
 - A separately authorized, non-overlapping packet can start without administratively closing an unrelated historical phase, under section 4. The integration gate must expose any pre-existing failures as debts, not turn them into PASS.
 

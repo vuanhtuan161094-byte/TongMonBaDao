@@ -1,5 +1,7 @@
 # P3 — PRESENTATION MASTER / AUTHORITY INDEX
 
+> **Active scope / precedence — 2026-12-07.** Presentation reads real gameplay and sends canonical commands; [Product contract](operations/luna/PRODUCT_CONTRACT.md), MAP01 master and latest scoped owner decisions govern Web 1280×720. D05 supersedes FE-00 fixed-only geometry where conflicting; no silent Save/layout migration. Older FE-01 phase, Windows/Android delivery and historical PASS statements are evidence only; current status is CURRENT_CHECKPOINT.
+
 Date: 2026-10-04
 Status: CANONICAL ROUTER FOR UI/UX + VISUAL ASSETS
 

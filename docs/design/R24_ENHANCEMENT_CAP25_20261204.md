@@ -1,5 +1,7 @@
 # R24 — Enhancement cap +25
 
+> **Active scope / precedence — 2026-12-07.** The owner decision MAX_ENHANCEMENT=25 for ordinary equipment remains locked. Initial grade/quote/stat numeric examples below are historical where superseded by [EQ02](../equipment/R24_TOTAL_EQUIPMENT_REFOUNDATION_EQ01_EQ07_20261204.md#eq02--item-growth-promotion-ascension-enhancement-transfer) and its inherited V4.1 service basis. Preserve original paid job terms and exact source/receipt authority. No numeric retune or runtime change.
+
 Owner decision 2026-12-04. Ordinary equipment only; artifact refinement, disciple Core, EXP and existing affixes unchanged.
 
 - One cap constant MAX_ENHANCEMENT=25. Existing +0–10 items and all 3000 existing quotes unchanged.

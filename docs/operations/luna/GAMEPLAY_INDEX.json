@@ -18,12 +18,13 @@
         "godot/data/economy/"
       ],
       "documents": [
+        "docs/design/TMB_DESIGN_COMPLETION_MASTER_20261118.md",
+        "docs/operations/luna/ONE_GAME_CROSS_SYSTEM_TRANSACTION_CONTRACT_R4.md",
         "docs/GAME_SYSTEM_ARCHITECTURE.md",
         "docs/DISCIPLE_MASTER_SCHEMA.md",
         "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json",
         "docs/design/TMB_MONSTER_BOSS_V2_DESIGN_LOG.md",
-        "docs/decisions/README.md",
-        "docs/operations/luna/ONE_GAME_CROSS_SYSTEM_TRANSACTION_CONTRACT_R4.md"
+        "docs/decisions/README.md"
       ],
       "depends": [
         "governance",
@@ -39,7 +40,7 @@
         "buildings",
         "save"
       ],
-      "contract": "Umbrella route only; choose actual affected domains, not a second task queue."
+      "contract": "Umbrella route only; choose actual affected domains, not a second task queue. This is a routing alias; choose an actual owning domain, not a duplicate implementation queue."
     },
     "economy": {
       "owner": "gameplay",
@@ -52,11 +53,12 @@
         "godot/data/economy/"
       ],
       "documents": [
-        "docs/P3_7_LONG_TERM_SECT_ECONOMY_HUNTING_SPEC.md",
         "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json",
+        "docs/P3_7_LONG_TERM_SECT_ECONOMY_HUNTING_SPEC.md",
+        "docs/operations/luna/ONE_GAME_CROSS_SYSTEM_TRANSACTION_CONTRACT_R4.md",
+        "docs/equipment/R24_TOTAL_EQUIPMENT_REFOUNDATION_EQ01_EQ07_20261204.md",
         "docs/design/D16_R23_TIME_LABOR_VALUE_POWER_CONTRACT_20261203.json",
         "docs/P3_7_RESOURCE_STORAGE_GROWTH_DATA_MODEL_SPEC.md",
-        "docs/operations/luna/ONE_GAME_CROSS_SYSTEM_TRANSACTION_CONTRACT_R4.md",
         "docs/operations/luna/ONE_GAME_GAMEPLAY_OWNERSHIP.md"
       ],
       "depends": [
@@ -68,7 +70,7 @@
         "pve",
         "save"
       ],
-      "contract": "ECONOMY FREEZE; existing lawful receipts and physical supply override prospective R24 models."
+      "contract": "ECONOMY FREEZE; existing lawful receipts and physical supply override prospective R24 models. R24 policy is not approval to tune or activate prospective sources; current ECONOMY FREEZE prevails."
     },
     "build": {
       "owner": "gameplay",
@@ -80,11 +82,13 @@
         "godot/data/combat/r24_"
       ],
       "documents": [
+        "docs/equipment/R24_TOTAL_EQUIPMENT_REFOUNDATION_EQ01_EQ07_20261204.md",
+        "docs/equipment/R24_EQ08_LOOT_AND_CROSS_SYSTEM_INTEGRATION_20261204.md",
+        "docs/design/TMB_MASTER_CULTIVATION_SKILL_DECISIONS_20261207.json",
         "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json",
         "docs/design/D16_SKILL_EARNED_TRANSMISSION_R2_20261203.json",
         "docs/DISCIPLE_MASTER_SCHEMA.md",
         "docs/design/TMB_MASTER_CULTIVATION_SKILL_DESIGN_20261207.md",
-        "docs/design/TMB_MASTER_CULTIVATION_SKILL_DECISIONS_20261207.json",
         "docs/design/R24_ENHANCEMENT_CAP25_20261204.md"
       ],
       "depends": [
@@ -97,7 +101,7 @@
         "pve",
         "save"
       ],
-      "contract": "Legacy build/loadout route name, not building construction."
+      "contract": "Legacy build/loadout route name, not building construction. Loadout routing alias only; select equipment or skills when actually affected."
     },
     "pve": {
       "owner": "gameplay",
@@ -107,9 +111,10 @@
       ],
       "documents": [
         "docs/design/TMB_MONSTER_BOSS_V2_DESIGN_LOG.md",
+        "docs/equipment/R24_EQ08_LOOT_AND_CROSS_SYSTEM_INTEGRATION_20261204.md",
+        "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json",
         "docs/COMBAT_STATS_V2_SPEC.md",
         "docs/COMBAT_SKILLS_V2_SPEC.md",
-        "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json",
         "docs/P3_7_LONG_TERM_SECT_ECONOMY_HUNTING_SPEC.md",
         "docs/P3_7_DISCIPLE_LOADOUT_HUNTING_PROGRESSION_SPEC.md",
         "docs/P3_7_RESOURCE_STORAGE_GROWTH_DATA_MODEL_SPEC.md",
@@ -128,7 +133,7 @@
         "uiux",
         "art"
       ],
-      "contract": "PVE:M01–13/D13. Existing HP0 versus finite victory receipt; R2 empty materials not proven deficit. No automatic 200 species/600 camps activation."
+      "contract": "PVE:M01–13/D13. Existing HP0 versus finite victory receipt; R2 empty materials not proven deficit. No automatic 200 species/600 camps activation. D13/M09 prevail over old direct-Warehouse/no-bag and no-direct-Tu-Vi design; actual live source, earned receipts and locked EXP/Boss are not changed."
     },
     "save": {
       "owner": "shared-coordinate-before-write",
@@ -139,9 +144,9 @@
         "godot/src/simulation/resource/"
       ],
       "documents": [
-        "docs/GAME_SYSTEM_ARCHITECTURE.md",
+        "docs/operations/luna/ONE_GAME_CROSS_SYSTEM_TRANSACTION_CONTRACT_R4.md",
         "docs/DISCIPLE_MASTER_SCHEMA.md",
-        "docs/operations/luna/ONE_GAME_CROSS_SYSTEM_TRANSACTION_CONTRACT_R4.md"
+        "docs/GAME_SYSTEM_ARCHITECTURE.md"
       ],
       "depends": [
         "disciples",
@@ -153,7 +158,7 @@
         "pve",
         "ci"
       ],
-      "contract": "One SimulationState/SaveService/RuntimeOwner; exact old receipt compatibility, no reset or migration without permission."
+      "contract": "One SimulationState/SaveService/RuntimeOwner; exact old receipt compatibility, no reset or migration without permission. Current checkpoint owns canonical lineage and exact blocker; no implicit skill design, validator relaxation or migration."
     },
     "uiux": {
       "owner": "separate-uiux-agent",
@@ -183,7 +188,7 @@
         "save",
         "art"
       ],
-      "contract": "Read actual authoritative state, send existing commands; Web 1280×720, no UI-owned gameplay."
+      "contract": "Read actual authoritative state, send existing commands; Web 1280×720, no UI-owned gameplay. Existing UX decisions remain scoped; Web-only overrides dated Windows/mobile release requirements. Actual source/commands and owner review govern."
     },
     "art": {
       "owner": "art-owner-coordinate-with-uiux",
@@ -195,13 +200,14 @@
         "godot/assets/"
       ],
       "documents": [
+        "docs/P3_ART_BIBLE.md",
+        "docs/art/IMPERIAL_CHARACTER_ART_REDESIGN.md",
+        "docs/operations/luna/MONSTER_ART_HANDOFF_20261202.md",
+        "docs/art/IMPERIAL_TOTAL_ART_DIRECTION.md",
         "docs/operations/TMB_VFX_ART_FIRST_SINGLE_SKILL_SOP_V3_20261114.md",
         "docs/operations/TMB_VFX_SPIRIT_PIXEL_TRANSFER_20261202.md",
-        "docs/art/IMPERIAL_CHARACTER_ART_REDESIGN.md",
-        "docs/art/IMPERIAL_TOTAL_ART_DIRECTION.md",
         "docs/art/TOTAL_2D_ART_DIRECTION.md",
         "docs/WORLD_ART_PRODUCTION_STANDARD.md",
-        "docs/P3_ART_BIBLE.md",
         "docs/asset-catalogue/20261206/README.md"
       ],
       "depends": [
@@ -210,7 +216,7 @@
         "vfx",
         "combat"
       ],
-      "contract": "Approved asset IDs/provenance and separate candidate/owner/native/runtime gates; no rig or automatic replacement."
+      "contract": "Approved asset IDs/provenance and separate candidate/owner/native/runtime gates; no rig or automatic replacement. Final Character Master Pipeline + latest AT13 Idle correction govern character-only scope; prior style candidates are evidence, not replacements. MAP01/VFX own separate gates."
     },
     "ci": {
       "owner": "shared-coordinate-before-write",
@@ -231,7 +237,7 @@
         "art",
         "vfx"
       ],
-      "contract": "Existing exact-SHA CI only; no cancellation, workflow edits, release inference or fake PASS."
+      "contract": "Existing exact-SHA CI only; no cancellation, workflow edits, release inference or fake PASS. Existing workflow topology and exact runs only; dated QA research/proposals are not current work orders, no active CI cancellation."
     },
     "governance": {
       "owner": "gameplay",
@@ -240,7 +246,9 @@
         "godot/src/simulation/recruitment/"
       ],
       "documents": [
+        "docs/P3_7_LONG_TERM_SECT_ECONOMY_HUNTING_SPEC.md",
         "docs/P3_7C1_FOUNDATION_DAN_TIEN_SPEC.md",
+        "docs/DISCIPLE_MASTER_SCHEMA.md",
         "docs/P3_7_BUILDING_TREE_SPEC.md",
         "docs/design/TMB_DESIGN_COMPLETION_MASTER_20261118.md",
         "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json"
@@ -251,7 +259,7 @@
         "economy",
         "save"
       ],
-      "contract": "Actual Hall, recruitment, capacity, actor/job admission; no invented recruitment probabilities."
+      "contract": "Actual Hall, recruitment, capacity, actor/job admission; no invented recruitment probabilities. D04 organization and D15 one-disciple starter override historical opening templates; read only relevant original decisions."
     },
     "disciples": {
       "owner": "gameplay",
@@ -261,6 +269,7 @@
       ],
       "documents": [
         "docs/DISCIPLE_MASTER_SCHEMA.md",
+        "docs/design/D1_MIND_NATURE_V2_EFFECT_CONTRACT_20261118.md",
         "docs/DISCIPLE_V2_STAT_CAUSAL_CONTRACT.md",
         "docs/DISCIPLE_V2_EFFECT_SOURCE_MATRIX.md",
         "docs/P3_7C1_FOUNDATION_DAN_TIEN_SPEC.md",
@@ -276,7 +285,7 @@
         "pve",
         "save"
       ],
-      "contract": "One identity, immutable and learned tracks; D03 latest owner choices, no Core/EXP or candidate mutation."
+      "contract": "One identity, immutable and learned tracks; D03 latest owner choices, no Core/EXP or candidate mutation. D03 31B–33B supersede old six-only Quality inputs and pending Mind Nature slopes; revised thresholds/migration still OPEN."
     },
     "progression": {
       "owner": "gameplay",
@@ -286,9 +295,10 @@
       ],
       "documents": [
         "docs/REALM_LADDER_V2_SPEC.md",
-        "docs/DV2_03_TWO_TRACK_PROGRESS_EXECUTION.md",
-        "docs/BODY_CULTIVATION_V2_SPEC.md",
         "docs/CULTIVATION_BREAKTHROUGH_V2_SPEC.md",
+        "docs/BODY_CULTIVATION_V2_SPEC.md",
+        "docs/DV2_REALM_BODY_COMBAT_CURVES_V1_PROPOSAL.md",
+        "docs/DV2_03_TWO_TRACK_PROGRESS_EXECUTION.md",
         "docs/design/TMB_NUMERIC_SYSTEMS_MASTER_V1_20261105.md",
         "docs/design/TMB_DESIGN_COMPLETION_MASTER_20261118.md",
         "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json"
@@ -301,7 +311,7 @@
         "pve",
         "save"
       ],
-      "contract": "Independent Tu Vi/Body, D03 owner-only major attempts and D15 EXP LOCK; existing body gate inputs."
+      "contract": "Independent Tu Vi/Body, D03 owner-only major attempts and D15 EXP LOCK; existing body gate inputs. D03/D15 and EXP/Core LOCK override dated design or phase labels; historical breakthrough chance vs current source discrepancy remains pending, not new balance authorization."
     },
     "skills": {
       "owner": "gameplay",
@@ -311,8 +321,10 @@
         "godot/data/combat/"
       ],
       "documents": [
-        "docs/design/TMB_MASTER_CULTIVATION_SKILL_DESIGN_20261207.md",
         "docs/design/TMB_MASTER_CULTIVATION_SKILL_DECISIONS_20261207.json",
+        "docs/design/TMB_MASTER_CULTIVATION_SKILL_DESIGN_20261207.md",
+        "docs/design/TMB_GRANDMASTER_SWORD_DESIGN_20261207.md",
+        "docs/design/TMB_GRANDMASTER_SWORD_REALM_DEPTH_20261207.json",
         "docs/TECHNIQUE_V2_SPEC.md",
         "docs/COMBAT_SKILLS_V2_SPEC.md",
         "docs/design/D16_SKILL_EARNED_TRANSMISSION_R2_20261203.json",
@@ -329,7 +341,7 @@
         "vfx",
         "save"
       ],
-      "contract": "SKILL:M01–M14 design directions locked; owner selected M17 Grandmaster damage envelope only; M15/16/18–22 and M17 utility/nodes pending; W01 research only; runtime activation separate."
+      "contract": "SKILL:M01–M14 design directions locked; owner selected M17 Grandmaster damage envelope only; M15/16/18–22 and M17 utility/nodes pending; W01 research only; runtime activation separate. M17 selected damage envelope only; W01 realm-depth/RD01–09 and remaining M15–22 pending. Do not treat superseded lab envelopes or research as approved runtime."
     },
     "combat": {
       "owner": "gameplay",
@@ -339,10 +351,11 @@
       ],
       "documents": [
         "docs/COMBAT_STATS_V2_SPEC.md",
+        "docs/DV2_REALM_BODY_COMBAT_CURVES_V1_PROPOSAL.md",
+        "docs/design/TMB_COMBAT_R8_CINEMATIC_PACING_20261202.md",
+        "docs/design/TMB_MONSTER_BOSS_V2_DESIGN_LOG.md",
         "docs/COMBAT_SKILLS_V2_SPEC.md",
         "docs/DV2_02_GROUP_MAP_COMBAT_CONTRACT.md",
-        "docs/design/TMB_MONSTER_BOSS_V2_DESIGN_LOG.md",
-        "docs/design/TMB_MASTER_CULTIVATION_SKILL_DESIGN_20261207.md",
         "docs/design/TMB_DESIGN_COMPLETION_MASTER_20261118.md"
       ],
       "depends": [
@@ -354,7 +367,7 @@
         "save",
         "vfx"
       ],
-      "contract": "Combat V2 owns math/events, fixed pace, EXP/Core/Boss LOCK; no VFX-origin damage."
+      "contract": "Combat V2 owns math/events, fixed pace, EXP/Core/Boss LOCK; no VFX-origin damage. R8.1 overrides prior per-slot floors and speed controls. Consult skills separately only for proven affected nodes; no design review for bounded Save seam."
     },
     "equipment": {
       "owner": "gameplay",
@@ -363,13 +376,14 @@
         "godot/data/equipment/"
       ],
       "documents": [
+        "docs/equipment/R24_TOTAL_EQUIPMENT_REFOUNDATION_EQ01_EQ07_20261204.md",
+        "docs/equipment/R24_EQ08_LOOT_AND_CROSS_SYSTEM_INTEGRATION_20261204.md",
+        "docs/design/R24_ENHANCEMENT_CAP25_20261204.md",
+        "docs/operations/luna/ONE_GAME_CROSS_SYSTEM_TRANSACTION_CONTRACT_R4.md",
         "docs/WEAPON_EQUIPMENT_V2_SPEC.md",
         "docs/EQUIPMENT_SETS_V2_SPEC.md",
-        "docs/EQUIPMENT_FORGING_UPGRADE_V2_ROADMAP.md",
-        "docs/design/R24_ENHANCEMENT_CAP25_20261204.md",
         "docs/operations/luna/ONE_GAME_GAMEPLAY_OWNERSHIP.md",
-        "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json",
-        "docs/operations/luna/ONE_GAME_CROSS_SYSTEM_TRANSACTION_CONTRACT_R4.md"
+        "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json"
       ],
       "depends": [
         "resources",
@@ -380,7 +394,7 @@
         "disciples",
         "save"
       ],
-      "contract": "R24 gear identity, +25 LOCK, exact earned/paid ownership; no duplicate craft/loot authority."
+      "contract": "R24 gear identity, +25 LOCK, exact earned/paid ownership; no duplicate craft/loot authority. EQ01–08 six-grade/portable-XP and earned loot scope supersede conflicting legacy twelve-grade and V2–V4.1 design; preserve paid receipt and legacy compatibility, ECONOMY FREEZE."
     },
     "buildings": {
       "owner": "gameplay",
@@ -390,8 +404,9 @@
       ],
       "documents": [
         "docs/P3_7_BUILDING_TREE_SPEC.md",
-        "docs/P3_4_BUILDING_MANAGEMENT_SPEC.md",
+        "docs/P3_7_TIME_SPEED_COOLDOWN_SPEC.md",
         "docs/P3_7_RESOURCE_STORAGE_GROWTH_DATA_MODEL_SPEC.md",
+        "docs/P3_4_BUILDING_MANAGEMENT_SPEC.md",
         "docs/P3_7_LONG_TERM_SECT_ECONOMY_HUNTING_SPEC.md",
         "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json"
       ],
@@ -403,7 +418,7 @@
         "sect_map",
         "save"
       ],
-      "contract": "Actual instances, timed paid upgrade, valid placement and capacity; art cannot change gameplay slots."
+      "contract": "Actual instances, timed paid upgrade, valid placement and capacity; art cannot change gameplay slots. D08 126C/128B/131C supersede all-Lv100 gate, suspended pre-upgrade functions and continuous crop-worker reservation; no geometry migration implied."
     },
     "resources": {
       "owner": "gameplay",
@@ -414,10 +429,11 @@
       ],
       "documents": [
         "docs/P3_7_RESOURCE_STORAGE_GROWTH_DATA_MODEL_SPEC.md",
-        "docs/P3_7_SPIRIT_FIELD_SPEC.md",
-        "docs/P3_7_LONG_TERM_SECT_ECONOMY_HUNTING_SPEC.md",
+        "docs/P3_7_TIME_SPEED_COOLDOWN_SPEC.md",
         "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json",
-        "docs/operations/luna/ONE_GAME_CROSS_SYSTEM_TRANSACTION_CONTRACT_R4.md"
+        "docs/operations/luna/ONE_GAME_CROSS_SYSTEM_TRANSACTION_CONTRACT_R4.md",
+        "docs/P3_7_SPIRIT_FIELD_SPEC.md",
+        "docs/P3_7_LONG_TERM_SECT_ECONOMY_HUNTING_SPEC.md"
       ],
       "depends": [
         "professions",
@@ -428,7 +444,7 @@
         "progression",
         "save"
       ],
-      "contract": "One registry and Warehouse; producer→delivery→available/reserved stock→consumer; no duplicate or remote grants."
+      "contract": "One registry and Warehouse; producer→delivery→available/reserved stock→consumer; no duplicate or remote grants. D07 118C and D05/D07 120C supersede no-seed and instant-delivery design only; verify actual stock, funded source and lawful consumption."
     },
     "professions": {
       "owner": "gameplay",
@@ -440,9 +456,10 @@
       "documents": [
         "docs/P3_7_PROFESSION_WORK_MODIFIER_SPEC.md",
         "docs/P3_7_TIME_SPEED_COOLDOWN_SPEC.md",
+        "docs/P3_7_BUILDING_TREE_SPEC.md",
+        "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json",
         "docs/P3_7_SPIRIT_FIELD_SPEC.md",
         "docs/P3_7_LONG_TERM_SECT_ECONOMY_HUNTING_SPEC.md",
-        "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json",
         "docs/design/D16_R23_TIME_LABOR_VALUE_POWER_CONTRACT_20261203.json",
         "docs/operations/luna/ONE_GAME_CROSS_SYSTEM_TRANSACTION_CONTRACT_R4.md"
       ],
@@ -455,7 +472,7 @@
         "skills",
         "save"
       ],
-      "contract": "Eight canonical professions, one active job, physical occupancy, paid work and real productive time once."
+      "contract": "Eight canonical professions, one active job, physical occupancy, paid work and real productive time once. D06 and D08 131C govern job ownership and release during passive growth; authored/frozen job and payroll terms retain precedence."
     },
     "sect_map": {
       "owner": "art-owner-coordinate-with-uiux",
@@ -469,6 +486,7 @@
       "documents": [
         "docs/P3_ASSET_MAP_ENVIRONMENT.md",
         "docs/art/IMPERIAL_TOTAL_ART_DIRECTION.md",
+        "docs/LIVING_SECT_MASTER_PLAN.md",
         "docs/P3_7_BUILDING_TREE_SPEC.md",
         "docs/P3_PRESENTATION_MASTER.md",
         "docs/WORLD_ART_PRODUCTION_STANDARD.md"
@@ -481,7 +499,7 @@
         "art",
         "save"
       ],
-      "contract": "MAP01 freeform lock and scoped R1 exterior; existing live layout remains authority. No silent activation."
+      "contract": "MAP01 freeform master and latest Imperial TRUE WORLD owner scope supersede rejected V4 miniature substitution; exact CI272 R1 source preserved, actual current layout/Save remains runtime authority until separately approved mapping/migration. AT07 11x7 historical design is not a new live footprint."
     },
     "vfx": {
       "owner": "art-owner-coordinate-with-uiux",
@@ -492,11 +510,10 @@
         "source_art/"
       ],
       "documents": [
-        "docs/art/TOTAL_2D_ART_DIRECTION.md",
         "docs/operations/TMB_VFX_ART_FIRST_SINGLE_SKILL_SOP_V3_20261114.md",
-        "docs/operations/TMB_VFX_SPIRIT_PIXEL_TRANSFER_20261202.md",
         "docs/operations/TMB_VFX_CROSS_SCHOOL_LESSONS_AND_EFFICIENT_WORKFLOW_20261118.md",
-        "docs/design/TMB_MASTER_CULTIVATION_SKILL_DESIGN_20261207.md"
+        "docs/operations/TMB_VFX_SPIRIT_PIXEL_TRANSFER_20261202.md",
+        "docs/art/TOTAL_2D_ART_DIRECTION.md"
       ],
       "depends": [
         "combat",
@@ -504,7 +521,7 @@
         "art",
         "uiux"
       ],
-      "contract": "2D source-first authoring only under VFX HOLD; actual visual/native/owner/runtime gates."
+      "contract": "2D source-first authoring only under VFX HOLD; actual visual/native/owner/runtime gates. Existing Art-First V4/V4.3 and explicit owner scope govern; no GIF default, no full-skill design ingestion or runtime activation."
     }
   },
   "historical_segments": [
@@ -560,8 +577,26 @@
     "docs/decisions/README.md": "Active decision source routing; original IDs namespaced.",
     "docs/design/TMB_MONSTER_BOSS_V2_DESIGN_LOG.md": "M01–M08, latest M09–M13, D13; D16.5 candidate rates gated.",
     "docs/design/D16_R24_ECONOMY_FINAL_LOCK_20261203.json": "Read status/precedence/decisions/remaining and only affected rows; forecasts not runtime.",
-    "docs/design/TMB_MASTER_CULTIVATION_SKILL_DECISIONS_20261207.json": "decisions=M01–14 locked design only; M17 Grandmaster damage envelope selected, other M15–22 details pending; see current register, no runtime approval.",
-    "docs/P3_ASSET_MAP_ENVIRONMENT.md": "MAP01 MASTER DESIGN LOCK + applicable latest owner scope."
+    "docs/design/TMB_MASTER_CULTIVATION_SKILL_DECISIONS_20261207.json": "M01–14 locked directions, M17 selected damage only; RD01–09 and remaining M15–22 pending, no 36-branch acceptance.",
+    "docs/P3_ASSET_MAP_ENVIRONMENT.md": "MAP01 MASTER DESIGN LOCK; later Imperial TRUE WORLD scope governs art, no unapproved geometry/Save migration.",
+    "docs/design/TMB_DESIGN_COMPLETION_MASTER_20261118.md": "§I.1 conflict resolution and exact affected D01–D15 source; A–H historical, D16 forecasts not live data.",
+    "docs/DISCIPLE_MASTER_SCHEMA.md": "D03 owner-locked section first, then affected original identity/attribute contract; seven-foundation design, thresholds/migration OPEN.",
+    "docs/design/D1_MIND_NATURE_V2_EFFECT_CONTRACT_20261118.md": "03/12 D03 32B/33B header supersedes candidate labels for those two slopes only.",
+    "docs/DV2_REALM_BODY_COMBAT_CURVES_V1_PROPOSAL.md": "Numeric V1 locked design formula; NOT a current implementation-status report.",
+    "docs/equipment/R24_TOTAL_EQUIPMENT_REFOUNDATION_EQ01_EQ07_20261204.md": "EQ01–EQ07 latest ordinary gear design baseline and frozen candidate defaults; do not infer economic calibration or runtime acceptance.",
+    "docs/equipment/R24_EQ08_LOOT_AND_CROSS_SYSTEM_INTEGRATION_20261204.md": "EQ08 supersedes no-general-drop restriction; source/receipt/grade gates and legacy evidence.",
+    "docs/design/R24_ENHANCEMENT_CAP25_20261204.md": "Owner cap +25 only; original initial quotes/formula historical where EQ02 supersedes; preserve paid legacy terms.",
+    "docs/design/TMB_COMBAT_R8_CINEMATIC_PACING_20261202.md": "R8.1 owner correction, current fixed real-time action pace; no new per-skill timings.",
+    "docs/design/TMB_GRANDMASTER_SWORD_DESIGN_20261207.md": "§11 realm-first research, §10 prior node candidate; scope Q05 only, no implementation.",
+    "docs/design/TMB_GRANDMASTER_SWORD_REALM_DEPTH_20261207.json": "W01 realm-depth research crosswalk, not approved mechanics or runtime.",
+    "docs/P3_7_TIME_SPEED_COOLDOWN_SPEC.md": "D01/D05 sections and actual time contract; old instant/fixed-only proposals superseded in scope.",
+    "docs/P3_7_RESOURCE_STORAGE_GROWTH_DATA_MODEL_SPEC.md": "D07 118C/120C and D16 source gates; candidate rates/seed lifecycle require actual source authority.",
+    "docs/P3_7_BUILDING_TREE_SPEC.md": "D08/D11 first, D16 candidate unlock table not active; earlier all-Lv100/worker hold wording superseded.",
+    "docs/P3_7_LONG_TERM_SECT_ECONOMY_HUNTING_SPEC.md": "D04/D09 and D16 references; no historical funding forecasts treated as actual income.",
+    "docs/art/IMPERIAL_TOTAL_ART_DIRECTION.md": "CI272 R1 exterior freeze + latest IMPERIAL TRUE WORLD INTEGRATION; CI281 technical PASS / visual REWORK; no source substitution or live inference.",
+    "docs/P3_ART_BIBLE.md": "Final Character Master Pipeline + latest AT13 Idle correction; other art domains independent.",
+    "docs/LIVING_SECT_MASTER_PLAN.md": "AT11 logistics/architecture design clauses only; old AT08–14 execution queue and candidate progress historical.",
+    "docs/P3_PRESENTATION_MASTER.md": "UX contract/router only; old FE/Windows release statuses historical."
   },
   "execution_documents": [
     "README.md",
@@ -618,6 +653,32 @@
         "original": "https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/bfe3d5515f67ac0e70e1bace43af9f3b1701803f/docs/operations/luna/final/HANDOFF_PROMPT.md"
       }
     ],
-    "limitation": "Full metadata inventory; targeted exact-content review of 64 active/related documents, not full semantic or full-checkout dependency scan. Unresolved documents retained."
+    "limitation": "Full metadata inventory; targeted exact-content review of 64 active/related documents, not full semantic or full-checkout dependency scan. Unresolved documents retained.",
+    "module_review": {
+      "source_pin": "b39734ba8d44b60f1b64bd4e76e8a21be6c6acdb",
+      "domains_reviewed": [
+        "gameplay",
+        "economy",
+        "build",
+        "pve",
+        "save",
+        "uiux",
+        "art",
+        "ci",
+        "governance",
+        "disciples",
+        "progression",
+        "skills",
+        "combat",
+        "equipment",
+        "buildings",
+        "resources",
+        "professions",
+        "sect_map",
+        "vfx"
+      ],
+      "scope": "Targeted content/precedence reconciliation of module contracts and current decision sources; not full semantic or source/runtime acceptance. Existing domain routes updated, no separate master/queue.",
+      "historical_rule": "Superseded design portions remain traceable by original file/anchor or exact Git pin; old status/queues are not actionable."
+    }
   }
 }

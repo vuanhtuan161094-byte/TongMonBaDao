@@ -1,5 +1,7 @@
 # ĐỆ TỬ V2 — HỢP ĐỒNG GỐC → CHỈ SỐ → HIỆU ỨNG → KẾT QUẢ
 
+> **Active scope / precedence — 2026-12-07.** D03 31B–33B in [Master Schema](DISCIPLE_MASTER_SCHEMA.md#d03--disciple-growth--owner-locked-2026-12-03) and the [Mind Nature contract](design/D1_MIND_NATURE_V2_EFFECT_CONTRACT_20261118.md) supersede the six-only Quality inputs and candidate/not-approved wording for the two Tâm Tính slopes below. New Quality thresholds/migration remain OPEN. Other trait candidates and consumer gates stay pending; this is design precedence only.
+
 Ngày: 2026-10-09
 
 **Trạng thái: DESIGN CONTRACT — CONSOLIDATION OF LOCKED V2 LAWS; NO GAMEPLAY IMPLEMENTATION.** Những ô đánh dấu `CẦN THIẾT KẾ/PHÊ DUYỆT` không được biến thành công thức tạm. Tài liệu này tổng hợp các authority hiện có, không thay thế spec gốc.

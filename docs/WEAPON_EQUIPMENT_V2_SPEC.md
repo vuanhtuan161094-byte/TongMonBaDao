@@ -1,5 +1,7 @@
 # TRANG BỊ V2 — 10 Ô, 12 PHẨM, THUỘC TÍNH VÀ CHÂN VĂN
 
+> **Active scope / precedence — 2026-12-07.** The title and original twelve-grade design below are retained for legacy interpretation. [EQ01–EQ07](equipment/R24_TOTAL_EQUIPMENT_REFOUNDATION_EQ01_EQ07_20261204.md) and [EQ08](equipment/R24_EQ08_LOOT_AND_CROSS_SYSTEM_INTEGRATION_20261204.md) supersede conflicting ordinary-grade, acquisition, enhancement, transfer, set and salvage rules; +25 is locked for ordinary gear. D12 special-slot/ownership principles remain. Do not use old numeric proposals to reprice or migrate paid jobs; ECONOMY FREEZE.
+
 Updated: 2026-10-08
 Status: **USER-APPROVED DESIGN STRUCTURE — NOT IMPLEMENTED**.
 Authorities: `docs/COMBAT_STATS_V2_SPEC.md`, `docs/COMBAT_SKILLS_V2_SPEC.md`, `docs/DISCIPLE_CHARACTERISTICS_STAT_FRAMEWORK_V2.md`, `docs/REALM_LADDER_V2_SPEC.md`, `docs/BODY_CULTIVATION_V2_SPEC.md`, `docs/P3_7_PROFESSION_WORK_MODIFIER_SPEC.md`. Sets: `docs/EQUIPMENT_SETS_V2_SPEC.md`.
