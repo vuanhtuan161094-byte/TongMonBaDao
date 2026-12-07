@@ -1,0 +1,87 @@
+{
+  "schema": "tmb.studio.v2.skill_storyboard.v1",
+  "status": "ART_DIRECTION_CANDIDATE_NOT_APPROVED",
+  "id": "tmb.skill.sword.ngu_kiem.ultimate.human",
+  "baseline": "c229e4ff10abea99de5b95d7c43396571030a6d9",
+  "source": {
+    "path": "godot/labs/combat_lab/sword_batch6_20261124/source/sword_05_24f.png",
+    "git_blob": "dc2d24afe23b14cc3df4289a42d526b5ebaa3f68",
+    "grid": [
+      4,
+      6
+    ],
+    "cel_px": [
+      512,
+      512
+    ]
+  },
+  "contract": {
+    "effect": "damage",
+    "shape": "circle",
+    "cap": 3,
+    "cast_seconds": 1.1,
+    "review_contact_seconds": 2,
+    "receipt_authoritative": true
+  },
+  "preview": {
+    "fps": 24,
+    "frames": 63,
+    "seconds": 2.625
+  },
+  "beats": [
+    {
+      "name": "Kiếm ý sơ sinh",
+      "t": [
+        0,
+        0.45
+      ]
+    },
+    {
+      "name": "Bát phương kiếm trận",
+      "t": [
+        0.45,
+        1.05
+      ],
+      "formation": "8 equal angles, 4 opposing pairs"
+    },
+    {
+      "name": "Nhiếp kiếm",
+      "t": [
+        1.05,
+        1.1
+      ]
+    },
+    {
+      "name": "Kiếm lưu",
+      "t": [
+        1.1,
+        1.73
+      ],
+      "path": "8 fixed cubic lanes, tangent orientation"
+    },
+    {
+      "name": "Quy tông",
+      "t": [
+        1.73,
+        2
+      ]
+    },
+    {
+      "name": "Kiếm quang phá trận",
+      "t": [
+        2,
+        2.24
+      ]
+    },
+    {
+      "name": "Dư vận",
+      "t": [
+        2.24,
+        2.58
+      ]
+    }
+  ],
+  "visual_counts_not_damage": true,
+  "runtime_hold": true,
+  "owner_gate": "PENDING"
+}

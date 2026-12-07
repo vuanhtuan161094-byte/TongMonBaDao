@@ -1,0 +1,41 @@
+# VẠN KIẾM QUY TÔNG — Imperial Masterpiece, art direction & production gate
+Owner feedback 2026-12-07: reject blocky swords and disorganized flight. This is a single-skill art candidate within Studio V2; NOT a new studio, art approval or gameplay binding. Keep original Art-First V4/SOP and G3–G8; VFX HOLD.
+
+## Source restoration and truth
+- Baseline c229e4ff10abea99de5b95d7c43396571030a6d9, Draft PR72. Registry ID tmb.skill.sword.ngu_kiem.ultimate.human. Damage/circle/target cap 3, cast 1.1 s; existing review fixture release 1.1 s, contact 2.0 s, fade 2.24 s, loop 2.58 s. Receipt controls actual gameplay. No new damage, hits, statuses or target IDs.
+- Original owner-approved source pixels: godot/labs/combat_lab/sword_batch6_20261124/source/sword_05_24f.png (Git blob dc2d24afe23b14cc3df4289a42d526b5ebaa3f68). 4x6, 512x512/cel. Actual image visually inspected: blue-white flowing charge, eight thin swords orbiting, diamond convergence, directional white-blue impact and dissipation. Preserve byte-for-byte. Registry owner/runtime status remains PENDING/native_ready=false; earlier native technical capture is not visual approval.
+- Existing held Jian candidate (not approved): godot/assets/p3/baked_candidates/aschar48/AS48_KIEMTU_JIAN_CANDIDATE.png, SHA256 8c9869ba06e39799c5eb3b6b2e3060284c04197abc034993b1831f1572c60285. Do not overwrite it. New editable original hero mesh is only a review candidate.
+- Earlier Imperial six clips were projected 2D motion/material tests, not Blender. Reject as art standard; retain history. Do not reuse sword.obj as final.
+- The source atlas is used as animated charge and impact layers, not replaced by generated polygons. The original complete 24 cels are independently reviewable. Preserve authored blue-cyan source identity; jade/white steel and restrained old-gold detail are proposed supporting accents, not a palette migration.
+
+## Film direction (receipt-aligned review timeline)
+Logline: One will gives birth to many blades; one command unifies them.
+| Time | Beat | Composition and motion |
+|---|---|---|
+| 0–0.45 | Kiếm ý sơ sinh | A single upright elegant Jian, blue charge from source rises around its base; negative space, no flash. |
+| 0.45–1.05 | Bát phương kiếm trận | Four opposite pairs unfurl around a central sword. Even 45° angular spacing. Slow clockwise motion on one common tilted ring; silhouette remains readable. |
+| 1.05–1.10 | Nhiếp kiếm | One brief anticipation; tips turn toward the destination, ring resolves rather than spinning forever. |
+| 1.10–1.73 | Kiếm lưu | Eight blades follow eight coordinated, nonrandom cubic lanes with coherent tangents. Lead sword first; group pairs slightly offset. All move in the same overall direction; tapered trails follow the actual paths. |
+| 1.73–2.00 | Quy tông | Lanes bend to a target-centered formation; collapse toward one focal center. No collisions interpreted as extra hits. |
+| 2.00–2.24 | Kiếm quang phá trận | Source impact sprite plus small symmetrical glints; one peak, preserve target silhouette. |
+| 2.24–2.58 | Dư vận | Original source decay, no further damage cue. Alpha returns to zero. |
+Only the review timeline is authored here. Real receipt/target positions must remain authoritative at later G3.5; not authorized in this packet.
+
+## Hero blade art gate
+- One refined double-edged Jian: continuous tapered diamond-section blade, sharp tip, longitudinal fuller/ridge, engraved thin inlay, curved guard, textured wrapped grip, sculpted pommel; surface highlights and distinct material response. Avoid toy geometry, oversize gold, blocks, repeated gem piles, huge opaque silhouettes.
+- Model review at actual 1x and large close-up. If blade is not compelling with emission disabled, STOP. No texture/particle camouflage.
+- Motion review without spark/atlas/halo first. Every sword has a formation slot, common clock and directed lane. No random heading or noisy per-frame jitter; no rotation discontinuity. G3 semantic review of 5 stills and full movie before any runtime. Compare original atlas and candidate; owner determines KEEP/REWORK/REJECT.
+- Independent layers: blade/steel, thin emissive trail, original transparent animated source cels, sparse Geometry Nodes glints. Blender shader nodes for metallic finish and emission; the earlier offline GLSL study is kept separate until a bespoke flow texture is art-directed and verified. Do not claim GLSL integration or Blender execution from source alone.
+- Verify final RGBA with dark and light background; inspect tip, guard, flow, peak and fade at 1x. Reject clipping, broad white-out, ugly intersections, excessive visual noise, alpha rectangles, visible sprite seams and unreadable targets. Native G3.5–G3.7 and owner approval remain pending.
+- GIF/MP4 are only owner review exports, not runtime source. PNG RGBA and .blend remain editable authoring evidence.
+
+## Storyboard rule for every subsequent cast-family master (204)
+Before producing *any* new skill, fill in: exact skill ID and receipt contract; one-sentence fantasy and mechanism; hero silhouette; source→path→target→result; beat timing; formation/spacing or gesture; camera and 1x scale; material hierarchy; accent palette and existing source references; negative-space/occlusion plan; three rejection criteria. Never turn a passive/event-only family (216) into a cast. For the 36 branches, preserve canonical profiles. A branch profile is not an individual skill storyboard. No mass rendering until the single masterpiece passes owner visual review. Use existing Studio V2 and existing gates, not an independent Factory.
+
+## Reproduction
+Run from repo root:
+```sh
+blender -b -t 4 --python-exit-code 1 --python tools/vfx/studio_v2/imperial/masterpiece/render_masterpiece.py -- /tmp/imperial-vfx
+python3 tools/vfx/studio_v2/imperial/masterpiece/package_review.py /tmp/imperial-vfx
+```
+The existing ci-smoke workflow has one opt-in job, only for [imperial-vfx-masterpiece]. It does not change any gameplay, Save, registry, approved assets, existing CI cancellation or merge settings. Evidence status is PENDING until actual successful execution and visual inspection.
