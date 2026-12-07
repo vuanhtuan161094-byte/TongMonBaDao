@@ -84,8 +84,6 @@ def main():
         priority.update(domain["documents"])
     else:
         priority.update(index.get("execution_documents", []))
-        for entry in domains.values():
-            priority.update(entry["documents"])
     out = []
     for name in paths:
         if not name or PurePosixPath(name).suffix.casefold() not in ALLOWED:

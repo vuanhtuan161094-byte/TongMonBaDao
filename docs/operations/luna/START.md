@@ -13,4 +13,6 @@
 - CURRENT_CHECKPOINT is sole active status; NEXT_CHAT_HANDOFF is pointer. Archive exact original before compaction, keep existing source files/IDs and links.
 
 ## Active context boundary
-Default discovery (`tmb_context.py`, `tmb_final.py knowledge`) uses the existing GAMEPLAY_INDEX allowlist, not every dated design, handoff or QA report. Read exact scoped authority and current status directly; use `--history` only for trace. Superseded evidence is not permission, and no task expands into another Q gate without owner authorization.
+Global default discovery uses common core and execution references. Select `--domain save`, `--domain economy`, etc. to include only that domain's routed documents and source roots. Retired paths and original pins are in GAMEPLAY_INDEX `documentation_lifecycle`. Read exact scoped authority and current status directly; use `--history` only for trace. Superseded evidence is not permission, and no task expands into another Q gate without owner authorization.
+
+Example: `python tools/luna/tmb_context.py --domain save pending_cast`; `python tools/luna/final/tmb_final.py knowledge "pending_cast" --domain save`. Select another domain only when a proven producer/consumer requires it. Use --history without --domain for broad historical lookup.

@@ -24,22 +24,26 @@ def checkout():
     return root, [x for x in paths if x], git('-C', str(root), 'rev-parse', 'HEAD').decode().strip()
 
 
-def active_documents(root):
+def active_documents(root, domain=None):
     index = json.loads((root / 'docs/operations/luna/GAMEPLAY_INDEX.json').read_text(encoding='utf-8'))
-    docs = set(index['read_first']) | set(index.get('execution_documents', []))
-    for domain in index['domains'].values():
-        docs.update(domain['documents'])
+    docs = set(index['read_first']) | {'docs/operations/luna/GAMEPLAY_INDEX.json'}
+    if domain is None:
+        docs.update(index.get('execution_documents', []))
+    else:
+        if domain not in index['domains']:
+            raise ValueError('domain must be one of: ' + ', '.join(index['domains']))
+        docs.update(index['domains'][domain]['documents'])
     return docs
 
 
-def eligible(p, history, active=None):
+def eligible(p, history, active=None, roots=None):
     if history:
         return p.startswith(('docs/', 'godot/src/', 'godot/scenes/', 'godot/data/', 'wiki/', '.agents/skills/')) or p in ('AGENTS.md', 'README.md', 'CURRENT_CHECKPOINT.md', 'NEXT_CHAT_HANDOFF.md')
     if p in ('CURRENT_CHECKPOINT.md', 'NEXT_CHAT_HANDOFF.md'):
         return False  # read these explicitly from START, not ranked excerpts
     if p in (active or set()):
         return True
-    return p.startswith(('godot/src/', 'godot/scenes/', 'godot/data/')) and not any(x in p.lower().split('/') for x in ('archive', 'outputs', 'qa_evidence', 'labs', 'qa', 'handoffs')) and 'legacy' not in p.lower() and Path(p).suffix.lower() != '.md'
+    return p.startswith(roots if roots is not None else ('godot/src/', 'godot/scenes/', 'godot/data/')) and not any(x in p.lower().split('/') for x in ('archive', 'outputs', 'qa_evidence', 'labs', 'qa', 'handoffs')) and 'legacy' not in p.lower() and Path(p).suffix.lower() != '.md'
 
 
 def read(root, p):
@@ -49,14 +53,20 @@ def read(root, p):
     return f.read_text(encoding='utf-8', errors='replace')
 
 
-def knowledge(root, paths, query, limit, history=False):
+def knowledge(root, paths, query, limit, history=False, domain=None):
     q = terms(query)
     if not q:
         raise ValueError('query must contain words')
-    active = None if history else active_documents(root)
+    active = None if history and domain is None else active_documents(root, domain)
+    roots = None
+    if domain is not None:
+        index = json.loads((root / 'docs/operations/luna/GAMEPLAY_INDEX.json').read_text(encoding='utf-8'))
+        roots = tuple(index['domains'][domain]['roots'])
     hits = []
     for p in paths:
-        if not eligible(p, history, active) or Path(p).suffix.lower() not in ('.md', '.gd', '.tscn', '.json', '.csv'):
+        if roots is not None and p not in active and not p.startswith(roots):
+            continue
+        if not eligible(p, history, active, roots) or Path(p).suffix.lower() not in ('.md', '.gd', '.tscn', '.json', '.csv', '.py', '.yml', '.yaml', '.cfg', '.tres', '.gdshader', '.cjs', '.mjs'):
             continue
         s = read(root, p)
         if s is None:
@@ -151,7 +161,7 @@ def compare(before, after, output=None):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest='cmd', required=True)
-    q = sub.add_parser('knowledge'); q.add_argument('query'); q.add_argument('--history', action='store_true'); q.add_argument('--limit', type=int, default=12)
+    q = sub.add_parser('knowledge'); q.add_argument('query'); q.add_argument('--history', action='store_true'); q.add_argument('--domain', help='Select the affected module from GAMEPLAY_INDEX'); q.add_argument('--limit', type=int, default=12)
     q = sub.add_parser('graph'); q.add_argument('path')
     q = sub.add_parser('similar'); q.add_argument('target'); q.add_argument('--query', default=''); q.add_argument('--limit', type=int, default=12); q.add_argument('--max-scan', type=int, default=400)
     q = sub.add_parser('compare'); q.add_argument('before'); q.add_argument('after'); q.add_argument('--output', help='new PNG path outside tracked game tree')
@@ -163,7 +173,7 @@ def main():
     else:
         root, paths, head = checkout()
         if a.cmd == 'knowledge':
-            result = {'rows': knowledge(root, paths, a.query, a.limit, a.history), 'note': 'lexical evidence leads, verify owner authority and current code'}
+            result = {'rows': knowledge(root, paths, a.query, a.limit, a.history, a.domain), 'domain': a.domain, 'note': 'lexical evidence leads; verify owner authority, current checkpoint and source'}
         elif a.cmd == 'graph':
             result = graph(root, paths, a.path)
         else:

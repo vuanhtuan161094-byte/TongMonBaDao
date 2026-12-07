@@ -520,7 +520,7 @@
     "CURRENT_CHECKPOINT.md",
     "NEXT_CHAT_HANDOFF.md"
   ],
-  "note": "One navigation/dependency graph, not a gameplay database, authorization or second queue. Direct dependencies are impact review links, not recursive mandatory full-repo reading. Historical files remain evidence. Default discovery is an allowlist: read_first, scoped domain documents and named execution references. Other docs, wiki and old reports require explicit --history or exact paths. No age-based deletion.",
+  "note": "One navigation/dependency graph, not a gameplay database, authorization or second queue. Select affected domains; dependencies are impact-review links, not recursive full-repo reading. Global retrieval includes core/explicit execution documents and source; scoped retrieval includes only that domain's documents and source roots. Historical evidence via --history or exact pins. No age-based deletion.",
   "status_authority": {
     "progress": "CURRENT_CHECKPOINT.md#tmb-current-status",
     "handoff": "NEXT_CHAT_HANDOFF.md",
@@ -570,5 +570,54 @@
     "docs/operations/luna/final/RECOVERY_AND_EVAL.md",
     "docs/operations/luna/final/HANDOFF_PROMPT.md",
     ".agents/skills/tmb-luna-final/SKILL.md"
-  ]
+  ],
+  "documentation_lifecycle": {
+    "inventory_pin": "ba45d2fe2172cfacb0becd9cd0096c9034292506",
+    "tree_blobs": 9389,
+    "markdown_files": 695,
+    "docs_files": 1274,
+    "routed_paths": 63,
+    "domains": 19,
+    "direct_dependency_edges": 136,
+    "markdown_disposition_before": {
+      "KEEP_ROUTED": 58,
+      "KEEP_SOURCE_OR_EXECUTION": 84,
+      "KEEP_UNREVIEWED": 365,
+      "ARCHIVE_REFERENCE_KEEP_PATH": 188
+    },
+    "policy": "KEEP canonical/source/provenance and unresolved dependencies. CONSOLIDATE reviewed competing instructions in existing authority. ARCHIVE exact Git pins, maintain active links. DELETE checkout copies only after content proof and active-reference review; identical exit-code evidence is not redundant.",
+    "retired_documents": [
+      {
+        "path": "docs/archive/checkpoints/CURRENT_CHECKPOINT_LEGACY_PRE_RELEASE_TRAIN_20261104.md",
+        "disposition": "ARCHIVE_IN_GIT_REMOVE_CHECKOUT_COPY",
+        "original": "https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/bfe3d5515f67ac0e70e1bace43af9f3b1701803f/docs/archive/checkpoints/CURRENT_CHECKPOINT_LEGACY_PRE_RELEASE_TRAIN_20261104.md"
+      },
+      {
+        "path": "docs/archive/checkpoints/NEXT_CHAT_HANDOFF_LEGACY_PRE_RELEASE_TRAIN_20261104.md",
+        "disposition": "ARCHIVE_IN_GIT_REMOVE_CHECKOUT_COPY",
+        "original": "https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/bfe3d5515f67ac0e70e1bace43af9f3b1701803f/docs/archive/checkpoints/NEXT_CHAT_HANDOFF_LEGACY_PRE_RELEASE_TRAIN_20261104.md"
+      },
+      {
+        "path": "docs/archive/checkpoints/20261207_doc_restructure_cb0a850f_INVENTORY.json",
+        "disposition": "ARCHIVE_IN_GIT_REMOVE_CHECKOUT_COPY",
+        "original": "https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/bfe3d5515f67ac0e70e1bace43af9f3b1701803f/docs/archive/checkpoints/20261207_doc_restructure_cb0a850f_INVENTORY.json"
+      },
+      {
+        "path": "docs/operations/TMB_GITHUB_WRITE_RECOVERY_CHECK_20261122.md",
+        "disposition": "DELETE_OBSOLETE_WRITE_PROBE",
+        "original": "https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/bfe3d5515f67ac0e70e1bace43af9f3b1701803f/docs/operations/TMB_GITHUB_WRITE_RECOVERY_CHECK_20261122.md"
+      }
+    ],
+    "consolidated": [
+      {
+        "path": "docs/operations/TMB_ONE_GAME_RELEASE_TRAIN_CANONICAL_20261104.md",
+        "original": "https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/bfe3d5515f67ac0e70e1bace43af9f3b1701803f/docs/operations/TMB_ONE_GAME_RELEASE_TRAIN_CANONICAL_20261104.md"
+      },
+      {
+        "path": "docs/operations/luna/final/HANDOFF_PROMPT.md",
+        "original": "https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/bfe3d5515f67ac0e70e1bace43af9f3b1701803f/docs/operations/luna/final/HANDOFF_PROMPT.md"
+      }
+    ],
+    "limitation": "Full metadata inventory; targeted exact-content review of 64 active/related documents, not full semantic or full-checkout dependency scan. Unresolved documents retained."
+  }
 }
