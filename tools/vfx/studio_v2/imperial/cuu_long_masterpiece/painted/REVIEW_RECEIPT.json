@@ -1,0 +1,59 @@
+{
+  "status": "PAINTED_SOURCE_MASTER_REVIEW_CANDIDATE",
+  "skill_id": "tmb.skill.spear.long_thuong.ultimate.human",
+  "baseline": "7db5fe448137425625e5ccbd12cf813907536068",
+  "contract": {
+    "effect": "damage",
+    "shape": "line",
+    "range": 7,
+    "cast_time": 0.85,
+    "cooldown": 46,
+    "target_limit": 3,
+    "projectile_speed": 0,
+    "hit_count": 1
+  },
+  "master": {
+    "width": 2560,
+    "height": 1440,
+    "fps": 60,
+    "frames": 480,
+    "seconds": 8,
+    "sha256": "03c3c04f3b68fea94faf97b0906b49f72b053fb477b055fd8f002b69cf992466",
+    "full_decode": "PASS"
+  },
+  "single": {
+    "width": 2560,
+    "height": 1440,
+    "fps": 60,
+    "frames": 180,
+    "seconds": 3,
+    "sha256": "a1632dd82afc76b4a4bece3688179993e35607a302c2fd71fd95c5c49619950a",
+    "full_decode": "PASS"
+  },
+  "source_originals": {
+    "head": "82d7a01808157489db5a1bbea84755e530c32aa7993ff82ce565609eab7495e8",
+    "anatomy": "e9517b06d5e77d314f72bf76ea4a3efb1d3891bc8d273f30d7193afb796161d2",
+    "energy": "159b2e502283ac166e65e02fef286a1190948b6e7a1e80a9a95f32dddd1a7651",
+    "release": "07afda59fd8e3daf3cf56bd6e1bcc50fe9286c03775d30b71ce19537749fb326"
+  },
+  "asset_count": 13,
+  "derived_torso": 1,
+  "originals_in_repository": false,
+  "source_zip": {
+    "file": "TMB_CUU_LONG_MASTERPIECE_SOURCE.zip",
+    "bytes": 23179267,
+    "sha256": "3ca8e35315b37b76692f4082bc7fe5d776894aab4b6aece44c24c2f66d5bd0d4",
+    "files": 43,
+    "crc": "PASS",
+    "manifest_sha256": "85fac030b1969680a7f8d2f3dfb8d5bb7bcfa38d9c4fc72d1b4b2698fc4ca73e",
+    "asset_manifest_sha256": "79ba6414e1c6016a04c7b4c77f535d5e2f177fd03865df2bba8c695f81d0d088"
+  },
+  "render_source": {
+    "render_py_git": "a55b8133b6f95b711f2a57ccc758b76d37727c40",
+    "gl_base_py_git": "66b6c36e5ff096af6950bb5e0fb5d6517ce67613"
+  },
+  "runtime_hold": true,
+  "native_runtime": false,
+  "owner_approval": false,
+  "isolated_rgba_animation_export": false
+}
