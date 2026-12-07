@@ -170,6 +170,12 @@ jobs:
             python3 -m py_compile tools/art/original_world_factory/bake_imperial_runtime.py tools/art/original_world_factory/pack_imperial_runtime.py
             "$BLENDER_BIN" -b "$RUNNER_TEMP/ci272-runtime-source/TMB_IMPERIAL_TOTAL_ART.blend" -t 4 --python-exit-code 1 --python tools/art/original_world_factory/bake_imperial_runtime.py -- "$RUNNER_TEMP/imperial-runtime-raw"
             /usr/bin/python3 tools/art/original_world_factory/pack_imperial_runtime.py --raw "$RUNNER_TEMP/imperial-runtime-raw" --out "$PACK"
+            # Source transfer, not a new runtime or visual review. Never install
+            # the unbound native pack in the current V4 renderer.
+            if [[ "${{ contains(github.event.head_commit.message, '[imperial-world-source]') }}" == "true" ]]; then
+              "$BLENDER_BIN" -b "$RUNNER_TEMP/ci272-runtime-source/TMB_IMPERIAL_TOTAL_ART.blend" -t 4 --python-exit-code 1 --python tools/art/original_world_factory/bake_imperial_runtime.py -- "$RUNNER_TEMP/imperial-native-raw" --native-world
+              /usr/bin/python3 tools/art/original_world_factory/pack_imperial_runtime.py --raw "$RUNNER_TEMP/imperial-native-raw" --out "$RUNNER_TEMP/imperial-native-source" --native-world
+            fi
           fi
           /usr/bin/python3 tools/art/original_world_factory/pack_imperial_runtime.py --out "$PACK" --verify
 
@@ -178,6 +184,15 @@ jobs:
         with:
           name: map01-imperial-runtime-${{ github.sha }}
           path: godot/art/map01/imperial/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Preserve native R1 source transfer (not activated in V4)
+        if: ${{ contains(github.event.head_commit.message, '[imperial-world-source]') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: map01-imperial-native-source-${{ github.sha }}
+          path: ${{ runner.temp }}/imperial-native-source/
           if-no-files-found: error
           retention-days: 14
 
