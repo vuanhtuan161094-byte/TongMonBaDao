@@ -1,0 +1,152 @@
+{
+  "schema": "tmb.imperial.master_archive.v1",
+  "status": "DURABLE_SOURCE_AND_PRIVATE_BINARY_ARCHIVE",
+  "source_ci": {
+    "number": 261,
+    "run_id": 47734747286,
+    "sha": "6da8d09ad7cc09bbffb6c2f618c85c82cf78a266",
+    "blender": "5.0.1"
+  },
+  "source_git_blobs": {
+    "factory.py": "9ce46f58daa4f89950585c97538e6d48e501e04c",
+    "imperial_review.py": "d66fc85353f5b21929e4fbcdb1c3dc76bbef7b12",
+    "imperial_zones.py": "afceb7708f104e18ab07922a0499e5bc06a555cb"
+  },
+  "archive_storage": {
+    "kind": "private ChatGPT Library",
+    "folder_name": "TMB_Imperial_Master_Archive",
+    "note": "Exact raw ZIP snapshots saved independently of Actions retention. Public GitHub stores source, hashes and recipe, not private Library identifiers or duplicate binary archives. If raw download/materialization is unavailable in another chat, regenerate from pinned source; do not claim byte-identical render without hash check."
+  },
+  "total_bytes": 60726121,
+  "verification": "Re-downloaded nine original CI261 archives; ZIP SHA256 matched GitHub; CRC, inner PNG and blend SHA256 matched manifests; PNG decoder verification passed. Private Library copy operation succeeded for 9/9 original snapshots.",
+  "artifacts": [
+    {
+      "asset": "hall",
+      "archive": "imperial_hall_CI261.zip",
+      "artifact_id": 16023013792,
+      "bytes": 5449847,
+      "zip_sha256": "ef66663db0044bbe0dfc881f6eeb7b47dc06618fef6f46761c17769c39b0da7c",
+      "image_sha256": "862941ff3316532807467d7b659a4c5696909452bdd67475f60119ec2249175b",
+      "blend_sha256": "3f5b150ba623204146730f138abb21f8bf99b9fc1bd4cfaabc55287d261d6cd2",
+      "source_mesh_objects": 2442,
+      "private_library_copy": "confirmed exact downloaded file snapshot uploaded 2026-12-07",
+      "status": "PRESERVE_NATIVE_SCALE_SOURCE"
+    },
+    {
+      "asset": "gate",
+      "archive": "imperial_gate_CI261.zip",
+      "artifact_id": 16023442206,
+      "bytes": 2764880,
+      "zip_sha256": "e4615f824a7e1abeee3bb162659d22eafe06d02efaaf362fb6f9f9e7f1e6c96b",
+      "image_sha256": "e6d640edd1abf8a16f0fe8dc969c3a2936155d57e4409f1ab1e9d693b5ab8d1e",
+      "blend_sha256": "f4298ab0ba54ab6b8b9711ebb872366a5518a0eb07d1af8d23edcc57bdefbf85",
+      "source_mesh_objects": 1126,
+      "private_library_copy": "confirmed exact downloaded file snapshot uploaded 2026-12-07",
+      "status": "PRESERVE_NATIVE_SCALE_SOURCE"
+    },
+    {
+      "asset": "residence",
+      "archive": "imperial_residence_CI261.zip",
+      "artifact_id": 16021984681,
+      "bytes": 9256910,
+      "zip_sha256": "5f4bbbeec17661404b6768974f35dc813e0ced0934c5f5141e7bdc9b89e92d73",
+      "image_sha256": "a41437a9aa2cd329a5b0ce01b1398a6b1bca0e8f8fbc8249ef4ebb5efd14aa37",
+      "blend_sha256": "6ea3a7e2fce387daedc526ac396c891ae453a51c63a8c3d6549517fafd613df1",
+      "source_mesh_objects": 1768,
+      "private_library_copy": "confirmed exact downloaded file snapshot uploaded 2026-12-07",
+      "status": "PRESERVE_NATIVE_SCALE_SOURCE"
+    },
+    {
+      "asset": "cultivation",
+      "archive": "imperial_cultivation_CI261.zip",
+      "artifact_id": 16022603859,
+      "bytes": 5551047,
+      "zip_sha256": "1713de6ff5178bd82cb66f4ba9ce139097582ef382b4f8b3158cc67b976917fd",
+      "image_sha256": "20f086f91acc2ec260d4da2ddec6b5ba416516e60d79627c7510cfed68f63476",
+      "blend_sha256": "c9d276cf9748e20d8c2e9e483f9c0cd677989712350dbf942a5c93be299c0be5",
+      "source_mesh_objects": 1043,
+      "private_library_copy": "confirmed exact downloaded file snapshot uploaded 2026-12-07",
+      "status": "PRESERVE_NATIVE_SCALE_SOURCE"
+    },
+    {
+      "asset": "body_training",
+      "archive": "imperial_body_training_CI261.zip",
+      "artifact_id": 16023218027,
+      "bytes": 6705825,
+      "zip_sha256": "d14de1c2f73670c6a0d0ec22e417487d61ba27e54aa58bf8ebe243f798341b6f",
+      "image_sha256": "5aa531c28bde2edebf7bdd9c56db43c382ea2dc5ff6cfedcc87976af4d0ce46f",
+      "blend_sha256": "ec76840cb07a984f72341ec7c9601878714632719878db2020f10a50bc9d2090",
+      "source_mesh_objects": 1124,
+      "private_library_copy": "confirmed exact downloaded file snapshot uploaded 2026-12-07",
+      "status": "PRESERVE_NATIVE_SCALE_SOURCE"
+    },
+    {
+      "asset": "agroforestry",
+      "archive": "imperial_agroforestry_CI261.zip",
+      "artifact_id": 16023452779,
+      "bytes": 6910620,
+      "zip_sha256": "3a101a837748058e87d844e502a49acbaa27bb7b9d6432412aa6ea37bb38f07e",
+      "image_sha256": "cac15e67746352ff7e20db886f6a57e7b7c88c2886e3430316b762ae7b0e7721",
+      "blend_sha256": "8f6a84410e7a105bb7a337b4570a670f6318597340432e2c5b84653345312438",
+      "source_mesh_objects": 746,
+      "private_library_copy": "confirmed exact downloaded file snapshot uploaded 2026-12-07",
+      "status": "PRESERVE_NATIVE_SCALE_SOURCE"
+    },
+    {
+      "asset": "manufacturing",
+      "archive": "imperial_manufacturing_CI261.zip",
+      "artifact_id": 16023507766,
+      "bytes": 9505062,
+      "zip_sha256": "65aa454a1ba9b21790cdcfba10ca0f8eb37077e1c238dca133d3a569bc4343ed",
+      "image_sha256": "d70e19dddb3f6ae19711e866024ca6eaeda27673872b5d2b2bc647e4f798966e",
+      "blend_sha256": "63e978e00fba7b955baca2f7aa634957ce59dd92a2e822dec45c5f1497e0c5ef",
+      "source_mesh_objects": 1343,
+      "private_library_copy": "confirmed exact downloaded file snapshot uploaded 2026-12-07",
+      "status": "PRESERVE_NATIVE_SCALE_SOURCE"
+    },
+    {
+      "asset": "mining",
+      "archive": "imperial_mining_CI261.zip",
+      "artifact_id": 16022669096,
+      "bytes": 5876888,
+      "zip_sha256": "7a67381b0ea70632b3e6fdfcd49524dcf7774456d080ad0020adf60eec82ec61",
+      "image_sha256": "529f89f6092a56d8df0203c399216dcc18b5d070ec0a618a5cc930d7851a39ce",
+      "blend_sha256": "4372848fb511e65cbad5488a163a0d96cac91336c4f23dabca5b3b4b4ff38744",
+      "source_mesh_objects": 621,
+      "private_library_copy": "confirmed exact downloaded file snapshot uploaded 2026-12-07",
+      "status": "PRESERVE_NATIVE_SCALE_SOURCE"
+    },
+    {
+      "asset": "logistics",
+      "archive": "imperial_logistics_CI261.zip",
+      "artifact_id": 16024015471,
+      "bytes": 8705042,
+      "zip_sha256": "f02119172d122c397794c0103f151599df43e2a3b047f87c7f070964a76d11f2",
+      "image_sha256": "03cb53ab7a3f545af473d324421e66e684f42d0c6b7c114f92379a998494a09d",
+      "blend_sha256": "1cdb480ad03d03035eb90b9fef57fa5b453f8461b0ed4f6e1bb01d3d53afcf07",
+      "source_mesh_objects": 1418,
+      "private_library_copy": "confirmed exact downloaded file snapshot uploaded 2026-12-07",
+      "status": "PRESERVE_NATIVE_SCALE_SOURCE"
+    }
+  ],
+  "review_evidence": [
+    {
+      "archive": "masterplan_184x160_technical.png",
+      "status": "TECHNICAL_CONCEPT_REFERENCE",
+      "sha256": "d38ee61ffb64781e2e1d958e397a9652a24de8a8d263c90d757f980af4bc04ce"
+    },
+    {
+      "archive": "masterplan_illustrative_concept_NOT_COORDINATE_AUTHORITY.png",
+      "status": "IMAGEGEN_ILLUSTRATION_ONLY",
+      "sha256": "8c964e3df2f1fbf41a77ed7e9f8f57393a5552e49f9f14febefd577ef6f25518"
+    },
+    {
+      "archive": "imperial_living_CI265_REJECTED_VISUAL_REFERENCE.zip",
+      "status": "REJECTED_COMPOSITION_KEEP_GUIDANCE_SOURCE_REFERENCE",
+      "sha256": "41a0d82102a532229b23b866f59228925db40cbf585682e040467e7db33ef607",
+      "run_id": 47737829698,
+      "artifact_id": 16024834883
+    }
+  ],
+  "limitations": "CI261 is architecture reference, not approval of new runtime, collision, navigation, building tiers or roof-off art. No raw binary GitHub upload in this batch."
+}
