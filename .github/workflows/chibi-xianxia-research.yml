@@ -21,6 +21,18 @@ jobs:
           persist-credentials: false
           sparse-checkout: tools/art/chibi_xianxia_research
           sparse-checkout-cone-mode: false
+      - name: Initialize durable lab evidence
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/chibi-lab" "$RUNNER_TEMP/chibi-sources"
+          printf 'commit=%s\nrun=%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > "$RUNNER_TEMP/chibi-lab/run-context.txt"
+      - name: Install acquisition and image-processing dependencies
+        run: |
+          python -m pip install pillow playwright
+          python -m py_compile tools/art/chibi_xianxia_research/*.py
+      - name: Acquire only free explicitly offered Xianxia models through public download UI
+        run: |
+          python tools/art/chibi_xianxia_research/acquire.py "$RUNNER_TEMP/chibi-sources" "$RUNNER_TEMP/chibi-lab"
       - name: Restore exact historical AT10 research baseline
         uses: actions/download-artifact@v4
         with:
@@ -29,26 +41,42 @@ jobs:
           run-id: 47517895269
           name: at10-jade-cultivator-fb72a2b5044b523ac1a19e44877dc957b5b967ab
           path: ${{ runner.temp }}/at10-original
-      - name: Install CI281 Blender 5.0.1 with official checksum verification
+      - name: Install CI281 Blender 5.0.1 with official mirror and checksum verification
         shell: bash
         run: |
           set -euo pipefail
-          BLENDER_RELEASE=https://download.blender.org/release/Blender5.0
           BLENDER_ARCHIVE=blender-5.0.1-linux-x64.tar.xz
           BLENDER_DIR="$RUNNER_TEMP/tmb-blender-5.0.1"
-          mkdir -p "$BLENDER_DIR" "$RUNNER_TEMP/chibi-lab" "$RUNNER_TEMP/chibi-sources"
-          curl --fail --show-error --silent --location --retry 3 "$BLENDER_RELEASE/$BLENDER_ARCHIVE" -o "$BLENDER_DIR/$BLENDER_ARCHIVE"
-          curl --fail --show-error --silent --location --retry 3 "$BLENDER_RELEASE/blender-5.0.1.sha256" -o "$BLENDER_DIR/blender-5.0.1.sha256"
-          (cd "$BLENDER_DIR" && awk -v name="$BLENDER_ARCHIVE" '$2 == name || $2 == "*" name {print}' blender-5.0.1.sha256 | sha256sum -c -)
-          tar -xJf "$BLENDER_DIR/$BLENDER_ARCHIVE" -C "$BLENDER_DIR" --strip-components=1
-          "$BLENDER_DIR/blender" --version | tee "$RUNNER_TEMP/chibi-lab/blender-version.txt"
-          grep -Fx "Blender 5.0.1" "$RUNNER_TEMP/chibi-lab/blender-version.txt"
-          "$BLENDER_DIR/blender" -b --factory-startup --disable-autoexec --python-exit-code 1 --python-expr 'import bpy; print("REAL_BPY", bpy.app.version_string)'
+          EVIDENCE="$RUNNER_TEMP/chibi-lab"
+          mkdir -p "$BLENDER_DIR"
+          cd "$BLENDER_DIR"
+          # Official release endpoint and official mirror service; do not change version.
+          installed=false
+          for base in https://download.blender.org/release/Blender5.0 https://mirror.blender.org/release/Blender5.0; do
+            printf 'Trying official release source: %s\n' "$base" | tee -a "$EVIDENCE/blender-download.txt"
+            rm -f "$BLENDER_ARCHIVE.part" blender-5.0.1.sha256 expected.sha256
+            if curl --fail --show-error --silent --location --retry 2 --connect-timeout 15 --max-time 60 "$base/blender-5.0.1.sha256" -o blender-5.0.1.sha256 2>>"$EVIDENCE/blender-download.txt" &&
+              awk -v name="$BLENDER_ARCHIVE" '$2 == name || $2 == "*" name {print}' blender-5.0.1.sha256 > expected.sha256 &&
+              test "$(wc -l < expected.sha256)" -eq 1 &&
+              grep -Eq '^[[:xdigit:]]{64}[[:space:]]+\*?blender-5\.0\.1-linux-x64\.tar\.xz$' expected.sha256 &&
+              curl --fail --show-error --silent --location --retry 2 --connect-timeout 15 --max-time 240 "$base/$BLENDER_ARCHIVE" -o "$BLENDER_ARCHIVE.part" 2>>"$EVIDENCE/blender-download.txt"; then
+              mv "$BLENDER_ARCHIVE.part" "$BLENDER_ARCHIVE"
+              if sha256sum -c expected.sha256 | tee -a "$EVIDENCE/blender-download.txt"; then
+                cp expected.sha256 "$EVIDENCE/blender-archive-expected.sha256"
+                sha256sum "$BLENDER_ARCHIVE" > "$EVIDENCE/blender-archive-actual.sha256"
+                printf 'Verified source: %s\n' "$base" | tee -a "$EVIDENCE/blender-download.txt"
+                installed=true
+                break
+              fi
+            fi
+            printf 'Unavailable or checksum verification failed: %s\n' "$base" | tee -a "$EVIDENCE/blender-download.txt"
+          done
+          test "$installed" = true
+          tar -xJf "$BLENDER_ARCHIVE" -C "$BLENDER_DIR" --strip-components=1
+          "$BLENDER_DIR/blender" --version | tee "$EVIDENCE/blender-version.txt"
+          grep -Fx "Blender 5.0.1" "$EVIDENCE/blender-version.txt"
+          "$BLENDER_DIR/blender" -b --factory-startup --disable-autoexec --python-exit-code 1 --python-expr 'import bpy; assert bpy.app.version_string == "5.0.1"; assert bpy.app.build_hash.decode().startswith("a3db93c5b259"); print("REAL_BPY", bpy.app.version_string, bpy.app.build_hash.decode())' | tee "$EVIDENCE/blender-runtime.txt"
           echo "BLENDER_BIN=$BLENDER_DIR/blender" >> "$GITHUB_ENV"
-      - name: Install acquisition and image-processing dependencies
-        run: |
-          python -m pip install pillow playwright
-          python -m py_compile tools/art/chibi_xianxia_research/*.py
       - name: Inspect and render original AT10 Blender scene (not an approved master)
         run: |
           set -euo pipefail
@@ -57,9 +85,6 @@ jobs:
           echo "1f5057a3ae14da11cec9073d06386680e8a60e95affbf617cd63c56087c3a7c6  $BASE" | sha256sum -c -
           sha256sum "$BASE" > "$RUNNER_TEMP/chibi-lab/at10-source-sha256.txt"
           "$BLENDER_BIN" -b -t 4 --factory-startup --disable-autoexec --python-exit-code 1 --python tools/art/chibi_xianxia_research/render.py -- "$BASE" "$RUNNER_TEMP/chibi-lab/AT10" AT10
-      - name: Acquire only free explicitly offered Xianxia models through public download UI
-        run: |
-          python tools/art/chibi_xianxia_research/acquire.py "$RUNNER_TEMP/chibi-sources" "$RUNNER_TEMP/chibi-lab"
       - name: Analyze real downloaded models and render with comparable research camera
         shell: bash
         run: |
