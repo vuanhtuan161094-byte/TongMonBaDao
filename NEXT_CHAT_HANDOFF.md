@@ -1,6 +1,8 @@
 <!-- TMB_CURRENT_HANDOFF_BEGIN -->
 # NEXT CHAT — IMPERIAL R1 EXTERIOR FREEZE / EIGHT PROFESSION LIVING REVIEW
 Owner: chốt R1 if good, defer CLOSED/OPEN, show eight professions. CI272 success at 296eea0a; exact ZIP16034958930 and inner hashes independently verified, both images inspected. Exterior freeze 825 scenery,11956 original meshes,184x160,25:13. New [imperial-workers] CI loads exact frozen blend and adds 40 visual-only samples, 5 per canonical profession, existing AT13 frames/pivot/scale, actual foot support and camera clearance. Logistics missing dedicated uniform: representative existing forestry transport pose only for review; no runtime substitution. Artifact is craft activity, not ninth profession. No gameplay/Save/VFX/runtime edits or roof opening. CURRENT_CHECKPOINT §22 + docs/art/IMPERIAL_TOTAL_ART_DIRECTION.md. Check exact new CI/HEAD, actual full and five close-ups, hashes and unchanged geometry. No local Blender, no actual worker result before CI. No new branch, main merge or cancellation.
+### Parallel scoped PVE handoff
+CI273 bc68079d FAIL tick5517, 2 natural completed trips/9 kills, 256LT realized gross incl sales, 184 medicine quote. Exact CI252 source remains sole accepted Save; no new artifact. CI274 smoke does not revalidate PVE. CURRENT_CHECKPOINT §23 and docs/qa/pve_closure_20261207/README.md. Diagnostic candidate preserves nested validator detail and failed-probe log with existing CI, no mechanic change; inspect exact result and address concrete Save blocker only. Keep art review unchanged; EXP/Core/Boss/+25 LOCK, ECONOMY FREEZE, VFX HOLD, no video/CI cancellation/main merge.
 <!-- TMB_CURRENT_HANDOFF_END -->
 
 ---

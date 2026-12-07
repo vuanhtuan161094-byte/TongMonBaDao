@@ -1101,7 +1101,9 @@ static func reconcile_loaded_v2_pve(state: SimulationState) -> Dictionary:
             return {"ok":false,"reason":"claimed_encounter_has_active_snapshot"}
         var restored := restore_state(state,snapshot)
         if not bool(restored.get("ok",false)):
-            return {"ok":false,"reason":"legacy_encounter_snapshot_invalid","detail":restored.get("reason","unknown")}
+            # Keep the precise restore validator failure in the durable-save error.
+            # Do not repair, ignore or accept an invalid combat snapshot on load.
+            return {"ok":false,"reason":"legacy_encounter_snapshot_invalid","detail":"%s encounter=%s validator=%s" % [str(restored.get("reason","unknown")),id,str(restored.get("detail",""))]}
         var session: HuntingPveRunV2 = restored["session"]
         var terminal := not session.battle.active
         var previous_receipt = state.sect.v2_pve_settlement_receipts.get(id,null)

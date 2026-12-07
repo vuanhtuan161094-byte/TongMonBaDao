@@ -398,7 +398,13 @@ jobs:
             test "$R24_EARNED_SOURCE_RUN_ID" = 47676755338
             cp "$save_dir/qa_r24_earned_late_game_checkpoint.json" "$RUNNER_TEMP/pve-closure-before.json"
           fi
-          bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/r24_earned_late_game_playthrough_test.gd
+          if [[ "$R24_PVE_CLOSURE" == 1 ]]; then
+            mkdir -p pve-closure-evidence
+            # Preserve strict exit status with pipefail; retain diagnostics even on failure.
+            bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/r24_earned_late_game_playthrough_test.gd 2>&1 | tee pve-closure-evidence/earned_probe.log
+          else
+            bash tools/qa/run_godot_strict.sh --headless --path godot --script res://tests/simulation/r24_earned_late_game_playthrough_test.gd
+          fi
           test -s "$save_dir/qa_r24_earned_late_game_one_save.json"
           test -s "$save_dir/qa_r24_earned_late_game_checkpoint.json"
       - name: Upload earned-only QA Save for continuation
