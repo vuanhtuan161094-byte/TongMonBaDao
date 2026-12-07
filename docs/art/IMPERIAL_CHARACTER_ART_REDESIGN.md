@@ -10,7 +10,7 @@ All 24 idle_front_00.png PNG bytes at the same pin were fetched through the auth
 - Proposed authoring canvas 384×384 RGBA, pivot (192,356), anatomical crown y≈56, H≈300px. These are provisional targets, not measured current asset dimensions, actual runtime values or forced global scale. Neutral consistent stance and projection; annotate crown/chin, eyes, shoulders, wrists, hips, knees, soles; separate hair, props, shadow. Uniform resize/translation for initial registration only. Never normalize by per-frame alpha bbox or weapon extent. No new runtime scale.
 - After an approved reference, compare same-family anatomical H within 3%, mixed family 5%, ground ≤1 source px on neutral stand; account for projection and stance, not arbitrary resizing. Review 72/96/192px on light/dark scene references, not only enlarged illustration. Native actual PvE and MAP01 scale/camera gate deferred; 72px is review size only. One common registration scale per actor, no camera changes.
 - 60–70% subdued base fabric, 20–30% secondary material, ≤10% high-contrast accents as initial guide; white/ivory identities exempt. Upper-left key light, restrained rim, face focal point, large distinguishing forms before tiny trim. Colors alone insufficient.
-- Four independently authored directions front/right/back/left (existing keys); align approved projection/facing, no blind mirror of asymmetric hair/trim/hands. Neutral body master no VFX, text, ground shadow or held weapon. Props independently authored per existing weapon family and kept separate. No weapon redesign/mechanic changes.
+- Four independently authored directions front/right/back/left (existing keys); align approved projection/facing, no blind mirror of asymmetric hair/trim/hands. Neutral armed master no VFX, text or ground shadow; the representative held weapon is illustrated directly with the body per Owner A below. Existing equipment mechanics and live prop bindings unchanged.
 - First static concept pair requires explicit owner approval; preserve existing live/source sets. No new animation, rig, mass rendering, Studio, frame compiler, Godot changes or runtime acceptance in C.
 
 ## All 24 source-backed design cards
@@ -75,3 +75,22 @@ Kiếm: refined vertical; Đao: heavy asymmetric shoulder, broad flowing garment
 
 ## Gate and handoff
 24/24 original frontal samples inspected; 24/24 detailed design briefs, draft art criteria. No new illustrated masters produced, no alpha/landmark measurement, no directional completeness or animation diagnosis verified, no art acceptance. Retain live AS-CHAR, Save, gameplay, EXP/Core/Boss/economy/VFX HOLD. Existing Imperial MAP01/eight professions and PvE queues unchanged; eight occupations are not twelve combat schools. Next owner choice: approve/refine static criteria then commission only AS48/49 static master pair, compare source/candidate at actual reference sizes, verify against AS50/51 proportion divergence, stop if identity or quality fails. After pair acceptance, expand static pairs; only later separately authorize frame-by-frame. No merge, new branch, cancellation or runtime activation.
+
+## Owner A — IMPERIAL ARMED CHARACTER MASTER (2026-12-07)
+
+**Full-body Armed Sprite is the candidate authoring standard.** Supersedes the separate-held-prop authoring requirement for new basic combat character candidates only. Existing AS48–71 runtime/source, socket manifests and equipment art remain untouched. A fixed representative class weapon is illustrated in the hand as part of the complete body pose, including correct finger overlap, perspective, hand grip and occlusion. No forced live gear appearance sync: equipment stats, inventory, icons and actual weapon data remain independent and unchanged. Alternative equipment skins may be considered later only under a separate owner gate. VFX, skill energy, projectiles, trails, impacts, summons and ground shadows stay independent. No rig and no automatic socket overlay on these future baked candidates.
+
+Static pilot only: AS48 Kiếm Tu nam and AS49 Kiếm Tu nữ, four separate views each front/right/back/left in the same neutral armed stance, consistent projection and anatomy. Keep AS48 silver hair/high ponytail, violet eyes, midnight-blue robe, jade/turquoise trim, antique gold; AS49 silver hair/bun, crimson eyes, black-silver-wine-red robe, original floral hair ornament. Refine head/body toward proposed 2.9–3.2 anatomical head-lengths; do not blindly resize hair or sword bounds. Both have same proposed anatomical height, not same overall alpha bounds. Draw a proportionate straight double-edged jian, right-hand grip in each view, inspired by existing approved-liked jian silhouette; male navy/turquoise, female wine-red/silver accents. No extra swords, baked light, labels across figures, cropped sword, missing limbs, or mirror shortcut. A two-row four-column concept review sheet is NOT eight registered game masters; independent crops/registration and actual scale/alpha/landmark QA remain required after visual approval. Original front source blobs AS48 81aa6713b1769d2d794b7ea11dd6eb59c482b5ba; AS49 bf36e05363b75acc214bcb9d65eac1f8110017dd; source jian 134101c95d4cd9a4b8261400d9f64889ed2d7942. These exact PNGs were fetched and visually inspected.
+
+### Compact animation direction — DESIGN ONLY
+| Existing clip key | Target authored cels |
+|---|---:|
+| idle | 4 |
+| walk (walk/run art cadence to review later) | 6 |
+| attack | 6 |
+| cast | 6 |
+| hit | 2 |
+| downed | 4 |
+| Total per direction | 28 |
+
+112 cels/actor, 2688 for 24 actors × four directions as planning target, not production quota or current completion count. Prefer readable anticipation, contact, recovery and unequal frame durations over artificial intermediate cels; existing runtime timing/60 FPS rendering and actual combat receipts are unchanged. No animation production in this packet. No new Studio, no runtime, gameplay, Save, VFX, CI cancellation, new branch or merge. Owner visual gate precedes independently registered RGBA masters and any separate animation pilot. No generated-image archive hash or production acceptance asserted by this document.
