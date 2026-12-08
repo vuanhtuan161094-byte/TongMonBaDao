@@ -216,5 +216,36 @@
     "backup_scope": "Studio task/journal/legacy/inert archive namespaces and unsaved session only; excludes game Save",
     "restore": "one selected record, validate matching shard/pin, preview and confirm, empty key only or identical noop, no overwrite; explicit inert archive for conflicts/stale/corrupt; no rebase",
     "storage": "localStorage plus in-session pending; user-exported portable JSON backup; not cloud sync"
+  },
+  "workspace_s06": {
+    "status": "IMPLEMENTATION_CLOSED_BROWSER_VISUAL_ACCEPTANCE_OPEN",
+    "layout": "four paired field groups plus source/consumer; 18 fields retained per alternative; 10 initial textareas",
+    "dependency": "declared edge flow, claim disclosure cards and HOLD/REVIEW/BLOCK filter; no inferred runtime relation",
+    "navigation": "exact scope transfer Workbench ↔ AI workspace",
+    "acceptance": {
+      "runner": "tools/luna/skill_studio_acceptance.mjs",
+      "fixture": "tmb.skill.spear.pha_tran_thuong.active_01.divine.a",
+      "actual_modules": true,
+      "dom_storage": "simulated",
+      "baseline_checks": 18,
+      "checks": 22,
+      "passed": 22,
+      "chromium": "NOT_RUN_CHECKOUT_NETWORK_BLOCKED",
+      "token_measurement": "NOT_MEASURED"
+    },
+    "measured": {
+      "read_plan_chars": 5442,
+      "read_plan_utf8_bytes": 5450,
+      "handoff_chars": 8066,
+      "handoff_utf8_bytes": 8076,
+      "full_journal_chars": 10290,
+      "backup_chars": 13168,
+      "history_versions": 4,
+      "context_max_chars": 12000,
+      "raw_register_bytes": 3489977,
+      "raw_atlas_bytes": 2835807,
+      "source_pin": "d476f4b3b19b936d2ea5522547217fb332b19e88"
+    },
+    "gate": "FROZEN_LOCAL_REVIEW_ONLY; NOT_GRANTED; no W01–W04 reopen or runtime/Save/CI/VFX/main change"
   }
 }
