@@ -1,0 +1,23 @@
+{
+  "schema": "tmb-skill-studio-branch-v1",
+  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "key": "palm/shared",
+  "name": "Kỹ năng chung",
+  "wave": null,
+  "status": "REFERENCE_ONLY",
+  "pointers": {
+    "quality": null,
+    "latest_branch": null,
+    "prior": null
+  },
+  "directions": [],
+  "alias_conflicts": 6,
+  "rows": [
+    ["tmb.skill.palm.basic.divine.base","Hành Vân Chưởng · Thần Ý","tmb.skill.palm.basic","divine","base","tmb.skill.palm.basic.immortal.base","",4,2,true],
+    ["tmb.skill.palm.basic.human","Hành Vân Chưởng","tmb.skill.palm.basic","human","base","","",4,0,true],
+    ["tmb.skill.palm.basic.immortal.base","Hành Vân Chưởng · Tiên Mạch","tmb.skill.palm.basic","immortal","base","tmb.skill.palm.basic.human","",4,1,true],
+    ["tmb.skill.palm.mobility.divine.base","Tầm Khí Bộ · Thần Ý","tmb.skill.palm.mobility","divine","base","tmb.skill.palm.mobility.immortal.base","",4,5,true],
+    ["tmb.skill.palm.mobility.human","Tầm Khí Bộ","tmb.skill.palm.mobility","human","base","","",4,3,true],
+    ["tmb.skill.palm.mobility.immortal.base","Tầm Khí Bộ · Tiên Mạch","tmb.skill.palm.mobility","immortal","base","tmb.skill.palm.mobility.human","",4,4,true]
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "tmb-skill-studio-branch-v1",
+  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "key": "formation/shared",
+  "name": "Kỹ năng chung",
+  "wave": null,
+  "status": "REFERENCE_ONLY",
+  "pointers": {
+    "quality": null,
+    "latest_branch": null,
+    "prior": null
+  },
+  "directions": [],
+  "alias_conflicts": 0,
+  "rows": [
+    ["tmb.skill.formation.basic.divine.base","Định Tinh Hạ Trận · Thần Tượng Địa Mạch","tmb.skill.formation.basic","divine","base","tmb.skill.formation.basic.immortal.base","",6,2,false],
+    ["tmb.skill.formation.basic.human","Định Tinh Hạ Trận","tmb.skill.formation.basic","human","base","","",6,0,false],
+    ["tmb.skill.formation.basic.immortal.base","Định Tinh Hạ Trận · Tiên Cương Địa Mạch","tmb.skill.formation.basic","immortal","base","tmb.skill.formation.basic.human","",6,1,false],
+    ["tmb.skill.formation.mobility.divine.base","Cửu Cung Du Bộ · Thần Tượng Địa Mạch","tmb.skill.formation.mobility","divine","base","tmb.skill.formation.mobility.immortal.base","",6,5,false],
+    ["tmb.skill.formation.mobility.human","Cửu Cung Du Bộ","tmb.skill.formation.mobility","human","base","","",6,3,false],
+    ["tmb.skill.formation.mobility.immortal.base","Cửu Cung Du Bộ · Tiên Cương Địa Mạch","tmb.skill.formation.mobility","immortal","base","tmb.skill.formation.mobility.human","",6,4,false]
+  ]
+}

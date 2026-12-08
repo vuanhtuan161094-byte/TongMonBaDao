@@ -1,0 +1,23 @@
+{
+  "schema": "tmb-skill-studio-branch-v1",
+  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "key": "dual_blade/shared",
+  "name": "Kỹ năng chung",
+  "wave": "W03",
+  "status": "FROZEN_RESEARCH_NOT_OWNER_OR_RUNTIME_ACCEPTANCE",
+  "pointers": {
+    "quality": null,
+    "latest_branch": null,
+    "prior": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/core_combat_loop_character_build_reconstruction/total_core_identity_combat_receipt_closure"
+  },
+  "directions": [],
+  "alias_conflicts": 0,
+  "rows": [
+    ["tmb.skill.dual_blade.basic.divine.base","Tâm Nhận Song Hành · Thần Mạch","tmb.skill.dual_blade.basic","divine","base","tmb.skill.dual_blade.basic.immortal.base","",2,2,false],
+    ["tmb.skill.dual_blade.basic.human","Tâm Nhận Song Hành","tmb.skill.dual_blade.basic","human","base","","",2,0,false],
+    ["tmb.skill.dual_blade.basic.immortal.base","Tâm Nhận Song Hành · Tiên Mạch","tmb.skill.dual_blade.basic","immortal","base","tmb.skill.dual_blade.basic.human","",2,1,false],
+    ["tmb.skill.dual_blade.mobility.divine.base","Bộ Pháp Lưỡng Bộ · Thần Mạch","tmb.skill.dual_blade.mobility","divine","base","tmb.skill.dual_blade.mobility.immortal.base","",2,5,false],
+    ["tmb.skill.dual_blade.mobility.human","Bộ Pháp Lưỡng Bộ","tmb.skill.dual_blade.mobility","human","base","","",2,3,false],
+    ["tmb.skill.dual_blade.mobility.immortal.base","Bộ Pháp Lưỡng Bộ · Tiên Mạch","tmb.skill.dual_blade.mobility","immortal","base","tmb.skill.dual_blade.mobility.human","",2,4,false]
+  ]
+}

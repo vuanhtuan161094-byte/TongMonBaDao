@@ -1,0 +1,23 @@
+{
+  "schema": "tmb-skill-studio-branch-v1",
+  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "key": "talisman/shared",
+  "name": "Kỹ năng chung",
+  "wave": null,
+  "status": "REFERENCE_ONLY",
+  "pointers": {
+    "quality": null,
+    "latest_branch": null,
+    "prior": null
+  },
+  "directions": [],
+  "alias_conflicts": 0,
+  "rows": [
+    ["tmb.skill.talisman.basic.divine.base","Phù Tâm Dẫn Khí · Thần Ý","tmb.skill.talisman.basic","divine","base","tmb.skill.talisman.basic.immortal.base","",5,2,false],
+    ["tmb.skill.talisman.basic.human","Phù Tâm Dẫn Khí","tmb.skill.talisman.basic","human","base","","",5,0,false],
+    ["tmb.skill.talisman.basic.immortal.base","Phù Tâm Dẫn Khí · Tiên Mạch","tmb.skill.talisman.basic","immortal","base","tmb.skill.talisman.basic.human","",5,1,false],
+    ["tmb.skill.talisman.mobility.divine.base","Phi Phù Hoán Vị · Thần Ý","tmb.skill.talisman.mobility","divine","base","tmb.skill.talisman.mobility.immortal.base","",5,5,false],
+    ["tmb.skill.talisman.mobility.human","Phi Phù Hoán Vị","tmb.skill.talisman.mobility","human","base","","",5,3,false],
+    ["tmb.skill.talisman.mobility.immortal.base","Phi Phù Hoán Vị · Tiên Mạch","tmb.skill.talisman.mobility","immortal","base","tmb.skill.talisman.mobility.human","",5,4,false]
+  ]
+}

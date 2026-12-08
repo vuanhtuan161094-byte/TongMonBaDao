@@ -1,0 +1,23 @@
+{
+  "schema": "tmb-skill-studio-branch-v1",
+  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "key": "poison/shared",
+  "name": "Kỹ năng chung",
+  "wave": null,
+  "status": "REFERENCE_ONLY",
+  "pointers": {
+    "quality": null,
+    "latest_branch": null,
+    "prior": null
+  },
+  "directions": [],
+  "alias_conflicts": 0,
+  "rows": [
+    ["tmb.skill.poison.basic.divine.base","Độc Châm Thường Thức · Thần BASE (Cơ bản)","tmb.skill.poison.basic","divine","base","tmb.skill.poison.basic.immortal.base","",11,4,false],
+    ["tmb.skill.poison.basic.human","Độc Châm Thường Thức","tmb.skill.poison.basic","human","base","","",9,4,false],
+    ["tmb.skill.poison.basic.immortal.base","Độc Châm Thường Thức · Tiên BASE (Cơ bản)","tmb.skill.poison.basic","immortal","base","tmb.skill.poison.basic.human","",10,4,false],
+    ["tmb.skill.poison.mobility.divine.base","Yểm Ảnh Bộ · Thần BASE (Cơ bản)","tmb.skill.poison.mobility","divine","base","tmb.skill.poison.mobility.immortal.base","",11,5,false],
+    ["tmb.skill.poison.mobility.human","Yểm Ảnh Bộ","tmb.skill.poison.mobility","human","base","","",9,5,false],
+    ["tmb.skill.poison.mobility.immortal.base","Yểm Ảnh Bộ · Tiên BASE (Cơ bản)","tmb.skill.poison.mobility","immortal","base","tmb.skill.poison.mobility.human","",10,5,false]
+  ]
+}

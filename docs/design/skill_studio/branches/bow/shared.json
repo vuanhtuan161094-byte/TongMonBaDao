@@ -1,0 +1,23 @@
+{
+  "schema": "tmb-skill-studio-branch-v1",
+  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "key": "bow/shared",
+  "name": "Kỹ năng chung",
+  "wave": null,
+  "status": "REFERENCE_ONLY",
+  "pointers": {
+    "quality": null,
+    "latest_branch": null,
+    "prior": null
+  },
+  "directions": [],
+  "alias_conflicts": 0,
+  "rows": [
+    ["tmb.skill.bow.basic.divine.base","Tiễn Thức Căn Bản · Thần Giai","tmb.skill.bow.basic","divine","base","tmb.skill.bow.basic.immortal.base","",11,0,false],
+    ["tmb.skill.bow.basic.human","Tiễn Thức Căn Bản","tmb.skill.bow.basic","human","base","","",9,0,false],
+    ["tmb.skill.bow.basic.immortal.base","Tiễn Thức Căn Bản · Tiên Giai","tmb.skill.bow.basic","immortal","base","","",10,0,false],
+    ["tmb.skill.bow.mobility.divine.base","Thu Vũ Bộ · Thần Giai","tmb.skill.bow.mobility","divine","base","tmb.skill.bow.mobility.immortal.base","",11,1,false],
+    ["tmb.skill.bow.mobility.human","Thu Vũ Bộ","tmb.skill.bow.mobility","human","base","","",9,1,false],
+    ["tmb.skill.bow.mobility.immortal.base","Thu Vũ Bộ · Tiên Giai","tmb.skill.bow.mobility","immortal","base","","",10,1,false]
+  ]
+}

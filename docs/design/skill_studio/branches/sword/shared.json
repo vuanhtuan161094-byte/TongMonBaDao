@@ -1,0 +1,23 @@
+{
+  "schema": "tmb-skill-studio-branch-v1",
+  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "key": "sword/shared",
+  "name": "Kỹ năng chung",
+  "wave": "W01",
+  "status": "FROZEN_RESEARCH_NOT_OWNER_OR_RUNTIME_ACCEPTANCE",
+  "pointers": {
+    "quality": null,
+    "latest_branch": null,
+    "prior": "/pending_systems_review/final_shared_contract/mechanic_redesign/identity_combo_closure/final_numeric_function"
+  },
+  "directions": [],
+  "alias_conflicts": 0,
+  "rows": [
+    ["tmb.skill.sword.basic.divine.base","Tâm Kiếm Nhập Môn · Thần Giai","tmb.skill.sword.basic","divine","base","tmb.skill.sword.basic.immortal.base","",0,2,false],
+    ["tmb.skill.sword.basic.human","Tâm Kiếm Nhập Môn","tmb.skill.sword.basic","human","base","","",0,0,false],
+    ["tmb.skill.sword.basic.immortal.base","Tâm Kiếm Nhập Môn · Tiên Giai","tmb.skill.sword.basic","immortal","base","tmb.skill.sword.basic.human","",0,1,false],
+    ["tmb.skill.sword.mobility.divine.base","Đạp Kiếm Tầm Phong · Thần Giai","tmb.skill.sword.mobility","divine","base","tmb.skill.sword.mobility.immortal.base","",0,5,false],
+    ["tmb.skill.sword.mobility.human","Đạp Kiếm Tầm Phong","tmb.skill.sword.mobility","human","base","","",0,3,false],
+    ["tmb.skill.sword.mobility.immortal.base","Đạp Kiếm Tầm Phong · Tiên Giai","tmb.skill.sword.mobility","immortal","base","tmb.skill.sword.mobility.human","",0,4,false]
+  ]
+}

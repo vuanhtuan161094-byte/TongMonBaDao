@@ -1,0 +1,23 @@
+{
+  "schema": "tmb-skill-studio-branch-v1",
+  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "key": "spear/shared",
+  "name": "Kỹ năng chung",
+  "wave": "W04",
+  "status": "FROZEN_RESEARCH_NOT_OWNER_OR_RUNTIME_ACCEPTANCE",
+  "pointers": {
+    "quality": null,
+    "latest_branch": null,
+    "prior": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/w04_divine_evolution_combat_loop_reconstruction/signature_combat_character_build_final_reforge"
+  },
+  "directions": [],
+  "alias_conflicts": 0,
+  "rows": [
+    ["tmb.skill.spear.basic.divine.base","Thương Thức Khai Môn · Thần Mạch","tmb.skill.spear.basic","divine","base","tmb.skill.spear.basic.immortal.base","",3,2,false],
+    ["tmb.skill.spear.basic.human","Thương Thức Khai Môn","tmb.skill.spear.basic","human","base","","",3,0,false],
+    ["tmb.skill.spear.basic.immortal.base","Thương Thức Khai Môn · Tiên Mạch","tmb.skill.spear.basic","immortal","base","tmb.skill.spear.basic.human","",3,1,false],
+    ["tmb.skill.spear.mobility.divine.base","Bộ Pháp Tầm Phong · Thần Mạch","tmb.skill.spear.mobility","divine","base","tmb.skill.spear.mobility.immortal.base","",3,5,false],
+    ["tmb.skill.spear.mobility.human","Bộ Pháp Tầm Phong","tmb.skill.spear.mobility","human","base","","",3,3,false],
+    ["tmb.skill.spear.mobility.immortal.base","Bộ Pháp Tầm Phong · Tiên Mạch","tmb.skill.spear.mobility","immortal","base","tmb.skill.spear.mobility.human","",3,4,false]
+  ]
+}

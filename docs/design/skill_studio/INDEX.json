@@ -1,0 +1,675 @@
+{
+  "schema": "tmb-skill-studio-v1",
+  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "freeze": "W01_W04_DESIGN_FREEZE_Q05_PARKED",
+  "counts": {
+    "schools": 12,
+    "branches": 36,
+    "families": 420,
+    "ids": 2196,
+    "shared_groups": 12,
+    "w01_w04_ids": 732,
+    "directions": 24,
+    "builds": 48
+  },
+  "locks": [
+    "EXP",
+    "Core",
+    "Boss",
+    "+25",
+    "ECONOMY FREEZE",
+    "VFX HOLD",
+    "ONE GAME",
+    "Web only",
+    "Save unchanged",
+    "no CI cancellation",
+    "no merge main"
+  ],
+  "held": [
+    "B1–B7",
+    "AT01–05",
+    "M15–22 (M17 selected envelope only)",
+    "RD01–09",
+    "Root OFF",
+    "D7 Core",
+    "typed identity",
+    "source/codex/rare",
+    "W04 four/22 + three design-selected signatures; implementation HOLD"
+  ],
+  "register": "docs/design/TMB_MASTER_CULTIVATION_SKILL_DECISIONS_20261207.json",
+  "atlas": "docs/design/TMB_TOTAL_SKILL_ATLAS.html",
+  "presentation": "godot/data/presentation/pixel_fantasy_skill_atlas_v1.json",
+  "handoff": "docs/design/TMB_SKILL_STUDIO_HANDOFF.json",
+  "catalogs": [
+    "godot/data/combat/v63_sword_combat_catalog.json",
+    "godot/data/combat/v63_blade_combat_catalog.json",
+    "godot/data/combat/v63_dual_blade_combat_catalog.json",
+    "godot/data/combat/v63_spear_combat_catalog.json",
+    "godot/data/combat/v63_palm_combat_catalog.json",
+    "godot/data/combat/v63_talisman_combat_catalog.json",
+    "godot/data/combat/v63_formation_combat_catalog.json",
+    "godot/data/combat/v63_curse_combat_catalog.json",
+    "godot/data/combat/v63_summon_combat_catalog.json",
+    "godot/data/combat/v63_human_combat_catalog.json",
+    "godot/data/combat/v63_immortal_combat_catalog.json",
+    "godot/data/combat/v63_divine_combat_catalog.json"
+  ],
+  "source_blobs": {
+    "docs/design/TMB_MASTER_CULTIVATION_SKILL_DECISIONS_20261207.json": "d6d1c7d3221be7e236fe3528080c1a808bede9e7",
+    "docs/design/TMB_TOTAL_SKILL_ATLAS.html": "996d7544b12c11062ca141a2613ed25bb8bdb6d0",
+    "godot/data/presentation/pixel_fantasy_skill_atlas_v1.json": "e595cf4e4dba932c7caaa17a0d50219a356ed9f8",
+    "godot/data/combat/v63_sword_combat_catalog.json": "091a54335feb8ed2b6d328974c0540ef0357c189",
+    "godot/data/combat/v63_blade_combat_catalog.json": "d9c2d7c2ad5eab5a08ce14988f238d72e4dd17d9",
+    "godot/data/combat/v63_dual_blade_combat_catalog.json": "ee69757422c86e45de513cb0f742c7cdb982516f",
+    "godot/data/combat/v63_spear_combat_catalog.json": "dbebe1ee832ff330ef9f5b5e6b3606dd96f46600",
+    "godot/data/combat/v63_palm_combat_catalog.json": "e016f4e312a796bc8a6ba644b71885aeafbe2fbe",
+    "godot/data/combat/v63_talisman_combat_catalog.json": "0c73a6eed4b5f749752c051a0a924870e213d58e",
+    "godot/data/combat/v63_formation_combat_catalog.json": "db2a568b1c89970eb00363cd68a84b1fc54f5435",
+    "godot/data/combat/v63_curse_combat_catalog.json": "fd08e7d9f3dc2731ef134d1d444b1ca3a7619a41",
+    "godot/data/combat/v63_summon_combat_catalog.json": "f24942701b82b6f64be018f91119532b30490a48",
+    "godot/data/combat/v63_human_combat_catalog.json": "dd0d74b7ec82ccaad03756eef6d6bdb3359484df",
+    "godot/data/combat/v63_immortal_combat_catalog.json": "96a9339ba4d211d1dfc4abde6206462f854f21c0",
+    "godot/data/combat/v63_divine_combat_catalog.json": "ced59e0dc9957259882c939546694a5766b95021"
+  },
+  "row_fields": [
+    "id",
+    "presentation_name",
+    "family_id",
+    "tier",
+    "lineage",
+    "parent_id",
+    "rarity",
+    "catalog_index",
+    "skills_index",
+    "alias_conflict"
+  ],
+  "latest": {
+    "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth",
+    "anchor": "total-signature-skill-character-build-depth",
+    "w04_precedence": {
+      "source": "9207d046b72a0b80df9c4fe765fa06954f44016d",
+      "registerKey": "total_skill_mechanic_authoring.w04_divine_evolution_combat_loop_reconstruction.signature_combat_character_build_final_reforge",
+      "scope": "three exact ultimate research signatures, A04 separate; four/22 unchanged"
+    }
+  },
+  "waves": {
+    "W01": {
+      "school": "sword",
+      "anchor": "w01-total-identity-combo",
+      "prior": "/pending_systems_review/final_shared_contract/mechanic_redesign/identity_combo_closure/final_numeric_function"
+    },
+    "W02": {
+      "school": "blade",
+      "anchor": "final-character-combat-decision-cross-school-identity",
+      "prior": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/core_combat_loop_character_build_reconstruction/final_character_combat_decision_cross_school_identity"
+    },
+    "W03": {
+      "school": "dual_blade",
+      "anchor": "w02-w03-total-core-identity-combat-receipt-closure",
+      "prior": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/core_combat_loop_character_build_reconstruction/total_core_identity_combat_receipt_closure"
+    },
+    "W04": {
+      "school": "spear",
+      "anchor": "w04-signature-combat-character-build-final-reforge",
+      "prior": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/w04_divine_evolution_combat_loop_reconstruction/signature_combat_character_build_final_reforge"
+    }
+  },
+  "decisions": [
+    {
+      "id": "M01",
+      "status": "OWNER_LOCKED",
+      "pointer": "/decisions/0"
+    },
+    {
+      "id": "M02",
+      "status": "OWNER_LOCKED",
+      "pointer": "/decisions/1"
+    },
+    {
+      "id": "M03",
+      "status": "OWNER_LOCKED",
+      "pointer": "/decisions/2"
+    },
+    {
+      "id": "M04",
+      "status": "OWNER_LOCKED",
+      "pointer": "/decisions/3"
+    },
+    {
+      "id": "M05",
+      "status": "OWNER_LOCKED",
+      "pointer": "/decisions/4"
+    },
+    {
+      "id": "M06",
+      "status": "OWNER_LOCKED",
+      "pointer": "/decisions/5"
+    },
+    {
+      "id": "M07",
+      "status": "OWNER_LOCKED",
+      "pointer": "/decisions/6"
+    },
+    {
+      "id": "M08",
+      "status": "OWNER_LOCKED",
+      "pointer": "/decisions/7"
+    },
+    {
+      "id": "M09",
+      "status": "OWNER_LOCKED",
+      "pointer": "/decisions/8"
+    },
+    {
+      "id": "M10",
+      "status": "OWNER_LOCKED",
+      "pointer": "/decisions/9"
+    },
+    {
+      "id": "M11",
+      "status": "OWNER_LOCKED",
+      "pointer": "/decisions/10"
+    },
+    {
+      "id": "M12",
+      "status": "OWNER_LOCKED",
+      "pointer": "/decisions/11"
+    },
+    {
+      "id": "M13",
+      "status": "OWNER_LOCKED",
+      "pointer": "/decisions/12"
+    },
+    {
+      "id": "M14",
+      "status": "OWNER_LOCKED",
+      "pointer": "/decisions/13"
+    },
+    {
+      "id": "M15",
+      "status": "PENDING",
+      "pointer": "/pending_systems_review/decisions/0"
+    },
+    {
+      "id": "M16",
+      "status": "PENDING",
+      "pointer": "/pending_systems_review/decisions/1"
+    },
+    {
+      "id": "M17",
+      "status": "PENDING",
+      "pointer": "/pending_systems_review/decisions/2"
+    },
+    {
+      "id": "M18",
+      "status": "PENDING",
+      "pointer": "/pending_systems_review/decisions/3"
+    },
+    {
+      "id": "M19",
+      "status": "PENDING",
+      "pointer": "/pending_systems_review/decisions/4"
+    },
+    {
+      "id": "M20",
+      "status": "PENDING",
+      "pointer": "/pending_systems_review/decisions/5"
+    },
+    {
+      "id": "M21",
+      "status": "PENDING",
+      "pointer": "/pending_systems_review/decisions/6"
+    },
+    {
+      "id": "M22",
+      "status": "PENDING",
+      "pointer": "/pending_systems_review/decisions/7"
+    }
+  ],
+  "warnings": [
+    {
+      "path": "godot/data/combat/v63_palm_combat_catalog.json",
+      "count": 183,
+      "first": [
+        "tmb.skill.palm.basic.human",
+        "tmb.skill.dual_blade.basic.human",
+        0
+      ],
+      "status": "HOLD_SOURCE_ALIAS_CONFLICT; exact id navigation only; no runtime acceptance"
+    }
+  ],
+  "branches": {
+    "blade/cuong_dao": {
+      "name": "Cuồng Đao",
+      "school": "Đao Tu",
+      "wave": "W02",
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/blade/cuong_dao.json",
+      "alias_conflicts": 0
+    },
+    "blade/shared": {
+      "name": "Kỹ năng chung",
+      "school": "Đao Tu",
+      "wave": "W02",
+      "ids": 6,
+      "families": 2,
+      "shard": "branches/blade/shared.json",
+      "alias_conflicts": 0
+    },
+    "blade/tram_phach_dao": {
+      "name": "Trảm Phách Đao",
+      "school": "Đao Tu",
+      "wave": "W02",
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/blade/tram_phach_dao.json",
+      "alias_conflicts": 0
+    },
+    "blade/tran_dao": {
+      "name": "Trấn Đao",
+      "school": "Đao Tu",
+      "wave": "W02",
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/blade/tran_dao.json",
+      "alias_conflicts": 0
+    },
+    "bow/liep_anh": {
+      "name": "Liệp Ảnh",
+      "school": "Cung Tu",
+      "wave": null,
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/bow/liep_anh.json",
+      "alias_conflicts": 0
+    },
+    "bow/linh_tien": {
+      "name": "Linh Tiễn",
+      "school": "Cung Tu",
+      "wave": null,
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/bow/linh_tien.json",
+      "alias_conflicts": 0
+    },
+    "bow/shared": {
+      "name": "Kỹ năng chung",
+      "school": "Cung Tu",
+      "wave": null,
+      "ids": 6,
+      "families": 2,
+      "shard": "branches/bow/shared.json",
+      "alias_conflicts": 0
+    },
+    "bow/thien_vu": {
+      "name": "Thiên Vũ",
+      "school": "Cung Tu",
+      "wave": null,
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/bow/thien_vu.json",
+      "alias_conflicts": 0
+    },
+    "curse/ho_menh_chu": {
+      "name": "Hộ Mệnh Chú",
+      "school": "Chú Tu",
+      "wave": null,
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/curse/ho_menh_chu.json",
+      "alias_conflicts": 0
+    },
+    "curse/phe_linh_chu": {
+      "name": "Phệ Linh Chú",
+      "school": "Chú Tu",
+      "wave": null,
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/curse/phe_linh_chu.json",
+      "alias_conflicts": 0
+    },
+    "curse/shared": {
+      "name": "Kỹ năng chung",
+      "school": "Chú Tu",
+      "wave": null,
+      "ids": 6,
+      "families": 2,
+      "shard": "branches/curse/shared.json",
+      "alias_conflicts": 0
+    },
+    "curse/tran_hon_chu": {
+      "name": "Trấn Hồn Chú",
+      "school": "Chú Tu",
+      "wave": null,
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/curse/tran_hon_chu.json",
+      "alias_conflicts": 0
+    },
+    "dual_blade/anh_nhan": {
+      "name": "Ảnh Nhẫn",
+      "school": "Song Đao",
+      "wave": "W03",
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/dual_blade/anh_nhan.json",
+      "alias_conflicts": 0
+    },
+    "dual_blade/huyet_nguyet": {
+      "name": "Huyết Nguyệt",
+      "school": "Song Đao",
+      "wave": "W03",
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/dual_blade/huyet_nguyet.json",
+      "alias_conflicts": 0
+    },
+    "dual_blade/lien_hoan": {
+      "name": "Liên Hoàn",
+      "school": "Song Đao",
+      "wave": "W03",
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/dual_blade/lien_hoan.json",
+      "alias_conflicts": 0
+    },
+    "dual_blade/shared": {
+      "name": "Kỹ năng chung",
+      "school": "Song Đao",
+      "wave": "W03",
+      "ids": 6,
+      "families": 2,
+      "shard": "branches/dual_blade/shared.json",
+      "alias_conflicts": 0
+    },
+    "fist/ba_quyen": {
+      "name": "Bá Quyền",
+      "school": "Quyền Tu",
+      "wave": null,
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/fist/ba_quyen.json",
+      "alias_conflicts": 0
+    },
+    "fist/huyet_quyen": {
+      "name": "Huyết Quyền",
+      "school": "Quyền Tu",
+      "wave": null,
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/fist/huyet_quyen.json",
+      "alias_conflicts": 0
+    },
+    "fist/kim_cang": {
+      "name": "Kim Cang",
+      "school": "Quyền Tu",
+      "wave": null,
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/fist/kim_cang.json",
+      "alias_conflicts": 0
+    },
+    "fist/shared": {
+      "name": "Kỹ năng chung",
+      "school": "Quyền Tu",
+      "wave": null,
+      "ids": 6,
+      "families": 2,
+      "shard": "branches/fist/shared.json",
+      "alias_conflicts": 0
+    },
+    "formation/phong_toa_tran": {
+      "name": "Phong Tỏa Trận",
+      "school": "Trận Tu",
+      "wave": null,
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/formation/phong_toa_tran.json",
+      "alias_conflicts": 0
+    },
+    "formation/sat_phat_tran": {
+      "name": "Sát Phạt Trận",
+      "school": "Trận Tu",
+      "wave": null,
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/formation/sat_phat_tran.json",
+      "alias_conflicts": 0
+    },
+    "formation/shared": {
+      "name": "Kỹ năng chung",
+      "school": "Trận Tu",
+      "wave": null,
+      "ids": 6,
+      "families": 2,
+      "shard": "branches/formation/shared.json",
+      "alias_conflicts": 0
+    },
+    "formation/tu_linh_tran": {
+      "name": "Tụ Linh Trận",
+      "school": "Trận Tu",
+      "wave": null,
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/formation/tu_linh_tran.json",
+      "alias_conflicts": 0
+    },
+    "palm/han_ngoc_chuong": {
+      "name": "Hàn Ngọc Chưởng",
+      "school": "Chưởng Tu",
+      "wave": null,
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/palm/han_ngoc_chuong.json",
+      "alias_conflicts": 59
+    },
+    "palm/hoi_phong_chuong": {
+      "name": "Hồi Phong Chưởng",
+      "school": "Chưởng Tu",
+      "wave": null,
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/palm/hoi_phong_chuong.json",
+      "alias_conflicts": 59
+    },
+    "palm/liet_duong_chuong": {
+      "name": "Liệt Dương Chưởng",
+      "school": "Chưởng Tu",
+      "wave": null,
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/palm/liet_duong_chuong.json",
+      "alias_conflicts": 59
+    },
+    "palm/shared": {
+      "name": "Kỹ năng chung",
+      "school": "Chưởng Tu",
+      "wave": null,
+      "ids": 6,
+      "families": 2,
+      "shard": "branches/palm/shared.json",
+      "alias_conflicts": 6
+    },
+    "poison/co_doc": {
+      "name": "Cổ Độc",
+      "school": "Độc Tu",
+      "wave": null,
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/poison/co_doc.json",
+      "alias_conflicts": 0
+    },
+    "poison/doc_cham": {
+      "name": "Độc Châm",
+      "school": "Độc Tu",
+      "wave": null,
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/poison/doc_cham.json",
+      "alias_conflicts": 0
+    },
+    "poison/duoc_doc": {
+      "name": "Dược Độc",
+      "school": "Độc Tu",
+      "wave": null,
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/poison/duoc_doc.json",
+      "alias_conflicts": 0
+    },
+    "poison/shared": {
+      "name": "Kỹ năng chung",
+      "school": "Độc Tu",
+      "wave": null,
+      "ids": 6,
+      "families": 2,
+      "shard": "branches/poison/shared.json",
+      "alias_conflicts": 0
+    },
+    "spear/ho_quan_thuong": {
+      "name": "Hộ Quân Thương",
+      "school": "Thương Tu",
+      "wave": "W04",
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/spear/ho_quan_thuong.json",
+      "alias_conflicts": 0
+    },
+    "spear/long_thuong": {
+      "name": "Long Thương",
+      "school": "Thương Tu",
+      "wave": "W04",
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/spear/long_thuong.json",
+      "alias_conflicts": 0
+    },
+    "spear/pha_tran_thuong": {
+      "name": "Phá Trận Thương",
+      "school": "Thương Tu",
+      "wave": "W04",
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/spear/pha_tran_thuong.json",
+      "alias_conflicts": 0
+    },
+    "spear/shared": {
+      "name": "Kỹ năng chung",
+      "school": "Thương Tu",
+      "wave": "W04",
+      "ids": 6,
+      "families": 2,
+      "shard": "branches/spear/shared.json",
+      "alias_conflicts": 0
+    },
+    "summon/khoi_loi_ho_phap": {
+      "name": "Khôi Lỗi Hộ Pháp",
+      "school": "Triệu Hoán",
+      "wave": null,
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/summon/khoi_loi_ho_phap.json",
+      "alias_conflicts": 0
+    },
+    "summon/kiem_linh": {
+      "name": "Kiếm Linh",
+      "school": "Triệu Hoán",
+      "wave": null,
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/summon/kiem_linh.json",
+      "alias_conflicts": 0
+    },
+    "summon/linh_thu": {
+      "name": "Linh Thú",
+      "school": "Triệu Hoán",
+      "wave": null,
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/summon/linh_thu.json",
+      "alias_conflicts": 0
+    },
+    "summon/shared": {
+      "name": "Kỹ năng chung",
+      "school": "Triệu Hoán",
+      "wave": null,
+      "ids": 6,
+      "families": 2,
+      "shard": "branches/summon/shared.json",
+      "alias_conflicts": 0
+    },
+    "sword/ho_kiem": {
+      "name": "Hộ Kiếm",
+      "school": "Kiếm Tu",
+      "wave": "W01",
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/sword/ho_kiem.json",
+      "alias_conflicts": 0
+    },
+    "sword/ngu_kiem": {
+      "name": "Ngự Kiếm",
+      "school": "Kiếm Tu",
+      "wave": "W01",
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/sword/ngu_kiem.json",
+      "alias_conflicts": 0
+    },
+    "sword/sat_kiem": {
+      "name": "Sát Kiếm",
+      "school": "Kiếm Tu",
+      "wave": "W01",
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/sword/sat_kiem.json",
+      "alias_conflicts": 0
+    },
+    "sword/shared": {
+      "name": "Kỹ năng chung",
+      "school": "Kiếm Tu",
+      "wave": "W01",
+      "ids": 6,
+      "families": 2,
+      "shard": "branches/sword/shared.json",
+      "alias_conflicts": 0
+    },
+    "talisman/hoa_phu": {
+      "name": "Hỏa Phù",
+      "school": "Phù Tu",
+      "wave": null,
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/talisman/hoa_phu.json",
+      "alias_conflicts": 0
+    },
+    "talisman/loi_phu": {
+      "name": "Lôi Phù",
+      "school": "Phù Tu",
+      "wave": null,
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/talisman/loi_phu.json",
+      "alias_conflicts": 0
+    },
+    "talisman/phong_an_phu": {
+      "name": "Phong Ấn Phù",
+      "school": "Phù Tu",
+      "wave": null,
+      "ids": 59,
+      "families": 11,
+      "shard": "branches/talisman/phong_an_phu.json",
+      "alias_conflicts": 0
+    },
+    "talisman/shared": {
+      "name": "Kỹ năng chung",
+      "school": "Phù Tu",
+      "wave": null,
+      "ids": 6,
+      "families": 2,
+      "shard": "branches/talisman/shared.json",
+      "alias_conflicts": 0
+    }
+  }
+}

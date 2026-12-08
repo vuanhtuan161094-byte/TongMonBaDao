@@ -1,0 +1,23 @@
+{
+  "schema": "tmb-skill-studio-branch-v1",
+  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "key": "fist/shared",
+  "name": "Kỹ năng chung",
+  "wave": null,
+  "status": "REFERENCE_ONLY",
+  "pointers": {
+    "quality": null,
+    "latest_branch": null,
+    "prior": null
+  },
+  "directions": [],
+  "alias_conflicts": 0,
+  "rows": [
+    ["tmb.skill.fist.basic.divine.base","Quyền Thức Căn Bản · Thần Giai","tmb.skill.fist.basic","divine","base","tmb.skill.fist.basic.immortal.base","",11,2,false],
+    ["tmb.skill.fist.basic.human","Quyền Thức Căn Bản","tmb.skill.fist.basic","human","base","","",9,2,false],
+    ["tmb.skill.fist.basic.immortal.base","Quyền Thức Căn Bản · Tiên Giai","tmb.skill.fist.basic","immortal","base","","",10,2,false],
+    ["tmb.skill.fist.mobility.divine.base","Bộ Kình Xung · Thần Giai","tmb.skill.fist.mobility","divine","base","tmb.skill.fist.mobility.immortal.base","",11,3,false],
+    ["tmb.skill.fist.mobility.human","Bộ Kình Xung","tmb.skill.fist.mobility","human","base","","",9,3,false],
+    ["tmb.skill.fist.mobility.immortal.base","Bộ Kình Xung · Tiên Giai","tmb.skill.fist.mobility","immortal","base","","",10,3,false]
+  ]
+}

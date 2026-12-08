@@ -7,6 +7,9 @@ Fetch live Draft PR #72 HEAD on `integration/pve-p0-playable-ui-20261103`. Read 
 
 > **CURRENT CHARACTER CONTRACT — owner visual master, 2026-12-07:** [P3 Art Bible](docs/P3_ART_BIBLE.md#as48-owner-approved-visual-master-2026-12-07) records exact approved AS48 Front art and AT13 family. No redesign of approved identity. Technical registration, rigid weapon, Studio compatibility, directions, animation and native/runtime gates remain separate. Preserve 24 originals, VFX HOLD, no new Studio. Owner 2026-12-08 selects the AS48 V3 four-direction 24-clip/144-cel frame-by-frame sprite production reference (280px working cels); historical 112/168/48 profiles remain protected. Follow [the current sprite production standard](docs/P3_ART_BIBLE.md#as48-sprite-production-standard-2026-12-08); no rig, skeleton, mesh/weight, IK or Rigby2D. Method approval is not runtime or bulk asset replacement approval.
 
+## Skill Studio — owner 2026-12-08
+W01–W04 DESIGN FREEZE; Q05 parked. For skill/build use [Skill Studio](docs/design/skill_studio/README.md), skills/Q05 checkpoint and one exact branch/ID/direction/pointer. Canonical Atlas/register unchanged but not default context inputs. No new design/research, runtime or repeated QA without explicit owner reopening. All LOCK/HOLD unchanged.
+
 ## Authority and write safety
 - Latest explicit owner instruction > applicable locked policy/canonical design > authorized packet > actual code and exact-SHA evidence. No inferred owner approval.
 - ONE GAME / ONE DATA / ONE DESIGN / one official Studio per art domain / ONE WEB BUILD / ONE PIPELINE. PR #67 is ancestor, not a second game. No new branch/repository, force-push, retarget, main merge, cancellation of active CI (including push), personal Save access or unauthorized Codex Cloud/paid services. Do not edit main. Preserve local work and current canonical Save.

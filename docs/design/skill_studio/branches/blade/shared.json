@@ -1,0 +1,23 @@
+{
+  "schema": "tmb-skill-studio-branch-v1",
+  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "key": "blade/shared",
+  "name": "Kỹ năng chung",
+  "wave": "W02",
+  "status": "FROZEN_RESEARCH_NOT_OWNER_OR_RUNTIME_ACCEPTANCE",
+  "pointers": {
+    "quality": null,
+    "latest_branch": null,
+    "prior": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/core_combat_loop_character_build_reconstruction/final_character_combat_decision_cross_school_identity"
+  },
+  "directions": [],
+  "alias_conflicts": 0,
+  "rows": [
+    ["tmb.skill.blade.basic.divine.base","Đao Pháp Nhập Môn · Thần Giai","tmb.skill.blade.basic","divine","base","tmb.skill.blade.basic.immortal.base","",1,2,false],
+    ["tmb.skill.blade.basic.human","Đao Pháp Nhập Môn","tmb.skill.blade.basic","human","base","","",1,0,false],
+    ["tmb.skill.blade.basic.immortal.base","Đao Pháp Nhập Môn · Tiên Giai","tmb.skill.blade.basic","immortal","base","tmb.skill.blade.basic.human","",1,1,false],
+    ["tmb.skill.blade.mobility.divine.base","Thiết Mã Đạp Quan · Thần Giai","tmb.skill.blade.mobility","divine","base","tmb.skill.blade.mobility.immortal.base","",1,5,false],
+    ["tmb.skill.blade.mobility.human","Thiết Mã Đạp Quan","tmb.skill.blade.mobility","human","base","","",1,3,false],
+    ["tmb.skill.blade.mobility.immortal.base","Thiết Mã Đạp Quan · Tiên Giai","tmb.skill.blade.mobility","immortal","base","tmb.skill.blade.mobility.human","",1,4,false]
+  ]
+}
