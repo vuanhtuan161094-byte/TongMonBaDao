@@ -294,6 +294,7 @@ var production_underlay_frozen := false
 var production_underlay_mode_before_freeze := -1
 var active_hunt_mode := "care"
 var multicamp_encounter_id := ""
+var pve_history_return_pending := false
 var pve_party_picker_shade: ColorRect
 var pve_party_picker_panel: Panel
 var pve_party_picker_count: Label
@@ -2788,6 +2789,7 @@ func _open_saved_v63_boss_result(encounter_id: String) -> void:
 func _open_latest_pve_result() -> void:
     if state == null:
         return
+    pve_history_return_pending = false
     var encounter_id := _latest_pve_result_id()
     if encounter_id.is_empty():
         if pve_party_picker_feedback != null:
@@ -3042,6 +3044,8 @@ func _open_pve_history_result(encounter_id: String) -> void:
     if pve_party_picker_history_panel != null:
         pve_party_picker_history_panel.visible = false
     _open_saved_pve_result(encounter_id)
+    pve_history_return_pending = _pve_hunt_overlay_is_open() \
+        and active_hunt_mode == "multicamp" and multicamp_encounter_id == encounter_id
 
 func _open_p0_join_picker() -> void:
     if runtime_session == null or runtime_session.owner == null or state == null:
@@ -11434,11 +11438,16 @@ func _return_from_b3_hunt() -> void:
             if not recovery_id.is_empty() and state.disciples.has(recovery_id):
                 selected_id = recovery_id
                 open_recovery_profile = true
+        var return_to_history := pve_history_return_pending
+        pve_history_return_pending = false
         b3_hunt_panel.get_parent().visible = false
         active_hunt_mode = "care"
         multicamp_encounter_id = ""
         _refresh_all()
-        if open_recovery_profile:
+        if return_to_history:
+            _open_pve_party_picker()
+            _open_pve_result_history()
+        elif open_recovery_profile:
             _open_disciple_deep_screen(selected_id,"Tổng Quan")
         elif selected_id != &"" and state.disciples.has(selected_id):
             _show_disciple_summary()
