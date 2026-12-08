@@ -14079,6 +14079,7 @@ func _build_disciple_equipment_manager(parent: ScrollContainer, disciple: Discip
             picker.add_item("Không có vật phẩm phù hợp")
             picker.disabled = true
             picker.set_item_metadata(0,"")
+            picker.tooltip_text = "Kho và cửa hàng hiện không có vật phẩm phù hợp cho ô %s." % _equipment_slot_name(slot)
         else:
             picker.select(0)
         row.add_child(picker)
@@ -14107,6 +14108,7 @@ func _build_disciple_equipment_manager(parent: ScrollContainer, disciple: Discip
         remove_button.name = "EquipmentUnequip_%s" % slot_key
         remove_button.text = "Tháo"
         remove_button.disabled = equipped.is_empty()
+        remove_button.tooltip_text = "Ô này chưa có vật phẩm để tháo." if equipped.is_empty() else "Đưa vật phẩm đang mặc về Kho."
         remove_button.custom_minimum_size = Vector2(58,36)
         remove_button.add_theme_font_size_override("font_size",10)
         remove_button.add_theme_color_override("font_color",INK)
@@ -14148,19 +14150,26 @@ func _update_disciple_equipment_preview(index: int, picker: OptionButton, compar
 func _update_disciple_equipment_action(index: int, picker: OptionButton, action: Button, wallet: int) -> void:
     if index < 0 or index >= picker.item_count:
         action.disabled = true
+        action.tooltip_text = "Hãy chọn một vật phẩm phù hợp trước."
         return
     var item_id := str(picker.get_item_metadata(index))
     var item: Dictionary = state.sect.equipment_items.get(item_id,{})
     if item.is_empty():
         action.text = "Trang bị"
         action.disabled = true
+        action.tooltip_text = "Kho và cửa hàng hiện không có vật phẩm phù hợp cho ô này."
         return
     var location := StringName(item.get("location",""))
     if location == EquipmentSystem.LOCATION_SHOP:
         var price := int(item.get("price",0))
         action.text = "Mua & mặc"
         action.disabled = price <= 0 or wallet < price
-        action.tooltip_text = "Mua với %d từ ví cá nhân %d; tiền chuyển vào ngân khố." % [price,wallet]
+        if price <= 0:
+            action.tooltip_text = "Giá vật phẩm chưa hợp lệ; chưa thể mua."
+        elif wallet < price:
+            action.tooltip_text = "Cần %d Linh Thạch; ví hiện có %d, còn thiếu %d." % [price,wallet,price-wallet]
+        else:
+            action.tooltip_text = "Mua với %d Linh Thạch từ ví cá nhân; tiền chuyển vào ngân khố." % price
     elif location == EquipmentSystem.LOCATION_STORAGE:
         action.text = "Mặc"
         action.disabled = false
@@ -14168,6 +14177,7 @@ func _update_disciple_equipment_action(index: int, picker: OptionButton, action:
     else:
         action.text = "Trang bị"
         action.disabled = true
+        action.tooltip_text = "Vật phẩm này đã được trang bị hoặc không còn khả dụng."
 
 
 func _equip_selected_disciple_item(disciple_id: StringName, slot: StringName, picker: OptionButton) -> void:
