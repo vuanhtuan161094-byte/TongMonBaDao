@@ -876,12 +876,14 @@ func _residence_terrain_chunk(rect: Rect2) -> ArrayMesh:
     var uv := PackedVector2Array()
     var colors := PackedColorArray()
     var indices := PackedInt32Array()
-    # Exact CI282 opaque green pixels sampled at 5px intervals: RGB
-    # p10 119/146/98, median 130/155/108, p90 140/161/117.
-    # Vertex colors only; retain the full legal pad, heights and seam.
-    var meadow_low:=Color8(119,146,98)
+    # CI282 actual green pixels (143817 samples, 5px stride, opaque,
+    # G>R+8, G>B+15, R>65, G<210): p5 114/138/95,
+    # median 130/155/108, p95 142/163/120. CI297 reserve is visually flat.
+    # Color-only meadow patches: no additional mesh vertices/draws, no
+    # trees, objects, fake lots or obstruction inside the full legal pad.
+    var meadow_low:=Color8(114,138,95)
     var meadow_mid:=Color8(130,155,108)
-    var meadow_high:=Color8(140,161,117)
+    var meadow_high:=Color8(142,163,120)
     var bound:=residence_extension_bounds
     for iy in range(ny+1):
         for ix in range(nx+1):
@@ -892,7 +894,9 @@ func _residence_terrain_chunk(rect: Rect2) -> ArrayMesh:
             vertices.append(project_native(xy,z))
             # Continuous R1 palette shading instead of the repeated gray checker.
             uv.append(xy/32.0)
-            var patch:=clampf(0.5+0.26*sin(xy.x/23.0+0.95*sin(xy.y/31.0))*cos(xy.y/19.0)+0.17*sin((xy.x-xy.y)/9.0)+0.07*cos((xy.x+xy.y)/6.5),0.0,1.0)
+            # Coherent broad meadow patches with a finer irregular grain;
+            # same cached topology and actual source palette at every zoom.
+            var patch:=clampf(0.5+0.37*sin(xy.x/23.0+1.2*sin(xy.y/31.0))*cos(xy.y/19.0)+0.24*sin((xy.x-xy.y)/10.0+0.7*cos(xy.y/21.0))+0.12*cos((xy.x+xy.y)/6.5),0.0,1.0)
             var tint:=meadow_low.lerp(meadow_mid,patch*2.0) if patch<0.5 else meadow_mid.lerp(meadow_high,(patch-0.5)*2.0)
             # Irregular color-only margin softens the rectangle in CI296;
             # do not remove, displace, shade out or obstruct any legal lot.

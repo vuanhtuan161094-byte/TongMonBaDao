@@ -87,4 +87,27 @@ func _process(delta: float) -> void:
             1000.0/maxf(0.01,mean_ms),low_fps,
             sorted[p95_index],sorted[sorted.size()-1],
             Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0]
-    print("SECT_RUNTIME_PERF "+JSON.stringify({"samples":_samples_ms.size(),"fps":1000.0/maxf(0.01,mean_ms),"p95_ms":sorted[p95_index],"one_percent_low_fps":low_fps,"max_ms":sorted[sorted.size()-1],"cpu_ms":Performance.get_monitor(Performance.TIME_PROCESS)*1000.0}))
+    # F8-only counters, in the existing sampled record. Monitor zeroes on
+    # unsupported render backends are not evidence of zero rendering cost.
+    var record := {"samples":_samples_ms.size(),"fps":1000.0/maxf(0.01,mean_ms),"p95_ms":sorted[p95_index],"one_percent_low_fps":low_fps,"max_ms":sorted[sorted.size()-1],"cpu_ms":Performance.get_monitor(Performance.TIME_PROCESS)*1000.0,
+        "physics_ms":Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS)*1000.0,
+        "render_draw_calls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
+        "render_objects":Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME),
+        "render_primitives":Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)}
+    var host := get_parent()
+    if host != null and host.has_method("_native_map_active") and host.call("_native_map_active"):
+        var world = host.get("iso_world")
+        var viewport = host.get("iso_viewport")
+        var actors: Dictionary = host.get("actor_nodes")
+        var far_count := 0
+        for value in actors.values():
+            var actor := value as ModularDiscipleActor
+            if is_instance_valid(actor) and actor.native_far_lod:
+                far_count += 1
+        record["native_draw_revision"] = world.draw_revision if is_instance_valid(world) else -1
+        record["native_viewport_update_mode"] = viewport.render_target_update_mode if is_instance_valid(viewport) else -1
+        record["native_actor_count"] = actors.size()
+        record["native_far_actor_count"] = far_count
+        record["native_tween_count"] = (host.get("actor_position_tweens") as Dictionary).size()
+        record["native_zoom"] = float(host.get("map_zoom"))
+    print("SECT_RUNTIME_PERF "+JSON.stringify(record))

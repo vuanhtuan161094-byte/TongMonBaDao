@@ -3362,8 +3362,22 @@ func _refresh_native_view(state: SimulationState, rows: Array[Dictionary]) -> vo
             queue_redraw()
         return
     var draw_rows: Array[Dictionary] = []
+    var logistics_depth := NAN
+    var warehouse_draw: Dictionary = {}
     for art: Dictionary in imperial_space.native_static_rows:
-        draw_rows.append(art.duplicate())
+        var draw_art := art.duplicate()
+        draw_rows.append(draw_art)
+        if str(draw_art["feature"]) == "common_logistics":
+            logistics_depth = float(draw_art["depth"])
+        elif str(draw_art["feature"]) == "warehouse":
+            warehouse_draw = draw_art
+    # CI297 actual close view and exact PNG composite: the residual
+    # logistics group contains an opaque floor which covers the main
+    # warehouse roof. Move ONLY its visual draw depth after that group.
+    # Gap 0.05 avoids is_equal_approx at depth 148; next source layer is
+    # at depth 155. Keep canonical origins and picking depth unchanged.
+    if not warehouse_draw.is_empty() and is_finite(logistics_depth):
+        warehouse_draw["draw_depth"] = maxf(float(warehouse_draw["depth"]),logistics_depth+0.05)
     var annex_scenery := imperial_space.native_annex_scenery_rows()
     draw_rows.append_array(annex_scenery)
     art_source_status["imperial_annex_scenery_count"]=annex_scenery.size()
@@ -3424,9 +3438,11 @@ func _refresh_native_view(state: SimulationState, rows: Array[Dictionary]) -> vo
             queue_redraw()
         return
     draw_rows.sort_custom(func(a: Dictionary,b: Dictionary) -> bool:
-        if is_equal_approx(float(a["depth"]),float(b["depth"])):
+        var da := float(a.get("draw_depth",a["depth"]))
+        var db := float(b.get("draw_depth",b["depth"]))
+        if is_equal_approx(da,db):
             return str(a["path"])<str(b["path"])
-        return float(a["depth"])<float(b["depth"]))
+        return da<db)
     imperial_native_rows.sort_custom(func(a: Dictionary,b: Dictionary) -> bool: return float(a["native_depth"])<float(b["native_depth"]))
     imperial_native_draw_rows=draw_rows
     imperial_native_input_rows=rows.duplicate(true)
