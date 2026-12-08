@@ -32,7 +32,7 @@ function run(w,source,atlas){
   function mods(slot,incoming=false){
    const key=slot+(incoming?"|incoming":"");if(modCache[key])return modCache[key];
    let out={outgoing:1,crit:0,attack:0,cast:0,cd:0,guard:1};
-   for(const n of passive){if(opt.drop===n.family)continue;const d=n.delta,scope=opt.unscoped===n.family||isRaw?null:d.passiveScope;
+   for(const n of passive){if(opt.drop===n.family)continue;const d=n.delta,scope=opt.unscoped===n.family||isRaw?null:(opt.passiveScopeOverride?.family===n.family?opt.passiveScopeOverride.scope:d.passiveScope);
     if(scope&&!(scope.includes(slot)||(incoming&&scope.includes("incoming_direct"))))continue;
     const m=opt.arm==="raw"?n.passive_modifiers:(d.passive_modifiers??n.passive_modifiers);
     out.outgoing*=1+clamp(m.outgoing_factor??0,-.5,.5);out.crit+=m.crit_bonus??0;out.attack+=m.attack_speed_factor??0;out.cast+=m.cast_speed_factor??0;out.cd+=m.cooldown_recovery_factor??0;out.guard*=clamp(m.guard_factor??1,.5,1);
@@ -53,11 +53,12 @@ function run(w,source,atlas){
   function chooseGuard(n,t,d,origin){
    let pool=allies.filter(a=>a.hp>eps&&dist(origin,a)<=n.range+eps);
    if(n.guard_target_policy==="self")return unit.hp>eps?unit:null;
-   if(p.party===1)return null; // solo source weakest_ally fallback not asserted
-   pool=pool.filter(a=>a.id!==0);if(!pool.length)return null;
+   if(!pool.length)return null;
+   // _support_candidates(..., true) includes self, even solo; _same_p0_support_party returns true for own ID.
+   if(opt.selfUltimate&&n.slot==="ultimate"&&line==="b")return unit.hp>eps?unit:null;
    let weak=[...pool].sort((a,b)=>a.hp-b.hp||a.id-b.id)[0];
    if(d.mechanic?.mode==="PREDICTED_PREVENTABLE_HP_SELECTOR"){
-    let scored=pool.map(a=>{let current=a.until>t?a.shield:0,cap=n.guard_capacity_ratio*a.max,committed=enemies.filter(e=>valid(e)&&e.pending&&e.pending.target===a.id&&e.pending.at>=t+eps&&e.pending.at<=t+n.duration+eps).reduce((x,e)=>x+e.pending.damage,0);
+    let scored=pool.map(a=>{let current=a.until>t?a.shield:0,cap=n.guard_capacity_ratio*a.max,committed=enemies.filter(e=>valid(e)&&e.pending&&e.pending.target===a.id&&e.pending.at>(opt.selectorAware?q(t+Math.max(.25,n.cast_time/(1+mods(n.slot).cast))*S):t)+eps&&e.pending.at<=(opt.selectorAware?q(t+Math.max(.25,n.cast_time/(1+mods(n.slot).cast))*S):t)+n.duration+eps).reduce((x,e)=>x+e.pending.damage,0);
      return {a,score:Math.min(Math.max(0,cap-current),Math.max(0,committed-current),a.hp)};}).sort((a,b)=>b.score-a.score||a.a.id-b.a.id);
     if(scored[0].score>eps)return scored[0].a;
    }return weak;
@@ -114,8 +115,8 @@ function run(w,source,atlas){
     pending=null;ready=q(t+rec);return;
    }
    let heading=c.heading, e=c.target;
-   let correct=m?.mode==="ONE_RELEASE_AIM_CORRECTION"&&valid(e)&&dist(c.origin,e)<=n.range+eps&&Math.abs(ad(ang(c.origin,e),heading))<=20*Math.PI/180+eps;
-   if(correct&&opt.arm==="trial"){
+   let correct=m?.mode==="ONE_RELEASE_AIM_CORRECTION"&&valid(e)&&dist(c.origin,e)<=n.range+eps&&Math.abs(ad(ang(c.origin,e),heading))<=(opt.aimDegrees??20)*Math.PI/180+eps;
+   if(correct&&(opt.arm==="trial"||opt.aimDegrees!==undefined)){
     // Only change heading if the original committed ray would miss the original target.
     correct=!inLine(e,c.origin,heading,n);
    }
@@ -124,7 +125,7 @@ function run(w,source,atlas){
    if(m?.mode==="ONE_RELEASE_AIM_CORRECTION"&&correct)pool=pool.filter(x=>x.id===e.id); // if correction used, cannot hit a different front target
    c.heading=heading;
    let split=m?.mode==="OWN_RECEIPT_SPLIT"&&own(e,t)&&pool.some(x=>x.id===e.id);
-   if(split&&opt.arm==="trial"){
+   if(split&&(opt.arm==="trial"||opt.splitPolicy==="guard_only")){
     const deadline=q(t+m.schedule[1][0]),expiry=guardUntil(e,t),first=factor(n)*m.schedule[0][1]*guard(e,t);
     // Conservative alternative: only spend the extra root time when an observed active guard expires by the second scheduled hit.
     split=expiry>t+eps&&expiry<=deadline+eps&&e.hp>first+eps;
@@ -145,7 +146,7 @@ function run(w,source,atlas){
     if(e.pending&&e.pending.at<=t+eps){let a=allies[e.pending.target];if(a.hp>eps){let dmg=e.pending.damage*(a.id===0?mods("incoming_direct",true).guard:1), absorbed=Math.min(dmg,a.until>t?a.shield:0);a.shield=Math.max(0,a.shield-absorbed);a.hp=Math.max(0,a.hp-(dmg-absorbed));if(a.id===0)M.shieldSelf+=absorbed;else M.shieldAlly+=absorbed;log(t,"incoming",{target:a.id,attacker:e.id,damage:rnd(dmg),absorbed:rnd(absorbed),hp:rnd(a.hp)});}e.pending=null;e.attackAt=q(t+Math.max(.25,p.rate-.75));}
     if(!e.pending&&e.attackAt<=t+eps){let alive=allies.filter(a=>a.hp>eps);if(alive.length){let id=0;if(p.party>1){let preferred=p.id==="party_focus"?((Math.floor(t/9)+2)%p.party):((Math.floor(t/3)+e.id+1)%p.party);id=alive.find(a=>a.id===preferred)?.id??alive[0].id;}e.pending={target:id,at:q(t+.75),damage:p.hit};log(t,"enemy_commit",{attacker:e.id,target:id,at:e.pending.at});}}
    }
-   if(unit.hp<=eps||liveEnemies().length===0)break;
+   if(liveEnemies().length===0)break;if(unit.hp<=eps){pending=null;continue;}
    if(pending&&pending.next<=t+eps){let c=pending;if(c.stage===2){let e=c.follow,n=c.n,legal=valid(e)&&dist(c.origin,e)<=n.range+eps&&(n.shape!=="line"||inLine(e,c.origin,c.heading,n));if(legal){M.splitHit2++;note(n.slot,"splitHit2");hit(t,c,e,c.weight,true);}else{M.splitMiss2++;M.miss++;note(n.slot,"splitMiss2");log(t,"late_miss",{root:c.root,target:e?.id});}pending=null;ready=q(t+rec);}else release(t,c);}
    if(!pending&&t+eps>=ready){let choices=active.map(n=>select(n,t)).filter(Boolean).sort((a,b)=>b.score-a.score||slots.indexOf(a.n.slot)-slots.indexOf(b.n.slot));
     if(choices.length){let c=choices[0],n=c.n,z=mods(n.slot),basic=n.slot==="basic";
@@ -159,13 +160,15 @@ function run(w,source,atlas){
   return {m:M,per,invariant,trace};
  }
  const empty=()=>({n:0,changed:0,delta:{},wins:{},losses:{}}),sum=(o,b,c)=>{o.n++;let changed=false;for(const k of metrics){let d=c[k]-b[k];if(Math.abs(d)>1e-8){changed=true;o.delta[k]=(o.delta[k]??0)+d;let v=d>0?o.wins:o.losses;v[k]=(v[k]??0)+1;}}if(changed)o.changed++;};
- const modelSummary={},roleSummary={},familySummary={},scopeSummary={},traceCases=[],ablationRows=[],baselineRows=[],examples={},record=(k,a,b,meta)=>{let o=modelSummary[k]??(modelSummary[k]=empty());sum(o,a.m,b.m);if((Math.abs(a.m.useful-b.m.useful)>.01||Math.abs(a.m.allyHP-b.m.allyHP)>.01||a.m.dead!==b.m.dead)&&!examples[k])examples[k]=meta;};
+ const modelSummary={},roleSummary={},familySummary={},scopeSummary={},traceCases=[],ablationRows=[],baselineRows=[],alternativeSummary={},alternativeRows=[],examples={},record=(k,a,b,meta)=>{let o=modelSummary[k]??(modelSummary[k]=empty());sum(o,a.m,b.m);if((Math.abs(a.m.useful-b.m.useful)>.01||Math.abs(a.m.allyHP-b.m.allyHP)>.01||a.m.dead!==b.m.dead)&&!examples[k])examples[k]=meta;};
  let evaluations=0,violations=0;
  const runCase=(b,v,L,p,opt)=>{let z=sim(b,v,L,p,opt);evaluations++;violations+=z.invariant;return z;};
  for(const b of branches)for(const v of variants)for(const L of levels)for(const p of profiles){
   const split=[25,70].includes(L)?"holdout":"screen",key=[b,v,L,p.id],base=runCase(b,v,L,p,{arm:"base"}),raw=runCase(b,v,L,p,{arm:"raw"}),norm=runCase(b,v,L,p,{arm:"raw_corrected"}),trial=runCase(b,v,L,p,{arm:"trial"});
   record(b+"|"+split+"|raw_to_corrected",raw,norm,key);record(b+"|"+split+"|corrected_to_authored",norm,base,key);record(b+"|"+split+"|authored_to_trial",base,trial,key);
   const compact=m=>metrics.map(k=>rnd(m[k]));
+  const tests=[];if(b==="pha_tran_thuong"&&v.endsWith(".b"))for(const degrees of [25,30,35])tests.push(["aim"+degrees,{aimDegrees:degrees}]);if(b==="long_thuong"){if(v.endsWith(".b"))tests.push(["conditional_split",{splitPolicy:"guard_only"}]);tests.push(["p01_payoff_scope",{passiveScopeOverride:{family:"tmb.skill.spear.long_thuong.passive_01",scope:["active_03","active_04"]}}]);}if(b==="ho_quan_thuong"){if(v.endsWith(".a"))tests.push(["selector_after_release",{selectorAware:true}]);if(v.endsWith(".b"))tests.push(["self_ultimate",{selfUltimate:true}]);}for(const [name,options] of tests){let z=runCase(b,v,L,p,{arm:"base",...options});sum(alternativeSummary[b+"|"+name+"|"+split]??(alternativeSummary[b+"|"+name+"|"+split]=empty()),base.m,z.m);sum(alternativeSummary[b+"|"+name+"|"+p.id]??(alternativeSummary[b+"|"+name+"|"+p.id]=empty()),base.m,z.m);alternativeRows.push([...key,name,compact(z.m)]);}
+
   baselineRows.push([...key,compact(raw.m),compact(norm.m),compact(base.m),compact(trial.m)]);
   for(const f of w.families.filter(f=>f.branch===b||f.branch==="common")){
    const z=runCase(b,v,L,p,{arm:"base",drop:f.id}),o=familySummary[f.id]??(familySummary[f.id]={screen:empty(),holdout:empty(),byVariant:{},mechanic:empty()});sum(o[split],z.m,base.m);sum(o.byVariant[v]??(o.byVariant[v]=empty()),z.m,base.m);
@@ -193,6 +196,6 @@ function run(w,source,atlas){
  let pairSignatures=[];for(const f of w.families.filter(f=>f.slot.startsWith("passive")||f.slot==="innate"))for(const a of f.forms.filter(n=>n.lineage==="a")){let b=f.forms.find(n=>n.tier===a.tier&&n.rarity===a.rarity&&n.lineage==="b");if(!b)continue;let z=n=>JSON.stringify([n.candidateDelta.passive_modifiers??src[n.id].passive_modifiers,n.candidateDelta.passiveScope??null]);pairSignatures.push({a:a.id,b:b.id,same:z(a)===z(b),rare:!!a.rarity});}
  for(const [k,key] of Object.entries(examples)){let [b,v,L,pid]=key,p=profiles.find(x=>x.id===pid);let arms=k.endsWith("authored_to_trial")?["base","trial"]:k.endsWith("raw_to_corrected")?["raw","raw_corrected"]:["raw_corrected","base"];traceCases.push({key,comparison:k,arms:arms.map(arm=>({arm,...sim(b,v,L,p,{arm,trace:true})}))});}
  const tidy=o=>JSON.parse(JSON.stringify(o,(k,v)=>typeof v==="number"?rnd(v):v));
- return tidy({status:"SYNTHETIC_DESIGN_HOLD",sourceMatches,sourceMismatch,manifestMismatch,evaluations,violations,baselineCases:baselineRows.length,ablationCases:ablationRows.length,modelSummary,roleSummary,familySummary,scopeSummary,pairSignatures,focus,traceCases,baselineRows,ablationRows,columns:{baseline:["branch","form","level","profile","raw","rawCorrected","authored","trial"],ablation:["branch","form","level","profile","familyRemoved","metrics"],metrics,focusAim:["id","level","degrees","range","oldHit","correctionHit"],focusSplit:["id","level","guardRemaining","targetHP","secondLegal","oneHit","authoredSplit","conditionalTrial","trialSelected"],shield:["id","oldCapacity","oldExpiry","newCapacity","newDuration","rawMergeCapacity","rawMergeDuration","rootCapacity","rootDuration"]},settings:{dt,T,S,rec,profiles,variants,levels,assumptions:"Normalized deterministic 60s finite HP, actual moving geometry .85 line half-width, no respawns, simulated observed enemy commitments, source coefficients and M17 envelope; synthetic HP/damage/AI/crit expectation and positions, no native Core/gear/terrain/Boss. Candidate passive scopes and root-consistent shields vs source-like aggregate; no ally attacks to isolate support. Solo weakest-ally no recipient assumption, not source proof. Rare forms equip rare ultimate/P05 only. Ablation removes whole family, not ownership or learned gate; mechanism removal clears named family delta only. Holdout levels 25,70."}});
+ return tidy({status:"SYNTHETIC_DESIGN_HOLD",sourceMatches,sourceMismatch,manifestMismatch,evaluations,violations,baselineCases:baselineRows.length,ablationCases:ablationRows.length,modelSummary,roleSummary,familySummary,scopeSummary,pairSignatures,focus,traceCases,baselineRows,ablationRows,alternativeSummary,alternativeRows,columns:{baseline:["branch","form","level","profile","raw","rawCorrected","authored","trial"],ablation:["branch","form","level","profile","familyRemoved","metrics"],alternative:["branch","form","level","profile","trial","metrics"],metrics,focusAim:["id","level","degrees","range","oldHit","correctionHit"],focusSplit:["id","level","guardRemaining","targetHP","secondLegal","oneHit","authoredSplit","conditionalTrial","trialSelected"],shield:["id","oldCapacity","oldExpiry","newCapacity","newDuration","rawMergeCapacity","rawMergeDuration","rootCapacity","rootDuration"]},settings:{dt,T,S,rec,profiles,variants,levels,assumptions:"Normalized deterministic 60s finite HP, actual moving geometry .85 line half-width, no respawns, simulated observed enemy commitments, source coefficients and M17 envelope; synthetic HP/damage/AI/crit expectation and positions, no native Core/gear/terrain/Boss. Candidate passive scopes and root-consistent shields vs source-like aggregate; no ally attacks to isolate support. Source support candidates include self in solo and party; combat continues for allies after caster death. No ally attacks, so party survival only conditional on modeled encounter. Rare forms equip rare ultimate/P05 only. Ablation removes whole family, not ownership or learned gate; mechanism removal clears named family delta only. Holdout levels 25,70."}});
 }
 const paths=process.argv.slice(2);const j=JSON.parse(fs.readFileSync(paths[0]||"docs/design/TMB_MASTER_CULTIVATION_SKILL_DECISIONS_20261207.json",'utf8'));const w=j.pending_systems_review.final_shared_contract.total_skill_mechanic_authoring.passive_talent_identity_next_school.w04;const s=JSON.parse(fs.readFileSync(paths[1]||"godot/data/combat/v63_spear_combat_catalog.json",'utf8'));const a=JSON.parse(fs.readFileSync(paths[2]||"godot/data/presentation/pixel_fantasy_skill_atlas_v1.json",'utf8'));const out=run(w,s,a);fs.writeFileSync(paths[3]||'w04_spear_reproduced.json',JSON.stringify(out));if(out.violations||out.sourceMismatch.length||out.manifestMismatch.length)process.exitCode=1;console.log(JSON.stringify({evaluations:out.evaluations,violations:out.violations,sourceMatches:out.sourceMatches}));
