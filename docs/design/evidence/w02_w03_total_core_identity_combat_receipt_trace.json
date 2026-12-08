@@ -1,0 +1,2790 @@
+{
+  "status": "DESIGN_CONTRACT_CLOSED; SOURCE_CONSUMER_AND_OWNER_HOLD",
+  "inherited": "189fbcb0b34976072c7f2641619b5488efd2a30f",
+  "auditedSourceHead": "d367d6ddd0876884e013f58a0de4007ebdeab8fa",
+  "writeParent": "25648f97ea14084aa015ed53e68443ec47629b75",
+  "priorTrace": {
+    "path": "docs/design/evidence/w02_w03_combat_character_authority_closure_trace.json",
+    "blob": "26c139688e81e90cb15e1df6aad1ef280ea95eb2"
+  },
+  "scope": {
+    "sourceNodes": 366,
+    "families": 70,
+    "branchFamilies": 66,
+    "common": 4,
+    "directions": 12,
+    "builds": 24,
+    "stages": 48,
+    "identityNames": 17,
+    "setTypes": 9,
+    "exactHPTradeRows": 17,
+    "echoForms": 6,
+    "selectedEchoResearch": 5,
+    "seamContracts": 10
+  },
+  "receiptProtocol": {
+    "classification": "Semantic design contract, not a new persistence schema or runtime event. SOURCE remains unchanged.",
+    "identity": "Encounter + actor/caster + original cast/root + exact skill + target id and generation + packet index/event id; guard additionally origin skill/root/caster/protected recipient and incoming attacker/packet. If stable identity absent, no candidate reward.",
+    "order": "admission -> windup/release geometry -> primary direct packet legal HP settlement -> once/root candidate cost/state commit -> existing reactive effects / recovery; guard shadow is pure and never commits. Current source ordering separately documented. No post-death state, no source retarget, no cooldown reset, no new time base.",
+    "definitions": "Positive useful primary direct enemy HP settlement excludes shield-only/overkill beyond settled HP, DoT, reflect, proc, self-cost and visual events. A lethal-prevention or later recovery receipt is separate; damage is not proof of kill. Each native action/mastery/loot/EXP receipt remains independent. No extra rewards from candidate subhits.",
+    "dedup": "Reserve candidate root once, settle only from exact legal committed producer, reject replay/late/expired/wrong-generation/wrong-owner/wrong-sink; no duplicate from multi-target, repeated hit, reflect, gear, basic or artificial events. One existing recovery/ICD; no new persistent state."
+  },
+  "seams": [
+    {
+      "id": "R01",
+      "seam": "Guard ownership, overlap and expiry",
+      "source": "V63HumanSkillCombatSystem.release_cast_base 1690–1726; MapBattleV2._deal_direct 1448–1456; V63BladeSkillCombatSystem.guard_reflection_profile 199–221",
+      "finding": "Mitigation guard writes min(factor) and max(until) independently, with no active origin caster/cast on recipient. A weaker long guard can extend a stronger short factor; no evidence of an origin-specific expiry or winner. Defender passive selects reflection, not the guard producer.",
+      "contract": "Candidate provenance binds recipient generation, origin caster, exact skill/root, factor and its own expiry as one inseparable record; active eligible records only, strongest residual with existing min rule, no stacking or duration inheritance. Remove only the claimed producer in a shadow evaluation; equal or weaker nonmarginal contribution yields zero. Without exact origin/winner no Hồi Sơn state or cross-owner refund.",
+      "disposition": "SOURCE_CONFLICT_CONFIRMED; HOLD_PROVENANCE_AND_EXPIRY; no runtime change"
+    },
+    {
+      "id": "R02",
+      "seam": "Guard-only useful HP saved vs composite reflect",
+      "source": "MapBattleV2._deal_direct 1517–1581, 1582–1636, 1699–1705; V63BladeSkillCombatSystem.reflect_absorbed 222–242",
+      "finding": "Source unguarded hit is compared to damage after leader/capacity shield, before later Chân Văn/Pháp Bảo/enhancement/Phù mitigation and final HP settlement. It can include other shield absorption, omit downstream prevention, or overclaim a producer. Shield receipt and absorbed reflect are not guard-only HP receipts.",
+      "contract": "Let L(x) be capped committed enemy direct HP loss using the same pre-hit HP, crit, target generation, pre-hit independent shield pools and unchanged non-guard sources. Evaluate without the claimed eligible guard origin vs with all eligible active guards in a pure shadow, no RNG redraw or resource spend. guardHP=max(0,L(without origin)-L(actual)); track shield preservation separately, never count it as HP saved. If independent ward/reaction predicates cannot be replayed without ambiguity, HOLD this receipt. Existing reflect calculation stays source-only, not new counter credit.",
+      "disposition": "ATTRIBUTION_CONTRACT_DEFINED; ACTUAL_CONSUMER_HOLD"
+    },
+    {
+      "id": "R03",
+      "seam": "Capacity shield attribution replacement",
+      "source": "V63HumanSkillCombatSystem.release_cast_base 1693–1722; MapBattleV2._deal_direct 1610–1632",
+      "finding": "Source uses max(existing,new) capacity and max expiry but rewrites skill/caster/root and resets sequence on a different root even if new capacity is weaker. Absorption event is real but recorded origin can differ from capacity winner.",
+      "contract": "Do not count capacity-shield absorption as blade mitigation. A candidate provenance contract may change origin only for actual authorized replacement of capacity; weaker reapplication cannot relabel remaining capacity. Expiry stays with its origin. Separate owner, capacity receipt and guard-only receipt; no shared-source runtime change.",
+      "disposition": "HOLD_CAPACITY_ORIGIN_SHARED_SEAM"
+    },
+    {
+      "id": "R04",
+      "seam": "Delayed Hư Ảnh impact",
+      "source": "MapBattleV2._release_casts 1896–1928; V63DualBladeSkillCombatSystem.release_cast 222; V63HumanSkillCombatSystem.release_cast_base 1583–1657",
+      "finding": "Actual source releases one pending cast, range checks at release, then equal repeated strikes inside same call. No independent delayed point-locked impact or anchor ownership for these forms.",
+      "contract": "Five existing eligible normal B forms only; exact first positive primary direct settlement captures target position, target generation and root. Offset zero follows release geometry; later shares use same target generation and locked impact point, current alive/legal position within inherited 1.25 tolerance, no homing, retarget or redistribution; skip on failed anchor/expiry/death/invalid geometry/encounter end. No state, practice, gear mobility, cast sequence, additional cooldown or independent proc from an echo. Preserve prior fractions, offsets and source maximum; A02 Tiên B null remains not selected. Use first legal world tick at or after authored due time, no new clock or time factor; .05 diagnostic not world proof.",
+      "disposition": "FIVE_EXISTING_RESEARCH_HOLD; NO_SIXTH_SELECTION"
+    },
+    {
+      "id": "R05",
+      "seam": "HP debit vs lethal reaction and useful hit",
+      "source": "V63HumanSkillCombatSystem.release_cast_base 1606–1665; MapBattleV2._deal_direct 1582–1606,1633–1657,1699–1714; CombatStatsV2.settle_damage_and_lifesteal",
+      "finding": "Source admits before repeat loop at absolute HP>=1 after cost, adds bounded trade ratio, debits after positive damage loop by max(1,hp-cost). _deal_direct can perform nested reflect before returning. A caster killed during a successful strike can therefore be raised to HP1 by the post-loop debit path. This is a reachable code-path risk, not an observed native encounter. HP trade event lacks root/event_id; cost may be clamped rather than full. Never infer valid debit from a damage receipt alone.",
+      "contract": "Preserve source ratios <=.08 MaxHP, bonus <=1.2, cap1 and original 17 exact rows. Candidate floors remain Human35%, A45%, B30%, no change. At release/first useful admission require living caster with full cost affordable above exact floor using then-current HP, not predicted lifesteal; reject unaffordable before granting trade bonus. First positive primary target-HP settlement is the sole cost trigger; miss, evade, shield-only, zero, DoT, reflected damage, proc or self-loss not eligible. Candidate commits exactly cost once on root, after qualifying primary hit settlement but before independent reactive heal/reflect/lethal queue; no resurrection, cost-based kill/injury or extra mastery. If source order cannot implement atomic settlement without changing shared authority, remain HOLD; do not emulate posthumous debit. Remaining scheduled hits use actual post-debit HP; no rollback of an already legal enemy hit.",
+      "disposition": "HOLD_ATOMIC_HP_SETTLEMENT_AND_LETHAL_ORDER"
+    },
+    {
+      "id": "R06",
+      "seam": "Mark producer/sink and owner scope",
+      "source": "V63HumanSkillCombatSystem.marked_damage_factor 642–651, release_cast_base 1738–1748, _apply_mark 2065–2074, _consume_mark 2094–2105; MapBattleV2._deal_direct 1445–1447,1692–1702",
+      "finding": "Blade source mark is own attacker key, cap1.15. Any resolved blade ID with positive actual damage can consume it (including blade basic resolved via v63_basic_skill_id); A03 can consume old mark then apply new mark; first positive multi-hit may spend it before later hits. Source mark application does not explicitly require target still alive for ordinary blade mark.",
+      "contract": "For proposed Mạch Trảm A03→A01/A02 only, require live own mark, positive legal named sink and exact target generation; spend once/root at first useful impact; a basic, proc, other owner's mark or dead target cannot be candidate producer/sink. No reinterpretation of source's broader basic/multihit behavior. Định Phách shared vulnerability still HOLD, not armor-down. Preserve old consumer until explicitly authorized.",
+      "disposition": "SOURCE_SCOPE_CLARIFIED; NAMED_SINK_HOLD"
+    },
+    {
+      "id": "R07",
+      "seam": "Contextual equipment ownership",
+      "source": "R24EarnedGear current blob 29178fe4; direct_modifiers 2992–3077; support_factor 2797–2819; has_owned_status 2851–2870; armor_down_value 5456–5461, armor_break_source 5463–5473; R24_ARMOR_BREAK_FAMILY",
+      "finding": "Phá Cương 3pc uses actual armor_down_value, not blade mark or penetration; earned personal armor-break source is exact spear Phá Trận A02 family. Huyền Ấn own-debuff query can treat stale own armor row as active if aggregate armor_down_value is supplied by leader; owner check must be coupled to that row's own expiry. No branch gains guaranteed coverage from templates.",
+      "contract": "B03/B19 3pc only if actual legal armor-down exists from eligible distinct source; do not graft spear skill onto blade build or assume team leader. 4pc checks raw stats DEF>=ATK or live capacity shield only. Own debuff must be same live owner/status instance; expired leader-assisted ownership is HOLD. Global source and contextual routing remain separate; no duplicated source/channel.",
+      "disposition": "SCOPE_RESOLVED; STALE_OWNERSHIP_CONSUMER_HOLD"
+    },
+    {
+      "id": "R08",
+      "seam": "Actual movement vs candidate state",
+      "source": "V63HumanSkillCombatSystem.complete_earned_mobility 1240–1263; R24EarnedGear.recent_owned_mobility and direct_modifiers 2992+",
+      "finding": "Source accepts owned legal mobility displacement >=0.1, writes last-mobility clock and earned consumers; no Hư Ảnh displacement from visual echo. Candidate Vô Tung uses >=1.",
+      "contract": "No transfer between these two thresholds. Real completed owned displacement is the only producer; gear window 3s distinct from Đổi góc, no speed stat/cast animation/manual command inferred as receipt.",
+      "disposition": "NAMESPACE_RESOLVED; EXISTING_VO_TUNG_HOLD"
+    },
+    {
+      "id": "R09",
+      "seam": "Core and seven foundations",
+      "source": "CombatStatsV2.derive 49–139; DiscipleCombatLoadoutV2.build 76–79; Master Schema 168, D03 31B–33B 446–465; Combat Stats V2 §2.1; Numeric V1 B; D1 Mind Nature contract R2",
+      "finding": "D7 passes realm-only true: R*f+B, older Core LOCK applies (R+B)*f; independent difference B*(f-1) before same flat/percent, potential must never multiply gear flat. D03 locks seven quality inputs and exact Tâm Tính slopes, not bridge activation. No typed mind source in inspected loadout.",
+      "contract": "Record two authorities separately; actual D7 calculations use observed R*f+B, older LOCK preserved, no choice of formula or recalculation migration in this pass. D03 typed design source foundation_mind_nature/effect_resistance percentage_points = min(.50,.001*points); CULTIVATE only factor 1+min(.25,.0005*points); no extra EXP, no Mood/evade/Body or passive job benefit. Revised quality thresholds/migration OPEN. Typed consumer absent in inspected build: zero injected new modifiers.",
+      "disposition": "D03_DESIGN_PRECEDENCE_RESOLVED; CORE_OWNER_CONFLICT_HOLD"
+    },
+    {
+      "id": "R10",
+      "seam": "Identity layer / Root activation",
+      "source": "DiscipleCombatLoadoutV2.build 17–79,103–128; CombatStatsV2.valid_source/derive; V63FeatureGates 4–24,41–64; Master Schema and prior 17 identity specs",
+      "finding": "Loadout composes root only when explicit spiritual_root_v2 flag, eligible equipment and current potential; persistent transmission choice enables candidate schools but not Root. Inspected V2 bridge does not establish typed actual Bloodline/Physique/Destiny/Trait modifiers for 17 design names.",
+      "contract": "All 17 names map to prior typed source contract HOLD; one legal Bloodline/Core Physique/Destiny slot and actual revealed/active traits as original authority, mutually exclusive alternatives not simultaneous, preserve downsides. Use source_id+channel unique, registered mode and actual owner/reveal/awakening/roster event. No inferred universal damage from Tư Chất/Căn Cốt/Thông Tuệ/Cơ Duyên/Mị Lực, no identity name or color as buff, Root OFF baseline. Stage projections counterfactual only when enable explicitly, no retag or Thủy cooldown.",
+      "disposition": "SOURCE_AND_GATE_BOUNDARY_RESOLVED; TYPED_ACTUAL_IDENTITY_HOLD"
+    }
+  ],
+  "branchContracts": [
+    {
+      "branch": "cuong_dao",
+      "line": "a",
+      "name": "Liên Trảm",
+      "producer": "A01/A03 positive legal owned root -> Đao Thế max2/5s; one producer per root, not per hit/target.",
+      "sink": "A04 legal payoff on live eligible target/group, spend once after useful impact; cluster role, no basic/crit/gear generation.",
+      "status": "EXISTING_DESIGN_HOLD; no new selected overlay"
+    },
+    {
+      "branch": "cuong_dao",
+      "line": "b",
+      "name": "Cuồng Thế",
+      "producer": "Retain A01/A03 -> prior state; source and candidate separately, no new feedback resource.",
+      "sink": "A04/ultimate B bounded payoff and prior late-tempo/escape HOLD; producer swap mixed and feedback sink rejected; no faster-CD reset, no generic interrupt.",
+      "status": "EXISTING_DESIGN_HOLD; no new selected overlay"
+    },
+    {
+      "branch": "tram_phach_dao",
+      "line": "a",
+      "name": "Mạch Trảm",
+      "producer": "A03 own mark only after actual legal positive impact on same surviving generation; do not confuse source broad mark sink.",
+      "sink": "A01/A02 first useful named sink, prior once/root bounded A03 reduction min(3s,50% remaining) HOLD; ordinary basic source consumption is not candidate refund.",
+      "status": "EXISTING_DESIGN_HOLD; no new selected overlay"
+    },
+    {
+      "branch": "tram_phach_dao",
+      "line": "b",
+      "name": "Định Phách",
+      "producer": "A03 own mark eligible; target alive and legal; no team-wide receipt from own mark.",
+      "sink": "Shared strongest vulnerability requires explicit recipient consumer and once/root budget; keep HOLD, no armor-down or cross-owner consume.",
+      "status": "EXISTING_DESIGN_HOLD; no new selected overlay"
+    },
+    {
+      "branch": "tran_dao",
+      "line": "a",
+      "name": "Thiết Quan",
+      "producer": "Existing guard coverage only on actual legal threatened recipients; independent passive residual product vs active min.",
+      "sink": "Observe protection via owner-bound marginal HP saved; no invented taunt, capacity/leader shield and gear DR separate; no Hồi Sơn state from A guard.",
+      "status": "EXISTING_DESIGN_HOLD; no new selected overlay"
+    },
+    {
+      "branch": "tran_dao",
+      "line": "b",
+      "name": "Hồi Sơn",
+      "producer": "A01/A03/ultimate B unique owner-origin actual marginal guard HP saved, enemy attacker key, once per caster+attacker/3s; existing guard provenance insufficient.",
+      "sink": "A02/A04 B same attacker useful root spends once; one-attack ally cover alternate existing HOLD forfeits own CD refund, cannot earn both or count raw reflect.",
+      "status": "EXISTING_DESIGN_HOLD; no new selected overlay"
+    },
+    {
+      "branch": "anh_nhan",
+      "line": "a",
+      "name": "Vô Tung",
+      "producer": "A01 completed real owned path displacement >=1 creates Đổi góc 3s; gear .1 threshold distinct.",
+      "sink": "A03/ultimate A positive legal sink, once/root; no failed path/manual move/cast visual or guaranteed evade.",
+      "status": "EXISTING_DESIGN_HOLD; no new selected overlay"
+    },
+    {
+      "branch": "anh_nhan",
+      "line": "b",
+      "name": "Hư Ảnh",
+      "producer": "Five exact B forms anchor on first useful primary impact; A02 Tiên B null; no new skill charge.",
+      "sink": "Point-lock delayed shares, immutable target generation/root and inherited timing/budget, miss/exit cancels share without redistribution or new mastery/proc.",
+      "status": "EXISTING_DESIGN_HOLD; no new selected overlay"
+    },
+    {
+      "branch": "lien_hoan",
+      "line": "a",
+      "name": "Nối Thức",
+      "producer": "A01/A02 distinct eligible root producers same target generation max2/4s; same producer no stack or refresh; new target resets to one.",
+      "sink": "Existing named per-form sink after positive useful impact, exactly once/root; basic speed and gear do not produce state or CD bypass.",
+      "status": "EXISTING_DESIGN_HOLD; no new selected overlay"
+    },
+    {
+      "branch": "lien_hoan",
+      "line": "b",
+      "name": "Đoạn Thức",
+      "producer": "Same owned target state but conservative one-state payoff only on existing B A04/ultimate candidate.",
+      "sink": "Forfeit additional state bonus/delayed hit share for legal early finish/escape when prior contract admits; broad cap1 rejected, A03 early close HOLD, ordinary target only.",
+      "status": "EXISTING_DESIGN_HOLD; no new selected overlay"
+    },
+    {
+      "branch": "huyet_nguyet",
+      "line": "a",
+      "name": "Tàn Nguyệt",
+      "producer": "Actual enemy HP-loss only; inherited 17 trade contracts separate, no shield/overkill/self/proc/DoT/reflect producer.",
+      "sink": "Prior bounded actual recovery candidate HOLD, only real healing consumer/received modifier, no overheal-to-shield or generic lifesteal claim.",
+      "status": "EXISTING_DESIGN_HOLD; no new selected overlay"
+    },
+    {
+      "branch": "huyet_nguyet",
+      "line": "b",
+      "name": "Viên Nguyệt",
+      "producer": "Release floor/admission with absolute cost derived from MaxHP; existing first-useful candidate only, no free ratio for unaffordable cast.",
+      "sink": "Cost once on actual primary positive HP settlement; before independent reactions in candidate contract; no death-to-1. Low-HP set predicate at each actual packet, not retroactive; floor not relaxed.",
+      "status": "EXISTING_DESIGN_HOLD; no new selected overlay"
+    }
+  ],
+  "identityAuthority": [
+    {
+      "layer": "Tư Chất/Căn Cốt/Thông Tuệ",
+      "source": "Master Schema; causal contract",
+      "contract": "Growth/learning consumers only; no equal-Core generic damage."
+    },
+    {
+      "layer": "Tiềm Lực",
+      "source": "CombatStatsV2.derive 49–139; bridge 76–79; Master Schema 168",
+      "contract": "D7 realm×factor+body vs older both-Core lock; conflict HOLD, retain both records; no gear multiplier."
+    },
+    {
+      "layer": "Tâm Tính",
+      "source": "D03 32B/33B, D1 R2",
+      "contract": "DESIGN LOCK +0.10pp resistance/point cap50pp and +0.05% CULTIVATE/point cap25%; typed bridge absent here; no mood/evade."
+    },
+    {
+      "layer": "Cơ Duyên/Mị Lực",
+      "source": "Master Schema; D03 31B",
+      "contract": "Chance/social only; quality seven inputs; thresholds/migration OPEN."
+    },
+    {
+      "layer": "Linh Căn",
+      "source": "V63FeatureGates 4–24,41–64; Root evaluator; bridge 25–38,103–107",
+      "contract": "Default OFF; persisted transmission preview does not enable Root; actual matching root only, no Thủy CD or retag."
+    },
+    {
+      "layer": "Huyết Mạch",
+      "source": "Bloodline V2; BloodlineSystem.profile_for/stat_profile",
+      "contract": "Legacy IDs not typed V2 source; actual revealed/awakened/purity and legal event required."
+    },
+    {
+      "layer": "Thể Chất",
+      "source": "Physique V2; PhysiqueSystem.profile_for/stat_profile",
+      "contract": "Type/grade separate; body effects not duplicated Core; typed combat bridge HOLD."
+    },
+    {
+      "layer": "Thiên Mệnh",
+      "source": "Destiny V2; effect matrix",
+      "contract": "Real solo or canonical leader roster, not label; typed bridge HOLD."
+    },
+    {
+      "layer": "Đặc Chất",
+      "source": "Traits V2 701–708; TraitSystem.active_trait_ids/modifier_factor",
+      "contract": "Active/revealed actual ID; both sides of tradeoff; legacy grades not V2; typed bridge HOLD."
+    },
+    {
+      "layer": "Trang bị",
+      "source": "R24EarnedGear 2614–2709,2911–2983; MapBattleV2._deal_direct",
+      "contract": "Actual eligible equipped instances; distinct global/contextual consumer; templates not ownership."
+    },
+    {
+      "layer": "Cảnh giới/Luyện Thể",
+      "source": "CombatStatsV2.derive; V63FeatureGates",
+      "contract": "Independent 30×10 tracks; Human common, A/B Tiên/Thần; rare/authentic codex gates retained."
+    }
+  ],
+  "identityCandidates": [
+    {
+      "name": "Bạch Hổ Huyết",
+      "id": "white_tiger legacy",
+      "source": "Bloodline §8.3",
+      "consumer": "ATK/crit/crit damage/pen; qualifying kill/crit root; no per-echo proc.",
+      "status": "HOLD_TYPED_V2_SOURCE_AND_ACTUAL_CONSUMER"
+    },
+    {
+      "name": "Huyền Vũ Huyết",
+      "id": "black_tortoise legacy",
+      "source": "Bloodline §8.4",
+      "consumer": "HP/DEF/DR/resistance; large-hit shield/cleanse actual receipt, guard≠shield.",
+      "status": "HOLD_TYPED_V2_SOURCE_AND_ACTUAL_CONSUMER"
+    },
+    {
+      "name": "Phượng Hoàng Huyết",
+      "id": "phoenix legacy",
+      "source": "Bloodline §8.2",
+      "consumer": "HP/heal/recovery; overheal shield/rebirth needs shared lethal queue.",
+      "status": "HOLD_TYPED_V2_SOURCE_AND_ACTUAL_CONSUMER"
+    },
+    {
+      "name": "Kim Cương Bá Thể",
+      "id": "diamond_overlord_body legacy",
+      "source": "Physique; matrix196",
+      "consumer": "Body HP/DEF, anti-chip; not Huyền Vũ shield.",
+      "status": "HOLD_TYPED_V2_SOURCE_AND_ACTUAL_CONSUMER"
+    },
+    {
+      "name": "Đấu Chiến Chi Thể",
+      "id": "design name",
+      "source": "Physique §8.12",
+      "consumer": "Basic damage/speed, filtered pen/crit resist; no skill charge.",
+      "status": "HOLD_TYPED_V2_SOURCE_AND_ACTUAL_CONSUMER"
+    },
+    {
+      "name": "Không Linh Hư Thể",
+      "id": "design name",
+      "source": "Physique §8.13",
+      "consumer": "Move/cast, travel component; no CD/evade.",
+      "status": "HOLD_TYPED_V2_SOURCE_AND_ACTUAL_CONSUMER"
+    },
+    {
+      "name": "Huyền Nguyệt Linh Thể",
+      "id": "design name",
+      "source": "matrix205",
+      "consumer": "Effect hit/resist/control; no mark damage.",
+      "status": "HOLD_TYPED_V2_SOURCE_AND_ACTUAL_CONSUMER"
+    },
+    {
+      "name": "Sinh Cơ Linh Thể",
+      "id": "design name",
+      "source": "Physique §8.5",
+      "consumer": "HP/qualifying low-HP healing, no rebirth.",
+      "status": "HOLD_TYPED_V2_SOURCE_AND_ACTUAL_CONSUMER"
+    },
+    {
+      "name": "Tu La Chiến Thể",
+      "id": "design name",
+      "source": "Physique §8.7",
+      "consumer": "Actual HP bands direct damage/basic speed; no cost bypass.",
+      "status": "HOLD_TYPED_V2_SOURCE_AND_ACTUAL_CONSUMER"
+    },
+    {
+      "name": "Thiên Sát Cô Tinh",
+      "id": "design name",
+      "source": "Destiny §15.7",
+      "consumer": "Actual solo roster; party disables condition.",
+      "status": "HOLD_TYPED_V2_SOURCE_AND_ACTUAL_CONSUMER"
+    },
+    {
+      "name": "Tử Vi Đế Mệnh",
+      "id": "design name",
+      "source": "matrix154",
+      "consumer": "Canonical team leader only.",
+      "status": "HOLD_TYPED_V2_SOURCE_AND_ACTUAL_CONSUMER"
+    },
+    {
+      "name": "Phản Ứng Nhanh",
+      "id": "design name",
+      "source": "Traits708",
+      "consumer": "+8% attack speed,+5% cast speed; no CD.",
+      "status": "HOLD_TYPED_V2_SOURCE_AND_ACTUAL_CONSUMER"
+    },
+    {
+      "name": "Phá Giáp Cảm",
+      "id": "design name",
+      "source": "Traits701",
+      "consumer": "Defense penetration channel, not armor-down.",
+      "status": "HOLD_TYPED_V2_SOURCE_AND_ACTUAL_CONSUMER"
+    },
+    {
+      "name": "Hấp Tấp",
+      "id": "design name",
+      "source": "Traits702",
+      "consumer": "+10% cast speed AND -10pp effect hit.",
+      "status": "HOLD_TYPED_V2_SOURCE_AND_ACTUAL_CONSUMER"
+    },
+    {
+      "name": "Huyết Chiến (trait)",
+      "id": "design name",
+      "source": "Traits703",
+      "consumer": "+12% all damage AND -20% healing received; distinct from set.",
+      "status": "HOLD_TYPED_V2_SOURCE_AND_ACTUAL_CONSUMER"
+    },
+    {
+      "name": "Trì Trọng",
+      "id": "design name",
+      "source": "Traits706",
+      "consumer": "-10% move,+10pp resistance,+5% DR.",
+      "status": "HOLD_TYPED_V2_SOURCE_AND_ACTUAL_CONSUMER"
+    },
+    {
+      "name": "Thân Pháp Nhẹ Nhàng",
+      "id": "design name",
+      "source": "matrix50",
+      "consumer": "+10% move only; not completed mobility.",
+      "status": "HOLD_TYPED_V2_SOURCE_AND_ACTUAL_CONSUMER"
+    }
+  ],
+  "setConsumerAuthority": {
+    "design.set.01": [
+      "direct_modifiers 2934,2977–2982; MapBattleV2 1488–1515",
+      "Direct skill critical hit after real crit roll; no guaranteed crit or skill-state producer."
+    ],
+    "design.set.02": [
+      "direct_modifiers 2948,2953–2954",
+      "3pc armor_down_value>0, not own mark alone; 4pc actual DEF≥ATK or live capacity shield, not ordinary guard/leader shield alone."
+    ],
+    "design.set.03": [
+      "direct_modifiers 2918,2935,2974–2978",
+      "Actual self HP≤35% per evaluated packet; separate outgoing/remaining; no HP-floor bypass."
+    ],
+    "design.set.04": [
+      "complete_earned_mobility 1240–1250; recent_owned_mobility 2792; direct_modifiers 2939–2940",
+      "Owned wind/mobility 3pc; owned skill within actual displacement receipt 3s 4pc; source≥0.1 vs candidate≥1, not echo."
+    ],
+    "design.set.05": [
+      "direct_modifiers 2913–2914,2930–2931,2977–2982",
+      "Basic-only damage/crit; no Đao/Liên state."
+    ],
+    "design.set.07": [
+      "direct_modifiers 2932,2955,2974–2975",
+      "Incoming direct; 4pc individual premitigation packet≥20% own MaxHP, not summed cast; no shield/cover creation."
+    ],
+    "design.set.08": [
+      "equipped_set_effects 2658–2660; status_context_bonus 1870–1898; status_duration_factor 2807–2816",
+      "Incoming slow/stun/knockback; 4pc matching generation incl seal, earned context; no generic mark reduction/Boss CC."
+    ],
+    "design.set.11": [
+      "direct_modifiers 2930,2950,2977; support_factor 2716–2742",
+      "2pc eligible direct damage + real heal received, 3pc target HP≤35%, 4pc caller owned eligible recovery except lifesteal; candidate heal not native."
+    ],
+    "design.set.17": [
+      "has_owned_status 2770–2790; status_context_bonus 1870–1898; status_duration_factor 2807–2816",
+      "3pc owned eligible slow/mark earned loadout; 4pc own live debuff includes own mark, excludes other/expired; no armor-down/shared mark."
+    ]
+  },
+  "builds": [
+    {
+      "id": "W02W03-B01",
+      "branch": "cuong_dao",
+      "line": "a",
+      "name": "Liên Trảm",
+      "setId": "design.set.01",
+      "setName": "Sát Tinh",
+      "root": {
+        "element": "metal",
+        "purity": 100,
+        "gate": "DEFAULT_OFF"
+      },
+      "identityDesign": "Bạch Hổ Huyết; Đấu Chiến Chi Thể; Phản Ứng Nhanh",
+      "role": "Cluster damage / crit specialist",
+      "actualConsumer": "Sát Tinh only after actual direct skill crit; no guaranteed crit and no extra Đao Thế from individual hits.",
+      "antiSynergy": "Own direct crit exposure versus noncrit/control encounters.",
+      "stageBindings": [
+        {
+          "realm": 11,
+          "bodyRealm": 11,
+          "slotIds": [
+            "tmb.skill.blade.cuong_dao.active_01.immortal.a",
+            "tmb.skill.blade.cuong_dao.active_02.immortal.a",
+            "tmb.skill.blade.cuong_dao.active_03.immortal.a",
+            "tmb.skill.blade.cuong_dao.active_04.immortal.a",
+            "tmb.skill.blade.cuong_dao.ultimate.immortal.a"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r11.head",
+            "design.gear.r11.armor",
+            "design.gear.r11.cloak",
+            "design.gear.r11.bracers",
+            "design.gear.r11.gloves",
+            "design.gear.r11.belt",
+            "design.gear.r11.boots",
+            "design.gear.r11.pendant",
+            "design.gear.r11.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.01.r11.head",
+            "design.set.01.r11.cloak",
+            "design.set.01.r11.bracers",
+            "design.set.01.r11.boots"
+          ],
+          "priorSetPacketPct": 2.773463,
+          "priorCombinedPreviewPct": 42.198065
+        },
+        {
+          "realm": 21,
+          "bodyRealm": 21,
+          "slotIds": [
+            "tmb.skill.blade.cuong_dao.active_01.divine.a",
+            "tmb.skill.blade.cuong_dao.active_02.divine.a",
+            "tmb.skill.blade.cuong_dao.active_03.divine.a",
+            "tmb.skill.blade.cuong_dao.active_04.divine.a",
+            "tmb.skill.blade.cuong_dao.ultimate.divine.a"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r21.head",
+            "design.gear.r21.armor",
+            "design.gear.r21.cloak",
+            "design.gear.r21.bracers",
+            "design.gear.r21.gloves",
+            "design.gear.r21.belt",
+            "design.gear.r21.boots",
+            "design.gear.r21.pendant",
+            "design.gear.r21.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.01.r21.head",
+            "design.set.01.r21.cloak",
+            "design.set.01.r21.bracers",
+            "design.set.01.r21.boots"
+          ],
+          "priorSetPacketPct": 3.188488,
+          "priorCombinedPreviewPct": 42.772295
+        }
+      ],
+      "status": "TEMPLATE ONLY; no earned ownership, actual typed identity, Root, candidate receipt or owner acceptance"
+    },
+    {
+      "id": "W02W03-B02",
+      "branch": "cuong_dao",
+      "line": "a",
+      "name": "Liên Trảm",
+      "setId": "design.set.05",
+      "setName": "Thiên Kích",
+      "root": {
+        "element": "water",
+        "purity": 100,
+        "gate": "DEFAULT_OFF"
+      },
+      "identityDesign": "Bạch Hổ Huyết; Đấu Chiến Chi Thể; Phản Ứng Nhanh",
+      "role": "Sustained basics / low burst gap",
+      "actualConsumer": "Thiên Kích basic-only; alternate when ordinary hit uptime matters. Water attack/cast not CD, Root OFF.",
+      "antiSynergy": "Basic damage cannot create Đao Thế; weak in short cluster skill burst.",
+      "stageBindings": [
+        {
+          "realm": 11,
+          "bodyRealm": 11,
+          "slotIds": [
+            "tmb.skill.blade.cuong_dao.active_01.immortal.a",
+            "tmb.skill.blade.cuong_dao.active_02.immortal.a",
+            "tmb.skill.blade.cuong_dao.active_03.immortal.a",
+            "tmb.skill.blade.cuong_dao.active_04.immortal.a",
+            "tmb.skill.blade.cuong_dao.ultimate.immortal.a"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r11.head",
+            "design.gear.r11.armor",
+            "design.gear.r11.cloak",
+            "design.gear.r11.bracers",
+            "design.gear.r11.gloves",
+            "design.gear.r11.belt",
+            "design.gear.r11.boots",
+            "design.gear.r11.pendant",
+            "design.gear.r11.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.05.r11.head",
+            "design.set.05.r11.bracers",
+            "design.set.05.r11.belt",
+            "design.set.05.r11.boots"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        },
+        {
+          "realm": 21,
+          "bodyRealm": 21,
+          "slotIds": [
+            "tmb.skill.blade.cuong_dao.active_01.divine.a",
+            "tmb.skill.blade.cuong_dao.active_02.divine.a",
+            "tmb.skill.blade.cuong_dao.active_03.divine.a",
+            "tmb.skill.blade.cuong_dao.active_04.divine.a",
+            "tmb.skill.blade.cuong_dao.ultimate.divine.a"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r21.head",
+            "design.gear.r21.armor",
+            "design.gear.r21.cloak",
+            "design.gear.r21.bracers",
+            "design.gear.r21.gloves",
+            "design.gear.r21.belt",
+            "design.gear.r21.boots",
+            "design.gear.r21.pendant",
+            "design.gear.r21.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.05.r21.head",
+            "design.set.05.r21.bracers",
+            "design.set.05.r21.belt",
+            "design.set.05.r21.boots"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        }
+      ],
+      "status": "TEMPLATE ONLY; no earned ownership, actual typed identity, Root, candidate receipt or owner acceptance"
+    },
+    {
+      "id": "W02W03-B03",
+      "branch": "cuong_dao",
+      "line": "b",
+      "name": "Cuồng Thế",
+      "setId": "design.set.02",
+      "setName": "Phá Cương",
+      "root": {
+        "element": "metal",
+        "purity": 100,
+        "gate": "DEFAULT_OFF"
+      },
+      "identityDesign": "Bạch Hổ/Huyền Vũ; Kim Cương Bá Thể; Phá Giáp Cảm",
+      "role": "Armor-conditioned skill payoff",
+      "actualConsumer": "Phá Cương 3pc unavailable by own mark/Phá Giáp Cảm; only actual spear A02 or existing legitimate armor-down source; 4pc raw DEF>=ATK/live capacity.",
+      "antiSynergy": "Conditional on external valid armor-down or tough target; no guaranteed solo 3pc.",
+      "stageBindings": [
+        {
+          "realm": 11,
+          "bodyRealm": 11,
+          "slotIds": [
+            "tmb.skill.blade.cuong_dao.active_01.immortal.b",
+            "tmb.skill.blade.cuong_dao.active_02.immortal.b",
+            "tmb.skill.blade.cuong_dao.active_03.immortal.b",
+            "tmb.skill.blade.cuong_dao.active_04.immortal.b",
+            "tmb.skill.blade.cuong_dao.ultimate.immortal.b"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r11.head",
+            "design.gear.r11.armor",
+            "design.gear.r11.cloak",
+            "design.gear.r11.bracers",
+            "design.gear.r11.gloves",
+            "design.gear.r11.belt",
+            "design.gear.r11.boots",
+            "design.gear.r11.pendant",
+            "design.gear.r11.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.02.r11.armor",
+            "design.set.02.r11.bracers",
+            "design.set.02.r11.belt",
+            "design.set.02.r11.boots"
+          ],
+          "priorSetPacketPct": 2.067133,
+          "priorCombinedPreviewPct": 41.338541
+        },
+        {
+          "realm": 21,
+          "bodyRealm": 21,
+          "slotIds": [
+            "tmb.skill.blade.cuong_dao.active_01.divine.b",
+            "tmb.skill.blade.cuong_dao.active_02.divine.b",
+            "tmb.skill.blade.cuong_dao.active_03.divine.b",
+            "tmb.skill.blade.cuong_dao.active_04.divine.b",
+            "tmb.skill.blade.cuong_dao.ultimate.divine.b"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r21.head",
+            "design.gear.r21.armor",
+            "design.gear.r21.cloak",
+            "design.gear.r21.bracers",
+            "design.gear.r21.gloves",
+            "design.gear.r21.belt",
+            "design.gear.r21.boots",
+            "design.gear.r21.pendant",
+            "design.gear.r21.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.02.r21.armor",
+            "design.set.02.r21.bracers",
+            "design.set.02.r21.belt",
+            "design.set.02.r21.boots"
+          ],
+          "priorSetPacketPct": 2.343077,
+          "priorCombinedPreviewPct": 41.736434
+        }
+      ],
+      "status": "TEMPLATE ONLY; no earned ownership, actual typed identity, Root, candidate receipt or owner acceptance"
+    },
+    {
+      "id": "W02W03-B04",
+      "branch": "cuong_dao",
+      "line": "b",
+      "name": "Cuồng Thế",
+      "setId": "design.set.07",
+      "setName": "Hộ Sơn",
+      "root": {
+        "element": "earth",
+        "purity": 100,
+        "gate": "DEFAULT_OFF"
+      },
+      "identityDesign": "Bạch Hổ/Huyền Vũ; Kim Cương Bá Thể; Phá Giáp Cảm",
+      "role": "Heavy-packet survival",
+      "actualConsumer": "Hộ set tests each incoming premitigation packet >=20% own MaxHP for 4pc; ordinary gear DR separate.",
+      "antiSynergy": "Does not produce Cuồng Thế or save ally by itself.",
+      "stageBindings": [
+        {
+          "realm": 11,
+          "bodyRealm": 11,
+          "slotIds": [
+            "tmb.skill.blade.cuong_dao.active_01.immortal.b",
+            "tmb.skill.blade.cuong_dao.active_02.immortal.b",
+            "tmb.skill.blade.cuong_dao.active_03.immortal.b",
+            "tmb.skill.blade.cuong_dao.active_04.immortal.b",
+            "tmb.skill.blade.cuong_dao.ultimate.immortal.b"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r11.head",
+            "design.gear.r11.armor",
+            "design.gear.r11.cloak",
+            "design.gear.r11.bracers",
+            "design.gear.r11.gloves",
+            "design.gear.r11.belt",
+            "design.gear.r11.boots",
+            "design.gear.r11.pendant",
+            "design.gear.r11.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.07.r11.head",
+            "design.set.07.r11.armor",
+            "design.set.07.r11.bracers",
+            "design.set.07.r11.belt"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        },
+        {
+          "realm": 21,
+          "bodyRealm": 21,
+          "slotIds": [
+            "tmb.skill.blade.cuong_dao.active_01.divine.b",
+            "tmb.skill.blade.cuong_dao.active_02.divine.b",
+            "tmb.skill.blade.cuong_dao.active_03.divine.b",
+            "tmb.skill.blade.cuong_dao.active_04.divine.b",
+            "tmb.skill.blade.cuong_dao.ultimate.divine.b"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r21.head",
+            "design.gear.r21.armor",
+            "design.gear.r21.cloak",
+            "design.gear.r21.bracers",
+            "design.gear.r21.gloves",
+            "design.gear.r21.belt",
+            "design.gear.r21.boots",
+            "design.gear.r21.pendant",
+            "design.gear.r21.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.07.r21.head",
+            "design.set.07.r21.armor",
+            "design.set.07.r21.bracers",
+            "design.set.07.r21.belt"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        }
+      ],
+      "status": "TEMPLATE ONLY; no earned ownership, actual typed identity, Root, candidate receipt or owner acceptance"
+    },
+    {
+      "id": "W02W03-B05",
+      "branch": "tram_phach_dao",
+      "line": "a",
+      "name": "Mạch Trảm",
+      "setId": "design.set.01",
+      "setName": "Sát Tinh",
+      "root": {
+        "element": "metal",
+        "purity": 100,
+        "gate": "DEFAULT_OFF"
+      },
+      "identityDesign": "Bạch Hổ; Huyền Nguyệt thể; Hấp Tấp cả hai chiều",
+      "role": "Own-mark burst / crit",
+      "actualConsumer": "Sát Tinh real skill crit plus named mark sink candidate; Hấp Tấp downside effect hit applies if typed source later active.",
+      "antiSynergy": "Own mark may be consumed by native basic/first blade hit; no guaranteed A01/A02 sequencing.",
+      "stageBindings": [
+        {
+          "realm": 11,
+          "bodyRealm": 11,
+          "slotIds": [
+            "tmb.skill.blade.tram_phach_dao.active_01.immortal.a",
+            "tmb.skill.blade.tram_phach_dao.active_02.immortal.a",
+            "tmb.skill.blade.tram_phach_dao.active_03.immortal.a",
+            "tmb.skill.blade.tram_phach_dao.active_04.immortal.a",
+            "tmb.skill.blade.tram_phach_dao.ultimate.immortal.a"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r11.head",
+            "design.gear.r11.armor",
+            "design.gear.r11.cloak",
+            "design.gear.r11.bracers",
+            "design.gear.r11.gloves",
+            "design.gear.r11.belt",
+            "design.gear.r11.boots",
+            "design.gear.r11.pendant",
+            "design.gear.r11.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.01.r11.head",
+            "design.set.01.r11.cloak",
+            "design.set.01.r11.bracers",
+            "design.set.01.r11.boots"
+          ],
+          "priorSetPacketPct": 2.773463,
+          "priorCombinedPreviewPct": 42.198065
+        },
+        {
+          "realm": 21,
+          "bodyRealm": 21,
+          "slotIds": [
+            "tmb.skill.blade.tram_phach_dao.active_01.divine.a",
+            "tmb.skill.blade.tram_phach_dao.active_02.divine.a",
+            "tmb.skill.blade.tram_phach_dao.active_03.divine.a",
+            "tmb.skill.blade.tram_phach_dao.active_04.divine.a",
+            "tmb.skill.blade.tram_phach_dao.ultimate.divine.a"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r21.head",
+            "design.gear.r21.armor",
+            "design.gear.r21.cloak",
+            "design.gear.r21.bracers",
+            "design.gear.r21.gloves",
+            "design.gear.r21.belt",
+            "design.gear.r21.boots",
+            "design.gear.r21.pendant",
+            "design.gear.r21.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.01.r21.head",
+            "design.set.01.r21.cloak",
+            "design.set.01.r21.bracers",
+            "design.set.01.r21.boots"
+          ],
+          "priorSetPacketPct": 3.188488,
+          "priorCombinedPreviewPct": 42.772295
+        }
+      ],
+      "status": "TEMPLATE ONLY; no earned ownership, actual typed identity, Root, candidate receipt or owner acceptance"
+    },
+    {
+      "id": "W02W03-B06",
+      "branch": "tram_phach_dao",
+      "line": "a",
+      "name": "Mạch Trảm",
+      "setId": "design.set.17",
+      "setName": "Huyền Ấn",
+      "root": {
+        "element": "water",
+        "purity": 100,
+        "gate": "DEFAULT_OFF"
+      },
+      "identityDesign": "Bạch Hổ; Huyền Nguyệt thể; Hấp Tấp cả hai chiều",
+      "role": "Own mark maintenance",
+      "actualConsumer": "Huyền Ấn 3pc owned eligible loadout, 4pc live own debuff only. Distinguish source broad mark sink and candidate named sink.",
+      "antiSynergy": "No borrowed mark, no armor-down, no free refresh; stale ownership seam R07 HOLD.",
+      "stageBindings": [
+        {
+          "realm": 11,
+          "bodyRealm": 11,
+          "slotIds": [
+            "tmb.skill.blade.tram_phach_dao.active_01.immortal.a",
+            "tmb.skill.blade.tram_phach_dao.active_02.immortal.a",
+            "tmb.skill.blade.tram_phach_dao.active_03.immortal.a",
+            "tmb.skill.blade.tram_phach_dao.active_04.immortal.a",
+            "tmb.skill.blade.tram_phach_dao.ultimate.immortal.a"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r11.head",
+            "design.gear.r11.armor",
+            "design.gear.r11.cloak",
+            "design.gear.r11.bracers",
+            "design.gear.r11.gloves",
+            "design.gear.r11.belt",
+            "design.gear.r11.boots",
+            "design.gear.r11.pendant",
+            "design.gear.r11.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.17.r11.head",
+            "design.set.17.r11.armor",
+            "design.set.17.r11.cloak",
+            "design.set.17.r11.belt"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        },
+        {
+          "realm": 21,
+          "bodyRealm": 21,
+          "slotIds": [
+            "tmb.skill.blade.tram_phach_dao.active_01.divine.a",
+            "tmb.skill.blade.tram_phach_dao.active_02.divine.a",
+            "tmb.skill.blade.tram_phach_dao.active_03.divine.a",
+            "tmb.skill.blade.tram_phach_dao.active_04.divine.a",
+            "tmb.skill.blade.tram_phach_dao.ultimate.divine.a"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r21.head",
+            "design.gear.r21.armor",
+            "design.gear.r21.cloak",
+            "design.gear.r21.bracers",
+            "design.gear.r21.gloves",
+            "design.gear.r21.belt",
+            "design.gear.r21.boots",
+            "design.gear.r21.pendant",
+            "design.gear.r21.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.17.r21.head",
+            "design.set.17.r21.armor",
+            "design.set.17.r21.cloak",
+            "design.set.17.r21.belt"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        }
+      ],
+      "status": "TEMPLATE ONLY; no earned ownership, actual typed identity, Root, candidate receipt or owner acceptance"
+    },
+    {
+      "id": "W02W03-B07",
+      "branch": "tram_phach_dao",
+      "line": "b",
+      "name": "Định Phách",
+      "setId": "design.set.17",
+      "setName": "Huyền Ấn",
+      "root": {
+        "element": "water",
+        "purity": 100,
+        "gate": "DEFAULT_OFF"
+      },
+      "identityDesign": "Tử Vi Đế Mệnh chỉ leader thật; Huyền Vũ",
+      "role": "Mark support candidate / leader",
+      "actualConsumer": "Huyền Ấn own statuses; Tử Vi only canonical leader if typed; shared mark still HOLD.",
+      "antiSynergy": "No team-wide multiplier or leader assumption; raw own mark benefit only when actual live.",
+      "stageBindings": [
+        {
+          "realm": 11,
+          "bodyRealm": 11,
+          "slotIds": [
+            "tmb.skill.blade.tram_phach_dao.active_01.immortal.b",
+            "tmb.skill.blade.tram_phach_dao.active_02.immortal.b",
+            "tmb.skill.blade.tram_phach_dao.active_03.immortal.b",
+            "tmb.skill.blade.tram_phach_dao.active_04.immortal.b",
+            "tmb.skill.blade.tram_phach_dao.ultimate.immortal.b"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r11.head",
+            "design.gear.r11.armor",
+            "design.gear.r11.cloak",
+            "design.gear.r11.bracers",
+            "design.gear.r11.gloves",
+            "design.gear.r11.belt",
+            "design.gear.r11.boots",
+            "design.gear.r11.pendant",
+            "design.gear.r11.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.17.r11.head",
+            "design.set.17.r11.armor",
+            "design.set.17.r11.cloak",
+            "design.set.17.r11.belt"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        },
+        {
+          "realm": 21,
+          "bodyRealm": 21,
+          "slotIds": [
+            "tmb.skill.blade.tram_phach_dao.active_01.divine.b",
+            "tmb.skill.blade.tram_phach_dao.active_02.divine.b",
+            "tmb.skill.blade.tram_phach_dao.active_03.divine.b",
+            "tmb.skill.blade.tram_phach_dao.active_04.divine.b",
+            "tmb.skill.blade.tram_phach_dao.ultimate.divine.b"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r21.head",
+            "design.gear.r21.armor",
+            "design.gear.r21.cloak",
+            "design.gear.r21.bracers",
+            "design.gear.r21.gloves",
+            "design.gear.r21.belt",
+            "design.gear.r21.boots",
+            "design.gear.r21.pendant",
+            "design.gear.r21.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.17.r21.head",
+            "design.set.17.r21.armor",
+            "design.set.17.r21.cloak",
+            "design.set.17.r21.belt"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        }
+      ],
+      "status": "TEMPLATE ONLY; no earned ownership, actual typed identity, Root, candidate receipt or owner acceptance"
+    },
+    {
+      "id": "W02W03-B08",
+      "branch": "tram_phach_dao",
+      "line": "b",
+      "name": "Định Phách",
+      "setId": "design.set.07",
+      "setName": "Hộ Sơn",
+      "root": {
+        "element": "earth",
+        "purity": 100,
+        "gate": "DEFAULT_OFF"
+      },
+      "identityDesign": "Tử Vi Đế Mệnh chỉ leader thật; Huyền Vũ",
+      "role": "Control-survival support",
+      "actualConsumer": "Hộ set actual direct incoming/large packet; Earth DEF is OFF in baseline.",
+      "antiSynergy": "Durability not shared mark, no utility against harmless targets.",
+      "stageBindings": [
+        {
+          "realm": 11,
+          "bodyRealm": 11,
+          "slotIds": [
+            "tmb.skill.blade.tram_phach_dao.active_01.immortal.b",
+            "tmb.skill.blade.tram_phach_dao.active_02.immortal.b",
+            "tmb.skill.blade.tram_phach_dao.active_03.immortal.b",
+            "tmb.skill.blade.tram_phach_dao.active_04.immortal.b",
+            "tmb.skill.blade.tram_phach_dao.ultimate.immortal.b"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r11.head",
+            "design.gear.r11.armor",
+            "design.gear.r11.cloak",
+            "design.gear.r11.bracers",
+            "design.gear.r11.gloves",
+            "design.gear.r11.belt",
+            "design.gear.r11.boots",
+            "design.gear.r11.pendant",
+            "design.gear.r11.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.07.r11.head",
+            "design.set.07.r11.armor",
+            "design.set.07.r11.bracers",
+            "design.set.07.r11.belt"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        },
+        {
+          "realm": 21,
+          "bodyRealm": 21,
+          "slotIds": [
+            "tmb.skill.blade.tram_phach_dao.active_01.divine.b",
+            "tmb.skill.blade.tram_phach_dao.active_02.divine.b",
+            "tmb.skill.blade.tram_phach_dao.active_03.divine.b",
+            "tmb.skill.blade.tram_phach_dao.active_04.divine.b",
+            "tmb.skill.blade.tram_phach_dao.ultimate.divine.b"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r21.head",
+            "design.gear.r21.armor",
+            "design.gear.r21.cloak",
+            "design.gear.r21.bracers",
+            "design.gear.r21.gloves",
+            "design.gear.r21.belt",
+            "design.gear.r21.boots",
+            "design.gear.r21.pendant",
+            "design.gear.r21.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.07.r21.head",
+            "design.set.07.r21.armor",
+            "design.set.07.r21.bracers",
+            "design.set.07.r21.belt"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        }
+      ],
+      "status": "TEMPLATE ONLY; no earned ownership, actual typed identity, Root, candidate receipt or owner acceptance"
+    },
+    {
+      "id": "W02W03-B09",
+      "branch": "tran_dao",
+      "line": "a",
+      "name": "Thiết Quan",
+      "setId": "design.set.07",
+      "setName": "Hộ Sơn",
+      "root": {
+        "element": "wood",
+        "purity": 100,
+        "gate": "DEFAULT_OFF"
+      },
+      "identityDesign": "Huyền Vũ; Kim Cương; Tử Vi khi leader",
+      "role": "Guard durability / ally coverage",
+      "actualConsumer": "Hộ actual incoming direct; live owned guard required for guard-only role; wood HP not on in baseline.",
+      "antiSynergy": "Gear reduction must not become Hồi Sơn receipt; capacity shield separate.",
+      "stageBindings": [
+        {
+          "realm": 11,
+          "bodyRealm": 11,
+          "slotIds": [
+            "tmb.skill.blade.tran_dao.active_01.immortal.a",
+            "tmb.skill.blade.tran_dao.active_02.immortal.a",
+            "tmb.skill.blade.tran_dao.active_03.immortal.a",
+            "tmb.skill.blade.tran_dao.active_04.immortal.a",
+            "tmb.skill.blade.tran_dao.ultimate.immortal.a"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r11.head",
+            "design.gear.r11.armor",
+            "design.gear.r11.cloak",
+            "design.gear.r11.bracers",
+            "design.gear.r11.gloves",
+            "design.gear.r11.belt",
+            "design.gear.r11.boots",
+            "design.gear.r11.pendant",
+            "design.gear.r11.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.07.r11.head",
+            "design.set.07.r11.armor",
+            "design.set.07.r11.bracers",
+            "design.set.07.r11.belt"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        },
+        {
+          "realm": 21,
+          "bodyRealm": 21,
+          "slotIds": [
+            "tmb.skill.blade.tran_dao.active_01.divine.a",
+            "tmb.skill.blade.tran_dao.active_02.divine.a",
+            "tmb.skill.blade.tran_dao.active_03.divine.a",
+            "tmb.skill.blade.tran_dao.active_04.divine.a",
+            "tmb.skill.blade.tran_dao.ultimate.divine.a"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r21.head",
+            "design.gear.r21.armor",
+            "design.gear.r21.cloak",
+            "design.gear.r21.bracers",
+            "design.gear.r21.gloves",
+            "design.gear.r21.belt",
+            "design.gear.r21.boots",
+            "design.gear.r21.pendant",
+            "design.gear.r21.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.07.r21.head",
+            "design.set.07.r21.armor",
+            "design.set.07.r21.bracers",
+            "design.set.07.r21.belt"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        }
+      ],
+      "status": "TEMPLATE ONLY; no earned ownership, actual typed identity, Root, candidate receipt or owner acceptance"
+    },
+    {
+      "id": "W02W03-B10",
+      "branch": "tran_dao",
+      "line": "a",
+      "name": "Thiết Quan",
+      "setId": "design.set.08",
+      "setName": "Tịnh Thần",
+      "root": {
+        "element": "earth",
+        "purity": 100,
+        "gate": "DEFAULT_OFF"
+      },
+      "identityDesign": "Huyền Vũ; Kim Cương; Tử Vi khi leader",
+      "role": "Control-resistant protector",
+      "actualConsumer": "Set08 duration/resistance per actual incoming slow/stun/knockback/seal and matching tier; actual coverage.",
+      "antiSynergy": "No Boss CC override; no auto guard, Earth root OFF.",
+      "stageBindings": [
+        {
+          "realm": 11,
+          "bodyRealm": 11,
+          "slotIds": [
+            "tmb.skill.blade.tran_dao.active_01.immortal.a",
+            "tmb.skill.blade.tran_dao.active_02.immortal.a",
+            "tmb.skill.blade.tran_dao.active_03.immortal.a",
+            "tmb.skill.blade.tran_dao.active_04.immortal.a",
+            "tmb.skill.blade.tran_dao.ultimate.immortal.a"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r11.head",
+            "design.gear.r11.armor",
+            "design.gear.r11.cloak",
+            "design.gear.r11.bracers",
+            "design.gear.r11.gloves",
+            "design.gear.r11.belt",
+            "design.gear.r11.boots",
+            "design.gear.r11.pendant",
+            "design.gear.r11.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.08.r11.head",
+            "design.set.08.r11.armor",
+            "design.set.08.r11.cloak",
+            "design.set.08.r11.belt"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        },
+        {
+          "realm": 21,
+          "bodyRealm": 21,
+          "slotIds": [
+            "tmb.skill.blade.tran_dao.active_01.divine.a",
+            "tmb.skill.blade.tran_dao.active_02.divine.a",
+            "tmb.skill.blade.tran_dao.active_03.divine.a",
+            "tmb.skill.blade.tran_dao.active_04.divine.a",
+            "tmb.skill.blade.tran_dao.ultimate.divine.a"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r21.head",
+            "design.gear.r21.armor",
+            "design.gear.r21.cloak",
+            "design.gear.r21.bracers",
+            "design.gear.r21.gloves",
+            "design.gear.r21.belt",
+            "design.gear.r21.boots",
+            "design.gear.r21.pendant",
+            "design.gear.r21.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.08.r21.head",
+            "design.set.08.r21.armor",
+            "design.set.08.r21.cloak",
+            "design.set.08.r21.belt"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        }
+      ],
+      "status": "TEMPLATE ONLY; no earned ownership, actual typed identity, Root, candidate receipt or owner acceptance"
+    },
+    {
+      "id": "W02W03-B11",
+      "branch": "tran_dao",
+      "line": "b",
+      "name": "Hồi Sơn",
+      "setId": "design.set.07",
+      "setName": "Hộ Sơn",
+      "root": {
+        "element": "earth",
+        "purity": 100,
+        "gate": "DEFAULT_OFF"
+      },
+      "identityDesign": "Huyền Vũ; Trì Trọng giảm move, không miễn đòn",
+      "role": "Counter tank / large hit",
+      "actualConsumer": "Set07 actual incoming per-packet survival plus Hồi Sơn candidate actual guard attribution.",
+      "antiSynergy": "Heavy gear DR and independent shields can lower marginal guard HP saved; Trì Trọng slows movement if activated.",
+      "stageBindings": [
+        {
+          "realm": 11,
+          "bodyRealm": 11,
+          "slotIds": [
+            "tmb.skill.blade.tran_dao.active_01.immortal.b",
+            "tmb.skill.blade.tran_dao.active_02.immortal.b",
+            "tmb.skill.blade.tran_dao.active_03.immortal.b",
+            "tmb.skill.blade.tran_dao.active_04.immortal.b",
+            "tmb.skill.blade.tran_dao.ultimate.immortal.b"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r11.head",
+            "design.gear.r11.armor",
+            "design.gear.r11.cloak",
+            "design.gear.r11.bracers",
+            "design.gear.r11.gloves",
+            "design.gear.r11.belt",
+            "design.gear.r11.boots",
+            "design.gear.r11.pendant",
+            "design.gear.r11.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.07.r11.head",
+            "design.set.07.r11.armor",
+            "design.set.07.r11.bracers",
+            "design.set.07.r11.belt"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        },
+        {
+          "realm": 21,
+          "bodyRealm": 21,
+          "slotIds": [
+            "tmb.skill.blade.tran_dao.active_01.divine.b",
+            "tmb.skill.blade.tran_dao.active_02.divine.b",
+            "tmb.skill.blade.tran_dao.active_03.divine.b",
+            "tmb.skill.blade.tran_dao.active_04.divine.b",
+            "tmb.skill.blade.tran_dao.ultimate.divine.b"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r21.head",
+            "design.gear.r21.armor",
+            "design.gear.r21.cloak",
+            "design.gear.r21.bracers",
+            "design.gear.r21.gloves",
+            "design.gear.r21.belt",
+            "design.gear.r21.boots",
+            "design.gear.r21.pendant",
+            "design.gear.r21.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.07.r21.head",
+            "design.set.07.r21.armor",
+            "design.set.07.r21.bracers",
+            "design.set.07.r21.belt"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        }
+      ],
+      "status": "TEMPLATE ONLY; no earned ownership, actual typed identity, Root, candidate receipt or owner acceptance"
+    },
+    {
+      "id": "W02W03-B12",
+      "branch": "tran_dao",
+      "line": "b",
+      "name": "Hồi Sơn",
+      "setId": "design.set.08",
+      "setName": "Tịnh Thần",
+      "root": {
+        "element": "water",
+        "purity": 100,
+        "gate": "DEFAULT_OFF"
+      },
+      "identityDesign": "Huyền Vũ; Trì Trọng giảm move, không miễn đòn",
+      "role": "Counter tank / anti-control",
+      "actualConsumer": "Set08 eligible control, guard attributed same caster/attacker; Thủy not cooldown.",
+      "antiSynergy": "Control resistance helps maintain positioning only; no guard from avoided/missed hit.",
+      "stageBindings": [
+        {
+          "realm": 11,
+          "bodyRealm": 11,
+          "slotIds": [
+            "tmb.skill.blade.tran_dao.active_01.immortal.b",
+            "tmb.skill.blade.tran_dao.active_02.immortal.b",
+            "tmb.skill.blade.tran_dao.active_03.immortal.b",
+            "tmb.skill.blade.tran_dao.active_04.immortal.b",
+            "tmb.skill.blade.tran_dao.ultimate.immortal.b"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r11.head",
+            "design.gear.r11.armor",
+            "design.gear.r11.cloak",
+            "design.gear.r11.bracers",
+            "design.gear.r11.gloves",
+            "design.gear.r11.belt",
+            "design.gear.r11.boots",
+            "design.gear.r11.pendant",
+            "design.gear.r11.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.08.r11.head",
+            "design.set.08.r11.armor",
+            "design.set.08.r11.cloak",
+            "design.set.08.r11.belt"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        },
+        {
+          "realm": 21,
+          "bodyRealm": 21,
+          "slotIds": [
+            "tmb.skill.blade.tran_dao.active_01.divine.b",
+            "tmb.skill.blade.tran_dao.active_02.divine.b",
+            "tmb.skill.blade.tran_dao.active_03.divine.b",
+            "tmb.skill.blade.tran_dao.active_04.divine.b",
+            "tmb.skill.blade.tran_dao.ultimate.divine.b"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r21.head",
+            "design.gear.r21.armor",
+            "design.gear.r21.cloak",
+            "design.gear.r21.bracers",
+            "design.gear.r21.gloves",
+            "design.gear.r21.belt",
+            "design.gear.r21.boots",
+            "design.gear.r21.pendant",
+            "design.gear.r21.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.08.r21.head",
+            "design.set.08.r21.armor",
+            "design.set.08.r21.cloak",
+            "design.set.08.r21.belt"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        }
+      ],
+      "status": "TEMPLATE ONLY; no earned ownership, actual typed identity, Root, candidate receipt or owner acceptance"
+    },
+    {
+      "id": "W02W03-B13",
+      "branch": "anh_nhan",
+      "line": "a",
+      "name": "Vô Tung",
+      "setId": "design.set.04",
+      "setName": "Truy Phong",
+      "root": {
+        "element": "water",
+        "purity": 100,
+        "gate": "DEFAULT_OFF"
+      },
+      "identityDesign": "Không Linh; Thân Pháp Nhẹ Nhàng; Hấp Tấp cả downside",
+      "role": "Mobile flank",
+      "actualConsumer": "Set04 requires real owned movement >=.1, active window and skill filter; Vô Tung state only at >=1 completed path.",
+      "antiSynergy": "No visual dash, no manual move or 0.1→1 conversion.",
+      "stageBindings": [
+        {
+          "realm": 11,
+          "bodyRealm": 11,
+          "slotIds": [
+            "tmb.skill.dual_blade.anh_nhan.active_01.immortal.a",
+            "tmb.skill.dual_blade.anh_nhan.active_02.immortal.a",
+            "tmb.skill.dual_blade.anh_nhan.active_03.immortal.a",
+            "tmb.skill.dual_blade.anh_nhan.active_04.immortal.a",
+            "tmb.skill.dual_blade.anh_nhan.ultimate.immortal.a"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r11.head",
+            "design.gear.r11.armor",
+            "design.gear.r11.cloak",
+            "design.gear.r11.bracers",
+            "design.gear.r11.gloves",
+            "design.gear.r11.belt",
+            "design.gear.r11.boots",
+            "design.gear.r11.pendant",
+            "design.gear.r11.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.04.r11.head",
+            "design.set.04.r11.cloak",
+            "design.set.04.r11.belt",
+            "design.set.04.r11.boots"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        },
+        {
+          "realm": 21,
+          "bodyRealm": 21,
+          "slotIds": [
+            "tmb.skill.dual_blade.anh_nhan.active_01.divine.a",
+            "tmb.skill.dual_blade.anh_nhan.active_02.divine.a",
+            "tmb.skill.dual_blade.anh_nhan.active_03.divine.a",
+            "tmb.skill.dual_blade.anh_nhan.active_04.divine.a",
+            "tmb.skill.dual_blade.anh_nhan.ultimate.divine.a"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r21.head",
+            "design.gear.r21.armor",
+            "design.gear.r21.cloak",
+            "design.gear.r21.bracers",
+            "design.gear.r21.gloves",
+            "design.gear.r21.belt",
+            "design.gear.r21.boots",
+            "design.gear.r21.pendant",
+            "design.gear.r21.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.04.r21.head",
+            "design.set.04.r21.cloak",
+            "design.set.04.r21.belt",
+            "design.set.04.r21.boots"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        }
+      ],
+      "status": "TEMPLATE ONLY; no earned ownership, actual typed identity, Root, candidate receipt or owner acceptance"
+    },
+    {
+      "id": "W02W03-B14",
+      "branch": "anh_nhan",
+      "line": "a",
+      "name": "Vô Tung",
+      "setId": "design.set.01",
+      "setName": "Sát Tinh",
+      "root": {
+        "element": "metal",
+        "purity": 100,
+        "gate": "DEFAULT_OFF"
+      },
+      "identityDesign": "Không Linh; Thân Pháp Nhẹ Nhàng; Hấp Tấp cả downside",
+      "role": "Flank crit finisher",
+      "actualConsumer": "Sát Tinh direct skill actual crit, Vô Tung legal path/sink independently.",
+      "antiSynergy": "Cast speed does not imply escape or reset; Hấp Tấp negative effect hit retained.",
+      "stageBindings": [
+        {
+          "realm": 11,
+          "bodyRealm": 11,
+          "slotIds": [
+            "tmb.skill.dual_blade.anh_nhan.active_01.immortal.a",
+            "tmb.skill.dual_blade.anh_nhan.active_02.immortal.a",
+            "tmb.skill.dual_blade.anh_nhan.active_03.immortal.a",
+            "tmb.skill.dual_blade.anh_nhan.active_04.immortal.a",
+            "tmb.skill.dual_blade.anh_nhan.ultimate.immortal.a"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r11.head",
+            "design.gear.r11.armor",
+            "design.gear.r11.cloak",
+            "design.gear.r11.bracers",
+            "design.gear.r11.gloves",
+            "design.gear.r11.belt",
+            "design.gear.r11.boots",
+            "design.gear.r11.pendant",
+            "design.gear.r11.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.01.r11.head",
+            "design.set.01.r11.cloak",
+            "design.set.01.r11.bracers",
+            "design.set.01.r11.boots"
+          ],
+          "priorSetPacketPct": 2.773463,
+          "priorCombinedPreviewPct": 42.198065
+        },
+        {
+          "realm": 21,
+          "bodyRealm": 21,
+          "slotIds": [
+            "tmb.skill.dual_blade.anh_nhan.active_01.divine.a",
+            "tmb.skill.dual_blade.anh_nhan.active_02.divine.a",
+            "tmb.skill.dual_blade.anh_nhan.active_03.divine.a",
+            "tmb.skill.dual_blade.anh_nhan.active_04.divine.a",
+            "tmb.skill.dual_blade.anh_nhan.ultimate.divine.a"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r21.head",
+            "design.gear.r21.armor",
+            "design.gear.r21.cloak",
+            "design.gear.r21.bracers",
+            "design.gear.r21.gloves",
+            "design.gear.r21.belt",
+            "design.gear.r21.boots",
+            "design.gear.r21.pendant",
+            "design.gear.r21.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.01.r21.head",
+            "design.set.01.r21.cloak",
+            "design.set.01.r21.bracers",
+            "design.set.01.r21.boots"
+          ],
+          "priorSetPacketPct": 3.188488,
+          "priorCombinedPreviewPct": 42.772295
+        }
+      ],
+      "status": "TEMPLATE ONLY; no earned ownership, actual typed identity, Root, candidate receipt or owner acceptance"
+    },
+    {
+      "id": "W02W03-B15",
+      "branch": "anh_nhan",
+      "line": "b",
+      "name": "Hư Ảnh",
+      "setId": "design.set.04",
+      "setName": "Truy Phong",
+      "root": {
+        "element": "water",
+        "purity": 100,
+        "gate": "DEFAULT_OFF"
+      },
+      "identityDesign": "Bạch Hổ once/root; Không Linh; Thiên Sát Cô Tinh chỉ solo",
+      "role": "Echo mobility / solo",
+      "actualConsumer": "Set04 existing real mobility only; Hư Ảnh echo not displacement or new cast. Thiên Sát only actual solo.",
+      "antiSynergy": "No late echo proc/mastery/retarget; actual party disables solo condition.",
+      "stageBindings": [
+        {
+          "realm": 11,
+          "bodyRealm": 11,
+          "slotIds": [
+            "tmb.skill.dual_blade.anh_nhan.active_01.immortal.b",
+            "tmb.skill.dual_blade.anh_nhan.active_02.immortal.b",
+            "tmb.skill.dual_blade.anh_nhan.active_03.immortal.b",
+            "tmb.skill.dual_blade.anh_nhan.active_04.immortal.b",
+            "tmb.skill.dual_blade.anh_nhan.ultimate.immortal.b"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r11.head",
+            "design.gear.r11.armor",
+            "design.gear.r11.cloak",
+            "design.gear.r11.bracers",
+            "design.gear.r11.gloves",
+            "design.gear.r11.belt",
+            "design.gear.r11.boots",
+            "design.gear.r11.pendant",
+            "design.gear.r11.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.04.r11.head",
+            "design.set.04.r11.cloak",
+            "design.set.04.r11.belt",
+            "design.set.04.r11.boots"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        },
+        {
+          "realm": 21,
+          "bodyRealm": 21,
+          "slotIds": [
+            "tmb.skill.dual_blade.anh_nhan.active_01.divine.b",
+            "tmb.skill.dual_blade.anh_nhan.active_02.divine.b",
+            "tmb.skill.dual_blade.anh_nhan.active_03.divine.b",
+            "tmb.skill.dual_blade.anh_nhan.active_04.divine.b",
+            "tmb.skill.dual_blade.anh_nhan.ultimate.divine.b"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r21.head",
+            "design.gear.r21.armor",
+            "design.gear.r21.cloak",
+            "design.gear.r21.bracers",
+            "design.gear.r21.gloves",
+            "design.gear.r21.belt",
+            "design.gear.r21.boots",
+            "design.gear.r21.pendant",
+            "design.gear.r21.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.04.r21.head",
+            "design.set.04.r21.cloak",
+            "design.set.04.r21.belt",
+            "design.set.04.r21.boots"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        }
+      ],
+      "status": "TEMPLATE ONLY; no earned ownership, actual typed identity, Root, candidate receipt or owner acceptance"
+    },
+    {
+      "id": "W02W03-B16",
+      "branch": "anh_nhan",
+      "line": "b",
+      "name": "Hư Ảnh",
+      "setId": "design.set.07",
+      "setName": "Hộ Sơn",
+      "root": {
+        "element": "wood",
+        "purity": 100,
+        "gate": "DEFAULT_OFF"
+      },
+      "identityDesign": "Bạch Hổ once/root; Không Linh; Thiên Sát Cô Tinh chỉ solo",
+      "role": "Echo endurance",
+      "actualConsumer": "Set07 separate incoming per-packet survival; five point-lock schedules unchanged.",
+      "antiSynergy": "No guaranteed extra hit after target exits; wood HP OFF, no guard ownership.",
+      "stageBindings": [
+        {
+          "realm": 11,
+          "bodyRealm": 11,
+          "slotIds": [
+            "tmb.skill.dual_blade.anh_nhan.active_01.immortal.b",
+            "tmb.skill.dual_blade.anh_nhan.active_02.immortal.b",
+            "tmb.skill.dual_blade.anh_nhan.active_03.immortal.b",
+            "tmb.skill.dual_blade.anh_nhan.active_04.immortal.b",
+            "tmb.skill.dual_blade.anh_nhan.ultimate.immortal.b"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r11.head",
+            "design.gear.r11.armor",
+            "design.gear.r11.cloak",
+            "design.gear.r11.bracers",
+            "design.gear.r11.gloves",
+            "design.gear.r11.belt",
+            "design.gear.r11.boots",
+            "design.gear.r11.pendant",
+            "design.gear.r11.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.07.r11.head",
+            "design.set.07.r11.armor",
+            "design.set.07.r11.bracers",
+            "design.set.07.r11.belt"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        },
+        {
+          "realm": 21,
+          "bodyRealm": 21,
+          "slotIds": [
+            "tmb.skill.dual_blade.anh_nhan.active_01.divine.b",
+            "tmb.skill.dual_blade.anh_nhan.active_02.divine.b",
+            "tmb.skill.dual_blade.anh_nhan.active_03.divine.b",
+            "tmb.skill.dual_blade.anh_nhan.active_04.divine.b",
+            "tmb.skill.dual_blade.anh_nhan.ultimate.divine.b"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r21.head",
+            "design.gear.r21.armor",
+            "design.gear.r21.cloak",
+            "design.gear.r21.bracers",
+            "design.gear.r21.gloves",
+            "design.gear.r21.belt",
+            "design.gear.r21.boots",
+            "design.gear.r21.pendant",
+            "design.gear.r21.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.07.r21.head",
+            "design.set.07.r21.armor",
+            "design.set.07.r21.bracers",
+            "design.set.07.r21.belt"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        }
+      ],
+      "status": "TEMPLATE ONLY; no earned ownership, actual typed identity, Root, candidate receipt or owner acceptance"
+    },
+    {
+      "id": "W02W03-B17",
+      "branch": "lien_hoan",
+      "line": "a",
+      "name": "Nối Thức",
+      "setId": "design.set.05",
+      "setName": "Thiên Kích",
+      "root": {
+        "element": "water",
+        "purity": 100,
+        "gate": "DEFAULT_OFF"
+      },
+      "identityDesign": "Đấu Chiến basic-only; Phản Ứng Nhanh",
+      "role": "Basic weave combo",
+      "actualConsumer": "Thiên Kích basic-only; distinct A01/A02 same-target producer receipt for Liên state.",
+      "antiSynergy": "Basic cannot create or refresh state; Thủy speed not CD.",
+      "stageBindings": [
+        {
+          "realm": 11,
+          "bodyRealm": 11,
+          "slotIds": [
+            "tmb.skill.dual_blade.lien_hoan.active_01.immortal.a",
+            "tmb.skill.dual_blade.lien_hoan.active_02.immortal.a",
+            "tmb.skill.dual_blade.lien_hoan.active_03.immortal.a",
+            "tmb.skill.dual_blade.lien_hoan.active_04.immortal.a",
+            "tmb.skill.dual_blade.lien_hoan.ultimate.immortal.a"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r11.head",
+            "design.gear.r11.armor",
+            "design.gear.r11.cloak",
+            "design.gear.r11.bracers",
+            "design.gear.r11.gloves",
+            "design.gear.r11.belt",
+            "design.gear.r11.boots",
+            "design.gear.r11.pendant",
+            "design.gear.r11.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.05.r11.head",
+            "design.set.05.r11.bracers",
+            "design.set.05.r11.belt",
+            "design.set.05.r11.boots"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        },
+        {
+          "realm": 21,
+          "bodyRealm": 21,
+          "slotIds": [
+            "tmb.skill.dual_blade.lien_hoan.active_01.divine.a",
+            "tmb.skill.dual_blade.lien_hoan.active_02.divine.a",
+            "tmb.skill.dual_blade.lien_hoan.active_03.divine.a",
+            "tmb.skill.dual_blade.lien_hoan.active_04.divine.a",
+            "tmb.skill.dual_blade.lien_hoan.ultimate.divine.a"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r21.head",
+            "design.gear.r21.armor",
+            "design.gear.r21.cloak",
+            "design.gear.r21.bracers",
+            "design.gear.r21.gloves",
+            "design.gear.r21.belt",
+            "design.gear.r21.boots",
+            "design.gear.r21.pendant",
+            "design.gear.r21.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.05.r21.head",
+            "design.set.05.r21.bracers",
+            "design.set.05.r21.belt",
+            "design.set.05.r21.boots"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        }
+      ],
+      "status": "TEMPLATE ONLY; no earned ownership, actual typed identity, Root, candidate receipt or owner acceptance"
+    },
+    {
+      "id": "W02W03-B18",
+      "branch": "lien_hoan",
+      "line": "a",
+      "name": "Nối Thức",
+      "setId": "design.set.01",
+      "setName": "Sát Tinh",
+      "root": {
+        "element": "metal",
+        "purity": 100,
+        "gate": "DEFAULT_OFF"
+      },
+      "identityDesign": "Đấu Chiến basic-only; Phản Ứng Nhanh",
+      "role": "Skill crit combo",
+      "actualConsumer": "Sát Tinh actual direct critical packet independent of distinct Liên producers.",
+      "antiSynergy": "No per-hit state or double spend, no guaranteed crit.",
+      "stageBindings": [
+        {
+          "realm": 11,
+          "bodyRealm": 11,
+          "slotIds": [
+            "tmb.skill.dual_blade.lien_hoan.active_01.immortal.a",
+            "tmb.skill.dual_blade.lien_hoan.active_02.immortal.a",
+            "tmb.skill.dual_blade.lien_hoan.active_03.immortal.a",
+            "tmb.skill.dual_blade.lien_hoan.active_04.immortal.a",
+            "tmb.skill.dual_blade.lien_hoan.ultimate.immortal.a"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r11.head",
+            "design.gear.r11.armor",
+            "design.gear.r11.cloak",
+            "design.gear.r11.bracers",
+            "design.gear.r11.gloves",
+            "design.gear.r11.belt",
+            "design.gear.r11.boots",
+            "design.gear.r11.pendant",
+            "design.gear.r11.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.01.r11.head",
+            "design.set.01.r11.cloak",
+            "design.set.01.r11.bracers",
+            "design.set.01.r11.boots"
+          ],
+          "priorSetPacketPct": 2.773463,
+          "priorCombinedPreviewPct": 42.198065
+        },
+        {
+          "realm": 21,
+          "bodyRealm": 21,
+          "slotIds": [
+            "tmb.skill.dual_blade.lien_hoan.active_01.divine.a",
+            "tmb.skill.dual_blade.lien_hoan.active_02.divine.a",
+            "tmb.skill.dual_blade.lien_hoan.active_03.divine.a",
+            "tmb.skill.dual_blade.lien_hoan.active_04.divine.a",
+            "tmb.skill.dual_blade.lien_hoan.ultimate.divine.a"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r21.head",
+            "design.gear.r21.armor",
+            "design.gear.r21.cloak",
+            "design.gear.r21.bracers",
+            "design.gear.r21.gloves",
+            "design.gear.r21.belt",
+            "design.gear.r21.boots",
+            "design.gear.r21.pendant",
+            "design.gear.r21.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.01.r21.head",
+            "design.set.01.r21.cloak",
+            "design.set.01.r21.bracers",
+            "design.set.01.r21.boots"
+          ],
+          "priorSetPacketPct": 3.188488,
+          "priorCombinedPreviewPct": 42.772295
+        }
+      ],
+      "status": "TEMPLATE ONLY; no earned ownership, actual typed identity, Root, candidate receipt or owner acceptance"
+    },
+    {
+      "id": "W02W03-B19",
+      "branch": "lien_hoan",
+      "line": "b",
+      "name": "Đoạn Thức",
+      "setId": "design.set.02",
+      "setName": "Phá Cương",
+      "root": {
+        "element": "metal",
+        "purity": 100,
+        "gate": "DEFAULT_OFF"
+      },
+      "identityDesign": "Bạch Hổ; Phá Giáp Cảm; Thiên Sát Cô Tinh chỉ solo",
+      "role": "Single-target close / armor context",
+      "actualConsumer": "Phá Cương genuine armor-down or raw DEF/shield predicate only; Phá Giáp Cảm pen not armor-down.",
+      "antiSynergy": "Own Đoạn Thức cannot make 3pc automatically; no guaranteed execute or blanket cap1.",
+      "stageBindings": [
+        {
+          "realm": 11,
+          "bodyRealm": 11,
+          "slotIds": [
+            "tmb.skill.dual_blade.lien_hoan.active_01.immortal.b",
+            "tmb.skill.dual_blade.lien_hoan.active_02.immortal.b",
+            "tmb.skill.dual_blade.lien_hoan.active_03.immortal.b",
+            "tmb.skill.dual_blade.lien_hoan.active_04.immortal.b",
+            "tmb.skill.dual_blade.lien_hoan.ultimate.immortal.b"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r11.head",
+            "design.gear.r11.armor",
+            "design.gear.r11.cloak",
+            "design.gear.r11.bracers",
+            "design.gear.r11.gloves",
+            "design.gear.r11.belt",
+            "design.gear.r11.boots",
+            "design.gear.r11.pendant",
+            "design.gear.r11.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.02.r11.armor",
+            "design.set.02.r11.bracers",
+            "design.set.02.r11.belt",
+            "design.set.02.r11.boots"
+          ],
+          "priorSetPacketPct": 2.067133,
+          "priorCombinedPreviewPct": 41.338541
+        },
+        {
+          "realm": 21,
+          "bodyRealm": 21,
+          "slotIds": [
+            "tmb.skill.dual_blade.lien_hoan.active_01.divine.b",
+            "tmb.skill.dual_blade.lien_hoan.active_02.divine.b",
+            "tmb.skill.dual_blade.lien_hoan.active_03.divine.b",
+            "tmb.skill.dual_blade.lien_hoan.active_04.divine.b",
+            "tmb.skill.dual_blade.lien_hoan.ultimate.divine.b"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r21.head",
+            "design.gear.r21.armor",
+            "design.gear.r21.cloak",
+            "design.gear.r21.bracers",
+            "design.gear.r21.gloves",
+            "design.gear.r21.belt",
+            "design.gear.r21.boots",
+            "design.gear.r21.pendant",
+            "design.gear.r21.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.02.r21.armor",
+            "design.set.02.r21.bracers",
+            "design.set.02.r21.belt",
+            "design.set.02.r21.boots"
+          ],
+          "priorSetPacketPct": 2.343077,
+          "priorCombinedPreviewPct": 41.736434
+        }
+      ],
+      "status": "TEMPLATE ONLY; no earned ownership, actual typed identity, Root, candidate receipt or owner acceptance"
+    },
+    {
+      "id": "W02W03-B20",
+      "branch": "lien_hoan",
+      "line": "b",
+      "name": "Đoạn Thức",
+      "setId": "design.set.04",
+      "setName": "Truy Phong",
+      "root": {
+        "element": "water",
+        "purity": 100,
+        "gate": "DEFAULT_OFF"
+      },
+      "identityDesign": "Bạch Hổ; Phá Giáp Cảm; Thiên Sát Cô Tinh chỉ solo",
+      "role": "Mobile close / safe recovery",
+      "actualConsumer": "Set04 owned actual mobility receipt independent from Đoạn Thức state; early close pays forgone bonus.",
+      "antiSynergy": "No VFX move receipt, early A03 remains HOLD; no automatic escape.",
+      "stageBindings": [
+        {
+          "realm": 11,
+          "bodyRealm": 11,
+          "slotIds": [
+            "tmb.skill.dual_blade.lien_hoan.active_01.immortal.b",
+            "tmb.skill.dual_blade.lien_hoan.active_02.immortal.b",
+            "tmb.skill.dual_blade.lien_hoan.active_03.immortal.b",
+            "tmb.skill.dual_blade.lien_hoan.active_04.immortal.b",
+            "tmb.skill.dual_blade.lien_hoan.ultimate.immortal.b"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r11.head",
+            "design.gear.r11.armor",
+            "design.gear.r11.cloak",
+            "design.gear.r11.bracers",
+            "design.gear.r11.gloves",
+            "design.gear.r11.belt",
+            "design.gear.r11.boots",
+            "design.gear.r11.pendant",
+            "design.gear.r11.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.04.r11.head",
+            "design.set.04.r11.cloak",
+            "design.set.04.r11.belt",
+            "design.set.04.r11.boots"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        },
+        {
+          "realm": 21,
+          "bodyRealm": 21,
+          "slotIds": [
+            "tmb.skill.dual_blade.lien_hoan.active_01.divine.b",
+            "tmb.skill.dual_blade.lien_hoan.active_02.divine.b",
+            "tmb.skill.dual_blade.lien_hoan.active_03.divine.b",
+            "tmb.skill.dual_blade.lien_hoan.active_04.divine.b",
+            "tmb.skill.dual_blade.lien_hoan.ultimate.divine.b"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r21.head",
+            "design.gear.r21.armor",
+            "design.gear.r21.cloak",
+            "design.gear.r21.bracers",
+            "design.gear.r21.gloves",
+            "design.gear.r21.belt",
+            "design.gear.r21.boots",
+            "design.gear.r21.pendant",
+            "design.gear.r21.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.04.r21.head",
+            "design.set.04.r21.cloak",
+            "design.set.04.r21.belt",
+            "design.set.04.r21.boots"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        }
+      ],
+      "status": "TEMPLATE ONLY; no earned ownership, actual typed identity, Root, candidate receipt or owner acceptance"
+    },
+    {
+      "id": "W02W03-B21",
+      "branch": "huyet_nguyet",
+      "line": "a",
+      "name": "Tàn Nguyệt",
+      "setId": "design.set.11",
+      "setName": "Huyết Liệp",
+      "root": {
+        "element": "wood",
+        "purity": 100,
+        "gate": "DEFAULT_OFF"
+      },
+      "identityDesign": "Phượng Hoàng; Sinh Cơ; Huyết Chiến giảm heal received",
+      "role": "Recovery sustain",
+      "actualConsumer": "Huyết Liệp real recovery support consumer except lifesteal; direct hit 3pc target <=35%; Tàn Nguyệt recovery HOLD.",
+      "antiSynergy": "Huyết Chiến typed downside -20% healing received retained; self-cost and overheal do not heal.",
+      "stageBindings": [
+        {
+          "realm": 11,
+          "bodyRealm": 11,
+          "slotIds": [
+            "tmb.skill.dual_blade.huyet_nguyet.active_01.immortal.a",
+            "tmb.skill.dual_blade.huyet_nguyet.active_02.immortal.a",
+            "tmb.skill.dual_blade.huyet_nguyet.active_03.immortal.a",
+            "tmb.skill.dual_blade.huyet_nguyet.active_04.immortal.a",
+            "tmb.skill.dual_blade.huyet_nguyet.ultimate.immortal.a"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r11.head",
+            "design.gear.r11.armor",
+            "design.gear.r11.cloak",
+            "design.gear.r11.bracers",
+            "design.gear.r11.gloves",
+            "design.gear.r11.belt",
+            "design.gear.r11.boots",
+            "design.gear.r11.pendant",
+            "design.gear.r11.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.11.r11.armor",
+            "design.set.11.r11.cloak",
+            "design.set.11.r11.belt",
+            "design.set.11.r11.boots"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        },
+        {
+          "realm": 21,
+          "bodyRealm": 21,
+          "slotIds": [
+            "tmb.skill.dual_blade.huyet_nguyet.active_01.divine.a",
+            "tmb.skill.dual_blade.huyet_nguyet.active_02.divine.a",
+            "tmb.skill.dual_blade.huyet_nguyet.active_03.divine.a",
+            "tmb.skill.dual_blade.huyet_nguyet.active_04.divine.a",
+            "tmb.skill.dual_blade.huyet_nguyet.ultimate.divine.a"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r21.head",
+            "design.gear.r21.armor",
+            "design.gear.r21.cloak",
+            "design.gear.r21.bracers",
+            "design.gear.r21.gloves",
+            "design.gear.r21.belt",
+            "design.gear.r21.boots",
+            "design.gear.r21.pendant",
+            "design.gear.r21.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.11.r21.armor",
+            "design.set.11.r21.cloak",
+            "design.set.11.r21.belt",
+            "design.set.11.r21.boots"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        }
+      ],
+      "status": "TEMPLATE ONLY; no earned ownership, actual typed identity, Root, candidate receipt or owner acceptance"
+    },
+    {
+      "id": "W02W03-B22",
+      "branch": "huyet_nguyet",
+      "line": "a",
+      "name": "Tàn Nguyệt",
+      "setId": "design.set.07",
+      "setName": "Hộ Sơn",
+      "root": {
+        "element": "earth",
+        "purity": 100,
+        "gate": "DEFAULT_OFF"
+      },
+      "identityDesign": "Phượng Hoàng; Sinh Cơ; Huyết Chiến giảm heal received",
+      "role": "Sustain survival alternative",
+      "actualConsumer": "Set07 actual incoming direct/large packet, no recovery proc from gear.",
+      "antiSynergy": "Durability reduces need for recovery but does not create a heal or bypass trade floor.",
+      "stageBindings": [
+        {
+          "realm": 11,
+          "bodyRealm": 11,
+          "slotIds": [
+            "tmb.skill.dual_blade.huyet_nguyet.active_01.immortal.a",
+            "tmb.skill.dual_blade.huyet_nguyet.active_02.immortal.a",
+            "tmb.skill.dual_blade.huyet_nguyet.active_03.immortal.a",
+            "tmb.skill.dual_blade.huyet_nguyet.active_04.immortal.a",
+            "tmb.skill.dual_blade.huyet_nguyet.ultimate.immortal.a"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r11.head",
+            "design.gear.r11.armor",
+            "design.gear.r11.cloak",
+            "design.gear.r11.bracers",
+            "design.gear.r11.gloves",
+            "design.gear.r11.belt",
+            "design.gear.r11.boots",
+            "design.gear.r11.pendant",
+            "design.gear.r11.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.07.r11.head",
+            "design.set.07.r11.armor",
+            "design.set.07.r11.bracers",
+            "design.set.07.r11.belt"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        },
+        {
+          "realm": 21,
+          "bodyRealm": 21,
+          "slotIds": [
+            "tmb.skill.dual_blade.huyet_nguyet.active_01.divine.a",
+            "tmb.skill.dual_blade.huyet_nguyet.active_02.divine.a",
+            "tmb.skill.dual_blade.huyet_nguyet.active_03.divine.a",
+            "tmb.skill.dual_blade.huyet_nguyet.active_04.divine.a",
+            "tmb.skill.dual_blade.huyet_nguyet.ultimate.divine.a"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r21.head",
+            "design.gear.r21.armor",
+            "design.gear.r21.cloak",
+            "design.gear.r21.bracers",
+            "design.gear.r21.gloves",
+            "design.gear.r21.belt",
+            "design.gear.r21.boots",
+            "design.gear.r21.pendant",
+            "design.gear.r21.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.07.r21.head",
+            "design.set.07.r21.armor",
+            "design.set.07.r21.bracers",
+            "design.set.07.r21.belt"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        }
+      ],
+      "status": "TEMPLATE ONLY; no earned ownership, actual typed identity, Root, candidate receipt or owner acceptance"
+    },
+    {
+      "id": "W02W03-B23",
+      "branch": "huyet_nguyet",
+      "line": "b",
+      "name": "Viên Nguyệt",
+      "setId": "design.set.03",
+      "setName": "Huyết Chiến",
+      "root": {
+        "element": "fire",
+        "purity": 100,
+        "gate": "DEFAULT_OFF"
+      },
+      "identityDesign": "Tu La; Huyền Vũ; Huyết Chiến đủ downside",
+      "role": "Low-HP risk burst",
+      "actualConsumer": "Huyết Chiến set03 actual self HP<=35% per packet; Viên Nguyệt prior B30% floor means overlap only if p-c>=.30 and p<=.35 (c<=.05).",
+      "antiSynergy": "If cost >5% no simultaneous first-impact low-HP predicate under candidate floor; do not grant both by retroactive debit, Huyết Chiến trait heal penalty distinct.",
+      "stageBindings": [
+        {
+          "realm": 11,
+          "bodyRealm": 11,
+          "slotIds": [
+            "tmb.skill.dual_blade.huyet_nguyet.active_01.immortal.b",
+            "tmb.skill.dual_blade.huyet_nguyet.active_02.immortal.b",
+            "tmb.skill.dual_blade.huyet_nguyet.active_03.immortal.b",
+            "tmb.skill.dual_blade.huyet_nguyet.active_04.immortal.b",
+            "tmb.skill.dual_blade.huyet_nguyet.ultimate.immortal.b"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r11.head",
+            "design.gear.r11.armor",
+            "design.gear.r11.cloak",
+            "design.gear.r11.bracers",
+            "design.gear.r11.gloves",
+            "design.gear.r11.belt",
+            "design.gear.r11.boots",
+            "design.gear.r11.pendant",
+            "design.gear.r11.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.03.r11.armor",
+            "design.set.03.r11.cloak",
+            "design.set.03.r11.bracers",
+            "design.set.03.r11.belt"
+          ],
+          "priorSetPacketPct": 3.897701,
+          "priorCombinedPreviewPct": 15.326448
+        },
+        {
+          "realm": 21,
+          "bodyRealm": 21,
+          "slotIds": [
+            "tmb.skill.dual_blade.huyet_nguyet.active_01.divine.b",
+            "tmb.skill.dual_blade.huyet_nguyet.active_02.divine.b",
+            "tmb.skill.dual_blade.huyet_nguyet.active_03.divine.b",
+            "tmb.skill.dual_blade.huyet_nguyet.active_04.divine.b",
+            "tmb.skill.dual_blade.huyet_nguyet.ultimate.divine.b"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r21.head",
+            "design.gear.r21.armor",
+            "design.gear.r21.cloak",
+            "design.gear.r21.bracers",
+            "design.gear.r21.gloves",
+            "design.gear.r21.belt",
+            "design.gear.r21.boots",
+            "design.gear.r21.pendant",
+            "design.gear.r21.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.03.r21.armor",
+            "design.set.03.r21.cloak",
+            "design.set.03.r21.bracers",
+            "design.set.03.r21.belt"
+          ],
+          "priorSetPacketPct": 4.40755,
+          "priorCombinedPreviewPct": 15.892381
+        }
+      ],
+      "status": "TEMPLATE ONLY; no earned ownership, actual typed identity, Root, candidate receipt or owner acceptance"
+    },
+    {
+      "id": "W02W03-B24",
+      "branch": "huyet_nguyet",
+      "line": "b",
+      "name": "Viên Nguyệt",
+      "setId": "design.set.07",
+      "setName": "Hộ Sơn",
+      "root": {
+        "element": "wood",
+        "purity": 100,
+        "gate": "DEFAULT_OFF"
+      },
+      "identityDesign": "Tu La; Huyền Vũ; Huyết Chiến đủ downside",
+      "role": "HP-funded endurance",
+      "actualConsumer": "Set07 per-hit direct survival; wood MaxHP preview OFF and increases absolute cost if enabled; fixed percentage floor.",
+      "antiSynergy": "No free trade from increased MaxHP; gear DR not cost reduction; Tu La/Huyền Vũ typed effects HOLD.",
+      "stageBindings": [
+        {
+          "realm": 11,
+          "bodyRealm": 11,
+          "slotIds": [
+            "tmb.skill.dual_blade.huyet_nguyet.active_01.immortal.b",
+            "tmb.skill.dual_blade.huyet_nguyet.active_02.immortal.b",
+            "tmb.skill.dual_blade.huyet_nguyet.active_03.immortal.b",
+            "tmb.skill.dual_blade.huyet_nguyet.active_04.immortal.b",
+            "tmb.skill.dual_blade.huyet_nguyet.ultimate.immortal.b"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r11.head",
+            "design.gear.r11.armor",
+            "design.gear.r11.cloak",
+            "design.gear.r11.bracers",
+            "design.gear.r11.gloves",
+            "design.gear.r11.belt",
+            "design.gear.r11.boots",
+            "design.gear.r11.pendant",
+            "design.gear.r11.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.07.r11.head",
+            "design.set.07.r11.armor",
+            "design.set.07.r11.bracers",
+            "design.set.07.r11.belt"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        },
+        {
+          "realm": 21,
+          "bodyRealm": 21,
+          "slotIds": [
+            "tmb.skill.dual_blade.huyet_nguyet.active_01.divine.b",
+            "tmb.skill.dual_blade.huyet_nguyet.active_02.divine.b",
+            "tmb.skill.dual_blade.huyet_nguyet.active_03.divine.b",
+            "tmb.skill.dual_blade.huyet_nguyet.active_04.divine.b",
+            "tmb.skill.dual_blade.huyet_nguyet.ultimate.divine.b"
+          ],
+          "ordinaryTemplateIds": [
+            "design.gear.r21.head",
+            "design.gear.r21.armor",
+            "design.gear.r21.cloak",
+            "design.gear.r21.bracers",
+            "design.gear.r21.gloves",
+            "design.gear.r21.belt",
+            "design.gear.r21.boots",
+            "design.gear.r21.pendant",
+            "design.gear.r21.ring"
+          ],
+          "setTemplateIds": [
+            "design.set.07.r21.head",
+            "design.set.07.r21.armor",
+            "design.set.07.r21.bracers",
+            "design.set.07.r21.belt"
+          ],
+          "priorSetPacketPct": 0,
+          "priorCombinedPreviewPct": 0
+        }
+      ],
+      "status": "TEMPLATE ONLY; no earned ownership, actual typed identity, Root, candidate receipt or owner acceptance"
+    }
+  ],
+  "echo": [
+    {
+      "id": "tmb.skill.dual_blade.anh_nhan.active_02.immortal.b",
+      "tolerance": null,
+      "offsets": [
+        [
+          0,
+          0.35
+        ],
+        [
+          0.4,
+          0.65
+        ]
+      ],
+      "range": 2.639,
+      "eligible": false,
+      "source": "same-release equal split",
+      "status": "NULL_ANCHOR_NOT_SELECTED"
+    },
+    {
+      "id": "tmb.skill.dual_blade.anh_nhan.active_02.divine.b",
+      "tolerance": 1.25,
+      "offsets": [
+        [
+          0,
+          0.3
+        ],
+        [
+          0.45,
+          0.7
+        ]
+      ],
+      "range": 2.639,
+      "eligible": true,
+      "source": "same-release equal split",
+      "status": "INHERITED_RESEARCH_HOLD"
+    },
+    {
+      "id": "tmb.skill.dual_blade.anh_nhan.active_04.immortal.b",
+      "tolerance": 1.25,
+      "offsets": [
+        [
+          0,
+          0.3
+        ],
+        [
+          0.5,
+          0.7
+        ]
+      ],
+      "range": 2.639,
+      "eligible": true,
+      "source": "same-release equal split",
+      "status": "INHERITED_RESEARCH_HOLD"
+    },
+    {
+      "id": "tmb.skill.dual_blade.anh_nhan.active_04.divine.b",
+      "tolerance": 1.25,
+      "offsets": [
+        [
+          0,
+          0.25
+        ],
+        [
+          0.55,
+          0.75
+        ]
+      ],
+      "range": 2.639,
+      "eligible": true,
+      "source": "same-release equal split",
+      "status": "INHERITED_RESEARCH_HOLD"
+    },
+    {
+      "id": "tmb.skill.dual_blade.anh_nhan.ultimate.immortal.b",
+      "tolerance": 1.25,
+      "offsets": [
+        [
+          0,
+          0.2
+        ],
+        [
+          0.4,
+          0.3
+        ],
+        [
+          0.8,
+          0.5
+        ]
+      ],
+      "range": 3.045,
+      "eligible": true,
+      "source": "same-release equal split",
+      "status": "INHERITED_RESEARCH_HOLD"
+    },
+    {
+      "id": "tmb.skill.dual_blade.anh_nhan.ultimate.divine.b",
+      "tolerance": 1.25,
+      "offsets": [
+        [
+          0,
+          0.15
+        ],
+        [
+          0.45,
+          0.25
+        ],
+        [
+          0.9,
+          0.6
+        ]
+      ],
+      "range": 3.045,
+      "eligible": true,
+      "source": "same-release equal split",
+      "status": "INHERITED_RESEARCH_HOLD"
+    }
+  ],
+  "hpRows": [
+    {
+      "id": "tmb.skill.dual_blade.huyet_nguyet.active_02.human",
+      "form": "hh",
+      "tier": "human",
+      "cap": 1,
+      "hits": 2,
+      "cost": 0.025,
+      "bonus": 0.35,
+      "originalCandidateFloor": 0.35,
+      "source": "release_cast_base 1606–1665; post-loop debit; floor1",
+      "candidate": "Retain prior floor/first-positive contract HOLD; no debit on miss/shield-only/no HP loss; no revival"
+    },
+    {
+      "id": "tmb.skill.dual_blade.huyet_nguyet.active_02.immortal.a",
+      "form": "ia",
+      "tier": "immortal",
+      "cap": 1,
+      "hits": 2,
+      "cost": 0.025,
+      "bonus": 0.4018,
+      "originalCandidateFloor": 0.45,
+      "source": "release_cast_base 1606–1665; post-loop debit; floor1",
+      "candidate": "Retain prior floor/first-positive contract HOLD; no debit on miss/shield-only/no HP loss; no revival"
+    },
+    {
+      "id": "tmb.skill.dual_blade.huyet_nguyet.active_02.immortal.b",
+      "form": "ib",
+      "tier": "immortal",
+      "cap": 1,
+      "hits": 2,
+      "cost": 0.025,
+      "bonus": 0.392,
+      "originalCandidateFloor": 0.3,
+      "source": "release_cast_base 1606–1665; post-loop debit; floor1",
+      "candidate": "Retain prior floor/first-positive contract HOLD; no debit on miss/shield-only/no HP loss; no revival"
+    },
+    {
+      "id": "tmb.skill.dual_blade.huyet_nguyet.active_02.divine.a",
+      "form": "da",
+      "tier": "divine",
+      "cap": 1,
+      "hits": 2,
+      "cost": 0.025,
+      "bonus": 0.4448,
+      "originalCandidateFloor": 0.45,
+      "source": "release_cast_base 1606–1665; post-loop debit; floor1",
+      "candidate": "Retain prior floor/first-positive contract HOLD; no debit on miss/shield-only/no HP loss; no revival"
+    },
+    {
+      "id": "tmb.skill.dual_blade.huyet_nguyet.active_02.divine.b",
+      "form": "db",
+      "tier": "divine",
+      "cap": 1,
+      "hits": 2,
+      "cost": 0.025,
+      "bonus": 0.434,
+      "originalCandidateFloor": 0.3,
+      "source": "release_cast_base 1606–1665; post-loop debit; floor1",
+      "candidate": "Retain prior floor/first-positive contract HOLD; no debit on miss/shield-only/no HP loss; no revival"
+    },
+    {
+      "id": "tmb.skill.dual_blade.huyet_nguyet.active_04.human",
+      "form": "hh",
+      "tier": "human",
+      "cap": 1,
+      "hits": 2,
+      "cost": 0.035,
+      "bonus": 0.5,
+      "originalCandidateFloor": 0.35,
+      "source": "release_cast_base 1606–1665; post-loop debit; floor1",
+      "candidate": "Retain prior floor/first-positive contract HOLD; no debit on miss/shield-only/no HP loss; no revival"
+    },
+    {
+      "id": "tmb.skill.dual_blade.huyet_nguyet.active_04.immortal.a",
+      "form": "ia",
+      "tier": "immortal",
+      "cap": 1,
+      "hits": 2,
+      "cost": 0.035,
+      "bonus": 0.574,
+      "originalCandidateFloor": 0.45,
+      "source": "release_cast_base 1606–1665; post-loop debit; floor1",
+      "candidate": "Retain prior floor/first-positive contract HOLD; no debit on miss/shield-only/no HP loss; no revival"
+    },
+    {
+      "id": "tmb.skill.dual_blade.huyet_nguyet.active_04.immortal.b",
+      "form": "ib",
+      "tier": "immortal",
+      "cap": 1,
+      "hits": 2,
+      "cost": 0.035,
+      "bonus": 0.56,
+      "originalCandidateFloor": 0.3,
+      "source": "release_cast_base 1606–1665; post-loop debit; floor1",
+      "candidate": "Retain prior floor/first-positive contract HOLD; no debit on miss/shield-only/no HP loss; no revival"
+    },
+    {
+      "id": "tmb.skill.dual_blade.huyet_nguyet.active_04.divine.a",
+      "form": "da",
+      "tier": "divine",
+      "cap": 1,
+      "hits": 2,
+      "cost": 0.035,
+      "bonus": 0.6355,
+      "originalCandidateFloor": 0.45,
+      "source": "release_cast_base 1606–1665; post-loop debit; floor1",
+      "candidate": "Retain prior floor/first-positive contract HOLD; no debit on miss/shield-only/no HP loss; no revival"
+    },
+    {
+      "id": "tmb.skill.dual_blade.huyet_nguyet.active_04.divine.b",
+      "form": "db",
+      "tier": "divine",
+      "cap": 1,
+      "hits": 2,
+      "cost": 0.035,
+      "bonus": 0.62,
+      "originalCandidateFloor": 0.3,
+      "source": "release_cast_base 1606–1665; post-loop debit; floor1",
+      "candidate": "Retain prior floor/first-positive contract HOLD; no debit on miss/shield-only/no HP loss; no revival"
+    },
+    {
+      "id": "tmb.skill.dual_blade.huyet_nguyet.ultimate.human",
+      "form": "hh",
+      "tier": "human",
+      "cap": 1,
+      "hits": 2,
+      "cost": 0.045,
+      "bonus": 0.8,
+      "originalCandidateFloor": 0.35,
+      "source": "release_cast_base 1606–1665; post-loop debit; floor1",
+      "candidate": "Retain prior floor/first-positive contract HOLD; no debit on miss/shield-only/no HP loss; no revival"
+    },
+    {
+      "id": "tmb.skill.dual_blade.huyet_nguyet.ultimate.immortal.a",
+      "form": "ia",
+      "tier": "immortal",
+      "cap": 1,
+      "hits": 2,
+      "cost": 0.045,
+      "bonus": 0.9184,
+      "originalCandidateFloor": 0.45,
+      "source": "release_cast_base 1606–1665; post-loop debit; floor1",
+      "candidate": "Retain prior floor/first-positive contract HOLD; no debit on miss/shield-only/no HP loss; no revival"
+    },
+    {
+      "id": "tmb.skill.dual_blade.huyet_nguyet.ultimate.immortal.b",
+      "form": "ib",
+      "tier": "immortal",
+      "cap": 1,
+      "hits": 2,
+      "cost": 0.045,
+      "bonus": 0.896,
+      "originalCandidateFloor": 0.3,
+      "source": "release_cast_base 1606–1665; post-loop debit; floor1",
+      "candidate": "Retain prior floor/first-positive contract HOLD; no debit on miss/shield-only/no HP loss; no revival"
+    },
+    {
+      "id": "tmb.skill.dual_blade.huyet_nguyet.ultimate.divine.a",
+      "form": "da",
+      "tier": "divine",
+      "cap": 1,
+      "hits": 2,
+      "cost": 0.045,
+      "bonus": 1.0168,
+      "originalCandidateFloor": 0.45,
+      "source": "release_cast_base 1606–1665; post-loop debit; floor1",
+      "candidate": "Retain prior floor/first-positive contract HOLD; no debit on miss/shield-only/no HP loss; no revival"
+    },
+    {
+      "id": "tmb.skill.dual_blade.huyet_nguyet.ultimate.divine.b",
+      "form": "db",
+      "tier": "divine",
+      "cap": 1,
+      "hits": 2,
+      "cost": 0.045,
+      "bonus": 0.992,
+      "originalCandidateFloor": 0.3,
+      "source": "release_cast_base 1606–1665; post-loop debit; floor1",
+      "candidate": "Retain prior floor/first-positive contract HOLD; no debit on miss/shield-only/no HP loss; no revival"
+    },
+    {
+      "id": "tmb.skill.dual_blade.huyet_nguyet.ultimate.rare.a",
+      "form": "ra",
+      "tier": "divine",
+      "cap": 1,
+      "hits": 2,
+      "cost": 0.045,
+      "bonus": 1.0676,
+      "originalCandidateFloor": 0.45,
+      "source": "release_cast_base 1606–1665; post-loop debit; floor1",
+      "candidate": "Retain prior floor/first-positive contract HOLD; no debit on miss/shield-only/no HP loss; no revival"
+    },
+    {
+      "id": "tmb.skill.dual_blade.huyet_nguyet.ultimate.rare.b",
+      "form": "rb",
+      "tier": "divine",
+      "cap": 1,
+      "hits": 2,
+      "cost": 0.045,
+      "bonus": 1.0416,
+      "originalCandidateFloor": 0.3,
+      "source": "release_cast_base 1606–1665; post-loop debit; floor1",
+      "candidate": "Retain prior floor/first-positive contract HOLD; no debit on miss/shield-only/no HP loss; no revival"
+    }
+  ],
+  "focusedArithmeticExamples": {
+    "scope": "Illustrative exact finite-HP receipt arithmetic only, not encounter or native proof; no gameplay retune",
+    "guard": [
+      {
+        "name": "independent shield fully covers both",
+        "hp": 100,
+        "unguarded": 80,
+        "guarded": 48,
+        "shield": 100,
+        "sourceCompositeExample": 80,
+        "candidateHpSaved": 0
+      },
+      {
+        "name": "partial independent shield",
+        "hp": 100,
+        "unguarded": 80,
+        "guarded": 48,
+        "shield": 50,
+        "sourceCompositeExample": 80,
+        "candidateHpSaved": 30
+      },
+      {
+        "name": "finite HP overkill both",
+        "hp": 20,
+        "unguarded": 80,
+        "guarded": 48,
+        "shield": 0,
+        "sourceCompositeExample": 0,
+        "candidateHpSaved": 0
+      },
+      {
+        "name": "no independent shield",
+        "hp": 100,
+        "unguarded": 80,
+        "guarded": 48,
+        "shield": 0,
+        "sourceCompositeExample": 32,
+        "candidateHpSaved": 32
+      }
+    ],
+    "hpAdmission": [
+      {
+        "maxHP": 1000,
+        "hp": 350,
+        "cost": 0.04,
+        "floor": 0.3,
+        "eligible": true,
+        "lowHP": true
+      },
+      {
+        "maxHP": 1000,
+        "hp": 350,
+        "cost": 0.06,
+        "floor": 0.3,
+        "eligible": false,
+        "lowHP": true
+      },
+      {
+        "maxHP": 1000,
+        "hp": 340,
+        "cost": 0.04,
+        "floor": 0.3,
+        "eligible": true,
+        "lowHP": true
+      },
+      {
+        "maxHP": 1000,
+        "hp": 450,
+        "cost": 0.04,
+        "floor": 0.45,
+        "eligible": false,
+        "lowHP": false
+      }
+    ],
+    "coreDifference": "old minus actual D7 = bodyPiece*0.0005*potential before flat and same-channel percent; at Potential100 and B=100 normalized, difference 5 before gear. Owner decision required."
+  },
+  "checks": {
+    "uniqueNodes": true,
+    "families": true,
+    "builds": true,
+    "stageBindings": true,
+    "exactSkillSlots": true,
+    "allDirections": true,
+    "hpSourceRows": true,
+    "echoFive": true,
+    "guardExamples": true,
+    "hpExamples": true
+  },
+  "sourcePins": {
+    "docs/design/evidence/w02_w03_core_loop_build_reconstruction_trace.json": "05a45cc875261c53a7774f6f1da5a194a8512e09",
+    "godot/data/equipment/r24_earned_gear.json": "56148d608a228c5f84cfeea75d07a7a691d9872e",
+    "godot/data/equipment/r24_earned_sets.json": "ea9a976f2392e4b36c4758ae557963f18ed78eee",
+    "godot/src/simulation/combat/combat_stats_v2.gd": "ad35254b800372ab96a1fa328dec694a23b3841d",
+    "godot/src/simulation/combat/disciple_combat_loadout_v2.gd": "3cdcbbdbbc1229e60c5cd360e7f51e334721c67c",
+    "godot/src/simulation/combat/v63_spiritual_root_evaluator.gd": "d6466cdcaf46996f193856c6c5cc9425e7450a5f",
+    "godot/src/simulation/combat/v63_human_skill_combat_system.gd": "1db5ec7931d50aed8cbe8a47e156a3b77008b8e0",
+    "godot/src/simulation/combat/map_battle_v2.gd": "9076223b7309a71d89981c64c36fb46d8bf3ab27",
+    "godot/src/simulation/combat/v63_feature_gates.gd": "293fa60377825485149cefdfd856d9bf47894f39",
+    "godot/src/simulation/combat/v63_dual_blade_skill_combat_system.gd": "df135f59279e662929de0f8fcdd8cf9cb2670292",
+    "godot/src/simulation/equipment/r24_earned_gear.gd": "29178fe4f0f75bedbbd8027f5a2e4641197eff7f",
+    "godot/src/simulation/bloodline/bloodline_system.gd": "7772e4cfdb1e0e0edfd390c836075048d1ecccd6",
+    "godot/src/simulation/physique/physique_system.gd": "23efb2cbf2ae3d79805794e4f6f80ff2f7c5c77a",
+    "godot/src/simulation/traits/trait_system.gd": "cb4f6808a99b936fdf7b6c6c827f025c02b9ed1e",
+    "docs/DISCIPLE_MASTER_SCHEMA.md": "662ace6f98809cbc1468b853223119dd863fcf5b",
+    "docs/design/D1_MIND_NATURE_V2_EFFECT_CONTRACT_20261118.md": "97aab6a686b6354b8eaa015658daab64cbc507ca",
+    "docs/BLOODLINE_V2_SPEC.md": "16e9d3d6eb750f207b5e578a7e7c8788bb39ab81",
+    "docs/PHYSIQUE_V2_SPEC.md": "172c296b39384b41f4c1ef4d8cd6d7b38f18eb19",
+    "docs/DESTINY_V2_SPEC.md": "924a3ed0c8ca17f55cad5db9ea3ecffcc1717877",
+    "docs/TRAITS_V2_SPEC.md": "3385596107e3504cea232634c23d9973ad003bde",
+    "godot/src/simulation/combat/v63_blade_skill_combat_system.gd": "ea3bbdbf791422f92727cc11292f17a4996a9270",
+    "docs/COMBAT_STATS_V2_SPEC.md": "fetched at audited source head; §2.1",
+    "docs/DV2_REALM_BODY_COMBAT_CURVES_V1_PROPOSAL.md": "5e821a885695bfa02492de47ff4248b57b096c95",
+    "docs/P3_7C1_FOUNDATION_DAN_TIEN_SPEC.md": "71726ba3ec3c620e3c77bccaeea50fd3c73bddbe",
+    "docs/DISCIPLE_CHARACTERISTICS_STAT_FRAMEWORK_V2.md": "141743dd4a04321493db07e5384878453b9116dd"
+  },
+  "limits": "All original 366 SOURCE/candidate nodes, 70 families, prior selected/rejected overlays, 34 identical pairs, W04 records, EXP/Core/Boss/+25 LOCK, ECONOMY FREEZE, B1–B7, Q01–Q07 retained. No new skill IDs, raw coefficients, gear prices, runtime, Save, CI, VFX, main, new branch, encounter QA, Chromium, native, actual earned character/gear/Root, Boss/team or owner acceptance. Source order risks are static code findings, not observed earned bugs."
+}
