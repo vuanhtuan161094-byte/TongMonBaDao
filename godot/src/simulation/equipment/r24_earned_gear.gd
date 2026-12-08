@@ -359,6 +359,69 @@ static func _talisman_owner_slot(data: Dictionary, owner: String, group: String,
     return -1
 
 
+# Read-only purchase route, including an expired paid cultivation Phu.
+# New item stays in existing stock until the timed attunement commits.
+static func _talisman_purchase_quote(state: SimulationState, data: Dictionary, buyer: DiscipleState, row: Dictionary, listed: int, item_id: String = "") -> Dictionary:
+    if buyer == null or row.is_empty() or listed <= 0:
+        return {}
+    var realm := int(buyer.v2_realm_progress.get("cultivation",{}).get("realm",0))
+    var group := str(row.get("group",""))
+    if realm < int(row.get("realm",31)) or (not str(row.get("life_kind","")).is_empty() and not life_talisman_realm_matches(row,realm)):
+        return {}
+    var slot := _talisman_owner_slot(data,str(buyer.id),group,item_id)
+    if slot >= 0:
+        return {"slot":slot,"price":listed}
+    if str(row.get("life_kind","")) != "cultivation":
+        return {}
+    var economy := EconomySystem.new()
+    var items: Dictionary = data.get("talismans",{})
+    var ids: Array = items.keys()
+    ids.sort()
+    for raw_id in ids:
+        var old_id := str(raw_id)
+        var old: Dictionary = items[raw_id]
+        if old_id == item_id or str(old.get("owner_id","")) != str(buyer.id) or not talisman_occupies_slot(old) or item_reserved(state,old_id):
+            continue
+        var previous_row: Dictionary = talisman_catalogue().get(str(old.get("variant","")),{})
+        if str(previous_row.get("group","")) != group or realm <= int(previous_row.get("life_realm_max",30)):
+            continue
+        slot = _talisman_owner_slot(data,str(buyer.id),group,old_id)
+        if slot < 0:
+            continue
+        slot = int(old.get("slot",-1))
+        if slot not in [0,1,2]:
+            continue
+        var receipt_ids: Array = state.sect.economy_a_receipts.keys()
+        receipt_ids.sort()
+        for raw_key in receipt_ids:
+            var receipt_key := str(raw_key)
+            if not receipt_key.begins_with("merchant-special:"):
+                continue
+            var credit := economy.merchant_talisman_trade_in_credit(state,buyer,old,receipt_key,listed)
+            if credit > 0:
+                return {"slot":slot,"price":listed-credit,"trade_in":{"item_id":old_id,"receipt":receipt_key,"credit":credit,"listed_price":listed,"snapshot":old.duplicate(true)}}
+    return {}
+
+static func _talisman_trade_in_matches(state: SimulationState, data: Dictionary, job: Dictionary, buyer: DiscipleState) -> bool:
+    if not job.has("talisman_trade_in"):
+        return true
+    if buyer == null or str(job.get("kind","")) != "talisman_attune" or not job["talisman_trade_in"] is Dictionary:
+        return false
+    var trade: Dictionary = job["talisman_trade_in"]
+    var old_id := str(trade.get("item_id",""))
+    var old: Dictionary = data.get("talismans",{}).get(old_id,{})
+    if old_id.is_empty() or old_id == str(job.get("item_id","")) or not talisman_occupies_slot(old) or str(old.get("id","")) != old_id or not trade.has("snapshot") or not trade["snapshot"] is Dictionary or not persisted_values_match(old,trade["snapshot"]) or str(old.get("owner_id","")) != str(buyer.id) or int(old.get("slot",-1)) != int(job.get("target",-2)):
+        return false
+    var row: Dictionary = talisman_catalogue().get(str(job.get("template_id","")),{})
+    var old_row: Dictionary = talisman_catalogue().get(str(old.get("variant","")),{})
+    var listed := int(trade.get("listed_price",0))
+    var credit := int(trade.get("credit",0))
+    var economy := EconomySystem.new()
+    var replacement: Dictionary = data.get("talismans",{}).get(str(job.get("item_id","")),{})
+    if listed != economy.merchant_special_price(row,replacement,false):
+        return false
+    return str(row.get("life_kind","")) == "cultivation" and str(row.get("group","")) == str(old_row.get("group","")) and life_talisman_realm_matches(row,int(buyer.v2_realm_progress.get("cultivation",{}).get("realm",0))) and credit > 0 and credit == economy.merchant_talisman_trade_in_credit(state,buyer,old,str(trade.get("receipt","")),listed) and int(job.get("merchant_price",0)) == listed-credit and str(job.get("merchant_buyer","")) == str(buyer.id)
+
 # Life talismans and sect formations share the existing special-item owner.
 # Provisional R1/R2 pilot: +5% on the existing eligible channel; no new
 # EXP event, clock, ordinary item slot, wage/yield or permanent Core stat.
@@ -1042,9 +1105,15 @@ static func auto_special_stock_attune(state: SimulationState, artifact: bool) ->
                 continue
             var economy := EconomySystem.new()
             var price := 0
+            var purchase: Dictionary = {}
             var next_job_id := "r24-forge:%s:%d"%[str(site.id),int(data.get("sequence",0))+1]
             if economy.live_business_enabled(state):
                 price = economy.merchant_special_price(row,item,artifact)
+                if not artifact:
+                    purchase = _talisman_purchase_quote(state,data,worker,row,price,item_id)
+                    if purchase.is_empty():
+                        continue
+                    price = int(purchase["price"])
                 if not economy.merchant_auto_investment_can_spend(state,worker,price,"merchant-special:"+next_job_id):
                     continue
             if not artifact:
@@ -1060,9 +1129,9 @@ static func auto_special_stock_attune(state: SimulationState, artifact: bool) ->
                     continue
                 order = start_artifact_order(state,worker.id,"artifact_attune",variant,item_id)
             else:
-                if not talisman_occupies_slot(item) or _talisman_owner_slot(data,str(worker.id),str(row["group"]),item_id) < 0:
+                if not talisman_occupies_slot(item) or (purchase.is_empty() and _talisman_owner_slot(data,str(worker.id),str(row["group"]),item_id) < 0):
                     continue
-                order = start_talisman_order(state,worker.id,"talisman_attune",variant,item_id)
+                order = start_talisman_order(state,worker.id,"talisman_attune",variant,item_id,&"",not purchase.is_empty())
             if bool(order.get("ok",false)):
                 if price > 0:
                     # Frozen purchase terms follow the existing timed job.
@@ -1249,12 +1318,14 @@ static func priority_talisman_supply_plan(state: SimulationState) -> Dictionary:
         for customer in customers:
             if customer == chosen or int(customer.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]):
                 continue
-            if _talisman_owner_slot(data,str(customer.id),str(row["group"]),"") < 0:
+            var purchase := _talisman_purchase_quote(state,data,customer,row,price)
+            if purchase.is_empty():
                 continue
-            var funded := economy.merchant_auto_investment_can_spend(state,customer,price,"merchant-research-demand:"+variant)
+            var net_price := int(purchase["price"])
+            var funded := economy.merchant_auto_investment_can_spend(state,customer,net_price,"merchant-research-demand:"+variant)
             # Advanced investment requires an actual solvent customer.
             # Only the profitable starter NPC quote permits bounded stock.
-            if funded and _talisman_row_demand(state,customer,row,price,charges):
+            if funded and _talisman_row_demand(state,customer,row,net_price,charges):
                 buyer = customer
                 break
         if buyer == null and not npc_demand:
@@ -1414,7 +1485,11 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
                 var demanded := economy.npc_starter_talisman_demand(state,row) and not stock_groups.has(_talisman_supply_key(row))
                 for raw_customer in customers:
                     var customer: DiscipleState = raw_customer
-                    if not _talisman_row_demand(state,customer,row,price,maximum_charges) or (str(row.get("life_kind","")).is_empty() and not worker_available_for_mentoring(state,customer)) or int(customer.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]) or _talisman_owner_slot(data,str(customer.id),str(row["group"]),"") < 0 or not economy.merchant_auto_investment_can_spend(state,customer,price,"merchant-demand:"+variant):
+                    var purchase := _talisman_purchase_quote(state,data,customer,row,price)
+                    if purchase.is_empty():
+                        continue
+                    var net_price := int(purchase["price"])
+                    if not _talisman_row_demand(state,customer,row,net_price,maximum_charges) or (str(row.get("life_kind","")).is_empty() and not worker_available_for_mentoring(state,customer)) or not economy.merchant_auto_investment_can_spend(state,customer,net_price,"merchant-demand:"+variant):
                         continue
                     var supplied := false
                     for item_id in item_ids:
@@ -1424,7 +1499,11 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
                         var stock_row: Dictionary = talisman_catalogue().get(str(stock.get("variant","")),{})
                         if _talisman_supply_key(stock_row) != _talisman_supply_key(row) or site.level < int(stock_row.get("facility",101)) or int(customer.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(stock_row.get("realm",31)):
                             continue
-                        if _talisman_row_demand(state,customer,stock_row,economy.merchant_special_price(stock_row,stock,false),int(stock.get("charges",0))) and economy.merchant_auto_investment_can_spend(state,customer,economy.merchant_special_price(stock_row,stock,false),"merchant-demand-stock:"+str(item_id)):
+                        var stock_quote := _talisman_purchase_quote(state,data,customer,stock_row,economy.merchant_special_price(stock_row,stock,false),str(item_id))
+                        if stock_quote.is_empty():
+                            continue
+                        var stock_price := int(stock_quote["price"])
+                        if _talisman_row_demand(state,customer,stock_row,stock_price,int(stock.get("charges",0))) and economy.merchant_auto_investment_can_spend(state,customer,stock_price,"merchant-demand-stock:"+str(item_id)):
                             supplied = true
                             break
                     if not supplied:
@@ -1553,7 +1632,7 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
                     return researched
     return {"ok":false,"reason":"auto_talisman_no_eligible_demand"}
 
-static func start_talisman_order(state: SimulationState, worker_id: StringName, kind: String, variant_id: String, item_id: String = "", mentor_id: StringName = &"") -> Dictionary:
+static func start_talisman_order(state: SimulationState, worker_id: StringName, kind: String, variant_id: String, item_id: String = "", mentor_id: StringName = &"", auto_paid: bool = false) -> Dictionary:
     if not enabled(state) or not state.disciples.has(worker_id):
         return {"ok":false,"reason":"talisman_disabled"}
     var worker: DiscipleState = state.disciples[worker_id]
@@ -1583,6 +1662,7 @@ static func start_talisman_order(state: SimulationState, worker_id: StringName, 
     var minutes := 0
     var target := -1
     var xp := 0.0
+    var purchase: Dictionary = {}
     match kind:
         "talisman_research":
             if books.has(variant_id):
@@ -1619,6 +1699,15 @@ static func start_talisman_order(state: SimulationState, worker_id: StringName, 
                 if previous_owner.region_id != &"sect" or not previous_owner.active_pve_encounter_id.is_empty():
                     return {"ok":false,"reason":"talisman_owner_in_field"}
             target = _talisman_owner_slot(data,str(worker_id),str(row["group"]),item_id)
+            if auto_paid:
+                var economy := EconomySystem.new()
+                if previous != &"" or not economy.live_business_enabled(state):
+                    return {"ok":false,"reason":"talisman_auto_paid_stock_required"}
+                purchase = _talisman_purchase_quote(state,data,worker,row,economy.merchant_special_price(row,item,false),item_id)
+                var purchase_key := "merchant-special:r24-forge:%s:%d"%[str(site.id),int(data.get("sequence",0))+1]
+                if purchase.is_empty() or not economy.merchant_auto_investment_can_spend(state,worker,int(purchase.get("price",0)),purchase_key):
+                    return {"ok":false,"reason":"talisman_auto_paid_budget"}
+                target = int(purchase["slot"])
             if target < 0:
                 return {"ok":false,"reason":"talisman_slots_full_or_duplicate"}
             minutes = int(row["attune_minutes"])
@@ -1676,6 +1765,11 @@ static func start_talisman_order(state: SimulationState, worker_id: StringName, 
         "labor_contract":income_contract})
     if kind == "talisman_attune":
         jobs.back()["special_item_snapshot"] = item.duplicate(true)
+        if not purchase.is_empty():
+            jobs.back()["merchant_price"] = int(purchase["price"])
+            jobs.back()["merchant_buyer"] = str(worker.id)
+            if purchase.has("trade_in"):
+                jobs.back()["talisman_trade_in"] = purchase["trade_in"].duplicate(true)
     _init_work_clock(jobs.back())
     data["jobs"] = jobs
     data["sequence"] = sequence
@@ -1700,7 +1794,7 @@ static func complete_talisman_order(state: SimulationState, data: Dictionary, jo
     var items: Dictionary = data.get("talismans",{})
     var item_id := str(job.get("item_id",""))
     var item: Dictionary = items.get(item_id,{})
-    if not _special_snapshot_matches(data,job):
+    if not _special_snapshot_matches(data,job) or not _talisman_trade_in_matches(state,data,job,worker):
         return false
     match kind:
         "talisman_research":
@@ -1738,11 +1832,19 @@ static func complete_talisman_order(state: SimulationState, data: Dictionary, jo
                 var previous_owner: DiscipleState = state.disciples[previous]
                 if previous_owner.region_id != &"sect" or not previous_owner.active_pve_encounter_id.is_empty():
                     return false
+            var trade_id := str(job.get("talisman_trade_in",{}).get("item_id",""))
             for other_id in items:
                 var other: Dictionary = items[other_id]
-                if str(other_id) != item_id and str(other.get("owner_id","")) == owner and (int(other.get("slot",-1)) == int(job["target"]) or str(talisman_catalogue().get(str(other.get("variant","")),{}).get("group","")) == str(row["group"])):
+                if str(other_id) != item_id and str(other_id) != trade_id and str(other.get("owner_id","")) == owner and (int(other.get("slot",-1)) == int(job["target"]) or str(talisman_catalogue().get(str(other.get("variant","")),{}).get("group","")) == str(row["group"])):
                     if talisman_occupies_slot(other):
                         return false
+            if not trade_id.is_empty():
+                # Transfer the exact reserved old item to existing stock,
+                # only once the replacement and frozen debit can settle.
+                var returned: Dictionary = items[trade_id]
+                returned["owner_id"] = ""
+                returned["slot"] = -1
+                items[trade_id] = returned
             for other_id in items:
                 var other: Dictionary = items[other_id]
                 if str(other_id) != item_id and str(other.get("owner_id","")) == owner and not talisman_occupies_slot(other) and (int(other.get("slot",-1)) == int(job["target"]) or str(talisman_catalogue().get(str(other.get("variant","")),{}).get("group","")) == str(row["group"])):
@@ -4291,7 +4393,7 @@ static func item_reserved(state: SimulationState, item_id: String) -> bool:
     for value in state.buildings.values():
         if value is BuildingState and value.building_type == BuildingSystem.TYPE_R24_FORGE:
             for job in value.production_state.get("jobs",[]):
-                if str(job.get("item_id","")) == item_id or job.get("growth_plan",{}).get("reserved_ids",[]).has(item_id):
+                if str(job.get("item_id","")) == item_id or str(job.get("talisman_trade_in",{}).get("item_id","")) == item_id or job.get("growth_plan",{}).get("reserved_ids",[]).has(item_id):
                     return true
     return false
 
@@ -4776,6 +4878,8 @@ static func validate_transaction_state(state: SimulationState) -> String:
                 return "forge_handoff_history:"+id
             if not _special_snapshot_matches(data,job):
                 return "forge_special_snapshot:"+id
+            if not _talisman_trade_in_matches(state,data,job,state.disciples.get(StringName(worker))):
+                return "forge_talisman_trade_in:"+id
             if job.has("personal_enhancement_cost"):
                 if not _personal_enhancement_paid(state,job):
                     return "forge_personal_enhancement_receipt:"+id
@@ -4792,6 +4896,11 @@ static func validate_transaction_state(state: SimulationState) -> String:
             var item_id := str(job.get("item_id",""))
             if not item_id.is_empty():
                 reserved.append(item_id)
+            var trade_id := str(job.get("talisman_trade_in",{}).get("item_id",""))
+            if not trade_id.is_empty():
+                if reserved.has(trade_id):
+                    return "forge_duplicate_trade_in:"+id
+                reserved.append(trade_id)
             var growth = job.get("growth_plan",{})
             if not growth is Dictionary or not growth.get("reserved_ids",[]) is Array:
                 return "forge_growth_shape:"+id
@@ -5078,6 +5187,12 @@ static func process_site(state: SimulationState, site: BuildingState) -> void:
                 var purchase: Dictionary = state.sect.economy_a_receipts[merchant_key]
                 purchase["charges_at_purchase"] = int(paid_snapshot.get("charges",0))
                 purchase["variant"] = str(paid_snapshot.get("variant",""))
+                if job.has("talisman_trade_in"):
+                    var trade: Dictionary = job["talisman_trade_in"]
+                    purchase["trade_in_item_id"] = str(trade["item_id"])
+                    purchase["trade_in_receipt"] = str(trade["receipt"])
+                    purchase["trade_in_credit"] = int(trade["credit"])
+                    purchase["listed_price"] = int(trade["listed_price"])
         if mentor != null:
             var transmissions: Dictionary = data.get("mentor_transmissions",{})
             transmissions[job_id] = {"mentor_id":str(mentor_id),"learner_id":str(worker_id),"template_id":template_id,"kind":kind,"tick":state.tick}

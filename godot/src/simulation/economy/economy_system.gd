@@ -1865,6 +1865,22 @@ func merchant_trade_in_credit(state: SimulationState, actor: DiscipleState, old_
         return 0
     return mini(new_price-1,mini(int(merchant_gear_price(old_item)/2),int(maxi(0,int(receipt.get("cost",0)))/2)))
 
+# The same conservative internal trade-in convention as gear. Only the
+# actual paid current owner can receive a discount; no standalone cash grant.
+func merchant_talisman_trade_in_credit(state: SimulationState, actor: DiscipleState, old_item: Dictionary, purchase_key: String, new_price: int) -> int:
+    if state == null or actor == null or new_price <= 1 or str(old_item.get("owner_id","")) != str(actor.id):
+        return 0
+    var row: Dictionary = R24EarnedGear.talisman_catalogue().get(str(old_item.get("variant","")),{})
+    var realm := int(actor.v2_realm_progress.get("cultivation",{}).get("realm",0))
+    if str(row.get("life_kind","")) != "cultivation" or realm <= int(row.get("life_realm_max",30)):
+        return 0
+    var paid: Dictionary = state.sect.economy_a_receipts.get(purchase_key,{})
+    if not purchase_key.begins_with("merchant-special:") or str(paid.get("kind","")) != "merchant_equipment" or str(paid.get("product_kind","")) != "talisman_attune" or str(paid.get("disciple_id","")) != str(actor.id) or str(paid.get("item_id","")) != str(old_item.get("id","")) or str(paid.get("variant","")) != str(old_item.get("variant","")) or int(paid.get("tick",-1)) != int(old_item.get("life_attuned_tick",-2)):
+        return 0
+    var original := maxi(0,int(paid.get("cost",0))-int(paid.get("refund",0)))
+    var old_quote := merchant_special_price(row,old_item,false)
+    return maxi(0,mini(new_price-1,mini(int(old_quote/2),int(original/2))))
+
 # Internal enhancement service price from the existing real recipe.
 # Crystal and ward values use authored material batches, NOT NPC sale rights.
 # For new late-game personal services, price the actually consumed owned

@@ -225,6 +225,29 @@ func _run() -> void:
             push_error("R24 cultivation talisman realm coverage: "+str(realm))
             quit(1)
             return
+    # Actual swap contract in an isolated fixture, never an earned grant.
+    var exchange_state := SimulationState.new()
+    var exchange_actor := DiscipleState.new()
+    exchange_actor.id = &"qa-phu-owner"
+    exchange_actor.v2_realm_progress = {"cultivation":{"realm":2}}
+    var exchange_receipt := "merchant-special:qa-old"
+    var exchange_old := {"id":"qa-old","variant":"design.phu.07.r01","craft_job":"qa-craft-old","charges":0,"owner_id":"qa-phu-owner","slot":1,"life_attuned_tick":10}
+    var exchange_new := {"id":"qa-new","variant":"design.phu.07.r02","craft_job":"qa-craft-new","charges":0,"owner_id":"","slot":-1}
+    exchange_state.sect.economy_a_receipts[exchange_receipt] = {"kind":"merchant_equipment","product_kind":"talisman_attune","disciple_id":"qa-phu-owner","item_id":"qa-old","variant":"design.phu.07.r01","tick":10,"cost":100}
+    var exchange_economy := EconomySystem.new()
+    var exchange_row: Dictionary = R24EarnedGear.talisman_catalogue()["design.phu.07.r02"]
+    var exchange_listed := exchange_economy.merchant_special_price(exchange_row,exchange_new,false)
+    var exchange_credit := exchange_economy.merchant_talisman_trade_in_credit(exchange_state,exchange_actor,exchange_old,exchange_receipt,exchange_listed)
+    if exchange_credit != 50 or exchange_economy.merchant_talisman_trade_in_credit(exchange_state,exchange_actor,exchange_old,"",exchange_listed) != 0:
+        push_error("R24 expired paid Phu trade-in provenance")
+        quit(1)
+        return
+    var exchange_data := {"talismans":{"qa-old":exchange_old.duplicate(true),"qa-new":exchange_new.duplicate(true)}}
+    var exchange_job := {"kind":"talisman_attune","job_id":"qa-exchange","template_id":"design.phu.07.r02","item_id":"qa-new","target":1,"merchant_price":exchange_listed-exchange_credit,"merchant_buyer":"qa-phu-owner","special_item_snapshot":exchange_new.duplicate(true),"talisman_trade_in":{"item_id":"qa-old","receipt":exchange_receipt,"credit":exchange_credit,"listed_price":exchange_listed,"snapshot":exchange_old.duplicate(true)}}
+    if not R24EarnedGear.complete_talisman_order(exchange_state,exchange_data,exchange_job,exchange_actor) or str(exchange_data["talismans"]["qa-old"]["owner_id"]) != "" or int(exchange_data["talismans"]["qa-old"]["slot"]) != -1 or str(exchange_data["talismans"]["qa-new"]["owner_id"]) != "qa-phu-owner" or int(exchange_data["talismans"]["qa-new"]["slot"]) != 1:
+        push_error("R24 expired paid Phu atomic exchange")
+        quit(1)
+        return
     var ward_row: Dictionary = R24EarnedGear.talisman_catalogue().get("design.phu.02.r01",{})
     if int(ward_row.get("charges",0)) != 1 or int(ward_row.get("fee_lt",0)) != 3:
         push_error("R24 ward authored charge or cost mismatch")

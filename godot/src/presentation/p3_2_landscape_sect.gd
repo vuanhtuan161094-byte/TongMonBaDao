@@ -7500,7 +7500,12 @@ func _build_r24_talisman_controls(site: BuildingState, worker_picker: OptionButt
         var row: Dictionary = catalogue[str(item["variant"])]
         var owner := str(item["owner_id"])
         var use_label := "%d phút duy trì"%int(item.get("upkeep_minutes",0)) if str(row["mode"]) == "sustained" else "%d lượt"%int(item["charges"])
-        items.add_item("R%d · %s · %s · %s"%[int(row["realm"]),str(row["name"]),use_label,"Kho" if owner.is_empty() else owner])
+        var scope_label := ""
+        if str(row.get("life_kind","")) == "cultivation" and not owner.is_empty():
+            var disciple: DiscipleState = state.disciples.get(StringName(owner))
+            if disciple != null and not R24EarnedGear.life_talisman_realm_matches(row,int(disciple.v2_realm_progress.get("cultivation",{}).get("realm",0))):
+                scope_label = " · Hết hiệu lực cảnh giới"
+        items.add_item("R%d · %s · %s · %s%s"%[int(row["realm"]),str(row["name"]),use_label,"Kho" if owner.is_empty() else owner,scope_label])
         items.set_item_metadata(items.item_count-1,str(id))
     if items.item_count == 0:
         return

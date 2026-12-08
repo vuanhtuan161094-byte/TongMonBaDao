@@ -546,6 +546,15 @@ func next_action(state: SimulationState, disciple: DiscipleState) -> StringName:
         if not pve_paid_preparation_blocked(state,disciple) and (not pve_priority_unassigned(state,disciple) or state.sect.v2_pve_active_runs.is_empty()):
             return &"HOLD"
 
+    # Personal recovery money is a real need, not a new salary or job.
+    # Only balanced, assigned workers in the existing production policy may
+    # prefer an available productive action. Never steal a reserved slot.
+    if owns_v2 and state.sect.work_policy == POLICY_PRODUCTION and DiscipleTrainingPolicyV2.current_policy(disciple) == DiscipleTrainingPolicyV2.POLICY_BALANCED and disciple.work_group_id != &"":
+        var economy := EconomySystem.new()
+        if economy.live_labor_enabled(state,disciple) and disciple.spirit_stones-economy.merchant_reserved_personal_cash(state,disciple) < economy.merchant_recovery_reserve(disciple):
+            var funding_work := choose_work_profession(state,disciple)
+            if funding_work != &"":
+                return _profession_action(funding_work)
     var schedule_started_usec := Time.get_ticks_usec() if performance_logging_enabled else 0
     var phase := schedule_phase(state, disciple)
     _record_performance_stage("workforce_schedule_phase",schedule_started_usec)
@@ -869,6 +878,8 @@ func choose_work_profession(state: SimulationState, disciple: DiscipleState) -> 
         candidates.append(PROF_ALCHEMY)
     var best := &""
     var best_score := -1.0e30
+    var best_growth := -1.0
+    var live_career := EconomySystem.new().live_labor_enabled(state,disciple) and DiscipleTrainingPolicyV2.current_policy(disciple) == DiscipleTrainingPolicyV2.POLICY_BALANCED
     for profession_id in candidates:
         if state.p3_7_buildings_enabled and not building_system.work_available(state, profession_id, disciple):
             continue
@@ -878,8 +889,14 @@ func choose_work_profession(state: SimulationState, disciple: DiscipleState) -> 
         var score := float(priority) * 100.0 + float(profession_level_for_state(state, disciple, profession_id)) * 3.0
         if _has_profession_trait(disciple, profession_id):
             score += 8.0
-        if score > best_score or (absf(score - best_score) <= 0.000001 and (best == &"" or str(profession_id) < str(best))):
+        # Use the existing character/talent XP and work-speed modifiers,
+        # not a second attribute table or invented wage rate.
+        var growth := expected_profession_xp_gain(state,disciple,profession_id,1.0)*_work_speed(state,disciple,profession_id) if live_career else 0.0
+        var tied := absf(score-best_score) <= 0.000001
+        var prefer := growth > best_growth+0.000001 or (absf(growth-best_growth) <= 0.000001 and (best == &"" or str(profession_id) < str(best)))
+        if score > best_score or (tied and prefer):
             best_score = score
+            best_growth = growth
             best = profession_id
     return best
 
