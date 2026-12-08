@@ -186,7 +186,7 @@ func _hall_model() -> Dictionary:
     for raw_blocker in blockers:
         var blocker := str(raw_blocker)
         readable_blockers.append(str(blocker_names.get(blocker, equipment.material_name(StringName(blocker)))))
-    var requirement := "Đã đạt tối đa" if rank >= 27 else "Bậc %d → %d · %s" % [
+    var requirement := "Đã đạt tối đa" if rank >= 27 else "Bậc %d > %d · %s" % [
         rank, rank + 1, str(rank_check.get("next_name", ""))
     ]
     if not readable_blockers.is_empty():

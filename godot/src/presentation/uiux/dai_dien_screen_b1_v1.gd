@@ -204,7 +204,7 @@ func _overview() -> Control:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation",20)
 	growth.add_child(row)
-	for entry in [["Nâng cấp Đại Điện","Lv%d → Lv%d" % [int(_vm.get("building_level",1)),mini(100,int(_vm.get("building_level",1))+1)],2],["Thăng bậc tông môn",str(_vm.get("rank_requirement","—")),3]]:
+	for entry in [["Nâng cấp Đại Điện","Lv%d > Lv%d" % [int(_vm.get("building_level",1)),mini(100,int(_vm.get("building_level",1))+1)],2],["Thăng bậc tông môn",str(_vm.get("rank_requirement","—")),3]]:
 		var box := _stack(row,6)
 		box.add_child(UI.label(str(entry[0]),18,UI.PAPER,true))
 		var desc := UI.label(str(entry[1]),13,UI.MUTED,false)
@@ -233,7 +233,7 @@ func _upgrade_page() -> Control:
 	form.size_flags_stretch_ratio = 1.4
 	content = form
 	content.add_child(UI.section_heading("Nâng cấp Đại Điện","upgrade",UI.GOLD))
-	content.add_child(UI.label("Lv%d  →  Lv%d / 100" % [int(_vm.get("building_level",1)),mini(100,int(_vm.get("building_level",1))+1)],30,UI.PAPER,true))
+	content.add_child(UI.label("Lv%d  >  Lv%d / 100" % [int(_vm.get("building_level",1)),mini(100,int(_vm.get("building_level",1))+1)],30,UI.PAPER,true))
 	content.add_child(UI.label(str(_vm.get("upgrade_status","")),15,UI.MUTED,false))
 	content.add_child(UI.label("Nguyên liệu · Có / Cần",16,UI.PAPER,true))
 	for unlocked in _vm.get("upgrade_unlocks",[]):
@@ -247,6 +247,22 @@ func _upgrade_page() -> Control:
 	button.disabled = not bool(_vm.get("can_upgrade",false))
 	button.pressed.connect(func(): hall_upgrade_requested.emit())
 	content.add_child(button)
+	var shortages := PackedStringArray()
+	for cost in _vm.get("upgrade_costs",[]):
+		var available := int(str(cost.get("available","0")))
+		var amount := int(str(cost.get("amount","0")))
+		if amount > available:
+			shortages.append("%s: thiếu %d" % [str(cost.get("name","Nguyên liệu")),amount - available])
+	var readiness := _surface("HallUpgradeReadiness")
+	readiness.custom_minimum_size.y = 82
+	content.add_child(readiness)
+	var readiness_content := _stack(readiness,5)
+	if shortages.is_empty():
+		readiness_content.add_child(UI.section_heading("Tài nguyên nâng cấp","resource",UI.JADE))
+		readiness_content.add_child(UI.label("Đã đủ số lượng nguyên liệu được liệt kê ở trên.",14,UI.JADE,false))
+	else:
+		readiness_content.add_child(UI.section_heading("Tài nguyên còn thiếu","resource",UI.RED))
+		readiness_content.add_child(UI.label("Cần bổ sung: " + " · ".join(shortages),14,UI.RED,false))
 	return card
 
 # Two independent columns keep progression, costs and actions readable.
@@ -272,7 +288,7 @@ func _rank_page() -> Control:
 		tick.color = UI.GOLD if i < int(_vm.get("rank_step",1)) else UI.BORDER
 		steps.add_child(tick)
 	left.add_child(steps)
-	left.add_child(UI.metric_card("Sức chứa theo bậc","%d → %d" % [int(_vm.get("rank_capacity",0)),int(_vm.get("next_rank_capacity",0))],"person",UI.JADE))
+	left.add_child(UI.metric_card("Sức chứa theo bậc","%d > %d" % [int(_vm.get("rank_capacity",0)),int(_vm.get("next_rank_capacity",0))],"person",UI.JADE))
 	var requirements := _surface("HallRankRequirements")
 	requirements.size_flags_stretch_ratio = 1.1
 	page.add_child(requirements)
