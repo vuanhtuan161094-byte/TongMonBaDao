@@ -1243,7 +1243,21 @@ func _popup_is_open() -> bool:
 
 func _close_top_management_screen() -> void:
     _clear_pointer_state()
+    # Close only the highest nested layer and follow its existing Back action.
+    if pve_party_picker_history_panel != null and pve_party_picker_history_panel.visible:
+        _close_pve_result_history()
+        return
+    if pve_party_picker_shade != null and pve_party_picker_shade.visible:
+        _close_pve_party_picker()
+        return
     if popup_layer != null and popup_layer.get_child_count() > 0:
+        var school_screen := popup_layer.find_child("SectSchoolSkillsScreenV1",true,false) as SectSchoolSkillsScreenV1
+        if school_screen != null:
+            school_screen.close_requested.emit()
+            return
+        if popup_layer.get_node_or_null("DiscipleQuickAssignment") != null:
+            _return_from_disciple_quick_assignment(selected_id,disciple_quick_assignment_return_to_summary)
+            return
         if popup_layer.get_node_or_null("DiscipleDeepScreen") != null:
             _return_to_disciple_summary()
         else:
