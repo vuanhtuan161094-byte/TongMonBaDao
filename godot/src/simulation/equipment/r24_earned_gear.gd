@@ -752,6 +752,21 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
             var exported := economy.sell_talisman_to_npc(state,site,str(raw_item))
             if bool(exported.get("ok",false)) and not bool(exported.get("already_settled",false)):
                 return exported
+    # CI301 earned Save: personally learned, funded craft waiting with
+    # zero stock while its balanced specialist is in fallback CULTIVATE.
+    # Give existing funded craft first refusal before another worker learns.
+    # No interruption of explicit training, another job or a direct command.
+    if live_demand and jobs.is_empty():
+        var craft_demand := priority_talisman_supply_plan(state)
+        if str(craft_demand.get("kind","")) == "talisman_craft":
+            var crafter: DiscipleState = state.disciples.get(StringName(craft_demand.get("worker","")))
+            if crafter != null and _available(state,crafter) and workforce.command_kind(crafter) == &"" and crafter.work_group_id == &"forge_hall" and ids.has(crafter.id) and workforce.effective_priority(state,crafter,WorkforceSystem.PROF_TALISMAN) > 0:
+                var eligible_action := worker_available_for_mentoring(state,crafter) or (crafter.current_action == &"CULTIVATE" and str(crafter.v2_realm_progress.get("training_policy","")) == "balanced")
+                var craft_variant := str(craft_demand.get("variant",""))
+                if eligible_action and data.get("talisman_learned",{}).get(str(crafter.id),{}).has(craft_variant) and warehouse.can_consume_requirements(state,craft_demand.get("inputs",{})):
+                    var crafted := start_talisman_order(state,crafter.id,"talisman_craft",craft_variant)
+                    if bool(crafted.get("ok",false)):
+                        return crafted
     var customers: Array = []
     if live_demand:
         var customer_ids: Array = state.disciples.keys()

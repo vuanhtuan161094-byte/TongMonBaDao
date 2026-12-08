@@ -189,6 +189,15 @@ func _snapshot() -> Dictionary:
     var forge := BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_R24_FORGE)
     # Separate completed, paid service receipts from deposits and work in progress.
     var workshop_settled: Dictionary = forge.production_state.get("settled_jobs",{}) if forge != null else {}
+    # Finished product receipts are distinct from research wages.
+    var talisman_lifecycle: Dictionary = {"research":0,"learn":0,"craft":0,"attune":0}
+    for row in workshop_settled.values():
+        if row is Dictionary and str(row.get("status","")) == "completed":
+            var order_kind := str(row.get("kind",""))
+            if order_kind.begins_with("talisman_") and talisman_lifecycle.has(order_kind.trim_prefix("talisman_")):
+                var stage := order_kind.trim_prefix("talisman_")
+                talisman_lifecycle[stage] = int(talisman_lifecycle[stage])+1
+    var body_hall := BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_BODY_TRAINING)
     var paid_enhancement_orders := 0
     var paid_enhancement_completed := 0
     var paid_enhancement_net := 0
@@ -268,6 +277,10 @@ func _snapshot() -> Dictionary:
         "workshop_next_demand":R24EarnedGear.priority_talisman_supply_plan(state),
         "workshop_source_plan":BuildingSystem.new().workshop_source_plan(state,R24EarnedGear.priority_talisman_supply_plan(state).get("inputs",{})),
         "paid_product_counts":paid_product_counts,"paid_product_amounts":paid_product_amounts,"pve_trip_evidence":trip_evidence,
+        "talisman_lifecycle":talisman_lifecycle,
+        "talisman_item_count":forge.production_state.get("talismans",{}).size() if forge != null else 0,
+        "body_paid_training_minutes":int(body_hall.production_state.get("paid_training_minutes",0)) if body_hall != null else 0,
+        "body_gate_receipts":state.sect.v2_body_gate_receipts.size(),
         "paid_enhancement_orders":paid_enhancement_orders,"paid_enhancement_completed":paid_enhancement_completed,
         "paid_enhancement_completed_lt":paid_enhancement_net,
         "pve_priority_share":WorkforceSystem.pve_priority_share(state),"pve_priority_target":WorkforceSystem.pve_priority_target(state),
@@ -1371,6 +1384,9 @@ func _run() -> void:
     var deltas: Dictionary = {}
     for key in ["production_batches","pve_auto_kills","pve_auto_settlements","paid_enhancement_completed","formation_mentor_paid","all_quality_heal_stock","all_quality_tuvi_stock","treasury","roster","cultivation_cumulative_earned","body_cumulative_earned"]:
         deltas[key] = float(final_state.get(key,0))-float(baseline.get(key,0))
+    var lifecycle_delta: Dictionary = {}
+    for stage in final_state.get("talisman_lifecycle",{}):
+        lifecycle_delta[stage] = int(final_state["talisman_lifecycle"][stage])-int(baseline.get("talisman_lifecycle",{}).get(stage,0))
     var profession_deltas: Dictionary = {}
     var prior_jobs: Dictionary = baseline.get("labor_jobs_by_profession",{})
     var final_jobs: Dictionary = final_state.get("labor_jobs_by_profession",{})
@@ -1379,6 +1395,9 @@ func _run() -> void:
         profession_deltas[key] = int(final_jobs.get(key,0))-int(prior_jobs.get(key,0))
     print("R24_EARNED_ONE_SAVE_PROBE_PASS "+JSON.stringify({
         "continuity":continuity,"earned_deltas":deltas,"profession_job_deltas":profession_deltas,
+        "talisman_lifecycle_delta":lifecycle_delta,
+        "body_paid_minute_delta":int(final_state["body_paid_training_minutes"])-int(baseline["body_paid_training_minutes"]),
+        "body_gate_delta":int(final_state["body_gate_receipts"])-int(baseline["body_gate_receipts"]),
         "status":status,
         "resumed":resumed,"root_run":lineage_root,
         "recovery_actions":recovery_actions,"recovery_status":recovery_status,
