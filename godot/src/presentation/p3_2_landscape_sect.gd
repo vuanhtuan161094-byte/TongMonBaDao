@@ -1864,9 +1864,10 @@ func _disciple_quick_assign_target(disciple_id: StringName, building_id: StringN
         _building_name(building_id),SectMapPresentation.action_label(disciple.current_action)
     ]
     if not disciple.active_job_id.is_empty():
-        assignment_feedback += " Tác vụ đang giữ: %s." % str(disciple.active_job_id)
+        assignment_feedback += " Có tác vụ hiện hành đang được xử lý."
     elif not disciple.work_cycle_state.is_empty():
-        assignment_feedback += " Chu kỳ hiện tại: %s." % str(disciple.work_cycle_state.get("phase",disciple.work_cycle_state.get("status","đang xử lý")))
+        var cycle_phase := str(disciple.work_cycle_state.get("phase",disciple.work_cycle_state.get("status","")))
+        assignment_feedback += " Chu kỳ hiện tại: %s." % _workforce_cycle_phase_label(cycle_phase)
     elif not disciple.direct_command.is_empty():
         assignment_feedback += " Có lệnh chờ xử lý."
     else:
@@ -13159,12 +13160,46 @@ func _disciple_profile_compact_text(snapshot: Dictionary, disciple: DiscipleStat
         combat_text = "Công %.1f · Thủ %.1f" % [float(stats.get("attack", 0.0)), float(stats.get("defense", 0.0))]
     else:
         tuvi_text = CultivationSystem.new().stage_name(disciple)
-    return "HP %.0f/%.0f · Thể lực %.0f/100\n%s\nTu Vi: %s\nLuyện Thể: %s\n%s" % [
-        float(life.get("hp", disciple.hp)), float(life.get("max_hp", disciple.max_hp)),
-        float(life.get("expedition_stamina", disciple.stamina)),
-        combat_text, tuvi_text, body_text,
-        SectMapPresentation.action_label(disciple.current_action)
+    var work_status := "Chưa có tác vụ"
+    if not disciple.work_cycle_state.is_empty():
+        var cycle_phase := str(disciple.work_cycle_state.get("phase",disciple.work_cycle_state.get("status","")))
+        work_status = _workforce_cycle_phase_label(cycle_phase)
+    elif not disciple.active_job_id.is_empty():
+        work_status = "Có tác vụ đang xử lý"
+    elif not disciple.direct_command.is_empty():
+        work_status = "Lệnh đang chờ xử lý"
+    var lines: Array[String] = [
+        "HP %.0f/%.0f · Thể lực %.0f/100" % [
+            float(life.get("hp", disciple.hp)), float(life.get("max_hp", disciple.max_hp)),
+            float(life.get("expedition_stamina", disciple.stamina))
+        ],
+        combat_text,
+        "Tu Vi: %s" % tuvi_text,
+        "Luyện Thể: %s" % body_text,
+        "Hành động: %s" % SectMapPresentation.action_label(disciple.current_action),
+        "Nhóm việc: %s · %s" % [_work_group_label_id(disciple.work_group_id),work_status]
     ]
+    if disciple.worksite_building_id != &"":
+        lines.append("Nơi làm việc: %s" % _building_name(disciple.worksite_building_id))
+    var metrics: Dictionary = disciple.metrics
+    lines.append("Giao chiến: %d trận · thắng %d · rút lui %d · thất bại %d" % [
+        maxi(0,int(metrics.get("combats",0))),
+        maxi(0,int(metrics.get("wins",0))),
+        maxi(0,int(metrics.get("retreats",0))),
+        maxi(0,int(metrics.get("defeats",0)))
+    ])
+    lines.append("Tu Vi: %d phiên · tích lũy %d EXP · đột phá %d thành công / %d thất bại" % [
+        maxi(0,int(metrics.get("cultivation_sessions",0))),
+        maxi(0,int(metrics.get("cultivation_gained",0))),
+        maxi(0,int(metrics.get("breakthrough_successes",0))),
+        maxi(0,int(metrics.get("breakthrough_failures",0)))
+    ])
+    lines.append("Công Pháp: học %d · tu luyện %d phiên · nâng cấp %d" % [
+        maxi(0,int(metrics.get("techniques_learned",0))),
+        maxi(0,int(metrics.get("technique_training_sessions",0))),
+        maxi(0,int(metrics.get("technique_upgrades",0)))
+    ])
+    return "\n".join(lines)
 
 
 func _restore_selected_focus_marker() -> void:
@@ -13543,8 +13578,15 @@ func _disciple_overview_tab_text(disciple: DiscipleState) -> String:
         SectMapPresentation.action_label(StringName(life.get("current_action",""))),
         _work_group_label_id(StringName(work.get("group_id","")))
     ])
-    var active_job_id := str(life.get("active_job_id",""))
-    lines.append("Tác vụ đang giữ: %s" % (active_job_id if not active_job_id.is_empty() else "Không có"))
+    if not disciple.work_cycle_state.is_empty():
+        var cycle_phase := str(disciple.work_cycle_state.get("phase",disciple.work_cycle_state.get("status","")))
+        lines.append("Công việc hiện tại: %s" % _workforce_cycle_phase_label(cycle_phase))
+    elif not str(life.get("active_job_id","")).is_empty():
+        lines.append("Công việc hiện tại: Có tác vụ đang xử lý")
+    elif not disciple.direct_command.is_empty():
+        lines.append("Công việc hiện tại: Lệnh đang chờ xử lý")
+    else:
+        lines.append("Công việc hiện tại: Chưa có tác vụ")
     var worksite_id := str(work.get("worksite_building_id",""))
     if not worksite_id.is_empty():
         lines.append("Nơi làm việc: %s" % _building_name(StringName(worksite_id)))
@@ -13576,8 +13618,12 @@ func _disciple_overview_tab_text(disciple: DiscipleState) -> String:
     var study: Dictionary = v63.get("study",{})
     if bool(study.get("active",false)):
         var job: Dictionary = study.get("job",{})
+        var technique_id := StringName(job.get("technique_id",""))
+        var technique_name := str(V63LearningSystem.definition(technique_id).get("name",""))
+        if technique_name.is_empty():
+            technique_name = "Công pháp chưa xác định"
         lines.append("Nghiên cứu: %s · %.0f%% · còn %d tick" % [
-            str(V63LearningSystem.definition(StringName(job.get("technique_id",""))).get("name",job.get("technique_id",""))),
+            technique_name,
             float(study.get("progress",0.0))*100.0,
             int(study.get("remaining_ticks",0))
         ])
@@ -13822,7 +13868,7 @@ func _v2_profession_summary_text(snapshot: Dictionary) -> String:
         ])
     var site := str(work.get("worksite_building_id",""))
     if not site.is_empty():
-        lines.append("Điểm làm việc: %s" % site)
+        lines.append("Điểm làm việc: %s" % _building_name(StringName(site)))
     return "\n".join(lines)
 
 
