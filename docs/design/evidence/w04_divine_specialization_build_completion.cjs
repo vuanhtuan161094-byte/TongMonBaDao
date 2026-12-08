@@ -1,0 +1,14 @@
+// Focused exact A04 bounded refund research; no runtime changes.
+function analyze(a,source,manifest,base,prev,model,trace){
+ let m=model.slice(0,model.indexOf("const fs=require('node:fs')"));
+ const from="receipt=null;M.receiptUse++;cast.used=true;cd[n.slot]=Math.max(t,q(cast.start+cast.cooldown-refund));note(n.slot,'alternateSink');",to="const oldDue=cd[n.slot],newDue=Math.max(t,q(cast.start+cast.cooldown-refund),q(oldDue-refund));if(newDue<oldDue-eps){if(oldDue-newDue>refund+eps)throw Error('refund budget');receipt=null;M.receiptUse++;cast.used=true;cd[n.slot]=newDue;note(n.slot,'alternateSink');}";
+ if(!m.includes(from))throw Error("anchor");m=m.replace(from,to).replace('["LONG_B_A04_SINK_P01_REPLACE","long_thuong","b",{a04Sink:true,p01Replace:true},"alternateSink"]','');
+ const run=new Function(m+"\nreturn run;")();const out=run(a,source,manifest,base,prev);const oldMap=new Map(trace.rows.filter(r=>r[0]==="LONG_B_A04_SINK").map(r=>[r.slice(0,5).join("|"),r]));let count=0,changed=0,oldEvents=0,newEvents=0,delta={},gain=0,loss=0,deaths=0,allyDeaths=0;
+ for(const r of out.rows){const o=oldMap.get(r.slice(0,5).join("|"));if(!o||JSON.stringify(o[5])!==JSON.stringify(r[5]))throw Error("baseline mismatch");count++;changed+=+(JSON.stringify(o[6])!==JSON.stringify(r[6]));oldEvents+=o[7];newEvents+=r[7];gain+=+(r[6][0]>o[6][0]+1e-6);loss+=+(r[6][0]<o[6][0]-1e-6);deaths+=Math.max(0,r[6][5]-o[6][5]);allyDeaths+=Math.max(0,r[6][6]-o[6][6]);for(let i=0;i<out.fields.length;i++)delta[out.fields[i]]=(delta[out.fields[i]]||0)+r[6][i]-o[6][i];}
+ if(count!==82||out.counts.violations||out.counts.evaluations!==164)throw Error("coverage/invariant");
+ return {status:"DESIGN_RESEARCH_HOLD",counts:out.counts,fields:out.fields,rows:out.rows,summary:out.summary,vsPrior:{count,changed,oldEvents,newEvents,delta,gain,loss,deaths,allyDeaths},limits:"Same normalized inherited 82 paired settings, not new independent balance evidence. Only exact Divine B A04; zero reduction does not consume receipt. No actual traits, gear, root consumer, species, terrain, Boss, native, owner or browser acceptance."};
+}
+const fs=require('node:fs'),read=p=>fs.readFileSync(p,'utf8'),json=p=>JSON.parse(read(p));
+const a=json('docs/design/TMB_MASTER_CULTIVATION_SKILL_DECISIONS_20261207.json').pending_systems_review.final_shared_contract.total_skill_mechanic_authoring;
+const out=analyze(a,json('godot/data/combat/v63_spear_combat_catalog.json'),json('godot/data/presentation/pixel_fantasy_skill_atlas_v1.json'),read('docs/design/evidence/w04_spear_mechanic_balance.cjs'),read('docs/design/evidence/w04_total_realm_element_combat_reforge.cjs'),read('docs/design/evidence/w04_divine_alternate_sink.cjs'),json('docs/design/evidence/w04_divine_alternate_sink_trace.json'));
+fs.writeFileSync(process.argv[2]||'docs/design/evidence/w04_divine_specialization_build_completion_trace.json',JSON.stringify(out)+'\n');
