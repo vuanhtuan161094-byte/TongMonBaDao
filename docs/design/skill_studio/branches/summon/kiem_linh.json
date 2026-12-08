@@ -1,6 +1,6 @@
 {
   "schema": "tmb-skill-studio-branch-v1",
-  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "source_ref": "d476f4b3b19b936d2ea5522547217fb332b19e88",
   "key": "summon/kiem_linh",
   "name": "Kiếm Linh",
   "wave": null,
@@ -72,5 +72,201 @@
     ["tmb.skill.summon.kiem_linh.ultimate.immortal.b","Thần Kiếm Linh Hợp Nhất · Tiên Tâm","tmb.skill.summon.kiem_linh.ultimate","immortal","b","tmb.skill.summon.kiem_linh.ultimate.human","",8,28,false],
     ["tmb.skill.summon.kiem_linh.ultimate.rare.a","Thần Kiếm Linh Hợp Nhất · Cổ Khế","tmb.skill.summon.kiem_linh.ultimate","divine","rare_a","tmb.skill.summon.kiem_linh.ultimate.divine.a","rare_divine",8,31,false],
     ["tmb.skill.summon.kiem_linh.ultimate.rare.b","Thần Kiếm Linh Hợp Nhất · Huyền Khế","tmb.skill.summon.kiem_linh.ultimate","divine","rare_b","tmb.skill.summon.kiem_linh.ultimate.divine.b","rare_divine",8,32,false]
-  ]
+  ],
+  "workspace_schema": "tmb-skill-studio-workspace-v2",
+  "source_fields": [
+    "effect",
+    "element",
+    "shape",
+    "damage_ratio",
+    "target_limit",
+    "range",
+    "cast_time",
+    "cooldown",
+    "hit_count",
+    "power",
+    "duration",
+    "health_cost_ratio",
+    "source_codex_id",
+    "parent_skill_id",
+    "replaces_skill_id",
+    "candidate_status"
+  ],
+  "source_rows": [
+    ["summon","metal","single_target",0,1,7,0.55,25,1,0,0,0,"","tmb.skill.summon.kiem_linh.active_01.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["summon","metal","single_target",0,1,7,0.55,25,1,0,0,0,"","tmb.skill.summon.kiem_linh.active_01.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["summon","metal","single_target",0,1,7,0.55,25,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["summon","metal","single_target",0,1,7,0.55,25,1,0,0,0,"","tmb.skill.summon.kiem_linh.active_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["summon","metal","single_target",0,1,7,0.55,25,1,0,0,0,"","tmb.skill.summon.kiem_linh.active_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.2656,1,5,0.55,10,1,0,0,0,"","tmb.skill.summon.kiem_linh.active_02.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.316224,1,5,0.55,10,1,0,0,0,"","tmb.skill.summon.kiem_linh.active_02.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.12,1,5,0.55,10,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.1984000000000001,1,5,0.55,10,1,0,0,0,"","tmb.skill.summon.kiem_linh.active_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.246336,1,5,0.55,10,1,0,0,0,"","tmb.skill.summon.kiem_linh.active_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","single_target",0,1,5,0.55,16,1,0.12,3,0,"","tmb.skill.summon.kiem_linh.active_03.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","single_target",0,1,5,0.55,16,1,0.12,3,0,"","tmb.skill.summon.kiem_linh.active_03.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","single_target",0,1,5,0.55,16,1,0.12,3,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","single_target",0,1,5,0.55,16,1,0.12,3,0,"","tmb.skill.summon.kiem_linh.active_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","single_target",0,1,5,0.55,16,1,0.12,3,0,"","tmb.skill.summon.kiem_linh.active_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.5254999999999999,1,5,0.55,14,1,0,0,0,"","tmb.skill.summon.kiem_linh.active_04.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.58652,1,5,0.55,14,1,0,0,0,"","tmb.skill.summon.kiem_linh.active_04.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.35,1,5,0.55,14,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.4445000000000001,1,5,0.55,14,1,0,0,0,"","tmb.skill.summon.kiem_linh.active_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.5022800000000003,1,5,0.55,14,1,0,0,0,"","tmb.skill.summon.kiem_linh.active_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.kiem_linh.innate.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.kiem_linh.innate.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0.55,5,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.kiem_linh.innate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.kiem_linh.innate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.kiem_linh.passive_01.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.kiem_linh.passive_01.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0.55,5,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.kiem_linh.passive_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.kiem_linh.passive_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.kiem_linh.passive_02.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.kiem_linh.passive_02.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0.55,5,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.kiem_linh.passive_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.kiem_linh.passive_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.kiem_linh.passive_03.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.kiem_linh.passive_03.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0.55,5,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.kiem_linh.passive_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.kiem_linh.passive_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.kiem_linh.passive_04.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.kiem_linh.passive_04.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0.55,5,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.kiem_linh.passive_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.kiem_linh.passive_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.kiem_linh.passive_05.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.kiem_linh.passive_05.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0.55,5,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.kiem_linh.passive_05.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.kiem_linh.passive_05.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.kiem_linh.passive_05.divine.a","tmb.skill.summon.kiem_linh.passive_05.divine.a","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.kiem_linh.passive_05.divine.b","tmb.skill.summon.kiem_linh.passive_05.divine.b","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["summon","metal","single_target",0,1,7,1,42,1,0,0,0,"","tmb.skill.summon.kiem_linh.ultimate.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["summon","metal","single_target",0,1,7,1,42,1,0,0,0,"","tmb.skill.summon.kiem_linh.ultimate.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["summon","metal","single_target",0,1,7,1,42,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["summon","metal","single_target",0,1,7,1,42,1,0,0,0,"","tmb.skill.summon.kiem_linh.ultimate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["summon","metal","single_target",0,1,7,1,42,1,0,0,0,"","tmb.skill.summon.kiem_linh.ultimate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["summon","metal","single_target",0,1,7,1,42,1,0,0,0,"","tmb.skill.summon.kiem_linh.ultimate.divine.a","tmb.skill.summon.kiem_linh.ultimate.divine.a","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["summon","metal","single_target",0,1,7,1,42,1,0,0,0,"","tmb.skill.summon.kiem_linh.ultimate.divine.b","tmb.skill.summon.kiem_linh.ultimate.divine.b","CANDIDATE_GATED_SOURCE_PENDING"]
+  ],
+  "design": {
+    "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+    "latest": null,
+    "profile": {
+      "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/33",
+      "status": "PROPOSED_BRANCH_DIRECTION_NOT_NODE_ACCEPTANCE",
+      "loop": "Kiếm Linh là actor thật, không phải Ngự Kiếm art.",
+      "riskAI": "Pet mất/xa; AI kiểm tra actor/path, không reward riêng; Hộ Kiếm hỗ trợ.",
+      "root": "Kim; U Minh/Lôi concept.",
+      "labels": {
+        "a": "Kiếm Tâm",
+        "b": "Cổ Khế"
+      },
+      "master_labels": {
+        "name": "Kiếm Linh",
+        "a": "Kiếm Khế",
+        "b": "Hợp Nhất"
+      },
+      "atlas_labels": {
+        "a": "Kiếm Khế",
+        "b": "Hợp Nhất"
+      },
+      "label_conflict": true,
+      "source_elements": {
+        "human": [
+          "metal"
+        ],
+        "immortal": [
+          "metal"
+        ],
+        "divine": [
+          "metal"
+        ]
+      },
+      "source_tag_transition": false,
+      "lineages": {
+        "a": {
+          "label": "Kiếm Tâm",
+          "proposal": "Kiếm Tâm: A02/A04 phối hợp caster/actor; Thần nâng lựa chọn lệnh, không thêm summon mỗi cast."
+        },
+        "b": {
+          "label": "Cổ Khế",
+          "proposal": "Cổ Khế: A01/A03/ultimate giữ khế/hộ; Thần hợp nhất hữu hạn, mất hành động đồng thời."
+        }
+      },
+      "family_notes": [
+        {
+          "id": "tmb.skill.summon.kiem_linh.active_01",
+          "proposal": "Thỉnh Kiếm summon cap",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/33/actions/0"
+        },
+        {
+          "id": "tmb.skill.summon.kiem_linh.active_02",
+          "proposal": "Hồi Ảnh lệnh hit khi linh thể tồn tại",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/33/actions/1"
+        },
+        {
+          "id": "tmb.skill.summon.kiem_linh.active_03",
+          "proposal": "Đồng Tâm guard thật",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/33/actions/2"
+        },
+        {
+          "id": "tmb.skill.summon.kiem_linh.active_04",
+          "proposal": "Phá Không phối hợp root",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/33/actions/3"
+        },
+        {
+          "id": "tmb.skill.summon.kiem_linh.ultimate",
+          "proposal": "Hợp Nhất hình thái hữu hạn nếu duyệt",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/33/actions/4"
+        },
+        {
+          "id": "tmb.skill.summon.kiem_linh.passive_01",
+          "proposal": "Actor tồn tại",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/33/passives/0"
+        },
+        {
+          "id": "tmb.skill.summon.kiem_linh.passive_02",
+          "proposal": "Phối hợp",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/33/passives/1"
+        },
+        {
+          "id": "tmb.skill.summon.kiem_linh.passive_03",
+          "proposal": "Guard ích",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/33/passives/2"
+        },
+        {
+          "id": "tmb.skill.summon.kiem_linh.passive_04",
+          "proposal": "Vị trí",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/33/passives/3"
+        },
+        {
+          "id": "tmb.skill.summon.kiem_linh.passive_05",
+          "proposal": "Vòng đời",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/33/passives/4"
+        },
+        {
+          "id": "tmb.skill.summon.kiem_linh.innate",
+          "proposal": "Giữ innate dẫn xuất đúng branch; review hỗ trợ vòng lặp, không thêm slot, cast, mastery hoặc trigger.",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/33/innate"
+        }
+      ]
+    },
+    "directions": []
+  }
 }

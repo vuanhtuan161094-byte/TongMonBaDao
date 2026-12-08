@@ -1,0 +1,412 @@
+{
+  "schema": "tmb-skill-studio-shared-v2",
+  "source_ref": "d476f4b3b19b936d2ea5522547217fb332b19e88",
+  "status": "DERIVED_REFERENCE_NOT_NEW_AUTHORITY",
+  "locks": [
+    "EXP",
+    "Core",
+    "Boss",
+    "+25",
+    "ECONOMY FREEZE",
+    "VFX HOLD",
+    "ONE GAME",
+    "Web only",
+    "Save unchanged",
+    "no CI cancellation",
+    "no merge main"
+  ],
+  "held": [
+    "B1–B7",
+    "AT01–05",
+    "M15–22 (M17 selected envelope only)",
+    "RD01–09",
+    "Root OFF",
+    "D7 Core",
+    "typed identity",
+    "source/codex/rare",
+    "W04 four/22 + three design-selected signatures; implementation HOLD"
+  ],
+  "authority": [
+    {
+      "file": "docs/design/TMB_MASTER_CULTIVATION_SKILL_DECISIONS_20261207.json",
+      "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/shared",
+      "title": "Latest shared constraints"
+    },
+    {
+      "file": "docs/design/TMB_MASTER_CULTIVATION_SKILL_DECISIONS_20261207.json",
+      "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/sharedRules",
+      "title": "Earlier branch-review rules (no override)"
+    },
+    {
+      "file": "docs/design/TMB_MASTER_CULTIVATION_SKILL_DECISIONS_20261207.json",
+      "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/core_combat_loop_character_build_reconstruction/final_character_combat_decision_cross_school_identity/schools",
+      "title": "Four-school identity"
+    },
+    {
+      "file": "docs/design/TMB_MASTER_CULTIVATION_SKILL_DECISIONS_20261207.json",
+      "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/core_combat_loop_character_build_reconstruction/final_character_combat_decision_cross_school_identity/cooperation",
+      "title": "Five cooperation examples"
+    },
+    {
+      "file": "docs/design/TMB_MASTER_CULTIVATION_SKILL_DECISIONS_20261207.json",
+      "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/core_combat_loop_character_build_reconstruction/combat_mechanic_character_identity_authority_closure/identityAuthority",
+      "title": "Character/source authority"
+    },
+    {
+      "file": "docs/design/TMB_MASTER_CULTIVATION_SKILL_DECISIONS_20261207.json",
+      "pointer": "/pending_systems_review/final_shared_contract/blockers",
+      "title": "B1–B7 HOLD"
+    },
+    {
+      "file": "docs/design/TMB_SKILL_STUDIO_HANDOFF.json",
+      "pointer": "/signatureSelection",
+      "title": "Frozen W04 owner selection"
+    }
+  ],
+  "rules": [
+    "Human base loop → Tiên A/B → Thần same lineage deepening. No new roots, rare propagation, innate producer, extra node or coefficient. Raw cap3 and held ALL/multihit unchanged; M17/Boss intact.",
+    "Choose only currently observed target, position, expiry, owned state and useful receipt; never future-AI oracle, automatic guaranteed payoff or new consumer. If absent use lawful ordinary fallback. No post-commit retarget/redistribution absent prior explicit contract.",
+    "D03 Tư Chất natural Tu Vi, Căn Cốt natural Body, Thông Tuệ learning/mastery, Tiềm Lực canonical Core (D7 realm-only vs both-Core HOLD); Tâm Tính existing D03 register precedence; Cơ Duyên/Mị Lực no combat grant. Separate 30×10 tracks, no fixed-X multipliers. Actual typed identity/reveal/awakening, real leader/solo predicate and tradeoffs required; all templates theoretical, not simultaneous grants.",
+    "Root OFF. Kim penetration before remaining DEF, Thủy attack/cast not CD, Mộc MaxHP, Hỏa outgoing, Thổ DEF in declared channels. No auto retag or mutation. Gear legal owned item and real consumer only; Sát Tinh actual crit, Phá Cương real armor-down, status own live, mobility actual, low HP actual packet. Do not equate Hộ Tâm Shield Effect with guard DR. Timing/gear cannot create state or refund.",
+    "Only genuine A02/R24 armor-down enables matching set; Kiếm Trận geometry and Định Phách opening cannot. Multiple protectors same prehit shadow marginal guard attribution; capacity absorb, guard DR, reflect, debit separate. Kill prevention not guard receipt. Mixed origin/expiry, delayed anchor, named mark sink, D7 Core, 17 typed identity candidates, Root OFF and atomic HP debit remain HOLD.",
+    "48 build alternatives = existing 36 templates linked + 12 new W01 design labels only. No acquisition/ownership proof, no change to runtime gear, costs, set effects or skill ids. Existing W04 four/22, three research signature proposals, P01 and exact A04 retained; five Hư forms, 17 paid HP rows, R01–R10/B1–B7/M15–22/RD01–09/Q01–Q07 retained.",
+    "Stop full-catalogue re-review now: reopen only owner decision, specific conflicting source/consumer or concrete failure of a role. Structural source lookup only, not moving/party/native/Boss/earned/owner balance. No runtime/Save/CI/VFX/main changes."
+  ],
+  "prior_rules": {
+    "principle": "Dễ tiếp cận, rõ ràng khi sử dụng; phong phú về cơ chế, chiều sâu chiến thuật, bản sắc riêng. Không giới hạn số cơ chế tùy tiện. Thêm khi tạo giá trị, có đối sách và hiểu được; không thêm skill cho đủ.",
+    "preserve": "M01–M14, M17 ×3.5/6/8 p1.35, 12 slots, 1 Chủ Tu+2 Phụ Tu, exact ID/parent/lineage/source/fee; EXP/Core/Boss/+25 LOCK; ECONOMY FREEZE; VFX HOLD; CI252/Q01–07; B1–B7 HOLD. Không đổi LOCK, runtime, Save, CI, VFX, wave2.",
+    "events": "Commit root/owner/target/geometry; hit schedule hữu hạn. Direct/DoT/pulse/guard/heal/reflect/actor/mark/consume riêng. ALL chỉ khi occupancy/consumer rõ. Không duplicate damage/mastery/reward/free cast/recursive mutation/infinite CD. Stack/refresh/expiry/cap và số mới pending; Boss không đổi.",
+    "ai": "Một legal action, actual observed state; useful damage/mitigation/heal/control, tránh overkill/overheal/overguard; bounded wait/fallback, không omniscient hay teleport. Party6/30 hunter; đo actual performance sau.",
+    "progression": "R1–10 vòng lặp Nhân, R11–20 A/B Tiên, R21–30 Thần/rare theo exact parent/ownership; Thân/Tướng/Vực/Tắc HOLD. Family100 candidate, không tự mở skill/migration. Awakened mutation + eligible authored form + công pháp nếu cần; giữ tag theo tier.",
+    "tooltip": "Một câu tác dụng và điều kiện, sau đó số hit/target/range/cast/CD/damage/status/stack/expiry/cap/owner/source. A/B so sánh use case. Không thêm trigger để đủ.",
+    "status": "D = DESIGN hướng có lập luận; P = PLAYTEST pending; N = NUMERIC_HOLD; R = RUNTIME_HOLD; V = VFX_HOLD. 36×36 rubric pointers không phải 1296 PASS. W01 183 node packet giữ nguyên; đề xuất không override. 24 họ chung chỉ đối chiếu, chưa reforge chi tiết."
+  },
+  "schools": [
+    [
+      "Kiếm Tu",
+      "Precision by committed spatial target: ranged rescue, stationary sword field, single warning strike / within-cast sequence, timely targeted rescue.",
+      "No intercast Liên stacks, armor-down, ally counter relay or HP trade."
+    ],
+    [
+      "Đao Tu",
+      "Weight and pressure: Đao Thế cluster versus focused payoff, private wound mark versus conditional team opening, anchored guard/counter.",
+      "No projectile field geometry mark, clone echo, or automatic penetration."
+    ],
+    [
+      "Song Đao",
+      "Motion, alternation of distinct roots and paid HP: flank, delayed point-lock echo, same-target intercast combo and blood risk.",
+      "No echo-generated root, new cast from basics, universal execute or guard refund."
+    ],
+    [
+      "Thương Tu",
+      "Reach and line choice: committed lane / genuine A02 armor-down vs miss-only aim, same-target Hồi Lưu receipt, formation guard after release.",
+      "Keep 4/22 selected HOLD and A04 Divine B alternate sink RESEARCH HOLD. No sword geometry mark, Đao wound mark, blanket DEF bypass or relay until isolated root provenance."
+    ]
+  ],
+  "cooperation": [
+    [
+      "Kill threatening caster",
+      "Vân Du chooses legal threatening enemy; Thiết Quan/Hộ Kiếm only cover actual later attacks. A cancelled enemy attack is prevention by kill, not guard receipt."
+    ],
+    [
+      "Armor opening",
+      "Only genuine existing spear A02/external armor-down enables Phá Cương 3pc. Định Phách mark (HOLD) and Kiếm Trận geometry mark do not."
+    ],
+    [
+      "Control and lanes",
+      "Khai Lộ lane and Kiếm Trận area attack share target generation and normal caps; can exploit enemy positioning, not generate extra hits or change Boss immunity."
+    ],
+    [
+      "Multi protector",
+      "Thiết Bích targeted rescue, Thiết Quan sustained direct coverage, Liên Trận committed-after-release selector. Same prehit shadow marginal HP attribution; do not count independent shields or two producers for same benefit. Hồi Kiếm self, Hồi Sơn owned incoming source, no cross-consume."
+    ],
+    [
+      "Six-unit composition",
+      "Example only: Thiết Quan + Liên Trận + Vân Du + Phá Giáp + Nối Thức + Tàn Nguyệt. For dense groups swap Nối Thức→Kiếm Trận or Liên Trảm; for mobile targets Vô Tung replaces one DPS; no mandatory classes, no new buff, role conflict or team balance inferred."
+    ]
+  ],
+  "attributes": [
+    {
+      "layer": "Tư Chất/Căn Cốt/Thông Tuệ",
+      "source": "Master Schema; causal contract",
+      "contract": "Growth/learning consumers only; no equal-Core generic damage."
+    },
+    {
+      "layer": "Tiềm Lực",
+      "source": "CombatStatsV2.derive 49–139; bridge 76–79; Master Schema 168",
+      "contract": "D7 realm×factor+body vs older both-Core lock; conflict HOLD, retain both records; no gear multiplier."
+    },
+    {
+      "layer": "Tâm Tính",
+      "source": "D03 32B/33B, D1 R2",
+      "contract": "DESIGN LOCK +0.10pp resistance/point cap50pp and +0.05% CULTIVATE/point cap25%; typed bridge absent here; no mood/evade."
+    },
+    {
+      "layer": "Cơ Duyên/Mị Lực",
+      "source": "Master Schema; D03 31B",
+      "contract": "Chance/social only; quality seven inputs; thresholds/migration OPEN."
+    },
+    {
+      "layer": "Linh Căn",
+      "source": "V63FeatureGates 4–24,41–64; Root evaluator; bridge 25–38,103–107",
+      "contract": "Default OFF; persisted transmission preview does not enable Root; actual matching root only, no Thủy CD or retag."
+    },
+    {
+      "layer": "Huyết Mạch",
+      "source": "Bloodline V2; BloodlineSystem.profile_for/stat_profile",
+      "contract": "Legacy IDs not typed V2 source; actual revealed/awakened/purity and legal event required."
+    },
+    {
+      "layer": "Thể Chất",
+      "source": "Physique V2; PhysiqueSystem.profile_for/stat_profile",
+      "contract": "Type/grade separate; body effects not duplicated Core; typed combat bridge HOLD."
+    },
+    {
+      "layer": "Thiên Mệnh",
+      "source": "Destiny V2; effect matrix",
+      "contract": "Real solo or canonical leader roster, not label; typed bridge HOLD."
+    },
+    {
+      "layer": "Đặc Chất",
+      "source": "Traits V2 701–708; TraitSystem.active_trait_ids/modifier_factor",
+      "contract": "Active/revealed actual ID; both sides of tradeoff; legacy grades not V2; typed bridge HOLD."
+    },
+    {
+      "layer": "Trang bị",
+      "source": "R24EarnedGear 2614–2709,2911–2983; MapBattleV2._deal_direct",
+      "contract": "Actual eligible equipped instances; distinct global/contextual consumer; templates not ownership."
+    },
+    {
+      "layer": "Cảnh giới/Luyện Thể",
+      "source": "CombatStatsV2.derive; V63FeatureGates",
+      "contract": "Independent 30×10 tracks; Human common, A/B Tiên/Thần; rare/authentic codex gates retained."
+    }
+  ],
+  "sets": {
+    "design.set.01": [
+      "direct_modifiers 2934,2977–2982; MapBattleV2 1488–1515",
+      "Direct skill critical hit after real crit roll; no guaranteed crit or skill-state producer."
+    ],
+    "design.set.02": [
+      "direct_modifiers 2948,2953–2954",
+      "3pc armor_down_value>0, not own mark alone; 4pc actual DEF≥ATK or live capacity shield, not ordinary guard/leader shield alone."
+    ],
+    "design.set.03": [
+      "direct_modifiers 2918,2935,2974–2978",
+      "Actual self HP≤35% per evaluated packet; separate outgoing/remaining; no HP-floor bypass."
+    ],
+    "design.set.04": [
+      "complete_earned_mobility 1240–1250; recent_owned_mobility 2792; direct_modifiers 2939–2940",
+      "Owned wind/mobility 3pc; owned skill within actual displacement receipt 3s 4pc; source≥0.1 vs candidate≥1, not echo."
+    ],
+    "design.set.05": [
+      "direct_modifiers 2913–2914,2930–2931,2977–2982",
+      "Basic-only damage/crit; no Đao/Liên state."
+    ],
+    "design.set.07": [
+      "direct_modifiers 2932,2955,2974–2975",
+      "Incoming direct; 4pc individual premitigation packet≥20% own MaxHP, not summed cast; no shield/cover creation."
+    ],
+    "design.set.08": [
+      "equipped_set_effects 2658–2660; status_context_bonus 1870–1898; status_duration_factor 2807–2816",
+      "Incoming slow/stun/knockback; 4pc matching generation incl seal, earned context; no generic mark reduction/Boss CC."
+    ],
+    "design.set.11": [
+      "direct_modifiers 2930,2950,2977; support_factor 2716–2742",
+      "2pc eligible direct damage + real heal received, 3pc target HP≤35%, 4pc caller owned eligible recovery except lifesteal; candidate heal not native."
+    ],
+    "design.set.17": [
+      "has_owned_status 2770–2790; status_context_bonus 1870–1898; status_duration_factor 2807–2816",
+      "3pc owned eligible slow/mark earned loadout; 4pc own live debuff includes own mark, excludes other/expired; no armor-down/shared mark."
+    ]
+  },
+  "elements": [
+    {
+      "name": "Kim",
+      "identity": "Phá/xuyên/trọng kích/quỹ đạo; không auto xuyên DEF",
+      "contrast": "Kiếm quỹ đạo, Đao trọng kích, Thương tuyến, Cung truy dấu",
+      "lock": "Kim>Mộc>Thổ>Thủy>Hỏa>Kim ×1.25/.85; tương sinh opt-in, không global multiplier; không độc quyền cơ chế."
+    },
+    {
+      "name": "Mộc",
+      "identity": "Sinh trưởng/heal/linh thể/lây hữu hạn",
+      "contrast": "Hồi Phong heal, Cổ Độc mạng cổ, Linh Thú actor",
+      "lock": "Kim>Mộc>Thổ>Thủy>Hỏa>Kim ×1.25/.85; tương sinh opt-in, không global multiplier; không độc quyền cơ chế."
+    },
+    {
+      "name": "Thủy",
+      "identity": "Lưu chuyển/quỹ đạo hồi/nhịp/slow/cleanse",
+      "contrast": "Hàn Ngọc control, Dược Độc chuyển hóa; không auto Băng",
+      "lock": "Kim>Mộc>Thổ>Thủy>Hỏa>Kim ×1.25/.85; tương sinh opt-in, không global multiplier; không độc quyền cơ chế."
+    },
+    {
+      "name": "Hỏa",
+      "identity": "Nhiệt/burst/vùng/DoT nếu authored",
+      "contrast": "Liệt Dương nhiệt, Hỏa Phù setup, Quyền lực thân",
+      "lock": "Kim>Mộc>Thổ>Thủy>Hỏa>Kim ×1.25/.85; tương sinh opt-in, không global multiplier; không độc quyền cơ chế."
+    },
+    {
+      "name": "Thổ",
+      "identity": "Guard/địa bàn/chấn/ổn định",
+      "contrast": "Kim Cang guard, Trận occupancy, Khôi Lỗi actor",
+      "lock": "Kim>Mộc>Thổ>Thủy>Hỏa>Kim ×1.25/.85; tương sinh opt-in, không global multiplier; không độc quyền cơ chế."
+    }
+  ],
+  "blockers": [
+    {
+      "id": "B1",
+      "scope": "M15–16",
+      "proof": "Per-node raw mastery and one basic receipt/encounter, no verified family ledger/qualified-time calibration.",
+      "gate": "Approve specification only; storage/dedup/migration/earned actual time separate HOLD."
+    },
+    {
+      "id": "B2",
+      "scope": "AT01–02",
+      "proof": "MAX_TARGETS3, existing shapes single/circle/line; repeated Sword hits not consumed; hit_count clamp3.",
+      "gate": "No cap>3, fan or Sword multihit runtime without separately authorized consumer/cast/Save/UI/performance validation."
+    },
+    {
+      "id": "B3",
+      "scope": "M17–18,AT05",
+      "proof": "W01 B damage wins17/18 sampled pairs; 141 raw dominance pairs, 259 flat AoE successors; 606/2148 nominal lethal Boss packets; neither strict Pareto nor actual Boss outcome established.",
+      "gate": "Moving geometry and role-specific useful damage, survival, party, timing, full effect/gear opportunity tests; no hidden damage nerf or Boss edit."
+    },
+    {
+      "id": "B4",
+      "scope": "M17,M18",
+      "proof": "Guard min factor/max expiry can extend stronger guard; Sword excluded from P1 selectors; static guard proxy not party/reflect evidence.",
+      "gate": "Per-root protection provenance and contextual selectors; no capacity growth/reflect recursion; native/earned validation separately."
+    },
+    {
+      "id": "B5",
+      "scope": "M20",
+      "proof": "2 Hộ rare ultimate IDs absent in exact 1408 direct rows, 50 held rare Atlas, Sword mentor route unverified.",
+      "gate": "Lawful actual source, receipt, funding and price owner/economy review; no automatic grant."
+    },
+    {
+      "id": "B6",
+      "scope": "AT04,RD03–06",
+      "proof": "Root OFF and advanced modes source/consumer pending; no global synergy or persistent state.",
+      "gate": "Exact activation and effect proof before runtime; preserve Boss/Root laws."
+    },
+    {
+      "id": "B7",
+      "scope": "M22,Q01",
+      "proof": "CI275 failed previously; latest resolver has only narrow Formation zero-ratio exception. No new accepted earned Save; 0 accepted branches.",
+      "gate": "Q01 independent. Preserve CI252; no general validator relaxation, Save migration, mass authoring or VFX."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "M01",
+      "status": "OWNER_LOCKED",
+      "rule": "Tiến hóa họ kỹ năng xuyên suốt 30 đại cảnh, không thiết kế 30 bộ skill."
+    },
+    {
+      "id": "M02",
+      "status": "OWNER_LOCKED",
+      "rule": "Giữ quyền học và sở hữu skill cơ sở; mở năng lực nâng cao theo mốc, không áp gate mới ngầm."
+    },
+    {
+      "id": "M03",
+      "status": "OWNER_LOCKED",
+      "rule": "Khai báo cơ sở Tu Vi / Luyện Thể / Hybrid theo từng năng lực; hai tiến trình độc lập."
+    },
+    {
+      "id": "M04",
+      "status": "OWNER_LOCKED",
+      "rule": "Pháp Thân là trạng thái thân thể; Pháp Tướng là hình thái biểu hiện, cơ chế riêng theo nhánh, không mặc định summon."
+    },
+    {
+      "id": "M05",
+      "status": "OWNER_LOCKED",
+      "rule": "Pháp Vực chuyên biệt theo nhánh; Trận Tu có ưu thế bố trí, duy trì, tương tác trận pháp."
+    },
+    {
+      "id": "M06",
+      "status": "OWNER_LOCKED",
+      "rule": "Đại Đạo là sự hoàn thiện công pháp, thần thông, Pháp Tắc và Đạo Lịch; không EXP mới."
+    },
+    {
+      "id": "M07",
+      "status": "OWNER_LOCKED",
+      "rule": "Pháp Tắc chỉ đổi quy tắc hữu hạn có điều kiện, giới hạn, đối sách, giữ Core/Boss."
+    },
+    {
+      "id": "M08",
+      "status": "OWNER_LOCKED",
+      "rule": "Giữ 12 trường phái / 36 nhánh; mỗi nhánh có vòng lặp, vai trò, điểm yếu thực sự."
+    },
+    {
+      "id": "M09",
+      "status": "OWNER_LOCKED",
+      "rule": "Giữ họ/ID/tiền nhiệm Nhân–Tiên–Thần và A/B; tiến hóa có khác biệt cơ chế, không chỉ chỉ số."
+    },
+    {
+      "id": "M10",
+      "status": "OWNER_LOCKED",
+      "rule": "Giữ tối đa 12 ô: 1 thường,1 thân pháp,4 chủ động,1 đại chiêu,5 nội tại; thiên phú dẫn xuất; 1 Chủ Tu+2 Phụ Tu."
+    },
+    {
+      "id": "M11",
+      "status": "OWNER_LOCKED",
+      "rule": "Học qua nguồn hợp lệ, truyền thừa, thực chiến, tự ngộ, nghiên cứu; giữ kinh tế, thời gian, ownership/receipt."
+    },
+    {
+      "id": "M12",
+      "status": "OWNER_LOCKED",
+      "rule": "Một danh mục cơ chế chung; mở rộng có tổng điều phối duyệt, không code riêng trái luật."
+    },
+    {
+      "id": "M13",
+      "status": "OWNER_LOCKED",
+      "rule": "AI tự chiến đấu; không universal Mana/Nộ Khí/Kiếm Ý; trạng thái/bộ đếm hữu hạn nếu cần."
+    },
+    {
+      "id": "M14",
+      "status": "OWNER_LOCKED",
+      "rule": "Chốt cơ chế, tiến hóa và runtime contract trước VFX; Studio V2, VFX HOLD."
+    },
+    {
+      "id": "M15",
+      "status": "PENDING",
+      "rule": "Research a family display level from one authoritative progression ledger; no double XP or automatic successor ownership; preserve legacy raw XP and existing gate units pending approved migration."
+    },
+    {
+      "id": "M16",
+      "status": "PENDING",
+      "rule": "No penalty for long-CD support/ultimates, no idle or overheal XP; measure accepted event rate, wall-clock time, job tradeoff, 4096 history and bounded storage."
+    },
+    {
+      "id": "M17",
+      "status": "PENDING",
+      "rule": "Owner selects Grandmaster damage envelope; other utility/competence/qualitative milestones remain pending. One effect budget per family; no Core multiplier, duplicated passive/mastery effects or new mechanic per milestone."
+    },
+    {
+      "id": "M18",
+      "status": "PENDING",
+      "rule": "No manual micro or new slots; propose 2-3 role policies with actual observable effects; same-realm A/B choices and fallback, no mandatory one-of-each school."
+    },
+    {
+      "id": "M19",
+      "status": "PENDING",
+      "rule": "Use approved 30x2 map, visible milestone, actual eligibility and source, qualitative effects only where fit, avoid automatic buffs or a third realm track."
+    },
+    {
+      "id": "M20",
+      "status": "PENDING",
+      "rule": "One main job, D10/R24, no price/rate change, legal new recruit catch-up proposal via existing mentoring/qualified training; avoid mandatory grind loop."
+    },
+    {
+      "id": "M21",
+      "status": "PENDING",
+      "rule": "Pháp Thân same actor; Tướng visual/state/true summon explicit, Vực finite, Tắc bounded, Đại Đạo completion identity. Explain one source, one state, one resolution channel, no hit inflation."
+    },
+    {
+      "id": "M22",
+      "status": "PENDING",
+      "rule": "W01 source audit may proceed; no branch design acceptance until shared mastery/AI/gates locked; no runtime/VFX until authorization."
+    }
+  ],
+  "coverage_note": "Only four schools have later detailed cross-school identity; missing pair-specific evidence is UNKNOWN, never zero or approved. Earlier branch proposals and element concept are not current node/Root activation."
+}

@@ -1,6 +1,6 @@
 {
   "schema": "tmb-skill-studio-branch-v1",
-  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "source_ref": "d476f4b3b19b936d2ea5522547217fb332b19e88",
   "key": "palm/shared",
   "name": "Kỹ năng chung",
   "wave": null,
@@ -19,5 +19,38 @@
     ["tmb.skill.palm.mobility.divine.base","Tầm Khí Bộ · Thần Ý","tmb.skill.palm.mobility","divine","base","tmb.skill.palm.mobility.immortal.base","",4,5,true],
     ["tmb.skill.palm.mobility.human","Tầm Khí Bộ","tmb.skill.palm.mobility","human","base","","",4,3,true],
     ["tmb.skill.palm.mobility.immortal.base","Tầm Khí Bộ · Tiên Mạch","tmb.skill.palm.mobility","immortal","base","tmb.skill.palm.mobility.human","",4,4,true]
-  ]
+  ],
+  "workspace_schema": "tmb-skill-studio-workspace-v2",
+  "source_fields": [
+    "effect",
+    "element",
+    "shape",
+    "damage_ratio",
+    "target_limit",
+    "range",
+    "cast_time",
+    "cooldown",
+    "hit_count",
+    "power",
+    "duration",
+    "health_cost_ratio",
+    "source_codex_id",
+    "parent_skill_id",
+    "replaces_skill_id",
+    "candidate_status"
+  ],
+  "source_rows": [
+    ["damage","wood","single_target",1.16,1,2,0,1.7,1,0,0,0,"","tmb.skill.palm.basic.immortal.base","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","wood","single_target",1,1,2,0,1.7,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","wood","single_target",1.08,1,2,0,1.7,1,0,0,0,"","tmb.skill.palm.basic.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mobility","wood","single_target",0,1,4.2,0.12,11,1,0,0.25,0,"","tmb.skill.palm.mobility.immortal.base","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mobility","wood","single_target",0,1,4.2,0.12,11,1,0,0.25,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mobility","wood","single_target",0,1,4.2,0.12,11,1,0,0.25,0,"","tmb.skill.palm.mobility.human","","CANDIDATE_GATED_SOURCE_PENDING"]
+  ],
+  "design": {
+    "coverage": "COMMON_SOURCE_REFERENCE",
+    "latest": null,
+    "profile": null,
+    "directions": []
+  }
 }

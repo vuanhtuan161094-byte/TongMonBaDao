@@ -1,6 +1,6 @@
 {
   "schema": "tmb-skill-studio-branch-v1",
-  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "source_ref": "d476f4b3b19b936d2ea5522547217fb332b19e88",
   "key": "dual_blade/shared",
   "name": "Kỹ năng chung",
   "wave": "W03",
@@ -19,5 +19,38 @@
     ["tmb.skill.dual_blade.mobility.divine.base","Bộ Pháp Lưỡng Bộ · Thần Mạch","tmb.skill.dual_blade.mobility","divine","base","tmb.skill.dual_blade.mobility.immortal.base","",2,5,false],
     ["tmb.skill.dual_blade.mobility.human","Bộ Pháp Lưỡng Bộ","tmb.skill.dual_blade.mobility","human","base","","",2,3,false],
     ["tmb.skill.dual_blade.mobility.immortal.base","Bộ Pháp Lưỡng Bộ · Tiên Mạch","tmb.skill.dual_blade.mobility","immortal","base","tmb.skill.dual_blade.mobility.human","",2,4,false]
-  ]
+  ],
+  "workspace_schema": "tmb-skill-studio-workspace-v2",
+  "source_fields": [
+    "effect",
+    "element",
+    "shape",
+    "damage_ratio",
+    "target_limit",
+    "range",
+    "cast_time",
+    "cooldown",
+    "hit_count",
+    "power",
+    "duration",
+    "health_cost_ratio",
+    "source_codex_id",
+    "parent_skill_id",
+    "replaces_skill_id",
+    "candidate_status"
+  ],
+  "source_rows": [
+    ["damage","metal","single_target",1.24,1,2.1315,0,1.617,1,0,0,0,"","tmb.skill.dual_blade.basic.immortal.base","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1,1,2.1,0,1.65,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.12,1,2.1315,0,1.617,1,0,0,0,"","tmb.skill.dual_blade.basic.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mobility","metal","single_target",0,1,4.669,0.1236,10.78,1,0,0.25,0,"","tmb.skill.dual_blade.mobility.immortal.base","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mobility","metal","single_target",0,1,4.6,0.12,11,1,0,0.25,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mobility","metal","single_target",0,1,4.669,0.1236,10.78,1,0,0.25,0,"","tmb.skill.dual_blade.mobility.human","","CANDIDATE_GATED_SOURCE_PENDING"]
+  ],
+  "design": {
+    "coverage": "COMMON_SOURCE_REFERENCE",
+    "latest": null,
+    "profile": null,
+    "directions": []
+  }
 }

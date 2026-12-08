@@ -1,6 +1,6 @@
 {
   "schema": "tmb-skill-studio-branch-v1",
-  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "source_ref": "d476f4b3b19b936d2ea5522547217fb332b19e88",
   "key": "poison/co_doc",
   "name": "Cổ Độc",
   "wave": null,
@@ -72,5 +72,201 @@
     ["tmb.skill.poison.co_doc.ultimate.immortal.b","Vạn Cổ Phệ Giới · Tiên B (Phệ Cổ)","tmb.skill.poison.co_doc.ultimate","immortal","b","tmb.skill.poison.co_doc.ultimate.human","",10,169,false],
     ["tmb.skill.poison.co_doc.ultimate.rare.a","Vạn Cổ Phong Thiên Đại Trận","tmb.skill.poison.co_doc.ultimate","divine","a","tmb.skill.poison.co_doc.ultimate.divine.a","rare_divine",11,232,false],
     ["tmb.skill.poison.co_doc.ultimate.rare.b","Cổ Hoàng Diệt Mệnh","tmb.skill.poison.co_doc.ultimate","divine","b","tmb.skill.poison.co_doc.ultimate.divine.b","rare_divine",11,234,false]
-  ]
+  ],
+  "workspace_schema": "tmb-skill-studio-workspace-v2",
+  "source_fields": [
+    "effect",
+    "element",
+    "shape",
+    "damage_ratio",
+    "target_limit",
+    "range",
+    "cast_time",
+    "cooldown",
+    "hit_count",
+    "power",
+    "duration",
+    "health_cost_ratio",
+    "source_codex_id",
+    "parent_skill_id",
+    "replaces_skill_id",
+    "candidate_status"
+  ],
+  "source_rows": [
+    ["mark","wood","single_target",1.34,1,8.03,0.41,9.2,null,1.12,7,null,"tmb.codex.poison.co_doc.lineage_a.divine","tmb.skill.poison.co_doc.active_01.immortal.a",null,null],
+    ["mark","wood","single_target",1.34,1,8.03,0.41,9.2,null,1.14,7,null,"tmb.codex.poison.co_doc.lineage_b.divine","tmb.skill.poison.co_doc.active_01.immortal.b",null,null],
+    ["mark","wood","single_target",1,1,7.5,0.45,10,null,1.08,6,null,"tmb.codex.poison.co_doc.ch1_active_01.human.base",null,null,null],
+    ["mark","wood","single_target",1.18,1,7.8,0.43,9.6,null,1.1,6.5,null,"tmb.codex.poison.co_doc.lineage_a.immortal","tmb.skill.poison.co_doc.active_01.human",null,null],
+    ["mark","wood","single_target",1.18,1,7.8,0.43,9.6,null,1.12,6.5,null,"tmb.codex.poison.co_doc.lineage_b.immortal","tmb.skill.poison.co_doc.active_01.human",null,null],
+    ["poison","wood","single_target",1.407,1,8.03,0.41,8.28,null,0.0295,9,null,"tmb.codex.poison.co_doc.lineage_a.divine","tmb.skill.poison.co_doc.active_02.immortal.a",null,null],
+    ["poison","wood","single_target",1.548,1,8.03,0.41,8.28,null,0.0251,9,null,"tmb.codex.poison.co_doc.lineage_b.divine","tmb.skill.poison.co_doc.active_02.immortal.b",null,null],
+    ["poison","wood","single_target",1.05,1,7.5,0.45,9,null,0.022,8,null,"tmb.codex.poison.co_doc.ch1_active_02.human.base",null,null,null],
+    ["poison","wood","single_target",1.239,1,7.8,0.43,8.64,null,0.026,8.5,null,"tmb.codex.poison.co_doc.lineage_a.immortal","tmb.skill.poison.co_doc.active_02.human",null,null],
+    ["poison","wood","single_target",1.363,1,7.8,0.43,8.64,null,0.0221,8.5,null,"tmb.codex.poison.co_doc.lineage_b.immortal","tmb.skill.poison.co_doc.active_02.human",null,null],
+    ["poison","wood","circle",1.139,3,7.49,0.6,11.04,null,0.028,8,null,"tmb.codex.poison.co_doc.lineage_a.divine","tmb.skill.poison.co_doc.active_03.immortal.a",null,null],
+    ["mark","wood","circle",1.139,3,7.49,0.6,11.04,null,1.12,6,null,"tmb.codex.poison.co_doc.lineage_b.divine","tmb.skill.poison.co_doc.active_03.immortal.b",null,null],
+    ["poison","wood","circle",0.85,3,7,0.65,12,null,0.019,7,null,"tmb.codex.poison.co_doc.ch2_active_03.human.base",null,null,null],
+    ["poison","wood","circle",1.003,3,7.28,0.62,11.52,null,0.0247,7.5,null,"tmb.codex.poison.co_doc.lineage_a.immortal","tmb.skill.poison.co_doc.active_03.human",null,null],
+    ["mark","wood","circle",1.003,3,7.28,0.62,11.52,null,1.1,5,null,"tmb.codex.poison.co_doc.lineage_b.immortal","tmb.skill.poison.co_doc.active_03.human",null,null],
+    ["poison","wood","circle",1.273,3,7.49,0.51,11.04,null,0.0241,8,null,"tmb.codex.poison.co_doc.lineage_a.divine","tmb.skill.poison.co_doc.active_04.immortal.a",null,null],
+    ["consume_poison","wood","circle",1.4,3,7.49,0.51,11.04,null,0,0,null,"tmb.codex.poison.co_doc.lineage_b.divine","tmb.skill.poison.co_doc.active_04.immortal.b",null,null],
+    ["poison","wood","circle",0.95,3,7,0.55,12,null,0.018,7,null,"tmb.codex.poison.co_doc.ch2_active_04.human.base",null,null,null],
+    ["poison","wood","circle",1.121,3,7.28,0.53,11.52,null,0.0212,7.5,null,"tmb.codex.poison.co_doc.lineage_a.immortal","tmb.skill.poison.co_doc.active_04.human",null,null],
+    ["consume_poison","wood","circle",1.233,3,7.28,0.53,11.52,null,0,0,null,"tmb.codex.poison.co_doc.lineage_b.immortal","tmb.skill.poison.co_doc.active_04.human",null,null],
+    ["innate","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"","tmb.skill.poison.co_doc.innate.immortal.a",null,null],
+    ["innate","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"","tmb.skill.poison.co_doc.innate.immortal.b",null,null],
+    ["innate","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"",null,null,null],
+    ["innate","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"","tmb.skill.poison.co_doc.innate.human",null,null],
+    ["innate","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"","tmb.skill.poison.co_doc.innate.human",null,null],
+    ["passive","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.co_doc.lineage_a.divine","tmb.skill.poison.co_doc.passive_01.immortal.a",null,null],
+    ["passive","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.co_doc.lineage_b.divine","tmb.skill.poison.co_doc.passive_01.immortal.b",null,null],
+    ["passive","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.co_doc.ch1_passive_01.human.base",null,null,null],
+    ["passive","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.co_doc.lineage_a.immortal","tmb.skill.poison.co_doc.passive_01.human",null,null],
+    ["passive","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.co_doc.lineage_b.immortal","tmb.skill.poison.co_doc.passive_01.human",null,null],
+    ["passive","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.co_doc.lineage_a.divine","tmb.skill.poison.co_doc.passive_02.immortal.a",null,null],
+    ["passive","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.co_doc.lineage_b.divine","tmb.skill.poison.co_doc.passive_02.immortal.b",null,null],
+    ["passive","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.co_doc.ch1_passive_02.human.base",null,null,null],
+    ["passive","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.co_doc.lineage_a.immortal","tmb.skill.poison.co_doc.passive_02.human",null,null],
+    ["passive","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.co_doc.lineage_b.immortal","tmb.skill.poison.co_doc.passive_02.human",null,null],
+    ["passive","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.co_doc.lineage_a.divine","tmb.skill.poison.co_doc.passive_03.immortal.a",null,null],
+    ["passive","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.co_doc.lineage_b.divine","tmb.skill.poison.co_doc.passive_03.immortal.b",null,null],
+    ["passive","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.co_doc.ch2_passive_03.human.base",null,null,null],
+    ["passive","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.co_doc.lineage_a.immortal","tmb.skill.poison.co_doc.passive_03.human",null,null],
+    ["passive","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.co_doc.lineage_b.immortal","tmb.skill.poison.co_doc.passive_03.human",null,null],
+    ["passive","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.co_doc.lineage_a.divine","tmb.skill.poison.co_doc.passive_04.immortal.a",null,null],
+    ["passive","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.co_doc.lineage_b.divine","tmb.skill.poison.co_doc.passive_04.immortal.b",null,null],
+    ["passive","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.co_doc.ch2_passive_04.human.base",null,null,null],
+    ["passive","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.co_doc.lineage_a.immortal","tmb.skill.poison.co_doc.passive_04.human",null,null],
+    ["passive","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.co_doc.lineage_b.immortal","tmb.skill.poison.co_doc.passive_04.human",null,null],
+    ["passive","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.co_doc.lineage_a.divine","tmb.skill.poison.co_doc.passive_05.immortal.a",null,null],
+    ["passive","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.co_doc.lineage_b.divine","tmb.skill.poison.co_doc.passive_05.immortal.b",null,null],
+    ["passive","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.co_doc.ch2_passive_05.human.base",null,null,null],
+    ["passive","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.co_doc.lineage_a.immortal","tmb.skill.poison.co_doc.passive_05.human",null,null],
+    ["passive","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.co_doc.lineage_b.immortal","tmb.skill.poison.co_doc.passive_05.human",null,null],
+    ["passive","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.co_doc.rare_lineage_a.divine","tmb.skill.poison.co_doc.passive_05.divine.a","tmb.skill.poison.co_doc.passive_05.divine.a",null],
+    ["passive","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.co_doc.rare_lineage_b.divine","tmb.skill.poison.co_doc.passive_05.divine.b","tmb.skill.poison.co_doc.passive_05.divine.b",null],
+    ["poison","wood","circle",2.144,3,8.56,1.01,34.96,null,0.0383,9,null,"tmb.codex.poison.co_doc.lineage_a.divine","tmb.skill.poison.co_doc.ultimate.immortal.a",null,null],
+    ["consume_poison","wood","circle",2.358,3,8.56,1.01,34.96,null,0,0,null,"tmb.codex.poison.co_doc.lineage_b.divine","tmb.skill.poison.co_doc.ultimate.immortal.b",null,null],
+    ["poison","wood","circle",1.6,3,8,1.1,38,null,0.026,8,null,"tmb.codex.poison.co_doc.ch3_ultimate.human.base",null,null,null],
+    ["poison","wood","circle",1.888,3,8.32,1.06,36.48,null,0.0337,8.5,null,"tmb.codex.poison.co_doc.lineage_a.immortal","tmb.skill.poison.co_doc.ultimate.human",null,null],
+    ["consume_poison","wood","circle",2.077,3,8.32,1.06,36.48,null,0,0,null,"tmb.codex.poison.co_doc.lineage_b.immortal","tmb.skill.poison.co_doc.ultimate.human",null,null],
+    ["poison","wood","circle",2.552,3,8.56,1.01,34.96,null,0.0439,9,null,"tmb.codex.poison.co_doc.rare_lineage_a.divine","tmb.skill.poison.co_doc.ultimate.divine.a","tmb.skill.poison.co_doc.ultimate.divine.a",null],
+    ["consume_poison","wood","circle",2.807,3,8.56,1.01,34.96,null,0,0,null,"tmb.codex.poison.co_doc.rare_lineage_b.divine","tmb.skill.poison.co_doc.ultimate.divine.b","tmb.skill.poison.co_doc.ultimate.divine.b",null]
+  ],
+  "design": {
+    "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+    "latest": null,
+    "profile": {
+      "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/22",
+      "status": "PROPOSED_BRANCH_DIRECTION_NOT_NODE_ACCEPTANCE",
+      "loop": "Mạng cổ có chủ/vòng đời, khác độc châm.",
+      "riskAI": "Địch tản/giải cổ; AI chọn điểm lây hoặc tiêu, Trận Tu giữ cụm.",
+      "root": "Mộc; U Minh hồn khế concept.",
+      "labels": {
+        "a": "Liên Tâm",
+        "b": "Phệ Cổ"
+      },
+      "master_labels": {
+        "name": "Cổ Độc",
+        "a": "Cổ Ấn",
+        "b": "Phệ Giới"
+      },
+      "atlas_labels": {
+        "a": "Cổ Ấn",
+        "b": "Phệ Giới"
+      },
+      "label_conflict": true,
+      "source_elements": {
+        "human": [
+          "wood"
+        ],
+        "immortal": [
+          "wood"
+        ],
+        "divine": [
+          "wood"
+        ]
+      },
+      "source_tag_transition": false,
+      "lineages": {
+        "a": {
+          "label": "Liên Tâm",
+          "proposal": "Liên Tâm: A01/A04 mạng cổ hữu hạn, Thần lan không copy toàn packet."
+        },
+        "b": {
+          "label": "Phệ Cổ",
+          "proposal": "Phệ Cổ: A02/ultimate tiêu cổ/độc hợp lệ, Thần dồn payoff đơn."
+        }
+      },
+      "family_notes": [
+        {
+          "id": "tmb.skill.poison.co_doc.active_01",
+          "proposal": "Phụ Cốt mark, không actor giả",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/22/actions/0"
+        },
+        {
+          "id": "tmb.skill.poison.co_doc.active_02",
+          "proposal": "Xà Ảnh độc đích có cổ",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/22/actions/1"
+        },
+        {
+          "id": "tmb.skill.poison.co_doc.active_03",
+          "proposal": "Cổ Vụ phơi nhiễm vùng",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/22/actions/2"
+        },
+        {
+          "id": "tmb.skill.poison.co_doc.active_04",
+          "proposal": "Tán Cổ lây theo cap",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/22/actions/3"
+        },
+        {
+          "id": "tmb.skill.poison.co_doc.ultimate",
+          "proposal": "Vạn Cổ duy trì/tiêu",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/22/actions/4"
+        },
+        {
+          "id": "tmb.skill.poison.co_doc.passive_01",
+          "proposal": "Cổ đúng chủ",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/22/passives/0"
+        },
+        {
+          "id": "tmb.skill.poison.co_doc.passive_02",
+          "proposal": "Lây hữu hạn",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/22/passives/1"
+        },
+        {
+          "id": "tmb.skill.poison.co_doc.passive_03",
+          "proposal": "Độc thật",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/22/passives/2"
+        },
+        {
+          "id": "tmb.skill.poison.co_doc.passive_04",
+          "proposal": "Expiry",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/22/passives/3"
+        },
+        {
+          "id": "tmb.skill.poison.co_doc.passive_05",
+          "proposal": "Payoff",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/22/passives/4"
+        },
+        {
+          "id": "tmb.skill.poison.co_doc.innate",
+          "proposal": "Giữ innate dẫn xuất đúng branch; review hỗ trợ vòng lặp, không thêm slot, cast, mastery hoặc trigger.",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/22/innate"
+        }
+      ]
+    },
+    "directions": []
+  }
 }

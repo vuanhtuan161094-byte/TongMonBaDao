@@ -1,6 +1,6 @@
 {
   "schema": "tmb-skill-studio-branch-v1",
-  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "source_ref": "d476f4b3b19b936d2ea5522547217fb332b19e88",
   "key": "blade/cuong_dao",
   "name": "Cuồng Đao",
   "wave": "W02",
@@ -97,5 +97,554 @@
     ["tmb.skill.blade.cuong_dao.ultimate.immortal.b","Cửu Trùng Cuồng Đao · Cuồng Thế","tmb.skill.blade.cuong_dao.ultimate","immortal","b","tmb.skill.blade.cuong_dao.ultimate.human","",1,28,false],
     ["tmb.skill.blade.cuong_dao.ultimate.rare.a","Cửu Trùng Cuồng Đao · Liên Sơn · Dị Thừa","tmb.skill.blade.cuong_dao.ultimate","divine","a","tmb.skill.blade.cuong_dao.ultimate.divine.a","rare_divine",1,31,false],
     ["tmb.skill.blade.cuong_dao.ultimate.rare.b","Cửu Trùng Cuồng Đao · Cuồng Tâm · Dị Thừa","tmb.skill.blade.cuong_dao.ultimate","divine","b","tmb.skill.blade.cuong_dao.ultimate.divine.b","rare_divine",1,32,false]
-  ]
+  ],
+  "workspace_schema": "tmb-skill-studio-workspace-v2",
+  "source_fields": [
+    "effect",
+    "element",
+    "shape",
+    "damage_ratio",
+    "target_limit",
+    "range",
+    "cast_time",
+    "cooldown",
+    "hit_count",
+    "power",
+    "duration",
+    "health_cost_ratio",
+    "source_codex_id",
+    "parent_skill_id",
+    "replaces_skill_id",
+    "candidate_status"
+  ],
+  "source_rows": [
+    ["damage","metal","single_target",1.566,1,9.6512,0.2414,6.8966,1,0,0,null,"","tmb.skill.blade.cuong_dao.active_01.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.6286,1,9.28,0.2414,6.6313,1,0,0,null,"","tmb.skill.blade.cuong_dao.active_01.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.35,1,8,0.28,8,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.458,1,8.9856,0.2593,7.4074,1,0,0,null,"","tmb.skill.blade.cuong_dao.active_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.5163,1,8.64,0.2593,7.1225,1,0,0,null,"","tmb.skill.blade.cuong_dao.active_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","circle",0.9512,3,8.4448,0.3103,8.6207,2,0,0,null,"","tmb.skill.blade.cuong_dao.active_02.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","circle",0.9892,3,8.12,0.3103,8.2891,2,0,0,null,"","tmb.skill.blade.cuong_dao.active_02.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","circle",0.82,3,7,0.36,10,2,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","circle",0.8856,3,7.8624,0.3333,9.2593,2,0,0,null,"","tmb.skill.blade.cuong_dao.active_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","circle",0.921,3,7.56,0.3333,8.9031,2,0,0,null,"","tmb.skill.blade.cuong_dao.active_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",1.16,3,9.6512,0.3793,9.4828,3,0,0,null,"","tmb.skill.blade.cuong_dao.active_03.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",1.2064,3,9.28,0.3793,9.118,3,0,0,null,"","tmb.skill.blade.cuong_dao.active_03.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",1,3,8,0.44,11,3,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",1.08,3,8.9856,0.4074,10.1852,3,0,0,null,"","tmb.skill.blade.cuong_dao.active_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",1.1232,3,8.64,0.4074,9.7934,3,0,0,null,"","tmb.skill.blade.cuong_dao.active_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.682,1,8.4448,0.431,11.2069,1,0,0,null,"","tmb.skill.blade.cuong_dao.active_04.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.7493,1,8.12,0.431,10.7759,1,0,0,null,"","tmb.skill.blade.cuong_dao.active_04.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.45,1,7,0.5,13,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.566,1,7.8624,0.463,12.037,1,0,0,null,"","tmb.skill.blade.cuong_dao.active_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.6286,1,7.56,0.463,11.5741,1,0,0,null,"","tmb.skill.blade.cuong_dao.active_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.cuong_dao.innate.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.cuong_dao.innate.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.cuong_dao.innate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.cuong_dao.innate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.cuong_dao.passive_01.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.cuong_dao.passive_01.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.cuong_dao.passive_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.cuong_dao.passive_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.cuong_dao.passive_02.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.cuong_dao.passive_02.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.cuong_dao.passive_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.cuong_dao.passive_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.cuong_dao.passive_03.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.cuong_dao.passive_03.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.cuong_dao.passive_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.cuong_dao.passive_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.cuong_dao.passive_04.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.cuong_dao.passive_04.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.cuong_dao.passive_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.cuong_dao.passive_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.cuong_dao.passive_05.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.cuong_dao.passive_05.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.cuong_dao.passive_05.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.cuong_dao.passive_05.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.cuong_dao.passive_05.divine.a","tmb.skill.blade.cuong_dao.passive_05.divine.a","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.cuong_dao.passive_05.divine.b","tmb.skill.blade.cuong_dao.passive_05.divine.b","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","circle",3.48,3,10.8576,0.9483,27.5862,3,0,0,null,"","tmb.skill.blade.cuong_dao.ultimate.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","circle",3.6192,3,10.44,0.9483,26.5252,3,0,0,null,"","tmb.skill.blade.cuong_dao.ultimate.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","circle",3,3,9,1.1,32,3,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","circle",3.24,3,10.1088,1.0185,29.6296,3,0,0,null,"","tmb.skill.blade.cuong_dao.ultimate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","circle",3.3696,3,9.72,1.0185,28.49,3,0,0,null,"","tmb.skill.blade.cuong_dao.ultimate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","circle",3.72,3,11.6064,0.8871,25.8065,1,0,0,null,"","tmb.skill.blade.cuong_dao.ultimate.divine.a","tmb.skill.blade.cuong_dao.ultimate.divine.a","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","circle",3.8688,3,11.16,0.8871,24.8139,1,0,0,null,"","tmb.skill.blade.cuong_dao.ultimate.divine.b","tmb.skill.blade.cuong_dao.ultimate.divine.b","CANDIDATE_GATED_SOURCE_PENDING"]
+  ],
+  "design": {
+    "coverage": "W01_W04_FROZEN_DETAIL",
+    "latest": {
+      "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/branches/3",
+      "identity": "Đao Thế từ producer thật; khác Kiếm trọng kích đơn cast, Song Đao distinct-root combo.",
+      "signature": "Cửu Trùng Cuồng Đao"
+    },
+    "profile": {
+      "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/3",
+      "status": "PROPOSED_BRANCH_DIRECTION_NOT_NODE_ACCEPTANCE",
+      "loop": "Chém nặng theo nhịp, liên trảm hoặc tích lực.",
+      "riskAI": "Hụt hoặc gián đoạn mất nhịp; AI không giữ thế vô hạn, Hộ Quân che windup.",
+      "root": "Kim; Hỏa burst/Lôi tuyến là concept.",
+      "labels": {
+        "a": "Liên Trảm",
+        "b": "Cuồng Thế"
+      },
+      "master_labels": {
+        "name": "Cuồng Đao",
+        "a": "Cuồng Tâm",
+        "b": "Cửu Trùng"
+      },
+      "atlas_labels": {
+        "a": "Cuồng Tâm",
+        "b": "Cửu Trùng"
+      },
+      "label_conflict": true,
+      "source_elements": {
+        "human": [
+          "metal"
+        ],
+        "immortal": [
+          "metal"
+        ],
+        "divine": [
+          "metal"
+        ]
+      },
+      "source_tag_transition": false,
+      "lineages": {
+        "a": {
+          "label": "Liên Trảm",
+          "proposal": "Liên Trảm: A02/A03 nối nhát, Thần giữ chuỗi quét hữu hạn, gói mỗi nhát nhỏ."
+        },
+        "b": {
+          "label": "Cuồng Thế",
+          "proposal": "Cuồng Thế: A01/A04 tích-tiêu thế, Thần dồn một cam kết nặng, windup dài."
+        }
+      },
+      "family_notes": [
+        {
+          "id": "tmb.skill.blade.cuong_dao.active_01",
+          "proposal": "Khai Sơn mở thế khi trúng",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/3/actions/0"
+        },
+        {
+          "id": "tmb.skill.blade.cuong_dao.active_02",
+          "proposal": "Liên Sơn quét theo chuỗi hữu hạn",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/3/actions/1"
+        },
+        {
+          "id": "tmb.skill.blade.cuong_dao.active_03",
+          "proposal": "Hồi Đao tuyến có nhát hồi thật",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/3/actions/2"
+        },
+        {
+          "id": "tmb.skill.blade.cuong_dao.active_04",
+          "proposal": "Phá Vây tiêu thế vào trọng kích",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/3/actions/3"
+        },
+        {
+          "id": "tmb.skill.blade.cuong_dao.ultimate",
+          "proposal": "Cửu Trùng quét vùng theo hit schedule",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/3/actions/4"
+        },
+        {
+          "id": "tmb.skill.blade.cuong_dao.passive_01",
+          "proposal": "Nối root khác nhau",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/3/passives/0"
+        },
+        {
+          "id": "tmb.skill.blade.cuong_dao.passive_02",
+          "proposal": "Quét nhiều đích",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/3/passives/1"
+        },
+        {
+          "id": "tmb.skill.blade.cuong_dao.passive_03",
+          "proposal": "Nhát hồi",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/3/passives/2"
+        },
+        {
+          "id": "tmb.skill.blade.cuong_dao.passive_04",
+          "proposal": "Tiêu thế thật",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/3/passives/3"
+        },
+        {
+          "id": "tmb.skill.blade.cuong_dao.passive_05",
+          "proposal": "Cam kết đại chiêu",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/3/passives/4"
+        },
+        {
+          "id": "tmb.skill.blade.cuong_dao.innate",
+          "proposal": "Giữ innate dẫn xuất đúng branch; review hỗ trợ vòng lặp, không thêm slot, cast, mastery hoặc trigger.",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/3/innate"
+        }
+      ]
+    },
+    "directions": [
+      {
+        "key": "blade/cuong_dao/a",
+        "role": "Liên Trảm",
+        "status": "DESIGN_CONSOLIDATED; EXISTING CANDIDATES/OWNER/SOURCE/CONSUMER HOLD",
+        "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/6",
+        "decision": "Giữ A01/A03→Đao Thế→A04/ultimate cụm. Thần ba đợt candidate với cohort release cố định; ALL mode HOLD, raw cap3.",
+        "tradeoff": "Đo useful distinct recipients trên root đã tiêu; không stack từ crit/basic/hit spam/địch gần chết.",
+        "ultimate": {
+          "human": "tmb.skill.blade.cuong_dao.ultimate.human",
+          "immortal": "tmb.skill.blade.cuong_dao.ultimate.immortal.a",
+          "divine": "tmb.skill.blade.cuong_dao.ultimate.divine.a",
+          "name": "Cửu Trùng Cuồng Đao · Liên Trảm Thiên Ấn",
+          "sourceCap": 3,
+          "sourceRatio": 3.48,
+          "sourceCast": 0.9483,
+          "sourceCd": 27.5862
+        },
+        "stage": {
+          "immortal": [
+            "tmb.skill.blade.cuong_dao.active_01.immortal.a",
+            "tmb.skill.blade.cuong_dao.active_02.immortal.a",
+            "tmb.skill.blade.cuong_dao.active_03.immortal.a",
+            "tmb.skill.blade.cuong_dao.active_04.immortal.a",
+            "tmb.skill.blade.cuong_dao.innate.immortal.a",
+            "tmb.skill.blade.cuong_dao.passive_01.immortal.a",
+            "tmb.skill.blade.cuong_dao.passive_02.immortal.a",
+            "tmb.skill.blade.cuong_dao.passive_03.immortal.a",
+            "tmb.skill.blade.cuong_dao.passive_04.immortal.a",
+            "tmb.skill.blade.cuong_dao.passive_05.immortal.a",
+            "tmb.skill.blade.cuong_dao.ultimate.immortal.a"
+          ],
+          "divine": [
+            "tmb.skill.blade.cuong_dao.active_01.divine.a",
+            "tmb.skill.blade.cuong_dao.active_02.divine.a",
+            "tmb.skill.blade.cuong_dao.active_03.divine.a",
+            "tmb.skill.blade.cuong_dao.active_04.divine.a",
+            "tmb.skill.blade.cuong_dao.innate.divine.a",
+            "tmb.skill.blade.cuong_dao.passive_01.divine.a",
+            "tmb.skill.blade.cuong_dao.passive_02.divine.a",
+            "tmb.skill.blade.cuong_dao.passive_03.divine.a",
+            "tmb.skill.blade.cuong_dao.passive_04.divine.a",
+            "tmb.skill.blade.cuong_dao.passive_05.divine.a",
+            "tmb.skill.blade.cuong_dao.ultimate.divine.a"
+          ]
+        },
+        "stage_authority": {
+          "rule": "tmb.skill.blade.cuong_dao.<slot>.<tier>.a",
+          "verifiedSlots": 11,
+          "tiers": [
+            "immortal",
+            "divine"
+          ]
+        },
+        "prior_direction": null,
+        "signature": null,
+        "builds": [
+          {
+            "ref": "W02W03-B01",
+            "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/6/builds/0",
+            "summary": {
+              "ref": "W02W03-B01",
+              "set": "design.set.01",
+              "root": "metal",
+              "axis": "Crit kỹ năng trên cụm"
+            },
+            "inherited": {
+              "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/core_combat_loop_character_build_reconstruction/combat_mechanic_character_identity_authority_closure/builds/0",
+              "record": {
+                "id": "W02W03-B01",
+                "priorIndex": 0,
+                "branch": "cuong_dao",
+                "line": "a",
+                "name": "Liên Trảm",
+                "root": {
+                  "element": "metal",
+                  "purity": 100,
+                  "gate": "DEFAULT_OFF"
+                },
+                "setId": "design.set.01",
+                "setName": "Sát Tinh",
+                "identityDesign": "Bạch Hổ Huyết; Đấu Chiến Chi Thể; Phản Ứng Nhanh",
+                "identityStatus": "HOLD, actual profile not established; bloodline alternatives not simultaneous; preserve all drawbacks",
+                "consumer": "direct_modifiers 2934,2977–2982; MapBattleV2 1488–1515",
+                "condition": "Direct skill critical hit after real crit roll; no guaranteed crit or skill-state producer.",
+                "status": "TEMPLATE_ONLY_ROOT_OFF; earned/identity/actual mechanism HOLD",
+                "stages": [
+                  {
+                    "realm": 11,
+                    "bodyRealm": 11,
+                    "slotIds": [
+                      "tmb.skill.blade.cuong_dao.active_01.immortal.a",
+                      "tmb.skill.blade.cuong_dao.active_02.immortal.a",
+                      "tmb.skill.blade.cuong_dao.active_03.immortal.a",
+                      "tmb.skill.blade.cuong_dao.active_04.immortal.a",
+                      "tmb.skill.blade.cuong_dao.ultimate.immortal.a"
+                    ]
+                  },
+                  {
+                    "realm": 21,
+                    "bodyRealm": 21,
+                    "slotIds": [
+                      "tmb.skill.blade.cuong_dao.active_01.divine.a",
+                      "tmb.skill.blade.cuong_dao.active_02.divine.a",
+                      "tmb.skill.blade.cuong_dao.active_03.divine.a",
+                      "tmb.skill.blade.cuong_dao.active_04.divine.a",
+                      "tmb.skill.blade.cuong_dao.ultimate.divine.a"
+                    ]
+                  }
+                ]
+              }
+            },
+            "selection": null,
+            "status": "DESIGN_TEMPLATE_ONLY_NOT_GRANTED"
+          },
+          {
+            "ref": "W02W03-B02",
+            "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/6/builds/1",
+            "summary": {
+              "ref": "W02W03-B02",
+              "set": "design.set.05",
+              "root": "water",
+              "axis": "Basic weave giữa skill, không sản xuất thế"
+            },
+            "inherited": {
+              "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/core_combat_loop_character_build_reconstruction/combat_mechanic_character_identity_authority_closure/builds/1",
+              "record": {
+                "id": "W02W03-B02",
+                "priorIndex": 1,
+                "branch": "cuong_dao",
+                "line": "a",
+                "name": "Liên Trảm",
+                "root": {
+                  "element": "water",
+                  "purity": 100,
+                  "gate": "DEFAULT_OFF"
+                },
+                "setId": "design.set.05",
+                "setName": "Thiên Kích",
+                "identityDesign": "Bạch Hổ Huyết; Đấu Chiến Chi Thể; Phản Ứng Nhanh",
+                "identityStatus": "HOLD, actual profile not established; bloodline alternatives not simultaneous; preserve all drawbacks",
+                "consumer": "direct_modifiers 2913–2914,2930–2931,2977–2982",
+                "condition": "Basic-only damage/crit; no Đao/Liên state.",
+                "status": "TEMPLATE_ONLY_ROOT_OFF; earned/identity/actual mechanism HOLD",
+                "stages": [
+                  {
+                    "realm": 11,
+                    "bodyRealm": 11,
+                    "slotIds": [
+                      "tmb.skill.blade.cuong_dao.active_01.immortal.a",
+                      "tmb.skill.blade.cuong_dao.active_02.immortal.a",
+                      "tmb.skill.blade.cuong_dao.active_03.immortal.a",
+                      "tmb.skill.blade.cuong_dao.active_04.immortal.a",
+                      "tmb.skill.blade.cuong_dao.ultimate.immortal.a"
+                    ]
+                  },
+                  {
+                    "realm": 21,
+                    "bodyRealm": 21,
+                    "slotIds": [
+                      "tmb.skill.blade.cuong_dao.active_01.divine.a",
+                      "tmb.skill.blade.cuong_dao.active_02.divine.a",
+                      "tmb.skill.blade.cuong_dao.active_03.divine.a",
+                      "tmb.skill.blade.cuong_dao.active_04.divine.a",
+                      "tmb.skill.blade.cuong_dao.ultimate.divine.a"
+                    ]
+                  }
+                ]
+              }
+            },
+            "selection": null,
+            "status": "DESIGN_TEMPLATE_ONLY_NOT_GRANTED"
+          }
+        ]
+      },
+      {
+        "key": "blade/cuong_dao/b",
+        "role": "Cuồng Thế",
+        "status": "DESIGN_CONSOLIDATED; EXISTING CANDIDATES/OWNER/SOURCE/CONSUMER HOLD",
+        "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/7",
+        "decision": "Giữ producer A01/A03→A04/ultimate trọng kích một đích bền; Thần focused payoff theo prior scope.",
+        "tradeoff": "Nếu đích mất giá trị, không cố tích đủ thế; không promote producer swap/A03 feedback/late tempo/interrupt/escape.",
+        "ultimate": {
+          "human": "tmb.skill.blade.cuong_dao.ultimate.human",
+          "immortal": "tmb.skill.blade.cuong_dao.ultimate.immortal.b",
+          "divine": "tmb.skill.blade.cuong_dao.ultimate.divine.b",
+          "name": "Cửu Trùng Cuồng Đao · Cuồng Thế Thiên Ấn",
+          "sourceCap": 3,
+          "sourceRatio": 3.6192,
+          "sourceCast": 0.9483,
+          "sourceCd": 26.5252
+        },
+        "stage": {
+          "immortal": [
+            "tmb.skill.blade.cuong_dao.active_01.immortal.b",
+            "tmb.skill.blade.cuong_dao.active_02.immortal.b",
+            "tmb.skill.blade.cuong_dao.active_03.immortal.b",
+            "tmb.skill.blade.cuong_dao.active_04.immortal.b",
+            "tmb.skill.blade.cuong_dao.innate.immortal.b",
+            "tmb.skill.blade.cuong_dao.passive_01.immortal.b",
+            "tmb.skill.blade.cuong_dao.passive_02.immortal.b",
+            "tmb.skill.blade.cuong_dao.passive_03.immortal.b",
+            "tmb.skill.blade.cuong_dao.passive_04.immortal.b",
+            "tmb.skill.blade.cuong_dao.passive_05.immortal.b",
+            "tmb.skill.blade.cuong_dao.ultimate.immortal.b"
+          ],
+          "divine": [
+            "tmb.skill.blade.cuong_dao.active_01.divine.b",
+            "tmb.skill.blade.cuong_dao.active_02.divine.b",
+            "tmb.skill.blade.cuong_dao.active_03.divine.b",
+            "tmb.skill.blade.cuong_dao.active_04.divine.b",
+            "tmb.skill.blade.cuong_dao.innate.divine.b",
+            "tmb.skill.blade.cuong_dao.passive_01.divine.b",
+            "tmb.skill.blade.cuong_dao.passive_02.divine.b",
+            "tmb.skill.blade.cuong_dao.passive_03.divine.b",
+            "tmb.skill.blade.cuong_dao.passive_04.divine.b",
+            "tmb.skill.blade.cuong_dao.passive_05.divine.b",
+            "tmb.skill.blade.cuong_dao.ultimate.divine.b"
+          ]
+        },
+        "stage_authority": {
+          "rule": "tmb.skill.blade.cuong_dao.<slot>.<tier>.b",
+          "verifiedSlots": 11,
+          "tiers": [
+            "immortal",
+            "divine"
+          ]
+        },
+        "prior_direction": null,
+        "signature": null,
+        "builds": [
+          {
+            "ref": "W02W03-B03",
+            "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/7/builds/0",
+            "summary": {
+              "ref": "W02W03-B03",
+              "set": "design.set.02",
+              "root": "metal",
+              "axis": "Xuyên phòng có status/stat thực"
+            },
+            "inherited": {
+              "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/core_combat_loop_character_build_reconstruction/combat_mechanic_character_identity_authority_closure/builds/2",
+              "record": {
+                "id": "W02W03-B03",
+                "priorIndex": 2,
+                "branch": "cuong_dao",
+                "line": "b",
+                "name": "Cuồng Thế",
+                "root": {
+                  "element": "metal",
+                  "purity": 100,
+                  "gate": "DEFAULT_OFF"
+                },
+                "setId": "design.set.02",
+                "setName": "Phá Cương",
+                "identityDesign": "Bạch Hổ/Huyền Vũ; Kim Cương Bá Thể; Phá Giáp Cảm",
+                "identityStatus": "HOLD, actual profile not established; bloodline alternatives not simultaneous; preserve all drawbacks",
+                "consumer": "direct_modifiers 2948,2953–2954",
+                "condition": "3pc armor_down_value>0, not own mark alone; 4pc actual DEF≥ATK or live capacity shield, not ordinary guard/leader shield alone.",
+                "status": "TEMPLATE_ONLY_ROOT_OFF; earned/identity/actual mechanism HOLD",
+                "stages": [
+                  {
+                    "realm": 11,
+                    "bodyRealm": 11,
+                    "slotIds": [
+                      "tmb.skill.blade.cuong_dao.active_01.immortal.b",
+                      "tmb.skill.blade.cuong_dao.active_02.immortal.b",
+                      "tmb.skill.blade.cuong_dao.active_03.immortal.b",
+                      "tmb.skill.blade.cuong_dao.active_04.immortal.b",
+                      "tmb.skill.blade.cuong_dao.ultimate.immortal.b"
+                    ]
+                  },
+                  {
+                    "realm": 21,
+                    "bodyRealm": 21,
+                    "slotIds": [
+                      "tmb.skill.blade.cuong_dao.active_01.divine.b",
+                      "tmb.skill.blade.cuong_dao.active_02.divine.b",
+                      "tmb.skill.blade.cuong_dao.active_03.divine.b",
+                      "tmb.skill.blade.cuong_dao.active_04.divine.b",
+                      "tmb.skill.blade.cuong_dao.ultimate.divine.b"
+                    ]
+                  }
+                ]
+              }
+            },
+            "selection": null,
+            "status": "DESIGN_TEMPLATE_ONLY_NOT_GRANTED"
+          },
+          {
+            "ref": "W02W03-B04",
+            "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/7/builds/1",
+            "summary": {
+              "ref": "W02W03-B04",
+              "set": "design.set.07",
+              "root": "earth",
+              "axis": "Chống đòn lớn qua heavy cast; DR không tạo thế"
+            },
+            "inherited": {
+              "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/core_combat_loop_character_build_reconstruction/combat_mechanic_character_identity_authority_closure/builds/3",
+              "record": {
+                "id": "W02W03-B04",
+                "priorIndex": 3,
+                "branch": "cuong_dao",
+                "line": "b",
+                "name": "Cuồng Thế",
+                "root": {
+                  "element": "earth",
+                  "purity": 100,
+                  "gate": "DEFAULT_OFF"
+                },
+                "setId": "design.set.07",
+                "setName": "Hộ Sơn",
+                "identityDesign": "Bạch Hổ/Huyền Vũ; Kim Cương Bá Thể; Phá Giáp Cảm",
+                "identityStatus": "HOLD, actual profile not established; bloodline alternatives not simultaneous; preserve all drawbacks",
+                "consumer": "direct_modifiers 2932,2955,2974–2975",
+                "condition": "Incoming direct; 4pc individual premitigation packet≥20% own MaxHP, not summed cast; no shield/cover creation.",
+                "status": "TEMPLATE_ONLY_ROOT_OFF; earned/identity/actual mechanism HOLD",
+                "stages": [
+                  {
+                    "realm": 11,
+                    "bodyRealm": 11,
+                    "slotIds": [
+                      "tmb.skill.blade.cuong_dao.active_01.immortal.b",
+                      "tmb.skill.blade.cuong_dao.active_02.immortal.b",
+                      "tmb.skill.blade.cuong_dao.active_03.immortal.b",
+                      "tmb.skill.blade.cuong_dao.active_04.immortal.b",
+                      "tmb.skill.blade.cuong_dao.ultimate.immortal.b"
+                    ]
+                  },
+                  {
+                    "realm": 21,
+                    "bodyRealm": 21,
+                    "slotIds": [
+                      "tmb.skill.blade.cuong_dao.active_01.divine.b",
+                      "tmb.skill.blade.cuong_dao.active_02.divine.b",
+                      "tmb.skill.blade.cuong_dao.active_03.divine.b",
+                      "tmb.skill.blade.cuong_dao.active_04.divine.b",
+                      "tmb.skill.blade.cuong_dao.ultimate.divine.b"
+                    ]
+                  }
+                ]
+              }
+            },
+            "selection": null,
+            "status": "DESIGN_TEMPLATE_ONLY_NOT_GRANTED"
+          }
+        ]
+      }
+    ]
+  }
 }

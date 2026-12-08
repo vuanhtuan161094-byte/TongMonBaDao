@@ -1,6 +1,6 @@
 {
   "schema": "tmb-skill-studio-branch-v1",
-  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "source_ref": "d476f4b3b19b936d2ea5522547217fb332b19e88",
   "key": "blade/tran_dao",
   "name": "Trấn Đao",
   "wave": "W02",
@@ -97,5 +97,554 @@
     ["tmb.skill.blade.tran_dao.ultimate.immortal.b","Thiên Sơn Trấn Đao · Hồi Sơn","tmb.skill.blade.tran_dao.ultimate","immortal","b","tmb.skill.blade.tran_dao.ultimate.human","",1,146,false],
     ["tmb.skill.blade.tran_dao.ultimate.rare.a","Thiên Sơn Trấn Đao · Thiết Quan · Dị Thừa","tmb.skill.blade.tran_dao.ultimate","divine","a","tmb.skill.blade.tran_dao.ultimate.divine.a","rare_divine",1,149,false],
     ["tmb.skill.blade.tran_dao.ultimate.rare.b","Thiên Sơn Trấn Đao · Hồi Sơn · Dị Thừa","tmb.skill.blade.tran_dao.ultimate","divine","b","tmb.skill.blade.tran_dao.ultimate.divine.b","rare_divine",1,150,false]
-  ]
+  ],
+  "workspace_schema": "tmb-skill-studio-workspace-v2",
+  "source_fields": [
+    "effect",
+    "element",
+    "shape",
+    "damage_ratio",
+    "target_limit",
+    "range",
+    "cast_time",
+    "cooldown",
+    "hit_count",
+    "power",
+    "duration",
+    "health_cost_ratio",
+    "source_codex_id",
+    "parent_skill_id",
+    "replaces_skill_id",
+    "candidate_status"
+  ],
+  "source_rows": [
+    ["guard","metal","single_target",0,1,2,0.0862,6.8966,1,0.2,4,null,"","tmb.skill.blade.tran_dao.active_01.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","single_target",0,1,5,0.0862,6.6313,1,0.2,4,null,"","tmb.skill.blade.tran_dao.active_01.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","single_target",0,1,2,0.1,8,1,0.16,3,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","single_target",0,1,2,0.0926,7.4074,1,0.18,3.5,null,"","tmb.skill.blade.tran_dao.active_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","single_target",0,1,5,0.0926,7.1225,1,0.18,3.5,null,"","tmb.skill.blade.tran_dao.active_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.218,1,2.9,0.2414,7.3276,1,0,0,null,"","tmb.skill.blade.tran_dao.active_02.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.2667,1,2.9,0.2414,7.0458,1,0,0,null,"","tmb.skill.blade.tran_dao.active_02.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.05,1,2.5,0.28,8.5,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.134,1,2.7,0.2593,7.8704,1,0,0,null,"","tmb.skill.blade.tran_dao.active_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.1794,1,2.7,0.2593,7.5677,1,0,0,null,"","tmb.skill.blade.tran_dao.active_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","circle",0,1,2,0.1552,10.3448,1,0.2,4,null,"","tmb.skill.blade.tran_dao.active_03.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","circle",0,1,5,0.1552,9.9469,1,0.2,4,null,"","tmb.skill.blade.tran_dao.active_03.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","circle",0,1,2,0.18,12,1,0.16,3,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","circle",0,1,2,0.1667,11.1111,1,0.18,3.5,null,"","tmb.skill.blade.tran_dao.active_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","circle",0,1,5,0.1667,10.6838,1,0.18,3.5,null,"","tmb.skill.blade.tran_dao.active_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",1.45,2,3.016,0.3276,9.0517,1,0,0,null,"","tmb.skill.blade.tran_dao.active_04.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",1.508,2,3.016,0.3276,8.7036,1,0,0,null,"","tmb.skill.blade.tran_dao.active_04.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",1.25,2,2.6,0.38,10.5,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",1.35,2,2.808,0.3519,9.7222,1,0,0,null,"","tmb.skill.blade.tran_dao.active_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",1.404,2,2.808,0.3519,9.3483,1,0,0,null,"","tmb.skill.blade.tran_dao.active_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tran_dao.innate.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tran_dao.innate.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tran_dao.innate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tran_dao.innate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tran_dao.passive_01.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tran_dao.passive_01.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tran_dao.passive_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tran_dao.passive_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tran_dao.passive_02.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tran_dao.passive_02.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tran_dao.passive_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tran_dao.passive_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tran_dao.passive_03.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tran_dao.passive_03.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tran_dao.passive_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tran_dao.passive_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tran_dao.passive_04.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tran_dao.passive_04.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tran_dao.passive_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tran_dao.passive_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tran_dao.passive_05.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tran_dao.passive_05.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tran_dao.passive_05.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tran_dao.passive_05.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tran_dao.passive_05.divine.a","tmb.skill.blade.tran_dao.passive_05.divine.a","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tran_dao.passive_05.divine.b","tmb.skill.blade.tran_dao.passive_05.divine.b","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","circle",0,1,2,0.5172,31.0345,1,0.2,4,null,"","tmb.skill.blade.tran_dao.ultimate.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","circle",0,1,5,0.5172,29.8408,1,0.2,4,null,"","tmb.skill.blade.tran_dao.ultimate.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","circle",0,1,2,0.6,36,1,0.16,3,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","circle",0,1,2,0.5556,33.3333,1,0.18,3.5,null,"","tmb.skill.blade.tran_dao.ultimate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","circle",0,1,5,0.5556,32.0513,1,0.18,3.5,null,"","tmb.skill.blade.tran_dao.ultimate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","circle",0,1,2,0.4839,29.0323,1,0.2,4,null,"","tmb.skill.blade.tran_dao.ultimate.divine.a","tmb.skill.blade.tran_dao.ultimate.divine.a","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","circle",0,1,5,0.4839,27.9156,1,0.2,4,null,"","tmb.skill.blade.tran_dao.ultimate.divine.b","tmb.skill.blade.tran_dao.ultimate.divine.b","CANDIDATE_GATED_SOURCE_PENDING"]
+  ],
+  "design": {
+    "coverage": "W01_W04_FROZEN_DETAIL",
+    "latest": {
+      "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/branches/5",
+      "identity": "Giữ trận địa và incoming pressure; Hồi Sơn cover hoặc phản hồi của chính chủ, không Hồi Kiếm hay shield relay.",
+      "signature": "Thiên Sơn Trấn Đao"
+    },
+    "profile": {
+      "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/5",
+      "status": "PROPOSED_BRANCH_DIRECTION_NOT_NODE_ACCEPTANCE",
+      "loop": "Giữ vị trí, chịu áp lực rồi phản công bằng đao.",
+      "riskAI": "Địch vòng sườn; AI giữ tuyến không đuổi xa, Hồi Phong hồi HP.",
+      "root": "Kim; Thổ concept trấn giữ.",
+      "labels": {
+        "a": "Thiết Quan",
+        "b": "Hồi Sơn"
+      },
+      "master_labels": {
+        "name": "Trấn Đao",
+        "a": "Thiết Quan",
+        "b": "Thiên Sơn"
+      },
+      "atlas_labels": {
+        "a": "Thiết Quan",
+        "b": "Thiên Sơn"
+      },
+      "label_conflict": true,
+      "source_elements": {
+        "human": [
+          "metal"
+        ],
+        "immortal": [
+          "metal"
+        ],
+        "divine": [
+          "metal"
+        ]
+      },
+      "source_tag_transition": false,
+      "lineages": {
+        "a": {
+          "label": "Thiết Quan",
+          "proposal": "Thiết Quan: A01/ultimate phòng tuyến trước, Thần tăng ổn định guard."
+        },
+        "b": {
+          "label": "Hồi Sơn",
+          "proposal": "Hồi Sơn: A03→A04 phản công khi chặn thật, Thần đánh hướng xâm nhập, bớt guard dài."
+        }
+      },
+      "family_notes": [
+        {
+          "id": "tmb.skill.blade.tran_dao.active_01",
+          "proposal": "Thiết Quan guard bản thân",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/5/actions/0"
+        },
+        {
+          "id": "tmb.skill.blade.tran_dao.active_02",
+          "proposal": "Sơn Môn chém địch áp sát",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/5/actions/1"
+        },
+        {
+          "id": "tmb.skill.blade.tran_dao.active_03",
+          "proposal": "Hồi Sơn guard đồng đội gần",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/5/actions/2"
+        },
+        {
+          "id": "tmb.skill.blade.tran_dao.active_04",
+          "proposal": "Định Quan quét địch vào tuyến",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/5/actions/3"
+        },
+        {
+          "id": "tmb.skill.blade.tran_dao.ultimate",
+          "proposal": "Thiên Sơn vùng bảo hộ",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/5/actions/4"
+        },
+        {
+          "id": "tmb.skill.blade.tran_dao.passive_01",
+          "proposal": "Guard thật",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/5/passives/0"
+        },
+        {
+          "id": "tmb.skill.blade.tran_dao.passive_02",
+          "proposal": "Địch áp sát",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/5/passives/1"
+        },
+        {
+          "id": "tmb.skill.blade.tran_dao.passive_03",
+          "proposal": "Đồng đội sau tuyến",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/5/passives/2"
+        },
+        {
+          "id": "tmb.skill.blade.tran_dao.passive_04",
+          "proposal": "Phản công",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/5/passives/3"
+        },
+        {
+          "id": "tmb.skill.blade.tran_dao.passive_05",
+          "proposal": "Coverage",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/5/passives/4"
+        },
+        {
+          "id": "tmb.skill.blade.tran_dao.innate",
+          "proposal": "Giữ innate dẫn xuất đúng branch; review hỗ trợ vòng lặp, không thêm slot, cast, mastery hoặc trigger.",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/5/innate"
+        }
+      ]
+    },
+    "directions": [
+      {
+        "key": "blade/tran_dao/a",
+        "role": "Thiết Quan",
+        "status": "DESIGN_CONSOLIDATED; EXISTING CANDIDATES/OWNER/SOURCE/CONSUMER HOLD",
+        "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/10",
+        "decision": "Bảo hộ ally bị threat sau release; giữ Trấn Cước scoped timing candidate; Thần aura/ALL party HOLD, expiry cũ, ra vùng mất, reentry không refresh.",
+        "tradeoff": "Mất lợi thế khi đội tản/hết threat; không taunt.",
+        "ultimate": {
+          "human": "tmb.skill.blade.tran_dao.ultimate.human",
+          "immortal": "tmb.skill.blade.tran_dao.ultimate.immortal.a",
+          "divine": "tmb.skill.blade.tran_dao.ultimate.divine.a",
+          "name": "Thiên Sơn Trấn Đao · Thiết Quan Thiên Ấn",
+          "sourceCap": 1,
+          "sourceRatio": 0,
+          "sourceCast": 0.5172,
+          "sourceCd": 31.0345
+        },
+        "stage": {
+          "immortal": [
+            "tmb.skill.blade.tran_dao.active_01.immortal.a",
+            "tmb.skill.blade.tran_dao.active_02.immortal.a",
+            "tmb.skill.blade.tran_dao.active_03.immortal.a",
+            "tmb.skill.blade.tran_dao.active_04.immortal.a",
+            "tmb.skill.blade.tran_dao.innate.immortal.a",
+            "tmb.skill.blade.tran_dao.passive_01.immortal.a",
+            "tmb.skill.blade.tran_dao.passive_02.immortal.a",
+            "tmb.skill.blade.tran_dao.passive_03.immortal.a",
+            "tmb.skill.blade.tran_dao.passive_04.immortal.a",
+            "tmb.skill.blade.tran_dao.passive_05.immortal.a",
+            "tmb.skill.blade.tran_dao.ultimate.immortal.a"
+          ],
+          "divine": [
+            "tmb.skill.blade.tran_dao.active_01.divine.a",
+            "tmb.skill.blade.tran_dao.active_02.divine.a",
+            "tmb.skill.blade.tran_dao.active_03.divine.a",
+            "tmb.skill.blade.tran_dao.active_04.divine.a",
+            "tmb.skill.blade.tran_dao.innate.divine.a",
+            "tmb.skill.blade.tran_dao.passive_01.divine.a",
+            "tmb.skill.blade.tran_dao.passive_02.divine.a",
+            "tmb.skill.blade.tran_dao.passive_03.divine.a",
+            "tmb.skill.blade.tran_dao.passive_04.divine.a",
+            "tmb.skill.blade.tran_dao.passive_05.divine.a",
+            "tmb.skill.blade.tran_dao.ultimate.divine.a"
+          ]
+        },
+        "stage_authority": {
+          "rule": "tmb.skill.blade.tran_dao.<slot>.<tier>.a",
+          "verifiedSlots": 11,
+          "tiers": [
+            "immortal",
+            "divine"
+          ]
+        },
+        "prior_direction": null,
+        "signature": null,
+        "builds": [
+          {
+            "ref": "W02W03-B09",
+            "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/10/builds/0",
+            "summary": {
+              "ref": "W02W03-B09",
+              "set": "design.set.07",
+              "root": "wood",
+              "axis": "Direct incoming theo packet"
+            },
+            "inherited": {
+              "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/core_combat_loop_character_build_reconstruction/combat_mechanic_character_identity_authority_closure/builds/8",
+              "record": {
+                "id": "W02W03-B09",
+                "priorIndex": 8,
+                "branch": "tran_dao",
+                "line": "a",
+                "name": "Thiết Quan",
+                "root": {
+                  "element": "wood",
+                  "purity": 100,
+                  "gate": "DEFAULT_OFF"
+                },
+                "setId": "design.set.07",
+                "setName": "Hộ Sơn",
+                "identityDesign": "Huyền Vũ; Kim Cương; Tử Vi khi leader",
+                "identityStatus": "HOLD, actual profile not established; bloodline alternatives not simultaneous; preserve all drawbacks",
+                "consumer": "direct_modifiers 2932,2955,2974–2975",
+                "condition": "Incoming direct; 4pc individual premitigation packet≥20% own MaxHP, not summed cast; no shield/cover creation.",
+                "status": "TEMPLATE_ONLY_ROOT_OFF; earned/identity/actual mechanism HOLD",
+                "stages": [
+                  {
+                    "realm": 11,
+                    "bodyRealm": 11,
+                    "slotIds": [
+                      "tmb.skill.blade.tran_dao.active_01.immortal.a",
+                      "tmb.skill.blade.tran_dao.active_02.immortal.a",
+                      "tmb.skill.blade.tran_dao.active_03.immortal.a",
+                      "tmb.skill.blade.tran_dao.active_04.immortal.a",
+                      "tmb.skill.blade.tran_dao.ultimate.immortal.a"
+                    ]
+                  },
+                  {
+                    "realm": 21,
+                    "bodyRealm": 21,
+                    "slotIds": [
+                      "tmb.skill.blade.tran_dao.active_01.divine.a",
+                      "tmb.skill.blade.tran_dao.active_02.divine.a",
+                      "tmb.skill.blade.tran_dao.active_03.divine.a",
+                      "tmb.skill.blade.tran_dao.active_04.divine.a",
+                      "tmb.skill.blade.tran_dao.ultimate.divine.a"
+                    ]
+                  }
+                ]
+              }
+            },
+            "selection": null,
+            "status": "DESIGN_TEMPLATE_ONLY_NOT_GRANTED"
+          },
+          {
+            "ref": "W02W03-B10",
+            "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/10/builds/1",
+            "summary": {
+              "ref": "W02W03-B10",
+              "set": "design.set.08",
+              "root": "earth",
+              "axis": "Kháng hiệu ứng hợp lệ để giữ tuyến"
+            },
+            "inherited": {
+              "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/core_combat_loop_character_build_reconstruction/combat_mechanic_character_identity_authority_closure/builds/9",
+              "record": {
+                "id": "W02W03-B10",
+                "priorIndex": 9,
+                "branch": "tran_dao",
+                "line": "a",
+                "name": "Thiết Quan",
+                "root": {
+                  "element": "earth",
+                  "purity": 100,
+                  "gate": "DEFAULT_OFF"
+                },
+                "setId": "design.set.08",
+                "setName": "Tịnh Thần",
+                "identityDesign": "Huyền Vũ; Kim Cương; Tử Vi khi leader",
+                "identityStatus": "HOLD, actual profile not established; bloodline alternatives not simultaneous; preserve all drawbacks",
+                "consumer": "equipped_set_effects 2658–2660; status_context_bonus 1870–1898; status_duration_factor 2807–2816",
+                "condition": "Incoming slow/stun/knockback; 4pc matching generation incl seal, earned context; no generic mark reduction/Boss CC.",
+                "status": "TEMPLATE_ONLY_ROOT_OFF; earned/identity/actual mechanism HOLD",
+                "stages": [
+                  {
+                    "realm": 11,
+                    "bodyRealm": 11,
+                    "slotIds": [
+                      "tmb.skill.blade.tran_dao.active_01.immortal.a",
+                      "tmb.skill.blade.tran_dao.active_02.immortal.a",
+                      "tmb.skill.blade.tran_dao.active_03.immortal.a",
+                      "tmb.skill.blade.tran_dao.active_04.immortal.a",
+                      "tmb.skill.blade.tran_dao.ultimate.immortal.a"
+                    ]
+                  },
+                  {
+                    "realm": 21,
+                    "bodyRealm": 21,
+                    "slotIds": [
+                      "tmb.skill.blade.tran_dao.active_01.divine.a",
+                      "tmb.skill.blade.tran_dao.active_02.divine.a",
+                      "tmb.skill.blade.tran_dao.active_03.divine.a",
+                      "tmb.skill.blade.tran_dao.active_04.divine.a",
+                      "tmb.skill.blade.tran_dao.ultimate.divine.a"
+                    ]
+                  }
+                ]
+              }
+            },
+            "selection": null,
+            "status": "DESIGN_TEMPLATE_ONLY_NOT_GRANTED"
+          }
+        ]
+      },
+      {
+        "key": "blade/tran_dao/b",
+        "role": "Hồi Sơn",
+        "status": "DESIGN_CONSOLIDATED; EXISTING CANDIDATES/OWNER/SOURCE/CONSUMER HOLD",
+        "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/11",
+        "decision": "Own guard-only marginal saving cùng attacker→A02/A04; chọn ally one-attack cover HOẶC self-CD reward. Thần self-guard/reflect theo scope.",
+        "tradeoff": "Không cả hai reward, không reflect/composite shield credit; attribution/expiry HOLD.",
+        "ultimate": {
+          "human": "tmb.skill.blade.tran_dao.ultimate.human",
+          "immortal": "tmb.skill.blade.tran_dao.ultimate.immortal.b",
+          "divine": "tmb.skill.blade.tran_dao.ultimate.divine.b",
+          "name": "Thiên Sơn Trấn Đao · Hồi Sơn Thiên Ấn",
+          "sourceCap": 1,
+          "sourceRatio": 0,
+          "sourceCast": 0.5172,
+          "sourceCd": 29.8408
+        },
+        "stage": {
+          "immortal": [
+            "tmb.skill.blade.tran_dao.active_01.immortal.b",
+            "tmb.skill.blade.tran_dao.active_02.immortal.b",
+            "tmb.skill.blade.tran_dao.active_03.immortal.b",
+            "tmb.skill.blade.tran_dao.active_04.immortal.b",
+            "tmb.skill.blade.tran_dao.innate.immortal.b",
+            "tmb.skill.blade.tran_dao.passive_01.immortal.b",
+            "tmb.skill.blade.tran_dao.passive_02.immortal.b",
+            "tmb.skill.blade.tran_dao.passive_03.immortal.b",
+            "tmb.skill.blade.tran_dao.passive_04.immortal.b",
+            "tmb.skill.blade.tran_dao.passive_05.immortal.b",
+            "tmb.skill.blade.tran_dao.ultimate.immortal.b"
+          ],
+          "divine": [
+            "tmb.skill.blade.tran_dao.active_01.divine.b",
+            "tmb.skill.blade.tran_dao.active_02.divine.b",
+            "tmb.skill.blade.tran_dao.active_03.divine.b",
+            "tmb.skill.blade.tran_dao.active_04.divine.b",
+            "tmb.skill.blade.tran_dao.innate.divine.b",
+            "tmb.skill.blade.tran_dao.passive_01.divine.b",
+            "tmb.skill.blade.tran_dao.passive_02.divine.b",
+            "tmb.skill.blade.tran_dao.passive_03.divine.b",
+            "tmb.skill.blade.tran_dao.passive_04.divine.b",
+            "tmb.skill.blade.tran_dao.passive_05.divine.b",
+            "tmb.skill.blade.tran_dao.ultimate.divine.b"
+          ]
+        },
+        "stage_authority": {
+          "rule": "tmb.skill.blade.tran_dao.<slot>.<tier>.b",
+          "verifiedSlots": 11,
+          "tiers": [
+            "immortal",
+            "divine"
+          ]
+        },
+        "prior_direction": null,
+        "signature": null,
+        "builds": [
+          {
+            "ref": "W02W03-B11",
+            "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/11/builds/0",
+            "summary": {
+              "ref": "W02W03-B11",
+              "set": "design.set.07",
+              "root": "earth",
+              "axis": "DR độc lập có thể làm saving=0"
+            },
+            "inherited": {
+              "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/core_combat_loop_character_build_reconstruction/combat_mechanic_character_identity_authority_closure/builds/10",
+              "record": {
+                "id": "W02W03-B11",
+                "priorIndex": 10,
+                "branch": "tran_dao",
+                "line": "b",
+                "name": "Hồi Sơn",
+                "root": {
+                  "element": "earth",
+                  "purity": 100,
+                  "gate": "DEFAULT_OFF"
+                },
+                "setId": "design.set.07",
+                "setName": "Hộ Sơn",
+                "identityDesign": "Huyền Vũ; Trì Trọng giảm move, không miễn đòn",
+                "identityStatus": "HOLD, actual profile not established; bloodline alternatives not simultaneous; preserve all drawbacks",
+                "consumer": "direct_modifiers 2932,2955,2974–2975",
+                "condition": "Incoming direct; 4pc individual premitigation packet≥20% own MaxHP, not summed cast; no shield/cover creation.",
+                "status": "TEMPLATE_ONLY_ROOT_OFF; earned/identity/actual mechanism HOLD",
+                "stages": [
+                  {
+                    "realm": 11,
+                    "bodyRealm": 11,
+                    "slotIds": [
+                      "tmb.skill.blade.tran_dao.active_01.immortal.b",
+                      "tmb.skill.blade.tran_dao.active_02.immortal.b",
+                      "tmb.skill.blade.tran_dao.active_03.immortal.b",
+                      "tmb.skill.blade.tran_dao.active_04.immortal.b",
+                      "tmb.skill.blade.tran_dao.ultimate.immortal.b"
+                    ]
+                  },
+                  {
+                    "realm": 21,
+                    "bodyRealm": 21,
+                    "slotIds": [
+                      "tmb.skill.blade.tran_dao.active_01.divine.b",
+                      "tmb.skill.blade.tran_dao.active_02.divine.b",
+                      "tmb.skill.blade.tran_dao.active_03.divine.b",
+                      "tmb.skill.blade.tran_dao.active_04.divine.b",
+                      "tmb.skill.blade.tran_dao.ultimate.divine.b"
+                    ]
+                  }
+                ]
+              }
+            },
+            "selection": null,
+            "status": "DESIGN_TEMPLATE_ONLY_NOT_GRANTED"
+          },
+          {
+            "ref": "W02W03-B12",
+            "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/11/builds/1",
+            "summary": {
+              "ref": "W02W03-B12",
+              "set": "design.set.08",
+              "root": "water",
+              "axis": "Kháng hiệu ứng để giữ vị trí, không tạo counter"
+            },
+            "inherited": {
+              "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/core_combat_loop_character_build_reconstruction/combat_mechanic_character_identity_authority_closure/builds/11",
+              "record": {
+                "id": "W02W03-B12",
+                "priorIndex": 11,
+                "branch": "tran_dao",
+                "line": "b",
+                "name": "Hồi Sơn",
+                "root": {
+                  "element": "water",
+                  "purity": 100,
+                  "gate": "DEFAULT_OFF"
+                },
+                "setId": "design.set.08",
+                "setName": "Tịnh Thần",
+                "identityDesign": "Huyền Vũ; Trì Trọng giảm move, không miễn đòn",
+                "identityStatus": "HOLD, actual profile not established; bloodline alternatives not simultaneous; preserve all drawbacks",
+                "consumer": "equipped_set_effects 2658–2660; status_context_bonus 1870–1898; status_duration_factor 2807–2816",
+                "condition": "Incoming slow/stun/knockback; 4pc matching generation incl seal, earned context; no generic mark reduction/Boss CC.",
+                "status": "TEMPLATE_ONLY_ROOT_OFF; earned/identity/actual mechanism HOLD",
+                "stages": [
+                  {
+                    "realm": 11,
+                    "bodyRealm": 11,
+                    "slotIds": [
+                      "tmb.skill.blade.tran_dao.active_01.immortal.b",
+                      "tmb.skill.blade.tran_dao.active_02.immortal.b",
+                      "tmb.skill.blade.tran_dao.active_03.immortal.b",
+                      "tmb.skill.blade.tran_dao.active_04.immortal.b",
+                      "tmb.skill.blade.tran_dao.ultimate.immortal.b"
+                    ]
+                  },
+                  {
+                    "realm": 21,
+                    "bodyRealm": 21,
+                    "slotIds": [
+                      "tmb.skill.blade.tran_dao.active_01.divine.b",
+                      "tmb.skill.blade.tran_dao.active_02.divine.b",
+                      "tmb.skill.blade.tran_dao.active_03.divine.b",
+                      "tmb.skill.blade.tran_dao.active_04.divine.b",
+                      "tmb.skill.blade.tran_dao.ultimate.divine.b"
+                    ]
+                  }
+                ]
+              }
+            },
+            "selection": null,
+            "status": "DESIGN_TEMPLATE_ONLY_NOT_GRANTED"
+          }
+        ]
+      }
+    ]
+  }
 }

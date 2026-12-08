@@ -1,48 +1,48 @@
-{"key":"blade/cuong_dao","name":"Cuồng Đao","school":"Đao Tu","wave":"W02","ids":59,"families":11,"shard":"branches/blade/cuong_dao.json","alias_conflicts":0}
-{"key":"blade/shared","name":"Kỹ năng chung","school":"Đao Tu","wave":"W02","ids":6,"families":2,"shard":"branches/blade/shared.json","alias_conflicts":0}
-{"key":"blade/tram_phach_dao","name":"Trảm Phách Đao","school":"Đao Tu","wave":"W02","ids":59,"families":11,"shard":"branches/blade/tram_phach_dao.json","alias_conflicts":0}
-{"key":"blade/tran_dao","name":"Trấn Đao","school":"Đao Tu","wave":"W02","ids":59,"families":11,"shard":"branches/blade/tran_dao.json","alias_conflicts":0}
-{"key":"bow/liep_anh","name":"Liệp Ảnh","school":"Cung Tu","wave":null,"ids":59,"families":11,"shard":"branches/bow/liep_anh.json","alias_conflicts":0}
-{"key":"bow/linh_tien","name":"Linh Tiễn","school":"Cung Tu","wave":null,"ids":59,"families":11,"shard":"branches/bow/linh_tien.json","alias_conflicts":0}
-{"key":"bow/shared","name":"Kỹ năng chung","school":"Cung Tu","wave":null,"ids":6,"families":2,"shard":"branches/bow/shared.json","alias_conflicts":0}
-{"key":"bow/thien_vu","name":"Thiên Vũ","school":"Cung Tu","wave":null,"ids":59,"families":11,"shard":"branches/bow/thien_vu.json","alias_conflicts":0}
-{"key":"curse/ho_menh_chu","name":"Hộ Mệnh Chú","school":"Chú Tu","wave":null,"ids":59,"families":11,"shard":"branches/curse/ho_menh_chu.json","alias_conflicts":0}
-{"key":"curse/phe_linh_chu","name":"Phệ Linh Chú","school":"Chú Tu","wave":null,"ids":59,"families":11,"shard":"branches/curse/phe_linh_chu.json","alias_conflicts":0}
-{"key":"curse/shared","name":"Kỹ năng chung","school":"Chú Tu","wave":null,"ids":6,"families":2,"shard":"branches/curse/shared.json","alias_conflicts":0}
-{"key":"curse/tran_hon_chu","name":"Trấn Hồn Chú","school":"Chú Tu","wave":null,"ids":59,"families":11,"shard":"branches/curse/tran_hon_chu.json","alias_conflicts":0}
-{"key":"dual_blade/anh_nhan","name":"Ảnh Nhẫn","school":"Song Đao","wave":"W03","ids":59,"families":11,"shard":"branches/dual_blade/anh_nhan.json","alias_conflicts":0}
-{"key":"dual_blade/huyet_nguyet","name":"Huyết Nguyệt","school":"Song Đao","wave":"W03","ids":59,"families":11,"shard":"branches/dual_blade/huyet_nguyet.json","alias_conflicts":0}
-{"key":"dual_blade/lien_hoan","name":"Liên Hoàn","school":"Song Đao","wave":"W03","ids":59,"families":11,"shard":"branches/dual_blade/lien_hoan.json","alias_conflicts":0}
-{"key":"dual_blade/shared","name":"Kỹ năng chung","school":"Song Đao","wave":"W03","ids":6,"families":2,"shard":"branches/dual_blade/shared.json","alias_conflicts":0}
-{"key":"fist/ba_quyen","name":"Bá Quyền","school":"Quyền Tu","wave":null,"ids":59,"families":11,"shard":"branches/fist/ba_quyen.json","alias_conflicts":0}
-{"key":"fist/huyet_quyen","name":"Huyết Quyền","school":"Quyền Tu","wave":null,"ids":59,"families":11,"shard":"branches/fist/huyet_quyen.json","alias_conflicts":0}
-{"key":"fist/kim_cang","name":"Kim Cang","school":"Quyền Tu","wave":null,"ids":59,"families":11,"shard":"branches/fist/kim_cang.json","alias_conflicts":0}
-{"key":"fist/shared","name":"Kỹ năng chung","school":"Quyền Tu","wave":null,"ids":6,"families":2,"shard":"branches/fist/shared.json","alias_conflicts":0}
-{"key":"formation/phong_toa_tran","name":"Phong Tỏa Trận","school":"Trận Tu","wave":null,"ids":59,"families":11,"shard":"branches/formation/phong_toa_tran.json","alias_conflicts":0}
-{"key":"formation/sat_phat_tran","name":"Sát Phạt Trận","school":"Trận Tu","wave":null,"ids":59,"families":11,"shard":"branches/formation/sat_phat_tran.json","alias_conflicts":0}
-{"key":"formation/shared","name":"Kỹ năng chung","school":"Trận Tu","wave":null,"ids":6,"families":2,"shard":"branches/formation/shared.json","alias_conflicts":0}
-{"key":"formation/tu_linh_tran","name":"Tụ Linh Trận","school":"Trận Tu","wave":null,"ids":59,"families":11,"shard":"branches/formation/tu_linh_tran.json","alias_conflicts":0}
-{"key":"palm/han_ngoc_chuong","name":"Hàn Ngọc Chưởng","school":"Chưởng Tu","wave":null,"ids":59,"families":11,"shard":"branches/palm/han_ngoc_chuong.json","alias_conflicts":59}
-{"key":"palm/hoi_phong_chuong","name":"Hồi Phong Chưởng","school":"Chưởng Tu","wave":null,"ids":59,"families":11,"shard":"branches/palm/hoi_phong_chuong.json","alias_conflicts":59}
-{"key":"palm/liet_duong_chuong","name":"Liệt Dương Chưởng","school":"Chưởng Tu","wave":null,"ids":59,"families":11,"shard":"branches/palm/liet_duong_chuong.json","alias_conflicts":59}
-{"key":"palm/shared","name":"Kỹ năng chung","school":"Chưởng Tu","wave":null,"ids":6,"families":2,"shard":"branches/palm/shared.json","alias_conflicts":6}
-{"key":"poison/co_doc","name":"Cổ Độc","school":"Độc Tu","wave":null,"ids":59,"families":11,"shard":"branches/poison/co_doc.json","alias_conflicts":0}
-{"key":"poison/doc_cham","name":"Độc Châm","school":"Độc Tu","wave":null,"ids":59,"families":11,"shard":"branches/poison/doc_cham.json","alias_conflicts":0}
-{"key":"poison/duoc_doc","name":"Dược Độc","school":"Độc Tu","wave":null,"ids":59,"families":11,"shard":"branches/poison/duoc_doc.json","alias_conflicts":0}
-{"key":"poison/shared","name":"Kỹ năng chung","school":"Độc Tu","wave":null,"ids":6,"families":2,"shard":"branches/poison/shared.json","alias_conflicts":0}
-{"key":"spear/ho_quan_thuong","name":"Hộ Quân Thương","school":"Thương Tu","wave":"W04","ids":59,"families":11,"shard":"branches/spear/ho_quan_thuong.json","alias_conflicts":0}
-{"key":"spear/long_thuong","name":"Long Thương","school":"Thương Tu","wave":"W04","ids":59,"families":11,"shard":"branches/spear/long_thuong.json","alias_conflicts":0}
-{"key":"spear/pha_tran_thuong","name":"Phá Trận Thương","school":"Thương Tu","wave":"W04","ids":59,"families":11,"shard":"branches/spear/pha_tran_thuong.json","alias_conflicts":0}
-{"key":"spear/shared","name":"Kỹ năng chung","school":"Thương Tu","wave":"W04","ids":6,"families":2,"shard":"branches/spear/shared.json","alias_conflicts":0}
-{"key":"summon/khoi_loi_ho_phap","name":"Khôi Lỗi Hộ Pháp","school":"Triệu Hoán","wave":null,"ids":59,"families":11,"shard":"branches/summon/khoi_loi_ho_phap.json","alias_conflicts":0}
-{"key":"summon/kiem_linh","name":"Kiếm Linh","school":"Triệu Hoán","wave":null,"ids":59,"families":11,"shard":"branches/summon/kiem_linh.json","alias_conflicts":0}
-{"key":"summon/linh_thu","name":"Linh Thú","school":"Triệu Hoán","wave":null,"ids":59,"families":11,"shard":"branches/summon/linh_thu.json","alias_conflicts":0}
-{"key":"summon/shared","name":"Kỹ năng chung","school":"Triệu Hoán","wave":null,"ids":6,"families":2,"shard":"branches/summon/shared.json","alias_conflicts":0}
-{"key":"sword/ho_kiem","name":"Hộ Kiếm","school":"Kiếm Tu","wave":"W01","ids":59,"families":11,"shard":"branches/sword/ho_kiem.json","alias_conflicts":0}
-{"key":"sword/ngu_kiem","name":"Ngự Kiếm","school":"Kiếm Tu","wave":"W01","ids":59,"families":11,"shard":"branches/sword/ngu_kiem.json","alias_conflicts":0}
-{"key":"sword/sat_kiem","name":"Sát Kiếm","school":"Kiếm Tu","wave":"W01","ids":59,"families":11,"shard":"branches/sword/sat_kiem.json","alias_conflicts":0}
-{"key":"sword/shared","name":"Kỹ năng chung","school":"Kiếm Tu","wave":"W01","ids":6,"families":2,"shard":"branches/sword/shared.json","alias_conflicts":0}
-{"key":"talisman/hoa_phu","name":"Hỏa Phù","school":"Phù Tu","wave":null,"ids":59,"families":11,"shard":"branches/talisman/hoa_phu.json","alias_conflicts":0}
-{"key":"talisman/loi_phu","name":"Lôi Phù","school":"Phù Tu","wave":null,"ids":59,"families":11,"shard":"branches/talisman/loi_phu.json","alias_conflicts":0}
-{"key":"talisman/phong_an_phu","name":"Phong Ấn Phù","school":"Phù Tu","wave":null,"ids":59,"families":11,"shard":"branches/talisman/phong_an_phu.json","alias_conflicts":0}
-{"key":"talisman/shared","name":"Kỹ năng chung","school":"Phù Tu","wave":null,"ids":6,"families":2,"shard":"branches/talisman/shared.json","alias_conflicts":0}
+{"key":"blade/cuong_dao","name":"Cuồng Đao","school":"Đao Tu","wave":"W02","ids":59,"families":11,"shard":"branches/blade/cuong_dao.json","alias_conflicts":0,"coverage":"W01_W04_FROZEN_DETAIL","label_conflict":true}
+{"key":"blade/shared","name":"Kỹ năng chung","school":"Đao Tu","wave":"W02","ids":6,"families":2,"shard":"branches/blade/shared.json","alias_conflicts":0,"coverage":"COMMON_SOURCE_REFERENCE","label_conflict":false}
+{"key":"blade/tram_phach_dao","name":"Trảm Phách Đao","school":"Đao Tu","wave":"W02","ids":59,"families":11,"shard":"branches/blade/tram_phach_dao.json","alias_conflicts":0,"coverage":"W01_W04_FROZEN_DETAIL","label_conflict":true}
+{"key":"blade/tran_dao","name":"Trấn Đao","school":"Đao Tu","wave":"W02","ids":59,"families":11,"shard":"branches/blade/tran_dao.json","alias_conflicts":0,"coverage":"W01_W04_FROZEN_DETAIL","label_conflict":true}
+{"key":"bow/liep_anh","name":"Liệp Ảnh","school":"Cung Tu","wave":null,"ids":59,"families":11,"shard":"branches/bow/liep_anh.json","alias_conflicts":0,"coverage":"EARLIER_BRANCH_PROPOSAL_ONLY","label_conflict":true}
+{"key":"bow/linh_tien","name":"Linh Tiễn","school":"Cung Tu","wave":null,"ids":59,"families":11,"shard":"branches/bow/linh_tien.json","alias_conflicts":0,"coverage":"EARLIER_BRANCH_PROPOSAL_ONLY","label_conflict":true}
+{"key":"bow/shared","name":"Kỹ năng chung","school":"Cung Tu","wave":null,"ids":6,"families":2,"shard":"branches/bow/shared.json","alias_conflicts":0,"coverage":"COMMON_SOURCE_REFERENCE","label_conflict":false}
+{"key":"bow/thien_vu","name":"Thiên Vũ","school":"Cung Tu","wave":null,"ids":59,"families":11,"shard":"branches/bow/thien_vu.json","alias_conflicts":0,"coverage":"EARLIER_BRANCH_PROPOSAL_ONLY","label_conflict":true}
+{"key":"curse/ho_menh_chu","name":"Hộ Mệnh Chú","school":"Chú Tu","wave":null,"ids":59,"families":11,"shard":"branches/curse/ho_menh_chu.json","alias_conflicts":0,"coverage":"EARLIER_BRANCH_PROPOSAL_ONLY","label_conflict":true}
+{"key":"curse/phe_linh_chu","name":"Phệ Linh Chú","school":"Chú Tu","wave":null,"ids":59,"families":11,"shard":"branches/curse/phe_linh_chu.json","alias_conflicts":0,"coverage":"EARLIER_BRANCH_PROPOSAL_ONLY","label_conflict":true}
+{"key":"curse/shared","name":"Kỹ năng chung","school":"Chú Tu","wave":null,"ids":6,"families":2,"shard":"branches/curse/shared.json","alias_conflicts":0,"coverage":"COMMON_SOURCE_REFERENCE","label_conflict":false}
+{"key":"curse/tran_hon_chu","name":"Trấn Hồn Chú","school":"Chú Tu","wave":null,"ids":59,"families":11,"shard":"branches/curse/tran_hon_chu.json","alias_conflicts":0,"coverage":"EARLIER_BRANCH_PROPOSAL_ONLY","label_conflict":true}
+{"key":"dual_blade/anh_nhan","name":"Ảnh Nhẫn","school":"Song Đao","wave":"W03","ids":59,"families":11,"shard":"branches/dual_blade/anh_nhan.json","alias_conflicts":0,"coverage":"W01_W04_FROZEN_DETAIL","label_conflict":true}
+{"key":"dual_blade/huyet_nguyet","name":"Huyết Nguyệt","school":"Song Đao","wave":"W03","ids":59,"families":11,"shard":"branches/dual_blade/huyet_nguyet.json","alias_conflicts":0,"coverage":"W01_W04_FROZEN_DETAIL","label_conflict":true}
+{"key":"dual_blade/lien_hoan","name":"Liên Hoàn","school":"Song Đao","wave":"W03","ids":59,"families":11,"shard":"branches/dual_blade/lien_hoan.json","alias_conflicts":0,"coverage":"W01_W04_FROZEN_DETAIL","label_conflict":true}
+{"key":"dual_blade/shared","name":"Kỹ năng chung","school":"Song Đao","wave":"W03","ids":6,"families":2,"shard":"branches/dual_blade/shared.json","alias_conflicts":0,"coverage":"COMMON_SOURCE_REFERENCE","label_conflict":false}
+{"key":"fist/ba_quyen","name":"Bá Quyền","school":"Quyền Tu","wave":null,"ids":59,"families":11,"shard":"branches/fist/ba_quyen.json","alias_conflicts":0,"coverage":"EARLIER_BRANCH_PROPOSAL_ONLY","label_conflict":true}
+{"key":"fist/huyet_quyen","name":"Huyết Quyền","school":"Quyền Tu","wave":null,"ids":59,"families":11,"shard":"branches/fist/huyet_quyen.json","alias_conflicts":0,"coverage":"EARLIER_BRANCH_PROPOSAL_ONLY","label_conflict":true}
+{"key":"fist/kim_cang","name":"Kim Cang","school":"Quyền Tu","wave":null,"ids":59,"families":11,"shard":"branches/fist/kim_cang.json","alias_conflicts":0,"coverage":"EARLIER_BRANCH_PROPOSAL_ONLY","label_conflict":true}
+{"key":"fist/shared","name":"Kỹ năng chung","school":"Quyền Tu","wave":null,"ids":6,"families":2,"shard":"branches/fist/shared.json","alias_conflicts":0,"coverage":"COMMON_SOURCE_REFERENCE","label_conflict":false}
+{"key":"formation/phong_toa_tran","name":"Phong Tỏa Trận","school":"Trận Tu","wave":null,"ids":59,"families":11,"shard":"branches/formation/phong_toa_tran.json","alias_conflicts":0,"coverage":"EARLIER_BRANCH_PROPOSAL_ONLY","label_conflict":true}
+{"key":"formation/sat_phat_tran","name":"Sát Phạt Trận","school":"Trận Tu","wave":null,"ids":59,"families":11,"shard":"branches/formation/sat_phat_tran.json","alias_conflicts":0,"coverage":"EARLIER_BRANCH_PROPOSAL_ONLY","label_conflict":true}
+{"key":"formation/shared","name":"Kỹ năng chung","school":"Trận Tu","wave":null,"ids":6,"families":2,"shard":"branches/formation/shared.json","alias_conflicts":0,"coverage":"COMMON_SOURCE_REFERENCE","label_conflict":false}
+{"key":"formation/tu_linh_tran","name":"Tụ Linh Trận","school":"Trận Tu","wave":null,"ids":59,"families":11,"shard":"branches/formation/tu_linh_tran.json","alias_conflicts":0,"coverage":"EARLIER_BRANCH_PROPOSAL_ONLY","label_conflict":true}
+{"key":"palm/han_ngoc_chuong","name":"Hàn Ngọc Chưởng","school":"Chưởng Tu","wave":null,"ids":59,"families":11,"shard":"branches/palm/han_ngoc_chuong.json","alias_conflicts":59,"coverage":"EARLIER_BRANCH_PROPOSAL_ONLY","label_conflict":true}
+{"key":"palm/hoi_phong_chuong","name":"Hồi Phong Chưởng","school":"Chưởng Tu","wave":null,"ids":59,"families":11,"shard":"branches/palm/hoi_phong_chuong.json","alias_conflicts":59,"coverage":"EARLIER_BRANCH_PROPOSAL_ONLY","label_conflict":true}
+{"key":"palm/liet_duong_chuong","name":"Liệt Dương Chưởng","school":"Chưởng Tu","wave":null,"ids":59,"families":11,"shard":"branches/palm/liet_duong_chuong.json","alias_conflicts":59,"coverage":"EARLIER_BRANCH_PROPOSAL_ONLY","label_conflict":true}
+{"key":"palm/shared","name":"Kỹ năng chung","school":"Chưởng Tu","wave":null,"ids":6,"families":2,"shard":"branches/palm/shared.json","alias_conflicts":6,"coverage":"COMMON_SOURCE_REFERENCE","label_conflict":false}
+{"key":"poison/co_doc","name":"Cổ Độc","school":"Độc Tu","wave":null,"ids":59,"families":11,"shard":"branches/poison/co_doc.json","alias_conflicts":0,"coverage":"EARLIER_BRANCH_PROPOSAL_ONLY","label_conflict":true}
+{"key":"poison/doc_cham","name":"Độc Châm","school":"Độc Tu","wave":null,"ids":59,"families":11,"shard":"branches/poison/doc_cham.json","alias_conflicts":0,"coverage":"EARLIER_BRANCH_PROPOSAL_ONLY","label_conflict":true}
+{"key":"poison/duoc_doc","name":"Dược Độc","school":"Độc Tu","wave":null,"ids":59,"families":11,"shard":"branches/poison/duoc_doc.json","alias_conflicts":0,"coverage":"EARLIER_BRANCH_PROPOSAL_ONLY","label_conflict":true}
+{"key":"poison/shared","name":"Kỹ năng chung","school":"Độc Tu","wave":null,"ids":6,"families":2,"shard":"branches/poison/shared.json","alias_conflicts":0,"coverage":"COMMON_SOURCE_REFERENCE","label_conflict":false}
+{"key":"spear/ho_quan_thuong","name":"Hộ Quân Thương","school":"Thương Tu","wave":"W04","ids":59,"families":11,"shard":"branches/spear/ho_quan_thuong.json","alias_conflicts":0,"coverage":"W01_W04_FROZEN_DETAIL","label_conflict":true}
+{"key":"spear/long_thuong","name":"Long Thương","school":"Thương Tu","wave":"W04","ids":59,"families":11,"shard":"branches/spear/long_thuong.json","alias_conflicts":0,"coverage":"W01_W04_FROZEN_DETAIL","label_conflict":true}
+{"key":"spear/pha_tran_thuong","name":"Phá Trận Thương","school":"Thương Tu","wave":"W04","ids":59,"families":11,"shard":"branches/spear/pha_tran_thuong.json","alias_conflicts":0,"coverage":"W01_W04_FROZEN_DETAIL","label_conflict":true}
+{"key":"spear/shared","name":"Kỹ năng chung","school":"Thương Tu","wave":"W04","ids":6,"families":2,"shard":"branches/spear/shared.json","alias_conflicts":0,"coverage":"COMMON_SOURCE_REFERENCE","label_conflict":false}
+{"key":"summon/khoi_loi_ho_phap","name":"Khôi Lỗi Hộ Pháp","school":"Triệu Hoán","wave":null,"ids":59,"families":11,"shard":"branches/summon/khoi_loi_ho_phap.json","alias_conflicts":0,"coverage":"EARLIER_BRANCH_PROPOSAL_ONLY","label_conflict":true}
+{"key":"summon/kiem_linh","name":"Kiếm Linh","school":"Triệu Hoán","wave":null,"ids":59,"families":11,"shard":"branches/summon/kiem_linh.json","alias_conflicts":0,"coverage":"EARLIER_BRANCH_PROPOSAL_ONLY","label_conflict":true}
+{"key":"summon/linh_thu","name":"Linh Thú","school":"Triệu Hoán","wave":null,"ids":59,"families":11,"shard":"branches/summon/linh_thu.json","alias_conflicts":0,"coverage":"EARLIER_BRANCH_PROPOSAL_ONLY","label_conflict":true}
+{"key":"summon/shared","name":"Kỹ năng chung","school":"Triệu Hoán","wave":null,"ids":6,"families":2,"shard":"branches/summon/shared.json","alias_conflicts":0,"coverage":"COMMON_SOURCE_REFERENCE","label_conflict":false}
+{"key":"sword/ho_kiem","name":"Hộ Kiếm","school":"Kiếm Tu","wave":"W01","ids":59,"families":11,"shard":"branches/sword/ho_kiem.json","alias_conflicts":0,"coverage":"W01_W04_FROZEN_DETAIL","label_conflict":true}
+{"key":"sword/ngu_kiem","name":"Ngự Kiếm","school":"Kiếm Tu","wave":"W01","ids":59,"families":11,"shard":"branches/sword/ngu_kiem.json","alias_conflicts":0,"coverage":"W01_W04_FROZEN_DETAIL","label_conflict":false}
+{"key":"sword/sat_kiem","name":"Sát Kiếm","school":"Kiếm Tu","wave":"W01","ids":59,"families":11,"shard":"branches/sword/sat_kiem.json","alias_conflicts":0,"coverage":"W01_W04_FROZEN_DETAIL","label_conflict":true}
+{"key":"sword/shared","name":"Kỹ năng chung","school":"Kiếm Tu","wave":"W01","ids":6,"families":2,"shard":"branches/sword/shared.json","alias_conflicts":0,"coverage":"COMMON_SOURCE_REFERENCE","label_conflict":false}
+{"key":"talisman/hoa_phu","name":"Hỏa Phù","school":"Phù Tu","wave":null,"ids":59,"families":11,"shard":"branches/talisman/hoa_phu.json","alias_conflicts":0,"coverage":"EARLIER_BRANCH_PROPOSAL_ONLY","label_conflict":true}
+{"key":"talisman/loi_phu","name":"Lôi Phù","school":"Phù Tu","wave":null,"ids":59,"families":11,"shard":"branches/talisman/loi_phu.json","alias_conflicts":0,"coverage":"EARLIER_BRANCH_PROPOSAL_ONLY","label_conflict":true}
+{"key":"talisman/phong_an_phu","name":"Phong Ấn Phù","school":"Phù Tu","wave":null,"ids":59,"families":11,"shard":"branches/talisman/phong_an_phu.json","alias_conflicts":0,"coverage":"EARLIER_BRANCH_PROPOSAL_ONLY","label_conflict":true}
+{"key":"talisman/shared","name":"Kỹ năng chung","school":"Phù Tu","wave":null,"ids":6,"families":2,"shard":"branches/talisman/shared.json","alias_conflicts":0,"coverage":"COMMON_SOURCE_REFERENCE","label_conflict":false}

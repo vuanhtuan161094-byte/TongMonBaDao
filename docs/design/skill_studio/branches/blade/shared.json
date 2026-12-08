@@ -1,6 +1,6 @@
 {
   "schema": "tmb-skill-studio-branch-v1",
-  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "source_ref": "d476f4b3b19b936d2ea5522547217fb332b19e88",
   "key": "blade/shared",
   "name": "Kỹ năng chung",
   "wave": "W02",
@@ -19,5 +19,38 @@
     ["tmb.skill.blade.mobility.divine.base","Thiết Mã Đạp Quan · Thần Giai","tmb.skill.blade.mobility","divine","base","tmb.skill.blade.mobility.immortal.base","",1,5,false],
     ["tmb.skill.blade.mobility.human","Thiết Mã Đạp Quan","tmb.skill.blade.mobility","human","base","","",1,3,false],
     ["tmb.skill.blade.mobility.immortal.base","Thiết Mã Đạp Quan · Tiên Giai","tmb.skill.blade.mobility","immortal","base","tmb.skill.blade.mobility.human","",1,4,false]
-  ]
+  ],
+  "workspace_schema": "tmb-skill-studio-workspace-v2",
+  "source_fields": [
+    "effect",
+    "element",
+    "shape",
+    "damage_ratio",
+    "target_limit",
+    "range",
+    "cast_time",
+    "cooldown",
+    "hit_count",
+    "power",
+    "duration",
+    "health_cost_ratio",
+    "source_codex_id",
+    "parent_skill_id",
+    "replaces_skill_id",
+    "candidate_status"
+  ],
+  "source_rows": [
+    ["damage","metal","single_target",1.16,1,2.552,0,1.5517,1,0,0,null,"","tmb.skill.blade.basic.immortal.base","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1,1,2.2,0,1.8,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.08,1,2.376,0,1.6667,1,0,0,null,"","tmb.skill.blade.basic.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mobility","metal","single_target",0,1,6.96,0.069,8.6207,1,0,0.406,null,"","tmb.skill.blade.mobility.immortal.base","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mobility","metal","single_target",0,1,6,0.08,10,1,0,0.35,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mobility","metal","single_target",0,1,6.48,0.0741,9.2593,1,0,0.378,null,"","tmb.skill.blade.mobility.human","","CANDIDATE_GATED_SOURCE_PENDING"]
+  ],
+  "design": {
+    "coverage": "COMMON_SOURCE_REFERENCE",
+    "latest": null,
+    "profile": null,
+    "directions": []
+  }
 }

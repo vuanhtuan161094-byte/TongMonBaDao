@@ -1,6 +1,6 @@
 {
   "schema": "tmb-skill-studio-branch-v1",
-  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "source_ref": "d476f4b3b19b936d2ea5522547217fb332b19e88",
   "key": "bow/thien_vu",
   "name": "Thiên Vũ",
   "wave": null,
@@ -72,5 +72,201 @@
     ["tmb.skill.bow.thien_vu.ultimate.immortal.b","Thiên Vũ · Quy Nhất · Chân Ý","tmb.skill.bow.thien_vu.ultimate","immortal","b","","",10,59,false],
     ["tmb.skill.bow.thien_vu.ultimate.rare.a","Thiên Hà Vạn Tiễn","tmb.skill.bow.thien_vu.ultimate","divine","a","tmb.skill.bow.thien_vu.ultimate.divine.a","rare_divine",11,212,false],
     ["tmb.skill.bow.thien_vu.ultimate.rare.b","Thiên Hà Tụ Sát","tmb.skill.bow.thien_vu.ultimate","divine","b","tmb.skill.bow.thien_vu.ultimate.divine.b","rare_divine",11,214,false]
-  ]
+  ],
+  "workspace_schema": "tmb-skill-studio-workspace-v2",
+  "source_fields": [
+    "effect",
+    "element",
+    "shape",
+    "damage_ratio",
+    "target_limit",
+    "range",
+    "cast_time",
+    "cooldown",
+    "hit_count",
+    "power",
+    "duration",
+    "health_cost_ratio",
+    "source_codex_id",
+    "parent_skill_id",
+    "replaces_skill_id",
+    "candidate_status"
+  ],
+  "source_rows": [
+    ["damage","wind","single_target",1.67,1,8.064000000000002,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_a.divine","tmb.skill.bow.thien_vu.active_01.immortal.a",null,null],
+    ["mark","wind","single_target",1.67,1,8.064000000000002,0.41400000000000003,7.36,null,1.12,3,null,"tmb.codex.bow.thien_vu.lineage_b.divine","tmb.skill.bow.thien_vu.active_01.immortal.b",null,null],
+    ["damage","wind","single_target",1.35,1,10,0.45,8,null,0,0,null,"tmb.codex.bow.thien_vu.ch1_active_01.human.base",null,null,null],
+    ["damage","wind","single_target",1.67,1,8.064000000000002,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_a.immortal",null,null,null],
+    ["mark","wind","single_target",1.67,1,8.064000000000002,0.41400000000000003,7.36,null,1.12,3,null,"tmb.codex.bow.thien_vu.lineage_b.immortal",null,null,null],
+    ["damage","wind","single_target",1.67,1,8.064000000000002,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_a.divine","tmb.skill.bow.thien_vu.active_02.immortal.a",null,null],
+    ["damage","wind","single_target",1.67,1,8.064000000000002,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_b.divine","tmb.skill.bow.thien_vu.active_02.immortal.b",null,null],
+    ["damage","wind","single_target",1.35,1,10,0.45,8,null,0,0,null,"tmb.codex.bow.thien_vu.ch1_active_02.human.base",null,null,null],
+    ["damage","wind","single_target",1.67,1,8.064000000000002,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_a.immortal",null,null,null],
+    ["damage","wind","single_target",1.67,1,8.064000000000002,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_b.immortal",null,null,null],
+    ["damage","wind","circle",1.67,3,8.064000000000002,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_a.divine","tmb.skill.bow.thien_vu.active_03.immortal.a",null,null],
+    ["damage","wind","circle",1.67,3,8.064000000000002,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_b.divine","tmb.skill.bow.thien_vu.active_03.immortal.b",null,null],
+    ["damage","wind","circle",1.35,3,9,0.45,8,null,0,0,null,"tmb.codex.bow.thien_vu.ch2_active_03.human.base",null,null,null],
+    ["damage","wind","circle",1.67,3,8.064000000000002,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_a.immortal",null,null,null],
+    ["damage","wind","circle",1.67,3,8.064000000000002,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_b.immortal",null,null,null],
+    ["damage","wind","circle",1.67,3,8.064000000000002,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_a.divine","tmb.skill.bow.thien_vu.active_04.immortal.a",null,null],
+    ["damage","wind","circle",1.67,3,8.064000000000002,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_b.divine","tmb.skill.bow.thien_vu.active_04.immortal.b",null,null],
+    ["damage","wind","circle",1.35,3,9,0.45,8,null,0,0,null,"tmb.codex.bow.thien_vu.ch2_active_04.human.base",null,null,null],
+    ["damage","wind","circle",1.67,3,8.064000000000002,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_a.immortal",null,null,null],
+    ["damage","wind","circle",1.67,3,8.064000000000002,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_b.immortal",null,null,null],
+    ["innate","wind","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"","tmb.skill.bow.thien_vu.innate.immortal.a",null,null],
+    ["innate","wind","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"","tmb.skill.bow.thien_vu.innate.immortal.b",null,null],
+    ["innate","wind","single_target",0.05,1,0.1,0,30,null,0.05,0,null,"",null,null,null],
+    ["innate","wind","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"",null,null,null],
+    ["innate","wind","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"",null,null,null],
+    ["passive","wind","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_a.divine","tmb.skill.bow.thien_vu.passive_01.immortal.a",null,null],
+    ["passive","wind","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_b.divine","tmb.skill.bow.thien_vu.passive_01.immortal.b",null,null],
+    ["passive","wind","single_target",0.05,1,0.1,0,30,null,0.03,0,null,"tmb.codex.bow.thien_vu.ch1_passive_01.human.base",null,null,null],
+    ["passive","wind","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_a.immortal",null,null,null],
+    ["passive","wind","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_b.immortal",null,null,null],
+    ["passive","wind","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_a.divine","tmb.skill.bow.thien_vu.passive_02.immortal.a",null,null],
+    ["passive","wind","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_b.divine","tmb.skill.bow.thien_vu.passive_02.immortal.b",null,null],
+    ["passive","wind","single_target",0.05,1,0.1,0,30,null,0.03,0,null,"tmb.codex.bow.thien_vu.ch1_passive_02.human.base",null,null,null],
+    ["passive","wind","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_a.immortal",null,null,null],
+    ["passive","wind","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_b.immortal",null,null,null],
+    ["passive","wind","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_a.divine","tmb.skill.bow.thien_vu.passive_03.immortal.a",null,null],
+    ["passive","wind","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_b.divine","tmb.skill.bow.thien_vu.passive_03.immortal.b",null,null],
+    ["passive","wind","single_target",0.05,1,0.1,0,30,null,0.03,0,null,"tmb.codex.bow.thien_vu.ch2_passive_03.human.base",null,null,null],
+    ["passive","wind","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_a.immortal",null,null,null],
+    ["passive","wind","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_b.immortal",null,null,null],
+    ["passive","wind","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_a.divine","tmb.skill.bow.thien_vu.passive_04.immortal.a",null,null],
+    ["passive","wind","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_b.divine","tmb.skill.bow.thien_vu.passive_04.immortal.b",null,null],
+    ["passive","wind","single_target",0.05,1,0.1,0,30,null,0.03,0,null,"tmb.codex.bow.thien_vu.ch2_passive_04.human.base",null,null,null],
+    ["passive","wind","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_a.immortal",null,null,null],
+    ["passive","wind","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_b.immortal",null,null,null],
+    ["passive","wind","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_a.divine","tmb.skill.bow.thien_vu.passive_05.immortal.a",null,null],
+    ["passive","wind","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_b.divine","tmb.skill.bow.thien_vu.passive_05.immortal.b",null,null],
+    ["passive","wind","single_target",0.05,1,0.1,0,30,null,0.03,0,null,"tmb.codex.bow.thien_vu.ch2_passive_05.human.base",null,null,null],
+    ["passive","wind","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_a.immortal",null,null,null],
+    ["passive","wind","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_b.immortal",null,null,null],
+    ["passive","wind","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.bow.thien_vu.rare_lineage_a.divine","tmb.skill.bow.thien_vu.passive_05.divine.a","tmb.skill.bow.thien_vu.passive_05.divine.a",null],
+    ["passive","wind","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.bow.thien_vu.rare_lineage_b.divine","tmb.skill.bow.thien_vu.passive_05.divine.b","tmb.skill.bow.thien_vu.passive_05.divine.b",null],
+    ["damage","wind","circle",2.33,3,8.96,1.058,31.28,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_a.divine","tmb.skill.bow.thien_vu.ultimate.immortal.a",null,null],
+    ["damage","wind","circle",2.33,3,8.96,1.058,31.28,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_b.divine","tmb.skill.bow.thien_vu.ultimate.immortal.b",null,null],
+    ["damage","wind","circle",1.9,3,11.5,1.15,34,null,0,0,null,"tmb.codex.bow.thien_vu.ch3_ultimate.human.base",null,null,null],
+    ["damage","wind","circle",2.33,3,8.96,1.058,31.28,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_a.immortal",null,null,null],
+    ["damage","wind","circle",2.33,3,8.96,1.058,31.28,null,0,0,null,"tmb.codex.bow.thien_vu.lineage_b.immortal",null,null,null],
+    ["damage","wind","circle",3.146,3,8.96,1.058,31.28,null,0,0,null,"tmb.codex.bow.thien_vu.rare_lineage_a.divine","tmb.skill.bow.thien_vu.ultimate.divine.a","tmb.skill.bow.thien_vu.ultimate.divine.a",null],
+    ["damage","wind","circle",3.146,3,8.96,1.058,31.28,null,0,0,null,"tmb.codex.bow.thien_vu.rare_lineage_b.divine","tmb.skill.bow.thien_vu.ultimate.divine.b","tmb.skill.bow.thien_vu.ultimate.divine.b",null]
+  ],
+  "design": {
+    "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+    "latest": null,
+    "profile": {
+      "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/14",
+      "status": "PROPOSED_BRANCH_DIRECTION_NOT_NODE_ACCEPTANCE",
+      "loop": "Mưa tên phủ rộng hoặc hội tụ.",
+      "riskAI": "Địch rời vùng, hit trễ hụt; AI nhắm cụm quan sát, không omniscient.",
+      "root": "Phong source; Phong Thế 1 charge, không mỗi mũi.",
+      "labels": {
+        "a": "Tiễn Hải",
+        "b": "Quy Nhất"
+      },
+      "master_labels": {
+        "name": "Thiên Vũ",
+        "a": "Liên Châu",
+        "b": "Phúc Thiên"
+      },
+      "atlas_labels": {
+        "a": "Liên Châu",
+        "b": "Phúc Thiên"
+      },
+      "label_conflict": true,
+      "source_elements": {
+        "human": [
+          "wind"
+        ],
+        "immortal": [
+          "wind"
+        ],
+        "divine": [
+          "wind"
+        ]
+      },
+      "source_tag_transition": false,
+      "lineages": {
+        "a": {
+          "label": "Tiễn Hải",
+          "proposal": "Tiễn Hải: A03/ultimate nhiều đợt phủ vùng; Thần uy hiếp diện tích, yếu địch tản."
+        },
+        "b": {
+          "label": "Quy Nhất",
+          "proposal": "Quy Nhất: A01/A04 dồn mũi vào cụm nhỏ/đích; Thần đổi diện tích lấy tập trung."
+        }
+      },
+      "family_notes": [
+        {
+          "id": "tmb.skill.bow.thien_vu.active_01",
+          "proposal": "Liên Châu lịch mũi thật",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/14/actions/0"
+        },
+        {
+          "id": "tmb.skill.bow.thien_vu.active_02",
+          "proposal": "Tán Tiễn góc bắn hữu hạn",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/14/actions/1"
+        },
+        {
+          "id": "tmb.skill.bow.thien_vu.active_03",
+          "proposal": "Mạn Thiên vùng cảnh báo",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/14/actions/2"
+        },
+        {
+          "id": "tmb.skill.bow.thien_vu.active_04",
+          "proposal": "Tụ Phong chọn tâm trước commit",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/14/actions/3"
+        },
+        {
+          "id": "tmb.skill.bow.thien_vu.ultimate",
+          "proposal": "Thiên Vũ nhịp mưa tên",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/14/actions/4"
+        },
+        {
+          "id": "tmb.skill.bow.thien_vu.passive_01",
+          "proposal": "Lịch hit",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/14/passives/0"
+        },
+        {
+          "id": "tmb.skill.bow.thien_vu.passive_02",
+          "proposal": "Góc",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/14/passives/1"
+        },
+        {
+          "id": "tmb.skill.bow.thien_vu.passive_03",
+          "proposal": "Occupancy",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/14/passives/2"
+        },
+        {
+          "id": "tmb.skill.bow.thien_vu.passive_04",
+          "proposal": "Cụm thật",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/14/passives/3"
+        },
+        {
+          "id": "tmb.skill.bow.thien_vu.passive_05",
+          "proposal": "Giá trị ultimate",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/14/passives/4"
+        },
+        {
+          "id": "tmb.skill.bow.thien_vu.innate",
+          "proposal": "Giữ innate dẫn xuất đúng branch; review hỗ trợ vòng lặp, không thêm slot, cast, mastery hoặc trigger.",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/14/innate"
+        }
+      ]
+    },
+    "directions": []
+  }
 }

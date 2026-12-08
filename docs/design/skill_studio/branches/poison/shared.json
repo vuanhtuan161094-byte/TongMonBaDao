@@ -1,6 +1,6 @@
 {
   "schema": "tmb-skill-studio-branch-v1",
-  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "source_ref": "d476f4b3b19b936d2ea5522547217fb332b19e88",
   "key": "poison/shared",
   "name": "Kỹ năng chung",
   "wave": null,
@@ -19,5 +19,38 @@
     ["tmb.skill.poison.mobility.divine.base","Yểm Ảnh Bộ · Thần BASE (Cơ bản)","tmb.skill.poison.mobility","divine","base","tmb.skill.poison.mobility.immortal.base","",11,5,false],
     ["tmb.skill.poison.mobility.human","Yểm Ảnh Bộ","tmb.skill.poison.mobility","human","base","","",9,5,false],
     ["tmb.skill.poison.mobility.immortal.base","Yểm Ảnh Bộ · Tiên BASE (Cơ bản)","tmb.skill.poison.mobility","immortal","base","tmb.skill.poison.mobility.human","",10,5,false]
-  ]
+  ],
+  "workspace_schema": "tmb-skill-studio-workspace-v2",
+  "source_fields": [
+    "effect",
+    "element",
+    "shape",
+    "damage_ratio",
+    "target_limit",
+    "range",
+    "cast_time",
+    "cooldown",
+    "hit_count",
+    "power",
+    "duration",
+    "health_cost_ratio",
+    "source_codex_id",
+    "parent_skill_id",
+    "replaces_skill_id",
+    "candidate_status"
+  ],
+  "source_rows": [
+    ["damage","metal","single_target",1.34,1,6.42,0,1.47,null,0,0,null,"","tmb.skill.poison.basic.immortal.base",null,null],
+    ["damage","metal","single_target",1,1,6,0,1.6,null,0,0,null,"tmb.codex.poison.common.ch0_basic.human.base",null,null,null],
+    ["damage","metal","single_target",1.18,1,6.24,0,1.54,null,0,0,null,"","tmb.skill.poison.basic.human",null,null],
+    ["mobility","metal","single_target",0.05,1,11.77,0.09,9.2,null,0,1,null,"","tmb.skill.poison.mobility.immortal.base",null,null],
+    ["mobility","metal","single_target",0.05,1,11,0.1,10,null,0,1,null,"tmb.codex.poison.common.ch0_mobility.human.base",null,null,null],
+    ["mobility","metal","single_target",0.05,1,11.44,0.1,9.6,null,0,1,null,"","tmb.skill.poison.mobility.human",null,null]
+  ],
+  "design": {
+    "coverage": "COMMON_SOURCE_REFERENCE",
+    "latest": null,
+    "profile": null,
+    "directions": []
+  }
 }

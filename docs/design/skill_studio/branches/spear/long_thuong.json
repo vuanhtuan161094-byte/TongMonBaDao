@@ -1,6 +1,6 @@
 {
   "schema": "tmb-skill-studio-branch-v1",
-  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "source_ref": "d476f4b3b19b936d2ea5522547217fb332b19e88",
   "key": "spear/long_thuong",
   "name": "Long Thương",
   "wave": "W04",
@@ -97,5 +97,540 @@
     ["tmb.skill.spear.long_thuong.ultimate.immortal.b","Cửu Long Liệt Không· Tiên Cương Trấn Thủ","tmb.skill.spear.long_thuong.ultimate","immortal","b","tmb.skill.spear.long_thuong.ultimate.human","",3,87,false],
     ["tmb.skill.spear.long_thuong.ultimate.rare.a","Cửu Long Liệt Không· Cổ Truyền Khai Giới","tmb.skill.spear.long_thuong.ultimate","divine","a","tmb.skill.spear.long_thuong.ultimate.divine.a","rare_divine",3,90,false],
     ["tmb.skill.spear.long_thuong.ultimate.rare.b","Cửu Long Liệt Không· Trấn Thế Chân Quyết","tmb.skill.spear.long_thuong.ultimate","divine","b","tmb.skill.spear.long_thuong.ultimate.divine.b","rare_divine",3,91,false]
-  ]
+  ],
+  "workspace_schema": "tmb-skill-studio-workspace-v2",
+  "source_fields": [
+    "effect",
+    "element",
+    "shape",
+    "damage_ratio",
+    "target_limit",
+    "range",
+    "cast_time",
+    "cooldown",
+    "hit_count",
+    "power",
+    "duration",
+    "health_cost_ratio",
+    "source_codex_id",
+    "parent_skill_id",
+    "replaces_skill_id",
+    "candidate_status"
+  ],
+  "source_rows": [
+    ["damage","metal","line",1.7625,2,6.696,0.3648,9.1,1,0,0,null,"","tmb.skill.spear.long_thuong.active_01.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",1.7112,2,6.355,0.3876,9.7,1,0,0,null,"","tmb.skill.spear.long_thuong.active_01.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",1.38,2,6.2,0.38,10,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",1.592,2,6.696,0.3648,9.1,1,0,0,null,"","tmb.skill.spear.long_thuong.active_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",1.5456,2,6.355,0.3876,9.7,1,0,0,null,"","tmb.skill.spear.long_thuong.active_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",2.1968,1,6.264,0.528,12.74,1,0,0,null,"","tmb.skill.spear.long_thuong.active_02.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",2.1328,1,5.945,0.561,13.58,1,0,0,null,"","tmb.skill.spear.long_thuong.active_02.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",1.72,1,5.8,0.55,14,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",1.9842,1,6.264,0.528,12.74,1,0,0,null,"","tmb.skill.spear.long_thuong.active_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",1.9264,1,5.945,0.561,13.58,1,0,0,null,"","tmb.skill.spear.long_thuong.active_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.5965,1,3.78,0.2688,7.28,1,0,0,null,"","tmb.skill.spear.long_thuong.active_03.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.55,1,3.5875,0.2856,7.76,1,0,0,null,"","tmb.skill.spear.long_thuong.active_03.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.25,1,3.5,0.28,8,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.442,1,3.78,0.2688,7.28,1,0,0,null,"","tmb.skill.spear.long_thuong.active_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.4,1,3.5875,0.2856,7.76,1,0,0,null,"","tmb.skill.spear.long_thuong.active_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",1.9924,1,5.724,0.4032,10.92,1,0,0,null,"","tmb.skill.spear.long_thuong.active_04.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",1.9344,1,5.4325,0.4284,11.64,1,0,0,null,"","tmb.skill.spear.long_thuong.active_04.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",1.56,1,5.3,0.42,12,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",1.7996,1,5.724,0.4032,10.92,1,0,0,null,"","tmb.skill.spear.long_thuong.active_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",1.7472,1,5.4325,0.4284,11.64,1,0,0,null,"","tmb.skill.spear.long_thuong.active_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.long_thuong.innate.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.long_thuong.innate.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.long_thuong.innate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.long_thuong.innate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.long_thuong.passive_01.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.long_thuong.passive_01.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.long_thuong.passive_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.long_thuong.passive_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.long_thuong.passive_02.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.long_thuong.passive_02.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.long_thuong.passive_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.long_thuong.passive_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.long_thuong.passive_03.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.long_thuong.passive_03.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.long_thuong.passive_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.long_thuong.passive_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.long_thuong.passive_04.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.long_thuong.passive_04.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.long_thuong.passive_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.long_thuong.passive_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.long_thuong.passive_05.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.long_thuong.passive_05.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.long_thuong.passive_05.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.long_thuong.passive_05.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.long_thuong.passive_05.divine.a","tmb.skill.spear.long_thuong.passive_05.divine.a","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.long_thuong.passive_05.divine.b","tmb.skill.spear.long_thuong.passive_05.divine.b","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",3.0014,3,7.56,0.816,41.86,1,0,0,null,"","tmb.skill.spear.long_thuong.ultimate.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",2.914,3,7.175,0.867,44.62,1,0,0,null,"","tmb.skill.spear.long_thuong.ultimate.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",2.35,3,7,0.85,46,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",2.711,3,7.56,0.816,41.86,1,0,0,null,"","tmb.skill.spear.long_thuong.ultimate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",2.632,3,7.175,0.867,44.62,1,0,0,null,"","tmb.skill.spear.long_thuong.ultimate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",3.2415,3,7.77,0.816,41.86,1,0,0,null,"","tmb.skill.spear.long_thuong.ultimate.divine.a","tmb.skill.spear.long_thuong.ultimate.divine.a","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",3.1471,3,7.385,0.867,44.62,1,0,0,null,"","tmb.skill.spear.long_thuong.ultimate.divine.b","tmb.skill.spear.long_thuong.ultimate.divine.b","CANDIDATE_GATED_SOURCE_PENDING"]
+  ],
+  "design": {
+    "coverage": "W01_W04_FROZEN_DETAIL",
+    "latest": {
+      "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/branches/10",
+      "identity": "Một trajectory hoặc same-target feedback, không echo root hoặc Song Đao combo.",
+      "signature": "Cửu Long Liệt Không"
+    },
+    "profile": {
+      "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/10",
+      "status": "PROPOSED_BRANCH_DIRECTION_NOT_NODE_ACCEPTANCE",
+      "loop": "Dẫn thương khí, hồi lưu và hội tụ khác phá giáp.",
+      "riskAI": "Mất vị trí/địch đi ngang; AI không hội tụ lúc sắp hụt, Hàn Ngọc giữ địch.",
+      "root": "Kim; Thủy quỹ đạo/Lôi tuyến concept.",
+      "labels": {
+        "a": "Vân Long",
+        "b": "Lưu Thủy"
+      },
+      "master_labels": {
+        "name": "Long Thương",
+        "a": "Vân Long",
+        "b": "Cửu Long"
+      },
+      "atlas_labels": {
+        "a": "Vân Long",
+        "b": "Cửu Long"
+      },
+      "label_conflict": true,
+      "source_elements": {
+        "human": [
+          "metal"
+        ],
+        "immortal": [
+          "metal"
+        ],
+        "divine": [
+          "metal"
+        ]
+      },
+      "source_tag_transition": false,
+      "lineages": {
+        "a": {
+          "label": "Vân Long",
+          "proposal": "Vân Long: A01/A02 nhiều hướng chọc, Thần lựa chọn tuyến trong root budget."
+        },
+        "b": {
+          "label": "Lưu Thủy",
+          "proposal": "Lưu Thủy: A03/A04 hội tụ và hồi lưu, Thần đòn nặng lúc địch ổn định, tốn thời gian."
+        }
+      },
+      "family_notes": [
+        {
+          "id": "tmb.skill.spear.long_thuong.active_01",
+          "proposal": "Điểm Thủy mở hướng",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/10/actions/0"
+        },
+        {
+          "id": "tmb.skill.spear.long_thuong.active_02",
+          "proposal": "Long Ảnh xuyên hướng hai",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/10/actions/1"
+        },
+        {
+          "id": "tmb.skill.spear.long_thuong.active_03",
+          "proposal": "Hồi Phong đòn hồi đúng đích",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/10/actions/2"
+        },
+        {
+          "id": "tmb.skill.spear.long_thuong.active_04",
+          "proposal": "Thương Hải hội tụ trước commit",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/10/actions/3"
+        },
+        {
+          "id": "tmb.skill.spear.long_thuong.ultimate",
+          "proposal": "Cửu Long nhiều tuyến định trước hoặc một tuyến hội tụ",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/10/actions/4"
+        },
+        {
+          "id": "tmb.skill.spear.long_thuong.passive_01",
+          "proposal": "Hướng thật",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/10/passives/0"
+        },
+        {
+          "id": "tmb.skill.spear.long_thuong.passive_02",
+          "proposal": "Hit hồi",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/10/passives/1"
+        },
+        {
+          "id": "tmb.skill.spear.long_thuong.passive_03",
+          "proposal": "Vị trí",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/10/passives/2"
+        },
+        {
+          "id": "tmb.skill.spear.long_thuong.passive_04",
+          "proposal": "Hội tụ",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/10/passives/3"
+        },
+        {
+          "id": "tmb.skill.spear.long_thuong.passive_05",
+          "proposal": "Đa tuyến hữu hạn",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/10/passives/4"
+        },
+        {
+          "id": "tmb.skill.spear.long_thuong.innate",
+          "proposal": "Giữ innate dẫn xuất đúng branch; review hỗ trợ vòng lặp, không thêm slot, cast, mastery hoặc trigger.",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/10/innate"
+        }
+      ]
+    },
+    "directions": [
+      {
+        "key": "spear/long_thuong/a",
+        "role": "Vân Long",
+        "status": "DESIGN_CONSOLIDATED; EXISTING CANDIDATES/OWNER/SOURCE/CONSUMER HOLD",
+        "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/20",
+        "decision": "A01 cap2 main receipt→A03 nếu hợp lệ, hoặc A02/A04 lane. Thần bent trajectory đúng bound prior, positive anchor contact mới leg2; HOLD. Authority 9207d046: bent only if strictly more unique eligible capped hits than straight (ties straight); primary in first-leg front-to-back cap, distinct targets, known legal terrain; leg2 only actual positive HP loss (own-root kill qualifies; shield-only does not); dedup cap3, fixed elbow.",
+        "tradeoff": "Chọn thẳng nếu địch thẳng hàng; lệch hàng mới dùng bent nếu có lợi; anchor miss hủy leg2, không chase.",
+        "ultimate": {
+          "human": "tmb.skill.spear.long_thuong.ultimate.human",
+          "immortal": "tmb.skill.spear.long_thuong.ultimate.immortal.a",
+          "divine": "tmb.skill.spear.long_thuong.ultimate.divine.a",
+          "name": "Cửu Long Liệt Không· Thiên Đạo Khai Lộ",
+          "sourceCap": 3,
+          "sourceRatio": 3.0014,
+          "sourceCast": 0.816,
+          "sourceCd": 41.86
+        },
+        "stage": {
+          "immortal": [
+            "tmb.skill.spear.long_thuong.active_01.immortal.a",
+            "tmb.skill.spear.long_thuong.active_02.immortal.a",
+            "tmb.skill.spear.long_thuong.active_03.immortal.a",
+            "tmb.skill.spear.long_thuong.active_04.immortal.a",
+            "tmb.skill.spear.long_thuong.innate.immortal.a",
+            "tmb.skill.spear.long_thuong.passive_01.immortal.a",
+            "tmb.skill.spear.long_thuong.passive_02.immortal.a",
+            "tmb.skill.spear.long_thuong.passive_03.immortal.a",
+            "tmb.skill.spear.long_thuong.passive_04.immortal.a",
+            "tmb.skill.spear.long_thuong.passive_05.immortal.a",
+            "tmb.skill.spear.long_thuong.ultimate.immortal.a"
+          ],
+          "divine": [
+            "tmb.skill.spear.long_thuong.active_01.divine.a",
+            "tmb.skill.spear.long_thuong.active_02.divine.a",
+            "tmb.skill.spear.long_thuong.active_03.divine.a",
+            "tmb.skill.spear.long_thuong.active_04.divine.a",
+            "tmb.skill.spear.long_thuong.innate.divine.a",
+            "tmb.skill.spear.long_thuong.passive_01.divine.a",
+            "tmb.skill.spear.long_thuong.passive_02.divine.a",
+            "tmb.skill.spear.long_thuong.passive_03.divine.a",
+            "tmb.skill.spear.long_thuong.passive_04.divine.a",
+            "tmb.skill.spear.long_thuong.passive_05.divine.a",
+            "tmb.skill.spear.long_thuong.ultimate.divine.a"
+          ]
+        },
+        "stage_authority": {
+          "rule": "tmb.skill.spear.long_thuong.<slot>.<tier>.a",
+          "verifiedSlots": 11,
+          "tiers": [
+            "immortal",
+            "divine"
+          ]
+        },
+        "prior_direction": {
+          "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/w04_divine_evolution_combat_loop_reconstruction/signature_combat_character_build_final_reforge/directions/2",
+          "record": {
+            "direction": "Vân Long A",
+            "loop": "A01 cap2 main receipt → A03 if legal receipt, or A02/A04 if lane useful → exact Divine A ultimate bent if better",
+            "loss": "no receipt refund, second segment canceled if anchor misses",
+            "measure": "unique useful lane hits and canceled secondary segments",
+            "admission": "A01 cap2, one own main-target receipt; legal geometry",
+            "passives": "P01/P03/P04 A01/A02; P02 basic",
+            "trade": "no B refund; anchor loss and cap",
+            "divine": "exact A ultimate bent route HOLD",
+            "metric": "unique useful hits/anchor loss"
+          }
+        },
+        "signature": {
+          "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/w04_divine_evolution_combat_loop_reconstruction/signature_combat_character_build_final_reforge/signatures/1",
+          "contract": {
+            "id": "tmb.skill.spear.long_thuong.ultimate.divine.a",
+            "name": "Cửu Long Liệt Không· Thiên Đạo Khai Lộ",
+            "status": "REFINED_RESEARCH_HOLD",
+            "title": "Vân Long Chiết Tuyến — capped route advantage + positive contact",
+            "mechanic": "At commitment compare straight and bent unique eligible counts after common cap3 and stable front-to-back ordering; strictly greater capped count, primary included in first-leg capped hits, two distinct targets, known legal terrain. Ties choose straight. Commit fixed origin/elbow/directions, total length <=7.56, half-width .85, bend <=45°. Never promote anchor ahead of earlier legal hits. On release first leg applies normal packets; second leg only if primary receives actual positive HP debit (kill by own root qualifies, shield-only/zero/missed/dead before hit fails), and cap remains. Dedup actor/encounter/generation across both legs, fixed elbow never follows target. No extra hit/XP/receipt/Hồi Lưu or terrain bypass.",
+            "counterplay": "Straight2/bent3 may qualify; straight3/bent4 ties at cap3, straight. Anchor zero HP or first leg cap exhausted cancels second leg. Measure actual extra unique useful hits vs best straight and lost anchor.",
+            "blocker": "_cast_targets 1898–1938 only supports straight .85 line; new terrain, sequential HP debit, rooted event ordering and no duplicate receipt require proof."
+          },
+          "selection_pointer": "/signatureSelection/1",
+          "selection": {
+            "id": "tmb.skill.spear.long_thuong.ultimate.divine.a",
+            "name": "Cửu Long Liệt Không· Thiên Đạo Khai Lộ",
+            "identity": "Vân Long Chiết Tuyến — capped route advantage + positive contact",
+            "decision": "DESIGN_SELECTED_IMPLEMENTATION_HOLD",
+            "blocker": "_cast_targets 1898–1938 only supports straight .85 line; new terrain, sequential HP debit, rooted event ordering and no duplicate receipt require proof.",
+            "contract": "Resolve original exact ID under authority.jsonPath.signatures; no rewrite or propagation."
+          }
+        },
+        "builds": [
+          {
+            "ref": "signature_skill_total_spear_combat_identity.builds[4]",
+            "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/20/builds/0",
+            "summary": {
+              "ref": "signature_skill_total_spear_combat_identity.builds[4]",
+              "name": "Vân du điều tuyến",
+              "axis": "Vân du điều tuyến"
+            },
+            "inherited": {
+              "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/w04_divine_evolution_combat_loop_reconstruction/signature_combat_character_build_final_reforge/builds/4",
+              "record": {
+                "role": "Vân Long A",
+                "id": "long_thuong.a",
+                "build": "Vân du điều tuyến",
+                "inputs": "Không Linh Hư Thể movement/cast; Thủy permanent attack/cast; Phản Ứng Nhanh; movement/cast gear if defined.",
+                "loop": "A01 cap2 makes one same-main-target receipt; A02/A04 cap1 choose legal heading; ultimate cap3; A03 receipt preference only; P01/P03/P04 A01/A02.",
+                "trade": "No lane receipt transfer, no forced priority, no extra CD reward. Geometry may yield only one target; 0/82 ultimate receipt activations remain open.",
+                "signatureApplication": "Only exact Divine A bent path research; mobility/cast affect preparation, not length or cap.",
+                "key": "long_thuong.a.1",
+                "stageBindings": [
+                  "tmb.skill.spear.long_thuong.ultimate.immortal.a",
+                  "tmb.skill.spear.long_thuong.ultimate.divine.a"
+                ],
+                "passiveScope": "P01/P03/P04 A01/A02; P02 basic",
+                "identityGate": "cast/movement affect preparation only; no bend/cap increase",
+                "comparison": "staggered vs straight cap3, positive vs zero HP anchor",
+                "status": "DESIGN_TEMPLATE_HOLD"
+              },
+              "earlier_pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/w04_divine_evolution_combat_loop_reconstruction/signature_skill_total_spear_combat_identity/builds/4"
+            },
+            "selection": {
+              "pointer": "/buildSelection/4",
+              "record": {
+                "key": "long_thuong.a.1",
+                "role": "Vân Long A",
+                "build": "Vân du điều tuyến",
+                "decision": "TEMPLATE_FROZEN_NOT_GRANTED",
+                "gate": "cast/movement affect preparation only; no bend/cap increase",
+                "stageBindings": "Use exact inherited stageBindings under authority.jsonPath.builds[key]."
+              }
+            },
+            "status": "DESIGN_TEMPLATE_ONLY_NOT_GRANTED"
+          },
+          {
+            "ref": "signature_skill_total_spear_combat_identity.builds[5]",
+            "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/20/builds/1",
+            "summary": {
+              "ref": "signature_skill_total_spear_combat_identity.builds[5]",
+              "name": "Khai lộ nhịp ổn định",
+              "axis": "Khai lộ nhịp ổn định theo actual effect/timing"
+            },
+            "inherited": {
+              "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/w04_divine_evolution_combat_loop_reconstruction/signature_combat_character_build_final_reforge/builds/5",
+              "record": {
+                "role": "Vân Long A",
+                "id": "long_thuong.a",
+                "build": "Khai lộ nhịp ổn định",
+                "inputs": "Vạn Pháp Đạo Thể eligible skill effect +10%, cast/CD recovery +8% each; Kim root; ATK/crit gear only declared consumers.",
+                "loop": "Prioritize actual capped useful lane damage, not target count alone; use shorter ordinary A01/A02 timers; keep basic P02 separate.",
+                "trade": "Vạn Pháp does not buff basic by default or grant echo. A03 consumes receipt without refund; do not fabricate independent payoff.",
+                "signatureApplication": "Only exact Divine A bent path research; mobility/cast affect preparation, not length or cap.",
+                "key": "long_thuong.a.2",
+                "stageBindings": [
+                  "tmb.skill.spear.long_thuong.ultimate.immortal.a",
+                  "tmb.skill.spear.long_thuong.ultimate.divine.a"
+                ],
+                "passiveScope": "P01/P03/P04 A01/A02; P02 basic",
+                "identityGate": "Vạn Pháp eligible skill/cast/CD only; no echo, no free damage per leg",
+                "comparison": "same gear opportunity, haste vs positioning",
+                "status": "DESIGN_TEMPLATE_HOLD"
+              },
+              "earlier_pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/w04_divine_evolution_combat_loop_reconstruction/signature_skill_total_spear_combat_identity/builds/5"
+            },
+            "selection": {
+              "pointer": "/buildSelection/5",
+              "record": {
+                "key": "long_thuong.a.2",
+                "role": "Vân Long A",
+                "build": "Khai lộ nhịp ổn định",
+                "decision": "TEMPLATE_FROZEN_NOT_GRANTED",
+                "gate": "Vạn Pháp eligible skill/cast/CD only; no echo, no free damage per leg",
+                "stageBindings": "Use exact inherited stageBindings under authority.jsonPath.builds[key]."
+              }
+            },
+            "status": "DESIGN_TEMPLATE_ONLY_NOT_GRANTED"
+          }
+        ]
+      },
+      {
+        "key": "spear/long_thuong/b",
+        "role": "Lưu Thủy",
+        "status": "DESIGN_CONSOLIDATED; EXISTING CANDIDATES/OWNER/SOURCE/CONSUMER HOLD",
+        "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/21",
+        "decision": "A01 own 3s receipt→A03 same-target useful feedback; exact Divine A04 alternate sink bounded research nếu A03 due≥expiry; Thần ultimate cap1 một hit, không echo65/35.",
+        "tradeoff": "A03 hoặc A04, không cả hai; đổi đích/expiry dùng ordinary, không CD speed tạo receipt.",
+        "ultimate": {
+          "human": "tmb.skill.spear.long_thuong.ultimate.human",
+          "immortal": "tmb.skill.spear.long_thuong.ultimate.immortal.b",
+          "divine": "tmb.skill.spear.long_thuong.ultimate.divine.b",
+          "name": "Cửu Long Liệt Không· Thần Vực Quy Nhất",
+          "sourceCap": 3,
+          "sourceRatio": 2.914,
+          "sourceCast": 0.867,
+          "sourceCd": 44.62
+        },
+        "stage": {
+          "immortal": [
+            "tmb.skill.spear.long_thuong.active_01.immortal.b",
+            "tmb.skill.spear.long_thuong.active_02.immortal.b",
+            "tmb.skill.spear.long_thuong.active_03.immortal.b",
+            "tmb.skill.spear.long_thuong.active_04.immortal.b",
+            "tmb.skill.spear.long_thuong.innate.immortal.b",
+            "tmb.skill.spear.long_thuong.passive_01.immortal.b",
+            "tmb.skill.spear.long_thuong.passive_02.immortal.b",
+            "tmb.skill.spear.long_thuong.passive_03.immortal.b",
+            "tmb.skill.spear.long_thuong.passive_04.immortal.b",
+            "tmb.skill.spear.long_thuong.passive_05.immortal.b",
+            "tmb.skill.spear.long_thuong.ultimate.immortal.b"
+          ],
+          "divine": [
+            "tmb.skill.spear.long_thuong.active_01.divine.b",
+            "tmb.skill.spear.long_thuong.active_02.divine.b",
+            "tmb.skill.spear.long_thuong.active_03.divine.b",
+            "tmb.skill.spear.long_thuong.active_04.divine.b",
+            "tmb.skill.spear.long_thuong.innate.divine.b",
+            "tmb.skill.spear.long_thuong.passive_01.divine.b",
+            "tmb.skill.spear.long_thuong.passive_02.divine.b",
+            "tmb.skill.spear.long_thuong.passive_03.divine.b",
+            "tmb.skill.spear.long_thuong.passive_04.divine.b",
+            "tmb.skill.spear.long_thuong.passive_05.divine.b",
+            "tmb.skill.spear.long_thuong.ultimate.divine.b"
+          ]
+        },
+        "stage_authority": {
+          "rule": "tmb.skill.spear.long_thuong.<slot>.<tier>.b",
+          "verifiedSlots": 11,
+          "tiers": [
+            "immortal",
+            "divine"
+          ]
+        },
+        "prior_direction": {
+          "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/w04_divine_evolution_combat_loop_reconstruction/signature_combat_character_build_final_reforge/directions/3",
+          "record": {
+            "direction": "Lưu Thủy B",
+            "loop": "A01 own 3s receipt → A03 useful same-target current CD feedback; exact Divine A04 alternate sink only if bounded nonzero and A03 due >= expiry",
+            "loss": "wrong/dead target, expired receipt, A04 forfeits A03, fixed recovery",
+            "measure": "receipt utilization, useful HP, casts, expiry and deaths",
+            "admission": "own A01 3s receipt; same target positive HP; A03 feedback 10%",
+            "passives": "P01 cast/P03 outgoing/P04 CD A03/A04; P02 basic",
+            "trade": "A04 forfeits A03; fast CD can remove sink opportunity",
+            "divine": "exact Divine A04 alternate sink retained HOLD, no ultimate echo",
+            "metric": "receipt use/expiry, useful cooldown, survival"
+          }
+        },
+        "signature": null,
+        "builds": [
+          {
+            "ref": "signature_skill_total_spear_combat_identity.builds[6]",
+            "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/21/builds/0",
+            "summary": {
+              "ref": "signature_skill_total_spear_combat_identity.builds[6]",
+              "name": "Hồi Lưu thi pháp",
+              "axis": "Hồi Lưu thi pháp; Thủy không tự buff CD"
+            },
+            "inherited": {
+              "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/w04_divine_evolution_combat_loop_reconstruction/signature_combat_character_build_final_reforge/builds/6",
+              "record": {
+                "role": "Lưu Thủy B",
+                "id": "long_thuong.b",
+                "build": "Hồi Lưu thi pháp",
+                "inputs": "Thủy attack/cast; Vạn Pháp Đạo Thể eligible cast/CD; Phản Ứng Nhanh; compatible cast/CD gear.",
+                "loop": "A01->own A03 10% current-cast feedback; P01 cast/P03 outgoing/P04 CD scoped A03/A04. Exact Divine A04 bounded alternate sink research only.",
+                "trade": "A04 forfeits A03 payoff; faster CD can improve A03 availability and reduce alternate-sink opportunities. No forced priority/extra hit/echo.",
+                "signatureApplication": "A04 bounded alternate sink research, no echo or refund from ultimate.",
+                "key": "long_thuong.b.1",
+                "stageBindings": [
+                  "tmb.skill.spear.long_thuong.ultimate.immortal.b",
+                  "tmb.skill.spear.long_thuong.ultimate.divine.b"
+                ],
+                "passiveScope": "P01 cast/P03 outgoing/P04 CD A03/A04; P02 basic",
+                "identityGate": "P01 retained, P04 faster A03 may remove A04 opportunity; no receipt duration modification",
+                "comparison": "A03 ready before/after expiry; one sink only",
+                "status": "DESIGN_TEMPLATE_HOLD"
+              },
+              "earlier_pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/w04_divine_evolution_combat_loop_reconstruction/signature_skill_total_spear_combat_identity/builds/6"
+            },
+            "selection": {
+              "pointer": "/buildSelection/6",
+              "record": {
+                "key": "long_thuong.b.1",
+                "role": "Lưu Thủy B",
+                "build": "Hồi Lưu thi pháp",
+                "decision": "TEMPLATE_FROZEN_NOT_GRANTED",
+                "gate": "P01 retained, P04 faster A03 may remove A04 opportunity; no receipt duration modification",
+                "stageBindings": "Use exact inherited stageBindings under authority.jsonPath.builds[key]."
+              }
+            },
+            "status": "DESIGN_TEMPLATE_ONLY_NOT_GRANTED"
+          },
+          {
+            "ref": "signature_skill_total_spear_combat_identity.builds[7]",
+            "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/21/builds/1",
+            "summary": {
+              "ref": "signature_skill_total_spear_combat_identity.builds[7]",
+              "name": "Thương kích cận chiến bền",
+              "axis": "Cận chiến bền; basic/sustain không tạo Hồi Lưu"
+            },
+            "inherited": {
+              "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/w04_divine_evolution_combat_loop_reconstruction/signature_combat_character_build_final_reforge/builds/7",
+              "record": {
+                "role": "Lưu Thủy B",
+                "id": "long_thuong.b",
+                "build": "Thương kích cận chiến bền",
+                "inputs": "Đấu Chiến Chi Thể basic damage +15%, speed +10%, basic-only penetration +8%, crit resist +8pp; Thao Thiết awakened sustain; Mộc root and HP gear.",
+                "loop": "Basic fills legal downtime, P02 only basic; ordinary A01/A03 feedback when receipt usable, A04/ultimate one-hit fallback.",
+                "trade": "Basic-only penetration must not leak into active; Thao Thiết actual +1 expedition Supply trade; no kill/heal duplication.",
+                "signatureApplication": "A04 bounded alternate sink research, no echo or refund from ultimate.",
+                "key": "long_thuong.b.2",
+                "stageBindings": [
+                  "tmb.skill.spear.long_thuong.ultimate.immortal.b",
+                  "tmb.skill.spear.long_thuong.ultimate.divine.b"
+                ],
+                "passiveScope": "P01 cast/P03 outgoing/P04 CD A03/A04; P02 basic",
+                "identityGate": "Đấu Chiến basic-only penetration/speed; Thao Thiết earned kill; Mộc HP; no active leakage",
+                "comparison": "basic downtime vs haste, supply and survival",
+                "status": "DESIGN_TEMPLATE_HOLD"
+              },
+              "earlier_pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/w04_divine_evolution_combat_loop_reconstruction/signature_skill_total_spear_combat_identity/builds/7"
+            },
+            "selection": {
+              "pointer": "/buildSelection/7",
+              "record": {
+                "key": "long_thuong.b.2",
+                "role": "Lưu Thủy B",
+                "build": "Thương kích cận chiến bền",
+                "decision": "TEMPLATE_FROZEN_NOT_GRANTED",
+                "gate": "Đấu Chiến basic-only penetration/speed; Thao Thiết earned kill; Mộc HP; no active leakage",
+                "stageBindings": "Use exact inherited stageBindings under authority.jsonPath.builds[key]."
+              }
+            },
+            "status": "DESIGN_TEMPLATE_ONLY_NOT_GRANTED"
+          }
+        ]
+      }
+    ]
+  }
 }

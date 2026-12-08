@@ -1,6 +1,6 @@
 {
   "schema": "tmb-skill-studio-branch-v1",
-  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "source_ref": "d476f4b3b19b936d2ea5522547217fb332b19e88",
   "key": "blade/tram_phach_dao",
   "name": "Trảm Phách Đao",
   "wave": "W02",
@@ -97,5 +97,554 @@
     ["tmb.skill.blade.tram_phach_dao.ultimate.immortal.b","Trảm Phách Đoạn Thiên · Định Phách","tmb.skill.blade.tram_phach_dao.ultimate","immortal","b","tmb.skill.blade.tram_phach_dao.ultimate.human","",1,87,false],
     ["tmb.skill.blade.tram_phach_dao.ultimate.rare.a","Trảm Phách Đoạn Thiên · Mạch Đao · Dị Thừa","tmb.skill.blade.tram_phach_dao.ultimate","divine","a","tmb.skill.blade.tram_phach_dao.ultimate.divine.a","rare_divine",1,90,false],
     ["tmb.skill.blade.tram_phach_dao.ultimate.rare.b","Trảm Phách Đoạn Thiên · Định Phách · Dị Thừa","tmb.skill.blade.tram_phach_dao.ultimate","divine","b","tmb.skill.blade.tram_phach_dao.ultimate.divine.b","rare_divine",1,91,false]
-  ]
+  ],
+  "workspace_schema": "tmb-skill-studio-workspace-v2",
+  "source_fields": [
+    "effect",
+    "element",
+    "shape",
+    "damage_ratio",
+    "target_limit",
+    "range",
+    "cast_time",
+    "cooldown",
+    "hit_count",
+    "power",
+    "duration",
+    "health_cost_ratio",
+    "source_codex_id",
+    "parent_skill_id",
+    "replaces_skill_id",
+    "candidate_status"
+  ],
+  "source_rows": [
+    ["damage","metal","single_target",1.624,1,2.9,0.2069,6.0345,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.active_01.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.689,1,2.9,0.2069,5.8024,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.active_01.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.4,1,2.5,0.24,7,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.512,1,2.7,0.2222,6.4815,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.active_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.5725,1,2.7,0.2222,6.2322,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.active_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",1.102,3,4.872,0.3017,8.1897,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.active_02.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",1.1461,3,4.872,0.3017,7.8747,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.active_02.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",0.95,3,4.2,0.35,9.5,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",1.026,3,4.536,0.3241,8.7963,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.active_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",1.067,3,4.536,0.3241,8.458,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.active_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mark","metal","single_target",2.03,1,2.9,0.6466,10.3448,1,1.14,6,null,"","tmb.skill.blade.tram_phach_dao.active_03.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mark","metal","single_target",2.1112,1,2.9,0.6466,9.9469,1,1.14,6,null,"","tmb.skill.blade.tram_phach_dao.active_03.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mark","metal","single_target",1.75,1,2.5,0.75,12,1,1.08,4,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mark","metal","single_target",1.89,1,2.7,0.6944,11.1111,1,1.11,5,null,"","tmb.skill.blade.tram_phach_dao.active_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mark","metal","single_target",1.9656,1,2.7,0.6944,10.6838,1,1.11,5,null,"","tmb.skill.blade.tram_phach_dao.active_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mobility","metal","single_target",0,1,5.8,0.0862,9.4828,1,0,0.522,null,"","tmb.skill.blade.tram_phach_dao.active_04.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mobility","metal","single_target",0,1,5.8,0.0862,9.118,1,0,0.522,null,"","tmb.skill.blade.tram_phach_dao.active_04.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mobility","metal","single_target",0,1,5,0.1,11,1,0,0.45,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mobility","metal","single_target",0,1,5.4,0.0926,10.1852,1,0,0.486,null,"","tmb.skill.blade.tram_phach_dao.active_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mobility","metal","single_target",0,1,5.4,0.0926,9.7934,1,0,0.486,null,"","tmb.skill.blade.tram_phach_dao.active_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.innate.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.innate.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.innate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.innate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.passive_01.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.passive_01.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.passive_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.passive_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.passive_02.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.passive_02.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.passive_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.passive_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.passive_03.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.passive_03.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.passive_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.passive_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.passive_04.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.passive_04.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.passive_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.passive_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.passive_05.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.passive_05.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.passive_05.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.passive_05.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.passive_05.divine.a","tmb.skill.blade.tram_phach_dao.passive_05.divine.a","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.passive_05.divine.b","tmb.skill.blade.tram_phach_dao.passive_05.divine.b","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mark","metal","single_target",4.176,1,3.48,1.1638,29.3103,1,1.14,6,null,"","tmb.skill.blade.tram_phach_dao.ultimate.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mark","metal","single_target",4.343,1,3.48,1.1638,28.183,1,1.14,6,null,"","tmb.skill.blade.tram_phach_dao.ultimate.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mark","metal","single_target",3.6,1,3,1.35,34,1,1.08,4,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mark","metal","single_target",3.888,1,3.24,1.25,31.4815,1,1.11,5,null,"","tmb.skill.blade.tram_phach_dao.ultimate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mark","metal","single_target",4.0435,1,3.24,1.25,30.2707,1,1.11,5,null,"","tmb.skill.blade.tram_phach_dao.ultimate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",4.464,1,3.72,1.0887,27.4194,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.ultimate.divine.a","tmb.skill.blade.tram_phach_dao.ultimate.divine.a","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",4.6426,1,3.72,1.0887,26.3648,1,0,0,null,"","tmb.skill.blade.tram_phach_dao.ultimate.divine.b","tmb.skill.blade.tram_phach_dao.ultimate.divine.b","CANDIDATE_GATED_SOURCE_PENDING"]
+  ],
+  "design": {
+    "coverage": "W01_W04_FROZEN_DETAIL",
+    "latest": {
+      "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/branches/4",
+      "identity": "Private wound và team opening khác Kiếm Trận geometry mark và armor-down thật.",
+      "signature": "Trảm Phách Đoạn Thiên"
+    },
+    "profile": {
+      "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/4",
+      "status": "PROPOSED_BRANCH_DIRECTION_NOT_NODE_ACCEPTANCE",
+      "loop": "Phách Ấn mở điểm yếu, không Sát Kiếm đổi tên.",
+      "riskAI": "Ấn giải/hết hạn; AI kiểm tra chủ/đích sống, không lặp lên miễn nhiễm; phối hợp Cung.",
+      "root": "Kim; U Minh ấn linh hồn concept.",
+      "labels": {
+        "a": "Mạch Trảm",
+        "b": "Định Phách"
+      },
+      "master_labels": {
+        "name": "Trảm Phách Đao",
+        "a": "Phách Ấn",
+        "b": "Đoạn Thiên"
+      },
+      "atlas_labels": {
+        "a": "Phách Ấn",
+        "b": "Đoạn Thiên"
+      },
+      "label_conflict": true,
+      "source_elements": {
+        "human": [
+          "metal"
+        ],
+        "immortal": [
+          "metal"
+        ],
+        "divine": [
+          "metal"
+        ]
+      },
+      "source_tag_transition": false,
+      "lineages": {
+        "a": {
+          "label": "Mạch Trảm",
+          "proposal": "Mạch Trảm: A02/A04 dùng ấn đánh điểm cứng; Thần ưu tiên damage hữu ích lên phòng cao."
+        },
+        "b": {
+          "label": "Định Phách",
+          "proposal": "Định Phách: A03/ultimate duy trì ấn tạo cửa sổ đồng đội; Thần thiên debuff đúng kênh thay burst."
+        }
+      },
+      "family_notes": [
+        {
+          "id": "tmb.skill.blade.tram_phach_dao.active_01",
+          "proposal": "Trảm Phách mở giao tranh",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/4/actions/0"
+        },
+        {
+          "id": "tmb.skill.blade.tram_phach_dao.active_02",
+          "proposal": "Vân Giáp đánh tuyến chống địch cứng",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/4/actions/1"
+        },
+        {
+          "id": "tmb.skill.blade.tram_phach_dao.active_03",
+          "proposal": "Phách Ấn dấu có hạn",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/4/actions/2"
+        },
+        {
+          "id": "tmb.skill.blade.tram_phach_dao.active_04",
+          "proposal": "Đột tới góc hợp lệ",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/4/actions/3"
+        },
+        {
+          "id": "tmb.skill.blade.tram_phach_dao.ultimate",
+          "proposal": "Đoạn Thiên nâng/tiêu ấn theo lựa chọn",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/4/actions/4"
+        },
+        {
+          "id": "tmb.skill.blade.tram_phach_dao.passive_01",
+          "proposal": "Địch cứng",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/4/passives/0"
+        },
+        {
+          "id": "tmb.skill.blade.tram_phach_dao.passive_02",
+          "proposal": "Ấn còn hạn",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/4/passives/1"
+        },
+        {
+          "id": "tmb.skill.blade.tram_phach_dao.passive_03",
+          "proposal": "Xuyên tuyến",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/4/passives/2"
+        },
+        {
+          "id": "tmb.skill.blade.tram_phach_dao.passive_04",
+          "proposal": "Tiêu ấn",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/4/passives/3"
+        },
+        {
+          "id": "tmb.skill.blade.tram_phach_dao.passive_05",
+          "proposal": "Hỗ trợ đúng đích",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/4/passives/4"
+        },
+        {
+          "id": "tmb.skill.blade.tram_phach_dao.innate",
+          "proposal": "Giữ innate dẫn xuất đúng branch; review hỗ trợ vòng lặp, không thêm slot, cast, mastery hoặc trigger.",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/4/innate"
+        }
+      ]
+    },
+    "directions": [
+      {
+        "key": "blade/tram_phach_dao/a",
+        "role": "Mạch Trảm",
+        "status": "DESIGN_CONSOLIDATED; EXISTING CANDIDATES/OWNER/SOURCE/CONSUMER HOLD",
+        "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/8",
+        "decision": "A03 private same-owner/generation mark→A01/A02 named useful sink; Thần giữ scoped ultimate feedback candidate, named sink/refund HOLD.",
+        "tradeoff": "Ordinary khi mất mark/đích; source basic/first-hit sink khác proposal, không chuyển refund cho ally.",
+        "ultimate": {
+          "human": "tmb.skill.blade.tram_phach_dao.ultimate.human",
+          "immortal": "tmb.skill.blade.tram_phach_dao.ultimate.immortal.a",
+          "divine": "tmb.skill.blade.tram_phach_dao.ultimate.divine.a",
+          "name": "Trảm Phách Đoạn Thiên · Mạch Trảm Thiên Ấn",
+          "sourceCap": 1,
+          "sourceRatio": 4.176,
+          "sourceCast": 1.1638,
+          "sourceCd": 29.3103
+        },
+        "stage": {
+          "immortal": [
+            "tmb.skill.blade.tram_phach_dao.active_01.immortal.a",
+            "tmb.skill.blade.tram_phach_dao.active_02.immortal.a",
+            "tmb.skill.blade.tram_phach_dao.active_03.immortal.a",
+            "tmb.skill.blade.tram_phach_dao.active_04.immortal.a",
+            "tmb.skill.blade.tram_phach_dao.innate.immortal.a",
+            "tmb.skill.blade.tram_phach_dao.passive_01.immortal.a",
+            "tmb.skill.blade.tram_phach_dao.passive_02.immortal.a",
+            "tmb.skill.blade.tram_phach_dao.passive_03.immortal.a",
+            "tmb.skill.blade.tram_phach_dao.passive_04.immortal.a",
+            "tmb.skill.blade.tram_phach_dao.passive_05.immortal.a",
+            "tmb.skill.blade.tram_phach_dao.ultimate.immortal.a"
+          ],
+          "divine": [
+            "tmb.skill.blade.tram_phach_dao.active_01.divine.a",
+            "tmb.skill.blade.tram_phach_dao.active_02.divine.a",
+            "tmb.skill.blade.tram_phach_dao.active_03.divine.a",
+            "tmb.skill.blade.tram_phach_dao.active_04.divine.a",
+            "tmb.skill.blade.tram_phach_dao.innate.divine.a",
+            "tmb.skill.blade.tram_phach_dao.passive_01.divine.a",
+            "tmb.skill.blade.tram_phach_dao.passive_02.divine.a",
+            "tmb.skill.blade.tram_phach_dao.passive_03.divine.a",
+            "tmb.skill.blade.tram_phach_dao.passive_04.divine.a",
+            "tmb.skill.blade.tram_phach_dao.passive_05.divine.a",
+            "tmb.skill.blade.tram_phach_dao.ultimate.divine.a"
+          ]
+        },
+        "stage_authority": {
+          "rule": "tmb.skill.blade.tram_phach_dao.<slot>.<tier>.a",
+          "verifiedSlots": 11,
+          "tiers": [
+            "immortal",
+            "divine"
+          ]
+        },
+        "prior_direction": null,
+        "signature": null,
+        "builds": [
+          {
+            "ref": "W02W03-B05",
+            "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/8/builds/0",
+            "summary": {
+              "ref": "W02W03-B05",
+              "set": "design.set.01",
+              "root": "metal",
+              "axis": "Crit đúng payoff"
+            },
+            "inherited": {
+              "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/core_combat_loop_character_build_reconstruction/combat_mechanic_character_identity_authority_closure/builds/4",
+              "record": {
+                "id": "W02W03-B05",
+                "priorIndex": 4,
+                "branch": "tram_phach_dao",
+                "line": "a",
+                "name": "Mạch Trảm",
+                "root": {
+                  "element": "metal",
+                  "purity": 100,
+                  "gate": "DEFAULT_OFF"
+                },
+                "setId": "design.set.01",
+                "setName": "Sát Tinh",
+                "identityDesign": "Bạch Hổ; Huyền Nguyệt thể; Hấp Tấp cả hai chiều",
+                "identityStatus": "HOLD, actual profile not established; bloodline alternatives not simultaneous; preserve all drawbacks",
+                "consumer": "direct_modifiers 2934,2977–2982; MapBattleV2 1488–1515",
+                "condition": "Direct skill critical hit after real crit roll; no guaranteed crit or skill-state producer.",
+                "status": "TEMPLATE_ONLY_ROOT_OFF; earned/identity/actual mechanism HOLD",
+                "stages": [
+                  {
+                    "realm": 11,
+                    "bodyRealm": 11,
+                    "slotIds": [
+                      "tmb.skill.blade.tram_phach_dao.active_01.immortal.a",
+                      "tmb.skill.blade.tram_phach_dao.active_02.immortal.a",
+                      "tmb.skill.blade.tram_phach_dao.active_03.immortal.a",
+                      "tmb.skill.blade.tram_phach_dao.active_04.immortal.a",
+                      "tmb.skill.blade.tram_phach_dao.ultimate.immortal.a"
+                    ]
+                  },
+                  {
+                    "realm": 21,
+                    "bodyRealm": 21,
+                    "slotIds": [
+                      "tmb.skill.blade.tram_phach_dao.active_01.divine.a",
+                      "tmb.skill.blade.tram_phach_dao.active_02.divine.a",
+                      "tmb.skill.blade.tram_phach_dao.active_03.divine.a",
+                      "tmb.skill.blade.tram_phach_dao.active_04.divine.a",
+                      "tmb.skill.blade.tram_phach_dao.ultimate.divine.a"
+                    ]
+                  }
+                ]
+              }
+            },
+            "selection": null,
+            "status": "DESIGN_TEMPLATE_ONLY_NOT_GRANTED"
+          },
+          {
+            "ref": "W02W03-B06",
+            "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/8/builds/1",
+            "summary": {
+              "ref": "W02W03-B06",
+              "set": "design.set.17",
+              "root": "water",
+              "axis": "Owned live status thật, không armor-down giả"
+            },
+            "inherited": {
+              "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/core_combat_loop_character_build_reconstruction/combat_mechanic_character_identity_authority_closure/builds/5",
+              "record": {
+                "id": "W02W03-B06",
+                "priorIndex": 5,
+                "branch": "tram_phach_dao",
+                "line": "a",
+                "name": "Mạch Trảm",
+                "root": {
+                  "element": "water",
+                  "purity": 100,
+                  "gate": "DEFAULT_OFF"
+                },
+                "setId": "design.set.17",
+                "setName": "Huyền Ấn",
+                "identityDesign": "Bạch Hổ; Huyền Nguyệt thể; Hấp Tấp cả hai chiều",
+                "identityStatus": "HOLD, actual profile not established; bloodline alternatives not simultaneous; preserve all drawbacks",
+                "consumer": "has_owned_status 2770–2790; status_context_bonus 1870–1898; status_duration_factor 2807–2816",
+                "condition": "3pc owned eligible slow/mark earned loadout; 4pc own live debuff includes own mark, excludes other/expired; no armor-down/shared mark.",
+                "status": "TEMPLATE_ONLY_ROOT_OFF; earned/identity/actual mechanism HOLD",
+                "stages": [
+                  {
+                    "realm": 11,
+                    "bodyRealm": 11,
+                    "slotIds": [
+                      "tmb.skill.blade.tram_phach_dao.active_01.immortal.a",
+                      "tmb.skill.blade.tram_phach_dao.active_02.immortal.a",
+                      "tmb.skill.blade.tram_phach_dao.active_03.immortal.a",
+                      "tmb.skill.blade.tram_phach_dao.active_04.immortal.a",
+                      "tmb.skill.blade.tram_phach_dao.ultimate.immortal.a"
+                    ]
+                  },
+                  {
+                    "realm": 21,
+                    "bodyRealm": 21,
+                    "slotIds": [
+                      "tmb.skill.blade.tram_phach_dao.active_01.divine.a",
+                      "tmb.skill.blade.tram_phach_dao.active_02.divine.a",
+                      "tmb.skill.blade.tram_phach_dao.active_03.divine.a",
+                      "tmb.skill.blade.tram_phach_dao.active_04.divine.a",
+                      "tmb.skill.blade.tram_phach_dao.ultimate.divine.a"
+                    ]
+                  }
+                ]
+              }
+            },
+            "selection": null,
+            "status": "DESIGN_TEMPLATE_ONLY_NOT_GRANTED"
+          }
+        ]
+      },
+      {
+        "key": "blade/tram_phach_dao/b",
+        "role": "Định Phách",
+        "status": "DESIGN_CONSOLIDATED; EXISTING CANDIDATES/OWNER/SOURCE/CONSUMER HOLD",
+        "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/9",
+        "decision": "A03/ultimate mở giao tranh; Thần giữ team mark strongest-only candidate HOLD cho tới recipient/expiry/useful sink rõ.",
+        "tradeoff": "Fallback private source mark nếu thiếu consumer; không buff team, stack caster hoặc private refund A.",
+        "ultimate": {
+          "human": "tmb.skill.blade.tram_phach_dao.ultimate.human",
+          "immortal": "tmb.skill.blade.tram_phach_dao.ultimate.immortal.b",
+          "divine": "tmb.skill.blade.tram_phach_dao.ultimate.divine.b",
+          "name": "Trảm Phách Đoạn Thiên · Định Phách Thiên Ấn",
+          "sourceCap": 1,
+          "sourceRatio": 4.343,
+          "sourceCast": 1.1638,
+          "sourceCd": 28.183
+        },
+        "stage": {
+          "immortal": [
+            "tmb.skill.blade.tram_phach_dao.active_01.immortal.b",
+            "tmb.skill.blade.tram_phach_dao.active_02.immortal.b",
+            "tmb.skill.blade.tram_phach_dao.active_03.immortal.b",
+            "tmb.skill.blade.tram_phach_dao.active_04.immortal.b",
+            "tmb.skill.blade.tram_phach_dao.innate.immortal.b",
+            "tmb.skill.blade.tram_phach_dao.passive_01.immortal.b",
+            "tmb.skill.blade.tram_phach_dao.passive_02.immortal.b",
+            "tmb.skill.blade.tram_phach_dao.passive_03.immortal.b",
+            "tmb.skill.blade.tram_phach_dao.passive_04.immortal.b",
+            "tmb.skill.blade.tram_phach_dao.passive_05.immortal.b",
+            "tmb.skill.blade.tram_phach_dao.ultimate.immortal.b"
+          ],
+          "divine": [
+            "tmb.skill.blade.tram_phach_dao.active_01.divine.b",
+            "tmb.skill.blade.tram_phach_dao.active_02.divine.b",
+            "tmb.skill.blade.tram_phach_dao.active_03.divine.b",
+            "tmb.skill.blade.tram_phach_dao.active_04.divine.b",
+            "tmb.skill.blade.tram_phach_dao.innate.divine.b",
+            "tmb.skill.blade.tram_phach_dao.passive_01.divine.b",
+            "tmb.skill.blade.tram_phach_dao.passive_02.divine.b",
+            "tmb.skill.blade.tram_phach_dao.passive_03.divine.b",
+            "tmb.skill.blade.tram_phach_dao.passive_04.divine.b",
+            "tmb.skill.blade.tram_phach_dao.passive_05.divine.b",
+            "tmb.skill.blade.tram_phach_dao.ultimate.divine.b"
+          ]
+        },
+        "stage_authority": {
+          "rule": "tmb.skill.blade.tram_phach_dao.<slot>.<tier>.b",
+          "verifiedSlots": 11,
+          "tiers": [
+            "immortal",
+            "divine"
+          ]
+        },
+        "prior_direction": null,
+        "signature": null,
+        "builds": [
+          {
+            "ref": "W02W03-B07",
+            "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/9/builds/0",
+            "summary": {
+              "ref": "W02W03-B07",
+              "set": "design.set.17",
+              "root": "water",
+              "axis": "Status của chính chủ nếu hợp lệ"
+            },
+            "inherited": {
+              "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/core_combat_loop_character_build_reconstruction/combat_mechanic_character_identity_authority_closure/builds/6",
+              "record": {
+                "id": "W02W03-B07",
+                "priorIndex": 6,
+                "branch": "tram_phach_dao",
+                "line": "b",
+                "name": "Định Phách",
+                "root": {
+                  "element": "water",
+                  "purity": 100,
+                  "gate": "DEFAULT_OFF"
+                },
+                "setId": "design.set.17",
+                "setName": "Huyền Ấn",
+                "identityDesign": "Tử Vi Đế Mệnh chỉ leader thật; Huyền Vũ",
+                "identityStatus": "HOLD, actual profile not established; bloodline alternatives not simultaneous; preserve all drawbacks",
+                "consumer": "has_owned_status 2770–2790; status_context_bonus 1870–1898; status_duration_factor 2807–2816",
+                "condition": "3pc owned eligible slow/mark earned loadout; 4pc own live debuff includes own mark, excludes other/expired; no armor-down/shared mark.",
+                "status": "TEMPLATE_ONLY_ROOT_OFF; earned/identity/actual mechanism HOLD",
+                "stages": [
+                  {
+                    "realm": 11,
+                    "bodyRealm": 11,
+                    "slotIds": [
+                      "tmb.skill.blade.tram_phach_dao.active_01.immortal.b",
+                      "tmb.skill.blade.tram_phach_dao.active_02.immortal.b",
+                      "tmb.skill.blade.tram_phach_dao.active_03.immortal.b",
+                      "tmb.skill.blade.tram_phach_dao.active_04.immortal.b",
+                      "tmb.skill.blade.tram_phach_dao.ultimate.immortal.b"
+                    ]
+                  },
+                  {
+                    "realm": 21,
+                    "bodyRealm": 21,
+                    "slotIds": [
+                      "tmb.skill.blade.tram_phach_dao.active_01.divine.b",
+                      "tmb.skill.blade.tram_phach_dao.active_02.divine.b",
+                      "tmb.skill.blade.tram_phach_dao.active_03.divine.b",
+                      "tmb.skill.blade.tram_phach_dao.active_04.divine.b",
+                      "tmb.skill.blade.tram_phach_dao.ultimate.divine.b"
+                    ]
+                  }
+                ]
+              }
+            },
+            "selection": null,
+            "status": "DESIGN_TEMPLATE_ONLY_NOT_GRANTED"
+          },
+          {
+            "ref": "W02W03-B08",
+            "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/9/builds/1",
+            "summary": {
+              "ref": "W02W03-B08",
+              "set": "design.set.07",
+              "root": "earth",
+              "axis": "Sống đủ lâu để mở combat, không cộng đội hình mặc định"
+            },
+            "inherited": {
+              "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/core_combat_loop_character_build_reconstruction/combat_mechanic_character_identity_authority_closure/builds/7",
+              "record": {
+                "id": "W02W03-B08",
+                "priorIndex": 7,
+                "branch": "tram_phach_dao",
+                "line": "b",
+                "name": "Định Phách",
+                "root": {
+                  "element": "earth",
+                  "purity": 100,
+                  "gate": "DEFAULT_OFF"
+                },
+                "setId": "design.set.07",
+                "setName": "Hộ Sơn",
+                "identityDesign": "Tử Vi Đế Mệnh chỉ leader thật; Huyền Vũ",
+                "identityStatus": "HOLD, actual profile not established; bloodline alternatives not simultaneous; preserve all drawbacks",
+                "consumer": "direct_modifiers 2932,2955,2974–2975",
+                "condition": "Incoming direct; 4pc individual premitigation packet≥20% own MaxHP, not summed cast; no shield/cover creation.",
+                "status": "TEMPLATE_ONLY_ROOT_OFF; earned/identity/actual mechanism HOLD",
+                "stages": [
+                  {
+                    "realm": 11,
+                    "bodyRealm": 11,
+                    "slotIds": [
+                      "tmb.skill.blade.tram_phach_dao.active_01.immortal.b",
+                      "tmb.skill.blade.tram_phach_dao.active_02.immortal.b",
+                      "tmb.skill.blade.tram_phach_dao.active_03.immortal.b",
+                      "tmb.skill.blade.tram_phach_dao.active_04.immortal.b",
+                      "tmb.skill.blade.tram_phach_dao.ultimate.immortal.b"
+                    ]
+                  },
+                  {
+                    "realm": 21,
+                    "bodyRealm": 21,
+                    "slotIds": [
+                      "tmb.skill.blade.tram_phach_dao.active_01.divine.b",
+                      "tmb.skill.blade.tram_phach_dao.active_02.divine.b",
+                      "tmb.skill.blade.tram_phach_dao.active_03.divine.b",
+                      "tmb.skill.blade.tram_phach_dao.active_04.divine.b",
+                      "tmb.skill.blade.tram_phach_dao.ultimate.divine.b"
+                    ]
+                  }
+                ]
+              }
+            },
+            "selection": null,
+            "status": "DESIGN_TEMPLATE_ONLY_NOT_GRANTED"
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 {
   "schema": "tmb-skill-studio-branch-v1",
-  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "source_ref": "d476f4b3b19b936d2ea5522547217fb332b19e88",
   "key": "formation/sat_phat_tran",
   "name": "Sát Phạt Trận",
   "wave": null,
@@ -72,5 +72,201 @@
     ["tmb.skill.formation.sat_phat_tran.ultimate.immortal.b","Vạn Tượng Tru Tiên Trận · Tiên Mạch Thiên Cơ","tmb.skill.formation.sat_phat_tran.ultimate","immortal","b","tmb.skill.formation.sat_phat_tran.ultimate.human","",6,146,false],
     ["tmb.skill.formation.sat_phat_tran.ultimate.rare.a","Vạn Tượng Tru Tiên Trận · Dị Truyền Liệt Địa","tmb.skill.formation.sat_phat_tran.ultimate","divine","rare_a","tmb.skill.formation.sat_phat_tran.ultimate.divine.a","rare_divine",6,149,false],
     ["tmb.skill.formation.sat_phat_tran.ultimate.rare.b","Vạn Tượng Tru Tiên Trận · Dị Truyền Thiên Cơ","tmb.skill.formation.sat_phat_tran.ultimate","divine","rare_b","tmb.skill.formation.sat_phat_tran.ultimate.divine.b","rare_divine",6,150,false]
-  ]
+  ],
+  "workspace_schema": "tmb-skill-studio-workspace-v2",
+  "source_fields": [
+    "effect",
+    "element",
+    "shape",
+    "damage_ratio",
+    "target_limit",
+    "range",
+    "cast_time",
+    "cooldown",
+    "hit_count",
+    "power",
+    "duration",
+    "health_cost_ratio",
+    "source_codex_id",
+    "parent_skill_id",
+    "replaces_skill_id",
+    "candidate_status"
+  ],
+  "source_rows": [
+    ["formation_zone","earth","circle",0.43,3,7.2,0.56,12.8,1,0.02,3.7,0,"","tmb.skill.formation.sat_phat_tran.active_01.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["formation_zone","earth","circle",0.44,3,7.3,0.56,12.8,1,0.02,3.7,0,"","tmb.skill.formation.sat_phat_tran.active_01.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["formation_zone","earth","circle",0.28,3,7,0.6,14,1,0,3.2,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["formation_zone","earth","circle",0.355,3,7,0.58,13.4,1,0.01,3.45,0,"","tmb.skill.formation.sat_phat_tran.active_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["formation_zone","earth","circle",0.365,3,7.1,0.58,13.4,1,0.01,3.45,0,"","tmb.skill.formation.sat_phat_tran.active_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["formation_zone","earth","circle",0.38,3,7.2,0.76,16.8,1,0.02,4.7,0,"","tmb.skill.formation.sat_phat_tran.active_02.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["formation_zone","earth","circle",0.39,3,7.3,0.76,16.8,1,0.02,4.7,0,"","tmb.skill.formation.sat_phat_tran.active_02.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["formation_zone","earth","circle",0.23,3,7,0.8,18,1,0,4.2,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["formation_zone","earth","circle",0.305,3,7,0.78,17.4,1,0.01,4.45,0,"","tmb.skill.formation.sat_phat_tran.active_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["formation_zone","earth","circle",0.315,3,7.1,0.78,17.4,1,0.01,4.45,0,"","tmb.skill.formation.sat_phat_tran.active_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","earth","circle",1.17,3,7.2,0.46,10.8,1,0.02,0.5,0,"","tmb.skill.formation.sat_phat_tran.active_03.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","earth","circle",1.18,3,7.3,0.46,10.8,1,0.02,0.5,0,"","tmb.skill.formation.sat_phat_tran.active_03.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","earth","circle",1.02,3,7,0.5,12,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","earth","circle",1.095,3,7,0.48,11.4,1,0.01,0.25,0,"","tmb.skill.formation.sat_phat_tran.active_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","earth","circle",1.105,3,7.1,0.48,11.4,1,0.01,0.25,0,"","tmb.skill.formation.sat_phat_tran.active_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["formation_zone","earth","circle",0.46,3,7.7,0.86,18.8,1,0.02,3.5,0,"","tmb.skill.formation.sat_phat_tran.active_04.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["formation_zone","earth","circle",0.47,3,7.8,0.86,18.8,1,0.02,3.5,0,"","tmb.skill.formation.sat_phat_tran.active_04.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["formation_zone","earth","circle",0.31,3,7.5,0.9,20,1,0,3,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["formation_zone","earth","circle",0.385,3,7.5,0.88,19.4,1,0.01,3.25,0,"","tmb.skill.formation.sat_phat_tran.active_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["formation_zone","earth","circle",0.395,3,7.6,0.88,19.4,1,0.01,3.25,0,"","tmb.skill.formation.sat_phat_tran.active_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","earth","single_target",0.15,1,0.2,0,5,1,0.02,0.5,0,"","tmb.skill.formation.sat_phat_tran.innate.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","earth","single_target",0.16,1,0.3,0,5,1,0.02,0.5,0,"","tmb.skill.formation.sat_phat_tran.innate.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","earth","single_target",0,1,0,0,5,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","earth","single_target",0.075,1,0,0,5,1,0.01,0.25,0,"","tmb.skill.formation.sat_phat_tran.innate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","earth","single_target",0.085,1,0.1,0,5,1,0.01,0.25,0,"","tmb.skill.formation.sat_phat_tran.innate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","earth","single_target",0.15,1,0.2,0,5,1,0.02,0.5,0,"","tmb.skill.formation.sat_phat_tran.passive_01.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","earth","single_target",0.16,1,0.3,0,5,1,0.02,0.5,0,"","tmb.skill.formation.sat_phat_tran.passive_01.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","earth","single_target",0,1,0,0,5,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","earth","single_target",0.075,1,0,0,5,1,0.01,0.25,0,"","tmb.skill.formation.sat_phat_tran.passive_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","earth","single_target",0.085,1,0.1,0,5,1,0.01,0.25,0,"","tmb.skill.formation.sat_phat_tran.passive_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","earth","single_target",0.15,1,0.2,0,5,1,0.02,0.5,0,"","tmb.skill.formation.sat_phat_tran.passive_02.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","earth","single_target",0.16,1,0.3,0,5,1,0.02,0.5,0,"","tmb.skill.formation.sat_phat_tran.passive_02.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","earth","single_target",0,1,0,0,5,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","earth","single_target",0.075,1,0,0,5,1,0.01,0.25,0,"","tmb.skill.formation.sat_phat_tran.passive_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","earth","single_target",0.085,1,0.1,0,5,1,0.01,0.25,0,"","tmb.skill.formation.sat_phat_tran.passive_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","earth","single_target",0.15,1,0.2,0,5,1,0.02,0.5,0,"","tmb.skill.formation.sat_phat_tran.passive_03.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","earth","single_target",0.16,1,0.3,0,5,1,0.02,0.5,0,"","tmb.skill.formation.sat_phat_tran.passive_03.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","earth","single_target",0,1,0,0,5,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","earth","single_target",0.075,1,0,0,5,1,0.01,0.25,0,"","tmb.skill.formation.sat_phat_tran.passive_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","earth","single_target",0.085,1,0.1,0,5,1,0.01,0.25,0,"","tmb.skill.formation.sat_phat_tran.passive_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","earth","single_target",0.15,1,0.2,0,5,1,0.02,0.5,0,"","tmb.skill.formation.sat_phat_tran.passive_04.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","earth","single_target",0.16,1,0.3,0,5,1,0.02,0.5,0,"","tmb.skill.formation.sat_phat_tran.passive_04.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","earth","single_target",0,1,0,0,5,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","earth","single_target",0.075,1,0,0,5,1,0.01,0.25,0,"","tmb.skill.formation.sat_phat_tran.passive_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","earth","single_target",0.085,1,0.1,0,5,1,0.01,0.25,0,"","tmb.skill.formation.sat_phat_tran.passive_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","earth","single_target",0.15,1,0.2,0,5,1,0.02,0.5,0,"","tmb.skill.formation.sat_phat_tran.passive_05.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","earth","single_target",0.16,1,0.3,0,5,1,0.02,0.5,0,"","tmb.skill.formation.sat_phat_tran.passive_05.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","earth","single_target",0,1,0,0,5,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","earth","single_target",0.075,1,0,0,5,1,0.01,0.25,0,"","tmb.skill.formation.sat_phat_tran.passive_05.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","earth","single_target",0.085,1,0.1,0,5,1,0.01,0.25,0,"","tmb.skill.formation.sat_phat_tran.passive_05.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","earth","single_target",0.17,1,0.2,0,5,1,0.025,0.7,0,"","tmb.skill.formation.sat_phat_tran.passive_05.divine.a","tmb.skill.formation.sat_phat_tran.passive_05.divine.a","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","earth","single_target",0.18,1,0.2,0,5,1,0.025,0.7,0,"","tmb.skill.formation.sat_phat_tran.passive_05.divine.b","tmb.skill.formation.sat_phat_tran.passive_05.divine.b","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["formation_zone","earth","circle",0.5,3,8.2,1.16,32.8,1,0.02,4.7,0,"","tmb.skill.formation.sat_phat_tran.ultimate.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["formation_zone","earth","circle",0.51,3,8.3,1.16,32.8,1,0.02,4.7,0,"","tmb.skill.formation.sat_phat_tran.ultimate.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["formation_zone","earth","circle",0.35,3,8,1.2,34,1,0,4.2,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["formation_zone","earth","circle",0.425,3,8,1.18,33.4,1,0.01,4.45,0,"","tmb.skill.formation.sat_phat_tran.ultimate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["formation_zone","earth","circle",0.435,3,8.1,1.18,33.4,1,0.01,4.45,0,"","tmb.skill.formation.sat_phat_tran.ultimate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["formation_zone","earth","circle",0.52,3,8.2,1.16,32.5,1,0.025,4.9,0,"","tmb.skill.formation.sat_phat_tran.ultimate.divine.a","tmb.skill.formation.sat_phat_tran.ultimate.divine.a","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["formation_zone","earth","circle",0.53,3,8.2,1.16,32.5,1,0.025,4.9,0,"","tmb.skill.formation.sat_phat_tran.ultimate.divine.b","tmb.skill.formation.sat_phat_tran.ultimate.divine.b","CANDIDATE_GATED_SOURCE_PENDING"]
+  ],
+  "design": {
+    "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+    "latest": null,
+    "profile": {
+      "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/29",
+      "status": "PROPOSED_BRANCH_DIRECTION_NOT_NODE_ACCEPTANCE",
+      "loop": "Sát trận setup và nhịp kích thật.",
+      "riskAI": "Địch rời/overlap, setup tốn; AI đặt nơi có địch thật, Phong Tỏa giữ địch.",
+      "root": "Thổ; Lôi/Hỏa sát trận concept.",
+      "labels": {
+        "a": "Liệt Địa",
+        "b": "Thiên Cơ"
+      },
+      "master_labels": {
+        "name": "Sát Phạt Trận",
+        "a": "Địa Mạch",
+        "b": "Tru Tiên"
+      },
+      "atlas_labels": {
+        "a": "Địa Mạch",
+        "b": "Tru Tiên"
+      },
+      "label_conflict": true,
+      "source_elements": {
+        "human": [
+          "earth"
+        ],
+        "immortal": [
+          "earth"
+        ],
+        "divine": [
+          "earth"
+        ]
+      },
+      "source_tag_transition": false,
+      "lineages": {
+        "a": {
+          "label": "Liệt Địa",
+          "proposal": "Liệt Địa: A01/A03 pulse cố định, Thần giá trị giữ địch tại chỗ."
+        },
+        "b": {
+          "label": "Thiên Cơ",
+          "proposal": "Thiên Cơ: A02/A04/ultimate kích theo thời điểm địch vào, Thần đổi uptime lấy payoff."
+        }
+      },
+      "family_notes": [
+        {
+          "id": "tmb.skill.formation.sat_phat_tran.active_01",
+          "proposal": "Liệt Địa zone start/end",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/29/actions/0"
+        },
+        {
+          "id": "tmb.skill.formation.sat_phat_tran.active_02",
+          "proposal": "Thiên La vùng overlap rõ",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/29/actions/1"
+        },
+        {
+          "id": "tmb.skill.formation.sat_phat_tran.active_03",
+          "proposal": "Thất Tinh direct theo vị trí",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/29/actions/2"
+        },
+        {
+          "id": "tmb.skill.formation.sat_phat_tran.active_04",
+          "proposal": "Địa Hỏa phục kích cảnh báo",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/29/actions/3"
+        },
+        {
+          "id": "tmb.skill.formation.sat_phat_tran.ultimate",
+          "proposal": "Tru Tiên pulse hữu hạn",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/29/actions/4"
+        },
+        {
+          "id": "tmb.skill.formation.sat_phat_tran.passive_01",
+          "proposal": "Occupancy",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/29/passives/0"
+        },
+        {
+          "id": "tmb.skill.formation.sat_phat_tran.passive_02",
+          "proposal": "Overlap",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/29/passives/1"
+        },
+        {
+          "id": "tmb.skill.formation.sat_phat_tran.passive_03",
+          "proposal": "Pulse",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/29/passives/2"
+        },
+        {
+          "id": "tmb.skill.formation.sat_phat_tran.passive_04",
+          "proposal": "Kích thật",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/29/passives/3"
+        },
+        {
+          "id": "tmb.skill.formation.sat_phat_tran.passive_05",
+          "proposal": "Đích hữu ích",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/29/passives/4"
+        },
+        {
+          "id": "tmb.skill.formation.sat_phat_tran.innate",
+          "proposal": "Giữ innate dẫn xuất đúng branch; review hỗ trợ vòng lặp, không thêm slot, cast, mastery hoặc trigger.",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/29/innate"
+        }
+      ]
+    },
+    "directions": []
+  }
 }

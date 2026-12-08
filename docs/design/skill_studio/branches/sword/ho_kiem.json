@@ -1,6 +1,6 @@
 {
   "schema": "tmb-skill-studio-branch-v1",
-  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "source_ref": "d476f4b3b19b936d2ea5522547217fb332b19e88",
   "key": "sword/ho_kiem",
   "name": "Hộ Kiếm",
   "wave": "W01",
@@ -97,5 +97,450 @@
     ["tmb.skill.sword.ho_kiem.ultimate.immortal.b","Thiên Cương Kiếm Giới · Hồi Kiếm","tmb.skill.sword.ho_kiem.ultimate","immortal","b","tmb.skill.sword.ho_kiem.ultimate.human","",0,146,false],
     ["tmb.skill.sword.ho_kiem.ultimate.rare.a","Thiên Cương Kiếm Giới · Hồi Thiên Kiếm Tâm","tmb.skill.sword.ho_kiem.ultimate","divine","a","tmb.skill.sword.ho_kiem.ultimate.divine.a","rare_divine",0,149,false],
     ["tmb.skill.sword.ho_kiem.ultimate.rare.b","Thiên Cương Kiếm Giới · Phản Chiếu Thiên Cương","tmb.skill.sword.ho_kiem.ultimate","divine","b","tmb.skill.sword.ho_kiem.ultimate.divine.b","rare_divine",0,150,false]
-  ]
+  ],
+  "workspace_schema": "tmb-skill-studio-workspace-v2",
+  "source_fields": [
+    "effect",
+    "element",
+    "shape",
+    "damage_ratio",
+    "target_limit",
+    "range",
+    "cast_time",
+    "cooldown",
+    "hit_count",
+    "power",
+    "duration",
+    "health_cost_ratio",
+    "source_codex_id",
+    "parent_skill_id",
+    "replaces_skill_id",
+    "candidate_status"
+  ],
+  "source_rows": [
+    ["guard","metal","single_target",0,1,2.32,0.0862,6.8966,null,0.1856,3.48,null,"","tmb.skill.sword.ho_kiem.active_01.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","single_target",0,1,2.32,0.0862,6.6313,null,0.193,3.48,null,"","tmb.skill.sword.ho_kiem.active_01.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","single_target",0,1,2,0.1,8,null,0.16,3,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","single_target",0,1,2.16,0.0926,7.4074,null,0.1728,3.24,null,"","tmb.skill.sword.ho_kiem.active_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","single_target",0,1,2.16,0.0926,7.1225,null,0.1797,3.24,null,"","tmb.skill.sword.ho_kiem.active_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.218,1,2.9,0.2414,7.3276,null,0,0,null,"","tmb.skill.sword.ho_kiem.active_02.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.2667,1,2.9,0.2414,7.0458,null,0,0,null,"","tmb.skill.sword.ho_kiem.active_02.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.05,1,2.5,0.28,8.5,null,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.134,1,2.7,0.2593,7.8704,null,0,0,null,"","tmb.skill.sword.ho_kiem.active_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.1794,1,2.7,0.2593,7.5677,null,0,0,null,"","tmb.skill.sword.ho_kiem.active_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","circle",0,3,3.248,0.1552,10.3448,null,0.1508,2.9,null,"","tmb.skill.sword.ho_kiem.active_03.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","circle",0,3,3.248,0.1552,9.9469,null,0.1568,2.9,null,"","tmb.skill.sword.ho_kiem.active_03.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","circle",0,3,2.8,0.18,12,null,0.13,2.5,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","circle",0,3,3.024,0.1667,11.1111,null,0.1404,2.7,null,"","tmb.skill.sword.ho_kiem.active_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","circle",0,3,3.024,0.1667,10.6838,null,0.146,2.7,null,"","tmb.skill.sword.ho_kiem.active_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",1.45,2,3.016,0.3276,9.0517,null,0,0,null,"","tmb.skill.sword.ho_kiem.active_04.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",1.508,2,3.016,0.3276,8.7036,null,0,0,null,"","tmb.skill.sword.ho_kiem.active_04.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",1.25,2,2.6,0.38,10.5,null,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",1.35,2,2.808,0.3519,9.7222,null,0,0,null,"","tmb.skill.sword.ho_kiem.active_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","line",1.404,2,2.808,0.3519,9.3483,null,0,0,null,"","tmb.skill.sword.ho_kiem.active_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,null,0,0,null,"","tmb.skill.sword.ho_kiem.innate.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,null,0,0,null,"","tmb.skill.sword.ho_kiem.innate.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,null,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,null,0,0,null,"","tmb.skill.sword.ho_kiem.innate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,null,0,0,null,"","tmb.skill.sword.ho_kiem.innate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,null,0,0,null,"","tmb.skill.sword.ho_kiem.passive_01.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,null,0,0,null,"","tmb.skill.sword.ho_kiem.passive_01.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,null,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,null,0,0,null,"","tmb.skill.sword.ho_kiem.passive_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,null,0,0,null,"","tmb.skill.sword.ho_kiem.passive_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,null,0,0,null,"","tmb.skill.sword.ho_kiem.passive_02.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,null,0,0,null,"","tmb.skill.sword.ho_kiem.passive_02.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,null,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,null,0,0,null,"","tmb.skill.sword.ho_kiem.passive_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,null,0,0,null,"","tmb.skill.sword.ho_kiem.passive_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,null,0,0,null,"","tmb.skill.sword.ho_kiem.passive_03.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,null,0,0,null,"","tmb.skill.sword.ho_kiem.passive_03.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,null,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,null,0,0,null,"","tmb.skill.sword.ho_kiem.passive_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,null,0,0,null,"","tmb.skill.sword.ho_kiem.passive_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,null,0,0,null,"","tmb.skill.sword.ho_kiem.passive_04.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,null,0,0,null,"","tmb.skill.sword.ho_kiem.passive_04.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,null,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,null,0,0,null,"","tmb.skill.sword.ho_kiem.passive_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,null,0,0,null,"","tmb.skill.sword.ho_kiem.passive_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,null,0,0,null,"","tmb.skill.sword.ho_kiem.passive_05.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,null,0,0,null,"","tmb.skill.sword.ho_kiem.passive_05.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,null,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,null,0,0,null,"","tmb.skill.sword.ho_kiem.passive_05.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,null,0,0,null,"","tmb.skill.sword.ho_kiem.passive_05.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,null,0,0,null,"","tmb.skill.sword.ho_kiem.passive_05.divine.a","tmb.skill.sword.ho_kiem.passive_05.divine.a","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,null,0,0,null,"","tmb.skill.sword.ho_kiem.passive_05.divine.b","tmb.skill.sword.ho_kiem.passive_05.divine.b","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","circle",0,3,2.9,0.5172,31.0345,null,0.3016,5.8,null,"","tmb.skill.sword.ho_kiem.ultimate.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","circle",0,3,2.9,0.5172,29.8408,null,0.3137,5.8,null,"","tmb.skill.sword.ho_kiem.ultimate.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","circle",0,3,2.5,0.6,36,null,0.26,5,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","circle",0,3,2.7,0.5556,33.3333,null,0.2808,5.4,null,"","tmb.skill.sword.ho_kiem.ultimate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","circle",0,3,2.7,0.5556,32.0513,null,0.292,5.4,null,"","tmb.skill.sword.ho_kiem.ultimate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","circle",0,3,3.1,0.4839,29.0323,null,0.3224,6.2,null,"","tmb.skill.sword.ho_kiem.ultimate.divine.a","tmb.skill.sword.ho_kiem.ultimate.divine.a","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","circle",0,3,3.1,0.4839,27.9156,null,0.3353,6.2,null,"","tmb.skill.sword.ho_kiem.ultimate.divine.b","tmb.skill.sword.ho_kiem.ultimate.divine.b","CANDIDATE_GATED_SOURCE_PENDING"]
+  ],
+  "design": {
+    "coverage": "W01_W04_FROZEN_DETAIL",
+    "latest": {
+      "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/branches/2",
+      "identity": "Cứu viện đúng thời điểm hoặc tự phản chuyển; không đứng hộ trận địa như Đao, không shield relay như Thương.",
+      "signature": "Thiên Cương Kiếm Giới"
+    },
+    "profile": {
+      "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/2",
+      "status": "PROPOSED_BRANCH_DIRECTION_NOT_NODE_ACCEPTANCE",
+      "loop": "Chặn đòn thật, chuyển cơ hội thành phản thế.",
+      "riskAI": "Sai thời điểm/địch tản; AI guard trước impact, counter an toàn; phối hợp healer không ghi công đôi.",
+      "root": "Kim; Thổ/Mộc W01 HOLD; 5 điều kiện Hộ đã bỏ ở W01, không thêm trigger.",
+      "labels": {
+        "a": "Thiết Bích",
+        "b": "Hồi Kiếm"
+      },
+      "master_labels": {
+        "name": "Hộ Kiếm",
+        "a": "Hộ Tâm",
+        "b": "Thiên Cương"
+      },
+      "atlas_labels": {
+        "a": "Hộ Tâm",
+        "b": "Thiên Cương"
+      },
+      "label_conflict": true,
+      "source_elements": {
+        "human": [
+          "metal"
+        ],
+        "immortal": [
+          "metal"
+        ],
+        "divine": [
+          "metal"
+        ]
+      },
+      "source_tag_transition": false,
+      "lineages": {
+        "a": {
+          "label": "Thiết Bích",
+          "proposal": "Thiết Bích: A01/A03/ultimate tối ưu bảo hộ thật, Thần chọn cover đòn lớn; không tăng phản damage."
+        },
+        "b": {
+          "label": "Hồi Kiếm",
+          "proposal": "Hồi Kiếm: A02 phản thế hữu hạn, Thần tăng giá trị phản công thay vì ngang coverage A."
+        }
+      },
+      "family_notes": [
+        {
+          "id": "tmb.skill.sword.ho_kiem.active_01",
+          "proposal": "Guard đúng người nguy hiểm",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/2/actions/0"
+        },
+        {
+          "id": "tmb.skill.sword.ho_kiem.active_02",
+          "proposal": "Phản thế khi có mitigation thật, fallback thường",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/2/actions/1"
+        },
+        {
+          "id": "tmb.skill.sword.ho_kiem.active_03",
+          "proposal": "Bảo vệ cụm đồng minh",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/2/actions/2"
+        },
+        {
+          "id": "tmb.skill.sword.ho_kiem.active_04",
+          "proposal": "Quét tuyến chống áp sát",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/2/actions/3"
+        },
+        {
+          "id": "tmb.skill.sword.ho_kiem.ultimate",
+          "proposal": "Vực hộ vệ hữu hạn",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/2/actions/4"
+        },
+        {
+          "id": "tmb.skill.sword.ho_kiem.passive_01",
+          "proposal": "Giữ nội tại nguồn 01",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/2/passives/0"
+        },
+        {
+          "id": "tmb.skill.sword.ho_kiem.passive_02",
+          "proposal": "Giữ nội tại nguồn 02",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/2/passives/1"
+        },
+        {
+          "id": "tmb.skill.sword.ho_kiem.passive_03",
+          "proposal": "Giữ nội tại nguồn 03",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/2/passives/2"
+        },
+        {
+          "id": "tmb.skill.sword.ho_kiem.passive_04",
+          "proposal": "Giữ nội tại nguồn 04",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/2/passives/3"
+        },
+        {
+          "id": "tmb.skill.sword.ho_kiem.passive_05",
+          "proposal": "Giữ nội tại nguồn 05",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/2/passives/4"
+        },
+        {
+          "id": "tmb.skill.sword.ho_kiem.innate",
+          "proposal": "Giữ innate dẫn xuất đúng branch; review hỗ trợ vòng lặp, không thêm slot, cast, mastery hoặc trigger.",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/2/innate"
+        }
+      ]
+    },
+    "directions": [
+      {
+        "key": "sword/ho_kiem/a",
+        "role": "Thiết Bích",
+        "status": "DESIGN_CONSOLIDATED; EXISTING CANDIDATES/OWNER/SOURCE/CONSUMER HOLD",
+        "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/4",
+        "decision": "Guard A01/A03/ultimate chọn ally có threat thực tại release, scope/expiry theo prior candidate; Thần giữ coverage/extension đã có.",
+        "tradeoff": "Recipient không hợp lệ: lawful fallback; không tạo capacity shield, không cấp counter từ HP ally cứu được.",
+        "ultimate": {
+          "human": "tmb.skill.sword.ho_kiem.ultimate.human",
+          "immortal": "tmb.skill.sword.ho_kiem.ultimate.immortal.a",
+          "divine": "tmb.skill.sword.ho_kiem.ultimate.divine.a",
+          "name": "Thiên Cương Kiếm Giới · Thiết Bích Thiên Ấn",
+          "sourceCap": 3,
+          "sourceRatio": 0,
+          "sourceCast": 0.5172,
+          "sourceCd": 31.0345
+        },
+        "stage": {
+          "immortal": [
+            "tmb.skill.sword.ho_kiem.active_01.immortal.a",
+            "tmb.skill.sword.ho_kiem.active_02.immortal.a",
+            "tmb.skill.sword.ho_kiem.active_03.immortal.a",
+            "tmb.skill.sword.ho_kiem.active_04.immortal.a",
+            "tmb.skill.sword.ho_kiem.innate.immortal.a",
+            "tmb.skill.sword.ho_kiem.passive_01.immortal.a",
+            "tmb.skill.sword.ho_kiem.passive_02.immortal.a",
+            "tmb.skill.sword.ho_kiem.passive_03.immortal.a",
+            "tmb.skill.sword.ho_kiem.passive_04.immortal.a",
+            "tmb.skill.sword.ho_kiem.passive_05.immortal.a",
+            "tmb.skill.sword.ho_kiem.ultimate.immortal.a"
+          ],
+          "divine": [
+            "tmb.skill.sword.ho_kiem.active_01.divine.a",
+            "tmb.skill.sword.ho_kiem.active_02.divine.a",
+            "tmb.skill.sword.ho_kiem.active_03.divine.a",
+            "tmb.skill.sword.ho_kiem.active_04.divine.a",
+            "tmb.skill.sword.ho_kiem.innate.divine.a",
+            "tmb.skill.sword.ho_kiem.passive_01.divine.a",
+            "tmb.skill.sword.ho_kiem.passive_02.divine.a",
+            "tmb.skill.sword.ho_kiem.passive_03.divine.a",
+            "tmb.skill.sword.ho_kiem.passive_04.divine.a",
+            "tmb.skill.sword.ho_kiem.passive_05.divine.a",
+            "tmb.skill.sword.ho_kiem.ultimate.divine.a"
+          ]
+        },
+        "stage_authority": {
+          "immortal": [
+            "tmb.skill.sword.ho_kiem.active_01.immortal.a",
+            "tmb.skill.sword.ho_kiem.active_02.immortal.a",
+            "tmb.skill.sword.ho_kiem.active_03.immortal.a",
+            "tmb.skill.sword.ho_kiem.active_04.immortal.a",
+            "tmb.skill.sword.ho_kiem.ultimate.immortal.a",
+            "tmb.skill.sword.ho_kiem.passive_01.immortal.a",
+            "tmb.skill.sword.ho_kiem.passive_02.immortal.a",
+            "tmb.skill.sword.ho_kiem.passive_03.immortal.a",
+            "tmb.skill.sword.ho_kiem.passive_04.immortal.a",
+            "tmb.skill.sword.ho_kiem.passive_05.immortal.a",
+            "tmb.skill.sword.ho_kiem.innate.immortal.a"
+          ],
+          "divine": [
+            "tmb.skill.sword.ho_kiem.active_01.divine.a",
+            "tmb.skill.sword.ho_kiem.active_02.divine.a",
+            "tmb.skill.sword.ho_kiem.active_03.divine.a",
+            "tmb.skill.sword.ho_kiem.active_04.divine.a",
+            "tmb.skill.sword.ho_kiem.ultimate.divine.a",
+            "tmb.skill.sword.ho_kiem.passive_01.divine.a",
+            "tmb.skill.sword.ho_kiem.passive_02.divine.a",
+            "tmb.skill.sword.ho_kiem.passive_03.divine.a",
+            "tmb.skill.sword.ho_kiem.passive_04.divine.a",
+            "tmb.skill.sword.ho_kiem.passive_05.divine.a",
+            "tmb.skill.sword.ho_kiem.innate.divine.a"
+          ]
+        },
+        "prior_direction": null,
+        "signature": null,
+        "builds": [
+          {
+            "ref": "W01-SIGNATURE-B09",
+            "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/4/builds/0",
+            "summary": {
+              "ref": "W01-SIGNATURE-B09",
+              "set": "design.set.07",
+              "root": "earth",
+              "identityCandidate": "Kim Cương Bá Thể; Trì Trọng",
+              "axis": "Trụ thân để duy trì cứu viện",
+              "consumer": "combat_mechanic_character_identity_authority_closure.setConsumerAuthority.design.set.07"
+            },
+            "inherited": {
+              "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/core_combat_loop_character_build_reconstruction/combat_mechanic_character_identity_authority_closure/setConsumerAuthority/design.set.07",
+              "record": {
+                "source": "direct_modifiers 2932,2955,2974–2975",
+                "condition": "Incoming direct; 4pc individual premitigation packet≥20% own MaxHP, not summed cast; no shield/cover creation.",
+                "scope": "shared set consumer reference only; not W01 build activation"
+              }
+            },
+            "selection": null,
+            "status": "DESIGN_TEMPLATE_ONLY_NOT_GRANTED"
+          },
+          {
+            "ref": "W01-SIGNATURE-B10",
+            "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/4/builds/1",
+            "summary": {
+              "ref": "W01-SIGNATURE-B10",
+              "set": "design.set.08",
+              "root": "wood",
+              "identityCandidate": "Vạn Pháp Đạo Thể (eligible timing only); Phản Ứng Nhanh",
+              "axis": "Timing/kháng hiệu ứng đúng kênh; Shield Effect không tự nhân guard DR",
+              "consumer": "combat_mechanic_character_identity_authority_closure.setConsumerAuthority.design.set.08"
+            },
+            "inherited": {
+              "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/core_combat_loop_character_build_reconstruction/combat_mechanic_character_identity_authority_closure/setConsumerAuthority/design.set.08",
+              "record": {
+                "source": "equipped_set_effects 2658–2660; status_context_bonus 1870–1898; status_duration_factor 2807–2816",
+                "condition": "Incoming slow/stun/knockback; 4pc matching generation incl seal, earned context; no generic mark reduction/Boss CC.",
+                "scope": "shared set consumer reference only; not W01 build activation"
+              }
+            },
+            "selection": null,
+            "status": "DESIGN_TEMPLATE_ONLY_NOT_GRANTED"
+          }
+        ]
+      },
+      {
+        "key": "sword/ho_kiem/b",
+        "role": "Hồi Kiếm",
+        "status": "DESIGN_CONSOLIDATED; EXISTING CANDIDATES/OWNER/SOURCE/CONSUMER HOLD",
+        "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/5",
+        "decision": "Own guard-only marginal self HP saved → same-attacker A02 useful trong 3s. Thần giữ candidate CD reward 15%, Human 10%, ordinary fallback=1.",
+        "tradeoff": "Không refund khi miss/expiry; không reset, extra hit, phản từ composite shield/reflect hay ally saving.",
+        "ultimate": {
+          "human": "tmb.skill.sword.ho_kiem.ultimate.human",
+          "immortal": "tmb.skill.sword.ho_kiem.ultimate.immortal.b",
+          "divine": "tmb.skill.sword.ho_kiem.ultimate.divine.b",
+          "name": "Thiên Cương Kiếm Giới · Hồi Kiếm Thiên Ấn",
+          "sourceCap": 3,
+          "sourceRatio": 0,
+          "sourceCast": 0.5172,
+          "sourceCd": 29.8408
+        },
+        "stage": {
+          "immortal": [
+            "tmb.skill.sword.ho_kiem.active_01.immortal.b",
+            "tmb.skill.sword.ho_kiem.active_02.immortal.b",
+            "tmb.skill.sword.ho_kiem.active_03.immortal.b",
+            "tmb.skill.sword.ho_kiem.active_04.immortal.b",
+            "tmb.skill.sword.ho_kiem.innate.immortal.b",
+            "tmb.skill.sword.ho_kiem.passive_01.immortal.b",
+            "tmb.skill.sword.ho_kiem.passive_02.immortal.b",
+            "tmb.skill.sword.ho_kiem.passive_03.immortal.b",
+            "tmb.skill.sword.ho_kiem.passive_04.immortal.b",
+            "tmb.skill.sword.ho_kiem.passive_05.immortal.b",
+            "tmb.skill.sword.ho_kiem.ultimate.immortal.b"
+          ],
+          "divine": [
+            "tmb.skill.sword.ho_kiem.active_01.divine.b",
+            "tmb.skill.sword.ho_kiem.active_02.divine.b",
+            "tmb.skill.sword.ho_kiem.active_03.divine.b",
+            "tmb.skill.sword.ho_kiem.active_04.divine.b",
+            "tmb.skill.sword.ho_kiem.innate.divine.b",
+            "tmb.skill.sword.ho_kiem.passive_01.divine.b",
+            "tmb.skill.sword.ho_kiem.passive_02.divine.b",
+            "tmb.skill.sword.ho_kiem.passive_03.divine.b",
+            "tmb.skill.sword.ho_kiem.passive_04.divine.b",
+            "tmb.skill.sword.ho_kiem.passive_05.divine.b",
+            "tmb.skill.sword.ho_kiem.ultimate.divine.b"
+          ]
+        },
+        "stage_authority": {
+          "immortal": [
+            "tmb.skill.sword.ho_kiem.active_01.immortal.b",
+            "tmb.skill.sword.ho_kiem.active_02.immortal.b",
+            "tmb.skill.sword.ho_kiem.active_03.immortal.b",
+            "tmb.skill.sword.ho_kiem.active_04.immortal.b",
+            "tmb.skill.sword.ho_kiem.ultimate.immortal.b",
+            "tmb.skill.sword.ho_kiem.passive_01.immortal.b",
+            "tmb.skill.sword.ho_kiem.passive_02.immortal.b",
+            "tmb.skill.sword.ho_kiem.passive_03.immortal.b",
+            "tmb.skill.sword.ho_kiem.passive_04.immortal.b",
+            "tmb.skill.sword.ho_kiem.passive_05.immortal.b",
+            "tmb.skill.sword.ho_kiem.innate.immortal.b"
+          ],
+          "divine": [
+            "tmb.skill.sword.ho_kiem.active_01.divine.b",
+            "tmb.skill.sword.ho_kiem.active_02.divine.b",
+            "tmb.skill.sword.ho_kiem.active_03.divine.b",
+            "tmb.skill.sword.ho_kiem.active_04.divine.b",
+            "tmb.skill.sword.ho_kiem.ultimate.divine.b",
+            "tmb.skill.sword.ho_kiem.passive_01.divine.b",
+            "tmb.skill.sword.ho_kiem.passive_02.divine.b",
+            "tmb.skill.sword.ho_kiem.passive_03.divine.b",
+            "tmb.skill.sword.ho_kiem.passive_04.divine.b",
+            "tmb.skill.sword.ho_kiem.passive_05.divine.b",
+            "tmb.skill.sword.ho_kiem.innate.divine.b"
+          ]
+        },
+        "prior_direction": null,
+        "signature": null,
+        "builds": [
+          {
+            "ref": "W01-SIGNATURE-B11",
+            "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/5/builds/0",
+            "summary": {
+              "ref": "W01-SIGNATURE-B11",
+              "set": "design.set.07",
+              "root": "wood",
+              "identityCandidate": "Kim Cương Bá Thể",
+              "axis": "Trụ thân; DR khác có thể làm marginal saving=0",
+              "consumer": "combat_mechanic_character_identity_authority_closure.setConsumerAuthority.design.set.07"
+            },
+            "inherited": {
+              "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/core_combat_loop_character_build_reconstruction/combat_mechanic_character_identity_authority_closure/setConsumerAuthority/design.set.07",
+              "record": {
+                "source": "direct_modifiers 2932,2955,2974–2975",
+                "condition": "Incoming direct; 4pc individual premitigation packet≥20% own MaxHP, not summed cast; no shield/cover creation.",
+                "scope": "shared set consumer reference only; not W01 build activation"
+              }
+            },
+            "selection": null,
+            "status": "DESIGN_TEMPLATE_ONLY_NOT_GRANTED"
+          },
+          {
+            "ref": "W01-SIGNATURE-B12",
+            "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/5/builds/1",
+            "summary": {
+              "ref": "W01-SIGNATURE-B12",
+              "set": "design.set.08",
+              "root": "water",
+              "identityCandidate": "Vạn Pháp Đạo Thể (eligible timing only); Phản Ứng Nhanh",
+              "axis": "Timing và kháng hiệu ứng; không sinh quyền từ speed",
+              "consumer": "combat_mechanic_character_identity_authority_closure.setConsumerAuthority.design.set.08"
+            },
+            "inherited": {
+              "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/core_combat_loop_character_build_reconstruction/combat_mechanic_character_identity_authority_closure/setConsumerAuthority/design.set.08",
+              "record": {
+                "source": "equipped_set_effects 2658–2660; status_context_bonus 1870–1898; status_duration_factor 2807–2816",
+                "condition": "Incoming slow/stun/knockback; 4pc matching generation incl seal, earned context; no generic mark reduction/Boss CC.",
+                "scope": "shared set consumer reference only; not W01 build activation"
+              }
+            },
+            "selection": null,
+            "status": "DESIGN_TEMPLATE_ONLY_NOT_GRANTED"
+          }
+        ]
+      }
+    ]
+  }
 }

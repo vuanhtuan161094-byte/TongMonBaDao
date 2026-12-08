@@ -1,6 +1,6 @@
 {
   "schema": "tmb-skill-studio-branch-v1",
-  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "source_ref": "d476f4b3b19b936d2ea5522547217fb332b19e88",
   "key": "curse/shared",
   "name": "Kỹ năng chung",
   "wave": null,
@@ -19,5 +19,38 @@
     ["tmb.skill.curse.mobility.divine.base","Tĩnh Bộ Hoán Khí · Thần Ý Chú Âm","tmb.skill.curse.mobility","divine","base","tmb.skill.curse.mobility.immortal.base","",7,5,false],
     ["tmb.skill.curse.mobility.human","Tĩnh Bộ Hoán Khí","tmb.skill.curse.mobility","human","base","","",7,3,false],
     ["tmb.skill.curse.mobility.immortal.base","Tĩnh Bộ Hoán Khí · Tiên Mạch Chú Âm","tmb.skill.curse.mobility","immortal","base","tmb.skill.curse.mobility.human","",7,4,false]
-  ]
+  ],
+  "workspace_schema": "tmb-skill-studio-workspace-v2",
+  "source_fields": [
+    "effect",
+    "element",
+    "shape",
+    "damage_ratio",
+    "target_limit",
+    "range",
+    "cast_time",
+    "cooldown",
+    "hit_count",
+    "power",
+    "duration",
+    "health_cost_ratio",
+    "source_codex_id",
+    "parent_skill_id",
+    "replaces_skill_id",
+    "candidate_status"
+  ],
+  "source_rows": [
+    ["damage","nether","single_target",1.07,1,7.2,0,6,1,0,0,0,"","tmb.skill.curse.basic.immortal.base","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","nether","single_target",0.92,1,7.2,0,6,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","nether","single_target",0.995,1,7.2,0,6,1,0,0,0,"","tmb.skill.curse.basic.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mobility","nether","single_target",0,1,10,0.35,11.2,1,0,1.05,0,"","tmb.skill.curse.mobility.immortal.base","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mobility","nether","single_target",0,1,10,0.35,14,1,0,0.35,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mobility","nether","single_target",0,1,10,0.35,12.6,1,0,0.7,0,"","tmb.skill.curse.mobility.human","","CANDIDATE_GATED_SOURCE_PENDING"]
+  ],
+  "design": {
+    "coverage": "COMMON_SOURCE_REFERENCE",
+    "latest": null,
+    "profile": null,
+    "directions": []
+  }
 }

@@ -1,6 +1,6 @@
 {
   "schema": "tmb-skill-studio-branch-v1",
-  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "source_ref": "d476f4b3b19b936d2ea5522547217fb332b19e88",
   "key": "fist/ba_quyen",
   "name": "Bá Quyền",
   "wave": null,
@@ -72,5 +72,201 @@
     ["tmb.skill.fist.ba_quyen.ultimate.immortal.b","Bá Quyền · Địa Liệt · Chân Ý","tmb.skill.fist.ba_quyen.ultimate","immortal","b","","",10,81,false],
     ["tmb.skill.fist.ba_quyen.ultimate.rare.a","Quyền Toái Thiên Môn","tmb.skill.fist.ba_quyen.ultimate","divine","a","tmb.skill.fist.ba_quyen.ultimate.divine.a","rare_divine",11,216,false],
     ["tmb.skill.fist.ba_quyen.ultimate.rare.b","Thần Sơn Băng Diệt","tmb.skill.fist.ba_quyen.ultimate","divine","b","tmb.skill.fist.ba_quyen.ultimate.divine.b","rare_divine",11,218,false]
-  ]
+  ],
+  "workspace_schema": "tmb-skill-studio-workspace-v2",
+  "source_fields": [
+    "effect",
+    "element",
+    "shape",
+    "damage_ratio",
+    "target_limit",
+    "range",
+    "cast_time",
+    "cooldown",
+    "hit_count",
+    "power",
+    "duration",
+    "health_cost_ratio",
+    "source_codex_id",
+    "parent_skill_id",
+    "replaces_skill_id",
+    "candidate_status"
+  ],
+  "source_rows": [
+    ["damage","earth","single_target",1.67,1,7.776000000000001,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_a.divine","tmb.skill.fist.ba_quyen.active_01.immortal.a",null,null],
+    ["mark","earth","single_target",1.67,1,7.776000000000001,0.41400000000000003,7.36,null,1.12,3,null,"tmb.codex.fist.ba_quyen.lineage_b.divine","tmb.skill.fist.ba_quyen.active_01.immortal.b",null,null],
+    ["damage","fire","single_target",1.35,1,2.8,0.45,8,null,0,0,null,"tmb.codex.fist.ba_quyen.ch1_active_01.human.base",null,null,null],
+    ["damage","earth","single_target",1.67,1,7.776000000000001,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_a.immortal",null,null,null],
+    ["mark","earth","single_target",1.67,1,7.776000000000001,0.41400000000000003,7.36,null,1.12,3,null,"tmb.codex.fist.ba_quyen.lineage_b.immortal",null,null,null],
+    ["damage","earth","single_target",0.11,1,5.94,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_a.divine","tmb.skill.fist.ba_quyen.active_02.immortal.a",null,null],
+    ["damage","earth","single_target",0.11,1,5.94,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_b.divine","tmb.skill.fist.ba_quyen.active_02.immortal.b",null,null],
+    ["guard","fire","single_target",0.05,1,5.5,0.45,8,null,0.35,4,null,"tmb.codex.fist.ba_quyen.ch1_active_02.human.base",null,null,null],
+    ["damage","earth","single_target",0.11,1,5.94,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_a.immortal",null,null,null],
+    ["damage","earth","single_target",0.11,1,5.94,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_b.immortal",null,null,null],
+    ["damage","earth","circle",1.67,3,7.776000000000001,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_a.divine","tmb.skill.fist.ba_quyen.active_03.immortal.a",null,null],
+    ["damage","earth","circle",1.67,3,7.776000000000001,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_b.divine","tmb.skill.fist.ba_quyen.active_03.immortal.b",null,null],
+    ["damage","fire","circle",1.35,3,4,0.45,8,null,0,0,null,"tmb.codex.fist.ba_quyen.ch2_active_03.human.base",null,null,null],
+    ["damage","earth","circle",1.67,3,7.776000000000001,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_a.immortal",null,null,null],
+    ["damage","earth","circle",1.67,3,7.776000000000001,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_b.immortal",null,null,null],
+    ["damage","earth","circle",1.67,3,7.776000000000001,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_a.divine","tmb.skill.fist.ba_quyen.active_04.immortal.a",null,null],
+    ["damage","earth","circle",1.67,3,7.776000000000001,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_b.divine","tmb.skill.fist.ba_quyen.active_04.immortal.b",null,null],
+    ["damage","fire","circle",1.35,3,4,0.45,8,null,0,0,null,"tmb.codex.fist.ba_quyen.ch2_active_04.human.base",null,null,null],
+    ["damage","earth","circle",1.67,3,7.776000000000001,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_a.immortal",null,null,null],
+    ["damage","earth","circle",1.67,3,7.776000000000001,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_b.immortal",null,null,null],
+    ["innate","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"","tmb.skill.fist.ba_quyen.innate.immortal.a",null,null],
+    ["innate","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"","tmb.skill.fist.ba_quyen.innate.immortal.b",null,null],
+    ["innate","fire","single_target",0.05,1,0.1,0,30,null,0.05,0,null,"",null,null,null],
+    ["innate","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"",null,null,null],
+    ["innate","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"",null,null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_a.divine","tmb.skill.fist.ba_quyen.passive_01.immortal.a",null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_b.divine","tmb.skill.fist.ba_quyen.passive_01.immortal.b",null,null],
+    ["passive","fire","single_target",0.05,1,0.1,0,30,null,0.03,0,null,"tmb.codex.fist.ba_quyen.ch1_passive_01.human.base",null,null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_a.immortal",null,null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_b.immortal",null,null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_a.divine","tmb.skill.fist.ba_quyen.passive_02.immortal.a",null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_b.divine","tmb.skill.fist.ba_quyen.passive_02.immortal.b",null,null],
+    ["passive","fire","single_target",0.05,1,0.1,0,30,null,0.03,0,null,"tmb.codex.fist.ba_quyen.ch1_passive_02.human.base",null,null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_a.immortal",null,null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_b.immortal",null,null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_a.divine","tmb.skill.fist.ba_quyen.passive_03.immortal.a",null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_b.divine","tmb.skill.fist.ba_quyen.passive_03.immortal.b",null,null],
+    ["passive","fire","single_target",0.05,1,0.1,0,30,null,0.03,0,null,"tmb.codex.fist.ba_quyen.ch2_passive_03.human.base",null,null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_a.immortal",null,null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_b.immortal",null,null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_a.divine","tmb.skill.fist.ba_quyen.passive_04.immortal.a",null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_b.divine","tmb.skill.fist.ba_quyen.passive_04.immortal.b",null,null],
+    ["passive","fire","single_target",0.05,1,0.1,0,30,null,0.03,0,null,"tmb.codex.fist.ba_quyen.ch2_passive_04.human.base",null,null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_a.immortal",null,null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_b.immortal",null,null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_a.divine","tmb.skill.fist.ba_quyen.passive_05.immortal.a",null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_b.divine","tmb.skill.fist.ba_quyen.passive_05.immortal.b",null,null],
+    ["passive","fire","single_target",0.05,1,0.1,0,30,null,0.03,0,null,"tmb.codex.fist.ba_quyen.ch2_passive_05.human.base",null,null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_a.immortal",null,null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_b.immortal",null,null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.ba_quyen.rare_lineage_a.divine","tmb.skill.fist.ba_quyen.passive_05.divine.a","tmb.skill.fist.ba_quyen.passive_05.divine.a",null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.ba_quyen.rare_lineage_b.divine","tmb.skill.fist.ba_quyen.passive_05.divine.b","tmb.skill.fist.ba_quyen.passive_05.divine.b",null],
+    ["damage","earth","circle",2.33,3,8.64,1.058,31.28,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_a.divine","tmb.skill.fist.ba_quyen.ultimate.immortal.a",null,null],
+    ["damage","earth","circle",2.33,3,8.64,1.058,31.28,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_b.divine","tmb.skill.fist.ba_quyen.ultimate.immortal.b",null,null],
+    ["damage","fire","circle",1.9,3,5,1.15,34,null,0,0,null,"tmb.codex.fist.ba_quyen.ch3_ultimate.human.base",null,null,null],
+    ["damage","earth","circle",2.33,3,8.64,1.058,31.28,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_a.immortal",null,null,null],
+    ["damage","earth","circle",2.33,3,8.64,1.058,31.28,null,0,0,null,"tmb.codex.fist.ba_quyen.lineage_b.immortal",null,null,null],
+    ["damage","earth","circle",3.146,3,8.64,1.058,31.28,null,0,0,null,"tmb.codex.fist.ba_quyen.rare_lineage_a.divine","tmb.skill.fist.ba_quyen.ultimate.divine.a","tmb.skill.fist.ba_quyen.ultimate.divine.a",null],
+    ["damage","earth","circle",3.146,3,8.64,1.058,31.28,null,0,0,null,"tmb.codex.fist.ba_quyen.rare_lineage_b.divine","tmb.skill.fist.ba_quyen.ultimate.divine.b","tmb.skill.fist.ba_quyen.ultimate.divine.b",null]
+  ],
+  "design": {
+    "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+    "latest": null,
+    "profile": {
+      "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/15",
+      "status": "PROPOSED_BRANCH_DIRECTION_NOT_NODE_ACCEPTANCE",
+      "loop": "Áp sát và phá thế bằng trọng quyền.",
+      "riskAI": "Khó tới địch xa; AI tiếp cận hợp lệ, Hộ Quân/Phong hỗ trợ.",
+      "root": "Hỏa Nhân/Thổ Tiên-Thần source; tên Lôi Đình không là Lôi.",
+      "labels": {
+        "a": "Phá Quân",
+        "b": "Địa Liệt"
+      },
+      "master_labels": {
+        "name": "Bá Quyền",
+        "a": "Khai Sơn",
+        "b": "Chấn Thiên"
+      },
+      "atlas_labels": {
+        "a": "Khai Sơn",
+        "b": "Chấn Thiên"
+      },
+      "label_conflict": true,
+      "source_elements": {
+        "human": [
+          "fire"
+        ],
+        "immortal": [
+          "earth"
+        ],
+        "divine": [
+          "earth"
+        ]
+      },
+      "source_tag_transition": true,
+      "lineages": {
+        "a": {
+          "label": "Phá Quân",
+          "proposal": "Phá Quân: A01/A03 địch cứng/cụm nhỏ; Thần chọn cửa sổ phá thế."
+        },
+        "b": {
+          "label": "Địa Liệt",
+          "proposal": "Địa Liệt: A04/ultimate tâm chấn cố định; Thần nhịp chấn hữu hạn, kém địch tản."
+        }
+      },
+      "family_notes": [
+        {
+          "id": "tmb.skill.fist.ba_quyen.active_01",
+          "proposal": "Khai Sơn trọng quyền",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/15/actions/0"
+        },
+        {
+          "id": "tmb.skill.fist.ba_quyen.active_02",
+          "proposal": "Phi Thân giữ guard nguồn, mobility HOLD",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/15/actions/1"
+        },
+        {
+          "id": "tmb.skill.fist.ba_quyen.active_03",
+          "proposal": "Lôi Đình chấn gần",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/15/actions/2"
+        },
+        {
+          "id": "tmb.skill.fist.ba_quyen.active_04",
+          "proposal": "Địa Mạch đợt chấn",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/15/actions/3"
+        },
+        {
+          "id": "tmb.skill.fist.ba_quyen.ultimate",
+          "proposal": "Sơn Hà trọng kích vùng",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/15/actions/4"
+        },
+        {
+          "id": "tmb.skill.fist.ba_quyen.passive_01",
+          "proposal": "Cận chiến",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/15/passives/0"
+        },
+        {
+          "id": "tmb.skill.fist.ba_quyen.passive_02",
+          "proposal": "Guard thật",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/15/passives/1"
+        },
+        {
+          "id": "tmb.skill.fist.ba_quyen.passive_03",
+          "proposal": "Chấn cụm",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/15/passives/2"
+        },
+        {
+          "id": "tmb.skill.fist.ba_quyen.passive_04",
+          "proposal": "Vị trí",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/15/passives/3"
+        },
+        {
+          "id": "tmb.skill.fist.ba_quyen.passive_05",
+          "proposal": "Cam kết",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/15/passives/4"
+        },
+        {
+          "id": "tmb.skill.fist.ba_quyen.innate",
+          "proposal": "Giữ innate dẫn xuất đúng branch; review hỗ trợ vòng lặp, không thêm slot, cast, mastery hoặc trigger.",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/15/innate"
+        }
+      ]
+    },
+    "directions": []
+  }
 }

@@ -1,6 +1,6 @@
 {
   "schema": "tmb-skill-studio-branch-v1",
-  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "source_ref": "d476f4b3b19b936d2ea5522547217fb332b19e88",
   "key": "poison/duoc_doc",
   "name": "Dược Độc",
   "wave": null,
@@ -72,5 +72,201 @@
     ["tmb.skill.poison.duoc_doc.ultimate.immortal.b","Vạn Linh Giải Ách · Tiên B (Dĩ Độc)","tmb.skill.poison.duoc_doc.ultimate","immortal","b","tmb.skill.poison.duoc_doc.ultimate.human","",10,191,false],
     ["tmb.skill.poison.duoc_doc.ultimate.rare.a","Thái Thượng Nghịch Mệnh Đạo","tmb.skill.poison.duoc_doc.ultimate","divine","a","tmb.skill.poison.duoc_doc.ultimate.divine.a","rare_divine",11,236,false],
     ["tmb.skill.poison.duoc_doc.ultimate.rare.b","Thái Thượng Phản Độc","tmb.skill.poison.duoc_doc.ultimate","divine","b","tmb.skill.poison.duoc_doc.ultimate.divine.b","rare_divine",11,238,false]
-  ]
+  ],
+  "workspace_schema": "tmb-skill-studio-workspace-v2",
+  "source_fields": [
+    "effect",
+    "element",
+    "shape",
+    "damage_ratio",
+    "target_limit",
+    "range",
+    "cast_time",
+    "cooldown",
+    "hit_count",
+    "power",
+    "duration",
+    "health_cost_ratio",
+    "source_codex_id",
+    "parent_skill_id",
+    "replaces_skill_id",
+    "candidate_status"
+  ],
+  "source_rows": [
+    ["damage","water","single_target",1.809,1,8.03,0.41,7.36,null,0,0,null,"tmb.codex.poison.duoc_doc.lineage_a.divine","tmb.skill.poison.duoc_doc.active_01.immortal.a",null,null],
+    ["poison","water","single_target",1.809,1,8.03,0.41,7.36,null,0.0241,7,null,"tmb.codex.poison.duoc_doc.lineage_b.divine","tmb.skill.poison.duoc_doc.active_01.immortal.b",null,null],
+    ["damage","wood","single_target",1.35,1,7.5,0.45,8,null,0,0,null,"tmb.codex.poison.duoc_doc.ch1_active_01.human.base",null,null,null],
+    ["damage","water","single_target",1.593,1,7.8,0.43,7.68,null,0,0,null,"tmb.codex.poison.duoc_doc.lineage_a.immortal","tmb.skill.poison.duoc_doc.active_01.human",null,null],
+    ["poison","water","single_target",1.593,1,7.8,0.43,7.68,null,0.0212,6,null,"tmb.codex.poison.duoc_doc.lineage_b.immortal","tmb.skill.poison.duoc_doc.active_01.human",null,null],
+    ["heal","water","single_target",0.05,1,6.96,0.51,16.56,null,0.1737,0,null,"tmb.codex.poison.duoc_doc.lineage_a.divine","tmb.skill.poison.duoc_doc.active_02.immortal.a",null,null],
+    ["heal","water","single_target",0.05,1,6.96,0.51,16.56,null,0.1286,0,null,"tmb.codex.poison.duoc_doc.lineage_b.divine","tmb.skill.poison.duoc_doc.active_02.immortal.b",null,null],
+    ["heal","wood","single_target",0.05,1,6.5,0.55,18,null,0.12,0,null,"tmb.codex.poison.duoc_doc.ch1_active_02.human.base",null,null,null],
+    ["heal","water","single_target",0.05,1,6.76,0.53,17.28,null,0.1529,0,null,"tmb.codex.poison.duoc_doc.lineage_a.immortal","tmb.skill.poison.duoc_doc.active_02.human",null,null],
+    ["heal","water","single_target",0.05,1,6.76,0.53,17.28,null,0.1133,0,null,"tmb.codex.poison.duoc_doc.lineage_b.immortal","tmb.skill.poison.duoc_doc.active_02.human",null,null],
+    ["cleanse","water","single_target",0.05,1,6.96,0.51,16.56,null,2,0,null,"tmb.codex.poison.duoc_doc.lineage_a.divine","tmb.skill.poison.duoc_doc.active_03.immortal.a",null,null],
+    ["cleanse","water","single_target",0.05,1,6.96,0.51,16.56,null,1,0,null,"tmb.codex.poison.duoc_doc.lineage_b.divine","tmb.skill.poison.duoc_doc.active_03.immortal.b",null,null],
+    ["cleanse","wood","single_target",0.05,1,6.5,0.55,18,null,1,0,null,"tmb.codex.poison.duoc_doc.ch2_active_03.human.base",null,null,null],
+    ["cleanse","water","single_target",0.05,1,6.76,0.53,17.28,null,2,0,null,"tmb.codex.poison.duoc_doc.lineage_a.immortal","tmb.skill.poison.duoc_doc.active_03.human",null,null],
+    ["cleanse","water","single_target",0.05,1,6.76,0.53,17.28,null,1,0,null,"tmb.codex.poison.duoc_doc.lineage_b.immortal","tmb.skill.poison.duoc_doc.active_03.human",null,null],
+    ["poison","water","circle",1.152,3,7.49,0.55,11.96,null,0.0161,8,null,"tmb.codex.poison.duoc_doc.lineage_a.divine","tmb.skill.poison.duoc_doc.active_04.immortal.a",null,null],
+    ["poison","water","circle",1.152,3,7.49,0.55,11.96,null,0.0237,7,null,"tmb.codex.poison.duoc_doc.lineage_b.divine","tmb.skill.poison.duoc_doc.active_04.immortal.b",null,null],
+    ["poison","wood","circle",0.86,3,7,0.6,13,null,0.015,6,null,"tmb.codex.poison.duoc_doc.ch2_active_04.human.base",null,null,null],
+    ["poison","water","circle",1.015,3,7.28,0.58,12.48,null,0.0142,7.5,null,"tmb.codex.poison.duoc_doc.lineage_a.immortal","tmb.skill.poison.duoc_doc.active_04.human",null,null],
+    ["poison","water","circle",1.015,3,7.28,0.58,12.48,null,0.0209,6.5,null,"tmb.codex.poison.duoc_doc.lineage_b.immortal","tmb.skill.poison.duoc_doc.active_04.human",null,null],
+    ["innate","water","single_target",0.05,1,0.1,0,30,null,0,0,null,"","tmb.skill.poison.duoc_doc.innate.immortal.a",null,null],
+    ["innate","water","single_target",0.05,1,0.1,0,30,null,0,0,null,"","tmb.skill.poison.duoc_doc.innate.immortal.b",null,null],
+    ["innate","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"",null,null,null],
+    ["innate","water","single_target",0.05,1,0.1,0,30,null,0,0,null,"","tmb.skill.poison.duoc_doc.innate.human",null,null],
+    ["innate","water","single_target",0.05,1,0.1,0,30,null,0,0,null,"","tmb.skill.poison.duoc_doc.innate.human",null,null],
+    ["passive","water","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.duoc_doc.lineage_a.divine","tmb.skill.poison.duoc_doc.passive_01.immortal.a",null,null],
+    ["passive","water","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.duoc_doc.lineage_b.divine","tmb.skill.poison.duoc_doc.passive_01.immortal.b",null,null],
+    ["passive","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.duoc_doc.ch1_passive_01.human.base",null,null,null],
+    ["passive","water","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.duoc_doc.lineage_a.immortal","tmb.skill.poison.duoc_doc.passive_01.human",null,null],
+    ["passive","water","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.duoc_doc.lineage_b.immortal","tmb.skill.poison.duoc_doc.passive_01.human",null,null],
+    ["passive","water","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.duoc_doc.lineage_a.divine","tmb.skill.poison.duoc_doc.passive_02.immortal.a",null,null],
+    ["passive","water","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.duoc_doc.lineage_b.divine","tmb.skill.poison.duoc_doc.passive_02.immortal.b",null,null],
+    ["passive","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.duoc_doc.ch1_passive_02.human.base",null,null,null],
+    ["passive","water","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.duoc_doc.lineage_a.immortal","tmb.skill.poison.duoc_doc.passive_02.human",null,null],
+    ["passive","water","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.duoc_doc.lineage_b.immortal","tmb.skill.poison.duoc_doc.passive_02.human",null,null],
+    ["passive","water","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.duoc_doc.lineage_a.divine","tmb.skill.poison.duoc_doc.passive_03.immortal.a",null,null],
+    ["passive","water","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.duoc_doc.lineage_b.divine","tmb.skill.poison.duoc_doc.passive_03.immortal.b",null,null],
+    ["passive","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.duoc_doc.ch2_passive_03.human.base",null,null,null],
+    ["passive","water","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.duoc_doc.lineage_a.immortal","tmb.skill.poison.duoc_doc.passive_03.human",null,null],
+    ["passive","water","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.duoc_doc.lineage_b.immortal","tmb.skill.poison.duoc_doc.passive_03.human",null,null],
+    ["passive","water","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.duoc_doc.lineage_a.divine","tmb.skill.poison.duoc_doc.passive_04.immortal.a",null,null],
+    ["passive","water","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.duoc_doc.lineage_b.divine","tmb.skill.poison.duoc_doc.passive_04.immortal.b",null,null],
+    ["passive","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.duoc_doc.ch2_passive_04.human.base",null,null,null],
+    ["passive","water","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.duoc_doc.lineage_a.immortal","tmb.skill.poison.duoc_doc.passive_04.human",null,null],
+    ["passive","water","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.duoc_doc.lineage_b.immortal","tmb.skill.poison.duoc_doc.passive_04.human",null,null],
+    ["passive","water","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.duoc_doc.lineage_a.divine","tmb.skill.poison.duoc_doc.passive_05.immortal.a",null,null],
+    ["passive","water","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.duoc_doc.lineage_b.divine","tmb.skill.poison.duoc_doc.passive_05.immortal.b",null,null],
+    ["passive","wood","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.duoc_doc.ch2_passive_05.human.base",null,null,null],
+    ["passive","water","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.duoc_doc.lineage_a.immortal","tmb.skill.poison.duoc_doc.passive_05.human",null,null],
+    ["passive","water","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.duoc_doc.lineage_b.immortal","tmb.skill.poison.duoc_doc.passive_05.human",null,null],
+    ["passive","water","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.duoc_doc.rare_lineage_a.divine","tmb.skill.poison.duoc_doc.passive_05.divine.a","tmb.skill.poison.duoc_doc.passive_05.divine.a",null],
+    ["passive","water","single_target",0.05,1,0.1,0,30,null,0,0,null,"tmb.codex.poison.duoc_doc.rare_lineage_b.divine","tmb.skill.poison.duoc_doc.passive_05.divine.b","tmb.skill.poison.duoc_doc.passive_05.divine.b",null],
+    ["heal","water","circle",0.05,3,6.96,1.1,42.32,null,0.2273,0,null,"tmb.codex.poison.duoc_doc.lineage_a.divine","tmb.skill.poison.duoc_doc.ultimate.immortal.a",null,null],
+    ["consume_poison","water","circle",1.742,3,6.96,1.1,42.32,null,0,0,null,"tmb.codex.poison.duoc_doc.lineage_b.divine","tmb.skill.poison.duoc_doc.ultimate.immortal.b",null,null],
+    ["heal","wood","circle",0.05,3,6.5,1.2,46,null,0.16,0,null,"tmb.codex.poison.duoc_doc.ch3_ultimate.human.base",null,null,null],
+    ["heal","water","circle",0.05,3,6.76,1.15,44.16,null,0.2001,0,null,"tmb.codex.poison.duoc_doc.lineage_a.immortal","tmb.skill.poison.duoc_doc.ultimate.human",null,null],
+    ["consume_poison","water","circle",1.534,3,6.76,1.15,44.16,null,0,0,null,"tmb.codex.poison.duoc_doc.lineage_b.immortal","tmb.skill.poison.duoc_doc.ultimate.human",null,null],
+    ["heal","water","circle",0.05,3,6.96,1.1,42.32,null,0.24,0,null,"tmb.codex.poison.duoc_doc.rare_lineage_a.divine","tmb.skill.poison.duoc_doc.ultimate.divine.a","tmb.skill.poison.duoc_doc.ultimate.divine.a",null],
+    ["consume_poison","water","circle",2.074,3,6.96,1.1,42.32,null,0,0,null,"tmb.codex.poison.duoc_doc.rare_lineage_b.divine","tmb.skill.poison.duoc_doc.ultimate.divine.b","tmb.skill.poison.duoc_doc.ultimate.divine.b",null]
+  ],
+  "design": {
+    "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+    "latest": null,
+    "profile": {
+      "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/23",
+      "status": "PROPOSED_BRANCH_DIRECTION_NOT_NODE_ACCEPTANCE",
+      "loop": "Cứu nguy hoặc dùng độc để chuyển hóa.",
+      "riskAI": "Không debuff/độc; AI ưu tiên cleanse/heal hợp lệ, không độc đồng minh.",
+      "root": "Mộc Nhân/Thủy Tiên-Thần source; Dương concept.",
+      "labels": {
+        "a": "Hồi Thiên",
+        "b": "Dĩ Độc"
+      },
+      "master_labels": {
+        "name": "Dược Độc",
+        "a": "Thanh Mạch",
+        "b": "Giải Ách"
+      },
+      "atlas_labels": {
+        "a": "Thanh Mạch",
+        "b": "Giải Ách"
+      },
+      "label_conflict": true,
+      "source_elements": {
+        "human": [
+          "wood"
+        ],
+        "immortal": [
+          "water"
+        ],
+        "divine": [
+          "water"
+        ]
+      },
+      "source_tag_transition": true,
+      "lineages": {
+        "a": {
+          "label": "Hồi Thiên",
+          "proposal": "Hồi Thiên: A02/A03/ultimate hỗ trợ, Thần hồi cụm."
+        },
+        "b": {
+          "label": "Dĩ Độc",
+          "proposal": "Dĩ Độc: A04/ultimate tiêu độc đúng chủ, Thần chuyển hóa có đánh đổi, không heal vô hạn."
+        }
+      },
+      "family_notes": [
+        {
+          "id": "tmb.skill.poison.duoc_doc.active_01",
+          "proposal": "Tẩy Mạch direct",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/23/actions/0"
+        },
+        {
+          "id": "tmb.skill.poison.duoc_doc.active_02",
+          "proposal": "Giải Độc hồi thật",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/23/actions/1"
+        },
+        {
+          "id": "tmb.skill.poison.duoc_doc.active_03",
+          "proposal": "Nghịch Độc cleanse",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/23/actions/2"
+        },
+        {
+          "id": "tmb.skill.poison.duoc_doc.active_04",
+          "proposal": "Hóa Độc vùng hữu hạn",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/23/actions/3"
+        },
+        {
+          "id": "tmb.skill.poison.duoc_doc.ultimate",
+          "proposal": "Giải Ách heal/consume",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/23/actions/4"
+        },
+        {
+          "id": "tmb.skill.poison.duoc_doc.passive_01",
+          "proposal": "HP thiếu",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/23/passives/0"
+        },
+        {
+          "id": "tmb.skill.poison.duoc_doc.passive_02",
+          "proposal": "Giải đúng",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/23/passives/1"
+        },
+        {
+          "id": "tmb.skill.poison.duoc_doc.passive_03",
+          "proposal": "Độc đúng chủ",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/23/passives/2"
+        },
+        {
+          "id": "tmb.skill.poison.duoc_doc.passive_04",
+          "proposal": "Vùng",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/23/passives/3"
+        },
+        {
+          "id": "tmb.skill.poison.duoc_doc.passive_05",
+          "proposal": "Không trùng payoff",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/23/passives/4"
+        },
+        {
+          "id": "tmb.skill.poison.duoc_doc.innate",
+          "proposal": "Giữ innate dẫn xuất đúng branch; review hỗ trợ vòng lặp, không thêm slot, cast, mastery hoặc trigger.",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/23/innate"
+        }
+      ]
+    },
+    "directions": []
+  }
 }

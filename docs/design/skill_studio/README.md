@@ -1,12 +1,24 @@
-# SKILL STUDIO — S01 / PR72
-**W01–W04 DESIGN FREEZE (owner 08/12/2026); Q05 PARKED.** Derived navigation only, not another Atlas, gameplay system or authority.
+# SKILL STUDIO — S02 / ONE GAME / PR72
+**W01–W04 DESIGN FREEZE · Q05 PARKED.** S02 combines master design workflow and visual workspace. Derived read-only design views, NOT a second Atlas, another game, an owner approval or runtime authority.
 
-- Fetch live PR72 HEAD. Read [CURRENT_CHECKPOINT](../../../CURRENT_CHECKPOINT.md) skills/Q05 entries and [W04 selection handoff](../TMB_SKILL_STUDIO_HANDOFF.json) (frozen historical selection; S01 planned field superseded by this navigation delivery).
-- [BRANCHES.jsonl](BRANCHES.jsonl) / [INDEX.json](INDEX.json) → exact branch shard → ID, direction, family or decision pointer. 36 branches + 12 common groups, 420 families, 2,196 IDs, 24 directions/48 build alternatives linked to original register. No raw full Atlas/register in model context.
-- Browser: repository root, `python -m http.server 8765 --bind 127.0.0.1 --directory docs/design/skill_studio`; open http://127.0.0.1:8765/Studio.html. Read-only UI loads only INDEX and selected shard. Copy the scope prompt.
-- Node CLI: `node tools/luna/skill_studio.mjs branch sword/ngu_kiem`; `... id tmb.skill.sword.ngu_kiem.ultimate.divine.a`; `... source <id>`; `... direction spear/pha_tran_thuong/b`; `... decision M01`; `... reg /exact/pointer`; `... refs <id>`; `... verify`. Default page 16, max 64, outputs over 16,000 chars rejected. Exact committed blob pins checked; source changed = stale, not permission.
-- Connector-only: fetch one small shard, machine-parse pinned original JSON and return only requested exact pointer or source row. Raw register is one long line; do not return it into chat. Atlas original anchors retained.
-- Original [register](../TMB_MASTER_CULTIVATION_SKILL_DECISIONS_20261207.json), [Atlas](../TMB_TOTAL_SKILL_ATLAS.html), catalogues and presentation unmodified. Prior full checkpoint preserved in Git [6d690a45](https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/6d690a45c522120c7ce43a476c878472b07a74bb/CURRENT_CHECKPOINT.md).
-- W04 three signatures, six directions/12 builds design-selected; four/22 overlays unchanged; A04/P01 separate; 65 other normal Divine/12 rare HOLD. W01–W04 732 IDs/140 families; all LOCK/HOLD unchanged. No runtime, Save, CI, VFX, main edits.
-- Source alias conflict: 183 palm records have palm id and dual_blade node_id. HOLD; index uses exact id matched to presentation family, not node_id. Do not repair during freeze or infer actual consumer behavior.
-- Only after explicit owner reopening: one exact scope; prior pointer + actual source/consumer; proposed mechanism (trigger, state, cost, target, expiry, fallback); lineage, attributes, passive/build interaction, LOCK/HOLD and evidence. Update original register/Atlas and affected checkpoint entry; no duplicated authority/history. After approved canonical source commits, `... refresh <exact-current-HEAD>` rebuilds only navigation; reject changed frozen counts and review diff. `verify` checks derived structure, not gameplay.
+## Open
+From the repository root run `python -m http.server 8765 --bind 127.0.0.1 --directory docs/design/skill_studio`, then open [local Studio](http://127.0.0.1:8765/Studio.html). [Studio.html](Studio.html) · [INDEX](INDEX.json) · [BRANCHES.jsonl](BRANCHES.jsonl) · [DESIGN_CONTRACT](DESIGN_CONTRACT.json) · [SHARED](SHARED.json).
+Tree shows exact family nodes and source parent edges; raw numeric A/B comparison is **SOURCE**, not selected overlay. Inspect frozen direction loop and tradeoffs, 48 build templates and exact references; source values/older proposals never overwrite later decisions. Compare two branches only when explicitly selected; documented cross-school interactions are separate from unknown pair interactions. Scope packet is read-only; live HEAD must be fetched before any new task. No design writes while frozen.
+
+## Bounded retrieval
+Fetch live Draft PR72 HEAD. Read only [CURRENT_CHECKPOINT](../../../CURRENT_CHECKPOINT.md) skills/Q05 and exact [W04 frozen selection](../TMB_SKILL_STUDIO_HANDOFF.json) when relevant. Use one branch / exact ID / family / direction / build; only one explicit comparison branch. Never put full Atlas/register in model context. CLI:
+```sh
+node tools/luna/skill_studio.mjs context spear/pha_tran_thuong - spear/pha_tran_thuong/b
+node tools/luna/skill_studio.mjs family tmb.skill.spear.pha_tran_thuong.ultimate
+node tools/luna/skill_studio.mjs source tmb.skill.spear.pha_tran_thuong.ultimate.divine.b
+node tools/luna/skill_studio.mjs build blade/cuong_dao/a W02W03-B01
+node tools/luna/skill_studio.mjs compare sword/ngu_kiem spear/pha_tran_thuong "geometry versus armor opening"
+node tools/luna/skill_studio.mjs packet spear/pha_tran_thuong - spear/pha_tran_thuong/b
+node tools/luna/skill_studio.mjs verify
+```
+S01 index/branch/id/direction/decision/reg/refs remain; page default 16/max64, 16,000-character hard cap; S02 scoped commands cap 12,000 characters, reject oversize rather than silently truncate. Browser reads one selected shard plus shared authority only when needed, optional second shard only for explicit comparison. Machine parse exact JSON pointer/source record with connector; no raw full-register output. Size limits are character budgets, not measured tokens. Original raw register is a single long line.
+
+## Canonical source and statuses
+- [Register](../TMB_MASTER_CULTIVATION_SKILL_DECISIONS_20261207.json), [Atlas](../TMB_TOTAL_SKILL_ATLAS.html), [W04 handoff](../TMB_SKILL_STUDIO_HANDOFF.json), combat source/presentation unmodified. Exact previous evidence remains in Git. Current derived data pin d476f4b3b19b936d2ea5522547217fb332b19e88. 2,196 exact IDs, 420 families, 36 branches +12 common groups; 12 W01–W04 detailed branches, 24 earlier-reference branches; 24 directions, 48 alternative builds, 528 normal-stage bindings, 3 W04 design-selected signatures implementation HOLD.
+- 183 Chưởng Tu source aliases remain HOLD; branch label conflicts remain visible using original source/master/Atlas labels (do not auto-resolve). Rare nodes, Root OFF, all LOCK/HOLD, W04 four/22 + A04/P01 research, all other Q gates unchanged.
+- DESIGN_CONTRACT separates source, prior branch proposal, consolidated direction, owner selection, runtime, and evidence. Schema is a workflow requirement, not approval of additional mechanics. Future delta only after explicit owner reopening; exact producer/consumer, causal loop, cost/cap/expiry, fallback, counterplay, foundation/talent/gear, lineage and role interaction; unknown stays unknown. Update original canonical files and one affected checkpoint row, never duplicate status. `refresh <exact-current-HEAD>` regenerates derived navigation from approved committed canonical sources; `verify` checks derived data and pins, not gameplay QA. Existing S01 source counts remain fixed. No runtime/Save/CI/VFX/main changes.

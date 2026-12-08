@@ -1,6 +1,6 @@
 {
   "schema": "tmb-skill-studio-branch-v1",
-  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "source_ref": "d476f4b3b19b936d2ea5522547217fb332b19e88",
   "key": "spear/ho_quan_thuong",
   "name": "Hộ Quân Thương",
   "wave": "W04",
@@ -97,5 +97,540 @@
     ["tmb.skill.spear.ho_quan_thuong.ultimate.immortal.b","Vạn Quân Thương Bích· Tiên Cương Trấn Thủ","tmb.skill.spear.ho_quan_thuong.ultimate","immortal","b","tmb.skill.spear.ho_quan_thuong.ultimate.human","",3,146,false],
     ["tmb.skill.spear.ho_quan_thuong.ultimate.rare.a","Vạn Quân Thương Bích· Cổ Truyền Khai Giới","tmb.skill.spear.ho_quan_thuong.ultimate","divine","a","tmb.skill.spear.ho_quan_thuong.ultimate.divine.a","rare_divine",3,149,false],
     ["tmb.skill.spear.ho_quan_thuong.ultimate.rare.b","Vạn Quân Thương Bích· Trấn Thế Chân Quyết","tmb.skill.spear.ho_quan_thuong.ultimate","divine","b","tmb.skill.spear.ho_quan_thuong.ultimate.divine.b","rare_divine",3,150,false]
-  ]
+  ],
+  "workspace_schema": "tmb-skill-studio-workspace-v2",
+  "source_fields": [
+    "effect",
+    "element",
+    "shape",
+    "damage_ratio",
+    "target_limit",
+    "range",
+    "cast_time",
+    "cooldown",
+    "hit_count",
+    "power",
+    "duration",
+    "health_cost_ratio",
+    "source_codex_id",
+    "parent_skill_id",
+    "replaces_skill_id",
+    "candidate_status"
+  ],
+  "source_rows": [
+    ["guard","metal","single_target",0,1,6.48,0.336,14.56,1,0.1533,5,null,"","tmb.skill.spear.ho_quan_thuong.active_01.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","single_target",0,1,6.15,0.357,15.52,1,0.1488,5,null,"","tmb.skill.spear.ho_quan_thuong.active_01.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","single_target",0,1,6,0.35,16,1,0.12,5,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","single_target",0,1,6.48,0.336,14.56,1,0.1384,5,null,"","tmb.skill.spear.ho_quan_thuong.active_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","single_target",0,1,6.15,0.357,15.52,1,0.1344,5,null,"","tmb.skill.spear.ho_quan_thuong.active_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.8136,1,3.348,0.4032,11.83,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.active_02.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.7608,1,3.1775,0.4284,12.61,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.active_02.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.42,1,3.1,0.42,13,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.6381,1,3.348,0.4032,11.83,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.active_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.5904,1,3.1775,0.4284,12.61,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.active_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","single_target",0,1,2.7,0.336,16.38,1,0.1533,4,null,"","tmb.skill.spear.ho_quan_thuong.active_03.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","single_target",0,1,2.5625,0.357,17.46,1,0.1488,4,null,"","tmb.skill.spear.ho_quan_thuong.active_03.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","single_target",0,1,2.5,0.35,18,1,0.12,4,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","single_target",0,1,2.7,0.336,16.38,1,0.1384,4,null,"","tmb.skill.spear.ho_quan_thuong.active_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","single_target",0,1,2.5625,0.357,17.46,1,0.1344,4,null,"","tmb.skill.spear.ho_quan_thuong.active_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.7242,1,4.86,0.3648,10.92,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.active_04.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.674,1,4.6125,0.3876,11.64,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.active_04.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.35,1,4.5,0.38,12,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.5574,1,4.86,0.3648,10.92,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.active_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.512,1,4.6125,0.3876,11.64,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.active_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.innate.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.innate.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.innate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.innate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.passive_01.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.passive_01.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.passive_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.passive_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.passive_02.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.passive_02.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.passive_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.passive_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.passive_03.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.passive_03.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.passive_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.passive_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.passive_04.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.passive_04.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.passive_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.passive_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.passive_05.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.passive_05.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.passive_05.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.passive_05.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.passive_05.divine.a","tmb.skill.spear.ho_quan_thuong.passive_05.divine.a","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,null,"","tmb.skill.spear.ho_quan_thuong.passive_05.divine.b","tmb.skill.spear.ho_quan_thuong.passive_05.divine.b","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","single_target",0,1,6.48,0.72,43.68,1,0.2044,8,null,"","tmb.skill.spear.ho_quan_thuong.ultimate.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","single_target",0,1,6.15,0.765,46.56,1,0.1984,8,null,"","tmb.skill.spear.ho_quan_thuong.ultimate.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","single_target",0,1,6,0.75,48,1,0.16,8,null,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","single_target",0,1,6.48,0.72,43.68,1,0.1846,8,null,"","tmb.skill.spear.ho_quan_thuong.ultimate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","single_target",0,1,6.15,0.765,46.56,1,0.1792,8,null,"","tmb.skill.spear.ho_quan_thuong.ultimate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","single_target",0,1,6.66,0.72,43.68,1,0.2207,8,null,"","tmb.skill.spear.ho_quan_thuong.ultimate.divine.a","tmb.skill.spear.ho_quan_thuong.ultimate.divine.a","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","metal","single_target",0,1,6.33,0.765,46.56,1,0.2143,8,null,"","tmb.skill.spear.ho_quan_thuong.ultimate.divine.b","tmb.skill.spear.ho_quan_thuong.ultimate.divine.b","CANDIDATE_GATED_SOURCE_PENDING"]
+  ],
+  "design": {
+    "coverage": "W01_W04_FROZEN_DETAIL",
+    "latest": {
+      "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/branches/11",
+      "identity": "Bảo toàn budget shield một origin theo đội hình, khác guard DR của Kiếm/Đao.",
+      "signature": "Vạn Quân Thương Bích"
+    },
+    "profile": {
+      "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/11",
+      "status": "PROPOSED_BRANCH_DIRECTION_NOT_NODE_ACCEPTANCE",
+      "loop": "Giữ hành lang đội hình, chắn địch tới đồng minh.",
+      "riskAI": "Đồng đội tách/địch vòng sườn; AI không làm hở tuyến, bảo vệ Cung.",
+      "root": "Kim; Thổ concept.",
+      "labels": {
+        "a": "Liên Trận",
+        "b": "Trấn Tuyến"
+      },
+      "master_labels": {
+        "name": "Hộ Quân Thương",
+        "a": "Đồng Tâm",
+        "b": "Thương Bích"
+      },
+      "atlas_labels": {
+        "a": "Đồng Tâm",
+        "b": "Thương Bích"
+      },
+      "label_conflict": true,
+      "source_elements": {
+        "human": [
+          "metal"
+        ],
+        "immortal": [
+          "metal"
+        ],
+        "divine": [
+          "metal"
+        ]
+      },
+      "source_tag_transition": false,
+      "lineages": {
+        "a": {
+          "label": "Liên Trận",
+          "proposal": "Liên Trận: A01/A03 liên kết đồng minh gần, Thần cover theo đội hình."
+        },
+        "b": {
+          "label": "Trấn Tuyến",
+          "proposal": "Trấn Tuyến: A02/A04/ultimate giữ một hướng nguy hiểm, Thần chặn vị trí, ít coverage linh hoạt."
+        }
+      },
+      "family_notes": [
+        {
+          "id": "tmb.skill.spear.ho_quan_thuong.active_01",
+          "proposal": "Liên Trận guard người nguy hiểm",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/11/actions/0"
+        },
+        {
+          "id": "tmb.skill.spear.ho_quan_thuong.active_02",
+          "proposal": "Hồi Thương đánh địch áp sát đồng minh",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/11/actions/1"
+        },
+        {
+          "id": "tmb.skill.spear.ho_quan_thuong.active_03",
+          "proposal": "Trấn Tuyến bảo vệ tuyến trước",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/11/actions/2"
+        },
+        {
+          "id": "tmb.skill.spear.ho_quan_thuong.active_04",
+          "proposal": "Tả Hữu chọn góc ngăn địch",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/11/actions/3"
+        },
+        {
+          "id": "tmb.skill.spear.ho_quan_thuong.ultimate",
+          "proposal": "Thương Bích bảo hộ hành lang",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/11/actions/4"
+        },
+        {
+          "id": "tmb.skill.spear.ho_quan_thuong.passive_01",
+          "proposal": "Cự ly đồng đội",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/11/passives/0"
+        },
+        {
+          "id": "tmb.skill.spear.ho_quan_thuong.passive_02",
+          "proposal": "Chặn thật",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/11/passives/1"
+        },
+        {
+          "id": "tmb.skill.spear.ho_quan_thuong.passive_03",
+          "proposal": "Địch vào tuyến",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/11/passives/2"
+        },
+        {
+          "id": "tmb.skill.spear.ho_quan_thuong.passive_04",
+          "proposal": "Giữ vị trí",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/11/passives/3"
+        },
+        {
+          "id": "tmb.skill.spear.ho_quan_thuong.passive_05",
+          "proposal": "Không overguard",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/11/passives/4"
+        },
+        {
+          "id": "tmb.skill.spear.ho_quan_thuong.innate",
+          "proposal": "Giữ innate dẫn xuất đúng branch; review hỗ trợ vòng lặp, không thêm slot, cast, mastery hoặc trigger.",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/11/innate"
+        }
+      ]
+    },
+    "directions": [
+      {
+        "key": "spear/ho_quan_thuong/a",
+        "role": "Liên Trận",
+        "status": "DESIGN_CONSOLIDATED; EXISTING CANDIDATES/OWNER/SOURCE/CONSUMER HOLD",
+        "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/22",
+        "decision": "A01/ultimate ally shield→A03 self survival; Thần exact ultimate relay một lần residual cùng expiry sau actual absorb, isolated root; HOLD. Authority 9207d046: only known committed direct hits; keep original if its next qualifying hit is earlier/tied or ordering unknown. Relay entire residual once only if destination capacity sufficient, same root/expiry, no rescale; Boss/mixed root retain.",
+        "tradeoff": "Giữ ally gốc nếu vẫn có threat; relay chỉ recipient hợp lệ; mixed-root/post-gear cap HOLD.",
+        "ultimate": {
+          "human": "tmb.skill.spear.ho_quan_thuong.ultimate.human",
+          "immortal": "tmb.skill.spear.ho_quan_thuong.ultimate.immortal.a",
+          "divine": "tmb.skill.spear.ho_quan_thuong.ultimate.divine.a",
+          "name": "Vạn Quân Thương Bích· Thiên Đạo Khai Lộ",
+          "sourceCap": 1,
+          "sourceRatio": 0,
+          "sourceCast": 0.72,
+          "sourceCd": 43.68
+        },
+        "stage": {
+          "immortal": [
+            "tmb.skill.spear.ho_quan_thuong.active_01.immortal.a",
+            "tmb.skill.spear.ho_quan_thuong.active_02.immortal.a",
+            "tmb.skill.spear.ho_quan_thuong.active_03.immortal.a",
+            "tmb.skill.spear.ho_quan_thuong.active_04.immortal.a",
+            "tmb.skill.spear.ho_quan_thuong.innate.immortal.a",
+            "tmb.skill.spear.ho_quan_thuong.passive_01.immortal.a",
+            "tmb.skill.spear.ho_quan_thuong.passive_02.immortal.a",
+            "tmb.skill.spear.ho_quan_thuong.passive_03.immortal.a",
+            "tmb.skill.spear.ho_quan_thuong.passive_04.immortal.a",
+            "tmb.skill.spear.ho_quan_thuong.passive_05.immortal.a",
+            "tmb.skill.spear.ho_quan_thuong.ultimate.immortal.a"
+          ],
+          "divine": [
+            "tmb.skill.spear.ho_quan_thuong.active_01.divine.a",
+            "tmb.skill.spear.ho_quan_thuong.active_02.divine.a",
+            "tmb.skill.spear.ho_quan_thuong.active_03.divine.a",
+            "tmb.skill.spear.ho_quan_thuong.active_04.divine.a",
+            "tmb.skill.spear.ho_quan_thuong.innate.divine.a",
+            "tmb.skill.spear.ho_quan_thuong.passive_01.divine.a",
+            "tmb.skill.spear.ho_quan_thuong.passive_02.divine.a",
+            "tmb.skill.spear.ho_quan_thuong.passive_03.divine.a",
+            "tmb.skill.spear.ho_quan_thuong.passive_04.divine.a",
+            "tmb.skill.spear.ho_quan_thuong.passive_05.divine.a",
+            "tmb.skill.spear.ho_quan_thuong.ultimate.divine.a"
+          ]
+        },
+        "stage_authority": {
+          "rule": "tmb.skill.spear.ho_quan_thuong.<slot>.<tier>.a",
+          "verifiedSlots": 11,
+          "tiers": [
+            "immortal",
+            "divine"
+          ]
+        },
+        "prior_direction": {
+          "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/w04_divine_evolution_combat_loop_reconstruction/signature_combat_character_build_final_reforge/directions/4",
+          "record": {
+            "direction": "Liên Trận A",
+            "loop": "A01 threatened ally shield → A02/A04 legal attacker → A03 self survival → ultimate ally shield → candidate one relay after real absorption",
+            "loss": "single-recipient, no taunt, residual may expire or cannot relay",
+            "measure": "actual ally HP prevented, death and self survival",
+            "admission": "ally threatened after projected release, actual isolated guard",
+            "passives": "P03/P04 A01/ultimate; self P01/P05/innate",
+            "trade": "miss rescue timing, single recipient, source threat veto",
+            "divine": "exact A ultimate conserved relay HOLD",
+            "metric": "actual ally HP prevented and deaths"
+          }
+        },
+        "signature": {
+          "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/w04_divine_evolution_combat_loop_reconstruction/signature_combat_character_build_final_reforge/signatures/2",
+          "contract": {
+            "id": "tmb.skill.spear.ho_quan_thuong.ultimate.divine.a",
+            "name": "Vạn Quân Thương Bích· Thiên Đạo Khai Lộ",
+            "status": "REFINED_RESEARCH_HOLD",
+            "title": "Thương Bích Luân Chuyển — one residual budget, successive threats",
+            "mechanic": "After isolated actual positive absorption on original Hộ A cast root, consider only known committed direct hits. Destination hit strictly after transfer and before original expiry; do not abandon original if its next qualifying committed hit is earlier or tied. Unknown ordering, no legal destination, overlap/mixed root, Boss or destination cap below residual: retain original. Same-party, alive, original caster range. Move entire residual once atomically, remove then install with same root and expiry. No re-scaling from recipient HP, modifiers, paid charge, mastery, receipt or duration refresh; B0 computed once. Absorbed + residual + discarded/expired <= B0. Hộ B self ultimate cannot relay.",
+            "counterplay": "80 budget -30 absorbed =50; recipient can absorb45, residual5. Original earlier/equal hit, cap40, overlap or ambiguous attribution → retain. Measure actual ally HP prevented/death vs no relay, including original risk.",
+            "blocker": "release_cast_base 1695–1724: raw .8 cap before gear and max remaining/max expiry with overwritten origin. Mixed root and post-gear cap authority HOLD; no shield/guard double-credit."
+          },
+          "selection_pointer": "/signatureSelection/2",
+          "selection": {
+            "id": "tmb.skill.spear.ho_quan_thuong.ultimate.divine.a",
+            "name": "Vạn Quân Thương Bích· Thiên Đạo Khai Lộ",
+            "identity": "Thương Bích Luân Chuyển — one residual budget, successive threats",
+            "decision": "DESIGN_SELECTED_IMPLEMENTATION_HOLD",
+            "blocker": "release_cast_base 1695–1724: raw .8 cap before gear and max remaining/max expiry with overwritten origin. Mixed root and post-gear cap authority HOLD; no shield/guard double-credit.",
+            "contract": "Resolve original exact ID under authority.jsonPath.signatures; no rewrite or propagation."
+          }
+        },
+        "builds": [
+          {
+            "ref": "signature_skill_total_spear_combat_identity.builds[8]",
+            "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/22/builds/0",
+            "summary": {
+              "ref": "signature_skill_total_spear_combat_identity.builds[8]",
+              "name": "Bảo hộ cứu nguy",
+              "axis": "Bảo hộ cứu nguy đúng Shield Effect"
+            },
+            "inherited": {
+              "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/w04_divine_evolution_combat_loop_reconstruction/signature_combat_character_build_final_reforge/builds/8",
+              "record": {
+                "role": "Liên Trận A",
+                "id": "ho_quan_thuong.a",
+                "build": "Bảo hộ cứu nguy",
+                "inputs": "Hộ Trì Bản Năng +12% Shield Effect on other targets only; Hộ Tâm +15% Shield Effect; Vạn Pháp cast/CD only on eligible skills; support gear if defined.",
+                "loop": "A01/ultimate cap1 committed-after-release selector; P03 cast/P04 CD A01/ultimate; A03 self survival; A02/A04 ordinary legal attacks.",
+                "trade": "Declared Shield Effect channel exists, but W04 capacity scaler/cap order is HOLD; no extrapolated 0.8 overflow or self bonus from other-target trait.",
+                "signatureApplication": "Only exact Divine A conserved relay research, no unapproved Root/Shield Effect scalar.",
+                "key": "ho_quan_thuong.a.1",
+                "stageBindings": [
+                  "tmb.skill.spear.ho_quan_thuong.ultimate.immortal.a",
+                  "tmb.skill.spear.ho_quan_thuong.ultimate.divine.a"
+                ],
+                "passiveScope": "P03/P04 A01/ultimate; self P01/P05/innate",
+                "identityGate": "Hộ Trì other-target only, Hộ Tâm shield channel; typed consumer and cap order HOLD",
+                "comparison": "same incoming commitments; actual ally HP not nominal shield",
+                "status": "DESIGN_TEMPLATE_HOLD"
+              },
+              "earlier_pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/w04_divine_evolution_combat_loop_reconstruction/signature_skill_total_spear_combat_identity/builds/8"
+            },
+            "selection": {
+              "pointer": "/buildSelection/8",
+              "record": {
+                "key": "ho_quan_thuong.a.1",
+                "role": "Liên Trận A",
+                "build": "Bảo hộ cứu nguy",
+                "decision": "TEMPLATE_FROZEN_NOT_GRANTED",
+                "gate": "Hộ Trì other-target only, Hộ Tâm shield channel; typed consumer and cap order HOLD",
+                "stageBindings": "Use exact inherited stageBindings under authority.jsonPath.builds[key]."
+              }
+            },
+            "status": "DESIGN_TEMPLATE_ONLY_NOT_GRANTED"
+          },
+          {
+            "ref": "signature_skill_total_spear_combat_identity.builds[9]",
+            "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/22/builds/1",
+            "summary": {
+              "ref": "signature_skill_total_spear_combat_identity.builds[9]",
+              "name": "Hộ pháp chỉ huy",
+              "axis": "Hộ pháp chỉ huy, leader/team thực; typed destiny HOLD"
+            },
+            "inherited": {
+              "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/w04_divine_evolution_combat_loop_reconstruction/signature_combat_character_build_final_reforge/builds/9",
+              "record": {
+                "role": "Liên Trận A",
+                "id": "ho_quan_thuong.a",
+                "build": "Hộ pháp chỉ huy",
+                "inputs": "Tử Vi Đế Mệnh only explicit team leader/active teammates (consumer HOLD); Mộc/Thổ root and Kim Cương Bá Thể Body Core HP/DEF; defensive gear.",
+                "loop": "Stay alive to cast single-recipient protection; compare ally HP prevented/deaths and clear, not nominal shield sum.",
+                "trade": "Do not infer taunt/aggro transfer or shield ownership from leadership; maxHP shield basis is recipient, not caster HP.",
+                "signatureApplication": "Only exact Divine A conserved relay research, no unapproved Root/Shield Effect scalar.",
+                "key": "ho_quan_thuong.a.2",
+                "stageBindings": [
+                  "tmb.skill.spear.ho_quan_thuong.ultimate.immortal.a",
+                  "tmb.skill.spear.ho_quan_thuong.ultimate.divine.a"
+                ],
+                "passiveScope": "P03/P04 A01/ultimate; self P01/P05/innate",
+                "identityGate": "Tử Vi explicit leader/active ally predicate HOLD; caster HP not recipient shield basis",
+                "comparison": "surviving caster rescue versus pure support; no taunt",
+                "status": "DESIGN_TEMPLATE_HOLD"
+              },
+              "earlier_pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/w04_divine_evolution_combat_loop_reconstruction/signature_skill_total_spear_combat_identity/builds/9"
+            },
+            "selection": {
+              "pointer": "/buildSelection/9",
+              "record": {
+                "key": "ho_quan_thuong.a.2",
+                "role": "Liên Trận A",
+                "build": "Hộ pháp chỉ huy",
+                "decision": "TEMPLATE_FROZEN_NOT_GRANTED",
+                "gate": "Tử Vi explicit leader/active ally predicate HOLD; caster HP not recipient shield basis",
+                "stageBindings": "Use exact inherited stageBindings under authority.jsonPath.builds[key]."
+              }
+            },
+            "status": "DESIGN_TEMPLATE_ONLY_NOT_GRANTED"
+          }
+        ]
+      },
+      {
+        "key": "spear/ho_quan_thuong/b",
+        "role": "Trấn Tuyến",
+        "status": "DESIGN_CONSOLIDATED; EXISTING CANDIDATES/OWNER/SOURCE/CONSUMER HOLD",
+        "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/23",
+        "decision": "A03 tự bảo hộ→A02/A04→A01 ordinary trợ ally; Thần self ultimate cap1, không relay; bốn/22 overlay giữ.",
+        "tradeoff": "Chấp nhận ít ally coverage hơn; không taunt, gộp pool/expiry, cross-counter.",
+        "ultimate": {
+          "human": "tmb.skill.spear.ho_quan_thuong.ultimate.human",
+          "immortal": "tmb.skill.spear.ho_quan_thuong.ultimate.immortal.b",
+          "divine": "tmb.skill.spear.ho_quan_thuong.ultimate.divine.b",
+          "name": "Vạn Quân Thương Bích· Thần Vực Quy Nhất",
+          "sourceCap": 1,
+          "sourceRatio": 0,
+          "sourceCast": 0.765,
+          "sourceCd": 46.56
+        },
+        "stage": {
+          "immortal": [
+            "tmb.skill.spear.ho_quan_thuong.active_01.immortal.b",
+            "tmb.skill.spear.ho_quan_thuong.active_02.immortal.b",
+            "tmb.skill.spear.ho_quan_thuong.active_03.immortal.b",
+            "tmb.skill.spear.ho_quan_thuong.active_04.immortal.b",
+            "tmb.skill.spear.ho_quan_thuong.innate.immortal.b",
+            "tmb.skill.spear.ho_quan_thuong.passive_01.immortal.b",
+            "tmb.skill.spear.ho_quan_thuong.passive_02.immortal.b",
+            "tmb.skill.spear.ho_quan_thuong.passive_03.immortal.b",
+            "tmb.skill.spear.ho_quan_thuong.passive_04.immortal.b",
+            "tmb.skill.spear.ho_quan_thuong.passive_05.immortal.b",
+            "tmb.skill.spear.ho_quan_thuong.ultimate.immortal.b"
+          ],
+          "divine": [
+            "tmb.skill.spear.ho_quan_thuong.active_01.divine.b",
+            "tmb.skill.spear.ho_quan_thuong.active_02.divine.b",
+            "tmb.skill.spear.ho_quan_thuong.active_03.divine.b",
+            "tmb.skill.spear.ho_quan_thuong.active_04.divine.b",
+            "tmb.skill.spear.ho_quan_thuong.innate.divine.b",
+            "tmb.skill.spear.ho_quan_thuong.passive_01.divine.b",
+            "tmb.skill.spear.ho_quan_thuong.passive_02.divine.b",
+            "tmb.skill.spear.ho_quan_thuong.passive_03.divine.b",
+            "tmb.skill.spear.ho_quan_thuong.passive_04.divine.b",
+            "tmb.skill.spear.ho_quan_thuong.passive_05.divine.b",
+            "tmb.skill.spear.ho_quan_thuong.ultimate.divine.b"
+          ]
+        },
+        "stage_authority": {
+          "rule": "tmb.skill.spear.ho_quan_thuong.<slot>.<tier>.b",
+          "verifiedSlots": 11,
+          "tiers": [
+            "immortal",
+            "divine"
+          ]
+        },
+        "prior_direction": {
+          "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/w04_divine_evolution_combat_loop_reconstruction/signature_combat_character_build_final_reforge/directions/5",
+          "record": {
+            "direction": "Trấn Tuyến B",
+            "loop": "A03 self protection → A02/A04 legal attacks → A01 ordinary ally support → selected self ultimate",
+            "loss": "less ally protection; no duplicated shield, slower mobility build",
+            "measure": "self HP prevented, survival and real ally opportunity cost",
+            "admission": "A03 self, A01 ordinary ally, self ultimate",
+            "passives": "P03 A03/A02; P04 A03/A04; self P01/P05/innate",
+            "trade": "less ally protection, lower mobility",
+            "divine": "self ultimate retained; no relay",
+            "metric": "self HP prevented, ally opportunity cost"
+          }
+        },
+        "signature": null,
+        "builds": [
+          {
+            "ref": "signature_skill_total_spear_combat_identity.builds[10]",
+            "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/23/builds/0",
+            "summary": {
+              "ref": "signature_skill_total_spear_combat_identity.builds[10]",
+              "name": "Chống chịu nhiều đòn nhỏ",
+              "axis": "Chống nhiều đòn nhỏ theo threshold thật"
+            },
+            "inherited": {
+              "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/w04_divine_evolution_combat_loop_reconstruction/signature_combat_character_build_final_reforge/builds/10",
+              "record": {
+                "role": "Trấn Tuyến B",
+                "id": "ho_quan_thuong.b",
+                "build": "Chống chịu nhiều đòn nhỏ",
+                "inputs": "Kim Cương Bá Thể Body Core MaxHP +15%, DEF +20%, eligible <=8% maxHP incoming ×0.90; Thổ/Mộc; Trì Trọng DR +5%, movement -10%, resist +10pp.",
+                "loop": "A03 self guard and selected B self ultimate cap1, ordinary A01 weakest ally; P03 A03/A02 and P04 A03/A04. Preserve P01/P05/innate scoped incoming direct.",
+                "trade": "Anti-chip is not a shield; cannot count same prevented HP twice. Lower mobility, not universal defense against large hits.",
+                "signatureApplication": "Retain distinct parent role; no cross-lineage signature.",
+                "key": "ho_quan_thuong.b.1",
+                "stageBindings": [
+                  "tmb.skill.spear.ho_quan_thuong.ultimate.immortal.b",
+                  "tmb.skill.spear.ho_quan_thuong.ultimate.divine.b"
+                ],
+                "passiveScope": "P03 A03/A02; P04 A03/A04; self P01/P05/innate",
+                "identityGate": "Kim Cương <=8% maxHP anti-chip; Trì Trọng movement penalty; no shield overlap",
+                "comparison": "small repeated hits vs high burst; actual HP only",
+                "status": "DESIGN_TEMPLATE_HOLD"
+              },
+              "earlier_pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/w04_divine_evolution_combat_loop_reconstruction/signature_skill_total_spear_combat_identity/builds/10"
+            },
+            "selection": {
+              "pointer": "/buildSelection/10",
+              "record": {
+                "key": "ho_quan_thuong.b.1",
+                "role": "Trấn Tuyến B",
+                "build": "Chống chịu nhiều đòn nhỏ",
+                "decision": "TEMPLATE_FROZEN_NOT_GRANTED",
+                "gate": "Kim Cương <=8% maxHP anti-chip; Trì Trọng movement penalty; no shield overlap",
+                "stageBindings": "Use exact inherited stageBindings under authority.jsonPath.builds[key]."
+              }
+            },
+            "status": "DESIGN_TEMPLATE_ONLY_NOT_GRANTED"
+          },
+          {
+            "ref": "signature_skill_total_spear_combat_identity.builds[11]",
+            "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/23/builds/1",
+            "summary": {
+              "ref": "signature_skill_total_spear_combat_identity.builds[11]",
+              "name": "Chống đòn lớn",
+              "axis": "Chống đòn lớn theo incoming packet thật"
+            },
+            "inherited": {
+              "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/w04_divine_evolution_combat_loop_reconstruction/signature_combat_character_build_final_reforge/builds/11",
+              "record": {
+                "role": "Trấn Tuyến B",
+                "id": "ho_quan_thuong.b",
+                "build": "Chống đòn lớn",
+                "inputs": "Awakened Huyền Vũ Huyết defense/HP/DR; Chân Huyết eligible >=15% maxHP damage shield 10% for 6s ICD10s; Mộc/Thổ and legal HP/DEF gear.",
+                "loop": "Self ultimate vs A ally protection; resolve native guard ownership, actual absorption and expiry; conditional Bloodline shield follows its own trigger.",
+                "trade": "No additive shield pools/expiry stacking or invented priority. Overlap conflict HOLD, 0.8 capacity unchanged; ally protection can fall.",
+                "signatureApplication": "Retain distinct parent role; no cross-lineage signature.",
+                "key": "ho_quan_thuong.b.2",
+                "stageBindings": [
+                  "tmb.skill.spear.ho_quan_thuong.ultimate.immortal.b",
+                  "tmb.skill.spear.ho_quan_thuong.ultimate.divine.b"
+                ],
+                "passiveScope": "P03 A03/A02; P04 A03/A04; self P01/P05/innate",
+                "identityGate": "Huyền Vũ threshold-specific shield; no overlap or duplicate credit",
+                "comparison": "large incoming threshold and conflict case; self vs ally opportunity",
+                "status": "DESIGN_TEMPLATE_HOLD"
+              },
+              "earlier_pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/w04_divine_evolution_combat_loop_reconstruction/signature_skill_total_spear_combat_identity/builds/11"
+            },
+            "selection": {
+              "pointer": "/buildSelection/11",
+              "record": {
+                "key": "ho_quan_thuong.b.2",
+                "role": "Trấn Tuyến B",
+                "build": "Chống đòn lớn",
+                "decision": "TEMPLATE_FROZEN_NOT_GRANTED",
+                "gate": "Huyền Vũ threshold-specific shield; no overlap or duplicate credit",
+                "stageBindings": "Use exact inherited stageBindings under authority.jsonPath.builds[key]."
+              }
+            },
+            "status": "DESIGN_TEMPLATE_ONLY_NOT_GRANTED"
+          }
+        ]
+      }
+    ]
+  }
 }

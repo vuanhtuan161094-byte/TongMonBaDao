@@ -1,6 +1,6 @@
 {
   "schema": "tmb-skill-studio-branch-v1",
-  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "source_ref": "d476f4b3b19b936d2ea5522547217fb332b19e88",
   "key": "dual_blade/lien_hoan",
   "name": "Liên Hoàn",
   "wave": "W03",
@@ -97,5 +97,554 @@
     ["tmb.skill.dual_blade.lien_hoan.ultimate.immortal.b","Thập Nhị Liên Hoàn Trảm· Tiên Mạch Hư Ảnh","tmb.skill.dual_blade.lien_hoan.ultimate","immortal","b","tmb.skill.dual_blade.lien_hoan.ultimate.human","",2,87,false],
     ["tmb.skill.dual_blade.lien_hoan.ultimate.rare.a","Thập Nhị Liên Hoàn Trảm· Cổ Truyền Vô Tung","tmb.skill.dual_blade.lien_hoan.ultimate","divine","a","tmb.skill.dual_blade.lien_hoan.ultimate.divine.a","rare_divine",2,90,false],
     ["tmb.skill.dual_blade.lien_hoan.ultimate.rare.b","Thập Nhị Liên Hoàn Trảm· Cổ Truyền Hư Ảnh","tmb.skill.dual_blade.lien_hoan.ultimate","divine","b","tmb.skill.dual_blade.lien_hoan.ultimate.divine.b","rare_divine",2,91,false]
-  ]
+  ],
+  "workspace_schema": "tmb-skill-studio-workspace-v2",
+  "source_fields": [
+    "effect",
+    "element",
+    "shape",
+    "damage_ratio",
+    "target_limit",
+    "range",
+    "cast_time",
+    "cooldown",
+    "hit_count",
+    "power",
+    "duration",
+    "health_cost_ratio",
+    "source_codex_id",
+    "parent_skill_id",
+    "replaces_skill_id",
+    "candidate_status"
+  ],
+  "source_rows": [
+    ["damage","metal","single_target",1.5252,1,2.704,0.3395,9.3,2,0,0,0,"","tmb.skill.dual_blade.lien_hoan.active_01.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.488,1,2.639,0.3605,9.8,2,0,0,0,"","tmb.skill.dual_blade.lien_hoan.active_01.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.2,1,2.6,0.35,10,2,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.3776,1,2.704,0.3395,9.3,2,0,0,0,"","tmb.skill.dual_blade.lien_hoan.active_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.344,1,2.639,0.3605,9.8,2,0,0,0,"","tmb.skill.dual_blade.lien_hoan.active_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.9065,1,2.704,0.388,11.16,3,0,0,0,"","tmb.skill.dual_blade.lien_hoan.active_02.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.86,1,2.639,0.412,11.76,3,0,0,0,"","tmb.skill.dual_blade.lien_hoan.active_02.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.5,1,2.6,0.4,12,3,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.722,1,2.704,0.388,11.16,3,0,0,0,"","tmb.skill.dual_blade.lien_hoan.active_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.68,1,2.639,0.412,11.76,3,0,0,0,"","tmb.skill.dual_blade.lien_hoan.active_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",2.1607,1,2.704,0.4365,13.02,2,0,0,0,"","tmb.skill.dual_blade.lien_hoan.active_03.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",2.108,1,2.639,0.4635,13.72,2,0,0,0,"","tmb.skill.dual_blade.lien_hoan.active_03.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.7,1,2.6,0.45,14,2,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.9516,1,2.704,0.4365,13.02,2,0,0,0,"","tmb.skill.dual_blade.lien_hoan.active_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.904,1,2.639,0.4635,13.72,2,0,0,0,"","tmb.skill.dual_blade.lien_hoan.active_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.6523,1,2.704,0.485,14.88,2,0,0,0,"","tmb.skill.dual_blade.lien_hoan.active_04.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.612,1,2.639,0.515,15.68,2,0,0,0,"","tmb.skill.dual_blade.lien_hoan.active_04.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.3,1,2.6,0.5,16,2,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.4924,1,2.704,0.485,14.88,2,0,0,0,"","tmb.skill.dual_blade.lien_hoan.active_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.456,1,2.639,0.515,15.68,2,0,0,0,"","tmb.skill.dual_blade.lien_hoan.active_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.lien_hoan.innate.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.lien_hoan.innate.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.lien_hoan.innate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.lien_hoan.innate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.lien_hoan.passive_01.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.lien_hoan.passive_01.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.lien_hoan.passive_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.lien_hoan.passive_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.lien_hoan.passive_02.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.lien_hoan.passive_02.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.lien_hoan.passive_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.lien_hoan.passive_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.lien_hoan.passive_03.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.lien_hoan.passive_03.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.lien_hoan.passive_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.lien_hoan.passive_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.lien_hoan.passive_04.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.lien_hoan.passive_04.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.lien_hoan.passive_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.lien_hoan.passive_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.lien_hoan.passive_05.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.lien_hoan.passive_05.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.lien_hoan.passive_05.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.lien_hoan.passive_05.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.lien_hoan.passive_05.divine.a","tmb.skill.dual_blade.lien_hoan.passive_05.divine.a","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.lien_hoan.passive_05.divine.b","tmb.skill.dual_blade.lien_hoan.passive_05.divine.b","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",2.7326,1,3.12,0.776,44.64,3,0,0,0,"","tmb.skill.dual_blade.lien_hoan.ultimate.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",2.666,1,3.045,0.824,47.04,3,0,0,0,"","tmb.skill.dual_blade.lien_hoan.ultimate.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",2.15,1,3,0.8,48,3,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",2.4682,1,3.12,0.776,44.64,3,0,0,0,"","tmb.skill.dual_blade.lien_hoan.ultimate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",2.408,1,3.045,0.824,47.04,3,0,0,0,"","tmb.skill.dual_blade.lien_hoan.ultimate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",2.8693,1,3.18,0.776,44.64,3,0,0,0,"","tmb.skill.dual_blade.lien_hoan.ultimate.divine.a","tmb.skill.dual_blade.lien_hoan.ultimate.divine.a","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",2.7993,1,3.105,0.824,47.04,3,0,0,0,"","tmb.skill.dual_blade.lien_hoan.ultimate.divine.b","tmb.skill.dual_blade.lien_hoan.ultimate.divine.b","CANDIDATE_GATED_SOURCE_PENDING"]
+  ],
+  "design": {
+    "coverage": "W01_W04_FROZEN_DETAIL",
+    "latest": {
+      "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/branches/7",
+      "identity": "Distinct actions liên-cast; khác Tĩnh Phong split một cast và Đao Thế.",
+      "signature": "Thập Nhị Liên Hoàn Trảm"
+    },
+    "profile": {
+      "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/7",
+      "status": "PROPOSED_BRANCH_DIRECTION_NOT_NODE_ACCEPTANCE",
+      "loop": "Nối thức và kết thúc chuỗi thật.",
+      "riskAI": "Đích chết/thoát, gián đoạn; AI chọn kết thúc trước khi hụt, không CD loop.",
+      "root": "Kim; Phong concept nhịp thực.",
+      "labels": {
+        "a": "Nối Thức",
+        "b": "Đoạn Thức"
+      },
+      "master_labels": {
+        "name": "Liên Hoàn",
+        "a": "Nối Thức",
+        "b": "Thập Nhị"
+      },
+      "atlas_labels": {
+        "a": "Nối Thức",
+        "b": "Thập Nhị"
+      },
+      "label_conflict": true,
+      "source_elements": {
+        "human": [
+          "metal"
+        ],
+        "immortal": [
+          "metal"
+        ],
+        "divine": [
+          "metal"
+        ]
+      },
+      "source_tag_transition": false,
+      "lineages": {
+        "a": {
+          "label": "Nối Thức",
+          "proposal": "Nối Thức: A01→A02→A03 sustain, Thần giữ nhịp khi địch sống; ít burst."
+        },
+        "b": {
+          "label": "Đoạn Thức",
+          "proposal": "Đoạn Thức: A04 tiêu chuỗi để chốt cửa sổ, Thần payoff sớm đổi mất uptime."
+        }
+      },
+      "family_notes": [
+        {
+          "id": "tmb.skill.dual_blade.lien_hoan.active_01",
+          "proposal": "Khai Đao mở chuỗi",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/7/actions/0"
+        },
+        {
+          "id": "tmb.skill.dual_blade.lien_hoan.active_02",
+          "proposal": "Tam Liên nối đúng hạn",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/7/actions/1"
+        },
+        {
+          "id": "tmb.skill.dual_blade.lien_hoan.active_03",
+          "proposal": "Thất Bộ chọn tiếp tục trên đích sống",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/7/actions/2"
+        },
+        {
+          "id": "tmb.skill.dual_blade.lien_hoan.active_04",
+          "proposal": "Thu Đao kết thúc sớm nếu cần",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/7/actions/3"
+        },
+        {
+          "id": "tmb.skill.dual_blade.lien_hoan.ultimate",
+          "proposal": "Thập Nhị lịch hit hữu hạn",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/7/actions/4"
+        },
+        {
+          "id": "tmb.skill.dual_blade.lien_hoan.passive_01",
+          "proposal": "Mở chuỗi",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/7/passives/0"
+        },
+        {
+          "id": "tmb.skill.dual_blade.lien_hoan.passive_02",
+          "proposal": "Nối đúng hạn",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/7/passives/1"
+        },
+        {
+          "id": "tmb.skill.dual_blade.lien_hoan.passive_03",
+          "proposal": "Đích sống",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/7/passives/2"
+        },
+        {
+          "id": "tmb.skill.dual_blade.lien_hoan.passive_04",
+          "proposal": "Kết thúc có ích",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/7/passives/3"
+        },
+        {
+          "id": "tmb.skill.dual_blade.lien_hoan.passive_05",
+          "proposal": "Lịch hit",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/7/passives/4"
+        },
+        {
+          "id": "tmb.skill.dual_blade.lien_hoan.innate",
+          "proposal": "Giữ innate dẫn xuất đúng branch; review hỗ trợ vòng lặp, không thêm slot, cast, mastery hoặc trigger.",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/7/innate"
+        }
+      ]
+    },
+    "directions": [
+      {
+        "key": "dual_blade/lien_hoan/a",
+        "role": "Nối Thức",
+        "status": "DESIGN_CONSOLIDATED; EXISTING CANDIDATES/OWNER/SOURCE/CONSUMER HOLD",
+        "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/14",
+        "decision": "A01/A02 distinct legal roots cùng target generation→max2/4s→named sink một lần; Thần giữ sequence đã chọn.",
+        "tradeoff": "Đích chết/đổi reset; basic/hit lặp không state; không cố chuỗi dài khi đích sắp mất.",
+        "ultimate": {
+          "human": "tmb.skill.dual_blade.lien_hoan.ultimate.human",
+          "immortal": "tmb.skill.dual_blade.lien_hoan.ultimate.immortal.a",
+          "divine": "tmb.skill.dual_blade.lien_hoan.ultimate.divine.a",
+          "name": "Thập Nhị Liên Hoàn Trảm· Thần Ý Vô Tung",
+          "sourceCap": 1,
+          "sourceRatio": 2.7326,
+          "sourceCast": 0.776,
+          "sourceCd": 44.64
+        },
+        "stage": {
+          "immortal": [
+            "tmb.skill.dual_blade.lien_hoan.active_01.immortal.a",
+            "tmb.skill.dual_blade.lien_hoan.active_02.immortal.a",
+            "tmb.skill.dual_blade.lien_hoan.active_03.immortal.a",
+            "tmb.skill.dual_blade.lien_hoan.active_04.immortal.a",
+            "tmb.skill.dual_blade.lien_hoan.innate.immortal.a",
+            "tmb.skill.dual_blade.lien_hoan.passive_01.immortal.a",
+            "tmb.skill.dual_blade.lien_hoan.passive_02.immortal.a",
+            "tmb.skill.dual_blade.lien_hoan.passive_03.immortal.a",
+            "tmb.skill.dual_blade.lien_hoan.passive_04.immortal.a",
+            "tmb.skill.dual_blade.lien_hoan.passive_05.immortal.a",
+            "tmb.skill.dual_blade.lien_hoan.ultimate.immortal.a"
+          ],
+          "divine": [
+            "tmb.skill.dual_blade.lien_hoan.active_01.divine.a",
+            "tmb.skill.dual_blade.lien_hoan.active_02.divine.a",
+            "tmb.skill.dual_blade.lien_hoan.active_03.divine.a",
+            "tmb.skill.dual_blade.lien_hoan.active_04.divine.a",
+            "tmb.skill.dual_blade.lien_hoan.innate.divine.a",
+            "tmb.skill.dual_blade.lien_hoan.passive_01.divine.a",
+            "tmb.skill.dual_blade.lien_hoan.passive_02.divine.a",
+            "tmb.skill.dual_blade.lien_hoan.passive_03.divine.a",
+            "tmb.skill.dual_blade.lien_hoan.passive_04.divine.a",
+            "tmb.skill.dual_blade.lien_hoan.passive_05.divine.a",
+            "tmb.skill.dual_blade.lien_hoan.ultimate.divine.a"
+          ]
+        },
+        "stage_authority": {
+          "rule": "tmb.skill.dual_blade.lien_hoan.<slot>.<tier>.a",
+          "verifiedSlots": 11,
+          "tiers": [
+            "immortal",
+            "divine"
+          ]
+        },
+        "prior_direction": null,
+        "signature": null,
+        "builds": [
+          {
+            "ref": "W02W03-B17",
+            "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/14/builds/0",
+            "summary": {
+              "ref": "W02W03-B17",
+              "set": "design.set.05",
+              "root": "water",
+              "axis": "Basic weave không sản xuất state"
+            },
+            "inherited": {
+              "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/core_combat_loop_character_build_reconstruction/combat_mechanic_character_identity_authority_closure/builds/16",
+              "record": {
+                "id": "W02W03-B17",
+                "priorIndex": 16,
+                "branch": "lien_hoan",
+                "line": "a",
+                "name": "Nối Thức",
+                "root": {
+                  "element": "water",
+                  "purity": 100,
+                  "gate": "DEFAULT_OFF"
+                },
+                "setId": "design.set.05",
+                "setName": "Thiên Kích",
+                "identityDesign": "Đấu Chiến basic-only; Phản Ứng Nhanh",
+                "identityStatus": "HOLD, actual profile not established; bloodline alternatives not simultaneous; preserve all drawbacks",
+                "consumer": "direct_modifiers 2913–2914,2930–2931,2977–2982",
+                "condition": "Basic-only damage/crit; no Đao/Liên state.",
+                "status": "TEMPLATE_ONLY_ROOT_OFF; earned/identity/actual mechanism HOLD",
+                "stages": [
+                  {
+                    "realm": 11,
+                    "bodyRealm": 11,
+                    "slotIds": [
+                      "tmb.skill.dual_blade.lien_hoan.active_01.immortal.a",
+                      "tmb.skill.dual_blade.lien_hoan.active_02.immortal.a",
+                      "tmb.skill.dual_blade.lien_hoan.active_03.immortal.a",
+                      "tmb.skill.dual_blade.lien_hoan.active_04.immortal.a",
+                      "tmb.skill.dual_blade.lien_hoan.ultimate.immortal.a"
+                    ]
+                  },
+                  {
+                    "realm": 21,
+                    "bodyRealm": 21,
+                    "slotIds": [
+                      "tmb.skill.dual_blade.lien_hoan.active_01.divine.a",
+                      "tmb.skill.dual_blade.lien_hoan.active_02.divine.a",
+                      "tmb.skill.dual_blade.lien_hoan.active_03.divine.a",
+                      "tmb.skill.dual_blade.lien_hoan.active_04.divine.a",
+                      "tmb.skill.dual_blade.lien_hoan.ultimate.divine.a"
+                    ]
+                  }
+                ]
+              }
+            },
+            "selection": null,
+            "status": "DESIGN_TEMPLATE_ONLY_NOT_GRANTED"
+          },
+          {
+            "ref": "W02W03-B18",
+            "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/14/builds/1",
+            "summary": {
+              "ref": "W02W03-B18",
+              "set": "design.set.01",
+              "root": "metal",
+              "axis": "Crit skill thật, không mỗi hit một root"
+            },
+            "inherited": {
+              "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/core_combat_loop_character_build_reconstruction/combat_mechanic_character_identity_authority_closure/builds/17",
+              "record": {
+                "id": "W02W03-B18",
+                "priorIndex": 17,
+                "branch": "lien_hoan",
+                "line": "a",
+                "name": "Nối Thức",
+                "root": {
+                  "element": "metal",
+                  "purity": 100,
+                  "gate": "DEFAULT_OFF"
+                },
+                "setId": "design.set.01",
+                "setName": "Sát Tinh",
+                "identityDesign": "Đấu Chiến basic-only; Phản Ứng Nhanh",
+                "identityStatus": "HOLD, actual profile not established; bloodline alternatives not simultaneous; preserve all drawbacks",
+                "consumer": "direct_modifiers 2934,2977–2982; MapBattleV2 1488–1515",
+                "condition": "Direct skill critical hit after real crit roll; no guaranteed crit or skill-state producer.",
+                "status": "TEMPLATE_ONLY_ROOT_OFF; earned/identity/actual mechanism HOLD",
+                "stages": [
+                  {
+                    "realm": 11,
+                    "bodyRealm": 11,
+                    "slotIds": [
+                      "tmb.skill.dual_blade.lien_hoan.active_01.immortal.a",
+                      "tmb.skill.dual_blade.lien_hoan.active_02.immortal.a",
+                      "tmb.skill.dual_blade.lien_hoan.active_03.immortal.a",
+                      "tmb.skill.dual_blade.lien_hoan.active_04.immortal.a",
+                      "tmb.skill.dual_blade.lien_hoan.ultimate.immortal.a"
+                    ]
+                  },
+                  {
+                    "realm": 21,
+                    "bodyRealm": 21,
+                    "slotIds": [
+                      "tmb.skill.dual_blade.lien_hoan.active_01.divine.a",
+                      "tmb.skill.dual_blade.lien_hoan.active_02.divine.a",
+                      "tmb.skill.dual_blade.lien_hoan.active_03.divine.a",
+                      "tmb.skill.dual_blade.lien_hoan.active_04.divine.a",
+                      "tmb.skill.dual_blade.lien_hoan.ultimate.divine.a"
+                    ]
+                  }
+                ]
+              }
+            },
+            "selection": null,
+            "status": "DESIGN_TEMPLATE_ONLY_NOT_GRANTED"
+          }
+        ]
+      },
+      {
+        "key": "dual_blade/lien_hoan/b",
+        "role": "Đoạn Thức",
+        "status": "DESIGN_CONSOLIDATED; EXISTING CANDIDATES/OWNER/SOURCE/CONSUMER HOLD",
+        "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/15",
+        "decision": "Một state sống→A04/ultimate short close theo prior eligibility; bỏ bonus thế còn lại và delayed share. Thần kết sớm khi có giá trị thực.",
+        "tradeoff": "Nếu short-close không đủ lợi ích giữ ordinary; broad cap1/early A03 không promote, không auto execute/interrupt/escape.",
+        "ultimate": {
+          "human": "tmb.skill.dual_blade.lien_hoan.ultimate.human",
+          "immortal": "tmb.skill.dual_blade.lien_hoan.ultimate.immortal.b",
+          "divine": "tmb.skill.dual_blade.lien_hoan.ultimate.divine.b",
+          "name": "Thập Nhị Liên Hoàn Trảm· Thần Ý Hư Ảnh",
+          "sourceCap": 1,
+          "sourceRatio": 2.666,
+          "sourceCast": 0.824,
+          "sourceCd": 47.04
+        },
+        "stage": {
+          "immortal": [
+            "tmb.skill.dual_blade.lien_hoan.active_01.immortal.b",
+            "tmb.skill.dual_blade.lien_hoan.active_02.immortal.b",
+            "tmb.skill.dual_blade.lien_hoan.active_03.immortal.b",
+            "tmb.skill.dual_blade.lien_hoan.active_04.immortal.b",
+            "tmb.skill.dual_blade.lien_hoan.innate.immortal.b",
+            "tmb.skill.dual_blade.lien_hoan.passive_01.immortal.b",
+            "tmb.skill.dual_blade.lien_hoan.passive_02.immortal.b",
+            "tmb.skill.dual_blade.lien_hoan.passive_03.immortal.b",
+            "tmb.skill.dual_blade.lien_hoan.passive_04.immortal.b",
+            "tmb.skill.dual_blade.lien_hoan.passive_05.immortal.b",
+            "tmb.skill.dual_blade.lien_hoan.ultimate.immortal.b"
+          ],
+          "divine": [
+            "tmb.skill.dual_blade.lien_hoan.active_01.divine.b",
+            "tmb.skill.dual_blade.lien_hoan.active_02.divine.b",
+            "tmb.skill.dual_blade.lien_hoan.active_03.divine.b",
+            "tmb.skill.dual_blade.lien_hoan.active_04.divine.b",
+            "tmb.skill.dual_blade.lien_hoan.innate.divine.b",
+            "tmb.skill.dual_blade.lien_hoan.passive_01.divine.b",
+            "tmb.skill.dual_blade.lien_hoan.passive_02.divine.b",
+            "tmb.skill.dual_blade.lien_hoan.passive_03.divine.b",
+            "tmb.skill.dual_blade.lien_hoan.passive_04.divine.b",
+            "tmb.skill.dual_blade.lien_hoan.passive_05.divine.b",
+            "tmb.skill.dual_blade.lien_hoan.ultimate.divine.b"
+          ]
+        },
+        "stage_authority": {
+          "rule": "tmb.skill.dual_blade.lien_hoan.<slot>.<tier>.b",
+          "verifiedSlots": 11,
+          "tiers": [
+            "immortal",
+            "divine"
+          ]
+        },
+        "prior_direction": null,
+        "signature": null,
+        "builds": [
+          {
+            "ref": "W02W03-B19",
+            "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/15/builds/0",
+            "summary": {
+              "ref": "W02W03-B19",
+              "set": "design.set.02",
+              "root": "metal",
+              "axis": "Xuyên phòng từ consumer hợp lệ"
+            },
+            "inherited": {
+              "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/core_combat_loop_character_build_reconstruction/combat_mechanic_character_identity_authority_closure/builds/18",
+              "record": {
+                "id": "W02W03-B19",
+                "priorIndex": 18,
+                "branch": "lien_hoan",
+                "line": "b",
+                "name": "Đoạn Thức",
+                "root": {
+                  "element": "metal",
+                  "purity": 100,
+                  "gate": "DEFAULT_OFF"
+                },
+                "setId": "design.set.02",
+                "setName": "Phá Cương",
+                "identityDesign": "Bạch Hổ; Phá Giáp Cảm; Thiên Sát Cô Tinh chỉ solo",
+                "identityStatus": "HOLD, actual profile not established; bloodline alternatives not simultaneous; preserve all drawbacks",
+                "consumer": "direct_modifiers 2948,2953–2954",
+                "condition": "3pc armor_down_value>0, not own mark alone; 4pc actual DEF≥ATK or live capacity shield, not ordinary guard/leader shield alone.",
+                "status": "TEMPLATE_ONLY_ROOT_OFF; earned/identity/actual mechanism HOLD",
+                "stages": [
+                  {
+                    "realm": 11,
+                    "bodyRealm": 11,
+                    "slotIds": [
+                      "tmb.skill.dual_blade.lien_hoan.active_01.immortal.b",
+                      "tmb.skill.dual_blade.lien_hoan.active_02.immortal.b",
+                      "tmb.skill.dual_blade.lien_hoan.active_03.immortal.b",
+                      "tmb.skill.dual_blade.lien_hoan.active_04.immortal.b",
+                      "tmb.skill.dual_blade.lien_hoan.ultimate.immortal.b"
+                    ]
+                  },
+                  {
+                    "realm": 21,
+                    "bodyRealm": 21,
+                    "slotIds": [
+                      "tmb.skill.dual_blade.lien_hoan.active_01.divine.b",
+                      "tmb.skill.dual_blade.lien_hoan.active_02.divine.b",
+                      "tmb.skill.dual_blade.lien_hoan.active_03.divine.b",
+                      "tmb.skill.dual_blade.lien_hoan.active_04.divine.b",
+                      "tmb.skill.dual_blade.lien_hoan.ultimate.divine.b"
+                    ]
+                  }
+                ]
+              }
+            },
+            "selection": null,
+            "status": "DESIGN_TEMPLATE_ONLY_NOT_GRANTED"
+          },
+          {
+            "ref": "W02W03-B20",
+            "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/15/builds/1",
+            "summary": {
+              "ref": "W02W03-B20",
+              "set": "design.set.04",
+              "root": "water",
+              "axis": "Cơ động sau recovery thật"
+            },
+            "inherited": {
+              "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/core_combat_loop_character_build_reconstruction/combat_mechanic_character_identity_authority_closure/builds/19",
+              "record": {
+                "id": "W02W03-B20",
+                "priorIndex": 19,
+                "branch": "lien_hoan",
+                "line": "b",
+                "name": "Đoạn Thức",
+                "root": {
+                  "element": "water",
+                  "purity": 100,
+                  "gate": "DEFAULT_OFF"
+                },
+                "setId": "design.set.04",
+                "setName": "Truy Phong",
+                "identityDesign": "Bạch Hổ; Phá Giáp Cảm; Thiên Sát Cô Tinh chỉ solo",
+                "identityStatus": "HOLD, actual profile not established; bloodline alternatives not simultaneous; preserve all drawbacks",
+                "consumer": "complete_earned_mobility 1240–1250; recent_owned_mobility 2792; direct_modifiers 2939–2940",
+                "condition": "Owned wind/mobility 3pc; owned skill within actual displacement receipt 3s 4pc; source≥0.1 vs candidate≥1, not echo.",
+                "status": "TEMPLATE_ONLY_ROOT_OFF; earned/identity/actual mechanism HOLD",
+                "stages": [
+                  {
+                    "realm": 11,
+                    "bodyRealm": 11,
+                    "slotIds": [
+                      "tmb.skill.dual_blade.lien_hoan.active_01.immortal.b",
+                      "tmb.skill.dual_blade.lien_hoan.active_02.immortal.b",
+                      "tmb.skill.dual_blade.lien_hoan.active_03.immortal.b",
+                      "tmb.skill.dual_blade.lien_hoan.active_04.immortal.b",
+                      "tmb.skill.dual_blade.lien_hoan.ultimate.immortal.b"
+                    ]
+                  },
+                  {
+                    "realm": 21,
+                    "bodyRealm": 21,
+                    "slotIds": [
+                      "tmb.skill.dual_blade.lien_hoan.active_01.divine.b",
+                      "tmb.skill.dual_blade.lien_hoan.active_02.divine.b",
+                      "tmb.skill.dual_blade.lien_hoan.active_03.divine.b",
+                      "tmb.skill.dual_blade.lien_hoan.active_04.divine.b",
+                      "tmb.skill.dual_blade.lien_hoan.ultimate.divine.b"
+                    ]
+                  }
+                ]
+              }
+            },
+            "selection": null,
+            "status": "DESIGN_TEMPLATE_ONLY_NOT_GRANTED"
+          }
+        ]
+      }
+    ]
+  }
 }

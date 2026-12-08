@@ -1,6 +1,6 @@
 {
   "schema": "tmb-skill-studio-branch-v1",
-  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "source_ref": "d476f4b3b19b936d2ea5522547217fb332b19e88",
   "key": "fist/huyet_quyen",
   "name": "Huyết Quyền",
   "wave": null,
@@ -72,5 +72,201 @@
     ["tmb.skill.fist.huyet_quyen.ultimate.immortal.b","Huyết Quyền · Huyết Sinh · Chân Ý","tmb.skill.fist.huyet_quyen.ultimate","immortal","b","","",10,125,false],
     ["tmb.skill.fist.huyet_quyen.ultimate.rare.a","Tuyệt Mệnh Huyết Đế","tmb.skill.fist.huyet_quyen.ultimate","divine","a","tmb.skill.fist.huyet_quyen.ultimate.divine.a","rare_divine",11,224,false],
     ["tmb.skill.fist.huyet_quyen.ultimate.rare.b","Huyết Hải Sinh Sinh","tmb.skill.fist.huyet_quyen.ultimate","divine","b","tmb.skill.fist.huyet_quyen.ultimate.divine.b","rare_divine",11,226,false]
-  ]
+  ],
+  "workspace_schema": "tmb-skill-studio-workspace-v2",
+  "source_fields": [
+    "effect",
+    "element",
+    "shape",
+    "damage_ratio",
+    "target_limit",
+    "range",
+    "cast_time",
+    "cooldown",
+    "hit_count",
+    "power",
+    "duration",
+    "health_cost_ratio",
+    "source_codex_id",
+    "parent_skill_id",
+    "replaces_skill_id",
+    "candidate_status"
+  ],
+  "source_rows": [
+    ["mark","fire","single_target",1.67,1,7.776000000000001,0.41400000000000003,7.36,null,1.12,3,null,"tmb.codex.fist.huyet_quyen.lineage_a.divine","tmb.skill.fist.huyet_quyen.active_01.immortal.a",null,null],
+    ["poison","fire","single_target",1.67,1,7.776000000000001,0.41400000000000003,7.36,null,0.035,5,null,"tmb.codex.fist.huyet_quyen.lineage_b.divine","tmb.skill.fist.huyet_quyen.active_01.immortal.b",null,null],
+    ["damage","nether","single_target",1.35,1,2.8,0.45,8,null,0,0,null,"tmb.codex.fist.huyet_quyen.ch1_active_01.human.base",null,null,null],
+    ["mark","fire","single_target",1.67,1,7.776000000000001,0.41400000000000003,7.36,null,1.12,3,null,"tmb.codex.fist.huyet_quyen.lineage_a.immortal",null,null,null],
+    ["poison","fire","single_target",1.67,1,7.776000000000001,0.41400000000000003,7.36,null,0.035,5,null,"tmb.codex.fist.huyet_quyen.lineage_b.immortal",null,null,null],
+    ["damage","fire","single_target",1.43,1,7.776000000000001,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_a.divine","tmb.skill.fist.huyet_quyen.active_02.immortal.a",null,null],
+    ["damage","fire","single_target",1.43,1,7.776000000000001,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_b.divine","tmb.skill.fist.huyet_quyen.active_02.immortal.b",null,null],
+    ["mark","nether","single_target",1.15,1,2.8,0.45,8,null,1.15,6,null,"tmb.codex.fist.huyet_quyen.ch1_active_02.human.base",null,null,null],
+    ["damage","fire","single_target",1.43,1,7.776000000000001,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_a.immortal",null,null,null],
+    ["damage","fire","single_target",1.43,1,7.776000000000001,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_b.immortal",null,null,null],
+    ["damage","fire","single_target",1.43,1,7.776000000000001,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_a.divine","tmb.skill.fist.huyet_quyen.active_03.immortal.a",null,null],
+    ["damage","fire","single_target",1.43,1,7.776000000000001,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_b.divine","tmb.skill.fist.huyet_quyen.active_03.immortal.b",null,null],
+    ["mark","nether","single_target",1.15,1,2.8,0.45,8,null,1.15,6,null,"tmb.codex.fist.huyet_quyen.ch2_active_03.human.base",null,null,null],
+    ["damage","fire","single_target",1.43,1,7.776000000000001,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_a.immortal",null,null,null],
+    ["damage","fire","single_target",1.43,1,7.776000000000001,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_b.immortal",null,null,null],
+    ["damage","fire","single_target",1.43,1,7.776000000000001,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_a.divine","tmb.skill.fist.huyet_quyen.active_04.immortal.a",null,null],
+    ["damage","fire","single_target",1.43,1,7.776000000000001,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_b.divine","tmb.skill.fist.huyet_quyen.active_04.immortal.b",null,null],
+    ["mark","nether","single_target",1.15,1,2.8,0.45,8,null,1.15,6,null,"tmb.codex.fist.huyet_quyen.ch2_active_04.human.base",null,null,null],
+    ["damage","fire","single_target",1.43,1,7.776000000000001,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_a.immortal",null,null,null],
+    ["damage","fire","single_target",1.43,1,7.776000000000001,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_b.immortal",null,null,null],
+    ["innate","fire","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"","tmb.skill.fist.huyet_quyen.innate.immortal.a",null,null],
+    ["innate","fire","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"","tmb.skill.fist.huyet_quyen.innate.immortal.b",null,null],
+    ["innate","nether","single_target",0.05,1,0.1,0,30,null,0.05,0,null,"",null,null,null],
+    ["innate","fire","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"",null,null,null],
+    ["innate","fire","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"",null,null,null],
+    ["passive","fire","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_a.divine","tmb.skill.fist.huyet_quyen.passive_01.immortal.a",null,null],
+    ["passive","fire","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_b.divine","tmb.skill.fist.huyet_quyen.passive_01.immortal.b",null,null],
+    ["passive","nether","single_target",0.05,1,0.1,0,30,null,0.03,0,null,"tmb.codex.fist.huyet_quyen.ch1_passive_01.human.base",null,null,null],
+    ["passive","fire","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_a.immortal",null,null,null],
+    ["passive","fire","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_b.immortal",null,null,null],
+    ["passive","fire","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_a.divine","tmb.skill.fist.huyet_quyen.passive_02.immortal.a",null,null],
+    ["passive","fire","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_b.divine","tmb.skill.fist.huyet_quyen.passive_02.immortal.b",null,null],
+    ["passive","nether","single_target",0.05,1,0.1,0,30,null,0.03,0,null,"tmb.codex.fist.huyet_quyen.ch1_passive_02.human.base",null,null,null],
+    ["passive","fire","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_a.immortal",null,null,null],
+    ["passive","fire","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_b.immortal",null,null,null],
+    ["passive","fire","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_a.divine","tmb.skill.fist.huyet_quyen.passive_03.immortal.a",null,null],
+    ["passive","fire","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_b.divine","tmb.skill.fist.huyet_quyen.passive_03.immortal.b",null,null],
+    ["passive","nether","single_target",0.05,1,0.1,0,30,null,0.03,0,null,"tmb.codex.fist.huyet_quyen.ch2_passive_03.human.base",null,null,null],
+    ["passive","fire","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_a.immortal",null,null,null],
+    ["passive","fire","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_b.immortal",null,null,null],
+    ["passive","fire","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_a.divine","tmb.skill.fist.huyet_quyen.passive_04.immortal.a",null,null],
+    ["passive","fire","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_b.divine","tmb.skill.fist.huyet_quyen.passive_04.immortal.b",null,null],
+    ["passive","nether","single_target",0.05,1,0.1,0,30,null,0.03,0,null,"tmb.codex.fist.huyet_quyen.ch2_passive_04.human.base",null,null,null],
+    ["passive","fire","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_a.immortal",null,null,null],
+    ["passive","fire","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_b.immortal",null,null,null],
+    ["passive","fire","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_a.divine","tmb.skill.fist.huyet_quyen.passive_05.immortal.a",null,null],
+    ["passive","fire","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_b.divine","tmb.skill.fist.huyet_quyen.passive_05.immortal.b",null,null],
+    ["passive","nether","single_target",0.05,1,0.1,0,30,null,0.03,0,null,"tmb.codex.fist.huyet_quyen.ch2_passive_05.human.base",null,null,null],
+    ["passive","fire","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_a.immortal",null,null,null],
+    ["passive","fire","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_b.immortal",null,null,null],
+    ["passive","fire","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.huyet_quyen.rare_lineage_a.divine","tmb.skill.fist.huyet_quyen.passive_05.divine.a","tmb.skill.fist.huyet_quyen.passive_05.divine.a",null],
+    ["passive","fire","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.huyet_quyen.rare_lineage_b.divine","tmb.skill.fist.huyet_quyen.passive_05.divine.b","tmb.skill.fist.huyet_quyen.passive_05.divine.b",null],
+    ["damage","fire","circle",2.33,3,8.64,1.058,31.28,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_a.divine","tmb.skill.fist.huyet_quyen.ultimate.immortal.a",null,null],
+    ["damage","fire","circle",2.33,3,8.64,1.058,31.28,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_b.divine","tmb.skill.fist.huyet_quyen.ultimate.immortal.b",null,null],
+    ["consume_poison","nether","circle",1.9,3,5,1.15,34,null,0,0,null,"tmb.codex.fist.huyet_quyen.ch3_ultimate.human.base",null,null,null],
+    ["damage","fire","circle",2.33,3,8.64,1.058,31.28,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_a.immortal",null,null,null],
+    ["damage","fire","circle",2.33,3,8.64,1.058,31.28,null,0,0,null,"tmb.codex.fist.huyet_quyen.lineage_b.immortal",null,null,null],
+    ["damage","fire","circle",3.146,3,8.64,1.058,31.28,null,0,0,null,"tmb.codex.fist.huyet_quyen.rare_lineage_a.divine","tmb.skill.fist.huyet_quyen.ultimate.divine.a","tmb.skill.fist.huyet_quyen.ultimate.divine.a",null],
+    ["damage","fire","circle",3.146,3,8.64,1.058,31.28,null,0,0,null,"tmb.codex.fist.huyet_quyen.rare_lineage_b.divine","tmb.skill.fist.huyet_quyen.ultimate.divine.b","tmb.skill.fist.huyet_quyen.ultimate.divine.b",null]
+  ],
+  "design": {
+    "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+    "latest": null,
+    "profile": {
+      "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/17",
+      "status": "PROPOSED_BRANCH_DIRECTION_NOT_NODE_ACCEPTANCE",
+      "loop": "Chịu thương tổn thật rồi chuyển hóa.",
+      "riskAI": "HP thấp; AI không cố chịu damage, healer không nhân thế; cần quyết định consume_poison.",
+      "root": "U Minh Nhân/Hỏa Tiên-Thần source; không thêm DoT mặc định.",
+      "labels": {
+        "a": "Huyết Ma",
+        "b": "Huyết Sinh"
+      },
+      "master_labels": {
+        "name": "Huyết Quyền",
+        "a": "Huyết Mạch",
+        "b": "Huyết Hải"
+      },
+      "atlas_labels": {
+        "a": "Huyết Mạch",
+        "b": "Huyết Hải"
+      },
+      "label_conflict": true,
+      "source_elements": {
+        "human": [
+          "nether"
+        ],
+        "immortal": [
+          "fire"
+        ],
+        "divine": [
+          "fire"
+        ]
+      },
+      "source_tag_transition": true,
+      "lineages": {
+        "a": {
+          "label": "Huyết Ma",
+          "proposal": "Huyết Ma: A02/A04 tiêu thế vào burst, Thần không nhận credit tự hại."
+        },
+        "b": {
+          "label": "Huyết Sinh",
+          "proposal": "Huyết Sinh: A03/ultimate thiên hồi thực, Thần bền bỉ đổi burst, không vượt healer."
+        }
+      },
+      "family_notes": [
+        {
+          "id": "tmb.skill.fist.huyet_quyen.active_01",
+          "proposal": "Huyết Liệt direct",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/17/actions/0"
+        },
+        {
+          "id": "tmb.skill.fist.huyet_quyen.active_02",
+          "proposal": "Đoạn Mạch dấu từ damage nhận nếu duyệt",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/17/actions/1"
+        },
+        {
+          "id": "tmb.skill.fist.huyet_quyen.active_03",
+          "proposal": "Hồi Lưu tiêu thế hồi có ích",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/17/actions/2"
+        },
+        {
+          "id": "tmb.skill.fist.huyet_quyen.active_04",
+          "proposal": "Liệp Huyết trả đòn khi an toàn",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/17/actions/3"
+        },
+        {
+          "id": "tmb.skill.fist.huyet_quyen.ultimate",
+          "proposal": "Huyết Hải consume_poison nguồn Nhân, HOLD đổi sang huyết",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/17/actions/4"
+        },
+        {
+          "id": "tmb.skill.fist.huyet_quyen.passive_01",
+          "proposal": "Damage nhận",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/17/passives/0"
+        },
+        {
+          "id": "tmb.skill.fist.huyet_quyen.passive_02",
+          "proposal": "Dấu đúng chủ",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/17/passives/1"
+        },
+        {
+          "id": "tmb.skill.fist.huyet_quyen.passive_03",
+          "proposal": "Hồi thật",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/17/passives/2"
+        },
+        {
+          "id": "tmb.skill.fist.huyet_quyen.passive_04",
+          "proposal": "Ngưỡng HP",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/17/passives/3"
+        },
+        {
+          "id": "tmb.skill.fist.huyet_quyen.passive_05",
+          "proposal": "Kết liễu an toàn",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/17/passives/4"
+        },
+        {
+          "id": "tmb.skill.fist.huyet_quyen.innate",
+          "proposal": "Giữ innate dẫn xuất đúng branch; review hỗ trợ vòng lặp, không thêm slot, cast, mastery hoặc trigger.",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/17/innate"
+        }
+      ]
+    },
+    "directions": []
+  }
 }

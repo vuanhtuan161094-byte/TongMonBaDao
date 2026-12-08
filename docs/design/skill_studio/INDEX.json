@@ -1,6 +1,6 @@
 {
   "schema": "tmb-skill-studio-v1",
-  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "source_ref": "d476f4b3b19b936d2ea5522547217fb332b19e88",
   "freeze": "W01_W04_DESIGN_FREEZE_Q05_PARKED",
   "counts": {
     "schools": 12,
@@ -69,7 +69,8 @@
     "godot/data/combat/v63_summon_combat_catalog.json": "f24942701b82b6f64be018f91119532b30490a48",
     "godot/data/combat/v63_human_combat_catalog.json": "dd0d74b7ec82ccaad03756eef6d6bdb3359484df",
     "godot/data/combat/v63_immortal_combat_catalog.json": "96a9339ba4d211d1dfc4abde6206462f854f21c0",
-    "godot/data/combat/v63_divine_combat_catalog.json": "ced59e0dc9957259882c939546694a5766b95021"
+    "godot/data/combat/v63_divine_combat_catalog.json": "ced59e0dc9957259882c939546694a5766b95021",
+    "docs/design/TMB_SKILL_STUDIO_HANDOFF.json": "03ccd93b78a84192fc02f9eb990dcc75842856e6"
   },
   "row_fields": [
     "id",
@@ -246,7 +247,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/blade/cuong_dao.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "W01_W04_FROZEN_DETAIL",
+      "label_conflict": true
     },
     "blade/shared": {
       "name": "Kỹ năng chung",
@@ -255,7 +258,9 @@
       "ids": 6,
       "families": 2,
       "shard": "branches/blade/shared.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "COMMON_SOURCE_REFERENCE",
+      "label_conflict": false
     },
     "blade/tram_phach_dao": {
       "name": "Trảm Phách Đao",
@@ -264,7 +269,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/blade/tram_phach_dao.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "W01_W04_FROZEN_DETAIL",
+      "label_conflict": true
     },
     "blade/tran_dao": {
       "name": "Trấn Đao",
@@ -273,7 +280,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/blade/tran_dao.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "W01_W04_FROZEN_DETAIL",
+      "label_conflict": true
     },
     "bow/liep_anh": {
       "name": "Liệp Ảnh",
@@ -282,7 +291,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/bow/liep_anh.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+      "label_conflict": true
     },
     "bow/linh_tien": {
       "name": "Linh Tiễn",
@@ -291,7 +302,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/bow/linh_tien.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+      "label_conflict": true
     },
     "bow/shared": {
       "name": "Kỹ năng chung",
@@ -300,7 +313,9 @@
       "ids": 6,
       "families": 2,
       "shard": "branches/bow/shared.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "COMMON_SOURCE_REFERENCE",
+      "label_conflict": false
     },
     "bow/thien_vu": {
       "name": "Thiên Vũ",
@@ -309,7 +324,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/bow/thien_vu.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+      "label_conflict": true
     },
     "curse/ho_menh_chu": {
       "name": "Hộ Mệnh Chú",
@@ -318,7 +335,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/curse/ho_menh_chu.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+      "label_conflict": true
     },
     "curse/phe_linh_chu": {
       "name": "Phệ Linh Chú",
@@ -327,7 +346,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/curse/phe_linh_chu.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+      "label_conflict": true
     },
     "curse/shared": {
       "name": "Kỹ năng chung",
@@ -336,7 +357,9 @@
       "ids": 6,
       "families": 2,
       "shard": "branches/curse/shared.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "COMMON_SOURCE_REFERENCE",
+      "label_conflict": false
     },
     "curse/tran_hon_chu": {
       "name": "Trấn Hồn Chú",
@@ -345,7 +368,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/curse/tran_hon_chu.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+      "label_conflict": true
     },
     "dual_blade/anh_nhan": {
       "name": "Ảnh Nhẫn",
@@ -354,7 +379,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/dual_blade/anh_nhan.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "W01_W04_FROZEN_DETAIL",
+      "label_conflict": true
     },
     "dual_blade/huyet_nguyet": {
       "name": "Huyết Nguyệt",
@@ -363,7 +390,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/dual_blade/huyet_nguyet.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "W01_W04_FROZEN_DETAIL",
+      "label_conflict": true
     },
     "dual_blade/lien_hoan": {
       "name": "Liên Hoàn",
@@ -372,7 +401,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/dual_blade/lien_hoan.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "W01_W04_FROZEN_DETAIL",
+      "label_conflict": true
     },
     "dual_blade/shared": {
       "name": "Kỹ năng chung",
@@ -381,7 +412,9 @@
       "ids": 6,
       "families": 2,
       "shard": "branches/dual_blade/shared.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "COMMON_SOURCE_REFERENCE",
+      "label_conflict": false
     },
     "fist/ba_quyen": {
       "name": "Bá Quyền",
@@ -390,7 +423,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/fist/ba_quyen.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+      "label_conflict": true
     },
     "fist/huyet_quyen": {
       "name": "Huyết Quyền",
@@ -399,7 +434,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/fist/huyet_quyen.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+      "label_conflict": true
     },
     "fist/kim_cang": {
       "name": "Kim Cang",
@@ -408,7 +445,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/fist/kim_cang.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+      "label_conflict": true
     },
     "fist/shared": {
       "name": "Kỹ năng chung",
@@ -417,7 +456,9 @@
       "ids": 6,
       "families": 2,
       "shard": "branches/fist/shared.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "COMMON_SOURCE_REFERENCE",
+      "label_conflict": false
     },
     "formation/phong_toa_tran": {
       "name": "Phong Tỏa Trận",
@@ -426,7 +467,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/formation/phong_toa_tran.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+      "label_conflict": true
     },
     "formation/sat_phat_tran": {
       "name": "Sát Phạt Trận",
@@ -435,7 +478,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/formation/sat_phat_tran.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+      "label_conflict": true
     },
     "formation/shared": {
       "name": "Kỹ năng chung",
@@ -444,7 +489,9 @@
       "ids": 6,
       "families": 2,
       "shard": "branches/formation/shared.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "COMMON_SOURCE_REFERENCE",
+      "label_conflict": false
     },
     "formation/tu_linh_tran": {
       "name": "Tụ Linh Trận",
@@ -453,7 +500,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/formation/tu_linh_tran.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+      "label_conflict": true
     },
     "palm/han_ngoc_chuong": {
       "name": "Hàn Ngọc Chưởng",
@@ -462,7 +511,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/palm/han_ngoc_chuong.json",
-      "alias_conflicts": 59
+      "alias_conflicts": 59,
+      "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+      "label_conflict": true
     },
     "palm/hoi_phong_chuong": {
       "name": "Hồi Phong Chưởng",
@@ -471,7 +522,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/palm/hoi_phong_chuong.json",
-      "alias_conflicts": 59
+      "alias_conflicts": 59,
+      "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+      "label_conflict": true
     },
     "palm/liet_duong_chuong": {
       "name": "Liệt Dương Chưởng",
@@ -480,7 +533,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/palm/liet_duong_chuong.json",
-      "alias_conflicts": 59
+      "alias_conflicts": 59,
+      "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+      "label_conflict": true
     },
     "palm/shared": {
       "name": "Kỹ năng chung",
@@ -489,7 +544,9 @@
       "ids": 6,
       "families": 2,
       "shard": "branches/palm/shared.json",
-      "alias_conflicts": 6
+      "alias_conflicts": 6,
+      "coverage": "COMMON_SOURCE_REFERENCE",
+      "label_conflict": false
     },
     "poison/co_doc": {
       "name": "Cổ Độc",
@@ -498,7 +555,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/poison/co_doc.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+      "label_conflict": true
     },
     "poison/doc_cham": {
       "name": "Độc Châm",
@@ -507,7 +566,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/poison/doc_cham.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+      "label_conflict": true
     },
     "poison/duoc_doc": {
       "name": "Dược Độc",
@@ -516,7 +577,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/poison/duoc_doc.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+      "label_conflict": true
     },
     "poison/shared": {
       "name": "Kỹ năng chung",
@@ -525,7 +588,9 @@
       "ids": 6,
       "families": 2,
       "shard": "branches/poison/shared.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "COMMON_SOURCE_REFERENCE",
+      "label_conflict": false
     },
     "spear/ho_quan_thuong": {
       "name": "Hộ Quân Thương",
@@ -534,7 +599,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/spear/ho_quan_thuong.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "W01_W04_FROZEN_DETAIL",
+      "label_conflict": true
     },
     "spear/long_thuong": {
       "name": "Long Thương",
@@ -543,7 +610,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/spear/long_thuong.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "W01_W04_FROZEN_DETAIL",
+      "label_conflict": true
     },
     "spear/pha_tran_thuong": {
       "name": "Phá Trận Thương",
@@ -552,7 +621,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/spear/pha_tran_thuong.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "W01_W04_FROZEN_DETAIL",
+      "label_conflict": true
     },
     "spear/shared": {
       "name": "Kỹ năng chung",
@@ -561,7 +632,9 @@
       "ids": 6,
       "families": 2,
       "shard": "branches/spear/shared.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "COMMON_SOURCE_REFERENCE",
+      "label_conflict": false
     },
     "summon/khoi_loi_ho_phap": {
       "name": "Khôi Lỗi Hộ Pháp",
@@ -570,7 +643,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/summon/khoi_loi_ho_phap.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+      "label_conflict": true
     },
     "summon/kiem_linh": {
       "name": "Kiếm Linh",
@@ -579,7 +654,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/summon/kiem_linh.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+      "label_conflict": true
     },
     "summon/linh_thu": {
       "name": "Linh Thú",
@@ -588,7 +665,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/summon/linh_thu.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+      "label_conflict": true
     },
     "summon/shared": {
       "name": "Kỹ năng chung",
@@ -597,7 +676,9 @@
       "ids": 6,
       "families": 2,
       "shard": "branches/summon/shared.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "COMMON_SOURCE_REFERENCE",
+      "label_conflict": false
     },
     "sword/ho_kiem": {
       "name": "Hộ Kiếm",
@@ -606,7 +687,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/sword/ho_kiem.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "W01_W04_FROZEN_DETAIL",
+      "label_conflict": true
     },
     "sword/ngu_kiem": {
       "name": "Ngự Kiếm",
@@ -615,7 +698,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/sword/ngu_kiem.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "W01_W04_FROZEN_DETAIL",
+      "label_conflict": false
     },
     "sword/sat_kiem": {
       "name": "Sát Kiếm",
@@ -624,7 +709,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/sword/sat_kiem.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "W01_W04_FROZEN_DETAIL",
+      "label_conflict": true
     },
     "sword/shared": {
       "name": "Kỹ năng chung",
@@ -633,7 +720,9 @@
       "ids": 6,
       "families": 2,
       "shard": "branches/sword/shared.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "COMMON_SOURCE_REFERENCE",
+      "label_conflict": false
     },
     "talisman/hoa_phu": {
       "name": "Hỏa Phù",
@@ -642,7 +731,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/talisman/hoa_phu.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+      "label_conflict": true
     },
     "talisman/loi_phu": {
       "name": "Lôi Phù",
@@ -651,7 +742,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/talisman/loi_phu.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+      "label_conflict": true
     },
     "talisman/phong_an_phu": {
       "name": "Phong Ấn Phù",
@@ -660,7 +753,9 @@
       "ids": 59,
       "families": 11,
       "shard": "branches/talisman/phong_an_phu.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+      "label_conflict": true
     },
     "talisman/shared": {
       "name": "Kỹ năng chung",
@@ -669,7 +764,34 @@
       "ids": 6,
       "families": 2,
       "shard": "branches/talisman/shared.json",
-      "alias_conflicts": 0
+      "alias_conflicts": 0,
+      "coverage": "COMMON_SOURCE_REFERENCE",
+      "label_conflict": false
     }
+  },
+  "workspace": {
+    "schema": "tmb-skill-studio-workspace-v2",
+    "shared": "SHARED.json",
+    "contract": "DESIGN_CONTRACT.json",
+    "counts": {
+      "branches": 36,
+      "shared": 12,
+      "detailed_branches": 12,
+      "reference_branches": 24,
+      "directions": 24,
+      "builds": 48,
+      "source_rows": 2196,
+      "exact_normal_stage_slots": 528,
+      "label_conflicts": 35,
+      "signature_selections": 3
+    },
+    "budget": {
+      "default_chars": 12000,
+      "hard_chars": 16000,
+      "primary_branches": 1,
+      "explicit_comparison_branches": 1,
+      "history": "exact reference only"
+    },
+    "notes": "Derived raw source and frozen design views; no runtime writes. Label conflicts and older proposals remain visible."
   }
 }

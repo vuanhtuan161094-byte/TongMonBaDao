@@ -1,6 +1,6 @@
 {
   "schema": "tmb-skill-studio-branch-v1",
-  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "source_ref": "d476f4b3b19b936d2ea5522547217fb332b19e88",
   "key": "dual_blade/huyet_nguyet",
   "name": "Huyết Nguyệt",
   "wave": "W03",
@@ -97,5 +97,554 @@
     ["tmb.skill.dual_blade.huyet_nguyet.ultimate.immortal.b","Huyết Nguyệt Táng Thiên· Tiên Mạch Hư Ảnh","tmb.skill.dual_blade.huyet_nguyet.ultimate","immortal","b","tmb.skill.dual_blade.huyet_nguyet.ultimate.human","",2,146,false],
     ["tmb.skill.dual_blade.huyet_nguyet.ultimate.rare.a","Huyết Nguyệt Táng Thiên· Cổ Truyền Vô Tung","tmb.skill.dual_blade.huyet_nguyet.ultimate","divine","a","tmb.skill.dual_blade.huyet_nguyet.ultimate.divine.a","rare_divine",2,149,false],
     ["tmb.skill.dual_blade.huyet_nguyet.ultimate.rare.b","Huyết Nguyệt Táng Thiên· Cổ Truyền Hư Ảnh","tmb.skill.dual_blade.huyet_nguyet.ultimate","divine","b","tmb.skill.dual_blade.huyet_nguyet.ultimate.divine.b","rare_divine",2,150,false]
-  ]
+  ],
+  "workspace_schema": "tmb-skill-studio-workspace-v2",
+  "source_fields": [
+    "effect",
+    "element",
+    "shape",
+    "damage_ratio",
+    "target_limit",
+    "range",
+    "cast_time",
+    "cooldown",
+    "hit_count",
+    "power",
+    "duration",
+    "health_cost_ratio",
+    "source_codex_id",
+    "parent_skill_id",
+    "replaces_skill_id",
+    "candidate_status"
+  ],
+  "source_rows": [
+    ["damage","metal","single_target",1.5252,1,2.704,0.3395,9.3,1,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.active_01.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.488,1,2.639,0.3605,9.8,1,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.active_01.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.2,1,2.6,0.35,10,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.3776,1,2.704,0.3395,9.3,1,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.active_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.344,1,2.639,0.3605,9.8,1,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.active_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.5887,1,2.704,0.388,11.16,2,0,0,0.025,"","tmb.skill.dual_blade.huyet_nguyet.active_02.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.55,1,2.639,0.412,11.76,2,0,0,0.025,"","tmb.skill.dual_blade.huyet_nguyet.active_02.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.25,1,2.6,0.4,12,2,0,0,0.025,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.435,1,2.704,0.388,11.16,2,0,0,0.025,"","tmb.skill.dual_blade.huyet_nguyet.active_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.4,1,2.639,0.412,11.76,2,0,0,0.025,"","tmb.skill.dual_blade.huyet_nguyet.active_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.7794,1,2.704,0.4365,13.02,2,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.active_03.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.736,1,2.639,0.4635,13.72,2,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.active_03.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.4,1,2.6,0.45,14,2,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.6072,1,2.704,0.4365,13.02,2,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.active_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.568,1,2.639,0.4635,13.72,2,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.active_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.9065,1,2.704,0.485,14.88,2,0,0,0.035,"","tmb.skill.dual_blade.huyet_nguyet.active_04.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.86,1,2.639,0.515,15.68,2,0,0,0.035,"","tmb.skill.dual_blade.huyet_nguyet.active_04.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.5,1,2.6,0.5,16,2,0,0,0.035,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.722,1,2.704,0.485,14.88,2,0,0,0.035,"","tmb.skill.dual_blade.huyet_nguyet.active_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.68,1,2.639,0.515,15.68,2,0,0,0.035,"","tmb.skill.dual_blade.huyet_nguyet.active_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.innate.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.innate.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.innate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.innate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.passive_01.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.passive_01.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.passive_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.passive_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.passive_02.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.passive_02.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.passive_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.passive_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.passive_03.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.passive_03.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.passive_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.passive_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.passive_04.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.passive_04.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.passive_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.passive_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.passive_05.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.passive_05.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.passive_05.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.passive_05.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.passive_05.divine.a","tmb.skill.dual_blade.huyet_nguyet.passive_05.divine.a","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","metal","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.dual_blade.huyet_nguyet.passive_05.divine.b","tmb.skill.dual_blade.huyet_nguyet.passive_05.divine.b","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",2.2878,1,3.12,0.776,44.64,2,0,0,0.045,"","tmb.skill.dual_blade.huyet_nguyet.ultimate.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",2.232,1,3.045,0.824,47.04,2,0,0,0.045,"","tmb.skill.dual_blade.huyet_nguyet.ultimate.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.8,1,3,0.8,48,2,0,0,0.045,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",2.0664,1,3.12,0.776,44.64,2,0,0,0.045,"","tmb.skill.dual_blade.huyet_nguyet.ultimate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",2.016,1,3.045,0.824,47.04,2,0,0,0.045,"","tmb.skill.dual_blade.huyet_nguyet.ultimate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",2.4022,1,3.18,0.776,44.64,2,0,0,0.045,"","tmb.skill.dual_blade.huyet_nguyet.ultimate.divine.a","tmb.skill.dual_blade.huyet_nguyet.ultimate.divine.a","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",2.3436,1,3.105,0.824,47.04,2,0,0,0.045,"","tmb.skill.dual_blade.huyet_nguyet.ultimate.divine.b","tmb.skill.dual_blade.huyet_nguyet.ultimate.divine.b","CANDIDATE_GATED_SOURCE_PENDING"]
+  ],
+  "design": {
+    "coverage": "W01_W04_FROZEN_DETAIL",
+    "latest": {
+      "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/branches/8",
+      "identity": "Dùng actual HP trade, không gắn cho heavy strike trường phái khác.",
+      "signature": "Huyết Nguyệt Táng Thiên"
+    },
+    "profile": {
+      "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/8",
+      "status": "PROPOSED_BRANCH_DIRECTION_NOT_NODE_ACCEPTANCE",
+      "loop": "Đánh đổi sinh lực/nhịp, khác Huyết Quyền chịu đòn.",
+      "riskAI": "Self damage không sinh vòng hồi; AI theo retreat policy, không tự sát.",
+      "root": "Kim; Hỏa/U Minh concept không auto hút máu.",
+      "labels": {
+        "a": "Tàn Nguyệt",
+        "b": "Viên Nguyệt"
+      },
+      "master_labels": {
+        "name": "Huyết Nguyệt",
+        "a": "Tàn Nguyệt",
+        "b": "Táng Thiên"
+      },
+      "atlas_labels": {
+        "a": "Tàn Nguyệt",
+        "b": "Táng Thiên"
+      },
+      "label_conflict": true,
+      "source_elements": {
+        "human": [
+          "metal"
+        ],
+        "immortal": [
+          "metal"
+        ],
+        "divine": [
+          "metal"
+        ]
+      },
+      "source_tag_transition": false,
+      "lineages": {
+        "a": {
+          "label": "Tàn Nguyệt",
+          "proposal": "Tàn Nguyệt: A01/A03 sustain/hồi hiệu dụng; Thần dễ rút, burst thấp."
+        },
+        "b": {
+          "label": "Viên Nguyệt",
+          "proposal": "Viên Nguyệt: A02/A04/ultimate tiêu thế burst khi HP an toàn; Thần tăng cam kết rủi ro."
+        }
+      },
+      "family_notes": [
+        {
+          "id": "tmb.skill.dual_blade.huyet_nguyet.active_01",
+          "proposal": "Tàn Nguyệt mở thế",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/8/actions/0"
+        },
+        {
+          "id": "tmb.skill.dual_blade.huyet_nguyet.active_02",
+          "proposal": "Huyết Khế chọn chi phí HP hữu hạn nếu duyệt",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/8/actions/1"
+        },
+        {
+          "id": "tmb.skill.dual_blade.huyet_nguyet.active_03",
+          "proposal": "Hồi Thủ hồi từ damage thật",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/8/actions/2"
+        },
+        {
+          "id": "tmb.skill.dual_blade.huyet_nguyet.active_04",
+          "proposal": "Viên Nguyệt chốt theo HP an toàn",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/8/actions/3"
+        },
+        {
+          "id": "tmb.skill.dual_blade.huyet_nguyet.ultimate",
+          "proposal": "Táng Thiên gói rủi ro có đối sách",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/8/actions/4"
+        },
+        {
+          "id": "tmb.skill.dual_blade.huyet_nguyet.passive_01",
+          "proposal": "HP an toàn",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/8/passives/0"
+        },
+        {
+          "id": "tmb.skill.dual_blade.huyet_nguyet.passive_02",
+          "proposal": "Hit hữu ích",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/8/passives/1"
+        },
+        {
+          "id": "tmb.skill.dual_blade.huyet_nguyet.passive_03",
+          "proposal": "Hồi hiệu dụng",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/8/passives/2"
+        },
+        {
+          "id": "tmb.skill.dual_blade.huyet_nguyet.passive_04",
+          "proposal": "Tiêu thế",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/8/passives/3"
+        },
+        {
+          "id": "tmb.skill.dual_blade.huyet_nguyet.passive_05",
+          "proposal": "Không lợi self damage",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/8/passives/4"
+        },
+        {
+          "id": "tmb.skill.dual_blade.huyet_nguyet.innate",
+          "proposal": "Giữ innate dẫn xuất đúng branch; review hỗ trợ vòng lặp, không thêm slot, cast, mastery hoặc trigger.",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/8/innate"
+        }
+      ]
+    },
+    "directions": [
+      {
+        "key": "dual_blade/huyet_nguyet/a",
+        "role": "Tàn Nguyệt",
+        "status": "DESIGN_CONSOLIDATED; EXISTING CANDIDATES/OWNER/SOURCE/CONSUMER HOLD",
+        "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/16",
+        "decision": "Positive useful enemy direct settlement→bounded actual recovery candidate; Thần giữ cost/bonus giảm và recovery prior exact row.",
+        "tradeoff": "Không hồi từ shield/overkill/self debit; không heal→shield; consumer HOLD.",
+        "ultimate": {
+          "human": "tmb.skill.dual_blade.huyet_nguyet.ultimate.human",
+          "immortal": "tmb.skill.dual_blade.huyet_nguyet.ultimate.immortal.a",
+          "divine": "tmb.skill.dual_blade.huyet_nguyet.ultimate.divine.a",
+          "name": "Huyết Nguyệt Táng Thiên· Thần Ý Vô Tung",
+          "sourceCap": 1,
+          "sourceRatio": 2.2878,
+          "sourceCast": 0.776,
+          "sourceCd": 44.64
+        },
+        "stage": {
+          "immortal": [
+            "tmb.skill.dual_blade.huyet_nguyet.active_01.immortal.a",
+            "tmb.skill.dual_blade.huyet_nguyet.active_02.immortal.a",
+            "tmb.skill.dual_blade.huyet_nguyet.active_03.immortal.a",
+            "tmb.skill.dual_blade.huyet_nguyet.active_04.immortal.a",
+            "tmb.skill.dual_blade.huyet_nguyet.innate.immortal.a",
+            "tmb.skill.dual_blade.huyet_nguyet.passive_01.immortal.a",
+            "tmb.skill.dual_blade.huyet_nguyet.passive_02.immortal.a",
+            "tmb.skill.dual_blade.huyet_nguyet.passive_03.immortal.a",
+            "tmb.skill.dual_blade.huyet_nguyet.passive_04.immortal.a",
+            "tmb.skill.dual_blade.huyet_nguyet.passive_05.immortal.a",
+            "tmb.skill.dual_blade.huyet_nguyet.ultimate.immortal.a"
+          ],
+          "divine": [
+            "tmb.skill.dual_blade.huyet_nguyet.active_01.divine.a",
+            "tmb.skill.dual_blade.huyet_nguyet.active_02.divine.a",
+            "tmb.skill.dual_blade.huyet_nguyet.active_03.divine.a",
+            "tmb.skill.dual_blade.huyet_nguyet.active_04.divine.a",
+            "tmb.skill.dual_blade.huyet_nguyet.innate.divine.a",
+            "tmb.skill.dual_blade.huyet_nguyet.passive_01.divine.a",
+            "tmb.skill.dual_blade.huyet_nguyet.passive_02.divine.a",
+            "tmb.skill.dual_blade.huyet_nguyet.passive_03.divine.a",
+            "tmb.skill.dual_blade.huyet_nguyet.passive_04.divine.a",
+            "tmb.skill.dual_blade.huyet_nguyet.passive_05.divine.a",
+            "tmb.skill.dual_blade.huyet_nguyet.ultimate.divine.a"
+          ]
+        },
+        "stage_authority": {
+          "rule": "tmb.skill.dual_blade.huyet_nguyet.<slot>.<tier>.a",
+          "verifiedSlots": 11,
+          "tiers": [
+            "immortal",
+            "divine"
+          ]
+        },
+        "prior_direction": null,
+        "signature": null,
+        "builds": [
+          {
+            "ref": "W02W03-B21",
+            "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/16/builds/0",
+            "summary": {
+              "ref": "W02W03-B21",
+              "set": "design.set.11",
+              "root": "wood",
+              "axis": "Recovery/crit đúng kênh và actual missing HP"
+            },
+            "inherited": {
+              "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/core_combat_loop_character_build_reconstruction/combat_mechanic_character_identity_authority_closure/builds/20",
+              "record": {
+                "id": "W02W03-B21",
+                "priorIndex": 20,
+                "branch": "huyet_nguyet",
+                "line": "a",
+                "name": "Tàn Nguyệt",
+                "root": {
+                  "element": "wood",
+                  "purity": 100,
+                  "gate": "DEFAULT_OFF"
+                },
+                "setId": "design.set.11",
+                "setName": "Huyết Liệp",
+                "identityDesign": "Phượng Hoàng; Sinh Cơ; Huyết Chiến giảm heal received",
+                "identityStatus": "HOLD, actual profile not established; bloodline alternatives not simultaneous; preserve all drawbacks",
+                "consumer": "direct_modifiers 2930,2950,2977; support_factor 2716–2742",
+                "condition": "2pc eligible direct damage + real heal received, 3pc target HP≤35%, 4pc caller owned eligible recovery except lifesteal; candidate heal not native.",
+                "status": "TEMPLATE_ONLY_ROOT_OFF; earned/identity/actual mechanism HOLD",
+                "stages": [
+                  {
+                    "realm": 11,
+                    "bodyRealm": 11,
+                    "slotIds": [
+                      "tmb.skill.dual_blade.huyet_nguyet.active_01.immortal.a",
+                      "tmb.skill.dual_blade.huyet_nguyet.active_02.immortal.a",
+                      "tmb.skill.dual_blade.huyet_nguyet.active_03.immortal.a",
+                      "tmb.skill.dual_blade.huyet_nguyet.active_04.immortal.a",
+                      "tmb.skill.dual_blade.huyet_nguyet.ultimate.immortal.a"
+                    ]
+                  },
+                  {
+                    "realm": 21,
+                    "bodyRealm": 21,
+                    "slotIds": [
+                      "tmb.skill.dual_blade.huyet_nguyet.active_01.divine.a",
+                      "tmb.skill.dual_blade.huyet_nguyet.active_02.divine.a",
+                      "tmb.skill.dual_blade.huyet_nguyet.active_03.divine.a",
+                      "tmb.skill.dual_blade.huyet_nguyet.active_04.divine.a",
+                      "tmb.skill.dual_blade.huyet_nguyet.ultimate.divine.a"
+                    ]
+                  }
+                ]
+              }
+            },
+            "selection": null,
+            "status": "DESIGN_TEMPLATE_ONLY_NOT_GRANTED"
+          },
+          {
+            "ref": "W02W03-B22",
+            "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/16/builds/1",
+            "summary": {
+              "ref": "W02W03-B22",
+              "set": "design.set.07",
+              "root": "earth",
+              "axis": "Defense độc lập, DR không heal"
+            },
+            "inherited": {
+              "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/core_combat_loop_character_build_reconstruction/combat_mechanic_character_identity_authority_closure/builds/21",
+              "record": {
+                "id": "W02W03-B22",
+                "priorIndex": 21,
+                "branch": "huyet_nguyet",
+                "line": "a",
+                "name": "Tàn Nguyệt",
+                "root": {
+                  "element": "earth",
+                  "purity": 100,
+                  "gate": "DEFAULT_OFF"
+                },
+                "setId": "design.set.07",
+                "setName": "Hộ Sơn",
+                "identityDesign": "Phượng Hoàng; Sinh Cơ; Huyết Chiến giảm heal received",
+                "identityStatus": "HOLD, actual profile not established; bloodline alternatives not simultaneous; preserve all drawbacks",
+                "consumer": "direct_modifiers 2932,2955,2974–2975",
+                "condition": "Incoming direct; 4pc individual premitigation packet≥20% own MaxHP, not summed cast; no shield/cover creation.",
+                "status": "TEMPLATE_ONLY_ROOT_OFF; earned/identity/actual mechanism HOLD",
+                "stages": [
+                  {
+                    "realm": 11,
+                    "bodyRealm": 11,
+                    "slotIds": [
+                      "tmb.skill.dual_blade.huyet_nguyet.active_01.immortal.a",
+                      "tmb.skill.dual_blade.huyet_nguyet.active_02.immortal.a",
+                      "tmb.skill.dual_blade.huyet_nguyet.active_03.immortal.a",
+                      "tmb.skill.dual_blade.huyet_nguyet.active_04.immortal.a",
+                      "tmb.skill.dual_blade.huyet_nguyet.ultimate.immortal.a"
+                    ]
+                  },
+                  {
+                    "realm": 21,
+                    "bodyRealm": 21,
+                    "slotIds": [
+                      "tmb.skill.dual_blade.huyet_nguyet.active_01.divine.a",
+                      "tmb.skill.dual_blade.huyet_nguyet.active_02.divine.a",
+                      "tmb.skill.dual_blade.huyet_nguyet.active_03.divine.a",
+                      "tmb.skill.dual_blade.huyet_nguyet.active_04.divine.a",
+                      "tmb.skill.dual_blade.huyet_nguyet.ultimate.divine.a"
+                    ]
+                  }
+                ]
+              }
+            },
+            "selection": null,
+            "status": "DESIGN_TEMPLATE_ONLY_NOT_GRANTED"
+          }
+        ]
+      },
+      {
+        "key": "dual_blade/huyet_nguyet/b",
+        "role": "Viên Nguyệt",
+        "status": "DESIGN_CONSOLIDATED; EXISTING CANDIDATES/OWNER/SOURCE/CONSUMER HOLD",
+        "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/17",
+        "decision": "17 inherited paid rows, B floor30%; đủ tại commit/release/first useful hit; debit một lần trước reaction, Thần high-risk payoff bounded.",
+        "tradeoff": "All miss không debit; thiếu HP không paid bonus; không max(1) hồi sinh sau reflect, không floor waiver/intercept.",
+        "ultimate": {
+          "human": "tmb.skill.dual_blade.huyet_nguyet.ultimate.human",
+          "immortal": "tmb.skill.dual_blade.huyet_nguyet.ultimate.immortal.b",
+          "divine": "tmb.skill.dual_blade.huyet_nguyet.ultimate.divine.b",
+          "name": "Huyết Nguyệt Táng Thiên· Thần Ý Hư Ảnh",
+          "sourceCap": 1,
+          "sourceRatio": 2.232,
+          "sourceCast": 0.824,
+          "sourceCd": 47.04
+        },
+        "stage": {
+          "immortal": [
+            "tmb.skill.dual_blade.huyet_nguyet.active_01.immortal.b",
+            "tmb.skill.dual_blade.huyet_nguyet.active_02.immortal.b",
+            "tmb.skill.dual_blade.huyet_nguyet.active_03.immortal.b",
+            "tmb.skill.dual_blade.huyet_nguyet.active_04.immortal.b",
+            "tmb.skill.dual_blade.huyet_nguyet.innate.immortal.b",
+            "tmb.skill.dual_blade.huyet_nguyet.passive_01.immortal.b",
+            "tmb.skill.dual_blade.huyet_nguyet.passive_02.immortal.b",
+            "tmb.skill.dual_blade.huyet_nguyet.passive_03.immortal.b",
+            "tmb.skill.dual_blade.huyet_nguyet.passive_04.immortal.b",
+            "tmb.skill.dual_blade.huyet_nguyet.passive_05.immortal.b",
+            "tmb.skill.dual_blade.huyet_nguyet.ultimate.immortal.b"
+          ],
+          "divine": [
+            "tmb.skill.dual_blade.huyet_nguyet.active_01.divine.b",
+            "tmb.skill.dual_blade.huyet_nguyet.active_02.divine.b",
+            "tmb.skill.dual_blade.huyet_nguyet.active_03.divine.b",
+            "tmb.skill.dual_blade.huyet_nguyet.active_04.divine.b",
+            "tmb.skill.dual_blade.huyet_nguyet.innate.divine.b",
+            "tmb.skill.dual_blade.huyet_nguyet.passive_01.divine.b",
+            "tmb.skill.dual_blade.huyet_nguyet.passive_02.divine.b",
+            "tmb.skill.dual_blade.huyet_nguyet.passive_03.divine.b",
+            "tmb.skill.dual_blade.huyet_nguyet.passive_04.divine.b",
+            "tmb.skill.dual_blade.huyet_nguyet.passive_05.divine.b",
+            "tmb.skill.dual_blade.huyet_nguyet.ultimate.divine.b"
+          ]
+        },
+        "stage_authority": {
+          "rule": "tmb.skill.dual_blade.huyet_nguyet.<slot>.<tier>.b",
+          "verifiedSlots": 11,
+          "tiers": [
+            "immortal",
+            "divine"
+          ]
+        },
+        "prior_direction": null,
+        "signature": null,
+        "builds": [
+          {
+            "ref": "W02W03-B23",
+            "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/17/builds/0",
+            "summary": {
+              "ref": "W02W03-B23",
+              "set": "design.set.03",
+              "root": "fire",
+              "axis": "Low-HP set chỉ HP≤35% tại packet và đủ floor"
+            },
+            "inherited": {
+              "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/core_combat_loop_character_build_reconstruction/combat_mechanic_character_identity_authority_closure/builds/22",
+              "record": {
+                "id": "W02W03-B23",
+                "priorIndex": 22,
+                "branch": "huyet_nguyet",
+                "line": "b",
+                "name": "Viên Nguyệt",
+                "root": {
+                  "element": "fire",
+                  "purity": 100,
+                  "gate": "DEFAULT_OFF"
+                },
+                "setId": "design.set.03",
+                "setName": "Huyết Chiến",
+                "identityDesign": "Tu La; Huyền Vũ; Huyết Chiến đủ downside",
+                "identityStatus": "HOLD, actual profile not established; bloodline alternatives not simultaneous; preserve all drawbacks",
+                "consumer": "direct_modifiers 2918,2935,2974–2978",
+                "condition": "Actual self HP≤35% per evaluated packet; separate outgoing/remaining; no HP-floor bypass.",
+                "status": "TEMPLATE_ONLY_ROOT_OFF; earned/identity/actual mechanism HOLD",
+                "stages": [
+                  {
+                    "realm": 11,
+                    "bodyRealm": 11,
+                    "slotIds": [
+                      "tmb.skill.dual_blade.huyet_nguyet.active_01.immortal.b",
+                      "tmb.skill.dual_blade.huyet_nguyet.active_02.immortal.b",
+                      "tmb.skill.dual_blade.huyet_nguyet.active_03.immortal.b",
+                      "tmb.skill.dual_blade.huyet_nguyet.active_04.immortal.b",
+                      "tmb.skill.dual_blade.huyet_nguyet.ultimate.immortal.b"
+                    ]
+                  },
+                  {
+                    "realm": 21,
+                    "bodyRealm": 21,
+                    "slotIds": [
+                      "tmb.skill.dual_blade.huyet_nguyet.active_01.divine.b",
+                      "tmb.skill.dual_blade.huyet_nguyet.active_02.divine.b",
+                      "tmb.skill.dual_blade.huyet_nguyet.active_03.divine.b",
+                      "tmb.skill.dual_blade.huyet_nguyet.active_04.divine.b",
+                      "tmb.skill.dual_blade.huyet_nguyet.ultimate.divine.b"
+                    ]
+                  }
+                ]
+              }
+            },
+            "selection": null,
+            "status": "DESIGN_TEMPLATE_ONLY_NOT_GRANTED"
+          },
+          {
+            "ref": "W02W03-B24",
+            "pointer": "/pending_systems_review/final_shared_contract/total_signature_skill_character_build_depth/directions/17/builds/1",
+            "summary": {
+              "ref": "W02W03-B24",
+              "set": "design.set.07",
+              "root": "wood",
+              "axis": "MaxHP/DEF tăng sinh tồn nhưng absolute cost tăng"
+            },
+            "inherited": {
+              "pointer": "/pending_systems_review/final_shared_contract/total_skill_mechanic_authoring/core_combat_loop_character_build_reconstruction/combat_mechanic_character_identity_authority_closure/builds/23",
+              "record": {
+                "id": "W02W03-B24",
+                "priorIndex": 23,
+                "branch": "huyet_nguyet",
+                "line": "b",
+                "name": "Viên Nguyệt",
+                "root": {
+                  "element": "wood",
+                  "purity": 100,
+                  "gate": "DEFAULT_OFF"
+                },
+                "setId": "design.set.07",
+                "setName": "Hộ Sơn",
+                "identityDesign": "Tu La; Huyền Vũ; Huyết Chiến đủ downside",
+                "identityStatus": "HOLD, actual profile not established; bloodline alternatives not simultaneous; preserve all drawbacks",
+                "consumer": "direct_modifiers 2932,2955,2974–2975",
+                "condition": "Incoming direct; 4pc individual premitigation packet≥20% own MaxHP, not summed cast; no shield/cover creation.",
+                "status": "TEMPLATE_ONLY_ROOT_OFF; earned/identity/actual mechanism HOLD",
+                "stages": [
+                  {
+                    "realm": 11,
+                    "bodyRealm": 11,
+                    "slotIds": [
+                      "tmb.skill.dual_blade.huyet_nguyet.active_01.immortal.b",
+                      "tmb.skill.dual_blade.huyet_nguyet.active_02.immortal.b",
+                      "tmb.skill.dual_blade.huyet_nguyet.active_03.immortal.b",
+                      "tmb.skill.dual_blade.huyet_nguyet.active_04.immortal.b",
+                      "tmb.skill.dual_blade.huyet_nguyet.ultimate.immortal.b"
+                    ]
+                  },
+                  {
+                    "realm": 21,
+                    "bodyRealm": 21,
+                    "slotIds": [
+                      "tmb.skill.dual_blade.huyet_nguyet.active_01.divine.b",
+                      "tmb.skill.dual_blade.huyet_nguyet.active_02.divine.b",
+                      "tmb.skill.dual_blade.huyet_nguyet.active_03.divine.b",
+                      "tmb.skill.dual_blade.huyet_nguyet.active_04.divine.b",
+                      "tmb.skill.dual_blade.huyet_nguyet.ultimate.divine.b"
+                    ]
+                  }
+                ]
+              }
+            },
+            "selection": null,
+            "status": "DESIGN_TEMPLATE_ONLY_NOT_GRANTED"
+          }
+        ]
+      }
+    ]
+  }
 }

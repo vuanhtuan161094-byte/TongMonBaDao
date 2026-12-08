@@ -1,6 +1,6 @@
 {
   "schema": "tmb-skill-studio-branch-v1",
-  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "source_ref": "d476f4b3b19b936d2ea5522547217fb332b19e88",
   "key": "fist/kim_cang",
   "name": "Kim Cang",
   "wave": null,
@@ -72,5 +72,201 @@
     ["tmb.skill.fist.kim_cang.ultimate.immortal.b","Kim Cang · Phản Chấn · Chân Ý","tmb.skill.fist.kim_cang.ultimate","immortal","b","","",10,103,false],
     ["tmb.skill.fist.kim_cang.ultimate.rare.a","Vạn Kiếp Bất Hoại Pháp Thân","tmb.skill.fist.kim_cang.ultimate","divine","a","tmb.skill.fist.kim_cang.ultimate.divine.a","rare_divine",11,220,false],
     ["tmb.skill.fist.kim_cang.ultimate.rare.b","Vạn Kiếp Nghịch Chấn","tmb.skill.fist.kim_cang.ultimate","divine","b","tmb.skill.fist.kim_cang.ultimate.divine.b","rare_divine",11,222,false]
-  ]
+  ],
+  "workspace_schema": "tmb-skill-studio-workspace-v2",
+  "source_fields": [
+    "effect",
+    "element",
+    "shape",
+    "damage_ratio",
+    "target_limit",
+    "range",
+    "cast_time",
+    "cooldown",
+    "hit_count",
+    "power",
+    "duration",
+    "health_cost_ratio",
+    "source_codex_id",
+    "parent_skill_id",
+    "replaces_skill_id",
+    "candidate_status"
+  ],
+  "source_rows": [
+    ["guard","earth","single_target",1.67,1,7.776000000000001,0.41400000000000003,7.36,null,0.2,3,null,"tmb.codex.fist.kim_cang.lineage_a.divine","tmb.skill.fist.kim_cang.active_01.immortal.a",null,null],
+    ["damage","earth","single_target",1.67,1,7.776000000000001,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.kim_cang.lineage_b.divine","tmb.skill.fist.kim_cang.active_01.immortal.b",null,null],
+    ["damage","earth","single_target",1.35,1,2.8,0.45,8,null,0,0,null,"tmb.codex.fist.kim_cang.ch1_active_01.human.base",null,null,null],
+    ["guard","earth","single_target",1.67,1,7.776000000000001,0.41400000000000003,7.36,null,0.2,3,null,"tmb.codex.fist.kim_cang.lineage_a.immortal",null,null,null],
+    ["damage","earth","single_target",1.67,1,7.776000000000001,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.kim_cang.lineage_b.immortal",null,null,null],
+    ["damage","earth","single_target",0.11,1,5.94,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.kim_cang.lineage_a.divine","tmb.skill.fist.kim_cang.active_02.immortal.a",null,null],
+    ["guard","earth","single_target",0.11,1,5.94,0.41400000000000003,7.36,null,0.2,3,null,"tmb.codex.fist.kim_cang.lineage_b.divine","tmb.skill.fist.kim_cang.active_02.immortal.b",null,null],
+    ["guard","earth","single_target",0.05,1,5.5,0.45,8,null,0.35,4,null,"tmb.codex.fist.kim_cang.ch1_active_02.human.base",null,null,null],
+    ["damage","earth","single_target",0.11,1,5.94,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.kim_cang.lineage_a.immortal",null,null,null],
+    ["guard","earth","single_target",0.11,1,5.94,0.41400000000000003,7.36,null,0.2,3,null,"tmb.codex.fist.kim_cang.lineage_b.immortal",null,null,null],
+    ["guard","earth","single_target",0.11,1,5.94,0.41400000000000003,7.36,null,0.2,3,null,"tmb.codex.fist.kim_cang.lineage_a.divine","tmb.skill.fist.kim_cang.active_03.immortal.a",null,null],
+    ["damage","earth","single_target",0.11,1,5.94,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.kim_cang.lineage_b.divine","tmb.skill.fist.kim_cang.active_03.immortal.b",null,null],
+    ["guard","earth","single_target",0.05,1,5.5,0.45,8,null,0.35,4,null,"tmb.codex.fist.kim_cang.ch2_active_03.human.base",null,null,null],
+    ["guard","earth","single_target",0.11,1,5.94,0.41400000000000003,7.36,null,0.2,3,null,"tmb.codex.fist.kim_cang.lineage_a.immortal",null,null,null],
+    ["damage","earth","single_target",0.11,1,5.94,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.kim_cang.lineage_b.immortal",null,null,null],
+    ["damage","earth","single_target",0.11,1,5.94,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.kim_cang.lineage_a.divine","tmb.skill.fist.kim_cang.active_04.immortal.a",null,null],
+    ["guard","earth","single_target",0.11,1,5.94,0.41400000000000003,7.36,null,0.2,3,null,"tmb.codex.fist.kim_cang.lineage_b.divine","tmb.skill.fist.kim_cang.active_04.immortal.b",null,null],
+    ["guard","earth","single_target",0.05,1,5.5,0.45,8,null,0.35,4,null,"tmb.codex.fist.kim_cang.ch2_active_04.human.base",null,null,null],
+    ["damage","earth","single_target",0.11,1,5.94,0.41400000000000003,7.36,null,0,0,null,"tmb.codex.fist.kim_cang.lineage_a.immortal",null,null,null],
+    ["guard","earth","single_target",0.11,1,5.94,0.41400000000000003,7.36,null,0.2,3,null,"tmb.codex.fist.kim_cang.lineage_b.immortal",null,null,null],
+    ["innate","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"","tmb.skill.fist.kim_cang.innate.immortal.a",null,null],
+    ["innate","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"","tmb.skill.fist.kim_cang.innate.immortal.b",null,null],
+    ["innate","earth","single_target",0.05,1,0.1,0,30,null,0.05,0,null,"",null,null,null],
+    ["innate","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"",null,null,null],
+    ["innate","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"",null,null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.kim_cang.lineage_a.divine","tmb.skill.fist.kim_cang.passive_01.immortal.a",null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.kim_cang.lineage_b.divine","tmb.skill.fist.kim_cang.passive_01.immortal.b",null,null],
+    ["passive","earth","single_target",0.05,1,0.1,0,30,null,0.03,0,null,"tmb.codex.fist.kim_cang.ch1_passive_01.human.base",null,null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.kim_cang.lineage_a.immortal",null,null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.kim_cang.lineage_b.immortal",null,null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.kim_cang.lineage_a.divine","tmb.skill.fist.kim_cang.passive_02.immortal.a",null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.kim_cang.lineage_b.divine","tmb.skill.fist.kim_cang.passive_02.immortal.b",null,null],
+    ["passive","earth","single_target",0.05,1,0.1,0,30,null,0.03,0,null,"tmb.codex.fist.kim_cang.ch1_passive_02.human.base",null,null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.kim_cang.lineage_a.immortal",null,null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.kim_cang.lineage_b.immortal",null,null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.kim_cang.lineage_a.divine","tmb.skill.fist.kim_cang.passive_03.immortal.a",null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.kim_cang.lineage_b.divine","tmb.skill.fist.kim_cang.passive_03.immortal.b",null,null],
+    ["passive","earth","single_target",0.05,1,0.1,0,30,null,0.03,0,null,"tmb.codex.fist.kim_cang.ch2_passive_03.human.base",null,null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.kim_cang.lineage_a.immortal",null,null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.kim_cang.lineage_b.immortal",null,null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.kim_cang.lineage_a.divine","tmb.skill.fist.kim_cang.passive_04.immortal.a",null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.kim_cang.lineage_b.divine","tmb.skill.fist.kim_cang.passive_04.immortal.b",null,null],
+    ["passive","earth","single_target",0.05,1,0.1,0,30,null,0.03,0,null,"tmb.codex.fist.kim_cang.ch2_passive_04.human.base",null,null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.kim_cang.lineage_a.immortal",null,null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.kim_cang.lineage_b.immortal",null,null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.kim_cang.lineage_a.divine","tmb.skill.fist.kim_cang.passive_05.immortal.a",null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.kim_cang.lineage_b.divine","tmb.skill.fist.kim_cang.passive_05.immortal.b",null,null],
+    ["passive","earth","single_target",0.05,1,0.1,0,30,null,0.03,0,null,"tmb.codex.fist.kim_cang.ch2_passive_05.human.base",null,null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.kim_cang.lineage_a.immortal",null,null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.kim_cang.lineage_b.immortal",null,null,null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.kim_cang.rare_lineage_a.divine","tmb.skill.fist.kim_cang.passive_05.divine.a","tmb.skill.fist.kim_cang.passive_05.divine.a",null],
+    ["passive","earth","single_target",0.05,1,1,0.08,27.6,null,0,0,null,"tmb.codex.fist.kim_cang.rare_lineage_b.divine","tmb.skill.fist.kim_cang.passive_05.divine.b","tmb.skill.fist.kim_cang.passive_05.divine.b",null],
+    ["guard","earth","single_target",0.11,1,5.94,1.058,31.28,null,0.2,3,null,"tmb.codex.fist.kim_cang.lineage_a.divine","tmb.skill.fist.kim_cang.ultimate.immortal.a",null,null],
+    ["damage","earth","single_target",0.11,1,5.94,1.058,31.28,null,0,0,null,"tmb.codex.fist.kim_cang.lineage_b.divine","tmb.skill.fist.kim_cang.ultimate.immortal.b",null,null],
+    ["guard","earth","single_target",0.05,1,5.5,1.15,34,null,0.35,4,null,"tmb.codex.fist.kim_cang.ch3_ultimate.human.base",null,null,null],
+    ["guard","earth","single_target",0.11,1,5.94,1.058,31.28,null,0.2,3,null,"tmb.codex.fist.kim_cang.lineage_a.immortal",null,null,null],
+    ["damage","earth","single_target",0.11,1,5.94,1.058,31.28,null,0,0,null,"tmb.codex.fist.kim_cang.lineage_b.immortal",null,null,null],
+    ["guard","earth","single_target",0.149,1,5.94,1.058,31.28,null,0.2,3,null,"tmb.codex.fist.kim_cang.rare_lineage_a.divine","tmb.skill.fist.kim_cang.ultimate.divine.a","tmb.skill.fist.kim_cang.ultimate.divine.a",null],
+    ["damage","earth","single_target",0.149,1,5.94,1.058,31.28,null,0,0,null,"tmb.codex.fist.kim_cang.rare_lineage_b.divine","tmb.skill.fist.kim_cang.ultimate.divine.b","tmb.skill.fist.kim_cang.ultimate.divine.b",null]
+  ],
+  "design": {
+    "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+    "latest": null,
+    "profile": {
+      "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/16",
+      "status": "PROPOSED_BRANCH_DIRECTION_NOT_NODE_ACCEPTANCE",
+      "loop": "Hộ thể hoặc phản chấn từ đòn thật.",
+      "riskAI": "Địch né tank hoặc ngoài tầm; AI guard nguy hiểm và phản an toàn, healer hỗ trợ.",
+      "root": "Thổ; U Minh sinh tồn concept không bất tử.",
+      "labels": {
+        "a": "Hộ Pháp",
+        "b": "Phản Chấn"
+      },
+      "master_labels": {
+        "name": "Kim Cang",
+        "a": "Kim Thân",
+        "b": "Bất Động"
+      },
+      "atlas_labels": {
+        "a": "Kim Thân",
+        "b": "Bất Động"
+      },
+      "label_conflict": true,
+      "source_elements": {
+        "human": [
+          "earth"
+        ],
+        "immortal": [
+          "earth"
+        ],
+        "divine": [
+          "earth"
+        ]
+      },
+      "source_tag_transition": false,
+      "lineages": {
+        "a": {
+          "label": "Hộ Pháp",
+          "proposal": "Hộ Pháp: A02/A04/ultimate phòng hộ, Thần tối ưu người/thời hạn."
+        },
+        "b": {
+          "label": "Phản Chấn",
+          "proposal": "Phản Chấn: A03/ultimate B nguồn damage, phản khi đòn hợp lệ; Thần bớt guard."
+        }
+      },
+      "family_notes": [
+        {
+          "id": "tmb.skill.fist.kim_cang.active_01",
+          "proposal": "Trấn Địa quyền gần",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/16/actions/0"
+        },
+        {
+          "id": "tmb.skill.fist.kim_cang.active_02",
+          "proposal": "Kim Cang guard mình",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/16/actions/1"
+        },
+        {
+          "id": "tmb.skill.fist.kim_cang.active_03",
+          "proposal": "Phản Chấn giữ guard nguồn, phản ứng proposal",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/16/actions/2"
+        },
+        {
+          "id": "tmb.skill.fist.kim_cang.active_04",
+          "proposal": "Trấn Sơn hộ đồng minh",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/16/actions/3"
+        },
+        {
+          "id": "tmb.skill.fist.kim_cang.ultimate",
+          "proposal": "Kim Chung guard hữu hạn",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/16/actions/4"
+        },
+        {
+          "id": "tmb.skill.fist.kim_cang.passive_01",
+          "proposal": "Guard thực",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/16/passives/0"
+        },
+        {
+          "id": "tmb.skill.fist.kim_cang.passive_02",
+          "proposal": "Đòn chặn",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/16/passives/1"
+        },
+        {
+          "id": "tmb.skill.fist.kim_cang.passive_03",
+          "proposal": "Tầm phản",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/16/passives/2"
+        },
+        {
+          "id": "tmb.skill.fist.kim_cang.passive_04",
+          "proposal": "Đồng minh nguy hiểm",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/16/passives/3"
+        },
+        {
+          "id": "tmb.skill.fist.kim_cang.passive_05",
+          "proposal": "Hiệu dụng",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/16/passives/4"
+        },
+        {
+          "id": "tmb.skill.fist.kim_cang.innate",
+          "proposal": "Giữ innate dẫn xuất đúng branch; review hỗ trợ vòng lặp, không thêm slot, cast, mastery hoặc trigger.",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/16/innate"
+        }
+      ]
+    },
+    "directions": []
+  }
 }

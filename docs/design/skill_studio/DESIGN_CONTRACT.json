@@ -1,0 +1,115 @@
+{
+  "schema": "tmb-skill-design-contract-v2",
+  "status": "WORKFLOW_SCHEMA_NOT_MECHANIC_APPROVAL",
+  "freeze": "W01_W04_DESIGN_FREEZE",
+  "authority_order": [
+    "latest explicit owner decision for exact scope",
+    "applicable LOCK and original register/source/consumer",
+    "authorized delta",
+    "exact evidence; never implied implementation"
+  ],
+  "entities": {
+    "school": "canonical school id",
+    "branch": "school/branch or /shared",
+    "family": "exact tmb.skill family id",
+    "node": "exact source id; node_id alias conflict HOLD",
+    "direction": "school/branch/a|b, source or existing design reference",
+    "build": "original build ref; no new grant",
+    "source": "file+blob+JSON pointer",
+    "consumer": "file+symbol or exact line at audited SHA",
+    "evidence": "kind, commit, locator, limitation",
+    "checkpoint": "one existing skills/Q05 row"
+  },
+  "status_axes": {
+    "design": [
+      "OWNER_LOCKED",
+      "DESIGN_SELECTED_IMPLEMENTATION_HOLD",
+      "DESIGN_CONSOLIDATED",
+      "PROPOSED",
+      "PENDING",
+      "HOLD",
+      "UNKNOWN",
+      "REJECTED",
+      "SUPERSEDED"
+    ],
+    "implementation": [
+      "LIVE",
+      "PARTIAL",
+      "HOLD",
+      "MISSING",
+      "UNKNOWN"
+    ],
+    "evidence": [
+      "SOURCE_READ",
+      "STRUCTURAL_CHECK",
+      "PAPER_MODEL",
+      "FOCUSED_FIXTURE",
+      "EARNED",
+      "NATIVE",
+      "OWNER_VISUAL",
+      "WEB"
+    ]
+  },
+  "packet": {
+    "required": [
+      "schema",
+      "mode",
+      "approval",
+      "live_head",
+      "index_pin",
+      "scope",
+      "authority",
+      "record",
+      "future_delta",
+      "handoff"
+    ],
+    "fields": {
+      "identity": "Positive unique combat decision; distinguish school and branch",
+      "trigger": "Observed event, not future oracle",
+      "producer": "Exact authorized source/action and root receipt",
+      "owned_state": "Owner, target, generation, scope; create/store/consume",
+      "admission": "Conditions, legal target, cooldown, available resource",
+      "target_geometry": "Range, shape, occupancy, target cap, revalidation",
+      "commit": "Snapshot vs live state, delay and loss; actual time",
+      "payoff": "Useful HP, heal, protection, control or support; no unbounded secondary event",
+      "cost": "Opportunity, cast/CD, HP/resources, one debit",
+      "cap_stack_expiry": "Finite budget, stack/refresh/expiry, dedup",
+      "consumer": "Exact source symbol/status; UNKNOWN/HOLD if not evidenced",
+      "fallback": "Ordinary legal behavior, fail closed; no free refund or retry",
+      "counterplay": "Where/why fails; enemy action, positioning, role tradeoff",
+      "attributes": "Seven foundations, Root OFF, typed identity, gear/real consumers; no new numbers",
+      "passive_innate": "Trigger/sink overlap, ownership, no invented cast or grant",
+      "realm_lineage": "Human base → Tiên A/B → same-lineage Thần; rare gated; separate 30×10 tracks",
+      "build_tradeoff": "Exact set, root, talent, real condition, drawback and alternative",
+      "party_interactions": "Separate ownership, same-prehit attribution, no fake receipt or duplicate benefit",
+      "source_evidence": "Path+SHA+record and evidence scope/limits",
+      "blockers": "Exact conflict and HOLD, no inferred missing or approval",
+      "owner_decision": "Explicit future owner reopening and chosen delta only"
+    }
+  },
+  "context_budget": {
+    "characters_not_tokens": true,
+    "normal_output_chars": 12000,
+    "hard_output_chars": 16000,
+    "primary": "one branch/family/ID/direction/build",
+    "comparison": "optional one explicit branch plus reason",
+    "read_order": [
+      "live PR72 HEAD",
+      "skills/Q05 checkpoint only",
+      "index and one branch shard",
+      "exact register pointer or source row",
+      "affected consumer symbol and necessary shared LOCK",
+      "history only on named conflict"
+    ],
+    "oversize": "Fail rather than truncate; use narrower pointer and pagination.",
+    "write_during_freeze": "None to canonical research/runtime. Export read-only packet only."
+  },
+  "completion": [
+    "source vs design status explicit",
+    "family/parent/lineage resolved or named HOLD",
+    "role and counterplay or UNKNOWN",
+    "source/consumer not inferred from fixture",
+    "one affected delta after separate owner authorization",
+    "no repeated full-catalogue review"
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "schema": "tmb-skill-studio-branch-v1",
-  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "source_ref": "d476f4b3b19b936d2ea5522547217fb332b19e88",
   "key": "curse/ho_menh_chu",
   "name": "Hộ Mệnh Chú",
   "wave": null,
@@ -72,5 +72,201 @@
     ["tmb.skill.curse.ho_menh_chu.ultimate.immortal.b","Thái Thượng Hộ Mệnh Chú · Tiên Mạch Tĩnh Mệnh","tmb.skill.curse.ho_menh_chu.ultimate","immortal","b","tmb.skill.curse.ho_menh_chu.ultimate.human","",7,146,false],
     ["tmb.skill.curse.ho_menh_chu.ultimate.rare.a","Thái Thượng Hộ Mệnh Chú · Dị Truyền Đồng Tâm","tmb.skill.curse.ho_menh_chu.ultimate","divine","rare_a","tmb.skill.curse.ho_menh_chu.ultimate.divine.a","rare_divine",7,149,false],
     ["tmb.skill.curse.ho_menh_chu.ultimate.rare.b","Thái Thượng Hộ Mệnh Chú · Dị Truyền Tĩnh Mệnh","tmb.skill.curse.ho_menh_chu.ultimate","divine","rare_b","tmb.skill.curse.ho_menh_chu.ultimate.divine.b","rare_divine",7,150,false]
-  ]
+  ],
+  "workspace_schema": "tmb-skill-studio-workspace-v2",
+  "source_fields": [
+    "effect",
+    "element",
+    "shape",
+    "damage_ratio",
+    "target_limit",
+    "range",
+    "cast_time",
+    "cooldown",
+    "hit_count",
+    "power",
+    "duration",
+    "health_cost_ratio",
+    "source_codex_id",
+    "parent_skill_id",
+    "replaces_skill_id",
+    "candidate_status"
+  ],
+  "source_rows": [
+    ["guard","nether","single_target",0,1,5.8,0.4,11.2,1,0.196,4.8,0,"","tmb.skill.curse.ho_menh_chu.active_01.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","nether","single_target",0,1,6,0.4,11.2,1,0.202,4.8,0,"","tmb.skill.curse.ho_menh_chu.active_01.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","nether","single_target",0,1,5.8,0.55,14,1,0.16,3.4,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","nether","single_target",0,1,5.8,0.47,12.6,1,0.178,4.1,0,"","tmb.skill.curse.ho_menh_chu.active_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","nether","single_target",0,1,6,0.47,12.6,1,0.184,4.1,0,"","tmb.skill.curse.ho_menh_chu.active_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["heal","nether","single_target",0,1,5.8,0.49,10.2,1,0.166,0,0,"","tmb.skill.curse.ho_menh_chu.active_02.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["heal","nether","single_target",0,1,6,0.49,10.2,1,0.172,0,0,"","tmb.skill.curse.ho_menh_chu.active_02.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["heal","nether","single_target",0,1,5.8,0.65,13,1,0.13,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["heal","nether","single_target",0,1,5.8,0.57,11.6,1,0.148,0,0,"","tmb.skill.curse.ho_menh_chu.active_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["heal","nether","single_target",0,1,6,0.57,11.6,1,0.154,0,0,"","tmb.skill.curse.ho_menh_chu.active_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["cleanse","nether","single_target",0,1,5.8,0.62,14.8,1,2,0,0,"","tmb.skill.curse.ho_menh_chu.active_03.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["cleanse","nether","single_target",0,1,6,0.62,14.8,1,2,0,0,"","tmb.skill.curse.ho_menh_chu.active_03.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["cleanse","nether","single_target",0,1,5.8,0.7,16,1,1,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["cleanse","nether","single_target",0,1,5.8,0.66,15.4,1,1.5,0,0,"","tmb.skill.curse.ho_menh_chu.active_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["cleanse","nether","single_target",0,1,6,0.66,15.4,1,1.5,0,0,"","tmb.skill.curse.ho_menh_chu.active_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","nether","single_target",1.39,1,6.2,0.37,8,1,0,0,0,"","tmb.skill.curse.ho_menh_chu.active_04.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","nether","single_target",1.399,1,6.4,0.37,8,1,0,0,0,"","tmb.skill.curse.ho_menh_chu.active_04.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","nether","single_target",1.24,1,6.2,0.45,9.2,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","nether","single_target",1.315,1,6.2,0.41,8.6,1,0,0,0,"","tmb.skill.curse.ho_menh_chu.active_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","nether","single_target",1.324,1,6.4,0.41,8.6,1,0,0,0,"","tmb.skill.curse.ho_menh_chu.active_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","nether","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.curse.ho_menh_chu.innate.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","nether","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.curse.ho_menh_chu.innate.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","nether","single_target",0,1,0,0,0,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","nether","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.curse.ho_menh_chu.innate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","nether","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.curse.ho_menh_chu.innate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","nether","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.curse.ho_menh_chu.passive_01.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","nether","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.curse.ho_menh_chu.passive_01.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","nether","single_target",0,1,0,0,0,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","nether","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.curse.ho_menh_chu.passive_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","nether","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.curse.ho_menh_chu.passive_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","nether","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.curse.ho_menh_chu.passive_02.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","nether","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.curse.ho_menh_chu.passive_02.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","nether","single_target",0,1,0,0,0,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","nether","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.curse.ho_menh_chu.passive_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","nether","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.curse.ho_menh_chu.passive_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","nether","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.curse.ho_menh_chu.passive_03.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","nether","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.curse.ho_menh_chu.passive_03.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","nether","single_target",0,1,0,0,0,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","nether","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.curse.ho_menh_chu.passive_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","nether","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.curse.ho_menh_chu.passive_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","nether","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.curse.ho_menh_chu.passive_04.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","nether","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.curse.ho_menh_chu.passive_04.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","nether","single_target",0,1,0,0,0,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","nether","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.curse.ho_menh_chu.passive_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","nether","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.curse.ho_menh_chu.passive_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","nether","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.curse.ho_menh_chu.passive_05.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","nether","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.curse.ho_menh_chu.passive_05.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","nether","single_target",0,1,0,0,0,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","nether","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.curse.ho_menh_chu.passive_05.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","nether","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.curse.ho_menh_chu.passive_05.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","nether","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.curse.ho_menh_chu.passive_05.divine.a","tmb.skill.curse.ho_menh_chu.passive_05.divine.a","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","nether","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.curse.ho_menh_chu.passive_05.divine.b","tmb.skill.curse.ho_menh_chu.passive_05.divine.b","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","nether","single_target",0,1,6.5,0.79,23.2,1,0.276,5.9,0,"","tmb.skill.curse.ho_menh_chu.ultimate.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","nether","single_target",0,1,6.7,0.79,23.2,1,0.282,5.9,0,"","tmb.skill.curse.ho_menh_chu.ultimate.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","nether","single_target",0,1,6.5,0.95,26,1,0.24,4.5,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","nether","single_target",0,1,6.5,0.87,24.6,1,0.258,5.2,0,"","tmb.skill.curse.ho_menh_chu.ultimate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","nether","single_target",0,1,6.7,0.87,24.6,1,0.264,5.2,0,"","tmb.skill.curse.ho_menh_chu.ultimate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","nether","single_target",0,1,6.5,0.79,23.2,1,0.276,5.9,0,"","tmb.skill.curse.ho_menh_chu.ultimate.divine.a","tmb.skill.curse.ho_menh_chu.ultimate.divine.a","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","nether","single_target",0,1,6.7,0.79,23.2,1,0.282,5.9,0,"","tmb.skill.curse.ho_menh_chu.ultimate.divine.b","tmb.skill.curse.ho_menh_chu.ultimate.divine.b","CANDIDATE_GATED_SOURCE_PENDING"]
+  ],
+  "design": {
+    "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+    "latest": null,
+    "profile": {
+      "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/32",
+      "status": "PROPOSED_BRANCH_DIRECTION_NOT_NODE_ACCEPTANCE",
+      "loop": "Cứu nguy bằng chú chủ động, khác Minh Mệnh bẩm sinh.",
+      "riskAI": "Không nguy hiểm/debuff; AI triage không phí ultimate; healer phối hợp.",
+      "root": "U Minh; Minh Mệnh review riêng, giữ LOCK.",
+      "labels": {
+        "a": "Đồng Tâm",
+        "b": "Tĩnh Mệnh"
+      },
+      "master_labels": {
+        "name": "Hộ Mệnh Chú",
+        "a": "Chính Ngôn",
+        "b": "Thái Thượng"
+      },
+      "atlas_labels": {
+        "a": "Chính Ngôn",
+        "b": "Thái Thượng"
+      },
+      "label_conflict": true,
+      "source_elements": {
+        "human": [
+          "nether"
+        ],
+        "immortal": [
+          "nether"
+        ],
+        "divine": [
+          "nether"
+        ]
+      },
+      "source_tag_transition": false,
+      "lineages": {
+        "a": {
+          "label": "Đồng Tâm",
+          "proposal": "Đồng Tâm: A01/A02/A03 hỗ trợ đúng đồng đội, Thần coverage."
+        },
+        "b": {
+          "label": "Tĩnh Mệnh",
+          "proposal": "Tĩnh Mệnh: A04/ultimate cứu một đích đúng cửa sổ, Thần chống đòn nặng, không thêm miễn tử."
+        }
+      },
+      "family_notes": [
+        {
+          "id": "tmb.skill.curse.ho_menh_chu.active_01",
+          "proposal": "Hộ Mạch guard đúng người",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/32/actions/0"
+        },
+        {
+          "id": "tmb.skill.curse.ho_menh_chu.active_02",
+          "proposal": "Thanh Tâm heal thiếu",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/32/actions/1"
+        },
+        {
+          "id": "tmb.skill.curse.ho_menh_chu.active_03",
+          "proposal": "Giải Nguy cleanse",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/32/actions/2"
+        },
+        {
+          "id": "tmb.skill.curse.ho_menh_chu.active_04",
+          "proposal": "Chính Ngôn phản hợp lệ",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/32/actions/3"
+        },
+        {
+          "id": "tmb.skill.curse.ho_menh_chu.ultimate",
+          "proposal": "Thái Thượng guard trước impact",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/32/actions/4"
+        },
+        {
+          "id": "tmb.skill.curse.ho_menh_chu.passive_01",
+          "proposal": "Guard thật",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/32/passives/0"
+        },
+        {
+          "id": "tmb.skill.curse.ho_menh_chu.passive_02",
+          "proposal": "HP thiếu",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/32/passives/1"
+        },
+        {
+          "id": "tmb.skill.curse.ho_menh_chu.passive_03",
+          "proposal": "Cleanse",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/32/passives/2"
+        },
+        {
+          "id": "tmb.skill.curse.ho_menh_chu.passive_04",
+          "proposal": "Phản hợp lệ",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/32/passives/3"
+        },
+        {
+          "id": "tmb.skill.curse.ho_menh_chu.passive_05",
+          "proposal": "Cứu đúng",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/32/passives/4"
+        },
+        {
+          "id": "tmb.skill.curse.ho_menh_chu.innate",
+          "proposal": "Giữ innate dẫn xuất đúng branch; review hỗ trợ vòng lặp, không thêm slot, cast, mastery hoặc trigger.",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/32/innate"
+        }
+      ]
+    },
+    "directions": []
+  }
 }

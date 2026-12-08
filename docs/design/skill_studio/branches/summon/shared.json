@@ -1,6 +1,6 @@
 {
   "schema": "tmb-skill-studio-branch-v1",
-  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "source_ref": "d476f4b3b19b936d2ea5522547217fb332b19e88",
   "key": "summon/shared",
   "name": "Kỹ năng chung",
   "wave": null,
@@ -19,5 +19,38 @@
     ["tmb.skill.summon.mobility.divine.base","Ngự Linh Du Bộ · Thần Khế","tmb.skill.summon.mobility","divine","base","tmb.skill.summon.mobility.immortal.base","",8,5,false],
     ["tmb.skill.summon.mobility.human","Ngự Linh Du Bộ","tmb.skill.summon.mobility","human","base","","",8,3,false],
     ["tmb.skill.summon.mobility.immortal.base","Ngự Linh Du Bộ · Tiên Khế","tmb.skill.summon.mobility","immortal","base","tmb.skill.summon.mobility.human","",8,4,false]
-  ]
+  ],
+  "workspace_schema": "tmb-skill-studio-workspace-v2",
+  "source_fields": [
+    "effect",
+    "element",
+    "shape",
+    "damage_ratio",
+    "target_limit",
+    "range",
+    "cast_time",
+    "cooldown",
+    "hit_count",
+    "power",
+    "duration",
+    "health_cost_ratio",
+    "source_codex_id",
+    "parent_skill_id",
+    "replaces_skill_id",
+    "candidate_status"
+  ],
+  "source_rows": [
+    ["damage","metal","single_target",1.0735,1,2,0,1.6,1,0,0,0,"","tmb.skill.summon.basic.immortal.base","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",0.95,1,2,0,1.6,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","metal","single_target",1.0165,1,2,0,1.6,1,0,0,0,"","tmb.skill.summon.basic.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mobility","metal","single_target",0,1,8,0.3,12,1,0,0.35,0,"","tmb.skill.summon.mobility.immortal.base","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mobility","metal","single_target",0,1,8,0.3,12,1,0,0.35,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mobility","metal","single_target",0,1,8,0.3,12,1,0,0.35,0,"","tmb.skill.summon.mobility.human","","CANDIDATE_GATED_SOURCE_PENDING"]
+  ],
+  "design": {
+    "coverage": "COMMON_SOURCE_REFERENCE",
+    "latest": null,
+    "profile": null,
+    "directions": []
+  }
 }

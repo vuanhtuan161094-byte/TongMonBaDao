@@ -1,6 +1,6 @@
 {
   "schema": "tmb-skill-studio-branch-v1",
-  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "source_ref": "d476f4b3b19b936d2ea5522547217fb332b19e88",
   "key": "talisman/phong_an_phu",
   "name": "Phong Ấn Phù",
   "wave": null,
@@ -72,5 +72,201 @@
     ["tmb.skill.talisman.phong_an_phu.ultimate.immortal.b","Thái Huyền Phong Giới Phù · Tiên Lưu Phù","tmb.skill.talisman.phong_an_phu.ultimate","immortal","b","tmb.skill.talisman.phong_an_phu.ultimate.human","",5,146,false],
     ["tmb.skill.talisman.phong_an_phu.ultimate.rare.a","Thái Huyền Phong Giới Phù · Dị truyền Khép Giới","tmb.skill.talisman.phong_an_phu.ultimate","divine","a","tmb.skill.talisman.phong_an_phu.ultimate.divine.a","rare_divine",5,149,false],
     ["tmb.skill.talisman.phong_an_phu.ultimate.rare.b","Thái Huyền Phong Giới Phù · Dị truyền Lưu Phù","tmb.skill.talisman.phong_an_phu.ultimate","divine","b","tmb.skill.talisman.phong_an_phu.ultimate.divine.b","rare_divine",5,150,false]
-  ]
+  ],
+  "workspace_schema": "tmb-skill-studio-workspace-v2",
+  "source_fields": [
+    "effect",
+    "element",
+    "shape",
+    "damage_ratio",
+    "target_limit",
+    "range",
+    "cast_time",
+    "cooldown",
+    "hit_count",
+    "power",
+    "duration",
+    "health_cost_ratio",
+    "source_codex_id",
+    "parent_skill_id",
+    "replaces_skill_id",
+    "candidate_status"
+  ],
+  "source_rows": [
+    ["mark","wind","single_target",0.864,1,8.5,0.5,7.833,1,1.18,7,0,"","tmb.skill.talisman.phong_an_phu.active_01.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mark","wind","single_target",1.008,1,8.5,0.5,7.833,1,1.3,8,0,"","tmb.skill.talisman.phong_an_phu.active_01.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mark","wind","single_target",0.72,1,8.5,0.5,9.4,1,1.14,6,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mark","wind","single_target",0.792,1,8.5,0.5,8.545,1,1.18,7,0,"","tmb.skill.talisman.phong_an_phu.active_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mark","wind","single_target",0.924,1,8.5,0.5,8.545,1,1.3,8,0,"","tmb.skill.talisman.phong_an_phu.active_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mark","wind","line",0.72,3,9,0.5,9,1,1.16,6.5,0,"","tmb.skill.talisman.phong_an_phu.active_02.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mark","wind","single_target",0.864,1,9,0.5,9,1,1.28,7.5,0,"","tmb.skill.talisman.phong_an_phu.active_02.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mark","wind","line",0.6,3,9,0.5,10.8,1,1.12,5.5,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mark","wind","line",0.66,3,9,0.5,9.818,1,1.16,6.5,0,"","tmb.skill.talisman.phong_an_phu.active_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mark","wind","single_target",0.792,1,9,0.5,9.818,1,1.28,7.5,0,"","tmb.skill.talisman.phong_an_phu.active_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["cleanse","wind","single_target",0,1,8.5,0.5,10.167,1,3,0,0,"","tmb.skill.talisman.phong_an_phu.active_03.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["cleanse","wind","single_target",0,1,8.5,0.5,10.167,1,3,0,0,"","tmb.skill.talisman.phong_an_phu.active_03.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["cleanse","wind","single_target",0,1,8.5,0.5,12.2,1,1,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["cleanse","wind","single_target",0,1,8.5,0.5,11.091,1,3,0,0,"","tmb.skill.talisman.phong_an_phu.active_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["cleanse","wind","single_target",0,1,8.5,0.5,11.091,1,2,0,0,"","tmb.skill.talisman.phong_an_phu.active_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","wind","single_target",0,1,8.5,0.5,11.333,1,0.22,4.5,0,"","tmb.skill.talisman.phong_an_phu.active_04.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","wind","single_target",0,1,8.5,0.5,11.333,1,0.25,4.5,0,"","tmb.skill.talisman.phong_an_phu.active_04.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","wind","single_target",0,1,8.5,0.5,13.6,1,0.16,4,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","wind","single_target",0,1,8.5,0.5,12.364,1,0.19,4.5,0,"","tmb.skill.talisman.phong_an_phu.active_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","wind","single_target",0,1,8.5,0.5,12.364,1,0.22,4.5,0,"","tmb.skill.talisman.phong_an_phu.active_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","wind","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.talisman.phong_an_phu.innate.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","wind","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.talisman.phong_an_phu.innate.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","wind","single_target",0,1,0,0,0,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","wind","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.talisman.phong_an_phu.innate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","wind","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.talisman.phong_an_phu.innate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wind","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.talisman.phong_an_phu.passive_01.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wind","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.talisman.phong_an_phu.passive_01.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wind","single_target",0,1,0,0,0,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wind","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.talisman.phong_an_phu.passive_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wind","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.talisman.phong_an_phu.passive_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wind","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.talisman.phong_an_phu.passive_02.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wind","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.talisman.phong_an_phu.passive_02.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wind","single_target",0,1,0,0,0,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wind","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.talisman.phong_an_phu.passive_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wind","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.talisman.phong_an_phu.passive_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wind","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.talisman.phong_an_phu.passive_03.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wind","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.talisman.phong_an_phu.passive_03.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wind","single_target",0,1,0,0,0,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wind","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.talisman.phong_an_phu.passive_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wind","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.talisman.phong_an_phu.passive_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wind","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.talisman.phong_an_phu.passive_04.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wind","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.talisman.phong_an_phu.passive_04.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wind","single_target",0,1,0,0,0,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wind","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.talisman.phong_an_phu.passive_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wind","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.talisman.phong_an_phu.passive_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wind","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.talisman.phong_an_phu.passive_05.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wind","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.talisman.phong_an_phu.passive_05.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wind","single_target",0,1,0,0,0,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wind","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.talisman.phong_an_phu.passive_05.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wind","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.talisman.phong_an_phu.passive_05.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wind","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.talisman.phong_an_phu.passive_05.divine.a","tmb.skill.talisman.phong_an_phu.passive_05.divine.a","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wind","single_target",0,1,0,0,0,1,0,0,0,"","tmb.skill.talisman.phong_an_phu.passive_05.divine.b","tmb.skill.talisman.phong_an_phu.passive_05.divine.b","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mark","wind","circle",0.672,3,9,0.9,19.167,1,1.27,8,0,"","tmb.skill.talisman.phong_an_phu.ultimate.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mark","wind","single_target",0.816,1,9,0.9,19.167,1,1.39,9,0,"","tmb.skill.talisman.phong_an_phu.ultimate.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mark","wind","circle",0.56,3,9,0.9,23,1,1.22,7,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mark","wind","circle",0.616,3,9,0.9,20.909,1,1.27,8,0,"","tmb.skill.talisman.phong_an_phu.ultimate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mark","wind","single_target",0.748,1,9,0.9,20.909,1,1.39,9,0,"","tmb.skill.talisman.phong_an_phu.ultimate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mark","wind","circle",0.672,3,9,0.9,19.167,1,1.27,8,0,"","tmb.skill.talisman.phong_an_phu.ultimate.divine.a","tmb.skill.talisman.phong_an_phu.ultimate.divine.a","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["mark","wind","single_target",0.816,1,9,0.9,19.167,1,1.39,9,0,"","tmb.skill.talisman.phong_an_phu.ultimate.divine.b","tmb.skill.talisman.phong_an_phu.ultimate.divine.b","CANDIDATE_GATED_SOURCE_PENDING"]
+  ],
+  "design": {
+    "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+    "latest": null,
+    "profile": {
+      "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/26",
+      "status": "PROPOSED_BRANCH_DIRECTION_NOT_NODE_ACCEPTANCE",
+      "loop": "Ấn khóa kênh hợp lệ hoặc phản ứng hỗ trợ.",
+      "riskAI": "Kháng/hết dấu; AI không khóa miễn nhiễm, Hộ Mệnh hỗ trợ.",
+      "root": "Phong; không auto hard CC.",
+      "labels": {
+        "a": "Khép Giới",
+        "b": "Lưu Phù"
+      },
+      "master_labels": {
+        "name": "Phong Ấn Phù",
+        "a": "Thái Huyền",
+        "b": "Phong Giới"
+      },
+      "atlas_labels": {
+        "a": "Thái Huyền",
+        "b": "Phong Giới"
+      },
+      "label_conflict": true,
+      "source_elements": {
+        "human": [
+          "wind"
+        ],
+        "immortal": [
+          "wind"
+        ],
+        "divine": [
+          "wind"
+        ]
+      },
+      "source_tag_transition": false,
+      "lineages": {
+        "a": {
+          "label": "Khép Giới",
+          "proposal": "Khép Giới: A01/A02/ultimate ưu tiên nhiều dấu, Thần khóa kênh được duyệt, không mọi action."
+        },
+        "b": {
+          "label": "Lưu Phù",
+          "proposal": "Lưu Phù: A03/A04/ultimate source single ưu tiên giải/bảo hộ, Thần phản ứng đồng đội."
+        }
+      },
+      "family_notes": [
+        {
+          "id": "tmb.skill.talisman.phong_an_phu.active_01",
+          "proposal": "Truy Dấu mark",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/26/actions/0"
+        },
+        {
+          "id": "tmb.skill.talisman.phong_an_phu.active_02",
+          "proposal": "Khép Ấn tuyến",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/26/actions/1"
+        },
+        {
+          "id": "tmb.skill.talisman.phong_an_phu.active_03",
+          "proposal": "Giải Phù cleanse",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/26/actions/2"
+        },
+        {
+          "id": "tmb.skill.talisman.phong_an_phu.active_04",
+          "proposal": "Lưu Văn guard",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/26/actions/3"
+        },
+        {
+          "id": "tmb.skill.talisman.phong_an_phu.ultimate",
+          "proposal": "Phong Giới mark vùng",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/26/actions/4"
+        },
+        {
+          "id": "tmb.skill.talisman.phong_an_phu.passive_01",
+          "proposal": "Dấu hữu ích",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/26/passives/0"
+        },
+        {
+          "id": "tmb.skill.talisman.phong_an_phu.passive_02",
+          "proposal": "Tuyến",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/26/passives/1"
+        },
+        {
+          "id": "tmb.skill.talisman.phong_an_phu.passive_03",
+          "proposal": "Cleanse",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/26/passives/2"
+        },
+        {
+          "id": "tmb.skill.talisman.phong_an_phu.passive_04",
+          "proposal": "Guard",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/26/passives/3"
+        },
+        {
+          "id": "tmb.skill.talisman.phong_an_phu.passive_05",
+          "proposal": "Kênh hợp lệ",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/26/passives/4"
+        },
+        {
+          "id": "tmb.skill.talisman.phong_an_phu.innate",
+          "proposal": "Giữ innate dẫn xuất đúng branch; review hỗ trợ vòng lặp, không thêm slot, cast, mastery hoặc trigger.",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/26/innate"
+        }
+      ]
+    },
+    "directions": []
+  }
 }

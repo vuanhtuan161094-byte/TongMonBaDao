@@ -1,6 +1,6 @@
 {
   "schema": "tmb-skill-studio-branch-v1",
-  "source_ref": "6d690a45c522120c7ce43a476c878472b07a74bb",
+  "source_ref": "d476f4b3b19b936d2ea5522547217fb332b19e88",
   "key": "summon/linh_thu",
   "name": "Linh Thú",
   "wave": null,
@@ -72,5 +72,201 @@
     ["tmb.skill.summon.linh_thu.ultimate.immortal.b","Vạn Thú Linh Khế · Tiên Tâm","tmb.skill.summon.linh_thu.ultimate","immortal","b","tmb.skill.summon.linh_thu.ultimate.human","",8,87,false],
     ["tmb.skill.summon.linh_thu.ultimate.rare.a","Vạn Thú Linh Khế · Cổ Khế","tmb.skill.summon.linh_thu.ultimate","divine","rare_a","tmb.skill.summon.linh_thu.ultimate.divine.a","rare_divine",8,90,false],
     ["tmb.skill.summon.linh_thu.ultimate.rare.b","Vạn Thú Linh Khế · Huyền Khế","tmb.skill.summon.linh_thu.ultimate","divine","rare_b","tmb.skill.summon.linh_thu.ultimate.divine.b","rare_divine",8,91,false]
-  ]
+  ],
+  "workspace_schema": "tmb-skill-studio-workspace-v2",
+  "source_fields": [
+    "effect",
+    "element",
+    "shape",
+    "damage_ratio",
+    "target_limit",
+    "range",
+    "cast_time",
+    "cooldown",
+    "hit_count",
+    "power",
+    "duration",
+    "health_cost_ratio",
+    "source_codex_id",
+    "parent_skill_id",
+    "replaces_skill_id",
+    "candidate_status"
+  ],
+  "source_rows": [
+    ["summon","wood","single_target",0,1,5,0.55,25,1,0,0,0,"","tmb.skill.summon.linh_thu.active_01.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["summon","wood","single_target",0,1,5,0.55,25,1,0,0,0,"","tmb.skill.summon.linh_thu.active_01.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["summon","wood","single_target",0,1,5,0.55,25,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["summon","wood","single_target",0,1,5,0.55,25,1,0,0,0,"","tmb.skill.summon.linh_thu.active_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["summon","wood","single_target",0,1,5,0.55,25,1,0,0,0,"","tmb.skill.summon.linh_thu.active_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","wood","single_target",1.2656,1,5,0.55,10,1,0,0,0,"","tmb.skill.summon.linh_thu.active_02.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","wood","single_target",1.316224,1,5,0.55,10,1,0,0,0,"","tmb.skill.summon.linh_thu.active_02.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","wood","single_target",1.12,1,5,0.55,10,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","wood","single_target",1.1984000000000001,1,5,0.55,10,1,0,0,0,"","tmb.skill.summon.linh_thu.active_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","wood","single_target",1.246336,1,5,0.55,10,1,0,0,0,"","tmb.skill.summon.linh_thu.active_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","wood","single_target",0,1,5,0.55,16,1,0.13,3,0,"","tmb.skill.summon.linh_thu.active_03.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","wood","single_target",0,1,5,0.55,16,1,0.13,3,0,"","tmb.skill.summon.linh_thu.active_03.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","wood","single_target",0,1,5,0.55,16,1,0.13,3,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","wood","single_target",0,1,5,0.55,16,1,0.13,3,0,"","tmb.skill.summon.linh_thu.active_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["guard","wood","single_target",0,1,5,0.55,16,1,0.13,3,0,"","tmb.skill.summon.linh_thu.active_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","wood","single_target",1.5254999999999999,1,5,0.55,14,1,0,0,0,"","tmb.skill.summon.linh_thu.active_04.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","wood","single_target",1.58652,1,5,0.55,14,1,0,0,0,"","tmb.skill.summon.linh_thu.active_04.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","wood","single_target",1.35,1,5,0.55,14,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","wood","single_target",1.4445000000000001,1,5,0.55,14,1,0,0,0,"","tmb.skill.summon.linh_thu.active_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["damage","wood","single_target",1.5022800000000003,1,5,0.55,14,1,0,0,0,"","tmb.skill.summon.linh_thu.active_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","wood","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.linh_thu.innate.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","wood","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.linh_thu.innate.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","wood","single_target",0,1,0,0.55,5,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","wood","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.linh_thu.innate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["innate","wood","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.linh_thu.innate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wood","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.linh_thu.passive_01.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wood","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.linh_thu.passive_01.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wood","single_target",0,1,0,0.55,5,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wood","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.linh_thu.passive_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wood","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.linh_thu.passive_01.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wood","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.linh_thu.passive_02.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wood","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.linh_thu.passive_02.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wood","single_target",0,1,0,0.55,5,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wood","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.linh_thu.passive_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wood","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.linh_thu.passive_02.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wood","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.linh_thu.passive_03.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wood","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.linh_thu.passive_03.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wood","single_target",0,1,0,0.55,5,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wood","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.linh_thu.passive_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wood","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.linh_thu.passive_03.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wood","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.linh_thu.passive_04.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wood","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.linh_thu.passive_04.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wood","single_target",0,1,0,0.55,5,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wood","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.linh_thu.passive_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wood","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.linh_thu.passive_04.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wood","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.linh_thu.passive_05.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wood","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.linh_thu.passive_05.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wood","single_target",0,1,0,0.55,5,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wood","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.linh_thu.passive_05.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wood","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.linh_thu.passive_05.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wood","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.linh_thu.passive_05.divine.a","tmb.skill.summon.linh_thu.passive_05.divine.a","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["passive","wood","single_target",0,1,0,0.55,5,1,0,0,0,"","tmb.skill.summon.linh_thu.passive_05.divine.b","tmb.skill.summon.linh_thu.passive_05.divine.b","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["summon","wood","single_target",0,1,5,1,42,1,0,0,0,"","tmb.skill.summon.linh_thu.ultimate.immortal.a","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["summon","wood","single_target",0,1,5,1,42,1,0,0,0,"","tmb.skill.summon.linh_thu.ultimate.immortal.b","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["summon","wood","single_target",0,1,5,1,42,1,0,0,0,"","","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["summon","wood","single_target",0,1,5,1,42,1,0,0,0,"","tmb.skill.summon.linh_thu.ultimate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["summon","wood","single_target",0,1,5,1,42,1,0,0,0,"","tmb.skill.summon.linh_thu.ultimate.human","","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["summon","wood","single_target",0,1,5,1,42,1,0,0,0,"","tmb.skill.summon.linh_thu.ultimate.divine.a","tmb.skill.summon.linh_thu.ultimate.divine.a","CANDIDATE_GATED_SOURCE_PENDING"],
+    ["summon","wood","single_target",0,1,5,1,42,1,0,0,0,"","tmb.skill.summon.linh_thu.ultimate.divine.b","tmb.skill.summon.linh_thu.ultimate.divine.b","CANDIDATE_GATED_SOURCE_PENDING"]
+  ],
+  "design": {
+    "coverage": "EARLIER_BRANCH_PROPOSAL_ONLY",
+    "latest": null,
+    "profile": {
+      "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/34",
+      "status": "PROPOSED_BRANCH_DIRECTION_NOT_NODE_ACCEPTANCE",
+      "loop": "Chỉ huy linh thú theo vai trò.",
+      "riskAI": "Thú bị chặn/chết; AI không lệnh actor mất, không EXP/loot riêng.",
+      "root": "Mộc; Phong cơ động concept.",
+      "labels": {
+        "a": "Hữu Tín",
+        "b": "Sơn Linh"
+      },
+      "master_labels": {
+        "name": "Linh Thú",
+        "a": "Thú Khế",
+        "b": "Vạn Thú"
+      },
+      "atlas_labels": {
+        "a": "Thú Khế",
+        "b": "Vạn Thú"
+      },
+      "label_conflict": true,
+      "source_elements": {
+        "human": [
+          "wood"
+        ],
+        "immortal": [
+          "wood"
+        ],
+        "divine": [
+          "wood"
+        ]
+      },
+      "source_tag_transition": false,
+      "lineages": {
+        "a": {
+          "label": "Hữu Tín",
+          "proposal": "Hữu Tín: A01/A03 liên kết và hộ chủ, Thần ổn định, không tăng số thú."
+        },
+        "b": {
+          "label": "Sơn Linh",
+          "proposal": "Sơn Linh: A02/A04 truy kích vị trí, Thần lệnh attack trong budget, ít guard."
+        }
+      },
+      "family_notes": [
+        {
+          "id": "tmb.skill.summon.linh_thu.active_01",
+          "proposal": "Thỉnh Thú actor cap",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/34/actions/0"
+        },
+        {
+          "id": "tmb.skill.summon.linh_thu.active_02",
+          "proposal": "Truy Ảnh lệnh path",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/34/actions/1"
+        },
+        {
+          "id": "tmb.skill.summon.linh_thu.active_03",
+          "proposal": "Hộ Chủ guard gần",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/34/actions/2"
+        },
+        {
+          "id": "tmb.skill.summon.linh_thu.active_04",
+          "proposal": "Nha Kích tấn công đích",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/34/actions/3"
+        },
+        {
+          "id": "tmb.skill.summon.linh_thu.ultimate",
+          "proposal": "Vạn Thú khế hữu hạn",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/34/actions/4"
+        },
+        {
+          "id": "tmb.skill.summon.linh_thu.passive_01",
+          "proposal": "Vòng đời",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/34/passives/0"
+        },
+        {
+          "id": "tmb.skill.summon.linh_thu.passive_02",
+          "proposal": "Path",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/34/passives/1"
+        },
+        {
+          "id": "tmb.skill.summon.linh_thu.passive_03",
+          "proposal": "Gần chủ",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/34/passives/2"
+        },
+        {
+          "id": "tmb.skill.summon.linh_thu.passive_04",
+          "proposal": "Lệnh thật",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/34/passives/3"
+        },
+        {
+          "id": "tmb.skill.summon.linh_thu.passive_05",
+          "proposal": "Không double reward",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/34/passives/4"
+        },
+        {
+          "id": "tmb.skill.summon.linh_thu.innate",
+          "proposal": "Giữ innate dẫn xuất đúng branch; review hỗ trợ vòng lặp, không thêm slot, cast, mastery hoặc trigger.",
+          "status": "EARLIER_BRANCH_DIRECTION_REFERENCE_NOT_LATEST_OVERRIDE",
+          "pointer": "/pending_systems_review/final_shared_contract/quality_identity_reforge/branches/34/innate"
+        }
+      ]
+    },
+    "directions": []
+  }
 }
