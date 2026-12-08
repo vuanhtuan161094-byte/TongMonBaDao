@@ -7388,11 +7388,16 @@ func _build_r24_forge_controls() -> void:
     _build_r24_talisman_controls(site,worker_picker)
 
 
+func _life_formation_title(track: String) -> String:
+    return str({"cultivation":"Tụ Linh","body":"Luyện Thể","mining":"Khai Sơn","forestry":"Linh Lâm","herbalism":"Linh Điền","alchemy":"Đan Hỏa","forging":"Luyện Khí","logistics":"Vận Chuyển","talisman":"Minh Văn","formation":"Trận Học"}.get(track,track))
+
 func _build_r24_life_formation_controls(site: BuildingState) -> void:
     _add_management_section_label("TRẬN PHÁP · SINH HOẠT")
     var installations: Dictionary = site.production_state.get("life_formations",{})
-    for track in ["cultivation","body"]:
-        var title := "Tụ Linh" if track == "cultivation" else "Luyện Thể"
+    for track in R24EarnedGear.life_formation_tracks():
+        if track not in ["cultivation","body"] and int(installations.get(track,{}).get("expires_tick",0))<=state.tick:
+            continue
+        var title := _life_formation_title(track)
         var record: Dictionary = installations.get(track,{})
         var label := Label.new()
         label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -7404,23 +7409,26 @@ func _build_r24_life_formation_controls(site: BuildingState) -> void:
             for id in record.get("beneficiaries",[]):
                 var disciple: DiscipleState = state.disciples.get(StringName(str(id)))
                 people.append(disciple.display_name if disciple != null else str(id))
-                if disciple != null and not R24EarnedGear.life_formation_training_source(state,disciple,track).is_empty():
-                    verified += 1
+                if disciple != null:
+                    var source := R24EarnedGear.life_formation_training_source(state,disciple,track) if track in ["cultivation","body"] else R24EarnedGear.life_formation_profession_source(state,disciple,track,str(record.get("target_site","")),state.tick)
+                    if not source.is_empty():
+                        verified += 1
             var remaining := maxi(0,int(record.get("expires_tick",0))-state.tick)
-            label.text = "%s · +5%% XP tự nhiên khi đủ điều kiện · còn %d phút · %d/%d nguồn hợp lệ\n%s"%[title,remaining,verified,people.size(),", ".join(people)]
+            var effect := "XP tự nhiên" if track in ["cultivation","body"] else "XP nghề tại công trình"
+            label.text = "%s · +5%% %s · còn %d phút · %d/%d nguồn hợp lệ\n%s"%[title,effect,remaining,verified,people.size(),", ".join(people)]
         building_management_container.add_child(label)
     for pending in site.production_state.get("jobs",[]):
         if str(pending.get("kind","")) != "formation_setup":
             continue
         var pending_label := Label.new()
-        pending_label.text = "Đang bố trí %s · còn %d phút"%["Tụ Linh" if str(pending.get("formation_track","")) == "cultivation" else "Luyện Thể",maxi(0,int(pending.get("finish_tick",state.tick))-state.tick)]
+        pending_label.text = "Đang bố trí %s · còn %d phút"%[_life_formation_title(str(pending.get("formation_track",""))),maxi(0,int(pending.get("finish_tick",state.tick))-state.tick)]
         building_management_container.add_child(pending_label)
     var quote := Label.new()
     quote.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     quote.text = "2 người · 7 ngày · %d phút · %d LT công + %d LT phí + 3 Linh Mộc / 3 Yêu Đan."%[R24EarnedGear.LIFE_FORMATION_SETUP_MINUTES,R24EarnedGear.LIFE_FORMATION_SETUP_MINUTES*60,R24EarnedGear.LIFE_FORMATION_FEE]
     building_management_container.add_child(quote)
     var setup := Button.new()
-    setup.text = "Xét nhu cầu và bố trí trận pháp"
+    setup.text = "Xét nhu cầu tu luyện / tám nghề"
     setup.disabled = not _runtime_ui_write_ready()
     setup.pressed.connect(Callable(self,"_r24_life_formation_action"))
     building_management_container.add_child(setup)

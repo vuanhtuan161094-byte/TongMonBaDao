@@ -2548,7 +2548,7 @@ func process_funded_dispatch(state: SimulationState) -> void:
     state.sect.economy_a_receipts["market:"+id] = market_receipt
     state.sect.economy_a_event_count += 1
     settle_production_income(state,worker,id,int(job["wage_cents"]),
-        {"profession":"logistics","inputs":{resource:quantity},"outputs":{"npc_delivered":quantity},"elapsed_ticks":R7_DISPATCH_TICKS},labor)
+        {"profession":"logistics","site_id":str(hall.id),"inputs":{resource:quantity},"outputs":{"npc_delivered":quantity},"elapsed_ticks":R7_DISPATCH_TICKS},labor)
     # Pay the hauler's frozen earned labor before distributing sale proceeds
     # so the existing wallet overflow preflight remains valid.
     if not labor.is_empty():
@@ -2558,7 +2558,7 @@ func process_funded_dispatch(state: SimulationState) -> void:
     # New contracts freeze the entitlement at admission; preserve the old
     # calculation for already admitted legacy dispatches without this field.
     var xp := float(job["profession_xp_gain"]) if job.has("profession_xp_gain") else workforce.expected_profession_xp_gain(state,worker,WorkforceSystem.PROF_LOGISTICS,WorkforceSystem.r24_workload_base_xp(12.0))
-    xp = R24EarnedGear.life_profession_xp(state,worker,"logistics",xp,int(job.get("started_tick",-1)))
+    xp = R24EarnedGear.life_profession_xp(state,worker,"logistics",xp,int(job.get("started_tick",-1)),{},str(hall.id))
     worker.profession_xp["logistics"] = workforce.profession_xp(worker,WorkforceSystem.PROF_LOGISTICS)+xp
     worker.metrics["logistics_completions"] = int(worker.metrics.get("logistics_completions",0))+1
     state.sect.workforce_event_count += 1
