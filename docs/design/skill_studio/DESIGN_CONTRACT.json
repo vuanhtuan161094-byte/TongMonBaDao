@@ -114,8 +114,8 @@
   ],
   "workbench": {
     "schema": "tmb-skill-workbench-draft-v1",
-    "packet_schema": "tmb-skill-workbench-packet-v1",
-    "storage": "browser localStorage per exact scope; explicit JSON backup; no canonical writes",
+    "packet_schema": "tmb-skill-handoff-v2",
+    "storage": "localStorage per exact scope + source pin; S03 legacy retained; explicit JSON backups",
     "alternatives": [
       "A",
       "B"
@@ -135,8 +135,8 @@
       "build"
     ],
     "evidence": "file + full commit SHA + locator; unverified until external source/consumer read",
-    "conflict_scope": "structural and heuristic, not semantic validation",
-    "stale": "block packet; export raw draft and recreate explicitly, never auto rebase",
+    "conflict_scope": "S03 structural and heuristic + S04 declared dependency graph rules; no inferred runtime semantics",
+    "stale": "no automatic rebase; old pin export only; reject mismatch on import",
     "approval": "NOT_GRANTED",
     "live_head": "null in browser; fetch live PR72 separately",
     "fields": [
@@ -159,6 +159,29 @@
       "party_interactions",
       "blockers"
     ],
-    "packet_max_chars": 12000
+    "packet_max_chars": 12000,
+    "journal_schema": "tmb-skill-journal-v1",
+    "journal_limit": 24,
+    "claim_limit_per_alternative": 12,
+    "claim_roles": [
+      "PRODUCE",
+      "CONSUME",
+      "READ",
+      "EFFECT"
+    ],
+    "history": [
+      "SNAPSHOT",
+      "DECISION",
+      "BEFORE_RESTORE",
+      "RESTORE",
+      "BEFORE_IMPORT",
+      "IMPORT",
+      "BEFORE_RESET",
+      "RESET"
+    ],
+    "restore": "new versions retain before and after; no deletion/pruning",
+    "decision": "local choice plus explicit reason; never approval",
+    "handoff": "current working + exact refs + declared dependency review + local decision; full journal separate",
+    "concurrent_storage": "compare saved raw before write; reject overwrite on mismatch"
   }
 }
