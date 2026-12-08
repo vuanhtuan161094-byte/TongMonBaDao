@@ -102,7 +102,7 @@
       "history only on named conflict"
     ],
     "oversize": "Fail rather than truncate; use narrower pointer and pagination.",
-    "write_during_freeze": "None to canonical research/runtime. Export read-only packet only."
+    "write_during_freeze": "No canonical research/runtime writes. Read-only canonical packet and local-only S03 draft editing/export permitted; never owner approval."
   },
   "completion": [
     "source vs design status explicit",
@@ -111,5 +111,54 @@
     "source/consumer not inferred from fixture",
     "one affected delta after separate owner authorization",
     "no repeated full-catalogue review"
-  ]
+  ],
+  "workbench": {
+    "schema": "tmb-skill-workbench-draft-v1",
+    "packet_schema": "tmb-skill-workbench-packet-v1",
+    "storage": "browser localStorage per exact scope; explicit JSON backup; no canonical writes",
+    "alternatives": [
+      "A",
+      "B"
+    ],
+    "local_decisions": [
+      "PENDING",
+      "PREFER_A",
+      "PREFER_B",
+      "HOLD",
+      "REJECT_BOTH"
+    ],
+    "scope": [
+      "branch",
+      "family",
+      "id",
+      "direction",
+      "build"
+    ],
+    "evidence": "file + full commit SHA + locator; unverified until external source/consumer read",
+    "conflict_scope": "structural and heuristic, not semantic validation",
+    "stale": "block packet; export raw draft and recreate explicitly, never auto rebase",
+    "approval": "NOT_GRANTED",
+    "live_head": "null in browser; fetch live PR72 separately",
+    "fields": [
+      "identity",
+      "trigger",
+      "producer",
+      "owned_state",
+      "admission",
+      "target_geometry",
+      "commit",
+      "payoff",
+      "cost",
+      "cap_stack_expiry",
+      "fallback",
+      "counterplay",
+      "attributes",
+      "passive_innate",
+      "realm_lineage",
+      "build_tradeoff",
+      "party_interactions",
+      "blockers"
+    ],
+    "packet_max_chars": 12000
+  }
 }
