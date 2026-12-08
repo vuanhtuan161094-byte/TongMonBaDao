@@ -1412,6 +1412,31 @@ func _try_iso_map_pick(screen_point: Vector2) -> bool:
         return true
     if _popup_is_open() or _building_operation_is_open() or _disciple_summary_is_open():
         return false
+    # Native actors are drawn above the map and are real selectable disciples.
+    # _input handles a physical release before Control buttons receive it;
+    # prefer the visible actor hit target to a building behind that target.
+    if _native_map_active():
+        var hit: ModularDiscipleActor = null
+        var nearest := INF
+        for raw_key in actor_nodes.keys():
+            var actor := actor_nodes[raw_key] as ModularDiscipleActor
+            if actor == null or not is_instance_valid(actor) or not actor.is_visible_in_tree() or actor.click_button == null or not actor.click_button.is_visible_in_tree():
+                continue
+            if not state.disciples.has(actor.disciple_id) or not actor.click_button.get_global_rect().has_point(screen_point):
+                continue
+            var foot: Vector2 = actor.get_global_transform() * DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
+            var distance := foot.distance_squared_to(screen_point)
+            if distance < nearest or (is_equal_approx(distance,nearest) and hit != null and str(actor.disciple_id)<str(hit.disciple_id)):
+                hit=actor
+                nearest=distance
+        if hit != null:
+            var picked_id: StringName = hit.disciple_id
+            var was_far: bool = hit.native_far_lod
+            _open_disciple(picked_id)
+            if selected_id == picked_id and _disciple_summary_is_open():
+                print("MAP01 IMPERIAL NATIVE DISCIPLE PICK disciple=",picked_id," far=",was_far)
+            get_viewport().set_input_as_handled()
+            return true
     var picked := iso_world.pick_at_screen(screen_point)
     if picked.is_empty():
         return false

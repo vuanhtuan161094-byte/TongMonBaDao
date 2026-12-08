@@ -32,12 +32,12 @@ function delta(a,b){
 }
 (async()=>{
  let browser;
- const result={verdict:'PENDING',viewport:[1280,720],screens:[],faults:[],master_manifest_sha256:masterDigest,master_activations:0,imperial_manifest_sha256:imperialDigest,imperial_activations:0,native_draws:0,native_view_state:'unobserved',native_holds:[],native_picks:[],native_motion:[],native_arrivals:[],native_actor_lod:[],perf_samples:[],limits:'Web bootstrap and visible navigation only; not full combat or human acceptance'};
+ const result={verdict:'PENDING',viewport:[1280,720],screens:[],faults:[],master_manifest_sha256:masterDigest,master_activations:0,imperial_manifest_sha256:imperialDigest,imperial_activations:0,native_draws:0,native_view_state:'unobserved',native_holds:[],native_picks:[],native_motion:[],native_arrivals:[],native_actor_lod:[],native_disciple_picks:[],perf_samples:[],limits:'Web bootstrap and visible navigation only; not full combat or human acceptance'};
  try{
  browser=await chromium.launch({executablePath:process.env.CHROME_EXECUTABLE,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--ignore-gpu-blocklist']});
  const page=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1});
  page.on('pageerror',e=>result.faults.push(String(e)));
- page.on('console',m=>{const t=m.text();if(measurePerf&&t.startsWith('SECT_RUNTIME_PERF ')){try{result.perf_samples.push(JSON.parse(t.slice('SECT_RUNTIME_PERF '.length)));}catch(e){result.faults.push('invalid runtime performance record');}}if(masterMarker&&t.includes(masterMarker))result.master_activations++;if(imperialMarker&&t.includes(imperialMarker))result.imperial_activations++;if(t.includes('MAP01 IMPERIAL NATIVE DRAWN ')){result.native_draws++;result.native_view_state='drawn';}if(t.includes('MAP01 IMPERIAL NATIVE VIEW HOLD ')){result.native_view_state='hold';result.native_holds.push(t);}if(t.includes('MAP01 IMPERIAL NATIVE PICK '))result.native_picks.push(t);if(t.includes('MAP01 IMPERIAL NATIVE WALK '))result.native_motion.push(t);if(t.includes('MAP01 IMPERIAL NATIVE ARRIVE '))result.native_arrivals.push(t);if(t.includes('MAP01 IMPERIAL NATIVE ACTOR LOD '))result.native_actor_lod.push(t);if(/SCRIPT ERROR:|Compilation failed|Uncaught (RuntimeError|TypeError)|WebAssembly.*(failed|error)/i.test(t))result.faults.push(t);});
+ page.on('console',m=>{const t=m.text();if(measurePerf&&t.startsWith('SECT_RUNTIME_PERF ')){try{result.perf_samples.push(JSON.parse(t.slice('SECT_RUNTIME_PERF '.length)));}catch(e){result.faults.push('invalid runtime performance record');}}if(masterMarker&&t.includes(masterMarker))result.master_activations++;if(imperialMarker&&t.includes(imperialMarker))result.imperial_activations++;if(t.includes('MAP01 IMPERIAL NATIVE DRAWN ')){result.native_draws++;result.native_view_state='drawn';}if(t.includes('MAP01 IMPERIAL NATIVE VIEW HOLD ')){result.native_view_state='hold';result.native_holds.push(t);}if(t.includes('MAP01 IMPERIAL NATIVE PICK '))result.native_picks.push(t);if(t.includes('MAP01 IMPERIAL NATIVE WALK '))result.native_motion.push(t);if(t.includes('MAP01 IMPERIAL NATIVE ARRIVE '))result.native_arrivals.push(t);if(t.includes('MAP01 IMPERIAL NATIVE ACTOR LOD '))result.native_actor_lod.push(t);if(t.includes('MAP01 IMPERIAL NATIVE DISCIPLE PICK '))result.native_disciple_picks.push(t);if(/SCRIPT ERROR:|Compilation failed|Uncaught (RuntimeError|TypeError)|WebAssembly.*(failed|error)/i.test(t))result.faults.push(t);});
  page.on('response',r=>{if(r.status()>=400&&/\.(wasm|pck|js)(\?|$)/.test(r.url()))result.faults.push('HTTP '+r.status()+' '+r.url());});
  const canvas=page.locator('canvas').first();
  async function ready(name){
@@ -114,6 +114,30 @@ function delta(a,b){
    const changed=delta(back,picked);
    result.screens.push({screen:'05-native-hall-pick',...stats(picked),changed});
    if(changed<=.08||!result.native_picks.some(t=>/destination=\s*main_hall\s+building_id=\s*\S+/.test(t)))throw Error('Native Hall roof picking not proven: '+JSON.stringify(result.native_picks));
+   // CI297: a stationary cream marker lies on the Hall approach at core zoom.
+   // Confirm the marker is actually visible in the rendered pixels before
+   // clicking, rather than injecting a disciple ID or a fake UI event.
+   await canvas.click({position:{x:72,y:43}});
+   await page.waitForTimeout(600);
+   await canvas.click({position:{x:297,y:681}});
+   await page.waitForTimeout(1200);
+   const actorBefore=await canvas.screenshot();
+   const pixels=PNG.sync.read(actorBefore);
+   let mx=0,my=0,n=0;
+   for(let y=281;y<=296;y++)for(let x=805;x<=823;x++){
+     const i=(y*pixels.width+x)*4;
+     if(pixels.data[i]===226&&pixels.data[i+1]===216&&pixels.data[i+2]===187){mx+=x;my+=y;n++;}
+   }
+   fs.writeFileSync(path.join(out,'06-native-disciple-before.png'),actorBefore);
+   if(n<12)throw Error('CI297 Hall approach marker not visible at core zoom');
+   const startPicks=result.native_disciple_picks.length;
+   await canvas.click({position:{x:Math.round(mx/n),y:Math.round(my/n)}});
+   await page.waitForTimeout(1200);
+   const actorAfter=await canvas.screenshot();
+   fs.writeFileSync(path.join(out,'07-native-disciple-pick.png'),actorAfter);
+   const actorChanged=delta(actorBefore,actorAfter);
+   result.screens.push({screen:'07-native-disciple-pick',...stats(actorAfter),changed:actorChanged});
+   if(!result.native_disciple_picks.slice(startPicks).some(t=>/disciple=\s*\S+\s+far=\s*true/.test(t))||actorChanged<=.08)throw Error('Native visible far disciple selection not proven: '+JSON.stringify(result.native_disciple_picks));
  }
  if(result.faults.length)throw Error(result.faults.join(' | '));
  result.verdict='ONEGAME_MAIN_BROWSER_SMOKE_PASS';console.log(result.verdict);
