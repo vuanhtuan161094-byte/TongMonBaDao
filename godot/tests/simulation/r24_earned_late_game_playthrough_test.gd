@@ -371,7 +371,13 @@ func _cold_reopen(now_unix: int) -> bool:
     runtime = reopened
     state = runtime.state()
     var after := _snapshot()
-    if before != after:
+    # JSON roundtrip may represent installation ticks as integral floats.
+    # Compare the newly persisted subtree exactly by value; all other earned
+    # fields retain the original strict snapshot comparison.
+    var comparable_after := after.duplicate()
+    if R24EarnedGear.persisted_values_match(before.get("life_formation_installations",{}),after.get("life_formation_installations",{})):
+        comparable_after["life_formation_installations"] = before["life_formation_installations"]
+    if before != comparable_after:
         _abort("cold_reload_changed_earned_state",{"before":before,"after":after})
         return false
     cold_reloads += 1
