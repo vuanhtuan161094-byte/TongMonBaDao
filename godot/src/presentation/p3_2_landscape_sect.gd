@@ -1253,9 +1253,13 @@ func _close_top_management_screen() -> void:
         _close_pve_result_history()
         return
     if _pve_hunt_overlay_is_open() and active_hunt_mode == "multicamp":
-        # A completed receipt is safe to leave; Escape must never retreat an active run.
-        if state != null and HuntingPveRunV2.active_multicamp_id(state).is_empty():
+        var active_id := HuntingPveRunV2.active_multicamp_id(state) if state != null else ""
+        if active_id.is_empty():
+            # A completed receipt is safe to leave.
             _return_from_b3_hunt()
+        else:
+            # Escape offers the existing retreat confirmation; it never ends the run directly.
+            _request_b3_hunt_return()
         return
     if pve_party_picker_shade != null and pve_party_picker_shade.visible:
         _close_pve_party_picker()
