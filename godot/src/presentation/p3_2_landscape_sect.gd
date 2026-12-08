@@ -14008,7 +14008,7 @@ func _update_disciple_equipment_preview(index: int, picker: OptionButton, compar
     var after_power := equipment_system.effective_combat_bonus_for_item(disciple,chosen)
     var delta := after_power-before_power
     var delta_sign := "+" if delta >= 0.0 else ""
-    comparison.text = "Đang mặc: %s\nSẽ mặc: %s\nChiến lực từ món này: +%.1f → +%.1f (%s%.1f)" % [
+    comparison.text = "Đang mặc: %s\nSẽ mặc: %s\nChiến lực từ món này: +%.1f -> +%.1f (%s%.1f)" % [
         old_text,new_text,before_power,after_power,delta_sign,delta
     ]
     comparison.tooltip_text = comparison.text

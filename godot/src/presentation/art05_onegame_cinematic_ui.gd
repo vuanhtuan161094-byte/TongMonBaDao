@@ -1219,7 +1219,7 @@ func _refresh_top_bar() -> void:
     if state == null or resource_label == null or time_label == null:
         return
     super._refresh_top_bar()
-    resource_label.text = "Tiền %s   ◆  Linh thạch %s\nĐệ tử %d/%d  ·  Thiết %d/%d" % [
+    resource_label.text = "Tiền %s   ·  Linh thạch %s\nĐệ tử %d/%d  ·  Thiết %d/%d" % [
         _compact_number(state.sect.treasury),
         _compact_number(state.sect.spirit_stones),
         state.disciples.size(),
