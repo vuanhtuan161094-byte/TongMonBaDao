@@ -7394,28 +7394,39 @@ func _life_formation_title(track: String) -> String:
 func _build_r24_life_formation_controls(site: BuildingState) -> void:
     _add_management_section_label("TRẬN PHÁP · SINH HOẠT")
     var installations: Dictionary = site.production_state.get("life_formations",{})
-    for track in R24EarnedGear.life_formation_tracks():
-        if track not in ["cultivation","body"] and int(installations.get(track,{}).get("expires_tick",0))<=state.tick:
+    var keys: Array = installations.keys()
+    for required in ["cultivation","body"]:
+        if not keys.has(required):
+            keys.append(required)
+    keys.sort()
+    for raw_key in keys:
+        var track := R24EarnedGear.life_formation_record_track(str(raw_key))
+        var record: Dictionary = installations.get(raw_key,{})
+        if track not in ["cultivation","body"] and int(record.get("expires_tick",0)) <= state.tick:
             continue
         var title := _life_formation_title(track)
-        var record: Dictionary = installations.get(track,{})
         var label := Label.new()
         label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         if record.is_empty() or int(record.get("expires_tick",0)) <= state.tick:
             label.text = title + " · Chưa có trận hiệu lực"
         else:
+            var target_id := str(record.get("target_site",""))
             var people: Array[String] = []
             var verified := 0
+            var completed := 0
             for id in record.get("beneficiaries",[]):
                 var disciple: DiscipleState = state.disciples.get(StringName(str(id)))
                 people.append(disciple.display_name if disciple != null else str(id))
                 if disciple != null:
-                    var source := R24EarnedGear.life_formation_training_source(state,disciple,track) if track in ["cultivation","body"] else R24EarnedGear.life_formation_profession_source(state,disciple,track,str(record.get("target_site","")),state.tick)
+                    var source := R24EarnedGear.life_formation_training_source(state,disciple,track) if track in ["cultivation","body"] else R24EarnedGear.life_formation_profession_source(state,disciple,track,target_id,state.tick)
                     if not source.is_empty():
                         verified += 1
+                    var metric := "life_formation:"+track+":"+target_id
+                    if int(disciple.metrics.get(metric+":installed_tick",-1)) == int(record.get("installed_tick",-2)):
+                        completed += int(disciple.metrics.get(metric+":jobs",0))
             var remaining := maxi(0,int(record.get("expires_tick",0))-state.tick)
-            var effect := "XP tự nhiên" if track in ["cultivation","body"] else "XP nghề tại công trình"
-            label.text = "%s · +5%% %s · còn %d phút · %d/%d nguồn hợp lệ\n%s"%[title,effect,remaining,verified,people.size(),", ".join(people)]
+            var effect := "XP tự nhiên" if track in ["cultivation","body"] else "XP nghề · %d lượt thực"%completed
+            label.text = "%s · %s · +5%% %s · còn %d phút · %d/%d nguồn hợp lệ\n%s"%[title,target_id,effect,remaining,verified,people.size(),", ".join(people)]
         building_management_container.add_child(label)
     for pending in site.production_state.get("jobs",[]):
         if str(pending.get("kind","")) != "formation_setup":
@@ -7448,11 +7459,19 @@ func _build_r24_talisman_controls(site: BuildingState, worker_picker: OptionButt
     _add_management_section_label("CHẾ PHÙ · TIÊU HAO / DUY TRÌ")
     var catalogue := R24EarnedGear.talisman_catalogue()
     var recipes := OptionButton.new()
-    for id in catalogue:
+    var variants: Array = catalogue.keys()
+    variants.sort_custom(func(a,b):
+        var ar: Dictionary = catalogue[a]
+        var br: Dictionary = catalogue[b]
+        if int(ar["realm"]) != int(br["realm"]):
+            return int(ar["realm"]) < int(br["realm"])
+        return str(a) < str(b))
+    for id in variants:
         var row: Dictionary = catalogue[id]
         if site.level < int(row["facility"]):
             continue
-        var recipe_label := "R%d · %s"%[int(row["realm"]),str(row["name"])]
+        var tier_label := str({"human":"Nhân","immortal":"Tiên","divine":"Thần"}.get(str(row.get("effect_tier","")),""))
+        var recipe_label := "R%d · %s · %s"%[int(row["realm"]),tier_label,str(row["name"])]
         var life_kind := str(row.get("life_kind",""))
         if not life_kind.is_empty():
             var benefit := "XP nghề" if life_kind == "profession" else ("Tu Vi tự nhiên" if life_kind == "cultivation" else "XP Luyện Thể")

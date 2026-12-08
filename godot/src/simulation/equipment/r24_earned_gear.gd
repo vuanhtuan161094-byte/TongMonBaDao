@@ -463,7 +463,18 @@ static func life_profession_xp(state: SimulationState, worker: DiscipleState, pr
         return xp
     # Actual consumer passes its physical site; no regional/global fallback.
     # A paid array and an individual Phu never add two bonuses to one event.
-    if not life_formation_profession_source(state,worker,profession,worksite_id,started_tick).is_empty():
+    var formation := life_formation_profession_source(state,worker,profession,worksite_id,started_tick)
+    if not formation.is_empty():
+        # Bounded current-installation counters on the existing actor metrics.
+        # These measure actual incremental XP, not invented revenue or output.
+        var metric := "life_formation:"+profession+":"+worksite_id
+        var installed_tick := int(formation["installed_tick"])
+        if int(worker.metrics.get(metric+":installed_tick",-1)) != installed_tick:
+            worker.metrics[metric+":installed_tick"] = installed_tick
+            worker.metrics[metric+":jobs"] = 0
+            worker.metrics[metric+":xp_milli"] = 0
+        worker.metrics[metric+":jobs"] = int(worker.metrics.get(metric+":jobs",0))+1
+        worker.metrics[metric+":xp_milli"] = int(worker.metrics.get(metric+":xp_milli",0))+roundi(xp*50.0)
         return xp*1.05
     var owned := _life_owned_item(state,worker,"profession",profession,local_data)
     if owned.is_empty():
@@ -627,7 +638,26 @@ static func _life_buyer_available(state: SimulationState, buyer: DiscipleState) 
 static func _talisman_row_demand(state: SimulationState, buyer: DiscipleState, row: Dictionary, price: int, charges: int) -> bool:
     if not str(row.get("life_kind","")).is_empty():
         return life_talisman_utility(state,buyer,row,price,charges)>0.0
+    if str(row.get("group","")) == "design.phu.11":
+        # The status consumer matches the skill generation exactly.
+        # A higher realm by itself does not justify buying this Phu.
+        var tier := str(row.get("effect_tier",""))
+        var has_consumer := false
+        for raw in buyer.v63_equipped_skill_ids:
+            var id := str(raw)
+            if not buyer.v63_learned_skill_nodes.has(id):
+                continue
+            var skill := V63HumanSkillCombatSystem.skill_definition(id)
+            if str(skill.get("generation","")) == tier and str(skill.get("slot","")) in ["active","ultimate"] and str(skill.get("effect","")) in ["slow","mark","poison"]:
+                has_consumer = true
+                break
+        if not has_consumer:
+            return false
     return _talisman_customer_intent(state,buyer)
+
+static func _talisman_supply_key(row: Dictionary) -> String:
+    var group := str(row.get("group",""))
+    return group+"@"+str(row.get("effect_tier","")) if group == "design.phu.11" else group
 
 
 # Group service uses the existing Forge timed queue and treasury specialist
@@ -662,26 +692,71 @@ static func life_formation_tracks() -> Array:
 
 # Same installation, terminal job and wage receipt for every consumer.
 # Existing CI302/306 training records keep their exact keys and fields.
-static func _life_formation_installation(state: SimulationState, disciple: DiscipleState, track: String) -> Dictionary:
+static func life_formation_record_track(key: String) -> String:
+    return key.get_slice("@",0)
+
+static func _life_formation_key(track: String, site_id: String) -> String:
+    return track if track in ["cultivation","body"] else track+"@"+site_id
+
+static func _life_formation_site_record(formations: Dictionary, track: String, site_id: String) -> Dictionary:
+    var exact: Dictionary = formations.get(_life_formation_key(track,site_id),{})
+    if not exact.is_empty():
+        return exact
+    var legacy: Dictionary = formations.get(track,{})
+    return legacy if str(legacy.get("target_site","")) == site_id else {}
+
+static func _life_formation_sites(state: SimulationState, track: String) -> Array[BuildingState]:
+    var result: Array[BuildingState] = []
+    var buildings := BuildingSystem.new()
+    var expected := life_formation_target_type(track)
+    if track in ["cultivation","body","logistics","forging","talisman","formation"]:
+        # Those current consumers are owned by the canonical primary site.
+        var primary := buildings.primary_building(state,expected)
+        if primary != null and primary.status == BuildingSystem.STATUS_ACTIVE:
+            result.append(primary)
+        return result
+    var site_ids: Array = state.buildings.keys()
+    site_ids.sort()
+    for raw_id in site_ids:
+        var site: BuildingState = state.buildings[raw_id]
+        if site.building_type == expected and site.status == BuildingSystem.STATUS_ACTIVE:
+            result.append(site)
+    return result
+
+static func _life_formation_installation(state: SimulationState, disciple: DiscipleState, track: String, worksite_id: String = "") -> Dictionary:
     if state == null or disciple == null or not enabled(state) or disciple.region_id != &"sect" or disciple.hp <= 0.0 or not disciple.active_pve_encounter_id.is_empty():
         return {}
     var forge := BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_R24_FORGE)
     if forge == null:
         return {}
-    var install: Dictionary = forge.production_state.get("life_formations",{}).get(track,{})
+    var formations: Dictionary = forge.production_state.get("life_formations",{})
+    var keys: Array = formations.keys()
+    keys.sort()
+    for raw_key in keys:
+        if life_formation_record_track(str(raw_key)) != track:
+            continue
+        var install: Dictionary = formations[raw_key]
+        if not worksite_id.is_empty() and str(install.get("target_site","")) != worksite_id:
+            continue
+        if not _life_formation_record_valid(state,disciple,track,forge,install):
+            continue
+        return install
+    return {}
+
+static func _life_formation_record_valid(state: SimulationState, disciple: DiscipleState, track: String, forge: BuildingState, install: Dictionary) -> bool:
     if install.is_empty() or int(install.get("installed_tick",-1)) > state.tick or int(install.get("expires_tick",0)) <= state.tick or not install.get("beneficiaries",[]).has(str(disciple.id)):
-        return {}
+        return false
     var target: BuildingState = state.buildings.get(str(install.get("target_site","")))
     var expected := life_formation_target_type(track)
     if expected == &"" or target == null or target.building_type != expected or target.status != BuildingSystem.STATUS_ACTIVE:
-        return {}
+        return false
     var id := str(install.get("job_id",""))
     var terminal: Dictionary = forge.production_state.get("settled_jobs",{}).get(id,{})
     var wage: Dictionary = state.sect.economy_a_receipts.get("wage:"+id,{})
     var delivery: Dictionary = wage.get("delivery",{})
     if str(terminal.get("kind","")) != "formation_setup" or str(terminal.get("status","")) != "completed" or str(delivery.get("profession","")) != "formation" or str(delivery.get("formation_track","")) != track or str(delivery.get("formation_target","")) != str(target.id) or not persisted_values_match(delivery.get("formation_beneficiaries",[]),install.get("beneficiaries",[])) or int(install.get("expires_tick",0)) != int(terminal.get("tick",-1))+LIFE_FORMATION_TERM_TICKS or int(install.get("installed_tick",-1)) != int(terminal.get("tick",-2)) or str(terminal.get("worker_id","")) != str(install.get("provider_id","")) or int(wage.get("labor_gross",0)) <= 0 or not bool(wage.get("labor_contract",{}).get("treasury_funded",false)):
-        return {}
-    return install
+        return false
+    return true
 
 static func life_formation_training_source(state: SimulationState, disciple: DiscipleState, track: String) -> Dictionary:
     if track not in ["cultivation","body"]:
@@ -694,7 +769,7 @@ static func life_formation_training_source(state: SimulationState, disciple: Dis
 static func life_formation_profession_source(state: SimulationState, worker: DiscipleState, profession: String, worksite_id: String, started_tick: int) -> Dictionary:
     if worker == null or worker.injury_level != 0 or not DiscipleRealmProgressV2.progression_ready(worker) or not WorkforceSystem.VALID_PROFESSIONS.has(StringName(profession)) or worksite_id.is_empty():
         return {}
-    var install := _life_formation_installation(state,worker,profession)
+    var install := _life_formation_installation(state,worker,profession,worksite_id)
     if install.is_empty() or str(install.get("target_site","")) != worksite_id or started_tick < int(install.get("installed_tick",-1)):
         return {}
     return install
@@ -753,91 +828,94 @@ static func auto_life_formation_order(state: SimulationState) -> Dictionary:
         break
     if provider == null:
         return {"ok":false,"reason":"life_formation_no_qualified_provider"}
-    for track in life_formation_tracks():
-        var installed: Dictionary = data.get("life_formations",{}).get(track,{})
-        if int(installed.get("expires_tick",0)) > state.tick:
-            continue
-        var target := buildings.primary_building(state,life_formation_target_type(track))
-        if target == null or target.status != BuildingSystem.STATUS_ACTIVE:
-            continue
-        var beneficiaries: Array = []
-        var observed_events := 0
-        var profession_site := track not in ["cultivation","body"]
-        for id in ids:
-            var buyer: DiscipleState = state.disciples[id]
-            if buyer == provider or buyer.region_id != &"sect" or buyer.hp <= 0.0 or buyer.injury_level != 0 or not buyer.active_pve_encounter_id.is_empty() or not buyer.direct_command.is_empty() or not DiscipleRealmProgressV2.progression_ready(buyer):
+    for raw_track in life_formation_tracks():
+        var track := str(raw_track)
+        for target in _life_formation_sites(state,track):
+            var installed := _life_formation_site_record(data.get("life_formations",{}),track,str(target.id))
+            if int(installed.get("expires_tick",0)) > state.tick:
                 continue
-            if profession_site:
-                var profession_id := StringName(track)
-                var intent := workforce.effective_priority(state,buyer,profession_id)>0
-                if profession_id == WorkforceSystem.PROF_FORMATION:
-                    intent = intent or V63LearningSystem.formation_auto_intent(state,buyer)
-                if not intent or workforce.profession_xp(buyer,profession_id)<=0.0 or not _life_owned_item(state,buyer,"profession",track).is_empty():
+            var beneficiaries: Array = []
+            var observed_events := 0
+            var profession_site: bool = track not in ["cultivation","body"]
+            for id in ids:
+                var buyer: DiscipleState = state.disciples[id]
+                if buyer == provider or buyer.region_id != &"sect" or buyer.hp <= 0.0 or buyer.injury_level != 0 or not buyer.active_pve_encounter_id.is_empty() or not buyer.direct_command.is_empty() or not DiscipleRealmProgressV2.progression_ready(buyer):
                     continue
-                var delivered := _life_recent_site_events(state,buyer,track,target)
-                if delivered<=0:
+                if profession_site:
+                    var profession_id := StringName(track)
+                    var intent := workforce.effective_priority(state,buyer,profession_id)>0
+                    if profession_id == WorkforceSystem.PROF_FORMATION:
+                        intent = intent or V63LearningSystem.formation_auto_intent(state,buyer)
+                    if not intent or workforce.profession_xp(buyer,profession_id)<=0.0 or not _life_owned_item(state,buyer,"profession",track).is_empty() or not _life_formation_installation(state,buyer,track).is_empty():
+                        continue
+                    # Explicit or canonical group assignment, not just old
+                    # output from a station the actor has since left.
+                    if track in ["mining","forestry","herbalism","alchemy"] and not buildings.active_worker_ids(state,target).has(buyer.id):
+                        continue
+                    var delivered := _life_recent_site_events(state,buyer,track,target)
+                    if delivered<=0:
+                        continue
+                    beneficiaries.append(str(buyer.id))
+                    observed_events += delivered
+                    if beneficiaries.size()==2:
+                        break
+                    continue
+                var policy := str(buyer.v2_realm_progress.get("training_policy",""))
+                if track == "cultivation":
+                    if not (policy == "cultivation_focus" or buyer.current_action == &"CULTIVATE") or not _available(state,buyer):
+                        continue
+                elif not DiscipleBodyTrainingFacilityV2.has_reserved_slot(state,buyer) or buyer.current_action != &"TRAIN_BODY":
+                    continue
+                if not _life_owned_item(state,buyer,track).is_empty():
+                    continue
+                var rule: Dictionary = state.sect.v2_training_rules.get(track,{})
+                var costs: Dictionary = rule.get("floor_costs",{})
+                var base := float(rule.get("base_tuvi_per_minute",0.0))*float(rule.get("cultivate_multiplier",1.0)) if track == "cultivation" else DiscipleBodyTrainingFacilityV2.BASE_BODY_XP_PER_MINUTE
+                var sources: Array = rule.get("sources",[]).duplicate(true) if track == "cultivation" else []
+                if track == "cultivation":
+                    sources.append_array(SectHallSystemV1.cultivation_sources(state,buyer))
+                var plain := DiscipleRealmProgressV2.grant_xp(buyer,track,base,"natural",costs,sources,true)
+                sources.append({"source_id":"formation-demand-preview","channel":"cultivation_xp_gain" if track == "cultivation" else "body_xp_gain","mode":"percent_add","value":0.05})
+                var plus := DiscipleRealmProgressV2.grant_xp(buyer,track,base,"natural",costs,sources,true)
+                if not bool(plain.get("ok",false)) or not bool(plus.get("ok",false)) or float(plus.get("applied_xp",0.0)) <= float(plain.get("applied_xp",0.0))+0.000001:
                     continue
                 beneficiaries.append(str(buyer.id))
-                observed_events += delivered
-                if beneficiaries.size()==2:
+                if beneficiaries.size() == 2:
                     break
+            if beneficiaries.size() != 2:
                 continue
-            var policy := str(buyer.v2_realm_progress.get("training_policy",""))
-            if track == "cultivation":
-                if not (policy == "cultivation_focus" or buyer.current_action == &"CULTIVATE") or not _available(state,buyer):
+            if profession_site:
+                # Compare the same +5% XP service on observed paid events over
+                # seven days with the replacement quote of charged personal Phu.
+                # This is a service-cost screen, NOT realized cash ROI.
+                var personal_row: Dictionary = talisman_catalogue().get("design.phu.life."+track+".r01",{})
+                var charge_count := int(personal_row.get("charges",0))
+                var personal_quote := economy.merchant_special_price(personal_row,{"charges":charge_count},false)
+                var array_quote := economy.merchant_special_price({"inputs":LIFE_FORMATION_INPUTS,"fee_lt":LIFE_FORMATION_FEE,"minutes":LIFE_FORMATION_SETUP_MINUTES,"mode":"sustained"},{},false)
+                if charge_count<=0 or personal_quote<=0 or array_quote<=0 or float(observed_events)*float(personal_quote)/float(charge_count)<float(array_quote):
                     continue
-            elif not DiscipleBodyTrainingFacilityV2.has_reserved_slot(state,buyer) or buyer.current_action != &"TRAIN_BODY":
+            var labor := economy.sect_specialist_contract(state,provider,WorkforceSystem.PROF_FORMATION,LIFE_FORMATION_SETUP_MINUTES*60)
+            var wage := LIFE_FORMATION_SETUP_MINUTES*6000
+            # Same treasury reservation and investment gate; no new source of LT.
+            if labor.is_empty() or not economy.r11_can_invest(state,LIFE_FORMATION_FEE+LIFE_FORMATION_SETUP_MINUTES*60) or not economy.r24_can_admit(state,wage,LIFE_FORMATION_FEE):
                 continue
-            if not _life_owned_item(state,buyer,track).is_empty():
+            if not WarehouseSystem.new().consume_requirements(state,LIFE_FORMATION_INPUTS):
                 continue
-            var rule: Dictionary = state.sect.v2_training_rules.get(track,{})
-            var costs: Dictionary = rule.get("floor_costs",{})
-            var base := float(rule.get("base_tuvi_per_minute",0.0))*float(rule.get("cultivate_multiplier",1.0)) if track == "cultivation" else DiscipleBodyTrainingFacilityV2.BASE_BODY_XP_PER_MINUTE
-            var sources: Array = rule.get("sources",[]).duplicate(true) if track == "cultivation" else []
-            if track == "cultivation":
-                sources.append_array(SectHallSystemV1.cultivation_sources(state,buyer))
-            var plain := DiscipleRealmProgressV2.grant_xp(buyer,track,base,"natural",costs,sources,true)
-            sources.append({"source_id":"formation-demand-preview","channel":"cultivation_xp_gain" if track == "cultivation" else "body_xp_gain","mode":"percent_add","value":0.05})
-            var plus := DiscipleRealmProgressV2.grant_xp(buyer,track,base,"natural",costs,sources,true)
-            if not bool(plain.get("ok",false)) or not bool(plus.get("ok",false)) or float(plus.get("applied_xp",0.0)) <= float(plain.get("applied_xp",0.0))+0.000001:
-                continue
-            beneficiaries.append(str(buyer.id))
-            if beneficiaries.size() == 2:
-                break
-        if beneficiaries.size() != 2:
-            continue
-        if profession_site:
-            # Compare the same +5% XP service on observed paid events over
-            # seven days with the replacement quote of charged personal Phu.
-            # This is a service-cost screen, NOT realized cash ROI.
-            var personal_row: Dictionary = talisman_catalogue().get("design.phu.life."+track+".r01",{})
-            var charge_count := int(personal_row.get("charges",0))
-            var personal_quote := economy.merchant_special_price(personal_row,{"charges":charge_count},false)
-            var array_quote := economy.merchant_special_price({"inputs":LIFE_FORMATION_INPUTS,"fee_lt":LIFE_FORMATION_FEE,"minutes":LIFE_FORMATION_SETUP_MINUTES,"mode":"sustained"},{},false)
-            if charge_count<=0 or personal_quote<=0 or array_quote<=0 or float(observed_events)*float(personal_quote)/float(charge_count)<float(array_quote):
-                continue
-        var labor := economy.sect_specialist_contract(state,provider,WorkforceSystem.PROF_FORMATION,LIFE_FORMATION_SETUP_MINUTES*60)
-        var wage := LIFE_FORMATION_SETUP_MINUTES*6000
-        # Same treasury reservation and investment gate; no new source of LT.
-        if labor.is_empty() or not economy.r11_can_invest(state,LIFE_FORMATION_FEE+LIFE_FORMATION_SETUP_MINUTES*60) or not economy.r24_can_admit(state,wage,LIFE_FORMATION_FEE):
-            continue
-        if not WarehouseSystem.new().consume_requirements(state,LIFE_FORMATION_INPUTS):
-            continue
-        state.sect.spirit_stones -= LIFE_FORMATION_FEE
-        var sequence := int(data.get("sequence",0))+1
-        var job_id := "r24-forge:%s:%d"%[str(forge.id),sequence]
-        var paid := LIFE_FORMATION_INPUTS.duplicate(true)
-        paid["spirit_stones"] = LIFE_FORMATION_FEE
-        economy.record_capital_payment(state,job_id,str(forge.id),"production_fee",paid)
-        var job := {"job_id":job_id,"worker_id":str(provider.id),"kind":"formation_setup","template_id":"life.formation."+track+".r01","item_id":"","target":-1,"inputs":LIFE_FORMATION_INPUTS.duplicate(true),"fee":LIFE_FORMATION_FEE,"started_tick":state.tick,"finish_tick":state.tick+LIFE_FORMATION_SETUP_MINUTES,"r24_wage_cents":wage,"mentor_id":"","labor_contract":labor,"formation_track":track,"formation_target":str(target.id),"formation_beneficiaries":beneficiaries,"formation_xp":workforce.expected_profession_xp_gain(state,provider,WorkforceSystem.PROF_FORMATION,WorkforceSystem.r24_workload_base_xp(float(LIFE_FORMATION_SETUP_MINUTES*60)))}
-        _init_work_clock(job)
-        jobs.append(job)
-        data["jobs"] = jobs
-        data["sequence"] = sequence
-        forge.production_state = data
-        provider.current_action = &"HOLD"
-        state.building_event_count += 1
-        return {"ok":true,"job_id":job_id,"track":track,"beneficiaries":beneficiaries}
+            state.sect.spirit_stones -= LIFE_FORMATION_FEE
+            var sequence := int(data.get("sequence",0))+1
+            var job_id := "r24-forge:%s:%d"%[str(forge.id),sequence]
+            var paid := LIFE_FORMATION_INPUTS.duplicate(true)
+            paid["spirit_stones"] = LIFE_FORMATION_FEE
+            economy.record_capital_payment(state,job_id,str(forge.id),"production_fee",paid)
+            var job := {"job_id":job_id,"worker_id":str(provider.id),"kind":"formation_setup","template_id":"life.formation."+track+".r01","item_id":"","target":-1,"inputs":LIFE_FORMATION_INPUTS.duplicate(true),"fee":LIFE_FORMATION_FEE,"started_tick":state.tick,"finish_tick":state.tick+LIFE_FORMATION_SETUP_MINUTES,"r24_wage_cents":wage,"mentor_id":"","labor_contract":labor,"formation_track":track,"formation_target":str(target.id),"formation_beneficiaries":beneficiaries,"formation_xp":workforce.expected_profession_xp_gain(state,provider,WorkforceSystem.PROF_FORMATION,WorkforceSystem.r24_workload_base_xp(float(LIFE_FORMATION_SETUP_MINUTES*60)))}
+            _init_work_clock(job)
+            jobs.append(job)
+            data["jobs"] = jobs
+            data["sequence"] = sequence
+            forge.production_state = data
+            provider.current_action = &"HOLD"
+            state.building_event_count += 1
+            return {"ok":true,"job_id":job_id,"track":track,"beneficiaries":beneficiaries}
     return {"ok":false,"reason":"life_formation_no_funded_two_person_demand"}
 
 static func _complete_life_formation(state: SimulationState, data: Dictionary, job: Dictionary, worker: DiscipleState) -> bool:
@@ -845,12 +923,15 @@ static func _complete_life_formation(state: SimulationState, data: Dictionary, j
         return false
     var track := str(job["formation_track"])
     var formations: Dictionary = data.get("life_formations",{})
-    if int(formations.get(track,{}).get("expires_tick",0)) > state.tick:
-        return false
     var target: BuildingState = state.buildings.get(str(job["formation_target"]))
     if target == null or target.status != BuildingSystem.STATUS_ACTIVE:
         return false
-    formations[track] = {"job_id":str(job["job_id"]),"provider_id":str(worker.id),"target_site":str(target.id),"beneficiaries":job["formation_beneficiaries"].duplicate(true),"installed_tick":state.tick,"expires_tick":state.tick+LIFE_FORMATION_TERM_TICKS}
+    if int(_life_formation_site_record(formations,track,str(target.id)).get("expires_tick",0)) > state.tick:
+        return false
+    # Replace only an expired legacy record for this same physical site.
+    if str(formations.get(track,{}).get("target_site","")) == str(target.id) and track not in ["cultivation","body"]:
+        formations.erase(track)
+    formations[_life_formation_key(track,str(target.id))] = {"job_id":str(job["job_id"]),"provider_id":str(worker.id),"target_site":str(target.id),"beneficiaries":job["formation_beneficiaries"].duplicate(true),"installed_tick":state.tick,"expires_tick":state.tick+LIFE_FORMATION_TERM_TICKS}
     data["life_formations"] = formations
     return true
 
@@ -962,7 +1043,7 @@ static func auto_special_stock_attune(state: SimulationState, artifact: bool) ->
                 if life:
                     if not _life_buyer_available(state,worker) or life_talisman_utility(state,worker,row,price,int(item.get("charges",0))) <= 0.0:
                         continue
-                elif not ordinary_available or not (_talisman_customer_intent(state,worker) if economy.live_business_enabled(state) else int(worker.work_preferences.get("talisman",0)) > 0):
+                elif not ordinary_available or not (_talisman_row_demand(state,worker,row,price,int(item.get("charges",0))) if economy.live_business_enabled(state) else int(worker.work_preferences.get("talisman",0)) > 0):
                     continue
             var order: Dictionary = {}
             if artifact:
@@ -1109,13 +1190,13 @@ static func priority_talisman_supply_plan(state: SimulationState) -> Dictionary:
     for id in books:
         var known: Dictionary = talisman_catalogue().get(str(id),{})
         if not known.is_empty():
-            var group := str(known["group"])
+            var group := _talisman_supply_key(known)
             covered[group] = mini(int(covered.get(group,31)),int(known["realm"]))
     for raw in data.get("talismans",{}).values():
         var item: Dictionary = raw
         var row: Dictionary = talisman_catalogue().get(str(item.get("variant","")),{})
         if not row.is_empty() and str(item.get("owner_id","")).is_empty() and talisman_occupies_slot(item):
-            var group := str(row["group"])
+            var group := _talisman_supply_key(row)
             covered[group] = mini(int(covered.get(group,31)),int(row["realm"]))
             stock_groups[group] = true
     var variants: Array = talisman_catalogue().keys()
@@ -1132,16 +1213,16 @@ static func priority_talisman_supply_plan(state: SimulationState) -> Dictionary:
     for raw_variant in variants:
         var variant := str(raw_variant)
         var row: Dictionary = talisman_catalogue()[variant]
-        var npc_demand := economy.npc_starter_talisman_demand(state,row) and not stock_groups.has(str(row["group"]))
+        var npc_demand := economy.npc_starter_talisman_demand(state,row) and not stock_groups.has(_talisman_supply_key(row))
         if WorkforceSystem.pve_priority_share(state) <= 0 and not npc_demand and str(row.get("life_kind","")).is_empty():
             continue
         var known_recipe := books.has(variant)
         if known_recipe:
             # Existing stock or an in-flight job already covers this group.
             # Only a personally learned recipe can demand real craft inputs.
-            if stock_groups.has(str(row["group"])) or has_jobs or site.level < int(row["facility"]):
+            if stock_groups.has(_talisman_supply_key(row)) or has_jobs or site.level < int(row["facility"]):
                 continue
-        elif int(covered.get(str(row["group"]),31)) <= int(row["realm"]):
+        elif int(covered.get(_talisman_supply_key(row),31)) <= int(row["realm"]):
             continue
         var chosen: DiscipleState = null
         for worker in workers:
@@ -1330,7 +1411,7 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
                         if not str(stock.get("owner_id","")).is_empty() or not talisman_occupies_slot(stock) or item_reserved(state,str(item_id)):
                             continue
                         var stock_row: Dictionary = talisman_catalogue().get(str(stock.get("variant","")),{})
-                        if str(stock_row.get("group","")) != str(row["group"]) or site.level < int(stock_row.get("facility",101)) or int(customer.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(stock_row.get("realm",31)):
+                        if _talisman_supply_key(stock_row) != _talisman_supply_key(row) or site.level < int(stock_row.get("facility",101)) or int(customer.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(stock_row.get("realm",31)):
                             continue
                         if economy.merchant_can_spend(state,customer,economy.merchant_special_price(stock_row,stock,false),"merchant-demand-stock:"+str(item_id)):
                             supplied = true

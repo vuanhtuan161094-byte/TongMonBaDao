@@ -1442,14 +1442,58 @@ static func pve_formation_escort_skill(state: SimulationState, member: DiscipleS
     var overrides := V63FeatureGates.persisted_preview_overrides(state)
     if not V63HumanSkillCombatSystem.is_enabled(state,overrides) or not V63FeatureGates.is_enabled("formation_skill_combat",overrides):
         return ""
+    var best := ""
+    var best_priority := -1
     for raw in member.v63_equipped_skill_ids:
         var id := str(raw)
         if not member.v63_learned_skill_nodes.has(id):
             continue
         var skill := V63FormationSkillCombatSystem.skill_definition(id)
-        if str(skill.get("slot","")) in ["active","ultimate"] and str(skill.get("effect","")) in ["formation_zone","guard","slow","damage"]:
-            return id
-    return ""
+        if str(skill.get("slot","")) not in ["active","ultimate"]:
+            continue
+        var priority := int({"guard":3,"slow":2,"formation_zone":1,"damage":0}.get(str(skill.get("effect","")),-1))
+        if priority > best_priority:
+            best = id
+            best_priority = priority
+    return best
+
+static func pve_formation_escort_role(skill_id: String) -> String:
+    var skill := V63FormationSkillCombatSystem.skill_definition(skill_id)
+    return str({"guard":"protection","slow":"control","formation_zone":"zone_damage","damage":"damage"}.get(str(skill.get("effect","")),"unknown"))
+
+# Previous net already includes the previous escort fee. Restore only that
+# actual fee and remove any specialist income before comparing a new quote.
+# Unknown/unpriced goods never become forecast revenue.
+static func pve_escort_can_profit(state: SimulationState, member: DiscipleState, new_fee: int) -> bool:
+    if member == null or new_fee <= 0:
+        return false
+    if int(member.metrics.get("pve_last_trip_complete",0)) != 1:
+        return true
+    var latest_tick := -1
+    var latest: Dictionary = {}
+    var ids: Array = state.sect.economy_a_receipts.keys()
+    ids.sort()
+    for raw in ids:
+        var trip: Dictionary = state.sect.economy_a_receipts[raw]
+        if str(trip.get("kind","")) != "pve_autonomous_trip" or str(trip.get("status","")) != "completed":
+            continue
+        var row: Dictionary = trip.get("members",{}).get(str(member.id),{})
+        var tick := int(trip.get("settled_tick",-1))
+        if bool(row.get("practice",false)) or not bool(row.get("complete",false)) or tick < latest_tick or tick > state.tick:
+            continue
+        latest_tick = tick
+        latest = row
+    if latest.is_empty():
+        return int(member.metrics.get("pve_last_trip_net_cents",0)) > new_fee*100
+    var comparable := int(latest.get("net_cents",0))+100*(int(latest.get("formation_paid",0))-int(latest.get("formation_received",0)))
+    return comparable > new_fee*100
+
+static func _formation_practice_observed(record: Dictionary, field: String, encounter: String) -> bool:
+    var maps: Dictionary = record.get(field,{})
+    for raw in maps.values():
+        if raw is Dictionary and bool(raw.get(encounter,false)):
+            return true
+    return false
 
 static func pve_trip_talisman_cost_cents(price: int, acquired: int, remaining: int, used: int) -> int:
     if price <= 0 or acquired <= 0 or remaining < 0 or remaining > acquired or used < 0 or used > remaining:
@@ -1634,7 +1678,11 @@ func close_pve_trip(state: SimulationState, battle: MapBattleV2) -> void:
         # Sustained upkeep is a separate seven-day warehouse credit; the
         # current charge ledger cannot price it as a consumed personal item.
         for entry in actor.get("r24_context_effects",[]):
-            if str(entry.get("channel","")) == "talisman" and str(R24EarnedGear.talisman_catalogue().get(str(entry.get("variant","")),{}).get("mode","")) == "sustained":
+            if str(entry.get("channel","")) != "talisman":
+                continue
+            var talisman_row: Dictionary = R24EarnedGear.talisman_catalogue().get(str(entry.get("variant","")),{})
+            # Life-only sustained Phu has no PvE upkeep consumer.
+            if str(talisman_row.get("mode","")) == "sustained" and str(talisman_row.get("life_kind","")).is_empty():
                 complete = false
         for item_id in used:
             var basis: Dictionary = row["talisman_basis"].get(item_id,{})
@@ -1656,6 +1704,14 @@ func close_pve_trip(state: SimulationState, battle: MapBattleV2) -> void:
             member.metrics["pve_last_trip_day"] = int(state.tick/V2_DAY_TICKS)
             member.metrics["pve_last_trip_net_cents"] = net
             member.metrics["pve_last_trip_complete"] = 1 if complete else 0
+    # The canonical terminal mastery receipts have already been settled.
+    # This is proof of applied skill practice, not a damage-prevented estimate.
+    var skill_id := str(trip.get("formation_skill",""))
+    if not provider_id.is_empty() and not skill_id.is_empty():
+        var specialist: DiscipleState = state.disciples.get(StringName(provider_id))
+        if specialist != null:
+            var learned: Dictionary = specialist.v63_learned_skill_nodes.get(skill_id,{})
+            trip["formation_delivery"] = {"role":pve_formation_escort_role(skill_id),"skill_id":skill_id,"effect_observed":_formation_practice_observed(learned,"r24_effect_practice",battle.encounter_id),"damage_observed":_formation_practice_observed(learned,"r24_damage_practice",battle.encounter_id)}
     trip["status"] = "completed"
     trip["settled_tick"] = state.tick
     trip["combat_seconds"] = battle.now
