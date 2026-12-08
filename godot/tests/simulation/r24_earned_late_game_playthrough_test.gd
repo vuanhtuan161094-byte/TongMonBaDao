@@ -1358,7 +1358,27 @@ func _run() -> void:
         return
     if not _write_checkpoint():
         return
+    # Read-only closure evidence in the existing one-Save result, not a
+    # second fixture or an extra run. A bounded probe can legitimately pass
+    # below the previously observed failure tick; do not call that closure.
+    var continuation_source := OS.get_environment("R24_EARNED_SOURCE_RUN_ID")
+    var continuity: Dictionary = {"source_run":continuation_source,
+        "initial_tick":int(baseline["tick"]),"final_cold_loaded_tick":int(final_state["tick"]),
+        "cold_reloads":cold_reloads,"state_invariants_ok":true}
+    if resumed and continuation_source == "47676755338":
+        continuity["prior_ci275_failure_tick"] = 5517
+        continuity["crossed_prior_failure_tick"] = int(baseline["tick"]) == 5485 and int(final_state["tick"]) > 5517
+    var deltas: Dictionary = {}
+    for key in ["production_batches","pve_auto_kills","pve_auto_settlements","paid_enhancement_completed","formation_mentor_paid","all_quality_heal_stock","all_quality_tuvi_stock","treasury","roster","cultivation_cumulative_earned","body_cumulative_earned"]:
+        deltas[key] = float(final_state.get(key,0))-float(baseline.get(key,0))
+    var profession_deltas: Dictionary = {}
+    var prior_jobs: Dictionary = baseline.get("labor_jobs_by_profession",{})
+    var final_jobs: Dictionary = final_state.get("labor_jobs_by_profession",{})
+    for profession in WorkforceSystem.VALID_PROFESSIONS:
+        var key := str(profession)
+        profession_deltas[key] = int(final_jobs.get(key,0))-int(prior_jobs.get(key,0))
     print("R24_EARNED_ONE_SAVE_PROBE_PASS "+JSON.stringify({
+        "continuity":continuity,"earned_deltas":deltas,"profession_job_deltas":profession_deltas,
         "status":status,
         "resumed":resumed,"root_run":lineage_root,
         "recovery_actions":recovery_actions,"recovery_status":recovery_status,
