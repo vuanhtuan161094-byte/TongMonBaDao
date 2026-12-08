@@ -12109,8 +12109,9 @@ func _work_group_label_id(group_id: StringName) -> String:
         &"herbalism_crew": return "Đội Linh Thực"
         &"alchemy_crew": return "Đội Luyện Đan"
         &"forge_hall": return "Luyện Khí Đường"
+        &"body_training_crew": return "Nhóm Rèn Thân"
         &"": return "Chưa phân"
-        _: return str(group_id)
+        _: return "Nhóm việc khác"
 
 func _direct_command_label_data(command: Variant) -> String:
     if not (command is Dictionary) or command.is_empty():
@@ -12131,7 +12132,7 @@ func _direct_command_label_data(command: Variant) -> String:
                 return "Linh thực"
             return "Làm nghề"
         WorkforceSystem.COMMAND_HUNT_REGION: return "Xuất môn"
-        _: return str(kind)
+        _: return "Lệnh đang xử lý"
 
 func _work_group_label(disciple: DiscipleState) -> String:
     match disciple.work_group_id:
@@ -12139,8 +12140,9 @@ func _work_group_label(disciple: DiscipleState) -> String:
         &"forestry_crew": return "Đội Lâm Nghiệp"
         &"forge_hall": return "Luyện Khí Đường"
         &"herbalism_crew": return "Đội Linh Thực"
+        &"body_training_crew": return "Nhóm Rèn Thân"
         &"": return "Chưa phân"
-        _: return str(disciple.work_group_id)
+        _: return "Nhóm việc khác"
 
 func _direct_command_label(disciple: DiscipleState) -> String:
     if disciple.direct_command.is_empty():
@@ -12159,7 +12161,7 @@ func _direct_command_label(disciple: DiscipleState) -> String:
                 return "Luyện khí"
             return "Làm nghề"
         WorkforceSystem.COMMAND_HUNT_REGION: return "Xuất môn"
-        _: return str(kind)
+        _: return "Lệnh đang xử lý"
 
 func _issue_summary_order(kind: StringName, target: String, label: String) -> void:
     if selected_id == &"" or not state.disciples.has(selected_id):
