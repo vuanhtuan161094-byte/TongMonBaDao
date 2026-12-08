@@ -1,6 +1,27 @@
 # SKILL STUDIO — S06 / ONE GAME / PR72
-**W01–W04 DESIGN FREEZE · Q05 PARKED.** S06 closes the S01–S05 tooling implementation with compact paired editing, dependency visualization and a focused integrated acceptance fixture. Derived canonical design views remain read-only, NOT a second Atlas, another game, an owner approval or runtime authority.
+**S01–S06 TOOLING FREEZE · W01–W04 DESIGN FREEZE · Q05 PARKED (owner 2026-12-09).** S06 closes the S01–S05 tooling implementation with compact paired editing, dependency visualization and a focused integrated acceptance fixture. Derived canonical design views remain read-only, NOT a second Atlas, another game, an owner approval or runtime authority.
 
+## Production handoff — mandatory AI workflow
+S06 is the final platform implementation. [AGENTS](../../../AGENTS.md#skill-studio--production-handoff--owner-2026-12-09) governs every later skill/build task; [CURRENT_CHECKPOINT](../../../CURRENT_CHECKPOINT.md) skills/Q05 is the sole current status/queue. No S07, new workspace, broad re-review or habitual full QA. Only proven tooling blockers may be fixed in place; no automatic W01–W04 reopening.
+
+| Step | Input / action | Output / guard |
+| --- | --- | --- |
+| 1. Authority | live Draft PR72 HEAD, skills/Q05, owner task, applicable LOCK | verify permitted scope; no inferred approval |
+| 2. Exact retrieval | INDEX + one shard, CLI exact family/ID/direction/build; named comparison only if needed | relevant source pin, file/blob/pointer; stop on stale relevant authority |
+| 3. Review | scoped task, selected dependencies, actual producer/consumer evidence when authorized | UNKNOWN/HOLD remains explicit; local alternatives do not change canonical design |
+| 4. Decision | local A/B draft, rationale, snapshot/recorded decision | NOT_GRANTED; never activate wrong-pin/conflicting records |
+| 5. Transfer | AI Read Plan or compact Context Handoff; backup journal/task separately when needed | max 12,000 chars handoff; use exact references, not full source files/history |
+| 6. Close | exact HEAD, scope, delta/evidence, blocker, next authorized action | update only affected canonical rows if authorized; no duplicate status ledger |
+
+**Prompt for a new AI chat (copy with actual values):**
+```text
+TMB / ONE GAME / PR72. Fetch live Draft PR72 HEAD; follow AGENTS Skill Studio production workflow and skills/Q05 checkpoint. Task: <one owner-authorized objective>. Scope: <branch/family/ID/direction/build>. Source pin: <INDEX source_ref>. Handoff: <compact JSON or exact references if available>. Read only one primary shard and necessary exact dependencies; optional one named comparison with reason. Verify source/actual consumer; unknown stays HOLD. Do not paste full Atlas/Register or history. 12k-char handoff, split if oversized. S01–S06 TOOLING FREEZE; W01–W04 DESIGN FREEZE/Q05 PARKED unless owner explicitly reopens. No runtime/Save/CI/VFX/main changes without separate authorization; preserve all LOCK. Return concise evidence, decision status, blocker and next authorized action.
+```
+
+In local HTTP Studio: select exact scope → **Thiết kế A/B** → dependency/decision → **Hồ sơ & AI** → task → AI Read Plan or Context Handoff. Send the compact packet (not the full backup) to the AI. For persistence download backup JSON to owner-controlled storage; localStorage is browser-origin-specific and not cloud sync. New chat can use the pinned CLI/source pointers without access to the browser's localStorage, but unsent drafts require the exported packet or backup. Do not store synthetic fixtures as real design decisions. Local decisions and handoffs are not owner approvals.
+
+Visual Chromium gate remains OPEN; S06 integrated 22/22 simulation and measured character counts are the current evidence. No repeat QA just to start a chat. Run the existing smoke only on explicit acceptance or a concrete tooling regression.
+ 
 ## Open
 From the repository root run `python -m http.server 8765 --bind 127.0.0.1 --directory docs/design/skill_studio`, then open [local Studio](http://127.0.0.1:8765/Studio.html). [Studio.html](Studio.html) · [INDEX](INDEX.json) · [BRANCHES.jsonl](BRANCHES.jsonl) · [DESIGN_CONTRACT](DESIGN_CONTRACT.json) · [SHARED](SHARED.json).
 Tree shows exact family nodes and source parent edges; raw numeric A/B comparison is **SOURCE**, not selected overlay. Inspect frozen direction loop and tradeoffs, 48 build templates and exact references; source values/older proposals never overwrite later decisions. Compare two branches only when explicitly selected; documented cross-school interactions are separate from unknown pair interactions. Scope packet is read-only; live HEAD must be fetched before any new task. No canonical design writes while frozen; S04 local draft editing is not research or approval.

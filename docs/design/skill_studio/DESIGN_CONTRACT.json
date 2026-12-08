@@ -247,5 +247,42 @@
       "source_pin": "d476f4b3b19b936d2ea5522547217fb332b19e88"
     },
     "gate": "FROZEN_LOCAL_REVIEW_ONLY; NOT_GRANTED; no W01–W04 reopen or runtime/Save/CI/VFX/main change"
+  },
+  "production_handoff": {
+    "status": "S01_S06_TOOLING_FREEZE",
+    "owner_date": "2026-12-09",
+    "baseline_s06_commit": "aa2f2e861d780a505b13fd22ffbae16d027b492f",
+    "design_gate": "W01_W04_DESIGN_FREEZE_Q05_PARKED",
+    "entry": "AGENTS.md#skill-studio--production-handoff--owner-2026-12-09",
+    "workflow": "docs/design/skill_studio/README.md#production-handoff--mandatory-ai-workflow",
+    "policy": {
+      "new_tools": "BLOCKED_UNLESS_DEMONSTRATED_TOOLING_BLOCKER",
+      "research": "EXPLICIT_OWNER_REOPEN_ONLY",
+      "approval": "NOT_GRANTED",
+      "live_head": "FETCH_PR72_EACH_TASK",
+      "source_pin": "INDEX.source_ref; verify relevant canonical blobs; no automatic refresh or rebase",
+      "primary_scopes": 1,
+      "comparison_max": 1,
+      "comparison_requires_reason": true,
+      "focus_max_unique_ids": 8,
+      "handoff_max_chars": 12000,
+      "scoped_cli_max_chars": 12000,
+      "absolute_cli_output_max_chars": 16000,
+      "oversize": "split exact scope; no silent truncation",
+      "model_context": "no full Atlas/Register, full history or journal/backup by default",
+      "decision": "local review not owner approval; source and actual consumer separate; unknown stays HOLD",
+      "durability": "explicit local backup export; no cloud sync or silent overwrite",
+      "acceptance": "S06 existing evidence; browser visual OPEN; focused checks only for demonstrated regression or explicit acceptance",
+      "handoff_fields": [
+        "live_head",
+        "source_pin",
+        "exact_scope",
+        "decision_and_approval_status",
+        "changed_paths_if_any",
+        "exact_refs",
+        "unresolved_blocker",
+        "next_authorized_action"
+      ]
+    }
   }
 }
