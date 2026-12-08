@@ -13179,6 +13179,8 @@ func _disciple_profile_compact_text(snapshot: Dictionary, disciple: DiscipleStat
         "Hành động: %s" % SectMapPresentation.action_label(disciple.current_action),
         "Nhóm việc: %s · %s" % [_work_group_label_id(disciple.work_group_id),work_status]
     ]
+    if not tab_status_text.is_empty():
+        lines.append(tab_status_text)
     if disciple.worksite_building_id != &"":
         lines.append("Nơi làm việc: %s" % _building_name(disciple.worksite_building_id))
     var metrics: Dictionary = disciple.metrics
