@@ -1231,6 +1231,10 @@ func _popup_is_open() -> bool:
     if (popup_layer != null and popup_layer.get_child_count() > 0) \
             or (pve_party_picker_shade != null and pve_party_picker_shade.visible):
         return true
+    # The hunt world's full-screen shade is outside the shared popup layers.
+    # Keep map picking from consuming clicks on the live hunt or saved result UI.
+    if b3_hunt_panel != null and b3_hunt_panel.visible:
+        return true
     # B1 facility screens sit outside popup_layer. Keep map pointer handling
     # from consuming their button releases before Control dispatches clicks.
     for overlay_name in [
