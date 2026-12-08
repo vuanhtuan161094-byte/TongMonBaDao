@@ -1,0 +1,251 @@
+{
+  "schema": "tmb.skill_studio.handoff.v1",
+  "date": "2026-12-08",
+  "pr": 72,
+  "branch": "integration/pve-p0-playable-ui-20261103",
+  "ownerDecision": "A — W04 FINAL DESIGN SELECTION; pause skill development; prepare one shared Skill Studio",
+  "inherits": "9207d046b72a0b80df9c4fe765fa06954f44016d",
+  "readHead": "7bf64c58e0331d5b28a0453d531c4aabdc499f88",
+  "status": "DESIGN_SELECTION_FROZEN_IMPLEMENTATION_HOLD",
+  "scope": {
+    "threeSignatureContracts": 3,
+    "directions": 6,
+    "buildTemplates": 12,
+    "exactStageBindings": 24,
+    "retainedSourceIds": 183,
+    "retainedFamilies": 35,
+    "existingSelectedCandidates": 4,
+    "existingOverlayIds": 22,
+    "rareHold": 12
+  },
+  "authority": {
+    "register": "docs/design/TMB_MASTER_CULTIVATION_SKILL_DECISIONS_20261207.json",
+    "jsonPath": "pending_systems_review.final_shared_contract.total_skill_mechanic_authoring.w04_divine_evolution_combat_loop_reconstruction.signature_combat_character_build_final_reforge",
+    "atlas": "docs/design/TMB_TOTAL_SKILL_ATLAS.html#w04-signature-combat-character-build-final-reforge",
+    "precedence": "Exact final_reforge contracts at 9207d046 preserved at current HEAD. This handoff is the final scoped selection of existing design candidates, not an additional overlay or a second mechanics authority. Runtime/consumer/source/codex/owner implementation gates remain HOLD."
+  },
+  "sourcePins": {
+    "godot/data/combat/v63_spear_combat_catalog.json": "dbebe1ee832ff330ef9f5b5e6b3606dd96f46600",
+    "godot/src/simulation/combat/v63_human_skill_combat_system.gd": "1db5ec7931d50aed8cbe8a47e156a3b77008b8e0",
+    "docs/DISCIPLE_V2_STAT_CAUSAL_CONTRACT.md": "ec8fe4ae9b2cf4ef841e8d1663d8099875e04ebd",
+    "docs/DISCIPLE_V2_EFFECT_SOURCE_MATRIX.md": "1b3fdf596b6c7982f970f315f153b45be3ed0750"
+  },
+  "signatureSelection": [
+    {
+      "id": "tmb.skill.spear.pha_tran_thuong.ultimate.divine.b",
+      "name": "Nhất Thương Phá Vạn Quân· Thần Vực Quy Nhất",
+      "identity": "Chờ Khe Phá Giáp — one decision, one committed thrust",
+      "decision": "DESIGN_SELECTED_IMPLEMENTATION_HOLD",
+      "blocker": "_begin_cast 1330–1346 and min factor/max expiry 1723–24: timing/occupancy and actual guard provenance unresolved. R8.1 fixed pace and .25 real grid; no permission to implement.",
+      "contract": "Resolve original exact ID under authority.jsonPath.signatures; no rewrite or propagation."
+    },
+    {
+      "id": "tmb.skill.spear.long_thuong.ultimate.divine.a",
+      "name": "Cửu Long Liệt Không· Thiên Đạo Khai Lộ",
+      "identity": "Vân Long Chiết Tuyến — capped route advantage + positive contact",
+      "decision": "DESIGN_SELECTED_IMPLEMENTATION_HOLD",
+      "blocker": "_cast_targets 1898–1938 only supports straight .85 line; new terrain, sequential HP debit, rooted event ordering and no duplicate receipt require proof.",
+      "contract": "Resolve original exact ID under authority.jsonPath.signatures; no rewrite or propagation."
+    },
+    {
+      "id": "tmb.skill.spear.ho_quan_thuong.ultimate.divine.a",
+      "name": "Vạn Quân Thương Bích· Thiên Đạo Khai Lộ",
+      "identity": "Thương Bích Luân Chuyển — one residual budget, successive threats",
+      "decision": "DESIGN_SELECTED_IMPLEMENTATION_HOLD",
+      "blocker": "release_cast_base 1695–1724: raw .8 cap before gear and max remaining/max expiry with overwritten origin. Mixed root and post-gear cap authority HOLD; no shield/guard double-credit.",
+      "contract": "Resolve original exact ID under authority.jsonPath.signatures; no rewrite or propagation."
+    }
+  ],
+  "directionSelection": [
+    {
+      "direction": "Khai Lộ A",
+      "loop": "position → A01 lane → A02/A03 one target → A04 precommit reorientation → ultimate straight lane",
+      "metric": "unique useful hits/clear",
+      "decision": "DESIGN_FROZEN"
+    },
+    {
+      "direction": "Phá Giáp B",
+      "loop": "original target → A01/A02 aim30 if miss → A03 close fallback → A04 → optional exact Divine B ultimate hold",
+      "metric": "useful HP/occupied second and miss",
+      "decision": "DESIGN_FROZEN"
+    },
+    {
+      "direction": "Vân Long A",
+      "loop": "A01 cap2 main receipt → A03 if legal receipt, or A02/A04 if lane useful → exact Divine A ultimate bent if better",
+      "metric": "unique useful hits/anchor loss",
+      "decision": "DESIGN_FROZEN"
+    },
+    {
+      "direction": "Lưu Thủy B",
+      "loop": "A01 own 3s receipt → A03 useful same-target current CD feedback; exact Divine A04 alternate sink only if bounded nonzero and A03 due >= expiry",
+      "metric": "receipt use/expiry, useful cooldown, survival",
+      "decision": "DESIGN_FROZEN"
+    },
+    {
+      "direction": "Liên Trận A",
+      "loop": "A01 threatened ally shield → A02/A04 legal attacker → A03 self survival → ultimate ally shield → candidate one relay after real absorption",
+      "metric": "actual ally HP prevented and deaths",
+      "decision": "DESIGN_FROZEN"
+    },
+    {
+      "direction": "Trấn Tuyến B",
+      "loop": "A03 self protection → A02/A04 legal attacks → A01 ordinary ally support → selected self ultimate",
+      "metric": "self HP prevented, ally opportunity cost",
+      "decision": "DESIGN_FROZEN"
+    }
+  ],
+  "buildSelection": [
+    {
+      "key": "pha_tran_thuong.a.1",
+      "role": "Khai Lộ A",
+      "build": "Xuyên tuyến sát thương",
+      "decision": "TEMPLATE_FROZEN_NOT_GRANTED",
+      "gate": "Kim penetration before remaining DEF, not guard; Bạch Hổ personal kill once",
+      "stageBindings": "Use exact inherited stageBindings under authority.jsonPath.builds[key]."
+    },
+    {
+      "key": "pha_tran_thuong.a.2",
+      "role": "Khai Lộ A",
+      "build": "Điều tuyến cơ động",
+      "decision": "TEMPLATE_FROZEN_NOT_GRANTED",
+      "gate": "Không Linh Hư Thể and Thủy legal cast/movement only; no length/cap bonus",
+      "stageBindings": "Use exact inherited stageBindings under authority.jsonPath.builds[key]."
+    },
+    {
+      "key": "pha_tran_thuong.b.1",
+      "role": "Phá Giáp B",
+      "build": "Xuyên phòng đơn đích",
+      "decision": "TEMPLATE_FROZEN_NOT_GRANTED",
+      "gate": "Phá Quân conditional higher-danger only, no Boss exception; A02 real armor-down not a guard bypass",
+      "stageBindings": "Use exact inherited stageBindings under authority.jsonPath.builds[key]."
+    },
+    {
+      "key": "pha_tran_thuong.b.2",
+      "role": "Phá Giáp B",
+      "build": "Độc hành bền bỉ",
+      "decision": "TEMPLATE_FROZEN_NOT_GRANTED",
+      "gate": "Thiên Sát Cô Tinh true solo/last standing; Thao Thiết earned personal kill and +1 supply",
+      "stageBindings": "Use exact inherited stageBindings under authority.jsonPath.builds[key]."
+    },
+    {
+      "key": "long_thuong.a.1",
+      "role": "Vân Long A",
+      "build": "Vân du điều tuyến",
+      "decision": "TEMPLATE_FROZEN_NOT_GRANTED",
+      "gate": "cast/movement affect preparation only; no bend/cap increase",
+      "stageBindings": "Use exact inherited stageBindings under authority.jsonPath.builds[key]."
+    },
+    {
+      "key": "long_thuong.a.2",
+      "role": "Vân Long A",
+      "build": "Khai lộ nhịp ổn định",
+      "decision": "TEMPLATE_FROZEN_NOT_GRANTED",
+      "gate": "Vạn Pháp eligible skill/cast/CD only; no echo, no free damage per leg",
+      "stageBindings": "Use exact inherited stageBindings under authority.jsonPath.builds[key]."
+    },
+    {
+      "key": "long_thuong.b.1",
+      "role": "Lưu Thủy B",
+      "build": "Hồi Lưu thi pháp",
+      "decision": "TEMPLATE_FROZEN_NOT_GRANTED",
+      "gate": "P01 retained, P04 faster A03 may remove A04 opportunity; no receipt duration modification",
+      "stageBindings": "Use exact inherited stageBindings under authority.jsonPath.builds[key]."
+    },
+    {
+      "key": "long_thuong.b.2",
+      "role": "Lưu Thủy B",
+      "build": "Thương kích cận chiến bền",
+      "decision": "TEMPLATE_FROZEN_NOT_GRANTED",
+      "gate": "Đấu Chiến basic-only penetration/speed; Thao Thiết earned kill; Mộc HP; no active leakage",
+      "stageBindings": "Use exact inherited stageBindings under authority.jsonPath.builds[key]."
+    },
+    {
+      "key": "ho_quan_thuong.a.1",
+      "role": "Liên Trận A",
+      "build": "Bảo hộ cứu nguy",
+      "decision": "TEMPLATE_FROZEN_NOT_GRANTED",
+      "gate": "Hộ Trì other-target only, Hộ Tâm shield channel; typed consumer and cap order HOLD",
+      "stageBindings": "Use exact inherited stageBindings under authority.jsonPath.builds[key]."
+    },
+    {
+      "key": "ho_quan_thuong.a.2",
+      "role": "Liên Trận A",
+      "build": "Hộ pháp chỉ huy",
+      "decision": "TEMPLATE_FROZEN_NOT_GRANTED",
+      "gate": "Tử Vi explicit leader/active ally predicate HOLD; caster HP not recipient shield basis",
+      "stageBindings": "Use exact inherited stageBindings under authority.jsonPath.builds[key]."
+    },
+    {
+      "key": "ho_quan_thuong.b.1",
+      "role": "Trấn Tuyến B",
+      "build": "Chống chịu nhiều đòn nhỏ",
+      "decision": "TEMPLATE_FROZEN_NOT_GRANTED",
+      "gate": "Kim Cương <=8% maxHP anti-chip; Trì Trọng movement penalty; no shield overlap",
+      "stageBindings": "Use exact inherited stageBindings under authority.jsonPath.builds[key]."
+    },
+    {
+      "key": "ho_quan_thuong.b.2",
+      "role": "Trấn Tuyến B",
+      "build": "Chống đòn lớn",
+      "decision": "TEMPLATE_FROZEN_NOT_GRANTED",
+      "gate": "Huyền Vũ threshold-specific shield; no overlap or duplicate credit",
+      "stageBindings": "Use exact inherited stageBindings under authority.jsonPath.builds[key]."
+    }
+  ],
+  "blockerDisposition": [
+    {
+      "id": "S1",
+      "disposition": "HOLD",
+      "reason": "Exact source pins unchanged: fixed .25 real grid; isolated guard provenance and occupied cast timing not proven."
+    },
+    {
+      "id": "S2",
+      "disposition": "HOLD",
+      "reason": "Straight-only line selector; bent terrain legality and positive primary HP-debit ordering unproven."
+    },
+    {
+      "id": "S3",
+      "disposition": "HOLD",
+      "reason": "Capacity before gear and max remaining/max expiry provenance conflict; mixed-root and post-gear cap unresolved."
+    },
+    {
+      "id": "S4",
+      "disposition": "HOLD",
+      "reason": "A04 alternate sink separate research only, not fifth overlay; P01, existing four/22, 65 other normal Divine parent contracts and 12 rare HOLD unchanged."
+    },
+    {
+      "id": "S5",
+      "disposition": "HOLD",
+      "reason": "Root OFF, D7 both-Core conflict, typed identity consumer, codex/source OFF and label conflicts; B1–B7/Q01–Q07 and all LOCK preserved."
+    }
+  ],
+  "studioNext": {
+    "status": "PLANNED_NOT_BUILT",
+    "goal": "One shared skill design studio across 12 schools / 36 branches: depth, consistency, cross-school balance, reproducible handoff, bounded context.",
+    "rules": [
+      "Freeze new skill authoring until Studio schema and migration plan are approved.",
+      "Index by stable school/branch/family/node/stage/build/source/consumer IDs; resolve exactly one scope plus shared locks and dependencies.",
+      "Keep shared rules, school identity, direction loop, exact skill deltas, build and evidence separate; no replicated giant Atlas/register in prompts.",
+      "Generate Atlas/register views from canonical records; retain immutable source pins and historical evidence; no separate gameplay/runtime implementation.",
+      "Require positive identity, counterplay, attribute/realm/talent interactions, scope, tradeoff, and actual source/consumer status. Do not invent evidence or mark HOLD implemented.",
+      "Session checkpoint: decisions/deltas, unresolved blockers, source pins and next task only; avoid repeating entire 183 rows or prior QA."
+    ],
+    "next": "SKILL STUDIO S01 — authority/schema/index and context-budget architecture only; no gameplay edits."
+  },
+  "locks": [
+    "EXP",
+    "Core",
+    "Boss",
+    "+25",
+    "ECONOMY FREEZE",
+    "VFX HOLD",
+    "ONE GAME",
+    "Web only",
+    "Save unchanged",
+    "no CI cancellation",
+    "no merge main"
+  ],
+  "notRun": [
+    "No new broad QA, moving model, native runtime, Save, CI, VFX, new overlay, numeric change, main merge."
+  ]
+}
