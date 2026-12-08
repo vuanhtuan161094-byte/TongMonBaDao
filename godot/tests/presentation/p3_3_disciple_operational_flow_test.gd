@@ -39,7 +39,8 @@ func _run() -> void:
         return
     if not _verify_hidden_bloodline_does_not_leak(first_id):
         return
-    if not _verify_quick_order_uses_real_workforce(first_id):
+    var quick_order_ok: bool = await _verify_quick_order_uses_real_training_action(first_id)
+    if not quick_order_ok:
         return
     var deep_flow_ok: bool = await _verify_summary_to_deep_and_back(first_id, second_id)
     if not deep_flow_ok:
@@ -70,19 +71,50 @@ func _verify_map_tap_opens_operational_summary(disciple_id: StringName) -> bool:
 
     var disciple: DiscipleState = state.disciples[disciple_id]
     var summary_text := str(ui.call("_disciple_summary_text", disciple))
-    var cultivation := CultivationSystem.new()
-    if not summary_text.contains(cultivation.stage_name(disciple)):
-        # Stage is intentionally rendered in the summary header/meta, not duplicated
-        # in the body. Check the actual meta label as the authority.
-        var meta := ui.get("disciple_summary_meta") as Label
-        if meta == null or not meta.text.contains(cultivation.stage_name(disciple)):
-            return _fail("Operational summary does not read the real cultivation stage.")
+    var snapshot: Dictionary = ui.call("_disciple_snapshot",disciple)
+    var authentic_v2 := bool(snapshot.get("ok",false)) and bool(snapshot.get("authentic_v2",false))
+    if authentic_v2:
+        var progression: Dictionary = snapshot.get("progression",{})
+        if bool(progression.get("ready",false)):
+            var cultivation_v2: Dictionary = progression.get("cultivation",{})
+            var expected_stage := "%s tầng %d" % [
+                str(cultivation_v2.get("name","")),int(cultivation_v2.get("floor",0))
+            ]
+            var meta_v2 := ui.get("disciple_summary_meta") as Label
+            if expected_stage.strip_edges().is_empty() \
+                    or not summary_text.contains("Tu Vi: %s" % expected_stage) \
+                    or meta_v2 == null or not meta_v2.text.contains(expected_stage):
+                return _fail("Operational summary does not read the canonical V2 cultivation stage.")
+        elif not summary_text.contains("Tu Vi/Luyện Thể: dữ liệu chưa sẵn sàng"):
+            return _fail("Operational summary must identify unavailable V2 progression instead of showing a legacy stage.")
+    else:
+        var cultivation := CultivationSystem.new()
+        if not summary_text.contains(cultivation.stage_name(disciple)):
+            # Stage is intentionally rendered in the summary header/meta, not duplicated
+            # in the body. Check the actual meta label as the authority.
+            var meta := ui.get("disciple_summary_meta") as Label
+            if meta == null or not meta.text.contains(cultivation.stage_name(disciple)):
+                return _fail("Operational summary does not read the real cultivation stage.")
     if not summary_text.contains("HP ") or not summary_text.contains("Thể lực"):
         return _fail("Operational summary is missing real HP/stamina.")
-    if not summary_text.contains("Tu vi:") or not summary_text.contains("Đang làm:") or not summary_text.contains("Vị trí:"):
-        return _fail("Operational summary is missing cultivation/action/location continuity.")
-    if not summary_text.contains("Chiến lực:") or not summary_text.contains("Công pháp:"):
-        return _fail("Operational summary is missing key combat/technique cues.")
+    if authentic_v2:
+        if bool(snapshot.get("progression",{}).get("ready",false)):
+            var destination := StringName(ui.get("actor_destinations").get(
+                str(disciple.id),str(SectMapPresentation.DEST_COURTYARD)
+            ))
+            var destination_name := str(ui.call("_building_name",destination))
+            if not summary_text.contains("Tu Vi:") or not summary_text.contains("Đang làm:") \
+                    or not summary_text.contains("· %s" % destination_name):
+                return _fail("V2 operational summary is missing canonical cultivation/action/location data.")
+            if not summary_text.contains("Công ") or not summary_text.contains("Thủ "):
+                return _fail("V2 operational summary is missing canonical combat attributes.")
+        elif not summary_text.contains("Đang làm:"):
+            return _fail("V2 operational summary is missing the real current action.")
+    else:
+        if not summary_text.contains("Tu vi:") or not summary_text.contains("Đang làm:") or not summary_text.contains("Vị trí:"):
+            return _fail("Operational summary is missing cultivation/action/location continuity.")
+        if not summary_text.contains("Chiến lực:") or not summary_text.contains("Công pháp:"):
+            return _fail("Operational summary is missing key combat/technique cues.")
 
     var camera_controls := ui.get("camera_controls_panel") as Panel
     if camera_controls != null and camera_controls.visible:
@@ -90,16 +122,29 @@ func _verify_map_tap_opens_operational_summary(disciple_id: StringName) -> bool:
     return true
 
 func _verify_hidden_bloodline_does_not_leak(disciple_id: StringName) -> bool:
-    state.sect.bloodline_profiles[str(disciple_id)] = {
-        "initialized": true,
-        "bloodline_id": "true_dragon",
-        "purity": 0.42,
-        "revealed": false,
-        "awakened": false,
-        "refinement_count": 0
-    }
-    ui.call("_refresh_disciple_summary_content")
     var disciple: DiscipleState = state.disciples[disciple_id]
+    if DiscipleRealmProgressV2.owns_v2_progression(disciple):
+        var birth_profile := disciple.v2_birth_profile.duplicate(true)
+        var layers: Dictionary = birth_profile.get("layers",{}).duplicate(true)
+        var bloodline: Dictionary = layers.get("bloodline",{}).duplicate(true)
+        bloodline["bloodline_id"] = "chan_long_huyet"
+        bloodline["birth_purity"] = 42
+        bloodline["current_purity"] = 42
+        bloodline["revealed"] = false
+        bloodline["awakened"] = false
+        layers["bloodline"] = bloodline
+        birth_profile["layers"] = layers
+        disciple.v2_birth_profile = birth_profile
+    else:
+        state.sect.bloodline_profiles[str(disciple_id)] = {
+            "initialized": true,
+            "bloodline_id": "true_dragon",
+            "purity": 0.42,
+            "revealed": false,
+            "awakened": false,
+            "refinement_count": 0
+        }
+    ui.call("_refresh_disciple_summary_content")
     var text := str(ui.call("_disciple_summary_text", disciple))
     if not text.contains("Huyết Mạch: Chưa xác định"):
         return _fail("Operational summary did not hide an unrevealed bloodline.")
@@ -107,20 +152,31 @@ func _verify_hidden_bloodline_does_not_leak(disciple_id: StringName) -> bool:
         return _fail("Operational summary leaked latent bloodline identity or purity.")
     return true
 
-func _verify_quick_order_uses_real_workforce(disciple_id: StringName) -> bool:
+func _verify_quick_order_uses_real_training_action(disciple_id: StringName) -> bool:
     var disciple: DiscipleState = state.disciples[disciple_id]
     var before_action := disciple.current_action
     var before_region := disciple.region_id
+    var before_cultivation_xp := float(disciple.v2_realm_progress.get("cultivation",{}).get("xp",0.0))
 
-    ui.call("_issue_summary_order", WorkforceSystem.COMMAND_CULTIVATE, "", "Tu luyện")
+    await ui.call("_issue_summary_order", WorkforceSystem.COMMAND_CULTIVATE, "", "Tu luyện")
 
-    if StringName(disciple.direct_command.get("kind", "")) != WorkforceSystem.COMMAND_CULTIVATE:
-        return _fail("V3.2 quick order did not call the real WorkforceSystem command path.")
-    if disciple.current_action != before_action or disciple.region_id != before_region:
-        return _fail("Quick-order UI directly mutated action/region instead of leaving authority to simulation.")
     var body := ui.get("disciple_summary_body") as Label
-    if body == null or not body.text.contains("Lệnh Tông Chủ: Tu luyện"):
-        return _fail("Operational summary did not refresh from the real stored direct command.")
+    if DiscipleRealmProgressV2.owns_v2_progression(disciple):
+        if disciple.current_action != &"CULTIVATE" or not disciple.direct_command.is_empty():
+            return _fail("V2 quick cultivation did not use the canonical training action without a shadow direct command.")
+        if disciple.region_id != before_region or not is_equal_approx(
+                float(disciple.v2_realm_progress.get("cultivation",{}).get("xp",0.0)),
+                before_cultivation_xp):
+            return _fail("Quick cultivation changed location or granted EXP before a simulation minute elapsed.")
+        if body == null or not body.text.contains("Đã xếp Chuyên Tu"):
+            return _fail("Operational summary did not show the real V2 training-command result.")
+    else:
+        if StringName(disciple.direct_command.get("kind", "")) != WorkforceSystem.COMMAND_CULTIVATE:
+            return _fail("Legacy quick order did not call the real WorkforceSystem command path.")
+        if disciple.current_action != before_action or disciple.region_id != before_region:
+            return _fail("Quick-order UI directly mutated action/region instead of leaving authority to simulation.")
+        if body == null or not body.text.contains("Lệnh Tông Chủ: Tu luyện"):
+            return _fail("Operational summary did not refresh from the real stored direct command.")
     return true
 
 func _verify_summary_to_deep_and_back(first_id: StringName, second_id: StringName) -> bool:
@@ -160,6 +216,8 @@ func _verify_summary_to_deep_and_back(first_id: StringName, second_id: StringNam
     return true
 
 func _verify_bottom_nav_deep_returns_clean_map(disciple_id: StringName) -> bool:
+    # Model a direct dock entry: the map has no active V3.2 summary context.
+    ui.call("_close_disciple_summary",true)
     ui.set("selected_id", disciple_id)
     ui.call("_bottom_action", "disciples")
     await process_frame
