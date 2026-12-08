@@ -31,6 +31,8 @@ func _run() -> void:
         return
 
     var first_id := StringName(ids[0])
+    if not _verify_roster_realm_sort_uses_global_floor(first_id):
+        return
     var second_id := first_id
     if ids.size() > 1:
         second_id = StringName(ids[1])
@@ -53,6 +55,16 @@ func _run() -> void:
     ui.queue_free()
     await process_frame
     quit(0)
+
+func _verify_roster_realm_sort_uses_global_floor(disciple_id: StringName) -> bool:
+    var disciple: DiscipleState = state.disciples[disciple_id]
+    var higher_realm := {"progression":{"cultivation":{"floor":1,"global_floor":21}}}
+    var lower_realm := {"progression":{"cultivation":{"floor":10,"global_floor":20}}}
+    var higher_key := str(ui.call("_deep_disciple_roster_sort_key",disciple,higher_realm,4))
+    var lower_key := str(ui.call("_deep_disciple_roster_sort_key",disciple,lower_realm,4))
+    if higher_key >= lower_key:
+        return _fail("Roster realm sort used the local floor instead of the canonical V2 global floor.")
+    return true
 
 func _verify_map_tap_opens_operational_summary(disciple_id: StringName) -> bool:
     ui.call("_open_disciple", disciple_id)

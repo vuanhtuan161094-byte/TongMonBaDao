@@ -13017,7 +13017,7 @@ func _deep_disciple_roster_sort_key(disciple: DiscipleState, snapshot: Dictionar
                 str(work.get("group_id","")).to_lower(),name_key
             ]
         4:
-            var realm_rank := int(cultivation_value.get("floor",disciple.cultivation_stage_index))
+            var realm_rank := int(cultivation_value.get("global_floor",cultivation_value.get("floor",disciple.cultivation_stage_index)))
             return "%04d|%s" % [9999 - realm_rank,name_key]
         _:
             return name_key
