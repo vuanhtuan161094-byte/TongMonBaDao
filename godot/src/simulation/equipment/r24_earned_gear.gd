@@ -517,6 +517,9 @@ static func life_talisman_utility(state: SimulationState, buyer: DiscipleState, 
         return 0.0
     var spent_today := 0
     var paid_completions := 0
+    var recent_paid_completions := 0
+    # Demand forecast is bounded by recent real paid events, not lifetime work.
+    var recent_start := maxi(0,state.tick-7*EconomySystem.V2_DAY_TICKS)
     var day := int(state.tick/EconomySystem.V2_DAY_TICKS)
     for receipt in state.sect.economy_a_receipts.values():
         if not receipt is Dictionary:
@@ -524,15 +527,19 @@ static func life_talisman_utility(state: SimulationState, buyer: DiscipleState, 
         if str(receipt.get("kind","")) == "merchant_equipment" and str(receipt.get("disciple_id","")) == str(buyer.id) and int(receipt.get("day",-1)) == day:
             spent_today += maxi(0,int(receipt.get("cost",0))-int(receipt.get("refund",0)))
         elif kind == "profession" and str(receipt.get("kind","")) == "wage" and str(receipt.get("worker_id","")) == str(buyer.id) and str(receipt.get("delivery",{}).get("profession",receipt.get("labor_contract",{}).get("profession",""))) == str(profession) and str(receipt.get("delivery",{}).get("kind","")) != "forge_cancelled":
-            paid_completions += 1
+            if int(receipt.get("labor_gross",receipt.get("paid",0))) > 0:
+                paid_completions += 1
+                var completed_tick := int(receipt.get("tick",-1))
+                if completed_tick >= recent_start and completed_tick <= state.tick:
+                    recent_paid_completions += 1
     if price <= 0 or price+spent_today > int(float(optional+spent_today)*0.30) or not economy.merchant_can_spend(state,buyer,price,"life-demand:"+str(row["group"])):
         return 0.0
     var bonus := float(row.get("life_bonus",0.0))
     if kind == "profession":
-        if paid_completions <= 0:
+        if paid_completions <= 0 or recent_paid_completions <= 0:
             return 0.0
         var completed := maxi(paid_completions,int(buyer.metrics.get(str(profession)+"_completions",0)))
-        return bonus*earned/float(completed)*float(mini(charges,paid_completions))/float(price)
+        return bonus*earned/float(completed)*float(mini(charges,recent_paid_completions))/float(price)
     if not life_formation_training_source(state,buyer,kind).is_empty():
         return 0.0
     var rule: Dictionary = state.sect.v2_training_rules.get(kind,{})
