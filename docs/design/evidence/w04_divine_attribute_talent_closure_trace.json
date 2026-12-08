@@ -1,0 +1,4136 @@
+{
+  "status": "DESIGN_RESEARCH_HOLD",
+  "counts": {
+    "families": 35,
+    "sourceNodes": 183,
+    "sourceFields": 4026,
+    "normalDivine": 68,
+    "identicalSelectedDivineDelta": 68,
+    "rare": 12,
+    "selectedCandidates": 4,
+    "overlayIds": 22,
+    "passiveFamilies": 18,
+    "passiveForms": 96,
+    "priorMatchedRowsReaggregated": 574,
+    "matchedP01GivenA04": 82,
+    "focusedTimerCases": 72,
+    "priorTimerOverBudget": 19,
+    "receiptPredicateCases": 12,
+    "rootArithmeticRows": 25,
+    "guardConflictRows": 3,
+    "failures": 0
+  },
+  "strata": {
+    "PHA_B_PRECISION_REFUND|0.25|equal": {
+      "n": 10,
+      "events": 3,
+      "changed": 1,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "LONG_A_LANE_RECEIPT|0.25|equal": {
+      "n": 10,
+      "events": 0,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "LONG_B_P01_ABLATION|0.25|equal": {
+      "n": 10,
+      "events": 0,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "HO_A_EXACT_GUARD|0.25|equal": {
+      "n": 10,
+      "events": 18,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "HO_B_RELEASE_TIMING|0.25|equal": {
+      "n": 10,
+      "events": 116,
+      "changed": 10,
+      "gain": 1,
+      "loss": 3,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": -0.226319,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0.189112,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0.318691,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "PHA_B_PRECISION_REFUND|0.25|body_lead2": {
+      "n": 10,
+      "events": 3,
+      "changed": 1,
+      "gain": 0,
+      "loss": 1,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": -0.333388,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "LONG_A_LANE_RECEIPT|0.25|body_lead2": {
+      "n": 10,
+      "events": 0,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "LONG_B_P01_ABLATION|0.25|body_lead2": {
+      "n": 10,
+      "events": 0,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "HO_A_EXACT_GUARD|0.25|body_lead2": {
+      "n": 10,
+      "events": 20,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "HO_B_RELEASE_TIMING|0.25|body_lead2": {
+      "n": 10,
+      "events": 254,
+      "changed": 10,
+      "gain": 2,
+      "loss": 3,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": -0.51625,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": -0.354637,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": -0.340809,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "PHA_B_PRECISION_REFUND|0.25|thuy80": {
+      "n": 10,
+      "events": 2,
+      "changed": 1,
+      "gain": 1,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0.05817,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "LONG_A_LANE_RECEIPT|0.25|thuy80": {
+      "n": 10,
+      "events": 0,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "LONG_B_P01_ABLATION|0.25|thuy80": {
+      "n": 10,
+      "events": 0,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "HO_A_EXACT_GUARD|0.25|thuy80": {
+      "n": 10,
+      "events": 16,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "HO_B_RELEASE_TIMING|0.25|thuy80": {
+      "n": 10,
+      "events": 86,
+      "changed": 10,
+      "gain": 3,
+      "loss": 3,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": -0.511661,
+        "allyUseful": -0.008551,
+        "kills": -1,
+        "selfHP": -0.021013,
+        "allyHP": 0.058,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": -0.201372,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "PHA_B_PRECISION_REFUND|0.25|kim80_vs_moc": {
+      "n": 10,
+      "events": 3,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "LONG_A_LANE_RECEIPT|0.25|kim80_vs_moc": {
+      "n": 10,
+      "events": 0,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "LONG_B_P01_ABLATION|0.25|kim80_vs_moc": {
+      "n": 10,
+      "events": 0,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "HO_A_EXACT_GUARD|0.25|kim80_vs_moc": {
+      "n": 10,
+      "events": 18,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "HO_B_RELEASE_TIMING|0.25|kim80_vs_moc": {
+      "n": 10,
+      "events": 112,
+      "changed": 10,
+      "gain": 2,
+      "loss": 2,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": -0.285377,
+        "allyUseful": 0,
+        "kills": 1,
+        "selfHP": 0.122572,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": -0.063038,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "PHA_B_PRECISION_REFUND|0.25|tho80": {
+      "n": 10,
+      "events": 3,
+      "changed": 1,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "LONG_A_LANE_RECEIPT|0.25|tho80": {
+      "n": 10,
+      "events": 0,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "LONG_B_P01_ABLATION|0.25|tho80": {
+      "n": 10,
+      "events": 0,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "HO_A_EXACT_GUARD|0.25|tho80": {
+      "n": 10,
+      "events": 18,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "HO_B_RELEASE_TIMING|0.25|tho80": {
+      "n": 10,
+      "events": 124,
+      "changed": 10,
+      "gain": 1,
+      "loss": 3,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": -0.445317,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": -0.020441,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0.156697,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "PHA_B_PRECISION_REFUND|0.05|equal": {
+      "n": 8,
+      "events": 6,
+      "changed": 1,
+      "gain": 1,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0.29203,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "LONG_A_LANE_RECEIPT|0.05|equal": {
+      "n": 8,
+      "events": 0,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "LONG_B_P01_ABLATION|0.05|equal": {
+      "n": 8,
+      "events": 0,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "HO_A_EXACT_GUARD|0.05|equal": {
+      "n": 8,
+      "events": 10,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "HO_B_RELEASE_TIMING|0.05|equal": {
+      "n": 8,
+      "events": 545,
+      "changed": 8,
+      "gain": 2,
+      "loss": 3,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": -0.861189,
+        "allyUseful": 0,
+        "kills": -3,
+        "selfHP": 0.252149,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0.699542,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "PHA_B_PRECISION_REFUND|0.05|thuy80": {
+      "n": 8,
+      "events": 4,
+      "changed": 1,
+      "gain": 0,
+      "loss": 1,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": -0.080143,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "LONG_A_LANE_RECEIPT|0.05|thuy80": {
+      "n": 8,
+      "events": 0,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "LONG_B_P01_ABLATION|0.05|thuy80": {
+      "n": 8,
+      "events": 0,
+      "changed": 5,
+      "gain": 1,
+      "loss": 3,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": -0.694948,
+        "allyUseful": 0.369689,
+        "kills": -1,
+        "selfHP": -0.146,
+        "allyHP": -0.086,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": -2
+      }
+    },
+    "HO_A_EXACT_GUARD|0.05|thuy80": {
+      "n": 8,
+      "events": 16,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "HO_B_RELEASE_TIMING|0.05|thuy80": {
+      "n": 8,
+      "events": 573,
+      "changed": 8,
+      "gain": 3,
+      "loss": 1,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0.643958,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0.368595,
+        "allyHP": 0.129,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0.368594,
+        "shieldAlly": 0.043,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "PHA_B_PRECISION_REFUND|0.05|kim80_vs_hoa": {
+      "n": 8,
+      "events": 4,
+      "changed": 1,
+      "gain": 1,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0.31517,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "LONG_A_LANE_RECEIPT|0.05|kim80_vs_hoa": {
+      "n": 8,
+      "events": 0,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "LONG_B_P01_ABLATION|0.05|kim80_vs_hoa": {
+      "n": 8,
+      "events": 0,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "HO_A_EXACT_GUARD|0.05|kim80_vs_hoa": {
+      "n": 8,
+      "events": 10,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "HO_B_RELEASE_TIMING|0.05|kim80_vs_hoa": {
+      "n": 8,
+      "events": 545,
+      "changed": 8,
+      "gain": 0,
+      "loss": 4,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": -1.397079,
+        "allyUseful": 0.025,
+        "kills": -3,
+        "selfHP": -0.027144,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0.552455,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "PHA_B_PRECISION_REFUND|0.05|tempo": {
+      "n": 8,
+      "events": 8,
+      "changed": 3,
+      "gain": 1,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0.247153,
+        "allyUseful": -0.025,
+        "kills": 1,
+        "selfHP": 0.1737,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "LONG_A_LANE_RECEIPT|0.05|tempo": {
+      "n": 8,
+      "events": 0,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "LONG_B_P01_ABLATION|0.05|tempo": {
+      "n": 8,
+      "events": 0,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "HO_A_EXACT_GUARD|0.05|tempo": {
+      "n": 8,
+      "events": 31,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "HO_B_RELEASE_TIMING|0.05|tempo": {
+      "n": 8,
+      "events": 500,
+      "changed": 8,
+      "gain": 3,
+      "loss": 2,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0.750922,
+        "allyUseful": 0,
+        "kills": 1,
+        "selfHP": -0.102437,
+        "allyHP": 0.129,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0.177732,
+        "shieldAlly": 0.043,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "LONG_B_A04_SINK|0.25|equal": {
+      "n": 10,
+      "events": 8,
+      "changed": 5,
+      "gain": 1,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0.078294,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 8,
+        "receiptExpire": -8
+      }
+    },
+    "LONG_B_A04_SINK_P01_REPLACE|0.25|equal": {
+      "n": 10,
+      "events": 8,
+      "changed": 5,
+      "gain": 1,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0.078294,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 8,
+        "receiptExpire": -8
+      }
+    },
+    "LONG_B_A04_SINK|0.25|body_lead2": {
+      "n": 10,
+      "events": 3,
+      "changed": 2,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 3,
+        "receiptExpire": -3
+      }
+    },
+    "LONG_B_A04_SINK_P01_REPLACE|0.25|body_lead2": {
+      "n": 10,
+      "events": 3,
+      "changed": 2,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 3,
+        "receiptExpire": -3
+      }
+    },
+    "LONG_B_A04_SINK|0.25|thuy80": {
+      "n": 10,
+      "events": 8,
+      "changed": 5,
+      "gain": 1,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0.119279,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 8,
+        "receiptExpire": -8
+      }
+    },
+    "LONG_B_A04_SINK_P01_REPLACE|0.25|thuy80": {
+      "n": 10,
+      "events": 8,
+      "changed": 5,
+      "gain": 1,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0.119279,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 8,
+        "receiptExpire": -8
+      }
+    },
+    "LONG_B_A04_SINK|0.25|kim80_vs_moc": {
+      "n": 10,
+      "events": 6,
+      "changed": 4,
+      "gain": 1,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0.378077,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0.07,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 6,
+        "receiptExpire": -6
+      }
+    },
+    "LONG_B_A04_SINK_P01_REPLACE|0.25|kim80_vs_moc": {
+      "n": 10,
+      "events": 6,
+      "changed": 4,
+      "gain": 1,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0.378077,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0.07,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 6,
+        "receiptExpire": -6
+      }
+    },
+    "LONG_B_A04_SINK|0.25|tho80": {
+      "n": 10,
+      "events": 9,
+      "changed": 5,
+      "gain": 2,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0.153118,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 9,
+        "receiptExpire": -9
+      }
+    },
+    "LONG_B_A04_SINK_P01_REPLACE|0.25|tho80": {
+      "n": 10,
+      "events": 9,
+      "changed": 5,
+      "gain": 2,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0.153118,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 9,
+        "receiptExpire": -9
+      }
+    },
+    "LONG_B_A04_SINK|0.05|equal": {
+      "n": 8,
+      "events": 1,
+      "changed": 1,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 1,
+        "receiptExpire": -1
+      }
+    },
+    "LONG_B_A04_SINK_P01_REPLACE|0.05|equal": {
+      "n": 8,
+      "events": 1,
+      "changed": 1,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 1,
+        "receiptExpire": -1
+      }
+    },
+    "LONG_B_A04_SINK|0.05|thuy80": {
+      "n": 8,
+      "events": 1,
+      "changed": 1,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 1,
+        "receiptExpire": -1
+      }
+    },
+    "LONG_B_A04_SINK_P01_REPLACE|0.05|thuy80": {
+      "n": 8,
+      "events": 1,
+      "changed": 5,
+      "gain": 1,
+      "loss": 3,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": -0.694948,
+        "allyUseful": 0.369689,
+        "kills": -1,
+        "selfHP": -0.146,
+        "allyHP": -0.086,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 1,
+        "receiptExpire": -3
+      }
+    },
+    "LONG_B_A04_SINK|0.05|kim80_vs_hoa": {
+      "n": 8,
+      "events": 1,
+      "changed": 1,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 1,
+        "receiptExpire": -1
+      }
+    },
+    "LONG_B_A04_SINK_P01_REPLACE|0.05|kim80_vs_hoa": {
+      "n": 8,
+      "events": 1,
+      "changed": 1,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 1,
+        "receiptExpire": -1
+      }
+    },
+    "LONG_B_A04_SINK|0.05|tempo": {
+      "n": 8,
+      "events": 3,
+      "changed": 2,
+      "gain": 1,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0.196397,
+        "allyUseful": -0.052894,
+        "kills": 1,
+        "selfHP": 0.043,
+        "allyHP": 0.043,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 2,
+        "receiptExpire": -3
+      }
+    },
+    "LONG_B_A04_SINK_P01_REPLACE|0.05|tempo": {
+      "n": 8,
+      "events": 3,
+      "changed": 2,
+      "gain": 1,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0.196397,
+        "allyUseful": -0.052894,
+        "kills": 1,
+        "selfHP": 0.043,
+        "allyHP": 0.043,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 2,
+        "receiptExpire": -3
+      }
+    },
+    "P01_REMOVAL_GIVEN_A04|0.25|equal": {
+      "n": 10,
+      "events": 0,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "P01_REMOVAL_GIVEN_A04|0.25|body_lead2": {
+      "n": 10,
+      "events": 0,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "P01_REMOVAL_GIVEN_A04|0.25|thuy80": {
+      "n": 10,
+      "events": 0,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "P01_REMOVAL_GIVEN_A04|0.25|kim80_vs_moc": {
+      "n": 10,
+      "events": 0,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "P01_REMOVAL_GIVEN_A04|0.25|tho80": {
+      "n": 10,
+      "events": 0,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "P01_REMOVAL_GIVEN_A04|0.05|equal": {
+      "n": 8,
+      "events": 0,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "P01_REMOVAL_GIVEN_A04|0.05|thuy80": {
+      "n": 8,
+      "events": 0,
+      "changed": 5,
+      "gain": 1,
+      "loss": 3,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": -0.694948,
+        "allyUseful": 0.369689,
+        "kills": -1,
+        "selfHP": -0.146,
+        "allyHP": -0.086,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": -2
+      }
+    },
+    "P01_REMOVAL_GIVEN_A04|0.05|kim80_vs_hoa": {
+      "n": 8,
+      "events": 0,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    },
+    "P01_REMOVAL_GIVEN_A04|0.05|tempo": {
+      "n": 8,
+      "events": 0,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "extraDeaths": 0,
+      "extraAllyDeaths": 0,
+      "delta": {
+        "useful": 0,
+        "allyUseful": 0,
+        "kills": 0,
+        "selfHP": 0,
+        "allyHP": 0,
+        "dead": 0,
+        "allyDead": 0,
+        "shieldSelf": 0,
+        "shieldAlly": 0,
+        "receiptUse": 0,
+        "receiptExpire": 0
+      }
+    }
+  },
+  "quant": [
+    {
+      "dt": 0.25,
+      "c3": 0,
+      "c4": 0,
+      "old": 17.5,
+      "budget": 1.164,
+      "priorReduction": 1,
+      "boundedReduction": 1,
+      "priorOver": false
+    },
+    {
+      "dt": 0.25,
+      "c3": 0,
+      "c4": 0.05,
+      "old": 16.75,
+      "budget": 1.164,
+      "priorReduction": 1.25,
+      "boundedReduction": 1,
+      "priorOver": true
+    },
+    {
+      "dt": 0.25,
+      "c3": 0,
+      "c4": 0.1,
+      "old": 16,
+      "budget": 1.164,
+      "priorReduction": 1.25,
+      "boundedReduction": 1,
+      "priorOver": true
+    },
+    {
+      "dt": 0.25,
+      "c3": 0,
+      "c4": 0.25,
+      "old": 14,
+      "budget": 1.164,
+      "priorReduction": 1,
+      "boundedReduction": 1,
+      "priorOver": false
+    },
+    {
+      "dt": 0.25,
+      "c3": 0,
+      "c4": 0.5,
+      "old": 11.75,
+      "budget": 1.164,
+      "priorReduction": 1.25,
+      "boundedReduction": 1,
+      "priorOver": true
+    },
+    {
+      "dt": 0.25,
+      "c3": 0,
+      "c4": 1,
+      "old": 8.75,
+      "budget": 0.873,
+      "priorReduction": 0.75,
+      "boundedReduction": 0.75,
+      "priorOver": false
+    },
+    {
+      "dt": 0.25,
+      "c3": 0.05,
+      "c4": 0,
+      "old": 17.5,
+      "budget": 1.108571,
+      "priorReduction": 1,
+      "boundedReduction": 1,
+      "priorOver": false
+    },
+    {
+      "dt": 0.25,
+      "c3": 0.05,
+      "c4": 0.05,
+      "old": 16.75,
+      "budget": 1.108571,
+      "priorReduction": 1,
+      "boundedReduction": 1,
+      "priorOver": false
+    },
+    {
+      "dt": 0.25,
+      "c3": 0.05,
+      "c4": 0.1,
+      "old": 16,
+      "budget": 1.108571,
+      "priorReduction": 1,
+      "boundedReduction": 1,
+      "priorOver": false
+    },
+    {
+      "dt": 0.25,
+      "c3": 0.05,
+      "c4": 0.25,
+      "old": 14,
+      "budget": 1.108571,
+      "priorReduction": 1,
+      "boundedReduction": 1,
+      "priorOver": false
+    },
+    {
+      "dt": 0.25,
+      "c3": 0.05,
+      "c4": 0.5,
+      "old": 11.75,
+      "budget": 1.108571,
+      "priorReduction": 1,
+      "boundedReduction": 1,
+      "priorOver": false
+    },
+    {
+      "dt": 0.25,
+      "c3": 0.05,
+      "c4": 1,
+      "old": 8.75,
+      "budget": 0.873,
+      "priorReduction": 0.75,
+      "boundedReduction": 0.75,
+      "priorOver": false
+    },
+    {
+      "dt": 0.25,
+      "c3": 0.1,
+      "c4": 0,
+      "old": 17.5,
+      "budget": 1.058182,
+      "priorReduction": 1,
+      "boundedReduction": 1,
+      "priorOver": false
+    },
+    {
+      "dt": 0.25,
+      "c3": 0.1,
+      "c4": 0.05,
+      "old": 16.75,
+      "budget": 1.058182,
+      "priorReduction": 1,
+      "boundedReduction": 1,
+      "priorOver": false
+    },
+    {
+      "dt": 0.25,
+      "c3": 0.1,
+      "c4": 0.1,
+      "old": 16,
+      "budget": 1.058182,
+      "priorReduction": 1,
+      "boundedReduction": 1,
+      "priorOver": false
+    },
+    {
+      "dt": 0.25,
+      "c3": 0.1,
+      "c4": 0.25,
+      "old": 14,
+      "budget": 1.058182,
+      "priorReduction": 1,
+      "boundedReduction": 1,
+      "priorOver": false
+    },
+    {
+      "dt": 0.25,
+      "c3": 0.1,
+      "c4": 0.5,
+      "old": 11.75,
+      "budget": 1.058182,
+      "priorReduction": 1,
+      "boundedReduction": 1,
+      "priorOver": false
+    },
+    {
+      "dt": 0.25,
+      "c3": 0.1,
+      "c4": 1,
+      "old": 8.75,
+      "budget": 0.873,
+      "priorReduction": 0.75,
+      "boundedReduction": 0.75,
+      "priorOver": false
+    },
+    {
+      "dt": 0.25,
+      "c3": 0.25,
+      "c4": 0,
+      "old": 17.5,
+      "budget": 0.9312,
+      "priorReduction": 0.75,
+      "boundedReduction": 0.75,
+      "priorOver": false
+    },
+    {
+      "dt": 0.25,
+      "c3": 0.25,
+      "c4": 0.05,
+      "old": 16.75,
+      "budget": 0.9312,
+      "priorReduction": 1,
+      "boundedReduction": 0.75,
+      "priorOver": true
+    },
+    {
+      "dt": 0.25,
+      "c3": 0.25,
+      "c4": 0.1,
+      "old": 16,
+      "budget": 0.9312,
+      "priorReduction": 1,
+      "boundedReduction": 0.75,
+      "priorOver": true
+    },
+    {
+      "dt": 0.25,
+      "c3": 0.25,
+      "c4": 0.25,
+      "old": 14,
+      "budget": 0.9312,
+      "priorReduction": 0.75,
+      "boundedReduction": 0.75,
+      "priorOver": false
+    },
+    {
+      "dt": 0.25,
+      "c3": 0.25,
+      "c4": 0.5,
+      "old": 11.75,
+      "budget": 0.9312,
+      "priorReduction": 1,
+      "boundedReduction": 0.75,
+      "priorOver": true
+    },
+    {
+      "dt": 0.25,
+      "c3": 0.25,
+      "c4": 1,
+      "old": 8.75,
+      "budget": 0.873,
+      "priorReduction": 0.75,
+      "boundedReduction": 0.75,
+      "priorOver": false
+    },
+    {
+      "dt": 0.25,
+      "c3": 0.5,
+      "c4": 0,
+      "old": 17.5,
+      "budget": 0.776,
+      "priorReduction": 0.75,
+      "boundedReduction": 0.75,
+      "priorOver": false
+    },
+    {
+      "dt": 0.25,
+      "c3": 0.5,
+      "c4": 0.05,
+      "old": 16.75,
+      "budget": 0.776,
+      "priorReduction": 0.75,
+      "boundedReduction": 0.75,
+      "priorOver": false
+    },
+    {
+      "dt": 0.25,
+      "c3": 0.5,
+      "c4": 0.1,
+      "old": 16,
+      "budget": 0.776,
+      "priorReduction": 0.75,
+      "boundedReduction": 0.75,
+      "priorOver": false
+    },
+    {
+      "dt": 0.25,
+      "c3": 0.5,
+      "c4": 0.25,
+      "old": 14,
+      "budget": 0.776,
+      "priorReduction": 0.75,
+      "boundedReduction": 0.75,
+      "priorOver": false
+    },
+    {
+      "dt": 0.25,
+      "c3": 0.5,
+      "c4": 0.5,
+      "old": 11.75,
+      "budget": 0.776,
+      "priorReduction": 0.75,
+      "boundedReduction": 0.75,
+      "priorOver": false
+    },
+    {
+      "dt": 0.25,
+      "c3": 0.5,
+      "c4": 1,
+      "old": 8.75,
+      "budget": 0.776,
+      "priorReduction": 0.75,
+      "boundedReduction": 0.75,
+      "priorOver": false
+    },
+    {
+      "dt": 0.25,
+      "c3": 1,
+      "c4": 0,
+      "old": 17.5,
+      "budget": 0.582,
+      "priorReduction": 0.5,
+      "boundedReduction": 0.5,
+      "priorOver": false
+    },
+    {
+      "dt": 0.25,
+      "c3": 1,
+      "c4": 0.05,
+      "old": 16.75,
+      "budget": 0.582,
+      "priorReduction": 0.5,
+      "boundedReduction": 0.5,
+      "priorOver": false
+    },
+    {
+      "dt": 0.25,
+      "c3": 1,
+      "c4": 0.1,
+      "old": 16,
+      "budget": 0.582,
+      "priorReduction": 0.5,
+      "boundedReduction": 0.5,
+      "priorOver": false
+    },
+    {
+      "dt": 0.25,
+      "c3": 1,
+      "c4": 0.25,
+      "old": 14,
+      "budget": 0.582,
+      "priorReduction": 0.5,
+      "boundedReduction": 0.5,
+      "priorOver": false
+    },
+    {
+      "dt": 0.25,
+      "c3": 1,
+      "c4": 0.5,
+      "old": 11.75,
+      "budget": 0.582,
+      "priorReduction": 0.5,
+      "boundedReduction": 0.5,
+      "priorOver": false
+    },
+    {
+      "dt": 0.25,
+      "c3": 1,
+      "c4": 1,
+      "old": 8.75,
+      "budget": 0.582,
+      "priorReduction": 0.5,
+      "boundedReduction": 0.5,
+      "priorOver": false
+    },
+    {
+      "dt": 0.05,
+      "c3": 0,
+      "c4": 0,
+      "old": 17.5,
+      "budget": 1.164,
+      "priorReduction": 1.2,
+      "boundedReduction": 1.15,
+      "priorOver": true
+    },
+    {
+      "dt": 0.05,
+      "c3": 0,
+      "c4": 0.05,
+      "old": 16.65,
+      "budget": 1.164,
+      "priorReduction": 1.15,
+      "boundedReduction": 1.15,
+      "priorOver": false
+    },
+    {
+      "dt": 0.05,
+      "c3": 0,
+      "c4": 0.1,
+      "old": 15.9,
+      "budget": 1.164,
+      "priorReduction": 1.15,
+      "boundedReduction": 1.15,
+      "priorOver": false
+    },
+    {
+      "dt": 0.05,
+      "c3": 0,
+      "c4": 0.25,
+      "old": 14,
+      "budget": 1.164,
+      "priorReduction": 1.15,
+      "boundedReduction": 1.15,
+      "priorOver": false
+    },
+    {
+      "dt": 0.05,
+      "c3": 0,
+      "c4": 0.5,
+      "old": 11.65,
+      "budget": 1.164,
+      "priorReduction": 1.15,
+      "boundedReduction": 1.15,
+      "priorOver": false
+    },
+    {
+      "dt": 0.05,
+      "c3": 0,
+      "c4": 1,
+      "old": 8.75,
+      "budget": 0.873,
+      "priorReduction": 0.85,
+      "boundedReduction": 0.85,
+      "priorOver": false
+    },
+    {
+      "dt": 0.05,
+      "c3": 0.05,
+      "c4": 0,
+      "old": 17.5,
+      "budget": 1.108571,
+      "priorReduction": 1.1,
+      "boundedReduction": 1.1,
+      "priorOver": false
+    },
+    {
+      "dt": 0.05,
+      "c3": 0.05,
+      "c4": 0.05,
+      "old": 16.65,
+      "budget": 1.108571,
+      "priorReduction": 1.1,
+      "boundedReduction": 1.1,
+      "priorOver": false
+    },
+    {
+      "dt": 0.05,
+      "c3": 0.05,
+      "c4": 0.1,
+      "old": 15.9,
+      "budget": 1.108571,
+      "priorReduction": 1.1,
+      "boundedReduction": 1.1,
+      "priorOver": false
+    },
+    {
+      "dt": 0.05,
+      "c3": 0.05,
+      "c4": 0.25,
+      "old": 14,
+      "budget": 1.108571,
+      "priorReduction": 1.1,
+      "boundedReduction": 1.1,
+      "priorOver": false
+    },
+    {
+      "dt": 0.05,
+      "c3": 0.05,
+      "c4": 0.5,
+      "old": 11.65,
+      "budget": 1.108571,
+      "priorReduction": 1.1,
+      "boundedReduction": 1.1,
+      "priorOver": false
+    },
+    {
+      "dt": 0.05,
+      "c3": 0.05,
+      "c4": 1,
+      "old": 8.75,
+      "budget": 0.873,
+      "priorReduction": 0.85,
+      "boundedReduction": 0.85,
+      "priorOver": false
+    },
+    {
+      "dt": 0.05,
+      "c3": 0.1,
+      "c4": 0,
+      "old": 17.5,
+      "budget": 1.058182,
+      "priorReduction": 1.05,
+      "boundedReduction": 1.05,
+      "priorOver": false
+    },
+    {
+      "dt": 0.05,
+      "c3": 0.1,
+      "c4": 0.05,
+      "old": 16.65,
+      "budget": 1.058182,
+      "priorReduction": 1.05,
+      "boundedReduction": 1.05,
+      "priorOver": false
+    },
+    {
+      "dt": 0.05,
+      "c3": 0.1,
+      "c4": 0.1,
+      "old": 15.9,
+      "budget": 1.058182,
+      "priorReduction": 1.05,
+      "boundedReduction": 1.05,
+      "priorOver": false
+    },
+    {
+      "dt": 0.05,
+      "c3": 0.1,
+      "c4": 0.25,
+      "old": 14,
+      "budget": 1.058182,
+      "priorReduction": 1.05,
+      "boundedReduction": 1.05,
+      "priorOver": false
+    },
+    {
+      "dt": 0.05,
+      "c3": 0.1,
+      "c4": 0.5,
+      "old": 11.65,
+      "budget": 1.058182,
+      "priorReduction": 1.05,
+      "boundedReduction": 1.05,
+      "priorOver": false
+    },
+    {
+      "dt": 0.05,
+      "c3": 0.1,
+      "c4": 1,
+      "old": 8.75,
+      "budget": 0.873,
+      "priorReduction": 0.85,
+      "boundedReduction": 0.85,
+      "priorOver": false
+    },
+    {
+      "dt": 0.05,
+      "c3": 0.25,
+      "c4": 0,
+      "old": 17.5,
+      "budget": 0.9312,
+      "priorReduction": 0.95,
+      "boundedReduction": 0.9,
+      "priorOver": true
+    },
+    {
+      "dt": 0.05,
+      "c3": 0.25,
+      "c4": 0.05,
+      "old": 16.65,
+      "budget": 0.9312,
+      "priorReduction": 0.95,
+      "boundedReduction": 0.9,
+      "priorOver": true
+    },
+    {
+      "dt": 0.05,
+      "c3": 0.25,
+      "c4": 0.1,
+      "old": 15.9,
+      "budget": 0.9312,
+      "priorReduction": 0.95,
+      "boundedReduction": 0.9,
+      "priorOver": true
+    },
+    {
+      "dt": 0.05,
+      "c3": 0.25,
+      "c4": 0.25,
+      "old": 14,
+      "budget": 0.9312,
+      "priorReduction": 0.95,
+      "boundedReduction": 0.9,
+      "priorOver": true
+    },
+    {
+      "dt": 0.05,
+      "c3": 0.25,
+      "c4": 0.5,
+      "old": 11.65,
+      "budget": 0.9312,
+      "priorReduction": 0.9,
+      "boundedReduction": 0.9,
+      "priorOver": false
+    },
+    {
+      "dt": 0.05,
+      "c3": 0.25,
+      "c4": 1,
+      "old": 8.75,
+      "budget": 0.873,
+      "priorReduction": 0.85,
+      "boundedReduction": 0.85,
+      "priorOver": false
+    },
+    {
+      "dt": 0.05,
+      "c3": 0.5,
+      "c4": 0,
+      "old": 17.5,
+      "budget": 0.776,
+      "priorReduction": 0.8,
+      "boundedReduction": 0.75,
+      "priorOver": true
+    },
+    {
+      "dt": 0.05,
+      "c3": 0.5,
+      "c4": 0.05,
+      "old": 16.65,
+      "budget": 0.776,
+      "priorReduction": 0.75,
+      "boundedReduction": 0.75,
+      "priorOver": false
+    },
+    {
+      "dt": 0.05,
+      "c3": 0.5,
+      "c4": 0.1,
+      "old": 15.9,
+      "budget": 0.776,
+      "priorReduction": 0.8,
+      "boundedReduction": 0.75,
+      "priorOver": true
+    },
+    {
+      "dt": 0.05,
+      "c3": 0.5,
+      "c4": 0.25,
+      "old": 14,
+      "budget": 0.776,
+      "priorReduction": 0.8,
+      "boundedReduction": 0.75,
+      "priorOver": true
+    },
+    {
+      "dt": 0.05,
+      "c3": 0.5,
+      "c4": 0.5,
+      "old": 11.65,
+      "budget": 0.776,
+      "priorReduction": 0.75,
+      "boundedReduction": 0.75,
+      "priorOver": false
+    },
+    {
+      "dt": 0.05,
+      "c3": 0.5,
+      "c4": 1,
+      "old": 8.75,
+      "budget": 0.776,
+      "priorReduction": 0.75,
+      "boundedReduction": 0.75,
+      "priorOver": false
+    },
+    {
+      "dt": 0.05,
+      "c3": 1,
+      "c4": 0,
+      "old": 17.5,
+      "budget": 0.582,
+      "priorReduction": 0.6,
+      "boundedReduction": 0.55,
+      "priorOver": true
+    },
+    {
+      "dt": 0.05,
+      "c3": 1,
+      "c4": 0.05,
+      "old": 16.65,
+      "budget": 0.582,
+      "priorReduction": 0.6,
+      "boundedReduction": 0.55,
+      "priorOver": true
+    },
+    {
+      "dt": 0.05,
+      "c3": 1,
+      "c4": 0.1,
+      "old": 15.9,
+      "budget": 0.582,
+      "priorReduction": 0.6,
+      "boundedReduction": 0.55,
+      "priorOver": true
+    },
+    {
+      "dt": 0.05,
+      "c3": 1,
+      "c4": 0.25,
+      "old": 14,
+      "budget": 0.582,
+      "priorReduction": 0.6,
+      "boundedReduction": 0.55,
+      "priorOver": true
+    },
+    {
+      "dt": 0.05,
+      "c3": 1,
+      "c4": 0.5,
+      "old": 11.65,
+      "budget": 0.582,
+      "priorReduction": 0.55,
+      "boundedReduction": 0.55,
+      "priorOver": false
+    },
+    {
+      "dt": 0.05,
+      "c3": 1,
+      "c4": 1,
+      "old": 8.75,
+      "budget": 0.582,
+      "priorReduction": 0.6,
+      "boundedReduction": 0.55,
+      "priorOver": true
+    }
+  ],
+  "predicates": [
+    {
+      "name": "valid_boundary",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "owner",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "encounter",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "generation",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "parent",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "original",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "live",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "positive",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "unused",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "at_expiry",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "after_expiry",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "A03_due_before_expiry",
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "root": [
+    {
+      "purity": 0,
+      "perfected": 0,
+      "resonance": 1,
+      "matchingEffect": 0,
+      "matchingResistance": 0,
+      "metalPen": 0,
+      "woodHP": 0,
+      "waterAttackCast": 0,
+      "fireOutgoing": 0,
+      "earthDefense": 0,
+      "cooldown": 0,
+      "duration": 0,
+      "range": 0
+    },
+    {
+      "purity": 0,
+      "perfected": 1,
+      "resonance": 1.1,
+      "matchingEffect": 0,
+      "matchingResistance": 0,
+      "metalPen": 0,
+      "woodHP": 0,
+      "waterAttackCast": 0,
+      "fireOutgoing": 0,
+      "earthDefense": 0,
+      "cooldown": 0,
+      "duration": 0,
+      "range": 0
+    },
+    {
+      "purity": 0,
+      "perfected": 2,
+      "resonance": 1.25,
+      "matchingEffect": 0,
+      "matchingResistance": 0,
+      "metalPen": 0,
+      "woodHP": 0,
+      "waterAttackCast": 0,
+      "fireOutgoing": 0,
+      "earthDefense": 0,
+      "cooldown": 0,
+      "duration": 0,
+      "range": 0
+    },
+    {
+      "purity": 0,
+      "perfected": 3,
+      "resonance": 1.45,
+      "matchingEffect": 0,
+      "matchingResistance": 0,
+      "metalPen": 0,
+      "woodHP": 0,
+      "waterAttackCast": 0,
+      "fireOutgoing": 0,
+      "earthDefense": 0,
+      "cooldown": 0,
+      "duration": 0,
+      "range": 0
+    },
+    {
+      "purity": 0,
+      "perfected": 4,
+      "resonance": 1.7,
+      "matchingEffect": 0,
+      "matchingResistance": 0,
+      "metalPen": 0,
+      "woodHP": 0,
+      "waterAttackCast": 0,
+      "fireOutgoing": 0,
+      "earthDefense": 0,
+      "cooldown": 0,
+      "duration": 0,
+      "range": 0
+    },
+    {
+      "purity": 1,
+      "perfected": 0,
+      "resonance": 1,
+      "matchingEffect": 0.003,
+      "matchingResistance": 0.0015,
+      "metalPen": 0.001,
+      "woodHP": 0.0012,
+      "waterAttackCast": 0.0008,
+      "fireOutgoing": 0.001,
+      "earthDefense": 0.0012,
+      "cooldown": 0,
+      "duration": 0,
+      "range": 0
+    },
+    {
+      "purity": 1,
+      "perfected": 1,
+      "resonance": 1.1,
+      "matchingEffect": 0.0033,
+      "matchingResistance": 0.00165,
+      "metalPen": 0.0011,
+      "woodHP": 0.00132,
+      "waterAttackCast": 0.00088,
+      "fireOutgoing": 0.0011,
+      "earthDefense": 0.00132,
+      "cooldown": 0,
+      "duration": 0,
+      "range": 0
+    },
+    {
+      "purity": 1,
+      "perfected": 2,
+      "resonance": 1.25,
+      "matchingEffect": 0.00375,
+      "matchingResistance": 0.001875,
+      "metalPen": 0.00125,
+      "woodHP": 0.0015,
+      "waterAttackCast": 0.001,
+      "fireOutgoing": 0.00125,
+      "earthDefense": 0.0015,
+      "cooldown": 0,
+      "duration": 0,
+      "range": 0
+    },
+    {
+      "purity": 1,
+      "perfected": 3,
+      "resonance": 1.45,
+      "matchingEffect": 0.00435,
+      "matchingResistance": 0.002175,
+      "metalPen": 0.00145,
+      "woodHP": 0.00174,
+      "waterAttackCast": 0.00116,
+      "fireOutgoing": 0.00145,
+      "earthDefense": 0.00174,
+      "cooldown": 0,
+      "duration": 0,
+      "range": 0
+    },
+    {
+      "purity": 1,
+      "perfected": 4,
+      "resonance": 1.7,
+      "matchingEffect": 0.0051,
+      "matchingResistance": 0.00255,
+      "metalPen": 0.0017,
+      "woodHP": 0.00204,
+      "waterAttackCast": 0.00136,
+      "fireOutgoing": 0.0017,
+      "earthDefense": 0.00204,
+      "cooldown": 0,
+      "duration": 0,
+      "range": 0
+    },
+    {
+      "purity": 50,
+      "perfected": 0,
+      "resonance": 1,
+      "matchingEffect": 0.15,
+      "matchingResistance": 0.075,
+      "metalPen": 0.05,
+      "woodHP": 0.06,
+      "waterAttackCast": 0.04,
+      "fireOutgoing": 0.05,
+      "earthDefense": 0.06,
+      "cooldown": 0,
+      "duration": 0,
+      "range": 0
+    },
+    {
+      "purity": 50,
+      "perfected": 1,
+      "resonance": 1.1,
+      "matchingEffect": 0.165,
+      "matchingResistance": 0.0825,
+      "metalPen": 0.055,
+      "woodHP": 0.066,
+      "waterAttackCast": 0.044,
+      "fireOutgoing": 0.055,
+      "earthDefense": 0.066,
+      "cooldown": 0,
+      "duration": 0,
+      "range": 0
+    },
+    {
+      "purity": 50,
+      "perfected": 2,
+      "resonance": 1.25,
+      "matchingEffect": 0.1875,
+      "matchingResistance": 0.09375,
+      "metalPen": 0.0625,
+      "woodHP": 0.075,
+      "waterAttackCast": 0.05,
+      "fireOutgoing": 0.0625,
+      "earthDefense": 0.075,
+      "cooldown": 0,
+      "duration": 0,
+      "range": 0
+    },
+    {
+      "purity": 50,
+      "perfected": 3,
+      "resonance": 1.45,
+      "matchingEffect": 0.2175,
+      "matchingResistance": 0.10875,
+      "metalPen": 0.0725,
+      "woodHP": 0.087,
+      "waterAttackCast": 0.058,
+      "fireOutgoing": 0.0725,
+      "earthDefense": 0.087,
+      "cooldown": 0,
+      "duration": 0,
+      "range": 0
+    },
+    {
+      "purity": 50,
+      "perfected": 4,
+      "resonance": 1.7,
+      "matchingEffect": 0.255,
+      "matchingResistance": 0.1275,
+      "metalPen": 0.085,
+      "woodHP": 0.102,
+      "waterAttackCast": 0.068,
+      "fireOutgoing": 0.085,
+      "earthDefense": 0.102,
+      "cooldown": 0,
+      "duration": 0,
+      "range": 0
+    },
+    {
+      "purity": 80,
+      "perfected": 0,
+      "resonance": 1,
+      "matchingEffect": 0.24,
+      "matchingResistance": 0.12,
+      "metalPen": 0.08,
+      "woodHP": 0.096,
+      "waterAttackCast": 0.064,
+      "fireOutgoing": 0.08,
+      "earthDefense": 0.096,
+      "cooldown": 0,
+      "duration": 0,
+      "range": 0
+    },
+    {
+      "purity": 80,
+      "perfected": 1,
+      "resonance": 1.1,
+      "matchingEffect": 0.264,
+      "matchingResistance": 0.132,
+      "metalPen": 0.088,
+      "woodHP": 0.1056,
+      "waterAttackCast": 0.0704,
+      "fireOutgoing": 0.088,
+      "earthDefense": 0.1056,
+      "cooldown": 0,
+      "duration": 0,
+      "range": 0
+    },
+    {
+      "purity": 80,
+      "perfected": 2,
+      "resonance": 1.25,
+      "matchingEffect": 0.3,
+      "matchingResistance": 0.15,
+      "metalPen": 0.1,
+      "woodHP": 0.12,
+      "waterAttackCast": 0.08,
+      "fireOutgoing": 0.1,
+      "earthDefense": 0.12,
+      "cooldown": 0,
+      "duration": 0,
+      "range": 0
+    },
+    {
+      "purity": 80,
+      "perfected": 3,
+      "resonance": 1.45,
+      "matchingEffect": 0.348,
+      "matchingResistance": 0.174,
+      "metalPen": 0.116,
+      "woodHP": 0.1392,
+      "waterAttackCast": 0.0928,
+      "fireOutgoing": 0.116,
+      "earthDefense": 0.1392,
+      "cooldown": 0,
+      "duration": 0,
+      "range": 0
+    },
+    {
+      "purity": 80,
+      "perfected": 4,
+      "resonance": 1.7,
+      "matchingEffect": 0.408,
+      "matchingResistance": 0.204,
+      "metalPen": 0.136,
+      "woodHP": 0.1632,
+      "waterAttackCast": 0.1088,
+      "fireOutgoing": 0.136,
+      "earthDefense": 0.1632,
+      "cooldown": 0,
+      "duration": 0,
+      "range": 0
+    },
+    {
+      "purity": 100,
+      "perfected": 1,
+      "resonance": 1.1,
+      "matchingEffect": 0.33,
+      "matchingResistance": 0.165,
+      "metalPen": 0.11,
+      "woodHP": 0.132,
+      "waterAttackCast": 0.088,
+      "fireOutgoing": 0.11,
+      "earthDefense": 0.132,
+      "cooldown": 0,
+      "duration": 0,
+      "range": 0
+    },
+    {
+      "purity": 100,
+      "perfected": 2,
+      "resonance": 1.25,
+      "matchingEffect": 0.375,
+      "matchingResistance": 0.1875,
+      "metalPen": 0.125,
+      "woodHP": 0.15,
+      "waterAttackCast": 0.1,
+      "fireOutgoing": 0.125,
+      "earthDefense": 0.15,
+      "cooldown": 0,
+      "duration": 0,
+      "range": 0
+    },
+    {
+      "purity": 100,
+      "perfected": 3,
+      "resonance": 1.45,
+      "matchingEffect": 0.435,
+      "matchingResistance": 0.2175,
+      "metalPen": 0.145,
+      "woodHP": 0.174,
+      "waterAttackCast": 0.116,
+      "fireOutgoing": 0.145,
+      "earthDefense": 0.174,
+      "cooldown": 0,
+      "duration": 0,
+      "range": 0
+    },
+    {
+      "purity": 100,
+      "perfected": 4,
+      "resonance": 1.7,
+      "matchingEffect": 0.51,
+      "matchingResistance": 0.255,
+      "metalPen": 0.17,
+      "woodHP": 0.204,
+      "waterAttackCast": 0.136,
+      "fireOutgoing": 0.17,
+      "earthDefense": 0.204,
+      "cooldown": 0,
+      "duration": 0,
+      "range": 0
+    },
+    {
+      "purity": 100,
+      "perfected": 5,
+      "resonance": 2,
+      "matchingEffect": 0.6,
+      "matchingResistance": 0.3,
+      "metalPen": 0.2,
+      "woodHP": 0.24,
+      "waterAttackCast": 0.16,
+      "fireOutgoing": 0.2,
+      "earthDefense": 0.24,
+      "cooldown": 0,
+      "duration": 0,
+      "range": 0
+    }
+  ],
+  "guardConflict": [
+    {
+      "metalPurity": 0,
+      "rawCapacity": 0.8,
+      "illustrativeScaled": 0.8,
+      "existingCandidateCap": 0.8,
+      "status": "HOLD_NO_DECLARED_ROOT_CONSUMER"
+    },
+    {
+      "metalPurity": 80,
+      "rawCapacity": 0.8,
+      "illustrativeScaled": 0.992,
+      "existingCandidateCap": 0.8,
+      "status": "HOLD_NO_DECLARED_ROOT_CONSUMER"
+    },
+    {
+      "metalPurity": 100,
+      "rawCapacity": 0.8,
+      "illustrativeScaled": 1.064,
+      "existingCandidateCap": 0.8,
+      "status": "HOLD_NO_DECLARED_ROOT_CONSUMER"
+    }
+  ],
+  "a04Rule": {
+    "exactId": "tmb.skill.spear.long_thuong.active_04.divine.b",
+    "sourceCd": 11.64,
+    "a03Cd": 7.76,
+    "worldFactor": 1.5,
+    "receiptLifetime": 3,
+    "refundFraction": 0.1,
+    "admission": "Same actor, encounter, target generation and live A01 receipt; original-target positive useful ordinary A04 single hit, target survives, not already consumed; A03 due >= expiry at impact. This conservative due predicate is not equivalent to earliest predicted release.",
+    "lethalHit": "Inherited own() requires a surviving target after impact; do not grant a post-death refund.",
+    "timer": "Current A04 only. For ceil-grid Q, oldDue=Q(start+C4), newDue=max(impact,Q(start+C4-budget),Q(oldDue-budget)); budget=min(.1*C3,.1*C4). Actual reduction must be bounded; zero benefit should not spend receipt (unselected refinement; rotation not rerun)."
+  },
+  "divine": [
+    {
+      "id": "tmb.skill.spear.basic.divine.base",
+      "parent": "tmb.skill.spear.basic.immortal.base",
+      "scope": null,
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "damage_ratio",
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.mobility.divine.base",
+      "parent": "tmb.skill.spear.mobility.immortal.base",
+      "scope": null,
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.pha_tran_thuong.active_01.divine.a",
+      "parent": "tmb.skill.spear.pha_tran_thuong.active_01.immortal.a",
+      "scope": null,
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "damage_ratio",
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.pha_tran_thuong.active_01.divine.b",
+      "parent": "tmb.skill.spear.pha_tran_thuong.active_01.immortal.b",
+      "scope": null,
+      "overlay": "PHA_B_AIM30_MISS_ONLY",
+      "element": "metal",
+      "sourceDelta": [
+        "damage_ratio",
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.pha_tran_thuong.active_02.divine.a",
+      "parent": "tmb.skill.spear.pha_tran_thuong.active_02.immortal.a",
+      "scope": null,
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "damage_ratio",
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.pha_tran_thuong.active_02.divine.b",
+      "parent": "tmb.skill.spear.pha_tran_thuong.active_02.immortal.b",
+      "scope": null,
+      "overlay": "PHA_B_AIM30_MISS_ONLY",
+      "element": "metal",
+      "sourceDelta": [
+        "damage_ratio",
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.pha_tran_thuong.active_03.divine.a",
+      "parent": "tmb.skill.spear.pha_tran_thuong.active_03.immortal.a",
+      "scope": null,
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "damage_ratio",
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.pha_tran_thuong.active_03.divine.b",
+      "parent": "tmb.skill.spear.pha_tran_thuong.active_03.immortal.b",
+      "scope": null,
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "damage_ratio",
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.pha_tran_thuong.active_04.divine.a",
+      "parent": "tmb.skill.spear.pha_tran_thuong.active_04.immortal.a",
+      "scope": null,
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "damage_ratio",
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.pha_tran_thuong.active_04.divine.b",
+      "parent": "tmb.skill.spear.pha_tran_thuong.active_04.immortal.b",
+      "scope": null,
+      "overlay": "PHA_B_AIM30_MISS_ONLY",
+      "element": "metal",
+      "sourceDelta": [
+        "damage_ratio",
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.pha_tran_thuong.ultimate.divine.a",
+      "parent": "tmb.skill.spear.pha_tran_thuong.ultimate.immortal.a",
+      "scope": null,
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "damage_ratio",
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.pha_tran_thuong.ultimate.divine.b",
+      "parent": "tmb.skill.spear.pha_tran_thuong.ultimate.immortal.b",
+      "scope": null,
+      "overlay": "PHA_B_AIM30_MISS_ONLY",
+      "element": "metal",
+      "sourceDelta": [
+        "damage_ratio",
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.pha_tran_thuong.passive_01.divine.a",
+      "parent": "tmb.skill.spear.pha_tran_thuong.passive_01.immortal.a",
+      "scope": [
+        "active_01",
+        "ultimate"
+      ],
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.pha_tran_thuong.passive_01.divine.b",
+      "parent": "tmb.skill.spear.pha_tran_thuong.passive_01.immortal.b",
+      "scope": [
+        "active_02",
+        "active_03"
+      ],
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.pha_tran_thuong.passive_02.divine.a",
+      "parent": "tmb.skill.spear.pha_tran_thuong.passive_02.immortal.a",
+      "scope": [
+        "basic"
+      ],
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.pha_tran_thuong.passive_02.divine.b",
+      "parent": "tmb.skill.spear.pha_tran_thuong.passive_02.immortal.b",
+      "scope": [
+        "basic"
+      ],
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.pha_tran_thuong.passive_03.divine.a",
+      "parent": "tmb.skill.spear.pha_tran_thuong.passive_03.immortal.a",
+      "scope": [
+        "active_01",
+        "active_04"
+      ],
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.pha_tran_thuong.passive_03.divine.b",
+      "parent": "tmb.skill.spear.pha_tran_thuong.passive_03.immortal.b",
+      "scope": [
+        "active_02",
+        "active_04"
+      ],
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.pha_tran_thuong.passive_04.divine.a",
+      "parent": "tmb.skill.spear.pha_tran_thuong.passive_04.immortal.a",
+      "scope": [
+        "active_01",
+        "active_04"
+      ],
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.pha_tran_thuong.passive_04.divine.b",
+      "parent": "tmb.skill.spear.pha_tran_thuong.passive_04.immortal.b",
+      "scope": [
+        "active_02",
+        "active_03"
+      ],
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.pha_tran_thuong.passive_05.divine.a",
+      "parent": "tmb.skill.spear.pha_tran_thuong.passive_05.immortal.a",
+      "scope": [
+        "incoming_direct"
+      ],
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.pha_tran_thuong.passive_05.divine.b",
+      "parent": "tmb.skill.spear.pha_tran_thuong.passive_05.immortal.b",
+      "scope": [
+        "incoming_direct"
+      ],
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.pha_tran_thuong.innate.divine.a",
+      "parent": "tmb.skill.spear.pha_tran_thuong.innate.immortal.a",
+      "scope": null,
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.pha_tran_thuong.innate.divine.b",
+      "parent": "tmb.skill.spear.pha_tran_thuong.innate.immortal.b",
+      "scope": null,
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.long_thuong.active_01.divine.a",
+      "parent": "tmb.skill.spear.long_thuong.active_01.immortal.a",
+      "scope": null,
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "damage_ratio",
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.long_thuong.active_01.divine.b",
+      "parent": "tmb.skill.spear.long_thuong.active_01.immortal.b",
+      "scope": null,
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "damage_ratio",
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.long_thuong.active_02.divine.a",
+      "parent": "tmb.skill.spear.long_thuong.active_02.immortal.a",
+      "scope": null,
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "damage_ratio",
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.long_thuong.active_02.divine.b",
+      "parent": "tmb.skill.spear.long_thuong.active_02.immortal.b",
+      "scope": null,
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "damage_ratio",
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.long_thuong.active_03.divine.a",
+      "parent": "tmb.skill.spear.long_thuong.active_03.immortal.a",
+      "scope": null,
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "damage_ratio",
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.long_thuong.active_03.divine.b",
+      "parent": "tmb.skill.spear.long_thuong.active_03.immortal.b",
+      "scope": null,
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "damage_ratio",
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.long_thuong.active_04.divine.a",
+      "parent": "tmb.skill.spear.long_thuong.active_04.immortal.a",
+      "scope": null,
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "damage_ratio",
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.long_thuong.active_04.divine.b",
+      "parent": "tmb.skill.spear.long_thuong.active_04.immortal.b",
+      "scope": null,
+      "overlay": "LONG_B_SINGLE_FALLBACK",
+      "element": "metal",
+      "sourceDelta": [
+        "damage_ratio",
+        "parent_skill_id"
+      ],
+      "disposition": "RESEARCH_ONLY_EXACT_A04"
+    },
+    {
+      "id": "tmb.skill.spear.long_thuong.ultimate.divine.a",
+      "parent": "tmb.skill.spear.long_thuong.ultimate.immortal.a",
+      "scope": null,
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "damage_ratio",
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.long_thuong.ultimate.divine.b",
+      "parent": "tmb.skill.spear.long_thuong.ultimate.immortal.b",
+      "scope": null,
+      "overlay": "LONG_B_SINGLE_FALLBACK",
+      "element": "metal",
+      "sourceDelta": [
+        "damage_ratio",
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.long_thuong.passive_01.divine.a",
+      "parent": "tmb.skill.spear.long_thuong.passive_01.immortal.a",
+      "scope": [
+        "active_01",
+        "active_02"
+      ],
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.long_thuong.passive_01.divine.b",
+      "parent": "tmb.skill.spear.long_thuong.passive_01.immortal.b",
+      "scope": [
+        "active_03",
+        "active_04"
+      ],
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.long_thuong.passive_02.divine.a",
+      "parent": "tmb.skill.spear.long_thuong.passive_02.immortal.a",
+      "scope": [
+        "basic"
+      ],
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.long_thuong.passive_02.divine.b",
+      "parent": "tmb.skill.spear.long_thuong.passive_02.immortal.b",
+      "scope": [
+        "basic"
+      ],
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.long_thuong.passive_03.divine.a",
+      "parent": "tmb.skill.spear.long_thuong.passive_03.immortal.a",
+      "scope": [
+        "active_01",
+        "active_02"
+      ],
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.long_thuong.passive_03.divine.b",
+      "parent": "tmb.skill.spear.long_thuong.passive_03.immortal.b",
+      "scope": [
+        "active_03",
+        "active_04"
+      ],
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.long_thuong.passive_04.divine.a",
+      "parent": "tmb.skill.spear.long_thuong.passive_04.immortal.a",
+      "scope": [
+        "active_01",
+        "active_02"
+      ],
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.long_thuong.passive_04.divine.b",
+      "parent": "tmb.skill.spear.long_thuong.passive_04.immortal.b",
+      "scope": [
+        "active_03",
+        "active_04"
+      ],
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.long_thuong.passive_05.divine.a",
+      "parent": "tmb.skill.spear.long_thuong.passive_05.immortal.a",
+      "scope": [
+        "ultimate"
+      ],
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.long_thuong.passive_05.divine.b",
+      "parent": "tmb.skill.spear.long_thuong.passive_05.immortal.b",
+      "scope": [
+        "ultimate"
+      ],
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.long_thuong.innate.divine.a",
+      "parent": "tmb.skill.spear.long_thuong.innate.immortal.a",
+      "scope": null,
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.long_thuong.innate.divine.b",
+      "parent": "tmb.skill.spear.long_thuong.innate.immortal.b",
+      "scope": null,
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.ho_quan_thuong.active_01.divine.a",
+      "parent": "tmb.skill.spear.ho_quan_thuong.active_01.immortal.a",
+      "scope": null,
+      "overlay": "HO_A_COMMITTED_AFTER_RELEASE_SELECTOR",
+      "element": "metal",
+      "sourceDelta": [
+        "power",
+        "guard_capacity_ratio",
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.ho_quan_thuong.active_01.divine.b",
+      "parent": "tmb.skill.spear.ho_quan_thuong.active_01.immortal.b",
+      "scope": null,
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "power",
+        "guard_capacity_ratio",
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.ho_quan_thuong.active_02.divine.a",
+      "parent": "tmb.skill.spear.ho_quan_thuong.active_02.immortal.a",
+      "scope": null,
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "damage_ratio",
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.ho_quan_thuong.active_02.divine.b",
+      "parent": "tmb.skill.spear.ho_quan_thuong.active_02.immortal.b",
+      "scope": null,
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "damage_ratio",
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.ho_quan_thuong.active_03.divine.a",
+      "parent": "tmb.skill.spear.ho_quan_thuong.active_03.immortal.a",
+      "scope": null,
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "power",
+        "guard_capacity_ratio",
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.ho_quan_thuong.active_03.divine.b",
+      "parent": "tmb.skill.spear.ho_quan_thuong.active_03.immortal.b",
+      "scope": null,
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "power",
+        "guard_capacity_ratio",
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.ho_quan_thuong.active_04.divine.a",
+      "parent": "tmb.skill.spear.ho_quan_thuong.active_04.immortal.a",
+      "scope": null,
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "damage_ratio",
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.ho_quan_thuong.active_04.divine.b",
+      "parent": "tmb.skill.spear.ho_quan_thuong.active_04.immortal.b",
+      "scope": null,
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "damage_ratio",
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.ho_quan_thuong.ultimate.divine.a",
+      "parent": "tmb.skill.spear.ho_quan_thuong.ultimate.immortal.a",
+      "scope": null,
+      "overlay": "HO_A_COMMITTED_AFTER_RELEASE_SELECTOR",
+      "element": "metal",
+      "sourceDelta": [
+        "power",
+        "guard_capacity_ratio",
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.ho_quan_thuong.ultimate.divine.b",
+      "parent": "tmb.skill.spear.ho_quan_thuong.ultimate.immortal.b",
+      "scope": null,
+      "overlay": "HO_B_SELF_ULTIMATE",
+      "element": "metal",
+      "sourceDelta": [
+        "power",
+        "guard_capacity_ratio",
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.ho_quan_thuong.passive_01.divine.a",
+      "parent": "tmb.skill.spear.ho_quan_thuong.passive_01.immortal.a",
+      "scope": [
+        "incoming_direct"
+      ],
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.ho_quan_thuong.passive_01.divine.b",
+      "parent": "tmb.skill.spear.ho_quan_thuong.passive_01.immortal.b",
+      "scope": [
+        "incoming_direct"
+      ],
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.ho_quan_thuong.passive_02.divine.a",
+      "parent": "tmb.skill.spear.ho_quan_thuong.passive_02.immortal.a",
+      "scope": [
+        "active_02",
+        "active_04"
+      ],
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.ho_quan_thuong.passive_02.divine.b",
+      "parent": "tmb.skill.spear.ho_quan_thuong.passive_02.immortal.b",
+      "scope": [
+        "active_02",
+        "active_04"
+      ],
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.ho_quan_thuong.passive_03.divine.a",
+      "parent": "tmb.skill.spear.ho_quan_thuong.passive_03.immortal.a",
+      "scope": [
+        "active_01",
+        "ultimate"
+      ],
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.ho_quan_thuong.passive_03.divine.b",
+      "parent": "tmb.skill.spear.ho_quan_thuong.passive_03.immortal.b",
+      "scope": [
+        "active_03",
+        "active_02"
+      ],
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.ho_quan_thuong.passive_04.divine.a",
+      "parent": "tmb.skill.spear.ho_quan_thuong.passive_04.immortal.a",
+      "scope": [
+        "active_01",
+        "ultimate"
+      ],
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.ho_quan_thuong.passive_04.divine.b",
+      "parent": "tmb.skill.spear.ho_quan_thuong.passive_04.immortal.b",
+      "scope": [
+        "active_03",
+        "active_04"
+      ],
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.ho_quan_thuong.passive_05.divine.a",
+      "parent": "tmb.skill.spear.ho_quan_thuong.passive_05.immortal.a",
+      "scope": [
+        "incoming_direct"
+      ],
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.ho_quan_thuong.passive_05.divine.b",
+      "parent": "tmb.skill.spear.ho_quan_thuong.passive_05.immortal.b",
+      "scope": [
+        "incoming_direct"
+      ],
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.ho_quan_thuong.innate.divine.a",
+      "parent": "tmb.skill.spear.ho_quan_thuong.innate.immortal.a",
+      "scope": [
+        "incoming_direct"
+      ],
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    },
+    {
+      "id": "tmb.skill.spear.ho_quan_thuong.innate.divine.b",
+      "parent": "tmb.skill.spear.ho_quan_thuong.innate.immortal.b",
+      "scope": [
+        "incoming_direct"
+      ],
+      "overlay": null,
+      "element": "metal",
+      "sourceDelta": [
+        "parent_skill_id"
+      ],
+      "disposition": "RETAIN_PARENT_HOLD"
+    }
+  ],
+  "passive": [
+    {
+      "family": "tmb.skill.spear.pha_tran_thuong.passive_01",
+      "slot": "passive_01",
+      "forms": 5,
+      "scopes": [
+        {
+          "id": "tmb.skill.spear.pha_tran_thuong.passive_01.divine.a",
+          "scope": [
+            "active_01",
+            "ultimate"
+          ],
+          "source": {
+            "outgoing_factor": 0.025
+          }
+        },
+        {
+          "id": "tmb.skill.spear.pha_tran_thuong.passive_01.divine.b",
+          "scope": [
+            "active_02",
+            "active_03"
+          ],
+          "source": {
+            "outgoing_factor": 0.025
+          }
+        }
+      ]
+    },
+    {
+      "family": "tmb.skill.spear.pha_tran_thuong.passive_02",
+      "slot": "passive_02",
+      "forms": 5,
+      "scopes": [
+        {
+          "id": "tmb.skill.spear.pha_tran_thuong.passive_02.divine.a",
+          "scope": [
+            "basic"
+          ],
+          "source": {
+            "attack_speed_factor": 0.03
+          }
+        },
+        {
+          "id": "tmb.skill.spear.pha_tran_thuong.passive_02.divine.b",
+          "scope": [
+            "basic"
+          ],
+          "source": {
+            "attack_speed_factor": 0.03
+          }
+        }
+      ]
+    },
+    {
+      "family": "tmb.skill.spear.pha_tran_thuong.passive_03",
+      "slot": "passive_03",
+      "forms": 5,
+      "scopes": [
+        {
+          "id": "tmb.skill.spear.pha_tran_thuong.passive_03.divine.a",
+          "scope": [
+            "active_01",
+            "active_04"
+          ],
+          "source": {
+            "cast_speed_factor": 0.025
+          }
+        },
+        {
+          "id": "tmb.skill.spear.pha_tran_thuong.passive_03.divine.b",
+          "scope": [
+            "active_02",
+            "active_04"
+          ],
+          "source": {
+            "cast_speed_factor": 0.025
+          }
+        }
+      ]
+    },
+    {
+      "family": "tmb.skill.spear.pha_tran_thuong.passive_04",
+      "slot": "passive_04",
+      "forms": 5,
+      "scopes": [
+        {
+          "id": "tmb.skill.spear.pha_tran_thuong.passive_04.divine.a",
+          "scope": [
+            "active_01",
+            "active_04"
+          ],
+          "source": {
+            "cooldown_recovery_factor": 0.025
+          }
+        },
+        {
+          "id": "tmb.skill.spear.pha_tran_thuong.passive_04.divine.b",
+          "scope": [
+            "active_02",
+            "active_03"
+          ],
+          "source": {
+            "cooldown_recovery_factor": 0.025
+          }
+        }
+      ]
+    },
+    {
+      "family": "tmb.skill.spear.pha_tran_thuong.passive_05",
+      "slot": "passive_05",
+      "forms": 7,
+      "scopes": [
+        {
+          "id": "tmb.skill.spear.pha_tran_thuong.passive_05.divine.a",
+          "scope": [
+            "incoming_direct"
+          ],
+          "source": {
+            "guard_factor": 0.035
+          }
+        },
+        {
+          "id": "tmb.skill.spear.pha_tran_thuong.passive_05.divine.b",
+          "scope": [
+            "incoming_direct"
+          ],
+          "source": {
+            "guard_factor": 0.035
+          }
+        }
+      ]
+    },
+    {
+      "family": "tmb.skill.spear.pha_tran_thuong.innate",
+      "slot": "innate",
+      "forms": 5,
+      "scopes": [
+        {
+          "id": "tmb.skill.spear.pha_tran_thuong.innate.divine.a",
+          "scope": null,
+          "source": {
+            "outgoing_factor": 0.025
+          }
+        },
+        {
+          "id": "tmb.skill.spear.pha_tran_thuong.innate.divine.b",
+          "scope": null,
+          "source": {
+            "outgoing_factor": 0.025
+          }
+        }
+      ]
+    },
+    {
+      "family": "tmb.skill.spear.long_thuong.passive_01",
+      "slot": "passive_01",
+      "forms": 5,
+      "scopes": [
+        {
+          "id": "tmb.skill.spear.long_thuong.passive_01.divine.a",
+          "scope": [
+            "active_01",
+            "active_02"
+          ],
+          "source": {
+            "cast_speed_factor": 0.025
+          }
+        },
+        {
+          "id": "tmb.skill.spear.long_thuong.passive_01.divine.b",
+          "scope": [
+            "active_03",
+            "active_04"
+          ],
+          "source": {
+            "cast_speed_factor": 0.025
+          }
+        }
+      ]
+    },
+    {
+      "family": "tmb.skill.spear.long_thuong.passive_02",
+      "slot": "passive_02",
+      "forms": 5,
+      "scopes": [
+        {
+          "id": "tmb.skill.spear.long_thuong.passive_02.divine.a",
+          "scope": [
+            "basic"
+          ],
+          "source": {
+            "attack_speed_factor": 0.025
+          }
+        },
+        {
+          "id": "tmb.skill.spear.long_thuong.passive_02.divine.b",
+          "scope": [
+            "basic"
+          ],
+          "source": {
+            "attack_speed_factor": 0.025
+          }
+        }
+      ]
+    },
+    {
+      "family": "tmb.skill.spear.long_thuong.passive_03",
+      "slot": "passive_03",
+      "forms": 5,
+      "scopes": [
+        {
+          "id": "tmb.skill.spear.long_thuong.passive_03.divine.a",
+          "scope": [
+            "active_01",
+            "active_02"
+          ],
+          "source": {
+            "outgoing_factor": 0.02
+          }
+        },
+        {
+          "id": "tmb.skill.spear.long_thuong.passive_03.divine.b",
+          "scope": [
+            "active_03",
+            "active_04"
+          ],
+          "source": {
+            "outgoing_factor": 0.02
+          }
+        }
+      ]
+    },
+    {
+      "family": "tmb.skill.spear.long_thuong.passive_04",
+      "slot": "passive_04",
+      "forms": 5,
+      "scopes": [
+        {
+          "id": "tmb.skill.spear.long_thuong.passive_04.divine.a",
+          "scope": [
+            "active_01",
+            "active_02"
+          ],
+          "source": {
+            "cooldown_recovery_factor": 0.03
+          }
+        },
+        {
+          "id": "tmb.skill.spear.long_thuong.passive_04.divine.b",
+          "scope": [
+            "active_03",
+            "active_04"
+          ],
+          "source": {
+            "cooldown_recovery_factor": 0.03
+          }
+        }
+      ]
+    },
+    {
+      "family": "tmb.skill.spear.long_thuong.passive_05",
+      "slot": "passive_05",
+      "forms": 7,
+      "scopes": [
+        {
+          "id": "tmb.skill.spear.long_thuong.passive_05.divine.a",
+          "scope": [
+            "ultimate"
+          ],
+          "source": {
+            "crit_bonus": 0.025
+          }
+        },
+        {
+          "id": "tmb.skill.spear.long_thuong.passive_05.divine.b",
+          "scope": [
+            "ultimate"
+          ],
+          "source": {
+            "crit_bonus": 0.025
+          }
+        }
+      ]
+    },
+    {
+      "family": "tmb.skill.spear.long_thuong.innate",
+      "slot": "innate",
+      "forms": 5,
+      "scopes": [
+        {
+          "id": "tmb.skill.spear.long_thuong.innate.divine.a",
+          "scope": null,
+          "source": {
+            "outgoing_factor": 0.025
+          }
+        },
+        {
+          "id": "tmb.skill.spear.long_thuong.innate.divine.b",
+          "scope": null,
+          "source": {
+            "outgoing_factor": 0.025
+          }
+        }
+      ]
+    },
+    {
+      "family": "tmb.skill.spear.ho_quan_thuong.passive_01",
+      "slot": "passive_01",
+      "forms": 5,
+      "scopes": [
+        {
+          "id": "tmb.skill.spear.ho_quan_thuong.passive_01.divine.a",
+          "scope": [
+            "incoming_direct"
+          ],
+          "source": {
+            "guard_factor": 0.04
+          }
+        },
+        {
+          "id": "tmb.skill.spear.ho_quan_thuong.passive_01.divine.b",
+          "scope": [
+            "incoming_direct"
+          ],
+          "source": {
+            "guard_factor": 0.04
+          }
+        }
+      ]
+    },
+    {
+      "family": "tmb.skill.spear.ho_quan_thuong.passive_02",
+      "slot": "passive_02",
+      "forms": 5,
+      "scopes": [
+        {
+          "id": "tmb.skill.spear.ho_quan_thuong.passive_02.divine.a",
+          "scope": [
+            "active_02",
+            "active_04"
+          ],
+          "source": {
+            "outgoing_factor": 0.02
+          }
+        },
+        {
+          "id": "tmb.skill.spear.ho_quan_thuong.passive_02.divine.b",
+          "scope": [
+            "active_02",
+            "active_04"
+          ],
+          "source": {
+            "outgoing_factor": 0.02
+          }
+        }
+      ]
+    },
+    {
+      "family": "tmb.skill.spear.ho_quan_thuong.passive_03",
+      "slot": "passive_03",
+      "forms": 5,
+      "scopes": [
+        {
+          "id": "tmb.skill.spear.ho_quan_thuong.passive_03.divine.a",
+          "scope": [
+            "active_01",
+            "ultimate"
+          ],
+          "source": {
+            "cast_speed_factor": 0.02
+          }
+        },
+        {
+          "id": "tmb.skill.spear.ho_quan_thuong.passive_03.divine.b",
+          "scope": [
+            "active_03",
+            "active_02"
+          ],
+          "source": {
+            "cast_speed_factor": 0.02
+          }
+        }
+      ]
+    },
+    {
+      "family": "tmb.skill.spear.ho_quan_thuong.passive_04",
+      "slot": "passive_04",
+      "forms": 5,
+      "scopes": [
+        {
+          "id": "tmb.skill.spear.ho_quan_thuong.passive_04.divine.a",
+          "scope": [
+            "active_01",
+            "ultimate"
+          ],
+          "source": {
+            "cooldown_recovery_factor": 0.02
+          }
+        },
+        {
+          "id": "tmb.skill.spear.ho_quan_thuong.passive_04.divine.b",
+          "scope": [
+            "active_03",
+            "active_04"
+          ],
+          "source": {
+            "cooldown_recovery_factor": 0.02
+          }
+        }
+      ]
+    },
+    {
+      "family": "tmb.skill.spear.ho_quan_thuong.passive_05",
+      "slot": "passive_05",
+      "forms": 7,
+      "scopes": [
+        {
+          "id": "tmb.skill.spear.ho_quan_thuong.passive_05.divine.a",
+          "scope": [
+            "incoming_direct"
+          ],
+          "source": {
+            "guard_factor": 0.05
+          }
+        },
+        {
+          "id": "tmb.skill.spear.ho_quan_thuong.passive_05.divine.b",
+          "scope": [
+            "incoming_direct"
+          ],
+          "source": {
+            "guard_factor": 0.05
+          }
+        }
+      ]
+    },
+    {
+      "family": "tmb.skill.spear.ho_quan_thuong.innate",
+      "slot": "innate",
+      "forms": 5,
+      "scopes": [
+        {
+          "id": "tmb.skill.spear.ho_quan_thuong.innate.divine.a",
+          "scope": [
+            "incoming_direct"
+          ],
+          "source": {
+            "guard_factor": 0.04
+          }
+        },
+        {
+          "id": "tmb.skill.spear.ho_quan_thuong.innate.divine.b",
+          "scope": [
+            "incoming_direct"
+          ],
+          "source": {
+            "guard_factor": 0.04
+          }
+        }
+      ]
+    }
+  ],
+  "limits": "No new rotation. Existing traces stratified; grids use different profiles/levels. Timer scenarios use explicit hypothetical recovery values, not authored stats. Predicates and root arithmetic are design only, not consumer proof. Opposing root resistance, declared shield scaler, actual traits/bloodline/physique/destiny, gear, exact Core, Boss, species/terrain and owner acceptance untested. No overlay selected."
+}
