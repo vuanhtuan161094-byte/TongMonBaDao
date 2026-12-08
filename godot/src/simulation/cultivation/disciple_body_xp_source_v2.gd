@@ -81,10 +81,7 @@ static func preview_minute(
     var ready := _validate_actor_and_source(state,disciple,raw_source)
     if not bool(ready.get("ok",false)):
         return ready
-    var grant := DiscipleRealmProgressV2.grant_xp(
-        disciple,"body",float(ready["base_body_xp_per_minute"]),"natural",
-        ready["floor_costs"],ready["modifiers"],true
-    )
+    var grant := R24EarnedGear.grant_life_training_xp(state,disciple,"body",float(ready["base_body_xp_per_minute"]),ready["floor_costs"],ready["modifiers"],str(ready["source_kind"]) == SOURCE_BODY_TRAINING,true)
     if not bool(grant.get("ok",false)):
         return grant
     return _receipt(ready,grant,state.tick,true)
@@ -107,10 +104,7 @@ static func commit_minute(
     if str(body.get("last_training_event_id","")) == event_id:
         return {"ok":false,"reason":"body_xp_event_replayed"}
 
-    var grant := DiscipleRealmProgressV2.grant_xp(
-        disciple,"body",float(ready["base_body_xp_per_minute"]),"natural",
-        ready["floor_costs"],ready["modifiers"]
-    )
+    var grant := R24EarnedGear.grant_life_training_xp(state,disciple,"body",float(ready["base_body_xp_per_minute"]),ready["floor_costs"],ready["modifiers"],str(ready["source_kind"]) == SOURCE_BODY_TRAINING and disciple.current_action == &"TRAIN_BODY")
     if not bool(grant.get("ok",false)):
         return grant
 

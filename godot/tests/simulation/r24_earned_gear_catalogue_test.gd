@@ -210,7 +210,7 @@ func _run() -> void:
         push_error("R24 artifact ownership/slot mismatch")
         quit(1)
         return
-    if R24EarnedGear.talisman_catalogue().size() != 301:
+    if R24EarnedGear.talisman_catalogue().size() != 311:
         push_error("R24 live talisman catalogue must contain only implemented families")
         quit(1)
         return
@@ -260,6 +260,24 @@ func _run() -> void:
         push_error("R24 sustained zero-charge slot contract")
         quit(1)
         return
+    # Regress the actual completion gate (zero is valid only for sustained).
+    # Isolated transaction fixture, never an earned-game inventory grant.
+    var life_worker := DiscipleState.new()
+    life_worker.id = &"qa-life-worker"
+    var life_state := SimulationState.new()
+    var life_variant := "design.phu.07.r02"
+    var life_data := {"talisman_blueprints":{life_variant:"research"},"talisman_learned":{str(life_worker.id):{life_variant:"learn"}}}
+    var life_job := {"kind":"talisman_craft","template_id":life_variant,"job_id":"qa-life-craft","talisman_charges":0,"r24_wage_cents":-1}
+    if not R24EarnedGear.complete_talisman_order(life_state,life_data,life_job,life_worker) or not R24EarnedGear.talisman_occupies_slot(life_data.get("talismans",{}).get("r24_talisman:qa-life-craft",{})):
+        push_error("R24 sustained talisman cannot complete zero-charge craft")
+        quit(1)
+        return
+    for profession in WorkforceSystem.VALID_PROFESSIONS:
+        var life_row: Dictionary = R24EarnedGear.talisman_catalogue().get("design.phu.life."+str(profession)+".r01",{})
+        if str(life_row.get("life_profession","")) != str(profession) or int(life_row.get("charges",0)) != 8 or not is_equal_approx(float(life_row.get("life_bonus",0.0)),0.05):
+            push_error("R24 life profession scope mismatch: "+str(profession))
+            quit(1)
+            return
     var sustained_actor := {"side":"disciple","r24_sustained_groups":["design.phu.06","design.phu.12"]}
     if not is_equal_approx(R24EarnedGear.sustained_talisman_factor(sustained_actor,"design.phu.06"),1.06) or not is_equal_approx(R24EarnedGear.sustained_talisman_factor(sustained_actor,"design.phu.12",{"side":"monster","tier":"elite"}),1.06) or not is_equal_approx(R24EarnedGear.sustained_talisman_factor(sustained_actor,"design.phu.12",{"side":"monster","tier":"normal"}),1.0):
         push_error("R24 sustained effect scope")

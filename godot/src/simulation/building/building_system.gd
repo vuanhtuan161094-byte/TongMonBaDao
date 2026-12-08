@@ -1264,6 +1264,7 @@ func process_tick(state: SimulationState) -> void:
             auto_reinvest_production(state,economy)
         R24EarnedGear.auto_talisman_order(state)
         R24EarnedGear.auto_artifact_order(state)
+        R24EarnedGear.auto_life_formation_order(state)
         if state.tick % 120 == 0:
             R24EarnedGear.auto_personal_enhancement(state)
     # The same existing sale/dispatch transactions, not additional income
@@ -2108,6 +2109,8 @@ func _process_alchemy_jobs(state: SimulationState, hall: BuildingState) -> void:
         if worker != null:
             var xp_gain := maxf(float(job.get("profession_xp_gain", 0.0)), 0.0)
             if xp_gain > 0.0:
+                if bool(job.get("economy_a_wage_eligible",false)) and int(job.get("r24_wage_cents",-1)) >= 0:
+                    xp_gain = R24EarnedGear.life_profession_xp(state,worker,"alchemy",xp_gain,int(job.get("started_tick",-1)))
                 worker.profession_xp[str(PROF_ALCHEMY)] = float(worker.profession_xp.get(str(PROF_ALCHEMY), 0.0)) + xp_gain
             worker.metrics["work_completions"] = int(worker.metrics.get("work_completions", 0)) + 1
             worker.metrics["alchemy_completions"] = int(worker.metrics.get("alchemy_completions", 0)) + 1
@@ -2766,7 +2769,10 @@ func _process_resource_timers(state: SimulationState, building: BuildingState) -
         building.metrics["production_batches"] = int(building.metrics.get("production_batches",0))+1
         building.metrics["units_produced"] = int(building.metrics.get("units_produced",0))+units
         var profession := str(job.get("profession_id",""))
-        worker.profession_xp[profession] = float(worker.profession_xp.get(profession,0.0))+maxf(float(job.get("profession_xp_gain",0.0)),0.0)
+        var completed_xp := maxf(float(job.get("profession_xp_gain",0.0)),0.0)
+        if cash_snapshot.is_empty() and int(job.get("r24_wage_cents",-1)) >= 0:
+            completed_xp = R24EarnedGear.life_profession_xp(state,worker,profession,completed_xp,int(job.get("started_tick",-1)))
+        worker.profession_xp[profession] = float(worker.profession_xp.get(profession,0.0))+completed_xp
         worker.metrics["work_completions"] = int(worker.metrics.get("work_completions",0))+1
         worker.metrics["%s_completions" % profession] = int(worker.metrics.get("%s_completions" % profession,0))+1
         state.sect.workforce_event_count += 1
@@ -3047,7 +3053,8 @@ func _process_spirit_field_plots(state: SimulationState, field: BuildingState) -
                 if not bool(receipt.get("ok",false)):
                     continue
                 if not bool(receipt.get("already_settled",false)):
-                    worker.profession_xp["herbalism"] = float(worker.profession_xp.get("herbalism",0.0))+float(plot["r9_plant_xp"])
+                    var plant_xp := R24EarnedGear.life_profession_xp(state,worker,"herbalism",float(plot["r9_plant_xp"]),int(plot.get("started_tick",-1)))
+                    worker.profession_xp["herbalism"] = float(worker.profession_xp.get("herbalism",0.0))+plant_xp
                     state.sect.workforce_event_count += 1
                 plot["r24_wage_cents"] = int(plot["r24_wage_cents"])-wage
                 plot["economy_a_wage_job_id"] = id+":harvest"
@@ -3073,6 +3080,7 @@ func _process_spirit_field_plots(state: SimulationState, field: BuildingState) -
                     _r9_seed_change(data,crop,1)
                     var workforce := WorkforceSystem.new()
                     var xp := float(plot["profession_xp_gain"]) if plot.has("profession_xp_gain") else workforce.expected_profession_xp_gain(state,worker,PROF_HERBALISM,WorkforceSystem.r24_workload_base_xp(120.0))
+                    xp = R24EarnedGear.life_profession_xp(state,worker,"herbalism",xp,int(plot.get("started_tick",-1)))
                     worker.profession_xp["herbalism"] = float(worker.profession_xp.get("herbalism",0.0))+xp
                     state.sect.workforce_event_count += 1
             elif phase == "harvest":
@@ -3150,6 +3158,8 @@ func _resolve_spirit_plot(state: SimulationState, field: BuildingState, plot: Di
     if plot.has("profession_xp_gain") and state.disciples.has(completed_worker):
         var harvested_worker: DiscipleState = state.disciples[completed_worker]
         var xp_gain := maxf(float(plot.get("profession_xp_gain",0.0)),0.0)
+        if cash_snapshot.is_empty() and int(plot.get("r24_wage_cents",-1)) >= 0 and not wage_job_id.is_empty():
+            xp_gain = R24EarnedGear.life_profession_xp(state,harvested_worker,"herbalism",xp_gain,int(plot.get("started_tick",-1)))
         harvested_worker.profession_xp[str(PROF_HERBALISM)] = float(harvested_worker.profession_xp.get(str(PROF_HERBALISM),0.0)) + xp_gain
         harvested_worker.metrics["work_completions"] = int(harvested_worker.metrics.get("work_completions",0))+1
         harvested_worker.metrics["herbalism_completions"] = int(harvested_worker.metrics.get("herbalism_completions",0))+1

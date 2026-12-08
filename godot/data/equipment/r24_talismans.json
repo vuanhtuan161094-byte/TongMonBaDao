@@ -4573,7 +4573,9 @@
     "research_minutes": 70,
     "learn_minutes": 14,
     "attune_minutes": 34,
-    "enabled": false
+    "enabled": true,
+    "life_kind": "cultivation",
+    "life_bonus": 0.05
   },
   "design.phu.07.r03": {
     "realm": 3,
@@ -8578,5 +8580,266 @@
     "learn_minutes": 70,
     "attune_minutes": 90,
     "enabled": true
+  },
+  "design.phu.life.body.r01": {
+    "realm": 1,
+    "id": "design.phu.life.body.r01",
+    "inputs": {
+      "linh_moc": 1,
+      "thanh_thiet": 1
+    },
+    "fee_lt": 3,
+    "minutes": 10,
+    "effect_tier": "human",
+    "group": "design.phu.life.body",
+    "name": "Luyện Thể Phù",
+    "mode": "sustained",
+    "charges": 0,
+    "icd": 0,
+    "facility": 1,
+    "research_inputs": {
+      "linh_moc": 2,
+      "thanh_thiet": 4
+    },
+    "research_fee": 10,
+    "research_minutes": 10,
+    "learn_minutes": 5,
+    "attune_minutes": 32,
+    "enabled": true,
+    "life_kind": "body",
+    "life_profession": "",
+    "life_bonus": 0.05
+  },
+  "design.phu.life.mining.r01": {
+    "realm": 1,
+    "id": "design.phu.life.mining.r01",
+    "inputs": {
+      "linh_moc": 1,
+      "thanh_thiet": 1
+    },
+    "fee_lt": 3,
+    "minutes": 10,
+    "effect_tier": "human",
+    "group": "design.phu.life.mining",
+    "name": "Khai Sơn Phù",
+    "mode": "charged",
+    "charges": 8,
+    "icd": 0,
+    "facility": 1,
+    "research_inputs": {
+      "linh_moc": 2,
+      "thanh_thiet": 4
+    },
+    "research_fee": 10,
+    "research_minutes": 10,
+    "learn_minutes": 5,
+    "attune_minutes": 32,
+    "enabled": true,
+    "life_kind": "profession",
+    "life_profession": "mining",
+    "life_bonus": 0.05
+  },
+  "design.phu.life.forestry.r01": {
+    "realm": 1,
+    "id": "design.phu.life.forestry.r01",
+    "inputs": {
+      "linh_moc": 1,
+      "thanh_thiet": 1
+    },
+    "fee_lt": 3,
+    "minutes": 10,
+    "effect_tier": "human",
+    "group": "design.phu.life.forestry",
+    "name": "Phạt Mộc Phù",
+    "mode": "charged",
+    "charges": 8,
+    "icd": 0,
+    "facility": 1,
+    "research_inputs": {
+      "linh_moc": 2,
+      "thanh_thiet": 4
+    },
+    "research_fee": 10,
+    "research_minutes": 10,
+    "learn_minutes": 5,
+    "attune_minutes": 32,
+    "enabled": true,
+    "life_kind": "profession",
+    "life_profession": "forestry",
+    "life_bonus": 0.05
+  },
+  "design.phu.life.herbalism.r01": {
+    "realm": 1,
+    "id": "design.phu.life.herbalism.r01",
+    "inputs": {
+      "linh_moc": 1,
+      "thanh_thiet": 1
+    },
+    "fee_lt": 3,
+    "minutes": 10,
+    "effect_tier": "human",
+    "group": "design.phu.life.herbalism",
+    "name": "Linh Nông Phù",
+    "mode": "charged",
+    "charges": 8,
+    "icd": 0,
+    "facility": 1,
+    "research_inputs": {
+      "linh_moc": 2,
+      "thanh_thiet": 4
+    },
+    "research_fee": 10,
+    "research_minutes": 10,
+    "learn_minutes": 5,
+    "attune_minutes": 32,
+    "enabled": true,
+    "life_kind": "profession",
+    "life_profession": "herbalism",
+    "life_bonus": 0.05
+  },
+  "design.phu.life.alchemy.r01": {
+    "realm": 1,
+    "id": "design.phu.life.alchemy.r01",
+    "inputs": {
+      "linh_moc": 1,
+      "thanh_thiet": 1
+    },
+    "fee_lt": 3,
+    "minutes": 10,
+    "effect_tier": "human",
+    "group": "design.phu.life.alchemy",
+    "name": "Đan Hỏa Phù",
+    "mode": "charged",
+    "charges": 8,
+    "icd": 0,
+    "facility": 1,
+    "research_inputs": {
+      "linh_moc": 2,
+      "thanh_thiet": 4
+    },
+    "research_fee": 10,
+    "research_minutes": 10,
+    "learn_minutes": 5,
+    "attune_minutes": 32,
+    "enabled": true,
+    "life_kind": "profession",
+    "life_profession": "alchemy",
+    "life_bonus": 0.05
+  },
+  "design.phu.life.forging.r01": {
+    "realm": 1,
+    "id": "design.phu.life.forging.r01",
+    "inputs": {
+      "linh_moc": 1,
+      "thanh_thiet": 1
+    },
+    "fee_lt": 3,
+    "minutes": 10,
+    "effect_tier": "human",
+    "group": "design.phu.life.forging",
+    "name": "Luyện Khí Phù",
+    "mode": "charged",
+    "charges": 8,
+    "icd": 0,
+    "facility": 1,
+    "research_inputs": {
+      "linh_moc": 2,
+      "thanh_thiet": 4
+    },
+    "research_fee": 10,
+    "research_minutes": 10,
+    "learn_minutes": 5,
+    "attune_minutes": 32,
+    "enabled": true,
+    "life_kind": "profession",
+    "life_profession": "forging",
+    "life_bonus": 0.05
+  },
+  "design.phu.life.logistics.r01": {
+    "realm": 1,
+    "id": "design.phu.life.logistics.r01",
+    "inputs": {
+      "linh_moc": 1,
+      "thanh_thiet": 1
+    },
+    "fee_lt": 3,
+    "minutes": 10,
+    "effect_tier": "human",
+    "group": "design.phu.life.logistics",
+    "name": "Vận Chuyển Phù",
+    "mode": "charged",
+    "charges": 8,
+    "icd": 0,
+    "facility": 1,
+    "research_inputs": {
+      "linh_moc": 2,
+      "thanh_thiet": 4
+    },
+    "research_fee": 10,
+    "research_minutes": 10,
+    "learn_minutes": 5,
+    "attune_minutes": 32,
+    "enabled": true,
+    "life_kind": "profession",
+    "life_profession": "logistics",
+    "life_bonus": 0.05
+  },
+  "design.phu.life.talisman.r01": {
+    "realm": 1,
+    "id": "design.phu.life.talisman.r01",
+    "inputs": {
+      "linh_moc": 1,
+      "thanh_thiet": 1
+    },
+    "fee_lt": 3,
+    "minutes": 10,
+    "effect_tier": "human",
+    "group": "design.phu.life.talisman",
+    "name": "Minh Văn Phù",
+    "mode": "charged",
+    "charges": 8,
+    "icd": 0,
+    "facility": 1,
+    "research_inputs": {
+      "linh_moc": 2,
+      "thanh_thiet": 4
+    },
+    "research_fee": 10,
+    "research_minutes": 10,
+    "learn_minutes": 5,
+    "attune_minutes": 32,
+    "enabled": true,
+    "life_kind": "profession",
+    "life_profession": "talisman",
+    "life_bonus": 0.05
+  },
+  "design.phu.life.formation.r01": {
+    "realm": 1,
+    "id": "design.phu.life.formation.r01",
+    "inputs": {
+      "linh_moc": 1,
+      "thanh_thiet": 1
+    },
+    "fee_lt": 3,
+    "minutes": 10,
+    "effect_tier": "human",
+    "group": "design.phu.life.formation",
+    "name": "Trận Học Phù",
+    "mode": "charged",
+    "charges": 8,
+    "icd": 0,
+    "facility": 1,
+    "research_inputs": {
+      "linh_moc": 2,
+      "thanh_thiet": 4
+    },
+    "research_fee": 10,
+    "research_minutes": 10,
+    "learn_minutes": 5,
+    "attune_minutes": 32,
+    "enabled": true,
+    "life_kind": "profession",
+    "life_profession": "formation",
+    "life_bonus": 0.05
   }
 }

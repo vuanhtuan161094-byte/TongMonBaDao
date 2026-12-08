@@ -113,10 +113,7 @@ static func preview_minute(state: SimulationState, disciple: DiscipleState) -> D
         return prepared
     # Read-only progress projection without a fabricated cost receipt.
     # Only commit_minute() may assert a committed economic transaction.
-    var preview := DiscipleRealmProgressV2.grant_xp(
-        disciple,"body",BASE_BODY_XP_PER_MINUTE,"natural",
-        prepared["floor_costs"],[],true
-    )
+    var preview := R24EarnedGear.grant_life_training_xp(state,disciple,"body",BASE_BODY_XP_PER_MINUTE,prepared["floor_costs"],[],true,true)
     if not bool(preview.get("ok",false)):
         return preview
     return {"ok":true,"track":"body","action":"TRAIN_BODY",

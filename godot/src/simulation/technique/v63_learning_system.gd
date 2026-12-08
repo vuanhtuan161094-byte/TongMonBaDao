@@ -1283,6 +1283,7 @@ func _complete_study(state: SimulationState, disciple: DiscipleState, job: Dicti
         mentor.spirit_stones += mentor_wage
         if not formation_labor.is_empty():
             EconomySystem.new().settle_production_income(state,mentor,job_id+":formation",0,{"profession":"formation","technique_id":technique_id,"learner_id":str(disciple.id),"elapsed_ticks":int(job["duration_ticks"])},formation_labor)
+        mentor_xp = R24EarnedGear.life_profession_xp(state,mentor,"formation",mentor_xp,int(job.get("started_tick",-1)))
         mentor.profession_xp["formation"] = float(mentor.profession_xp.get("formation",0.0))+mentor_xp
         mentor.current_action = &"EVALUATE"
         state.sect.workforce_event_count += 1

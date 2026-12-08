@@ -190,10 +190,12 @@ func _snapshot() -> Dictionary:
     # Separate completed, paid service receipts from deposits and work in progress.
     var workshop_settled: Dictionary = forge.production_state.get("settled_jobs",{}) if forge != null else {}
     # Finished product receipts are distinct from research wages.
-    var talisman_lifecycle: Dictionary = {"research":0,"learn":0,"craft":0,"attune":0}
+    var talisman_lifecycle: Dictionary = {"research":0,"learn":0,"craft":0,"attune":0,"formation_setup":0}
     for row in workshop_settled.values():
         if row is Dictionary and str(row.get("status","")) == "completed":
             var order_kind := str(row.get("kind",""))
+            if order_kind == "formation_setup":
+                talisman_lifecycle["formation_setup"] = int(talisman_lifecycle["formation_setup"])+1
             if order_kind.begins_with("talisman_") and talisman_lifecycle.has(order_kind.trim_prefix("talisman_")):
                 var stage := order_kind.trim_prefix("talisman_")
                 talisman_lifecycle[stage] = int(talisman_lifecycle[stage])+1
@@ -278,6 +280,8 @@ func _snapshot() -> Dictionary:
         "workshop_source_plan":BuildingSystem.new().workshop_source_plan(state,R24EarnedGear.priority_talisman_supply_plan(state).get("inputs",{})),
         "paid_product_counts":paid_product_counts,"paid_product_amounts":paid_product_amounts,"pve_trip_evidence":trip_evidence,
         "talisman_lifecycle":talisman_lifecycle,
+        "life_formation_installations":forge.production_state.get("life_formations",{}).duplicate(true) if forge != null else {},
+        "life_formation_paid_setups":int(talisman_lifecycle.get("formation_setup",0)),
         "talisman_item_count":forge.production_state.get("talismans",{}).size() if forge != null else 0,
         "body_paid_training_minutes":int(body_hall.production_state.get("paid_training_minutes",0)) if body_hall != null else 0,
         "body_gate_receipts":state.sect.v2_body_gate_receipts.size(),

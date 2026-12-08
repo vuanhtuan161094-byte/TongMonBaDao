@@ -68,10 +68,7 @@ static func preview_rate(state: SimulationState, disciple: DiscipleState, specia
     var multiplier := float(ready["cultivate_multiplier"]) if specialized else 1.0
     var sources: Array = ready["sources"].duplicate(true)
     sources.append_array(SectHallSystemV1.cultivation_sources(state,disciple))
-    var dry := DiscipleRealmProgressV2.grant_xp(
-        disciple,"cultivation",base_rate*multiplier,"natural",
-        ready["floor_costs"],sources,true
-    )
+    var dry := R24EarnedGear.grant_life_training_xp(state,disciple,"cultivation",base_rate*multiplier,ready["floor_costs"],sources,specialized,true)
     if not bool(dry.get("ok",false)):
         return dry
     return {
@@ -109,10 +106,7 @@ static func resolve_minute(
     var authored_base := float(ready["base_tuvi_per_minute"])
     var sources: Array = ready["sources"].duplicate(true)
     sources.append_array(SectHallSystemV1.cultivation_sources(state,disciple))
-    var grant := DiscipleRealmProgressV2.grant_xp(
-        disciple,"cultivation",authored_base*multiplier,"natural",
-        ready["floor_costs"],sources
-    )
+    var grant := R24EarnedGear.grant_life_training_xp(state,disciple,"cultivation",authored_base*multiplier,ready["floor_costs"],sources,specialized and disciple.current_action == &"CULTIVATE")
     if not bool(grant.get("ok",false)):
         return grant
 

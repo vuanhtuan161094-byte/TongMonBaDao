@@ -1866,6 +1866,8 @@ func sell_talisman_to_npc(state: SimulationState, site: BuildingState, item_id: 
     var row: Dictionary = R24EarnedGear.talisman_catalogue().get(str(item.get("variant","")),{})
     if row.is_empty() or not R24EarnedGear.talisman_valid(item) or not R24EarnedGear.talisman_occupies_slot(item) or str(item.get("id","")) != item_id or item_id != "r24_talisman:"+job_id or not str(item.get("owner_id","")).is_empty() or R24EarnedGear.item_reserved(state,item_id) or int(item.get("charges",0)) != int(item.get("admitted_charges",-1)):
         return {"ok":false,"reason":"talisman_export_unavailable"}
+    if not str(row.get("life_kind","")).is_empty():
+        return {"ok":false,"reason":"life_talisman_internal_market_only"}
     var terminal: Dictionary = site.production_state.get("settled_jobs",{}).get(job_id,{})
     var wage: Dictionary = state.sect.economy_a_receipts.get("wage:"+job_id,{})
     var delivery: Dictionary = wage.get("delivery",{})
@@ -2556,6 +2558,7 @@ func process_funded_dispatch(state: SimulationState) -> void:
     # New contracts freeze the entitlement at admission; preserve the old
     # calculation for already admitted legacy dispatches without this field.
     var xp := float(job["profession_xp_gain"]) if job.has("profession_xp_gain") else workforce.expected_profession_xp_gain(state,worker,WorkforceSystem.PROF_LOGISTICS,WorkforceSystem.r24_workload_base_xp(12.0))
+    xp = R24EarnedGear.life_profession_xp(state,worker,"logistics",xp,int(job.get("started_tick",-1)))
     worker.profession_xp["logistics"] = workforce.profession_xp(worker,WorkforceSystem.PROF_LOGISTICS)+xp
     worker.metrics["logistics_completions"] = int(worker.metrics.get("logistics_completions",0))+1
     state.sect.workforce_event_count += 1
@@ -2765,12 +2768,14 @@ func process_regional_expedition(state: SimulationState) -> void:
             if delivered:
                 var paid := settle_production_income(state,gather,id+":gather",int(job["gather_wage"]),{"profession":"mining","outputs":{str(resource):R10_CARGO},"elapsed_ticks":int(job["extract_ticks"])},gather_contract)
                 if not bool(paid.get("already_settled",false)):
-                    gather.profession_xp["mining"] = workforce.profession_xp(gather,WorkforceSystem.PROF_MINING)+float(job["gather_xp"])
+                    var gather_xp := R24EarnedGear.life_profession_xp(state,gather,"mining",float(job["gather_xp"]),int(job.get("started_tick",-1)))
+                    gather.profession_xp["mining"] = workforce.profession_xp(gather,WorkforceSystem.PROF_MINING)+gather_xp
             var haul_paid: Dictionary = {}
             if delivered or haul_contract.is_empty():
                 haul_paid = settle_production_income(state,haul,id+":haul",int(job["haul_wage"]),{"profession":"logistics","elapsed_ticks":2*R10_LEG_TICKS},haul_contract)
             if delivered and not bool(haul_paid.get("already_settled",false)):
-                haul.profession_xp["logistics"] = workforce.profession_xp(haul,WorkforceSystem.PROF_LOGISTICS)+float(job["haul_xp"])
+                var haul_xp := R24EarnedGear.life_profession_xp(state,haul,"logistics",float(job["haul_xp"]),int(job.get("started_tick",-1)))
+                haul.profession_xp["logistics"] = workforce.profession_xp(haul,WorkforceSystem.PROF_LOGISTICS)+haul_xp
             state.sect.economy_a_receipts[key] = {"kind":"regional_expedition","region":region,"gather_id":str(gather.id),"haul_id":str(haul.id),"resource_id":str(resource),"quantity":R10_CARGO if delivered else 0,"tick":state.tick}
             state.sect.economy_a_event_count += 1
             for worker in [gather,haul]:
