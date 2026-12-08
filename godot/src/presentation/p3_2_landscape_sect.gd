@@ -10497,8 +10497,8 @@ func _on_living_cue_pressed(cue: Dictionary) -> void:
 func _build_disciple_summary_panel() -> void:
     disciple_summary_panel = Panel.new()
     disciple_summary_panel.name = "DiscipleSummaryPanel"
-    disciple_summary_panel.position = Vector2(956, 80)
-    disciple_summary_panel.size = Vector2(308, 596)
+    disciple_summary_panel.position = Vector2(956, 66)
+    disciple_summary_panel.size = Vector2(308, 570)
     disciple_summary_panel.z_index = 60
     disciple_summary_panel.visible = false
     disciple_summary_panel.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -10511,9 +10511,13 @@ func _build_disciple_summary_panel() -> void:
     disciple_summary_initial.add_theme_color_override("font_color", JADE_DARK)
 
     disciple_summary_name = _label(disciple_summary_panel, "", Vector2(82, 14), Vector2(172, 30), 20)
+    disciple_summary_name.size = Vector2(162, 30)
     disciple_summary_name.add_theme_color_override("font_color", INK)
 
     disciple_summary_meta = _label(disciple_summary_panel, "", Vector2(82, 44), Vector2(176, 34), 13)
+    disciple_summary_meta.size = Vector2(162, 34)
+    disciple_summary_meta.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    disciple_summary_meta.add_theme_font_size_override("font_size", 11)
     disciple_summary_meta.add_theme_color_override("font_color", CINNABAR.darkened(0.12))
 
     var close := Button.new()
@@ -10531,23 +10535,36 @@ func _build_disciple_summary_panel() -> void:
     separator.size = Vector2(280, 2)
     disciple_summary_panel.add_child(separator)
 
-    disciple_summary_body = _label(disciple_summary_panel, "", Vector2(16, 94), Vector2(276, 294), 14)
+    var body_scroll := ScrollContainer.new()
+    body_scroll.name = "DiscipleSummaryBodyScroll"
+    body_scroll.position = Vector2(16, 94)
+    body_scroll.size = Vector2(276, 242)
+    body_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+    body_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+    body_scroll.mouse_filter = Control.MOUSE_FILTER_STOP
+    disciple_summary_panel.add_child(body_scroll)
+    disciple_summary_body = _label(body_scroll, "", Vector2.ZERO, Vector2(264, 0), 14)
+    disciple_summary_body.name = "DiscipleSummaryBody"
+    disciple_summary_body.custom_minimum_size = Vector2(264, 0)
+    disciple_summary_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
     disciple_summary_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     disciple_summary_body.add_theme_color_override("font_color", INK)
 
-    _add_summary_order_button("Tu luyện", Vector2(16, 398), Vector2(88, 38), WorkforceSystem.COMMAND_CULTIVATE)
-    _add_summary_order_button("Nghỉ", Vector2(110, 398), Vector2(82, 38), WorkforceSystem.COMMAND_REST)
-    _add_summary_order_button("Về tông", Vector2(198, 398), Vector2(94, 38), WorkforceSystem.COMMAND_RETURN_SECT)
-    _add_summary_order_button("Khai khoáng", Vector2(16, 442), Vector2(132, 38), WorkforceSystem.COMMAND_WORK, str(WorkforceSystem.PROF_MINING))
-    _add_summary_order_button("Luyện khí", Vector2(160, 442), Vector2(132, 38), WorkforceSystem.COMMAND_WORK, str(WorkforceSystem.PROF_FORGING))
+    _add_summary_order_button("Tu luyện", Vector2(16, 348), Vector2(88, 38), WorkforceSystem.COMMAND_CULTIVATE)
+    _add_summary_order_button("Nghỉ", Vector2(110, 348), Vector2(82, 38), WorkforceSystem.COMMAND_REST)
+    _add_summary_order_button("Về tông", Vector2(198, 348), Vector2(94, 38), WorkforceSystem.COMMAND_RETURN_SECT)
+    _add_summary_order_button("Khai khoáng", Vector2(16, 390), Vector2(132, 38), WorkforceSystem.COMMAND_WORK, str(WorkforceSystem.PROF_MINING))
+    _add_summary_order_button("Luyện khí", Vector2(160, 390), Vector2(132, 38), WorkforceSystem.COMMAND_WORK, str(WorkforceSystem.PROF_FORGING))
     # V2 only: a real paid Body-training command replaces the legacy forge
     # shortcut at the same location. It does not act as a free EXP button.
     var body_button := Button.new()
     body_button.name = "SummaryV2BodyTraining"
     body_button.text = "Rèn thân"
-    body_button.position = Vector2(160, 442)
+    body_button.position = Vector2(160, 390)
     body_button.size = Vector2(132, 38)
     body_button.add_theme_font_size_override("font_size", 12)
+    body_button.add_theme_color_override("font_color", INK)
+    body_button.add_theme_color_override("font_disabled_color", Color(0.38,0.35,0.28))
     body_button.add_theme_stylebox_override("normal", _style(Color(0.88, 0.82, 0.67, 1.0), Color(0.45, 0.37, 0.25, 1.0), 1, 7))
     body_button.pressed.connect(_issue_v2_summary_body)
     body_button.visible = false
@@ -10556,9 +10573,10 @@ func _build_disciple_summary_panel() -> void:
     var detail := Button.new()
     detail.name = "OpenDiscipleDetail"
     detail.text = "Xem chi tiết"
-    detail.position = Vector2(16, 494)
+    detail.position = Vector2(16, 520)
     detail.size = Vector2(276, 42)
     detail.add_theme_font_size_override("font_size", 14)
+    detail.add_theme_color_override("font_color", PAPER_LIGHT)
     detail.add_theme_stylebox_override("normal", _style(CINNABAR, PAPER_LIGHT, 2, 9))
     detail.add_theme_stylebox_override("hover", _style(CINNABAR.lightened(0.08), GOLD, 3, 9))
     detail.pressed.connect(_open_selected_disciple_detail)
@@ -10567,9 +10585,11 @@ func _build_disciple_summary_panel() -> void:
     var hunt := Button.new()
     hunt.name = "SummaryB3Hunt"
     hunt.text = "Đi săn"
-    hunt.position = Vector2(16, 492)
+    hunt.position = Vector2(16, 432)
     hunt.size = Vector2(276, 40)
     hunt.add_theme_font_size_override("font_size", 14)
+    hunt.add_theme_color_override("font_color", PAPER_LIGHT)
+    hunt.add_theme_color_override("font_disabled_color", Color(0.72,0.68,0.58))
     hunt.add_theme_stylebox_override("normal", _style(JADE_DARK, PAPER_LIGHT, 2, 9))
     hunt.add_theme_stylebox_override("hover", _style(JADE, GOLD, 3, 9))
     hunt.pressed.connect(_start_b3_hunt_for_selected)
@@ -10578,14 +10598,15 @@ func _build_disciple_summary_panel() -> void:
     var camp_hunt := Button.new()
     camp_hunt.name = "SummaryCampHunt"
     camp_hunt.text = "Đi săn thế giới JX"
-    camp_hunt.position = Vector2(16, 540)
+    camp_hunt.position = Vector2(16, 476)
     camp_hunt.size = Vector2(276, 38)
     camp_hunt.add_theme_font_size_override("font_size", 13)
+    camp_hunt.add_theme_color_override("font_color", INK)
+    camp_hunt.add_theme_color_override("font_disabled_color", Color(0.38,0.35,0.28))
     camp_hunt.add_theme_stylebox_override("normal", _style(Color("d7c695"), INK, 1, 9))
     camp_hunt.add_theme_stylebox_override("hover", _style(Color("f0dcaa"), JADE_DARK, 2, 9))
     camp_hunt.pressed.connect(_start_multicamp_hunt_for_selected)
     disciple_summary_panel.add_child(camp_hunt)
-    detail.position.y = 582
 
 func _add_summary_order_button(text: String, pos: Vector2, button_size: Vector2, kind: StringName, target: String = "") -> void:
     var button := Button.new()
@@ -10595,6 +10616,8 @@ func _add_summary_order_button(text: String, pos: Vector2, button_size: Vector2,
     button.position = pos
     button.size = button_size
     button.add_theme_font_size_override("font_size", 12)
+    button.add_theme_color_override("font_color", INK)
+    button.add_theme_color_override("font_disabled_color", Color(0.38,0.35,0.28))
     button.add_theme_stylebox_override("normal", _style(Color(0.88, 0.82, 0.67, 1.0), Color(0.45, 0.37, 0.25, 1.0), 1, 7))
     button.add_theme_stylebox_override("hover", _style(Color(0.97, 0.88, 0.64, 1.0), GOLD, 2, 7))
     button.pressed.connect(Callable(self, "_issue_summary_order").bind(kind, target, text))
