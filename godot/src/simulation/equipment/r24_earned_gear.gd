@@ -362,6 +362,9 @@ static func _talisman_owner_slot(data: Dictionary, owner: String, group: String,
 # Life talismans and sect formations share the existing special-item owner.
 # Provisional R1/R2 pilot: +5% on the existing eligible channel; no new
 # EXP event, clock, ordinary item slot, wage/yield or permanent Core stat.
+static func life_talisman_realm_matches(row: Dictionary, cultivation_realm: int) -> bool:
+    return not row.is_empty() and cultivation_realm >= int(row.get("realm",31)) and cultivation_realm <= int(row.get("life_realm_max",30))
+
 static func _life_owned_item(state: SimulationState, disciple: DiscipleState, kind: String, profession: String = "", local_data: Dictionary = {}) -> Dictionary:
     if state == null or disciple == null or not enabled(state) or not state.sect.equipment_enabled or not DiscipleRealmProgressV2.progression_ready(disciple) or disciple.hp <= 0.0:
         return {}
@@ -379,7 +382,7 @@ static func _life_owned_item(state: SimulationState, disciple: DiscipleState, ki
         var row: Dictionary = talisman_catalogue().get(str(item.get("variant","")),{})
         if str(row.get("life_kind","")) != kind or (kind == "profession" and str(row.get("life_profession","")) != profession):
             continue
-        if int(disciple.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]) or int(item.get("life_attuned_tick",-1)) < 0:
+        if not life_talisman_realm_matches(row,int(disciple.v2_realm_progress.get("cultivation",{}).get("realm",0))) or int(item.get("life_attuned_tick",-1)) < 0:
             continue
         return {"site":site,"data":data,"item_id":str(id),"item":item,"row":row}
     return {}
@@ -552,7 +555,7 @@ static func life_talisman_utility(state: SimulationState, buyer: DiscipleState, 
     var kind := str(row.get("life_kind",""))
     if kind.is_empty() or buyer == null or buyer.hp <= 0.0 or buyer.injury_level != 0 or not DiscipleRealmProgressV2.progression_ready(buyer) or not buyer.direct_command.is_empty():
         return 0.0
-    if int(buyer.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]):
+    if not life_talisman_realm_matches(row,int(buyer.v2_realm_progress.get("cultivation",{}).get("realm",0))):
         return 0.0
     var group: Dictionary = state.sect.work_groups.get(str(buyer.work_group_id),{})
     if int(buyer.work_preferences.get("talisman",1)) == 0 or int(group.get("priorities",{}).get("talisman",1)) == 0:
@@ -580,27 +583,20 @@ static func life_talisman_utility(state: SimulationState, buyer: DiscipleState, 
     else:
         return 0.0
     var economy := EconomySystem.new()
-    var optional := maxi(0,buyer.spirit_stones-economy.merchant_reserved_personal_cash(state,buyer)-economy.merchant_recovery_reserve(buyer))
-    if price <= 0 or price > int(float(optional)*0.30):
+    if not economy.merchant_auto_investment_can_spend(state,buyer,price,"life-demand:"+str(row["group"])):
         return 0.0
-    var spent_today := 0
     var paid_completions := 0
     var recent_paid_completions := 0
     # Demand forecast is bounded by recent real paid events, not lifetime work.
     var recent_start := maxi(0,state.tick-7*EconomySystem.V2_DAY_TICKS)
-    var day := int(state.tick/EconomySystem.V2_DAY_TICKS)
     for receipt in state.sect.economy_a_receipts.values():
         if not receipt is Dictionary:
             continue
-        if str(receipt.get("kind","")) == "merchant_equipment" and str(receipt.get("disciple_id","")) == str(buyer.id) and int(receipt.get("day",-1)) == day:
-            spent_today += maxi(0,int(receipt.get("cost",0))-int(receipt.get("refund",0)))
-        elif kind == "profession" and _life_paid_profession_receipt(state,receipt,buyer,str(profession)):
+        if kind == "profession" and _life_paid_profession_receipt(state,receipt,buyer,str(profession)):
             paid_completions += 1
             var completed_tick := int(receipt.get("tick",-1))
             if completed_tick >= recent_start and completed_tick <= state.tick:
                 recent_paid_completions += 1
-    if price <= 0 or price+spent_today > int(float(optional+spent_today)*0.30) or not economy.merchant_can_spend(state,buyer,price,"life-demand:"+str(row["group"])):
-        return 0.0
     var bonus := float(row.get("life_bonus",0.0))
     if kind == "profession":
         if paid_completions <= 0 or recent_paid_completions <= 0:
@@ -629,7 +625,10 @@ static func life_talisman_utility(state: SimulationState, buyer: DiscipleState, 
     var upkeep_value := 0
     var registry := ResourceRegistry.new()
     for material in row["inputs"]:
-        upkeep_value += maxi(0,int(registry.definition(StringName(material)).get("market_value",0)))*int(row["inputs"][material])
+        var unit := economy._merchant_material_value(registry,StringName(material))
+        if unit <= 0:
+            return 0.0
+        upkeep_value += unit*int(row["inputs"][material])
     return maxf(0.0,float(plus.get("applied_xp",0.0))-float(normal.get("applied_xp",0.0)))/float(price+upkeep_value)
 
 static func _life_buyer_available(state: SimulationState, buyer: DiscipleState) -> bool:
@@ -638,9 +637,8 @@ static func _life_buyer_available(state: SimulationState, buyer: DiscipleState) 
 static func _talisman_row_demand(state: SimulationState, buyer: DiscipleState, row: Dictionary, price: int, charges: int) -> bool:
     if not str(row.get("life_kind","")).is_empty():
         return life_talisman_utility(state,buyer,row,price,charges)>0.0
-    if str(row.get("group","")) == "design.phu.11":
-        # The status consumer matches the skill generation exactly.
-        # A higher realm by itself does not justify buying this Phu.
+    var family := str(row.get("group",""))
+    if family in ["design.phu.01","design.phu.04","design.phu.08","design.phu.09","design.phu.11"]:
         var tier := str(row.get("effect_tier",""))
         var has_consumer := false
         for raw in buyer.v63_equipped_skill_ids:
@@ -648,8 +646,17 @@ static func _talisman_row_demand(state: SimulationState, buyer: DiscipleState, r
             if not buyer.v63_learned_skill_nodes.has(id):
                 continue
             var skill := V63HumanSkillCombatSystem.skill_definition(id)
-            if str(skill.get("generation","")) == tier and str(skill.get("slot","")) in ["active","ultimate"] and str(skill.get("effect","")) in ["slow","mark","poison"]:
+            var effect := str(skill.get("effect",""))
+            var element := str(skill.get("element",""))
+            var slot := str(skill.get("slot",""))
+            if family == "design.phu.04" and slot == "mobility":
                 has_consumer = true
+            elif slot in ["active","ultimate"]:
+                if family == "design.phu.11":
+                    has_consumer = str(skill.get("generation","")) == tier and effect in ["slow","mark","poison"]
+                elif effect in ["damage","poison","mark","consume_poison","slow"] and float(skill.get("damage_ratio",0.0)) > 0.0:
+                    has_consumer = (family == "design.phu.01" and element == "fire") or (family == "design.phu.08" and element in ["water","ice"]) or (family == "design.phu.09" and element == "lightning")
+            if has_consumer:
                 break
         if not has_consumer:
             return false
@@ -657,6 +664,8 @@ static func _talisman_row_demand(state: SimulationState, buyer: DiscipleState, r
 
 static func _talisman_supply_key(row: Dictionary) -> String:
     var group := str(row.get("group",""))
+    if str(row.get("life_kind","")) == "cultivation":
+        return group+"@"+str(int(row.get("life_realm_max",30)))
     return group+"@"+str(row.get("effect_tier","")) if group == "design.phu.11" else group
 
 
@@ -899,7 +908,7 @@ static func auto_life_formation_order(state: SimulationState) -> Dictionary:
             # Same treasury reservation and investment gate; no new source of LT.
             if labor.is_empty() or not economy.r11_can_invest(state,LIFE_FORMATION_FEE+LIFE_FORMATION_SETUP_MINUTES*60) or not economy.r24_can_admit(state,wage,LIFE_FORMATION_FEE):
                 continue
-            if not WarehouseSystem.new().consume_requirements(state,LIFE_FORMATION_INPUTS):
+            if not economy.optional_inputs_preserve_medicine(state,LIFE_FORMATION_INPUTS) or not WarehouseSystem.new().consume_requirements(state,LIFE_FORMATION_INPUTS):
                 continue
             state.sect.spirit_stones -= LIFE_FORMATION_FEE
             var sequence := int(data.get("sequence",0))+1
@@ -1036,7 +1045,7 @@ static func auto_special_stock_attune(state: SimulationState, artifact: bool) ->
             var next_job_id := "r24-forge:%s:%d"%[str(site.id),int(data.get("sequence",0))+1]
             if economy.live_business_enabled(state):
                 price = economy.merchant_special_price(row,item,artifact)
-                if not economy.merchant_can_spend(state,worker,price,"merchant-special:"+next_job_id):
+                if not economy.merchant_auto_investment_can_spend(state,worker,price,"merchant-special:"+next_job_id):
                     continue
             if not artifact:
                 var life := not str(row.get("life_kind","")).is_empty()
@@ -1110,7 +1119,7 @@ static func auto_artifact_order(state: SimulationState) -> Dictionary:
             var buyer: DiscipleState = state.disciples[id]
             if not worker_available_for_mentoring(state,buyer) or workforce.command_kind(buyer) != &"" or int(buyer.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]) or artifact_slots(state,site,str(buyer.id),group,"") < 0:
                 continue
-            if not economy.merchant_can_spend(state,buyer,price,"merchant-demand:"+variant):
+            if not economy.merchant_auto_investment_can_spend(state,buyer,price,"merchant-demand:"+variant):
                 continue
             var stocked := false
             for stock in data.get("artifacts",{}).values():
@@ -1119,7 +1128,7 @@ static func auto_artifact_order(state: SimulationState) -> Dictionary:
                 var stock_row: Dictionary = artifact_catalogue().get(str(stock["variant"]),{})
                 if str(stock_row.get("group","")) != group or int(stock_row.get("facility",101)) > site.level or int(stock_row.get("realm",31)) > int(buyer.v2_realm_progress.get("cultivation",{}).get("realm",0)):
                     continue
-                if economy.merchant_can_spend(state,buyer,economy.merchant_special_price(stock_row,stock,true),"merchant-demand-stock:"+str(stock["id"])):
+                if economy.merchant_auto_investment_can_spend(state,buyer,economy.merchant_special_price(stock_row,stock,true),"merchant-demand-stock:"+str(stock["id"])):
                     stocked = true
                     break
             if not stocked:
@@ -1135,7 +1144,7 @@ static func auto_artifact_order(state: SimulationState) -> Dictionary:
                 continue
             var learned: Dictionary = data.get("artifact_learned",{}).get(str(worker.id),{})
             var kind := "artifact_craft" if learned.has(variant) else "artifact_learn"
-            if kind == "artifact_craft" and (not WarehouseSystem.new().can_consume_requirements(state,row["inputs"]) or economy.r24_available_cash(state) < int(row["fee_lt"])):
+            if kind == "artifact_craft" and (not economy.optional_inputs_preserve_medicine(state,row["inputs"]) or not WarehouseSystem.new().can_consume_requirements(state,row["inputs"]) or economy.r24_available_cash(state) < int(row["fee_lt"])):
                 continue
             var admitted := start_artifact_order(state,worker.id,kind,variant)
             if bool(admitted.get("ok",false)):
@@ -1242,7 +1251,7 @@ static func priority_talisman_supply_plan(state: SimulationState) -> Dictionary:
                 continue
             if _talisman_owner_slot(data,str(customer.id),str(row["group"]),"") < 0:
                 continue
-            var funded := economy.merchant_can_spend(state,customer,price,"merchant-research-demand:"+variant)
+            var funded := economy.merchant_auto_investment_can_spend(state,customer,price,"merchant-research-demand:"+variant)
             # Advanced investment requires an actual solvent customer.
             # Only the profitable starter NPC quote permits bounded stock.
             if funded and _talisman_row_demand(state,customer,row,price,charges):
@@ -1297,6 +1306,8 @@ static func priority_talisman_supply_plan(state: SimulationState) -> Dictionary:
         for resource in inputs:
             if bool(warehouse.rule(state,StringName(str(resource))).get("locked",false)):
                 return {}
+        if not economy.optional_inputs_preserve_medicine(state,inputs):
+            continue
         return {"kind":kind,"variant":variant,"worker":str(chosen.id),"buyer":str(buyer.id) if buyer != null else "npc","inputs":inputs.duplicate(true),"fee":fee,"site":str(site.id)}
     return {}
 
@@ -1378,19 +1389,19 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
             var row: Dictionary = talisman_catalogue().get(variant,{})
             if row.is_empty() or str(item.get("id","")) != item_id or not str(item.get("owner_id","")).is_empty() or not talisman_occupies_slot(item) or site.level < int(row["facility"]) or cultivation < int(row["realm"]):
                 continue
-            stock_groups[str(row["group"])] = true
+            stock_groups[_talisman_supply_key(row)] = true
         var personal: Dictionary = data.get("talisman_learned",{}).get(str(worker.id),{})
         for raw_variant in book_ids:
             var variant := str(raw_variant)
             var row: Dictionary = talisman_catalogue().get(variant,{})
             if row.is_empty() or site.level < int(row["facility"]) or cultivation < int(row["realm"]):
                 continue
-            if not live_demand and (stock_groups.has(str(row["group"])) or _talisman_owner_slot(data,str(worker.id),str(row["group"]),"") < 0):
+            if not live_demand and (stock_groups.has(_talisman_supply_key(row)) or _talisman_owner_slot(data,str(worker.id),str(row["group"]),"") < 0):
                 continue
             var pending := false
             for job in jobs:
                 var planned: Dictionary = talisman_catalogue().get(str(job.get("template_id","")),{})
-                if str(job.get("kind","")) in ["talisman_craft","talisman_learn"] and str(planned.get("group","")) == str(row["group"]):
+                if str(job.get("kind","")) in ["talisman_craft","talisman_learn"] and _talisman_supply_key(planned) == _talisman_supply_key(row):
                     pending = true
                     break
             if pending:
@@ -1400,10 +1411,10 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
                 if str(row.get("mode","")) == "charged":
                     maximum_charges += maxi(1,ceili(float(maximum_charges)*0.5))
                 var price := economy.merchant_special_price(row,{"charges":maximum_charges},false)
-                var demanded := economy.npc_starter_talisman_demand(state,row) and not stock_groups.has(str(row["group"]))
+                var demanded := economy.npc_starter_talisman_demand(state,row) and not stock_groups.has(_talisman_supply_key(row))
                 for raw_customer in customers:
                     var customer: DiscipleState = raw_customer
-                    if not _talisman_row_demand(state,customer,row,price,maximum_charges) or (str(row.get("life_kind","")).is_empty() and not worker_available_for_mentoring(state,customer)) or int(customer.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]) or _talisman_owner_slot(data,str(customer.id),str(row["group"]),"") < 0 or not economy.merchant_can_spend(state,customer,price,"merchant-demand:"+variant):
+                    if not _talisman_row_demand(state,customer,row,price,maximum_charges) or (str(row.get("life_kind","")).is_empty() and not worker_available_for_mentoring(state,customer)) or int(customer.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]) or _talisman_owner_slot(data,str(customer.id),str(row["group"]),"") < 0 or not economy.merchant_auto_investment_can_spend(state,customer,price,"merchant-demand:"+variant):
                         continue
                     var supplied := false
                     for item_id in item_ids:
@@ -1413,7 +1424,7 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
                         var stock_row: Dictionary = talisman_catalogue().get(str(stock.get("variant","")),{})
                         if _talisman_supply_key(stock_row) != _talisman_supply_key(row) or site.level < int(stock_row.get("facility",101)) or int(customer.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(stock_row.get("realm",31)):
                             continue
-                        if economy.merchant_can_spend(state,customer,economy.merchant_special_price(stock_row,stock,false),"merchant-demand-stock:"+str(item_id)):
+                        if _talisman_row_demand(state,customer,stock_row,economy.merchant_special_price(stock_row,stock,false),int(stock.get("charges",0))) and economy.merchant_auto_investment_can_spend(state,customer,economy.merchant_special_price(stock_row,stock,false),"merchant-demand-stock:"+str(item_id)):
                             supplied = true
                             break
                     if not supplied:
@@ -1427,6 +1438,8 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
                 if wage >= 0 and economy.live_labor_enabled(state,worker):
                     wage = int(row["minutes"])*6000
                 if wage < 0 or not economy.r24_can_admit(state,wage,int(row["fee_lt"])):
+                    continue
+                if not economy.optional_inputs_preserve_medicine(state,row["inputs"]):
                     continue
                 if not warehouse.can_consume_requirements(state,row["inputs"]):
                     var purchased := economy.auto_buy_workshop_shortfall(state,row["inputs"],int(row["fee_lt"])+ceili(float(wage)/100.0),"talisman-craft:"+variant)
@@ -1493,7 +1506,7 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
                 var covered := false
                 for known_variant in book_ids:
                     var known: Dictionary = talisman_catalogue().get(str(known_variant),{})
-                    if str(known.get("group","")) == str(row["group"]) and int(known.get("realm",31)) <= int(row["realm"]):
+                    if _talisman_supply_key(known) == _talisman_supply_key(row) and int(known.get("realm",31)) <= int(row["realm"]):
                         covered = true
                         break
                 for job in jobs:
@@ -1519,7 +1532,7 @@ static func auto_talisman_order(state: SimulationState) -> Dictionary:
                     var requested := _talisman_customer_intent(state,customer) if WorkforceSystem.pve_priority_share(state) > 0 else int(customer.work_preferences.get("talisman",0)) > 0
                     if customer == worker or not requested or int(customer.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]):
                         continue
-                    if _talisman_owner_slot(data,str(customer.id),str(row["group"]),"") >= 0 and economy.merchant_can_spend(state,customer,price,"merchant-research-demand:"+variant):
+                    if _talisman_owner_slot(data,str(customer.id),str(row["group"]),"") >= 0 and economy.merchant_auto_investment_can_spend(state,customer,price,"merchant-research-demand:"+variant):
                         demanded = true
                         break
                 if not demanded:
@@ -1549,6 +1562,8 @@ static func start_talisman_order(state: SimulationState, worker_id: StringName, 
     var row: Dictionary = talisman_catalogue().get(variant_id,{})
     if site == null or site.status != BuildingSystem.STATUS_ACTIVE or row.is_empty() or site.level < int(row["facility"]) or not _available(state,worker):
         return {"ok":false,"reason":"talisman_workshop_or_worker_gate"}
+    if kind == "talisman_attune" and not str(row.get("life_kind","")).is_empty() and not life_talisman_realm_matches(row,int(worker.v2_realm_progress.get("cultivation",{}).get("realm",0))):
+        return {"ok":false,"reason":"life_talisman_realm_scope"}
     if kind != "talisman_attune" and (worker.work_group_id != &"forge_hall" or not buildings.active_worker_ids(state,site).has(worker_id)):
         return {"ok":false,"reason":"talisman_workshop_worker_required"}
     if int(worker.v2_realm_progress.get("cultivation",{}).get("realm",0)) < int(row["realm"]):
@@ -3895,11 +3910,11 @@ static func auto_forge_candidate(state: SimulationState, worker: DiscipleState) 
             var maximum_price := EconomySystem.merchant_gear_grade_quote(int(row.get("value",0)),3)
             for raw_customer in customers:
                 var customer: DiscipleState = raw_customer
-                if realm(customer) < int(row["realm"]) or bool(customer.locked_equipment_slots.get(slot,false)) or not str(customer.equipped_items.get(slot,"")).is_empty() or not economy.merchant_can_spend(state,customer,maximum_price,"merchant-demand:"+id):
+                if realm(customer) < int(row["realm"]) or bool(customer.locked_equipment_slots.get(slot,false)) or not str(customer.equipped_items.get(slot,"")).is_empty() or not economy.merchant_auto_investment_can_spend(state,customer,maximum_price,"merchant-demand:"+id):
                     continue
                 var supplied := false
                 for available_item in stocked_items.get(slot,[]):
-                    if can_equip(customer,available_item) and economy.merchant_can_spend(state,customer,economy.merchant_gear_price(available_item),"merchant-demand-stock:"+str(available_item["id"])):
+                    if can_equip(customer,available_item) and economy.merchant_auto_investment_can_spend(state,customer,economy.merchant_gear_price(available_item),"merchant-demand-stock:"+str(available_item["id"])):
                         supplied = true
                         break
                 if not supplied:
@@ -3986,7 +4001,9 @@ static func auto_personal_enhancement(state: SimulationState) -> Dictionary:
             var fee := int(plan["fee_lt"])
             var wage := int(plan["wage_cents"][band])
             var price := economy.merchant_enhancement_price(template,plan["bom"],fee,wage,state)
-            if price <= 0 or price > int(maxi(0,owner.spirit_stones-economy.merchant_reserved_personal_cash(state,owner))/4) or not economy.merchant_can_spend(state,owner,price,"merchant-enhance-preview:"+id) or not economy.r24_can_admit(state,wage,fee):
+            if price <= 0 or price > int(maxi(0,owner.spirit_stones-economy.merchant_reserved_personal_cash(state,owner))/4) or not economy.merchant_auto_investment_can_spend(state,owner,price,"merchant-enhance-preview:"+id) or not economy.r24_can_admit(state,wage,fee):
+                continue
+            if not economy.optional_inputs_preserve_medicine(state,plan["bom"]):
                 continue
             if not warehouse.can_consume_requirements(state,plan["bom"]):
                 # Only procure a real funded owner's missing input through

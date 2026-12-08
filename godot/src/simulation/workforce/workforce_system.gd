@@ -705,9 +705,11 @@ func auto_fill_production_worksite(state: SimulationState) -> Dictionary:
     var pill_stock := SX01PillPolicy.stock_plan(state,medicine_hall) if medicine_hall != null and SX01PillPolicy.active(state) else {}
     var pill_deficit := int(pill_stock.get("deficit_tqd",0))+int(pill_stock.get("deficit_hxd",0))
     var workshop_plan := R24EarnedGear.priority_talisman_supply_plan(state)
-    var mission := _auto_workshop_supply_mission(state,economy,workshop_plan)
-    if bool(mission.get("ok",false)):
-        return mission
+    var critical_care := int(pill_stock.get("deficit_hxd",0)) > 0 and int(pill_stock.get("held_hxd",0)) < maxi(0,int(state.sect.sx01_pill_policy.get("medical_soft_reserve",0)))
+    if not critical_care:
+        var mission := _auto_workshop_supply_mission(state,economy,workshop_plan)
+        if bool(mission.get("ok",false)):
+            return mission
     var workshop_inputs: Dictionary = workshop_plan.get("inputs",{})
     var workshop_missing := building_system.workshop_source_shortfalls(state,workshop_inputs)
     for type in [BuildingSystem.TYPE_LINH_FOREST,BuildingSystem.TYPE_SPIRIT_FIELD,BuildingSystem.TYPE_ALCHEMY_HALL,BuildingSystem.TYPE_MINE,BuildingSystem.TYPE_R24_FORGE]:
@@ -751,6 +753,23 @@ func auto_fill_production_worksite(state: SimulationState) -> Dictionary:
         var priority := need if occupied == 0 or workshop_critical else int(need/4)
         sites.append({"site":site,"profession":profession,"need":priority,"empty":occupied == 0,"workshop_critical":workshop_critical})
     sites.sort_custom(func(a,b): return str(a["site"].id) < str(b["site"].id) if int(a["need"]) == int(b["need"]) else int(a["need"]) > int(b["need"]))
+    var observed_rates: Dictionary = {}
+    if not sites.is_empty():
+        for raw in state.sect.economy_a_receipts.values():
+            if not raw is Dictionary or str(raw.get("kind","")) != "wage" or int(raw.get("tick",-1)) < maxi(0,state.tick-7*EconomySystem.V2_DAY_TICKS) or int(raw.get("tick",-1)) > state.tick:
+                continue
+            var contract: Dictionary = raw.get("labor_contract",{})
+            var seconds := int(contract.get("seconds",0))
+            var net := int(raw.get("labor_worker_net",0))
+            var role := str(contract.get("profession",""))
+            var actor_id := str(raw.get("worker_id",""))
+            if seconds <= 0 or net <= 0 or actor_id.is_empty() or role.is_empty() or str(raw.get("delivery",{}).get("kind","")) == "forge_cancelled":
+                continue
+            var key := actor_id+"|"+role
+            var totals: Dictionary = observed_rates.get(key,{"net":0,"seconds":0})
+            totals["net"] = int(totals["net"])+net
+            totals["seconds"] = int(totals["seconds"])+seconds
+            observed_rates[key] = totals
     var ids: Array = state.disciples.keys()
     ids.sort()
     var hunter_target := pve_priority_target(state)
@@ -765,6 +784,8 @@ func auto_fill_production_worksite(state: SimulationState) -> Dictionary:
         var profession: StringName = entry["profession"]
         var best: DiscipleState = null
         var best_score := -1
+        var best_cash_need := false
+        var best_rate := -1.0
         for raw_id in ids:
             var worker: DiscipleState = state.disciples[raw_id]
             if not economy.live_labor_enabled(state,worker) or not R24EarnedGear._available(state,worker) or command_kind(worker) != &"" or worker.work_group_id == site.worker_group_id or DiscipleTrainingPolicyV2.current_policy(worker) != DiscipleTrainingPolicyV2.POLICY_BALANCED:
@@ -821,9 +842,15 @@ func auto_fill_production_worksite(state: SimulationState) -> Dictionary:
                 score -= 50
             if _has_profession_trait(worker,profession):
                 score += 8
-            if score > best_score:
+            var cash_need := worker.spirit_stones-economy.merchant_reserved_personal_cash(state,worker) < economy.merchant_recovery_reserve(worker)
+            var observed: Dictionary = observed_rates.get(str(worker.id)+"|"+str(profession),{})
+            var rate := float(observed.get("net",0))/float(maxi(1,int(observed.get("seconds",0)))) if not observed.is_empty() else -1.0
+            var prefer_tie := score == best_score and ((cash_need and not best_cash_need) or (cash_need == best_cash_need and rate >= 0.0 and best_rate >= 0.0 and rate > best_rate))
+            if score > best_score or prefer_tie:
                 best = worker
                 best_score = score
+                best_cash_need = cash_need
+                best_rate = rate
         if best != null:
             var former_group := best.work_group_id
             var former_site := best.worksite_building_id

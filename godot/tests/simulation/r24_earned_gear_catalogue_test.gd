@@ -210,10 +210,21 @@ func _run() -> void:
         push_error("R24 artifact ownership/slot mismatch")
         quit(1)
         return
-    if R24EarnedGear.talisman_catalogue().size() != 311:
+    if R24EarnedGear.talisman_catalogue().size() != 314:
         push_error("R24 live talisman catalogue must contain only implemented families")
         quit(1)
         return
+    # One live cultivation Phu scope per realm; never stack or increase +5%.
+    for realm in range(1,31):
+        var eligible := 0
+        for key in ["design.phu.07.r01","design.phu.07.r02","design.phu.07.r11","design.phu.07.r21"]:
+            var life_scope_row: Dictionary = R24EarnedGear.talisman_catalogue().get(key,{})
+            if R24EarnedGear.life_talisman_realm_matches(life_scope_row,realm) and is_equal_approx(float(life_scope_row.get("life_bonus",0.0)),0.05):
+                eligible += 1
+        if eligible != 1:
+            push_error("R24 cultivation talisman realm coverage: "+str(realm))
+            quit(1)
+            return
     var ward_row: Dictionary = R24EarnedGear.talisman_catalogue().get("design.phu.02.r01",{})
     if int(ward_row.get("charges",0)) != 1 or int(ward_row.get("fee_lt",0)) != 3:
         push_error("R24 ward authored charge or cost mismatch")

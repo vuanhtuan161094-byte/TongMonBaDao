@@ -4549,6 +4549,36 @@
     "attune_minutes": 90,
     "enabled": true
   },
+  "design.phu.07.r01": {
+    "realm": 1,
+    "id": "design.phu.07.r01",
+    "inputs": {
+      "linh_moc": 1,
+      "thanh_thiet": 1
+    },
+    "fee_lt": 3,
+    "minutes": 10,
+    "effect_tier": "human",
+    "group": "design.phu.07",
+    "name": "Tụ Linh Phù",
+    "mode": "sustained",
+    "charges": 0,
+    "icd": 0,
+    "facility": 1,
+    "research_inputs": {
+      "linh_moc": 2,
+      "thanh_thiet": 4
+    },
+    "research_fee": 10,
+    "research_minutes": 10,
+    "learn_minutes": 5,
+    "attune_minutes": 32,
+    "enabled": true,
+    "life_kind": "cultivation",
+    "life_profession": "",
+    "life_bonus": 0.05,
+    "life_realm_max": 1
+  },
   "design.phu.07.r02": {
     "realm": 2,
     "id": "design.phu.07.r02",
@@ -4575,7 +4605,8 @@
     "attune_minutes": 34,
     "enabled": true,
     "life_kind": "cultivation",
-    "life_bonus": 0.05
+    "life_bonus": 0.05,
+    "life_realm_max": 10
   },
   "design.phu.07.r03": {
     "realm": 3,
@@ -4809,7 +4840,10 @@
     "research_minutes": 115,
     "learn_minutes": 32,
     "attune_minutes": 52,
-    "enabled": false
+    "enabled": true,
+    "life_kind": "cultivation",
+    "life_bonus": 0.05,
+    "life_realm_max": 20
   },
   "design.phu.07.r12": {
     "realm": 12,
@@ -5069,7 +5103,10 @@
     "research_minutes": 165,
     "learn_minutes": 52,
     "attune_minutes": 72,
-    "enabled": false
+    "enabled": true,
+    "life_kind": "cultivation",
+    "life_bonus": 0.05,
+    "life_realm_max": 30
   },
   "design.phu.07.r22": {
     "realm": 22,

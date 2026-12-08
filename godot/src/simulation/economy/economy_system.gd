@@ -1560,7 +1560,7 @@ func open_pve_trip(state: SimulationState, battle: MapBattleV2, offer: Dictionar
             var buyer: DiscipleState = state.disciples.get(StringName(str(buyer_id)))
             var buyer_actor: Dictionary = battle.actors.get(str(buyer_id),{})
             var cost := int(fees[buyer_id])
-            if buyer == null or buyer == provider or not members.has(str(buyer_id)) or str(buyer_actor.get("party_id","")) != str(actual.get("party_id","")) or not merchant_can_spend(state,buyer,cost,key):
+            if buyer == null or buyer == provider or not members.has(str(buyer_id)) or str(buyer_actor.get("party_id","")) != str(actual.get("party_id","")) or not merchant_auto_investment_can_spend(state,buyer,cost,key):
                 return {"ok":false,"reason":"formation_escort_buyer_unavailable"}
             gross += cost
         # One existing 120s expedition slot at the locked labor-time anchor.
@@ -1762,7 +1762,7 @@ static func pve_formation_supply_blocked(state: SimulationState, member: Discipl
     var customers := clampi(WorkforceSystem.pve_priority_target(state)-1,1,5)
     var minimum := ceili(float(PVE_ORDINARY_TRIP_SECONDS)/float(customers))
     var economy := EconomySystem.new()
-    return not available or not economy.merchant_can_spend(state,member,minimum,"pve-formation-funding:"+str(member.id))
+    return not available or not economy.merchant_auto_investment_can_spend(state,member,minimum,"pve-formation-funding:"+str(member.id))
 
 # One completed, fully priced, non-positive trip suspends commercial hunts
 # for the remainder of this game day. Unknown/unrealized income is not loss.
@@ -1801,6 +1801,49 @@ func merchant_can_spend(state: SimulationState, actor: DiscipleState, cost: int,
     var floor_cash := merchant_recovery_reserve(actor) if reserve else 0
     var available := maxi(0,actor.spirit_stones-merchant_reserved_personal_cash(state,actor,receipt_key))
     return available >= cost and available-cost >= floor_cash
+
+# D16 balanced optional budget from actual receipts and reserved cash.
+func merchant_optional_budget(state: SimulationState, actor: DiscipleState) -> int:
+    if state == null or actor == null:
+        return 0
+    var reserved := merchant_reserved_personal_cash(state,actor)
+    var free := maxi(0,actor.spirit_stones-merchant_recovery_reserve(actor)-reserved)
+    if free <= 0:
+        return 0
+    var spent := 0
+    var day := int(state.tick/V2_DAY_TICKS)
+    for raw in state.sect.economy_a_receipts.values():
+        if not raw is Dictionary or int(raw.get("day",-1)) != day:
+            continue
+        if str(raw.get("kind","")) == "merchant_equipment" and str(raw.get("disciple_id","")) == str(actor.id):
+            spent += maxi(0,int(raw.get("cost",0))-int(raw.get("refund",0)))
+        elif str(raw.get("kind","")) == "pve_autonomous_trip":
+            var member: Dictionary = raw.get("members",{}).get(str(actor.id),{})
+            spent += maxi(0,int(member.get("formation_paid",0)))
+    return clampi(int(float(free+reserved+spent)*0.30)-reserved-spent,0,free)
+
+func merchant_auto_investment_can_spend(state: SimulationState, actor: DiscipleState, cost: int, receipt_key: String) -> bool:
+    if not merchant_can_spend(state,actor,cost,receipt_key):
+        return false
+    if cost > int(float(maxi(0,actor.spirit_stones-merchant_recovery_reserve(actor)))*0.30):
+        return false
+    return cost <= merchant_optional_budget(state,actor)
+
+# Protect the next real funded medicine BOM; non-overlapping orders may run.
+func optional_inputs_preserve_medicine(state: SimulationState, inputs: Dictionary) -> bool:
+    if not live_business_enabled(state) or inputs.is_empty() or not SX01PillPolicy.active(state):
+        return true
+    var hall := BuildingSystem.new().primary_building(state,BuildingSystem.TYPE_ALCHEMY_HALL)
+    if hall == null:
+        return true
+    var plan := SX01PillPolicy.funded_demand_plan(state,hall,null,false)
+    var requirements: Dictionary = plan.get("requirements",{})
+    var warehouse := WarehouseSystem.new()
+    for resource in inputs:
+        var protected_quantity := maxi(0,int(requirements.get(resource,0)))
+        if protected_quantity > 0 and warehouse.available_quantity(state,StringName(str(resource))) < int(inputs[resource])+protected_quantity:
+            return false
+    return true
 
 static func merchant_gear_grade_quote(base: int, grade: int) -> int:
     return maxi(1,ceili(float(base)*float([1.0,1.25,1.65,2.3,3.5,5.0][clampi(grade,1,6)-1])))

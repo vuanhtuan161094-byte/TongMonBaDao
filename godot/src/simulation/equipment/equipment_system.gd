@@ -353,7 +353,7 @@ func _try_r24_storage_issue(state: SimulationState, disciple: DiscipleState) -> 
                 if credit <= 0:
                     continue
                 cost -= credit
-            if not economy.merchant_can_spend(state,disciple,cost,purchase_key):
+            if not economy.merchant_auto_investment_can_spend(state,disciple,cost,purchase_key):
                 continue
         var realm := int(R24EarnedGear.definition(str(item["recipe_id"]))["realm"])
         var grade := R24EarnedGear.xp_grade(item)

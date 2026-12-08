@@ -467,7 +467,7 @@ static func _formation_offer(state: SimulationState, batch: Array, eligible: Arr
             var fee := int(fee_total/clients.size())+(1 if index < fee_total%clients.size() else 0)
             var buyer: DiscipleState = state.disciples[StringName(id)]
             var can_profit := EconomySystem.pve_escort_can_profit(state,buyer,fee)
-            if can_profit and economy.merchant_can_spend(state,buyer,fee,"pve-formation-preview:"+id):
+            if can_profit and economy.merchant_auto_investment_can_spend(state,buyer,fee,"pve-formation-preview:"+id):
                 fees[id] = fee
             else:
                 rejected.append(id)

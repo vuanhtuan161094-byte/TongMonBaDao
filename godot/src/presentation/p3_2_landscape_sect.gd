@@ -7479,6 +7479,8 @@ func _build_r24_talisman_controls(site: BuildingState, worker_picker: OptionButt
             var price := EconomySystem.new().merchant_special_price(row,{"charges":charges},false)
             var duration := "duy trì" if str(row.get("mode","")) == "sustained" else "%d lượt"%charges
             recipe_label += " · +%d%% %s · %s · giá cơ sở %d LT"%[roundi(float(row.get("life_bonus",0.0))*100.0),benefit,duration,price]
+            if life_kind == "cultivation":
+                recipe_label += " · hiệu lực R%d–%d"%[int(row["realm"]),int(row.get("life_realm_max",30))]
         recipes.add_item(recipe_label)
         recipes.set_item_metadata(recipes.item_count-1,str(id))
     building_management_container.add_child(recipes)
