@@ -242,10 +242,10 @@ jobs:
           set -euo pipefail
           # Latest independently verified earned checkpoint. Historical
           # explicit PvE regression retains its original CI252 fixture.
-          run_id="${INPUT_RUN:-48075506644}"
+          run_id="${INPUT_RUN:-48083403436}"
           artifact="${INPUT_ARTIFACT:-}"
           if [[ "$GITHUB_EVENT_NAME" == push ]]; then
-            artifact="earned-late-game-one-save-d367d6ddd0876884e013f58a0de4007ebdeab8fa-48075506644-1"
+            artifact="earned-late-game-one-save-f0b212833314640649694396da57982d66626b8c-48083403436-1"
             if [[ "${{ contains(github.event.head_commit.message, '[pve-closure]') }}" == true ]]; then
               run_id=47676755338
               artifact="earned-late-game-one-save-1e499a336d31d596ccc89dfa4a634480e2aca955-47676755338-1"
@@ -370,6 +370,10 @@ jobs:
             [[ "$source_sha" == 1e499a336d31d596ccc89dfa4a634480e2aca955 ]]
             jq -e --arg name "$artifact" '.artifacts[] | select(.name == $name) | .id == 15999731282 and .digest == "sha256:9dbe64f37cc3dd2e8ea1c69c7d86cc4e417cff71d461eff794eee75539d3c8c7"' "$RUNNER_TEMP/earned-artifacts.json" >/dev/null
           fi
+          if [[ "$run_id" == 48083403436 ]]; then
+            [[ "$source_sha" == f0b212833314640649694396da57982d66626b8c ]]
+            jq -e --arg name "$artifact" '.artifacts[] | select(.name == $name) | .id == 16178834854 and .digest == "sha256:cfe58fef7a2687a20644ca6a14ed60f0305d5af20070f407638f27a824b69d90"' "$RUNNER_TEMP/earned-artifacts.json" >/dev/null
+          fi
           if [[ "$run_id" == 48075506644 ]]; then
             [[ "$source_sha" == d367d6ddd0876884e013f58a0de4007ebdeab8fa ]]
             jq -e --arg name "$artifact" '.artifacts[] | select(.name == $name) | .id == 16176536060 and .digest == "sha256:3a0ea2683a7d93add338ab71494e863ba542b7713681dc2e5b4eef7cf02ae265"' "$RUNNER_TEMP/earned-artifacts.json" >/dev/null
@@ -419,6 +423,10 @@ jobs:
             if [[ "$R24_EARNED_SOURCE_RUN_ID" == 47667560491 ]]; then
               (cd "$save_dir"; printf '%s\n' 'e56a8e8a6a64176e71a17849903d3cb5a4939ea55183ebb162da94586defbe87  qa_r24_earned_late_game_one_save.json' 'c88efab8cc57669d05fbee3a258cc20005547bd52f14deb8f0ffff87f596e1fe  qa_r24_earned_late_game_checkpoint.json' | sha256sum --check)
               jq -e '.tick == 5470 and .root_run == "47481991283" and .run_id == "47667560491" and .source_run == "47618655909" and .cold_reloads == 63' "$save_dir/qa_r24_earned_late_game_checkpoint.json" >/dev/null
+            fi
+            if [[ "$R24_EARNED_SOURCE_RUN_ID" == 48083403436 ]]; then
+              (cd "$save_dir"; printf '%s\n' '831ca8bede3da3041c0a301bd08bd24028c3b8fe6843b2724fed96369d80148d  qa_r24_earned_late_game_one_save.json' 'd1c315013a5e0da3b9a5b3f6f91987478d6b0ac93d75facb84488fb662cb07b0  qa_r24_earned_late_game_checkpoint.json' | sha256sum --check)
+              jq -e '.tick == 5967 and .root_run == "47481991283" and .run_id == "48083403436" and .source_run == "48075506644" and .cold_reloads == 86' "$save_dir/qa_r24_earned_late_game_checkpoint.json" >/dev/null
             fi
             if [[ "$R24_EARNED_SOURCE_RUN_ID" == 48075506644 ]]; then
               (cd "$save_dir"; printf '%s\n' 'bbdf1f86305cb2c5a5296308ce896cd95dcdd4f34eb73f511cca9f407fa7a048  qa_r24_earned_late_game_one_save.json' '814213d49b41ed160c2d7969105e7fcd9c8e15e5746fafa081402f5d5102bb9c  qa_r24_earned_late_game_checkpoint.json' | sha256sum --check)

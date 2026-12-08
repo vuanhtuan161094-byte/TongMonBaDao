@@ -700,6 +700,8 @@ static func _life_buyer_available(state: SimulationState, buyer: DiscipleState) 
 static func _talisman_row_demand(state: SimulationState, buyer: DiscipleState, row: Dictionary, price: int, charges: int) -> bool:
     if not str(row.get("life_kind","")).is_empty():
         return life_talisman_utility(state,buyer,row,price,charges)>0.0
+    if EconomySystem.pve_trip_loss_blocked(state,buyer):
+        return false
     var family := str(row.get("group",""))
     if family in ["design.phu.01","design.phu.04","design.phu.08","design.phu.09","design.phu.11"]:
         var tier := str(row.get("effect_tier",""))

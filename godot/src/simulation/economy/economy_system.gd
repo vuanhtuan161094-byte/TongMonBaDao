@@ -1464,28 +1464,58 @@ static func pve_formation_escort_role(skill_id: String) -> String:
 # Previous net already includes the previous escort fee. Restore only that
 # actual fee and remove any specialist income before comparing a new quote.
 # Unknown/unpriced goods never become forecast revenue.
-static func pve_escort_can_profit(state: SimulationState, member: DiscipleState, new_fee: int) -> bool:
-    if member == null or new_fee <= 0:
-        return false
-    if int(member.metrics.get("pve_last_trip_complete",0)) != 1:
-        return true
+# Only completed ordinary trips, not learners/withdrawals/interrupted work.
+static func _latest_commercial_trip_member(state: SimulationState, member: DiscipleState) -> Dictionary:
+    if state == null or member == null:
+        return {}
     var latest_tick := -1
     var latest: Dictionary = {}
     var ids: Array = state.sect.economy_a_receipts.keys()
     ids.sort()
     for raw in ids:
         var trip: Dictionary = state.sect.economy_a_receipts[raw]
-        if str(trip.get("kind","")) != "pve_autonomous_trip" or str(trip.get("status","")) != "completed":
+        if str(trip.get("kind","")) != "pve_autonomous_trip" or str(trip.get("status","")) != "completed" or bool(trip.get("interrupted",false)):
             continue
         var row: Dictionary = trip.get("members",{}).get(str(member.id),{})
         var tick := int(trip.get("settled_tick",-1))
-        if bool(row.get("practice",false)) or not bool(row.get("complete",false)) or tick < latest_tick or tick > state.tick:
+        if row.is_empty() or not row.has("net_cents") or bool(row.get("practice",false)) or bool(row.get("withdrawn",false)) or tick < latest_tick or tick > state.tick:
             continue
         latest_tick = tick
-        latest = row
+        latest = {"row":row,"tick":tick}
+    return latest
+
+# Realized net plus the most favorable existing gross sell quote for each
+# unresolved unit. Unknown expenses can only decrease net. Never settle
+# these goods, pay a wage, mint LT or label an incomplete trip as complete.
+static func pve_trip_cash_ceiling(state: SimulationState, row: Dictionary) -> Dictionary:
+    if state == null or not row.has("net_cents") or not row.has("unsold") or not row["unsold"] is Dictionary:
+        return {}
+    var cents := int(row["net_cents"])
+    var economy := EconomySystem.new()
+    for resource in row["unsold"]:
+        var quantity := int(row["unsold"][resource])
+        if quantity <= 0:
+            continue
+        var unit := economy.market_sell_price(StringName(str(resource)),state)
+        if unit <= 0 or not economy.personal_goods_eligible(state,StringName(str(resource))) or quantity > int(V2_MAX_STONES/unit):
+            return {}
+        var gross_cents := quantity*unit*100
+        if cents > V2_MAX_STONES*100-gross_cents:
+            return {}
+        cents += gross_cents
+    return {"cents":cents}
+
+static func pve_escort_can_profit(state: SimulationState, member: DiscipleState, new_fee: int) -> bool:
+    if member == null or new_fee <= 0:
+        return false
+    var latest := _latest_commercial_trip_member(state,member)
     if latest.is_empty():
-        return int(member.metrics.get("pve_last_trip_net_cents",0)) > new_fee*100
-    var comparable := int(latest.get("net_cents",0))+100*(int(latest.get("formation_paid",0))-int(latest.get("formation_received",0)))
+        return int(member.metrics.get("pve_last_trip_complete",0)) != 1 or int(member.metrics.get("pve_last_trip_net_cents",0)) > new_fee*100
+    var row: Dictionary = latest["row"]
+    var ceiling := pve_trip_cash_ceiling(state,row)
+    if ceiling.is_empty():
+        return not bool(row.get("complete",false))
+    var comparable := int(ceiling["cents"])+100*(int(row.get("formation_paid",0))-int(row.get("formation_received",0)))
     return comparable > new_fee*100
 
 static func _formation_practice_observed(record: Dictionary, field: String, encounter: String) -> bool:
@@ -1704,6 +1734,9 @@ func close_pve_trip(state: SimulationState, battle: MapBattleV2) -> void:
             member.metrics["pve_last_trip_day"] = int(state.tick/V2_DAY_TICKS)
             member.metrics["pve_last_trip_net_cents"] = net
             member.metrics["pve_last_trip_complete"] = 1 if complete else 0
+            var ceiling := pve_trip_cash_ceiling(state,row) if not bool(trip.get("interrupted",false)) and not bool(row.get("withdrawn",false)) else {}
+            member.metrics["pve_last_trip_ceiling_known"] = 1 if not ceiling.is_empty() else 0
+            member.metrics["pve_last_trip_ceiling_cents"] = int(ceiling.get("cents",0))
     # The canonical terminal mastery receipts have already been settled.
     # This is proof of applied skill practice, not a damage-prevented estimate.
     var skill_id := str(trip.get("formation_skill",""))
@@ -1764,11 +1797,26 @@ static func pve_formation_supply_blocked(state: SimulationState, member: Discipl
     var economy := EconomySystem.new()
     return not available or not economy.merchant_auto_investment_can_spend(state,member,minimum,"pve-formation-funding:"+str(member.id))
 
-# One completed, fully priced, non-positive trip suspends commercial hunts
-# for the remainder of this game day. Unknown/unrealized income is not loss.
-# Formation training and paid specialist work are separate from profit hunts.
+# A nonpositive complete trip or provably nonpositive optimistic ceiling
+# suspends commercial hunts for the same game day. Unknown remains unknown.
+# Practice and specialist contracts keep their existing separate routes.
 static func pve_trip_loss_blocked(state: SimulationState, member: DiscipleState) -> bool:
-    return member != null and int(member.metrics.get("pve_last_trip_complete",0)) == 1 and int(member.metrics.get("pve_last_trip_day",-1)) == int(state.tick/V2_DAY_TICKS) and int(member.metrics.get("pve_last_trip_net_cents",1)) <= 0 and not V63LearningSystem.formation_opening_practice_needed(state,member)
+    if state == null or member == null or int(member.metrics.get("pve_last_trip_day",-1)) != int(state.tick/V2_DAY_TICKS) or int(member.metrics.get("pve_last_trip_net_cents",1)) > 0 or V63LearningSystem.formation_opening_practice_needed(state,member):
+        return false
+    if int(member.metrics.get("pve_last_trip_complete",0)) == 1:
+        return true
+    if member.metrics.has("pve_last_trip_ceiling_known"):
+        return int(member.metrics["pve_last_trip_ceiling_known"]) == 1 and int(member.metrics.get("pve_last_trip_ceiling_cents",1)) <= 0
+    # Existing earned saves have no ceiling metric; read their exact latest
+    # terminal receipt without rewriting old history or granting money.
+    var latest := _latest_commercial_trip_member(state,member)
+    if latest.is_empty() or int(int(latest["tick"])/V2_DAY_TICKS) != int(state.tick/V2_DAY_TICKS):
+        return false
+    var row: Dictionary = latest["row"]
+    if int(row.get("net_cents",1)) != int(member.metrics.get("pve_last_trip_net_cents",1)):
+        return false
+    var ceiling := pve_trip_cash_ceiling(state,row)
+    return not ceiling.is_empty() and int(ceiling["cents"]) <= 0
 
 # Existing paid timed attunements reserve personal cash by their own job
 # snapshot. No second ledger and cancellation releases the reservation.
@@ -2420,6 +2468,26 @@ func _r7_write_dispatch(hall: BuildingState, job: Dictionary) -> void:
 # with a conservative default stock floor. Existing explicit lock/reserve,
 # quotas, buyer funds and canonical goods debit remain authoritative.
 # Rare goods still require explicit rules and a qualified logistics worker.
+# Prior completed game-day consumption of real graded pills by realm/family.
+# Read existing merchant receipts once per dispatch review; no quota/price
+# changes, forecasted output, or new persistent counter.
+func observed_medicine_day_use(state: SimulationState) -> Dictionary:
+    var result: Dictionary = {}
+    var day := int(state.tick/V2_DAY_TICKS)-1
+    if day < 0 or not live_business_enabled(state):
+        return result
+    for raw in state.sect.economy_a_receipts.values():
+        if not raw is Dictionary or str(raw.get("kind","")) != "merchant_pill" or int(raw.get("day",-1)) != day:
+            continue
+        var parsed := MedicineCatalogueV2.parse_item(StringName(str(raw.get("resource_id",""))))
+        var family := str(parsed.get("family",""))
+        var realm := int(parsed.get("realm",0))
+        if realm <= 0 or family not in [MedicineCatalogueV2.FAMILY_HEAL,MedicineCatalogueV2.FAMILY_TUVI]:
+            continue
+        var key := "%d:%s"%[realm,family]
+        result[key] = int(result.get(key,0))+maxi(0,int(raw.get("quantity",0)))
+    return result
+
 func auto_surplus_dispatch(state: SimulationState) -> Dictionary:
     if not r12_live_consumers_enabled(state) or not state.sect.workforce_enabled or state.sect.work_policy != WorkforceSystem.POLICY_PRODUCTION or not r7_active_dispatch(state).is_empty():
         return {"ok":false,"reason":"auto_dispatch_policy_or_slot"}
@@ -2431,6 +2499,13 @@ func auto_surplus_dispatch(state: SimulationState) -> Dictionary:
     var resource_ids: Array = state.sect.warehouse_rules.keys()
     var workshop_inputs: Dictionary = R24EarnedGear.priority_talisman_supply_plan(state).get("inputs",{})
     var business := live_business_enabled(state)
+    var observed_medicine := observed_medicine_day_use(state) if business else {}
+    var occupied_realms: Dictionary = {}
+    if not observed_medicine.is_empty():
+        for raw in state.disciples.values():
+            var resident: DiscipleState = raw
+            if resident != null and resident.hp > 0.0 and DiscipleRealmProgressV2.progression_ready(resident):
+                occupied_realms[int(resident.v2_realm_progress.get("cultivation",{}).get("realm",0))] = true
     if business:
         for common in BUSINESS_COMMON_GOODS:
             if not resource_ids.has(common):
@@ -2476,6 +2551,15 @@ func auto_surplus_dispatch(state: SimulationState) -> Dictionary:
         # This is only an automatic sale floor, not a lock on consumption.
         floor_stock = maxi(floor_stock,int(rule.get("reserve_min",0))+int(workshop_inputs.get(str(resource),0)))
         var surplus := maxi(0,warehouse.quantity(state,resource)-floor_stock)
+        if surplus > 0 and not medicine.is_empty():
+            var realm := int(medicine.get("realm",0))
+            var family := str(medicine.get("family",""))
+            var daily := int(observed_medicine.get("%d:%s"%[realm,family],0))
+            if occupied_realms.has(realm) and daily > 0:
+                var held := 0
+                for quality in range(1,MedicineCatalogueV2.MAX_QUALITY+1):
+                    held += warehouse.quantity(state,MedicineCatalogueV2.item_id(family,realm,quality))
+                surplus = mini(surplus,maxi(0,held-daily))
         if surplus <= 0:
             continue
         var first := sell_quote_v1(state,resource,1)
@@ -2519,7 +2603,7 @@ func auto_surplus_dispatch(state: SimulationState) -> Dictionary:
             wage = 0
         if wage < 0 or int(best["earned"]) <= int((wage+99)/100) or not r24_can_admit(state,wage):
             continue
-        var order := start_funded_dispatch(state,worker.id,StringName(best["resource_id"]),int(best["quantity"]),"auto:%d"%state.tick)
+        var order := start_funded_dispatch(state,worker.id,StringName(best["resource_id"]),int(best["quantity"]),"auto:%d"%state.tick,true)
         if bool(order.get("ok",false)):
             return order
     # No need to assign a dedicated hauler just to clear a small early-game
@@ -2529,7 +2613,7 @@ func auto_surplus_dispatch(state: SimulationState) -> Dictionary:
         return sell_to_npc_v1(state,StringName(common_best["resource_id"]),int(common_best["quantity"]),"auto-hall-sale:%d"%state.tick)
     return {"ok":false,"reason":"auto_dispatch_no_funded_worker"}
 
-func start_funded_dispatch(state: SimulationState, worker_id: StringName, resource_id: StringName, quantity: int, request_id: String) -> Dictionary:
+func start_funded_dispatch(state: SimulationState, worker_id: StringName, resource_id: StringName, quantity: int, request_id: String, auto_dispatch: bool = false) -> Dictionary:
     if not r24_funded_jobs_enabled(state) or request_id.is_empty() or request_id.length() > 100 or market_sell_price(resource_id,state) <= 0:
         return {"ok":false,"reason":"funded_dispatch_not_authorized"}
     var id := R7_DISPATCH_PREFIX+request_id
@@ -2552,7 +2636,11 @@ func start_funded_dispatch(state: SimulationState, worker_id: StringName, resour
             return {"ok":true,"already_started":true,"job":active}
         return {"ok":false,"reason":"dispatch_slot_busy"}
     var worker: DiscipleState = state.disciples.get(worker_id)
-    if worker == null or not state.sect.workforce_enabled or worker.region_id != &"sect" or worker.hp <= 0.0 or worker.injury_level != 0 or worker.active_job_id != &"" or not worker.active_pve_encounter_id.is_empty() or not worker.direct_command.is_empty() or not worker.v63_study_job.is_empty() or not worker.work_cycle_state.is_empty() or not [&"IDLE",&"EVALUATE",&"HOLD"].has(worker.current_action):
+    # A balanced assigned hauler can leave an unreserved natural training
+    # minute for an actual funded dispatch. Explicit/manual orders and
+    # cultivation-focus, paid Body slots, active work stay protected.
+    var balanced_window := auto_dispatch and worker != null and live_business_enabled(state) and worker.current_action == &"CULTIVATE" and DiscipleTrainingPolicyV2.current_policy(worker) == DiscipleTrainingPolicyV2.POLICY_BALANCED and WorkforceSystem.pve_priority_ready(worker)
+    if worker == null or not state.sect.workforce_enabled or worker.region_id != &"sect" or worker.hp <= 0.0 or worker.injury_level != 0 or worker.active_job_id != &"" or not worker.active_pve_encounter_id.is_empty() or not worker.direct_command.is_empty() or not worker.v63_study_job.is_empty() or not worker.work_cycle_state.is_empty() or (not [&"IDLE",&"EVALUATE",&"HOLD"].has(worker.current_action) and not balanced_window):
         return {"ok":false,"reason":"dispatch_worker_unavailable"}
     if OrganizationSystem.new().combat_role_for_disciple(state,worker_id) != OrganizationSystem.ROLE_LOGISTICS or R24EarnedGear.worker_busy(state,worker_id) or PveInjuryTreatmentV1.treatment_in_progress(state,worker) or DiscipleBodyTrainingFacilityV2.has_reserved_slot(state,worker):
         return {"ok":false,"reason":"dispatch_requires_available_logistics_worker"}
