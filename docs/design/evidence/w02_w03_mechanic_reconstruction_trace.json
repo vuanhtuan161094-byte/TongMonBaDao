@@ -1,0 +1,6323 @@
+{
+  "status": "FOCUSED_DESIGN_FIXTURES_NOT_RUNTIME",
+  "n": 725280,
+  "violations": 0,
+  "summary": {
+    "closing|screen|clear": {
+      "n": 10800,
+      "changed": 432,
+      "delta": {
+        "selected": 432,
+        "emergency": 432,
+        "useful": -45.0598488,
+        "ready": -230.4,
+        "avoided": 432,
+        "incoming": -64.8
+      },
+      "up": {
+        "selected": 432,
+        "emergency": 432,
+        "avoided": 432
+      },
+      "down": {
+        "useful": 432,
+        "ready": 432,
+        "incoming": 432
+      }
+    },
+    "closing|screen|late_miss": {
+      "n": 10800,
+      "changed": 432,
+      "delta": {
+        "selected": 432,
+        "emergency": 432,
+        "useful": 48.1511976,
+        "ready": -230.4,
+        "lateMiss": -720,
+        "avoided": 432,
+        "incoming": -64.8
+      },
+      "up": {
+        "selected": 432,
+        "emergency": 432,
+        "useful": 432,
+        "avoided": 432
+      },
+      "down": {
+        "ready": 432,
+        "lateMiss": 432,
+        "incoming": 432
+      }
+    },
+    "closing|screen|path_changed": {
+      "n": 10800,
+      "changed": 432,
+      "delta": {
+        "selected": 432,
+        "emergency": 432,
+        "useful": -45.0598488,
+        "ready": -230.4
+      },
+      "up": {
+        "selected": 432,
+        "emergency": 432
+      },
+      "down": {
+        "useful": 432,
+        "ready": 432
+      }
+    },
+    "closing|screen|unknown": {
+      "n": 10800,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|screen|tracking": {
+      "n": 10800,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|screen|wrong": {
+      "n": 10800,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|screen|expired": {
+      "n": 10800,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|screen|miss": {
+      "n": 10800,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|screen|boss": {
+      "n": 10800,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|screen|uncommitted": {
+      "n": 10800,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|fast_clear": {
+      "n": 2592,
+      "changed": 720,
+      "delta": {
+        "conversion": 720,
+        "useful": -106.49445,
+        "delay": 432,
+        "avoided": 720,
+        "incoming": -108,
+        "next": 432
+      },
+      "up": {
+        "conversion": 720,
+        "delay": 720,
+        "avoided": 720,
+        "next": 720
+      },
+      "down": {
+        "useful": 720,
+        "incoming": 720
+      }
+    },
+    "heavy|screen|fast_path_changed": {
+      "n": 2592,
+      "changed": 720,
+      "delta": {
+        "conversion": 720,
+        "useful": -106.49445,
+        "delay": 432,
+        "next": 432
+      },
+      "up": {
+        "conversion": 720,
+        "delay": 720,
+        "next": 720
+      },
+      "down": {
+        "useful": 720
+      }
+    },
+    "heavy|screen|fast_guard": {
+      "n": 2592,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|fast_pending": {
+      "n": 2592,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|fast_used": {
+      "n": 2592,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|fast_unknown": {
+      "n": 2592,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|fast_tracking": {
+      "n": 2592,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|fast_wrong": {
+      "n": 2592,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|fast_expired": {
+      "n": 2592,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|fast_miss": {
+      "n": 2592,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|fast_boss": {
+      "n": 2592,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|normal_clear": {
+      "n": 4032,
+      "changed": 1128,
+      "delta": {
+        "conversion": 1128,
+        "useful": -166.3975782,
+        "delay": 675,
+        "avoided": 1128,
+        "incoming": -169.2,
+        "next": 675
+      },
+      "up": {
+        "conversion": 1128,
+        "delay": 1128,
+        "avoided": 1128,
+        "next": 1128
+      },
+      "down": {
+        "useful": 1128,
+        "incoming": 1128
+      }
+    },
+    "heavy|screen|normal_path_changed": {
+      "n": 4032,
+      "changed": 1128,
+      "delta": {
+        "conversion": 1128,
+        "useful": -166.3975782,
+        "delay": 675,
+        "next": 675
+      },
+      "up": {
+        "conversion": 1128,
+        "delay": 1128,
+        "next": 1128
+      },
+      "down": {
+        "useful": 1128
+      }
+    },
+    "heavy|screen|normal_guard": {
+      "n": 4032,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|normal_pending": {
+      "n": 4032,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|normal_used": {
+      "n": 4032,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|normal_unknown": {
+      "n": 4032,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|normal_tracking": {
+      "n": 4032,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|normal_wrong": {
+      "n": 4032,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|normal_expired": {
+      "n": 4032,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|normal_miss": {
+      "n": 4032,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|normal_boss": {
+      "n": 4032,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|heavy_clear": {
+      "n": 5472,
+      "changed": 1632,
+      "delta": {
+        "conversion": 1632,
+        "useful": -239.6125128,
+        "delay": 972,
+        "avoided": 1632,
+        "incoming": -244.8,
+        "next": 972
+      },
+      "up": {
+        "conversion": 1632,
+        "delay": 1632,
+        "avoided": 1632,
+        "next": 1632
+      },
+      "down": {
+        "useful": 1632,
+        "incoming": 1632
+      }
+    },
+    "heavy|screen|heavy_path_changed": {
+      "n": 5472,
+      "changed": 1632,
+      "delta": {
+        "conversion": 1632,
+        "useful": -239.6125128,
+        "delay": 972,
+        "next": 972
+      },
+      "up": {
+        "conversion": 1632,
+        "delay": 1632,
+        "next": 1632
+      },
+      "down": {
+        "useful": 1632
+      }
+    },
+    "heavy|screen|heavy_guard": {
+      "n": 5472,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|heavy_pending": {
+      "n": 5472,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|heavy_used": {
+      "n": 5472,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|heavy_unknown": {
+      "n": 5472,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|heavy_tracking": {
+      "n": 5472,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|heavy_wrong": {
+      "n": 5472,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|heavy_expired": {
+      "n": 5472,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|heavy_miss": {
+      "n": 5472,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|heavy_boss": {
+      "n": 5472,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|clear": {
+      "n": 13824,
+      "changed": 1224,
+      "delta": {
+        "extended": 1224,
+        "extension": 457.2,
+        "ownCD": 1627.2,
+        "damage": -38.862,
+        "guardSaved": 38.862,
+        "alive": 306,
+        "actorHP": 19.431,
+        "allyHP": 19.431
+      },
+      "up": {
+        "extended": 1224,
+        "extension": 1224,
+        "ownCD": 1224,
+        "guardSaved": 918,
+        "alive": 306,
+        "actorHP": 459,
+        "allyHP": 459
+      },
+      "down": {
+        "damage": 918
+      }
+    },
+    "counter|screen|foreign": {
+      "n": 13824,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|stronger": {
+      "n": 13824,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|wrong": {
+      "n": 13824,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|expired": {
+      "n": 13824,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|used": {
+      "n": 13824,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|out_of_range": {
+      "n": 13824,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|guard_spent": {
+      "n": 13824,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|unknown": {
+      "n": 13824,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|uncommitted": {
+      "n": 13824,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|dot": {
+      "n": 13824,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|boss": {
+      "n": 13824,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|miss": {
+      "n": 13824,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|recipient_moved": {
+      "n": 13824,
+      "changed": 1224,
+      "delta": {
+        "extended": 1224,
+        "extension": 457.2,
+        "ownCD": 1627.2
+      },
+      "up": {
+        "extended": 1224,
+        "extension": 1224,
+        "ownCD": 1224
+      },
+      "down": {}
+    },
+    "passive|screen|passive_01_0.25": {
+      "n": 96,
+      "changed": 96,
+      "delta": {
+        "exactDuration": -5.4613056
+      },
+      "up": {},
+      "down": {
+        "exactDuration": 96
+      }
+    },
+    "passive|screen|passive_03_0.25": {
+      "n": 96,
+      "changed": 96,
+      "delta": {
+        "exactDuration": -1.7560992
+      },
+      "up": {},
+      "down": {
+        "exactDuration": 96
+      }
+    },
+    "passive|screen|innate_0.25": {
+      "n": 96,
+      "changed": 96,
+      "delta": {
+        "exactDuration": -4.3477344
+      },
+      "up": {},
+      "down": {
+        "exactDuration": 96
+      }
+    },
+    "passive|screen|passive_01_0.05": {
+      "n": 96,
+      "changed": 96,
+      "delta": {
+        "exactDuration": -5.4613056,
+        "sum": 2019,
+        "count": 48
+      },
+      "up": {
+        "count": 48,
+        "sum": 48
+      },
+      "down": {
+        "exactDuration": 96,
+        "sum": 48
+      }
+    },
+    "passive|screen|passive_03_0.05": {
+      "n": 96,
+      "changed": 96,
+      "delta": {
+        "exactDuration": -1.7560992
+      },
+      "up": {},
+      "down": {
+        "exactDuration": 96
+      }
+    },
+    "passive|screen|innate_0.05": {
+      "n": 96,
+      "changed": 96,
+      "delta": {
+        "exactDuration": -4.3477344,
+        "sum": 2019,
+        "count": 48
+      },
+      "up": {
+        "count": 48,
+        "sum": 48
+      },
+      "down": {
+        "exactDuration": 96,
+        "sum": 48
+      }
+    },
+    "closing|holdout|clear": {
+      "n": 7200,
+      "changed": 288,
+      "delta": {
+        "selected": 288,
+        "emergency": 288,
+        "useful": -27.5954376,
+        "ready": -153.6,
+        "avoided": 288,
+        "incoming": -43.2
+      },
+      "up": {
+        "selected": 288,
+        "emergency": 288,
+        "avoided": 288
+      },
+      "down": {
+        "useful": 288,
+        "ready": 288,
+        "incoming": 288
+      }
+    },
+    "closing|holdout|late_miss": {
+      "n": 7200,
+      "changed": 288,
+      "delta": {
+        "selected": 288,
+        "emergency": 288,
+        "useful": 29.4623672,
+        "ready": -153.6,
+        "lateMiss": -480,
+        "avoided": 288,
+        "incoming": -43.2
+      },
+      "up": {
+        "selected": 288,
+        "emergency": 288,
+        "useful": 288,
+        "avoided": 288
+      },
+      "down": {
+        "ready": 288,
+        "lateMiss": 288,
+        "incoming": 288
+      }
+    },
+    "closing|holdout|path_changed": {
+      "n": 7200,
+      "changed": 288,
+      "delta": {
+        "selected": 288,
+        "emergency": 288,
+        "useful": -27.5954376,
+        "ready": -153.6
+      },
+      "up": {
+        "selected": 288,
+        "emergency": 288
+      },
+      "down": {
+        "useful": 288,
+        "ready": 288
+      }
+    },
+    "closing|holdout|unknown": {
+      "n": 7200,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|holdout|tracking": {
+      "n": 7200,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|holdout|wrong": {
+      "n": 7200,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|holdout|expired": {
+      "n": 7200,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|holdout|miss": {
+      "n": 7200,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|holdout|boss": {
+      "n": 7200,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|holdout|uncommitted": {
+      "n": 7200,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|fast_clear": {
+      "n": 1728,
+      "changed": 480,
+      "delta": {
+        "conversion": 480,
+        "useful": -65.254854,
+        "delay": 288,
+        "avoided": 480,
+        "incoming": -72,
+        "next": 288
+      },
+      "up": {
+        "conversion": 480,
+        "delay": 480,
+        "avoided": 480,
+        "next": 480
+      },
+      "down": {
+        "useful": 480,
+        "incoming": 480
+      }
+    },
+    "heavy|holdout|fast_path_changed": {
+      "n": 1728,
+      "changed": 480,
+      "delta": {
+        "conversion": 480,
+        "useful": -65.254854,
+        "delay": 288,
+        "next": 288
+      },
+      "up": {
+        "conversion": 480,
+        "delay": 480,
+        "next": 480
+      },
+      "down": {
+        "useful": 480
+      }
+    },
+    "heavy|holdout|fast_guard": {
+      "n": 1728,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|fast_pending": {
+      "n": 1728,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|fast_used": {
+      "n": 1728,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|fast_unknown": {
+      "n": 1728,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|fast_tracking": {
+      "n": 1728,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|fast_wrong": {
+      "n": 1728,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|fast_expired": {
+      "n": 1728,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|fast_miss": {
+      "n": 1728,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|fast_boss": {
+      "n": 1728,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|normal_clear": {
+      "n": 2688,
+      "changed": 752,
+      "delta": {
+        "conversion": 752,
+        "useful": -101.9607094,
+        "delay": 450,
+        "avoided": 752,
+        "incoming": -112.8,
+        "next": 450
+      },
+      "up": {
+        "conversion": 752,
+        "delay": 752,
+        "avoided": 752,
+        "next": 752
+      },
+      "down": {
+        "useful": 752,
+        "incoming": 752
+      }
+    },
+    "heavy|holdout|normal_path_changed": {
+      "n": 2688,
+      "changed": 752,
+      "delta": {
+        "conversion": 752,
+        "useful": -101.9607094,
+        "delay": 450,
+        "next": 450
+      },
+      "up": {
+        "conversion": 752,
+        "delay": 752,
+        "next": 752
+      },
+      "down": {
+        "useful": 752
+      }
+    },
+    "heavy|holdout|normal_guard": {
+      "n": 2688,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|normal_pending": {
+      "n": 2688,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|normal_used": {
+      "n": 2688,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|normal_unknown": {
+      "n": 2688,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|normal_tracking": {
+      "n": 2688,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|normal_wrong": {
+      "n": 2688,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|normal_expired": {
+      "n": 2688,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|normal_miss": {
+      "n": 2688,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|normal_boss": {
+      "n": 2688,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|heavy_clear": {
+      "n": 3648,
+      "changed": 1088,
+      "delta": {
+        "conversion": 1088,
+        "useful": -146.8234216,
+        "delay": 648,
+        "avoided": 1088,
+        "incoming": -163.2,
+        "next": 648
+      },
+      "up": {
+        "conversion": 1088,
+        "delay": 1088,
+        "avoided": 1088,
+        "next": 1088
+      },
+      "down": {
+        "useful": 1088,
+        "incoming": 1088
+      }
+    },
+    "heavy|holdout|heavy_path_changed": {
+      "n": 3648,
+      "changed": 1088,
+      "delta": {
+        "conversion": 1088,
+        "useful": -146.8234216,
+        "delay": 648,
+        "next": 648
+      },
+      "up": {
+        "conversion": 1088,
+        "delay": 1088,
+        "next": 1088
+      },
+      "down": {
+        "useful": 1088
+      }
+    },
+    "heavy|holdout|heavy_guard": {
+      "n": 3648,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|heavy_pending": {
+      "n": 3648,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|heavy_used": {
+      "n": 3648,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|heavy_unknown": {
+      "n": 3648,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|heavy_tracking": {
+      "n": 3648,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|heavy_wrong": {
+      "n": 3648,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|heavy_expired": {
+      "n": 3648,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|heavy_miss": {
+      "n": 3648,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|heavy_boss": {
+      "n": 3648,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|clear": {
+      "n": 9216,
+      "changed": 816,
+      "delta": {
+        "extended": 816,
+        "extension": 304.8,
+        "ownCD": 1084.8,
+        "damage": -25.908,
+        "guardSaved": 25.908,
+        "alive": 204,
+        "actorHP": 12.954,
+        "allyHP": 12.954
+      },
+      "up": {
+        "extended": 816,
+        "extension": 816,
+        "ownCD": 816,
+        "guardSaved": 612,
+        "alive": 204,
+        "actorHP": 306,
+        "allyHP": 306
+      },
+      "down": {
+        "damage": 612
+      }
+    },
+    "counter|holdout|foreign": {
+      "n": 9216,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|stronger": {
+      "n": 9216,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|wrong": {
+      "n": 9216,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|expired": {
+      "n": 9216,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|used": {
+      "n": 9216,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|out_of_range": {
+      "n": 9216,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|guard_spent": {
+      "n": 9216,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|unknown": {
+      "n": 9216,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|uncommitted": {
+      "n": 9216,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|dot": {
+      "n": 9216,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|boss": {
+      "n": 9216,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|miss": {
+      "n": 9216,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|recipient_moved": {
+      "n": 9216,
+      "changed": 816,
+      "delta": {
+        "extended": 816,
+        "extension": 304.8,
+        "ownCD": 1084.8
+      },
+      "up": {
+        "extended": 816,
+        "extension": 816,
+        "ownCD": 816
+      },
+      "down": {}
+    },
+    "passive|holdout|passive_01_0.25": {
+      "n": 64,
+      "changed": 64,
+      "delta": {
+        "exactDuration": -3.6408704
+      },
+      "up": {},
+      "down": {
+        "exactDuration": 64
+      }
+    },
+    "passive|holdout|passive_03_0.25": {
+      "n": 64,
+      "changed": 64,
+      "delta": {
+        "exactDuration": -1.1707328
+      },
+      "up": {},
+      "down": {
+        "exactDuration": 64
+      }
+    },
+    "passive|holdout|innate_0.25": {
+      "n": 64,
+      "changed": 64,
+      "delta": {
+        "exactDuration": -2.8984896
+      },
+      "up": {},
+      "down": {
+        "exactDuration": 64
+      }
+    },
+    "passive|holdout|passive_01_0.05": {
+      "n": 64,
+      "changed": 64,
+      "delta": {
+        "exactDuration": -3.6408704,
+        "sum": 1346,
+        "count": 32
+      },
+      "up": {
+        "count": 32,
+        "sum": 32
+      },
+      "down": {
+        "exactDuration": 64,
+        "sum": 32
+      }
+    },
+    "passive|holdout|passive_03_0.05": {
+      "n": 64,
+      "changed": 64,
+      "delta": {
+        "exactDuration": -1.1707328
+      },
+      "up": {},
+      "down": {
+        "exactDuration": 64
+      }
+    },
+    "passive|holdout|innate_0.05": {
+      "n": 64,
+      "changed": 64,
+      "delta": {
+        "exactDuration": -2.8984896,
+        "sum": 1346,
+        "count": 32
+      },
+      "up": {
+        "count": 32,
+        "sum": 32
+      },
+      "down": {
+        "exactDuration": 64,
+        "sum": 32
+      }
+    }
+  },
+  "byGrid": {
+    "closing|screen|clear|0.25": {
+      "n": 5400,
+      "changed": 216,
+      "delta": {
+        "selected": 216,
+        "emergency": 216,
+        "useful": -22.5299244,
+        "ready": -126,
+        "avoided": 216,
+        "incoming": -32.4
+      },
+      "up": {
+        "selected": 216,
+        "emergency": 216,
+        "avoided": 216
+      },
+      "down": {
+        "useful": 216,
+        "ready": 216,
+        "incoming": 216
+      }
+    },
+    "closing|screen|late_miss|0.25": {
+      "n": 5400,
+      "changed": 216,
+      "delta": {
+        "selected": 216,
+        "emergency": 216,
+        "useful": 24.0755988,
+        "ready": -126,
+        "lateMiss": -360,
+        "avoided": 216,
+        "incoming": -32.4
+      },
+      "up": {
+        "selected": 216,
+        "emergency": 216,
+        "useful": 216,
+        "avoided": 216
+      },
+      "down": {
+        "ready": 216,
+        "lateMiss": 216,
+        "incoming": 216
+      }
+    },
+    "closing|screen|path_changed|0.25": {
+      "n": 5400,
+      "changed": 216,
+      "delta": {
+        "selected": 216,
+        "emergency": 216,
+        "useful": -22.5299244,
+        "ready": -126
+      },
+      "up": {
+        "selected": 216,
+        "emergency": 216
+      },
+      "down": {
+        "useful": 216,
+        "ready": 216
+      }
+    },
+    "closing|screen|unknown|0.25": {
+      "n": 5400,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|screen|tracking|0.25": {
+      "n": 5400,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|screen|wrong|0.25": {
+      "n": 5400,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|screen|expired|0.25": {
+      "n": 5400,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|screen|miss|0.25": {
+      "n": 5400,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|screen|boss|0.25": {
+      "n": 5400,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|screen|uncommitted|0.25": {
+      "n": 5400,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|fast_clear|0.25": {
+      "n": 1296,
+      "changed": 384,
+      "delta": {
+        "conversion": 384,
+        "useful": -55.4658596,
+        "delay": 225,
+        "avoided": 384,
+        "incoming": -57.6,
+        "next": 225
+      },
+      "up": {
+        "conversion": 384,
+        "delay": 384,
+        "avoided": 384,
+        "next": 384
+      },
+      "down": {
+        "useful": 384,
+        "incoming": 384
+      }
+    },
+    "heavy|screen|fast_path_changed|0.25": {
+      "n": 1296,
+      "changed": 384,
+      "delta": {
+        "conversion": 384,
+        "useful": -55.4658596,
+        "delay": 225,
+        "next": 225
+      },
+      "up": {
+        "conversion": 384,
+        "delay": 384,
+        "next": 384
+      },
+      "down": {
+        "useful": 384
+      }
+    },
+    "heavy|screen|fast_guard|0.25": {
+      "n": 1296,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|fast_pending|0.25": {
+      "n": 1296,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|fast_used|0.25": {
+      "n": 1296,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|fast_unknown|0.25": {
+      "n": 1296,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|fast_tracking|0.25": {
+      "n": 1296,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|fast_wrong|0.25": {
+      "n": 1296,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|fast_expired|0.25": {
+      "n": 1296,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|fast_miss|0.25": {
+      "n": 1296,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|fast_boss|0.25": {
+      "n": 1296,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|normal_clear|0.25": {
+      "n": 2016,
+      "changed": 600,
+      "delta": {
+        "conversion": 600,
+        "useful": -86.526741,
+        "delay": 351,
+        "avoided": 600,
+        "incoming": -90,
+        "next": 351
+      },
+      "up": {
+        "conversion": 600,
+        "delay": 600,
+        "avoided": 600,
+        "next": 600
+      },
+      "down": {
+        "useful": 600,
+        "incoming": 600
+      }
+    },
+    "heavy|screen|normal_path_changed|0.25": {
+      "n": 2016,
+      "changed": 600,
+      "delta": {
+        "conversion": 600,
+        "useful": -86.526741,
+        "delay": 351,
+        "next": 351
+      },
+      "up": {
+        "conversion": 600,
+        "delay": 600,
+        "next": 600
+      },
+      "down": {
+        "useful": 600
+      }
+    },
+    "heavy|screen|normal_guard|0.25": {
+      "n": 2016,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|normal_pending|0.25": {
+      "n": 2016,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|normal_used|0.25": {
+      "n": 2016,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|normal_unknown|0.25": {
+      "n": 2016,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|normal_tracking|0.25": {
+      "n": 2016,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|normal_wrong|0.25": {
+      "n": 2016,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|normal_expired|0.25": {
+      "n": 2016,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|normal_miss|0.25": {
+      "n": 2016,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|normal_boss|0.25": {
+      "n": 2016,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|heavy_clear|0.25": {
+      "n": 2736,
+      "changed": 864,
+      "delta": {
+        "conversion": 864,
+        "useful": -124.2435256,
+        "delay": 504,
+        "avoided": 864,
+        "incoming": -129.6,
+        "next": 504
+      },
+      "up": {
+        "conversion": 864,
+        "delay": 864,
+        "avoided": 864,
+        "next": 864
+      },
+      "down": {
+        "useful": 864,
+        "incoming": 864
+      }
+    },
+    "heavy|screen|heavy_path_changed|0.25": {
+      "n": 2736,
+      "changed": 864,
+      "delta": {
+        "conversion": 864,
+        "useful": -124.2435256,
+        "delay": 504,
+        "next": 504
+      },
+      "up": {
+        "conversion": 864,
+        "delay": 864,
+        "next": 864
+      },
+      "down": {
+        "useful": 864
+      }
+    },
+    "heavy|screen|heavy_guard|0.25": {
+      "n": 2736,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|heavy_pending|0.25": {
+      "n": 2736,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|heavy_used|0.25": {
+      "n": 2736,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|heavy_unknown|0.25": {
+      "n": 2736,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|heavy_tracking|0.25": {
+      "n": 2736,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|heavy_wrong|0.25": {
+      "n": 2736,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|heavy_expired|0.25": {
+      "n": 2736,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|heavy_miss|0.25": {
+      "n": 2736,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|heavy_boss|0.25": {
+      "n": 2736,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|clear|0.25": {
+      "n": 6912,
+      "changed": 576,
+      "delta": {
+        "extended": 576,
+        "extension": 219.6,
+        "ownCD": 774,
+        "damage": -18.288,
+        "guardSaved": 18.288,
+        "alive": 144,
+        "actorHP": 9.144,
+        "allyHP": 9.144
+      },
+      "up": {
+        "extended": 576,
+        "extension": 576,
+        "ownCD": 576,
+        "guardSaved": 432,
+        "alive": 144,
+        "actorHP": 216,
+        "allyHP": 216
+      },
+      "down": {
+        "damage": 432
+      }
+    },
+    "counter|screen|foreign|0.25": {
+      "n": 6912,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|stronger|0.25": {
+      "n": 6912,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|wrong|0.25": {
+      "n": 6912,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|expired|0.25": {
+      "n": 6912,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|used|0.25": {
+      "n": 6912,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|out_of_range|0.25": {
+      "n": 6912,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|guard_spent|0.25": {
+      "n": 6912,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|unknown|0.25": {
+      "n": 6912,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|uncommitted|0.25": {
+      "n": 6912,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|dot|0.25": {
+      "n": 6912,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|boss|0.25": {
+      "n": 6912,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|miss|0.25": {
+      "n": 6912,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|recipient_moved|0.25": {
+      "n": 6912,
+      "changed": 576,
+      "delta": {
+        "extended": 576,
+        "extension": 219.6,
+        "ownCD": 774
+      },
+      "up": {
+        "extended": 576,
+        "extension": 576,
+        "ownCD": 576
+      },
+      "down": {}
+    },
+    "passive|screen|passive_01_0.25|0.25": {
+      "n": 96,
+      "changed": 96,
+      "delta": {
+        "exactDuration": -5.4613056
+      },
+      "up": {},
+      "down": {
+        "exactDuration": 96
+      }
+    },
+    "passive|screen|passive_03_0.25|0.25": {
+      "n": 96,
+      "changed": 96,
+      "delta": {
+        "exactDuration": -1.7560992
+      },
+      "up": {},
+      "down": {
+        "exactDuration": 96
+      }
+    },
+    "passive|screen|innate_0.25|0.25": {
+      "n": 96,
+      "changed": 96,
+      "delta": {
+        "exactDuration": -4.3477344
+      },
+      "up": {},
+      "down": {
+        "exactDuration": 96
+      }
+    },
+    "closing|screen|clear|0.05": {
+      "n": 5400,
+      "changed": 216,
+      "delta": {
+        "selected": 216,
+        "emergency": 216,
+        "useful": -22.5299244,
+        "ready": -104.4,
+        "avoided": 216,
+        "incoming": -32.4
+      },
+      "up": {
+        "selected": 216,
+        "emergency": 216,
+        "avoided": 216
+      },
+      "down": {
+        "useful": 216,
+        "ready": 216,
+        "incoming": 216
+      }
+    },
+    "closing|screen|late_miss|0.05": {
+      "n": 5400,
+      "changed": 216,
+      "delta": {
+        "selected": 216,
+        "emergency": 216,
+        "useful": 24.0755988,
+        "ready": -104.4,
+        "lateMiss": -360,
+        "avoided": 216,
+        "incoming": -32.4
+      },
+      "up": {
+        "selected": 216,
+        "emergency": 216,
+        "useful": 216,
+        "avoided": 216
+      },
+      "down": {
+        "ready": 216,
+        "lateMiss": 216,
+        "incoming": 216
+      }
+    },
+    "closing|screen|path_changed|0.05": {
+      "n": 5400,
+      "changed": 216,
+      "delta": {
+        "selected": 216,
+        "emergency": 216,
+        "useful": -22.5299244,
+        "ready": -104.4
+      },
+      "up": {
+        "selected": 216,
+        "emergency": 216
+      },
+      "down": {
+        "useful": 216,
+        "ready": 216
+      }
+    },
+    "closing|screen|unknown|0.05": {
+      "n": 5400,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|screen|tracking|0.05": {
+      "n": 5400,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|screen|wrong|0.05": {
+      "n": 5400,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|screen|expired|0.05": {
+      "n": 5400,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|screen|miss|0.05": {
+      "n": 5400,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|screen|boss|0.05": {
+      "n": 5400,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|screen|uncommitted|0.05": {
+      "n": 5400,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|fast_clear|0.05": {
+      "n": 1296,
+      "changed": 336,
+      "delta": {
+        "conversion": 336,
+        "useful": -51.0285904,
+        "delay": 207,
+        "avoided": 336,
+        "incoming": -50.4,
+        "next": 207
+      },
+      "up": {
+        "conversion": 336,
+        "delay": 336,
+        "avoided": 336,
+        "next": 336
+      },
+      "down": {
+        "useful": 336,
+        "incoming": 336
+      }
+    },
+    "heavy|screen|fast_path_changed|0.05": {
+      "n": 1296,
+      "changed": 336,
+      "delta": {
+        "conversion": 336,
+        "useful": -51.0285904,
+        "delay": 207,
+        "next": 207
+      },
+      "up": {
+        "conversion": 336,
+        "delay": 336,
+        "next": 336
+      },
+      "down": {
+        "useful": 336
+      }
+    },
+    "heavy|screen|fast_guard|0.05": {
+      "n": 1296,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|fast_pending|0.05": {
+      "n": 1296,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|fast_used|0.05": {
+      "n": 1296,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|fast_unknown|0.05": {
+      "n": 1296,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|fast_tracking|0.05": {
+      "n": 1296,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|fast_wrong|0.05": {
+      "n": 1296,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|fast_expired|0.05": {
+      "n": 1296,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|fast_miss|0.05": {
+      "n": 1296,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|fast_boss|0.05": {
+      "n": 1296,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|normal_clear|0.05": {
+      "n": 2016,
+      "changed": 528,
+      "delta": {
+        "conversion": 528,
+        "useful": -79.8708372,
+        "delay": 324,
+        "avoided": 528,
+        "incoming": -79.2,
+        "next": 324
+      },
+      "up": {
+        "conversion": 528,
+        "delay": 528,
+        "avoided": 528,
+        "next": 528
+      },
+      "down": {
+        "useful": 528,
+        "incoming": 528
+      }
+    },
+    "heavy|screen|normal_path_changed|0.05": {
+      "n": 2016,
+      "changed": 528,
+      "delta": {
+        "conversion": 528,
+        "useful": -79.8708372,
+        "delay": 324,
+        "next": 324
+      },
+      "up": {
+        "conversion": 528,
+        "delay": 528,
+        "next": 528
+      },
+      "down": {
+        "useful": 528
+      }
+    },
+    "heavy|screen|normal_guard|0.05": {
+      "n": 2016,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|normal_pending|0.05": {
+      "n": 2016,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|normal_used|0.05": {
+      "n": 2016,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|normal_unknown|0.05": {
+      "n": 2016,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|normal_tracking|0.05": {
+      "n": 2016,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|normal_wrong|0.05": {
+      "n": 2016,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|normal_expired|0.05": {
+      "n": 2016,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|normal_miss|0.05": {
+      "n": 2016,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|normal_boss|0.05": {
+      "n": 2016,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|heavy_clear|0.05": {
+      "n": 2736,
+      "changed": 768,
+      "delta": {
+        "conversion": 768,
+        "useful": -115.3689872,
+        "delay": 468,
+        "avoided": 768,
+        "incoming": -115.2,
+        "next": 468
+      },
+      "up": {
+        "conversion": 768,
+        "delay": 768,
+        "avoided": 768,
+        "next": 768
+      },
+      "down": {
+        "useful": 768,
+        "incoming": 768
+      }
+    },
+    "heavy|screen|heavy_path_changed|0.05": {
+      "n": 2736,
+      "changed": 768,
+      "delta": {
+        "conversion": 768,
+        "useful": -115.3689872,
+        "delay": 468,
+        "next": 468
+      },
+      "up": {
+        "conversion": 768,
+        "delay": 768,
+        "next": 768
+      },
+      "down": {
+        "useful": 768
+      }
+    },
+    "heavy|screen|heavy_guard|0.05": {
+      "n": 2736,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|heavy_pending|0.05": {
+      "n": 2736,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|heavy_used|0.05": {
+      "n": 2736,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|heavy_unknown|0.05": {
+      "n": 2736,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|heavy_tracking|0.05": {
+      "n": 2736,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|heavy_wrong|0.05": {
+      "n": 2736,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|heavy_expired|0.05": {
+      "n": 2736,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|heavy_miss|0.05": {
+      "n": 2736,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|screen|heavy_boss|0.05": {
+      "n": 2736,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|clear|0.05": {
+      "n": 6912,
+      "changed": 648,
+      "delta": {
+        "extended": 648,
+        "extension": 237.6,
+        "ownCD": 853.2,
+        "damage": -20.574,
+        "guardSaved": 20.574,
+        "alive": 162,
+        "actorHP": 10.287,
+        "allyHP": 10.287
+      },
+      "up": {
+        "extended": 648,
+        "extension": 648,
+        "ownCD": 648,
+        "guardSaved": 486,
+        "alive": 162,
+        "actorHP": 243,
+        "allyHP": 243
+      },
+      "down": {
+        "damage": 486
+      }
+    },
+    "counter|screen|foreign|0.05": {
+      "n": 6912,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|stronger|0.05": {
+      "n": 6912,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|wrong|0.05": {
+      "n": 6912,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|expired|0.05": {
+      "n": 6912,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|used|0.05": {
+      "n": 6912,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|out_of_range|0.05": {
+      "n": 6912,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|guard_spent|0.05": {
+      "n": 6912,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|unknown|0.05": {
+      "n": 6912,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|uncommitted|0.05": {
+      "n": 6912,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|dot|0.05": {
+      "n": 6912,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|boss|0.05": {
+      "n": 6912,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|miss|0.05": {
+      "n": 6912,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|screen|recipient_moved|0.05": {
+      "n": 6912,
+      "changed": 648,
+      "delta": {
+        "extended": 648,
+        "extension": 237.6,
+        "ownCD": 853.2
+      },
+      "up": {
+        "extended": 648,
+        "extension": 648,
+        "ownCD": 648
+      },
+      "down": {}
+    },
+    "passive|screen|passive_01_0.05|0.05": {
+      "n": 96,
+      "changed": 96,
+      "delta": {
+        "exactDuration": -5.4613056,
+        "sum": 2019,
+        "count": 48
+      },
+      "up": {
+        "count": 48,
+        "sum": 48
+      },
+      "down": {
+        "exactDuration": 96,
+        "sum": 48
+      }
+    },
+    "passive|screen|passive_03_0.05|0.05": {
+      "n": 96,
+      "changed": 96,
+      "delta": {
+        "exactDuration": -1.7560992
+      },
+      "up": {},
+      "down": {
+        "exactDuration": 96
+      }
+    },
+    "passive|screen|innate_0.05|0.05": {
+      "n": 96,
+      "changed": 96,
+      "delta": {
+        "exactDuration": -4.3477344,
+        "sum": 2019,
+        "count": 48
+      },
+      "up": {
+        "count": 48,
+        "sum": 48
+      },
+      "down": {
+        "exactDuration": 96,
+        "sum": 48
+      }
+    },
+    "closing|holdout|clear|0.25": {
+      "n": 3600,
+      "changed": 144,
+      "delta": {
+        "selected": 144,
+        "emergency": 144,
+        "useful": -13.7977188,
+        "ready": -84,
+        "avoided": 144,
+        "incoming": -21.6
+      },
+      "up": {
+        "selected": 144,
+        "emergency": 144,
+        "avoided": 144
+      },
+      "down": {
+        "useful": 144,
+        "ready": 144,
+        "incoming": 144
+      }
+    },
+    "closing|holdout|late_miss|0.25": {
+      "n": 3600,
+      "changed": 144,
+      "delta": {
+        "selected": 144,
+        "emergency": 144,
+        "useful": 14.7311836,
+        "ready": -84,
+        "lateMiss": -240,
+        "avoided": 144,
+        "incoming": -21.6
+      },
+      "up": {
+        "selected": 144,
+        "emergency": 144,
+        "useful": 144,
+        "avoided": 144
+      },
+      "down": {
+        "ready": 144,
+        "lateMiss": 144,
+        "incoming": 144
+      }
+    },
+    "closing|holdout|path_changed|0.25": {
+      "n": 3600,
+      "changed": 144,
+      "delta": {
+        "selected": 144,
+        "emergency": 144,
+        "useful": -13.7977188,
+        "ready": -84
+      },
+      "up": {
+        "selected": 144,
+        "emergency": 144
+      },
+      "down": {
+        "useful": 144,
+        "ready": 144
+      }
+    },
+    "closing|holdout|unknown|0.25": {
+      "n": 3600,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|holdout|tracking|0.25": {
+      "n": 3600,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|holdout|wrong|0.25": {
+      "n": 3600,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|holdout|expired|0.25": {
+      "n": 3600,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|holdout|miss|0.25": {
+      "n": 3600,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|holdout|boss|0.25": {
+      "n": 3600,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|holdout|uncommitted|0.25": {
+      "n": 3600,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|fast_clear|0.25": {
+      "n": 864,
+      "changed": 256,
+      "delta": {
+        "conversion": 256,
+        "useful": -33.9869032,
+        "delay": 150,
+        "avoided": 256,
+        "incoming": -38.4,
+        "next": 150
+      },
+      "up": {
+        "conversion": 256,
+        "delay": 256,
+        "avoided": 256,
+        "next": 256
+      },
+      "down": {
+        "useful": 256,
+        "incoming": 256
+      }
+    },
+    "heavy|holdout|fast_path_changed|0.25": {
+      "n": 864,
+      "changed": 256,
+      "delta": {
+        "conversion": 256,
+        "useful": -33.9869032,
+        "delay": 150,
+        "next": 150
+      },
+      "up": {
+        "conversion": 256,
+        "delay": 256,
+        "next": 256
+      },
+      "down": {
+        "useful": 256
+      }
+    },
+    "heavy|holdout|fast_guard|0.25": {
+      "n": 864,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|fast_pending|0.25": {
+      "n": 864,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|fast_used|0.25": {
+      "n": 864,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|fast_unknown|0.25": {
+      "n": 864,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|fast_tracking|0.25": {
+      "n": 864,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|fast_wrong|0.25": {
+      "n": 864,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|fast_expired|0.25": {
+      "n": 864,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|fast_miss|0.25": {
+      "n": 864,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|fast_boss|0.25": {
+      "n": 864,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|normal_clear|0.25": {
+      "n": 1344,
+      "changed": 400,
+      "delta": {
+        "conversion": 400,
+        "useful": -53.019569,
+        "delay": 234,
+        "avoided": 400,
+        "incoming": -60,
+        "next": 234
+      },
+      "up": {
+        "conversion": 400,
+        "delay": 400,
+        "avoided": 400,
+        "next": 400
+      },
+      "down": {
+        "useful": 400,
+        "incoming": 400
+      }
+    },
+    "heavy|holdout|normal_path_changed|0.25": {
+      "n": 1344,
+      "changed": 400,
+      "delta": {
+        "conversion": 400,
+        "useful": -53.019569,
+        "delay": 234,
+        "next": 234
+      },
+      "up": {
+        "conversion": 400,
+        "delay": 400,
+        "next": 400
+      },
+      "down": {
+        "useful": 400
+      }
+    },
+    "heavy|holdout|normal_guard|0.25": {
+      "n": 1344,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|normal_pending|0.25": {
+      "n": 1344,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|normal_used|0.25": {
+      "n": 1344,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|normal_unknown|0.25": {
+      "n": 1344,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|normal_tracking|0.25": {
+      "n": 1344,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|normal_wrong|0.25": {
+      "n": 1344,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|normal_expired|0.25": {
+      "n": 1344,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|normal_miss|0.25": {
+      "n": 1344,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|normal_boss|0.25": {
+      "n": 1344,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|heavy_clear|0.25": {
+      "n": 1824,
+      "changed": 576,
+      "delta": {
+        "conversion": 576,
+        "useful": -76.1306632,
+        "delay": 336,
+        "avoided": 576,
+        "incoming": -86.4,
+        "next": 336
+      },
+      "up": {
+        "conversion": 576,
+        "delay": 576,
+        "avoided": 576,
+        "next": 576
+      },
+      "down": {
+        "useful": 576,
+        "incoming": 576
+      }
+    },
+    "heavy|holdout|heavy_path_changed|0.25": {
+      "n": 1824,
+      "changed": 576,
+      "delta": {
+        "conversion": 576,
+        "useful": -76.1306632,
+        "delay": 336,
+        "next": 336
+      },
+      "up": {
+        "conversion": 576,
+        "delay": 576,
+        "next": 576
+      },
+      "down": {
+        "useful": 576
+      }
+    },
+    "heavy|holdout|heavy_guard|0.25": {
+      "n": 1824,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|heavy_pending|0.25": {
+      "n": 1824,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|heavy_used|0.25": {
+      "n": 1824,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|heavy_unknown|0.25": {
+      "n": 1824,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|heavy_tracking|0.25": {
+      "n": 1824,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|heavy_wrong|0.25": {
+      "n": 1824,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|heavy_expired|0.25": {
+      "n": 1824,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|heavy_miss|0.25": {
+      "n": 1824,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|heavy_boss|0.25": {
+      "n": 1824,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|clear|0.25": {
+      "n": 4608,
+      "changed": 384,
+      "delta": {
+        "extended": 384,
+        "extension": 146.4,
+        "ownCD": 516,
+        "damage": -12.192,
+        "guardSaved": 12.192,
+        "alive": 96,
+        "actorHP": 6.096,
+        "allyHP": 6.096
+      },
+      "up": {
+        "extended": 384,
+        "extension": 384,
+        "ownCD": 384,
+        "guardSaved": 288,
+        "alive": 96,
+        "actorHP": 144,
+        "allyHP": 144
+      },
+      "down": {
+        "damage": 288
+      }
+    },
+    "counter|holdout|foreign|0.25": {
+      "n": 4608,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|stronger|0.25": {
+      "n": 4608,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|wrong|0.25": {
+      "n": 4608,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|expired|0.25": {
+      "n": 4608,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|used|0.25": {
+      "n": 4608,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|out_of_range|0.25": {
+      "n": 4608,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|guard_spent|0.25": {
+      "n": 4608,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|unknown|0.25": {
+      "n": 4608,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|uncommitted|0.25": {
+      "n": 4608,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|dot|0.25": {
+      "n": 4608,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|boss|0.25": {
+      "n": 4608,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|miss|0.25": {
+      "n": 4608,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|recipient_moved|0.25": {
+      "n": 4608,
+      "changed": 384,
+      "delta": {
+        "extended": 384,
+        "extension": 146.4,
+        "ownCD": 516
+      },
+      "up": {
+        "extended": 384,
+        "extension": 384,
+        "ownCD": 384
+      },
+      "down": {}
+    },
+    "passive|holdout|passive_01_0.25|0.25": {
+      "n": 64,
+      "changed": 64,
+      "delta": {
+        "exactDuration": -3.6408704
+      },
+      "up": {},
+      "down": {
+        "exactDuration": 64
+      }
+    },
+    "passive|holdout|passive_03_0.25|0.25": {
+      "n": 64,
+      "changed": 64,
+      "delta": {
+        "exactDuration": -1.1707328
+      },
+      "up": {},
+      "down": {
+        "exactDuration": 64
+      }
+    },
+    "passive|holdout|innate_0.25|0.25": {
+      "n": 64,
+      "changed": 64,
+      "delta": {
+        "exactDuration": -2.8984896
+      },
+      "up": {},
+      "down": {
+        "exactDuration": 64
+      }
+    },
+    "closing|holdout|clear|0.05": {
+      "n": 3600,
+      "changed": 144,
+      "delta": {
+        "selected": 144,
+        "emergency": 144,
+        "useful": -13.7977188,
+        "ready": -69.6,
+        "avoided": 144,
+        "incoming": -21.6
+      },
+      "up": {
+        "selected": 144,
+        "emergency": 144,
+        "avoided": 144
+      },
+      "down": {
+        "useful": 144,
+        "ready": 144,
+        "incoming": 144
+      }
+    },
+    "closing|holdout|late_miss|0.05": {
+      "n": 3600,
+      "changed": 144,
+      "delta": {
+        "selected": 144,
+        "emergency": 144,
+        "useful": 14.7311836,
+        "ready": -69.6,
+        "lateMiss": -240,
+        "avoided": 144,
+        "incoming": -21.6
+      },
+      "up": {
+        "selected": 144,
+        "emergency": 144,
+        "useful": 144,
+        "avoided": 144
+      },
+      "down": {
+        "ready": 144,
+        "lateMiss": 144,
+        "incoming": 144
+      }
+    },
+    "closing|holdout|path_changed|0.05": {
+      "n": 3600,
+      "changed": 144,
+      "delta": {
+        "selected": 144,
+        "emergency": 144,
+        "useful": -13.7977188,
+        "ready": -69.6
+      },
+      "up": {
+        "selected": 144,
+        "emergency": 144
+      },
+      "down": {
+        "useful": 144,
+        "ready": 144
+      }
+    },
+    "closing|holdout|unknown|0.05": {
+      "n": 3600,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|holdout|tracking|0.05": {
+      "n": 3600,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|holdout|wrong|0.05": {
+      "n": 3600,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|holdout|expired|0.05": {
+      "n": 3600,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|holdout|miss|0.05": {
+      "n": 3600,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|holdout|boss|0.05": {
+      "n": 3600,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "closing|holdout|uncommitted|0.05": {
+      "n": 3600,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|fast_clear|0.05": {
+      "n": 864,
+      "changed": 224,
+      "delta": {
+        "conversion": 224,
+        "useful": -31.2679508,
+        "delay": 138,
+        "avoided": 224,
+        "incoming": -33.6,
+        "next": 138
+      },
+      "up": {
+        "conversion": 224,
+        "delay": 224,
+        "avoided": 224,
+        "next": 224
+      },
+      "down": {
+        "useful": 224,
+        "incoming": 224
+      }
+    },
+    "heavy|holdout|fast_path_changed|0.05": {
+      "n": 864,
+      "changed": 224,
+      "delta": {
+        "conversion": 224,
+        "useful": -31.2679508,
+        "delay": 138,
+        "next": 138
+      },
+      "up": {
+        "conversion": 224,
+        "delay": 224,
+        "next": 224
+      },
+      "down": {
+        "useful": 224
+      }
+    },
+    "heavy|holdout|fast_guard|0.05": {
+      "n": 864,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|fast_pending|0.05": {
+      "n": 864,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|fast_used|0.05": {
+      "n": 864,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|fast_unknown|0.05": {
+      "n": 864,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|fast_tracking|0.05": {
+      "n": 864,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|fast_wrong|0.05": {
+      "n": 864,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|fast_expired|0.05": {
+      "n": 864,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|fast_miss|0.05": {
+      "n": 864,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|fast_boss|0.05": {
+      "n": 864,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|normal_clear|0.05": {
+      "n": 1344,
+      "changed": 352,
+      "delta": {
+        "conversion": 352,
+        "useful": -48.9411404,
+        "delay": 216,
+        "avoided": 352,
+        "incoming": -52.8,
+        "next": 216
+      },
+      "up": {
+        "conversion": 352,
+        "delay": 352,
+        "avoided": 352,
+        "next": 352
+      },
+      "down": {
+        "useful": 352,
+        "incoming": 352
+      }
+    },
+    "heavy|holdout|normal_path_changed|0.05": {
+      "n": 1344,
+      "changed": 352,
+      "delta": {
+        "conversion": 352,
+        "useful": -48.9411404,
+        "delay": 216,
+        "next": 216
+      },
+      "up": {
+        "conversion": 352,
+        "delay": 352,
+        "next": 352
+      },
+      "down": {
+        "useful": 352
+      }
+    },
+    "heavy|holdout|normal_guard|0.05": {
+      "n": 1344,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|normal_pending|0.05": {
+      "n": 1344,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|normal_used|0.05": {
+      "n": 1344,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|normal_unknown|0.05": {
+      "n": 1344,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|normal_tracking|0.05": {
+      "n": 1344,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|normal_wrong|0.05": {
+      "n": 1344,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|normal_expired|0.05": {
+      "n": 1344,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|normal_miss|0.05": {
+      "n": 1344,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|normal_boss|0.05": {
+      "n": 1344,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|heavy_clear|0.05": {
+      "n": 1824,
+      "changed": 512,
+      "delta": {
+        "conversion": 512,
+        "useful": -70.6927584,
+        "delay": 312,
+        "avoided": 512,
+        "incoming": -76.8,
+        "next": 312
+      },
+      "up": {
+        "conversion": 512,
+        "delay": 512,
+        "avoided": 512,
+        "next": 512
+      },
+      "down": {
+        "useful": 512,
+        "incoming": 512
+      }
+    },
+    "heavy|holdout|heavy_path_changed|0.05": {
+      "n": 1824,
+      "changed": 512,
+      "delta": {
+        "conversion": 512,
+        "useful": -70.6927584,
+        "delay": 312,
+        "next": 312
+      },
+      "up": {
+        "conversion": 512,
+        "delay": 512,
+        "next": 512
+      },
+      "down": {
+        "useful": 512
+      }
+    },
+    "heavy|holdout|heavy_guard|0.05": {
+      "n": 1824,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|heavy_pending|0.05": {
+      "n": 1824,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|heavy_used|0.05": {
+      "n": 1824,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|heavy_unknown|0.05": {
+      "n": 1824,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|heavy_tracking|0.05": {
+      "n": 1824,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|heavy_wrong|0.05": {
+      "n": 1824,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|heavy_expired|0.05": {
+      "n": 1824,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|heavy_miss|0.05": {
+      "n": 1824,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "heavy|holdout|heavy_boss|0.05": {
+      "n": 1824,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|clear|0.05": {
+      "n": 4608,
+      "changed": 432,
+      "delta": {
+        "extended": 432,
+        "extension": 158.4,
+        "ownCD": 568.8,
+        "damage": -13.716,
+        "guardSaved": 13.716,
+        "alive": 108,
+        "actorHP": 6.858,
+        "allyHP": 6.858
+      },
+      "up": {
+        "extended": 432,
+        "extension": 432,
+        "ownCD": 432,
+        "guardSaved": 324,
+        "alive": 108,
+        "actorHP": 162,
+        "allyHP": 162
+      },
+      "down": {
+        "damage": 324
+      }
+    },
+    "counter|holdout|foreign|0.05": {
+      "n": 4608,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|stronger|0.05": {
+      "n": 4608,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|wrong|0.05": {
+      "n": 4608,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|expired|0.05": {
+      "n": 4608,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|used|0.05": {
+      "n": 4608,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|out_of_range|0.05": {
+      "n": 4608,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|guard_spent|0.05": {
+      "n": 4608,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|unknown|0.05": {
+      "n": 4608,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|uncommitted|0.05": {
+      "n": 4608,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|dot|0.05": {
+      "n": 4608,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|boss|0.05": {
+      "n": 4608,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|miss|0.05": {
+      "n": 4608,
+      "changed": 0,
+      "delta": {},
+      "up": {},
+      "down": {}
+    },
+    "counter|holdout|recipient_moved|0.05": {
+      "n": 4608,
+      "changed": 432,
+      "delta": {
+        "extended": 432,
+        "extension": 158.4,
+        "ownCD": 568.8
+      },
+      "up": {
+        "extended": 432,
+        "extension": 432,
+        "ownCD": 432
+      },
+      "down": {}
+    },
+    "passive|holdout|passive_01_0.05|0.05": {
+      "n": 64,
+      "changed": 64,
+      "delta": {
+        "exactDuration": -3.6408704,
+        "sum": 1346,
+        "count": 32
+      },
+      "up": {
+        "count": 32,
+        "sum": 32
+      },
+      "down": {
+        "exactDuration": 64,
+        "sum": 32
+      }
+    },
+    "passive|holdout|passive_03_0.05|0.05": {
+      "n": 64,
+      "changed": 64,
+      "delta": {
+        "exactDuration": -1.1707328
+      },
+      "up": {},
+      "down": {
+        "exactDuration": 64
+      }
+    },
+    "passive|holdout|innate_0.05|0.05": {
+      "n": 64,
+      "changed": 64,
+      "delta": {
+        "exactDuration": -2.8984896,
+        "sum": 1346,
+        "count": 32
+      },
+      "up": {
+        "count": 32,
+        "sum": 32
+      },
+      "down": {
+        "exactDuration": 64,
+        "sum": 32
+      }
+    }
+  },
+  "pairAudit": [
+    {
+      "a": "tmb.skill.dual_blade.anh_nhan.passive_01.immortal.a",
+      "b": "tmb.skill.dual_blade.anh_nhan.passive_01.immortal.b",
+      "modifier": {
+        "attack_speed_factor": 0.025
+      },
+      "scope": [
+        "basic"
+      ],
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "Nhịp basic nền cho hai lối đánh; không phải cơ chế đổi góc/nhát hồi."
+    },
+    {
+      "a": "tmb.skill.dual_blade.anh_nhan.passive_01.divine.a",
+      "b": "tmb.skill.dual_blade.anh_nhan.passive_01.divine.b",
+      "modifier": {
+        "attack_speed_factor": 0.025
+      },
+      "scope": [
+        "basic"
+      ],
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "Nhịp basic nền cho hai lối đánh; không phải cơ chế đổi góc/nhát hồi."
+    },
+    {
+      "a": "tmb.skill.dual_blade.anh_nhan.passive_02.immortal.a",
+      "b": "tmb.skill.dual_blade.anh_nhan.passive_02.immortal.b",
+      "modifier": {
+        "cast_speed_factor": 0.025
+      },
+      "scope": [
+        "active_02",
+        "active_04"
+      ],
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "Cast A02/A04 hỗ trợ hai lịch hit khác nhau; thử đổi scope cũ không có lợi ích bền."
+    },
+    {
+      "a": "tmb.skill.dual_blade.anh_nhan.passive_02.divine.a",
+      "b": "tmb.skill.dual_blade.anh_nhan.passive_02.divine.b",
+      "modifier": {
+        "cast_speed_factor": 0.025
+      },
+      "scope": [
+        "active_02",
+        "active_04"
+      ],
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "Cast A02/A04 hỗ trợ hai lịch hit khác nhau; thử đổi scope cũ không có lợi ích bền."
+    },
+    {
+      "a": "tmb.skill.dual_blade.anh_nhan.passive_03.immortal.a",
+      "b": "tmb.skill.dual_blade.anh_nhan.passive_03.immortal.b",
+      "modifier": {
+        "cooldown_recovery_factor": 0.025
+      },
+      "scope": [
+        "active_01",
+        "active_03"
+      ],
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "A01/A03 là vòng đổi góc và tiếp cận; thử scope cũ giảm useful/tăng miss ở cả hai tier."
+    },
+    {
+      "a": "tmb.skill.dual_blade.anh_nhan.passive_03.divine.a",
+      "b": "tmb.skill.dual_blade.anh_nhan.passive_03.divine.b",
+      "modifier": {
+        "cooldown_recovery_factor": 0.025
+      },
+      "scope": [
+        "active_01",
+        "active_03"
+      ],
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "A01/A03 là vòng đổi góc và tiếp cận; thử scope cũ giảm useful/tăng miss ở cả hai tier."
+    },
+    {
+      "a": "tmb.skill.dual_blade.anh_nhan.passive_04.immortal.a",
+      "b": "tmb.skill.dual_blade.anh_nhan.passive_04.immortal.b",
+      "modifier": {
+        "crit_bonus": 0.02
+      },
+      "scope": [
+        "active_04",
+        "ultimate"
+      ],
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "Crit A04/ultimate trên hai lịch và hình học khác nhau; không thêm crit hay clone."
+    },
+    {
+      "a": "tmb.skill.dual_blade.anh_nhan.passive_04.divine.a",
+      "b": "tmb.skill.dual_blade.anh_nhan.passive_04.divine.b",
+      "modifier": {
+        "crit_bonus": 0.02
+      },
+      "scope": [
+        "active_04",
+        "ultimate"
+      ],
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "Crit A04/ultimate trên hai lịch và hình học khác nhau; không thêm crit hay clone."
+    },
+    {
+      "a": "tmb.skill.dual_blade.anh_nhan.passive_05.immortal.a",
+      "b": "tmb.skill.dual_blade.anh_nhan.passive_05.immortal.b",
+      "modifier": {
+        "attack_speed_factor": 0.035
+      },
+      "scope": [
+        "basic"
+      ],
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "Basic tempo trùng trục P01; giữ hệ số nguồn, không thêm một proc để phân biệt."
+    },
+    {
+      "a": "tmb.skill.dual_blade.anh_nhan.passive_05.divine.a",
+      "b": "tmb.skill.dual_blade.anh_nhan.passive_05.divine.b",
+      "modifier": {
+        "attack_speed_factor": 0.035
+      },
+      "scope": [
+        "basic"
+      ],
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "Basic tempo trùng trục P01; giữ hệ số nguồn, không thêm một proc để phân biệt."
+    },
+    {
+      "a": "tmb.skill.dual_blade.anh_nhan.innate.immortal.a",
+      "b": "tmb.skill.dual_blade.anh_nhan.innate.immortal.b",
+      "modifier": {
+        "attack_speed_factor": 0.02
+      },
+      "scope": null,
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "Nền tốc độ chung; hai nhánh khác ở action và hình học, không phải bắt buộc ở innate."
+    },
+    {
+      "a": "tmb.skill.dual_blade.anh_nhan.innate.divine.a",
+      "b": "tmb.skill.dual_blade.anh_nhan.innate.divine.b",
+      "modifier": {
+        "attack_speed_factor": 0.02
+      },
+      "scope": null,
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "Nền tốc độ chung; hai nhánh khác ở action và hình học, không phải bắt buộc ở innate."
+    },
+    {
+      "a": "tmb.skill.dual_blade.lien_hoan.passive_01.immortal.a",
+      "b": "tmb.skill.dual_blade.lien_hoan.passive_01.immortal.b",
+      "modifier": {
+        "attack_speed_factor": 0.025
+      },
+      "scope": [
+        "basic"
+      ],
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "Nhịp basic nền; ablation chính xác/fine-grid và world tick tách riêng; không thêm Liên Thức từ basic."
+    },
+    {
+      "a": "tmb.skill.dual_blade.lien_hoan.passive_01.divine.a",
+      "b": "tmb.skill.dual_blade.lien_hoan.passive_01.divine.b",
+      "modifier": {
+        "attack_speed_factor": 0.025
+      },
+      "scope": [
+        "basic"
+      ],
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "Nhịp basic nền; ablation chính xác/fine-grid và world tick tách riêng; không thêm Liên Thức từ basic."
+    },
+    {
+      "a": "tmb.skill.dual_blade.lien_hoan.passive_02.immortal.a",
+      "b": "tmb.skill.dual_blade.lien_hoan.passive_02.immortal.b",
+      "modifier": {
+        "outgoing_factor": 0.02
+      },
+      "scope": [
+        "active_02",
+        "active_03"
+      ],
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "A02/A03 phục vụ A nối chuỗi và B dồn nhát đầu bằng lịch khác nhau; giữ đúng scope."
+    },
+    {
+      "a": "tmb.skill.dual_blade.lien_hoan.passive_02.divine.a",
+      "b": "tmb.skill.dual_blade.lien_hoan.passive_02.divine.b",
+      "modifier": {
+        "outgoing_factor": 0.02
+      },
+      "scope": [
+        "active_02",
+        "active_03"
+      ],
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "A02/A03 phục vụ A nối chuỗi và B dồn nhát đầu bằng lịch khác nhau; giữ đúng scope."
+    },
+    {
+      "a": "tmb.skill.dual_blade.lien_hoan.passive_03.immortal.a",
+      "b": "tmb.skill.dual_blade.lien_hoan.passive_03.immortal.b",
+      "modifier": {
+        "cast_speed_factor": 0.025
+      },
+      "scope": [
+        "active_04"
+      ],
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "Cast A04 chung nhưng A giữ thế, B tiêu thế; chênh thời gian nhỏ có thể bị lượng tử hóa. Không ép scope mới khi chưa có bằng chứng rotation."
+    },
+    {
+      "a": "tmb.skill.dual_blade.lien_hoan.passive_03.divine.a",
+      "b": "tmb.skill.dual_blade.lien_hoan.passive_03.divine.b",
+      "modifier": {
+        "cast_speed_factor": 0.025
+      },
+      "scope": [
+        "active_04"
+      ],
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "Cast A04 chung nhưng A giữ thế, B tiêu thế; chênh thời gian nhỏ có thể bị lượng tử hóa. Không ép scope mới khi chưa có bằng chứng rotation."
+    },
+    {
+      "a": "tmb.skill.dual_blade.lien_hoan.passive_05.immortal.a",
+      "b": "tmb.skill.dual_blade.lien_hoan.passive_05.immortal.b",
+      "modifier": {
+        "outgoing_factor": 0.03
+      },
+      "scope": [
+        "ultimate"
+      ],
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "Ultimate A giảm CD, B tiêu thế/burst; modifier nguồn giống nhưng consumer khác."
+    },
+    {
+      "a": "tmb.skill.dual_blade.lien_hoan.passive_05.divine.a",
+      "b": "tmb.skill.dual_blade.lien_hoan.passive_05.divine.b",
+      "modifier": {
+        "outgoing_factor": 0.03
+      },
+      "scope": [
+        "ultimate"
+      ],
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "Ultimate A giảm CD, B tiêu thế/burst; modifier nguồn giống nhưng consumer khác."
+    },
+    {
+      "a": "tmb.skill.dual_blade.lien_hoan.innate.immortal.a",
+      "b": "tmb.skill.dual_blade.lien_hoan.innate.immortal.b",
+      "modifier": {
+        "attack_speed_factor": 0.02
+      },
+      "scope": null,
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "Nền attack speed, chung với P01; không tự tạo state, giữ source và đo marginal thực."
+    },
+    {
+      "a": "tmb.skill.dual_blade.lien_hoan.innate.divine.a",
+      "b": "tmb.skill.dual_blade.lien_hoan.innate.divine.b",
+      "modifier": {
+        "attack_speed_factor": 0.02
+      },
+      "scope": null,
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "Nền attack speed, chung với P01; không tự tạo state, giữ source và đo marginal thực."
+    },
+    {
+      "a": "tmb.skill.dual_blade.huyet_nguyet.passive_01.immortal.a",
+      "b": "tmb.skill.dual_blade.huyet_nguyet.passive_01.immortal.b",
+      "modifier": {
+        "outgoing_factor": 0.025
+      },
+      "scope": [
+        "active_01",
+        "active_03"
+      ],
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "A01/A03 là nhịp fallback không tự cost; cả hai cần khi HP thấp."
+    },
+    {
+      "a": "tmb.skill.dual_blade.huyet_nguyet.passive_01.divine.a",
+      "b": "tmb.skill.dual_blade.huyet_nguyet.passive_01.divine.b",
+      "modifier": {
+        "outgoing_factor": 0.025
+      },
+      "scope": [
+        "active_01",
+        "active_03"
+      ],
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "A01/A03 là nhịp fallback không tự cost; cả hai cần khi HP thấp."
+    },
+    {
+      "a": "tmb.skill.dual_blade.huyet_nguyet.passive_02.immortal.a",
+      "b": "tmb.skill.dual_blade.huyet_nguyet.passive_02.immortal.b",
+      "modifier": {
+        "guard_factor": 0.97
+      },
+      "scope": [
+        "incoming_direct"
+      ],
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "Residual .97 đã có ứng viên sửa semantics; giữ nguyên, không mở guard stack."
+    },
+    {
+      "a": "tmb.skill.dual_blade.huyet_nguyet.passive_02.divine.a",
+      "b": "tmb.skill.dual_blade.huyet_nguyet.passive_02.divine.b",
+      "modifier": {
+        "guard_factor": 0.97
+      },
+      "scope": [
+        "incoming_direct"
+      ],
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "Residual .97 đã có ứng viên sửa semantics; giữ nguyên, không mở guard stack."
+    },
+    {
+      "a": "tmb.skill.dual_blade.huyet_nguyet.passive_03.immortal.a",
+      "b": "tmb.skill.dual_blade.huyet_nguyet.passive_03.immortal.b",
+      "modifier": {
+        "crit_bonus": 0.025
+      },
+      "scope": [
+        "active_03"
+      ],
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "Crit chỉ A03, sustain phụ thuộc useful damage thực, khác tỷ lệ/hit của A/B."
+    },
+    {
+      "a": "tmb.skill.dual_blade.huyet_nguyet.passive_03.divine.a",
+      "b": "tmb.skill.dual_blade.huyet_nguyet.passive_03.divine.b",
+      "modifier": {
+        "crit_bonus": 0.025
+      },
+      "scope": [
+        "active_03"
+      ],
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "Crit chỉ A03, sustain phụ thuộc useful damage thực, khác tỷ lệ/hit của A/B."
+    },
+    {
+      "a": "tmb.skill.dual_blade.huyet_nguyet.passive_04.immortal.a",
+      "b": "tmb.skill.dual_blade.huyet_nguyet.passive_04.immortal.b",
+      "modifier": {
+        "cooldown_recovery_factor": 0.02
+      },
+      "scope": [
+        "active_02",
+        "active_04"
+      ],
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "CD A02/A04 trên lịch HP trade; trial scope cũ đổi heal/cost trái chiều Tiên/Thần, giữ."
+    },
+    {
+      "a": "tmb.skill.dual_blade.huyet_nguyet.passive_04.divine.a",
+      "b": "tmb.skill.dual_blade.huyet_nguyet.passive_04.divine.b",
+      "modifier": {
+        "cooldown_recovery_factor": 0.02
+      },
+      "scope": [
+        "active_02",
+        "active_04"
+      ],
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "CD A02/A04 trên lịch HP trade; trial scope cũ đổi heal/cost trái chiều Tiên/Thần, giữ."
+    },
+    {
+      "a": "tmb.skill.dual_blade.huyet_nguyet.passive_05.immortal.a",
+      "b": "tmb.skill.dual_blade.huyet_nguyet.passive_05.immortal.b",
+      "modifier": {
+        "outgoing_factor": 0.035
+      },
+      "scope": [
+        "ultimate"
+      ],
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "Ultimate khác cost/heal và hit; giữ modifier nguồn, không tăng trade."
+    },
+    {
+      "a": "tmb.skill.dual_blade.huyet_nguyet.passive_05.divine.a",
+      "b": "tmb.skill.dual_blade.huyet_nguyet.passive_05.divine.b",
+      "modifier": {
+        "outgoing_factor": 0.035
+      },
+      "scope": [
+        "ultimate"
+      ],
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "Ultimate khác cost/heal và hit; giữ modifier nguồn, không tăng trade."
+    },
+    {
+      "a": "tmb.skill.dual_blade.huyet_nguyet.innate.immortal.a",
+      "b": "tmb.skill.dual_blade.huyet_nguyet.innate.immortal.b",
+      "modifier": {
+        "outgoing_factor": 0.025
+      },
+      "scope": null,
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "Nền outgoing chung; không ép đổi thành tự HP trade hoặc heal."
+    },
+    {
+      "a": "tmb.skill.dual_blade.huyet_nguyet.innate.divine.a",
+      "b": "tmb.skill.dual_blade.huyet_nguyet.innate.divine.b",
+      "modifier": {
+        "outgoing_factor": 0.025
+      },
+      "scope": null,
+      "decision": "KEEP_EXISTING_SCOPE_HOLD",
+      "reason": "Nền outgoing chung; không ép đổi thành tự HP trade hoặc heal."
+    }
+  ],
+  "examples": {
+    "closing|screen|clear": {
+      "key": [
+        "tmb.skill.dual_blade.lien_hoan.active_04.immortal.b",
+        1,
+        0.25,
+        1.2,
+        1.35,
+        1,
+        0.1,
+        -1
+      ],
+      "baseline": {
+        "selected": 0,
+        "emergency": 0,
+        "useful": 0.1386112,
+        "ready": 1,
+        "kill": 0,
+        "consumed": 1,
+        "lateMiss": 0,
+        "avoided": 0,
+        "incoming": 0.15,
+        "events": [
+          [
+            "hit",
+            0,
+            0.110889,
+            0.110889,
+            0.056187
+          ],
+          [
+            "hit",
+            0.25,
+            0.0277222,
+            0.0277222,
+            0.0284648
+          ],
+          [
+            "root_ready",
+            1
+          ],
+          [
+            "exit_complete_if_legal",
+            1.25
+          ],
+          [
+            "attack_impact",
+            1.2,
+            0.15
+          ]
+        ]
+      },
+      "trial": {
+        "selected": 1,
+        "emergency": 1,
+        "useful": 0.12376,
+        "ready": 0.75,
+        "kill": 0,
+        "consumed": 1,
+        "lateMiss": 0,
+        "avoided": 1,
+        "incoming": 0,
+        "events": [
+          [
+            "hit",
+            0,
+            0.12376,
+            0.12376,
+            0.043316
+          ],
+          [
+            "root_ready",
+            0.75
+          ],
+          [
+            "exit_complete_if_legal",
+            1
+          ],
+          [
+            "attack_impact",
+            1.2,
+            0
+          ]
+        ]
+      }
+    },
+    "closing|screen|late_miss": {
+      "key": [
+        "tmb.skill.dual_blade.lien_hoan.active_04.immortal.b",
+        1,
+        0.25,
+        1.2,
+        1.35,
+        1,
+        0.1,
+        -1
+      ],
+      "baseline": {
+        "selected": 0,
+        "emergency": 0,
+        "useful": 0.110889,
+        "ready": 1,
+        "kill": 0,
+        "consumed": 1,
+        "lateMiss": 1,
+        "avoided": 0,
+        "incoming": 0.15,
+        "events": [
+          [
+            "hit",
+            0,
+            0.110889,
+            0.110889,
+            0.056187
+          ],
+          [
+            "late_miss",
+            0.25
+          ],
+          [
+            "root_ready",
+            1
+          ],
+          [
+            "exit_complete_if_legal",
+            1.25
+          ],
+          [
+            "attack_impact",
+            1.2,
+            0.15
+          ]
+        ]
+      },
+      "trial": {
+        "selected": 1,
+        "emergency": 1,
+        "useful": 0.12376,
+        "ready": 0.75,
+        "kill": 0,
+        "consumed": 1,
+        "lateMiss": 0,
+        "avoided": 1,
+        "incoming": 0,
+        "events": [
+          [
+            "hit",
+            0,
+            0.12376,
+            0.12376,
+            0.043316
+          ],
+          [
+            "root_ready",
+            0.75
+          ],
+          [
+            "exit_complete_if_legal",
+            1
+          ],
+          [
+            "attack_impact",
+            1.2,
+            0
+          ]
+        ]
+      }
+    },
+    "closing|screen|path_changed": {
+      "key": [
+        "tmb.skill.dual_blade.lien_hoan.active_04.immortal.b",
+        1,
+        0.25,
+        1.2,
+        1.35,
+        1,
+        0.1,
+        -1
+      ],
+      "baseline": {
+        "selected": 0,
+        "emergency": 0,
+        "useful": 0.1386112,
+        "ready": 1,
+        "kill": 0,
+        "consumed": 1,
+        "lateMiss": 0,
+        "avoided": 0,
+        "incoming": 0.15,
+        "events": [
+          [
+            "hit",
+            0,
+            0.110889,
+            0.110889,
+            0.056187
+          ],
+          [
+            "hit",
+            0.25,
+            0.0277222,
+            0.0277222,
+            0.0284648
+          ],
+          [
+            "root_ready",
+            1
+          ],
+          [
+            "exit_complete_if_legal",
+            1.25
+          ],
+          [
+            "attack_impact",
+            1.2,
+            0.15
+          ]
+        ]
+      },
+      "trial": {
+        "selected": 1,
+        "emergency": 1,
+        "useful": 0.12376,
+        "ready": 0.75,
+        "kill": 0,
+        "consumed": 1,
+        "lateMiss": 0,
+        "avoided": 0,
+        "incoming": 0.15,
+        "events": [
+          [
+            "hit",
+            0,
+            0.12376,
+            0.12376,
+            0.043316
+          ],
+          [
+            "root_ready",
+            0.75
+          ],
+          [
+            "exit_complete_if_legal",
+            1
+          ],
+          [
+            "attack_impact",
+            1.2,
+            0.15
+          ]
+        ]
+      }
+    },
+    "heavy|screen|fast_clear": {
+      "key": [
+        "tmb.skill.blade.cuong_dao.active_04.immortal.b",
+        1,
+        0.25,
+        1,
+        0.1,
+        1,
+        1.4,
+        0.15
+      ],
+      "baseline": {
+        "conversion": 0,
+        "useful": 0.1579909,
+        "delay": 0,
+        "kill": 0,
+        "avoided": 0,
+        "incoming": 0.15,
+        "next": 4.1,
+        "events": [
+          [
+            "impact",
+            4,
+            0.1579909,
+            0.1579909
+          ],
+          [
+            "attack_receipt",
+            3,
+            4.1,
+            false,
+            false
+          ],
+          [
+            "actor_ready",
+            4.75
+          ],
+          [
+            "exit_complete_if_legal",
+            5
+          ],
+          [
+            "attack_impact",
+            4.5,
+            0.15
+          ]
+        ]
+      },
+      "trial": {
+        "conversion": 1,
+        "useful": 0.1462878,
+        "delay": 0.375,
+        "kill": 0,
+        "avoided": 1,
+        "incoming": 0,
+        "next": 4.475,
+        "events": [
+          [
+            "impact",
+            4,
+            0.1462878,
+            0.1462878
+          ],
+          [
+            "attack_receipt",
+            3,
+            4.1,
+            false,
+            false
+          ],
+          [
+            "actor_ready",
+            4.75
+          ],
+          [
+            "exit_complete_if_legal",
+            5
+          ],
+          [
+            "attack_impact",
+            5,
+            0
+          ]
+        ]
+      }
+    },
+    "heavy|screen|fast_path_changed": {
+      "key": [
+        "tmb.skill.blade.cuong_dao.active_04.immortal.b",
+        1,
+        0.25,
+        1,
+        0.1,
+        1,
+        1.4,
+        0.15
+      ],
+      "baseline": {
+        "conversion": 0,
+        "useful": 0.1579909,
+        "delay": 0,
+        "kill": 0,
+        "avoided": 0,
+        "incoming": 0.15,
+        "next": 4.1,
+        "events": [
+          [
+            "impact",
+            4,
+            0.1579909,
+            0.1579909
+          ],
+          [
+            "attack_receipt",
+            3,
+            4.1,
+            false,
+            false
+          ],
+          [
+            "actor_ready",
+            4.75
+          ],
+          [
+            "exit_complete_if_legal",
+            5
+          ],
+          [
+            "attack_impact",
+            4.5,
+            0.15
+          ]
+        ]
+      },
+      "trial": {
+        "conversion": 1,
+        "useful": 0.1462878,
+        "delay": 0.375,
+        "kill": 0,
+        "avoided": 0,
+        "incoming": 0.15,
+        "next": 4.475,
+        "events": [
+          [
+            "impact",
+            4,
+            0.1462878,
+            0.1462878
+          ],
+          [
+            "attack_receipt",
+            3,
+            4.1,
+            false,
+            false
+          ],
+          [
+            "actor_ready",
+            4.75
+          ],
+          [
+            "exit_complete_if_legal",
+            5
+          ],
+          [
+            "attack_impact",
+            5,
+            0.15
+          ]
+        ]
+      }
+    },
+    "heavy|screen|normal_clear": {
+      "key": [
+        "tmb.skill.blade.cuong_dao.active_04.immortal.b",
+        1,
+        0.25,
+        1,
+        0.1,
+        1,
+        1.4,
+        0.15
+      ],
+      "baseline": {
+        "conversion": 0,
+        "useful": 0.1579909,
+        "delay": 0,
+        "kill": 0,
+        "avoided": 0,
+        "incoming": 0.15,
+        "next": 4.1,
+        "events": [
+          [
+            "impact",
+            4,
+            0.1579909,
+            0.1579909
+          ],
+          [
+            "attack_receipt",
+            3,
+            4.1,
+            false,
+            false
+          ],
+          [
+            "actor_ready",
+            4.75
+          ],
+          [
+            "exit_complete_if_legal",
+            5
+          ],
+          [
+            "attack_impact",
+            4.5,
+            0.15
+          ]
+        ]
+      },
+      "trial": {
+        "conversion": 1,
+        "useful": 0.1462878,
+        "delay": 0.375,
+        "kill": 0,
+        "avoided": 1,
+        "incoming": 0,
+        "next": 4.475,
+        "events": [
+          [
+            "impact",
+            4,
+            0.1462878,
+            0.1462878
+          ],
+          [
+            "attack_receipt",
+            3,
+            4.1,
+            false,
+            false
+          ],
+          [
+            "actor_ready",
+            4.75
+          ],
+          [
+            "exit_complete_if_legal",
+            5
+          ],
+          [
+            "attack_impact",
+            5,
+            0
+          ]
+        ]
+      }
+    },
+    "heavy|screen|normal_path_changed": {
+      "key": [
+        "tmb.skill.blade.cuong_dao.active_04.immortal.b",
+        1,
+        0.25,
+        1,
+        0.1,
+        1,
+        1.4,
+        0.15
+      ],
+      "baseline": {
+        "conversion": 0,
+        "useful": 0.1579909,
+        "delay": 0,
+        "kill": 0,
+        "avoided": 0,
+        "incoming": 0.15,
+        "next": 4.1,
+        "events": [
+          [
+            "impact",
+            4,
+            0.1579909,
+            0.1579909
+          ],
+          [
+            "attack_receipt",
+            3,
+            4.1,
+            false,
+            false
+          ],
+          [
+            "actor_ready",
+            4.75
+          ],
+          [
+            "exit_complete_if_legal",
+            5
+          ],
+          [
+            "attack_impact",
+            4.5,
+            0.15
+          ]
+        ]
+      },
+      "trial": {
+        "conversion": 1,
+        "useful": 0.1462878,
+        "delay": 0.375,
+        "kill": 0,
+        "avoided": 0,
+        "incoming": 0.15,
+        "next": 4.475,
+        "events": [
+          [
+            "impact",
+            4,
+            0.1462878,
+            0.1462878
+          ],
+          [
+            "attack_receipt",
+            3,
+            4.1,
+            false,
+            false
+          ],
+          [
+            "actor_ready",
+            4.75
+          ],
+          [
+            "exit_complete_if_legal",
+            5
+          ],
+          [
+            "attack_impact",
+            5,
+            0.15
+          ]
+        ]
+      }
+    },
+    "heavy|screen|heavy_clear": {
+      "key": [
+        "tmb.skill.blade.cuong_dao.active_04.immortal.b",
+        1,
+        0.25,
+        1,
+        0.1,
+        1,
+        1.4,
+        0.15
+      ],
+      "baseline": {
+        "conversion": 0,
+        "useful": 0.1579909,
+        "delay": 0,
+        "kill": 0,
+        "avoided": 0,
+        "incoming": 0.15,
+        "next": 4.1,
+        "events": [
+          [
+            "impact",
+            4,
+            0.1579909,
+            0.1579909
+          ],
+          [
+            "attack_receipt",
+            3,
+            4.1,
+            false,
+            false
+          ],
+          [
+            "actor_ready",
+            4.75
+          ],
+          [
+            "exit_complete_if_legal",
+            5
+          ],
+          [
+            "attack_impact",
+            4.5,
+            0.15
+          ]
+        ]
+      },
+      "trial": {
+        "conversion": 1,
+        "useful": 0.1462878,
+        "delay": 0.375,
+        "kill": 0,
+        "avoided": 1,
+        "incoming": 0,
+        "next": 4.475,
+        "events": [
+          [
+            "impact",
+            4,
+            0.1462878,
+            0.1462878
+          ],
+          [
+            "attack_receipt",
+            3,
+            4.1,
+            false,
+            false
+          ],
+          [
+            "actor_ready",
+            4.75
+          ],
+          [
+            "exit_complete_if_legal",
+            5
+          ],
+          [
+            "attack_impact",
+            5,
+            0
+          ]
+        ]
+      }
+    },
+    "heavy|screen|heavy_path_changed": {
+      "key": [
+        "tmb.skill.blade.cuong_dao.active_04.immortal.b",
+        1,
+        0.25,
+        1,
+        0.1,
+        1,
+        1.4,
+        0.15
+      ],
+      "baseline": {
+        "conversion": 0,
+        "useful": 0.1579909,
+        "delay": 0,
+        "kill": 0,
+        "avoided": 0,
+        "incoming": 0.15,
+        "next": 4.1,
+        "events": [
+          [
+            "impact",
+            4,
+            0.1579909,
+            0.1579909
+          ],
+          [
+            "attack_receipt",
+            3,
+            4.1,
+            false,
+            false
+          ],
+          [
+            "actor_ready",
+            4.75
+          ],
+          [
+            "exit_complete_if_legal",
+            5
+          ],
+          [
+            "attack_impact",
+            4.5,
+            0.15
+          ]
+        ]
+      },
+      "trial": {
+        "conversion": 1,
+        "useful": 0.1462878,
+        "delay": 0.375,
+        "kill": 0,
+        "avoided": 0,
+        "incoming": 0.15,
+        "next": 4.475,
+        "events": [
+          [
+            "impact",
+            4,
+            0.1462878,
+            0.1462878
+          ],
+          [
+            "attack_receipt",
+            3,
+            4.1,
+            false,
+            false
+          ],
+          [
+            "actor_ready",
+            4.75
+          ],
+          [
+            "exit_complete_if_legal",
+            5
+          ],
+          [
+            "attack_impact",
+            5,
+            0.15
+          ]
+        ]
+      }
+    },
+    "counter|screen|clear": {
+      "key": [
+        "immortal",
+        "active_01",
+        1,
+        0.25,
+        1.4,
+        2.2,
+        false,
+        0.5,
+        0.1,
+        2.5
+      ],
+      "baseline": {
+        "extended": 0,
+        "extension": 0,
+        "payoff": 1,
+        "ownCD": 10,
+        "damage": 0.1,
+        "guardSaved": 0,
+        "alive": 0,
+        "actorHP": 0,
+        "allyHP": 0.1,
+        "kill": 0,
+        "events": [
+          [
+            "counter_hit",
+            0.5,
+            0.100249,
+            0.1503735,
+            true,
+            false,
+            1.6,
+            10
+          ],
+          [
+            "incoming_hit",
+            2.25,
+            false,
+            0.1,
+            0,
+            0.1
+          ]
+        ]
+      },
+      "trial": {
+        "extended": 1,
+        "extension": 0.65,
+        "payoff": 1,
+        "ownCD": 11.5,
+        "damage": 0.075,
+        "guardSaved": 0.025,
+        "alive": 1,
+        "actorHP": 0.025,
+        "allyHP": 0.1,
+        "kill": 0,
+        "events": [
+          [
+            "counter_hit",
+            0.5,
+            0.100249,
+            0.1503735,
+            true,
+            true,
+            2.25,
+            11.5
+          ],
+          [
+            "incoming_hit",
+            2.25,
+            true,
+            0.075,
+            0.025,
+            0.1
+          ]
+        ]
+      }
+    },
+    "counter|screen|recipient_moved": {
+      "key": [
+        "immortal",
+        "active_01",
+        1,
+        0.25,
+        1.4,
+        2.2,
+        false,
+        0.5,
+        0.1,
+        2.5
+      ],
+      "baseline": {
+        "extended": 0,
+        "extension": 0,
+        "payoff": 1,
+        "ownCD": 10,
+        "damage": 0.1,
+        "guardSaved": 0,
+        "alive": 0,
+        "actorHP": 0,
+        "allyHP": 0.1,
+        "kill": 0,
+        "events": [
+          [
+            "counter_hit",
+            0.5,
+            0.100249,
+            0.1503735,
+            true,
+            false,
+            1.6,
+            10
+          ],
+          [
+            "incoming_hit",
+            2.25,
+            false,
+            0.1,
+            0,
+            0.1
+          ]
+        ]
+      },
+      "trial": {
+        "extended": 1,
+        "extension": 0.65,
+        "payoff": 1,
+        "ownCD": 11.5,
+        "damage": 0.1,
+        "guardSaved": 0,
+        "alive": 0,
+        "actorHP": 0,
+        "allyHP": 0.1,
+        "kill": 0,
+        "events": [
+          [
+            "counter_hit",
+            0.5,
+            0.100249,
+            0.1503735,
+            true,
+            true,
+            2.25,
+            11.5
+          ],
+          [
+            "incoming_hit",
+            2.25,
+            false,
+            0.1,
+            0,
+            0.1
+          ]
+        ]
+      }
+    },
+    "passive|screen|passive_01_0.25": {
+      "key": [
+        "tmb.skill.dual_blade.lien_hoan.passive_01.immortal.a",
+        1,
+        0.25,
+        0,
+        20
+      ],
+      "baseline": {
+        "exactDuration": 2.3779412,
+        "count": 8,
+        "first": 0,
+        "sum": 70,
+        "events": [
+          0,
+          2.5,
+          5,
+          7.5,
+          10,
+          12.5,
+          15,
+          17.5
+        ]
+      },
+      "trial": {
+        "exactDuration": 2.3210526,
+        "count": 8,
+        "first": 0,
+        "sum": 70,
+        "events": [
+          0,
+          2.5,
+          5,
+          7.5,
+          10,
+          12.5,
+          15,
+          17.5
+        ]
+      }
+    },
+    "passive|screen|passive_03_0.25": {
+      "key": [
+        "tmb.skill.dual_blade.lien_hoan.passive_03.immortal.a",
+        1,
+        0.25,
+        0,
+        20
+      ],
+      "baseline": {
+        "exactDuration": 0.7275,
+        "count": 1,
+        "first": 0.75,
+        "sum": 0.75,
+        "events": [
+          0.75
+        ]
+      },
+      "trial": {
+        "exactDuration": 0.7097561,
+        "count": 1,
+        "first": 0.75,
+        "sum": 0.75,
+        "events": [
+          0.75
+        ]
+      }
+    },
+    "passive|screen|innate_0.25": {
+      "key": [
+        "tmb.skill.dual_blade.lien_hoan.innate.immortal.a",
+        1,
+        0.25,
+        0,
+        20
+      ],
+      "baseline": {
+        "exactDuration": 2.3663415,
+        "count": 8,
+        "first": 0,
+        "sum": 70,
+        "events": [
+          0,
+          2.5,
+          5,
+          7.5,
+          10,
+          12.5,
+          15,
+          17.5
+        ]
+      },
+      "trial": {
+        "exactDuration": 2.3210526,
+        "count": 8,
+        "first": 0,
+        "sum": 70,
+        "events": [
+          0,
+          2.5,
+          5,
+          7.5,
+          10,
+          12.5,
+          15,
+          17.5
+        ]
+      }
+    },
+    "passive|screen|passive_01_0.05": {
+      "key": [
+        "tmb.skill.dual_blade.lien_hoan.passive_01.immortal.a",
+        1,
+        0.05,
+        0,
+        20
+      ],
+      "baseline": {
+        "exactDuration": 2.3779412,
+        "count": 9,
+        "first": 0,
+        "sum": 86.4,
+        "events": [
+          0,
+          2.4,
+          4.8,
+          7.2,
+          9.6,
+          12,
+          14.4,
+          16.8,
+          19.2
+        ]
+      },
+      "trial": {
+        "exactDuration": 2.3210526,
+        "count": 9,
+        "first": 0,
+        "sum": 84.6,
+        "events": [
+          0,
+          2.35,
+          4.7,
+          7.05,
+          9.4,
+          11.75,
+          14.1,
+          16.45,
+          18.8
+        ]
+      }
+    },
+    "passive|screen|passive_03_0.05": {
+      "key": [
+        "tmb.skill.dual_blade.lien_hoan.passive_03.immortal.a",
+        1,
+        0.05,
+        0,
+        20
+      ],
+      "baseline": {
+        "exactDuration": 0.7275,
+        "count": 1,
+        "first": 0.75,
+        "sum": 0.75,
+        "events": [
+          0.75
+        ]
+      },
+      "trial": {
+        "exactDuration": 0.7097561,
+        "count": 1,
+        "first": 0.75,
+        "sum": 0.75,
+        "events": [
+          0.75
+        ]
+      }
+    },
+    "passive|screen|innate_0.05": {
+      "key": [
+        "tmb.skill.dual_blade.lien_hoan.innate.immortal.a",
+        1,
+        0.05,
+        0,
+        20
+      ],
+      "baseline": {
+        "exactDuration": 2.3663415,
+        "count": 9,
+        "first": 0,
+        "sum": 86.4,
+        "events": [
+          0,
+          2.4,
+          4.8,
+          7.2,
+          9.6,
+          12,
+          14.4,
+          16.8,
+          19.2
+        ]
+      },
+      "trial": {
+        "exactDuration": 2.3210526,
+        "count": 9,
+        "first": 0,
+        "sum": 84.6,
+        "events": [
+          0,
+          2.35,
+          4.7,
+          7.05,
+          9.4,
+          11.75,
+          14.1,
+          16.45,
+          18.8
+        ]
+      }
+    },
+    "closing|holdout|clear": {
+      "key": [
+        "tmb.skill.dual_blade.lien_hoan.active_04.immortal.b",
+        25,
+        0.25,
+        1.2,
+        1.35,
+        1,
+        0.1,
+        -1
+      ],
+      "baseline": {
+        "selected": 0,
+        "emergency": 0,
+        "useful": 0.2409278,
+        "ready": 1,
+        "kill": 0,
+        "consumed": 1,
+        "lateMiss": 0,
+        "avoided": 0,
+        "incoming": 0.15,
+        "events": [
+          [
+            "hit",
+            0,
+            0.1927422,
+            0.1927422,
+            0.0976618
+          ],
+          [
+            "hit",
+            0.25,
+            0.0481856,
+            0.0481856,
+            0.0494762
+          ],
+          [
+            "root_ready",
+            1
+          ],
+          [
+            "exit_complete_if_legal",
+            1.25
+          ],
+          [
+            "attack_impact",
+            1.2,
+            0.15
+          ]
+        ]
+      },
+      "trial": {
+        "selected": 1,
+        "emergency": 1,
+        "useful": 0.2151141,
+        "ready": 0.75,
+        "kill": 0,
+        "consumed": 1,
+        "lateMiss": 0,
+        "avoided": 1,
+        "incoming": 0,
+        "events": [
+          [
+            "hit",
+            0,
+            0.2151141,
+            0.2151141,
+            0.0752899
+          ],
+          [
+            "root_ready",
+            0.75
+          ],
+          [
+            "exit_complete_if_legal",
+            1
+          ],
+          [
+            "attack_impact",
+            1.2,
+            0
+          ]
+        ]
+      }
+    },
+    "closing|holdout|late_miss": {
+      "key": [
+        "tmb.skill.dual_blade.lien_hoan.active_04.immortal.b",
+        25,
+        0.25,
+        1.2,
+        1.35,
+        1,
+        0.1,
+        -1
+      ],
+      "baseline": {
+        "selected": 0,
+        "emergency": 0,
+        "useful": 0.1927422,
+        "ready": 1,
+        "kill": 0,
+        "consumed": 1,
+        "lateMiss": 1,
+        "avoided": 0,
+        "incoming": 0.15,
+        "events": [
+          [
+            "hit",
+            0,
+            0.1927422,
+            0.1927422,
+            0.0976618
+          ],
+          [
+            "late_miss",
+            0.25
+          ],
+          [
+            "root_ready",
+            1
+          ],
+          [
+            "exit_complete_if_legal",
+            1.25
+          ],
+          [
+            "attack_impact",
+            1.2,
+            0.15
+          ]
+        ]
+      },
+      "trial": {
+        "selected": 1,
+        "emergency": 1,
+        "useful": 0.2151141,
+        "ready": 0.75,
+        "kill": 0,
+        "consumed": 1,
+        "lateMiss": 0,
+        "avoided": 1,
+        "incoming": 0,
+        "events": [
+          [
+            "hit",
+            0,
+            0.2151141,
+            0.2151141,
+            0.0752899
+          ],
+          [
+            "root_ready",
+            0.75
+          ],
+          [
+            "exit_complete_if_legal",
+            1
+          ],
+          [
+            "attack_impact",
+            1.2,
+            0
+          ]
+        ]
+      }
+    },
+    "closing|holdout|path_changed": {
+      "key": [
+        "tmb.skill.dual_blade.lien_hoan.active_04.immortal.b",
+        25,
+        0.25,
+        1.2,
+        1.35,
+        1,
+        0.1,
+        -1
+      ],
+      "baseline": {
+        "selected": 0,
+        "emergency": 0,
+        "useful": 0.2409278,
+        "ready": 1,
+        "kill": 0,
+        "consumed": 1,
+        "lateMiss": 0,
+        "avoided": 0,
+        "incoming": 0.15,
+        "events": [
+          [
+            "hit",
+            0,
+            0.1927422,
+            0.1927422,
+            0.0976618
+          ],
+          [
+            "hit",
+            0.25,
+            0.0481856,
+            0.0481856,
+            0.0494762
+          ],
+          [
+            "root_ready",
+            1
+          ],
+          [
+            "exit_complete_if_legal",
+            1.25
+          ],
+          [
+            "attack_impact",
+            1.2,
+            0.15
+          ]
+        ]
+      },
+      "trial": {
+        "selected": 1,
+        "emergency": 1,
+        "useful": 0.2151141,
+        "ready": 0.75,
+        "kill": 0,
+        "consumed": 1,
+        "lateMiss": 0,
+        "avoided": 0,
+        "incoming": 0.15,
+        "events": [
+          [
+            "hit",
+            0,
+            0.2151141,
+            0.2151141,
+            0.0752899
+          ],
+          [
+            "root_ready",
+            0.75
+          ],
+          [
+            "exit_complete_if_legal",
+            1
+          ],
+          [
+            "attack_impact",
+            1.2,
+            0.15
+          ]
+        ]
+      }
+    },
+    "heavy|holdout|fast_clear": {
+      "key": [
+        "tmb.skill.blade.cuong_dao.active_04.immortal.b",
+        25,
+        0.25,
+        1,
+        0.1,
+        1,
+        1.4,
+        0.15
+      ],
+      "baseline": {
+        "conversion": 0,
+        "useful": 0.2746126,
+        "delay": 0,
+        "kill": 0,
+        "avoided": 0,
+        "incoming": 0.15,
+        "next": 4.1,
+        "events": [
+          [
+            "impact",
+            4,
+            0.2746126,
+            0.2746126
+          ],
+          [
+            "attack_receipt",
+            3,
+            4.1,
+            false,
+            false
+          ],
+          [
+            "actor_ready",
+            4.75
+          ],
+          [
+            "exit_complete_if_legal",
+            5
+          ],
+          [
+            "attack_impact",
+            4.5,
+            0.15
+          ]
+        ]
+      },
+      "trial": {
+        "conversion": 1,
+        "useful": 0.2542709,
+        "delay": 0.375,
+        "kill": 0,
+        "avoided": 1,
+        "incoming": 0,
+        "next": 4.475,
+        "events": [
+          [
+            "impact",
+            4,
+            0.2542709,
+            0.2542709
+          ],
+          [
+            "attack_receipt",
+            3,
+            4.1,
+            false,
+            false
+          ],
+          [
+            "actor_ready",
+            4.75
+          ],
+          [
+            "exit_complete_if_legal",
+            5
+          ],
+          [
+            "attack_impact",
+            5,
+            0
+          ]
+        ]
+      }
+    },
+    "heavy|holdout|fast_path_changed": {
+      "key": [
+        "tmb.skill.blade.cuong_dao.active_04.immortal.b",
+        25,
+        0.25,
+        1,
+        0.1,
+        1,
+        1.4,
+        0.15
+      ],
+      "baseline": {
+        "conversion": 0,
+        "useful": 0.2746126,
+        "delay": 0,
+        "kill": 0,
+        "avoided": 0,
+        "incoming": 0.15,
+        "next": 4.1,
+        "events": [
+          [
+            "impact",
+            4,
+            0.2746126,
+            0.2746126
+          ],
+          [
+            "attack_receipt",
+            3,
+            4.1,
+            false,
+            false
+          ],
+          [
+            "actor_ready",
+            4.75
+          ],
+          [
+            "exit_complete_if_legal",
+            5
+          ],
+          [
+            "attack_impact",
+            4.5,
+            0.15
+          ]
+        ]
+      },
+      "trial": {
+        "conversion": 1,
+        "useful": 0.2542709,
+        "delay": 0.375,
+        "kill": 0,
+        "avoided": 0,
+        "incoming": 0.15,
+        "next": 4.475,
+        "events": [
+          [
+            "impact",
+            4,
+            0.2542709,
+            0.2542709
+          ],
+          [
+            "attack_receipt",
+            3,
+            4.1,
+            false,
+            false
+          ],
+          [
+            "actor_ready",
+            4.75
+          ],
+          [
+            "exit_complete_if_legal",
+            5
+          ],
+          [
+            "attack_impact",
+            5,
+            0.15
+          ]
+        ]
+      }
+    },
+    "heavy|holdout|normal_clear": {
+      "key": [
+        "tmb.skill.blade.cuong_dao.active_04.immortal.b",
+        25,
+        0.25,
+        1,
+        0.1,
+        1,
+        1.4,
+        0.15
+      ],
+      "baseline": {
+        "conversion": 0,
+        "useful": 0.2746126,
+        "delay": 0,
+        "kill": 0,
+        "avoided": 0,
+        "incoming": 0.15,
+        "next": 4.1,
+        "events": [
+          [
+            "impact",
+            4,
+            0.2746126,
+            0.2746126
+          ],
+          [
+            "attack_receipt",
+            3,
+            4.1,
+            false,
+            false
+          ],
+          [
+            "actor_ready",
+            4.75
+          ],
+          [
+            "exit_complete_if_legal",
+            5
+          ],
+          [
+            "attack_impact",
+            4.5,
+            0.15
+          ]
+        ]
+      },
+      "trial": {
+        "conversion": 1,
+        "useful": 0.2542709,
+        "delay": 0.375,
+        "kill": 0,
+        "avoided": 1,
+        "incoming": 0,
+        "next": 4.475,
+        "events": [
+          [
+            "impact",
+            4,
+            0.2542709,
+            0.2542709
+          ],
+          [
+            "attack_receipt",
+            3,
+            4.1,
+            false,
+            false
+          ],
+          [
+            "actor_ready",
+            4.75
+          ],
+          [
+            "exit_complete_if_legal",
+            5
+          ],
+          [
+            "attack_impact",
+            5,
+            0
+          ]
+        ]
+      }
+    },
+    "heavy|holdout|normal_path_changed": {
+      "key": [
+        "tmb.skill.blade.cuong_dao.active_04.immortal.b",
+        25,
+        0.25,
+        1,
+        0.1,
+        1,
+        1.4,
+        0.15
+      ],
+      "baseline": {
+        "conversion": 0,
+        "useful": 0.2746126,
+        "delay": 0,
+        "kill": 0,
+        "avoided": 0,
+        "incoming": 0.15,
+        "next": 4.1,
+        "events": [
+          [
+            "impact",
+            4,
+            0.2746126,
+            0.2746126
+          ],
+          [
+            "attack_receipt",
+            3,
+            4.1,
+            false,
+            false
+          ],
+          [
+            "actor_ready",
+            4.75
+          ],
+          [
+            "exit_complete_if_legal",
+            5
+          ],
+          [
+            "attack_impact",
+            4.5,
+            0.15
+          ]
+        ]
+      },
+      "trial": {
+        "conversion": 1,
+        "useful": 0.2542709,
+        "delay": 0.375,
+        "kill": 0,
+        "avoided": 0,
+        "incoming": 0.15,
+        "next": 4.475,
+        "events": [
+          [
+            "impact",
+            4,
+            0.2542709,
+            0.2542709
+          ],
+          [
+            "attack_receipt",
+            3,
+            4.1,
+            false,
+            false
+          ],
+          [
+            "actor_ready",
+            4.75
+          ],
+          [
+            "exit_complete_if_legal",
+            5
+          ],
+          [
+            "attack_impact",
+            5,
+            0.15
+          ]
+        ]
+      }
+    },
+    "heavy|holdout|heavy_clear": {
+      "key": [
+        "tmb.skill.blade.cuong_dao.active_04.immortal.b",
+        25,
+        0.25,
+        1,
+        0.1,
+        1,
+        1.4,
+        0.15
+      ],
+      "baseline": {
+        "conversion": 0,
+        "useful": 0.2746126,
+        "delay": 0,
+        "kill": 0,
+        "avoided": 0,
+        "incoming": 0.15,
+        "next": 4.1,
+        "events": [
+          [
+            "impact",
+            4,
+            0.2746126,
+            0.2746126
+          ],
+          [
+            "attack_receipt",
+            3,
+            4.1,
+            false,
+            false
+          ],
+          [
+            "actor_ready",
+            4.75
+          ],
+          [
+            "exit_complete_if_legal",
+            5
+          ],
+          [
+            "attack_impact",
+            4.5,
+            0.15
+          ]
+        ]
+      },
+      "trial": {
+        "conversion": 1,
+        "useful": 0.2542709,
+        "delay": 0.375,
+        "kill": 0,
+        "avoided": 1,
+        "incoming": 0,
+        "next": 4.475,
+        "events": [
+          [
+            "impact",
+            4,
+            0.2542709,
+            0.2542709
+          ],
+          [
+            "attack_receipt",
+            3,
+            4.1,
+            false,
+            false
+          ],
+          [
+            "actor_ready",
+            4.75
+          ],
+          [
+            "exit_complete_if_legal",
+            5
+          ],
+          [
+            "attack_impact",
+            5,
+            0
+          ]
+        ]
+      }
+    },
+    "heavy|holdout|heavy_path_changed": {
+      "key": [
+        "tmb.skill.blade.cuong_dao.active_04.immortal.b",
+        25,
+        0.25,
+        1,
+        0.1,
+        1,
+        1.4,
+        0.15
+      ],
+      "baseline": {
+        "conversion": 0,
+        "useful": 0.2746126,
+        "delay": 0,
+        "kill": 0,
+        "avoided": 0,
+        "incoming": 0.15,
+        "next": 4.1,
+        "events": [
+          [
+            "impact",
+            4,
+            0.2746126,
+            0.2746126
+          ],
+          [
+            "attack_receipt",
+            3,
+            4.1,
+            false,
+            false
+          ],
+          [
+            "actor_ready",
+            4.75
+          ],
+          [
+            "exit_complete_if_legal",
+            5
+          ],
+          [
+            "attack_impact",
+            4.5,
+            0.15
+          ]
+        ]
+      },
+      "trial": {
+        "conversion": 1,
+        "useful": 0.2542709,
+        "delay": 0.375,
+        "kill": 0,
+        "avoided": 0,
+        "incoming": 0.15,
+        "next": 4.475,
+        "events": [
+          [
+            "impact",
+            4,
+            0.2542709,
+            0.2542709
+          ],
+          [
+            "attack_receipt",
+            3,
+            4.1,
+            false,
+            false
+          ],
+          [
+            "actor_ready",
+            4.75
+          ],
+          [
+            "exit_complete_if_legal",
+            5
+          ],
+          [
+            "attack_impact",
+            5,
+            0.15
+          ]
+        ]
+      }
+    },
+    "counter|holdout|clear": {
+      "key": [
+        "immortal",
+        "active_01",
+        25,
+        0.25,
+        1.4,
+        2.2,
+        false,
+        0.5,
+        0.1,
+        2.5
+      ],
+      "baseline": {
+        "extended": 0,
+        "extension": 0,
+        "payoff": 1,
+        "ownCD": 10,
+        "damage": 0.1,
+        "guardSaved": 0,
+        "alive": 0,
+        "actorHP": 0,
+        "allyHP": 0.1,
+        "kill": 0,
+        "events": [
+          [
+            "counter_hit",
+            0.5,
+            0.1742483,
+            0.2613725,
+            true,
+            false,
+            1.6,
+            10
+          ],
+          [
+            "incoming_hit",
+            2.25,
+            false,
+            0.1,
+            0,
+            0.1
+          ]
+        ]
+      },
+      "trial": {
+        "extended": 1,
+        "extension": 0.65,
+        "payoff": 1,
+        "ownCD": 11.5,
+        "damage": 0.075,
+        "guardSaved": 0.025,
+        "alive": 1,
+        "actorHP": 0.025,
+        "allyHP": 0.1,
+        "kill": 0,
+        "events": [
+          [
+            "counter_hit",
+            0.5,
+            0.1742483,
+            0.2613725,
+            true,
+            true,
+            2.25,
+            11.5
+          ],
+          [
+            "incoming_hit",
+            2.25,
+            true,
+            0.075,
+            0.025,
+            0.1
+          ]
+        ]
+      }
+    },
+    "counter|holdout|recipient_moved": {
+      "key": [
+        "immortal",
+        "active_01",
+        25,
+        0.25,
+        1.4,
+        2.2,
+        false,
+        0.5,
+        0.1,
+        2.5
+      ],
+      "baseline": {
+        "extended": 0,
+        "extension": 0,
+        "payoff": 1,
+        "ownCD": 10,
+        "damage": 0.1,
+        "guardSaved": 0,
+        "alive": 0,
+        "actorHP": 0,
+        "allyHP": 0.1,
+        "kill": 0,
+        "events": [
+          [
+            "counter_hit",
+            0.5,
+            0.1742483,
+            0.2613725,
+            true,
+            false,
+            1.6,
+            10
+          ],
+          [
+            "incoming_hit",
+            2.25,
+            false,
+            0.1,
+            0,
+            0.1
+          ]
+        ]
+      },
+      "trial": {
+        "extended": 1,
+        "extension": 0.65,
+        "payoff": 1,
+        "ownCD": 11.5,
+        "damage": 0.1,
+        "guardSaved": 0,
+        "alive": 0,
+        "actorHP": 0,
+        "allyHP": 0.1,
+        "kill": 0,
+        "events": [
+          [
+            "counter_hit",
+            0.5,
+            0.1742483,
+            0.2613725,
+            true,
+            true,
+            2.25,
+            11.5
+          ],
+          [
+            "incoming_hit",
+            2.25,
+            false,
+            0.1,
+            0,
+            0.1
+          ]
+        ]
+      }
+    },
+    "passive|holdout|passive_01_0.25": {
+      "key": [
+        "tmb.skill.dual_blade.lien_hoan.passive_01.immortal.a",
+        25,
+        0.25,
+        0,
+        20
+      ],
+      "baseline": {
+        "exactDuration": 2.3779412,
+        "count": 8,
+        "first": 0,
+        "sum": 70,
+        "events": [
+          0,
+          2.5,
+          5,
+          7.5,
+          10,
+          12.5,
+          15,
+          17.5
+        ]
+      },
+      "trial": {
+        "exactDuration": 2.3210526,
+        "count": 8,
+        "first": 0,
+        "sum": 70,
+        "events": [
+          0,
+          2.5,
+          5,
+          7.5,
+          10,
+          12.5,
+          15,
+          17.5
+        ]
+      }
+    },
+    "passive|holdout|passive_03_0.25": {
+      "key": [
+        "tmb.skill.dual_blade.lien_hoan.passive_03.immortal.a",
+        25,
+        0.25,
+        0,
+        20
+      ],
+      "baseline": {
+        "exactDuration": 0.7275,
+        "count": 1,
+        "first": 0.75,
+        "sum": 0.75,
+        "events": [
+          0.75
+        ]
+      },
+      "trial": {
+        "exactDuration": 0.7097561,
+        "count": 1,
+        "first": 0.75,
+        "sum": 0.75,
+        "events": [
+          0.75
+        ]
+      }
+    },
+    "passive|holdout|innate_0.25": {
+      "key": [
+        "tmb.skill.dual_blade.lien_hoan.innate.immortal.a",
+        25,
+        0.25,
+        0,
+        20
+      ],
+      "baseline": {
+        "exactDuration": 2.3663415,
+        "count": 8,
+        "first": 0,
+        "sum": 70,
+        "events": [
+          0,
+          2.5,
+          5,
+          7.5,
+          10,
+          12.5,
+          15,
+          17.5
+        ]
+      },
+      "trial": {
+        "exactDuration": 2.3210526,
+        "count": 8,
+        "first": 0,
+        "sum": 70,
+        "events": [
+          0,
+          2.5,
+          5,
+          7.5,
+          10,
+          12.5,
+          15,
+          17.5
+        ]
+      }
+    },
+    "passive|holdout|passive_01_0.05": {
+      "key": [
+        "tmb.skill.dual_blade.lien_hoan.passive_01.immortal.a",
+        25,
+        0.05,
+        0,
+        20
+      ],
+      "baseline": {
+        "exactDuration": 2.3779412,
+        "count": 9,
+        "first": 0,
+        "sum": 86.4,
+        "events": [
+          0,
+          2.4,
+          4.8,
+          7.2,
+          9.6,
+          12,
+          14.4,
+          16.8,
+          19.2
+        ]
+      },
+      "trial": {
+        "exactDuration": 2.3210526,
+        "count": 9,
+        "first": 0,
+        "sum": 84.6,
+        "events": [
+          0,
+          2.35,
+          4.7,
+          7.05,
+          9.4,
+          11.75,
+          14.1,
+          16.45,
+          18.8
+        ]
+      }
+    },
+    "passive|holdout|passive_03_0.05": {
+      "key": [
+        "tmb.skill.dual_blade.lien_hoan.passive_03.immortal.a",
+        25,
+        0.05,
+        0,
+        20
+      ],
+      "baseline": {
+        "exactDuration": 0.7275,
+        "count": 1,
+        "first": 0.75,
+        "sum": 0.75,
+        "events": [
+          0.75
+        ]
+      },
+      "trial": {
+        "exactDuration": 0.7097561,
+        "count": 1,
+        "first": 0.75,
+        "sum": 0.75,
+        "events": [
+          0.75
+        ]
+      }
+    },
+    "passive|holdout|innate_0.05": {
+      "key": [
+        "tmb.skill.dual_blade.lien_hoan.innate.immortal.a",
+        25,
+        0.05,
+        0,
+        20
+      ],
+      "baseline": {
+        "exactDuration": 2.3663415,
+        "count": 9,
+        "first": 0,
+        "sum": 86.4,
+        "events": [
+          0,
+          2.4,
+          4.8,
+          7.2,
+          9.6,
+          12,
+          14.4,
+          16.8,
+          19.2
+        ]
+      },
+      "trial": {
+        "exactDuration": 2.3210526,
+        "count": 9,
+        "first": 0,
+        "sum": 84.6,
+        "events": [
+          0,
+          2.35,
+          4.7,
+          7.05,
+          9.4,
+          11.75,
+          14.1,
+          16.45,
+          18.8
+        ]
+      }
+    }
+  },
+  "sourceAudit": {
+    "recordCount": 366,
+    "sourceCount": 366,
+    "matches": 6222,
+    "mismatches": [],
+    "blade": "d9c2d7c2ad5eab5a08ce14988f238d72e4dd17d9",
+    "dual": "ee69757422c86e45de513cb0f742c7cdb982516f",
+    "baseline": "125d40c74ee9229376f8eb1524738d7d4199093e",
+    "consumers": {
+      "map_battle_v2": "9076223b7309a71d89981c64c36fb46d8bf3ab27",
+      "v63_blade": "ea3bbdbf791422f92727cc11292f17a4996a9270",
+      "v63_dual_blade": "df135f59279e662929de0f8fcdd8cf9cb2670292"
+    },
+    "timing": "STEP_SECONDS=.25, fixed combat time factor=1.5, fixed WORLD_SKILL_RECOVERY=.75; .05 is diagnostic only. Learned guard residual=1-clamp(power,.05,.8), min with ordinary guard .65; fixture .82 and .5 sensitivity, no attribution to stronger guard. Guard ownership for mitigation not persisted by current resolver; new consumer HOLD."
+  },
+  "traceNote": "All grouped deltas including separate world .25 and diagnostic .05; representative exact chronological paired examples. Run executable for all changed rows by default; --full for all rows. Synthetic focused state fixtures; combinatorial rows are not independent encounter incidence or native combat."
+}
