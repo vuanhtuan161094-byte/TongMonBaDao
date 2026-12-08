@@ -1251,6 +1251,11 @@ func _close_top_management_screen() -> void:
     if pve_party_picker_history_panel != null and pve_party_picker_history_panel.visible:
         _close_pve_result_history()
         return
+    if _pve_hunt_overlay_is_open() and active_hunt_mode == "multicamp":
+        # A completed receipt is safe to leave; Escape must never retreat an active run.
+        if state != null and HuntingPveRunV2.active_multicamp_id(state).is_empty():
+            _return_from_b3_hunt()
+        return
     if pve_party_picker_shade != null and pve_party_picker_shade.visible:
         _close_pve_party_picker()
         return
