@@ -876,9 +876,13 @@ func _residence_terrain_chunk(rect: Rect2) -> ArrayMesh:
     var uv := PackedVector2Array()
     var colors := PackedColorArray()
     var indices := PackedInt32Array()
-    # CI291: exact master meadow is a grayscale material, not colored ground.
-    # R1 source green ground median RGB 130/155/108; tint compensates its light texture.
-    var meadow_tint := Color(0.510,0.608,0.424)
+    # Exact CI282 opaque green pixels sampled at 5px intervals: RGB
+    # p10 119/146/98, median 130/155/108, p90 140/161/117.
+    # Vertex colors only; retain the full legal pad, heights and seam.
+    var meadow_low:=Color8(119,146,98)
+    var meadow_mid:=Color8(130,155,108)
+    var meadow_high:=Color8(140,161,117)
+    var bound:=residence_extension_bounds
     for iy in range(ny+1):
         for ix in range(nx+1):
             var xy := rect.position+Vector2(rect.size.x*float(ix)/float(nx),rect.size.y*float(iy)/float(ny))
@@ -888,8 +892,15 @@ func _residence_terrain_chunk(rect: Rect2) -> ArrayMesh:
             vertices.append(project_native(xy,z))
             # Continuous R1 palette shading instead of the repeated gray checker.
             uv.append(xy/32.0)
-            var tone := 1.0+0.075*sin(xy.x/27.0+0.8*sin(xy.y/32.0))*cos(xy.y/23.0)+0.035*sin((xy.x+xy.y)/11.0)
-            colors.append(Color(meadow_tint.r*tone,meadow_tint.g*tone,meadow_tint.b*tone,1.0))
+            var patch:=clampf(0.5+0.26*sin(xy.x/23.0+0.95*sin(xy.y/31.0))*cos(xy.y/19.0)+0.17*sin((xy.x-xy.y)/9.0)+0.07*cos((xy.x+xy.y)/6.5),0.0,1.0)
+            var tint:=meadow_low.lerp(meadow_mid,patch*2.0) if patch<0.5 else meadow_mid.lerp(meadow_high,(patch-0.5)*2.0)
+            # Irregular color-only margin softens the rectangle in CI296;
+            # do not remove, displace, shade out or obstruct any legal lot.
+            if not residence_extension_pad.has_point(xy) and xy.x<seam_x:
+                var edge:=minf(xy.x-bound.position.x,minf(xy.y-bound.position.y,bound.end.y-xy.y))
+                var width:=8.0+2.5*sin((xy.x+xy.y)/13.0)
+                tint=tint.lerp(meadow_low,0.85*(1.0-smoothstep(0.0,width,edge)))
+            colors.append(tint)
     for iy in range(ny):
         for ix in range(nx):
             var a := iy*(nx+1)+ix
@@ -1081,13 +1092,20 @@ func native_annex_scenery_rows() -> Array[Dictionary]:
     # pad, seam and south road stay free, with no placement-rule change.
     var north_height:=maxf(0.0,pad.position.y-bound.position.y-12.0)
     var north_count:=clampi(ceili((x_limit-bound.position.x)/26.0),1,24)
-    for belt in range(2):
+    var west_width:=pad.position.x-bound.position.x
+    for belt in range(3):
+        if belt==2 and west_width<9.0:
+            continue
         var count:=north_count if belt==0 else maxi(1,ceili(float(north_count)*0.65))
+        if belt==2:
+            count=clampi(ceili(bound.size.y/26.0),1,8)
         for i in range(count):
             var f:=(float(i)+0.5)/float(count)
             var center:=Vector2(lerpf(bound.position.x+7.0,x_limit-4.0,f)+3.5*sin(float(i)*2.39996),bound.position.y+6.0+north_height*(0.48+0.29*sin(float(i)*1.71)))
             if belt==1:
                 center.y=163.5+3.0*sin(float(i)*2.17)
+            elif belt==2:
+                center=Vector2(bound.position.x+west_width*(0.42+0.10*sin(float(i)*2.17)),lerpf(bound.position.y+9.0,bound.end.y-9.0,f))
             for j in range(3):
                 var template: Dictionary=ANNEX_SCENERY_REGIONS[posmod(i*3+j+belt*2,5) if j<2 else 5+posmod(i+belt,2)]
                 var angle:=float(i)*2.39996+float(j)*2.0944
@@ -1098,6 +1116,8 @@ func native_annex_scenery_rows() -> Array[Dictionary]:
                 if belt==0 and safe.end.y>=pad.position.y-2.0:
                     allowed=false
                 if belt==1 and safe.position.y<156.0:
+                    allowed=false
+                if belt==2 and (safe.end.x>=pad.position.x-2.0 or (safe.position.y<156.0 and safe.end.y>149.0)):
                     allowed=false
                 for producer: Dictionary in producer_annex_bindings.values():
                     if (producer["parcel"] as Rect2).grow(1.0).intersects(safe):

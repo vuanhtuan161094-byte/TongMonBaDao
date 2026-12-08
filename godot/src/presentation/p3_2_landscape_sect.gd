@@ -1118,7 +1118,15 @@ func _refresh_world_actor_visibility() -> void:
             absf(screen_transform.x.y)*actor_size.x+absf(screen_transform.y.y)*actor_size.y
         )
         var rect := Rect2(screen_top_left,screen_size)
-        if not view.encloses(rect):
+        var in_view:=view.encloses(rect)
+        if _native_map_active():
+            # The virtual point is the destination, not the current root of
+            # a moving actor. Keep an active walk visible until BOTH leave.
+            in_view=view.intersects(rect)
+            var existing:=actor_nodes.get(key) as Control
+            if existing!=null and is_instance_valid(existing) and actor_position_tweens.has(existing.get_instance_id()):
+                in_view=in_view or view.intersects(existing.get_global_rect())
+        if not in_view:
             continue
         var is_selected := disciple_id == selected_id and focused_kind != &"building"
         var priority := 4
@@ -3373,6 +3381,29 @@ func _at13_sync_visual(key: String, actor: ModularDiscipleActor) -> void:
         row["moving"] = actor_position_tweens.has(actor.get_instance_id())
         if bool(row["moving"]) and str(row.get("mode","")) == "work":
             row["mode"] = "move"
+    if _native_map_active():
+        var scale_now:=maxf(map_layer.get_global_transform().x.length(),0.001)
+        # Hysteresis prevents flicker on the zoom threshold. At 5/12% the
+        # original AT13 body is only 3/8 pixels high, as in CI296.
+        var far:=scale_now<0.22 if actor.native_far_lod else scale_now<=0.18
+        if far:
+            var marker:=Color("e2d8bb")
+            if not row.is_empty():
+                match str(row.get("mode","")):
+                    "work": marker=Color("a8d38a")
+                    "carry": marker=Color("dfbd70")
+                    "move": marker=Color("afd5e3")
+            elif at13_active_jobs.has(key):
+                marker=Color("a4b0a5")
+            elif actor_position_tweens.has(actor.get_instance_id()):
+                marker=Color("afd5e3")
+            # Restore any hidden body BEFORE switching to marker-only LOD.
+            AT13_VISUAL.sync_actor(actor,{},false)
+            actor.set_native_map_lod(true,scale_now,marker,StringName(key)==selected_id and focused_kind!=&"building")
+            return
+        actor.set_native_map_lod(false,scale_now,Color.WHITE,false)
+    elif actor.native_far_lod:
+        actor.set_native_map_lod(false,1.0,Color.WHITE,false)
     AT13_VISUAL.sync_actor(actor,row,true)
 
 func _sync_actor_positions() -> void:
@@ -3430,8 +3461,8 @@ func _sync_actor_positions() -> void:
         # position so newly visible actors cannot drift from canonical jobs.
         var animate_actor := actor.visible and SectMapCamera.VIEW_RECT.encloses(actor.get_global_rect())
         if _native_map_active():
-            animate_actor = animate_actor and imperial_actor_motion.has(key)
-        var continuing_walk := _actor_tween_matches_target(actor,target)
+            animate_actor=actor.visible and imperial_actor_motion.has(key) and (SectMapCamera.VIEW_RECT.intersects(actor.get_global_rect()) or actor_position_tweens.has(actor.get_instance_id()))
+        var continuing_walk := _actor_tween_matches_target(actor,target) and (not _native_map_active() or animate_actor)
         if actor is ModularDiscipleActor:
             var modular := actor as ModularDiscipleActor
             if delta.length() > 1.0 and animate_actor and not continuing_walk:
@@ -3453,8 +3484,12 @@ func _sync_actor_positions() -> void:
             else:
                 _cancel_actor_position_tween(actor)
                 actor.position = target
-        else:
+        elif not (_native_map_active() and continuing_walk):
+            # A valid native tween already within one world pixel must finish
+            # itself, rather than being canceled on a canonical refresh.
             _cancel_actor_position_tween(actor)
+            if _native_map_active():
+                actor.position=target
 
         if actor is ModularDiscipleActor:
             _at13_sync_visual(key,actor as ModularDiscipleActor)
@@ -3782,6 +3817,7 @@ func _animate_actor_position(actor: Control, target: Vector2) -> void:
         var route_id: String=motion["route_id"]
         var phase:=str(motion.get("phase",""))
         print("MAP01 IMPERIAL NATIVE WALK disciple=",key," phase=",phase," route=",route_id," distance=",absf(route_to-route_from))
+        var trace: Dictionary={"samples":0}
         tween.tween_method(func(distance: float) -> void:
             var sample: Dictionary=iso_world.imperial_space.native_motion_sample(motion,distance)
             var point: Vector2=sample["point"]
@@ -3794,7 +3830,8 @@ func _animate_actor_position(actor: Control, target: Vector2) -> void:
                     modular.play_walk_for_delta(delta)
                     _at13_sync_visual(key,modular)
             actor.position=next_position
-            imperial_actor_cursor[key]={"route_id":route_id,"distance":distance,"point":point,"phase":phase},
+            trace["samples"]=int(trace["samples"])+1
+            imperial_actor_cursor[key]={"route_id":route_id,"distance":distance,"point":point,"phase":phase,"from_distance":route_from,"target_distance":route_to,"samples":trace["samples"]},
             route_from,route_to,duration)
     else:
         tween.tween_property(actor,"position",target,duration)
@@ -3808,6 +3845,12 @@ func _finish_actor_position_tween(actor: Control, instance_id: int, tween: Tween
     if actor == null or not is_instance_valid(actor):
         return
     var disciple_id := StringName(str(actor.name).trim_prefix("ModularDisciple_"))
+    if _native_map_active():
+        var cursor: Dictionary=imperial_actor_cursor.get(str(disciple_id),{})
+        if not cursor.is_empty() and int(cursor.get("samples",0))>=2 and absf(float(cursor["distance"])-float(cursor["target_distance"]))<=0.05 and absf(float(cursor["target_distance"])-float(cursor["from_distance"]))>1.0:
+            var actual_foot:=actor.position+DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
+            if actual_foot.distance_to(Vector2(cursor["point"]))<0.1:
+                print("MAP01 IMPERIAL NATIVE ARRIVE disciple=",disciple_id," phase=",cursor["phase"]," route=",cursor["route_id"]," samples=",cursor["samples"]," distance=",absf(float(cursor["target_distance"])-float(cursor["from_distance"])))
     actor_transition_deadline_msec.erase(str(disciple_id))
     actor_transition_origins.erase(str(disciple_id))
     if state.disciples.has(disciple_id):

@@ -32,6 +32,12 @@ var status_label: Label
 var fallback_visual: Control
 var baked_sprite: AnimatedSprite2D
 var _built := false
+# Native MAP01 only: a real disciple's distant marker replaces sub-pixel
+# body animation, while the original actor identity and click remain.
+var native_far_lod := false
+var native_lod_screen_scale := 1.0
+var native_lod_color := Color("e2d8bb")
+var native_lod_selected := false
 
 func _init() -> void:
     custom_minimum_size = ACTOR_SIZE
@@ -56,6 +62,8 @@ func configure(disciple: DiscipleState) -> void:
 
 func reset_for_reuse() -> void:
     _ensure_built()
+    if native_far_lod:
+        set_native_map_lod(false,1.0,Color.WHITE,false)
     clear_baked_visual()
     for key in visual_components.keys().duplicate():
         var component := visual_components[key] as Sprite2D
@@ -77,6 +85,55 @@ func reset_for_reuse() -> void:
     if click_button != null:
         click_button.tooltip_text = ""
     _refresh_placeholder_mode()
+
+# Preserve the original 64px AT13 / authored body at near zoom. Screen
+# radius is derived from the actual camera scale, not a new world scale.
+func set_native_map_lod(far: bool,screen_scale: float,marker_color: Color,selected: bool) -> void:
+    _ensure_built()
+    var zoom:=maxf(screen_scale,0.001)
+    var changed:=native_far_lod!=far
+    var resize_marker:=changed or not is_equal_approx(native_lod_screen_scale,zoom)
+    var repaint:=changed or (far and (resize_marker or native_lod_color!=marker_color or native_lod_selected!=selected))
+    native_far_lod=far
+    native_lod_screen_scale=zoom
+    native_lod_color=marker_color
+    native_lod_selected=selected
+    if changed:
+        if far:
+            visual_root.hide()
+            fallback_visual.hide()
+            if baked_visual_active():
+                baked_sprite.hide()
+                baked_sprite.pause()
+            if animation_player!=null:
+                animation_player.pause()
+        else:
+            visual_root.show()
+            if baked_visual_active():
+                baked_sprite.show()
+            _refresh_placeholder_mode()
+            _play_shared_animation()
+        print("MAP01 IMPERIAL NATIVE ACTOR LOD disciple=",disciple_id," far=",far)
+    if far and resize_marker:
+        # Same Button, same real ID; usable 10px target centered on the feet.
+        var half:=Vector2.ONE*(5.0/zoom)
+        click_button.position=DiscipleActorVisualCatalog.ACTOR_FOOT_POINT-half
+        click_button.size=half*2.0
+    elif changed:
+        click_button.position=Vector2(20.0,5.0) if baked_visual_active() else Vector2(12.0,0.0)
+        click_button.size=Vector2(48.0,67.0) if baked_visual_active() else Vector2(64.0,74.0)
+    if repaint:
+        queue_redraw()
+
+func _draw() -> void:
+    if not native_far_lod:
+        return
+    var root:=DiscipleActorVisualCatalog.ACTOR_FOOT_POINT
+    var inv:=1.0/native_lod_screen_scale
+    draw_circle(root,3.7*inv,Color("233128"))
+    draw_circle(root,2.65*inv,native_lod_color)
+    if native_lod_selected:
+        draw_arc(root,4.7*inv,0.0,TAU,20,Color("d9b76b"),1.0*inv,true)
 
 func apply_appearance_profile(raw_profile: Variant, disciple: DiscipleState = null) -> void:
     _ensure_built()
@@ -340,7 +397,7 @@ func _emit_actor_pressed() -> void:
     actor_pressed.emit(disciple_id)
 
 func _play_shared_animation() -> void:
-    if not _built:
+    if not _built or native_far_lod:
         return
     _apply_mirror()
     if baked_visual_active():
@@ -512,7 +569,7 @@ func _refresh_placeholder_mode() -> void:
         return
     var has_production_body := production_body_active() or baked_visual_active()
     if fallback_visual != null:
-        fallback_visual.visible = not has_production_body
+        fallback_visual.visible = not has_production_body and not native_far_lod
     click_button.text = ""
     click_button.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
     click_button.add_theme_stylebox_override("hover", _outline_style(PLACEHOLDER_GOLD, 2, 18))
