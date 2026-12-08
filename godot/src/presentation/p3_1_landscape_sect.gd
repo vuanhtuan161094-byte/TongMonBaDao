@@ -20,6 +20,9 @@ var runtime_session: LiveGameRuntimeV2
 var runtime_ready := false
 var runtime_failure_reason := ""
 var runtime_poll_pending := false
+# F8-only read-only timing; monotonic counters avoid duplicate last-poll samples.
+var runtime_perf_probe_enabled := false
+var runtime_perf_probe_totals: Dictionary = {"polls":0,"poll_usec":0,"review_usec":0,"refreshes":0,"refresh_usec":0,"save_wait_usec":0,"autosaves":0,"autosave_usec":0}
 var performance_last_runtime_update_usec := 0
 var performance_last_runtime_refresh_usec := 0
 var performance_last_runtime_save_wait_usec := 0
@@ -559,7 +562,8 @@ func _advance_simulation() -> void:
     if runtime_poll_pending:
         return
     runtime_poll_pending = true
-    var profile := OS.get_environment("TMB_PVE_PERF_LOG") == "1"
+    var probe := runtime_perf_probe_enabled
+    var profile := probe or OS.get_environment("TMB_PVE_PERF_LOG") == "1"
     performance_last_runtime_update_usec = 0
     performance_last_runtime_refresh_usec = 0
     performance_last_runtime_save_wait_usec = 0
@@ -570,6 +574,9 @@ func _advance_simulation() -> void:
     var result := runtime_session.poll(-1,-1,runtime_session.multicamp_battle_frame_budget) if OS.has_feature("web") else runtime_session.poll_async()
     if profile:
         performance_last_runtime_update_usec = Time.get_ticks_usec()-poll_started_usec
+    if probe:
+        runtime_perf_probe_totals["polls"] = int(runtime_perf_probe_totals["polls"])+1
+        runtime_perf_probe_totals["poll_usec"] = int(runtime_perf_probe_totals["poll_usec"])+performance_last_runtime_update_usec
     if not bool(result.get("ok", false)):
         push_error("P3 live runtime poll failed: %s" % str(result.get("reason", "unknown")))
         runtime_poll_pending = false
@@ -579,12 +586,15 @@ func _advance_simulation() -> void:
         var save_result: Dictionary = await runtime_session.wait_for_pending_save(get_tree())
         if profile:
             performance_last_runtime_save_wait_usec = Time.get_ticks_usec()-save_wait_started_usec
+        if probe:
+            runtime_perf_probe_totals["save_wait_usec"] = int(runtime_perf_probe_totals["save_wait_usec"])+performance_last_runtime_save_wait_usec
         if not bool(save_result.get("ok",false)):
             push_error("P3 live runtime PvE checkpoint failed: %s" % str(save_result.get("error", "unknown")))
     # The live P3.2-derived Web scene is the orchestration boundary. Do
     # not launch behind a player's picker or override an open manual hunt.
     # This review issues commands only; the existing runtime remains the
     # sole clock and SaveService remains the sole durable writer.
+    var review_started_usec := Time.get_ticks_usec() if probe else 0
     var autonomous_changed := false
     if state != null and has_method("_pve_hunt_overlay_is_open") \
             and not bool(call("_pve_hunt_overlay_is_open")):
@@ -595,11 +605,16 @@ func _advance_simulation() -> void:
             autonomous_changed = bool(review.get("changed",false))
             if not bool(review.get("ok",false)):
                 push_error("Autonomous hunt command failed: %s" % str(review.get("reason","unknown")))
+    if probe:
+        runtime_perf_probe_totals["review_usec"] = int(runtime_perf_probe_totals["review_usec"])+Time.get_ticks_usec()-review_started_usec
     if int(result.get("steps_run", 0)) > 0 or autonomous_changed:
         var refresh_started_usec := Time.get_ticks_usec() if profile else 0
         _refresh_all()
         if profile:
             performance_last_runtime_refresh_usec = Time.get_ticks_usec()-refresh_started_usec
+        if probe:
+            runtime_perf_probe_totals["refreshes"] = int(runtime_perf_probe_totals["refreshes"])+1
+            runtime_perf_probe_totals["refresh_usec"] = int(runtime_perf_probe_totals["refresh_usec"])+performance_last_runtime_refresh_usec
     runtime_poll_pending = false
 
 func _autosave_runtime() -> void:
@@ -608,13 +623,17 @@ func _autosave_runtime() -> void:
     if runtime_poll_pending:
         return
     runtime_poll_pending = true
-    var profile := OS.get_environment("TMB_PVE_PERF_LOG") == "1"
+    var probe := runtime_perf_probe_enabled
+    var profile := probe or OS.get_environment("TMB_PVE_PERF_LOG") == "1"
     performance_last_autosave_prepare_usec = 0
     performance_last_autosave_wait_usec = 0
     var save_started_usec := Time.get_ticks_usec() if profile else 0
     var result := runtime_session.save() if OS.has_feature("web") else runtime_session.save_async()
     if profile:
         performance_last_autosave_prepare_usec = Time.get_ticks_usec()-save_started_usec
+    if probe:
+        runtime_perf_probe_totals["autosaves"] = int(runtime_perf_probe_totals["autosaves"])+1
+        runtime_perf_probe_totals["autosave_usec"] = int(runtime_perf_probe_totals["autosave_usec"])+performance_last_autosave_prepare_usec
     if not bool(result.get("ok", false)):
         push_error("P3 live runtime autosave failed: %s" % str(result.get("reason", result.get("error", "unknown"))))
         runtime_poll_pending = false
@@ -624,6 +643,8 @@ func _autosave_runtime() -> void:
         var save_result: Dictionary = await runtime_session.wait_for_pending_save(get_tree())
         if profile:
             performance_last_autosave_wait_usec = Time.get_ticks_usec()-save_wait_started_usec
+        if probe:
+            runtime_perf_probe_totals["save_wait_usec"] = int(runtime_perf_probe_totals["save_wait_usec"])+performance_last_autosave_wait_usec
         if not bool(save_result.get("ok",false)):
             push_error("P3 live runtime autosave failed: %s" % str(save_result.get("error", "unknown")))
     runtime_poll_pending = false

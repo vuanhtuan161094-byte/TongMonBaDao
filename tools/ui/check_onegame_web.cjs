@@ -30,6 +30,40 @@ function delta(a,b){
  const i=4*(y*p.width+x);n++;if(Math.abs(p.data[i]-q.data[i])+Math.abs(p.data[i+1]-q.data[i+1])+Math.abs(p.data[i+2]-q.data[i+2])>48)diff++;}
  return diff/n;
 }
+// Real canvas marker colors and footprint verified against CI297/298/299.
+// Do not assume camera position or inject an actor ID.
+function nativeCreamMarkers(pixels){
+ const {width:w,height:h,data:d}=pixels;
+ const x0=420,x1=Math.min(990,w-1),y0=110,y1=Math.min(620,h-1);
+ const seen=new Uint8Array(w*h),found=[];
+ const cream=p=>d[p*4]===226&&d[p*4+1]===216&&d[p*4+2]===187&&d[p*4+3]===255;
+ const dark=p=>d[p*4]===35&&d[p*4+1]===49&&d[p*4+2]===40&&d[p*4+3]===255;
+ for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){
+   const p=y*w+x;if(seen[p]||!cream(p))continue;
+   const stack=[p];seen[p]=1;let n=0,sx=0,sy=0,l=x,r=x,t=y,b=y;
+   while(stack.length){const q=stack.pop(),qx=q%w,qy=Math.floor(q/w);n++;sx+=qx;sy+=qy;l=Math.min(l,qx);r=Math.max(r,qx);t=Math.min(t,qy);b=Math.max(b,qy);
+     for(const [nx,ny] of [[qx-1,qy],[qx+1,qy],[qx,qy-1],[qx,qy+1]]){if(nx<x0||nx>=x1||ny<y0||ny>=y1)continue;const k=ny*w+nx;if(!seen[k]&&cream(k)){seen[k]=1;stack.push(k);}}
+   }
+   if(n<12||n>40||r-l<3||r-l>7||b-t<3||b-t>7)continue;
+   const cx=Math.round(sx/n),cy=Math.round(sy/n);let halo=0;
+   for(let yy=cy-4;yy<=cy+4;yy++)for(let xx=cx-4;xx<=cx+4;xx++)if(dark(yy*w+xx))halo++;
+   if(halo>=12)found.push({x:cx,y:cy,pixels:n,halo});
+ }
+ return found;
+}
+function stableNativeMarker(a,b){
+ const first=nativeCreamMarkers(a),second=nativeCreamMarkers(b);
+ return second.filter(m=>first.some(n=>Math.abs(m.x-n.x)<=1&&Math.abs(m.y-n.y)<=1)).sort((m,n)=>n.halo-m.halo||n.pixels-m.pixels||m.y-n.y||m.x-n.x)[0]||null;
+}
+function disciplePanelDelta(a,b){
+ const p=PNG.sync.read(a),q=PNG.sync.read(b);
+ let changed=0,n=0;
+ for(let y=100;y<640;y+=5)for(let x=958;x<1256;x+=5){
+   const i=4*(y*p.width+x);n++;
+   if(Math.abs(p.data[i]-q.data[i])+Math.abs(p.data[i+1]-q.data[i+1])+Math.abs(p.data[i+2]-q.data[i+2])>48)changed++;
+ }
+ return changed/n;
+}
 (async()=>{
  let browser;
  const result={verdict:'PENDING',viewport:[1280,720],screens:[],faults:[],master_manifest_sha256:masterDigest,master_activations:0,imperial_manifest_sha256:imperialDigest,imperial_activations:0,native_draws:0,native_view_state:'unobserved',native_holds:[],native_picks:[],native_motion:[],native_arrivals:[],native_actor_lod:[],native_disciple_picks:[],perf_samples:[],limits:'Web bootstrap and visible navigation only; not full combat or human acceptance'};
@@ -114,30 +148,38 @@ function delta(a,b){
    const changed=delta(back,picked);
    result.screens.push({screen:'05-native-hall-pick',...stats(picked),changed});
    if(changed<=.08||!result.native_picks.some(t=>/destination=\s*main_hall\s+building_id=\s*\S+/.test(t)))throw Error('Native Hall roof picking not proven: '+JSON.stringify(result.native_picks));
-   // CI297: a stationary cream marker lies on the Hall approach at core zoom.
-   // Confirm the marker is actually visible in the rendered pixels before
-   // clicking, rather than injecting a disciple ID or a fake UI event.
+   // CI298/299: returning from the real Hall shifts the camera and
+   // leaves its district dock open. Close the actual dock, then find
+   // a stable, visible 7.4px marker by its cream core and dark halo.
    await canvas.click({position:{x:72,y:43}});
    await page.waitForTimeout(600);
    await canvas.click({position:{x:297,y:681}});
    await page.waitForTimeout(1200);
-   const actorBefore=await canvas.screenshot();
-   const pixels=PNG.sync.read(actorBefore);
-   let mx=0,my=0,n=0;
-   for(let y=281;y<=296;y++)for(let x=805;x<=823;x++){
-     const i=(y*pixels.width+x)*4;
-     if(pixels.data[i]===226&&pixels.data[i+1]===216&&pixels.data[i+2]===187){mx+=x;my+=y;n++;}
+   await canvas.click({position:{x:1242,y:151}});
+   await page.waitForTimeout(500);
+   let actorBefore,marker=null;
+   for(let i=0;i<4&&!marker;i++){
+     const first=await canvas.screenshot();
+     await page.waitForTimeout(350);
+     actorBefore=await canvas.screenshot();
+     marker=stableNativeMarker(PNG.sync.read(first),PNG.sync.read(actorBefore));
    }
    fs.writeFileSync(path.join(out,'06-native-disciple-before.png'),actorBefore);
-   if(n<12)throw Error('CI297 Hall approach marker not visible at core zoom');
+   if(!marker)throw Error('No stable visible native disciple marker in unobstructed canvas');
+   result.native_disciple_click=marker;
    const startPicks=result.native_disciple_picks.length;
-   await canvas.click({position:{x:Math.round(mx/n),y:Math.round(my/n)}});
-   await page.waitForTimeout(1200);
-   const actorAfter=await canvas.screenshot();
+   await canvas.click({position:{x:marker.x,y:marker.y}});
+   let actorAfter,actorChanged=0,panelChanged=0;
+   for(let i=0;i<8;i++){
+     await page.waitForTimeout(350);
+     actorAfter=await canvas.screenshot();
+     actorChanged=delta(actorBefore,actorAfter);
+     panelChanged=disciplePanelDelta(actorBefore,actorAfter);
+     if(result.native_disciple_picks.slice(startPicks).some(t=>/disciple=\s*\S+\s+far=\s*true/.test(t))&&panelChanged>.12)break;
+   }
    fs.writeFileSync(path.join(out,'07-native-disciple-pick.png'),actorAfter);
-   const actorChanged=delta(actorBefore,actorAfter);
-   result.screens.push({screen:'07-native-disciple-pick',...stats(actorAfter),changed:actorChanged});
-   if(!result.native_disciple_picks.slice(startPicks).some(t=>/disciple=\s*\S+\s+far=\s*true/.test(t))||actorChanged<=.08)throw Error('Native visible far disciple selection not proven: '+JSON.stringify(result.native_disciple_picks));
+   result.screens.push({screen:'07-native-disciple-pick',...stats(actorAfter),changed:actorChanged,profile_panel_changed:panelChanged});
+   if(!result.native_disciple_picks.slice(startPicks).some(t=>/disciple=\s*\S+\s+far=\s*true/.test(t))||panelChanged<=.12)throw Error('Native visible far disciple profile selection not proven: '+JSON.stringify(result.native_disciple_picks));
  }
  if(result.faults.length)throw Error(result.faults.join(' | '));
  result.verdict='ONEGAME_MAIN_BROWSER_SMOKE_PASS';console.log(result.verdict);

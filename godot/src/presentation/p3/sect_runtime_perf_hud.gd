@@ -10,6 +10,8 @@ var _hud: Panel
 var _readout: Label
 var _samples_ms: Array[float] = []
 var _refresh_elapsed := 0.0
+var _probe_baseline: Dictionary = {}
+var _probe_started_msec := 0
 
 func _ready() -> void:
     _hud = Panel.new()
@@ -55,6 +57,12 @@ func toggle() -> void:
     _samples_ms.clear()
     _refresh_elapsed = 0.0
     set_process(_enabled)
+    var host := get_parent()
+    if host != null and host.has_method("_native_map_active"):
+        host.set("runtime_perf_probe_enabled",_enabled and bool(host.call("_native_map_active")))
+        if _enabled:
+            _probe_baseline = (host.get("runtime_perf_probe_totals") as Dictionary).duplicate()
+            _probe_started_msec = Time.get_ticks_msec()
     if _enabled:
         _readout.text = "FPS: đang đo...\nP95: —    1% low: —\nF8: đóng"
 
@@ -110,4 +118,10 @@ func _process(delta: float) -> void:
         record["native_far_actor_count"] = far_count
         record["native_tween_count"] = (host.get("actor_position_tweens") as Dictionary).size()
         record["native_zoom"] = float(host.get("map_zoom"))
+        if not _probe_baseline.is_empty():
+            var totals: Dictionary = host.get("runtime_perf_probe_totals")
+            var probe: Dictionary = {"window_ms":Time.get_ticks_msec()-_probe_started_msec}
+            for key in totals:
+                probe[key] = int(totals[key])-int(_probe_baseline.get(key,0))
+            record["native_runtime_probe"] = probe
     print("SECT_RUNTIME_PERF "+JSON.stringify(record))
