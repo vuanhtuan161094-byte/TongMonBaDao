@@ -22,6 +22,7 @@ const VIS_QUALITY = preload("res://src/presentation/uiux/sect_quality_visual_v1.
 var _vm: Dictionary = {}
 var _reject_armed := false
 var _accept_armed := false
+var _order_armed := false
 var _search_text := ""
 var _candidate_index := 0
 var _vis_reveal_seen: Dictionary = {}
@@ -30,6 +31,7 @@ func bind_view_model(view_model: Dictionary) -> void:
 	_vm = view_model.duplicate(true)
 	_reject_armed = false
 	_accept_armed = false
+	_order_armed = false
 	var preferred_id := str(view_model.get("selected_candidate_id", ""))
 	_candidate_index = 0
 	if not preferred_id.is_empty():
@@ -141,6 +143,7 @@ func _apply_candidate_search(value: String = "") -> void:
 	_candidate_index = 0
 	_reject_armed = false
 	_accept_armed = false
+	_order_armed = false
 	candidate_search_requested.emit(_search_text)
 	_rebuild()
 
@@ -151,6 +154,7 @@ func _step_candidate(direction: int) -> void:
 	_candidate_index = posmod(_candidate_index + direction, pool.size())
 	_reject_armed = false
 	_accept_armed = false
+	_order_armed = false
 	candidate_page_requested.emit(direction)
 	_rebuild()
 
@@ -161,6 +165,7 @@ func _on_accept_pressed() -> void:
 	if not _accept_armed:
 		_accept_armed = true
 		_reject_armed = false
+		_order_armed = false
 		_rebuild()
 		return
 	_accept_armed = false
@@ -210,12 +215,18 @@ func _build_candidate_panel() -> Control:
 	var order_row := HBoxContainer.new()
 	order_row.add_theme_constant_override("separation", 9)
 	order_row.add_child(UI.icon("recruit_order", 34, UI.GOLD))
-	var order := UI.button("CHIÊU MỘ LỆNH · CÒN %d" % int(_vm.get("recruitment_tokens", 0)), true, UI.JADE)
+	var order_label := "XÁC NHẬN DÙNG 1 LỆNH"
+	if not _order_armed:
+		order_label = "CHIÊU MỘ LỆNH · CÒN %d" % int(_vm.get("recruitment_tokens", 0))
+	var order := UI.button(order_label, true, UI.JADE)
 	order.name = "UseRecruitmentOrder"
 	order.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	order.disabled = not bool(_vm.get("can_use_order", false))
-	order.tooltip_text = "Tốn 1 Chiêu Mộ Lệnh để tạo ứng viên; không tuyển trực tiếp." if not order.disabled else "Cần còn lệnh, hàng chờ dưới 30 và Dẫn Tiên Đài đang mở."
-	order.pressed.connect(func(): recruitment_order_requested.emit())
+	if _order_armed:
+		order.tooltip_text = "Xác nhận sẽ tiêu 1 Chiêu Mộ Lệnh để tạo ứng viên; thao tác này không tuyển trực tiếp."
+	else:
+		order.tooltip_text = "Tốn 1 Chiêu Mộ Lệnh để tạo ứng viên; không tuyển trực tiếp." if not order.disabled else "Cần còn lệnh, hàng chờ dưới 30 và Dẫn Tiên Đài đang mở."
+	order.pressed.connect(_on_recruitment_order_pressed)
 	order_row.add_child(order)
 	management.add_child(order_row)
 	content.add_child(management)
@@ -422,6 +433,7 @@ func _select_candidate_by_id(candidate_id: String) -> void:
 			_candidate_index = index
 			_reject_armed = false
 			_accept_armed = false
+			_order_armed = false
 			candidate_page_requested.emit(0)
 			_rebuild()
 			return
@@ -598,6 +610,18 @@ func _build_radar_panel() -> Control:
 func _candidate_id() -> String:
 	return str(_candidate().get("id", ""))
 
+func _on_recruitment_order_pressed() -> void:
+	if not bool(_vm.get("can_use_order", false)):
+		return
+	if not _order_armed:
+		_order_armed = true
+		_accept_armed = false
+		_reject_armed = false
+		_rebuild()
+		return
+	_order_armed = false
+	recruitment_order_requested.emit()
+
 func _on_reject_pressed() -> void:
 	var candidate := _candidate()
 	if _candidate_id().is_empty() or not bool(candidate.get("can_reject", _vm.get("can_reject", false))):
@@ -605,6 +629,7 @@ func _on_reject_pressed() -> void:
 	if not _reject_armed:
 		_reject_armed = true
 		_accept_armed = false
+		_order_armed = false
 		_rebuild()
 		return
 	_reject_armed = false
