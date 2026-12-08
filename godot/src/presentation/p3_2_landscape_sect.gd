@@ -1664,7 +1664,7 @@ func _open_disciple_quick_assignment(disciple_id: StringName, preserve_summary_o
     description.add_theme_color_override("font_color",INK)
     var back := Button.new()
     back.name = "DiscipleQuickAssignmentBack"
-    back.text = "← Hồ sơ"
+    back.text = "‹ Hồ sơ"
     back.position = Vector2(514,12)
     back.size = Vector2(125,43)
     back.add_theme_color_override("font_color",INK)
@@ -5444,7 +5444,7 @@ func _build_worksite_upgrade_control(building: BuildingState) -> void:
     button.add_theme_font_size_override("font_size", 11)
     building_management_container.add_child(button)
     if building.is_upgrading():
-        info.text = "Lv%d → Lv%d · %.0f/%.0f điểm công việc · %s." % [
+        info.text = "Lv%d > Lv%d · %.0f/%.0f điểm công việc · %s." % [
             building.level, building.upgrade_target_level, building.upgrade_progress,
             building.upgrade_required_work, _upgrade_eta_text(building)
         ]
@@ -5466,7 +5466,7 @@ func _build_worksite_upgrade_control(building: BuildingState) -> void:
         _resource_have_need_label("Linh Thạch",
             state.sect.spirit_stones,int(cost.get("spirit_stones",0)))
     ])
-    info.text = "Lv%d→%d · %s · %.0f phút mô phỏng." % [
+    info.text = "Lv%d > %d · %s · %.0f phút mô phỏng." % [
         building.level,building.level+1," · ".join(cost_labels),system.upgrade_required_work(building)
     ]
     var extra_items: PackedStringArray = []
@@ -5483,14 +5483,14 @@ func _build_worksite_upgrade_control(building: BuildingState) -> void:
     if building.building_type in [BuildingSystem.TYPE_MINE,BuildingSystem.TYPE_LINH_FOREST]:
         var next_building := BuildingState.from_dict(building.to_dict()) as BuildingState
         next_building.level = mini(building.level+1, building.max_level)
-        info.tooltip_text += "\nThời gian pha khai thác: %.2f → %.2f phút quy đổi; timer thật làm tròn theo phút. Chỗ việc: %d → %d. Sản lượng cơ bản: ×%d → ×%d." % [
+        info.tooltip_text += "\nThời gian pha khai thác: %.2f > %.2f phút quy đổi; timer thật làm tròn theo phút. Chỗ việc: %d > %d. Sản lượng cơ bản: ×%d > ×%d." % [
             system.resource_job_work_duration(building),
             system.resource_job_work_duration(next_building),
             system.worker_slots(building),system.worker_slots(next_building),
             system.resource_job_batch_units(building),system.resource_job_batch_units(next_building)
         ]
     elif building.building_type == BuildingSystem.TYPE_SPIRIT_FIELD:
-        info.tooltip_text += "\nHệ số tốc độ: ×%.3f → ×%.3f; sản lượng và số ô tăng theo công thức/mốc, không cam kết thêm nguyên đơn vị mỗi cấp." % [
+        info.tooltip_text += "\nHệ số tốc độ: ×%.3f > ×%.3f; sản lượng và số ô tăng theo công thức/mốc, không cam kết thêm nguyên đơn vị mỗi cấp." % [
             system.spirit_field_speed_factor(building),
             system.spirit_field_speed_factor(BuildingState.from_dict({
                 "id":str(building.id),"building_type":str(building.building_type),
@@ -6655,7 +6655,7 @@ func _build_mine_upgrade_control() -> void:
     row.add_child(button)
 
     if mine.is_upgrading():
-        info.text = "Lv%d → Lv%d · %.0f/%.0f điểm công việc · %s" % [
+        info.text = "Lv%d > Lv%d · %.0f/%.0f điểm công việc · %s" % [
             mine.level, mine.upgrade_target_level,
             mine.upgrade_progress, mine.upgrade_required_work,
             _upgrade_eta_text(mine)
@@ -6680,7 +6680,7 @@ func _build_mine_upgrade_control() -> void:
         _resource_have_need_label("Linh Mộc",_warehouse_available(StringName(BuildingSystem.MATERIAL_WOOD)),wood_need),
         _resource_have_need_label("Linh Thạch",state.sect.spirit_stones,stone_need)
     ])
-    info.text = "Lv%d → Lv%d · %s · cần %.0f điểm công việc (%s)" % [
+    info.text = "Lv%d > Lv%d · %s · cần %.0f điểm công việc (%s)" % [
         mine.level,mine.level+1," · ".join(upgrade_cost_labels),
         buildings.upgrade_required_work(mine),_upgrade_eta_text(mine,true)
     ]
@@ -9212,7 +9212,7 @@ func _mine_operation_text() -> String:
                 1.0 + 0.005 * float(maxi(mine.level-1,0))))))
     var upgrade_text := "Ổn định"
     if mine != null and mine.is_upgrading():
-        upgrade_text = "Nâng Lv%d→%d · %.0f/%.0f" % [
+        upgrade_text = "Nâng Lv%d > %d · %.0f/%.0f" % [
             mine.level, mine.upgrade_target_level,
             mine.upgrade_progress, mine.upgrade_required_work
         ]
@@ -12405,7 +12405,7 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
 
     var back := Button.new()
     back.name = "BackToMapContext"
-    back.text = "← Trở lại bản đồ"
+    back.text = "‹ Trở lại bản đồ"
     back.position = Vector2(936, 12)
     back.size = Vector2(184, 44)
     back.add_theme_font_size_override("font_size",14)

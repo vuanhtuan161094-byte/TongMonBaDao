@@ -573,11 +573,11 @@ func _facility_apply_tab() -> void:
     building_operation_body.visible = overview
     building_operation_scroll.visible = actions
     building_operation_live_panel.visible = _facility_tab_index == 2
-    # This divider belongs to the action/status work area. In the overview
-    # layout it crossed the first live-data row beside the hero artwork.
+    # The fullscreen layout has its own header rule; this legacy divider spans
+    # the old two-column panel and would cut across the hero artwork.
     for child in building_operation_panel.get_children():
         if child is HSeparator:
-            child.visible = not overview
+            child.visible = false
     var picker := building_operation_panel.get_node_or_null("MineOreHero") as Control
     if picker != null:
         picker.visible = actions and selected_building in [
@@ -810,7 +810,7 @@ func _art05_style_content_tree(node: Node) -> void:
             button.clip_text = true
             if button.text.contains("Xây thêm") and button.text.length() > 22:
                 button.tooltip_text = button.text
-                button.text = "＋ Xây thêm công trình"
+                button.text = "+ Xây thêm công trình"
             button.add_theme_font_size_override("font_size",maxi(12,button.get_theme_font_size("font_size")))
         elif child is ProgressBar:
             var bar := child as ProgressBar
