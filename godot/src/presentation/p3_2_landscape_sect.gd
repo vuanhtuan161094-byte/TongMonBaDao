@@ -12617,8 +12617,8 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
     # Make attribute/Body requirements readable without overlapping action row.
     var details_scroll := ScrollContainer.new()
     details_scroll.name = "DiscipleTabContentScroll"
-    details_scroll.position = Vector2(18, 118)
-    details_scroll.size = Vector2(content_width - 36.0, 220)
+    details_scroll.position = Vector2(18, 142)
+    details_scroll.size = Vector2(content_width - 36.0, 196)
     content_panel.add_child(details_scroll)
     var content: Label = null
     if tab_name == "Trang bị":
@@ -12676,8 +12676,8 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
             else:
                 clinic_note += " Điều trị hiện chưa khả dụng; HP không đổi."
             content.text += "\n"+clinic_note
-        details_scroll.position = Vector2(302, 118)
-        details_scroll.size = Vector2(content_width - 324.0, 220)
+        details_scroll.position = Vector2(302, 142)
+        details_scroll.size = Vector2(content_width - 324.0, 196)
     if tab_name in ["Thuộc tính", "Tổng Quan"] and bool(profile_snapshot.get("ok",false)):
         var compatibility_radar: DiscipleSixDimensionRadar = null
         var compatibility_radar_ready := false
@@ -12703,8 +12703,8 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
         var text_x := 284.0 if is_overview_tab else 302.0
         if hs09_radar_ready:
             content_panel.add_child(radar)
-            details_scroll.position = Vector2(text_x,118)
-            details_scroll.size = Vector2(content_width - text_x - 18.0,220)
+            details_scroll.position = Vector2(text_x,142)
+            details_scroll.size = Vector2(content_width - text_x - 18.0,196)
             content.custom_minimum_size = Vector2(details_scroll.size.x - 22.0,0)
             content.add_theme_font_size_override("font_size",13 if is_overview_tab else 14)
         else:
@@ -12721,8 +12721,8 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
                 fallback_radar.visible = true
                 if fallback_radar.get_parent() == null:
                     content_panel.add_child(fallback_radar)
-                details_scroll.position = Vector2(text_x,118)
-                details_scroll.size = Vector2(content_width - text_x - 18.0,220)
+                details_scroll.position = Vector2(text_x,142)
+                details_scroll.size = Vector2(content_width - text_x - 18.0,196)
                 content.custom_minimum_size = Vector2(details_scroll.size.x - 22.0,0)
                 content.add_theme_font_size_override("font_size",13 if is_overview_tab else 14)
     # One shared profile form; never advertise legacy P2 mutation actions

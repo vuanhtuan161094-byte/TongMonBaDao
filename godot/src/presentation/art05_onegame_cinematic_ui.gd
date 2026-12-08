@@ -1408,6 +1408,22 @@ func _map01_nav_style(active: bool, icon_button: bool = false) -> StyleBoxFlat:
     result.content_margin_right = 4.0
     return result
 
+func _bottom_action(action: String) -> void:
+    if action != "disciples":
+        super._bottom_action(action)
+        return
+    if state == null:
+        return
+    var ids: Array = state.disciples.keys()
+    ids.sort()
+    var profile_id: StringName = selected_id
+    if not state.disciples.has(profile_id):
+        if ids.is_empty():
+            return
+        profile_id = StringName(ids[0])
+    deep_restore_summary = _disciple_summary_is_open() and selected_id == profile_id
+    _open_disciple_deep_screen(profile_id,"Thuộc tính")
+
 func _art05_activate_nav(index: int) -> void:
     _art05_active_nav = ["home","disciples","warehouse","world","hunt"][clampi(index,0,4)]
     var bottom := get_node_or_null("PlayerBottomBar") as Panel
