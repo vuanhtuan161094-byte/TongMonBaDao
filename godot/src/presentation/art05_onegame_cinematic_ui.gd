@@ -26,6 +26,9 @@ const FACILITY_MAP_ART = {
     SectMapPresentation.DEST_GATE:preload("res://art/onegame_world_r2/map01_final_gate.svg")
 }
 var _facility_tab_index := 0
+var _warehouse_inventory_query := ""
+var _warehouse_inventory_category := "all"
+var _warehouse_inventory_sort := "name"
 
 func _ready() -> void:
     super._ready()
@@ -653,6 +656,12 @@ func _facility_fullscreen_reflow() -> void:
     if rule != null:
         rule.position = Vector2(24,82)
         rule.size = Vector2(1230,1)
+    # Some worksite routes enter the fullscreen shell before the tab refresh.
+    # Hide the old two-column divider here as well so it can never cross the
+    # facility artwork during that first frame.
+    for child in building_operation_panel.get_children():
+        if child is HSeparator:
+            child.visible = false
     var close := building_operation_panel.get_node_or_null("CloseBuildingOperation") as Button
     if close != null:
         close.text = "‹  Về bản đồ"
@@ -1669,85 +1678,278 @@ func _art05_refresh_sect_master_dock() -> void:
 func _art02_show_warehouse_items() -> void:
     if state == null or building_operation_live_content == null:
         return
+    var browser := VBoxContainer.new()
+    browser.name = "SectWarehouseInventoryBrowser"
+    browser.add_theme_constant_override("separation",7)
+    var search := LineEdit.new()
+    search.name = "WarehouseInventorySearch"
+    search.placeholder_text = "Tìm vật tư hoặc trang bị"
+    search.text = _warehouse_inventory_query
+    search.custom_minimum_size.y = 34
+    browser.add_child(search)
+    var filters := HBoxContainer.new()
+    filters.name = "WarehouseInventoryFilters"
+    filters.add_theme_constant_override("separation",6)
+    var category := OptionButton.new()
+    category.name = "WarehouseInventoryCategory"
+    category.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    var category_options := [
+        ["Mọi nhóm","all"],
+        ["Khoáng · Linh Mộc","materials"],
+        ["Yêu đan · Dược","medicine"],
+        ["Công pháp · Phụ kiện","manuals"],
+        ["Vật phẩm khác","other"],
+        ["Trang bị trong Kho","equipment"]
+    ]
+    for option in category_options:
+        category.add_item(str(option[0]))
+        category.set_item_metadata(category.item_count-1,str(option[1]))
+    var sort := OptionButton.new()
+    sort.name = "WarehouseInventorySort"
+    sort.custom_minimum_size.x = 178
+    for option in [["Tên A–Z","name"],["Tồn kho nhiều","amount"],["Dùng được nhiều","available"]]:
+        sort.add_item(str(option[0]))
+        sort.set_item_metadata(sort.item_count-1,str(option[1]))
+    filters.add_child(category)
+    filters.add_child(sort)
+    browser.add_child(filters)
+    var results := VBoxContainer.new()
+    results.name = "SectWarehouseInventoryResults"
+    results.add_theme_constant_override("separation",7)
+    browser.add_child(results)
+    building_operation_live_content.add_child(browser)
+    building_operation_live_content.move_child(browser,1)
+    _select_warehouse_option(category,_warehouse_inventory_category)
+    _select_warehouse_option(sort,_warehouse_inventory_sort)
+    search.text_changed.connect(_warehouse_inventory_search_changed.bind(category,sort,results))
+    category.item_selected.connect(_warehouse_inventory_filter_changed.bind(search,category,sort,results))
+    sort.item_selected.connect(_warehouse_inventory_filter_changed.bind(search,category,sort,results))
+    _populate_warehouse_inventory(results)
+
+func _select_warehouse_option(control: OptionButton, wanted: String) -> void:
+    for index in range(control.item_count):
+        if str(control.get_item_metadata(index)) == wanted:
+            control.select(index)
+            return
+    control.select(0)
+
+func _warehouse_inventory_search_changed(query: String, category: OptionButton,
+        sort: OptionButton, results: VBoxContainer) -> void:
+    _warehouse_inventory_query = query
+    _warehouse_inventory_category = str(category.get_item_metadata(category.selected))
+    _warehouse_inventory_sort = str(sort.get_item_metadata(sort.selected))
+    _populate_warehouse_inventory(results)
+
+func _warehouse_inventory_filter_changed(_index: int, search: LineEdit,
+        category: OptionButton, sort: OptionButton, results: VBoxContainer) -> void:
+    _warehouse_inventory_query = search.text
+    _warehouse_inventory_category = str(category.get_item_metadata(category.selected))
+    _warehouse_inventory_sort = str(sort.get_item_metadata(sort.selected))
+    _populate_warehouse_inventory(results)
+
+func _warehouse_category_for_family(family: String) -> String:
+    if family in ["mineral","wood","building_component"]:
+        return "materials"
+    if family in ["monster_core","essence","herb","alchemy_material","medicine","pill"]:
+        return "medicine"
+    if family.begins_with("v63_codex") or family in ["manual","fragment","technique_material"]:
+        return "manuals"
+    return "other"
+
+func _warehouse_category_title(category: String) -> String:
+    return str({
+        "materials":"KHOÁNG · LINH MỘC",
+        "medicine":"YÊU ĐAN · LINH TỦY · LINH DƯỢC",
+        "manuals":"CÔNG PHÁP · PHỤ KIỆN",
+        "other":"VẬT PHẨM KHÁC",
+        "equipment":"TRANG BỊ TRONG KHO"
+    }.get(category,"VẬT PHẨM KHÁC"))
+
+func _warehouse_inventory_records() -> Array[Dictionary]:
+    var records: Array[Dictionary] = []
     var warehouse := WarehouseSystem.new()
     var registry := ResourceRegistry.new()
     var ids: Array[StringName] = warehouse_display_resource_ids
     if ids.is_empty():
         ids = registry.all_resource_ids()
-    var groups := {
-        "KHOÁNG · LINH MỘC":[],
-        "YÊU ĐAN · LINH TỦY · LINH DƯỢC":[],
-        "CÔNG PHÁP · PHỤ KIỆN":[],
-        "VẬT PHẨM KHÁC":[]
-    }
-    # These three genuine resource IDs were previously overexposed in the
-    # universal top bar. Pin them in the appropriate Warehouse categories.
-    var ordered: Array[StringName] = [
-        &"thanh_thiet",&"yeu_dan",&"linh_tuy"
-    ]
+    var ordered: Array[StringName] = [&"thanh_thiet",&"yeu_dan",&"linh_tuy"]
     for resource_id in ids:
         if resource_id not in ordered:
             ordered.append(resource_id)
     for resource_id in ordered:
+        if not registry.has(resource_id):
+            continue
         var amount := warehouse.quantity(state,resource_id)
         if amount <= 0:
             continue
+        var available := warehouse.available_quantity(state,resource_id)
         var family := str(registry.family(resource_id))
-        var group := "VẬT PHẨM KHÁC"
-        if family in ["mineral","wood","building_component"]:
-            group = "KHOÁNG · LINH MỘC"
-        elif family in ["monster_core","essence","herb","alchemy_material","medicine","pill"]:
-            group = "YÊU ĐAN · LINH TỦY · LINH DƯỢC"
-        elif family.begins_with("v63_codex") or family in ["manual","fragment","technique_material"]:
-            group = "CÔNG PHÁP · PHỤ KIỆN"
-        (groups[group] as Array).append(resource_id)
-    var body := VBoxContainer.new()
-    body.name = "SectWarehouseCategoryGroups"
-    body.add_theme_constant_override("separation",9)
-    building_operation_live_content.add_child(body)
-    building_operation_live_content.move_child(body,1)
+        records.append({
+            "kind":"resource","id":str(resource_id),
+            "name":registry.display_name(resource_id),"family":family,
+            "category":_warehouse_category_for_family(family),
+            "total":amount,"available":available,
+            "reserved":maxi(0,amount-available)
+        })
+    if state.sect.equipment_enabled:
+        for raw_id in state.sect.equipment_items.keys():
+            var item: Dictionary = state.sect.equipment_items[str(raw_id)]
+            if StringName(item.get("location","")) != EquipmentSystem.LOCATION_STORAGE:
+                continue
+            var item_id := str(raw_id)
+            var reserved := R24EarnedGear.item_reserved(state,item_id)
+            var owner_id := str(item.get("owner_id",""))
+            var owner_assigned := not owner_id.is_empty()
+            var owner_name := "Không có chủ sở hữu"
+            if not owner_id.is_empty():
+                var owner: DiscipleState = state.disciples.get(StringName(owner_id),null)
+                owner_name = owner.display_name if owner != null else "Chủ sở hữu chưa có hồ sơ"
+            records.append({
+                "kind":"equipment","id":item_id,
+                "name":str(item.get("name",item_id)),
+                "family":equipment_system.quality_name(StringName(item.get("quality","pham"))),
+                "category":"equipment","total":1,
+                "available":0 if reserved or owner_assigned else 1,
+                "reserved":1 if reserved else 0,
+                "owner":owner_name,"owner_assigned":owner_assigned,
+                "slot":str(item.get("slot","")),
+                "effect":_disciple_equipment_effect_text(item).trim_prefix("Thuộc tính vật phẩm: "),
+                "reserved_item":reserved
+            })
+    return records
+
+func _populate_warehouse_inventory(results: VBoxContainer) -> void:
+    if results == null or not is_instance_valid(results) or state == null:
+        return
+    for child in results.get_children():
+        results.remove_child(child)
+        child.queue_free()
+    var records := _warehouse_inventory_records()
+    var query := _normalize_roster_search(_warehouse_inventory_query)
+    var filtered: Array[Dictionary] = []
+    for record in records:
+        var category := str(record.get("category","other"))
+        if _warehouse_inventory_category != "all" and category != _warehouse_inventory_category:
+            continue
+        var haystack := "%s %s %s %s %s" % [
+            str(record.get("name","")),str(record.get("id","")),
+            str(record.get("family","")),str(record.get("owner","")),
+            str(record.get("effect",""))
+        ]
+        if not query.is_empty() and not _normalize_roster_search(haystack).contains(query):
+            continue
+        filtered.append(record)
+    filtered.sort_custom(func(a: Dictionary,b: Dictionary) -> bool:
+        if _warehouse_inventory_sort == "amount" or _warehouse_inventory_sort == "available":
+            var field := "available" if _warehouse_inventory_sort == "available" else "total"
+            var difference := int(a.get(field,0))-int(b.get(field,0))
+            if difference != 0:
+                return difference > 0
+        var name_order := str(a.get("name","")).nocasecmp_to(str(b.get("name","")))
+        if name_order != 0:
+            return name_order < 0
+        return str(a.get("id","")) < str(b.get("id",""))
+    )
+    var count := Label.new()
+    count.name = "WarehouseInventoryCount"
+    count.text = "%d mục phù hợp · %d mục có trong Kho" % [filtered.size(),records.size()]
+    count.add_theme_font_size_override("font_size",12)
+    count.add_theme_color_override("font_color",ART05_GOLD)
+    results.add_child(count)
+    if filtered.is_empty():
+        var empty := Label.new()
+        empty.name = "SectWarehouseEmpty"
+        empty.text = "Không tìm thấy vật phẩm theo bộ lọc hiện tại." if not records.is_empty() else "Kho hiện chưa có vật tư hoặc trang bị."
+        empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        empty.add_theme_color_override("font_color",ART05_MUTE)
+        results.add_child(empty)
+        return
+    var categories := ["materials","medicine","manuals","other","equipment"]
     var displayed := 0
-    var total_nonzero := 0
-    for rows in groups.values():
-        total_nonzero += (rows as Array).size()
-    var group_order := ["KHOÁNG · LINH MỘC",
-        "YÊU ĐAN · LINH TỦY · LINH DƯỢC",
-        "CÔNG PHÁP · PHỤ KIỆN","VẬT PHẨM KHÁC"]
-    for group in group_order:
-        var records := groups[group] as Array
-        if records.is_empty() or displayed >= 24:
+    for category in categories:
+        var group_records: Array[Dictionary] = []
+        for record in filtered:
+            if str(record.get("category","")) == category:
+                group_records.append(record)
+        if group_records.is_empty():
             continue
         var heading := Label.new()
-        heading.name = "WarehouseGroupLabel_%d" % displayed
-        heading.text = "%s   ·   %d loại" % [group,records.size()]
+        heading.name = "WarehouseGroupLabel_%s" % category
+        heading.text = "%s · %d loại" % [_warehouse_category_title(category),group_records.size()]
         heading.add_theme_font_size_override("font_size",13)
         heading.add_theme_color_override("font_color",ART05_GOLD)
-        body.add_child(heading)
+        results.add_child(heading)
+        if category == "equipment":
+            for record in group_records:
+                results.add_child(_warehouse_equipment_card(record))
+                displayed += 1
+            continue
         var grid := GridContainer.new()
-        grid.name = "Art02WarehouseStockGallery" if displayed == 0 else "WarehouseGrid_%d" % displayed
+        grid.name = "Art02WarehouseStockGallery" if displayed == 0 else "WarehouseGrid_%s" % category
         grid.columns = 2
         grid.add_theme_constant_override("h_separation",6)
         grid.add_theme_constant_override("v_separation",6)
-        body.add_child(grid)
-        for id in records:
-            if displayed >= 24:
-                break
-            var quantity := warehouse.quantity(state,id)
-            var usable := warehouse.available_quantity(state,id)
-            var card := _art02_item_card(id,registry.display_name(id),
-                "Có %d  ·  Dùng %d" % [quantity,usable],ART05_GOLD)
+        results.add_child(grid)
+        for record in group_records:
+            var id := StringName(str(record.get("id","")))
+            var detail := "Kho %d · Dùng %d · Giữ %d" % [
+                int(record.get("total",0)),int(record.get("available",0)),int(record.get("reserved",0))
+            ]
+            var card := _art02_item_card(id,str(record.get("name",id)),detail,ART05_GOLD)
             card.custom_minimum_size.x = 174
+            card.tooltip_text = "%s\nTổng trong Kho: %d · Có thể dùng: %d · Đang dự trữ: %d" % [
+                str(record.get("name",id)),int(record.get("total",0)),
+                int(record.get("available",0)),int(record.get("reserved",0))
+            ]
             grid.add_child(card)
             displayed += 1
-    if displayed == 0:
-        var empty := Label.new()
-        empty.name = "SectWarehouseEmpty"
-        empty.text = "Kho hiện chưa có vật tư có thể hiển thị."
-        empty.add_theme_color_override("font_color",ART05_MUTE)
-        body.add_child(empty)
-    else:
-        body.tooltip_text = "%d loại có tồn · hiện %d; xem chi tiết phía trái." % [
-            total_nonzero,displayed]
+
+func _warehouse_equipment_card(record: Dictionary) -> PanelContainer:
+    var card := PanelContainer.new()
+    card.name = "WarehouseEquipment_%s" % str(record.get("id","item"))
+    card.custom_minimum_size = Vector2(0,84)
+    card.add_theme_stylebox_override("panel",_art05_style(
+        Color(0.09,0.17,0.19,0.96),ART05_GOLD.darkened(0.24),1,8))
+    var stack := VBoxContainer.new()
+    stack.add_theme_constant_override("separation",2)
+    card.add_child(stack)
+    var title := Label.new()
+    title.text = str(record.get("name","Trang bị"))
+    title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    title.add_theme_font_size_override("font_size",13)
+    title.add_theme_color_override("font_color",Color("f7f0dc"))
+    stack.add_child(title)
+    var status := Label.new()
+    var availability := "Đang giữ chỗ" if bool(record.get("reserved_item",false)) else (
+        "Đã có chủ sở hữu" if bool(record.get("owner_assigned",false)) else "Có thể dùng")
+    status.text = "%s · %s · %s" % [
+        _warehouse_equipment_slot_title(str(record.get("slot",""))),availability,
+        str(record.get("owner","Không có chủ sở hữu"))
+    ]
+    status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    status.add_theme_font_size_override("font_size",11)
+    status.add_theme_color_override("font_color",ART05_GOLD)
+    stack.add_child(status)
+    var effect := Label.new()
+    effect.text = str(record.get("effect",""))
+    effect.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    effect.max_lines_visible = 2
+    effect.add_theme_font_size_override("font_size",10)
+    effect.add_theme_color_override("font_color",ART05_WHITE)
+    stack.add_child(effect)
+    card.tooltip_text = "%s · %s\n%s" % [
+        str(record.get("name","Trang bị")),str(record.get("family","Phàm phẩm")),
+        str(record.get("effect","Không có thuộc tính mô tả"))
+    ]
+    return card
+
+func _warehouse_equipment_slot_title(slot: String) -> String:
+    return str({
+        "weapon":"Vũ khí","head":"Mũ","armor":"Giáp","cloak":"Áo choàng",
+        "bracers":"Hộ uyển","gloves":"Bao tay","belt":"Đai lưng",
+        "boots":"Giày","pendant":"Dây chuyền","ring":"Nhẫn",
+        "talisman":"Pháp bảo"
+    }.get(slot,"Trang bị"))
 
 
 # ASCHAR-GAME-01: real 12-school/36-branch onboarding from the disciple profile.
