@@ -1262,6 +1262,12 @@ func _run() -> void:
     var playtest_first := resumed and OS.get_environment("R24_PLAYTEST_FIRST") == "1"
     var pve_closure := playtest_first and OS.get_environment("R24_PVE_CLOSURE") == "1"
     var trip_target := (3 if pve_closure else 1) if playtest_first else maxi(2,3-int(baseline.get("pve_auto_settlements",0)))
+    # The CI311 lineage already has 24 terminal trips. For this explicit R2
+    # scope, retain one ordinary observation instead of repeating two costly
+    # combat probes. Runtime admissions, natural jobs and gate calls stay live.
+    var breakthrough_first := resumed and not playtest_first and OS.get_environment("R24_FIRST_BREAKTHROUGH") == "1"
+    if breakthrough_first:
+        trip_target = 1
     if resumed and not state.sect.v63_learning_opt_in:
         if not V63FeatureGates.apply_player_preview_choice(state,true,true):
             _abort("player_transmission_choice_blocked")
@@ -1282,6 +1288,10 @@ func _run() -> void:
     # Extended bounded observation, no economy coaching or grants.
     var budget := (RESUME_WALL_BUDGET_MS if pve_closure else 300000) if playtest_first else (RESUME_WALL_BUDGET_MS if resumed else WALL_BUDGET_MS)
     var limit := (45 if pve_closure else 15) if playtest_first else MAX_SIM_MINUTES
+    if breakthrough_first:
+        # More real runtime time within the existing 35-minute CI job.
+        # This changes the probe wall budget only, never the game clock.
+        budget = 1080000
     if playtest_first:
         status = "PVE_CLOSURE_BOUNDED" if pve_closure else "PLAYTEST_SMOKE_BOUNDED"
     var last_trip_wall_ms := 0
