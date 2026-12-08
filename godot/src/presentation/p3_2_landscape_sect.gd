@@ -7383,8 +7383,57 @@ func _build_r24_forge_controls() -> void:
             inscribe.pressed.connect(Callable(self,"_r24_forge_action").bind("inscribe",worker_picker,imprint_picker,item_picker))
             building_management_container.add_child(inscribe)
 
+    _build_r24_life_formation_controls(site)
     _build_r24_artifact_controls(site,worker_picker)
     _build_r24_talisman_controls(site,worker_picker)
+
+
+func _build_r24_life_formation_controls(site: BuildingState) -> void:
+    _add_management_section_label("TRẬN PHÁP · SINH HOẠT")
+    var installations: Dictionary = site.production_state.get("life_formations",{})
+    for track in ["cultivation","body"]:
+        var title := "Tụ Linh" if track == "cultivation" else "Luyện Thể"
+        var record: Dictionary = installations.get(track,{})
+        var label := Label.new()
+        label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        if record.is_empty() or int(record.get("expires_tick",0)) <= state.tick:
+            label.text = title + " · Chưa có trận hiệu lực"
+        else:
+            var people: Array[String] = []
+            var verified := 0
+            for id in record.get("beneficiaries",[]):
+                var disciple: DiscipleState = state.disciples.get(StringName(str(id)))
+                people.append(disciple.display_name if disciple != null else str(id))
+                if disciple != null and not R24EarnedGear.life_formation_training_source(state,disciple,track).is_empty():
+                    verified += 1
+            var remaining := maxi(0,int(record.get("expires_tick",0))-state.tick)
+            label.text = "%s · +5%% XP tự nhiên khi đủ điều kiện · còn %d phút · %d/%d nguồn hợp lệ\n%s"%[title,remaining,verified,people.size(),", ".join(people)]
+        building_management_container.add_child(label)
+    for pending in site.production_state.get("jobs",[]):
+        if str(pending.get("kind","")) != "formation_setup":
+            continue
+        var pending_label := Label.new()
+        pending_label.text = "Đang bố trí %s · còn %d phút"%["Tụ Linh" if str(pending.get("formation_track","")) == "cultivation" else "Luyện Thể",maxi(0,int(pending.get("finish_tick",state.tick))-state.tick)]
+        building_management_container.add_child(pending_label)
+    var quote := Label.new()
+    quote.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    quote.text = "2 người · 7 ngày · %d phút · %d LT công + %d LT phí + 3 Linh Mộc / 3 Yêu Đan."%[R24EarnedGear.LIFE_FORMATION_SETUP_MINUTES,R24EarnedGear.LIFE_FORMATION_SETUP_MINUTES*60,R24EarnedGear.LIFE_FORMATION_FEE]
+    building_management_container.add_child(quote)
+    var setup := Button.new()
+    setup.text = "Xét nhu cầu và bố trí trận pháp"
+    setup.disabled = not _runtime_ui_write_ready()
+    setup.pressed.connect(Callable(self,"_r24_life_formation_action"))
+    building_management_container.add_child(setup)
+
+
+func _r24_life_formation_action() -> void:
+    if not _runtime_ui_write_ready():
+        return
+    var result := R24EarnedGear.auto_life_formation_order(state)
+    building_management_feedback = "Đã nhận công việc bố trí trận pháp." if bool(result.get("ok",false)) else "Chưa thể bố trí: "+str(result.get("reason",""))
+    if bool(result.get("ok",false)):
+        building_management_feedback += await _persist_ui_action_feedback()
+    _refresh_building_operation_content()
 
 
 func _build_r24_talisman_controls(site: BuildingState, worker_picker: OptionButton) -> void:
@@ -7395,7 +7444,15 @@ func _build_r24_talisman_controls(site: BuildingState, worker_picker: OptionButt
         var row: Dictionary = catalogue[id]
         if site.level < int(row["facility"]):
             continue
-        recipes.add_item("R%d · %s"%[int(row["realm"]),str(row["name"])])
+        var recipe_label := "R%d · %s"%[int(row["realm"]),str(row["name"])]
+        var life_kind := str(row.get("life_kind",""))
+        if not life_kind.is_empty():
+            var benefit := "XP nghề" if life_kind == "profession" else ("Tu Vi tự nhiên" if life_kind == "cultivation" else "XP Luyện Thể")
+            var charges := int(row.get("charges",0))
+            var price := EconomySystem.new().merchant_special_price(row,{"charges":charges},false)
+            var duration := "duy trì" if str(row.get("mode","")) == "sustained" else "%d lượt"%charges
+            recipe_label += " · +%d%% %s · %s · giá cơ sở %d LT"%[roundi(float(row.get("life_bonus",0.0))*100.0),benefit,duration,price]
+        recipes.add_item(recipe_label)
         recipes.set_item_metadata(recipes.item_count-1,str(id))
     building_management_container.add_child(recipes)
     _add_forge_mentor_controls(site,worker_picker,recipes,["talisman_learn"])
