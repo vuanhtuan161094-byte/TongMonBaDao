@@ -12945,7 +12945,7 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
     locate_button.pressed.connect(Callable(self, "_locate_profile_disciple").bind(disciple_id))
     content_panel.add_child(locate_button)
 
-    var tab_names: Array[String] = ["Tổng Quan", "Thuộc tính", "Công pháp", "Trang bị", "Huyết Mạch", "Thể Chất", "Quan hệ"]
+    var tab_names: Array[String] = ["Tổng Quan", "Thuộc tính", "Công pháp", "Trang bị", "Hành Trang", "Huyết Mạch", "Thể Chất", "Quan hệ"]
     var tab_start := 18.0 + roster_width + 18.0
     var tab_step := (1184.0 - tab_start - 18.0) / float(tab_names.size())
     for index in range(tab_names.size()):
@@ -13007,6 +13007,7 @@ func _disciple_profile_tab_label(tab_name: String) -> String:
         "Thuộc tính": return "Thuộc Tính"
         "Công pháp": return "Công Pháp"
         "Trang bị": return "Trang Bị"
+        "Hành Trang": return "Hành Trang"
         "Huyết Mạch": return "Huyết Mạch"
         "Thể Chất": return "Thể Chất"
         "Quan hệ": return "Quan Hệ"
@@ -13594,6 +13595,8 @@ func _disciple_tab_text(tab_name: String, disciple: DiscipleState) -> String:
             return _technique_tab_text(disciple)
         "Trang bị":
             return _equipment_tab_text(disciple)
+        "Hành Trang":
+            return _disciple_inventory_tab_text(disciple)
         "Huyết Mạch":
             return _bloodline_tab_text(disciple)
         "Thể Chất":
@@ -13602,6 +13605,51 @@ func _disciple_tab_text(tab_name: String, disciple: DiscipleState) -> String:
             return _relationship_tab_text(disciple)
         _:
             return "Chưa có dữ liệu."
+
+
+func _disciple_inventory_tab_text(disciple: DiscipleState) -> String:
+    var lines: Array[String] = [
+        "Ví cá nhân: %d" % disciple.wallet,
+        "Linh thạch cá nhân: %d" % disciple.spirit_stones,
+        "Điểm cống hiến: %d" % disciple.contribution_points,
+        "Ví, Linh Thạch và vật phẩm là các khoản riêng."
+    ]
+    _append_disciple_inventory_section(lines,"Hành trang",disciple.inventory)
+    _append_disciple_inventory_section(lines,"Hàng giao dịch cá nhân",disciple.merchant_goods)
+    _append_disciple_inventory_section(lines,"Chiến lợi phẩm chờ nhập",disciple.pending_loot)
+    return "\n".join(lines)
+
+func _append_disciple_inventory_section(lines: Array[String],heading: String,items: Dictionary) -> void:
+    var registry := ResourceRegistry.new()
+    var keys: Array = items.keys()
+    keys.sort()
+    var rows: Array[String] = []
+    var quantity_total := 0
+    for raw_key in keys:
+        var quantity := int(items[raw_key])
+        if quantity <= 0:
+            continue
+        quantity_total += quantity
+        rows.append("• %s ×%d" % [_disciple_inventory_item_name(str(raw_key),registry),quantity])
+    if rows.is_empty():
+        lines.append("\n%s · trống" % heading)
+        return
+    lines.append("\n%s · %d món / %d loại" % [heading,quantity_total,rows.size()])
+    lines.append_array(rows)
+
+func _disciple_inventory_item_name(item_id: String,registry: ResourceRegistry) -> String:
+    if item_id == TechniqueSystem.SPECIAL_STONE_ITEM:
+        return "Linh Thạch trong hành trang"
+    if item_id.begins_with(TechniqueSystem.FRAGMENT_PREFIX):
+        var technique_id := item_id.substr(TechniqueSystem.FRAGMENT_PREFIX.length())
+        var definition := TechniqueSystem.new().definition(StringName(technique_id))
+        return "Tàn Quyển · "+str(definition.get("name","chưa xác định"))
+    if item_id.begins_with(TechniqueSystem.MATERIAL_PREFIX):
+        var resource_id := StringName(item_id.substr(TechniqueSystem.MATERIAL_PREFIX.length()))
+        var resource_name := registry.display_name(resource_id)
+        return resource_name if resource_name != str(resource_id) else "Vật liệu chưa xác định"
+    var display := registry.display_name(StringName(item_id))
+    return display if display != item_id else "Vật phẩm chưa xác định"
 
 
 func _attributes_tab_text(disciple: DiscipleState) -> String:
