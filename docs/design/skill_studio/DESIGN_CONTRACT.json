@@ -183,5 +183,38 @@
     "decision": "local choice plus explicit reason; never approval",
     "handoff": "current working + exact refs + declared dependency review + local decision; full journal separate",
     "concurrent_storage": "compare saved raw before write; reject overwrite on mismatch"
+  },
+  "workspace_s05": {
+    "task_schema": "tmb-skill-ai-task-v1",
+    "task_scope": "one local task per exact scope and current source pin",
+    "task_states": [
+      "DRAFT",
+      "READY_FOR_REVIEW",
+      "BLOCKED",
+      "LOCAL_REVIEWED"
+    ],
+    "task_goals": [
+      "REVIEW_DEPENDENCY",
+      "COMPARE_ALTERNATIVES",
+      "VERIFY_SOURCE_CONSUMER",
+      "REVIEW_DECISION",
+      "CONTEXT_HANDOFF"
+    ],
+    "read_plan_schema": "tmb-skill-ai-read-plan-v1",
+    "context_schema": "tmb-skill-ai-context-v1",
+    "context_max_chars": 12000,
+    "focus_max_unique_ids": 8,
+    "comparison": "at most one distinct branch; explicit reason",
+    "refs": "dedup file/blob/pointer; CLI argv arrays; exact focus and in-shard parents; no full catalogue read",
+    "approval": "NOT_GRANTED",
+    "live_head": "null; verify Draft PR72 HEAD externally",
+    "backup_schema": "tmb-skill-workspace-backup-v1",
+    "backup_limits": {
+      "max_records": 1000,
+      "max_chars": 12000000
+    },
+    "backup_scope": "Studio task/journal/legacy/inert archive namespaces and unsaved session only; excludes game Save",
+    "restore": "one selected record, validate matching shard/pin, preview and confirm, empty key only or identical noop, no overwrite; explicit inert archive for conflicts/stale/corrupt; no rebase",
+    "storage": "localStorage plus in-session pending; user-exported portable JSON backup; not cloud sync"
   }
 }
