@@ -41,6 +41,20 @@ const IDLE_AMBIENT_LINES := [
 ]
 const PERFORMANCE_SAMPLE_SECONDS := 3.0
 const PVE_RESULT_HISTORY_PAGE_SIZE := 8
+const VIETNAMESE_SEARCH_FOLD := {
+    "á":"a","à":"a","ả":"a","ã":"a","ạ":"a",
+    "ă":"a","ắ":"a","ằ":"a","ẳ":"a","ẵ":"a","ặ":"a",
+    "â":"a","ấ":"a","ầ":"a","ẩ":"a","ẫ":"a","ậ":"a",
+    "é":"e","è":"e","ẻ":"e","ẽ":"e","ẹ":"e",
+    "ê":"e","ế":"e","ề":"e","ể":"e","ễ":"e","ệ":"e",
+    "í":"i","ì":"i","ỉ":"i","ĩ":"i","ị":"i",
+    "ó":"o","ò":"o","ỏ":"o","õ":"o","ọ":"o",
+    "ô":"o","ố":"o","ồ":"o","ổ":"o","ỗ":"o","ộ":"o",
+    "ơ":"o","ớ":"o","ờ":"o","ở":"o","ỡ":"o","ợ":"o",
+    "ú":"u","ù":"u","ủ":"u","ũ":"u","ụ":"u",
+    "ư":"u","ứ":"u","ừ":"u","ử":"u","ữ":"u","ự":"u",
+    "ý":"y","ỳ":"y","ỷ":"y","ỹ":"y","ỵ":"y","đ":"d"
+}
 var _v63_hunt_resource_registry := ResourceRegistry.new()
 var sx02_selected_medicine: StringName = &""
 const RAW_FRAME_LOG_ENV := "TMB_PVE_RAW_FRAME_LOG_PATH"
@@ -12416,6 +12430,7 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
         roster_search.position = Vector2(8, 46)
         roster_search.size = Vector2(roster_width - 16.0, 32)
         roster_search.placeholder_text = "Tìm đệ tử"
+        roster_search.tooltip_text = "Tìm theo tên, phẩm chất, cảnh giới, linh căn, nghề, công việc và tình trạng hiện có."
         roster_search.add_theme_color_override("font_color", PAPER_LIGHT)
         roster_search.add_theme_color_override("font_placeholder_color", Color(0.84, 0.78, 0.61, 0.86))
         roster_search.text = disciple_profile_search_query
@@ -12445,6 +12460,20 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
         roster_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
         roster_panel.add_child(roster_scroll)
 
+        var roster_empty_state := Label.new()
+        roster_empty_state.name = "DeepRosterEmptyState"
+        roster_empty_state.position = Vector2(10, 178)
+        roster_empty_state.size = Vector2(roster_width - 20.0, 54)
+        roster_empty_state.text = "Không tìm thấy đệ tử phù hợp."
+        roster_empty_state.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        roster_empty_state.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+        roster_empty_state.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        roster_empty_state.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        roster_empty_state.visible = false
+        roster_empty_state.add_theme_font_size_override("font_size",12)
+        roster_empty_state.add_theme_color_override("font_color",GOLD)
+        roster_panel.add_child(roster_empty_state)
+
         var roster := VBoxContainer.new()
         roster.name = "DeepDiscipleRoster"
         roster.custom_minimum_size = Vector2(roster_width - 34.0, 0)
@@ -12463,6 +12492,12 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
             return str(roster_sort_keys.get(str(a),"")) < str(roster_sort_keys.get(str(b),""))
         )
         var legacy_cultivation_system := CultivationSystem.new()
+        var roster_profession_names := {
+            "mining":"Khai Khoáng", "forestry":"Lâm Nghiệp",
+            "herbalism":"Linh Thực", "alchemy":"Luyện Đan",
+            "forging":"Luyện Khí", "logistics":"Hậu Cần",
+            "talisman":"Minh Văn", "formation":"Trận Học"
+        }
         for raw_id in ids:
             var id := StringName(raw_id)
             var roster_disciple: DiscipleState = state.disciples[id]
@@ -12484,9 +12519,47 @@ func _open_disciple_deep_screen(disciple_id: StringName, tab_name: String = "T�
             else:
                 roster_status = _work_group_label_id(StringName(roster_group))
             var roster_status_tooltip := "%s · %s · %s" % [roster_action_status, _work_group_label_id(StringName(roster_group)), _building_name(StringName(roster_worksite)) if not roster_worksite.is_empty() else "Chưa gắn công trình"]
+            var roster_search_terms := PackedStringArray([
+                roster_disciple.display_name,roster_quality,roster_realm,roster_status,
+                roster_status_tooltip,_work_group_label_id(StringName(roster_group)),
+                _building_name(StringName(roster_worksite)),roster_action_status
+            ])
+            var roster_life: Dictionary = roster_snapshot.get("life",{})
+            var roster_innate: Dictionary = roster_snapshot.get("innate",{})
+            if bool(roster_snapshot.get("authentic_v2",false)):
+                var v2_root: Dictionary = roster_innate.get("spiritual_root",{})
+                for root_values_key in ["birth_values","current_values"]:
+                    var root_values: Dictionary = v2_root.get(root_values_key,{})
+                    for root_value in root_values.values():
+                        if root_value is Dictionary:
+                            roster_search_terms.append(str(root_value.get("name","")))
+            else:
+                var root_system := SpiritualRootSystem.new()
+                var root_quality := StringName(str(roster_innate.get("spiritual_root_quality","")))
+                if root_quality != &"":
+                    roster_search_terms.append(root_system.quality_name(root_quality))
+                for raw_element in roster_innate.get("spiritual_root_elements",[]):
+                    roster_search_terms.append(root_system.element_name(StringName(raw_element)))
+            var roster_professions: Dictionary = roster_work.get("professions",{})
+            for raw_profession_id in roster_professions.keys():
+                var profession_row: Dictionary = roster_professions.get(raw_profession_id,{})
+                if float(profession_row.get("xp",0.0)) <= 0.0 \
+                        and int(profession_row.get("level",0)) <= 0 \
+                        and int(profession_row.get("preference",0)) <= 0:
+                    continue
+                roster_search_terms.append(str(roster_profession_names.get(str(raw_profession_id),str(raw_profession_id))))
+            if int(roster_life.get("injury_level",0)) > 0:
+                roster_search_terms.append("Trọng thương")
+                roster_search_terms.append("Bị thương")
+            if bool(roster_life.get("in_v2_pve",false)):
+                roster_search_terms.append("Đang giao chiến")
+                roster_search_terms.append("PvE")
+            if str(roster_life.get("region_id","sect")) != "sect":
+                roster_search_terms.append("Ngoài tông môn")
             var entry := Button.new()
             entry.name = "DeepRosterEntry_%d" % roster.get_child_count()
             entry.text = "%s\n%s · %s\n%s" % [roster_disciple.display_name,roster_quality,roster_realm,roster_status]
+            entry.set_meta("roster_search_text",_normalize_roster_search(" ".join(roster_search_terms)))
             entry.tooltip_text = "%s · %s · %s · %s" % [roster_disciple.display_name,roster_quality,roster_realm,roster_status]
             entry.custom_minimum_size = Vector2(roster_width - 36.0, 82)
             entry.add_theme_font_size_override("font_size", 10)
@@ -12908,10 +12981,24 @@ func _apply_deep_disciple_roster_filter(query: String) -> void:
     var roster := popup_layer.find_child("DeepDiscipleRoster", true, false) as VBoxContainer
     if roster == null:
         return
-    var normalized := query.strip_edges().to_lower()
+    var normalized := _normalize_roster_search(query)
+    var has_results := false
     for child in roster.get_children():
         if child is Button:
-            child.visible = normalized.is_empty() or str((child as Button).text).to_lower().contains(normalized)
+            var button := child as Button
+            var search_text := str(button.get_meta("roster_search_text",button.text))
+            button.visible = normalized.is_empty() or search_text.contains(normalized)
+            has_results = has_results or button.visible
+    var empty_state := popup_layer.find_child("DeepRosterEmptyState",true,false) as Label
+    if empty_state != null:
+        empty_state.visible = not has_results
+
+
+func _normalize_roster_search(value: String) -> String:
+    var normalized := value.strip_edges().to_lower()
+    for accented in VIETNAMESE_SEARCH_FOLD:
+        normalized = normalized.replace(str(accented),str(VIETNAMESE_SEARCH_FOLD[accented]))
+    return normalized
 
 
 func _toggle_deep_disciple_roster(tab_name: String) -> void:
