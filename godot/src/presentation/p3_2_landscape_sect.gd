@@ -2214,20 +2214,17 @@ func _build_pve_party_picker() -> void:
     _populate_v63_boss_selector()
     pve_party_picker_panel.add_child(pve_party_picker_boss_selector)
 
-    # Visual-only opt-in to the exact receipt-gated auxiliary assets.
-    # Keep the approved base renderer as the default until owner art review.
-    var extra_vfx := CheckButton.new()
-    extra_vfx.name = "PveExternalVfxPreview"
-    extra_vfx.text = "VFX mở rộng"
-    extra_vfx.position = Vector2(320,558)
-    extra_vfx.size = Vector2(176,38)
-    extra_vfx.add_theme_font_size_override("font_size",13)
-    extra_vfx.add_theme_color_override("font_color",PAPER_LIGHT)
-    extra_vfx.add_theme_color_override("font_hover_color",PAPER_LIGHT)
-    extra_vfx.button_pressed = bool(ProjectSettings.get_setting("runtime/external_auxiliary_vfx_preview",false))
-    extra_vfx.tooltip_text = "Thử VFX bổ sung từ sprite nguồn; chỉ phát khi có sự kiện chiến đấu hợp lệ. Không đổi sát thương hoặc kỹ năng."
-    extra_vfx.toggled.connect(func(enabled: bool): ProjectSettings.set_setting("runtime/external_auxiliary_vfx_preview",enabled))
-    pve_party_picker_panel.add_child(extra_vfx)
+    var extra_vfx_status := Label.new()
+    extra_vfx_status.name = "PveExternalVfxStatus"
+    extra_vfx_status.text = "VFX bổ sung · ĐANG GIỮ"
+    extra_vfx_status.position = Vector2(320,558)
+    extra_vfx_status.size = Vector2(176,38)
+    extra_vfx_status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+    extra_vfx_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    extra_vfx_status.add_theme_font_size_override("font_size",12)
+    extra_vfx_status.add_theme_color_override("font_color",Color("b9af9b"))
+    extra_vfx_status.tooltip_text = "VFX bổ sung chưa qua duyệt mỹ thuật và chưa được phép kích hoạt trong runtime."
+    pve_party_picker_panel.add_child(extra_vfx_status)
 
     pve_party_picker_start = Button.new()
     pve_party_picker_start.name = "PvePartyPickerStart"
