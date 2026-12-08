@@ -182,7 +182,7 @@ func refresh() -> void:
         var b := _button(mid,str(branch["name"]),Vector2(13,78+i*74),
             Vector2(232,56),is_current)
         b.name = "SchoolBranch_"+str(branch["id"])
-        b.tooltip_text = str(branch["id"])
+        b.tooltip_text = "Xem kỹ năng của nhánh "+str(branch.get("name","đang chọn"))+"."
         b.disabled = false
         b.pressed.connect(Callable(self,"_choose_preview_branch").bind(str(branch["id"])))
     var confirm := _button(mid,"BÁI MÔN" if assigned.is_empty() else "ĐÃ BÁI MÔN",
@@ -360,13 +360,24 @@ func refresh() -> void:
             displayed += 1
     if displayed == 0:
         var empty := Label.new()
-        empty.text = "Chưa có kỹ năng sẵn sàng."
+        empty.text = "Danh mục không có kỹ năng cho lựa chọn môn phái, nhánh và bậc đang xem."
         empty.add_theme_color_override("font_color",SOFT)
         stack.add_child(empty)
     _label(self,_feedback,Vector2(25,516),Vector2(1110,29),13,GOLD)
 
 func _can_change_loadout(d: DiscipleState) -> bool:
-    return d.region_id == &"sect" and d.active_pve_encounter_id.is_empty() and d.injury_level == 0 and d.hp > 0.0
+    return _loadout_blocker(d).is_empty()
+
+func _loadout_blocker(d: DiscipleState) -> String:
+    if d.region_id != &"sect":
+        return "Đệ tử phải ở tông môn."
+    if not d.active_pve_encounter_id.is_empty():
+        return "Không thể đổi kỹ năng khi đệ tử đang giao tranh."
+    if d.injury_level != 0:
+        return "Đệ tử đang bị thương."
+    if d.hp <= 0.0:
+        return "Đệ tử đang bất tỉnh."
+    return ""
 
 func _append_basic_skill_group(stack: VBoxContainer,d: DiscipleState,ids: Array[String],heading: String,pve_supported: bool) -> int:
     if ids.is_empty():
@@ -418,7 +429,17 @@ func _append_basic_skill_group(stack: VBoxContainer,d: DiscipleState,ids: Array[
         text.tooltip_text = text.text
         row.add_child(text)
         var known := bool(d.learned_combat_skills.get(id,false))
-        var can_learn := CombatSkillSystem.new().can_learn_skill(_state,d,StringName(id)) and _can_change_loadout(d)
+        var loadout_blocker := _loadout_blocker(d)
+        var can_learn := CombatSkillSystem.new().can_learn_skill(_state,d,StringName(id)) and loadout_blocker.is_empty()
+        var learn_blocker := ""
+        if not known and not can_learn:
+            if not loadout_blocker.is_empty():
+                learn_blocker = loadout_blocker
+            elif not _state.sect.combat_skills_enabled:
+                learn_blocker = "Kỹ năng P2 đang khóa; chưa thể học chiêu này."
+            else:
+                learn_blocker = "Cần bậc tu luyện %d; hiện tại bậc %d." % [
+                    int(definition.get("min_stage",0)),d.cultivation_stage_index]
         var action := Button.new()
         action.name = "BasicSkillLearn_"+id
         action.custom_minimum_size = Vector2(112,44)
@@ -427,9 +448,10 @@ func _append_basic_skill_group(stack: VBoxContainer,d: DiscipleState,ids: Array[
         _style_action_button(action)
         if known:
             action.tooltip_text = "Đã học · tự thi triển khi đủ điều kiện giao tranh." if pve_supported else "Đã học · chiêu này chưa dùng trong săn thường."
+        elif can_learn:
+            action.tooltip_text = "Học · tự thi triển khi đủ điều kiện giao tranh." if pve_supported else "Học được, nhưng chiêu này chưa dùng trong săn thường."
         else:
-            action.tooltip_text = "Học · tự thi triển khi đủ điều kiện giao tranh." if can_learn and pve_supported else (
-                "Học được, nhưng chiêu này chưa dùng trong săn thường." if can_learn else "Không đủ điều kiện học lúc này.")
+            action.tooltip_text = learn_blocker
         action.pressed.connect(Callable(self,"_ask_skill").bind(id,"learn_basic"))
         row.add_child(action)
     return ids.size()
@@ -452,8 +474,12 @@ func _append_techniques(stack: VBoxContainer,d: DiscipleState) -> int:
             stack.add_child(locked)
         if not d.v63_study_job.is_empty():
             var job: Dictionary = d.v63_study_job
-            var row := _method_row(stack,"ĐANG HỌC · "+str(job.get("technique_id",""))+"\n%d/%d nhịp" % [int(job.get("progress_ticks",0)),int(job.get("duration_ticks",0))])
-            _method_action(row,"HỦY HỌC",str(job.get("job_id","")),"cancel_method",live and ready)
+            var job_technique := V63LearningSystem.definition(StringName(job.get("technique_id","")))
+            var job_name := str(job_technique.get("name","Công Pháp đang nghiên cứu"))
+            var row := _method_row(stack,"ĐANG HỌC · "+job_name+"\n%d/%d nhịp" % [int(job.get("progress_ticks",0)),int(job.get("duration_ticks",0))])
+            var cancel_reason := "Hủy công việc học đang chạy." if live and ready else (
+                _loadout_blocker(d) if not ready else "Công Pháp V6.3 đang khóa phát hành.")
+            _method_action(row,"HỦY HỌC",str(job.get("job_id","")),"cancel_method",live and ready,cancel_reason)
         var methods: Array = V63LearningSystem.techniques()
         if EconomySystem.new().r24_funded_jobs_enabled(_state):
             for extension in V63LearningSystem.r24_definitions().values():
@@ -468,7 +494,14 @@ func _append_techniques(stack: VBoxContainer,d: DiscipleState) -> int:
             var detail := str(definition.get("name",id))+"\n"+("%d cống hiến · %d linh thạch · %d nhịp" % [int(cost.get("contribution",0)),int(cost.get("spirit_stones",0)),int(definition.get("study_ticks",0))])
             var row := _method_row(stack,detail)
             var button := _method_action(row,"ĐANG DÙNG" if equipped else ("CHÍNH TU" if known else "HỌC"),id,"equip_method" if known else "study_method",ready and live and not equipped and (known or bool(check.get("ok",false))))
-            button.tooltip_text = str(check.get("reason","")) if not known else "Trang bị vào ô chính tu"
+            if equipped:
+                button.tooltip_text = "Đã trang bị vào ô Chính Tu."
+            elif not ready:
+                button.tooltip_text = _loadout_blocker(d)
+            elif known:
+                button.tooltip_text = "Trang bị vào ô Chính Tu."
+            else:
+                button.tooltip_text = _v63_study_blocker(str(check.get("reason","")))
             count += 1
         return count
     var system := TechniqueSystem.new()
@@ -482,7 +515,9 @@ func _append_techniques(stack: VBoxContainer,d: DiscipleState) -> int:
         var detail := system.technique_name(key)
         var action := "learn_legacy_method"
         var caption := "HỌC"
-        var enabled := ready and bool(system.learning_preview(_state,d,key).get("ok",false))
+        var preview := system.learning_preview(_state,d,key)
+        var enabled := ready and bool(preview.get("ok",false))
+        var disabled_reason := ""
         if known:
             var mastery: Dictionary = d.learned_techniques[id]
             var level := int(mastery.get("level",1))
@@ -493,22 +528,50 @@ func _append_techniques(stack: VBoxContainer,d: DiscipleState) -> int:
                 action = "equip_legacy_method"
                 caption = "CHÍNH TU"
                 enabled = ready and _state.sect.techniques_enabled
+                if not ready:
+                    disabled_reason = _loadout_blocker(d)
+                elif not _state.sect.techniques_enabled:
+                    disabled_reason = "Tính năng Công Pháp đang khóa."
             else:
                 action = "upgrade_legacy_method"
                 caption = "NÂNG CẤP" if need > 0.0 else "TỐI ĐA"
-                enabled = ready and need > 0.0 and xp+0.000001 >= need
+                enabled = ready and _state.sect.techniques_enabled and need > 0.0 and xp+0.000001 >= need
+                var shortages: Array[String] = []
                 var costs := system.upgrade_material_cost(key,level)
                 for resource in costs:
                     var stock := WarehouseSystem.new().available_quantity(_state,StringName(resource)) if _state.sect.p3_7_resources_enabled else int(_state.sect.technique_materials.get(resource,0))
                     enabled = enabled and stock >= int(costs[resource])
                     detail += " · %s %d/%d" % [ResourceRegistry.new().display_name(StringName(resource)),stock,int(costs[resource])]
+                    if stock < int(costs[resource]):
+                        shortages.append("%s %d/%d" % [ResourceRegistry.new().display_name(StringName(resource)),stock,int(costs[resource])])
+                if not ready:
+                    disabled_reason = _loadout_blocker(d)
+                elif not _state.sect.techniques_enabled:
+                    disabled_reason = "Tính năng Công Pháp đang khóa."
+                elif need <= 0.0:
+                    disabled_reason = "Công Pháp đã đạt cấp tối đa."
+                elif xp+0.000001 < need:
+                    disabled_reason = "Cần %.0f EXP tinh thông; hiện có %.0f." % [need,xp]
+                elif not shortages.is_empty():
+                    disabled_reason = "Thiếu nguyên liệu: "+", ".join(shortages)+"."
         else:
             var definition := system.definition(key)
             detail += "\n%d cống hiến · %d linh thạch" % [int(definition.get("learn_contribution",0)),int(definition.get("learn_stones",0))]
-            if not archived:
+            if not _state.sect.techniques_enabled:
+                caption = "ĐANG KHÓA"
+                enabled = false
+                disabled_reason = "Tính năng Công Pháp đang khóa."
+            elif not archived:
                 caption = "CHƯA CÓ SÁCH"
                 enabled = false
-        _method_action(_method_row(stack,detail),caption,id,action,enabled)
+                disabled_reason = "Cần lưu Bí Kíp vào Tàng Kinh Các trước."
+            elif not ready:
+                enabled = false
+                disabled_reason = _loadout_blocker(d)
+            else:
+                enabled = bool(preview.get("ok",false))
+                disabled_reason = _legacy_technique_blocker(str(preview.get("reason","")))
+        _method_action(_method_row(stack,detail),caption,id,action,enabled,disabled_reason)
         count += 1
     return count
 
@@ -524,16 +587,83 @@ func _method_row(stack: VBoxContainer,detail: String) -> HBoxContainer:
     row.add_child(label)
     return row
 
-func _method_action(row: HBoxContainer,caption: String,id: String,action: String,enabled: bool) -> Button:
+func _method_action(row: HBoxContainer,caption: String,id: String,action: String,enabled: bool,disabled_reason: String = "") -> Button:
     var button := Button.new()
     button.name = "MethodAction_"+action+"_"+id.sha256_text().substr(0,12)
     button.custom_minimum_size = Vector2(118,42)
     button.text = caption
     button.disabled = not enabled
+    if not disabled_reason.is_empty():
+        button.tooltip_text = disabled_reason
+    elif enabled:
+        button.tooltip_text = "Thực hiện thao tác Công Pháp hiện có."
+    else:
+        button.tooltip_text = "Chưa đủ điều kiện hiện tại."
     _style_action_button(button)
     button.pressed.connect(Callable(self,"_ask_skill").bind(id,action))
     row.add_child(button)
     return button
+
+func _legacy_technique_blocker(reason: String) -> String:
+    match reason:
+        "ready": return "Sẵn sàng học Công Pháp."
+        "not_archived": return "Cần lưu Bí Kíp vào Tàng Kinh Các trước."
+        "already_learned": return "Đệ tử đã học Công Pháp này."
+        "technique_slots_full": return "Đệ tử đã đủ 3 Công Pháp."
+        "not_enough_contribution": return "Chưa đủ điểm cống hiến cá nhân."
+        "not_enough_personal_spirit_stones": return "Chưa đủ linh thạch cá nhân."
+        "unknown_disciple": return "Không tìm thấy hồ sơ đệ tử."
+        _: return "Chưa đủ điều kiện học Công Pháp hiện tại."
+
+func _v63_study_blocker(reason: String) -> String:
+    if reason.begins_with("r24_distinct_"):
+        var practice_counts := reason.get_slice(":",1).split("/")
+        if practice_counts.size() == 2 and practice_counts[0].is_valid_int() and practice_counts[1].is_valid_int():
+            return "Cần %s lượt luyện tập hợp lệ; hiện %s." % [practice_counts[1],practice_counts[0]]
+        return "Cần thêm lượt luyện tập hợp lệ trước khi học."
+    if reason.begins_with("technique_prerequisite_missing:"):
+        return "Cần học Công Pháp tiền thân trước."
+    match reason:
+        "technique_learning_disabled": return "Học Công Pháp V6.3 đang khóa."
+        "divine_skill_combat_disabled": return "Kỹ năng Thần giai đang khóa."
+        "sect_training_opt_in_required": return "Truyền thừa trong Lộ trình Tông Chủ đang tắt."
+        "sect_training_floor_required": return "Chưa đạt tầng Tu Vi yêu cầu cho chiêu này."
+        "sect_training_predecessor_required": return "Cần học chiêu tiền thân trước."
+        "skill_belongs_to_other_branch": return "Kỹ năng không thuộc nhánh đã chọn."
+        "disciple_not_available": return "Đệ tử phải khỏe mạnh và ở Tông Môn."
+        "r24_rare_study_disabled": return "Nghiên cứu kỹ năng hiếm đang khóa."
+        "unknown_disciple": return "Không tìm thấy hồ sơ đệ tử."
+        "unknown_v63_technique": return "Công Pháp không có trong danh mục hiện hành."
+        "r24_skill_study_disabled": return "Nghiên cứu kỹ năng có phí chưa được bật."
+        "already_known": return "Đệ tử đã biết kỹ năng này."
+        "another_active_job": return "Đệ tử đang có công việc khác."
+        "required_manual_not_archived": return "Cần lưu Bí Kíp yêu cầu tại Tàng Kinh Các."
+        "disciple_not_at_sect": return "Đệ tử phải ở Tông Môn và không giao tranh."
+        "disciple_not_eligible_by_life_state": return "Đệ tử phải khỏe mạnh."
+        "disciple_has_conflicting_action": return "Đệ tử đang bận một hành động khác."
+        "disciple_has_reserved_occupation": return "Đệ tử đang giữ chỗ ở một công việc khác."
+        "insufficient_contribution": return "Chưa đủ điểm cống hiến."
+        "insufficient_personal_spirit_stones": return "Chưa đủ linh thạch cá nhân."
+        "r24_earned_learning_opt_in_required": return "Lộ trình học có phí V6.3 chưa được bật."
+        "r24_technique_school_or_branch_required": return "Cần chọn đúng môn phái và nhánh."
+        "r24_technique_realm_required", "r24_skill_realm_required": return "Chưa đạt cảnh giới yêu cầu."
+        "r24_source_skill_not_learned", "r24_skill_source_not_learned": return "Cần học kỹ năng nguồn trước."
+        "r24_main_mastery_3_required", "r24_skill_main_mastery_3_required": return "Cần Công Pháp Chính Tu đạt tinh thông bậc 3."
+        "r24_predecessor_mastery_3_required": return "Cần nâng Công Pháp tiền thân lên tinh thông bậc 3."
+        "r24_skill_predecessor_required": return "Cần học kỹ năng tiền thân trước."
+        "r24_skill_predecessor_mastery_required": return "Cần tăng tinh thông kỹ năng tiền thân."
+        "r24_skill_study_required": return "Kỹ năng này cần học theo lộ trình có phí hiện hành."
+        "divine_realm_gate_required": return "Chưa đạt cảnh giới Thần giai yêu cầu."
+        "divine_compatible_main_mastery_3_required": return "Cần Công Pháp Chính Tu cùng môn phái đạt tinh thông bậc 3."
+        "divine_immortal_main_required": return "Cần trang bị Công Pháp Chính Tu Tiên giai."
+        "divine_immortal_ultimate_2_required": return "Cần Tuyệt Kỹ Tiên giai đạt cấp 2."
+        "immortal_realm_profile_required": return "Hồ sơ tu luyện V2 chưa sẵn sàng."
+        "immortal_realm_or_body_11_required": return "Cần cảnh giới Tu Vi hoặc Luyện Thể bậc 11."
+        "immortal_compatible_main_technique_required": return "Cần Công Pháp Chính Tu cùng môn phái."
+        "immortal_main_technique_mastery_stage_3_required": return "Cần Chính Tu cùng môn phái đạt tinh thông bậc 3."
+        "human_branch_active_level_7_required": return "Cần kỹ năng Chủ Động Nhân giai đạt cấp 7."
+        "human_branch_ultimate_level_4_required": return "Cần Tuyệt Kỹ Nhân giai đạt cấp 4."
+        _: return "Chưa đủ điều kiện theo lộ trình học hiện tại."
 
 func _school_seal(school: String) -> Texture2D:
     var index := SectASCharCandidateBridgeV1.SCHOOL_IDS.find(school)
