@@ -13986,7 +13986,7 @@ func _v63_technique_tab_text(snapshot: Dictionary) -> String:
 func _build_disciple_equipment_manager(parent: ScrollContainer, disciple: DiscipleState) -> void:
     var manager := VBoxContainer.new()
     manager.name = "DiscipleEquipmentManager"
-    manager.custom_minimum_size = Vector2(maxf(parent.size.x-18.0,560.0),0)
+    manager.custom_minimum_size = Vector2(maxf(parent.size.x-18.0,0.0),0)
     manager.add_theme_constant_override("separation",5)
     parent.add_child(manager)
 
