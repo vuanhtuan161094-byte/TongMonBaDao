@@ -113,3 +113,7 @@ All50 owner decisions, 183 IDs/35 families, six directions,12 builds, 11-school 
 
 ## Owner-scoped Studio preview (2026-12-09)
 B-FINAL remains PARKED; no additional design decision. [Simulation](SIMULATION.md) integrates 183 exact IDs/35 families into existing Studio: 81 action, 90 modifier, 12 rare read-only. Source/consumer HOLD and all LOCK unchanged. No runtime authority.
+
+
+## Live bãi săn preview
+Owner explicitly requested live skill appearance. [Simulation / LIVE](SIMULATION.md) records continuous Blade battlefield preview in existing Studio; B-FINAL PARKED unchanged. Actual Godot and final art/VFX remain HOLD.
