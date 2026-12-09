@@ -1,7 +1,7 @@
 # Song Đao — W03 whole-school research dossier / ONE GAME
 
 ## Resume — current owner decisions and next task
-Owner 2026-12-09 **DB01 D01–D04=B/B/B/B; DB02 D05–D08=B/B/B/B — OWNER_RESEARCH_SELECTED / IMPLEMENTATION_NOT_GRANTED**. All 183 IDs/35 families owned by this specialist. Source pin `d476f4b3b19b936d2ea5522547217fb332b19e88`; reviewed evidence HEAD `4fef34eabc12b9994104e46dcc56421352f8aa0a`, refreshed governing HEAD `9582933216f0b6f2c78f365f8b77755cc58eae18`. S01–S06 TOOLING FREEZE; canonical W01–W04 DESIGN FREEZE; broader Q05 PARKED. All LOCK/HOLD, runtime/Save/CI/VFX/Atlas/register/main unchanged. [AGENTS](../../../../../AGENTS.md) · [routing](../README.md).
+Owner 2026-12-09 **DB01 D01–D04=B/B/B/B; DB02 D05–D08=B/B/B/B; DB03 D09–D12=B/B/B/B — OWNER_RESEARCH_SELECTED / IMPLEMENTATION_NOT_GRANTED**. All 183 IDs/35 families owned by this specialist. Source pin `d476f4b3b19b936d2ea5522547217fb332b19e88`; reviewed evidence HEAD `3181930e2496a5026c33c1238177d285e2f0a5c7`, refreshed governing HEAD `3897036064c1683b436f6df4c668569d65739ec2`. S01–S06 TOOLING FREEZE; canonical W01–W04 DESIGN FREEZE; broader Q05 PARKED. All LOCK/HOLD, runtime/Save/CI/VFX/Atlas/register/main unchanged. [AGENTS](../../../../../AGENTS.md) · [routing](../README.md).
 
 | Qualified decision | Owner selection |
 |---|---|
@@ -9,13 +9,17 @@ Owner 2026-12-09 **DB01 D01–D04=B/B/B/B; DB02 D05–D08=B/B/B/B — OWNER_RESE
 | W03/dual_blade/anh_nhan/DB01-D02=B | Thiên Ảnh Phân Sát single target; A actual displacement/angle (prior 60/25/15 candidate), B anchored echo (15/25/60, lost delayed share if target leaves). Source hit1 and exact schedules HOLD. |
 | W03/dual_blade/lien_hoan/DB01-D03=B | Twelve blade motions/three bounded damage groups; A distinct A01/A02 same-target roots max2/4s with named sink; B early close forfeits remaining payoff. No twelve separate mastery/crit/root events. |
 | W03/dual_blade/huyet_nguyet/DB01-D04=B | A actual useful HP recovery; B paid burst proposed 30% remaining HP floor, atomic debit before reaction, all miss no debit. Preserve 17 source paid ratios. No resurrection clamp. |
-
 | W03/dual_blade/anh_nhan/DB02-D05=B | One actual clone, candidate 6s lifetime, max two independently legal strikes; no guarantee or second clone. |
 | W03/dual_blade/anh_nhan/DB02-D06=B | Spawn at valid prior origin, move by own legal path to alternate angle; no teleport/free owner movement. |
 | W03/dual_blade/anh_nhan/DB02-D07=B | Split one finite A04 damage pool between owner and clone; 60/20/20 illustrative, not approved coefficient. |
 | W03/dual_blade/anh_nhan/DB02-D08=B | First strike autonomous, second conditional on real useful A03/ultimate settlement on same live target generation during clone life; no extra root or transfer of their pool. |
 
-DB01/DB02 A/C not selected; original options and rationale retained. [Ảnh Nhẫn DB02 + DB03 record](anh_nhan.md) contains all prior research and next D09–D12 PENDING (recommended B/B/B/B), no new coefficients, slots, shared actor cap or runtime approval. Read child Resume + relevant section; up to 8 focus IDs/12k per handoff, no separate specialist. Source raw shards unchanged. No new S04/S05 backup/browser state claimed. Shared coordinator owns checkpoint/routing.
+| W03/dual_blade/anh_nhan/DB03-D09=B | Candidate 50% resolved owner MaxHP; initial HP same living owner fraction, independent HP. No Core reapplication or owner debit. |
+| W03/dual_blade/anh_nhan/DB03-D10=B | Whitelisted snapshot and one offensive A04 pool; DEF60%/move100% examples, exact resistance/DEF/movement/crit consumer unresolved. |
+| W03/dual_blade/anh_nhan/DB03-D11=B | One clone per owner across clone schools proposal, lawful summon coexistence only through shared admission within candidate six-actor envelope. School research selection, not global cap change; coordinator HOLD. |
+| W03/dual_blade/anh_nhan/DB03-D12=B | One real completed A01 creates two distinct one-use rights: A04 admission and ONE A03 or ultimate movement sink within3s. Sync second clone action can follow ordinary useful hit within clone life without refreshing expired move bonus. |
+
+DB01–DB03 A/C not selected; historical alternatives preserved. [Ảnh Nhẫn DB02/DB03](anh_nhan.md) records clone HP/stat/lifecycle/coordination. [DB04 full 11-family research](anh_nhan/DB04-families.md) covers 59 exact IDs in 11 successive family scopes (5 or 7 IDs each), prior candidate timing and coefficients, five exact B anchors, all five passive scopes + innate, signature and four builds. D13–D18 PENDING, recommend B/B/B/B/B/B. No runtime/source/rare/actor cap approval. Read only Resume + relevant exact scope, not full history; same school specialist. S04/S05 portable backup not generated, Git durable record only; shared routing/checkpoint coordinator-owned.
 
 ## Baseline source navigation (not copied catalogue)
 All four complete shards read sequentially and enumerated: 183 unique IDs / 35 families, 35 Human + 68 Immortal + 68 ordinary Divine + 12 rare Divine. All source rows candidate source pending, cap1, single_target; no alias conflicts within dual_blade. INDEX.source_blobs compared with live tree: zero mismatches. Exact per-ID name, parent, rarity, source catalogue index, source effect/element/ratio/range/cast/CD/hit_count/HP cost and draft pointer stay in linked shards, not duplicated here. Source catalog `godot/data/combat/v63_dual_blade_combat_catalog.json` blob `ee69757422c86e45de513cb0f742c7cdb982516f`.
@@ -115,3 +119,7 @@ Exact focus candidates: `anh_nhan.active_04.divine.a`, `anh_nhan.ultimate.divine
 
 ## DB02 — Ảnh Nhẫn Phản Chiếu Trảm and Thiên Ảnh Phân Sát
 Owner B/B/B/B on 2026-12-09. Full original DB02 text moved verbatim to [Ảnh Nhẫn record](anh_nhan.md#db02--ảnh-nhẫn-phản-chiếu-trảm-and-thiên-ảnh-phân-sát), prior exact [6fd36dc9](https://github.com/vuanhtuan161094-byte/TongMonBaDao/blob/6fd36dc9d7ccfad4ba67d6fc1cd8ee9d3666d19f/docs/design/skill_studio/research/dual_blade/README.md) retained. DB03 in same child; no new specialist, no second product queue.
+
+
+## DB03 selection history — 2026-12-09
+Owner explicitly selected DB03 D09=B, D10=B, D11=B, D12=B. Details and earlier alternatives retained in [Ảnh Nhẫn record](anh_nhan.md); DB04 next 11-family task evidence in [DB04](anh_nhan/DB04-families.md). Current 12 selected decisions research only / implementation NOT_GRANTED. No canonical changes.
