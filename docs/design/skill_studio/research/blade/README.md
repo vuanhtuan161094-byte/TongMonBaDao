@@ -109,3 +109,7 @@ TD02 D07–13 all B, TD01-D03=C retained. [Owner record](tran_dao/TD02-guard-ai.
 
 ## B-FINAL school closure
 All50 owner decisions, 183 IDs/35 families, six directions,12 builds, 11-school interface routes, [B-FINAL](B-FINAL.md), [common](shared.md), [dependencies](DEPENDENCIES.md). Inherited a4b4dc96; reviewed f644969e9618ef2f2d505520b5081d72086c8113; final pre-write e2865e5c2c15056e85058ec669a50b66952088b0; frozen INDEX pin d476f4b3b19b936d2ea5522547217fb332b19e88.
+
+
+## Owner-scoped Studio preview (2026-12-09)
+B-FINAL remains PARKED; no additional design decision. [Simulation](SIMULATION.md) integrates 183 exact IDs/35 families into existing Studio: 81 action, 90 modifier, 12 rare read-only. Source/consumer HOLD and all LOCK unchanged. No runtime authority.
